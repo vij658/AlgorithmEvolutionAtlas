@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Evolutionary Atlas — Sub-Part B — Connectionist Revival</title>
+<style>
+:root {
+  --navy:#1a2744; --teal:#1a5276; --gold:#b8960c; --terra:#b7472a;
+  --green:#1e5631; --combo:#6a0572; --text:#1a1a1a; --muted:#555;
+  --light:#f7f8fc; --border:#dde2ef; --card:#ffffff;
+  --done-bg:#eaf4ed; --pending-bg:#fdf6e3;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Arial,sans-serif;background:var(--light);color:var(--text);line-height:1.7}
+.topbar{background:var(--navy);color:#fff;padding:12px 32px;display:flex;align-items:center;
+  justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.topbar .title{font-size:13px;font-weight:700;letter-spacing:.04em;color:#c8d3f0}
+.topbar .sub  {font-size:11px;color:#8899bb;margin-top:2px}
+.navrow{display:flex;align-items:center;justify-content:space-between;padding:12px 32px;
+  background:var(--card);border-bottom:2px solid var(--border);gap:12px;flex-wrap:wrap}
+.navrow a{display:inline-flex;align-items:center;gap:6px;padding:7px 16px;border-radius:6px;
+  font-size:12px;font-weight:700;text-decoration:none;border:1.5px solid var(--navy);
+  color:var(--navy);background:#fff;transition:all .15s;white-space:nowrap}
+.navrow a:hover{background:var(--navy);color:#fff}
+.navrow a.disabled{opacity:.3;pointer-events:none}
+.navrow .home-btn{border-color:var(--gold);color:var(--gold)}
+.navrow .home-btn:hover{background:var(--gold);color:#fff}
+.navrow .loc{font-size:11px;color:var(--muted);text-align:center;flex:1}
+.hero{background:linear-gradient(135deg,var(--navy) 0%,var(--teal) 100%);color:#fff;padding:40px 40px 32px}
+.hero .era-label{font-size:11px;font-weight:700;letter-spacing:.12em;color:#8ab4d8;text-transform:uppercase;margin-bottom:8px}
+.hero h1{font-size:26px;font-weight:700;margin-bottom:10px}
+.hero .meta{font-size:13px;color:#9bb8d4}
+.hero .badge{display:inline-block;margin-top:14px;padding:4px 14px;border-radius:20px;
+  font-size:12px;font-weight:700;letter-spacing:.04em}
+.done{background:#1e5631;color:#b8f0c8} .pending{background:#7a5c00;color:#fde68a}
+.content{max-width:900px;margin:0 auto;padding:36px 32px 60px}
+.section-card{background:var(--card);border:1.5px solid var(--border);border-radius:12px;
+  padding:28px 32px;margin-bottom:28px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.section-card h2{font-size:18px;font-weight:700;color:var(--navy);margin-bottom:8px}
+.section-card .desc{font-size:13.5px;color:var(--muted);margin-bottom:18px;line-height:1.7}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:620px){.grid2{grid-template-columns:1fr}}
+.mini-card{background:var(--light);border:1.5px solid var(--border);border-radius:8px;
+  padding:14px 18px;text-decoration:none;color:inherit;display:block;transition:all .15s}
+.mini-card:hover{box-shadow:0 3px 12px rgba(0,0,0,.1);transform:translateY(-1px)}
+.mini-card .sp{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.mini-card h3{font-size:14px;font-weight:700;color:var(--navy);margin-bottom:4px}
+.mini-card .ch{font-size:11.5px;color:var(--muted);margin-bottom:8px}
+.badge-done{display:inline-block;padding:2px 10px;border-radius:12px;font-size:11px;font-weight:700;background:var(--done-bg);color:#1e5631}
+.badge-pend{display:inline-block;padding:2px 10px;border-radius:12px;font-size:11px;font-weight:700;background:var(--pending-bg);color:#7a5c00}
+.doc-table{width:100%;border-collapse:collapse;font-size:13px}
+.doc-table th{background:var(--navy);color:#fff;padding:10px 14px;text-align:left;font-size:12px;font-weight:700}
+.doc-table td{padding:9px 14px;border-bottom:1px solid var(--border)}
+.doc-table tr:last-child td{border-bottom:none}
+.doc-table tr:hover td{background:#f0f4ff}
+.doc-table a{color:var(--teal);font-weight:600;text-decoration:none}
+.doc-table a:hover{text-decoration:underline}
+.group-hdr{background:#f0f4ff;font-size:11px;font-weight:700;color:var(--navy);letter-spacing:.06em;
+  text-transform:uppercase;padding:8px 14px}
+.chapter{background:var(--card);border:1px solid var(--border);border-radius:10px;margin-bottom:24px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.chapter-header{display:flex;align-items:center;gap:12px;padding:15px 22px;background:var(--navy);
+  color:#fff;cursor:pointer;user-select:none}
+.chapter-header .ch-num{background:rgba(255,255,255,.15);border-radius:5px;padding:3px 9px;
+  font-size:11px;font-weight:700;letter-spacing:.06em;white-space:nowrap}
+.chapter-header h2{font-size:14.5px;font-weight:700;flex:1}
+.chapter-header .toggle{font-size:16px;color:#8ab4d8;transition:transform .2s}
+.chapter-header.open .toggle{transform:rotate(180deg)}
+.chapter-body{display:none;padding:20px 22px}
+.chapter-body.open{display:block}
+.sec{margin-bottom:16px}
+.sec-label{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px}
+.core{color:var(--teal)} .hist{color:var(--navy)} .mech{color:var(--green)}
+.intu{color:#7b4000} .conf{color:var(--terra)} .open{color:var(--combo)}
+.sec p,.sec li{font-size:13.5px;color:#2a2a2a;line-height:1.75}
+.sec ul{padding-left:16px}
+.sec li{margin-bottom:4px}
+.combo-box{background:#f5ecff;border-left:4px solid var(--combo);border-radius:6px;padding:11px 15px;margin:9px 0;font-size:13px;color:var(--combo);font-weight:600}
+.fc-box{background:#eaf4ed;border-left:4px solid var(--green);border-radius:6px;padding:11px 15px;margin:9px 0;font-size:13px;color:var(--green);font-weight:600}
+.cross-notes{background:#fffbf0;border:1.5px solid #e8d080;border-radius:10px;padding:20px 24px;margin-top:28px}
+.cross-notes h3{font-size:13.5px;font-weight:700;color:#7a5c00;margin-bottom:12px}
+.cross-notes p,.cross-notes li{font-size:13px;color:#4a3800;line-height:1.75}
+.cross-notes ul{padding-left:16px}
+.cross-notes li{margin-bottom:5px}
+.placeholder{background:var(--pending-bg);border:2px dashed #e8d080;border-radius:10px;
+  padding:40px;text-align:center;color:#7a5c00}
+.placeholder h2{font-size:20px;margin-bottom:12px}
+.placeholder p{font-size:14px;opacity:.8}
+.footer{text-align:center;font-size:11px;color:#aaa;padding:24px;border-top:1px solid var(--border);margin-top:36px}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div>
+    <div class="title">THE EVOLUTIONARY ATLAS OF ALGORITHMS &amp; DATA STRUCTURES</div>
+    <div class="sub">Sub-Part B — Connectionist Revival</div>
+  </div>
+  <div style="font-size:11px;color:#667;text-align:right">Working Draft &nbsp;·&nbsp; 2026</div>
+</div>
+<div class="navrow"><a href="subpart_a.html">&#8592; Sub-Part A</a><a class="home-btn" href="../index.html">&#127968; Overview</a><span class="loc">Sub-Part B &nbsp;(5/10)</span><a href="subpart_c.html">Sub-Part C &#8594;</a></div>
+
+<div class="hero">
+  <div class="era-label">Sub-Part B &nbsp;·&nbsp; 6 Chapters</div>
+  <h1>The Connectionist Revival</h1>
+  <p class="meta">ML-B1 – ML-B6 &nbsp;·&nbsp; Perceptron · XOR Crisis · Backprop · Activations · Optimizers · Regularization</p>
+  <span class="badge done">&#10003; Rough Notes Complete</span>
+</div>
+<div class="content">
+<div class="chapter">
+  <div class="chapter-header">
+    <span class="ch-num">ML-B1</span>
+    <h2>The Perceptron: The First Learning Algorithm</h2>
+    <span class="toggle">&#9660;</span>
+  </div>
+  <div class="chapter-body"><div class="sec"><div class="sec-label core">Core Idea</div><p>A single artificial neuron — weighted sum of inputs, fire if sum crosses a threshold. The breakthrough was the LEARNING RULE: adjust weights automatically from labeled examples, not hand-setting them.</p></div><div class="sec"><div class="sec-label hist">Historical Grounding</div><ul><li>Rosenblatt, 1958, Cornell — built as hardware (Mark I, a room-sized machine with motorized potentiometers).</li><li>1958 New York Times infamously overhyped it — AI hype cycles are not new.</li><li>McCulloch and Pitts, 1943 — first mathematical neuron model but NO learning rule.</li></ul></div><div class="sec"><div class="sec-label mech">Mechanism</div><ul><li>Forward pass: weighted sum + step function (hard threshold, not sigmoid).</li><li>Perceptron Learning Rule: w ← w + η(y − ŷ)x — only updates when wrong.</li><li>Convergence Theorem (Novikoff, 1962) — guaranteed to find separating hyperplane in finite steps IF data is linearly separable.</li><li>Geometric view: weights define a hyperplane; learning rotates/shifts it toward correct separation.</li></ul></div><div class="sec"><div class="sec-label conf">Common Confusions</div><ul><li>Perceptron ≠ "a neural network" — one neuron, no hidden layers.</li><li>Update rule resembles gradient descent but predates it here — the Perceptron rule is a discrete update justified by the convergence proof, NOT derived from a smooth loss.</li></ul></div><div class="sec"><div class="sec-label open">Open Items</div><ul><li>Verify exact NYT quote and date.</li><li>Confirm convergence theorem attribution: Rosenblatt, Novikoff (1962), or both.</li></ul></div></div>
+</div>
+<div class="chapter">
+  <div class="chapter-header">
+    <span class="ch-num">ML-B2</span>
+    <h2>The XOR Problem and the First AI Winter</h2>
+    <span class="toggle">&#9660;</span>
+  </div>
+  <div class="chapter-body"><div class="sec"><div class="sec-label core">Core Idea</div><p>A single perceptron can only learn linearly separable functions. XOR is not linearly separable. Minsky and Papert's 1969 proof caused funding to collapse into the First AI Winter.</p><div class="fc-box">&#10099; FULL-CIRCLE: <em>Ch.98 Boolean Algebra: AND and OR are linearly separable; XOR is the simplest non-linearly-separable boolean function — two-chapter payoff (B1→B2).</em></div></div><div class="sec"><div class="sec-label hist">Historical Grounding</div><ul><li>Minsky and Papert, "Perceptrons," 1969, MIT Press.</li><li>DARPA and other funders shifted money to symbolic AI through the 1970s.</li><li>KEY NUANCE: the book was specifically about SINGLE-LAYER perceptrons. Minsky and Papert knew multi-layer nets could solve XOR — no known training algorithm for hidden layers made the point moot in practice.</li></ul></div><div class="sec"><div class="sec-label mech">Mechanism</div><ul><li>XOR truth table + 2D grid plot: why no single line separates the classes.</li><li>Why a hidden layer fixes it: two lines (two hidden neurons) carve out the XOR region; output neuron combines them. Tease here, fully solve in ML-B3.</li></ul></div><div class="sec"><div class="sec-label conf">Common Confusions</div><ul><li>Minsky and Papert didn't "kill" neural networks out of malice — they proved a real narrow limitation that got over-generalized by the field and funders.</li></ul></div><div class="sec"><div class="sec-label open">Open Items</div><ul><li>Confirm AI Winter date range — sources vary. Need one clean, defensible window.</li></ul></div></div>
+</div>
+<div class="chapter">
+  <div class="chapter-header">
+    <span class="ch-num">ML-B3</span>
+    <h2>Multi-Layer Perceptrons and Backpropagation</h2>
+    <span class="toggle">&#9660;</span>
+  </div>
+  <div class="chapter-body"><div class="sec"><div class="sec-label core">Core Idea</div><p>Stack layers with non-linear activations and you get a universal function approximator. The unsolved problem for ~20 years: how to train hidden layers? Backpropagation answers via the chain rule.</p><div class="fc-box">&#10099; FULL-CIRCLE: <em>Ch.101 Calculus / Chain Rule → Backprop. HIGHEST PRIORITY full-circle in Sub-Part B. Must be a labeled callout.</em></div></div><div class="sec"><div class="sec-label hist">Historical Grounding</div><ul><li>Math existed earlier: Linnainmaa, 1970 (automatic differentiation); Werbos, 1974 (applied to neural nets, largely unnoticed).</li><li>Rumelhart, Hinton, and Williams, 1986, Nature — "Learning representations by back-propagating errors." Not new math, but demonstrated it working on real problems and reached the right audience.</li><li>Effectively ended the worst of the First AI Winter.</li></ul></div><div class="sec"><div class="sec-label mech">Mechanism</div><ul><li>Forward pass: compute outputs layer by layer.</li><li>Loss at output.</li><li>Backward pass: chain rule repeated — gradient propagates backward layer by layer.</li><li>Worked numeric example: tiny 2-2-1 network, one full forward + backward pass by hand. MOST IMPORTANT worked example in this sub-part.</li><li>Universal Approximation Theorem: one hidden layer + enough neurons ≈ any continuous function.</li></ul></div><div class="sec"><div class="sec-label conf">Common Confusions</div><ul><li>Backprop is "magic" — demystify: it is literally the chain rule (Ch.101), applied mechanically, with clever reuse of intermediate computations.</li><li>Backprop does NOT compute the loss — it computes GRADIENTS of the loss with respect to weights.</li></ul></div><div class="sec"><div class="sec-label open">Open Items</div><ul><li>Finalize the toy network for the hand-trace (2-2-1 with sigmoid is the classic choice).</li><li>Decide: include Werbos/Linnainmaa nuance or simplify to Rumelhart 1986.</li></ul></div></div>
+</div>
+<div class="chapter">
+  <div class="chapter-header">
+    <span class="ch-num">ML-B4</span>
+    <h2>Activation Functions: Why Non-Linearity Is Everything</h2>
+    <span class="toggle">&#9660;</span>
+  </div>
+  <div class="chapter-body"><div class="sec"><div class="sec-label core">Core Idea</div><p>Stack any number of purely linear layers and the result is mathematically still one linear layer — composing linear functions gives another linear function (W₂(W₁x) = (W₂W₁)x). Activation functions inject non-linearity: the ONLY reason depth adds expressive power.</p></div><div class="sec"><div class="sec-label hist">Historical Grounding</div><ul><li>Sigmoid and tanh were the default in 1980s–90s MLP era. Both saturate at extremes → vanishing gradient.</li><li>ReLU adoption: Nair and Hinton, 2010; Krizhevsky et al., 2012 (AlexNet). One of the enabling factors of the deep learning boom.</li></ul></div><div class="sec"><div class="sec-label mech">Mechanism</div><ul><li>Why stacked linear layers collapse: W₂(W₁x) = Wx — include the short algebraic demonstration.</li><li>Sigmoid: squashes to (0,1), gradient max 0.25, shrinks toward 0 at tails → vanishing gradient.</li><li>ReLU: max(0,x). Gradient is 1 for positive inputs, exactly 0 for negative → dying ReLU problem.</li><li>Leaky ReLU / GELU / Swish: brief "menu," not full derivation.</li></ul></div><div class="sec"><div class="sec-label conf">Common Confusions</div><ul><li>More exotic activations are not always better — ReLU and variants remain strong baselines.</li><li>"Non-linear" does not mean "complicated" — ReLU is piecewise linear but non-linear in the precise mathematical sense.</li></ul></div><div class="sec"><div class="sec-label open">Open Items</div><ul><li>Verify Nair & Hinton 2010 and AlexNet 2012 as the right citation pair.</li></ul></div></div>
+</div>
+<div class="chapter">
+  <div class="chapter-header">
+    <span class="ch-num">ML-B5</span>
+    <h2>Optimizers: SGD, Momentum, Adam, RMSProp</h2>
+    <span class="toggle">&#9660;</span>
+  </div>
+  <div class="chapter-body"><div class="sec"><div class="sec-label core">Core Idea</div><p>Ch.103's gradient descent computes the gradient over the WHOLE dataset before taking one step — far too slow for millions of examples. This chapter continues Ch.103, showing how the same core update adapts for speed, stability, and per-parameter responsiveness.</p><div class="fc-box">&#10099; FULL-CIRCLE: <em>Ch.103 Gradient Descent continued — same core update rule, evolving through each variant.</em></div></div><div class="sec"><div class="sec-label hist">Historical Grounding</div><ul><li>SGD — Robbins and Monro, 1951 (stochastic approximation).</li><li>Momentum — Polyak, 1964 ("heavy ball method").</li><li>RMSProp — Hinton's Coursera slides, ~2012. Never formally published — unusual: a now-standard algorithm whose primary citation is lecture slides.</li><li>Adam — Kingma and Ba, 2014. Default optimizer for most deep learning by mid-2010s.</li></ul></div><div class="sec"><div class="sec-label mech">Mechanism</div><ul><li>Batch vs Stochastic vs Mini-batch (32–512 examples/step is universal today).</li><li>Noisy gradients can HELP — SGD noise helps escape shallow local minima/saddle points.</li><li>Momentum: running velocity from past gradients, smooths zig-zagging.</li><li>RMSProp: per-parameter learning rate scaling based on historical gradient magnitude.</li><li>Adam: momentum (first moment) + RMSProp-style scaling (second moment).</li></ul></div><div class="sec"><div class="sec-label conf">Common Confusions</div><ul><li>Adam is not always best — SGD with momentum sometimes generalizes better. Active practical debate.</li><li>Learning rate schedule ≠ adaptive per-parameter LR — two different, complementary ideas that blur together.</li></ul></div><div class="sec"><div class="sec-label open">Open Items</div><ul><li>Verify RMSProp / Hinton Coursera origin precisely.</li><li>Notation consistency for Adam formula (β₁, β₂, ε) should match Ch.103.</li></ul></div></div>
+</div>
+<div class="chapter">
+  <div class="chapter-header">
+    <span class="ch-num">ML-B6</span>
+    <h2>Regularization: L1/L2, Dropout, Batch Normalization</h2>
+    <span class="toggle">&#9660;</span>
+  </div>
+  <div class="chapter-body"><div class="sec"><div class="sec-label core">Core Idea</div><p>A network with enough parameters can perfectly memorize training data and fail completely on new data. Regularization constrains the model's effective freedom, trading a bit of training accuracy for meaningfully better generalization.</p><div class="fc-box">&#10099; FULL-CIRCLE: <em>ERA 17 Randomized Algorithms → Dropout as structured randomness.</em></div></div><div class="sec"><div class="sec-label hist">Historical Grounding</div><ul><li>L2 (Ridge regression) — Hoerl and Kennard, 1970. L1 (Lasso) — Tibshirani, 1996. Imported from classical statistics.</li><li>Dropout — Srivastava, Hinton et al., 2014.</li><li>Batch Normalization — Ioffe and Szegedy, 2015. Originally justified via "internal covariate shift." Santurkar et al., 2018 suggested the real mechanism may be smoothing the loss landscape — great example: practical technique outlived its original theoretical justification.</li></ul></div><div class="sec"><div class="sec-label mech">Mechanism</div><ul><li>L2 (weight decay): adds λ‖w‖² to loss, shrinks all weights smoothly toward zero.</li><li>L1 (Lasso): adds λ‖w‖₁, pushes some weights to EXACTLY zero → sparse models.</li><li>Dropout: randomly zero out a fraction of neurons each training step. Trains an implicit ENSEMBLE of exponentially many subnetworks simultaneously.</li><li>Batch Norm: normalize each layer's inputs per mini-batch (zero mean, unit variance) + learnable scale/shift.</li></ul></div><div class="sec"><div class="sec-label conf">Common Confusions</div><ul><li>Dropout is training-only — clarify clearly (inverted dropout convention means no rescaling needed at inference).</li><li>BatchNorm's original "internal covariate shift" explanation is contested — worth being honest about.</li></ul></div><div class="sec"><div class="sec-label open">Open Items</div><ul><li>Decide how much to lean into BatchNorm theoretical controversy — great "science is iterative" moment.</li><li>Verify Hoerl/Kennard 1970 and Tibshirani 1996 citations.</li></ul></div></div>
+</div>
+<div class="cross-notes">
+  <h3>Sub-Part B — Cross-Chapter Notes</h3>
+  <ul>
+    <li><strong>Full-circle threads:</strong> Ch.98 Boolean Algebra → ML-B1 (AND/OR) and ML-B2 (XOR counterexample) — two-part payoff; Ch.101 Chain Rule → ML-B3 (highest priority in sub-part); Ch.71 Memoization → ML-B3 (light echo); Ch.103 Gradient Descent → ML-B5; ERA 17 Randomized → ML-B6 (Dropout).</li>
+    <li><strong>Historical throughline:</strong> 1943 → 1958 → 1969 → 1986 → early 1990s mini-winter → 2010–2015 (ReLU, Dropout, BatchNorm, Adam). The tightest chronological narrative in the ML Era — consider whether chapter intros should lean harder into this as one story with six scenes.</li>
+    <li><strong>Open structural question:</strong> Should the "second AI winter" (early 1990s) get its own beat between ML-B3 and ML-B4, or stay folded into ML-B3's closing?</li>
+    <li><strong>Terminology:</strong> Consider transitioning from "neuron" (biological-analogy chapters B1–B2) to "unit" (engineering chapters B4–B6) deliberately rather than by accident.</li>
+  </ul>
+</div></div>
+<div class="navrow"><a href="subpart_a.html">&#8592; Sub-Part A</a><a class="home-btn" href="../index.html">&#127968; Overview</a><span class="loc">Sub-Part B &nbsp;(5/10)</span><a href="subpart_c.html">Sub-Part C &#8594;</a></div>
+<div class="footer">The Evolutionary Atlas of Algorithms and Data Structures &mdash; Working Draft</div>
+
+<script>
+document.querySelectorAll('.chapter-header').forEach(h=>{
+  h.addEventListener('click',()=>{
+    h.classList.toggle('open');
+    h.nextElementSibling.classList.toggle('open');
+  });
+});
+const first=document.querySelector('.chapter-header');
+if(first){first.classList.add('open');first.nextElementSibling.classList.add('open');}
+</script>
+</body>
+</html>

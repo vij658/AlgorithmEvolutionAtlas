@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Evolutionary Atlas — Sub-Part A — Statistical Learning</title>
+<style>
+:root {
+  --navy:#1a2744; --teal:#1a5276; --gold:#b8960c; --terra:#b7472a;
+  --green:#1e5631; --combo:#6a0572; --text:#1a1a1a; --muted:#555;
+  --light:#f7f8fc; --border:#dde2ef; --card:#ffffff;
+  --done-bg:#eaf4ed; --pending-bg:#fdf6e3;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Arial,sans-serif;background:var(--light);color:var(--text);line-height:1.7}
+.topbar{background:var(--navy);color:#fff;padding:12px 32px;display:flex;align-items:center;
+  justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.topbar .title{font-size:13px;font-weight:700;letter-spacing:.04em;color:#c8d3f0}
+.topbar .sub  {font-size:11px;color:#8899bb;margin-top:2px}
+.navrow{display:flex;align-items:center;justify-content:space-between;padding:12px 32px;
+  background:var(--card);border-bottom:2px solid var(--border);gap:12px;flex-wrap:wrap}
+.navrow a{display:inline-flex;align-items:center;gap:6px;padding:7px 16px;border-radius:6px;
+  font-size:12px;font-weight:700;text-decoration:none;border:1.5px solid var(--navy);
+  color:var(--navy);background:#fff;transition:all .15s;white-space:nowrap}
+.navrow a:hover{background:var(--navy);color:#fff}
+.navrow a.disabled{opacity:.3;pointer-events:none}
+.navrow .home-btn{border-color:var(--gold);color:var(--gold)}
+.navrow .home-btn:hover{background:var(--gold);color:#fff}
+.navrow .loc{font-size:11px;color:var(--muted);text-align:center;flex:1}
+.hero{background:linear-gradient(135deg,var(--navy) 0%,var(--teal) 100%);color:#fff;padding:40px 40px 32px}
+.hero .era-label{font-size:11px;font-weight:700;letter-spacing:.12em;color:#8ab4d8;text-transform:uppercase;margin-bottom:8px}
+.hero h1{font-size:26px;font-weight:700;margin-bottom:10px}
+.hero .meta{font-size:13px;color:#9bb8d4}
+.hero .badge{display:inline-block;margin-top:14px;padding:4px 14px;border-radius:20px;
+  font-size:12px;font-weight:700;letter-spacing:.04em}
+.done{background:#1e5631;color:#b8f0c8} .pending{background:#7a5c00;color:#fde68a}
+.content{max-width:900px;margin:0 auto;padding:36px 32px 60px}
+.section-card{background:var(--card);border:1.5px solid var(--border);border-radius:12px;
+  padding:28px 32px;margin-bottom:28px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.section-card h2{font-size:18px;font-weight:700;color:var(--navy);margin-bottom:8px}
+.section-card .desc{font-size:13.5px;color:var(--muted);margin-bottom:18px;line-height:1.7}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:620px){.grid2{grid-template-columns:1fr}}
+.mini-card{background:var(--light);border:1.5px solid var(--border);border-radius:8px;
+  padding:14px 18px;text-decoration:none;color:inherit;display:block;transition:all .15s}
+.mini-card:hover{box-shadow:0 3px 12px rgba(0,0,0,.1);transform:translateY(-1px)}
+.mini-card .sp{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.mini-card h3{font-size:14px;font-weight:700;color:var(--navy);margin-bottom:4px}
+.mini-card .ch{font-size:11.5px;color:var(--muted);margin-bottom:8px}
+.badge-done{display:inline-block;padding:2px 10px;border-radius:12px;font-size:11px;font-weight:700;background:var(--done-bg);color:#1e5631}
+.badge-pend{display:inline-block;padding:2px 10px;border-radius:12px;font-size:11px;font-weight:700;background:var(--pending-bg);color:#7a5c00}
+.doc-table{width:100%;border-collapse:collapse;font-size:13px}
+.doc-table th{background:var(--navy);color:#fff;padding:10px 14px;text-align:left;font-size:12px;font-weight:700}
+.doc-table td{padding:9px 14px;border-bottom:1px solid var(--border)}
+.doc-table tr:last-child td{border-bottom:none}
+.doc-table tr:hover td{background:#f0f4ff}
+.doc-table a{color:var(--teal);font-weight:600;text-decoration:none}
+.doc-table a:hover{text-decoration:underline}
+.group-hdr{background:#f0f4ff;font-size:11px;font-weight:700;color:var(--navy);letter-spacing:.06em;
+  text-transform:uppercase;padding:8px 14px}
+.chapter{background:var(--card);border:1px solid var(--border);border-radius:10px;margin-bottom:24px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.chapter-header{display:flex;align-items:center;gap:12px;padding:15px 22px;background:var(--navy);
+  color:#fff;cursor:pointer;user-select:none}
+.chapter-header .ch-num{background:rgba(255,255,255,.15);border-radius:5px;padding:3px 9px;
+  font-size:11px;font-weight:700;letter-spacing:.06em;white-space:nowrap}
+.chapter-header h2{font-size:14.5px;font-weight:700;flex:1}
+.chapter-header .toggle{font-size:16px;color:#8ab4d8;transition:transform .2s}
+.chapter-header.open .toggle{transform:rotate(180deg)}
+.chapter-body{display:none;padding:20px 22px}
+.chapter-body.open{display:block}
+.sec{margin-bottom:16px}
+.sec-label{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px}
+.core{color:var(--teal)} .hist{color:var(--navy)} .mech{color:var(--green)}
+.intu{color:#7b4000} .conf{color:var(--terra)} .open{color:var(--combo)}
+.sec p,.sec li{font-size:13.5px;color:#2a2a2a;line-height:1.75}
+.sec ul{padding-left:16px}
+.sec li{margin-bottom:4px}
+.combo-box{background:#f5ecff;border-left:4px solid var(--combo);border-radius:6px;padding:11px 15px;margin:9px 0;font-size:13px;color:var(--combo);font-weight:600}
+.fc-box{background:#eaf4ed;border-left:4px solid var(--green);border-radius:6px;padding:11px 15px;margin:9px 0;font-size:13px;color:var(--green);font-weight:600}
+.cross-notes{background:#fffbf0;border:1.5px solid #e8d080;border-radius:10px;padding:20px 24px;margin-top:28px}
+.cross-notes h3{font-size:13.5px;font-weight:700;color:#7a5c00;margin-bottom:12px}
+.cross-notes p,.cross-notes li{font-size:13px;color:#4a3800;line-height:1.75}
+.cross-notes ul{padding-left:16px}
+.cross-notes li{margin-bottom:5px}
+.placeholder{background:var(--pending-bg);border:2px dashed #e8d080;border-radius:10px;
+  padding:40px;text-align:center;color:#7a5c00}
+.placeholder h2{font-size:20px;margin-bottom:12px}
+.placeholder p{font-size:14px;opacity:.8}
+.footer{text-align:center;font-size:11px;color:#aaa;padding:24px;border-top:1px solid var(--border);margin-top:36px}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div>
+    <div class="title">THE EVOLUTIONARY ATLAS OF ALGORITHMS &amp; DATA STRUCTURES</div>
+    <div class="sub">Sub-Part A — Statistical Learning</div>
+  </div>
+  <div style="font-size:11px;color:#667;text-align:right">Working Draft &nbsp;·&nbsp; 2026</div>
+</div>
+<div class="navrow"><a href="index.html">&#8592; ML Notes Index</a><a class="home-btn" href="../index.html">&#127968; Overview</a><span class="loc">Sub-Part A &nbsp;(4/10)</span><a href="subpart_b.html">Sub-Part B &#8594;</a></div>
+
+<div class="hero">
+  <div class="era-label">Sub-Part A &nbsp;·&nbsp; 10 Chapters</div>
+  <h1>Statistical Learning Foundations</h1>
+  <p class="meta">ML-A1 – ML-A10 &nbsp;·&nbsp; Learning Problem · Regression · kNN · Naive Bayes · Decision Trees · Ensembles · Boosting · SVM · Clustering · Dimensionality Reduction</p>
+  <span class="badge done">&#10003; Rough Notes Complete</span>
+</div>
+<div class="content">
+<div class="chapter">
+  <div class="chapter-header">
+    <span class="ch-num">ML-A1</span>
+    <h2>The Learning Problem: From Rules to Data</h2>
+    <span class="toggle">&#9660;</span>
+  </div>
+  <div class="chapter-body"><div class="sec"><div class="sec-label core">Core Idea</div><p>Until the 1990s–2000s, most software was if/else logic written by a programmer who had to anticipate every case. ML inverts this: provide labeled examples, let the algorithm find the mapping. The shift only made sense once two things existed simultaneously — enough data and enough compute.</p></div><div class="sec"><div class="sec-label hist">Historical Grounding</div><ul><li>Arthur Samuel coined "machine learning" in 1959 (checkers-playing program) — predates the statistical wave by decades.</li><li>Spam filtering is the classic motivating example — rule-based filters were trivially gamed; statistical filters generalized better.</li></ul></div><div class="sec"><div class="sec-label mech">Mechanism</div><ul><li>The learning framework: hypothesis space, loss function, optimization procedure.</li><li>Supervised vs Unsupervised vs Reinforcement — set up all three; later chapters specialize.</li><li>Generalization vs memorization: studying for understanding vs memorizing the answer key.</li></ul></div><div class="sec"><div class="sec-label intu">Worked Intuition</div><p>Spam filter: rules fail on "v1agra," statistical approach catches the pattern because it learned the broader distribution.</p></div><div class="sec"><div class="sec-label conf">Common Confusions</div><ul><li>"AI" and "ML" are often conflated — ML is a subset/approach within AI.</li><li>More data always helps — quality/relevance matter more past a point.</li></ul></div><div class="sec"><div class="sec-label open">Open Items</div><ul><li>Verify exact Samuel quote and year.</li><li>Decide: introduce train/test split here or hold for ML-A2.</li></ul></div></div>
+</div>
+<div class="chapter">
+  <div class="chapter-header">
+    <span class="ch-num">ML-A2</span>
+    <h2>Linear and Logistic Regression</h2>
+    <span class="toggle">&#9660;</span>
+  </div>
+  <div class="chapter-body"><div class="sec"><div class="sec-label core">Core Idea</div><p>Linear regression: find the line minimizing squared error. Logistic regression: bend that line through a sigmoid so outputs are valid probabilities. Logistic IS linear regression with a non-linear output transform and a different loss.</p></div><div class="sec"><div class="sec-label hist">Historical Grounding</div><ul><li>Linear regression traces to Legendre (1805) and Gauss (least squares) — 150 years before computing.</li><li>Logistic function from population growth modeling (Verhulst, 1830s) before being repurposed for classification.</li></ul></div><div class="sec"><div class="sec-label mech">Mechanism</div><p>Normal equation (closed form) vs gradient descent (iterative). MSE loss for regression; cross-entropy for logistic. Regularization (L1/L2) — penalizing complexity.</p><div class="fc-box">&#10099; FULL-CIRCLE: <em>Ch.103 Gradient Descent + Ch.100 Linear Algebra payoff here</em></div></div><div class="sec"><div class="sec-label intu">Worked Intuition</div><p>House price prediction (regression) and email spam classification (logistic) as the two running examples.</p></div><div class="sec"><div class="sec-label conf">Common Confusions</div><ul><li>"Logistic regression is regression" — students expect a continuous output; it outputs a probability used for classification.</li><li>Why MSE is wrong for classification (flat/non-convex gradient regions).</li></ul></div><div class="sec"><div class="sec-label open">Open Items</div><ul><li>Decide: derive normal equation inline or refer to Ch.100 eigendecomposition.</li><li>Flag for diagram: "gradient descent walking down the loss surface."</li></ul></div></div>
+</div>
+<div class="chapter">
+  <div class="chapter-header">
+    <span class="ch-num">ML-A3</span>
+    <h2>k-Nearest Neighbors</h2>
+    <span class="toggle">&#9660;</span>
+  </div>
+  <div class="chapter-body"><div class="sec"><div class="sec-label core">Core Idea</div><p>No training phase. Classify a new point by majority vote among its K closest neighbors. The entire dataset IS the model — expensive at query time, not at train time.</p></div><div class="sec"><div class="sec-label hist">Historical Grounding</div><ul><li>Fix and Hodges, 1951 — one of the earliest non-parametric classification methods.</li><li>Cover and Hart, 1967 — proved the asymptotic error bound (at most 2× Bayes error rate).</li></ul></div><div class="sec"><div class="sec-label mech">Mechanism</div><ul><li>Distance metrics: Euclidean, Manhattan, cosine — when each is appropriate.</li><li>Choosing K: small K is noisy/overfit; large K oversmooths.</li><li>Curse of dimensionality — as dimensions grow, all points become equidistant.</li></ul></div><div class="sec"><div class="sec-label intu">Worked Intuition</div><p>Classifying a fruit by comparing to the 5 most similar fruits in a labeled basket (color, weight, size).</p></div><div class="sec"><div class="sec-label conf">Common Confusions</div><ul><li>k-NN is not "fast" — all cost moves to inference time.</li><li>Do NOT confuse k-NN (classification) with K-Means (clustering, ML-A9) — flag explicitly.</li></ul></div><div class="sec"><div class="sec-label open">Open Items</div><ul><li>Confirm Cover & Hart citation details.</li><li>Full-circle: ERA 5 (LSH/hashing) deferred payoff → ML-G1.</li></ul></div></div>
+</div>
+<div class="chapter">
+  <div class="chapter-header">
+    <span class="ch-num">ML-A4</span>
+    <h2>Naive Bayes</h2>
+    <span class="toggle">&#9660;</span>
+  </div>
+  <div class="chapter-body"><div class="sec"><div class="sec-label core">Core Idea</div><p>Apply Bayes' Theorem directly to classification. "Naive" = assumes every feature is independent given the class — almost never literally true but works anyway, especially for text.</p><div class="fc-box">&#10099; FULL-CIRCLE: <em>Ch.107 Probability/Bayes → ML-A4 (direct payoff)</em></div></div><div class="sec"><div class="sec-label hist">Historical Grounding</div><ul><li>Roots back to Bayes (1763) and Laplace.</li><li>Became prominent through 1990s spam filtering work; Paul Graham's 2002 "A Plan for Spam" popularized it.</li></ul></div><div class="sec"><div class="sec-label mech">Mechanism</div><ul><li>Multinomial NB (word counts) vs Bernoulli NB (presence/absence) vs Gaussian NB (continuous).</li><li>Laplace smoothing — P(word|class)=0 for unseen words breaks the product; adding alpha fixes it.</li><li>Why independence being false doesn't ruin performance — classifier only needs RANKING to be right.</li></ul></div><div class="sec"><div class="sec-label conf">Common Confusions</div><ul><li>"Naive" is a technical term for the independence assumption, not a quality judgment.</li><li>Generative (NB) vs discriminative (logistic) — deserves a short subsection.</li></ul></div><div class="sec"><div class="sec-label open">Open Items</div><ul><li>Verify Paul Graham essay reference/year.</li><li>Consider a sidebar on generative vs discriminative — recurs in VAEs and GANs.</li></ul></div></div>
+</div>
+<div class="chapter">
+  <div class="chapter-header">
+    <span class="ch-num">ML-A5</span>
+    <h2>Decision Trees</h2>
+    <span class="toggle">&#9660;</span>
+  </div>
+  <div class="chapter-body"><div class="sec"><div class="sec-label core">Core Idea</div><p>A tree where each node asks a yes/no question about a feature, each leaf is a class prediction. Learning = choosing which question at which threshold to best separate classes.</p><div class="fc-box">&#10099; FULL-CIRCLE: <em>Ch.48 BST splits on key order — here the tree splits on information gain. Same shape, learned criterion.</em></div></div><div class="sec"><div class="sec-label hist">Historical Grounding</div><ul><li>ID3 — Quinlan, 1986.</li><li>C4.5 — Quinlan, 1993.</li><li>CART — Breiman et al., 1984.</li></ul></div><div class="sec"><div class="sec-label mech">Mechanism</div><ul><li>Entropy and Information Gain (direct payoff of Ch.95 logarithms + Shannon entropy).</li><li>Gini impurity as the CART alternative — computationally cheaper, similar results.</li><li>Overfitting — a full-depth tree perfectly memorizes training data. Best visual example in the ML Era.</li><li>Pruning: pre-pruning (max depth, min samples) vs post-pruning (grow full, then trim).</li></ul></div><div class="sec"><div class="sec-label intu">Worked Intuition</div><p>"Should I play tennis today?" classic toy dataset — small enough to hand-trace ID3 split selection fully.</p></div><div class="sec"><div class="sec-label conf">Common Confusions</div><ul><li>Deeper trees are not always better — THE chapter to kill this assumption. Sets up ML-A6 as the fix.</li><li>Entropy vs Gini — give very similar trees in practice; don't over-index on the choice.</li></ul></div><div class="sec"><div class="sec-label open">Open Items</div><ul><li>Decide: fully derive entropy calculation on tennis dataset inline, or formula + result table.</li></ul></div></div>
+</div>
+<div class="chapter">
+  <div class="chapter-header">
+    <span class="ch-num">ML-A6</span>
+    <h2>Ensembles: Bagging and Random Forests</h2>
+    <span class="toggle">&#9660;</span>
+  </div>
+  <div class="chapter-body"><div class="sec"><div class="sec-label core">Core Idea</div><p>One tree overfits. Many trees, each trained on a random subset of data and features, then averaged, cancel out each other's errors. Variance of an average of N independent estimators is 1/N of a single estimator's variance.</p><div class="fc-box">&#10099; FULL-CIRCLE: <em>Divide and Conquer (Ch.32) echo — independent sub-problem averaging, though here "conquer" is a vote.</em></div></div><div class="sec"><div class="sec-label hist">Historical Grounding</div><ul><li>Bagging — Breiman, 1996.</li><li>Random Forest — Breiman, 2001 — added random feature subsets, decorrelating trees further.</li></ul></div><div class="sec"><div class="sec-label mech">Mechanism</div><ul><li>Bootstrap sampling — N points with replacement; ~63.2% of original points appear in each sample (1 − 1/e).</li><li>Averaging reduces variance but not bias — sets up boosting as the next chapter's answer.</li><li>Out-of-bag (OOB) error — free validation set from the ~36.8% not in each sample.</li><li>Feature importance ≠ causal importance. A common misuse.</li></ul></div><div class="sec"><div class="sec-label conf">Common Confusions</div><ul><li>Random Forest ≠ just "many trees" — the RANDOM FEATURE SUBSET part is key.</li><li>Feature importance ≠ causal effect — a warning is needed.</li></ul></div><div class="sec"><div class="sec-label open">Open Items</div><ul><li>Decide: derive 1−1/e bootstrap probability or just state it.</li></ul></div></div>
+</div>
+<div class="chapter">
+  <div class="chapter-header">
+    <span class="ch-num">ML-A7</span>
+    <h2>Boosting: AdaBoost, Gradient Boosting, XGBoost</h2>
+    <span class="toggle">&#9660;</span>
+  </div>
+  <div class="chapter-body"><div class="sec"><div class="sec-label core">Core Idea</div><p>Bagging trains trees in parallel and averages. Boosting trains trees SEQUENTIALLY, each new tree targeting the errors of the ensemble so far.</p><div class="fc-box">&#10099; FULL-CIRCLE: <em>Gradient Boosting = Gradient Descent (Ch.103) in function space — deepest connection in Sub-Part A.</em></div></div><div class="sec"><div class="sec-label hist">Historical Grounding</div><ul><li>AdaBoost — Freund and Schapire, 1995.</li><li>Gradient Boosting — Friedman, 2001.</li><li>XGBoost — Chen and Guestrin, 2016 — second-order gradients + regularization. Dominant Kaggle algorithm for tabular data.</li></ul></div><div class="sec"><div class="sec-label mech">Mechanism</div><ul><li>AdaBoost: reweight misclassified examples higher each round.</li><li>Gradient Boosting: each new tree fits the RESIDUAL (negative gradient of loss) of the current ensemble.</li><li>XGBoost: second-order Taylor expansion + histogram-based split finding.</li></ul></div><div class="sec"><div class="sec-label conf">Common Confusions</div><ul><li>Bagging vs Boosting: parallel/independent/reduces variance vs sequential/dependent/reduces bias.</li><li>"Gradient Boosting uses gradient descent on the DATA" — no. It is gradient descent on the LOSS FUNCTIONAL.</li></ul></div><div class="sec"><div class="sec-label open">Open Items</div><ul><li>Decide depth of XGBoost math — full Taylor derivation vs high-level description.</li></ul></div></div>
+</div>
+<div class="chapter">
+  <div class="chapter-header">
+    <span class="ch-num">ML-A8</span>
+    <h2>Support Vector Machines</h2>
+    <span class="toggle">&#9660;</span>
+  </div>
+  <div class="chapter-body"><div class="sec"><div class="sec-label core">Core Idea</div><p>Find the hyperplane between two classes that MAXIMIZES THE MARGIN. Not just any separating line; the WIDEST possible one, because wider margins generalize better.</p><div class="fc-box">&#10099; FULL-CIRCLE: <em>Ch.106 LP Duality → SVM dual: only SUPPORT VECTORS matter (sparse solution). Deepest full-circle in Sub-Part A.</em></div></div><div class="sec"><div class="sec-label hist">Historical Grounding</div><ul><li>Vapnik and Chervonenkis — VC theory foundations, 1960s–70s.</li><li>Boser, Guyon, Vapnik, 1992 — kernel trick introduced.</li><li>Cortes and Vapnik, 1995 — soft-margin SVM, the practical version.</li></ul></div><div class="sec"><div class="sec-label mech">Mechanism</div><ul><li>Margin maximization: minimize ‖w‖ subject to correct classification with margin ≥ 1.</li><li>Dual formulation: only support vectors have non-zero weight (elegant sparsity).</li><li>Kernel trick: inner product in implicit high-dimensional space, computed without explicit projection.</li><li>Soft margin: slack variables + C hyperparameter.</li></ul></div><div class="sec"><div class="sec-label intu">Worked Intuition</div><p>Best classifier = widest "street" you can draw between two neighborhoods. Wider street means a new house is less likely to be ambiguously placed.</p></div><div class="sec"><div class="sec-label conf">Common Confusions</div><ul><li>More support vectors is NOT better — fewer often signals cleaner separation.</li><li>Kernel trick needs a concrete small example before any formula.</li></ul></div><div class="sec"><div class="sec-label open">Open Items</div><ul><li>LP duality full-circle needs extra editorial attention — most rigorous full-circle in Sub-Part A.</li></ul></div></div>
+</div>
+<div class="chapter">
+  <div class="chapter-header">
+    <span class="ch-num">ML-A9</span>
+    <h2>Clustering: K-Means, DBSCAN, Hierarchical</h2>
+    <span class="toggle">&#9660;</span>
+  </div>
+  <div class="chapter-body"><div class="sec"><div class="sec-label core">Core Idea</div><p>No labels at all — find natural groupings based on similarity. Three different definitions of "natural grouping" produce three different algorithms.</p></div><div class="sec"><div class="sec-label hist">Historical Grounding</div><ul><li>K-Means — Lloyd's algorithm, 1957 (Bell Labs; published 1982). Predates "data science" by decades.</li><li>DBSCAN — Ester, Kriegel, Sander, Xu, 1996.</li><li>Hierarchical clustering — numerical taxonomy work in biology/ecology, 1950s–60s.</li></ul></div><div class="sec"><div class="sec-label mech">Mechanism</div><ul><li>K-Means: initialize K centroids → assign → recompute → repeat. Converges to LOCAL optimum.</li><li>K-Means++: smarter initialization — picks centroids spread out probabilistically.</li><li>DBSCAN: core points, border points, noise. Finds non-spherical clusters AND flags outliers.</li><li>Hierarchical: dendrogram. Linkage criteria (single, complete, average, Ward) produce very different shapes.</li></ul></div><div class="sec"><div class="sec-label conf">Common Confusions</div><ul><li>K-Means requires choosing K in advance.</li><li>Do NOT confuse K-Means (clustering) with k-NN (classification, ML-A3). Extremely common confusion.</li></ul></div><div class="sec"><div class="sec-label open">Open Items</div><ul><li>Verify Lloyd 1957/1982 publication gap before using — great anecdote but needs accuracy check.</li></ul></div></div>
+</div>
+<div class="chapter">
+  <div class="chapter-header">
+    <span class="ch-num">ML-A10</span>
+    <h2>Dimensionality Reduction: PCA, SVD, t-SNE, UMAP</h2>
+    <span class="toggle">&#9660;</span>
+  </div>
+  <div class="chapter-body"><div class="sec"><div class="sec-label core">Core Idea</div><p>High-dimensional data is hard to visualize, expensive to compute on, and subject to the curse of dimensionality. DR projects data into fewer dimensions while preserving as much meaningful structure as possible.</p><div class="fc-box">&#10099; FULL-CIRCLE: <em>Ch.100 Linear Algebra / Eigendecomposition → PCA. Direct payoff. Must be flagged clearly.</em></div></div><div class="sec"><div class="sec-label hist">Historical Grounding</div><ul><li>PCA — Pearson, 1901. Genuinely one of the oldest techniques in this sub-part.</li><li>SVD — Beltrami and Jordan, 1870s; became PCA's preferred numerical implementation much later.</li><li>t-SNE — van der Maaten and Hinton, 2008.</li><li>UMAP — McInnes, Healy, Melville, 2018. Increasingly the default.</li></ul></div><div class="sec"><div class="sec-label mech">Mechanism</div><ul><li>PCA: eigenvectors of the covariance matrix = directions of maximum variance.</li><li>SVD: numerically stable way to compute PCA.</li><li>t-SNE: preserves LOCAL structure via KL divergence. O(N²). WARNING: cluster size and distance in 2D do NOT reflect true high-dim relationships.</li><li>UMAP: manifold-based, much faster, better preserves global structure.</li></ul></div><div class="sec"><div class="sec-label intu">Worked Intuition</div><p>Photographing a 3D object's shadow on a 2D wall — you lose information, but if you choose the right angle (principal components), the shadow captures the most important shape.</p></div><div class="sec"><div class="sec-label conf">Common Confusions</div><ul><li>PCA components have no inherent meaning — they're linear combinations of original features.</li><li>t-SNE/UMAP plots are FREQUENTLY over-interpreted. Distances and cluster sizes in the low-dim plot do NOT reflect true high-dim relationships. Needs a callout box.</li></ul></div><div class="sec"><div class="sec-label open">Open Items</div><ul><li>Verify Pearson 1901 and Beltrami/Jordan SVD dates.</li><li>Forward pointer to ML-F1 (VAEs = non-linear PCA).</li><li>Forward pointer to ML-G1 (Embeddings) re: learned vs computed reduction.</li></ul></div></div>
+</div>
+<div class="cross-notes">
+  <h3>Sub-Part A — Cross-Chapter Notes</h3>
+  <ul>
+    <li><strong>Full-circle threads:</strong> Ch.107→ML-A4; Ch.95→ML-A5; Ch.103→ML-A2&A7; Ch.106 LP Duality→ML-A8 (deepest); Ch.100 Eigenvectors→ML-A10; ERA 5 LSH→ML-A3 (deferred to ML-G1).</li>
+    <li><strong>Bias-variance tradeoff</strong> threads through ML-A1, A5, A6 but never gets a single clean definition. Consider a dedicated subsection in ML-A1 or a recurring sidebar.</li>
+    <li><strong>Terminology:</strong> "loss function" vs "cost function" vs "objective function" — standardize in ML-A1, note others as synonyms.</li>
+    <li><strong>Difficulty ramp:</strong> ML-A1–A5 accessible with high-school math. ML-A6–A10 step up (bootstrap statistics, Taylor expansion, eigendecomposition, KL divergence) — confirm Plain-Language openings are carrying their weight, especially ML-A8 and ML-A10.</li>
+  </ul>
+</div></div>
+<div class="navrow"><a href="index.html">&#8592; ML Notes Index</a><a class="home-btn" href="../index.html">&#127968; Overview</a><span class="loc">Sub-Part A &nbsp;(4/10)</span><a href="subpart_b.html">Sub-Part B &#8594;</a></div>
+<div class="footer">The Evolutionary Atlas of Algorithms and Data Structures &mdash; Working Draft</div>
+
+<script>
+document.querySelectorAll('.chapter-header').forEach(h=>{
+  h.addEventListener('click',()=>{
+    h.classList.toggle('open');
+    h.nextElementSibling.classList.toggle('open');
+  });
+});
+const first=document.querySelector('.chapter-header');
+if(first){first.classList.add('open');first.nextElementSibling.classList.add('open');}
+</script>
+</body>
+</html>

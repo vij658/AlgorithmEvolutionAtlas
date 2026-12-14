@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Evolutionary Atlas — Sub-Part C — Deep Architectures</title>
+<style>
+:root {
+  --navy:#1a2744; --teal:#1a5276; --gold:#b8960c; --terra:#b7472a;
+  --green:#1e5631; --combo:#6a0572; --text:#1a1a1a; --muted:#555;
+  --light:#f7f8fc; --border:#dde2ef; --card:#ffffff;
+  --done-bg:#eaf4ed; --pending-bg:#fdf6e3;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Arial,sans-serif;background:var(--light);color:var(--text);line-height:1.7}
+.topbar{background:var(--navy);color:#fff;padding:12px 32px;display:flex;align-items:center;
+  justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.topbar .title{font-size:13px;font-weight:700;letter-spacing:.04em;color:#c8d3f0}
+.topbar .sub  {font-size:11px;color:#8899bb;margin-top:2px}
+.navrow{display:flex;align-items:center;justify-content:space-between;padding:12px 32px;
+  background:var(--card);border-bottom:2px solid var(--border);gap:12px;flex-wrap:wrap}
+.navrow a{display:inline-flex;align-items:center;gap:6px;padding:7px 16px;border-radius:6px;
+  font-size:12px;font-weight:700;text-decoration:none;border:1.5px solid var(--navy);
+  color:var(--navy);background:#fff;transition:all .15s;white-space:nowrap}
+.navrow a:hover{background:var(--navy);color:#fff}
+.navrow a.disabled{opacity:.3;pointer-events:none}
+.navrow .home-btn{border-color:var(--gold);color:var(--gold)}
+.navrow .home-btn:hover{background:var(--gold);color:#fff}
+.navrow .loc{font-size:11px;color:var(--muted);text-align:center;flex:1}
+.hero{background:linear-gradient(135deg,var(--navy) 0%,var(--teal) 100%);color:#fff;padding:40px 40px 32px}
+.hero .era-label{font-size:11px;font-weight:700;letter-spacing:.12em;color:#8ab4d8;text-transform:uppercase;margin-bottom:8px}
+.hero h1{font-size:26px;font-weight:700;margin-bottom:10px}
+.hero .meta{font-size:13px;color:#9bb8d4}
+.hero .badge{display:inline-block;margin-top:14px;padding:4px 14px;border-radius:20px;
+  font-size:12px;font-weight:700;letter-spacing:.04em}
+.done{background:#1e5631;color:#b8f0c8} .pending{background:#7a5c00;color:#fde68a}
+.content{max-width:900px;margin:0 auto;padding:36px 32px 60px}
+.section-card{background:var(--card);border:1.5px solid var(--border);border-radius:12px;
+  padding:28px 32px;margin-bottom:28px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.section-card h2{font-size:18px;font-weight:700;color:var(--navy);margin-bottom:8px}
+.section-card .desc{font-size:13.5px;color:var(--muted);margin-bottom:18px;line-height:1.7}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:620px){.grid2{grid-template-columns:1fr}}
+.mini-card{background:var(--light);border:1.5px solid var(--border);border-radius:8px;
+  padding:14px 18px;text-decoration:none;color:inherit;display:block;transition:all .15s}
+.mini-card:hover{box-shadow:0 3px 12px rgba(0,0,0,.1);transform:translateY(-1px)}
+.mini-card .sp{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.mini-card h3{font-size:14px;font-weight:700;color:var(--navy);margin-bottom:4px}
+.mini-card .ch{font-size:11.5px;color:var(--muted);margin-bottom:8px}
+.badge-done{display:inline-block;padding:2px 10px;border-radius:12px;font-size:11px;font-weight:700;background:var(--done-bg);color:#1e5631}
+.badge-pend{display:inline-block;padding:2px 10px;border-radius:12px;font-size:11px;font-weight:700;background:var(--pending-bg);color:#7a5c00}
+.doc-table{width:100%;border-collapse:collapse;font-size:13px}
+.doc-table th{background:var(--navy);color:#fff;padding:10px 14px;text-align:left;font-size:12px;font-weight:700}
+.doc-table td{padding:9px 14px;border-bottom:1px solid var(--border)}
+.doc-table tr:last-child td{border-bottom:none}
+.doc-table tr:hover td{background:#f0f4ff}
+.doc-table a{color:var(--teal);font-weight:600;text-decoration:none}
+.doc-table a:hover{text-decoration:underline}
+.group-hdr{background:#f0f4ff;font-size:11px;font-weight:700;color:var(--navy);letter-spacing:.06em;
+  text-transform:uppercase;padding:8px 14px}
+.chapter{background:var(--card);border:1px solid var(--border);border-radius:10px;margin-bottom:24px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.chapter-header{display:flex;align-items:center;gap:12px;padding:15px 22px;background:var(--navy);
+  color:#fff;cursor:pointer;user-select:none}
+.chapter-header .ch-num{background:rgba(255,255,255,.15);border-radius:5px;padding:3px 9px;
+  font-size:11px;font-weight:700;letter-spacing:.06em;white-space:nowrap}
+.chapter-header h2{font-size:14.5px;font-weight:700;flex:1}
+.chapter-header .toggle{font-size:16px;color:#8ab4d8;transition:transform .2s}
+.chapter-header.open .toggle{transform:rotate(180deg)}
+.chapter-body{display:none;padding:20px 22px}
+.chapter-body.open{display:block}
+.sec{margin-bottom:16px}
+.sec-label{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px}
+.core{color:var(--teal)} .hist{color:var(--navy)} .mech{color:var(--green)}
+.intu{color:#7b4000} .conf{color:var(--terra)} .open{color:var(--combo)}
+.sec p,.sec li{font-size:13.5px;color:#2a2a2a;line-height:1.75}
+.sec ul{padding-left:16px}
+.sec li{margin-bottom:4px}
+.combo-box{background:#f5ecff;border-left:4px solid var(--combo);border-radius:6px;padding:11px 15px;margin:9px 0;font-size:13px;color:var(--combo);font-weight:600}
+.fc-box{background:#eaf4ed;border-left:4px solid var(--green);border-radius:6px;padding:11px 15px;margin:9px 0;font-size:13px;color:var(--green);font-weight:600}
+.cross-notes{background:#fffbf0;border:1.5px solid #e8d080;border-radius:10px;padding:20px 24px;margin-top:28px}
+.cross-notes h3{font-size:13.5px;font-weight:700;color:#7a5c00;margin-bottom:12px}
+.cross-notes p,.cross-notes li{font-size:13px;color:#4a3800;line-height:1.75}
+.cross-notes ul{padding-left:16px}
+.cross-notes li{margin-bottom:5px}
+.placeholder{background:var(--pending-bg);border:2px dashed #e8d080;border-radius:10px;
+  padding:40px;text-align:center;color:#7a5c00}
+.placeholder h2{font-size:20px;margin-bottom:12px}
+.placeholder p{font-size:14px;opacity:.8}
+.footer{text-align:center;font-size:11px;color:#aaa;padding:24px;border-top:1px solid var(--border);margin-top:36px}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div>
+    <div class="title">THE EVOLUTIONARY ATLAS OF ALGORITHMS &amp; DATA STRUCTURES</div>
+    <div class="sub">Sub-Part C — Deep Architectures</div>
+  </div>
+  <div style="font-size:11px;color:#667;text-align:right">Working Draft &nbsp;·&nbsp; 2026</div>
+</div>
+<div class="navrow"><a href="subpart_b.html">&#8592; Sub-Part B</a><a class="home-btn" href="../index.html">&#127968; Overview</a><span class="loc">Sub-Part C &nbsp;(6/10)</span><a href="subpart_d.html">Sub-Part D &#8594;</a></div>
+
+<div class="hero">
+  <div class="era-label">Sub-Part C &nbsp;·&nbsp; ML-C1 – ML-C3</div>
+  <h1>Deep Architectures</h1>
+  <p class="meta">ML-C1 – ML-C3 &nbsp;·&nbsp; CNNs · RNNs/LSTMs · GNNs</p>
+  <span class="badge pending">&#9679; Rough Notes Pending</span>
+</div>
+<div class="content">
+<div class="placeholder">
+  <h2>&#9998; Notes Not Yet Written</h2>
+  <p style="margin-bottom:12px">This sub-part is queued. Say <strong>"next"</strong> in the Claude session to generate rough notes for Deep Architectures.</p>
+  <p style="font-size:13px;margin-bottom:16px;opacity:.8;max-width:500px;margin-left:auto;margin-right:auto">ML-C1 CNN: full-circle to Sliding Window (Ch.37). ML-C3 GNN: full-circle to Graph Traversal (Ch.58–59).</p>
+  <p style="font-size:12px;opacity:.6">When complete, this page will have the same chapter-card format as Sub-Parts A and B.</p>
+</div></div>
+<div class="navrow"><a href="subpart_b.html">&#8592; Sub-Part B</a><a class="home-btn" href="../index.html">&#127968; Overview</a><span class="loc">Sub-Part C &nbsp;(6/10)</span><a href="subpart_d.html">Sub-Part D &#8594;</a></div>
+<div class="footer">The Evolutionary Atlas of Algorithms and Data Structures &mdash; Working Draft</div>
+
+<script>
+document.querySelectorAll('.chapter-header').forEach(h=>{
+  h.addEventListener('click',()=>{
+    h.classList.toggle('open');
+    h.nextElementSibling.classList.toggle('open');
+  });
+});
+const first=document.querySelector('.chapter-header');
+if(first){first.classList.add('open');first.nextElementSibling.classList.add('open');}
+</script>
+</body>
+</html>

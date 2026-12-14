@@ -1,1 +1,2 @@
 date,job,usage_before,usage_after,units_done,unit,note
+2026-12-14,0,18,23,0,probe,"upper bound: the credit also paid for other Duet work in that hour; plan 5-hour meter went 3% to 13%, and that includes the long planning chat"

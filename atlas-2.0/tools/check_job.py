@@ -7,10 +7,13 @@ KEY names the job: 0, 1, 2-passA, 2-passB, 2-merge, 3, 4, 5 or 6. BASE and HEAD 
 origin/atlas-2-0 and origin/duet-job-1. It does two things and prints one line for each:
 
   1. It lists what HEAD changed since it left BASE and fails if a single path is outside what that job may touch.
-     A job may never change the tools, the instruction files, the job prompts or the extracted input data, and
-     it may not delete anything.
-  2. It unpacks HEAD into a temporary folder (your repository is not touched) and runs the gate there, and
-     unless --no-tests is given, the test suite too.
+     A job may never change the tools, the instruction files, the job prompts or the extracted input data, it may
+     not delete anything, and it may not touch anything outside the Atlas folder (the book and code around it).
+  2. It unpacks the Atlas folder of HEAD into a temporary folder (your repository is not touched) and runs the
+     gate there, and unless --no-tests is given, the test suite too.
+
+The Atlas folder is found from --repo: if that path is inside a folder of the repository (atlas-2.0/), that folder is
+the Atlas; if it is the top of the repository, the Atlas is the top. Either layout works.
 
 Exit 0 means the branch is safe to merge; 1 means it is not, with the reason. The merge itself is a git command
 you run afterwards (see duet/README.md), so a person or a Claude session always makes that decision.
@@ -53,6 +56,13 @@ def allowed(key, path):
     return False
 
 
+def layout(repo):
+    """(top of the repository, the Atlas folder relative to it as 'atlas-2.0/' or '' when the Atlas is the top)."""
+    top = git(repo, 'rev-parse', '--show-toplevel').strip()
+    prefix = git(repo, 'rev-parse', '--show-prefix').strip()
+    return pathlib.Path(top), prefix
+
+
 def git(repo, *args, binary=False):
     p = subprocess.run(['git', '-C', str(repo), *args], capture_output=True)
     if p.returncode:
@@ -66,8 +76,8 @@ def changed_paths(repo, base, head):
     return list(zip(parts[0::2], parts[1::2]))
 
 
-def unpack(repo, head, dest):
-    data = git(repo, 'archive', '--format=tar', head, binary=True)
+def unpack(repo, head, dest, prefix=''):
+    data = git(repo, 'archive', '--format=tar', head, *([prefix.rstrip('/')] if prefix else []), binary=True)
     with tarfile.open(fileobj=io.BytesIO(data)) as tf:
         for m in tf.getmembers():
             if m.name.startswith('/') or '..' in pathlib.PurePosixPath(m.name).parts or not (m.isfile() or m.isdir()):
@@ -92,18 +102,22 @@ def main(argv=None):
     ap.add_argument('--fetch', action='store_true', help='run git fetch origin first')
     ap.add_argument('--no-tests', action='store_true', help='run the gate but not the test suite')
     ap.add_argument('--no-run', action='store_true', help='check the paths only')
-    ap.add_argument('--repo', default=str(HERE.parent), help='the repository (default: the one this script is in)')
+    ap.add_argument('--repo', default=str(HERE.parent), help='a path inside the repository (default: the Atlas folder this script is in)')
     a = ap.parse_args(argv)
-    repo = pathlib.Path(a.repo)
+    top, prefix = layout(pathlib.Path(a.repo))
+    repo = top
     if a.fetch:
         git(repo, 'fetch', '--quiet', 'origin')
 
     changes = changed_paths(repo, a.base, a.head)
     bad = []
     for status, path in changes:
-        if status not in ('A', 'M'):
+        rel = path[len(prefix):]
+        if prefix and not path.startswith(prefix):
+            bad.append(f'{path}  (outside the {prefix.rstrip("/")} folder: a job never touches the rest of the repository)')
+        elif status not in ('A', 'M'):
             bad.append(f'{path}  ({"deleted" if status == "D" else "changed in a way that is not allowed: " + status})')
-        elif not allowed(a.key, path):
+        elif not allowed(a.key, rel):
             bad.append(f'{path}  (this job may not touch it)')
         elif int(git(repo, 'cat-file', '-s', f'{a.head}:{path}').strip() or 0) > MAX_BYTES:
             bad.append(f'{path}  (larger than {MAX_BYTES // 1_000_000} MB)')
@@ -122,7 +136,8 @@ def main(argv=None):
         print(f'OK job {a.key}: paths only (the gate and tests were not run)')
         return 0
     with tempfile.TemporaryDirectory(prefix='checkjob-') as td:
-        unpack(repo, a.head, td)
+        unpack(repo, a.head, td, prefix)
+        td = str(pathlib.Path(td) / prefix) if prefix else td
         rc, last = run_in(td, 'tools/atlas.py', 'gate', '--all')
         print(f'gate    {"ok" if rc == 0 else "FAILED"}: {last}')
         if rc:

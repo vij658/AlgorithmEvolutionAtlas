@@ -737,59 +737,84 @@ def card_state(ctx, iid):
     return fm or {}
 
 
-def cmd_next(ctx, a):
+def queue(ctx, stage, proposal=None, any_parents=False):
+    """What waits for a stage, in the order to work on it. This is the one definition: `next` prints it and tools/job.py serves it.
+    Returns {'ids': [...], 'note': {id: why}, 'old': [...], 'held': n, 'group': [...]}:
+      note   why a card failed its check (stage fix)
+      old    drafts written against older inputs (stage verify); they wait in redo, not here
+      held   ideas already in the named proposal (stage skeleton)
+      group  the ideas of the first waiting subcategory (stage skeleton): one batch never crosses a subcategory"""
     ideas = ctx.ideas
     live = [i for i, r in ideas.items() if not r['merged_into']]
     lvmap, _ = ctx.lv
     sk = ctx.done('skeleton')
-    if a.stage == 'skeleton':
-        held = set()
-        if a.proposal:
-            held = set(load_proposal(ctx, a.proposal, must_exist=False))
-            if not held:
-                print(f'(proposal {a.proposal} has no rows yet, so every idea without a skeleton is still open; check the spelling if you expected rows)')
-        todo = [i for i in live if i not in sk and i not in held]
-        if not todo:
-            print('nothing left for skeleton')
-            return 0
-        first = ideas[todo[0]]
-        grp = [i for i in todo if ideas[i]['category_no'] == first['category_no'] and ideas[i]['subcategory'] == first['subcategory']]
-        print(f"batch: category {first['category_no']} {first['category']} > {first['subcategory']} ({len(grp)} left here, {len(todo)} in all)")
-        pick = grp[:a.n]
-    elif a.stage == 'card':
+    q = {'ids': [], 'note': {}, 'old': [], 'held': 0, 'group': []}
+    if stage == 'skeleton':
+        held = set(load_proposal(ctx, proposal, must_exist=False)) if proposal else set()
+        q['held'] = len(held)
+        q['ids'] = [i for i in live if i not in sk and i not in held]
+        if q['ids']:
+            first = ideas[q['ids'][0]]
+            q['group'] = [i for i in q['ids'] if ideas[i]['category_no'] == first['category_no'] and ideas[i]['subcategory'] == first['subcategory']]
+    elif stage == 'card':
         todo = [i for i in live if i in sk and not ctx.card_path(i).exists()]
-        if not a.any:
+        if not any_parents:
             todo = [i for i in todo if all(ctx.card_path(canon(ideas, p)).exists() for p in split(ideas[i]['needs']))]
-        pick = sorted(todo, key=lambda i: (lvmap[i], i))[:a.n]
-        print(f'{len(todo)} idea(s) ready for a card' + ('' if a.any else ' (parents already have cards; --any ignores that)'))
-    elif a.stage == 'verify':
-        vd = ctx.done('verify')
-        drafts = [i for i in live if card_state(ctx, i) is not None and card_state(ctx, i).get('status') == 'draft' and i not in vd]
-        old = [i for i in drafts if card_state(ctx, i).get('pack_hash') != build_pack(ctx, i)[1]]
-        pick = [i for i in drafts if i not in old][:a.n]
-        print(f'{len(pick)} card(s) waiting for a fresh-session check (showing up to {a.n})')
-        if old:
-            print(f'  {len(old)} more draft(s) are out of date and wait in "next redo", not here: ' + ', '.join(old[:6]) + (' ...' if len(old) > 6 else ''))
-    elif a.stage == 'fix':
+        q['ids'] = sorted(todo, key=lambda i: (lvmap[i], i))
+    elif stage in ('verify', 'fix'):
         last = {}
         for r in ctx.ledger:
             if r['stage'] in ('card', 'verify'):
                 last[r['idea_id']] = r
-        bad_ = [i for i, r in last.items() if r['stage'] == 'verify' and r['result'] == 'fail' and i in ideas]
-        pick = bad_[:a.n]
-        print(f'{len(bad_)} card(s) failed their check and wait for a fix (showing up to {a.n})')
-        for i in pick:
-            print(f"  why: {last[i]['note']}")
-    elif a.stage == 'redo':
-        stale = []
-        for i in live:
-            fm = card_state(ctx, i)
-            if fm is not None and fm.get('pack_hash') != build_pack(ctx, i)[1]:
-                stale.append(i)
-        pick = stale[:a.n]
-        print(f'{len(stale)} card(s) are stale because an input changed')
+        failed = [i for i, r in last.items() if r['stage'] == 'verify' and r['result'] == 'fail' and i in ideas]
+        if stage == 'fix':
+            q['ids'] = failed
+            q['note'] = {i: last[i]['note'] for i in failed}
+        else:
+            # a card that failed its check waits in fix until it is rewritten; it is not offered to a checker again before that
+            vd = ctx.done('verify')
+            drafts = [i for i in live if card_state(ctx, i) is not None and card_state(ctx, i).get('status') == 'draft' and i not in vd and i not in failed]
+            q['old'] = [i for i in drafts if card_state(ctx, i).get('pack_hash') != build_pack(ctx, i)[1]]
+            q['ids'] = [i for i in drafts if i not in q['old']]
+    elif stage == 'redo':
+        q['ids'] = [i for i in live if card_state(ctx, i) is not None and card_state(ctx, i).get('pack_hash') != build_pack(ctx, i)[1]]
     else:
         die('stage is skeleton, card, verify, fix or redo')
+    return q
+
+
+def cmd_next(ctx, a):
+    ideas = ctx.ideas
+    lvmap, _ = ctx.lv
+    sk = ctx.done('skeleton')
+    q = queue(ctx, a.stage, a.proposal, a.any)
+    if a.stage == 'skeleton':
+        if a.proposal and not q['held']:
+            print(f'(proposal {a.proposal} has no rows yet, so every idea without a skeleton is still open; check the spelling if you expected rows)')
+        if not q['ids']:
+            print('nothing left for skeleton')
+            return 0
+        first = ideas[q['ids'][0]]
+        grp = q['group']
+        print(f"batch: category {first['category_no']} {first['category']} > {first['subcategory']} ({len(grp)} left here, {len(q['ids'])} in all)")
+        pick = grp[:a.n]
+    elif a.stage == 'card':
+        pick = q['ids'][:a.n]
+        print(f"{len(q['ids'])} idea(s) ready for a card" + ('' if a.any else ' (parents already have cards; --any ignores that)'))
+    elif a.stage == 'verify':
+        pick = q['ids'][:a.n]
+        print(f'{len(pick)} card(s) waiting for a fresh-session check (showing up to {a.n})')
+        old = q['old']
+        if old:
+            print(f'  {len(old)} more draft(s) are out of date and wait in "next redo", not here: ' + ', '.join(old[:6]) + (' ...' if len(old) > 6 else ''))
+    elif a.stage == 'fix':
+        pick = q['ids'][:a.n]
+        print(f"{len(q['ids'])} card(s) failed their check and wait for a fix (showing up to {a.n})")
+        for i in pick:
+            print(f"  why: {q['note'][i]}")
+    else:
+        pick = q['ids'][:a.n]
+        print(f"{len(q['ids'])} card(s) are stale because an input changed")
     for i in pick:
         r = ideas[i]
         extra = f'  {link_summary(ctx, i)}' if a.stage == 'skeleton' else ''

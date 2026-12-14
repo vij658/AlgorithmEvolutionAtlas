@@ -34,8 +34,9 @@ data/
   ideas/<id>.md              one card per idea: the grammar above, with the history labelled
   proposals/                 a pass of parent choices kept apart so two passes can be compared
   progress.csv               personal tracking: id, status, date, note (not built yet)
-tools/                       atlas.py (the one command), extract and build scripts, tests
+tools/                       atlas.py (the one command), job.py (runs a Duet job), check_job.py, extract and build scripts, tests
 templates/                   the card template
+duet/                        the Duet kit: PROMPT.md, jobs/ (one card per job), templates/, reports/, cost-log.csv
 views/                       generated pages (never edited by hand)
 inputs/                      notes on how an input is used (the list itself is data/dimensions.csv)
 ```
@@ -70,13 +71,15 @@ How a dimension becomes useful:
 
 ## Where it lives
 
+Atlas 2.0 sits in its own folder, `atlas-2.0/`, in the same GitHub repository as the original book and code, which stay where they were at the top level. All the paths in this document are relative to that folder, and every command is run from inside it.
+
 One tree, two profiles (`python3 tools/stage.py public|private DEST`):
 
-- **public**: the grammar and data model, the registry of public inputs, the scripts and tests, the LeetCode facts with their licence notice, the table-of-contents rows, the ideas, links, cards and ledger, the Atlas page, the hub page without any third-party grouping, and the Duet job prompts.
+- **public**: the grammar and data model, the registry of public inputs, the scripts and tests, the LeetCode facts with their licence notice, the table-of-contents rows, the ideas, links, cards and ledger, the Atlas page, the hub page without any third-party grouping, and the Duet kit.
 - **private**: all of the above, plus the private registry, the links to private inputs, the third-party pattern capture, the input bundles (AWS series and course companion, Track H starter) and the full hub.
 
 Which repository gets which profile is the owner's decision. The script never commits or pushes, and it refuses to finish a public tree that contains private material.
 
 ## Duet build plan
 
-See `duet/README.md` for the schedule and the paste-ready job prompts. In one line: the content to read and write is small, so the weekly credit is spent on redundancy where a mistake would spread (two independent passes for the parent graph, a fresh session to check cards) and not on volume. Your own time goes to reading the cards as they unlock.
+See `duet/README.md` for the schedule, the job table and the one prompt that starts every job. In one line: the content to read and write is small, so the weekly credit is spent on redundancy where a mistake would spread (two independent passes for the parent graph, a fresh session to check cards) and not on volume. Your own time goes to reading the cards as they unlock.

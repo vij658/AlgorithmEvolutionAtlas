@@ -145,3 +145,5 @@ Cards are written level by level: an idea waits until its parents have cards, so
 ## 11. Commands
 
 `python3 -I tools/atlas.py -h` lists them all: `next`, `pack`, `find`, `candidates`, `needs`, `link`, `place`, `merge`, `gate`, `log`, `verify`, `status`, `seed`. Tests: `python3 -I tools/test_atlas.py`. Registry: `python3 -I tools/dims.py check`.
+
+Duet runs the volume stages through one tool: `python3 -I tools/job.py start KEY` begins a job, `now` serves the next piece of work and prints the status block, `done IDEA` gates and logs a card, and `finish` runs the checks, writes the report, commits and pushes the job's own branch. What each job is and may change is on its card in `duet/jobs/`; `duet/README.md` has the order and the credit terms. `tools/check_job.py` is the check made before a job's branch is merged. The queue each stage works from is one function, `queue()` in `tools/atlas.py`, used by both `next` and `job.py`, so what you are shown and what a job serves cannot disagree.

@@ -16,7 +16,7 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PUBLIC_FILES = [
-    'ATLAS-2.0.md', 'PIPELINE.md', 'CHANGELOG.md', 'CLAUDE.md',
+    'README.md', 'ATLAS-2.0.md', 'PIPELINE.md', 'CHANGELOG.md', 'CLAUDE.md',
     'data/leetcode-problems.csv', 'data/ATTRIBUTION.md', 'data/UPSTREAM.txt', 'data/LICENSE-kamyu104.md',
     'data/dimensions.csv', 'data/a1000-items.csv', 'data/crosswalk-a1000-lc.csv',
     'data/atlas-chapters.csv', 'data/atlas-sections.csv', 'data/atlas-edges.csv', 'data/atlas-problems.csv',
@@ -24,15 +24,15 @@ PUBLIC_FILES = [
     'data/ideas.csv', 'data/idea-links.csv', 'data/placements.csv', 'data/pipeline.csv', 'data/link-none.csv',
     'templates/card.md',
     'tools/extract_leetcode_index.py', 'tools/extract_a1000.py', 'tools/extract_toc.py', 'tools/dims.py',
-    'tools/atlas.py', 'tools/test_atlas.py', 'tools/check_job.py', '.gitattributes', '.gitignore',
+    'tools/atlas.py', 'tools/test_atlas.py', 'tools/check_job.py', 'tools/job.py', '.gitattributes', '.gitignore',
     'tools/build_hub.py', 'tools/hub_template.html', 'tools/build_atlas_view.py', 'tools/atlas_view_template.html', 'tools/stage.py',
     'views/hub.html',
     'inputs/README.md', 'inputs/algomonster/NOTES.md',
-    'duet/README.md', 'duet/cost-log.csv', 'duet/job-0-probe.md', 'duet/job-1-resolve.md', 'duet/job-2-skeleton.md',
-    'duet/job-3-placements.md', 'duet/job-4-card-pilot.md', 'duet/job-5-cards.md', 'duet/job-6-verify.md',
+    'duet/README.md', 'duet/PROMPT.md', 'duet/cost-log.csv',
 ]
-# every card written so far (own words, public inputs only; the gate keeps private inputs out of them)
-PUBLIC_GLOBS = ['data/ideas/I-*.md', 'duet/reports/job-*.md']   # the cards, and the report each Duet job pushed
+# every card written so far (own words, public inputs only; the gate keeps private inputs out of them), the report each
+# Duet job pushed, and the Duet kit: one card per job and the two templates the job tool fills in
+PUBLIC_GLOBS = ['data/ideas/I-*.md', 'duet/reports/job-*.md', 'duet/jobs/*.md', 'duet/templates/*.md']
 SUSPECT_NAME_PARTS = ('thita', 'career', 'private')   # file names that look private; the private word list adds more
 # Words that must not appear in the text of a public tree. They are read from private/leak-words.txt (one per line), which is
 # never copied into a public tree, so this script does not name the private things it protects.

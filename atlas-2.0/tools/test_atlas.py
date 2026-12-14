@@ -7,6 +7,7 @@ and checks what came back. Nothing here touches data/.
 """
 import csv
 import json
+import os
 import pathlib
 import re
 import shutil
@@ -510,7 +511,9 @@ def verify_marks_a_card_and_the_fix_queue_works():
     ok(root, 'verify', 'I-A0001', 'fail', '--note', 'the Wall number is wrong')
     out = ok(root, 'next', 'fix')
     must('I-A0001' in out and 'the Wall number is wrong' in out, out)
+    must('I-A0001' not in ok(root, 'next', 'verify').split('\n', 1)[1], 'a card that failed its check waits for a fix; it is not offered to another checker first')
     ok(root, 'log', 'I-A0001', 'card', 'ok')
+    must('I-A0001' in ok(root, 'next', 'verify'), 'once the card is rewritten it goes back to the checkers')
     must('I-A0001' not in ok(root, 'next', 'fix').split('\n', 1)[1], 'after a new card row the idea leaves the fix queue')
     ok(root, 'verify', 'I-A0001', 'ok')
     must('status: verified' in p.read_text(encoding='utf8'), 'verify ok must flip the status')
@@ -625,7 +628,7 @@ def a_new_proposal_name_starts_empty():
     bad(root, 'needs', '--compare', 'fresh', 'fresher', said='no proposal called fresh')
 
 
-DOC_FILES = ['CLAUDE.md', 'PIPELINE.md', 'ATLAS-2.0.md', 'templates/card.md']
+DOC_FILES = ['CLAUDE.md', 'README.md', 'PIPELINE.md', 'ATLAS-2.0.md', 'templates/card.md']
 
 
 @test
@@ -637,9 +640,12 @@ def every_command_in_the_docs_parses_and_every_script_named_exists():
     import shlex
     sys.path.insert(0, str(HERE))
     import atlas
+    import job
     parser = atlas.make_parser()
+    jparser = job.make_parser()
     base = HERE.parent
-    files = [base / f for f in DOC_FILES] + sorted((base / 'duet').glob('*.md'))
+    files = ([base / f for f in DOC_FILES] + sorted((base / 'duet').glob('*.md')) + sorted((base / 'duet' / 'jobs').glob('*.md'))
+             + sorted((base / 'duet' / 'templates').glob('*.md')))
     seen, problems = 0, []
     for f in files:
         if not f.exists():
@@ -657,10 +663,22 @@ def every_command_in_the_docs_parses_and_every_script_named_exists():
                 err = io.StringIO()
                 try:
                     with contextlib.redirect_stderr(err):
-                        parser.parse_args(['--root', 'x', *shlex.split(tail)])
+                        parser.parse_args(['--root', 'x', *shlex.split(tail, comments=True)])
                 except (SystemExit, ValueError) as e:
                     last = (err.getvalue().strip().splitlines() or [str(e)])[-1]
                     problems.append(f'{f.name}: atlas.py {tail}  ->  {last}')
+            for m in re.finditer(r'python3 -I tools/job\.py([^`]*)', ln):
+                tail = m.group(1).strip()
+                if not tail or tail.startswith('-h') or any(c in tail for c in '[]|') or '...' in tail:
+                    continue
+                seen += 1
+                err = io.StringIO()
+                try:
+                    with contextlib.redirect_stderr(err):
+                        jparser.parse_args(shlex.split(tail, comments=True))
+                except (SystemExit, ValueError) as e:
+                    last = (err.getvalue().strip().splitlines() or [str(e)])[-1]
+                    problems.append(f'{f.name}: job.py {tail}  ->  {last}')
     must(seen >= 20, f'only {seen} commands found in the docs; the search is probably broken')
     must(not problems, 'the docs show commands that do not work:\n' + '\n'.join(problems))
 
@@ -937,6 +955,429 @@ def the_atlas_view_loads_nothing_from_outside_and_sends_nothing_out():
                  'WebSocket', 'import(', 'eval(', 'new Function', 'document.write'):
         must(word not in page, f'the page must not contain "{word}"')
     must(re.search(r'\b(src|action|data)\s*=\s*["\']?https?:', page) is None, 'no external reference in the markup')
+
+
+# ------------------------------------------------------------------ the Duet job tool (tools/job.py)
+
+JOB_TOOLS = ['atlas.py', 'dims.py', 'check_job.py', 'job.py', 'build_atlas_view.py', 'atlas_view_template.html']
+
+
+def _job_world(prefix='', prep=None):
+    """A synthetic tree with the tools, the job cards and the templates, committed on atlas-2-0 in a git repository, and a bare
+    repository standing in for GitHub. With a prefix the tree sits in a subfolder of the repository, as the real layout does.
+    Returns (the tree, the pretend GitHub, a folder that holds the job tool's state and temp files)."""
+    tree = seeded()
+    if prep:
+        prep(tree)
+    (tree / 'tools').mkdir(exist_ok=True)
+    for f in JOB_TOOLS:
+        shutil.copy(HERE / f, tree / 'tools' / f)
+    shutil.copytree(HERE.parent / 'duet' / 'jobs', tree / 'duet' / 'jobs')
+    shutil.copytree(HERE.parent / 'duet' / 'templates', tree / 'duet' / 'templates')
+    (tree / 'templates').mkdir(exist_ok=True)
+    shutil.copy(HERE.parent / 'templates' / 'card.md', tree / 'templates' / 'card.md')
+    (tree / '.gitignore').write_text('__pycache__/\n*.pyc\n', encoding='utf8')
+    base = pathlib.Path(tempfile.mkdtemp(prefix='atlas-world-'))
+    top = base / 'work'
+    if prefix:
+        top.mkdir()
+        shutil.move(str(tree), str(top / prefix))
+        (top / 'book').mkdir()
+        (top / 'book' / 'chapter.md').write_text('the book\n', encoding='utf8')
+        dest = top / prefix
+    else:
+        shutil.move(str(tree), str(top))
+        dest = top
+    _git(top, 'init', '-q')
+    _git(top, 'checkout', '-q', '-b', 'atlas-2-0')
+    _git(top, 'add', '-A')
+    _git(top, 'commit', '-q', '-m', 'base')
+    remote = base / 'github.git'
+    _git(base, 'init', '-q', '--bare', str(remote))
+    _git(top, 'remote', 'add', 'origin', str(remote))
+    _git(top, 'push', '-q', 'origin', 'atlas-2-0')
+    (base / 'tmp').mkdir()
+    return dest, remote, base
+
+
+def _job(world, *args):
+    dest, remote, base = world
+    env = dict(os.environ, TMPDIR=str(base / 'tmp'), ATLAS_JOB_STATE=str(base / 'tmp'))
+    p = subprocess.run([sys.executable, '-I', '-B', str(dest / 'tools' / 'job.py'), *args], capture_output=True, text=True, cwd=dest, env=env)
+    return p.returncode, p.stdout + p.stderr
+
+
+def jok(world, *args):
+    rc, out = _job(world, *args)
+    must(rc == 0, f'job.py {args} should succeed, got {rc}:\n{out}')
+    return out
+
+
+def _heads(remote):
+    out = _git(remote, 'for-each-ref', '--format=%(refname:short) %(objectname)')
+    return dict(x.split() for x in out.splitlines())
+
+
+def _unsure(world, text='none\n'):
+    (world[2] / 'tmp' / 'unsure.txt').write_text(text, encoding='utf8')
+
+
+def _bad_card(root, iid, name):
+    put_card(root, f'---\nid: {iid}\nname: {name}\npack_hash: 0\nstatus: draft\ndate: 2026-12-13\n---\n\n## Need\nshort\n', iid)
+
+
+def _prep_cards(root):
+    link_for_card(root)
+    for i in ('I-A0001', 'I-A0002', 'I-A0003', 'I-A0004'):
+        ok(root, 'needs', i, '--none')
+
+
+def _prep_merge(root):
+    for name, rows_ in (('passA', [['I-A0001', '', ''], ['I-A0002', 'I-A0001', ''], ['I-A0003', 'I-A0001|I-A0002', 'both']]),
+                        ('passB', [['I-A0001', '', ''], ['I-A0002', 'I-A0001', ''], ['I-A0003', 'I-A0002', '']])):
+        f = root / f'{name}.csv'
+        write_csv(f, ['idea_id', 'needs', 'glue'], rows_)
+        ok(root, 'needs', '--batch', str(f), '--propose', name)
+        f.unlink()
+
+
+def _check_job_in(world, key, head, *extra):
+    p = subprocess.run([sys.executable, '-I', '-B', str(world[0] / 'tools' / 'check_job.py'), key, 'atlas-2-0', head, '--repo', str(world[0]), *extra],
+                       capture_output=True, text=True)
+    return p.returncode, p.stdout + p.stderr
+
+
+@test
+def a_resolve_job_runs_from_start_to_a_pushed_branch_that_the_checker_accepts():
+    if not shutil.which('git'):
+        return
+    w = _job_world('atlas-2.0')
+    dest, remote, base = w
+    top = dest.parent
+    before = _heads(remote)
+    out = jok(w, 'start', '1')
+    must('JOB 1' in out and 'NOW   job 1 resolve · round 1 of 40 · branch duet-job-1' in out and 'You may change only' in out, out)
+    must('Rules (every job)' in out and 'D02:' in out, 'the rules and the first round of work are printed in the same call:\n' + out)
+    must(_git(top, 'branch', '--show-current').strip() == 'duet-job-1', 'start must leave you on the job branch')
+    ok(dest, 'link', 'I-A0001', 'D02', 'tag:Sliding Window', '--role', 'names', '--confidence', 'high')
+    ok(dest, 'link', '--none', 'D02', 'tag:Mono Deque')
+    out = jok(w, 'now')
+    must('round 2 of 40' in out and 'links +1 (D02 1)' in out and 'set aside +1' in out, out)
+    jok(w, 'usage', 'credit $23, plan 13%')
+    rc, out = _job(w, 'finish')
+    must(rc == 1 and 'unsure.txt' in out and _git(top, 'rev-parse', 'HEAD').strip() == _git(top, 'rev-parse', 'duet-job-1').strip(), 'finish asks for the least-sure list first:\n' + out)
+    _unsure(w, 'tag:Sliding Window | I-A0001 | the tag is broad\n')
+    out = jok(w, 'finish')
+    must('JOB 1 DONE' in out and 'pushed duet-job-1' in out and 'atlas-2.0/duet/reports/job-1.md' in out and 'PAGE' in out and 'credit $23, plan 13%' in out, out)
+    heads = _heads(remote)
+    must(heads['atlas-2-0'] == before['atlas-2-0'], 'the base branch on GitHub must not move')
+    must(heads['duet-job-1'] == _git(top, 'rev-parse', 'duet-job-1').strip(), 'GitHub must hold the commit that was made')
+    must(set(heads) == {'atlas-2-0', 'duet-job-1'}, f'nothing else may be pushed: {sorted(heads)}')
+    must(_git(top, 'status', '--short').strip() == '', 'everything is committed')
+    must('stage changed: resolve, 1 idea(s)' in _git(top, 'log', '-1', '--format=%B'), 'the commit says which stage changed and by how many ideas')
+    report = (dest / 'duet' / 'reports' / 'job-1.md').read_text(encoding='utf8')
+    must('Links added: 1' in report and 'the tag is broad' in report and 'compare/atlas-2-0...duet-job-1' in report and '{' not in report, report)
+    rc, out = _check_job_in(w, '1', 'duet-job-1', '--no-tests')
+    must(rc == 0 and 'every one allowed' in out and 'gate    ok' in out, 'what the job tool pushes is what the checker accepts:\n' + out)
+
+
+@test
+def finish_refuses_paths_a_job_may_not_touch_and_a_wrong_job_number():
+    if not shutil.which('git'):
+        return
+    w = _job_world('atlas-2.0')
+    dest, remote, base = w
+    top = dest.parent
+    jok(w, 'start', '1')
+    with open(dest / 'tools' / 'atlas.py', 'a', encoding='utf8') as f:
+        f.write('\n# changed\n')
+    (dest / 'rows.csv').write_text('a\n', encoding='utf8')
+    (top / 'book' / 'chapter.md').write_text('changed\n', encoding='utf8')
+    _unsure(w)
+    head = _git(top, 'rev-parse', 'HEAD').strip()
+    rc, out = _job(w, 'finish')
+    must(rc == 1 and 'tools/atlas.py' in out and 'rows.csv' in out and 'book/chapter.md' in out and 'outside the Atlas folder' in out and 'nothing was committed' in out, out)
+    must(_git(top, 'rev-parse', 'HEAD').strip() == head, 'nothing may be committed')
+    must('duet-job-1' not in _heads(remote), 'nothing may be pushed')
+    rc, out = _job(w, 'finish', '3')
+    must(rc == 1 and 'This branch is for job 1, not job 3' in out, out)
+
+
+@test
+def a_job_stops_itself_at_its_round_limit_and_when_nothing_changes():
+    if not shutil.which('git'):
+        return
+    w = _job_world()
+    dest = w[0]
+    jok(w, 'start', '1', '--n', '2')
+    must('already running' in jok(w, 'start', '1'), 'starting a job that is running continues it')
+    ok(dest, 'link', '--none', 'D02', 'tag:Mono Deque')
+    must('round 2 of 2' in jok(w, 'now'), 'a change in the data is a new round')
+    ok(dest, 'link', '--none', 'D02', 'tag:Hash Table')
+    out = jok(w, 'now')
+    must('STOP  2 rounds done.' in out and 'finish 1' in out and 'tag:' not in out.split('STOP')[1], 'the limit stops the job and gives no more work:\n' + out)
+    w = _job_world()
+    jok(w, 'start', '1')
+    must('STOP' not in jok(w, 'now'), 'asking twice is allowed')
+    out = jok(w, 'now')
+    must('STOP  Nothing changed' in out, 'the third call that sees no change stops the job:\n' + out)
+
+
+@test
+def start_refuses_a_dirty_tree_and_the_wrong_branch_and_never_reuses_a_taken_branch_name():
+    if not shutil.which('git'):
+        return
+    w = _job_world('atlas-2.0')
+    dest, remote, base = w
+    top = dest.parent
+    (dest / 'stray.txt').write_text('x\n', encoding='utf8')
+    rc, out = _job(w, 'start', '1')
+    must(rc == 1 and 'not clean' in out and 'stray.txt' in out, out)
+    (dest / 'stray.txt').unlink()
+    _git(top, 'checkout', '-q', '-b', 'elsewhere')
+    rc, out = _job(w, 'start', '1')
+    must(rc == 1 and 'Start from the atlas-2-0 branch' in out, out)
+    _git(top, 'checkout', '-q', 'atlas-2-0')
+    rc, out = _job(w, 'start', '9')
+    must(rc == 1 and 'There is no job 9' in out, out)
+    jok(w, 'start', '1')
+    ok(dest, 'link', '--none', 'D02', 'tag:Mono Deque')
+    _unsure(w)
+    jok(w, 'finish')
+    _git(top, 'checkout', '-q', 'atlas-2-0')
+    out = jok(w, 'start', '1')
+    must('branch duet-job-1-r2' in out, 'a second run of the same job gets its own branch, never the pushed one:\n' + out)
+    rc, out = _job(w, 'now', '5')
+    must(rc == 1 and 'This branch is for job 1' in out, out)
+
+
+@test
+def a_card_job_serves_one_idea_at_a_time_logs_it_and_gives_up_after_three_tries():
+    if not shutil.which('git'):
+        return
+    w = _job_world('atlas-2.0', prep=_prep_cards)
+    dest, remote, base = w
+    top = dest.parent
+    out = jok(w, 'start', '5')
+    must('card 1 of 12 (new)' in out and 'TASK  new card: write data/ideas/I-A0001.md' in out and 'PACK I-A0001 hash' in out and '--- templates/card.md ---' in out, out)
+    must(re.search(r'branch duet-job-5-\d{8}-\d{4}', out), 'a job that runs many times gets a dated branch:\n' + out)
+    out = jok(w, 'now')
+    must('card 1 of 12 (new)' in out and 'write data/ideas/I-A0001.md' in out and 'STOP' not in out, 'the same idea is served until it is logged:\n' + out)
+    put_card(dest, card_text(pack_hash(dest)))
+    out = jok(w, 'done', 'I-A0001')
+    must('card ok' in out, out)
+    out = jok(w, 'now')
+    must('card 2 of 12 (new)' in out and 'cards ok +1' in out and 'TASK  new card: write data/ideas/I-A0002.md' in out, out)
+    _bad_card(dest, 'I-A0002', 'Variable window')
+    for n in (1, 2):
+        rc, out = _job(w, 'done', 'I-A0002')
+        must(rc == 1 and f'try {n} of 3' in out and 'ERROR' in out, out)
+    rc, out = _job(w, 'done', 'I-A0002')
+    must(rc == 0 and 'failed the gate three times' in out, out)
+    must(not (dest / 'data' / 'ideas' / 'I-A0002.md').exists(), 'a card that failed three times must not stay in the repository')
+    must((base / 'tmp' / 'failed-cards' / 'I-A0002.md').exists(), 'the last draft is kept outside the repository')
+    must('I-A0002,card,fail' in (dest / 'data' / 'pipeline.csv').read_text(encoding='utf8'), 'the failure is logged')
+    out = jok(w, 'now')
+    must('cards ok +1 · failed +1' in out and 'write data/ideas/I-A0003.md' in out and 'I-A0002.md' not in out.split('NEXT')[1], 'the failed idea is not served again in this job:\n' + out)
+    _unsure(w, 'I-A0002 | the Wall line | the template did not say how big a number\n')
+    out = jok(w, 'finish')
+    must('pushed duet-job-5-' in out, out)
+    branch = _git(top, 'branch', '--show-current').strip()
+    files = _git(top, 'diff', '--name-only', f'atlas-2-0...{branch}').split()
+    must(sorted(files) == sorted(['atlas-2.0/data/ideas/I-A0001.md', 'atlas-2.0/data/pipeline.csv', f'atlas-2.0/duet/reports/job-5{branch[len("duet-job-5"):]}.md']), files)
+    rc, out = _check_job_in(w, '5', branch, '--no-tests')
+    must(rc == 0, out)
+
+
+@test
+def three_failed_cards_in_a_row_stop_a_card_job():
+    if not shutil.which('git'):
+        return
+    w = _job_world(prep=_prep_cards)
+    dest = w[0]
+    jok(w, 'start', '5')
+    for i, name in (('I-A0001', 'Fixed window'), ('I-A0002', 'Variable window'), ('I-A0003', 'Window maximum with a deque')):
+        _bad_card(dest, i, name)
+        for _ in range(3):
+            _job(w, 'done', i)
+        out = jok(w, 'now')
+    must('STOP  Three cards in a row failed' in out and 'finish 5' in out, out)
+
+
+@test
+def a_checker_job_is_served_the_card_and_its_pack_and_never_the_card_that_failed_its_check():
+    if not shutil.which('git'):
+        return
+    def prep(root):
+        good(root)
+        ok(root, 'log', 'I-A0001', 'card', 'ok')
+    w = _job_world(prep=prep)
+    dest = w[0]
+    out = jok(w, 'start', '6')
+    must('check 1 of 10' in out and 'TASK  check I-A0001' in out and 'CARD data/ideas/I-A0001.md' in out and 'PACK I-A0001 hash' in out, out)
+    ok(dest, 'verify', 'I-A0001', 'fail', '--note', 'the Wall number is wrong')
+    out = jok(w, 'now')
+    must('checked +1 (ok 0, failed 1)' in out and 'STOP  Nothing is left' in out and '1 waiting for a fix' in out, out)
+    _unsure(w, 'I-A0001 | the Wall | arithmetic\n')
+    out = jok(w, 'finish')
+    must('JOB 6 DONE' in out and 'checked +1' in out, out)
+    must('the Wall number is wrong' in (dest / 'duet' / 'reports' / ('job-6' + _git(dest, 'branch', '--show-current').strip()[len('duet-job-6'):] + '.md')).read_text(encoding='utf8'), 'the report carries the failure notes')
+
+
+@test
+def the_merge_job_applies_what_both_passes_agree_on_and_shows_only_the_disputes():
+    if not shutil.which('git'):
+        return
+    rc, out = _job(_job_world(), 'start', '2-merge')
+    must(rc == 1 and 'is not on atlas-2-0 yet' in out, 'the merge needs both passes first:\n' + out)
+    w = _job_world(prep=_prep_merge)
+    dest = w[0]
+    out = jok(w, 'start', '2-merge')
+    must('DONE BY CODE' in out and 'applied 2 agreed' in out and '1 disputed ideas left' in out, out)
+    must('I-A0003' in out.split('DISPUTED')[1] and 'I-A0001' not in out.split('DISPUTED')[1].split('I-A0003')[0], 'only the disputed idea is shown:\n' + out)
+    f = dest / 'final.csv'
+    write_csv(f, ['idea_id', 'needs', 'glue'], [['I-A0003', 'I-A0001|I-A0002', 'the window moves while the two meet']])
+    ok(dest, 'needs', '--batch', str(f))
+    f.unlink()
+    must('STOP  Nothing is left' in jok(w, 'now'), 'every dispute is decided')
+    _unsure(w, 'I-A0003 | A | both were fine\n')
+    out = jok(w, 'finish')
+    report = (dest / 'duet' / 'reports' / 'job-2-merge.md').read_text(encoding='utf8')
+    must('JOB 2-merge DONE' in out and 'Ideas with no parents' in report and 'I-A0001' in report and 'applied 2 agreed' in report, report)
+
+
+def _idea_name(root, iid):
+    with open(root / 'data' / 'ideas.csv', newline='', encoding='utf8') as f:
+        return next(r['name'] for r in csv.DictReader(f) if r['idea_id'] == iid)
+
+
+def _prep_pilot(root):
+    """Four basic ideas that the sample card fits, and a fifth that needs the third and the fourth."""
+    for i in ('I-A0001', 'I-A0002', 'I-A0003', 'I-A0004'):
+        ok(root, 'needs', i, '--none')
+        ok(root, 'link', i, 'D01', '643', '--role', 'is')
+        ok(root, 'link', i, 'D02', 'tag:Sliding Window', '--role', 'names')
+    ok(root, 'needs', 'I-A0005', 'I-A0003', 'I-A0004', '--glue', 'uses both')
+
+
+def _write_valid(root, iid):
+    put_card(root, card_text(pack_hash(root, iid), iid=iid, name=_idea_name(root, iid)), iid)
+
+
+@test
+def the_pilot_job_serves_four_basic_ideas_and_then_one_with_several_parents():
+    if not shutil.which('git'):
+        return
+    w = _job_world(prep=_prep_pilot)
+    dest = w[0]
+    out = jok(w, 'start', '4')
+    must('write data/ideas/I-A0001.md' in out and '--- templates/card.md ---' in out, out)
+    served = []
+    for n, how in enumerate(('ok', 'ok', 'fail', 'ok')):
+        idea = f'I-A000{n + 1}'
+        if n:
+            out = jok(w, 'now')
+            must(f'write data/ideas/{idea}.md' in out, f'the basic ideas come in order; wanted {idea}:\n' + out)
+        served.append(idea)
+        if how == 'ok':
+            _write_valid(dest, idea)
+            must('card ok' in jok(w, 'done', idea), idea)
+        else:
+            _bad_card(dest, idea, _idea_name(dest, idea))
+            for _ in range(3):
+                _job(w, 'done', idea)
+    out = jok(w, 'now')
+    must('write data/ideas/I-A0005.md' in out and 'STOP' not in out,
+         'after four basic ideas the job serves one that has two parents, even though the parent without a card is not ready:\n' + out)
+    must('cards ok +3 · failed +1' in out, out)
+
+
+@test
+def an_out_of_date_card_is_served_before_a_new_one_and_counts_toward_the_size():
+    if not shutil.which('git'):
+        return
+    def prep(root):
+        _prep_pilot(root)
+        _write_valid(root, 'I-A0001')
+        ok(root, 'log', 'I-A0001', 'card', 'ok')
+        ok(root, 'link', 'I-A0001', 'D01', '3', '--role', 'uses')
+    w = _job_world(prep=prep)
+    dest = w[0]
+    out = jok(w, 'start', '4')
+    must('(redo)' in out and 'write data/ideas/I-A0001.md' in out and 'REDO' in out.upper(), 'the stale card is redone first:\n' + out)
+
+@test
+def the_counters_survive_losing_the_state_file():
+    if not shutil.which('git'):
+        return
+    w = _job_world('atlas-2.0')
+    dest, remote, base = w
+    jok(w, 'start', '1')
+    ok(dest, 'link', '--none', 'D02', 'tag:Mono Deque')
+    (base / 'tmp' / 'atlas-job-duet-job-1.json').unlink()
+    out = jok(w, 'now')
+    must('set aside +1' in out and 'round 1 of 40' in out, 'the baseline is rebuilt from the branch point:\n' + out)
+
+
+@test
+def the_branch_checker_understands_the_atlas_folder_inside_the_repository():
+    if not shutil.which('git'):
+        return
+    w = _job_world('atlas-2.0')
+    dest, remote, base = w
+    top = dest.parent
+
+    def branch(name, edits):
+        _git(top, 'checkout', '-q', '-b', name, 'atlas-2-0')
+        for rel, text in edits.items():
+            p = top / rel
+            p.parent.mkdir(parents=True, exist_ok=True)
+            with open(p, 'a', encoding='utf8') as f:
+                f.write(text)
+        _git(top, 'add', '-A')
+        _git(top, 'commit', '-q', '-m', name)
+        _git(top, 'checkout', '-q', 'atlas-2-0')
+    branch('inside', {'atlas-2.0/duet/reports/job-0.md': 'worked\n'})
+    rc, out = _check_job_in(w, '0', 'inside', '--no-tests')
+    must(rc == 0 and 'gate    ok' in out and 'safe to merge' in out, 'the gate must run inside the folder:\n' + out)
+    branch('outside', {'book/chapter.md': 'edited\n', 'atlas-2.0/duet/reports/job-0.md': 'worked\n'})
+    rc, out = _check_job_in(w, '0', 'outside', '--no-run')
+    must(rc == 1 and 'book/chapter.md' in out and 'outside the atlas-2.0 folder' in out, out)
+    branch('toolsedit', {'atlas-2.0/tools/atlas.py': '# x\n'})
+    rc, out = _check_job_in(w, '1', 'toolsedit', '--no-run')
+    must(rc == 1 and 'atlas-2.0/tools/atlas.py' in out and 'may not touch it' in out, out)
+
+
+@test
+def every_job_has_a_card_that_the_tool_can_read_and_the_docs_can_point_to():
+    sys.path.insert(0, str(HERE))
+    import check_job
+    import job
+    base = HERE.parent
+    for key in check_job.ALLOWED:
+        p = base / 'duet' / 'jobs' / f'{key}.md'
+        must(p.exists(), f'job {key} has no card at duet/jobs/{key}.md')
+        card = job.load_card(key)
+        for k in job.CARD_KEYS:
+            must(card.get(k, '') != '', f'card {key} lacks {k} in its front matter')
+        must(card['key'] == key, f'card {key} says it is job {card["key"]}')
+        must(card['unit'] in job.UNITS and card['work'] in job.WORKS, f'card {key}: unit {card["unit"]} or work {card["work"]} is unknown')
+        must(card['size'].isdigit() and int(card['size']) > 0 and card['unsure'].isdigit() and card['tests'] in ('yes', 'no'), f'card {key}: size, unsure or tests is malformed')
+        must({'card': 'card', 'verify': 'check'}.get(card['work'], 'round') == card['unit'], f'card {key}: the unit does not fit the work')
+        if card['work'] == 'skeleton':
+            must(card['proposal'] in ('passA', 'passB') and key.endswith(card['proposal']), f'card {key}: the proposal name must match the job')
+        if card['work'] in ('links', 'placements'):
+            must(card['dims'].split() and all(d in ('D01', 'D02', 'D09') for d in card['dims'].split()), f'card {key}: dims')
+        for rel in card.get('show', '').split():
+            must((base / rel).exists(), f'card {key} shows {rel}, which does not exist')
+        known = {'key', 'branch', 'n', 'allowed', 'proposal', 'batch', 'finish'}
+        must(set(re.findall(r'\{(\w+)\}', card['body'])) <= known, f'card {key} has an unknown placeholder: {set(re.findall(chr(123) + r"(\w+)" + chr(125), card["body"])) - known}')
+        must(set(re.findall(r'\{(\w+)\}', card['step'])) <= {'idea'}, f'card {key}: step may only use {{idea}}')
+        must('finish' in card['body'] or key == '0', f'card {key} never says how to finish')
+    must(set(re.findall(r'\{(\w+)\}', (base / 'duet' / 'templates' / 'report.md').read_text(encoding='utf8'))) ==
+         {'key', 'title', 'date', 'branch', 'base', 'base_sha', 'result', 'changes', 'checks', 'look', 'unsure', 'cost', 'next'}, 'the report template and the tool must agree on the fields')
+    prompt = (base / 'duet' / 'PROMPT.md').read_text(encoding='utf8')
+    must('job.py start KEY' in prompt and len(prompt.split()) < 190, 'the paste-in prompt must stay short and fixed')
 
 
 def main():

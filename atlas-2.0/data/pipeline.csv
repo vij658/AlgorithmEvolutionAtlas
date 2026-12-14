@@ -7,3 +7,15 @@ date,idea_id,stage,result,pack_hash,tokens_est,session,note
 2026-12-13,I-A0012,skeleton,ok,a0861b06885b,537,,needs set
 2026-12-13,I-A0008,card,ok,b753fd082794,1305,pilot,first pilot card
 2026-12-13,I-A0009,card,ok,59707f74cda8,1365,pilot,second pilot card
+2026-12-14,I-A0895,resolve,ok,,0,duet-job-1,merged into I-A0257. 2D binary indexed tree and 2D Fenwick tree are one structure under two names
+2026-12-14,I-A0884,resolve,ok,,0,duet-job-1,merged into I-A0256. a Fenwick tree is the prefix-sum structure; the second entry repeats it in the range-query group
+2026-12-14,I-A0172,resolve,ok,,0,duet-job-1,merged into I-A0288. 0-1 BFS is always run with a deque; same algorithm listed under queues
+2026-12-14,I-A0527,resolve,ok,,0,duet-job-1,merged into I-A0764. counting Catalan objects by DP is the Catalan number idea itself
+2026-12-14,I-A0477,resolve,ok,,0,duet-job-1,merged into I-A0217. both count structurally unique BSTs on n keys
+2026-12-14,I-A0652,resolve,ok,,0,duet-job-1,merged into I-A0901. LRU cache built from a hash map and a linked list; kept the entry in the cache group
+2026-12-14,I-A0653,resolve,ok,,0,duet-job-1,merged into I-A0902. same LFU cache listed twice; kept the entry in the cache group
+2026-12-14,I-A0873,resolve,ok,,0,duet-job-1,"merged into I-A0106. running median with a max-heap and a min-heap, listed twice"
+2026-12-14,I-A0056,resolve,ok,,0,duet-job-1,merged into I-A0037. product of all other elements by prefix and suffix products; the same idea in two groups
+2026-12-14,I-A0952,resolve,ok,,0,duet-job-1,merged into I-A0243. a treap is a BST whose heap priorities are random; the randomized entry repeats it
+2026-12-14,I-A0362,resolve,ok,,0,duet-job-1,merged into I-A0481. travelling salesman over subsets of visited cities; bitmask and DP name the same method
+2026-12-14,I-A0118,resolve,ok,,0,duet-job-1,"merged into I-A0601. pick the interval that ends first, repeatedly; activity selection under another name"

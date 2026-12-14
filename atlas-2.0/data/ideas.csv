@@ -54,7 +54,7 @@ I-A0052,Game of life in place,unknown,1,Array Manipulation,In-place & Matrix,D03
 I-A0053,Pascal's triangle rows,unknown,1,Array Manipulation,In-place & Matrix,D03:A1000-0053,,,,
 I-A0054,Boyer-Moore majority vote,unknown,1,Array Manipulation,In-place & Matrix,D03:A1000-0054,,,,
 I-A0055,Majority element n/3,unknown,1,Array Manipulation,In-place & Matrix,D03:A1000-0055,,,,
-I-A0056,Product of array except self,problem,1,Array Manipulation,In-place & Matrix,D03:A1000-0056,,,,
+I-A0056,Product of array except self,problem,1,Array Manipulation,In-place & Matrix,D03:A1000-0056,,,I-A0037,product of all other elements by prefix and suffix products; the same idea in two groups
 I-A0057,Fisher-Yates shuffle array,unknown,1,Array Manipulation,In-place & Matrix,D03:A1000-0057,,,,
 I-A0058,Sort colors by counting,unknown,1,Array Manipulation,In-place & Matrix,D03:A1000-0058,,,,
 I-A0059,First missing positive,problem,1,Array Manipulation,In-place & Matrix,D03:A1000-0059,,,,
@@ -116,7 +116,7 @@ I-A0114,Wiggle sort,problem,2,Searching & Sorting,Selection & Order Statistics,D
 I-A0115,H-index,problem,2,Searching & Sorting,Selection & Order Statistics,D03:A1000-0115,,,,
 I-A0116,Relative sort order,unknown,2,Searching & Sorting,Selection & Order Statistics,D03:A1000-0116,,,,
 I-A0117,Meeting scheduling by sorting,unknown,2,Searching & Sorting,Selection & Order Statistics,D03:A1000-0117,,,,
-I-A0118,Interval scheduling sorted by end,unknown,2,Searching & Sorting,Selection & Order Statistics,D03:A1000-0118,,,,
+I-A0118,Interval scheduling sorted by end,unknown,2,Searching & Sorting,Selection & Order Statistics,D03:A1000-0118,,,I-A0601,"pick the interval that ends first, repeatedly; activity selection under another name"
 I-A0119,Sort a nearly sorted array,unknown,2,Searching & Sorting,Selection & Order Statistics,D03:A1000-0119,,,,
 I-A0120,Minimum swaps to sort,unknown,2,Searching & Sorting,Selection & Order Statistics,D03:A1000-0120,,,,
 I-A0121,Reverse list iteratively,unknown,3,Linked Lists,Linked List Patterns,D03:A1000-0121,,,,
@@ -170,7 +170,7 @@ I-A0168,Moving average from stream,unknown,4,Stacks & Queues,Queues & Deques,D03
 I-A0169,Hit counter,unknown,4,Stacks & Queues,Queues & Deques,D03:A1000-0169,,,,
 I-A0170,Task scheduler with cooldown,unknown,4,Stacks & Queues,Queues & Deques,D03:A1000-0170,,,,
 I-A0171,Rotting oranges multi-source BFS,unknown,4,Stacks & Queues,Queues & Deques,D03:A1000-0171,,,,
-I-A0172,0-1 BFS with deque,unknown,4,Stacks & Queues,Queues & Deques,D03:A1000-0172,,,,
+I-A0172,0-1 BFS with deque,unknown,4,Stacks & Queues,Queues & Deques,D03:A1000-0172,,,I-A0288,0-1 BFS is always run with a deque; same algorithm listed under queues
 I-A0173,Number of recent calls,problem,4,Stacks & Queues,Queues & Deques,D03:A1000-0173,,,,
 I-A0174,Design snake game,problem,4,Stacks & Queues,Queues & Deques,D03:A1000-0174,,,,
 I-A0175,Deque palindrome checker,unknown,4,Stacks & Queues,Queues & Deques,D03:A1000-0175,,,,
@@ -360,7 +360,7 @@ I-A0358,Stoer-Wagner min cut,unknown,6,Graphs,SCC & Network Flow,D03:A1000-0358,
 I-A0359,Eulerian path (Hierholzer),unknown,6,Graphs,SCC & Network Flow,D03:A1000-0359,,,,
 I-A0360,Chinese postman,unknown,6,Graphs,SCC & Network Flow,D03:A1000-0360,,,,
 I-A0361,Hamiltonian path DP,unknown,6,Graphs,Special Graph Problems,D03:A1000-0361,,,,
-I-A0362,Travelling salesman bitmask,unknown,6,Graphs,Special Graph Problems,D03:A1000-0362,,,,
+I-A0362,Travelling salesman bitmask,unknown,6,Graphs,Special Graph Problems,D03:A1000-0362,,,I-A0481,travelling salesman over subsets of visited cities; bitmask and DP name the same method
 I-A0363,Graph coloring,unknown,6,Graphs,Special Graph Problems,D03:A1000-0363,,,,
 I-A0364,Clique finding,unknown,6,Graphs,Special Graph Problems,D03:A1000-0364,,,,
 I-A0365,Maximum independent set on tree,unknown,6,Graphs,Special Graph Problems,D03:A1000-0365,,,,
@@ -475,7 +475,7 @@ I-A0473,Cutting sticks,unknown,7,Dynamic Programming,Interval DP,D03:A1000-0473,
 I-A0474,Zuma game,problem,7,Dynamic Programming,Interval DP,D03:A1000-0474,,,,
 I-A0475,Merge stones with K piles,unknown,7,Dynamic Programming,Interval DP,D03:A1000-0475,,,,
 I-A0476,Egg drop,unknown,7,Dynamic Programming,Interval DP,D03:A1000-0476,,,,
-I-A0477,Unique BST count,unknown,7,Dynamic Programming,Interval DP,D03:A1000-0477,,,,
+I-A0477,Unique BST count,unknown,7,Dynamic Programming,Interval DP,D03:A1000-0477,,,I-A0217,both count structurally unique BSTs on n keys
 I-A0478,Polygon triangulation,unknown,7,Dynamic Programming,Interval DP,D03:A1000-0478,,,,
 I-A0479,Longest valid parentheses,problem,7,Dynamic Programming,Interval DP,D03:A1000-0479,,,,
 I-A0480,Minimum insertions to balance,unknown,7,Dynamic Programming,Interval DP,D03:A1000-0480,,,,
@@ -525,7 +525,7 @@ I-A0523,Numbers without repeated digits,unknown,7,Dynamic Programming,Counting &
 I-A0524,Numbers at most N from digit set,unknown,7,Dynamic Programming,Counting & Probability DP,D03:A1000-0524,,,,
 I-A0525,Count integers by digit sum,unknown,7,Dynamic Programming,Counting & Probability DP,D03:A1000-0525,,,,
 I-A0526,Tiling a 2xn board,unknown,7,Dynamic Programming,Counting & Probability DP,D03:A1000-0526,,,,
-I-A0527,Catalan counting,unknown,7,Dynamic Programming,Counting & Probability DP,D03:A1000-0527,,,,
+I-A0527,Catalan counting,unknown,7,Dynamic Programming,Counting & Probability DP,D03:A1000-0527,,,I-A0764,counting Catalan objects by DP is the Catalan number idea itself
 I-A0528,Stirling numbers,unknown,7,Dynamic Programming,Counting & Probability DP,D03:A1000-0528,,,,
 I-A0529,Partition numbers,unknown,7,Dynamic Programming,Counting & Probability DP,D03:A1000-0529,,,,
 I-A0530,Derangements,unknown,7,Dynamic Programming,Counting & Probability DP,D03:A1000-0530,,,,
@@ -650,8 +650,8 @@ I-A0648,First unique character,unknown,10,Hashing,Hash Map Patterns,D03:A1000-06
 I-A0649,Contains duplicate II,problem,10,Hashing,Hash Map Patterns,D03:A1000-0649,,,,
 I-A0650,Happy number cycle detection,unknown,10,Hashing,Hash Map Patterns,D03:A1000-0650,,,,
 I-A0651,Insert delete getRandom O(1),problem,10,Hashing,Hash Map Patterns,D03:A1000-0651,,,,
-I-A0652,LRU via hash and list,unknown,10,Hashing,Hash Map Patterns,D03:A1000-0652,,,,
-I-A0653,LFU cache,problem,10,Hashing,Hash Map Patterns,D03:A1000-0653,,,,
+I-A0652,LRU via hash and list,unknown,10,Hashing,Hash Map Patterns,D03:A1000-0652,,,I-A0901,LRU cache built from a hash map and a linked list; kept the entry in the cache group
+I-A0653,LFU cache,problem,10,Hashing,Hash Map Patterns,D03:A1000-0653,,,I-A0902,same LFU cache listed twice; kept the entry in the cache group
 I-A0654,Design hash map,unknown,10,Hashing,Hash Map Patterns,D03:A1000-0654,,,,
 I-A0655,Design hash set,unknown,10,Hashing,Hash Map Patterns,D03:A1000-0655,,,,
 I-A0656,Time-based key-value store,problem,10,Hashing,Hash Map Patterns,D03:A1000-0656,,,,
@@ -871,7 +871,7 @@ I-A0869,Min-max heap,unknown,15,Heaps & Priority Queues,Heap Variants,D03:A1000-
 I-A0870,Double-ended priority queue,unknown,15,Heaps & Priority Queues,Heap Variants,D03:A1000-0870,,,,
 I-A0871,Indexed priority queue,unknown,15,Heaps & Priority Queues,Heap Variants,D03:A1000-0871,,,,
 I-A0872,Lazy deletion heap,unknown,15,Heaps & Priority Queues,Heap Variants,D03:A1000-0872,,,,
-I-A0873,Two-heap median,unknown,15,Heaps & Priority Queues,Heap Variants,D03:A1000-0873,,,,
+I-A0873,Two-heap median,unknown,15,Heaps & Priority Queues,Heap Variants,D03:A1000-0873,,,I-A0106,"running median with a max-heap and a min-heap, listed twice"
 I-A0874,Heap with decrease-key for Dijkstra,unknown,15,Heaps & Priority Queues,Heap Variants,D03:A1000-0874,,,,
 I-A0875,Radix heap,unknown,15,Heaps & Priority Queues,Heap Variants,D03:A1000-0875,,,,
 I-A0876,Bucket queue,unknown,15,Heaps & Priority Queues,Heap Variants,D03:A1000-0876,,,,
@@ -882,7 +882,7 @@ I-A0880,Priority search tree,unknown,15,Heaps & Priority Queues,Heap Variants,D0
 I-A0881,Segment tree point update,unknown,16,Advanced Data Structures,Range Query Structures,D03:A1000-0881,,,,
 I-A0882,Range minimum segment tree,unknown,16,Advanced Data Structures,Range Query Structures,D03:A1000-0882,,,,
 I-A0883,Lazy propagation range add,unknown,16,Advanced Data Structures,Range Query Structures,D03:A1000-0883,,,,
-I-A0884,Fenwick tree prefix sums,unknown,16,Advanced Data Structures,Range Query Structures,D03:A1000-0884,,,,
+I-A0884,Fenwick tree prefix sums,unknown,16,Advanced Data Structures,Range Query Structures,D03:A1000-0884,,,I-A0256,a Fenwick tree is the prefix-sum structure; the second entry repeats it in the range-query group
 I-A0885,Fenwick range update,unknown,16,Advanced Data Structures,Range Query Structures,D03:A1000-0885,,,,
 I-A0886,Sparse table RMQ,unknown,16,Advanced Data Structures,Range Query Structures,D03:A1000-0886,,,,
 I-A0887,Sqrt decomposition,unknown,16,Advanced Data Structures,Range Query Structures,D03:A1000-0887,,,,
@@ -893,7 +893,7 @@ I-A0891,Persistent segment tree versions,unknown,16,Advanced Data Structures,Ran
 I-A0892,Segment tree beats,unknown,16,Advanced Data Structures,Range Query Structures,D03:A1000-0892,,,,
 I-A0893,Dynamic segment tree,unknown,16,Advanced Data Structures,Range Query Structures,D03:A1000-0893,,,,
 I-A0894,Disjoint sparse table,unknown,16,Advanced Data Structures,Range Query Structures,D03:A1000-0894,,,,
-I-A0895,2D binary indexed tree,unknown,16,Advanced Data Structures,Range Query Structures,D03:A1000-0895,,,,
+I-A0895,2D binary indexed tree,unknown,16,Advanced Data Structures,Range Query Structures,D03:A1000-0895,,,I-A0257,2D binary indexed tree and 2D Fenwick tree are one structure under two names
 I-A0896,Interval tree stabbing query,unknown,16,Advanced Data Structures,Range Query Structures,D03:A1000-0896,,,,
 I-A0897,Range tree,unknown,16,Advanced Data Structures,Range Query Structures,D03:A1000-0897,,,,
 I-A0898,Offline queries with BIT,unknown,16,Advanced Data Structures,Range Query Structures,D03:A1000-0898,,,,
@@ -950,7 +950,7 @@ I-A0948,Random pivot selection,unknown,18,Randomized Algorithms,Randomized Techn
 I-A0949,Randomized Miller-Rabin,unknown,18,Randomized Algorithms,Randomized Techniques,D03:A1000-0949,,,,
 I-A0950,Freivalds matrix check,unknown,18,Randomized Algorithms,Randomized Techniques,D03:A1000-0950,,,,
 I-A0951,Skip list random levels,unknown,18,Randomized Algorithms,Randomized Techniques,D03:A1000-0951,,,,
-I-A0952,Treap random priorities,unknown,18,Randomized Algorithms,Randomized Techniques,D03:A1000-0952,,,,
+I-A0952,Treap random priorities,unknown,18,Randomized Algorithms,Randomized Techniques,D03:A1000-0952,,,I-A0243,a treap is a BST whose heap priorities are random; the randomized entry repeats it
 I-A0953,Rejection sampling,unknown,18,Randomized Algorithms,Randomized Techniques,D03:A1000-0953,,,,
 I-A0954,Alias method,unknown,18,Randomized Algorithms,Randomized Techniques,D03:A1000-0954,,,,
 I-A0955,Random walk,unknown,18,Randomized Algorithms,Randomized Techniques,D03:A1000-0955,,,,

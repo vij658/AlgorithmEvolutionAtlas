@@ -1,0 +1,230 @@
+label,title,section,family,family_patterns,signposts,file
+0.1,Instructions and Sequence,PART 0,,,True,evolutionary_atlas_toc_v2_part0_installment1
+0.2,Variables and Types,PART 0,,,True,evolutionary_atlas_toc_v2_part0_installment1
+0.3,Conditionals,PART 0,,,True,evolutionary_atlas_toc_v2_part0_installment1
+0.4,GOTO and Structured Programming,PART 0,,,True,evolutionary_atlas_toc_v2_part0_installment1
+0.5,"Loops — For, While, Do-While",PART 0,,,True,evolutionary_atlas_toc_v2_part0_installment1
+0.6,Functions and Subroutines,PART 0,,,True,evolutionary_atlas_toc_v2_part0_installment1
+0.7,Procedural Programming,PART 0,,,True,evolutionary_atlas_toc_v2_part0_installment1
+0.8,Object-Oriented Programming,PART 0,,,True,evolutionary_atlas_toc_v2_part0_installment2
+0.9,Functional Programming,PART 0,,,True,evolutionary_atlas_toc_v2_part0_installment2
+0.10,Declarative Programming,PART 0,,,True,evolutionary_atlas_toc_v2_part0_installment2
+0.11,Generic Programming,PART 0,,,True,evolutionary_atlas_toc_v2_part0_installment2
+0.12,Event-Driven Programming,PART 0,,,True,evolutionary_atlas_toc_v2_part0_installment2
+0.13,Concurrency,PART 0,,,True,evolutionary_atlas_toc_v2_part0_installment2
+0.14,Concurrency vs Parallelism,PART 0,,,True,evolutionary_atlas_toc_v2_part0_installment2
+0.15,Asynchronous Programming,PART 0,,,True,evolutionary_atlas_toc_v2_part0_installment2
+0.16,Error Handling,PART 0,,,True,evolutionary_atlas_toc_v2_part0_installment3
+0.17,Memory Management,PART 0,,,True,evolutionary_atlas_toc_v2_part0_installment3
+0.18,"Modules, Interfaces, and Contracts",PART 0,,,True,evolutionary_atlas_toc_v2_part0_installment3
+0.19,Design Patterns,PART 0,,,True,evolutionary_atlas_toc_v2_part0_installment3
+0.20,What Is an Algorithm?,PART 0,,,True,evolutionary_atlas_toc_v2_part0_installment3
+1,Babylonian Mathematics — The Earliest Known Algorithms,PART I,,,True,evolutionary_atlas_toc_v2_installment4
+2,Egyptian Algorithms — Multiplication by Doubling,PART I,,,True,evolutionary_atlas_toc_v2_installment4
+3,The Sieve of Eratosthenes — Mapping the Primes,PART I,,,True,evolutionary_atlas_toc_v2_installment4
+4,The Euclidean Algorithm — The Oldest Living Algorithm,PART I,,,True,evolutionary_atlas_toc_v2_installment4
+5,Early Number Theory and Geometry,PART I,,,True,evolutionary_atlas_toc_v2_installment4
+6,Greek Logical Reasoning — Proof as Algorithm,PART II,,,True,evolutionary_atlas_toc_v2_installment4
+7,Early Number Systems and Arithmetic Algorithms,PART II,,,True,evolutionary_atlas_toc_v2_installment4
+8,Al-Khwarizmi — The Father of Algorithms,PART III,,,True,evolutionary_atlas_toc_v2_installment5
+9,Medieval Mathematics and Early Cryptography,PART III,,,True,evolutionary_atlas_toc_v2_installment5
+10,Logarithms and Napier's Bones — The First Analog Algorithms,PART IV,,,True,evolutionary_atlas_toc_v2_installment5
+11,"Pascal, Leibniz, and Mechanical Arithmetic",PART IV,,,True,evolutionary_atlas_toc_v2_installment5
+12,Babbage's Engines — Algorithms Cast in Metal,PART IV,,,True,evolutionary_atlas_toc_v2_installment5
+13,Ada Lovelace — The First Algorithm Writer,PART IV,,,True,evolutionary_atlas_toc_v2_installment5
+14,Hilbert's Program and the Limits of Formal Systems,PART V,,,True,evolutionary_atlas_toc_v2_installment6
+15,Alan Turing and the Turing Machine,PART V,,,True,evolutionary_atlas_toc_v2_installment6
+16,Von Neumann Architecture — The Stored Program Concept,PART V,,,True,evolutionary_atlas_toc_v2_installment6
+17,Complexity Theory — Measuring the Cost of Algorithms,PART V,,,True,evolutionary_atlas_toc_v2_installment6
+18,Arrays — The Foundation of All Data Structures,ERA 1,,,True,evolutionary_atlas_toc_v2_installment6
+19,Strings — Representing Language in Machines,ERA 1,,,True,evolutionary_atlas_toc_v2_installment6
+20,Matrix — Extending Arrays to Two Dimensions,ERA 1,,,True,evolutionary_atlas_toc_v2_installment6
+21,Linked Lists — Escaping Fixed Memory,ERA 1,,,True,evolutionary_atlas_toc_v2_installment7
+22,"Stacks — Last In, First Out",ERA 1,,,True,evolutionary_atlas_toc_v2_installment7
+23,"Queues — First In, First Out",ERA 1,,,True,evolutionary_atlas_toc_v2_installment7
+24,Counting and Frequency Tables,ERA 1,,,True,evolutionary_atlas_toc_v2_installment7
+25,Enumeration — Systematic Listing,ERA 1,,,True,evolutionary_atlas_toc_v2_installment7
+26,Simulation — Modeling the World,ERA 1,,,True,evolutionary_atlas_toc_v2_installment7
+27,Prefix Sum — The Power of Precomputation,ERA 2,,,True,evolutionary_atlas_toc_v2_installment7
+28,Difference Arrays — Efficient Range Updates,ERA 2,,,True,evolutionary_atlas_toc_v2_installment7
+29,2D Prefix Sum and Matrix Range Queries,ERA 2,,,True,evolutionary_atlas_toc_v2_installment8
+30,Memoization — Caching Results of Recursive Calls,ERA 2,,,True,evolutionary_atlas_toc_v2_installment8
+31,Binary Search — Halving the Problem,ERA 3,,,True,evolutionary_atlas_toc_v2_installment8
+32,Divide and Conquer — The Recursive Paradigm,ERA 3,,,True,evolutionary_atlas_toc_v2_installment8
+33,Merge Sort — Divide and Conquer Applied to Sorting,ERA 3,,,True,evolutionary_atlas_toc_v2_installment8
+34,Quickselect — Finding the K-th Element Without Full Sorting,ERA 3,,,True,evolutionary_atlas_toc_v2_installment8
+35,Recursion — The Self-Referential Insight,ERA 3,,,True,evolutionary_atlas_toc_v2_installment8
+36,Two Pointers — Eliminating Nested Loops,ERA 4,1,,True,evolutionary_atlas_toc_v2_installment9
+37,Sliding Window — Efficient Subarray Processing,ERA 4,5,,True,evolutionary_atlas_toc_v2_installment9
+38,Fast-Slow Pointers — Detecting Cycles,ERA 4,,,True,evolutionary_atlas_toc_v2_installment9
+39,Hash Functions — The Art of Mapping,ERA 5,,,True,evolutionary_atlas_toc_v2_installment9
+40,Hash Tables — Trading Memory for Speed,ERA 5,2,14 15,True,evolutionary_atlas_toc_v2_installment9
+41,Rolling Hash — Hashing Substrings in O(1),ERA 5,,,True,evolutionary_atlas_toc_v2_installment9
+42,Ordered Sets — When Hash Tables Are Not Enough,ERA 5,,,True,evolutionary_atlas_toc_v2_installment9
+43,Monotonic Stacks — Maintaining Useful Order,ERA 6,6,37 38,True,evolutionary_atlas_toc_v2_installment10
+44,Monotonic Queues — Sliding Window Optimization,ERA 6,5,32,True,evolutionary_atlas_toc_v2_installment10
+45,Heaps and Priority Queues — Priority-Driven Processing,ERA 6,7,39 40 41 42,True,evolutionary_atlas_toc_v2_installment10
+46,Tree Foundations — Why Hierarchy Matters,ERA 7,,,True,evolutionary_atlas_toc_v2_installment10
+47,Binary Trees — The Simplest Hierarchy,ERA 7,4,23 28,True,evolutionary_atlas_toc_v2_installment10
+48,Binary Search Trees — Combining Search and Structure,ERA 7,,,True,evolutionary_atlas_toc_v2_installment10
+49,AVL Trees — The First Self-Balancing Tree,ERA 7,,,True,evolutionary_atlas_toc_v2_installment11
+50,Red-Black Trees — Practical Self-Balancing,ERA 7,,,True,evolutionary_atlas_toc_v2_installment11
+51,Splay Trees — Adaptive Access,ERA 7,,,True,evolutionary_atlas_toc_v2_installment11
+52,Treaps — Randomized Balance,ERA 7,,,True,evolutionary_atlas_toc_v2_installment11
+53,B-Trees — Scaling to Disk,ERA 7,,,True,evolutionary_atlas_toc_v2_installment11
+54,Tries — When the Key Is the Path,ERA 7,15,97,True,evolutionary_atlas_toc_v2_installment11
+55,Fenwick Trees (Binary Indexed Trees) — Elegant Prefix Queries,ERA 8,16,98,True,evolutionary_atlas_toc_v2_installment12
+56,Segment Trees — Arbitrary Range Queries,ERA 8,16,99,True,evolutionary_atlas_toc_v2_installment12
+57,Graph Theory — Formalizing Relationships,ERA 9,9,48 58,True,evolutionary_atlas_toc_v2_installment12
+58,Depth-First Search — Exploring the Depths,ERA 9,,48 51,True,evolutionary_atlas_toc_v2_installment12
+59,Breadth-First Search — Exploring the Layers,ERA 9,,49 56,True,evolutionary_atlas_toc_v2_installment12
+60,Union-Find (Disjoint Set Union) — Efficient Component Queries,ERA 9,,53,True,evolutionary_atlas_toc_v2_installment12
+61,Strongly Connected Components — Mutual Reachability in Directed Graphs,ERA 9,,,True,evolutionary_atlas_toc_v2_installment12
+62,Biconnected Components — Articulation Points and Bridges,ERA 9,,58,True,evolutionary_atlas_toc_v2_installment13
+63,Topological Sort — Ordering Dependencies,ERA 9,,51 52,True,evolutionary_atlas_toc_v2_installment13
+64,Shortest Path Algorithms — Minimum Cost Traversal,ERA 9,,54 55,True,evolutionary_atlas_toc_v2_installment13
+65,Minimum Spanning Trees — Connecting All at Minimum Cost,ERA 9,,57,True,evolutionary_atlas_toc_v2_installment13
+66,Eulerian Circuits and Hamiltonian Paths,ERA 9,,,True,evolutionary_atlas_toc_v2_installment13
+67,Maximum Flow — Throughput in Capacitated Networks,ERA 9,,,True,evolutionary_atlas_toc_v2_installment13
+68,Backtracking — Systematic State Space Exploration,ERA 10,11,67 73,True,evolutionary_atlas_toc_v2_installment14
+69,Branch and Bound — Intelligent Pruning With Cost Bounds,ERA 10,,,True,evolutionary_atlas_toc_v2_installment14
+70,Interactive and Adaptive Algorithms,ERA 10,,,True,evolutionary_atlas_toc_v2_installment14
+71,Dynamic Programming — The Bellman Legacy,ERA 11,12,74 85,True,evolutionary_atlas_toc_v2_installment14
+72,Linear DP — Sequential State Transitions,ERA 11,,,True,evolutionary_atlas_toc_v2_installment14
+73,The Knapsack Family — Resource Allocation Under Constraints,ERA 11,,77 78,True,evolutionary_atlas_toc_v2_installment14
+74,Sequence DP — Operating on Strings and Arrays,ERA 11,,,True,evolutionary_atlas_toc_v2_installment15
+75,Interval DP — Optimal Solutions on Subarrays,ERA 11,,,True,evolutionary_atlas_toc_v2_installment15
+76,Tree DP — Dynamic Programming on Tree Structures,ERA 11,,,True,evolutionary_atlas_toc_v2_installment15
+77,Digit DP — Counting Numbers With Digit Constraints,ERA 11,,,True,evolutionary_atlas_toc_v2_installment15
+78,Bitmask DP — Compressing Exponential State Into Bits,ERA 11,14,92 95,True,evolutionary_atlas_toc_v2_installment15
+79,DP Optimization Techniques — When O(N³) Must Become O(N² log N) or Less,ERA 11,,,True,evolutionary_atlas_toc_v2_installment15
+80,Bit Manipulation — Hardware-Level Efficiency,ERA 12,14,92 95,True,evolutionary_atlas_toc_v2_installment15
+81,Bitmask Techniques — Representing Sets as Integers,ERA 12,,,True,evolutionary_atlas_toc_v2_installment15
+82,The Evolution of Sorting — From O(N²) to O(N),ERA 13,,,True,evolutionary_atlas_toc_v2_installment16
+83,The Classical Comparison Sorts — O(N²) Baselines,ERA 13,,,True,evolutionary_atlas_toc_v2_installment16
+84,Quicksort — Expected O(N log N) With Low Constants,ERA 13,,,True,evolutionary_atlas_toc_v2_installment16
+85,Heapsort — Guaranteed O(N log N) In-Place,ERA 13,,,True,evolutionary_atlas_toc_v2_installment16
+86,Shell Sort — Gap-Based Insertion Sort,ERA 13,,,True,evolutionary_atlas_toc_v2_installment16
+87,Non-Comparison Sorts — Breaking the O(N log N) Barrier,ERA 13,,,True,evolutionary_atlas_toc_v2_installment16
+88,Hybrid Sorts — Best of All Worlds,ERA 13,,,True,evolutionary_atlas_toc_v2_installment16
+89,"Numeral Systems — Binary, Octal, Hexadecimal, Base64",ERA 14,,,True,evolutionary_atlas_toc_v2_installment16
+90,"Floor Division, Modulo, and Integer Arithmetic",ERA 14,,,True,evolutionary_atlas_toc_v2_installment16
+91,Modular Arithmetic — Arithmetic in a Cycle,ERA 14,,,True,evolutionary_atlas_toc_v2_installment17
+92,Number Theory — The Backbone of Modern Cryptography,ERA 14,,,True,evolutionary_atlas_toc_v2_installment17
+93,Combinatorics — The Art of Counting Arrangements,ERA 14,,,True,evolutionary_atlas_toc_v2_installment17
+94,Exponentiation — Fast Power and Modular Exponentiation,ERA 14,,,True,evolutionary_atlas_toc_v2_installment17
+95,Logarithms — The Mathematics of Algorithmic Growth,ERA 14,,,True,evolutionary_atlas_toc_v2_installment17
+96,Floating-Point Arithmetic — IEEE 754 and the Cost of Approximation,ERA 14,,,True,evolutionary_atlas_toc_v2_installment17
+97,Set Theory — The Mathematics Behind Databases and Hashing,ERA 14,,,True,evolutionary_atlas_toc_v2_installment17
+98,"Boolean Algebra in Practice — Circuits, SAT, and Query Planning",ERA 14,,,True,evolutionary_atlas_toc_v2_installment17
+99,"Algebra for Algorithms — Equations, Functions, and Recurrences",ERA 14,,,True,evolutionary_atlas_toc_v2_installment18
+100,"Linear Algebra — Vectors, Matrices, Transformations, and Eigenvalues",ERA 14,,,True,evolutionary_atlas_toc_v2_installment18
+101,"Calculus for Computing — Derivatives, Integrals, and Limits",ERA 14,,,True,evolutionary_atlas_toc_v2_installment18
+102,"Numerical Root-Finding — Bisection, Newton-Raphson, Secant",ERA 14,,,True,evolutionary_atlas_toc_v2_installment18
+103,Optimisation and Gradient Descent,ERA 14,,,True,evolutionary_atlas_toc_v2_installment18
+104,Complex Numbers and Signal Representation,ERA 14,,,True,evolutionary_atlas_toc_v2_installment18
+105,The Fourier Transform and FFT,ERA 14,,,True,evolutionary_atlas_toc_v2_installment18
+106,Linear Programming and the Simplex Method,ERA 14,,,True,evolutionary_atlas_toc_v2_installment18
+107,Probability Theory — Reasoning Under Uncertainty,ERA 14,,,True,evolutionary_atlas_toc_v2_installment18
+108,Statistics — Descriptive and Inferential,ERA 14,,,True,evolutionary_atlas_toc_v2_installment18
+109,"Random Numbers, Entropy, and PRNGs",ERA 14,,,True,evolutionary_atlas_toc_v2_installment18
+110,"Geometry for Computing — Coordinate Geometry, Distances, Intersections",ERA 14,,,True,evolutionary_atlas_toc_v2_installment18
+111,String Matching Foundations — The Naïve Algorithm and Why It Fails,ERA 15,13,86 91,True,evolutionary_atlas_toc_v2_installment19
+112,KMP Algorithm — Never Re-Examine a Character Twice,ERA 15,,,True,evolutionary_atlas_toc_v2_installment19
+113,Z-Algorithm — Linear Pattern Matching via Z-Array,ERA 15,,,True,evolutionary_atlas_toc_v2_installment19
+114,Boyer-Moore and Rabin-Karp — Skipping Ahead and Hashing,ERA 15,,,True,evolutionary_atlas_toc_v2_installment19
+115,Aho-Corasick — Multi-Pattern Matching in One Pass,ERA 15,,,True,evolutionary_atlas_toc_v2_installment19
+116,Suffix Arrays and Suffix Automaton,ERA 15,,89 91,True,evolutionary_atlas_toc_v2_installment19
+117,"Greedy Algorithm Foundations — Local Optimality, Global Result",ERA 16,10,60 66,True,evolutionary_atlas_toc_v2_installment19
+118,Interval Scheduling and Merging,ERA 16,,61 66,True,evolutionary_atlas_toc_v2_installment19
+119,Jump Game Reachability and Minimisation,ERA 16,,62,True,evolutionary_atlas_toc_v2_installment19
+120,Huffman Coding — Optimal Prefix-Free Compression,ERA 16,,,True,evolutionary_atlas_toc_v2_installment20
+121,Sorting-Based Greedy — The Right Order Changes Everything,ERA 16,,60,True,evolutionary_atlas_toc_v2_installment20
+122,Task Scheduling Greedy — Frequency-Driven Assignment,ERA 16,,64,True,evolutionary_atlas_toc_v2_installment20
+123,Gas Station Circuit — Circular Array Greedy,ERA 16,,65,True,evolutionary_atlas_toc_v2_installment20
+124,Line Sweep Algorithms — Processing Events in Sorted Spatial Order,ERA 16,,66,True,evolutionary_atlas_toc_v2_installment20
+125,Randomised Algorithm Foundations,ERA 17,,,True,evolutionary_atlas_toc_v2_installment20
+126,Reservoir Sampling — Fair Sampling From Unknown-Size Streams,ERA 17,,,True,evolutionary_atlas_toc_v2_installment20
+127,Rejection Sampling — Generating Non-Uniform Distributions,ERA 17,,,True,evolutionary_atlas_toc_v2_installment20
+128,Bloom Filters and HyperLogLog — Probabilistic Data Structures,ERA 17,,,True,evolutionary_atlas_toc_v2_installment21
+129,Skip Lists — Probabilistic Balance Without Rotations,ERA 17,,,True,evolutionary_atlas_toc_v2_installment21
+130,Game Theory Foundations — Strategic Decision-Making,ERA 18,,,True,evolutionary_atlas_toc_v2_installment21
+131,Minimax and Alpha-Beta Pruning,ERA 18,,,True,evolutionary_atlas_toc_v2_installment21
+132,Sprague-Grundy Theorem — Reducing Games to Numbers,ERA 18,,,True,evolutionary_atlas_toc_v2_installment21
+133,Algorithmic Game Theory — Nash Equilibrium and Strategic Computation,ERA 18,,,True,evolutionary_atlas_toc_v2_installment21
+134,Persistent Data Structures — Immutable History,ERA 19,,,True,evolutionary_atlas_toc_v2_installment21
+135,Wavelet Trees — Answering Multi-Dimensional Range Queries,ERA 19,,,True,evolutionary_atlas_toc_v2_installment22
+136,Link-Cut Trees — Dynamic Tree Operations in O(log N),ERA 19,,,True,evolutionary_atlas_toc_v2_installment22
+137,Euler Tour Trees — Subtree Queries on Dynamic Trees,ERA 19,,,True,evolutionary_atlas_toc_v2_installment22
+138,Van Emde Boas Trees — Breaking the O(log N) Barrier for Integers,ERA 19,,,True,evolutionary_atlas_toc_v2_installment22
+139,Parallel Algorithm Foundations,ERA 20,,,True,evolutionary_atlas_toc_v2_installment22
+140,MapReduce — Distributed Computation at Scale,ERA 20,,,True,evolutionary_atlas_toc_v2_installment22
+141,"Consensus Algorithms — Paxos, Raft, and Byzantine Fault Tolerance",ERA 20,,,True,evolutionary_atlas_toc_v2_installment22
+142,"Concurrency — Locks, Lock-Free, and Wait-Free Structures",ERA 20,,,True,evolutionary_atlas_toc_v2_installment22
+143,"Virtual Memory, Paging, and CPU Scheduling",ERA 20,,,True,evolutionary_atlas_toc_v2_installment22
+144,"Data Stream Processing — One Pass, Bounded Memory",ERA 21,,,True,evolutionary_atlas_toc_v2_installment23
+145,Online Algorithms and Competitive Analysis,ERA 21,,,True,evolutionary_atlas_toc_v2_installment23
+146,Approximation Algorithms — Provably Good Solutions to NP-Hard Problems,ERA 21,,,True,evolutionary_atlas_toc_v2_installment23
+147,Iterator Design Patterns — Lazy Traversal and Generator Abstraction,ERA 21,,,True,evolutionary_atlas_toc_v2_installment23
+148,Hybrid Algorithm Thinking — When Two Algorithms Combine,ERA 22,,,True,evolutionary_atlas_toc_v2_installment23
+149,Heavy-Light Decomposition — Path Queries on Trees,ERA 22,,,True,evolutionary_atlas_toc_v2_installment23
+150,Centroid Decomposition — Divide and Conquer on Trees,ERA 22,,,True,evolutionary_atlas_toc_v2_installment23
+151,DSU on Tree — Small-to-Large Merging,ERA 22,,,True,evolutionary_atlas_toc_v2_installment23
+152,Mo's Algorithm — Offline Range Query Optimisation,ERA 22,,,True,evolutionary_atlas_toc_v2_installment24
+153,Dynamic Connectivity — Edges Added and Removed Over Time,ERA 22,,,True,evolutionary_atlas_toc_v2_installment24
+154,Bipartite Matching and the Hungarian Algorithm,ERA 22,,,True,evolutionary_atlas_toc_v2_installment24
+155,Stable Matching — The Gale-Shapley Algorithm,ERA 22,,,True,evolutionary_atlas_toc_v2_installment24
+156,Advanced Flow — Min-Cost Max-Flow Applications,ERA 22,,,True,evolutionary_atlas_toc_v2_installment24
+157,"Database Indexing — B-Trees, Hash Indexes, and Query Planning",ERA 23,,,True,evolutionary_atlas_toc_v2_installment24
+158,"Caching Algorithms — LRU, LFU, ARC, and Beyond",ERA 23,,,True,evolutionary_atlas_toc_v2_installment24
+159,Consistent Hashing — Distributed Load Balancing,ERA 23,,,True,evolutionary_atlas_toc_v2_installment24
+160,"System Design Algorithms — Rate Limiting, Load Balancing, Service Discovery",ERA 23,,,True,evolutionary_atlas_toc_v2_installment25
+161,Design Patterns and General System Design — Pattern96,ERA 23,,,True,evolutionary_atlas_toc_v2_installment25
+162,Event Sourcing and Blockchain — Append-Only Algorithmic Systems,ERA 23,,,True,evolutionary_atlas_toc_v2_installment25
+ML-A1,The Learning Problem — From Rules to Data,ML-A,,,True,evolutionary_atlas_toc_v2_installment25
+ML-A2,Linear and Logistic Regression,ML-A,,,True,evolutionary_atlas_toc_v2_installment25
+ML-A3,k-Nearest Neighbours,ML-A,,,True,evolutionary_atlas_toc_v2_installment25
+ML-A4,Naive Bayes — Probabilistic Classification,ML-A,,,True,evolutionary_atlas_toc_v2_installment26
+ML-A5,Decision Trees — Learning Recursive Rules From Data,ML-A,,,True,evolutionary_atlas_toc_v2_installment26
+ML-A6,Ensembles — Bagging and Random Forests,ML-A,,,True,evolutionary_atlas_toc_v2_installment26
+ML-A7,"Boosting — AdaBoost, Gradient Boosting, XGBoost",ML-A,,,True,evolutionary_atlas_toc_v2_installment26
+ML-A8,Support Vector Machines — Maximum-Margin Classification,ML-A,,,True,evolutionary_atlas_toc_v2_installment26
+ML-A9,"Clustering — K-Means, DBSCAN, and Hierarchical",ML-A,,,True,evolutionary_atlas_toc_v2_installment26
+ML-A10,"Dimensionality Reduction — PCA, SVD, t-SNE, UMAP",ML-A,,,True,evolutionary_atlas_toc_v2_installment26
+ML-B1,The Perceptron — The First Learning Algorithm,ML-B,,,True,evolutionary_atlas_toc_v2_installment26
+ML-B2,The XOR Problem and the First AI Winter,ML-B,,,True,evolutionary_atlas_toc_v2_installment26
+ML-B3,Multi-Layer Perceptrons and Backpropagation,ML-B,,,True,evolutionary_atlas_toc_v2_installment27
+ML-B4,Activation Functions — Why Non-Linearity Is Everything,ML-B,,,True,evolutionary_atlas_toc_v2_installment27
+ML-B5,"Optimizers — SGD, Momentum, Adam, and RMSProp",ML-B,,,True,evolutionary_atlas_toc_v2_installment27
+ML-B6,"Regularisation — L1/L2, Dropout, and Batch Normalisation",ML-B,,,True,evolutionary_atlas_toc_v2_installment27
+ML-C1,Convolutional Neural Networks — Learning Spatial Patterns,ML-C,,,True,evolutionary_atlas_toc_v2_installment27
+ML-C2,RNNs and LSTMs — Learning Sequential Patterns,ML-C,,,True,evolutionary_atlas_toc_v2_installment27
+ML-C3,Graph Neural Networks — Learning on Relational Data,ML-C,,,True,evolutionary_atlas_toc_v2_installment27
+ML-D1,Attention Mechanisms — Learning What to Focus On,ML-D,,,True,evolutionary_atlas_toc_v2_installment28
+ML-D2,The Transformer Architecture — Attention Is All You Need,ML-D,,,True,evolutionary_atlas_toc_v2_installment28
+ML-D3,Pretraining and Large Language Models,ML-D,,,True,evolutionary_atlas_toc_v2_installment28
+ML-E1,Reinforcement Learning — MDPs and the Bellman Equation,ML-E,,,True,evolutionary_atlas_toc_v2_installment28
+ML-E2,Q-Learning and Policy Gradients,ML-E,,,True,evolutionary_atlas_toc_v2_installment28
+ML-E3,Deep Reinforcement Learning — DQN and AlphaGo,ML-E,,,True,evolutionary_atlas_toc_v2_installment28
+ML-F1,Autoencoders and Variational Autoencoders,ML-F,,,True,evolutionary_atlas_toc_v2_installment29
+ML-F2,Generative Adversarial Networks — The Two-Player Game,ML-F,,,True,evolutionary_atlas_toc_v2_installment29
+ML-F3,Diffusion Models — Learning to Reverse Noise,ML-F,,,True,evolutionary_atlas_toc_v2_installment29
+ML-G1,Embeddings and Vector Search,ML-G,,,True,evolutionary_atlas_toc_v2_installment29
+ML-G2,"Foundation Models, Multimodal AI, and the Open Frontier",ML-G,,,True,evolutionary_atlas_toc_v2_installment29
+163,Classical Cryptography — Before Mathematical Proof,ERA 25,,,True,evolutionary_atlas_toc_v2_installment29
+164,"Modern Cryptography — RSA, AES, and Public-Key Systems",ERA 25,,,True,evolutionary_atlas_toc_v2_installment29
+165,Post-Quantum Cryptography — Securing the Future,ERA 25,,,True,evolutionary_atlas_toc_v2_installment30
+166,Cryptographic Hash Functions and Digital Signatures,ERA 25,,,True,evolutionary_atlas_toc_v2_installment30
+167,NP-Completeness in Practice — When to Approximate,ERA 26,,,True,evolutionary_atlas_toc_v2_installment30
+168,Simulated Annealing — Escaping Local Optima by Controlled Randomness,ERA 26,,,True,evolutionary_atlas_toc_v2_installment30
+169,Genetic Algorithms and Evolutionary Computation,ERA 26,,,True,evolutionary_atlas_toc_v2_installment30
+170,Ant Colony Optimisation — Emergent Intelligence From Simple Agents,ERA 26,,,True,evolutionary_atlas_toc_v2_installment30
+171,"Quantum Computing Foundations — Qubits, Gates, and Circuits",ERA 27,,,True,evolutionary_atlas_toc_v2_installment30
+172,Shor's Algorithm — Factoring in Polynomial Time,ERA 27,,,True,evolutionary_atlas_toc_v2_installment30
+173,Grover's Algorithm — Quadratic Speedup for Unstructured Search,ERA 27,,,True,evolutionary_atlas_toc_v2_installment30
+174,"Quantum Walks, NISQ, and the Road Ahead",ERA 27,,,True,evolutionary_atlas_toc_v2_installment30
+175,AI-Driven Algorithm Discovery — When Algorithms Design Themselves,CLOSING,,,True,evolutionary_atlas_toc_v2_installment31
+176,Neuromorphic Computing — Hardware That Thinks Like a Brain,CLOSING,,,True,evolutionary_atlas_toc_v2_installment31
+177,P vs NP — The Greatest Open Question in Computer Science,CLOSING,,,True,evolutionary_atlas_toc_v2_installment31
+178,The Next Era — What Comes After,CLOSING,,,True,evolutionary_atlas_toc_v2_installment31
+179,Closing — Every Building Block Is a Combination,CLOSING,,,False,evolutionary_atlas_toc_v2_installment31

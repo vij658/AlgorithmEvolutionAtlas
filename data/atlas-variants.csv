@@ -1,0 +1,94 @@
+chapter,line,name,desc,patterns
+0.5,0.5.4.1,For Loop,Counted Iteration,
+0.5,0.5.4.2,While Loop,Condition-First Repetition,
+0.5,0.5.4.3,Do-While Loop,Guaranteed First Execution,
+0.5,0.5.4.4,Foreach / Iterator-Based Loops,,
+3,3.4.1,Linear Sieve,O(N) Time Complexity,
+3,3.4.2,Segmented Sieve,Memory Optimization for Large N,
+3,3.4.3,Bitwise Sieve,Compact Representation,
+4,4.5.1,Extended Euclidean Algorithm,Bezout Coefficients,
+4,4.5.2,Binary GCD Algorithm,Stein's Algorithm,
+4,4.5.3,Lehmer's Algorithm,For Large Numbers,
+18,18.4.1,Static Arrays,,
+18,18.4.2,Dynamic Arrays,Amortized Doubling Strategy,
+18,18.4.3,Circular Arrays,,
+18,18.4.4,Sparse Arrays,,
+18,18.4.5,Multidimensional Arrays,,
+18,18.4.6,Jagged Arrays,,
+22,22.4.1,Min Stack,O(1) Minimum at All Times,
+22,22.4.2,Max Stack,O(1) Maximum at All Times,
+27,27.4.1,Prefix XOR,Range XOR in O(1),
+27,27.4.2,Prefix Product,,
+27,27.4.3,Prefix Maximum and Prefix Minimum,,
+27,27.4.4,Prefix Frequency,Counting Occurrences in Ranges,
+27,27.4.5,Difference Arrays,O(1) Range Update,
+27,27.4.6,2D Prefix Sum,Matrix Range Queries,
+27,27.4.7,Sparse Prefix Structures,,
+31,31.4.1,Exact Value Search,,
+31,31.4.2,Lower Bound,First Position Where Value Could Be Inserted,
+31,31.4.3,Upper Bound,Last Valid Position,
+31,31.4.4,First True / Last True,Binary Search on a Predicate,
+31,31.4.5,Binary Search on Answer,Parametric Search,
+31,31.4.6,Continuous Binary Search,On Real-Valued Domains,
+31,31.4.7,Rotated Sorted Array Search,,
+31,31.4.8,Peak Finding,Finding Local Maximum,
+31,31.4.9,Ternary Search,Unimodal Function Optimization,
+32,32.5.1,Binary Splitting,,
+32,32.5.2,Ternary Splitting,,
+32,32.5.3,Recursive Partitioning,,
+36,36.4.1,Opposite-End Pointers,Sorted Array Pair Problems,
+36,36.4.2,Same-Direction Pointers,Partitioning and Deduplication,
+36,36.4.3,Fast-Slow Pointers,Floyd's Cycle Detection (see Ch.38),
+36,36.4.4,K Pointers,"Three Sum, Four Sum, Generalized K Sum",
+37,37.4.1,Fixed-Length Window,Pattern29,29
+37,37.4.2,Variable-Length Window,Shrink on Constraint Violation — Pattern30,30
+37,37.4.3,At-Most-K Window,Pattern30,30
+37,37.4.4,Exactly-K Window,At-Most-K Minus At-Most-(K-1) — Pattern30,30
+37,37.4.5,Distinct-Element Window,Pattern30,30
+37,37.4.6,Character Frequency Matching,Pattern31,31
+37,37.4.7,Monotonic Window,Rolling Max/Min — Pattern32,32
+37,37.4.8,Rolling Hash Window,Pattern89,89
+45,45.6.1,Binary Heap,,
+45,45.6.2,Binomial Heap,Mergeable Heaps,
+45,45.6.3,Fibonacci Heap,O(1) Amortized Decrease-Key,
+45,45.6.4,Pairing Heap,Practical Fibonacci Alternative,
+45,45.6.5,Leftist Heap,Merge-Oriented,
+45,45.6.6,D-ary Heap,Tunable Branching Factor,
+54,54.4.1,Standard Trie,One Node Per Character,
+54,54.4.2,Compressed Trie,Merge Single-Child Chains,
+54,54.4.3,Radix Trie / Patricia Trie,Compressed to Practical Minimum,
+54,54.4.4,Ternary Search Trie,"Three Children: Less, Equal, Greater",
+54,54.4.5,XOR Trie,Binary Trie for Bitwise Maximum XOR Problems,
+55,55.5.1,"Range Update, Point Query BIT",,
+55,55.5.2,"Range Update, Range Query BIT",,
+55,55.5.3,2D Fenwick Tree,Matrix Updates and Queries,
+55,55.5.4,Order-Statistic BIT,,
+56,56.5.1,Lazy Propagation,"Defer Range Updates, Apply When Needed, O(log N)",
+56,56.5.2,Persistent Segment Tree,"Immutable Versions, O(log N) Per Version",
+56,56.5.3,Dynamic Segment Tree,Allocate Nodes on Demand for Sparse Ranges,
+56,56.5.4,Merge Sort Tree,Sorted Lists at Each Node for Order Statistics,
+56,56.5.5,Li Chao Tree,Optimal Line at Any Query Point,
+56,56.5.6,Segment Tree Beats,Complex Conditional Range Updates,
+59,59.4.1,Multi-Source BFS,Multiple Starting Points Simultaneously,
+59,59.4.2,0-1 BFS,"Edge Weights of Only 0 or 1, Deque-Based",
+59,59.4.3,Bidirectional BFS,"Meet in the Middle, Halves Search Space",
+68,68.7.1,Subset Generation,Pattern67,67
+68,68.7.2,Permutation Generation,Pattern68,68
+68,68.7.3,Combination Sum,Pattern69,69
+68,68.7.4,Parentheses Generation,Pattern70,70
+68,68.7.5,Word Search / Grid Path,Pattern71,71
+68,68.7.6,Palindrome Partitioning,Pattern72,72
+68,68.7.7,N-Queens / Constraint Satisfaction,Pattern73,73
+73,73.4.1,0/1 Knapsack,Each Item Used At Most Once — Pattern77,77
+73,73.4.2,Unbounded Knapsack,Items Can Be Reused Infinitely — Pattern78,78
+73,73.4.3,Bounded Knapsack,Each Item Has a Count Limit,
+73,73.4.4,Fractional Knapsack,"Greedy Solution, Not DP",
+73,73.4.5,Multiple Knapsack,Multiple Bins,
+73,73.4.6,2D Knapsack,Two Simultaneous Constraints,
+73,73.4.7,Grouped Knapsack,"Items in Groups, Choose One Per Group",
+103,103.6.1,Batch Gradient Descent,Full Dataset Per Step,
+103,103.6.2,Stochastic Gradient Descent (SGD),One Sample Per Step,
+103,103.6.3,Mini-Batch Gradient Descent,Balance of Both,
+103,103.6.4,Momentum,Accumulating Velocity Across Steps,
+103,103.6.5,Adam,Adaptive Learning Rates Per Parameter,
+103,103.6.6,RMSProp,Root Mean Square Propagation,

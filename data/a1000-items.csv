@@ -1,0 +1,1001 @@
+item_id,category_no,category,subcategory,name
+A1000-0001,1,Array Manipulation,Two Pointers & Sliding Window,Opposite-end two pointers
+A1000-0002,1,Array Manipulation,Two Pointers & Sliding Window,Fast and slow pointers
+A1000-0003,1,Array Manipulation,Two Pointers & Sliding Window,Remove duplicates from sorted array
+A1000-0004,1,Array Manipulation,Two Pointers & Sliding Window,Move zeroes to end
+A1000-0005,1,Array Manipulation,Two Pointers & Sliding Window,Container with most water
+A1000-0006,1,Array Manipulation,Two Pointers & Sliding Window,Three-sum sorted scan
+A1000-0007,1,Array Manipulation,Two Pointers & Sliding Window,Four-sum via two-sum reduction
+A1000-0008,1,Array Manipulation,Two Pointers & Sliding Window,Fixed-size sliding window
+A1000-0009,1,Array Manipulation,Two Pointers & Sliding Window,Variable-size sliding window
+A1000-0010,1,Array Manipulation,Two Pointers & Sliding Window,Longest subarray with at most K distinct
+A1000-0011,1,Array Manipulation,Two Pointers & Sliding Window,Minimum window containing target
+A1000-0012,1,Array Manipulation,Two Pointers & Sliding Window,Sliding window maximum (monotonic deque)
+A1000-0013,1,Array Manipulation,Two Pointers & Sliding Window,Sliding window median
+A1000-0014,1,Array Manipulation,Two Pointers & Sliding Window,Subarrays with product less than K
+A1000-0015,1,Array Manipulation,Two Pointers & Sliding Window,Max consecutive ones with K flips
+A1000-0016,1,Array Manipulation,Two Pointers & Sliding Window,Fruit into baskets
+A1000-0017,1,Array Manipulation,Two Pointers & Sliding Window,Longest repeating character replacement
+A1000-0018,1,Array Manipulation,Two Pointers & Sliding Window,Trapping rain water two-pointer
+A1000-0019,1,Array Manipulation,Two Pointers & Sliding Window,Merge two sorted arrays in place
+A1000-0020,1,Array Manipulation,Two Pointers & Sliding Window,Dutch national flag partition
+A1000-0021,1,Array Manipulation,Prefix Sums & Intervals,Prefix sum array
+A1000-0022,1,Array Manipulation,Prefix Sums & Intervals,Prefix sum with hash map
+A1000-0023,1,Array Manipulation,Prefix Sums & Intervals,Subarray sum equals K
+A1000-0024,1,Array Manipulation,Prefix Sums & Intervals,Subarray sum divisible by K
+A1000-0025,1,Array Manipulation,Prefix Sums & Intervals,Range sum query immutable
+A1000-0026,1,Array Manipulation,Prefix Sums & Intervals,2D prefix sum
+A1000-0027,1,Array Manipulation,Prefix Sums & Intervals,Difference array range update
+A1000-0028,1,Array Manipulation,Prefix Sums & Intervals,Car pooling via difference array
+A1000-0029,1,Array Manipulation,Prefix Sums & Intervals,Meeting rooms sweep line
+A1000-0030,1,Array Manipulation,Prefix Sums & Intervals,Merge intervals
+A1000-0031,1,Array Manipulation,Prefix Sums & Intervals,Insert interval
+A1000-0032,1,Array Manipulation,Prefix Sums & Intervals,Interval list intersection
+A1000-0033,1,Array Manipulation,Prefix Sums & Intervals,Non-overlapping intervals removal
+A1000-0034,1,Array Manipulation,Prefix Sums & Intervals,Minimum arrows to burst balloons
+A1000-0035,1,Array Manipulation,Prefix Sums & Intervals,Employee free time
+A1000-0036,1,Array Manipulation,Prefix Sums & Intervals,Skyline sweep line
+A1000-0037,1,Array Manipulation,Prefix Sums & Intervals,Prefix product excluding self
+A1000-0038,1,Array Manipulation,Prefix Sums & Intervals,Prefix XOR queries
+A1000-0039,1,Array Manipulation,Prefix Sums & Intervals,Running max/min arrays
+A1000-0040,1,Array Manipulation,Prefix Sums & Intervals,Maximum subarray (Kadane)
+A1000-0041,1,Array Manipulation,In-place & Matrix,Cyclic sort
+A1000-0042,1,Array Manipulation,In-place & Matrix,Find missing number by index marking
+A1000-0043,1,Array Manipulation,In-place & Matrix,Find duplicate via Floyd cycle
+A1000-0044,1,Array Manipulation,In-place & Matrix,Array rotation by reversal
+A1000-0045,1,Array Manipulation,In-place & Matrix,Next permutation
+A1000-0046,1,Array Manipulation,In-place & Matrix,Reverse in place
+A1000-0047,1,Array Manipulation,In-place & Matrix,Spiral matrix traversal
+A1000-0048,1,Array Manipulation,In-place & Matrix,Rotate image in place
+A1000-0049,1,Array Manipulation,In-place & Matrix,Set matrix zeroes
+A1000-0050,1,Array Manipulation,In-place & Matrix,Diagonal traversal
+A1000-0051,1,Array Manipulation,In-place & Matrix,Search sorted 2D matrix staircase
+A1000-0052,1,Array Manipulation,In-place & Matrix,Game of life in place
+A1000-0053,1,Array Manipulation,In-place & Matrix,Pascal's triangle rows
+A1000-0054,1,Array Manipulation,In-place & Matrix,Boyer-Moore majority vote
+A1000-0055,1,Array Manipulation,In-place & Matrix,Majority element n/3
+A1000-0056,1,Array Manipulation,In-place & Matrix,Product of array except self
+A1000-0057,1,Array Manipulation,In-place & Matrix,Fisher-Yates shuffle array
+A1000-0058,1,Array Manipulation,In-place & Matrix,Sort colors by counting
+A1000-0059,1,Array Manipulation,In-place & Matrix,First missing positive
+A1000-0060,1,Array Manipulation,In-place & Matrix,Rearrange by alternating sign
+A1000-0061,2,Searching & Sorting,Binary Search,Classic binary search
+A1000-0062,2,Searching & Sorting,Binary Search,Lower bound
+A1000-0063,2,Searching & Sorting,Binary Search,Upper bound
+A1000-0064,2,Searching & Sorting,Binary Search,First and last position
+A1000-0065,2,Searching & Sorting,Binary Search,Search in rotated array
+A1000-0066,2,Searching & Sorting,Binary Search,Rotated array with duplicates
+A1000-0067,2,Searching & Sorting,Binary Search,Find peak element
+A1000-0068,2,Searching & Sorting,Binary Search,Minimum in rotated array
+A1000-0069,2,Searching & Sorting,Binary Search,Search insert position
+A1000-0070,2,Searching & Sorting,Binary Search,Square root by binary search
+A1000-0071,2,Searching & Sorting,Binary Search,Binary search on answer (capacity)
+A1000-0072,2,Searching & Sorting,Binary Search,Koko eating bananas
+A1000-0073,2,Searching & Sorting,Binary Search,Split array largest sum
+A1000-0074,2,Searching & Sorting,Binary Search,Median of two sorted arrays
+A1000-0075,2,Searching & Sorting,Binary Search,Kth smallest in sorted matrix
+A1000-0076,2,Searching & Sorting,Binary Search,Aggressive cows placement
+A1000-0077,2,Searching & Sorting,Binary Search,Allocate books
+A1000-0078,2,Searching & Sorting,Binary Search,Find K closest elements
+A1000-0079,2,Searching & Sorting,Binary Search,Binary search on real numbers
+A1000-0080,2,Searching & Sorting,Binary Search,Exponential search
+A1000-0081,2,Searching & Sorting,Sorting Algorithms,Bubble sort
+A1000-0082,2,Searching & Sorting,Sorting Algorithms,Insertion sort
+A1000-0083,2,Searching & Sorting,Sorting Algorithms,Selection sort
+A1000-0084,2,Searching & Sorting,Sorting Algorithms,Merge sort
+A1000-0085,2,Searching & Sorting,Sorting Algorithms,Quick sort (Lomuto)
+A1000-0086,2,Searching & Sorting,Sorting Algorithms,Quick sort (Hoare)
+A1000-0087,2,Searching & Sorting,Sorting Algorithms,Randomized quicksort
+A1000-0088,2,Searching & Sorting,Sorting Algorithms,Three-way quicksort
+A1000-0089,2,Searching & Sorting,Sorting Algorithms,Heap sort
+A1000-0090,2,Searching & Sorting,Sorting Algorithms,Counting sort
+A1000-0091,2,Searching & Sorting,Sorting Algorithms,Radix sort (LSD)
+A1000-0092,2,Searching & Sorting,Sorting Algorithms,Bucket sort
+A1000-0093,2,Searching & Sorting,Sorting Algorithms,Shell sort
+A1000-0094,2,Searching & Sorting,Sorting Algorithms,Tim sort runs
+A1000-0095,2,Searching & Sorting,Sorting Algorithms,Intro sort
+A1000-0096,2,Searching & Sorting,Sorting Algorithms,Cycle sort
+A1000-0097,2,Searching & Sorting,Sorting Algorithms,Bitonic sort
+A1000-0098,2,Searching & Sorting,Sorting Algorithms,Pancake sort
+A1000-0099,2,Searching & Sorting,Sorting Algorithms,Odd-even sort
+A1000-0100,2,Searching & Sorting,Sorting Algorithms,External merge sort
+A1000-0101,2,Searching & Sorting,Selection & Order Statistics,Quickselect
+A1000-0102,2,Searching & Sorting,Selection & Order Statistics,Median of medians
+A1000-0103,2,Searching & Sorting,Selection & Order Statistics,Kth largest via heap
+A1000-0104,2,Searching & Sorting,Selection & Order Statistics,Top K frequent elements
+A1000-0105,2,Searching & Sorting,Selection & Order Statistics,Kth smallest pair distance
+A1000-0106,2,Searching & Sorting,Selection & Order Statistics,Median maintenance with two heaps
+A1000-0107,2,Searching & Sorting,Selection & Order Statistics,Count inversions with merge sort
+A1000-0108,2,Searching & Sorting,Selection & Order Statistics,Reverse pairs
+A1000-0109,2,Searching & Sorting,Selection & Order Statistics,Count smaller numbers after self
+A1000-0110,2,Searching & Sorting,Selection & Order Statistics,Merge K sorted arrays
+A1000-0111,2,Searching & Sorting,Selection & Order Statistics,Sort by custom comparator
+A1000-0112,2,Searching & Sorting,Selection & Order Statistics,Largest number by concatenation
+A1000-0113,2,Searching & Sorting,Selection & Order Statistics,Sort characters by frequency
+A1000-0114,2,Searching & Sorting,Selection & Order Statistics,Wiggle sort
+A1000-0115,2,Searching & Sorting,Selection & Order Statistics,H-index
+A1000-0116,2,Searching & Sorting,Selection & Order Statistics,Relative sort order
+A1000-0117,2,Searching & Sorting,Selection & Order Statistics,Meeting scheduling by sorting
+A1000-0118,2,Searching & Sorting,Selection & Order Statistics,Interval scheduling sorted by end
+A1000-0119,2,Searching & Sorting,Selection & Order Statistics,Sort a nearly sorted array
+A1000-0120,2,Searching & Sorting,Selection & Order Statistics,Minimum swaps to sort
+A1000-0121,3,Linked Lists,Linked List Patterns,Reverse list iteratively
+A1000-0122,3,Linked Lists,Linked List Patterns,Reverse list recursively
+A1000-0123,3,Linked Lists,Linked List Patterns,Reverse in groups of K
+A1000-0124,3,Linked Lists,Linked List Patterns,Reverse between positions
+A1000-0125,3,Linked Lists,Linked List Patterns,Detect cycle (Floyd)
+A1000-0126,3,Linked Lists,Linked List Patterns,Find cycle start
+A1000-0127,3,Linked Lists,Linked List Patterns,Middle node slow-fast
+A1000-0128,3,Linked Lists,Linked List Patterns,Nth node from end
+A1000-0129,3,Linked Lists,Linked List Patterns,Merge two sorted lists
+A1000-0130,3,Linked Lists,Linked List Patterns,Merge K sorted lists
+A1000-0131,3,Linked Lists,Linked List Patterns,Sort list with merge sort
+A1000-0132,3,Linked Lists,Linked List Patterns,Remove duplicates from sorted list
+A1000-0133,3,Linked Lists,Linked List Patterns,Delete node given only the node
+A1000-0134,3,Linked Lists,Linked List Patterns,Palindrome linked list
+A1000-0135,3,Linked Lists,Linked List Patterns,Intersection of two lists
+A1000-0136,3,Linked Lists,Linked List Patterns,Add two numbers as lists
+A1000-0137,3,Linked Lists,Linked List Patterns,Reorder list
+A1000-0138,3,Linked Lists,Linked List Patterns,Partition list around value
+A1000-0139,3,Linked Lists,Linked List Patterns,Copy list with random pointer
+A1000-0140,3,Linked Lists,Linked List Patterns,Flatten multilevel list
+A1000-0141,4,Stacks & Queues,Stack Patterns,Balanced parentheses
+A1000-0142,4,Stacks & Queues,Stack Patterns,Min stack
+A1000-0143,4,Stacks & Queues,Stack Patterns,Max stack
+A1000-0144,4,Stacks & Queues,Stack Patterns,Evaluate reverse Polish notation
+A1000-0145,4,Stacks & Queues,Stack Patterns,Infix to postfix (shunting-yard)
+A1000-0146,4,Stacks & Queues,Stack Patterns,Basic calculator
+A1000-0147,4,Stacks & Queues,Stack Patterns,Decode string
+A1000-0148,4,Stacks & Queues,Stack Patterns,Simplify path
+A1000-0149,4,Stacks & Queues,Stack Patterns,Next greater element
+A1000-0150,4,Stacks & Queues,Stack Patterns,Next smaller element
+A1000-0151,4,Stacks & Queues,Stack Patterns,Daily temperatures
+A1000-0152,4,Stacks & Queues,Stack Patterns,Largest rectangle in histogram
+A1000-0153,4,Stacks & Queues,Stack Patterns,Maximal rectangle
+A1000-0154,4,Stacks & Queues,Stack Patterns,Stock span
+A1000-0155,4,Stacks & Queues,Stack Patterns,Remove K digits
+A1000-0156,4,Stacks & Queues,Stack Patterns,Remove duplicate letters
+A1000-0157,4,Stacks & Queues,Stack Patterns,132 pattern
+A1000-0158,4,Stacks & Queues,Stack Patterns,Asteroid collision
+A1000-0159,4,Stacks & Queues,Stack Patterns,Validate stack sequences
+A1000-0160,4,Stacks & Queues,Stack Patterns,Sum of subarray minimums
+A1000-0161,4,Stacks & Queues,Queues & Deques,BFS queue template
+A1000-0162,4,Stacks & Queues,Queues & Deques,Queue using two stacks
+A1000-0163,4,Stacks & Queues,Queues & Deques,Stack using two queues
+A1000-0164,4,Stacks & Queues,Queues & Deques,Circular queue
+A1000-0165,4,Stacks & Queues,Queues & Deques,Sliding window max with deque
+A1000-0166,4,Stacks & Queues,Queues & Deques,Shortest subarray with sum at least K
+A1000-0167,4,Stacks & Queues,Queues & Deques,Jump game VI with deque
+A1000-0168,4,Stacks & Queues,Queues & Deques,Moving average from stream
+A1000-0169,4,Stacks & Queues,Queues & Deques,Hit counter
+A1000-0170,4,Stacks & Queues,Queues & Deques,Task scheduler with cooldown
+A1000-0171,4,Stacks & Queues,Queues & Deques,Rotting oranges multi-source BFS
+A1000-0172,4,Stacks & Queues,Queues & Deques,0-1 BFS with deque
+A1000-0173,4,Stacks & Queues,Queues & Deques,Number of recent calls
+A1000-0174,4,Stacks & Queues,Queues & Deques,Design snake game
+A1000-0175,4,Stacks & Queues,Queues & Deques,Deque palindrome checker
+A1000-0176,4,Stacks & Queues,Queues & Deques,Josephus queue simulation
+A1000-0177,4,Stacks & Queues,Queues & Deques,Generate binary numbers with queue
+A1000-0178,4,Stacks & Queues,Queues & Deques,Perfect squares BFS
+A1000-0179,4,Stacks & Queues,Queues & Deques,Word ladder BFS
+A1000-0180,4,Stacks & Queues,Queues & Deques,Open the lock BFS
+A1000-0181,5,Trees,Tree Traversals & Recursion,Inorder traversal
+A1000-0182,5,Trees,Tree Traversals & Recursion,Preorder traversal
+A1000-0183,5,Trees,Tree Traversals & Recursion,Postorder traversal
+A1000-0184,5,Trees,Tree Traversals & Recursion,Level order traversal
+A1000-0185,5,Trees,Tree Traversals & Recursion,Zigzag level order
+A1000-0186,5,Trees,Tree Traversals & Recursion,Morris traversal
+A1000-0187,5,Trees,Tree Traversals & Recursion,Iterative traversal with stack
+A1000-0188,5,Trees,Tree Traversals & Recursion,Vertical order traversal
+A1000-0189,5,Trees,Tree Traversals & Recursion,Boundary traversal
+A1000-0190,5,Trees,Tree Traversals & Recursion,Right side view
+A1000-0191,5,Trees,Tree Traversals & Recursion,Maximum depth
+A1000-0192,5,Trees,Tree Traversals & Recursion,Minimum depth
+A1000-0193,5,Trees,Tree Traversals & Recursion,Diameter of tree
+A1000-0194,5,Trees,Tree Traversals & Recursion,Invert tree
+A1000-0195,5,Trees,Tree Traversals & Recursion,Symmetric tree
+A1000-0196,5,Trees,Tree Traversals & Recursion,Same tree
+A1000-0197,5,Trees,Tree Traversals & Recursion,Subtree of another tree
+A1000-0198,5,Trees,Tree Traversals & Recursion,Path sum
+A1000-0199,5,Trees,Tree Traversals & Recursion,Path sum III with prefix sums
+A1000-0200,5,Trees,Tree Traversals & Recursion,Binary tree maximum path sum
+A1000-0201,5,Trees,BST & Construction,BST insert
+A1000-0202,5,Trees,BST & Construction,BST delete
+A1000-0203,5,Trees,BST & Construction,Validate BST
+A1000-0204,5,Trees,BST & Construction,Kth smallest in BST
+A1000-0205,5,Trees,BST & Construction,LCA in BST
+A1000-0206,5,Trees,BST & Construction,Inorder successor
+A1000-0207,5,Trees,BST & Construction,Sorted array to balanced BST
+A1000-0208,5,Trees,BST & Construction,Build from preorder and inorder
+A1000-0209,5,Trees,BST & Construction,Build from inorder and postorder
+A1000-0210,5,Trees,BST & Construction,Build BST from preorder
+A1000-0211,5,Trees,BST & Construction,Serialize and deserialize tree
+A1000-0212,5,Trees,BST & Construction,Recover BST swapped nodes
+A1000-0213,5,Trees,BST & Construction,BST iterator
+A1000-0214,5,Trees,BST & Construction,Two sum in BST
+A1000-0215,5,Trees,BST & Construction,Range sum of BST
+A1000-0216,5,Trees,BST & Construction,Trim BST
+A1000-0217,5,Trees,BST & Construction,Unique BSTs (Catalan)
+A1000-0218,5,Trees,BST & Construction,Closest value in BST
+A1000-0219,5,Trees,BST & Construction,Flatten tree to list
+A1000-0220,5,Trees,BST & Construction,Convert BST to greater tree
+A1000-0221,5,Trees,Tree DP & LCA,LCA by recursion
+A1000-0222,5,Trees,Tree DP & LCA,LCA by binary lifting
+A1000-0223,5,Trees,Tree DP & LCA,LCA by Euler tour and RMQ
+A1000-0224,5,Trees,Tree DP & LCA,House robber III
+A1000-0225,5,Trees,Tree DP & LCA,Longest univalue path
+A1000-0226,5,Trees,Tree DP & LCA,Tree diameter by two BFS
+A1000-0227,5,Trees,Tree DP & LCA,Count good nodes
+A1000-0228,5,Trees,Tree DP & LCA,Sum root-to-leaf numbers
+A1000-0229,5,Trees,Tree DP & LCA,Binary tree cameras
+A1000-0230,5,Trees,Tree DP & LCA,Distribute coins in tree
+A1000-0231,5,Trees,Tree DP & LCA,Subtree sums with rerooting
+A1000-0232,5,Trees,Tree DP & LCA,Sum of distances in tree
+A1000-0233,5,Trees,Tree DP & LCA,Tree centroid
+A1000-0234,5,Trees,Tree DP & LCA,Centroid decomposition
+A1000-0235,5,Trees,Tree DP & LCA,Heavy-light decomposition
+A1000-0236,5,Trees,Tree DP & LCA,Tree isomorphism hashing
+A1000-0237,5,Trees,Tree DP & LCA,Euler tour flattening
+A1000-0238,5,Trees,Tree DP & LCA,Path queries with HLD
+A1000-0239,5,Trees,Tree DP & LCA,Tree knapsack DP
+A1000-0240,5,Trees,Tree DP & LCA,Diameter via DP
+A1000-0241,5,Trees,Advanced Trees,AVL rotations
+A1000-0242,5,Trees,Advanced Trees,Red-black tree
+A1000-0243,5,Trees,Advanced Trees,Treap
+A1000-0244,5,Trees,Advanced Trees,Splay tree
+A1000-0245,5,Trees,Advanced Trees,B-tree
+A1000-0246,5,Trees,Advanced Trees,B+ tree
+A1000-0247,5,Trees,Advanced Trees,2-3 tree
+A1000-0248,5,Trees,Advanced Trees,Scapegoat tree
+A1000-0249,5,Trees,Advanced Trees,Skip list
+A1000-0250,5,Trees,Advanced Trees,Order statistic tree
+A1000-0251,5,Trees,Advanced Trees,Interval tree
+A1000-0252,5,Trees,Advanced Trees,Segment tree
+A1000-0253,5,Trees,Advanced Trees,Segment tree with lazy propagation
+A1000-0254,5,Trees,Advanced Trees,Merge sort tree
+A1000-0255,5,Trees,Advanced Trees,Persistent segment tree
+A1000-0256,5,Trees,Advanced Trees,Fenwick tree
+A1000-0257,5,Trees,Advanced Trees,2D Fenwick tree
+A1000-0258,5,Trees,Advanced Trees,Sparse table
+A1000-0259,5,Trees,Advanced Trees,K-d tree
+A1000-0260,5,Trees,Advanced Trees,Quadtree
+A1000-0261,6,Graphs,Graph Traversal,DFS recursive
+A1000-0262,6,Graphs,Graph Traversal,DFS iterative
+A1000-0263,6,Graphs,Graph Traversal,BFS by levels
+A1000-0264,6,Graphs,Graph Traversal,Connected components
+A1000-0265,6,Graphs,Graph Traversal,Number of islands
+A1000-0266,6,Graphs,Graph Traversal,Flood fill
+A1000-0267,6,Graphs,Graph Traversal,Clone graph
+A1000-0268,6,Graphs,Graph Traversal,Bipartite check
+A1000-0269,6,Graphs,Graph Traversal,Cycle detection (undirected)
+A1000-0270,6,Graphs,Graph Traversal,"Cycle detection (directed, colors)"
+A1000-0271,6,Graphs,Graph Traversal,Path existence
+A1000-0272,6,Graphs,Graph Traversal,All paths source to target
+A1000-0273,6,Graphs,Graph Traversal,Surrounded regions
+A1000-0274,6,Graphs,Graph Traversal,Pacific Atlantic water flow
+A1000-0275,6,Graphs,Graph Traversal,Course schedule detection
+A1000-0276,6,Graphs,Graph Traversal,Word ladder graph
+A1000-0277,6,Graphs,Graph Traversal,Shortest path in unweighted graph
+A1000-0278,6,Graphs,Graph Traversal,Multi-source BFS
+A1000-0279,6,Graphs,Graph Traversal,Bidirectional BFS
+A1000-0280,6,Graphs,Graph Traversal,Grid DFS with visited set
+A1000-0281,6,Graphs,Shortest Paths,Dijkstra with heap
+A1000-0282,6,Graphs,Shortest Paths,Dijkstra on grid
+A1000-0283,6,Graphs,Shortest Paths,Bellman-Ford
+A1000-0284,6,Graphs,Shortest Paths,SPFA
+A1000-0285,6,Graphs,Shortest Paths,Floyd-Warshall
+A1000-0286,6,Graphs,Shortest Paths,Johnson's algorithm
+A1000-0287,6,Graphs,Shortest Paths,A* search
+A1000-0288,6,Graphs,Shortest Paths,0-1 BFS
+A1000-0289,6,Graphs,Shortest Paths,Dial's algorithm
+A1000-0290,6,Graphs,Shortest Paths,Negative cycle detection
+A1000-0291,6,Graphs,Shortest Paths,Cheapest flights within K stops
+A1000-0292,6,Graphs,Shortest Paths,Network delay time
+A1000-0293,6,Graphs,Shortest Paths,Path with minimum effort
+A1000-0294,6,Graphs,Shortest Paths,Swim in rising water
+A1000-0295,6,Graphs,Shortest Paths,Bidirectional Dijkstra
+A1000-0296,6,Graphs,Shortest Paths,Shortest path in DAG
+A1000-0297,6,Graphs,Shortest Paths,K shortest paths (Yen)
+A1000-0298,6,Graphs,Shortest Paths,Shortest path with extra state
+A1000-0299,6,Graphs,Shortest Paths,Minimum cost path with fuel
+A1000-0300,6,Graphs,Shortest Paths,Reachability by transitive closure
+A1000-0301,6,Graphs,Topological Sort & DAGs,Kahn's algorithm
+A1000-0302,6,Graphs,Topological Sort & DAGs,DFS topological sort
+A1000-0303,6,Graphs,Topological Sort & DAGs,Course schedule II
+A1000-0304,6,Graphs,Topological Sort & DAGs,Alien dictionary
+A1000-0305,6,Graphs,Topological Sort & DAGs,Parallel courses
+A1000-0306,6,Graphs,Topological Sort & DAGs,Longest path in DAG
+A1000-0307,6,Graphs,Topological Sort & DAGs,Build order with dependencies
+A1000-0308,6,Graphs,Topological Sort & DAGs,Critical path method
+A1000-0309,6,Graphs,Topological Sort & DAGs,Cycle detection via toposort
+A1000-0310,6,Graphs,Topological Sort & DAGs,Lexicographically smallest topological order
+A1000-0311,6,Graphs,Topological Sort & DAGs,All topological orders
+A1000-0312,6,Graphs,Topological Sort & DAGs,Sequence reconstruction
+A1000-0313,6,Graphs,Topological Sort & DAGs,Minimum height trees
+A1000-0314,6,Graphs,Topological Sort & DAGs,Task ordering with dependencies
+A1000-0315,6,Graphs,Topological Sort & DAGs,Eventual safe states
+A1000-0316,6,Graphs,Topological Sort & DAGs,Counting paths in DAG
+A1000-0317,6,Graphs,Topological Sort & DAGs,Transitive reduction
+A1000-0318,6,Graphs,Topological Sort & DAGs,Condensation DAG
+A1000-0319,6,Graphs,Topological Sort & DAGs,Toposort on reversed graph
+A1000-0320,6,Graphs,Topological Sort & DAGs,Install order resolution
+A1000-0321,6,Graphs,Union-Find & Spanning Trees,Union-find with path compression
+A1000-0322,6,Graphs,Union-Find & Spanning Trees,Union by rank
+A1000-0323,6,Graphs,Union-Find & Spanning Trees,Kruskal MST
+A1000-0324,6,Graphs,Union-Find & Spanning Trees,Prim MST
+A1000-0325,6,Graphs,Union-Find & Spanning Trees,Boruvka MST
+A1000-0326,6,Graphs,Union-Find & Spanning Trees,Redundant connection
+A1000-0327,6,Graphs,Union-Find & Spanning Trees,Accounts merge
+A1000-0328,6,Graphs,Union-Find & Spanning Trees,Number of provinces
+A1000-0329,6,Graphs,Union-Find & Spanning Trees,Dynamic connectivity offline
+A1000-0330,6,Graphs,Union-Find & Spanning Trees,Satisfiability of equality equations
+A1000-0331,6,Graphs,Union-Find & Spanning Trees,Min cost to connect points
+A1000-0332,6,Graphs,Union-Find & Spanning Trees,Critical and pseudo-critical MST edges
+A1000-0333,6,Graphs,Union-Find & Spanning Trees,Weighted union-find
+A1000-0334,6,Graphs,Union-Find & Spanning Trees,Offline connectivity queries
+A1000-0335,6,Graphs,Union-Find & Spanning Trees,Bridges in graph
+A1000-0336,6,Graphs,Union-Find & Spanning Trees,Articulation points
+A1000-0337,6,Graphs,Union-Find & Spanning Trees,Second best MST
+A1000-0338,6,Graphs,Union-Find & Spanning Trees,Union-find with rollback
+A1000-0339,6,Graphs,Union-Find & Spanning Trees,Largest component by common factor
+A1000-0340,6,Graphs,Union-Find & Spanning Trees,Swim via union-find
+A1000-0341,6,Graphs,SCC & Network Flow,Kosaraju SCC
+A1000-0342,6,Graphs,SCC & Network Flow,Tarjan SCC
+A1000-0343,6,Graphs,SCC & Network Flow,2-SAT
+A1000-0344,6,Graphs,SCC & Network Flow,Ford-Fulkerson
+A1000-0345,6,Graphs,SCC & Network Flow,Edmonds-Karp
+A1000-0346,6,Graphs,SCC & Network Flow,Dinic's algorithm
+A1000-0347,6,Graphs,SCC & Network Flow,Push-relabel
+A1000-0348,6,Graphs,SCC & Network Flow,Min-cut from max-flow
+A1000-0349,6,Graphs,SCC & Network Flow,Bipartite matching (Kuhn)
+A1000-0350,6,Graphs,SCC & Network Flow,Hopcroft-Karp
+A1000-0351,6,Graphs,SCC & Network Flow,Hungarian algorithm
+A1000-0352,6,Graphs,SCC & Network Flow,Min-cost max-flow
+A1000-0353,6,Graphs,SCC & Network Flow,Circulation with demands
+A1000-0354,6,Graphs,SCC & Network Flow,Edge-disjoint paths
+A1000-0355,6,Graphs,SCC & Network Flow,Vertex-disjoint paths
+A1000-0356,6,Graphs,SCC & Network Flow,Project selection (closure)
+A1000-0357,6,Graphs,SCC & Network Flow,Gomory-Hu tree
+A1000-0358,6,Graphs,SCC & Network Flow,Stoer-Wagner min cut
+A1000-0359,6,Graphs,SCC & Network Flow,Eulerian path (Hierholzer)
+A1000-0360,6,Graphs,SCC & Network Flow,Chinese postman
+A1000-0361,6,Graphs,Special Graph Problems,Hamiltonian path DP
+A1000-0362,6,Graphs,Special Graph Problems,Travelling salesman bitmask
+A1000-0363,6,Graphs,Special Graph Problems,Graph coloring
+A1000-0364,6,Graphs,Special Graph Problems,Clique finding
+A1000-0365,6,Graphs,Special Graph Problems,Maximum independent set on tree
+A1000-0366,6,Graphs,Special Graph Problems,Vertex cover
+A1000-0367,6,Graphs,Special Graph Problems,Dominating set
+A1000-0368,6,Graphs,Special Graph Problems,Graph isomorphism refinement
+A1000-0369,6,Graphs,Special Graph Problems,Planarity check
+A1000-0370,6,Graphs,Special Graph Problems,Bipartite double cover
+A1000-0371,6,Graphs,Special Graph Problems,Minimum spanning arborescence
+A1000-0372,6,Graphs,Special Graph Problems,Random walks on graphs
+A1000-0373,6,Graphs,Special Graph Problems,PageRank power iteration
+A1000-0374,6,Graphs,Special Graph Problems,Betweenness centrality
+A1000-0375,6,Graphs,Special Graph Problems,Community detection (Louvain)
+A1000-0376,6,Graphs,Special Graph Problems,Graph diameter
+A1000-0377,6,Graphs,Special Graph Problems,Girth of graph
+A1000-0378,6,Graphs,Special Graph Problems,Line graph
+A1000-0379,6,Graphs,Special Graph Problems,Transitive closure with bitsets
+A1000-0380,6,Graphs,Special Graph Problems,Dijkstra on implicit graph
+A1000-0381,7,Dynamic Programming,1D Dynamic Programming,Fibonacci with memo
+A1000-0382,7,Dynamic Programming,1D Dynamic Programming,Climbing stairs
+A1000-0383,7,Dynamic Programming,1D Dynamic Programming,House robber
+A1000-0384,7,Dynamic Programming,1D Dynamic Programming,House robber circular
+A1000-0385,7,Dynamic Programming,1D Dynamic Programming,Min cost climbing stairs
+A1000-0386,7,Dynamic Programming,1D Dynamic Programming,Decode ways
+A1000-0387,7,Dynamic Programming,1D Dynamic Programming,Jump game DP
+A1000-0388,7,Dynamic Programming,1D Dynamic Programming,Jump game II
+A1000-0389,7,Dynamic Programming,1D Dynamic Programming,Maximum product subarray
+A1000-0390,7,Dynamic Programming,1D Dynamic Programming,Longest increasing subsequence O(n^2)
+A1000-0391,7,Dynamic Programming,1D Dynamic Programming,LIS with binary search
+A1000-0392,7,Dynamic Programming,1D Dynamic Programming,Coin change (min coins)
+A1000-0393,7,Dynamic Programming,1D Dynamic Programming,Coin change (ways)
+A1000-0394,7,Dynamic Programming,1D Dynamic Programming,Perfect squares
+A1000-0395,7,Dynamic Programming,1D Dynamic Programming,Word break
+A1000-0396,7,Dynamic Programming,1D Dynamic Programming,Partition equal subset sum
+A1000-0397,7,Dynamic Programming,1D Dynamic Programming,Integer break
+A1000-0398,7,Dynamic Programming,1D Dynamic Programming,Ugly numbers
+A1000-0399,7,Dynamic Programming,1D Dynamic Programming,Tribonacci
+A1000-0400,7,Dynamic Programming,1D Dynamic Programming,Paint fence
+A1000-0401,7,Dynamic Programming,Knapsack Family,0/1 knapsack
+A1000-0402,7,Dynamic Programming,Knapsack Family,Unbounded knapsack
+A1000-0403,7,Dynamic Programming,Knapsack Family,Bounded knapsack with binary splitting
+A1000-0404,7,Dynamic Programming,Knapsack Family,Subset sum
+A1000-0405,7,Dynamic Programming,Knapsack Family,Target sum
+A1000-0406,7,Dynamic Programming,Knapsack Family,Last stone weight II
+A1000-0407,7,Dynamic Programming,Knapsack Family,Ones and zeroes
+A1000-0408,7,Dynamic Programming,Knapsack Family,Multi-dimensional knapsack
+A1000-0409,7,Dynamic Programming,Knapsack Family,Group knapsack
+A1000-0410,7,Dynamic Programming,Knapsack Family,Fractional knapsack contrast
+A1000-0411,7,Dynamic Programming,Knapsack Family,Knapsack with reconstruction
+A1000-0412,7,Dynamic Programming,Knapsack Family,Meet-in-the-middle knapsack
+A1000-0413,7,Dynamic Programming,Knapsack Family,Combination sum IV
+A1000-0414,7,Dynamic Programming,Knapsack Family,Rod cutting
+A1000-0415,7,Dynamic Programming,Knapsack Family,Coin change II
+A1000-0416,7,Dynamic Programming,Knapsack Family,Partition into K subsets
+A1000-0417,7,Dynamic Programming,Knapsack Family,Profitable schemes
+A1000-0418,7,Dynamic Programming,Knapsack Family,Knapsack on tree
+A1000-0419,7,Dynamic Programming,Knapsack Family,Dependency knapsack
+A1000-0420,7,Dynamic Programming,Knapsack Family,Bitset knapsack optimization
+A1000-0421,7,Dynamic Programming,Grid DP,Unique paths
+A1000-0422,7,Dynamic Programming,Grid DP,Unique paths with obstacles
+A1000-0423,7,Dynamic Programming,Grid DP,Minimum path sum
+A1000-0424,7,Dynamic Programming,Grid DP,Triangle minimum path
+A1000-0425,7,Dynamic Programming,Grid DP,Dungeon game
+A1000-0426,7,Dynamic Programming,Grid DP,Cherry pickup
+A1000-0427,7,Dynamic Programming,Grid DP,Maximal square
+A1000-0428,7,Dynamic Programming,Grid DP,Maximal rectangle DP
+A1000-0429,7,Dynamic Programming,Grid DP,Falling path sum
+A1000-0430,7,Dynamic Programming,Grid DP,Minimum falling path
+A1000-0431,7,Dynamic Programming,Grid DP,Out of boundary paths
+A1000-0432,7,Dynamic Programming,Grid DP,Knight probability on board
+A1000-0433,7,Dynamic Programming,Grid DP,Paths count modulo prime
+A1000-0434,7,Dynamic Programming,Grid DP,Gold mine
+A1000-0435,7,Dynamic Programming,Grid DP,Paint house
+A1000-0436,7,Dynamic Programming,Grid DP,Count square submatrices
+A1000-0437,7,Dynamic Programming,Grid DP,Longest increasing path in matrix
+A1000-0438,7,Dynamic Programming,Grid DP,Largest plus sign
+A1000-0439,7,Dynamic Programming,Grid DP,Bomb enemy
+A1000-0440,7,Dynamic Programming,Grid DP,Number of corner rectangles
+A1000-0441,7,Dynamic Programming,String DP,Longest common subsequence
+A1000-0442,7,Dynamic Programming,String DP,Longest common substring
+A1000-0443,7,Dynamic Programming,String DP,Edit distance
+A1000-0444,7,Dynamic Programming,String DP,Longest palindromic subsequence
+A1000-0445,7,Dynamic Programming,String DP,Longest palindromic substring DP
+A1000-0446,7,Dynamic Programming,String DP,Count palindromic substrings
+A1000-0447,7,Dynamic Programming,String DP,Regex matching
+A1000-0448,7,Dynamic Programming,String DP,Wildcard matching
+A1000-0449,7,Dynamic Programming,String DP,Distinct subsequences
+A1000-0450,7,Dynamic Programming,String DP,Interleaving string
+A1000-0451,7,Dynamic Programming,String DP,Shortest common supersequence
+A1000-0452,7,Dynamic Programming,String DP,Minimum ASCII delete sum
+A1000-0453,7,Dynamic Programming,String DP,Scramble string
+A1000-0454,7,Dynamic Programming,String DP,Palindrome partitioning min cuts
+A1000-0455,7,Dynamic Programming,String DP,Longest repeating subsequence
+A1000-0456,7,Dynamic Programming,String DP,Count distinct palindromic subsequences
+A1000-0457,7,Dynamic Programming,String DP,Make palindrome by insertions
+A1000-0458,7,Dynamic Programming,String DP,Uncrossed lines
+A1000-0459,7,Dynamic Programming,String DP,Word break II
+A1000-0460,7,Dynamic Programming,String DP,Longest string chain
+A1000-0461,7,Dynamic Programming,Interval DP,Matrix chain multiplication
+A1000-0462,7,Dynamic Programming,Interval DP,Burst balloons
+A1000-0463,7,Dynamic Programming,Interval DP,Optimal BST
+A1000-0464,7,Dynamic Programming,Interval DP,Minimum cost to merge stones
+A1000-0465,7,Dynamic Programming,Interval DP,Strange printer
+A1000-0466,7,Dynamic Programming,Interval DP,Remove boxes
+A1000-0467,7,Dynamic Programming,Interval DP,Palindrome removal
+A1000-0468,7,Dynamic Programming,Interval DP,Guess number higher or lower II
+A1000-0469,7,Dynamic Programming,Interval DP,Stone game
+A1000-0470,7,Dynamic Programming,Interval DP,Predict the winner
+A1000-0471,7,Dynamic Programming,Interval DP,Minimum score triangulation
+A1000-0472,7,Dynamic Programming,Interval DP,Boolean parenthesization
+A1000-0473,7,Dynamic Programming,Interval DP,Cutting sticks
+A1000-0474,7,Dynamic Programming,Interval DP,Zuma game
+A1000-0475,7,Dynamic Programming,Interval DP,Merge stones with K piles
+A1000-0476,7,Dynamic Programming,Interval DP,Egg drop
+A1000-0477,7,Dynamic Programming,Interval DP,Unique BST count
+A1000-0478,7,Dynamic Programming,Interval DP,Polygon triangulation
+A1000-0479,7,Dynamic Programming,Interval DP,Longest valid parentheses
+A1000-0480,7,Dynamic Programming,Interval DP,Minimum insertions to balance
+A1000-0481,7,Dynamic Programming,Bitmask DP,Travelling salesman DP
+A1000-0482,7,Dynamic Programming,Bitmask DP,Subset enumeration 3^n
+A1000-0483,7,Dynamic Programming,Bitmask DP,Assign tasks to workers
+A1000-0484,7,Dynamic Programming,Bitmask DP,Partition to K equal subsets with mask
+A1000-0485,7,Dynamic Programming,Bitmask DP,Shortest path visiting all nodes
+A1000-0486,7,Dynamic Programming,Bitmask DP,Maximum compatibility score
+A1000-0487,7,Dynamic Programming,Bitmask DP,Beautiful arrangements
+A1000-0488,7,Dynamic Programming,Bitmask DP,Smallest sufficient team
+A1000-0489,7,Dynamic Programming,Bitmask DP,Can I win game
+A1000-0490,7,Dynamic Programming,Bitmask DP,Matchsticks to square
+A1000-0491,7,Dynamic Programming,Bitmask DP,Fair distribution of cookies
+A1000-0492,7,Dynamic Programming,Bitmask DP,Ways to wear different hats
+A1000-0493,7,Dynamic Programming,Bitmask DP,Minimum XOR sum pairing
+A1000-0494,7,Dynamic Programming,Bitmask DP,Maximum students taking exam
+A1000-0495,7,Dynamic Programming,Bitmask DP,Broken profile tiling
+A1000-0496,7,Dynamic Programming,Bitmask DP,Domino tiling profile
+A1000-0497,7,Dynamic Programming,Bitmask DP,Hamiltonian cycle count
+A1000-0498,7,Dynamic Programming,Bitmask DP,Sum over subsets (SOS DP)
+A1000-0499,7,Dynamic Programming,Bitmask DP,Counting set bit transitions
+A1000-0500,7,Dynamic Programming,Bitmask DP,Stickers to spell word
+A1000-0501,7,Dynamic Programming,State Machine & Game DP,Stock buy-sell I
+A1000-0502,7,Dynamic Programming,State Machine & Game DP,Stock with cooldown
+A1000-0503,7,Dynamic Programming,State Machine & Game DP,Stock with fee
+A1000-0504,7,Dynamic Programming,State Machine & Game DP,Stock with at most K transactions
+A1000-0505,7,Dynamic Programming,State Machine & Game DP,Stock with two transactions
+A1000-0506,7,Dynamic Programming,State Machine & Game DP,Stock with infinite transactions
+A1000-0507,7,Dynamic Programming,State Machine & Game DP,Paint house K colors
+A1000-0508,7,Dynamic Programming,State Machine & Game DP,Student attendance record
+A1000-0509,7,Dynamic Programming,State Machine & Game DP,Dice roll with constraints
+A1000-0510,7,Dynamic Programming,State Machine & Game DP,Flip game
+A1000-0511,7,Dynamic Programming,State Machine & Game DP,Stone game II
+A1000-0512,7,Dynamic Programming,State Machine & Game DP,Nim game theory
+A1000-0513,7,Dynamic Programming,State Machine & Game DP,Sprague-Grundy
+A1000-0514,7,Dynamic Programming,State Machine & Game DP,Minimax with memo
+A1000-0515,7,Dynamic Programming,State Machine & Game DP,Alpha-beta pruning
+A1000-0516,7,Dynamic Programming,State Machine & Game DP,Can I win
+A1000-0517,7,Dynamic Programming,State Machine & Game DP,Cat and mouse
+A1000-0518,7,Dynamic Programming,State Machine & Game DP,Predict winner on intervals
+A1000-0519,7,Dynamic Programming,State Machine & Game DP,Coins in a line
+A1000-0520,7,Dynamic Programming,State Machine & Game DP,Divisor game
+A1000-0521,7,Dynamic Programming,Counting & Probability DP,Count paths modulo prime
+A1000-0522,7,Dynamic Programming,Counting & Probability DP,Digit DP
+A1000-0523,7,Dynamic Programming,Counting & Probability DP,Numbers without repeated digits
+A1000-0524,7,Dynamic Programming,Counting & Probability DP,Numbers at most N from digit set
+A1000-0525,7,Dynamic Programming,Counting & Probability DP,Count integers by digit sum
+A1000-0526,7,Dynamic Programming,Counting & Probability DP,Tiling a 2xn board
+A1000-0527,7,Dynamic Programming,Counting & Probability DP,Catalan counting
+A1000-0528,7,Dynamic Programming,Counting & Probability DP,Stirling numbers
+A1000-0529,7,Dynamic Programming,Counting & Probability DP,Partition numbers
+A1000-0530,7,Dynamic Programming,Counting & Probability DP,Derangements
+A1000-0531,7,Dynamic Programming,Counting & Probability DP,Bell numbers
+A1000-0532,7,Dynamic Programming,Counting & Probability DP,Dice probability
+A1000-0533,7,Dynamic Programming,Counting & Probability DP,Soup servings
+A1000-0534,7,Dynamic Programming,Counting & Probability DP,Random walk probability
+A1000-0535,7,Dynamic Programming,Counting & Probability DP,Knight dialer
+A1000-0536,7,Dynamic Programming,Counting & Probability DP,Count vowel permutations
+A1000-0537,7,Dynamic Programming,Counting & Probability DP,Number of music playlists
+A1000-0538,7,Dynamic Programming,Counting & Probability DP,Expected value DP
+A1000-0539,7,Dynamic Programming,Counting & Probability DP,Markov chain absorbing states
+A1000-0540,7,Dynamic Programming,Counting & Probability DP,Inclusion-exclusion DP
+A1000-0541,7,Dynamic Programming,DP Optimization Tricks,Convex hull trick
+A1000-0542,7,Dynamic Programming,DP Optimization Tricks,Li Chao tree
+A1000-0543,7,Dynamic Programming,DP Optimization Tricks,Divide and conquer optimization
+A1000-0544,7,Dynamic Programming,DP Optimization Tricks,Knuth optimization
+A1000-0545,7,Dynamic Programming,DP Optimization Tricks,Monotone queue optimization
+A1000-0546,7,Dynamic Programming,DP Optimization Tricks,Slope trick
+A1000-0547,7,Dynamic Programming,DP Optimization Tricks,Aliens trick (lambda optimization)
+A1000-0548,7,Dynamic Programming,DP Optimization Tricks,SMAWK
+A1000-0549,7,Dynamic Programming,DP Optimization Tricks,Bitset DP
+A1000-0550,7,Dynamic Programming,DP Optimization Tricks,Rolling array space optimization
+A1000-0551,7,Dynamic Programming,DP Optimization Tricks,Memoization vs tabulation
+A1000-0552,7,Dynamic Programming,DP Optimization Tricks,Top-down with pruning
+A1000-0553,7,Dynamic Programming,DP Optimization Tricks,Meet in the middle
+A1000-0554,7,Dynamic Programming,DP Optimization Tricks,Matrix exponentiation DP
+A1000-0555,7,Dynamic Programming,DP Optimization Tricks,Linear recurrence (Berlekamp-Massey)
+A1000-0556,7,Dynamic Programming,DP Optimization Tricks,DP on broken sequences
+A1000-0557,7,Dynamic Programming,DP Optimization Tricks,DP with segment tree
+A1000-0558,7,Dynamic Programming,DP Optimization Tricks,DP over sorted order
+A1000-0559,7,Dynamic Programming,DP Optimization Tricks,Offline DP with CDQ
+A1000-0560,7,Dynamic Programming,DP Optimization Tricks,Profile DP compression
+A1000-0561,8,Backtracking,Combinatorial Generation,Subsets
+A1000-0562,8,Backtracking,Combinatorial Generation,Subsets with duplicates
+A1000-0563,8,Backtracking,Combinatorial Generation,Permutations
+A1000-0564,8,Backtracking,Combinatorial Generation,Permutations with duplicates
+A1000-0565,8,Backtracking,Combinatorial Generation,Combinations
+A1000-0566,8,Backtracking,Combinatorial Generation,Combination sum
+A1000-0567,8,Backtracking,Combinatorial Generation,Combination sum II
+A1000-0568,8,Backtracking,Combinatorial Generation,Combination sum III
+A1000-0569,8,Backtracking,Combinatorial Generation,Letter combinations of phone number
+A1000-0570,8,Backtracking,Combinatorial Generation,Generate parentheses
+A1000-0571,8,Backtracking,Combinatorial Generation,Palindrome partitioning
+A1000-0572,8,Backtracking,Combinatorial Generation,Restore IP addresses
+A1000-0573,8,Backtracking,Combinatorial Generation,Gray code generation
+A1000-0574,8,Backtracking,Combinatorial Generation,Next lexicographic arrangement
+A1000-0575,8,Backtracking,Combinatorial Generation,Kth permutation
+A1000-0576,8,Backtracking,Combinatorial Generation,Factor combinations
+A1000-0577,8,Backtracking,Combinatorial Generation,Binary watch
+A1000-0578,8,Backtracking,Combinatorial Generation,Additive number
+A1000-0579,8,Backtracking,Combinatorial Generation,Splitting a string into values
+A1000-0580,8,Backtracking,Combinatorial Generation,Expression add operators
+A1000-0581,8,Backtracking,Constraint Search,N-Queens
+A1000-0582,8,Backtracking,Constraint Search,Sudoku solver
+A1000-0583,8,Backtracking,Constraint Search,Word search
+A1000-0584,8,Backtracking,Constraint Search,Word search II with trie
+A1000-0585,8,Backtracking,Constraint Search,Knight's tour
+A1000-0586,8,Backtracking,Constraint Search,Rat in a maze
+A1000-0587,8,Backtracking,Constraint Search,Hamiltonian path backtracking
+A1000-0588,8,Backtracking,Constraint Search,Graph coloring backtracking
+A1000-0589,8,Backtracking,Constraint Search,Subset sum backtracking
+A1000-0590,8,Backtracking,Constraint Search,Partition to K subsets
+A1000-0591,8,Backtracking,Constraint Search,Matchsticks to square (backtrack)
+A1000-0592,8,Backtracking,Constraint Search,Remove invalid parentheses
+A1000-0593,8,Backtracking,Constraint Search,Unique paths III
+A1000-0594,8,Backtracking,Constraint Search,Android unlock patterns
+A1000-0595,8,Backtracking,Constraint Search,Crossword fill
+A1000-0596,8,Backtracking,Constraint Search,Magic square search
+A1000-0597,8,Backtracking,Constraint Search,Zebra puzzle CSP
+A1000-0598,8,Backtracking,Constraint Search,Exact cover (Algorithm X)
+A1000-0599,8,Backtracking,Constraint Search,Dancing links
+A1000-0600,8,Backtracking,Constraint Search,Branch and bound
+A1000-0601,9,Greedy,Scheduling & Selection,Activity selection
+A1000-0602,9,Greedy,Scheduling & Selection,Interval partitioning
+A1000-0603,9,Greedy,Scheduling & Selection,Minimum meeting rooms
+A1000-0604,9,Greedy,Scheduling & Selection,Job sequencing with deadlines
+A1000-0605,9,Greedy,Scheduling & Selection,Weighted job scheduling contrast
+A1000-0606,9,Greedy,Scheduling & Selection,Task scheduler greedy
+A1000-0607,9,Greedy,Scheduling & Selection,Gas station
+A1000-0608,9,Greedy,Scheduling & Selection,Jump game greedy
+A1000-0609,9,Greedy,Scheduling & Selection,Candy distribution
+A1000-0610,9,Greedy,Scheduling & Selection,Assign cookies
+A1000-0611,9,Greedy,Scheduling & Selection,Lemonade change
+A1000-0612,9,Greedy,Scheduling & Selection,Boats to save people
+A1000-0613,9,Greedy,Scheduling & Selection,Two city scheduling
+A1000-0614,9,Greedy,Scheduling & Selection,Queue reconstruction by height
+A1000-0615,9,Greedy,Scheduling & Selection,Partition labels
+A1000-0616,9,Greedy,Scheduling & Selection,Minimize maximum lateness
+A1000-0617,9,Greedy,Scheduling & Selection,Fractional knapsack
+A1000-0618,9,Greedy,Scheduling & Selection,Reorganize string greedy
+A1000-0619,9,Greedy,Scheduling & Selection,Maximum units on a truck
+A1000-0620,9,Greedy,Scheduling & Selection,Minimum platforms
+A1000-0621,9,Greedy,Greedy Structures & Proofs,Huffman coding
+A1000-0622,9,Greedy,Greedy Structures & Proofs,Kruskal greedy proof
+A1000-0623,9,Greedy,Greedy Structures & Proofs,Prim greedy proof
+A1000-0624,9,Greedy,Greedy Structures & Proofs,Dijkstra greedy proof
+A1000-0625,9,Greedy,Greedy Structures & Proofs,Optimal merge pattern
+A1000-0626,9,Greedy,Greedy Structures & Proofs,Egyptian fractions
+A1000-0627,9,Greedy,Greedy Structures & Proofs,Greedy coin change
+A1000-0628,9,Greedy,Greedy Structures & Proofs,Canonical coin systems
+A1000-0629,9,Greedy,Greedy Structures & Proofs,Largest number greedy
+A1000-0630,9,Greedy,Greedy Structures & Proofs,Remove K digits greedy
+A1000-0631,9,Greedy,Greedy Structures & Proofs,Monotone stack greedy
+A1000-0632,9,Greedy,Greedy Structures & Proofs,Exchange argument
+A1000-0633,9,Greedy,Greedy Structures & Proofs,Matroid greedy
+A1000-0634,9,Greedy,Greedy Structures & Proofs,Set cover approximation
+A1000-0635,9,Greedy,Greedy Structures & Proofs,Vertex cover 2-approximation
+A1000-0636,9,Greedy,Greedy Structures & Proofs,Greedy graph coloring
+A1000-0637,9,Greedy,Greedy Structures & Proofs,Minimum refueling stops
+A1000-0638,9,Greedy,Greedy Structures & Proofs,Smallest range covering K lists
+A1000-0639,9,Greedy,Greedy Structures & Proofs,Patching array
+A1000-0640,9,Greedy,Greedy Structures & Proofs,Maximum swap
+A1000-0641,10,Hashing,Hash Map Patterns,Two sum with hash map
+A1000-0642,10,Hashing,Hash Map Patterns,Group anagrams
+A1000-0643,10,Hashing,Hash Map Patterns,Frequency counting
+A1000-0644,10,Hashing,Hash Map Patterns,Longest consecutive sequence
+A1000-0645,10,Hashing,Hash Map Patterns,Subarray sum with hash map
+A1000-0646,10,Hashing,Hash Map Patterns,Isomorphic strings
+A1000-0647,10,Hashing,Hash Map Patterns,Word pattern
+A1000-0648,10,Hashing,Hash Map Patterns,First unique character
+A1000-0649,10,Hashing,Hash Map Patterns,Contains duplicate II
+A1000-0650,10,Hashing,Hash Map Patterns,Happy number cycle detection
+A1000-0651,10,Hashing,Hash Map Patterns,Insert delete getRandom O(1)
+A1000-0652,10,Hashing,Hash Map Patterns,LRU via hash and list
+A1000-0653,10,Hashing,Hash Map Patterns,LFU cache
+A1000-0654,10,Hashing,Hash Map Patterns,Design hash map
+A1000-0655,10,Hashing,Hash Map Patterns,Design hash set
+A1000-0656,10,Hashing,Hash Map Patterns,Time-based key-value store
+A1000-0657,10,Hashing,Hash Map Patterns,Top K frequent via hash
+A1000-0658,10,Hashing,Hash Map Patterns,4Sum II
+A1000-0659,10,Hashing,Hash Map Patterns,Brick wall counting
+A1000-0660,10,Hashing,Hash Map Patterns,Longest substring without repeats
+A1000-0661,10,Hashing,Hash Structures & Techniques,Rolling hash (Rabin-Karp)
+A1000-0662,10,Hashing,Hash Structures & Techniques,Polynomial hashing
+A1000-0663,10,Hashing,Hash Structures & Techniques,Double hashing
+A1000-0664,10,Hashing,Hash Structures & Techniques,Bloom filter
+A1000-0665,10,Hashing,Hash Structures & Techniques,Counting Bloom filter
+A1000-0666,10,Hashing,Hash Structures & Techniques,Cuckoo hashing
+A1000-0667,10,Hashing,Hash Structures & Techniques,Consistent hashing
+A1000-0668,10,Hashing,Hash Structures & Techniques,Perfect hashing
+A1000-0669,10,Hashing,Hash Structures & Techniques,Locality-sensitive hashing
+A1000-0670,10,Hashing,Hash Structures & Techniques,MinHash
+A1000-0671,10,Hashing,Hash Structures & Techniques,SimHash
+A1000-0672,10,Hashing,Hash Structures & Techniques,Count-min sketch
+A1000-0673,10,Hashing,Hash Structures & Techniques,HyperLogLog
+A1000-0674,10,Hashing,Hash Structures & Techniques,Hash chaining
+A1000-0675,10,Hashing,Hash Structures & Techniques,Open addressing probing
+A1000-0676,10,Hashing,Hash Structures & Techniques,Robin Hood hashing
+A1000-0677,10,Hashing,Hash Structures & Techniques,Zobrist hashing
+A1000-0678,10,Hashing,Hash Structures & Techniques,Merkle tree
+A1000-0679,10,Hashing,Hash Structures & Techniques,Fingerprinting
+A1000-0680,10,Hashing,Hash Structures & Techniques,Hashing tree structure
+A1000-0681,11,Strings,Pattern Matching,Naive string match
+A1000-0682,11,Strings,Pattern Matching,KMP
+A1000-0683,11,Strings,Pattern Matching,Z algorithm
+A1000-0684,11,Strings,Pattern Matching,Rabin-Karp matching
+A1000-0685,11,Strings,Pattern Matching,Boyer-Moore
+A1000-0686,11,Strings,Pattern Matching,Boyer-Moore-Horspool
+A1000-0687,11,Strings,Pattern Matching,Aho-Corasick
+A1000-0688,11,Strings,Pattern Matching,Suffix array
+A1000-0689,11,Strings,Pattern Matching,LCP array
+A1000-0690,11,Strings,Pattern Matching,Suffix automaton
+A1000-0691,11,Strings,Pattern Matching,Suffix tree (Ukkonen)
+A1000-0692,11,Strings,Pattern Matching,Manacher's algorithm
+A1000-0693,11,Strings,Pattern Matching,Prefix function periods
+A1000-0694,11,Strings,Pattern Matching,Shortest palindrome with KMP
+A1000-0695,11,Strings,Pattern Matching,Repeated substring pattern
+A1000-0696,11,Strings,Pattern Matching,Minimum rotation (Booth)
+A1000-0697,11,Strings,Pattern Matching,Lyndon factorization
+A1000-0698,11,Strings,Pattern Matching,Burrows-Wheeler transform
+A1000-0699,11,Strings,Pattern Matching,Wildcard match with FFT
+A1000-0700,11,Strings,Pattern Matching,Bitap algorithm
+A1000-0701,11,Strings,String Manipulation,Reverse words
+A1000-0702,11,Strings,String Manipulation,Valid palindrome
+A1000-0703,11,Strings,String Manipulation,Longest common prefix
+A1000-0704,11,Strings,String Manipulation,Anagram check
+A1000-0705,11,Strings,String Manipulation,Anagram search with sliding window
+A1000-0706,11,Strings,String Manipulation,String compression
+A1000-0707,11,Strings,String Manipulation,Zigzag conversion
+A1000-0708,11,Strings,String Manipulation,Integer to Roman
+A1000-0709,11,Strings,String Manipulation,Roman to integer
+A1000-0710,11,Strings,String Manipulation,String to integer (atoi)
+A1000-0711,11,Strings,String Manipulation,Add binary strings
+A1000-0712,11,Strings,String Manipulation,Multiply strings
+A1000-0713,11,Strings,String Manipulation,Text justification
+A1000-0714,11,Strings,String Manipulation,Implement strStr
+A1000-0715,11,Strings,String Manipulation,Count and say
+A1000-0716,11,Strings,String Manipulation,Longest palindrome by expansion
+A1000-0717,11,Strings,String Manipulation,String isomorphism mapping
+A1000-0718,11,Strings,String Manipulation,Rotate string check
+A1000-0719,11,Strings,String Manipulation,Compare version numbers
+A1000-0720,11,Strings,String Manipulation,Break a palindrome
+A1000-0721,11,Strings,Tries & Text Structures,Trie insert and search
+A1000-0722,11,Strings,Tries & Text Structures,Trie with counts
+A1000-0723,11,Strings,Tries & Text Structures,Word dictionary with wildcard
+A1000-0724,11,Strings,Tries & Text Structures,Autocomplete system
+A1000-0725,11,Strings,Tries & Text Structures,Maximum XOR with trie
+A1000-0726,11,Strings,Tries & Text Structures,Replace words
+A1000-0727,11,Strings,Tries & Text Structures,Longest word in dictionary
+A1000-0728,11,Strings,Tries & Text Structures,Stream of characters
+A1000-0729,11,Strings,Tries & Text Structures,Concatenated words
+A1000-0730,11,Strings,Tries & Text Structures,Palindrome pairs
+A1000-0731,11,Strings,Tries & Text Structures,Radix (compressed) trie
+A1000-0732,11,Strings,Tries & Text Structures,Ternary search tree
+A1000-0733,11,Strings,Tries & Text Structures,DAWG
+A1000-0734,11,Strings,Tries & Text Structures,Suffix trie
+A1000-0735,11,Strings,Tries & Text Structures,Prefix and suffix search
+A1000-0736,11,Strings,Tries & Text Structures,Word squares
+A1000-0737,11,Strings,Tries & Text Structures,Boggle with trie
+A1000-0738,11,Strings,Tries & Text Structures,Index pairs of a string
+A1000-0739,11,Strings,Tries & Text Structures,Lexicographic numbers with trie
+A1000-0740,11,Strings,Tries & Text Structures,Map sum pairs
+A1000-0741,12,Math & Number Theory,Number Theory,Euclid's GCD
+A1000-0742,12,Math & Number Theory,Number Theory,Extended Euclid
+A1000-0743,12,Math & Number Theory,Number Theory,LCM
+A1000-0744,12,Math & Number Theory,Number Theory,Sieve of Eratosthenes
+A1000-0745,12,Math & Number Theory,Number Theory,Segmented sieve
+A1000-0746,12,Math & Number Theory,Number Theory,Linear sieve
+A1000-0747,12,Math & Number Theory,Number Theory,Prime factorization by trial
+A1000-0748,12,Math & Number Theory,Number Theory,Pollard's rho
+A1000-0749,12,Math & Number Theory,Number Theory,Miller-Rabin primality
+A1000-0750,12,Math & Number Theory,Number Theory,Euler's totient
+A1000-0751,12,Math & Number Theory,Number Theory,Modular inverse
+A1000-0752,12,Math & Number Theory,Number Theory,Chinese remainder theorem
+A1000-0753,12,Math & Number Theory,Number Theory,Fast exponentiation
+A1000-0754,12,Math & Number Theory,Number Theory,Modular exponentiation
+A1000-0755,12,Math & Number Theory,Number Theory,Fermat's little theorem
+A1000-0756,12,Math & Number Theory,Number Theory,Wilson's theorem
+A1000-0757,12,Math & Number Theory,Number Theory,Mobius function
+A1000-0758,12,Math & Number Theory,Number Theory,Baby-step giant-step
+A1000-0759,12,Math & Number Theory,Number Theory,Primitive roots
+A1000-0760,12,Math & Number Theory,Number Theory,Count primes
+A1000-0761,12,Math & Number Theory,Combinatorics & Counting,nCr with Pascal's triangle
+A1000-0762,12,Math & Number Theory,Combinatorics & Counting,nCr modulo prime with factorials
+A1000-0763,12,Math & Number Theory,Combinatorics & Counting,Lucas theorem
+A1000-0764,12,Math & Number Theory,Combinatorics & Counting,Catalan numbers
+A1000-0765,12,Math & Number Theory,Combinatorics & Counting,Inclusion-exclusion
+A1000-0766,12,Math & Number Theory,Combinatorics & Counting,Stars and bars
+A1000-0767,12,Math & Number Theory,Combinatorics & Counting,Derangement formula
+A1000-0768,12,Math & Number Theory,Combinatorics & Counting,Burnside's lemma
+A1000-0769,12,Math & Number Theory,Combinatorics & Counting,Polya counting
+A1000-0770,12,Math & Number Theory,Combinatorics & Counting,Permutation rank
+A1000-0771,12,Math & Number Theory,Combinatorics & Counting,Kth permutation by factorials
+A1000-0772,12,Math & Number Theory,Combinatorics & Counting,Gray code math
+A1000-0773,12,Math & Number Theory,Combinatorics & Counting,Bell triangle
+A1000-0774,12,Math & Number Theory,Combinatorics & Counting,Stirling numbers of second kind
+A1000-0775,12,Math & Number Theory,Combinatorics & Counting,Partition function
+A1000-0776,12,Math & Number Theory,Combinatorics & Counting,Pigeonhole constructions
+A1000-0777,12,Math & Number Theory,Combinatorics & Counting,Generating functions
+A1000-0778,12,Math & Number Theory,Combinatorics & Counting,Linearity of expectation
+A1000-0779,12,Math & Number Theory,Combinatorics & Counting,Birthday paradox simulation
+A1000-0780,12,Math & Number Theory,Combinatorics & Counting,Probability by counting
+A1000-0781,12,Math & Number Theory,Numerical & Geometry,Newton's square root
+A1000-0782,12,Math & Number Theory,Numerical & Geometry,Binary exponentiation of powers
+A1000-0783,12,Math & Number Theory,Numerical & Geometry,Fast Fourier transform
+A1000-0784,12,Math & Number Theory,Numerical & Geometry,Number theoretic transform
+A1000-0785,12,Math & Number Theory,Numerical & Geometry,Karatsuba multiplication
+A1000-0786,12,Math & Number Theory,Numerical & Geometry,Strassen matrix multiply
+A1000-0787,12,Math & Number Theory,Numerical & Geometry,Matrix exponentiation
+A1000-0788,12,Math & Number Theory,Numerical & Geometry,Gaussian elimination
+A1000-0789,12,Math & Number Theory,Numerical & Geometry,Simpson integration
+A1000-0790,12,Math & Number Theory,Numerical & Geometry,Convex hull (Graham scan)
+A1000-0791,12,Math & Number Theory,Numerical & Geometry,Andrew monotone chain
+A1000-0792,12,Math & Number Theory,Numerical & Geometry,Rotating calipers
+A1000-0793,12,Math & Number Theory,Numerical & Geometry,Segment intersection sweep
+A1000-0794,12,Math & Number Theory,Numerical & Geometry,Closest pair of points
+A1000-0795,12,Math & Number Theory,Numerical & Geometry,Point in polygon
+A1000-0796,12,Math & Number Theory,Numerical & Geometry,Polygon area (shoelace)
+A1000-0797,12,Math & Number Theory,Numerical & Geometry,Pick's theorem
+A1000-0798,12,Math & Number Theory,Numerical & Geometry,Half-plane intersection
+A1000-0799,12,Math & Number Theory,Numerical & Geometry,Voronoi diagram (Fortune)
+A1000-0800,12,Math & Number Theory,Numerical & Geometry,Delaunay triangulation
+A1000-0801,13,Bit Manipulation,Bit Tricks,Count set bits (Kernighan)
+A1000-0802,13,Bit Manipulation,Bit Tricks,Power of two check
+A1000-0803,13,Bit Manipulation,Bit Tricks,Single number via XOR
+A1000-0804,13,Bit Manipulation,Bit Tricks,Single number II
+A1000-0805,13,Bit Manipulation,Bit Tricks,Single number III
+A1000-0806,13,Bit Manipulation,Bit Tricks,Missing number via XOR
+A1000-0807,13,Bit Manipulation,Bit Tricks,Reverse bits
+A1000-0808,13,Bit Manipulation,Bit Tricks,Hamming distance
+A1000-0809,13,Bit Manipulation,Bit Tricks,Subsets via bitmask
+A1000-0810,13,Bit Manipulation,Bit Tricks,Gray code via bits
+A1000-0811,13,Bit Manipulation,Bit Tricks,Swap without temp
+A1000-0812,13,Bit Manipulation,Bit Tricks,Bitwise AND of range
+A1000-0813,13,Bit Manipulation,Bit Tricks,Maximum XOR pair
+A1000-0814,13,Bit Manipulation,Bit Tricks,Divide without operator
+A1000-0815,13,Bit Manipulation,Bit Tricks,Add without plus
+A1000-0816,13,Bit Manipulation,Bit Tricks,Lowest set bit trick
+A1000-0817,13,Bit Manipulation,Bit Tricks,Parity of number
+A1000-0818,13,Bit Manipulation,Bit Tricks,Counting bits with DP
+A1000-0819,13,Bit Manipulation,Bit Tricks,Isolate rightmost bit
+A1000-0820,13,Bit Manipulation,Bit Tricks,Bitset sieve
+A1000-0821,14,Divide & Conquer,Divide & Conquer Patterns,Binary search as D&C
+A1000-0822,14,Divide & Conquer,Divide & Conquer Patterns,Majority element D&C
+A1000-0823,14,Divide & Conquer,Divide & Conquer Patterns,Count inversions D&C
+A1000-0824,14,Divide & Conquer,Divide & Conquer Patterns,Skyline problem D&C
+A1000-0825,14,Divide & Conquer,Divide & Conquer Patterns,Different ways to add parentheses
+A1000-0826,14,Divide & Conquer,Divide & Conquer Patterns,Maximum subarray D&C
+A1000-0827,14,Divide & Conquer,Divide & Conquer Patterns,Convex hull D&C
+A1000-0828,14,Divide & Conquer,Divide & Conquer Patterns,Tower of Hanoi
+A1000-0829,14,Divide & Conquer,Divide & Conquer Patterns,Fast power D&C
+A1000-0830,14,Divide & Conquer,Divide & Conquer Patterns,Matrix chain D&C
+A1000-0831,14,Divide & Conquer,Divide & Conquer Patterns,Kth element of two arrays
+A1000-0832,14,Divide & Conquer,Divide & Conquer Patterns,Build tree from traversals D&C
+A1000-0833,14,Divide & Conquer,Divide & Conquer Patterns,Search 2D matrix D&C
+A1000-0834,14,Divide & Conquer,Divide & Conquer Patterns,Merge sort on lists
+A1000-0835,14,Divide & Conquer,Divide & Conquer Patterns,"Pow(x, n)"
+A1000-0836,14,Divide & Conquer,Divide & Conquer Patterns,Maximum depth D&C
+A1000-0837,14,Divide & Conquer,Divide & Conquer Patterns,Fast doubling Fibonacci
+A1000-0838,14,Divide & Conquer,Divide & Conquer Patterns,Master theorem analysis
+A1000-0839,14,Divide & Conquer,Divide & Conquer Patterns,CDQ divide and conquer
+A1000-0840,14,Divide & Conquer,Divide & Conquer Patterns,Parallel prefix scan
+A1000-0841,15,Heaps & Priority Queues,Heap Patterns,Build min-heap
+A1000-0842,15,Heaps & Priority Queues,Heap Patterns,Heapify
+A1000-0843,15,Heaps & Priority Queues,Heap Patterns,K largest elements
+A1000-0844,15,Heaps & Priority Queues,Heap Patterns,K smallest elements
+A1000-0845,15,Heaps & Priority Queues,Heap Patterns,Top K frequent words
+A1000-0846,15,Heaps & Priority Queues,Heap Patterns,K closest points
+A1000-0847,15,Heaps & Priority Queues,Heap Patterns,Merge K sorted lists with heap
+A1000-0848,15,Heaps & Priority Queues,Heap Patterns,Median from data stream
+A1000-0849,15,Heaps & Priority Queues,Heap Patterns,Sliding window median with heaps
+A1000-0850,15,Heaps & Priority Queues,Heap Patterns,Task scheduler with heap
+A1000-0851,15,Heaps & Priority Queues,Heap Patterns,Reorganize string with heap
+A1000-0852,15,Heaps & Priority Queues,Heap Patterns,IPO capital selection
+A1000-0853,15,Heaps & Priority Queues,Heap Patterns,Meeting rooms II with heap
+A1000-0854,15,Heaps & Priority Queues,Heap Patterns,Minimum cost to connect ropes
+A1000-0855,15,Heaps & Priority Queues,Heap Patterns,Last stone weight
+A1000-0856,15,Heaps & Priority Queues,Heap Patterns,Ugly number II
+A1000-0857,15,Heaps & Priority Queues,Heap Patterns,Super ugly number
+A1000-0858,15,Heaps & Priority Queues,Heap Patterns,Smallest range from K lists
+A1000-0859,15,Heaps & Priority Queues,Heap Patterns,Furthest building reachable
+A1000-0860,15,Heaps & Priority Queues,Heap Patterns,Kth smallest in sorted matrix with heap
+A1000-0861,15,Heaps & Priority Queues,Heap Variants,Binary heap
+A1000-0862,15,Heaps & Priority Queues,Heap Variants,d-ary heap
+A1000-0863,15,Heaps & Priority Queues,Heap Variants,Binomial heap
+A1000-0864,15,Heaps & Priority Queues,Heap Variants,Fibonacci heap
+A1000-0865,15,Heaps & Priority Queues,Heap Variants,Pairing heap
+A1000-0866,15,Heaps & Priority Queues,Heap Variants,Leftist heap
+A1000-0867,15,Heaps & Priority Queues,Heap Variants,Skew heap
+A1000-0868,15,Heaps & Priority Queues,Heap Variants,Soft heap
+A1000-0869,15,Heaps & Priority Queues,Heap Variants,Min-max heap
+A1000-0870,15,Heaps & Priority Queues,Heap Variants,Double-ended priority queue
+A1000-0871,15,Heaps & Priority Queues,Heap Variants,Indexed priority queue
+A1000-0872,15,Heaps & Priority Queues,Heap Variants,Lazy deletion heap
+A1000-0873,15,Heaps & Priority Queues,Heap Variants,Two-heap median
+A1000-0874,15,Heaps & Priority Queues,Heap Variants,Heap with decrease-key for Dijkstra
+A1000-0875,15,Heaps & Priority Queues,Heap Variants,Radix heap
+A1000-0876,15,Heaps & Priority Queues,Heap Variants,Bucket queue
+A1000-0877,15,Heaps & Priority Queues,Heap Variants,Van Emde Boas tree
+A1000-0878,15,Heaps & Priority Queues,Heap Variants,Treap as priority queue
+A1000-0879,15,Heaps & Priority Queues,Heap Variants,Mergeable heaps
+A1000-0880,15,Heaps & Priority Queues,Heap Variants,Priority search tree
+A1000-0881,16,Advanced Data Structures,Range Query Structures,Segment tree point update
+A1000-0882,16,Advanced Data Structures,Range Query Structures,Range minimum segment tree
+A1000-0883,16,Advanced Data Structures,Range Query Structures,Lazy propagation range add
+A1000-0884,16,Advanced Data Structures,Range Query Structures,Fenwick tree prefix sums
+A1000-0885,16,Advanced Data Structures,Range Query Structures,Fenwick range update
+A1000-0886,16,Advanced Data Structures,Range Query Structures,Sparse table RMQ
+A1000-0887,16,Advanced Data Structures,Range Query Structures,Sqrt decomposition
+A1000-0888,16,Advanced Data Structures,Range Query Structures,Mo's algorithm
+A1000-0889,16,Advanced Data Structures,Range Query Structures,Wavelet tree
+A1000-0890,16,Advanced Data Structures,Range Query Structures,Merge sort tree queries
+A1000-0891,16,Advanced Data Structures,Range Query Structures,Persistent segment tree versions
+A1000-0892,16,Advanced Data Structures,Range Query Structures,Segment tree beats
+A1000-0893,16,Advanced Data Structures,Range Query Structures,Dynamic segment tree
+A1000-0894,16,Advanced Data Structures,Range Query Structures,Disjoint sparse table
+A1000-0895,16,Advanced Data Structures,Range Query Structures,2D binary indexed tree
+A1000-0896,16,Advanced Data Structures,Range Query Structures,Interval tree stabbing query
+A1000-0897,16,Advanced Data Structures,Range Query Structures,Range tree
+A1000-0898,16,Advanced Data Structures,Range Query Structures,Offline queries with BIT
+A1000-0899,16,Advanced Data Structures,Range Query Structures,Square root tree
+A1000-0900,16,Advanced Data Structures,Range Query Structures,Cartesian tree
+A1000-0901,16,Advanced Data Structures,Cache & Storage Structures,LRU cache
+A1000-0902,16,Advanced Data Structures,Cache & Storage Structures,LFU cache
+A1000-0903,16,Advanced Data Structures,Cache & Storage Structures,Skip list ordered map
+A1000-0904,16,Advanced Data Structures,Cache & Storage Structures,Ring buffer log
+A1000-0905,16,Advanced Data Structures,Cache & Storage Structures,Randomized set O(1)
+A1000-0906,16,Advanced Data Structures,Cache & Storage Structures,Snapshot array versions
+A1000-0907,16,Advanced Data Structures,Cache & Storage Structures,Token bucket limiter
+A1000-0908,16,Advanced Data Structures,Cache & Storage Structures,Sliding window log limiter
+A1000-0909,16,Advanced Data Structures,Cache & Storage Structures,Leaky bucket queue
+A1000-0910,16,Advanced Data Structures,Cache & Storage Structures,Inverted index
+A1000-0911,16,Advanced Data Structures,Cache & Storage Structures,Rope for text editing
+A1000-0912,16,Advanced Data Structures,Cache & Storage Structures,Gap buffer editor
+A1000-0913,16,Advanced Data Structures,Cache & Storage Structures,LSM tree
+A1000-0914,16,Advanced Data Structures,Cache & Storage Structures,Write-ahead log
+A1000-0915,16,Advanced Data Structures,Cache & Storage Structures,Bitmap index
+A1000-0916,16,Advanced Data Structures,Cache & Storage Structures,Count-min heavy hitters
+A1000-0917,16,Advanced Data Structures,Cache & Storage Structures,Versioned key-value store
+A1000-0918,16,Advanced Data Structures,Cache & Storage Structures,Hash ring sharding
+A1000-0919,16,Advanced Data Structures,Cache & Storage Structures,R-tree spatial index
+A1000-0920,16,Advanced Data Structures,Cache & Storage Structures,Geohash grid
+A1000-0921,17,Concurrency & System Design,Concurrency & Distributed Patterns,Producer-consumer queue
+A1000-0922,17,Concurrency & System Design,Concurrency & Distributed Patterns,Reader-writer lock
+A1000-0923,17,Concurrency & System Design,Concurrency & Distributed Patterns,Dining philosophers
+A1000-0924,17,Concurrency & System Design,Concurrency & Distributed Patterns,Bounded blocking queue
+A1000-0925,17,Concurrency & System Design,Concurrency & Distributed Patterns,Thread pool
+A1000-0926,17,Concurrency & System Design,Concurrency & Distributed Patterns,Semaphore rate control
+A1000-0927,17,Concurrency & System Design,Concurrency & Distributed Patterns,Barrier synchronization
+A1000-0928,17,Concurrency & System Design,Concurrency & Distributed Patterns,Read-copy-update
+A1000-0929,17,Concurrency & System Design,Concurrency & Distributed Patterns,Lock-free stack with CAS
+A1000-0930,17,Concurrency & System Design,Concurrency & Distributed Patterns,Compare-and-swap loops
+A1000-0931,17,Concurrency & System Design,Concurrency & Distributed Patterns,Double-checked locking
+A1000-0932,17,Concurrency & System Design,Concurrency & Distributed Patterns,Deadlock detection with wait-for graph
+A1000-0933,17,Concurrency & System Design,Concurrency & Distributed Patterns,Banker's algorithm
+A1000-0934,17,Concurrency & System Design,Concurrency & Distributed Patterns,Paxos
+A1000-0935,17,Concurrency & System Design,Concurrency & Distributed Patterns,Raft leader election
+A1000-0936,17,Concurrency & System Design,Concurrency & Distributed Patterns,Two-phase commit
+A1000-0937,17,Concurrency & System Design,Concurrency & Distributed Patterns,Vector clocks
+A1000-0938,17,Concurrency & System Design,Concurrency & Distributed Patterns,Lamport clocks
+A1000-0939,17,Concurrency & System Design,Concurrency & Distributed Patterns,Consistent hashing for shards
+A1000-0940,17,Concurrency & System Design,Concurrency & Distributed Patterns,MapReduce word count
+A1000-0941,18,Randomized Algorithms,Randomized Techniques,Fisher-Yates shuffle
+A1000-0942,18,Randomized Algorithms,Randomized Techniques,Reservoir sampling
+A1000-0943,18,Randomized Algorithms,Randomized Techniques,Weighted reservoir sampling
+A1000-0944,18,Randomized Algorithms,Randomized Techniques,Randomized quicksort pivot
+A1000-0945,18,Randomized Algorithms,Randomized Techniques,Karger's min cut
+A1000-0946,18,Randomized Algorithms,Randomized Techniques,Monte Carlo estimate of pi
+A1000-0947,18,Randomized Algorithms,Randomized Techniques,Las Vegas vs Monte Carlo
+A1000-0948,18,Randomized Algorithms,Randomized Techniques,Random pivot selection
+A1000-0949,18,Randomized Algorithms,Randomized Techniques,Randomized Miller-Rabin
+A1000-0950,18,Randomized Algorithms,Randomized Techniques,Freivalds matrix check
+A1000-0951,18,Randomized Algorithms,Randomized Techniques,Skip list random levels
+A1000-0952,18,Randomized Algorithms,Randomized Techniques,Treap random priorities
+A1000-0953,18,Randomized Algorithms,Randomized Techniques,Rejection sampling
+A1000-0954,18,Randomized Algorithms,Randomized Techniques,Alias method
+A1000-0955,18,Randomized Algorithms,Randomized Techniques,Random walk
+A1000-0956,18,Randomized Algorithms,Randomized Techniques,Simulated annealing
+A1000-0957,18,Randomized Algorithms,Randomized Techniques,Genetic algorithm
+A1000-0958,18,Randomized Algorithms,Randomized Techniques,Hill climbing with restarts
+A1000-0959,18,Randomized Algorithms,Randomized Techniques,Bloom filter false positive analysis
+A1000-0960,18,Randomized Algorithms,Randomized Techniques,Universal hashing
+A1000-0961,19,Miscellaneous,Classic Puzzles,Tower of Hanoi puzzle
+A1000-0962,19,Miscellaneous,Classic Puzzles,Josephus problem
+A1000-0963,19,Miscellaneous,Classic Puzzles,Flood fill paint
+A1000-0964,19,Miscellaneous,Classic Puzzles,Conway's game of life
+A1000-0965,19,Miscellaneous,Classic Puzzles,Water jug problem
+A1000-0966,19,Miscellaneous,Classic Puzzles,Egg dropping puzzle
+A1000-0967,19,Miscellaneous,Classic Puzzles,Knight's tour puzzle
+A1000-0968,19,Miscellaneous,Classic Puzzles,Eight queens count
+A1000-0969,19,Miscellaneous,Classic Puzzles,Sudoku counting
+A1000-0970,19,Miscellaneous,Classic Puzzles,Magic square generation
+A1000-0971,19,Miscellaneous,Classic Puzzles,Pancake flipping
+A1000-0972,19,Miscellaneous,Classic Puzzles,15-puzzle with A*
+A1000-0973,19,Miscellaneous,Classic Puzzles,Rubik's cube basics
+A1000-0974,19,Miscellaneous,Classic Puzzles,Minesweeper reveal
+A1000-0975,19,Miscellaneous,Classic Puzzles,Tic-tac-toe minimax
+A1000-0976,19,Miscellaneous,Classic Puzzles,Connect four search
+A1000-0977,19,Miscellaneous,Classic Puzzles,Conway's look-and-say
+A1000-0978,19,Miscellaneous,Classic Puzzles,Collatz sequence
+A1000-0979,19,Miscellaneous,Classic Puzzles,Happy numbers
+A1000-0980,19,Miscellaneous,Classic Puzzles,Lights out via Gaussian elimination
+A1000-0981,19,Miscellaneous,ML & Modern Algorithms,Gradient descent
+A1000-0982,19,Miscellaneous,ML & Modern Algorithms,Stochastic gradient descent
+A1000-0983,19,Miscellaneous,ML & Modern Algorithms,Backpropagation
+A1000-0984,19,Miscellaneous,ML & Modern Algorithms,K-means clustering
+A1000-0985,19,Miscellaneous,ML & Modern Algorithms,K-nearest neighbors
+A1000-0986,19,Miscellaneous,ML & Modern Algorithms,Naive Bayes
+A1000-0987,19,Miscellaneous,ML & Modern Algorithms,Decision tree split
+A1000-0988,19,Miscellaneous,ML & Modern Algorithms,Random forest bagging
+A1000-0989,19,Miscellaneous,ML & Modern Algorithms,Gradient boosting
+A1000-0990,19,Miscellaneous,ML & Modern Algorithms,PCA via SVD
+A1000-0991,19,Miscellaneous,ML & Modern Algorithms,Linear regression normal equation
+A1000-0992,19,Miscellaneous,ML & Modern Algorithms,Logistic regression
+A1000-0993,19,Miscellaneous,ML & Modern Algorithms,Perceptron
+A1000-0994,19,Miscellaneous,ML & Modern Algorithms,Viterbi for HMM
+A1000-0995,19,Miscellaneous,ML & Modern Algorithms,Expectation maximization
+A1000-0996,19,Miscellaneous,ML & Modern Algorithms,Attention softmax
+A1000-0997,19,Miscellaneous,ML & Modern Algorithms,Beam search
+A1000-0998,19,Miscellaneous,ML & Modern Algorithms,Byte pair encoding
+A1000-0999,19,Miscellaneous,ML & Modern Algorithms,PageRank for ranking
+A1000-1000,19,Miscellaneous,ML & Modern Algorithms,Monte Carlo tree search

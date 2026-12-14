@@ -1,0 +1,9 @@
+date,idea_id,stage,result,pack_hash,tokens_est,session,note
+2026-12-13,I-A0165,resolve,ok,,0,pilot,merged into I-A0012. same idea listed again under Queues and Deques
+2026-12-13,I-A0001,skeleton,ok,8bb0ddf008c1,364,,foundation
+2026-12-13,I-A0149,skeleton,ok,875c9a9822ed,309,,foundation
+2026-12-13,I-A0008,skeleton,ok,b0b90cd4e03c,545,,needs set
+2026-12-13,I-A0009,skeleton,ok,c9c2ba9c489f,539,,needs set
+2026-12-13,I-A0012,skeleton,ok,a0861b06885b,537,,needs set
+2026-12-13,I-A0008,card,ok,b753fd082794,1305,pilot,first pilot card
+2026-12-13,I-A0009,card,ok,59707f74cda8,1365,pilot,second pilot card

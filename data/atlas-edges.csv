@@ -1,0 +1,667 @@
+chapter,kind,refs,eras,text
+0.1,came_from,,,Nothing — every program starts here
+0.1,leads_to,0.2,,Variables and Types (0.2)
+0.1,relationship,16,,"Relationships — Von Neumann Architecture (Ch.16), Compilers and Interpreters"
+0.2,came_from,0.1,,Instructions and Sequence (0.1)
+0.2,leads_to,0.3 0.11,,"Conditionals (0.3), Generic Programming (0.11)"
+0.2,relationship,18 40 0.11,,"Relationships — Arrays (Ch.18), Hash Tables (Ch.40), Generic Programming (0.11)"
+0.3,came_from,0.2,,Variables and Types (0.2)
+0.3,leads_to,0.4 0.5,,"GOTO & Structured Programming (0.4), Loops (0.5)"
+0.3,relationship,98,,"Relationships — Boolean Algebra (Ch.98), Decision Trees (ML Sub-Part A)"
+0.4,came_from,0.3,,Conditionals (0.3)
+0.4,leads_to,0.5 0.6,,"Loops (0.5), Functions (0.6)"
+0.4,relationship,0.5 0.16,,"Relationships — Loops (0.5), Exception Handling (0.16)"
+0.5,came_from,0.4,,GOTO & Structured Programming (0.4)
+0.5,leads_to,0.6 35,,"Functions (0.6), Recursion (Ch.35)"
+0.5,relationship,18 35,,"Relationships — Arrays (Ch.18), Recursion (Ch.35), Iterators"
+0.6,came_from,0.5,,Loops (0.5)
+0.6,leads_to,0.7 35,,"Procedural Programming (0.7), Recursion (Ch.35)"
+0.6,relationship,22 35,,"Relationships — The Call Stack (Ch.22), Recursion (Ch.35)"
+0.7,came_from,0.6,,Functions and Subroutines (0.6)
+0.7,leads_to,0.8,,Object-Oriented Programming (0.8)
+0.7,relationship,0.6 0.18,,"Relationships — Functions (0.6), Modules and Interfaces (0.18)"
+0.8,came_from,0.7,,Procedural Programming (0.7)
+0.8,leads_to,0.9 0.19,,"Functional Programming (0.9), Design Patterns (0.19)"
+0.8,relationship,0.7 0.19,,"Relationships — Procedural Programming (0.7), Design Patterns (0.19)"
+0.9,came_from,0.8,,Object-Oriented Programming (0.8)
+0.9,leads_to,0.10 0.13,,"Declarative Programming (0.10), Concurrency (0.13)"
+0.9,relationship,35 0.13,,"Relationships — Recursion (Ch.35), Concurrency (0.13)"
+0.10,came_from,0.9,,Functional Programming (0.9)
+0.10,leads_to,0.11,,Generic Programming (0.11)
+0.10,relationship,0.9 97,,"Relationships — Functional Programming (0.9), Set Theory (Ch.97)"
+0.11,came_from,0.10,,Declarative Programming (0.10)
+0.11,leads_to,0.12,,Event-Driven Programming (0.12)
+0.11,relationship,0.2 18,,"Relationships — Variables and Types (0.2), Arrays (Ch.18)"
+0.12,came_from,0.11,,Generic Programming (0.11)
+0.12,leads_to,0.13,,Concurrency (0.13)
+0.12,relationship,0.13 0.15 23,,"Relationships — Concurrency (0.13), Asynchronous Programming (0.15), Queue (Ch.23)"
+0.13,came_from,0.12,,Event-Driven Programming (0.12)
+0.13,leads_to,0.14,,Concurrency vs Parallelism (0.14)
+0.13,relationship,23,,"Relationships — Queue (Ch.23), Graph Coloring as a Model for Resource Conflicts"
+0.14,came_from,0.13,,Concurrency (0.13)
+0.14,leads_to,0.15,,Asynchronous Programming (0.15)
+0.14,relationship,32 33,,"Relationships — Divide and Conquer (Ch.32), Parallel Sorting (Ch.33)"
+0.15,came_from,0.14,,Concurrency vs Parallelism (0.14)
+0.15,leads_to,0.16,,Error Handling (0.16) — Sub-Part 0.D begins
+0.15,relationship,0.12 0.13 23,,"Relationships — Event-Driven Programming (0.12), Concurrency (0.13), Queue (Ch.23)"
+0.16,came_from,0.15,,Asynchronous Programming (0.15)
+0.16,leads_to,0.17,,Memory Management (0.17)
+0.16,relationship,0.3 0.2,,"Relationships — Conditionals (0.3), Variables and Types (0.2)"
+0.17,came_from,0.16,,Error Handling (0.16)
+0.17,leads_to,0.18,,"Modules, Interfaces, and Contracts (0.18)"
+0.17,relationship,21 22,,"Relationships — Linked Lists (Ch.21), The Call Stack (Ch.22)"
+0.18,came_from,0.17,,Memory Management (0.17)
+0.18,leads_to,0.19,,Design Patterns (0.19)
+0.18,relationship,0.7 0.8,,"Relationships — Procedural Programming (0.7), Object-Oriented Programming (0.8)"
+0.19,came_from,0.18,,"Modules, Interfaces, and Contracts (0.18)"
+0.19,leads_to,0.20,,What Is an Algorithm? (0.20) — Part 0 concludes
+0.19,relationship,0.8,14,"Relationships — Object-Oriented Programming (0.8), Iterators (Era 14)"
+0.20,came_from,0.19,,Design Patterns (0.19)
+0.20,leads_to,1,,Part I — The Ancient World (Chapter 1)
+1,came_from,0.20,,What Is an Algorithm? (0.20)
+1,leads_to,2,,Egyptian Algorithms — Multiplication by Doubling (Ch.2)
+1,relationship,,,"Relationships — Numerical Methods, Iterative Algorithms"
+2,came_from,1,,Babylonian Mathematics (Ch.1)
+2,leads_to,3,,The Sieve of Eratosthenes — Mapping the Primes (Ch.3)
+3,came_from,2,,Egyptian Algorithms — Multiplication by Doubling (Ch.2)
+3,leads_to,4,,The Euclidean Algorithm — The Oldest Living Algorithm (Ch.4)
+3,relationship,,,"Relationships — Number Theory, Counting, Factorization"
+4,came_from,3,,The Sieve of Eratosthenes (Ch.3)
+4,leads_to,5,,Early Number Theory and Geometry (Ch.5)
+4,relationship,,,"Relationships — Number Theory, Modular Arithmetic, CRT"
+5,came_from,4,,The Euclidean Algorithm (Ch.4)
+5,leads_to,6,,Greek Logical Reasoning — Proof as Algorithm (Ch.6)
+5,relationship,,,"Relationships — Math, Geometry, Counting"
+6,came_from,5,,Early Number Theory and Geometry (Ch.5)
+6,leads_to,7,,Early Number Systems and Arithmetic Algorithms (Ch.7)
+6,relationship,,,"Relationships — Divide and Conquer, Proof by Induction"
+7,came_from,6,,Greek Logical Reasoning — Proof as Algorithm (Ch.6)
+7,leads_to,8,,Al-Khwarizmi — The Father of Algorithms (Ch.8)
+7,relationship,,,"Relationships — Binary Arithmetic, Number Representation"
+8,came_from,7,,Early Number Systems and Arithmetic Algorithms (Ch.7)
+8,leads_to,9,,Medieval Mathematics and Early Cryptography (Ch.9)
+9,came_from,8,,Al-Khwarizmi — The Father of Algorithms (Ch.8)
+9,leads_to,10,,Logarithms and Napier's Bones — The First Analog Algorithms (Ch.10)
+9,relationship,,,"Relationships — Cryptography, Frequency Analysis, Number Theory"
+10,came_from,9,,Medieval Mathematics and Early Cryptography (Ch.9)
+10,leads_to,11,,"Pascal, Leibniz, and Mechanical Arithmetic (Ch.11)"
+10,relationship,,,"Relationships — Precomputation, Lookup Tables"
+11,came_from,10,,Logarithms and Napier's Bones (Ch.10)
+11,leads_to,12,,Babbage's Engines — Algorithms Cast in Metal (Ch.12)
+11,relationship,,,"Relationships — Logic Gates, Bitwise Operations"
+12,came_from,11,,"Pascal, Leibniz, and Mechanical Arithmetic (Ch.11)"
+12,leads_to,13,,Ada Lovelace — The First Algorithm Writer (Ch.13)
+13,came_from,12,,Babbage's Engines — Algorithms Cast in Metal (Ch.12)
+13,leads_to,14,,Hilbert's Program and the Limits of Formal Systems (Ch.14)
+14,came_from,13,,Ada Lovelace — The First Algorithm Writer (Ch.13)
+14,leads_to,15,,Alan Turing and the Turing Machine (Ch.15)
+14,relationship,15,,"Relationships — Halting Problem (Ch.15), Rice's Theorem, Formal Languages"
+15,came_from,14,,Hilbert's Program and the Limits of Formal Systems (Ch.14)
+15,leads_to,16,,Von Neumann Architecture — The Stored Program (Ch.16)
+15,relationship,,,"Relationships — All Computational Models, Automata Theory"
+16,came_from,15,,Alan Turing and the Turing Machine (Ch.15)
+16,leads_to,17,,Complexity Theory — Measuring the Cost of Algorithms (Ch.17)
+16,relationship,,,"Relationships — Cache Hierarchies, Memory-Efficient Algorithms"
+17,came_from,16,,Von Neumann Architecture — The Stored Program (Ch.16)
+17,leads_to,18,,ERA 1 — Sequential Thinking — Arrays (Ch.18)
+17,relationship,,,"Relationships — All Algorithm Analysis, Approximation Theory, Cryptography"
+18,came_from,16,,Von Neumann Architecture — Memory Layout (Ch.16)
+18,leads_to,19 27 39,,Strings (Ch.19) · Prefix Sum (Ch.27) · Hash Tables (Ch.39)
+18,relationship,,,"Relationships — Foundation of Strings, Matrices, Hash Tables, DP Tables"
+18,evolution,,,Evolution Tree — Array → Prefix Sum → Sliding Window → Hash Table → DP
+19,came_from,18,,Arrays (Ch.18)
+19,leads_to,20,14,Matrix (Ch.20) · String Algorithms (Era 14)
+19,relationship,18 39 54,,"Relationships — Arrays (Ch.18), Hash Tables (Ch.39), Tries (Ch.54)"
+19,evolution,,,Evolution Tree — String → Hashing → Trie → Suffix Array → Pattern Matching
+20,came_from,19,,Strings (Ch.19)
+20,leads_to,21 29,,Linked Lists (Ch.21) · 2D Prefix Sum (Ch.29)
+20,relationship,29 57,,"Relationships — 2D Prefix Sum (Ch.29), Graph Adjacency Matrix (Ch.57)"
+21,came_from,20,,Matrix (Ch.20)
+21,leads_to,22,19,Stacks (Ch.22) · Skip Lists (Era 19)
+21,relationship,,,"Relationships — Arrays, Trees, Graphs, Stacks, Queues"
+21,evolution,,,Evolution Tree — Linked List → Skip List → Adjacency List
+22,came_from,21,,Linked Lists (Ch.21)
+22,leads_to,23 43,,Queues (Ch.23) · Monotonic Stacks (Ch.43)
+22,relationship,35 58 43,,"Relationships — Recursion (Ch.35), DFS (Ch.58), Monotonic Stack (Ch.43)"
+22,evolution,,,Evolution Tree — Stack → Call Stack → Monotonic Stack → Cartesian Tree
+23,came_from,22,,Stacks (Ch.22)
+23,leads_to,24 59 44,,Counting and Frequency Tables (Ch.24) · BFS (Ch.59) · Monotonic Queue (Ch.44)
+23,relationship,59 45 44,,"Relationships — BFS (Ch.59), Priority Queue (Ch.45), Monotonic Queue (Ch.44)"
+23,evolution,,,Evolution Tree — Queue → Deque → Monotonic Queue → Priority Queue
+24,came_from,23,,Queues (Ch.23)
+24,leads_to,25 39 87,,Enumeration (Ch.25) · Hash Tables (Ch.39) · Counting Sort (Ch.87)
+24,evolution,,,Evolution Tree — Counting → Frequency Table → Hash Table → Counting Sort
+25,came_from,24,,Counting and Frequency Tables (Ch.24)
+25,leads_to,26 68 78,,Simulation (Ch.26) · Backtracking (Ch.68) · Bitmask DP (Ch.78)
+25,relationship,68 81,,"Relationships — Backtracking (Ch.68), Bitmask (Ch.81)"
+26,came_from,25,,Enumeration (Ch.25)
+26,leads_to,27,17,Prefix Sum (Ch.27) · Randomized Algorithms (Era 17)
+26,relationship,,,"Relationships — State Machines, Monte Carlo Methods, Game Engines"
+27,came_from,26,,Simulation (Ch.26) · ERA 1 complete
+27,leads_to,28 55 56,,Difference Arrays (Ch.28) · Fenwick Tree (Ch.55) · Segment Tree (Ch.56)
+27,relationship,18 71 55,,"Relationships — Arrays (Ch.18), DP Tables (Ch.71), Fenwick Tree (Ch.55)"
+27,evolution,,,Evolution Tree — Array → Prefix Sum → Fenwick Tree → Segment Tree
+28,came_from,27,,Prefix Sum (Ch.27)
+28,leads_to,29,,2D Prefix Sum (Ch.29)
+29,came_from,28,,Difference Arrays (Ch.28)
+29,leads_to,30,,Memoization (Ch.30)
+30,came_from,29,,2D Prefix Sum (Ch.29)
+30,leads_to,31 71,,Binary Search (Ch.31) · Dynamic Programming (Ch.71)
+30,relationship,35 71,,"Relationships — Recursion (Ch.35), Dynamic Programming (Ch.71)"
+30,evolution,,,Evolution Tree — Recursion → Memoization → DP → DP Optimization
+31,came_from,30,,Memoization (Ch.30) · ERA 2 complete
+31,leads_to,32 53,,Divide and Conquer (Ch.32) · B-Trees (Ch.53)
+31,relationship,53,,"Relationships — Sorted Arrays, Monotonic Functions, B-Trees (Ch.53)"
+31,evolution,,,Evolution Tree — Binary Search → Parametric Search → B-Trees → DB Indexes
+32,came_from,31,,Binary Search (Ch.31)
+32,leads_to,33 34 35,,Merge Sort (Ch.33) · Quickselect (Ch.34) · Recursion (Ch.35)
+32,relationship,35 31 33,,"Relationships — Recursion (Ch.35), Binary Search (Ch.31), Merge Sort (Ch.33)"
+32,evolution,,,Evolution Tree — D&C → Merge Sort → FFT → Closest Pair → D&C DP Optimization
+33,came_from,32,,Divide and Conquer (Ch.32)
+33,leads_to,34 88,,Quickselect (Ch.34) · TimSort (Ch.88)
+33,relationship,32 56,,"Relationships — Divide and Conquer (Ch.32), Segment Tree Construction (Ch.56)"
+34,came_from,33,,Merge Sort (Ch.33)
+34,leads_to,35,,Recursion (Ch.35)
+34,relationship,84 82 45,,"Relationships — Quicksort (Ch.84), Sorting (Ch.82), Heaps (Ch.45)"
+35,came_from,34,,Quickselect (Ch.34)
+35,leads_to,36 68 71,,Two Pointers (Ch.36) · Backtracking (Ch.68) · Dynamic Programming (Ch.71)
+35,relationship,22 32 68,,"Relationships — Stack (Ch.22), Divide and Conquer (Ch.32), Backtracking (Ch.68)"
+36,came_from,35,,Recursion (Ch.35) · ERA 3 complete
+36,leads_to,37 38,,Sliding Window (Ch.37) · Fast-Slow Pointers (Ch.38)
+36,relationship,37 31,,"Relationships — Sliding Window (Ch.37), Binary Search (Ch.31), Sorting"
+36,evolution,,,Evolution Tree — Linear Scan → Two Pointers → Sliding Window
+37,came_from,36,,Two Pointers (Ch.36)
+37,leads_to,38 44,,Fast-Slow Pointers (Ch.38) · Monotonic Queue (Ch.44)
+37,relationship,36 39 44,,"Relationships — Two Pointers (Ch.36), Hash Tables (Ch.39), Monotonic Queue (Ch.44)"
+38,came_from,37,,Sliding Window (Ch.37)
+38,leads_to,39,,ERA 5 begins — Hash Functions (Ch.39)
+38,relationship,21 36,,"Relationships — Linked Lists (Ch.21), Two Pointers (Ch.36)"
+39,came_from,38,,Fast-Slow Pointers (Ch.38) · ERA 4 complete
+39,leads_to,40 41,,Hash Tables (Ch.40) · Rolling Hash (Ch.41)
+39,relationship,40 41,,"Relationships — Hash Tables (Ch.40), Bloom Filters, Rolling Hash (Ch.41)"
+40,came_from,39,,Hash Functions (Ch.39)
+40,leads_to,41 42,,Rolling Hash (Ch.41) · Ordered Sets (Ch.42)
+40,relationship,42 30 24,,"Relationships — Ordered Sets (Ch.42), Memoization (Ch.30), Counting (Ch.24)"
+40,evolution,,,Evolution Tree — Array → Direct Addressing → Hash Table → Distributed HT
+41,came_from,40,,Hash Tables (Ch.40)
+41,leads_to,42,14,Ordered Sets (Ch.42) · String Matching (Era 14)
+41,relationship,37,14,"Relationships — String Matching (Era 14), Sliding Window (Ch.37)"
+42,came_from,41,,Rolling Hash (Ch.41)
+42,leads_to,43,,ERA 6 begins — Monotonic Stacks (Ch.43)
+42,relationship,48 45,,"Relationships — BST (Ch.48), Sorted Arrays, Priority Queues (Ch.45)"
+43,came_from,42,,Ordered Sets (Ch.42) · ERA 5 complete
+43,leads_to,44,,Monotonic Queues (Ch.44)
+43,relationship,22 18,,"Relationships — Stack (Ch.22), Arrays (Ch.18), Cartesian Trees"
+43,evolution,,,Evolution Tree — Stack → Monotonic Stack → Cartesian Tree → Treap
+44,came_from,43,,Monotonic Stacks (Ch.43)
+44,leads_to,45,,Heaps and Priority Queues (Ch.45)
+44,relationship,23 37 79,,"Relationships — Deque (Ch.23), Sliding Window (Ch.37), DP Optimization (Ch.79)"
+45,came_from,44,,Monotonic Queues (Ch.44)
+45,leads_to,46,,ERA 7 begins — Tree Foundations (Ch.46)
+45,relationship,46 82 64,,"Relationships — Trees (Ch.46), Sorting (Ch.82), Graph Algorithms (Ch.64)"
+45,evolution,,,Evolution Tree — Queue → Complete Binary Tree → Heap → Fibonacci Heap
+46,came_from,45,,Heaps and Priority Queues (Ch.45) · ERA 6 complete
+46,leads_to,47,,Binary Trees (Ch.47)
+46,relationship,57 21 35,,"Relationships — Graphs (Ch.57), Linked Lists (Ch.21), Recursion (Ch.35)"
+46,evolution,,,Evolution Tree — Linked List → Tree → Binary Tree → BST → Balanced → B-Tree → Trie
+47,came_from,46,,Tree Foundations (Ch.46)
+47,leads_to,48,,Binary Search Trees (Ch.48)
+47,relationship,48 45 56 54,,"Relationships — BST (Ch.48), Heap (Ch.45), Segment Tree (Ch.56), Trie (Ch.54)"
+48,came_from,47,,Binary Trees (Ch.47)
+48,leads_to,49,,AVL Trees (Ch.49)
+48,relationship,47 42,,"Relationships — Binary Tree (Ch.47), Ordered Sets (Ch.42)"
+48,evolution,,,Evolution Tree — BST → AVL → Red-Black → Splay → Treap → B-Tree
+49,came_from,48,,Binary Search Trees (Ch.48)
+49,leads_to,50,,Red-Black Trees (Ch.50)
+49,relationship,48 50,,"Relationships — BST (Ch.48), Red-Black Trees (Ch.50)"
+49,evolution,,,Evolution Tree — BST → AVL → Red-Black → Splay → B-Tree
+50,came_from,49,,AVL Trees (Ch.49)
+50,leads_to,51,,Splay Trees (Ch.51)
+50,relationship,49 53,,"Relationships — AVL Tree (Ch.49), B-Tree (Ch.53)"
+51,came_from,50,,Red-Black Trees (Ch.50)
+51,leads_to,52,,Treaps (Ch.52)
+51,relationship,48,,"Relationships — BST (Ch.48), Temporal Locality, Cache Algorithms"
+52,came_from,51,,Splay Trees (Ch.51)
+52,leads_to,53,,B-Trees (Ch.53)
+52,relationship,48 45,17,"Relationships — BST (Ch.48), Heap (Ch.45), Randomized Algorithms (Era 17)"
+53,came_from,52,,Treaps (Ch.52)
+53,leads_to,54,,Tries (Ch.54)
+53,relationship,48 31,23,"Relationships — BST (Ch.48), Binary Search (Ch.31), Database Algorithms (Era 23)"
+54,came_from,53,,B-Trees (Ch.53)
+54,leads_to,55,,ERA 8 begins — Fenwick Trees (Ch.55)
+54,relationship,39 48,14,"Relationships — Hash Table (Ch.39), BST (Ch.48), String Algorithms (Era 14)"
+54,evolution,,,Evolution Tree — String → Hash → Trie → Suffix Tree → Aho-Corasick
+55,came_from,54,,Tries (Ch.54) · ERA 7 complete
+55,leads_to,56,,Segment Trees (Ch.56)
+55,relationship,27 56,,"Relationships — Prefix Sum (Ch.27), Segment Tree (Ch.56)"
+55,evolution,,,Evolution Tree — Prefix Sum → Fenwick Tree → 2D BIT → Segment Tree
+56,came_from,55,,Fenwick Trees (Ch.55)
+56,leads_to,57,,ERA 9 begins — Graph Theory (Ch.57)
+56,relationship,55 32,,"Relationships — Fenwick Tree (Ch.55), Divide and Conquer (Ch.32)"
+56,evolution,,,Evolution Tree — Prefix Sum → Segment Tree → Persistent ST → Wavelet Tree
+57,came_from,56,,Segment Trees (Ch.56) · ERA 8 complete
+57,leads_to,58,,Depth-First Search (Ch.58)
+57,relationship,46 20 21,,"Relationships — Trees (Ch.46), Matrices (Ch.20), Linked Lists (Ch.21)"
+58,came_from,57,,Graph Theory (Ch.57)
+58,leads_to,59,,Breadth-First Search (Ch.59)
+58,relationship,22 68 46,,"Relationships — Stack (Ch.22), Backtracking (Ch.68), Trees (Ch.46)"
+59,came_from,58,,Depth-First Search (Ch.58)
+59,leads_to,60,,Union-Find (Ch.60)
+59,relationship,23 64,,"Relationships — Queue (Ch.23), Dijkstra (Ch.64), Multi-Source Problems"
+60,came_from,59,,Breadth-First Search (Ch.59)
+60,leads_to,61,,Strongly Connected Components (Ch.61)
+60,relationship,57 46 65,,"Relationships — Graphs (Ch.57), Trees (Ch.46), Kruskal MST (Ch.65)"
+61,came_from,60,,Union-Find (Ch.60)
+61,leads_to,62,,Biconnected Components (Ch.62)
+61,relationship,58 63,,"Relationships — DFS (Ch.58), Topological Sort (Ch.63)"
+62,came_from,61,,Strongly Connected Components (Ch.61)
+62,leads_to,63,,Graph Ordering and Routing — Topological Sort (Ch.63)
+62,relationship,58 61,,"Relationships — DFS (Ch.58), SCC (Ch.61), Low-Link Values"
+63,came_from,62,,Biconnected Components (Ch.62)
+63,leads_to,64,,Shortest Paths (Ch.64)
+63,relationship,57 58 59 71,,"Relationships — DAGs (Ch.57), DFS (Ch.58), BFS (Ch.59), DP on DAGs (Ch.71)"
+64,came_from,63,,Topological Sort (Ch.63)
+64,leads_to,65,,Minimum Spanning Trees (Ch.65)
+64,relationship,59 45 63,,"Relationships — BFS (Ch.59), Heap (Ch.45), DP on DAGs (Ch.63)"
+65,came_from,64,,Shortest Paths (Ch.64)
+65,leads_to,66,,Eulerian Circuits (Ch.66)
+65,relationship,60 45,16,"Relationships — Union-Find (Ch.60), Heap (Ch.45), Greedy (Era 16)"
+66,came_from,65,,Minimum Spanning Trees (Ch.65)
+66,leads_to,67,,Network Flow (Ch.67)
+66,relationship,58,,"Relationships — DFS (Ch.58), Degree Conditions, Graph Structure"
+67,came_from,66,,Eulerian Circuits (Ch.66)
+67,leads_to,68,,ERA 10 begins — Exhaustive Search (Ch.68)
+67,relationship,59 57,,"Relationships — BFS (Ch.59), Graph Structure (Ch.57), LP Duality"
+68,came_from,67,,Network Flow (Ch.67) · ERA 9 complete
+68,leads_to,69,,Branch and Bound (Ch.69)
+68,relationship,35 58 71,,"Relationships — Recursion (Ch.35), DFS (Ch.58), DP (Ch.71)"
+68,evolution,,,Evolution Tree — Enumeration → Backtracking → Branch and Bound → SAT Solvers
+69,came_from,68,,Backtracking (Ch.68)
+69,leads_to,70,,Interactive Algorithms (Ch.70)
+69,relationship,68 64,,"Relationships — Backtracking (Ch.68), A* (Ch.64), Integer Programming"
+70,came_from,69,,Branch and Bound (Ch.69)
+70,leads_to,71,,ERA 11 begins — Dynamic Programming Foundations (Ch.71)
+71,came_from,70,,Interactive Algorithms (Ch.70) · ERA 10 complete
+71,leads_to,72,,Linear DP (Ch.72)
+71,relationship,35 30,16,"Relationships — Recursion (Ch.35), Memoization (Ch.30), Greedy (Era 16)"
+71,evolution,,,Evolution Tree — Recursion → Memoization → DP → All DP Variants → RL (ML Era)
+72,came_from,71,,Dynamic Programming Foundations (Ch.71)
+72,leads_to,73,,The Knapsack Family (Ch.73)
+72,relationship,18 27,,"Relationships — Arrays (Ch.18), Prefix Sum (Ch.27)"
+73,came_from,72,,Linear DP (Ch.72)
+73,leads_to,74,,Sequence DP (Ch.74)
+73,relationship,71 68,16,"Relationships — DP (Ch.71), Backtracking (Ch.68), Greedy (Era 16)"
+74,came_from,73,,The Knapsack Family (Ch.73)
+74,leads_to,75,,Interval DP (Ch.75)
+74,relationship,19 18 31,,"Relationships — Strings (Ch.19), Arrays (Ch.18), Binary Search (Ch.31)"
+75,came_from,74,,Sequence DP (Ch.74)
+75,leads_to,76,,Tree DP (Ch.76)
+75,relationship,32 30,,"Relationships — Divide and Conquer (Ch.32), Memoization (Ch.30)"
+76,came_from,75,,Interval DP (Ch.75)
+76,leads_to,77,,Digit DP (Ch.77)
+76,relationship,47 58 71,,"Relationships — Trees (Ch.47), DFS (Ch.58), DP (Ch.71)"
+77,came_from,76,,Tree DP (Ch.76)
+77,leads_to,78,,Bitmask DP (Ch.78)
+77,relationship,71 92 24,,"Relationships — DP (Ch.71), Number Theory (Ch.92), Counting (Ch.24)"
+78,came_from,77,,Digit DP (Ch.77)
+78,leads_to,79,,DP Optimization Techniques (Ch.79)
+78,relationship,80 71 93,,"Relationships — Bit Manipulation (Ch.80), Graph DP (Ch.71), Combinatorics (Ch.93)"
+79,came_from,78,,Bitmask DP (Ch.78)
+79,leads_to,80,,ERA 12 begins — Bit Manipulation (Ch.80)
+79,relationship,71 98 32 44,,"Relationships — DP (Ch.71), Geometry (Ch.98), D&C (Ch.32), Monotonic Queue (Ch.44)"
+80,came_from,79,,DP Optimization Techniques (Ch.79) · ERA 11 complete
+80,leads_to,81,,Bitmask Techniques (Ch.81)
+80,relationship,18 39 78,,"Relationships — Arrays (Ch.18), Hashing (Ch.39), DP (Ch.78)"
+81,came_from,80,,Bit Manipulation (Ch.80)
+81,leads_to,82,,ERA 13 begins — The Evolution of Sorting (Ch.82)
+81,relationship,80 78,,"Relationships — Bit Manipulation (Ch.80), Bitmask DP (Ch.78), Combinatorics"
+82,came_from,81,,Bitmask Techniques (Ch.81) · ERA 12 complete
+82,leads_to,83,,Classical Comparison Sorts (Ch.83)
+83,came_from,82,,The Evolution of Sorting (Ch.82)
+83,leads_to,84,,Quicksort (Ch.84)
+84,came_from,83,,Classical Comparison Sorts (Ch.83)
+84,leads_to,85,,Heapsort (Ch.85)
+84,relationship,32 34,17,"Relationships — D&C (Ch.32), Quickselect (Ch.34), Randomized Algorithms (Era 17)"
+85,came_from,84,,Quicksort (Ch.84)
+85,leads_to,86,,Shell Sort (Ch.86)
+85,relationship,45,,"Relationships — Heap (Ch.45), Priority Queue, Comparison Sort"
+86,came_from,85,,Heapsort (Ch.85)
+86,leads_to,87,,Non-Comparison Sorts (Ch.87)
+87,came_from,86,,Shell Sort (Ch.86)
+87,leads_to,88,,Hybrid Sorts (Ch.88)
+87,relationship,24 39,,"Relationships — Counting (Ch.24), Distribution, Hashing (Ch.39)"
+88,came_from,87,,Non-Comparison Sorts (Ch.87)
+88,leads_to,89,,ERA 14 begins — Numeral Systems (Ch.89)
+89,came_from,,,ERA 13 complete — Sorting Mastery
+89,leads_to,90,,Floor Division and Modulo (Ch.90)
+89,relationship,80 19,,"Relationships — Bit Manipulation (Ch.80), ASCII / Unicode (Ch.19)"
+90,came_from,89,,Numeral Systems (Ch.89)
+90,leads_to,91,,Modular Arithmetic (Ch.91)
+90,relationship,91 39,,"Relationships — Modular Arithmetic (Ch.91), Hash Tables (Ch.39)"
+91,came_from,90,,Floor Division and Modulo (Ch.90)
+91,leads_to,92,,Number Theory (Ch.92)
+91,relationship,4 92 147,,"Relationships — Euclidean Algorithm (Ch.4), Number Theory (Ch.92), Cryptography (Ch.147)"
+92,came_from,91,,Modular Arithmetic (Ch.91)
+92,leads_to,93,,Combinatorics (Ch.93)
+92,relationship,4 91,,"Relationships — Euclidean Algorithm (Ch.4), Modular Arithmetic (Ch.91)"
+93,came_from,92,,Number Theory (Ch.92)
+93,leads_to,94,,Exponentiation (Ch.94)
+93,relationship,71 97 68,,"Relationships — DP (Ch.71), Probability (Ch.97), Backtracking (Ch.68)"
+94,came_from,93,,Combinatorics (Ch.93)
+94,leads_to,95,,Logarithms (Ch.95)
+94,relationship,2 91,,"Relationships — Egyptian Algorithm (Ch.2), Modular Arithmetic (Ch.91)"
+95,came_from,94,,Exponentiation (Ch.94)
+95,leads_to,96,,Floating-Point Arithmetic (Ch.96)
+95,relationship,31 46 17,,"Relationships — Binary Search (Ch.31), Trees (Ch.46), Complexity Theory (Ch.17)"
+96,came_from,95,,Logarithms (Ch.95)
+96,leads_to,97,,Set Theory (Ch.97)
+96,relationship,102 98,,"Relationships — Numerical Methods (Ch.102), Geometry (Ch.98), ML Training (ML Era)"
+97,came_from,96,,Floating-Point Arithmetic (Ch.96)
+97,leads_to,98,,Boolean Algebra in Practice (Ch.98)
+97,relationship,40 81,23,"Relationships — Hash Tables (Ch.40), Bitmask (Ch.81), Database Algorithms (Era 23)"
+98,came_from,97,,Set Theory (Ch.97)
+98,leads_to,99,,Algebra for Algorithms (Ch.99)
+98,relationship,80 61 17,,"Relationships — Bit Manipulation (Ch.80), SCC (Ch.61), Complexity Theory (Ch.17)"
+99,came_from,98,,Boolean Algebra in Practice (Ch.98)
+99,leads_to,100,,Linear Algebra (Ch.100)
+99,relationship,94 71,,"Relationships — Exponentiation (Ch.94), DP Recurrences (Ch.71)"
+100,came_from,99,,Algebra for Algorithms (Ch.99)
+100,leads_to,101,,Calculus for Computing (Ch.101)
+100,relationship,57 110,,"Relationships — Graph Adjacency Matrix (Ch.57), Geometry (Ch.110)"
+101,came_from,100,,Linear Algebra (Ch.100)
+101,leads_to,102,,Numerical Root-Finding (Ch.102)
+101,relationship,103,,"Relationships — Optimisation (Ch.103), Gradient Descent (ML Sub-Part B)"
+102,came_from,101,,Calculus for Computing (Ch.101)
+102,leads_to,103,,Optimisation and Gradient Descent (Ch.103)
+102,relationship,31 101 103,,"Relationships — Binary Search (Ch.31), Calculus (Ch.101), Gradient Descent (Ch.103)"
+103,came_from,102,,Numerical Root-Finding (Ch.102)
+103,leads_to,104,,Complex Numbers and Signal Representation (Ch.104)
+103,relationship,101 102,,"Relationships — Calculus (Ch.101), Numerical Methods (Ch.102), ML Era"
+104,came_from,103,,Optimisation and Gradient Descent (Ch.103)
+104,leads_to,105,,The Fourier Transform and FFT (Ch.105)
+104,relationship,105,27,"Relationships — Fourier Transform (Ch.105), Quantum Algorithms (Era 27)"
+105,came_from,104,,Complex Numbers and Signal Representation (Ch.104)
+105,leads_to,106,,Linear Programming and the Simplex Method (Ch.106)
+105,relationship,32 104,,"Relationships — Divide and Conquer (Ch.32), Complex Numbers (Ch.104)"
+106,came_from,105,,The Fourier Transform and FFT (Ch.105)
+106,leads_to,107,,Probability Theory (Ch.107)
+106,relationship,67,,"Relationships — Network Flow (Ch.67), SVM (ML Sub-Part A)"
+107,came_from,106,,Linear Programming and the Simplex Method (Ch.106)
+107,leads_to,108,,Statistics — Descriptive and Inferential (Ch.108)
+107,relationship,,17,"Relationships — Randomised Algorithms (Era 17), Bloom Filters, ML (ML Era)"
+108,came_from,107,,Probability Theory (Ch.107)
+108,leads_to,109,,"Random Numbers, Entropy, and PRNGs (Ch.109)"
+108,relationship,107,,"Relationships — Probability (Ch.107), ML Era (A2, A3, A4)"
+109,came_from,108,,Statistics — Descriptive and Inferential (Ch.108)
+109,leads_to,110,,Geometry for Computing (Ch.110)
+109,relationship,107,17,"Relationships — Probability (Ch.107), Randomised Algorithms (Era 17)"
+110,came_from,109,,"Random Numbers, Entropy, and PRNGs (Ch.109)"
+110,leads_to,111,,ERA 15 begins — String Algorithms (Ch.111)
+110,relationship,100 82,15,"Relationships — Linear Algebra (Ch.100), Sorting (Ch.82), Sweep Line (ERA 15)"
+111,came_from,110,,Geometry for Computing (Ch.110) · ERA 14 complete
+111,leads_to,112,,KMP Algorithm (Ch.112)
+111,relationship,19 18 41,,"Relationships — Strings (Ch.19), Arrays (Ch.18), Rolling Hash (Ch.41)"
+111,evolution,,,Evolution Tree — Naïve → KMP → Z-Algorithm → Boyer-Moore → Aho-Corasick
+112,came_from,111,,String Matching Foundations (Ch.111)
+112,leads_to,113,,Z-Algorithm (Ch.113)
+112,relationship,113 115,,"Relationships — Z-Algorithm (Ch.113), Aho-Corasick (Ch.115)"
+113,came_from,112,,KMP Algorithm (Ch.112)
+113,leads_to,114,,Boyer-Moore and Rabin-Karp (Ch.114)
+113,relationship,112 116,,"Relationships — KMP (Ch.112), Suffix Array (Ch.116)"
+114,came_from,113,,Z-Algorithm (Ch.113)
+114,leads_to,115,,Aho-Corasick (Ch.115)
+114,relationship,41 37,,"Relationships — Rolling Hash (Ch.41), Sliding Window (Ch.37)"
+115,came_from,114,,Boyer-Moore and Rabin-Karp (Ch.114)
+115,leads_to,116,,Suffix Arrays and Suffix Automaton (Ch.116)
+115,relationship,54 112,,"Relationships — Tries (Ch.54), KMP (Ch.112)"
+116,came_from,115,,Aho-Corasick (Ch.115)
+116,leads_to,117,,ERA 16 begins — Greedy Algorithm Foundations (Ch.117)
+116,relationship,54 41 112,,"Relationships — Tries (Ch.54), Rolling Hash (Ch.41), KMP (Ch.112)"
+117,came_from,,,ERA 15 complete — String Algorithms
+117,leads_to,118,,Interval Scheduling and Merging (Ch.118)
+117,relationship,71 65 64,,"Relationships — DP (Ch.71), MST (Ch.65), Shortest Paths (Ch.64)"
+118,came_from,117,,Greedy Algorithm Foundations (Ch.117)
+118,leads_to,119,,Jump Game Reachability (Ch.119)
+118,relationship,82 45,15,"Relationships — Sorting (Ch.82), Heap (Ch.45), Sweep Line (ERA 15)"
+119,came_from,118,,Interval Scheduling and Merging (Ch.118)
+119,leads_to,120,,Huffman Coding (Ch.120)
+119,relationship,71 44,,"Relationships — DP (Ch.71), Monotonic Queue (Ch.44)"
+120,came_from,119,,Jump Game Reachability (Ch.119)
+120,leads_to,121,,Sorting-Based Greedy (Ch.121)
+120,relationship,45 95 117,,"Relationships — Heap (Ch.45), Information Theory (Ch.95), Greedy (Ch.117)"
+121,came_from,120,,Huffman Coding (Ch.120)
+121,leads_to,122,,Task Scheduling Greedy (Ch.122)
+121,relationship,118,13,"Relationships — Sorting (Era 13), Interval Problems (Ch.118)"
+122,came_from,121,,Sorting-Based Greedy (Ch.121)
+122,leads_to,123,,Gas Station Circuit (Ch.123)
+122,relationship,45 120,,"Relationships — Heap (Ch.45), Huffman Coding (Ch.120)"
+123,came_from,122,,Task Scheduling Greedy (Ch.122)
+123,leads_to,124,,Line Sweep Algorithms (Ch.124)
+123,relationship,27 18,,"Relationships — Prefix Sum (Ch.27), Circular Arrays (Ch.18)"
+124,came_from,123,,Gas Station Circuit (Ch.123)
+124,leads_to,125,,ERA 17 begins — Randomised Algorithm Foundations (Ch.125)
+124,relationship,56 110,13,"Relationships — Sorting (Era 13), Segment Tree (Ch.56), Geometry (Ch.110)"
+125,came_from,,,ERA 16 complete — Greedy Algorithms
+125,leads_to,126,,Reservoir Sampling (Ch.126)
+125,relationship,107 84,,"Relationships — Probability Theory (Ch.107), Quicksort (Ch.84)"
+126,came_from,125,,Randomised Algorithm Foundations (Ch.125)
+126,leads_to,127,,Rejection Sampling (Ch.127)
+126,relationship,107 109,,"Relationships — Probability (Ch.107), Random Numbers (Ch.109)"
+127,came_from,126,,Reservoir Sampling (Ch.126)
+127,leads_to,128,,Bloom Filters and Probabilistic Data Structures (Ch.128)
+127,relationship,107 109,,"Relationships — Probability (Ch.107), Random Numbers (Ch.109)"
+128,came_from,127,,Rejection Sampling (Ch.127)
+128,leads_to,129,,Skip Lists (Ch.129)
+128,relationship,39 80,,"Relationships — Hash Functions (Ch.39), Bit Manipulation (Ch.80)"
+129,came_from,128,,Bloom Filters and HyperLogLog (Ch.128)
+129,leads_to,130,,ERA 18 begins — Game Theory Foundations (Ch.130)
+129,relationship,21,,"Relationships — Linked Lists (Ch.21), Balanced BSTs (Ch.49–52)"
+130,came_from,,,ERA 17 complete — Randomised Algorithms
+130,leads_to,131,,Minimax and Alpha-Beta Pruning (Ch.131)
+130,relationship,71 68,,"Relationships — DP (Ch.71), Backtracking (Ch.68)"
+131,came_from,130,,Game Theory Foundations (Ch.130)
+131,leads_to,132,,Sprague-Grundy Theorem (Ch.132)
+131,relationship,58 68 71,,"Relationships — DFS (Ch.58), Backtracking (Ch.68), DP (Ch.71)"
+132,came_from,131,,Minimax and Alpha-Beta Pruning (Ch.131)
+132,leads_to,133,,Algorithmic Game Theory and Nash Equilibrium (Ch.133)
+132,relationship,80 71 68,,"Relationships — Bit Manipulation (Ch.80), DP (Ch.71), Backtracking (Ch.68)"
+133,came_from,132,,Sprague-Grundy Theorem (Ch.132)
+133,leads_to,134,,ERA 19 begins — Persistent Data Structures (Ch.134)
+133,relationship,131,17,"Relationships — Minimax (Ch.131), Randomised Algorithms (Era 17)"
+134,came_from,,,ERA 18 complete — Game Theory
+134,leads_to,135,,Wavelet Trees (Ch.135)
+134,relationship,56 0.9,,"Relationships — Segment Trees (Ch.56), Functional Programming (Ch.0.9)"
+135,came_from,134,,Persistent Data Structures (Ch.134)
+135,leads_to,136,,Link-Cut Trees (Ch.136)
+135,relationship,56 134,,"Relationships — Segment Trees (Ch.56), Persistent Segment Tree (Ch.134)"
+136,came_from,135,,Wavelet Trees (Ch.135)
+136,leads_to,137,,Euler Tour Trees (Ch.137)
+136,relationship,51,22,"Relationships — Splay Trees (Ch.51), Heavy-Light Decomp (ERA 22)"
+137,came_from,136,,Link-Cut Trees (Ch.136)
+137,leads_to,138,,Van Emde Boas Trees (Ch.138)
+137,relationship,52 58,22,"Relationships — Euler Tour (ERA 22), Treap (Ch.52), DFS (Ch.58)"
+138,came_from,137,,Euler Tour Trees (Ch.137)
+138,leads_to,139,,ERA 20 begins — Parallel Algorithm Foundations (Ch.139)
+138,relationship,54 80,,"Relationships — Tries (Ch.54), Bit Manipulation (Ch.80)"
+139,came_from,,,ERA 19 complete — Advanced Data Structures
+139,leads_to,140,,MapReduce (Ch.140)
+139,relationship,,13 9,"Relationships — Sorting (Era 13), Graph Algorithms (Era 9)"
+140,came_from,139,,Parallel Algorithm Foundations (Ch.139)
+140,leads_to,141,,Consensus Algorithms (Ch.141)
+140,relationship,0.9,13,"Relationships — Functional Programming (Ch.0.9), Sorting (Era 13)"
+141,came_from,140,,MapReduce (Ch.140)
+141,leads_to,142,,"Concurrency — Locks, Lock-Free, and Wait-Free Structures (Ch.142)"
+141,relationship,57,25,"Relationships — Graph Theory (Ch.57), Cryptographic Hashing (ERA 25)"
+142,came_from,141,,Consensus Algorithms (Ch.141)
+142,leads_to,143,,Virtual Memory and CPU Scheduling (Ch.143)
+142,relationship,0.13 141,,"Relationships — Concurrency (Ch.0.13), Consensus (Ch.141)"
+143,came_from,142,,Concurrency (Ch.142)
+143,leads_to,144,,ERA 21 begins — Data Stream Processing (Ch.144)
+143,relationship,23 50,23,"Relationships — Queues (Ch.23), Red-Black Trees (Ch.50), Caching (ERA 23)"
+144,came_from,,,ERA 20 complete — Parallel and Distributed Computing
+144,leads_to,145,,Online Algorithms and Competitive Analysis (Ch.145)
+144,relationship,128 39,,"Relationships — Bloom Filters (Ch.128), Hash Functions (Ch.39)"
+145,came_from,144,,Data Stream Processing (Ch.144)
+145,leads_to,146,,Approximation Algorithms (Ch.146)
+145,relationship,107,16 23,"Relationships — Greedy (Era 16), Caching (ERA 23), Probability (Ch.107)"
+146,came_from,145,,Online Algorithms and Competitive Analysis (Ch.145)
+146,leads_to,147,,Iterator Design Patterns (Ch.147)
+146,relationship,17 106,16,"Relationships — NP-Completeness (Ch.17), Greedy (Era 16), LP (Ch.106)"
+147,came_from,146,,Approximation Algorithms (Ch.146)
+147,leads_to,148,,ERA 22 begins — Hybrid Algorithm Thinking (Ch.148)
+147,relationship,0.9 144,,"Relationships — Functional Programming (Ch.0.9), Data Streams (Ch.144)"
+148,came_from,,,"ERA 21 complete — Streams, Online Algorithms, Approximation"
+148,leads_to,149,,Heavy-Light Decomposition (Ch.149)
+148,relationship,,,Relationships — Every prior ERA — this chapter is the synthesis
+149,came_from,148,,Hybrid Algorithm Thinking (Ch.148)
+149,leads_to,150,,Centroid Decomposition (Ch.150)
+149,relationship,46 56 58,,"Relationships — Trees (Ch.46), Segment Trees (Ch.56), DFS (Ch.58)"
+150,came_from,149,,Heavy-Light Decomposition (Ch.149)
+150,leads_to,151,,DSU on Tree (Ch.151)
+150,relationship,32 46 58,,"Relationships — Divide and Conquer (Ch.32), Trees (Ch.46), DFS (Ch.58)"
+151,came_from,150,,Centroid Decomposition (Ch.150)
+151,leads_to,152,,Mo's Algorithm (Ch.152)
+151,relationship,60 58 149,,"Relationships — Union-Find (Ch.60), DFS (Ch.58), Heavy-Light Decomp (Ch.149)"
+152,came_from,151,,DSU on Tree (Ch.151)
+152,leads_to,153,,Dynamic Connectivity (Ch.153)
+152,relationship,36 56,13,"Relationships — Sorting (Era 13), Two Pointers (Ch.36), Segment Trees (Ch.56)"
+153,came_from,152,,Mo's Algorithm (Ch.152)
+153,leads_to,154,,Bipartite Matching and Hungarian Algorithm (Ch.154)
+153,relationship,60 56 136,,"Relationships — Union-Find (Ch.60), Segment Tree (Ch.56), Link-Cut Trees (Ch.136)"
+154,came_from,153,,Dynamic Connectivity (Ch.153)
+154,leads_to,155,,Stable Matching — Gale-Shapley (Ch.155)
+154,relationship,67 59,,"Relationships — Network Flow (Ch.67), BFS (Ch.59)"
+155,came_from,154,,Bipartite Matching and Hungarian Algorithm (Ch.154)
+155,leads_to,156,,Advanced Flow — Min-Cost Max-Flow Applications (Ch.156)
+155,relationship,154,18,"Relationships — Bipartite Matching (Ch.154), Game Theory (Era 18)"
+156,came_from,155,,Stable Matching (Ch.155)
+156,leads_to,157,,ERA 23 begins — Database Indexing (Ch.157)
+156,relationship,67 64 106,,"Relationships — Network Flow (Ch.67), Shortest Paths (Ch.64), LP (Ch.106)"
+157,came_from,,,ERA 22 complete — Hybrid and Modern Patterns
+157,leads_to,158,,Caching Algorithms (Ch.158)
+157,relationship,53 40 71,,"Relationships — B-Trees (Ch.53), Hash Tables (Ch.40), DP (Ch.71)"
+158,came_from,157,,Database Indexing (Ch.157)
+158,leads_to,159,,Consistent Hashing (Ch.159)
+158,relationship,40 21 145,,"Relationships — Hash Tables (Ch.40), Linked Lists (Ch.21), LRU Online Algorithm (Ch.145)"
+159,came_from,158,,Caching Algorithms (Ch.158)
+159,leads_to,160,,System Design Algorithms (Ch.160)
+159,relationship,39,20,"Relationships — Hash Functions (Ch.39), Distributed Systems (ERA 20)"
+160,came_from,159,,Consistent Hashing (Ch.159)
+160,leads_to,161,,Design Patterns and Pattern96 (Ch.161)
+160,relationship,141 159,,"Relationships — Consensus Algorithms (Ch.141), Consistent Hashing (Ch.159)"
+161,came_from,160,,System Design Algorithms (Ch.160)
+161,leads_to,162,,Event Sourcing and Blockchain (Ch.162)
+161,relationship,0.19,,Relationships — Every Data Structure ERA; Design Patterns (Ch.0.19)
+162,came_from,161,,Design Patterns and General System Design (Ch.161)
+162,leads_to,ML-A1,,THE ML ERA begins — The Learning Problem (ML-A1)
+162,relationship,141,25,"Relationships — Consensus Algorithms (Ch.141), Cryptographic Hashing (ERA 25)"
+ML-A1,came_from,,,ERA 23 complete — Systems and Database Algorithms
+ML-A1,leads_to,ML-A2,,Linear and Logistic Regression (ML-A2)
+ML-A1,relationship,107 108,,"Relationships — Probability (Ch.107), Statistics (Ch.108)"
+ML-A2,came_from,ML-A1,,The Learning Problem (ML-A1)
+ML-A2,leads_to,ML-A3,,k-Nearest Neighbours (ML-A3)
+ML-A2,relationship,103 100,,"Relationships — Gradient Descent (Ch.103), Linear Algebra (Ch.100)"
+ML-A3,came_from,ML-A2,,Linear and Logistic Regression (ML-A2)
+ML-A3,leads_to,ML-A4,,Naive Bayes (ML-A4)
+ML-A4,came_from,ML-A3,,k-Nearest Neighbours (ML-A3)
+ML-A4,leads_to,ML-A5,,Decision Trees (ML-A5)
+ML-A5,came_from,ML-A4,,Naive Bayes (ML-A4)
+ML-A5,leads_to,ML-A6,,Ensembles — Bagging and Random Forests (ML-A6)
+ML-A6,came_from,ML-A5,,Decision Trees (ML-A5)
+ML-A6,leads_to,ML-A7,,Boosting — AdaBoost and Gradient Boosting (ML-A7)
+ML-A7,came_from,ML-A6,,Ensembles — Bagging and Random Forests (ML-A6)
+ML-A7,leads_to,ML-A8,,Support Vector Machines (ML-A8)
+ML-A8,came_from,ML-A7,,Boosting (ML-A7)
+ML-A8,leads_to,ML-A9,,"Clustering — K-Means, DBSCAN, Hierarchical (ML-A9)"
+ML-A9,came_from,ML-A8,,Support Vector Machines (ML-A8)
+ML-A9,leads_to,ML-A10,,Dimensionality Reduction — PCA and SVD (ML-A10)
+ML-A10,came_from,ML-A9,,Clustering (ML-A9)
+ML-A10,leads_to,ML-B1,,Sub-Part B begins — The Perceptron (ML-B1)
+ML-B1,came_from,ML-A10,,Dimensionality Reduction (ML-A10) · Sub-Part A complete
+ML-B1,leads_to,ML-B2,,The XOR Problem and First AI Winter (ML-B2)
+ML-B2,came_from,ML-B1,,The Perceptron (ML-B1)
+ML-B2,leads_to,ML-B3,,Multi-Layer Perceptrons and Backpropagation (ML-B3)
+ML-B3,came_from,ML-B2,,The XOR Problem and First AI Winter (ML-B2)
+ML-B3,leads_to,ML-B4,,Activation Functions (ML-B4)
+ML-B4,came_from,ML-B3,,Multi-Layer Perceptrons and Backpropagation (ML-B3)
+ML-B4,leads_to,ML-B5,,Optimizers (ML-B5)
+ML-B5,came_from,ML-B4,,Activation Functions (ML-B4)
+ML-B5,leads_to,ML-B6,,Regularisation (ML-B6)
+ML-B6,came_from,ML-B5,,Optimizers (ML-B5)
+ML-B6,leads_to,ML-C1,,Sub-Part C begins — Convolutional Neural Networks (ML-C1)
+ML-C1,came_from,ML-B6,,Regularisation (ML-B6) · Sub-Part B complete
+ML-C1,leads_to,ML-C2,,RNNs and LSTMs (ML-C2)
+ML-C2,came_from,ML-C1,,Convolutional Neural Networks (ML-C1)
+ML-C2,leads_to,ML-C3,,Graph Neural Networks (ML-C3)
+ML-C3,came_from,ML-C2,,RNNs and LSTMs (ML-C2)
+ML-C3,leads_to,ML-D1,,Sub-Part D begins — Attention Mechanisms (ML-D1)
+ML-D1,came_from,ML-C3,,Graph Neural Networks (ML-C3) · Sub-Part C complete
+ML-D1,leads_to,ML-D2,,The Transformer Architecture (ML-D2)
+ML-D2,came_from,ML-D1,,Attention Mechanisms (ML-D1)
+ML-D2,leads_to,ML-D3,,Pretraining and Large Language Models (ML-D3)
+ML-D3,came_from,ML-D2,,The Transformer Architecture (ML-D2)
+ML-D3,leads_to,ML-E1,,Sub-Part E begins — Reinforcement Learning (ML-E1)
+ML-E1,came_from,ML-D3,,Pretraining and Large Language Models (ML-D3) · Sub-Part D complete
+ML-E1,leads_to,ML-E2,,Q-Learning and Policy Gradients (ML-E2)
+ML-E2,came_from,ML-E1,,Reinforcement Learning (ML-E1)
+ML-E2,leads_to,ML-E3,,Deep RL — DQN and AlphaGo (ML-E3)
+ML-E3,came_from,ML-E2,,Q-Learning and Policy Gradients (ML-E2)
+ML-E3,leads_to,ML-F1,,Sub-Part F begins — Generative Models (ML-F1)
+ML-F1,came_from,ML-E3,,Deep RL (ML-E3) · Sub-Part E complete
+ML-F1,leads_to,ML-F2,,Generative Adversarial Networks (ML-F2)
+ML-F2,came_from,ML-F1,,Autoencoders and VAEs (ML-F1)
+ML-F2,leads_to,ML-F3,,Diffusion Models (ML-F3)
+ML-F3,came_from,ML-F2,,Generative Adversarial Networks (ML-F2)
+ML-F3,leads_to,ML-G1,,Sub-Part G begins — Embeddings and Vector Search (ML-G1)
+ML-G1,came_from,ML-F3,,Diffusion Models (ML-F3) · Sub-Part F complete
+ML-G1,leads_to,ML-G2,,Foundation Models and the Modern Landscape (ML-G2)
+ML-G2,came_from,ML-G1,,Embeddings and Vector Search (ML-G1)
+ML-G2,leads_to,163,,ERA 25 begins — Cryptographic Algorithms (Ch.163)
+163,came_from,ML-G2,,ML Era complete · The Modern Landscape (ML-G2)
+163,leads_to,164,,"Modern Cryptography — RSA, AES, and Public-Key Systems (Ch.164)"
+163,relationship,9 15,,"Relationships — Frequency Analysis (Ch.9), Turing (Ch.15)"
+164,came_from,163,,Classical Cryptography (Ch.163)
+164,leads_to,165,,Post-Quantum Cryptography (Ch.165)
+164,relationship,92 91,,"Relationships — Number Theory (Ch.92), Modular Arithmetic (Ch.91)"
+165,came_from,164,,Modern Cryptography (Ch.164)
+165,leads_to,166,,Cryptographic Hash Functions and Digital Signatures (Ch.166)
+165,relationship,92,27,"Relationships — Number Theory (Ch.92), Quantum Algorithms (ERA 27)"
+166,came_from,165,,Post-Quantum Cryptography (Ch.165)
+166,leads_to,167,,ERA 26 begins — NP-Completeness in Practice (Ch.167)
+166,relationship,39 162,7,"Relationships — Hash Tables (Ch.39), Trees (ERA 7), Blockchain (Ch.162)"
+167,came_from,,,ERA 25 complete
+167,leads_to,168,,Simulated Annealing (Ch.168)
+167,relationship,17 146 69,,"Relationships — NP-Completeness (Ch.17), Approximation (Ch.146), Branch and Bound (Ch.69)"
+168,came_from,167,,NP-Completeness in Practice (Ch.167)
+168,leads_to,169,,Genetic Algorithms (Ch.169)
+168,relationship,,16 17,"Relationships — Greedy (ERA 16), Randomised Algorithms (ERA 17)"
+169,came_from,168,,Simulated Annealing (Ch.168)
+169,leads_to,170,,Ant Colony Optimisation (Ch.170)
+169,relationship,,17,"Relationships — Randomised Algorithms (ERA 17), ML Era (Neural Architecture Search)"
+170,came_from,169,,Genetic Algorithms (Ch.169)
+170,leads_to,171,,ERA 27 begins — Quantum Computing Foundations (Ch.171)
+170,relationship,,9 17,"Relationships — Graph Algorithms (ERA 9), Randomised Algorithms (ERA 17)"
+171,came_from,,,ERA 26 complete — Ant Colony Optimisation
+171,leads_to,172,,Shor's Algorithm (Ch.172)
+171,relationship,17,25,"Relationships — Complexity Theory (Ch.17), Cryptography (ERA 25)"
+172,came_from,171,,Quantum Computing Foundations (Ch.171)
+172,leads_to,173,,Grover's Algorithm (Ch.173)
+172,relationship,105 92 165,,"Relationships — FFT (Ch.105), Number Theory (Ch.92), Post-Quantum (Ch.165)"
+173,came_from,172,,Shor's Algorithm (Ch.172)
+173,leads_to,174,,Quantum Walks and NISQ Algorithms (Ch.174)
+173,relationship,,3 25,"Relationships — Search (ERA 3), Cryptography (ERA 25)"
+174,came_from,173,,Grover's Algorithm (Ch.173)
+174,leads_to,,,The Closing Chapters — The Future of Algorithms
+174,relationship,,17 9,"Relationships — Random Walks (ERA 17), Graph Algorithms (ERA 9)"
+175,came_from,,27,Quantum Computing (ERA 27)
+175,leads_to,176,,Neuromorphic Computing (Ch.176)
+175,relationship,169,,"Relationships — ML Era, Genetic Algorithms (Ch.169), RL (ML-E)"
+176,came_from,175,,AI-Driven Algorithm Discovery (Ch.175)
+176,leads_to,177,,P vs NP — The Open Question (Ch.177)
+176,relationship,16,,"Relationships — Von Neumann Architecture (Ch.16), Neural Networks (ML Sub-Part B)"
+177,came_from,176,,Neuromorphic Computing (Ch.176)
+177,leads_to,178,,The Next Era — What Comes After Classical and Quantum (Ch.178)
+177,relationship,17,,"Relationships — Complexity Theory (Ch.17), NP-Completeness Throughout This Atlas"
+178,came_from,177,,P vs NP (Ch.177)
+178,leads_to,179,,Closing — Every Building Block Is a Combination (Ch.179)
+178,relationship,,,Relationships — Every Chapter in This Atlas

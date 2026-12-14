@@ -1,0 +1,49 @@
+section,name,period,question,file
+PART 0,PROGRAMMING FUNDAMENTALS,,,evolutionary_atlas_toc_v2_part0_installment1
+PART I,THE ANCIENT WORLD — THE FIRST ALGORITHMS,3000 BCE – 300 BCE,,evolutionary_atlas_toc_v2_part0_installment3
+PART II,"THE CLASSICAL WORLD — LOGIC, PROOF, AND SYSTEMATIC REASONING",300 BCE – 800 CE,,evolutionary_atlas_toc_v2_installment4
+PART III,"THE ISLAMIC GOLDEN AGE — THE BIRTH OF THE WORD ""ALGORITHM""",800 – 1400 CE,,evolutionary_atlas_toc_v2_installment5
+PART IV,THE SCIENTIFIC REVOLUTION AND MECHANICAL COMPUTING,1400 – 1900,,evolutionary_atlas_toc_v2_installment5
+PART V,THE THEORETICAL FOUNDATIONS — FORMALIZING COMPUTATION,1900 – 1950,,evolutionary_atlas_toc_v2_installment6
+ERA 1,SEQUENTIAL THINKING,1950s,How do we represent and store data in memory?,evolutionary_atlas_toc_v2_installment6
+ERA 2,ELIMINATING REDUNDANT WORK,1960s,How do we avoid computing the same thing twice?,evolutionary_atlas_toc_v2_installment7
+ERA 3,SEARCH SPACE REDUCTION,1960s – 1970s,How do we find what we need without looking at everything?,evolutionary_atlas_toc_v2_installment8
+ERA 4,MOVING POINTERS,1970s,How do we process arrays and sequences faster than O(N²)?,evolutionary_atlas_toc_v2_installment9
+ERA 5,CONSTANT-TIME LOOKUP,1960s – 1970s,How do we access any element in O(1) regardless of structure size?,evolutionary_atlas_toc_v2_installment9
+ERA 6,ORDERED PROCESSING,1970s,How do we efficiently maintain meaningful order while processing?,evolutionary_atlas_toc_v2_installment10
+ERA 7,HIERARCHIES — THE TREE ERA,1960s – 1970s,How do we represent and query hierarchical and ordered relationships efficiently?,evolutionary_atlas_toc_v2_installment10
+ERA 8,RANGE QUERY STRUCTURES,1970s – 1980s,How do we answer arbitrary range queries over dynamic data in O(log N)?,evolutionary_atlas_toc_v2_installment12
+ERA 9,NETWORKS AND RELATIONSHIPS — THE GRAPH ERA,1960s – 1980s,"How do we represent, traverse, and reason about arbitrary relationships?",evolutionary_atlas_toc_v2_installment12
+ERA 10,EXHAUSTIVE SEARCH,1970s – 1980s,How do we systematically explore every possible solution without missing any?,evolutionary_atlas_toc_v2_installment14
+ERA 11,DYNAMIC PROGRAMMING,1950s – 1980s,How do we solve optimization problems with overlapping subproblems in polynomial time?,evolutionary_atlas_toc_v2_installment14
+ERA 12,STATE COMPRESSION,1980s,How do we encode complex states in minimal memory using hardware primitives?,evolutionary_atlas_toc_v2_installment15
+ERA 13,SORTING MASTERY,1960s – 1990s,How do we arrange data in order as efficiently as physically possible?,evolutionary_atlas_toc_v2_installment16
+ERA 14,THE MATHEMATICAL ENGINE ROOM,Ancient Origins to Modern Applications,What mathematical machinery silently powers every data structure and algorithm in this Atlas?,evolutionary_atlas_toc_v2_installment16
+ERA 15,STRING ALGORITHMS,1970s – 1990s,"How do we search, compare, and transform text efficiently at scale?",evolutionary_atlas_toc_v2_installment19
+ERA 16,GREEDY ALGORITHMS,1950s – 1980s,When does making the locally best choice at every step produce the globally best result?,evolutionary_atlas_toc_v2_installment19
+ERA 17,RANDOMISED ALGORITHMS,1970s – 1990s,"How can deliberately introducing randomness make algorithms faster, simpler, and more robust?",evolutionary_atlas_toc_v2_installment20
+ERA 18,GAME THEORY,1940s – 1980s,How do we make optimal decisions when the outcome depends on what others do?,evolutionary_atlas_toc_v2_installment21
+ERA 19,ADVANCED DATA STRUCTURES,1980s – 2000s,"How do we support queries over historical versions, multi-dimensional data, and dynamic trees?",evolutionary_atlas_toc_v2_installment21
+ERA 20,PARALLEL AND DISTRIBUTED COMPUTING,1980s – 2000s,How do we compute correctly and efficiently when work is split across many machines?,evolutionary_atlas_toc_v2_installment22
+ERA 21,"DATA STREAMS, ONLINE ALGORITHMS, AND APPROXIMATION",1990s – 2000s,How do we compute over data that flows faster than we can store it?,evolutionary_atlas_toc_v2_installment23
+ERA 22,HYBRID AND MODERN PATTERNS,1990s – 2010s,How do the most powerful techniques combine two or more earlier algorithms into something neither could do alone?,evolutionary_atlas_toc_v2_installment23
+ERA 23,SYSTEMS AND DATABASE ALGORITHMS,2000s – 2010s,How do the algorithms in this Atlas become the engines of real systems?,evolutionary_atlas_toc_v2_installment24
+ML-A,STATISTICAL LEARNING FOUNDATIONS,,,evolutionary_atlas_toc_v2_installment25
+ML-B,THE CONNECTIONIST REVIVAL,,,evolutionary_atlas_toc_v2_installment26
+ML-C,ARCHITECTURES FOR STRUCTURED DATA,,,evolutionary_atlas_toc_v2_installment27
+ML-D,ATTENTION AND TRANSFORMERS,,,evolutionary_atlas_toc_v2_installment28
+ML-E,LEARNING THROUGH INTERACTION,,,evolutionary_atlas_toc_v2_installment28
+ML-F,GENERATIVE MODELS,,,evolutionary_atlas_toc_v2_installment29
+ML-G,THE MODERN LANDSCAPE,,,evolutionary_atlas_toc_v2_installment29
+ERA 25,CRYPTOGRAPHIC ALGORITHMS,1970s – Present,How do we communicate securely when the channel is public and the adversary is computationally powerful?,evolutionary_atlas_toc_v2_installment29
+ERA 26,APPROXIMATION AND METAHEURISTICS,1980s – Present,"When exact answers are impossible, how do we find good-enough answers efficiently?",evolutionary_atlas_toc_v2_installment30
+ERA 27,QUANTUM COMPUTING,1980s – Present,How does quantum mechanics change what is computable and how fast?,evolutionary_atlas_toc_v2_installment30
+CLOSING,THE CLOSING CHAPTERS,,,evolutionary_atlas_toc_v2_installment31
+APPENDIX A,The Complete Algorithm Family Tree,,,evolutionary_atlas_toc_v2_installment31
+APPENDIX B,The Combination Map — A + B = C,,,evolutionary_atlas_toc_v2_installment31
+APPENDIX C,Complexity Class Reference,,,evolutionary_atlas_toc_v2_installment31
+APPENDIX D,Canonical Problem Index,,,evolutionary_atlas_toc_v2_installment31
+APPENDIX E,The 16 Pattern Families — Complete Reference,,,evolutionary_atlas_toc_v2_installment31
+APPENDIX F,Historical Timeline of Algorithms,,,evolutionary_atlas_toc_v2_installment31
+APPENDIX G,The Seven Most Beautiful Combinations in Computer Science,,,evolutionary_atlas_toc_v2_installment31
+APPENDIX H,Further Reading and Resources,,,evolutionary_atlas_toc_v2_installment31

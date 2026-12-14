@@ -1,0 +1,8 @@
+# These files only ever grow by whole rows. When two branches both add rows, keep both sets.
+# Git does this when you merge on the command line. The GitHub merge button does not, so a job's branch is folded in
+# with git merge after tools/check_job.py has passed it (see duet/README.md).
+data/pipeline.csv merge=union
+data/idea-links.csv merge=union
+data/idea-links-private.csv merge=union
+data/placements.csv merge=union
+data/link-none.csv merge=union

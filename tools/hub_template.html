@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atlas 2.0 · Dimension hub</title>
+<style>
+:root{
+  --bg:#f7f6f1; --panel:#ffffff; --ink:#1c2230; --mute:#596275; --line:#dedbd0; --accent:#2a56d6;
+  --accent-ink:#ffffff; --E:#17703f; --M:#8f5600; --H:#b3261e; --chip:#eeece3; --hl:#fff4c2;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#12151c; --panel:#1a1f2a; --ink:#e7eaf1; --mute:#9aa3b5; --line:#2b3243; --accent:#8bb0ff;
+        --accent-ink:#0d1220; --E:#5fd39a; --M:#f0b955; --H:#ff9189; --chip:#262d3b; --hl:#4a4320;}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+header{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line)}
+.bar{max-width:1280px;margin:0 auto;padding:10px 18px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.brand{font-weight:700;letter-spacing:.2px}
+.brand small{font-weight:400;color:var(--mute);margin-left:8px}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav button{background:none;border:1px solid transparent;color:var(--ink);font:inherit;padding:6px 14px;border-radius:999px;cursor:pointer}
+nav button[aria-selected="true"]{background:var(--accent);color:var(--accent-ink)}
+nav button:hover{border-color:var(--line)}
+.right{margin-left:auto;color:var(--mute);font-size:13px;display:flex;gap:12px;align-items:center}
+main{max-width:1280px;margin:0 auto;padding:18px}
+h1,h2,h3{line-height:1.25;margin:0 0 .4em}
+h2{font-size:20px} h3{font-size:16px}
+p{margin:.3em 0 .8em}
+.muted{color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.card h3{display:flex;gap:8px;align-items:baseline;justify-content:space-between}
+.card .num{font-variant-numeric:tabular-nums;color:var(--mute);font-size:13px;font-weight:400}
+.kv{display:grid;grid-template-columns:92px 1fr;gap:2px 10px;font-size:13.5px;margin-top:8px}
+.kv dt{color:var(--mute)} .kv dd{margin:0;overflow-wrap:anywhere}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;background:var(--chip);margin:0 4px 4px 0;white-space:nowrap}
+.layout{display:grid;grid-template-columns:320px 1fr;gap:18px;align-items:start}
+.layout>*{min-width:0}
+.layout>section{scroll-margin-top:130px}
+@media (max-width:860px){.layout{grid-template-columns:1fr}}
+.side{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px;position:sticky;top:64px;max-height:calc(100vh - 80px);overflow:auto}
+@media (max-width:860px){.side{position:static;max-height:none}}
+.side input{width:100%;margin-bottom:8px}
+details{border-top:1px solid var(--line);padding:4px 0}
+details:first-of-type{border-top:0}
+summary{cursor:pointer;font-weight:600;padding:5px 4px;list-style:none;display:flex;gap:8px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"▸";color:var(--mute);width:12px;display:inline-block}
+details[open]>summary::before{content:"▾"}
+.roman{font-size:12px;color:var(--mute);min-width:26px}
+.plist{display:flex;flex-direction:column;gap:1px;margin:2px 0 6px 20px}
+.plist button{text-align:left;background:none;border:0;color:var(--ink);font:inherit;padding:4px 8px;border-radius:7px;cursor:pointer;display:flex;gap:8px;justify-content:space-between}
+.plist button:hover{background:var(--chip)}
+.plist button[aria-current="true"]{background:var(--accent);color:var(--accent-ink)}
+.plist .n{color:inherit;opacity:.65;font-variant-numeric:tabular-nums;font-size:12.5px;min-width:22px}
+.plist .c{opacity:.65;font-size:12.5px}
+input,select{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.controls input[type=search]{flex:1 1 260px;min-width:200px}
+.btn{font:inherit;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer}
+.btn:hover{border-color:var(--accent)} .btn[disabled]{opacity:.4;cursor:default}
+.tablewrap{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:auto}
+table{border-collapse:collapse;width:100%;min-width:760px}
+th,td{padding:7px 10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{font-size:12.5px;color:var(--mute);font-weight:600;position:sticky;top:0;background:var(--panel)}
+tr:last-child td{border-bottom:0}
+td.id{font-variant-numeric:tabular-nums;color:var(--mute);white-space:nowrap}
+td.cx{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;color:var(--mute);white-space:nowrap}
+.d{font-weight:600;font-size:12.5px}
+.d.E{color:var(--E)} .d.M{color:var(--M)} .d.H{color:var(--H)}
+.lock{font-size:12px;color:var(--M);white-space:nowrap}
+.chip{display:inline-block;font-size:11.5px;padding:0 7px;border-radius:999px;background:var(--chip);color:var(--ink);margin:0 3px 3px 0}
+a.chip.pat{background:transparent;border:1px solid var(--line);color:var(--accent)}
+.empty{padding:28px;text-align:center;color:var(--mute)}
+mark{background:var(--hl);color:inherit;border-radius:3px}
+.pager{display:flex;gap:10px;align-items:center;justify-content:flex-end;margin:10px 0}
+.note{font-size:13px;color:var(--mute);margin-top:18px}
+.callout{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:10px 14px;margin:0 0 16px}
+.sr{position:absolute;left:-9999px}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div class="brand">Atlas 2.0<small>Dimension hub</small></div>
+    <nav role="tablist" aria-label="Views">
+      <button role="tab" data-view="map">Map</button>
+      <button role="tab" data-view="patterns">Patterns</button>
+      <button role="tab" data-view="problems">Problems</button>
+    </nav>
+    <div class="right">
+      <span id="solvedCount"></span>
+      <button class="btn" id="exportBtn" title="Download the problems you ticked as CSV">Export ticked</button>
+    </div>
+  </div>
+</header>
+<main id="main" tabindex="-1"></main>
+
+<script id="data" type="application/json">/*__DATA__*/</script>
+<script>
+(function(){
+"use strict";
+var D = JSON.parse(document.getElementById('data').textContent);
+var P = D.problems, byId = {};
+P.forEach(function(p){ byId[p.i] = p; });
+var DIFF = {E:'Easy', M:'Medium', H:'Hard'};
+var KIND = {algo:'Algorithm', sql:'SQL', js:'JavaScript', shell:'Shell'};
+var hasThita = D.families && D.families.length > 0;
+var main = document.getElementById('main');
+
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+function linkify(t){ return esc(t).replace(/(https?:\/\/[^\s)]+?)(?=[.,]?(?:\s|$))/g, '<a href="$1" target="_blank" rel="noopener">$1</a>'); }
+function hl(text, q){
+  var t = esc(text); if(!q) return t;
+  var i = text.toLowerCase().indexOf(q.toLowerCase()); if(i<0) return t;
+  return esc(text.slice(0,i)) + '<mark>' + esc(text.slice(i,i+q.length)) + '</mark>' + esc(text.slice(i+q.length));
+}
+
+/* ---- ticked problems (kept in this browser only; export to move into the repo) ---- */
+var solved = {};
+try { solved = JSON.parse(localStorage.getItem('atlas2.solved')||'{}') || {}; } catch(e){ solved = {}; }
+function saveSolved(){ try { localStorage.setItem('atlas2.solved', JSON.stringify(solved)); } catch(e){} }
+function updateSolvedCount(){
+  var n = Object.keys(solved).length;
+  document.getElementById('solvedCount').textContent = n ? (n + ' ticked') : '';
+}
+document.getElementById('exportBtn').addEventListener('click', function(){
+  var ids = Object.keys(solved).map(Number).sort(function(a,b){return a-b;});
+  var lines = ['id,title,ticked_on'];
+  ids.forEach(function(i){ var p = byId[i]; lines.push(i + ',"' + (p?p.t.replace(/"/g,'""'):'') + '",' + solved[i]); });
+  var blob = new Blob([lines.join('\n')+'\n'], {type:'text/csv'});
+  var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'atlas-ticked.csv';
+  document.body.appendChild(a); a.click(); a.remove();
+});
+document.addEventListener('change', function(e){
+  var t = e.target;
+  if(t && t.classList && t.classList.contains('tick')){
+    var id = t.getAttribute('data-id');
+    if(t.checked) solved[id] = new Date().toISOString().slice(0,10); else delete solved[id];
+    saveSolved(); updateSolvedCount();
+  }
+});
+
+/* ---- shared row renderer ---- */
+function link(p){ return 'https://leetcode.com/problems/' + encodeURIComponent(p.s) + '/'; }
+function rowHtml(p, seq, q, skipPat){
+  var th = '';
+  if(hasThita && p.th && p.th.length){
+    th = p.th.filter(function(n){ return n !== skipPat; }).map(function(n){
+      return '<a class="chip pat" href="#patterns/'+n+'" title="'+esc(D.patterns[n].n)+'">'+n+' '+esc(D.patterns[n].n)+'</a>';
+    }).join('');
+  }
+  var tags = (p.tg||[]).map(function(t){ return '<span class="chip">'+esc(t)+'</span>'; }).join('');
+  return '<tr>'+
+    '<td><input class="tick" type="checkbox" data-id="'+p.i+'"'+(solved[p.i]?' checked':'')+' aria-label="Ticked: '+esc(p.t)+'"></td>'+
+    '<td class="id">'+(seq!=null?seq+'. ':'')+'#'+p.i+'</td>'+
+    '<td><a href="'+link(p)+'" target="_blank" rel="noopener">'+hl(p.t,q)+'</a>'+(p.p?' <span class="lock">🔒 premium</span>':'')+
+      (KIND[p.k] && p.k!=='algo' ? ' <span class="chip">'+KIND[p.k]+'</span>':'')+'</td>'+
+    '<td><span class="d '+p.d+'">'+DIFF[p.d]+'</span></td>'+
+    '<td class="cx">'+esc(p.tm)+'</td><td class="cx">'+esc(p.sp)+'</td>'+
+    '<td>'+tags+'</td>'+
+    (hasThita ? '<td>'+th+'</td>' : '')+
+  '</tr>';
+}
+function tableHead(){
+  return '<thead><tr><th><span class="sr">Ticked</span></th><th>#</th><th>Problem</th><th title="From the upstream table; can lag the current LeetCode rating">Level</th><th title="Time, per the upstream solution author">Time</th><th title="Space, per the upstream solution author">Space</th><th>Technique tags</th>'+(hasThita?'<th>Also in patterns</th>':'')+'</tr></thead>';
+}
+
+/* ---- MAP ---- */
+function viewMap(){
+  var c = D.counts;
+  var cards = D.dims.map(function(r){
+    var gives = r.how_used, note = r.limits;
+    if(r.id === 'D01') gives += ' ' + c.algo.toLocaleString()+' algorithm, '+c.sql+' SQL, '+c.js+' JavaScript and '+c.shell+' shell problems; '+c.premium+' are premium.';
+    if(r.id === 'P01' && hasThita) note += ' ' + c.thita_multi+' problems sit in two or more patterns; those are the A + B joints. The capture covers about '+c.thita_share+'% of the algorithm problems.';
+    var size = (r.items !== '' ? Number(r.items).toLocaleString()+' items'+(r.item_kind ? ' ('+r.item_kind+')' : '') : 'size not known yet');
+    return [r.id, r.name, size+' · '+r.status+' · '+r.visibility, gives, note, r.where || 'not supplied yet'];
+  });
+  var h = '<div class="callout"><strong>What this page is.</strong> Every input you gave me, side by side, so you can see how each one feeds Atlas 2.0. The structure (ideas and their A + B links) is being built from these; this hub is the way in while that happens.</div><div class="grid">';
+  cards.forEach(function(x){
+    h += '<section class="card"><h3><span>'+esc(x[1])+'</span><span class="num">'+x[0]+'</span></h3><div class="muted">'+esc(x[2])+'</div>'+
+      '<dl class="kv"><dt>Gives</dt><dd>'+linkify(x[3])+'</dd><dt>Note</dt><dd>'+linkify(x[4])+'</dd><dt>Lives in</dt><dd>'+linkify(x[5])+'</dd></dl></section>';
+  });
+  h += '</div><p class="note">LeetCode facts (number, title, level, lock flag, tags, upstream time and space) come from kamyu104/LeetCode-Solutions, MIT licence. Premium statements are not included and stay with LeetCode. Levels are the upstream table\'s and can lag LeetCode\'s current ratings, and some older titles differ from today\'s names.</p>';
+  main.innerHTML = h;
+}
+
+/* ---- PATTERNS ---- */
+var navFilter = '';
+function viewPatterns(sel){
+  if(!hasThita){ main.innerHTML = '<div class="empty">The pattern capture was not loaded when this page was built.</div>'; return; }
+  var q = navFilter.toLowerCase();
+  var side = '<input type="search" id="navq" placeholder="Filter patterns (name or number)" aria-label="Filter patterns" value="'+esc(navFilter)+'">';
+  var selFam = sel && D.patterns[sel] ? D.patterns[sel].f : -1;
+  D.families.forEach(function(f, fi){
+    var items = f.ps.filter(function(n){
+      var pt = D.patterns[n]; return !q || (n+' '+pt.n).toLowerCase().indexOf(q) >= 0;
+    });
+    if(!items.length) return;
+    var open = (q || fi === selFam || (selFam<0 && fi===0)) ? ' open' : '';
+    side += '<details'+open+'><summary><span class="roman">'+esc(f.r)+'</span>'+esc(f.n)+'</summary><div class="plist">';
+    items.forEach(function(n){
+      var pt = D.patterns[n];
+      side += '<button data-pat="'+n+'"'+(n===sel?' aria-current="true"':'')+'><span><span class="n">'+n+'</span> '+esc(pt.n)+'</span><span class="c">'+pt.ps.length+'</span></button>';
+    });
+    side += '</div></details>';
+  });
+  var body = '';
+  if(sel && D.patterns[sel]){
+    var pt = D.patterns[sel], fam = D.families[pt.f];
+    body += '<h2>'+sel+'. '+esc(pt.n)+'</h2><p class="muted">'+esc(fam.r)+'. '+esc(fam.n)+' · '+pt.ps.length+' problems, in the sheet\'s order. Chips in the last column show the other patterns that also use the same problem.</p>';
+    body += '<div class="tablewrap"><table>'+tableHead()+'<tbody>';
+    pt.ps.forEach(function(id, i){ var p = byId[id]; if(p) body += rowHtml(p, i+1, '', sel); });
+    body += '</tbody></table></div>';
+    var prev = sel>1 && D.patterns[sel-1] ? sel-1 : null, next = D.patterns[sel+1] ? sel+1 : null;
+    body += '<div class="pager">'+(prev?'<a class="btn" href="#patterns/'+prev+'">← '+prev+'. '+esc(D.patterns[prev].n)+'</a>':'')+(next?'<a class="btn" href="#patterns/'+next+'">'+next+'. '+esc(D.patterns[next].n)+' →</a>':'')+'</div>';
+  } else {
+    body += '<h2>Patterns</h2><p class="muted">Pick a pattern on the left. '+D.families.length+' families, '+Object.keys(D.patterns).length+' patterns.</p>';
+  }
+  main.innerHTML = '<div class="layout"><aside class="side" aria-label="Pattern list">'+side+'</aside><section>'+body+'</section></div>';
+  var nq = document.getElementById('navq');
+  nq.addEventListener('input', function(){ navFilter = nq.value; var pos = nq.selectionStart; viewPatterns(sel); var n2 = document.getElementById('navq'); n2.focus(); try{ n2.setSelectionRange(pos,pos);}catch(e){} });
+  main.querySelectorAll('[data-pat]').forEach(function(b){ b.addEventListener('click', function(){ location.hash = '#patterns/'+b.getAttribute('data-pat'); }); });
+}
+
+/* ---- PROBLEMS ---- */
+var F = {q:'', diff:'', kind:'', prem:'', tag:'', thita:'', sort:'id', page:0};
+var PAGE = 100;
+function tagOptions(){
+  var cnt = {};
+  P.forEach(function(p){ (p.tg||[]).forEach(function(t){ cnt[t] = (cnt[t]||0)+1; }); });
+  return Object.keys(cnt).filter(function(t){ return cnt[t] >= 8; }).sort(function(a,b){ return cnt[b]-cnt[a] || a.localeCompare(b); }).map(function(t){ return [t,cnt[t]]; });
+}
+var TAGS = null;
+function filtered(){
+  var q = F.q.trim().toLowerCase();
+  var out = P.filter(function(p){
+    if(F.diff && p.d !== F.diff) return false;
+    if(F.kind && p.k !== F.kind) return false;
+    if(F.prem === 'free' && p.p) return false;
+    if(F.prem === 'premium' && !p.p) return false;
+    if(F.tag && (p.tg||[]).indexOf(F.tag) < 0) return false;
+    if(F.thita === 'in' && !(p.th && p.th.length)) return false;
+    if(F.thita === 'not' && p.th && p.th.length) return false;
+    if(q){
+      var hay = (p.i + ' ' + p.t + ' ' + (p.tg||[]).join(' ')).toLowerCase();
+      if(hay.indexOf(q) < 0) return false;
+    }
+    return true;
+  });
+  var rank = {E:1,M:2,H:3};
+  if(F.sort === 'title') out.sort(function(a,b){ return a.t.localeCompare(b.t); });
+  else if(F.sort === 'diff') out.sort(function(a,b){ return rank[a.d]-rank[b.d] || a.i-b.i; });
+  return out;
+}
+function opt(v, label, cur){ return '<option value="'+esc(v)+'"'+(cur===v?' selected':'')+'>'+esc(label)+'</option>'; }
+function viewProblems(){
+  if(!TAGS) TAGS = tagOptions();
+  var list = filtered();
+  var pages = Math.max(1, Math.ceil(list.length / PAGE));
+  if(F.page >= pages) F.page = pages-1;
+  var slice = list.slice(F.page*PAGE, F.page*PAGE+PAGE);
+  var c = '<div class="controls">'+
+    '<input type="search" id="q" placeholder="Search number, title or tag  ( / )" aria-label="Search problems" value="'+esc(F.q)+'">'+
+    '<select id="fd" aria-label="Level">'+opt('', 'Any level', F.diff)+opt('E','Easy',F.diff)+opt('M','Medium',F.diff)+opt('H','Hard',F.diff)+'</select>'+
+    '<select id="fk" aria-label="Kind">'+opt('', 'All kinds', F.kind)+opt('algo','Algorithm',F.kind)+opt('sql','SQL',F.kind)+opt('js','JavaScript',F.kind)+opt('shell','Shell',F.kind)+'</select>'+
+    '<select id="fp" aria-label="Premium">'+opt('', 'Free and premium', F.prem)+opt('free','Free only',F.prem)+opt('premium','Premium only',F.prem)+'</select>'+
+    '<select id="ft" aria-label="Technique tag">'+opt('', 'Any tag', F.tag)+TAGS.map(function(t){ return opt(t[0], t[0]+' ('+t[1]+')', F.tag); }).join('')+'</select>'+
+    (hasThita ? '<select id="fh" aria-label="In the pattern sheet">'+opt('', 'In sheet or not', F.thita)+opt('in','In the 99-pattern sheet',F.thita)+opt('not','Not in the sheet',F.thita)+'</select>' : '')+
+    '<select id="fs" aria-label="Sort">'+opt('id','Sort: number',F.sort)+opt('title','Sort: title',F.sort)+opt('diff','Sort: level',F.sort)+'</select>'+
+    '<button class="btn" id="reset">Reset</button></div>';
+  c += '<p class="muted" role="status">'+list.length.toLocaleString()+' of '+P.length.toLocaleString()+' problems'+(list.length>PAGE?' · showing '+(F.page*PAGE+1)+'–'+Math.min(list.length,(F.page+1)*PAGE):'')+'</p>';
+  if(!slice.length){ c += '<div class="empty">Nothing matches. Try clearing a filter.</div>'; }
+  else {
+    c += '<div class="tablewrap"><table>'+tableHead()+'<tbody>';
+    slice.forEach(function(p){ c += rowHtml(p, null, F.q.trim(), 0); });
+    c += '</tbody></table></div>';
+  }
+  c += '<div class="pager"><button class="btn" id="pv"'+(F.page<=0?' disabled':'')+'>← Previous</button><span class="muted">Page '+(F.page+1)+' of '+pages+'</span><button class="btn" id="nx"'+(F.page>=pages-1?' disabled':'')+'>Next →</button></div>';
+  var hadFocus = document.activeElement && document.activeElement.id;
+  var pos = (document.activeElement && document.activeElement.id==='q') ? document.activeElement.selectionStart : null;
+  main.innerHTML = c;
+  function bind(id, key){ var el = document.getElementById(id); if(!el) return; el.addEventListener('change', function(){ F[key] = el.value; F.page = 0; viewProblems(); }); }
+  bind('fd','diff'); bind('fk','kind'); bind('fp','prem'); bind('ft','tag'); bind('fh','thita'); bind('fs','sort');
+  var q = document.getElementById('q');
+  q.addEventListener('input', function(){ F.q = q.value; F.page = 0; viewProblems(); });
+  document.getElementById('reset').addEventListener('click', function(){ F = {q:'',diff:'',kind:'',prem:'',tag:'',thita:'',sort:'id',page:0}; viewProblems(); });
+  document.getElementById('pv').addEventListener('click', function(){ F.page--; viewProblems(); window.scrollTo(0,0); });
+  document.getElementById('nx').addEventListener('click', function(){ F.page++; viewProblems(); window.scrollTo(0,0); });
+  if(hadFocus === 'q'){ q.focus(); try{ q.setSelectionRange(pos,pos); }catch(e){} }
+}
+
+/* ---- router ---- */
+function route(){
+  var h = (location.hash || '#map').slice(1).split('/');
+  var view = h[0] || 'map';
+  if(['map','patterns','problems'].indexOf(view) < 0) view = 'map';
+  document.querySelectorAll('nav button').forEach(function(b){ b.setAttribute('aria-selected', b.getAttribute('data-view') === view ? 'true' : 'false'); });
+  if(view === 'map') viewMap();
+  else if(view === 'patterns') viewPatterns(h[1] ? parseInt(h[1],10) : 0);
+  else viewProblems();
+  if(view === 'patterns' && h[1]){
+    var sec = document.querySelector('.layout > section');
+    if(window.innerWidth <= 860 && sec) sec.scrollIntoView(); else window.scrollTo(0,0);
+  }
+  updateSolvedCount();
+}
+document.querySelectorAll('nav button').forEach(function(b){ b.addEventListener('click', function(){ var v = b.getAttribute('data-view'); location.hash = '#'+v; }); });
+window.addEventListener('hashchange', route);
+document.addEventListener('keydown', function(e){
+  if(e.key === '/' && !/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||'')){
+    var el = document.getElementById('q') || document.getElementById('navq');
+    if(el){ e.preventDefault(); el.focus(); }
+  }
+});
+route();
+})();
+</script>
+</body>
+</html>

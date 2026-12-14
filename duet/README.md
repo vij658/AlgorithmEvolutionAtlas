@@ -32,7 +32,7 @@ A Duet task never merges anything. It pushes its own branch (`duet-job-N`) and s
 
 1. You tell me "job N done" in the chat, with the two Usage numbers.
 2. I run `python3 -I tools/check_job.py KEY origin/atlas-2-0 origin/duet-job-N --fetch`. KEY is the job: `0`, `1`, `2-passA`, `2-passB`, `2-merge`, `3`, `4`, `5` or `6`. It refuses the branch if it changed any path that job may not write (the tools, the instruction files, the job prompts, another job's files, any deletion), and it unpacks the branch into a clean folder to run the gate and the tests there.
-3. If it passes, I merge with `git merge --no-ff origin/duet-job-N`, run the gate on the result, add your numbers to `duet/cost-log.csv`, and push `atlas-2-0`. If it fails, I tell you the reason in one line and nothing is merged.
+3. If it passes, I merge with `git merge --no-ff origin/duet-job-N`, run the gate on the result, rebuild the Atlas page with `python3 -I tools/build_atlas_view.py`, add your numbers to `duet/cost-log.csv`, and push `atlas-2-0`. If it fails, I tell you the reason in one line and nothing is merged.
 4. Branches are folded in one at a time. Rows that two branches both added to the files in `.gitattributes` are both kept, but only when the merge is done with git on the command line: the GitHub merge button does not do this, so do not use it for these branches.
 5. Nothing reaches `main` until the release pull request you open on January 5 to 8.
 

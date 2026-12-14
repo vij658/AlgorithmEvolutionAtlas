@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atlas 2.0 · The Atlas as it stands</title>
+<style>
+:root{
+  --bg:#f7f6f1; --panel:#ffffff; --ink:#1c2230; --mute:#596275; --line:#dedbd0; --accent:#2a56d6; --accent-ink:#ffffff;
+  --E:#17703f; --M:#8f5600; --H:#b3261e; --chip:#eeece3; --hl:#fff4c2;
+  --none-bg:#ecebe4; --none-fg:#596275; --draft-bg:#dfe8ff; --draft-fg:#1f47b8; --verified-bg:#d6f2e2; --verified-fg:#0f6b3a;
+  --stale-bg:#fdecc4; --stale-fg:#7a4a00; --failed-bg:#fbdcd9; --failed-fg:#9a1f17;
+  --need:#2a56d6; --wall:#b3261e; --fix:#17703f; --soft:#f1efe6;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#12151c; --panel:#1a1f2a; --ink:#e7eaf1; --mute:#9aa3b5; --line:#2b3243; --accent:#8bb0ff; --accent-ink:#0d1220;
+        --E:#5fd39a; --M:#f0b955; --H:#ff9189; --chip:#262d3b; --hl:#4a4320;
+        --none-bg:#262d3b; --none-fg:#9aa3b5; --draft-bg:#22335f; --draft-fg:#b4caff; --verified-bg:#143d2a; --verified-fg:#7fe0b0;
+        --stale-bg:#4a3a12; --stale-fg:#f6cf7a; --failed-bg:#4d1f1b; --failed-fg:#ffaaa3;
+        --need:#8bb0ff; --wall:#ff9189; --fix:#5fd39a; --soft:#202634;}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em;background:var(--chip);padding:0 4px;border-radius:4px}
+header{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line)}
+.bar{max-width:1280px;margin:0 auto;padding:10px 18px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.brand{font-weight:700;letter-spacing:.2px;white-space:nowrap}
+.brand small{font-weight:400;color:var(--mute);margin-left:8px}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{color:var(--ink);padding:6px 14px;border-radius:999px;border:1px solid transparent}
+nav a:hover{border-color:var(--line);text-decoration:none}
+nav a[aria-current="page"]{background:var(--accent);color:var(--accent-ink)}
+.right{margin-left:auto;display:flex;gap:12px;align-items:center;color:var(--mute);font-size:13px}
+input,select{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+#q{width:min(320px,60vw)}
+main{max-width:1280px;margin:0 auto;padding:18px;overflow-wrap:anywhere}
+h1{font-size:26px;line-height:1.2;margin:0 0 6px} h2{font-size:19px;margin:0 0 .5em} h3{font-size:15.5px;margin:0 0 .3em}
+h1 .id{font-size:14px;font-weight:400;color:var(--mute);margin-left:8px;font-variant-numeric:tabular-nums}
+p{margin:.3em 0 .8em}
+.muted{color:var(--mute)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:0 0 16px}
+.callout{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:10px 14px;margin:0 0 16px}
+.callout.pending{border-left-color:var(--M)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin:0 0 18px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.stat .lab{font-size:12.5px;color:var(--mute);text-transform:uppercase;letter-spacing:.4px}
+.stat .num{font-size:30px;font-weight:700;line-height:1.15;font-variant-numeric:tabular-nums}
+.stat .num small{font-size:15px;font-weight:400;color:var(--mute)}
+.stat .sub{font-size:13px;color:var(--mute);margin-top:4px}
+.meter{height:8px;background:var(--chip);border-radius:999px;overflow:hidden;margin:8px 0 2px;display:flex}
+.meter i{display:block;height:100%}
+.m-verified{background:var(--E)} .m-draft{background:var(--accent)} .m-stale{background:var(--M)} .m-failed{background:var(--H)} .m-sk{background:#9aa3b5}
+.b{display:inline-block;font-size:12px;font-weight:600;padding:1px 9px;border-radius:999px;white-space:nowrap}
+.b.none{background:var(--none-bg);color:var(--none-fg)} .b.draft{background:var(--draft-bg);color:var(--draft-fg)}
+.b.verified{background:var(--verified-bg);color:var(--verified-fg)} .b.stale{background:var(--stale-bg);color:var(--stale-fg)}
+.b.failed{background:var(--failed-bg);color:var(--failed-fg)} .b.plain{background:var(--chip);color:var(--ink);font-weight:500}
+.chip{display:inline-block;font-size:13px;padding:1px 10px;border-radius:999px;background:var(--chip);color:var(--ink);margin:0 5px 5px 0;border-left:4px solid transparent}
+a.chip:hover{text-decoration:none;outline:1px solid var(--accent)}
+.chip.st-draft{border-left-color:var(--accent)} .chip.st-verified{border-left-color:var(--E)} .chip.st-stale{border-left-color:var(--M)} .chip.st-failed{border-left-color:var(--H)}
+.key{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin:0 0 12px}
+.key span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px;background:var(--none-bg);border:1px solid var(--line)}
+.key .k-draft::before{background:var(--accent);border-color:var(--accent)} .key .k-verified::before{background:var(--E);border-color:var(--E)}
+.key .k-stale::before{background:var(--M);border-color:var(--M)} .key .k-failed::before{background:var(--H);border-color:var(--H)}
+.tablewrap{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:auto;margin:0 0 16px}
+table{border-collapse:collapse;width:100%}
+th,td{padding:7px 10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{font-size:12.5px;color:var(--mute);font-weight:600;position:sticky;top:0;background:var(--panel)}
+tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.id{font-variant-numeric:tabular-nums;color:var(--mute);white-space:nowrap}
+tr.click{cursor:pointer} tr.click:hover td{background:var(--soft)}
+.d{font-weight:600;font-size:12.5px} .d.E{color:var(--E)} .d.M{color:var(--M)} .d.H{color:var(--H)}
+.lock{font-size:12px;color:var(--M)}
+.layout{display:grid;grid-template-columns:300px 1fr;gap:18px;align-items:start}
+.layout>*{min-width:0}
+@media (max-width:860px){.layout{grid-template-columns:1fr}}
+.side{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px;position:sticky;top:64px;max-height:calc(100vh - 80px);overflow:auto}
+@media (max-width:860px){.side{position:static;max-height:none}}
+.side button{font:inherit;color:var(--ink);background:none;border:0;text-align:left;cursor:pointer;border-radius:7px;padding:4px 8px;width:100%;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.side button:hover{background:var(--chip)}
+.side button[aria-current="true"]{background:var(--accent);color:var(--accent-ink)}
+.side .n{font-variant-numeric:tabular-nums;font-size:12.5px}
+.side details{border-top:1px solid var(--line);padding:3px 0}
+summary{cursor:pointer;font-weight:600;list-style:none;display:flex;gap:4px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"▸";color:var(--mute);width:14px;flex:none;text-align:center}
+details[open]>summary::before{content:"▾"}
+summary>button{flex:1;font-weight:600}
+.side .n{color:var(--mute);font-weight:400}
+.side button[aria-current="true"] .n{color:inherit;opacity:.85}
+.plist{margin:2px 0 6px 18px}
+.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 10px}
+.pager{display:flex;gap:10px;align-items:center;justify-content:flex-end;margin:0 0 12px}
+.btn{font:inherit;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:5px 12px;cursor:pointer}
+.btn:hover{border-color:var(--accent)} .btn[disabled]{opacity:.4;cursor:default}
+.crumb{font-size:13.5px;color:var(--mute);margin:0 0 8px}
+.crumb a{color:var(--mute)} .crumb a:hover{color:var(--accent)}
+.badges{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 16px}
+.eq{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap;margin:6px 0 8px}
+.eq .op{align-self:center;font-size:24px;color:var(--mute);font-weight:300}
+.node{background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--line);border-radius:10px;padding:8px 14px;min-width:150px;max-width:260px;color:var(--ink);display:flex;flex-direction:column;justify-content:center}
+.node small{color:var(--mute);font-size:11.5px;text-transform:uppercase;letter-spacing:.4px}
+a.node:hover{text-decoration:none;border-color:var(--accent)}
+.node.st-draft{border-left-color:var(--accent)} .node.st-verified{border-left-color:var(--E)} .node.st-stale{border-left-color:var(--M)} .node.st-failed{border-left-color:var(--H)}
+.node.me{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)} .node.me small{color:inherit;opacity:.8}
+.glue{margin:4px 0 16px}
+.cardhead{font-size:13.5px;color:var(--mute);margin:0 0 12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.sec{background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--line);border-radius:10px;padding:10px 16px 6px;margin:0 0 12px}
+.sec h2{font-size:15px;text-transform:uppercase;letter-spacing:.5px;color:var(--mute);margin:0 0 .3em}
+.s-Need{border-left-color:var(--need)} .s-Wall{border-left-color:var(--wall)} .s-Fix{border-left-color:var(--fix)}
+.sec ul{margin:.2em 0 .7em;padding-left:1.3em} .sec li{margin:.15em 0}
+.lab{display:inline-block;font-size:11.5px;font-weight:700;padding:0 8px;border-radius:999px;text-transform:uppercase;letter-spacing:.3px;margin-right:4px}
+.lab-documented{background:var(--verified-bg);color:var(--verified-fg)} .lab-independent{background:var(--draft-bg);color:var(--draft-fg)}
+.lab-folklore{background:var(--stale-bg);color:var(--stale-fg)} .lab-unknown{background:var(--none-bg);color:var(--none-fg)}
+.src{font-size:13px;color:var(--mute)}
+.dimid{font-weight:700;font-size:12.5px;background:var(--chip);border-radius:5px;padding:0 6px;margin-right:4px}
+.linkgroup{margin:0 0 12px}
+.linkgroup ul{list-style:none;margin:.2em 0;padding:0}
+.linkgroup li{padding:3px 0;border-bottom:1px dashed var(--line)} .linkgroup li:last-child{border-bottom:0}
+.role{font-size:12px;color:var(--mute);margin-left:6px}
+.conf-low,.conf-review{font-size:12px;color:var(--M);font-weight:600;margin-left:6px}
+.lv{margin:0 0 14px} .lv h3 span{color:var(--mute);font-weight:400;font-size:13px;margin-left:6px}
+.empty{padding:28px;text-align:center;color:var(--mute)}
+.note{font-size:13px;color:var(--mute);margin-top:22px}
+.how dt{font-weight:600;margin-top:6px} .how dd{margin:0 0 4px;color:var(--mute)}
+.pipe{display:flex;gap:6px;flex-wrap:wrap;align-items:stretch;margin:0 0 18px}
+.pipe div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px;min-width:120px;flex:1}
+.pipe b{display:block;text-transform:capitalize} .pipe span{font-size:13px;color:var(--mute)}
+.sr{position:absolute;left:-9999px}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div class="brand">Atlas 2.0<small>the Atlas as it stands</small></div>
+    <nav id="nav" aria-label="Views">
+      <a href="#/progress" data-v="progress">Progress</a>
+      <a href="#/ideas" data-v="ideas">Ideas</a>
+      <a href="#/levels" data-v="levels">Levels</a>
+      <a href="#/inputs" data-v="inputs">Inputs</a>
+    </nav>
+    <div class="right">
+      <input type="search" id="q" placeholder="Search ideas, problems, chapters" aria-label="Search the Atlas">
+      <span id="built"></span>
+    </div>
+  </div>
+</header>
+<main id="main" tabindex="-1"><noscript>This page needs JavaScript to show the Atlas.</noscript></main>
+
+<script id="data" type="application/json">/*__DATA__*/</script>
+<script>
+(function(){
+"use strict";
+var D = JSON.parse(document.getElementById('data').textContent);
+var main = document.getElementById('main'), qBox = document.getElementById('q');
+var byId = {}, live = [], kids = {}, DIM = {};
+D.ideas.forEach(function(x){ byId[x.id] = x; if(!x.m) live.push(x); });
+live.forEach(function(x){ x.nd.forEach(function(p){ (kids[p] = kids[p] || []).push(x.id); }); });
+D.dims.forEach(function(d){ DIM[d.id] = d; });
+var catMap = {};
+live.forEach(function(x){
+  var c = catMap[x.c] || (catMap[x.c] = {n:x.c, name:x.cn, subs:[], idx:{}, ids:[]});
+  if(!(x.s in c.idx)){ c.idx[x.s] = c.subs.length; c.subs.push({name:x.s, ids:[]}); }
+  c.subs[c.idx[x.s]].ids.push(x.id); c.ids.push(x.id);
+});
+var cats = Object.keys(catMap).map(Number).sort(function(a, b){ return a - b; }).map(function(k){ return catMap[k]; });
+var CS = {none:'No card', draft:'Draft', verified:'Verified', stale:'Stale', failed:'Failed check'};
+
+function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function pct(n, d){ return d ? Math.round(100 * n / d) : 0; }
+function linkCount(x){ return x.ln.filter(function(l){ return l[3] !== 'seed'; }).length; }
+function cardState(x){
+  if(!x.cd) return 'none';
+  if(x.cd.stale) return 'stale';
+  if(x.ck === 'fail') return 'failed';
+  return x.cd.st === 'verified' ? 'verified' : 'draft';
+}
+function parentState(x){ return x.nd.length ? 'has' : (x.lv === null ? 'undecided' : 'foundation'); }
+function badge(kind, text){ return '<span class="b ' + kind + '">' + esc(text) + '</span>'; }
+function chip(id){
+  var x = byId[id];
+  if(!x) return '<span class="chip">' + esc(id) + '</span>';
+  var s = x.m ? 'none' : cardState(x);
+  return '<a class="chip st-' + s + '" href="#/idea/' + esc(x.m || id) + '" title="' + esc(id) + '">' + esc(x.n) + '</a>';
+}
+function lcUrl(n){ var p = D.lcs[n]; return p ? 'https://leetcode.com/problems/' + encodeURIComponent(p[3]) + '/' : ''; }
+function lcLink(n, text){
+  var u = lcUrl(n);
+  return u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' + esc(text) + '</a>' : esc(text);
+}
+function hay(x){
+  if(x._h) return x._h;
+  var parts = [x.id, x.n, x.s, x.cn];
+  x.ln.forEach(function(l){ if(l[3] !== 'seed') parts.push(l[5]); });
+  (x.pl || []).forEach(function(p){ var t = D.lcs[p[0]]; parts.push('#' + p[0], t ? t[0] : ''); });
+  x._h = parts.join(' ').toLowerCase();
+  return x._h;
+}
+
+/* ---- a small, safe markdown reader for the card text: everything is escaped before any tag is added ---- */
+function inline(s){
+  return s.replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+          .replace(/(^|[\s(])\*([^*\s][^*]*)\*(?=[\s).,;:!?]|$)/g, '$1<em>$2</em>');
+}
+function linkify(s){ return s.replace(/(https?:\/\/[^\s<>]+)/g, '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>'); }
+function histLine(s){
+  return s.replace(/\[label:\s*(documented|independent|folklore|unknown)\s*\]/gi, function(m, l){ l = l.toLowerCase(); return '<span class="lab lab-' + l + '">' + l + '</span>'; })
+          .replace(/\[src:\s*([^\]]*)\]/g, function(m, v){ return '<span class="src">source: ' + linkify(v) + '</span>'; });
+}
+function dimLine(s){ return s.replace(/^(D\d+|P\d+):/, '<span class="dimid">$1</span>'); }
+function cells(r){ return r.trim().replace(/^\||\|$/g, '').split('|').map(function(c){ return c.trim(); }); }
+function mdTable(rows, problems){
+  var rs = rows.map(cells).filter(function(r){ return !r.every(function(c){ return /^:?-{2,}:?$/.test(c) || c === ''; }); });
+  if(!rs.length) return '';
+  var out = '<div class="tablewrap"><table><thead><tr>' + rs[0].map(function(c){ return '<th>' + inline(esc(c)) + '</th>'; }).join('') + '</tr></thead><tbody>';
+  rs.slice(1).forEach(function(r){
+    out += '<tr>' + r.map(function(c, i){
+      if(problems && i === 0 && /^\d+$/.test(c)){
+        var p = D.lcs[c];
+        return '<td class="id">' + lcLink(c, '#' + c) + (p ? ' <span class="d ' + p[1] + '">' + p[1] + '</span>' : '') + '</td>';
+      }
+      return '<td>' + inline(esc(c)) + '</td>';
+    }).join('') + '</tr>';
+  });
+  return out + '</tbody></table></div>';
+}
+function md(src, kind){
+  var lines = String(src).split('\n'), out = [], i = 0, blank = /^\s*$/, tbl = /^\s*\|/, li = /^\s*[-*]\s+/;
+  while(i < lines.length){
+    if(blank.test(lines[i])){ i++; continue; }
+    if(tbl.test(lines[i])){
+      var rows = [];
+      while(i < lines.length && tbl.test(lines[i])){ rows.push(lines[i]); i++; }
+      out.push(mdTable(rows, kind === 'Problems'));
+    } else if(li.test(lines[i])){
+      var items = [];
+      while(i < lines.length && li.test(lines[i])){ items.push(lines[i].replace(li, '')); i++; }
+      out.push('<ul>' + items.map(function(t){
+        var h = inline(esc(t));
+        if(kind === 'History') h = histLine(h);
+        if(kind === 'Dimensions') h = dimLine(h);
+        return '<li>' + h + '</li>';
+      }).join('') + '</ul>');
+    } else {
+      var para = [];
+      while(i < lines.length && !blank.test(lines[i]) && !tbl.test(lines[i]) && !li.test(lines[i])){ para.push(lines[i]); i++; }
+      out.push('<p>' + inline(esc(para.join(' '))) + '</p>');
+    }
+  }
+  return out.join('');
+}
+
+/* ---- state and routing ---- */
+var S = {q:'', cat:0, sub:'', st:'', pa:'', kind:'', page:0, lvCat:0};
+var cur = '';
+function curPath(){ return (location.hash || '').replace(/^#/, '') || '/progress'; }
+function go(p){
+  cur = p;
+  try{ location.hash = p; }catch(e){}
+  render();
+}
+document.addEventListener('click', function(e){
+  var t = e.target && e.target.closest ? e.target : null;
+  if(!t) return;
+  var f = t.closest('[data-c]');
+  if(f){
+    S.cat = +f.getAttribute('data-c') || 0; S.sub = f.getAttribute('data-s') || ''; S.page = 0;
+    if(f.tagName === 'A'){ e.preventDefault(); go('/ideas'); } else if(/^\/ideas/.test(cur)) render(); else go('/ideas');
+    return;
+  }
+  var a = t.closest('a[href^="#/"]');
+  if(a){ e.preventDefault(); go(a.getAttribute('href').slice(1)); return; }
+  var tr = t.closest('tr[data-go]');
+  if(tr && !t.closest('a')){ go(tr.getAttribute('data-go')); }
+});
+window.addEventListener('hashchange', function(){ if(curPath() !== cur){ cur = curPath(); render(); } });
+qBox.addEventListener('input', function(){
+  S.q = qBox.value; S.page = 0;
+  if(/^\/ideas/.test(cur)) render(); else go('/ideas');
+});
+
+function render(){
+  var parts = cur.split('/').filter(Boolean), v = parts[0] || 'progress';
+  Array.prototype.forEach.call(document.querySelectorAll('#nav a'), function(a){
+    var on = a.getAttribute('data-v') === (v === 'idea' ? 'ideas' : v);
+    if(on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+  });
+  if(v === 'idea') viewIdea(decodeURIComponent(parts[1] || ''));
+  else if(v === 'ideas') viewIdeas();
+  else if(v === 'levels') viewLevels();
+  else if(v === 'inputs') viewInputs();
+  else viewProgress();
+  document.title = (v === 'idea' && byId[decodeURIComponent(parts[1] || '')] ? byId[decodeURIComponent(parts[1])].n + ' · ' : '') + 'Atlas 2.0';
+  window.scrollTo(0, 0);
+}
+
+/* ---- Progress ---- */
+function meter(parts){
+  return '<div class="meter">' + parts.map(function(p){ return '<i class="' + p[0] + '" style="width:' + p[1] + '%"></i>'; }).join('') + '</div>';
+}
+function viewProgress(){
+  var n = live.length;
+  var decided = live.filter(function(x){ return x.lv !== null; }).length;
+  var withParents = live.filter(function(x){ return x.nd.length; }).length;
+  var linked = live.filter(function(x){ return linkCount(x) > 0; }).length;
+  var placedIdeas = live.filter(function(x){ return x.pl && x.pl.length; }).length, placed = 0;
+  live.forEach(function(x){ placed += (x.pl || []).length; });
+  var cs = {none:0, draft:0, verified:0, stale:0, failed:0};
+  live.forEach(function(x){ cs[cardState(x)]++; });
+  var cards = n - cs.none;
+  var h = '<h1>Where the Atlas stands</h1><p class="muted">Built from the data tables in this repository' + (D.meta.built ? ', last pipeline entry ' + esc(D.meta.built) : '') + '. A blank here means a stage has not run yet, not that the answer is none.</p>';
+  h += '<div class="grid">';
+  h += '<div class="stat"><div class="lab">Ideas</div><div class="num">' + n + '</div><div class="sub">' + D.meta.merged + (D.meta.merged === 1 ? ' more was' : ' more were') + ' merged into another idea; ' + D.meta.problems.toLocaleString() + ' LeetCode problems are on file</div></div>';
+  h += '<div class="stat"><div class="lab">Parents decided</div><div class="num">' + decided + ' <small>of ' + n + '</small></div>' + meter([['m-sk', pct(decided, n)]]) +
+       '<div class="sub">' + withParents + ' have parents, ' + (decided - withParents) + ' are foundations' + (decided < n ? '. The skeleton stage decides the rest.' : '') + '</div></div>';
+  h += '<div class="stat"><div class="lab">Linked to other inputs</div><div class="num">' + linked + ' <small>of ' + n + '</small></div>' + meter([['m-sk', pct(linked, n)]]) +
+       '<div class="sub">Ideas with a link beyond their own origin entry. The resolve stage adds more.</div></div>';
+  h += '<div class="stat"><div class="lab">Problems placed</div><div class="num">' + placed + '</div><div class="sub">' + (placed ? 'under ' + placedIdeas + ' ideas' : 'The placement stage has not started') + '</div></div>';
+  h += '<div class="stat"><div class="lab">Cards</div><div class="num">' + cards + ' <small>of ' + n + '</small></div>' +
+       meter([['m-verified', pct(cs.verified, n)], ['m-draft', pct(cs.draft, n)], ['m-stale', pct(cs.stale, n)], ['m-failed', pct(cs.failed, n)]]) +
+       '<div class="sub">' + cs.draft + ' draft, ' + cs.verified + ' verified, ' + cs.stale + ' stale, ' + cs.failed + ' failed their check</div></div>';
+  h += '</div>';
+  var st = D.stages;
+  h += '<h2>The pipeline log</h2><p class="muted" style="margin-top:-4px">One line per stage, from the ledger of ideas each stage has finished.</p><div class="pipe">' + Object.keys(st).map(function(k){
+    var s = st[k];
+    if(k === 'seed') return '<div><b>seed</b><span>' + (n + D.meta.merged) + ' ideas on file<br>made by a script, not logged per idea</span></div>';
+    return '<div><b>' + esc(k) + '</b><span>' + s.ok + ' logged ok' + (s.fail ? ', ' + s.fail + ' failed' : '') + (s.last ? '<br>last ' + esc(s.last) : '<br>not started') + '</span></div>';
+  }).join('') + '</div>';
+  h += '<h2>By category</h2><div class="tablewrap"><table><thead><tr><th class="num">#</th><th>Category</th><th class="num">Ideas</th><th class="num">Parents decided</th><th class="num">Cards</th><th style="width:22%">Cards by state</th></tr></thead><tbody>';
+  cats.forEach(function(c){
+    var xs = c.ids.map(function(i){ return byId[i]; }), k = {draft:0, verified:0, stale:0, failed:0, none:0};
+    xs.forEach(function(x){ k[cardState(x)]++; });
+    var dec = xs.filter(function(x){ return x.lv !== null; }).length;
+    h += '<tr class="click" data-c="' + c.n + '"><td class="num"><a href="#/ideas" data-c="' + c.n + '">' + c.n + '</a></td><td><a href="#/ideas" data-c="' + c.n + '">' + esc(c.name) + '</a></td><td class="num">' + xs.length + '</td><td class="num">' + dec + '</td><td class="num">' + (xs.length - k.none) +
+         '</td><td>' + meter([['m-verified', pct(k.verified, xs.length)], ['m-draft', pct(k.draft, xs.length)], ['m-stale', pct(k.stale, xs.length)], ['m-failed', pct(k.failed, xs.length)]]) + '</td></tr>';
+  });
+  h += '</tbody></table></div>';
+  if(D.ledger.length){
+    h += '<h2>Recent pipeline entries</h2><div class="tablewrap"><table><thead><tr><th>Date</th><th>Idea</th><th>Stage</th><th>Result</th><th>Note</th></tr></thead><tbody>' + D.ledger.map(function(r){
+      return '<tr><td class="id">' + esc(r[0]) + '</td><td>' + (byId[r[1]] ? chip(r[1]) : esc(r[1])) + '</td><td>' + esc(r[2]) + '</td><td>' + esc(r[3]) + '</td><td class="muted">' + esc(r[4]) + '</td></tr>';
+    }).join('') + '</tbody></table></div>';
+  }
+  h += '<h2>How to read it</h2><dl class="how panel"><dt>Parents and levels</dt><dd>An idea’s parents are the ideas a learner must understand first. The level is one more than its deepest parent; an idea with no parents is level 0.</dd>' +
+       '<dt>Card states</dt><dd>Draft: written and passing the checks, not yet read by a fresh session. Verified: a fresh session checked it. Stale: an input it was built from has changed since, so it waits to be redone. Failed check: a fresh session found a fault and it waits for a fix.</dd>' +
+       '<dt>History labels</dt><dd>Documented and independent name a source. Folklore is a story told without one. Unknown is an honest answer: the registered inputs do not say.</dd>' +
+       '<dt>The book’s map</dt><dd>The table of contents lists what came from what. That is a map of how ideas evolved, shown separately from the parents, which are what you must understand first.</dd></dl>';
+  h += '<p class="note">Generated from the data tables by tools/build_atlas_view.py. Do not edit by hand; change the data and build again. The problem list has its own page, hub.html.</p>';
+  main.innerHTML = h;
+}
+
+/* ---- Ideas ---- */
+function filtered(){
+  var toks = S.q.toLowerCase().split(/\s+/).filter(Boolean);
+  return live.filter(function(x){
+    if(S.cat && x.c !== S.cat) return false;
+    if(S.sub && x.s !== S.sub) return false;
+    if(S.st && cardState(x) !== S.st) return false;
+    if(S.pa && parentState(x) !== S.pa) return false;
+    if(S.kind && x.k !== S.kind) return false;
+    if(toks.length){ var h = hay(x); for(var i = 0; i < toks.length; i++) if(h.indexOf(toks[i]) < 0) return false; }
+    return true;
+  });
+}
+function opt(v, label, sel){ return '<option value="' + esc(v) + '"' + (v === sel ? ' selected' : '') + '>' + esc(label) + '</option>'; }
+function viewIdeas(){
+  var rows = filtered(), per = 100, pages = Math.max(1, Math.ceil(rows.length / per));
+  if(S.page >= pages) S.page = pages - 1;
+  var side = '<div class="side"><button data-c="0" aria-current="' + (!S.cat && !S.sub) + '">All ideas <span class="n">' + live.length + '</span></button>';
+  cats.forEach(function(c){
+    side += '<details' + (S.cat === c.n ? ' open' : '') + '><summary><button data-c="' + c.n + '" aria-current="' + (S.cat === c.n && !S.sub) + '"><span>' + c.n + ' ' + esc(c.name) + '</span><span class="n">' + c.ids.length + '</span></button></summary><div class="plist">';
+    c.subs.forEach(function(s){
+      side += '<button data-c="' + c.n + '" data-s="' + esc(s.name) + '" aria-current="' + (S.cat === c.n && S.sub === s.name) + '"><span>' + esc(s.name) + '</span><span class="n">' + s.ids.length + '</span></button>';
+    });
+    side += '</div></details>';
+  });
+  side += '</div>';
+  var kinds = {}; live.forEach(function(x){ kinds[x.k] = 1; });
+  var ctl = '<div class="controls"><select id="fst" aria-label="Card state">' + opt('', 'Any card state', S.st) + Object.keys(CS).map(function(k){ return opt(k, CS[k], S.st); }).join('') + '</select>' +
+    '<select id="fpa" aria-label="Parents">' + opt('', 'Any parents', S.pa) + opt('has', 'Has parents', S.pa) + opt('foundation', 'Foundation (none needed)', S.pa) + opt('undecided', 'Parents not decided yet', S.pa) + '</select>' +
+    '<select id="fk" aria-label="Kind">' + opt('', 'Any kind', S.kind) + Object.keys(kinds).sort().map(function(k){ return opt(k, k, S.kind); }).join('') + '</select>' +
+    '<span class="muted">' + rows.length + ' idea' + (rows.length === 1 ? '' : 's') + (S.q ? ' match “' + esc(S.q) + '”' : '') + '</span></div>';
+  var key = '<div class="key"><span class="k-none">no card</span><span class="k-draft">draft</span><span class="k-verified">verified</span><span class="k-stale">stale</span><span class="k-failed">failed check</span></div>';
+  var pg = '<div class="pager"><span class="muted">Page ' + (S.page + 1) + ' of ' + pages + '</span><button class="btn" id="prev"' + (S.page ? '' : ' disabled') + '>Previous</button><button class="btn" id="next"' + (S.page < pages - 1 ? '' : ' disabled') + '>Next</button></div>';
+  var t;
+  if(!rows.length) t = '<div class="panel empty">No idea matches. Clear a filter or the search box.</div>';
+  else {
+    t = '<div class="tablewrap"><table><thead><tr><th>ID</th><th>Idea</th><th>Where</th><th class="num">Level</th><th class="num">Parents</th><th class="num">Linked</th><th class="num">Placed</th><th>Card</th></tr></thead><tbody>';
+    rows.slice(S.page * per, (S.page + 1) * per).forEach(function(x){
+      var pa = x.nd.length ? String(x.nd.length) : (x.lv === null ? '—' : 'none needed');
+      t += '<tr class="click" data-go="/idea/' + esc(x.id) + '"><td class="id">' + esc(x.id) + '</td><td><a href="#/idea/' + esc(x.id) + '">' + esc(x.n) + '</a></td><td class="muted">' + esc(x.s) + '</td><td class="num">' + (x.lv === null ? '—' : x.lv) +
+           '</td><td class="num">' + pa + '</td><td class="num">' + (linkCount(x) || '—') + '</td><td class="num">' + ((x.pl || []).length || '—') + '</td><td>' + badge(cardState(x), CS[cardState(x)]) + '</td></tr>';
+    });
+    t += '</tbody></table></div>';
+  }
+  main.innerHTML = '<div class="layout">' + side + '<section><h1>Ideas</h1>' + ctl + key + t + pg + '</section></div>';
+  [['fst', 'st'], ['fpa', 'pa'], ['fk', 'kind']].forEach(function(p){
+    document.getElementById(p[0]).addEventListener('change', function(e){ S[p[1]] = e.target.value; S.page = 0; viewIdeas(); });
+  });
+  document.getElementById('prev').addEventListener('click', function(){ S.page--; viewIdeas(); window.scrollTo(0, 0); });
+  document.getElementById('next').addEventListener('click', function(){ S.page++; viewIdeas(); window.scrollTo(0, 0); });
+}
+
+/* ---- one idea ---- */
+function node(id){
+  var p = byId[id];
+  if(!p) return '<span class="node">' + esc(id) + '</span>';
+  return '<a class="node st-' + cardState(p) + '" href="#/idea/' + esc(id) + '"><small>level ' + (p.lv === null ? '?' : p.lv) + '</small>' + esc(p.n) + '</a>';
+}
+function eqBlock(x){
+  var ps = x.nd;
+  if(!ps.length){
+    return x.lv === null ? '<div class="callout pending">Parents are not decided yet: the skeleton stage has not reached this idea.</div>'
+                         : '<div class="callout">A foundation idea. It needs nothing earlier in the Atlas.</div>';
+  }
+  var h = '<div class="eq">' + ps.map(node).join('<span class="op">+</span>') + '<span class="op">' + (ps.length > 1 ? '=' : '→') + '</span><div class="node me"><small>this idea</small>' + esc(x.n) + '</div></div>';
+  h += '<div class="key" style="margin:0 0 4px"><span class="k-none">no card</span><span class="k-draft">draft</span><span class="k-verified">verified</span><span class="k-stale">stale</span><span class="k-failed">failed check</span><span style="margin-left:4px">(the edge of each box shows that idea\u2019s card state)</span></div>';
+  if(x.gl) h += '<p class="glue"><strong>' + (ps.length > 1 ? 'The new piece that joins them: ' : 'What is new: ') + '</strong>' + esc(x.gl) + '</p>';
+  return h;
+}
+function cardBlock(x){
+  var c = x.cd;
+  if(!c){
+    var why;
+    if(x.lv === null) why = 'It waits for the skeleton stage, and then for the cards of its parents.';
+    else {
+      var miss = x.nd.filter(function(p){ return !(byId[p] && byId[p].cd); });
+      why = miss.length ? 'It waits for the card of ' + miss.map(function(p){ return esc(byId[p] ? byId[p].n : p); }).join(' and ') + '.' : 'Its parents have cards, so it is ready to be written.';
+    }
+    return '<h2>The card</h2><div class="callout pending">No card yet. ' + why + '</div>';
+  }
+  var s = cardState(x);
+  var h = '<h2>The card</h2><div class="cardhead">' + badge(s, CS[s]) + (c.dt ? '<span>written ' + esc(c.dt) + '</span>' : '') + (c.h ? '<span>pack hash <code>' + esc(c.h) + '</code></span>' : '') +
+          (x.ck === 'ok' ? '<span>a fresh session checked it</span>' : '') + '</div>';
+  if(c.stale) h += '<div class="callout pending">An input this card was built from has changed since it was written, so it waits to be redone.</div>';
+  if(x.ck === 'fail') h += '<div class="callout pending">A fresh session found a fault in this card; it waits for a fix.</div>';
+  Object.keys(c.secs).forEach(function(k){
+    h += '<section class="sec s-' + esc(k) + '"><h2>' + esc(k) + '</h2>' + md(c.secs[k], k) + '</section>';
+  });
+  return h;
+}
+function linksBlock(x){
+  var by = {}; x.ln.forEach(function(l){ (by[l[0]] = by[l[0]] || []).push(l); });
+  var keys = Object.keys(by).sort(), h = '<h2>Linked inputs</h2>';
+  if(!keys.length) h += '<p class="muted">No link recorded yet.</p>';
+  keys.forEach(function(k){
+    var d = DIM[k];
+    h += '<div class="linkgroup"><h3><span class="dimid">' + esc(k) + '</span>' + esc(d ? d.n : '') + ' <span class="muted">(' + by[k].length + ')</span></h3><ul>' + by[k].map(function(l){
+      var label = l[0] === 'D01' && D.lcs[l[1]] ? lcLink(l[1], l[5]) : esc(l[5]);
+      return '<li>' + label + '<span class="role">' + esc(l[2]) + ' · ' + esc(l[3]) + '</span>' + (l[4] === 'low' || l[4] === 'review' ? '<span class="conf-' + esc(l[4]) + '">' + esc(l[4]) + '</span>' : '') + '</li>';
+    }).join('') + '</ul></div>';
+  });
+  var none = D.dims.filter(function(d){ return !by[d.id]; }).map(function(d){ return d.id; });
+  if(none.length) h += '<p class="muted">No link recorded yet from: ' + none.map(esc).join(', ') + '. That means unknown, not none.</p>';
+  return h;
+}
+function placedBlock(x){
+  var h = '<h2>Problems placed under this idea</h2>';
+  if(!x.pl || !x.pl.length) return h + '<p class="muted">None placed yet.</p>';
+  h += '<div class="tablewrap"><table><thead><tr><th>LC</th><th>Title</th><th>Delta</th><th>Check</th></tr></thead><tbody>' + x.pl.map(function(p){
+    var t = D.lcs[p[0]];
+    return '<tr><td class="id">' + lcLink(p[0], '#' + p[0]) + (t ? ' <span class="d ' + t[1] + '">' + t[1] + '</span>' : '') + '</td><td>' + esc(t ? t[0] : '') + (t && t[2] ? ' <span class="lock">premium: title only</span>' : '') +
+           '</td><td>' + esc(p[1]) + (p[3] ? ' <span class="muted">also needs</span> ' + p[3].split('|').filter(Boolean).map(chip).join('') : '') + '</td><td>' + (p[2] === 'low' || p[2] === 'review' ? '<span class="conf-' + esc(p[2]) + '">' + esc(p[2]) + ' (unchecked)</span>' : esc(p[2])) + '</td></tr>';
+  }).join('') + '</tbody></table></div>';
+  return h;
+}
+function viewIdea(id){
+  var x = byId[id];
+  if(!x){ main.innerHTML = '<div class="panel empty">No idea called “' + esc(id) + '”. <a href="#/ideas">Back to the ideas</a>.</div>'; return; }
+  if(x.m){ main.innerHTML = '<h1>' + esc(x.n) + '<span class="id">' + esc(x.id) + '</span></h1><div class="callout">This idea was merged into ' + chip(x.m) + ' because they are the same concept listed twice. Nothing was deleted; the other idea carries its links.</div>'; return; }
+  var cat = catMap[x.c], sibs = cat ? cat.subs[cat.idx[x.s]].ids : [], at = sibs.indexOf(x.id);
+  var h = '<div class="crumb"><a href="#/ideas" data-c="0">Ideas</a> › <a href="#/ideas" data-c="' + x.c + '">' + x.c + ' ' + esc(x.cn) + '</a> › <a href="#/ideas" data-c="' + x.c + '" data-s="' + esc(x.s) + '">' + esc(x.s) + '</a></div>';
+  h += '<h1>' + esc(x.n) + '<span class="id">' + esc(x.id) + '</span></h1>';
+  h += '<div class="badges">' + badge(cardState(x), CS[cardState(x)]) + badge('plain', 'kind: ' + x.k) + badge('plain', x.lv === null ? 'level not decided yet' : 'level ' + x.lv) + badge('plain', 'from ' + x.o.replace(':', ' \u00b7 ')) + '</div>';
+  h += '<h2>What it builds on</h2>' + eqBlock(x);
+  var used = kids[x.id] || [];
+  if(used.length) h += '<p><strong>Ideas that need this one:</strong> ' + used.map(chip).join('') + '</p>';
+  if(x.mf || x.mt) {
+    h += '<p class="muted">The book’s map (how ideas evolved, not what you must understand first):</p>';
+    if(x.mf) h += '<p>Came from: ' + x.mf.map(chip).join('') + '</p>';
+    if(x.mt) h += '<p>Led to: ' + x.mt.map(chip).join('') + '</p>';
+  }
+  h += cardBlock(x) + placedBlock(x) + linksBlock(x);
+  h += '<h2>The same group</h2><p class="muted">' + sibs.length + ' ideas in ' + esc(x.s) + '</p><p>' + sibs.filter(function(i){ return i !== x.id; }).map(chip).join('') + '</p>';
+  h += '<p>' + (at > 0 ? '<a class="btn" href="#/idea/' + esc(sibs[at - 1]) + '">← ' + esc(byId[sibs[at - 1]].n) + '</a> ' : '') + (at >= 0 && at < sibs.length - 1 ? '<a class="btn" href="#/idea/' + esc(sibs[at + 1]) + '">' + esc(byId[sibs[at + 1]].n) + ' →</a>' : '') + '</p>';
+  main.innerHTML = h;
+}
+
+/* ---- Levels ---- */
+function viewLevels(){
+  var pool = live.filter(function(x){ return x.lv !== null && (!S.lvCat || x.c === S.lvCat); });
+  var waiting = live.filter(function(x){ return x.lv === null && (!S.lvCat || x.c === S.lvCat); }).length;
+  var by = {}; pool.forEach(function(x){ (by[x.lv] = by[x.lv] || []).push(x); });
+  var h = '<h1>Levels</h1><p class="muted">The progression: level 0 needs nothing earlier; every other idea sits one level above its deepest parent. Hover a name for its parents.</p>';
+  h += '<div class="controls"><select id="lvc" aria-label="Category">' + opt('0', 'All categories', String(S.lvCat)) + cats.map(function(c){ return opt(String(c.n), c.n + ' ' + c.name, String(S.lvCat)); }).join('') + '</select></div>';
+  h += '<div class="key"><span class="k-none">no card</span><span class="k-draft">draft</span><span class="k-verified">verified</span><span class="k-stale">stale</span><span class="k-failed">failed check</span></div>';
+  var ks = Object.keys(by).map(Number).sort(function(a, b){ return a - b; });
+  if(!ks.length) h += '<div class="panel empty">No idea has its parents decided yet in this selection.</div>';
+  ks.forEach(function(k){
+    h += '<div class="lv panel"><h3>Level ' + k + '<span>' + by[k].length + ' idea' + (by[k].length === 1 ? '' : 's') + '</span></h3>' + by[k].map(function(x){
+      var tip = x.nd.length ? 'needs ' + x.nd.map(function(p){ return byId[p] ? byId[p].n : p; }).join(' + ') : 'foundation';
+      return '<a class="chip st-' + cardState(x) + '" href="#/idea/' + esc(x.id) + '" title="' + esc(tip) + '">' + esc(x.n) + '</a>';
+    }).join('') + '</div>';
+  });
+  if(waiting) h += '<p class="callout pending">' + waiting + ' idea' + (waiting === 1 ? ' is' : 's are') + ' waiting for the skeleton stage to decide their parents, so ' + (waiting === 1 ? 'it is' : 'they are') + ' not shown here yet.</p>';
+  main.innerHTML = h;
+  document.getElementById('lvc').addEventListener('change', function(e){ S.lvCat = +e.target.value; viewLevels(); });
+}
+
+/* ---- Inputs ---- */
+function viewInputs(){
+  var h = '<h1>Inputs</h1><p class="muted">Every input the Atlas considers is one row in the registry. The pack for each idea shows all of them every time; a dimension with no link to an idea is unknown there, not none.</p>';
+  h += '<div class="tablewrap"><table><thead><tr><th>ID</th><th>Input</th><th>Kind</th><th class="num">Items</th><th class="num">Links</th><th class="num">Ideas linked</th><th>Status</th><th>As of</th><th>Licence</th></tr></thead><tbody>';
+  D.dims.forEach(function(d){
+    h += '<tr><td class="id">' + esc(d.id) + '</td><td><details><summary style="font-weight:600;padding:0">' + esc(d.n) + '</summary><p class="muted" style="margin:6px 0"><strong>How it is used:</strong> ' + esc(d.use) + '</p><p class="muted" style="margin:0 0 6px"><strong>Limits:</strong> ' + esc(d.lim) + '</p></details></td><td>' + esc(d.k) + '</td><td class="num">' + esc(d.it) + '</td><td class="num">' + d.nl + '</td><td class="num">' + d.ni + '</td><td>' + esc(d.st) + (d.v === 'notes-only' ? ' <span class="muted">(notes only)</span>' : '') + '</td><td class="muted">' + esc(d.as) + '</td><td class="muted">' + esc(d.lic) + '</td></tr>';
+  });
+  h += '</tbody></table></div>';
+  if(!D.meta.public) h += '<p class="callout pending">This is a private build. Do not publish it.</p>';
+  main.innerHTML = h;
+}
+
+document.getElementById('built').textContent = D.meta.built ? 'data as of ' + D.meta.built : '';
+cur = curPath();
+render();
+})();
+</script>
+</body>
+</html>

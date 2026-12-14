@@ -6,3 +6,5 @@ data/idea-links.csv merge=union
 data/idea-links-private.csv merge=union
 data/placements.csv merge=union
 data/link-none.csv merge=union
+# Generated pages: GitHub collapses their diffs and leaves them out of the language statistics.
+views/*.html linguist-generated=true

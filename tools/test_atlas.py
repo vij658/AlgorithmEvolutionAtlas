@@ -6,7 +6,9 @@ and checks what came back. Nothing here touches data/.
   python3 -I tools/test_atlas.py -k stale   run the tests whose name contains "stale"
 """
 import csv
+import json
 import pathlib
+import re
 import shutil
 import subprocess
 import sys
@@ -809,6 +811,132 @@ def a_merge_of_two_passes_ignores_ideas_that_were_merged_away_meanwhile():
     ok(root, 'merge', 'I-A0002', 'I-A0004', '--note', 'the same idea listed twice')
     out = ok(root, 'needs', '--merge', 'passA', 'passB')
     must('ignored the rows of 1 idea(s) merged away' in out and 'I-A0002' in out and 'applied 1 agreed' in out, out)
+
+
+# ------------------------------------------------------------------ the page that shows the Atlas (views/atlas.html)
+
+VIEW = HERE / 'build_atlas_view.py'
+
+
+def _view(root, *extra, name='atlas.html'):
+    out = pathlib.Path(root) / 'out' / name
+    p = subprocess.run([sys.executable, '-I', '-B', str(VIEW), '--root', str(root), '--out', str(out), *extra], capture_output=True, text=True)
+    must(p.returncode == 0, f'the viewer build failed:\n{p.stdout}{p.stderr}')
+    return out.read_text(encoding='utf8')
+
+
+def _blob(page):
+    m = re.search(r'<script id="data" type="application/json">(.*?)</script>', page, re.S)
+    must(m, 'the page has no data block')
+    return json.loads(m.group(1)), m.group(1)
+
+
+def _by_id(page):
+    return {r['id']: r for r in _blob(page)[0]['ideas']}
+
+
+@test
+def the_atlas_view_carries_every_idea_input_and_stage():
+    root = seeded()
+    page = _view(root)
+    d, _ = _blob(page)
+    live = [r for r in d['ideas'] if 'm' not in r]
+    must(len(d['ideas']) == 5 and len(live) == 5, 'one record for each idea')
+    must(all(r['id'].startswith('I-A') and r['n'] and r['c'] and r['s'] and r['lv'] is None for r in live), live)
+    must([x['id'] for x in d['dims']] == ['D01', 'D02', 'D03'], d['dims'])
+    must(list(d['stages']) == ['seed', 'resolve', 'skeleton', 'card', 'verify', 'publish'], list(d['stages']))
+    must(d['meta']['public'] is True and d['meta']['problems'] == len(LC), d['meta'])
+    must('/*__DATA__*/' not in page, 'the slot for the data must be filled')
+    d3 = {x['id']: x for x in d['dims']}['D03']
+    must(d3['nl'] == 5 and d3['ni'] == 5, d3)
+
+
+@test
+def the_atlas_view_is_the_same_every_time_and_changes_no_data():
+    root = seeded()
+    snap = lambda: {str(p.relative_to(root)): p.read_bytes() for p in (root / 'data').rglob('*') if p.is_file()}
+    before = snap()
+    a, b = _view(root), _view(root, name='again.html')
+    must(a == b, 'two builds of the same data differ')
+    must(snap() == before, 'building the view must not change any data file')
+    p = subprocess.run([sys.executable, '-I', '-B', str(VIEW), '--root', str(root)], capture_output=True, text=True)
+    must(p.returncode == 0 and (root / 'views' / 'atlas.html').read_text(encoding='utf8') == a, 'the default output is views/atlas.html')
+
+
+@test
+def the_atlas_view_cannot_be_broken_by_what_a_card_says():
+    root = seeded()
+    ideas = root / 'data' / 'ideas.csv'
+    ideas.write_text(ideas.read_text(encoding='utf8').replace('Fixed window', 'Fixed </script><b>x</b> window'), encoding='utf8')
+    link_for_card(root)
+    ok(root, 'needs', 'I-A0001', '--none')
+    hostile = '- </script><script>window.pwned=1</script> <!-- and \u2028 and & and "q" and `code`'
+    put_card(root, card_text(pack_hash(root), Cues=hostile))
+    page = _view(root)
+    d, raw = _blob(page)
+    must('<' not in raw and '\u2028' not in raw and '\u2029' not in raw, 'nothing in the data block may end the script or open a comment')
+    must(page.count('<script') == 2 and page.count('</script>') == 2, 'only the two script blocks of the template may exist')
+    must('<!--' not in page, 'no comment opener may reach the page')
+    r = {x['id']: x for x in d['ideas']}['I-A0001']
+    must('</script><script>window.pwned=1</script>' in r['cd']['secs']['Cues'], 'the card text must come back exactly as written')
+    must(r['n'] == 'Fixed </script><b>x</b> window', r['n'])
+
+
+@test
+def the_public_atlas_view_leaves_private_inputs_out_and_the_private_one_shows_them():
+    root = seeded()
+    write_csv(root / 'private/data/dimensions-private.csv', REG_COLS,
+              [reg_row('P01', 'Third party sheet (secret)', 'private/data/x.csv', 0, status='planned', check='none', vis='private')])
+    write_csv(root / 'private/data/idea-links-private.csv', ['idea_id', 'dim', 'item_id', 'role', 'match', 'confidence', 'by'],
+              [['I-A0001', 'P01', 'secret-item-xyz', 'names', 'judged', 'high', 'test']])
+    pub = _view(root)
+    must('P01' not in pub and 'secret-item-xyz' not in pub and 'Third party sheet' not in pub, 'a public build must carry nothing private')
+    must(_blob(pub)[0]['meta']['public'] is True, 'a public build says so')
+    prv = _view(root, '--private', name='private.html')
+    must('secret-item-xyz' in prv and 'Third party sheet (secret)' in prv, 'a private build shows the private link and input')
+    must(_blob(prv)[0]['meta']['public'] is False, 'a private build says so, so the page can warn')
+
+
+@test
+def the_atlas_view_marks_stale_cards_failed_checks_and_ideas_without_parents_yet():
+    root = seeded()
+    good(root)
+    r = _by_id(_view(root))
+    must(r['I-A0001']['lv'] == 0 and r['I-A0001']['nd'] == [], r['I-A0001'])
+    must(r['I-A0002']['lv'] is None, 'an idea the skeleton stage has not reached has no level; it must not read as level 0')
+    must(r['I-A0001']['cd']['stale'] is False and r['I-A0001']['cd']['st'] == 'draft' and 'ck' not in r['I-A0001'], r['I-A0001'])
+    ok(root, 'link', 'I-A0001', 'D01', '3', '--role', 'uses')
+    must(_by_id(_view(root))['I-A0001']['cd']['stale'] is True, 'a card whose inputs changed must read as stale')
+    ok(root, 'log', 'I-A0001', 'verify', 'fail', '--note', 'the cost line is wrong')
+    must(_by_id(_view(root, name='b.html'))['I-A0001']['ck'] == 'fail', 'a failed check must show')
+    ok(root, 'log', 'I-A0001', 'verify', 'ok')
+    must(_by_id(_view(root, name='c.html'))['I-A0001']['ck'] == 'ok', 'the last verify result wins')
+
+
+@test
+def the_atlas_view_shows_parents_placements_and_merged_ideas():
+    root = seeded()
+    ok(root, 'needs', 'I-A0001', '--none')
+    ok(root, 'needs', 'I-A0002', 'I-A0001', '--glue', 'adds a rule')
+    ok(root, 'place', 'I-A0002', '643', 'anchor')
+    ok(root, 'merge', 'I-A0003', 'I-A0001', '--note', 'the same idea listed twice')
+    d, _ = _blob(_view(root))
+    r = {x['id']: x for x in d['ideas']}
+    must(r['I-A0002']['nd'] == ['I-A0001'] and r['I-A0002']['lv'] == 1 and r['I-A0002']['gl'] == 'adds a rule', r['I-A0002'])
+    must([p[:2] for p in r['I-A0002']['pl']] == [['643', 'anchor']], r['I-A0002'].get('pl'))
+    must(d['lcs']['643'][0] == 'Maximum Average Subarray I', 'a placed problem must be named')
+    must(r['I-A0003']['m'] == 'I-A0001' and r['I-A0003']['n'] and not ({'cd', 'ln', 'nd', 'pl'} & set(r['I-A0003'])),
+         'a merged idea keeps its id and name and points to the one kept, with nothing of its own: ' + str(r['I-A0003']))
+    must(d['meta']['merged'] == 1, d['meta'])
+
+
+@test
+def the_atlas_view_loads_nothing_from_outside_and_sends_nothing_out():
+    page = _view(seeded())
+    for word in ('<script src', '<link', '<img', '<iframe', '<form', '@import', 'url(', 'fetch(', 'XMLHttpRequest', 'sendBeacon',
+                 'WebSocket', 'import(', 'eval(', 'new Function', 'document.write'):
+        must(word not in page, f'the page must not contain "{word}"')
+    must(re.search(r'\b(src|action|data)\s*=\s*["\']?https?:', page) is None, 'no external reference in the markup')
 
 
 def main():

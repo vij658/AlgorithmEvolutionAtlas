@@ -59,9 +59,11 @@ intake ─ seed ─ resolve ─ skeleton ─ placement ─ card ─ verify ─ p
 | Placement | session | `candidates D01` | `place --batch` / `place --none` | problem and delta validation | 25 problems |
 | Card | session | one pack | `data/ideas/<id>.md` | `gate`: titles, sections, history labels, quotes, every hit acknowledged | 1 idea |
 | Verify | a fresh session | the card and its pack | `verify ok` or `verify fail --note`; `place --drop` for a wrong placement | `ok` re-runs the gate; `verified` needs the row | every one of the first 100 cards, then 1 in 3, then 1 in 5 |
-| Publish | code | everything | views, appendices, CHANGELOG | `stage.py` leak guard, `dims.py check` | per release |
+| Publish | code | everything | views (`build_atlas_view.py`, `build_hub.py`), appendices, CHANGELOG | `stage.py` leak guard, `dims.py check` | per release |
 
 Resolve and Placement are cheap because code ranks the candidates first (shared words, the problem's tags, the chapter it appears in) and the session only judges. Skeleton comes before cards so the graph can be reviewed while it is still cheap to change.
+
+**Seeing the result.** `python3 -I tools/build_atlas_view.py` writes `views/atlas.html`, one page that opens in any browser with no server and no internet: progress by stage, the ideas by category with filters and search, each idea's parents (A + B = C), card, placed problems and linked inputs, the levels, and the registry of inputs. It reads only `data/`, leaves private inputs out unless you pass `--private` (never commit that file), and changes nothing. A stage that has not run is shown as pending, never as none. Rebuild and commit it after each fold-in; `stage.py` rebuilds it inside the staged tree, so a staged page always matches its data. GitHub shows an HTML file as source: download the file, or open it from the chat, to see it. The LeetCode problem list has its own page, `views/hub.html`.
 
 ## 6. How every dimension is considered, every time
 

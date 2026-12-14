@@ -62,7 +62,7 @@ How a dimension becomes useful:
 ## How work becomes Atlas (the rules that keep it alive)
 
 1. **Every fact is a record** (idea, placement, source, progress). If it matters, it is in `data/`.
-2. **Views are generated.** Rebuild with `python3 tools/build_hub.py`. Never hand-edit `views/`.
+2. **Views are generated.** Rebuild with `python3 tools/build_atlas_view.py` (the Atlas) and `python3 tools/build_hub.py` (the problem list). Never hand-edit `views/`.
 3. **Every change is a branch**, and the checks must pass (`python3 -I tools/atlas.py gate --all` and `python3 -I tools/test_atlas.py`): the graph has no cycles, every link points at a real item, every card has its nine sections, its problems exist with the right titles, its history is labelled and sourced, and every input that has something to say about the idea is acknowledged.
 4. **A new domain joins by the same grammar.** Its first three ideas are the test.
 5. **Releases are tagged.** 2.0.0 is the algorithm spine with all problems placed. 2.x adds a domain or a deepening. `CHANGELOG.md` says what changed and why.
@@ -72,7 +72,7 @@ How a dimension becomes useful:
 
 One tree, two profiles (`python3 tools/stage.py public|private DEST`):
 
-- **public**: the grammar and data model, the registry of public inputs, the scripts and tests, the LeetCode facts with their licence notice, the table-of-contents rows, the ideas, links, cards and ledger, the hub page without any third-party grouping, and the Duet job prompts.
+- **public**: the grammar and data model, the registry of public inputs, the scripts and tests, the LeetCode facts with their licence notice, the table-of-contents rows, the ideas, links, cards and ledger, the Atlas page, the hub page without any third-party grouping, and the Duet job prompts.
 - **private**: all of the above, plus the private registry, the links to private inputs, the third-party pattern capture, the input bundles (AWS series and course companion, Track H starter) and the full hub.
 
 Which repository gets which profile is the owner's decision. The script never commits or pushes, and it refuses to finish a public tree that contains private material.

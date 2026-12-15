@@ -3,3 +3,4 @@ problem_id,title,why
 3894,Traffic Signal Color,newer than what I can recall reliably; no code rather than a guessed statement
 4000,Largest Integer With Given Digit Sum,newer than what I can recall reliably; no code rather than a guessed statement
 4061,Minimum Queen Moves to Reach Target,newer than what I can recall reliably; no code rather than a guessed statement
+3235,Check if the Rectangle Corner Is Reachable,the edge cases where circles touch inside the rectangle are not recalled reliably; no code rather than a guess

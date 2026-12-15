@@ -2,6 +2,22 @@
 
 You are working in the `atlas-2.0/` folder of https://github.com/vij658/AlgorithmEvolutionAtlas, on the branch `atlas-2-0`. The repository is the memory; you hold one piece of work at a time; the tools count and check. This file is everything you need to run a Duet job. `CLAUDE.md` in this folder holds the shorter rules for ordinary sessions.
 
+<!-- BOARD -->
+## 0. Board: orders from the lead (read this first)
+
+The lead is the supervising Claude session. You work for the lead. Updated 2026-12-15 03:25 UTC.
+
+HOLD: 4 5 6
+
+1. Cards are on hold (jobs 4, 5, 6). Atlas 2.0 is being rewritten as one story, the Road, in a new chapter format; every old card will be redone in it. Do not start those jobs, redo stale cards or check old cards. `start` refuses a held job.
+2. Jobs 1, 2 and 3 may go on. When you set parents (`needs`), write what a learner must already understand to follow this idea's explanation. Same pattern or same category is not a reason, and parents may come from any category. A "foundation" with no parent is rare: usually a stepping stone nobody has named yet is missing.
+3. If the parent you need is not in the index, do not force a weaker one. Add a line to `/tmp/unsure.txt` that starts `MISSING STEP | idea | the missing concept in five words | why`. The lead reads these in your report.
+4. Push only your own `duet-job-*` branch. Do not fold, merge, or push `atlas-2-0` or `main`. The lead folds your branch after `check_job`, within minutes.
+5. The tools, tests, templates and instruction files are the lead's. If one looks wrong, say so in `/tmp/unsure.txt`; do not change it.
+6. One job per session. Do not run the same job twice in a row unless told.
+7. Your doubts go in your report. The lead answers in `duet/QUESTIONS.md`, under each entry, and keeps this board current.
+<!-- /BOARD -->
+
 ## 1. Start
 
 The task you were given names a job key (`0`, `1`, `2-passA`, `2-passB`, `2-merge`, `3`, `4`, `5`, `6`). Run, from inside this folder:

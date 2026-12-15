@@ -1098,6 +1098,25 @@ def a_resolve_job_runs_from_start_to_a_pushed_branch_that_the_checker_accepts():
 
 
 @test
+def a_job_on_the_boards_hold_line_is_refused_and_the_boards_orders_are_printed_to_the_others():
+    if not shutil.which('git'):
+        return
+
+    def prep(tree):
+        (tree / 'AGENTS.md').write_text('# x\n\n<!-- BOARD -->\n## 0. Board\n\nHOLD: 5 6\n\n1. Cards are on hold.\n<!-- /BOARD -->\n\n## 1. Start\n', encoding='utf8')
+
+    w = _job_world('atlas-2.0', prep)
+    dest, remote, base = w
+    top = dest.parent
+    rc, out = _job(w, 'start', '5')
+    must(rc == 1 and 'on hold by the lead' in out and 'job 5 is on hold' in out, out)
+    must(_git(top, 'branch', '--show-current').strip() == 'atlas-2-0', 'a refused job must not create a branch')
+    out = jok(w, 'start', '1')
+    must('BOARD (the lead' in out and 'Cards are on hold.' in out and 'HOLD: 5 6' in out, 'the board is printed with the job card:\n' + out)
+    must(_git(top, 'branch', '--show-current').strip() == 'duet-job-1', 'a job that is not held starts normally')
+
+
+@test
 def finish_refuses_paths_a_job_may_not_touch_and_a_wrong_job_number():
     if not shutil.which('git'):
         return

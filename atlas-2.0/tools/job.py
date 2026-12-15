@@ -175,6 +175,21 @@ def allowed_text(key):
     return ', '.join(f'`{x}`' for x in check_job.ALLOWED[key] + [check_job.REPORT.format(key=key)])
 
 
+def board():
+    """(the board text, the set of held job keys). The lead keeps the board between two marker lines in AGENTS.md."""
+    p = ROOT / 'AGENTS.md'
+    if not p.exists():
+        return '', set()
+    m = re.search(r'<!-- BOARD -->\n(.*?)\n<!-- /BOARD -->', p.read_text(encoding='utf8'), re.S)
+    if not m:
+        return '', set()
+    hold = set()
+    for ln in m.group(1).splitlines():
+        if ln.startswith('HOLD:'):
+            hold = set(ln[5:].split())
+    return m.group(1).strip(), hold
+
+
 # ---------------------------------------------------------------- state: what the job looked like when it started
 
 def state_path(branch):
@@ -548,6 +563,10 @@ def cmd_start(a):
         return show_now(cur, key, card, load_state(cur))
     if cur != BASE:
         raise Stop(f'Start from the {BASE} branch. You are on {cur}. Run: git checkout {BASE}   and then start again.')
+    board_text, hold = board()
+    if key in hold or 'all' in hold:
+        raise Stop(f'Job {key} is on hold by the lead. Do not start it. Read the board in AGENTS.md (section 0), do no work for this job, '
+                   f'and tell the owner: "job {key} is on hold". The lead will release it.')
     dirty = changed_files()
     if dirty:
         raise Stop('The working tree is not clean (' + ', '.join(p for _, p in dirty[:4]) + '). Start from a clean checkout of ' + BASE + '.')
@@ -574,6 +593,8 @@ def cmd_start(a):
                 batch=num(card, 'batch', 0), finish=f'python3 -I tools/job.py finish {key}')
     print(f"JOB {key} · {card['title']}")
     print(f'Branch {branch}, made from {BASE} at {base_sha[:7]}. You may change only: {allowed_text(key)}\n')
+    if board_text:
+        print('BOARD (the lead\'s orders; they come before anything below)\n' + board_text + '\n')
     print(body + '\n')
     for rel in card.get('show', '').split():
         p = ROOT / rel

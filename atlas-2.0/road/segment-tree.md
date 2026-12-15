@@ -11,7 +11,7 @@ date: 2026-12-15
 
 ## The scene
 
-The charity shop's till has 100,000 sales for the year, each between 50p and £50. Through the day the manager sends 20,000 requests, half of them asking for the total of all sales between two sale numbers, and half correcting one sale after a refund or a mistyped price. The auditor has a different question: how many of the first r sales were £5 or less, for any r she names, as the year looked at that point. And the stock room has its own puzzle: crates of fruit, each to be put in the leftmost basket on the shelf big enough to hold it.
+The charity shop's till has 100,000 sales for the year, each between 50p and £50. Through the day the manager sends 20,000 requests, half of them asking for the total of all sales between two sale numbers, and half correcting one sale after a refund or a mistyped price. The auditor has a different question: how many of the first r sales were £5 or less, for any r, as the year looked at that point. And the stock room has its own puzzle: crates of fruit, each to be put in the leftmost basket on the shelf big enough to hold it.
 
 
 ## In hand

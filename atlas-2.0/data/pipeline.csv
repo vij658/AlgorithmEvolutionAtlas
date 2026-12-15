@@ -1345,3 +1345,4 @@ date,idea_id,stage,result,pack_hash,tokens_est,session,note
 2026-12-15,I-W0030,skeleton,ok,,0,walk,walk: new block
 2026-12-15,I-W0031,skeleton,ok,,0,walk,walk: new block
 2026-12-15,I-W0032,skeleton,ok,,0,walk,walk: new block
+2026-12-15,I-A0024,skeleton,ok,,0,walk,"walk: revised: the old parent missed the remainder, which is the one new thing this idea adds to the running-total table"

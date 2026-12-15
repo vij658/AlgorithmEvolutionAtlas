@@ -1,0 +1,16 @@
+# Round 4: remainders carried along a running total, grouped distances, products around a cell, and best earlier partners keyed by value.
+MEANS I-A0024 | Count the stretches whose sum is divisible by k: two running totals with the same remainder bound such a stretch, so count how often each remainder has appeared.
+KIND I-A0024 | problem
+REVISE I-A0024 | I-A0022 I-L0030 | keep remainders of the running totals instead of the totals themselves, so equal remainders stand for a divisible stretch | the old parent missed the remainder, which is the one new thing this idea adds to the running-total table
+PROBLEM 2575 | I-L0030 | combo | I-L0034 | high | build the number digit by digit as in reading it, but keep only its remainder after each digit; a zero remainder marks a divisible prefix
+PROBLEM 2615 | I-A0021 | constraint | I-A0654 I-L0003 | high | the same as intervals between identical elements: group the positions of each value and use running totals of positions inside each group
+PROBLEM 2640 | I-L0042 | combo | I-L0025 I-L0006 | high | each conversion value is the item plus the largest so far, and each score is the running total of those values
+PROBLEM 2711 | I-A0050 | constraint | I-A0655 I-A0039 | high | walk each diagonal once from each end with a set of values seen, storing the count of distinct values at every cell, then subtract
+PROBLEM 2845 | I-A0024 | constraint | I-A0022 | high | mark the items with the wanted remainder; a stretch is interesting when its count of marks leaves remainder k, so look up the earlier running counts that differ by k modulo the given number
+PROBLEM 2905 | I-W0029 | constraint | I-L0042 | high | as the later index moves on, the earlier index range grows by one; keep where its smallest and largest values are and test the gap against each
+PROBLEM 2906 | I-A0056 | structure | I-L0030 I-L0045 | high | read the grid as one long row; the product of everything else is the product before times the product after, kept modulo 12345 since no division is allowed
+PROBLEM 2909 | I-A0039 | anchor | I-L0001 | high | the running minimum to the left and to the right of each middle give the cheapest mountain through it; the row is too long for nested loops
+PROBLEM 2950 | I-A0022 | constraint | I-L0040 | medium | premium, title only: a substring whose letter values average to a whole number a is one whose values less a add to zero, so for each of the nine averages count equal running totals
+PROBLEM 2955 | I-A0021 | structure | I-W0005 | medium | premium, title only: keep a running count of each letter; a range with x copies of a letter holds x times (x plus one) over two substrings that start and end with it
+PROBLEM 3026 | I-A0022 | combo | I-W0029 I-A0654 | high | for each value keep the smallest running total seen just before it; at each item look up the values k above and k below and subtract
+PROBLEM 3070 | I-A0026 | constraint | I-L0005 | high | every submatrix holding the top-left cell is a rectangle total from the 2D running table, so count the cells whose total stays within k

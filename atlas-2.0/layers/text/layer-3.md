@@ -529,6 +529,330 @@ Each block says what it is, what it is built from and the glue that holds the pa
 
 **Built from.** I-W0036 sort the row, I-L0004 divide with remainder, I-L0042 running best. Sort the coins, then divide with remainder at each one. It is right for coin systems like 1, 5, 10 and 25, and wrong for some others (1, 3 and 4 make 6 with three coins greedily, two by hand), which is why dynamic programming exists.
 
+### I-A0636 Greedy graph coloring
+
+**What it is.** Colour a graph's nodes so that joined nodes differ, quickly if not with the fewest colours.
+
+**Built from.** I-L0052 graph, I-L0043 direct-address table, I-L0033 one pass over the row. Visit the nodes in turn; a direct-address table marks the colours of already-coloured neighbours, and the node takes the smallest free one. It never needs more than the largest degree plus one.
+
+### I-A0637 Minimum refueling stops
+
+**What it is.** The fewest stops to refuel on the way to a target.
+
+**Built from.** I-W0037 priority queue, I-L0033 one pass over the row. Drive past stations, putting each one's fuel into a priority queue. Only when the tank cannot reach the next point, take the largest fuel passed so far and count a stop. Deciding late, with all choices in hand, is what makes the greedy safe.
+
+### I-A0639 Patching array
+
+**What it is.** The fewest numbers to add to a sorted row so that every total from 1 to n can be made.
+
+**Built from.** I-W0036 sort the row, I-L0042 running best, I-L0001 add. Keep the smallest total that cannot yet be made. A next value no larger than it extends the reach by its own size; otherwise add that missing total itself, which doubles the reach.
+
+### I-A0643 Frequency counting
+
+**What it is.** How often each item occurs.
+
+**Built from.** I-L0043 direct-address table, I-L0033 one pass over the row. One pass adds one to the box keyed by the item: a direct-address table for small keys such as letters, a map for anything else. Most counting questions start here.
+
+### I-A0646 Isomorphic strings
+
+**What it is.** Whether two texts follow the same pattern, letter for letter.
+
+**Built from.** I-L0043 direct-address table, I-L0033 one pass over the row. One pass with a map in each direction. A letter that would need a second partner, either way, breaks the pattern.
+
+### I-A0654 hash table
+
+**What it is.** Store key-value pairs so a lookup takes about one step on average.
+
+**Built from.** I-L0043 direct-address table, I-L0054 hash function, I-L0049 linked list, I-L0021 pigeonhole. A hash function turns a key into a box number in a direct-address table. Two keys must sometimes share a box (the pigeonhole principle), so each box keeps a short linked chain. When the chains grow long, the table doubles and every key is placed again.
+
+**How people came to need it.** Knuth credits Hans Peter Luhn at IBM with the idea of hashing with chained buckets in an internal memo of 1953. [label: documented] [src: Donald Knuth, The Art of Computer Programming, Vol. 3, section 6.4]
+
+### I-A0692 Manacher's algorithm
+
+**What it is.** The longest palindrome in a text, around every centre, in linear time.
+
+**Built from.** I-A0716 Longest palindrome by expansion, I-L0042 running best, I-L0045 index arithmetic. On the text with a gap mark between letters, expansion finds each centre's radius. Inside the rightmost palindrome found so far, a centre starts from its mirror's radius, so no letter is compared twice; index arithmetic gives the mirror.
+
+**How people came to need it.** Glenn Manacher published a linear-time method for palindromes at the start of a text, and it was soon adapted to all centres. [label: documented] [src: Glenn Manacher, A new linear-time on-line algorithm for finding the smallest initial palindrome of a string, Journal of the ACM, 1975]
+
+### I-A0702 Valid palindrome
+
+**What it is.** Whether a text reads the same both ways, counting only letters and digits and ignoring case.
+
+**Built from.** I-A0001 Opposite-end two pointers, I-L0017 character code, I-L0005 compare. Opposite-end fingers move inward, skipping characters whose code is not a letter or digit, and compare lowercased codes.
+
+### I-A0706 String compression
+
+**What it is.** Shorten a text by writing each run of one letter as the letter and its count.
+
+**Built from.** I-W0015 current run, I-L0032 scan the row. Scan run by run with the current-run counter; a run longer than one adds its length after the letter.
+
+**How people came to need it.** Run-length encoding was used for fax and early image formats, where long runs of white were common. [label: folklore]
+
+### I-A0709 Roman to integer
+
+**What it is.** Read a Roman numeral, and write one.
+
+**Built from.** I-L0033 one pass over the row, I-L0043 direct-address table, I-L0005 compare. A direct-address table gives each symbol's value. One pass adds each value, but subtracts it when a larger symbol follows. Writing goes the other way, taking the largest value that fits from a table that includes the subtractive pairs.
+
+### I-A0711 Add binary strings
+
+**What it is.** Add two numbers written as strings of 0 and 1.
+
+**Built from.** I-L0037 column addition. Layer 2's column addition with base two: each column sum is 0 to 3 and the carry is 0 or 1.
+
+### I-A0712 Multiply strings
+
+**What it is.** Multiply two long numbers given as digit strings.
+
+**Built from.** I-L0037 column addition, I-L0003 multiply, I-L0019 distributive law, I-L0018 positional notation. Each pair of digits makes one partial product, placed by its position (the distributive law). The partials are added into a row of columns, then one carry pass turns the columns into digits.
+
+### I-A0718 Rotate string check
+
+**What it is.** Whether one text is a rotation of another of the same length.
+
+**Built from.** I-A0681 Naive string match, I-L0045 index arithmetic. Every rotation of s sits inside s written twice in a row, so the check is a naive string match in the doubled text, with index arithmetic for the wrap.
+
+### I-A0722 Trie with counts
+
+**What it is.** A trie that also counts how many words pass through each node and how many end there.
+
+**Built from.** I-A0721 Trie insert and search, I-L0025 accumulator. The trie of layer 2 with two accumulators per node, raised on insert and lowered on erase. Counting words with a prefix is then one walk.
+
+### I-A0723 Word dictionary with wildcard
+
+**What it is.** A word store whose search pattern may hold a dot that matches any letter.
+
+**Built from.** I-A0721 Trie insert and search, I-W0017 recursion. Walk the trie; a letter follows one edge, and a dot tries every child by recursion.
+
+### I-A0724 Autocomplete system
+
+**What it is.** Suggest the best few words that start with what has been typed.
+
+**Built from.** I-A0721 Trie insert and search, I-W0036 sort the row. Walk the trie along the typed prefix, gather the words below that node, sort them by the ranking rule and keep the first few.
+
+### I-A0725 Maximum XOR with trie
+
+**What it is.** The largest XOR of two numbers from a list.
+
+**Built from.** I-A0721 Trie insert and search, I-L0008 bitwise operations, I-L0042 running best. Each number goes into a trie as a path of 31 bits, highest first. For each number, walk down taking the opposite bit whenever that child exists, and keep a running best.
+
+### I-A0743 LCM
+
+**What it is.** The smallest number that both a and b divide.
+
+**Built from.** I-A0741 Euclid's GCD, I-L0003 multiply, I-L0004 divide with remainder. a times b counts their shared factors twice, so divide once by the gcd from Euclid. Dividing before multiplying keeps the numbers small.
+
+### I-A0744 Sieve of Eratosthenes
+
+**What it is.** Every prime up to n.
+
+**Built from.** I-L0041 prime number, I-L0015 numbered box, I-L0011 repeat. A numbered box per number. For each prime, cross out its multiples from its square up; what is never crossed out is prime. The repeat stops at the square root of n.
+
+**How people came to need it.** The method is credited to Eratosthenes and described in an ancient arithmetic handbook. [label: documented] [src: Nicomachus of Gerasa, Introduction to Arithmetic, Book I]
+
+### I-A0747 Prime factorization by trial
+
+**What it is.** Split a number into its prime factors.
+
+**Built from.** I-L0041 prime number, I-L0004 divide with remainder, I-L0011 repeat. Try divisors from 2 up to the square root, dividing each out while it still divides; whatever is left above one is a last prime.
+
+### I-A0754 Modular exponentiation
+
+**What it is.** Raise a number to a large power modulo m in about log of the power steps.
+
+**Built from.** I-A0753 Fast exponentiation, I-L0004 divide with remainder. Fast exponentiation from layer 2: square and multiply by the binary digits of the power, taking the remainder after every product so nothing overflows.
+
+**How people came to need it.** Knuth traces the square-and-multiply idea back to an Indian text on prosody from before 200 BC. [label: documented] [src: Donald Knuth, The Art of Computer Programming, Vol. 2, section 4.6.3]
+
+### I-A0783 Fast Fourier transform
+
+**What it is.** Multiply two polynomials of length n in about n log n steps.
+
+**Built from.** I-L0055 divide and conquer, I-L0007 floating-point number, I-L0019 distributive law. Divide and conquer on even and odd coefficients evaluates a polynomial at the complex roots of unity in floating point. Multiply the values point by point, then run the same transform backwards. The distributive law is why values multiply where coefficients convolve.
+
+**How people came to need it.** James Cooley and John Tukey published the fast transform; Gauss had used the same splitting in unpublished work on orbits. [label: documented] [src: Cooley and Tukey, An algorithm for the machine calculation of complex Fourier series, Mathematics of Computation, 1965]
+
+### I-A0787 Matrix exponentiation
+
+**What it is.** The n-th term of a linear recurrence, such as Fibonacci, in about log n work.
+
+**Built from.** I-A0753 Fast exponentiation, I-L0003 multiply, I-L0001 add. Write one step of the rule as a square table: multiplying two tables (sums of products) chains two steps. Fast exponentiation raises the table to the power needed and applies it to the starting values.
+
+### I-A0791 Andrew monotone chain
+
+**What it is.** The smallest fence around a set of points.
+
+**Built from.** I-W0036 sort the row, I-L0047 stack, I-L0003 multiply, I-L0002 subtract. Sort the points, then build the lower and the upper edge with a stack. A cross product (a multiply and a subtract) tells the turn of the last two points and the new one; pop while it turns the wrong way.
+
+**How people came to need it.** A. M. Andrew published this two-chain version of the Graham scan. [label: documented] [src: A. M. Andrew, Another efficient algorithm for convex hulls in two dimensions, Information Processing Letters, 1979]
+
+### I-A0794 Closest pair of points
+
+**What it is.** The two closest points in the plane, in n log n.
+
+**Built from.** I-L0055 divide and conquer, I-W0036 sort the row. Sort by x and split in halves (divide and conquer). After solving both halves, only points in a narrow middle strip can do better, and sorted by y each needs comparing with a few neighbours only.
+
+**How people came to need it.** Michael Shamos and Dan Hoey gave the divide-and-conquer method among their closest-point problems. [label: documented] [src: Shamos and Hoey, Closest-point problems, Symposium on Foundations of Computer Science, 1975]
+
+### I-A0803 Single number via XOR
+
+**What it is.** The one value without a partner in a row where every other value appears twice.
+
+**Built from.** I-L0058 xor cancels itself, I-L0033 one pass over the row. One pass XORs every item together; equal pairs cancel to zero and the single one is left.
+
+### I-A0806 Missing number via XOR
+
+**What it is.** The one number missing from 0 to n.
+
+**Built from.** I-L0058 xor cancels itself, I-L0033 one pass over the row. One pass XORs every index and every value together. Each present number cancels with its own index, and the missing one is what remains.
+
+### I-A0817 Parity of number
+
+**What it is.** Whether a number has an odd count of 1 bits.
+
+**Built from.** I-A0801 Count set bits (Kernighan), I-L0026 even or odd. Count the set bits with Kernighan's trick and ask whether the count is odd. The parity of an XOR is the sum of the two parities, which makes it a cheap error check.
+
+### I-A0858 Smallest range from K lists
+
+**What it is.** The narrowest range that holds at least one number from each of several sorted lists.
+
+**Built from.** I-W0037 priority queue, I-L0042 running best. Keep one number from each list in a smallest-first priority queue, and the largest of them in a running best. The range runs from the queue's top to that largest; then step the top's list forward and repeat until a list runs out.
+
+### I-A0859 Furthest building reachable
+
+**What it is.** How far you can climb a row of buildings with some bricks and some ladders.
+
+**Built from.** I-W0037 priority queue, I-L0033 one pass over the row. Walk the climbs in order, putting each into a priority queue of the climbs that ladders cover. When there are more than ladders, the smallest of them is paid for with bricks instead. When bricks run out, stop.
+
+### I-A0861 Binary heap
+
+**What it is.** A complete binary tree kept in a row, where every parent is no larger than its children, so the smallest is always at the top.
+
+**Built from.** I-W0004 tree numbered level by level, I-L0005 compare, I-L0046 swap two boxes. The tree numbered level by level puts node k's children at 2k and 2k + 1. After an add at the bottom or a remove at the top, swap along one path, comparing with the parent or the smaller child, until order holds.
+
+**How people came to need it.** J. W. J. Williams introduced the heap as part of heapsort. [label: documented] [src: J. W. J. Williams, Algorithm 232: Heapsort, Communications of the ACM, 1964]
+
+### I-A0888 Mo's algorithm
+
+**What it is.** Answer many range questions offline, such as how many distinct values lie in each range, by choosing a good order.
+
+**Built from.** I-A0887 Sqrt decomposition, I-A0111 Sort by custom comparator. Square-root decomposition cuts the row into blocks. A custom comparator sorts the queries by the block of their left end, then by right end. Moving the two ends one step at a time with add and remove updates then costs about n times the square root of n in total.
+
+**How people came to need it.** The ordering trick is widely taught in competitive programming under the name Mo's algorithm. [label: folklore]
+
+### I-A0912 Gap buffer editor
+
+**What it is.** An editor's text, so that typing, deleting and moving the cursor are each one step.
+
+**Built from.** I-L0047 stack. Text left of the cursor on one stack, text right of it on another. Moving the cursor pops from one and pushes on the other.
+
+**How people came to need it.** Text editors such as Emacs keep their buffers this way, with a gap at the cursor. [label: folklore]
+
+### I-A0923 Dining philosophers
+
+**What it is.** Let philosophers around a table share forks without everyone getting stuck.
+
+**Built from.** I-A0926 Semaphore rate control, I-L0045 index arithmetic. Each fork is a one-slot lock (a semaphore). If all reach for the left fork first, they can wait in a circle forever; the last philosopher reaches for the forks in the other order (index arithmetic says which), so no circle can form.
+
+**How people came to need it.** Edsger Dijkstra set the problem as an exercise in his notes on sequential processes. [label: documented] [src: Edsger Dijkstra, Hierarchical ordering of sequential processes, EWD 310, 1971]
+
+### I-A0924 Bounded blocking queue
+
+**What it is.** A queue of fixed size shared by threads that put and take.
+
+**Built from.** I-W0006 queue, I-A0926 Semaphore rate control. A queue guarded by two slot counts: free places for putters, filled places for takers. A putter waits for a free place and leaves a filled one; a taker does the opposite.
+
+### I-A0978 Collatz sequence
+
+**What it is.** Halve an even number, or triple an odd one and add one, and count the steps until reaching one.
+
+**Built from.** I-L0026 even or odd, I-L0028 step-by-step simulation. A step-by-step simulation whose step is chosen by even or odd. Nobody has proved that every start reaches one.
+
+**How people came to need it.** The question is usually credited to Lothar Collatz in the 1930s and is still open. [label: folklore]
+
+### I-L0051 tortoise and hare
+
+**What it is.** Decide whether a walk that applies the same step again and again falls into a loop.
+
+**Built from.** I-L0049 linked list, I-L0021 pigeonhole. One walker steps once, the other twice. On a linked list or on any step function, the gap grows by one each round, so on a loop the faster walker must land on the slower one, by the pigeonhole principle.
+
+**How people came to need it.** Knuth attributes the two-speed method to Robert Floyd. [label: documented] [src: Donald Knuth, The Art of Computer Programming, Vol. 2, section 3.1, exercise 6]
+
+### I-L0053 memoization
+
+**What it is.** Save each answer under its inputs, so a question asked twice is read from a box instead of solved twice.
+
+**Built from.** I-W0017 recursion, I-L0061 state, I-L0043 direct-address table. Recursion on a state, plus a table keyed by that state: a direct-address table for small states, a map otherwise. A second visit reads the saved answer.
+
+**How people came to need it.** Donald Michie coined the word memo function for a function that remembers its results. [label: documented] [src: Donald Michie, Memo functions and machine learning, Nature, 1968]
+
+### I-L0056 tabulation
+
+**What it is.** Solve a problem by filling a table of answers to its smaller versions, in an order where each box's inputs are already filled.
+
+**Built from.** I-L0015 numbered box, I-L0023 order is transitive, I-L0011 repeat, I-L0061 state. A numbered box per state, filled by a repeat in an order that respects which states depend on which (order is transitive). It is memoization turned inside out, without recursion.
+
+**How people came to need it.** Richard Bellman named and developed dynamic programming for multistage decisions. [label: documented] [src: Richard Bellman, Dynamic Programming, Princeton University Press, 1957]
+
+### I-L0060 deque
+
+**What it is.** A row that can be added to and taken from at both ends.
+
+**Built from.** I-W0006 queue, I-L0047 stack. A ring with a front and a size: it works as a queue and a stack at once. Sliding-window maximums keep a deque in which items leave the front when they expire and the back when they stop mattering.
+
+### I-L0062 choose or skip
+
+**What it is.** Decide the items one at a time, taking this one or skipping it; the best from here is the better of the two smaller states that follow.
+
+**Built from.** I-L0061 state, I-L0009 branch, I-L0042 running best. A state (which item, how much room), a branch between the two choices, and a running best between their answers. Here it is the 0/1 knapsack on small room.
+
+### I-W0007 adjacency list
+
+**What it is.** A graph kept as a row of rows: box v holds the nodes joined to v, with weights when the edges have them.
+
+**Built from.** I-L0052 graph, I-L0044 grid of boxes. The graph of layer 2 stored in a grid of boxes whose rows have different lengths. A node's neighbours are one lookup, and the whole graph takes space for its nodes plus its edges.
+
+### I-W0020 Bezout's identity
+
+**What it is.** Whole numbers x and y with a times x plus b times y equal to the gcd of a and b; from them, the inverse of a modulo m.
+
+**Built from.** I-A0741 Euclid's GCD, I-L0003 multiply, I-L0001 add. Run Euclid's steps backwards. Each remainder, and finally the gcd, is written as a sum of multiples of a and b, using only multiply and add.
+
+**How people came to need it.** Bachet de Meziriac gave the method for whole numbers; Etienne Bezout later proved the version for polynomials that carries his name. [label: documented] [src: Claude-Gaspard Bachet de Meziriac, Problemes plaisans et delectables, 1624]
+
+### I-W0023 cancel neighbours on a stack
+
+**What it is.** Remove neighbouring pairs that cancel, again and again, in one scan.
+
+**Built from.** I-L0047 stack, I-L0032 scan the row, I-L0005 compare. Each new item meets the top of a stack. If the two cancel, pop, which brings the earlier neighbour back to the top to meet the next item. Otherwise push.
+
+### I-W0028 doubly linked list
+
+**What it is.** A linked list whose nodes point both forward and back.
+
+**Built from.** I-L0049 linked list, I-L0016 reference. Each node keeps a second reference, to the node before it. A node can then unlink itself in one step, and sentinel nodes at both ends remove every special case. An LRU cache is this list plus a map.
+
+### I-W0029 best earlier partner
+
+**What it is.** The best pair score in one pass, when the score splits into a part from the earlier item and a part from the later one.
+
+**Built from.** I-L0042 running best, I-L0020 regroup and reorder. Regroup the score into an earlier part plus a later part. Each later item meets the running best of the earlier part seen so far, so no pair needs to be tried.
+
+### I-W0033 subsequence check
+
+**What it is.** Whether a short text appears inside a long one in order, with gaps allowed.
+
+**Built from.** I-A0002 Fast and slow pointers, I-L0005 compare. Fast and slow fingers: the fast one walks the long text, and the slow one on the short text moves only when the letters compare equal.
+
+### I-W0041 Smallest enclosing circle
+
+**What it is.** The smallest circle that covers a set of points.
+
+**Built from.** I-L0028 step-by-step simulation, I-L0005 compare, I-L0003 multiply. Add the points one at a time in random order. A point outside the current circle must lie on the new circle, so the circle is rebuilt through it and the points before, comparing distances with a multiply. The expected work is linear.
+
+**How people came to need it.** Emo Welzl gave the randomized incremental method for smallest enclosing disks. [label: documented] [src: Emo Welzl, Smallest enclosing disks (balls and ellipsoids), 1991]
+
 ## The problems
 
 One thousand one hundred and forty-nine problems stand on this layer: 839 with code, and 310 kept as number and title. Those are premium problems, or recent ones that this book cannot recall reliably enough to state; the recent ones are listed in layers/title-only.csv.

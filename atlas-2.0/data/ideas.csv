@@ -209,7 +209,7 @@ I-A0207,Sorted array to balanced BST,unknown,5,Trees,BST & Construction,D03:A100
 I-A0208,Build from preorder and inorder,technique,5,Trees,BST & Construction,D03:A1000-0208,I-A0181|I-A0182,Preorder names the root; its spot in inorder splits left and right subtrees,,"Rebuild a binary tree from its node-first and left-node-right orders: the first item is the root, and its place in the in-order list splits the rest into the two subtrees."
 I-A0209,Build from inorder and postorder,unknown,5,Trees,BST & Construction,D03:A1000-0209,I-A0181|I-A0183,Postorder names the root last; its spot in inorder splits the subtrees,,
 I-A0210,Build BST from preorder,unknown,5,Trees,BST & Construction,D03:A1000-0210,I-A0182|I-A0201,"Consume preorder keys once, using value bounds to decide where each subtree ends",,
-I-A0211,Serialize and deserialize tree,unknown,5,Trees,BST & Construction,D03:A1000-0211,I-A0182,,,
+I-A0211,Serialize and deserialize tree,technique,5,Trees,BST & Construction,D03:A1000-0211,I-A0182,,,"Turn a binary tree into a line of text and back: write it in preorder with a marker for each missing child, and read it back in the same order."
 I-A0212,Recover BST swapped nodes,unknown,5,Trees,BST & Construction,D03:A1000-0212,I-A0203,,,
 I-A0213,BST iterator,unknown,5,Trees,BST & Construction,D03:A1000-0213,I-A0187|I-A0201,hold the left edge of the tree on a stack so each next call yields the following key in order,,
 I-A0214,Two sum in BST,technique,5,Trees,BST & Construction,D03:A1000-0214,I-A0213|I-A0001,Forward and reverse BST iterators act as two pointers over the sorted keys,,Find whether two keys in a search tree add up to a target: walk the keys in order from both ends at once and move the end that the sum says to move.
@@ -265,15 +265,15 @@ I-A0263,BFS by levels,technique,6,Graphs,Graph Traversal,D03:A1000-0263,I-A0161,
 I-A0264,Connected components,technique,6,Graphs,Graph Traversal,D03:A1000-0264,I-A0261,,,Count the separate clusters of a graph: start a search from every unmarked node and count how many searches it takes to mark everything.
 I-A0265,Number of islands,problem,6,Graphs,Graph Traversal,D03:A1000-0265,I-A0280|I-A0264,Each unvisited land cell starts one grid search that marks a whole island,,Count the groups of land cells joined side to side: start a grid search at every unvisited land cell and count the searches.
 I-A0266,Flood fill,problem,6,Graphs,Graph Traversal,D03:A1000-0266,I-A0280,,,Change a joined region of same-coloured cells to a new colour: start at one cell and spread to every neighbour of the old colour.
-I-A0267,Clone graph,problem,6,Graphs,Graph Traversal,D03:A1000-0267,I-A0261,,,
+I-A0267,Clone graph,problem,6,Graphs,Graph Traversal,D03:A1000-0267,I-A0261,,,"Make a deep copy of a graph: walk it and keep a map from each original node to its copy, so every edge is copied once."
 I-A0268,Bipartite check,unknown,6,Graphs,Graph Traversal,D03:A1000-0268,I-A0263,,,
 I-A0269,Cycle detection (undirected),unknown,6,Graphs,Graph Traversal,D03:A1000-0269,I-A0261,,,
 I-A0270,"Cycle detection (directed, colors)",unknown,6,Graphs,Graph Traversal,D03:A1000-0270,I-A0261,,,
 I-A0271,Path existence,problem,6,Graphs,Graph Traversal,D03:A1000-0271,I-A0261,,,Whether two nodes of a graph are joined by some path: explore from one and see if the other is reached.
 I-A0272,All paths source to target,unknown,6,Graphs,Graph Traversal,D03:A1000-0272,I-A0261,,,
-I-A0273,Surrounded regions,problem,6,Graphs,Graph Traversal,D03:A1000-0273,I-A0280,,,
+I-A0273,Surrounded regions,problem,6,Graphs,Graph Traversal,D03:A1000-0273,I-A0280,,,"Capture every region of O cells that cannot reach the border: mark the border-connected cells by DFS first, then flip all the others."
 I-A0274,Pacific Atlantic water flow,problem,6,Graphs,Graph Traversal,D03:A1000-0274,I-A0280,,,
-I-A0275,Course schedule detection,unknown,6,Graphs,Graph Traversal,D03:A1000-0275,I-A0270,,,
+I-A0275,Course schedule detection,problem,6,Graphs,Graph Traversal,D03:A1000-0275,I-A0270,,,"Whether every course can be finished: the prerequisite graph must have no cycle, checked by DFS colours or by Kahn's order."
 I-A0276,Word ladder graph,unknown,6,Graphs,Graph Traversal,D03:A1000-0276,I-A0277,,,
 I-A0277,Shortest path in unweighted graph,technique,6,Graphs,Graph Traversal,D03:A1000-0277,I-A0263,,,"When every edge costs the same, breadth-first search reaches each node first by a shortest path, so its layer number is its distance."
 I-A0278,Multi-source BFS,unknown,6,Graphs,Graph Traversal,D03:A1000-0278,I-A0263,,,
@@ -301,7 +301,7 @@ I-A0299,Minimum cost path with fuel,unknown,6,Graphs,Shortest Paths,D03:A1000-02
 I-A0300,Reachability by transitive closure,unknown,6,Graphs,Shortest Paths,D03:A1000-0300,I-A0285,,,
 I-A0301,Kahn's algorithm,unknown,6,Graphs,Topological Sort & DAGs,D03:A1000-0301,I-A0161,,,
 I-A0302,DFS topological sort,unknown,6,Graphs,Topological Sort & DAGs,D03:A1000-0302,I-A0261,,,
-I-A0303,Course schedule II,problem,6,Graphs,Topological Sort & DAGs,D03:A1000-0303,I-A0301,,,
+I-A0303,Course schedule II,problem,6,Graphs,Topological Sort & DAGs,D03:A1000-0303,I-A0301,,,"An order to take every course so each comes after its prerequisites: a topological order of the graph, or none if it has a cycle."
 I-A0304,Alien dictionary,problem,6,Graphs,Topological Sort & DAGs,D03:A1000-0304,I-A0301,,,
 I-A0305,Parallel courses,problem,6,Graphs,Topological Sort & DAGs,D03:A1000-0305,I-A0301,,,
 I-A0306,Longest path in DAG,unknown,6,Graphs,Topological Sort & DAGs,D03:A1000-0306,I-A0296,,,

@@ -1,0 +1,19 @@
+PROBLEM 4085 | I-A0643 | constraint | I-L0052 | low | new problem known only from its title and tags: the root is the node no edge points into, found by counting incoming edges
+PROBLEM 4122 | I-A0281 | structure | | low | new problem known only from its title and tags: earliest activation spreads like shortest arrival times with a priority queue
+PROBLEM 297 | I-A0211 | anchor | | high | preorder with a marker for empty children, read back in the same order
+PROBLEM 975 | I-A0149 | combo | I-W0036 I-L0056 | high | sort indices by value so a stack kept in order gives each start its odd and even jump target, then fill reachability from the right
+PROBLEM 3013 | I-W0039 | combo | I-A0008 | medium | slide a window of allowed starts and keep the k minus 1 smallest values in one sorted set with a running sum, the rest in another
+PROBLEM 3369 | I-A0643 | combo | I-L0060 I-W0039 | low | title only (premium): a queue of the items in order, counts for the mode, and a sorted set for the median
+PROBLEM 3510 | I-W0039 | combo | I-W0028 I-L0028 | medium | neighbours in a doubly linked list, adjacent pair sums in a sorted set, and a running count of pairs out of order
+PROBLEM 130 | I-A0273 | anchor | | high | mark regions touching the border, flip the rest
+PROBLEM 133 | I-A0267 | anchor | | high | DFS with a map from old node to its copy
+PROBLEM 207 | I-A0275 | anchor | | high | a cycle check on the prerequisite graph
+PROBLEM 210 | I-A0303 | anchor | | high | Kahn order of the prerequisite graph
+PROBLEM 307 | I-A0884 | anchor | | high | point update and prefix sums with a Fenwick tree; a segment tree also works
+MEANS I-A0275 | Whether every course can be finished: the prerequisite graph must have no cycle, checked by DFS colours or by Kahn's order.
+KIND I-A0275 | problem
+MEANS I-A0303 | An order to take every course so each comes after its prerequisites: a topological order of the graph, or none if it has a cycle.
+KIND I-A0211 | technique
+MEANS I-A0211 | Turn a binary tree into a line of text and back: write it in preorder with a marker for each missing child, and read it back in the same order.
+MEANS I-A0273 | Capture every region of O cells that cannot reach the border: mark the border-connected cells by DFS first, then flip all the others.
+MEANS I-A0267 | Make a deep copy of a graph: walk it and keep a map from each original node to its copy, so every edge is copied once.

@@ -646,7 +646,7 @@ I-A0644,Longest consecutive sequence,problem,10,Hashing,Hash Map Patterns,D03:A1
 I-A0645,Subarray sum with hash map,unknown,10,Hashing,Hash Map Patterns,D03:A1000-0645,,,,
 I-A0646,Isomorphic strings,problem,10,Hashing,Hash Map Patterns,D03:A1000-0646,,,,
 I-A0647,Word pattern,problem,10,Hashing,Hash Map Patterns,D03:A1000-0647,,,,
-I-A0648,First unique character,unknown,10,Hashing,Hash Map Patterns,D03:A1000-0648,,,,
+I-A0648,First unique character,technique,10,Hashing,Hash Map Patterns,D03:A1000-0648,I-A0643|I-L0032|I-L0012,"count everything first, then a second scan in the original order stops at the first count of one",,"Find the first item that occurs only once: count every item in one pass, then scan again in order and stop at the first item whose count is one."
 I-A0649,Contains duplicate II,problem,10,Hashing,Hash Map Patterns,D03:A1000-0649,,,,
 I-A0650,Happy number cycle detection,unknown,10,Hashing,Hash Map Patterns,D03:A1000-0650,,,,
 I-A0651,Insert delete getRandom O(1),problem,10,Hashing,Hash Map Patterns,D03:A1000-0651,,,,

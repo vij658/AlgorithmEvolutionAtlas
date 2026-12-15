@@ -444,7 +444,7 @@ I-A0442,Longest common substring,technique,7,Dynamic Programming,String DP,D03:A
 I-A0443,Edit distance,problem,7,Dynamic Programming,String DP,D03:A1000-0443,I-A0441,,,"The fewest insertions, deletions and replacements that turn one word into another: each box of the table is the best for two prefixes, built from the box above, to the left, or diagonal."
 I-A0444,Longest palindromic subsequence,problem,7,Dynamic Programming,String DP,D03:A1000-0444,I-A0441,,,"The longest subsequence that reads the same both ways: a table over stretches, matching end letters add two and otherwise one end is dropped."
 I-A0445,Longest palindromic substring DP,unknown,7,Dynamic Programming,String DP,D03:A1000-0445,I-A0702|I-A0381,a range is a palindrome when its ends match and the inner range is one; fill by length,,
-I-A0446,Count palindromic substrings,unknown,7,Dynamic Programming,String DP,D03:A1000-0446,I-A0445,,,
+I-A0446,Count palindromic substrings,problem,7,Dynamic Programming,String DP,D03:A1000-0446,I-A0445,,,"Count all palindromic substrings of a text, for example by expanding around each of the 2n-1 centres and counting each successful step."
 I-A0447,Regex matching,unknown,7,Dynamic Programming,String DP,D03:A1000-0447,I-A0448,,,
 I-A0448,Wildcard matching,problem,7,Dynamic Programming,String DP,D03:A1000-0448,I-A0441,,,
 I-A0449,Distinct subsequences,problem,7,Dynamic Programming,String DP,D03:A1000-0449,I-A0441,,,
@@ -681,7 +681,7 @@ I-A0679,Fingerprinting,unknown,10,Hashing,Hash Structures & Techniques,D03:A1000
 I-A0680,Hashing tree structure,unknown,10,Hashing,Hash Structures & Techniques,D03:A1000-0680,,,,
 I-A0681,Naive string match,technique,11,Strings,Pattern Matching,D03:A1000-0681,I-L0032|I-L0005|I-L0012,at every start compare the pattern letter by letter and stop at the first mismatch,,Look for a pattern in a text by trying every starting place and comparing letters one by one until a mismatch or a full match.
 I-A0682,KMP,technique,11,Strings,Pattern Matching,D03:A1000-0682,I-A0681|I-L0056,"first build a table of the longest border (prefix that is also a suffix) of each prefix of the pattern; on a mismatch, fall back to that border instead of restarting, so the text pointer never moves back",,Find a pattern in a text in linear time: a table of each prefix's longest border tells how far the match can fall back after a mismatch.
-I-A0683,Z algorithm,unknown,11,Strings,Pattern Matching,D03:A1000-0683,,,,
+I-A0683,Z algorithm,technique,11,Strings,Pattern Matching,D03:A1000-0683,I-A0681|I-L0056,"fill a table of the longest match with the text's own start at each place, reusing the rightmost window already matched so comparisons start where that window ends",,"For every place in a string, the length of the longest stretch there that matches the string's start, all found in linear time."
 I-A0684,Rabin-Karp matching,unknown,11,Strings,Pattern Matching,D03:A1000-0684,,,,
 I-A0685,Boyer-Moore,unknown,11,Strings,Pattern Matching,D03:A1000-0685,,,,
 I-A0686,Boyer-Moore-Horspool,unknown,11,Strings,Pattern Matching,D03:A1000-0686,,,,
@@ -781,8 +781,8 @@ I-A0779,Birthday paradox simulation,unknown,12,Math & Number Theory,Combinatoric
 I-A0780,Probability by counting,unknown,12,Math & Number Theory,Combinatorics & Counting,D03:A1000-0780,,,,
 I-A0781,Newton's square root,technique,12,Math & Number Theory,Numerical & Geometry,D03:A1000-0781,I-L0039|I-L0004,the new guess is the average of the old guess and the number divided by it,,Find a square root by averaging a guess with the number divided by the guess; each round roughly doubles the number of correct digits.
 I-A0782,Binary exponentiation of powers,unknown,12,Math & Number Theory,Numerical & Geometry,D03:A1000-0782,,,,
-I-A0783,Fast Fourier transform,unknown,12,Math & Number Theory,Numerical & Geometry,D03:A1000-0783,,,,
-I-A0784,Number theoretic transform,unknown,12,Math & Number Theory,Numerical & Geometry,D03:A1000-0784,,,,
+I-A0783,Fast Fourier transform,technique,12,Math & Number Theory,Numerical & Geometry,D03:A1000-0783,I-L0055|I-L0007|I-L0019,"evaluate both polynomials at the complex roots of unity by splitting even and odd coefficients in halves, multiply the values point by point, and transform back",,Multiply two polynomials of length n in about n log n steps by turning coefficients into values at roots of unity and back.
+I-A0784,Number theoretic transform,technique,12,Math & Number Theory,Numerical & Geometry,D03:A1000-0784,I-A0783|I-A0754,"the same even and odd splitting as the Fourier transform, using roots of unity modulo a special prime so all arithmetic is exact",,"The fast Fourier transform done with whole numbers modulo a prime, so products of polynomials come out exact mod that prime."
 I-A0785,Karatsuba multiplication,unknown,12,Math & Number Theory,Numerical & Geometry,D03:A1000-0785,,,,
 I-A0786,Strassen matrix multiply,unknown,12,Math & Number Theory,Numerical & Geometry,D03:A1000-0786,,,,
 I-A0787,Matrix exponentiation,technique,12,Math & Number Theory,Numerical & Geometry,D03:A1000-0787,I-A0753|I-L0003|I-L0001,"treat one step of a linear rule as a square table of numbers; multiplying two such tables (sums of products) chains steps, and squaring and multiplying by the bits of n does n steps in about log n products",,Run a fixed linear step n times in about log n work by writing the step as a matrix and raising it to the n-th power by repeated squaring.

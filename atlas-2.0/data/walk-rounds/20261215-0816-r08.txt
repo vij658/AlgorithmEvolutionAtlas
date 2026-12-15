@@ -1,0 +1,23 @@
+DECOMPOSE I-A0683 | I-A0681, I-L0056 | fill a table of the longest match with the text's own start at each place, reusing the rightmost window already matched so comparisons start where that window ends
+MEANS I-A0683 | For every place in a string, the length of the longest stretch there that matches the string's start, all found in linear time.
+KIND I-A0683 | technique
+DECOMPOSE I-A0783 | I-L0055, I-L0007, I-L0019 | evaluate both polynomials at the complex roots of unity by splitting even and odd coefficients in halves, multiply the values point by point, and transform back
+MEANS I-A0783 | Multiply two polynomials of length n in about n log n steps by turning coefficients into values at roots of unity and back.
+KIND I-A0783 | technique
+DECOMPOSE I-A0784 | I-A0783, I-A0754 | the same even and odd splitting as the Fourier transform, using roots of unity modulo a special prime so all arithmetic is exact
+MEANS I-A0784 | The fast Fourier transform done with whole numbers modulo a prime, so products of polynomials come out exact mod that prime.
+KIND I-A0784 | technique
+MEANS I-A0446 | Count all palindromic substrings of a text, for example by expanding around each of the 2n-1 centres and counting each successful step.
+KIND I-A0446 | problem
+PROBLEM 3388 | I-L0056 | combo | I-W0003 | high | build a table of longest common prefixes for every pair of starts, then try every two cut points and check either prefix rule in one step
+PROBLEM 3529 | I-A0683 | combo | I-A0027 | high | find the pattern in the grid read by rows and read by columns with the Z table, mark covered cells with difference rows, and count cells marked both ways
+PROBLEM 4109 | I-A0643 | combo | I-A0683 | low | new problem known only from its title and tags: Z table matches with running counts in a window
+PROBLEM 3549 | I-A0783 | structure | | medium | title only (premium): multiply the polynomials with the fast Fourier transform
+PROBLEM 4028 | I-A0784 | structure | I-A0702 | low | title only (premium): compare the string with its reverse under every rotation at once with an exact modular transform
+PROBLEM 455 | I-W0036 | structure | I-L0005 | high | sort children and cookies, and give each child in turn the smallest cookie that is big enough
+PROBLEM 937 | I-A0111 | anchor | | high | sort letter logs by content then name, keep digit logs in their first order after them
+PROBLEM 1029 | I-A0111 | structure | | high | sort people by the gap between their two costs and send the first half to city A
+PROBLEM 1410 | I-L0033 | structure | I-A0654 | high | scan the text and, at each ampersand, look up the following entity in a table and replace it
+PROBLEM 3291 | I-A0721 | combo | I-L0056 | high | put every word in a trie; from each place of the target, walk the trie to find how far one prefix can reach, then take the fewest jumps to the end
+PROBLEM 647 | I-A0446 | anchor | I-A0716 | high | expand around each centre and count every palindrome found
+PROBLEM 3503 | I-A0716 | combo | I-L0056 | high | with short strings, find the longest palindrome inside each, and for each pair of ends use a table of longest mirrored matches plus a palindrome next to it

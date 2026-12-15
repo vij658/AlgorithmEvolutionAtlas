@@ -1,0 +1,12 @@
+PROBLEM 2863 | I-A0149 | structure | I-W0036 | medium | title only (premium): for each left end, the farthest right place with a smaller value, found by a stack of falling values or by sorting places by value
+PROBLEM 2933 | I-A0008 | combo | I-W0036, I-A0654 | high | group the times by employee, sort each group, and check whether any three in a row fall within an hour
+PROBLEM 2943 | I-W0036 | structure | I-W0015 | high | sort the removable bars in each direction and find the longest run of consecutive ones; the square side is the smaller run plus one, plus one
+PROBLEM 2948 | I-A0111 | combo | I-W0015 | high | sort values with their places, cut into groups where neighbours differ by at most the limit, and give each group's sorted values to its sorted places
+PROBLEM 2966 | I-W0036 | structure | | high | after sorting, take groups of three in order; if any group spreads more than k there is no answer
+PROBLEM 2967 | I-W0034 | combo | I-W0036 | high | the best target is near the median, so try the nearest palindromes on each side of it and keep the cheaper
+PROBLEM 3011 | I-W0015 | combo | I-A0801 | high | cut the row into runs with the same count of 1 bits; it can be sorted when each run's largest is at most the next run's smallest
+PROBLEM 3025 | I-A0111 | combo | I-L0042 | high | sort points by x rising and y falling; for each upper-left point, sweep later points keeping the best y below it
+PROBLEM 3132 | I-W0036 | structure | I-A0002 | high | after sorting both, one of the first three items of the first row survives, so try each shift and check with two fingers
+PROBLEM 3169 | I-A0030 | constraint | | high | merge the meetings and subtract the days they cover from the total
+PROBLEM 3180 | I-A0549 | combo | I-W0036 | high | sort the values; a value can be added only to totals below it, so keep the reachable totals as bits and add the low part shifted
+PROBLEM 3186 | I-L0056 | combo | I-A0643, I-W0036 | high | count each damage value and sort the distinct ones; the best up to each value takes it with the best up to the last value at least three below, or skips it

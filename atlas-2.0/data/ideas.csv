@@ -525,7 +525,7 @@ I-A0523,Numbers without repeated digits,technique,7,Dynamic Programming,Counting
 I-A0524,Numbers at most N from digit set,unknown,7,Dynamic Programming,Counting & Probability DP,D03:A1000-0524,I-A0522,,,
 I-A0525,Count integers by digit sum,unknown,7,Dynamic Programming,Counting & Probability DP,D03:A1000-0525,I-A0522,,,
 I-A0526,Tiling a 2xn board,unknown,7,Dynamic Programming,Counting & Probability DP,D03:A1000-0526,I-A0382,,,
-I-A0527,Catalan counting,unknown,7,Dynamic Programming,Counting & Probability DP,D03:A1000-0527,I-A0381,,,
+I-A0527,Catalan counting,technique,7,Dynamic Programming,Counting & Probability DP,D03:A1000-0527,I-A0381,,,"Count the ways to split a sequence into a first block and the rest, where both sides are counted the same way: the Catalan numbers, each the sum of products of two earlier ones."
 I-A0528,Stirling numbers,unknown,7,Dynamic Programming,Counting & Probability DP,D03:A1000-0528,I-A0761,,,
 I-A0529,Partition numbers,unknown,7,Dynamic Programming,Counting & Probability DP,D03:A1000-0529,I-A0393,,,
 I-A0530,Derangements,unknown,7,Dynamic Programming,Counting & Probability DP,D03:A1000-0530,I-A0381,,,
@@ -814,8 +814,8 @@ I-A0812,Bitwise AND of range,unknown,13,Bit Manipulation,Bit Tricks,D03:A1000-08
 I-A0813,Maximum XOR pair,unknown,13,Bit Manipulation,Bit Tricks,D03:A1000-0813,,,,
 I-A0814,Divide without operator,technique,13,Bit Manipulation,Bit Tricks,D03:A1000-0814,I-L0038|I-L0002|I-L0005,"double the divisor while it still fits, then subtract the doublings back down, largest first",,"Divide using only subtraction and doubling: double the divisor while it fits, then subtract the doublings from largest to smallest, adding up the quotient."
 I-A0815,Add without plus,technique,13,Bit Manipulation,Bit Tricks,D03:A1000-0815,I-L0008|I-L0036|I-L0011,xor adds every column without carries and the and shifted left gives the carries; repeat until no carry is left,,"Add two numbers with bit operations only: xor gives the sum without carries, the shifted and gives the carries, and the two are combined again until no carry remains."
-I-A0816,Lowest set bit trick,unknown,13,Bit Manipulation,Bit Tricks,D03:A1000-0816,,,,
-I-A0817,Parity of number,unknown,13,Bit Manipulation,Bit Tricks,D03:A1000-0817,,,,
+I-A0816,Lowest set bit trick,technique,13,Bit Manipulation,Bit Tricks,D03:A1000-0816,I-L0008|I-L0002,"x AND (0 minus x) keeps only the lowest 1 bit, because negation flips every bit above it and leaves that bit and the zeros below it as they were",,"Pick out the lowest 1 bit of a number in one step with x AND minus x, or drop it with x AND (x minus 1)."
+I-A0817,Parity of number,technique,13,Bit Manipulation,Bit Tricks,D03:A1000-0817,I-A0801|I-L0026,count the 1 bits and ask whether the count is even or odd,,"Whether a number has an even or odd count of 1 bits; the parity of an XOR is the sum of the two parities, so parities combine without the numbers."
 I-A0818,Counting bits with DP,technique,13,Bit Manipulation,Bit Tricks,D03:A1000-0818,I-L0056|I-L0008,"the count for i is the count for i shifted right by one, plus its last bit, and that smaller number is already in the table",,"Count the 1 bits of every number from 0 to n in one pass: each number has the bits of its half plus its own last bit, so each entry reads an earlier one."
 I-A0819,Isolate rightmost bit,unknown,13,Bit Manipulation,Bit Tricks,D03:A1000-0819,,,,
 I-A0820,Bitset sieve,unknown,13,Bit Manipulation,Bit Tricks,D03:A1000-0820,,,,

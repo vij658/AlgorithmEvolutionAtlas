@@ -1,0 +1,20 @@
+DECOMPOSE I-A0817 | I-A0801, I-L0026 | count the 1 bits and ask whether the count is even or odd
+MEANS I-A0817 | Whether a number has an even or odd count of 1 bits; the parity of an XOR is the sum of the two parities, so parities combine without the numbers.
+KIND I-A0817 | technique
+DECOMPOSE I-A0816 | I-L0008, I-L0002 | x AND (0 minus x) keeps only the lowest 1 bit, because negation flips every bit above it and leaves that bit and the zeros below it as they were
+MEANS I-A0816 | Pick out the lowest 1 bit of a number in one step with x AND minus x, or drop it with x AND (x minus 1).
+KIND I-A0816 | technique
+MEANS I-A0527 | Count the ways to split a sequence into a first block and the rest, where both sides are counted the same way: the Catalan numbers, each the sum of products of two earlier ones.
+KIND I-A0527 | technique
+PROBLEM 3064 | I-W0030 | structure | I-L0008 | medium | title only (premium): ask about one bit at a time and set it in the answer when the reply says it is there
+PROBLEM 3094 | I-W0030 | constraint | I-A0801 | medium | title only (premium): compare the replies for one bit against a known base reply to tell whether that bit is set
+PROBLEM 3125 | I-W0030 | constraint | I-L0008 | medium | title only (premium): the answer keeps all bits below the highest bit of n, since some number in the range must clear that bit
+PROBLEM 3133 | I-W0030 | structure | I-L0008 | high | the free bits of x, the zeros, hold the bits of n minus 1 in order
+PROBLEM 3215 | I-A0817 | combo | I-A0643 | medium | title only (premium): count how many numbers in each row have even and odd bit counts, and pick parities that sum to even
+PROBLEM 3315 | I-A0816 | constraint | | high | for an odd prime, clear the highest bit of its lowest block of 1 bits; for 2 there is no answer
+PROBLEM 3513 | I-L0058 | constraint | I-W0030 | high | with the numbers 1 to n, three XORs reach every value below the next power of two once n is at least 3
+PROBLEM 1235 | I-A0605 | anchor | | high | sort by end; each job is skipped or added to the best for jobs ending before its start
+PROBLEM 1259 | I-A0527 | anchor | | high | the first person shakes hands with someone that leaves an even group on each side, and those count the same way
+PROBLEM 1478 | I-L0056 | combo | I-W0034 | high | a table over (houses so far, mailboxes used); one mailbox serving a stretch sits at its median
+PROBLEM 1483 | I-A0222 | structure | | high | store each node's 2^k-th ancestor and climb k by its bits
+PROBLEM 1521 | I-L0056 | structure | I-L0008, I-L0042 | high | the ANDs of stretches ending at one place take few distinct values, so carry that small set forward and keep the closest to the target

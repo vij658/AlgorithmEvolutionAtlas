@@ -771,9 +771,10 @@ def queue(ctx, stage, proposal=None, any_parents=False):
             q['ids'] = failed
             q['note'] = {i: last[i]['note'] for i in failed}
         else:
-            # a card that failed its check waits in fix until it is rewritten; it is not offered to a checker again before that
-            vd = ctx.done('verify')
-            drafts = [i for i in live if card_state(ctx, i) is not None and card_state(ctx, i).get('status') == 'draft' and i not in vd and i not in failed]
+            # a card that failed its check waits in fix until it is rewritten; it is not offered to a checker again before that.
+            # Any other draft waits for a check, even one whose earlier version once passed: verify ok flips the status to
+            # verified, so a card that reads draft again was rewritten after that check and its current text is unchecked.
+            drafts = [i for i in live if card_state(ctx, i) is not None and card_state(ctx, i).get('status') == 'draft' and i not in failed]
             q['old'] = [i for i in drafts if card_state(ctx, i).get('pack_hash') != build_pack(ctx, i)[1]]
             q['ids'] = [i for i in drafts if i not in q['old']]
     elif stage == 'redo':

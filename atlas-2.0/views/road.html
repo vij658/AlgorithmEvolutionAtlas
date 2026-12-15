@@ -1,0 +1,652 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Road: Atlas 2.0</title>
+<style>
+:root{--bg:#fbf8f1;--ink:#26231f;--muted:#7a7266;--accent:#9a3b1f;--panel:#f2ede1;--line:#e3dccd;--code:#fffdf8;--codeink:#2b2b2b;--kw:#8a3b9b;--str:#2f6f4f;--com:#8c8576;--anchor:#9a3b1f;--constraint:#2f6f8a;--structure:#6b5b95;--combo:#8a6a1f}
+@media (prefers-color-scheme:dark){:root{--bg:#17150f;--ink:#e9e3d6;--muted:#a39a88;--accent:#e08a5f;--panel:#221f17;--line:#3a352a;--code:#1d1b14;--codeink:#e6e0d0;--kw:#d9a0e8;--str:#8fd1ae;--com:#8c8576;--anchor:#e08a5f;--constraint:#7fc0dc;--structure:#b7a8e6;--combo:#e0c070}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.68 Charter,"Iowan Old Style","Palatino Linotype",Georgia,serif}
+main{max-width:41rem;margin:0 auto;padding:0 1.15rem 5rem}
+.bar{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:.55rem 1.15rem;background:var(--bg);border-bottom:1px solid var(--line);font:600 .8rem/1 -apple-system,system-ui,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.bar a{color:var(--accent);text-decoration:none}
+.toc{position:relative}.toc summary{cursor:pointer;color:var(--muted);list-style:none}
+.toc summary::-webkit-details-marker{display:none}
+.toc ul{position:absolute;right:0;top:1.8rem;width:min(86vw,24rem);max-height:70vh;overflow:auto;margin:0;padding:.6rem .9rem;background:var(--bg);border:1px solid var(--line);border-radius:10px;list-style:none;font:400 .95rem/1.5 -apple-system,system-ui,sans-serif;text-transform:none;letter-spacing:0;box-shadow:0 8px 30px rgba(0,0,0,.18)}
+.toc li{padding:.18rem 0}.toc li.act{margin-top:.6rem;font-weight:700;color:var(--ink)}.toc li.planned{color:var(--muted)}
+.toc li a{color:var(--ink);text-decoration:none}
+.cover{padding:3.2rem 0 1.6rem;border-bottom:1px solid var(--line)}
+.cover h1{font-size:2.5rem;line-height:1.1;margin:.2rem 0 .5rem;letter-spacing:-.01em}
+.cover .sub{font-size:1.15rem;color:var(--muted);margin:0 0 1.2rem}
+.cover .how{background:var(--panel);border-radius:12px;padding:.9rem 1.1rem;font-size:.95rem;line-height:1.6}
+.cover .count{font:600 .75rem/1 -apple-system,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-top:1rem}
+.kicker{font:600 .72rem/1 -apple-system,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:2.8rem 0 .4rem}
+header.act{padding-top:1.4rem}header.act h2{font-size:2rem;line-height:1.15;margin:.1rem 0 .3rem}
+.question{font-style:italic;color:var(--muted);font-size:1.1rem}
+article.stop{padding-bottom:1.2rem;border-bottom:1px solid var(--line)}
+article.stop h3{font-size:1.75rem;line-height:1.2;margin:.1rem 0 1rem;letter-spacing:-.005em}
+.label{font:700 .7rem/1 -apple-system,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:1.8rem 0 .5rem;display:flex;align-items:center;gap:.6rem}
+.label:after{content:"";flex:1;height:1px;background:var(--line)}
+p{margin:.75rem 0}
+code{font:.86em/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--panel);padding:.08em .32em;border-radius:5px}
+pre{margin:.9rem -.4rem;padding:.8rem .9rem;font:.76rem/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--code);color:var(--codeink);border:1px solid var(--line);border-radius:10px;overflow:auto;-webkit-overflow-scrolling:touch}
+pre code{background:none;padding:0;font:inherit;white-space:pre}
+pre.run{background:var(--panel)}
+.label.out{margin-top:1.1rem}
+.k{color:var(--kw)}.s{color:var(--str)}.c{color:var(--com);font-style:italic}
+details{margin:.6rem 0}summary{cursor:pointer;color:var(--muted);font:600 .85rem/1.4 -apple-system,system-ui,sans-serif}
+.borrow{font:.85rem/1.4 -apple-system,system-ui,sans-serif;color:var(--muted)}
+.tablewrap{overflow-x:auto;margin:.8rem -.2rem;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;font:.9rem/1.45 -apple-system,system-ui,sans-serif;min-width:30rem}
+th{text-align:left;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border-bottom:2px solid var(--line);padding:.35rem .6rem .35rem 0}
+td{vertical-align:top;border-bottom:1px solid var(--line);padding:.5rem .6rem .5rem 0}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem;list-style:none;margin:.5rem 0;padding:0}
+a.chip{display:inline-block;font:600 .8rem/1 -apple-system,system-ui,sans-serif;padding:.4rem .7rem;border-radius:999px;background:var(--panel);color:var(--accent);text-decoration:none;border:1px solid var(--line)}
+ul.chips li{flex:1 1 100%;display:flex;gap:.8rem;align-items:baseline;font:.92rem/1.4 -apple-system,system-ui,sans-serif;background:var(--panel);border-left:4px solid var(--muted);border-radius:6px;padding:.5rem .75rem}
+ul.chips li b{flex:none}ul.chips li span{margin-left:auto;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+ul.chips li.anchor{border-color:var(--anchor)}ul.chips li.constraint{border-color:var(--constraint)}ul.chips li.structure{border-color:var(--structure)}ul.chips li.combo{border-color:var(--combo)}ul.chips li.later{opacity:.65;border-style:dashed}
+ul.pieces{list-style:none;margin:.6rem 0;padding:0}ul.pieces li{border-left:3px solid var(--line);padding:.1rem 0 .1rem .8rem;margin:.9rem 0}ul.pieces li p{margin:0 0 .35rem}.via{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;font-size:.9rem}.via a.chip{padding:.3rem .6rem}.tag.newtag{color:var(--accent)}
+.tag{font:700 .62rem/1 -apple-system,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:.18rem .4rem;border-radius:4px;background:var(--panel);color:var(--muted);border:1px solid var(--line);vertical-align:.1em}
+.tag.documented{color:var(--str)}.tag.unknown{color:var(--combo)}.src{font:.78rem/1 -apple-system,system-ui,sans-serif;color:var(--muted)}
+blockquote.hook{margin:2rem 0 1rem;padding:.2rem 0 .2rem 1.1rem;border-left:4px solid var(--accent);font-style:italic;font-size:1.05rem}
+.next{font:700 .95rem/1 -apple-system,system-ui,sans-serif;margin:1.2rem 0}.next a{color:var(--accent);text-decoration:none}.next.soon{color:var(--muted);font-weight:500}
+footer{max-width:41rem;margin:0 auto;padding:1rem 1.15rem 4rem;color:var(--muted);font:.8rem/1.5 -apple-system,system-ui,sans-serif}
+</style>
+</head>
+<body>
+<nav class="bar"><a href="#top">The Road</a><details class="toc"><summary>Contents</summary><ul>
+<li class="act">Act 1: The pencil</li>
+<li><a href="#carry">1. Carry the one</a></li>
+<li><a href="#long-multiplication">2. A row for every digit</a></li>
+<li><a href="#doubling">3. Double and halve</a></li>
+<li><a href="#babylon">4. Guess, look, fix</a></li>
+<li><a href="#sieve">5. Cross off the multiples</a></li>
+<li><a href="#euclid">6. The oldest loop still running</a></li>
+</ul></details></nav>
+<main id="top">
+<section class="cover">
+<h1>The Road</h1>
+<p class="sub">Atlas 2.0: algorithms told as one story, every step built from the steps before it.</p>
+<div class="how"><b>How to read it.</b> Each stop begins with a problem you cannot yet solve cleanly. You try it with only the tools you already hold, hit a wall, and meet the invention that gets past it. The code is Java, one small class per stop, and a class may call only classes from earlier stops. The output under each class is a real run.</div>
+<p class="count">6 of 6 stops written so far</p>
+</section>
+<header class="act" id="act1"><p class="kicker">Act 1</p><h2>The pencil</h2><p class="question">How did people calculate before there were machines, and what does a loop have to remember?</p><p>Before there were machines there were people with pens, and they had already solved problems this Road keeps coming back to. Six short stops: a digit and the carry that links it to the next; a row of products; a guess that mends itself; doubling and halving; crossing out; and the oldest loop still running. They use almost nothing, which is the point. Each new thing is small enough to see whole, and every later stop will lean on one of them.</p></header>
+<article class="stop" id="carry"><p class="kicker">Stop 1 · book chapter 0.5</p><h3>Carry the one</h3>
+<p>Someone hands you two numbers and asks for their sum. They are long ones, forty digits each, the kind you meet when you count atoms or the ways to shuffle a deck of cards. Your language has a type for whole numbers and it will add the first pair you try without complaint. Then you give it two big ones, and it quietly hands back nonsense.</p>
+<p>You already know the way out, because you learned it with a pencil long before you touched a computer. Write the numbers one above the other. Add the right-hand column, write down the ones digit, carry the rest to the next column, and keep moving left. This chapter teaches a machine to do exactly that, and points at the one small thing that makes it work.</p>
+<div class="label">In hand</div><p>Almost nothing, and that is the point: this is the first step on the Road. You have a variable that holds a number, a loop that repeats, and two operators: <code>%</code>, the remainder after dividing, and <code>/</code>, division that drops the fraction.</p>
+<div class="label">First try</div><p>Let the machine's own addition do it. A Java <code>long</code> holds numbers up to 9,223,372,036,854,775,807, which is nineteen digits. Add one to that and you do not get a bigger number. You get a huge negative one, because the counter wraps round like a car's odometer. Run the code below and the first line of its output shows it happening.</p>
+<p>A piece of text can be as long as you like, so keep each number as text and do on the screen what the pencil did on the paper.</p>
+<div class="label">The wall</div><p>Adding by hand looks like one step repeated, which is exactly where a first attempt goes wrong. The columns are not independent. Add 478 and 395: the right column gives 8 + 5 = 13, so you write 3, and something has to remember the 1. If your loop forgets it, you get 763 instead of 873.</p>
+<p>Two more things catch people out. The numbers may have different lengths, so one of them runs out of digits while the other still has some. And the last column can still spill: 999 + 1 is 1000, which is longer than either number you started with.</p>
+<div class="label">The turn</div><p>The whole trick is one extra variable, <code>carry</code>, that lives outside the loop. Each round it holds whatever the previous column spilled over. The round adds it in, writes down one digit, and puts the new spill back. Nothing else survives from one round to the next.</p>
+<p>That is the first idea on the Road, and it is bigger than it looks: a loop that carries one small piece of memory from round to round. A running total, the largest value seen so far and the best answer so far are the same trick in other clothes, and you will meet them all.</p>
+<p>Loop for as long as there is a digit left in either number or a carry left over. That single condition covers numbers of different lengths and the final spill together.</p>
+<div class="label">The tool</div><pre class="code"><code><span class="k">public</span> <span class="k">class</span> Carry {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">long</span> steps;                          <span class="c">// columns visited, so we can count the work</span>
+
+    <span class="c">// Add two non-negative numbers written as text, in any base from 2 to 10, of any length.</span>
+    <span class="k">public</span> <span class="k">static</span> <span class="k">String</span> addInBase(<span class="k">String</span> a, <span class="k">String</span> b, <span class="k">int</span> base) {
+        StringBuilder out = <span class="k">new</span> StringBuilder();
+        <span class="k">int</span> i = a.length() - 1, j = b.length() - 1, carry = 0;
+        <span class="k">while</span> (i &gt;= 0 || j &gt;= 0 || carry &gt; 0) {        <span class="c">// a digit left in either number, or a spill left over</span>
+            steps++;
+            <span class="k">int</span> column = carry;                        <span class="c">// start with what the last column spilled over</span>
+            <span class="k">if</span> (i &gt;= 0) column += a.charAt(i--) - &#x27;0&#x27;;
+            <span class="k">if</span> (j &gt;= 0) column += b.charAt(j--) - &#x27;0&#x27;;
+            out.append((<span class="k">char</span>) (&#x27;0&#x27; + column % base));  <span class="c">// the digit we write down</span>
+            carry = column / base;                     <span class="c">// the spill we carry to the next column</span>
+        }
+        <span class="k">return</span> out.length() == 0 ? <span class="s">&quot;0&quot;</span> : out.reverse().toString();
+    }
+
+    <span class="k">public</span> <span class="k">static</span> <span class="k">String</span> addStrings(<span class="k">String</span> a, <span class="k">String</span> b) {
+        <span class="k">return</span> addInBase(a, b, 10);
+    }
+
+    <span class="c">// Plus One: add 1 to a number held as an array of digits, most significant first.</span>
+    <span class="k">public</span> <span class="k">static</span> <span class="k">int</span>[] plusOne(<span class="k">int</span>[] digits) {
+        <span class="k">int</span> carry = 1;
+        <span class="k">for</span> (<span class="k">int</span> i = digits.length - 1; i &gt;= 0 &amp;&amp; carry &gt; 0; i--) {
+            steps++;
+            <span class="k">int</span> column = digits[i] + carry;
+            digits[i] = column % 10;
+            carry = column / 10;
+        }
+        <span class="k">if</span> (carry == 0) <span class="k">return</span> digits;
+        <span class="k">int</span>[] longer = <span class="k">new</span> <span class="k">int</span>[digits.length + 1];     <span class="c">// 999 + 1: every digit spilled, so the answer is longer</span>
+        longer[0] = 1;
+        <span class="k">return</span> longer;
+    }</code></pre><details><summary>The checks that keep the story honest</summary><pre class="code"><code>    <span class="c">// ---- the checks (not part of the tool)</span>
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> selfCheck() {
+        <span class="k">assert</span> addStrings(<span class="s">&quot;478&quot;</span>, <span class="s">&quot;395&quot;</span>).equals(<span class="s">&quot;873&quot;</span>);
+        <span class="k">assert</span> addStrings(<span class="s">&quot;999&quot;</span>, <span class="s">&quot;1&quot;</span>).equals(<span class="s">&quot;1000&quot;</span>);
+        <span class="k">assert</span> addStrings(<span class="s">&quot;0&quot;</span>, <span class="s">&quot;0&quot;</span>).equals(<span class="s">&quot;0&quot;</span>);
+        <span class="k">assert</span> addInBase(<span class="s">&quot;1011&quot;</span>, <span class="s">&quot;11&quot;</span>, 2).equals(<span class="s">&quot;1110&quot;</span>);
+        <span class="k">assert</span> java.util.Arrays.equals(plusOne(<span class="k">new</span> <span class="k">int</span>[]{1, 2, 9}), <span class="k">new</span> <span class="k">int</span>[]{1, 3, 0});
+        <span class="k">assert</span> java.util.Arrays.equals(plusOne(<span class="k">new</span> <span class="k">int</span>[]{9, 9}), <span class="k">new</span> <span class="k">int</span>[]{1, 0, 0});
+        <span class="k">String</span> nines = <span class="s">&quot;9&quot;</span>.repeat(40);
+        <span class="k">assert</span> addStrings(nines, <span class="s">&quot;1&quot;</span>).equals(<span class="s">&quot;1&quot;</span> + <span class="s">&quot;0&quot;</span>.repeat(40));
+        <span class="k">assert</span> addStrings(nines, nines).equals(<span class="k">new</span> java.math.BigInteger(nines).shiftLeft(1).toString());
+        steps = 0;
+        addStrings(<span class="s">&quot;1&quot;</span>.repeat(1000), <span class="s">&quot;2&quot;</span>.repeat(1000));
+        <span class="k">assert</span> steps == 1000;                          <span class="c">// one round per column</span>
+    }
+
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(<span class="k">String</span>[] args) {
+        selfCheck();
+        System.out.println(<span class="s">&quot;The machine&#x27;s own addition: &quot;</span> + Long.MAX_VALUE + <span class="s">&quot; + 1 = &quot;</span> + (Long.MAX_VALUE + 1));
+        steps = 0;
+        System.out.println(<span class="s">&quot;478 + 395 = &quot;</span> + addStrings(<span class="s">&quot;478&quot;</span>, <span class="s">&quot;395&quot;</span>) + <span class="s">&quot;   (&quot;</span> + steps + <span class="s">&quot; rounds)&quot;</span>);
+        steps = 0;
+        System.out.println(<span class="s">&quot;999 + 1 = &quot;</span> + addStrings(<span class="s">&quot;999&quot;</span>, <span class="s">&quot;1&quot;</span>) + <span class="s">&quot;   (&quot;</span> + steps + <span class="s">&quot; rounds)&quot;</span>);
+        System.out.println(<span class="s">&quot;1011 + 11 in binary = &quot;</span> + addInBase(<span class="s">&quot;1011&quot;</span>, <span class="s">&quot;11&quot;</span>, 2));
+        steps = 0;
+        <span class="k">String</span> forty = <span class="s">&quot;9&quot;</span>.repeat(40);
+        System.out.println(forty + <span class="s">&quot; + 1 = &quot;</span> + addStrings(forty, <span class="s">&quot;1&quot;</span>) + <span class="s">&quot;   (&quot;</span> + steps + <span class="s">&quot; rounds)&quot;</span>);
+        steps = 0;
+        addStrings(<span class="s">&quot;1&quot;</span>.repeat(1000), <span class="s">&quot;2&quot;</span>.repeat(1000));
+        System.out.println(<span class="s">&quot;two 1000-digit numbers: &quot;</span> + steps + <span class="s">&quot; rounds&quot;</span>);
+    }
+}</code></pre></details><div class="label out">Run it</div><pre class="run"><code>The machine&#x27;s own addition: 9223372036854775807 + 1 = -9223372036854775808
+478 + 395 = 873   (3 rounds)
+999 + 1 = 1000   (4 rounds)
+1011 + 11 in binary = 1110
+9999999999999999999999999999999999999999 + 1 = 10000000000000000000000000000000000000000   (41 rounds)
+two 1000-digit numbers: 1000 rounds</code></pre>
+<div class="label">In pieces</div><ul class="pieces"><li><p>Walk both numbers from the right, one column per round</p><div class="via"><span class="tag newtag">new here</span> <code>Carry.addInBase</code></div></li><li><p>Keep the spill from one column to the next</p><div class="via"><span class="tag newtag">new here</span> <code>Carry.addInBase</code></div></li><li><p>Base ten is only a number: binary is the same loop with 2</p><div class="via"><span class="tag newtag">new here</span> <code>Carry.addStrings</code></div></li><li><p>Add one to a number held as an array of digits</p><div class="via"><span class="tag newtag">new here</span> <code>Carry.plusOne</code></div></li></ul>
+<div class="label">What it costs</div><p>One round per column, so two numbers of n digits take about n rounds. Double the digits and you double the work. The run above shows it: two 1,000-digit numbers take exactly 1,000 rounds, and the forty nines plus one take 41, the extra round being the final spill. Memory is the answer itself, one digit per round. For long numbers this is as good as addition can be, because every digit has to be read at least once.</p>
+<div class="label">Where it came from</div><p>Carrying only makes sense once a digit's position decides its worth, and that idea came to the Arabic-speaking world from India. Al-Khwarizmi wrote a book on calculating with the Indian numerals in the early ninth century. The Arabic text is lost, and its twelfth-century Latin translation, <em>Algoritmi de numero Indorum</em>, is how the method reached Europe. The word algorithm is a Latin mangling of his name <span class="tag documented">documented</span> <span class="src">source: Algoritmi de numero Indorum, the Latin translation of al-Khwarizmi's lost book</span>. Who first carried the spill, and when, is not recorded <span class="tag unknown">unknown</span>.</p>
+<div class="label">Problems this unlocks</div><ul class="chips"><li class="anchor"><b>LC 415</b> Add Strings<span>anchor</span></li><li class="constraint"><b>LC 67</b> Add Binary<span>constraint</span></li><li class="constraint"><b>LC 66</b> Plus One<span>constraint</span></li><li class="structure"><b>LC 989</b> Add to Array-Form of Integer<span>structure</span></li><li class="later"><b>LC 2</b> Add Two Numbers<span>waits: needs linked lists, in Act 2</span></li></ul>
+<blockquote class="hook"><p>Adding is one loop. Its cousin is the operation everyone dreaded at school: multiplication. The pencil method for it is built from carries too, but now there is a whole row of them for every digit of the second number, and the rows have to be added up at the end. That is plainly more work than adding. How much more?</p></blockquote>
+<p class="next"><a href="#long-multiplication">Next: A row for every digit →</a></p>
+</article>
+<article class="stop" id="long-multiplication"><p class="kicker">Stop 2 · book chapter 0.6</p><h3>A row for every digit</h3>
+<p>You can add numbers of any length now. Next someone asks for a product: 123 times 456 to start with, then two fifty-digit numbers. The machine's own multiplication fails here exactly as its addition did, silently, once the answer passes nineteen digits. And again you remember what the pencil did.</p>
+<p>You wrote 123 on top and 456 underneath, then did three small jobs: 123 times 6, 123 times 5 shifted one place to the left, and 123 times 4 shifted two places. Then you added the three rows. Look at what became of the idea from the last stop. The carry did not go away, it moved inside. Every row is a little multiplication with a carry of its own, and the rows are added together at the end.</p>
+<div class="label">In hand</div><div class="chips"><a class="chip" href="#carry">Carry the one</a></div><p><code>Carry.addStrings</code> from the first stop: the sum of two numbers of any length. You will not write that loop again. This is the first time the Road asks you to reuse something instead of rebuilding it, which is the whole reason functions exist.</p>
+<div class="label">First try</div><p>Do what the pencil did, in three parts. Multiply the top number by one digit of the bottom number, carrying as you go: that is the carry loop with a multiplication where the addition was. Shift the row left by writing zeros at its end. Then add the rows, and for that you only call <code>Carry.addStrings</code>.</p>
+<div class="label">The wall</div><p>It works, and a quick count shows what it costs. Every digit of the top number meets every digit of the bottom number once, so two numbers of n digits need n times n digit products. That is not twice the work of adding, it is n times as much. Ten digits by ten digits is 100 products, a hundred by a hundred is 10,000, and a thousand by a thousand is a million. Make the numbers ten times longer and the work grows a hundredfold, with the addition of the rows piling more on top.</p>
+<p>This is the first time on the Road that the work grows faster than the size of the input. It will not be the last.</p>
+<div class="label">The turn</div><p>There is nothing clever here yet, only a way of seeing. A product is a sum of shifted rows, and a row is a carry loop. Neither part is new: one is the previous stop, the other is the previous stop with a <code>*</code> where it had a <code>+</code>. What is new is the shape, a loop inside a loop, and the habit of asking how many times the inner body runs. Here it runs n times m.</p>
+<div class="label">The tool</div><pre class="code"><code><span class="k">public</span> <span class="k">class</span> LongMultiplication {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">long</span> steps;                          <span class="c">// digit-by-digit products made</span>
+
+    <span class="c">// One digit times a long number written as text. The carry from stop 1, now inside a multiply.</span>
+    <span class="k">public</span> <span class="k">static</span> <span class="k">String</span> timesDigit(<span class="k">String</span> a, <span class="k">int</span> d) {
+        StringBuilder out = <span class="k">new</span> StringBuilder();
+        <span class="k">int</span> carry = 0;
+        <span class="k">for</span> (<span class="k">int</span> i = a.length() - 1; i &gt;= 0; i--) {
+            steps++;
+            <span class="k">int</span> column = (a.charAt(i) - &#x27;0&#x27;) * d + carry;
+            out.append((<span class="k">char</span>) (&#x27;0&#x27; + column % 10));
+            carry = column / 10;
+        }
+        <span class="k">if</span> (carry &gt; 0) out.append((<span class="k">char</span>) (&#x27;0&#x27; + carry));
+        <span class="k">return</span> out.reverse().toString();
+    }
+
+    <span class="c">// Multiply two non-negative numbers written as text, of any length (Multiply Strings).</span>
+    <span class="k">public</span> <span class="k">static</span> <span class="k">String</span> multiply(<span class="k">String</span> a, <span class="k">String</span> b) {
+        <span class="k">if</span> (a.equals(<span class="s">&quot;0&quot;</span>) || b.equals(<span class="s">&quot;0&quot;</span>)) <span class="k">return</span> <span class="s">&quot;0&quot;</span>;
+        <span class="k">String</span> total = <span class="s">&quot;0&quot;</span>;
+        <span class="k">for</span> (<span class="k">int</span> k = 0; k &lt; b.length(); k++) {         <span class="c">// one row for each digit of b, from the right</span>
+            <span class="k">int</span> d = b.charAt(b.length() - 1 - k) - &#x27;0&#x27;;
+            <span class="k">if</span> (d == 0) <span class="k">continue</span>;                      <span class="c">// a row of zeros adds nothing</span>
+            <span class="k">String</span> row = timesDigit(a, d) + <span class="s">&quot;0&quot;</span>.repeat(k);   <span class="c">// shift the row k places to the left</span>
+            total = Carry.addStrings(total, row);      <span class="c">// adding the rows is stop 1 again</span>
+        }
+        <span class="k">return</span> total;
+    }</code></pre><details><summary>The checks that keep the story honest</summary><pre class="code"><code>    <span class="c">// ---- the checks (not part of the tool)</span>
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> selfCheck() {
+        <span class="k">assert</span> multiply(<span class="s">&quot;123&quot;</span>, <span class="s">&quot;456&quot;</span>).equals(<span class="s">&quot;56088&quot;</span>);
+        <span class="k">assert</span> multiply(<span class="s">&quot;999&quot;</span>, <span class="s">&quot;999&quot;</span>).equals(<span class="s">&quot;998001&quot;</span>);
+        <span class="k">assert</span> multiply(<span class="s">&quot;0&quot;</span>, <span class="s">&quot;12345&quot;</span>).equals(<span class="s">&quot;0&quot;</span>);
+        <span class="k">assert</span> multiply(<span class="s">&quot;100&quot;</span>, <span class="s">&quot;100&quot;</span>).equals(<span class="s">&quot;10000&quot;</span>);
+        <span class="k">String</span> x = <span class="s">&quot;9&quot;</span>.repeat(60), y = <span class="s">&quot;8&quot;</span>.repeat(45);
+        <span class="k">assert</span> multiply(x, y).equals(<span class="k">new</span> java.math.BigInteger(x).multiply(<span class="k">new</span> java.math.BigInteger(y)).toString());
+        steps = 0;
+        multiply(<span class="s">&quot;7&quot;</span>.repeat(100), <span class="s">&quot;3&quot;</span>.repeat(100));
+        <span class="k">assert</span> steps == 10000;                         <span class="c">// n digits times m digits: n times m products</span>
+    }
+
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(<span class="k">String</span>[] args) {
+        selfCheck();
+        steps = 0;
+        Carry.steps = 0;
+        System.out.println(<span class="s">&quot;123 x 456 = &quot;</span> + multiply(<span class="s">&quot;123&quot;</span>, <span class="s">&quot;456&quot;</span>) + <span class="s">&quot;   (&quot;</span> + steps + <span class="s">&quot; digit products, &quot;</span> + Carry.steps + <span class="s">&quot; columns added)&quot;</span>);
+        <span class="k">for</span> (<span class="k">int</span> n : <span class="k">new</span> <span class="k">int</span>[]{10, 100, 1000}) {
+            steps = 0;
+            Carry.steps = 0;
+            multiply(<span class="s">&quot;7&quot;</span>.repeat(n), <span class="s">&quot;3&quot;</span>.repeat(n));
+            System.out.println(n + <span class="s">&quot; digits x &quot;</span> + n + <span class="s">&quot; digits: &quot;</span> + steps + <span class="s">&quot; digit products + &quot;</span> + Carry.steps + <span class="s">&quot; columns added = &quot;</span> + (steps + Carry.steps));
+        }
+    }
+}</code></pre></details><div class="label out">Run it</div><pre class="run"><code>123 x 456 = 56088   (9 digit products, 12 columns added)
+10 digits x 10 digits: 100 digit products + 155 columns added = 255
+100 digits x 100 digits: 10000 digit products + 15050 columns added = 25050
+1000 digits x 1000 digits: 1000000 digit products + 1500500 columns added = 2500500</code></pre>
+<div class="label">In pieces</div><ul class="pieces"><li><p>Add the shifted rows together</p><div class="via"><a class="chip" href="#carry">from: Carry the one</a> <code>Carry.addStrings</code></div></li><li><p>The carry inside each row: the same idea as stop 1, now with a multiply</p><div class="via"><span class="tag newtag">new here</span> <code>LongMultiplication.timesDigit</code></div></li><li><p>A loop inside a loop, each row shifted by appending zeros</p><div class="via"><span class="tag newtag">new here</span> <code>LongMultiplication.multiply</code></div></li></ul>
+<div class="label">What it costs</div><p>The digit products number exactly n times m: the check at the end of the code asserts 10,000 for two 100-digit numbers. The additions come on top. The run above gives the totals: 255 small steps for 10 digits, 25,050 for 100 digits and 2,500,500 for 1,000 digits. Ten times the length costs about a hundred times the work. Memory is one row at a time plus the running total.</p>
+<div class="label">Where it came from</div><p>The school method is a descendant of the positional arithmetic in the last stop, but who first wrote multiplication as shifted rows is not recorded <span class="tag unknown">unknown</span>. In 1960 a student, Anatoly Karatsuba, found that the n-times-n count can be beaten. The Road comes back to him when it reaches divide and conquer <span class="tag documented">documented</span> <span class="src">source: Karatsuba and Ofman, Doklady Akademii Nauk SSSR 145 (1962)</span>.</p>
+<div class="label">Problems this unlocks</div><ul class="chips"><li class="anchor"><b>LC 43</b> Multiply Strings<span>anchor</span></li></ul>
+<blockquote class="hook"><p>Multiplying is slow, but at least it is honest work: every digit meets every digit. Now suppose one of the numbers is not fifty digits long but simply large, a million or a billion, and you decide to multiply by adding the other number that many times. Nobody will wait for that. Three and a half thousand years ago, scribes in Egypt had a way to do it in about twenty steps, and they did not even have a multiplication table.</p></blockquote>
+<p class="next"><a href="#doubling">Next: Double and halve →</a></p>
+</article>
+<article class="stop" id="doubling"><p class="kicker">Stop 3 · book chapter 2</p><h3>Double and halve</h3>
+<p>Multiplying is repeated adding, and raising to a power is repeated multiplying. For small numbers nobody minds the repetition. Then a problem arrives where the multiplier is two billion, and a loop that goes round two billion times takes longer than anyone will wait. Division done by repeated subtraction fails in the same way. You want the answer without walking through the steps one by one.</p>
+<p>Scribes in Egypt had this problem with a reed pen and no multiplication table. Their solution, preserved in the Rhind papyrus from about 1550 BCE, is still how computers do it.</p>
+<div class="label">In hand</div><div class="chips"><a class="chip" href="#carry">Carry the one</a><a class="chip" href="#long-multiplication">A row for every digit</a></div><p>Addition and multiplication for numbers of any length: <code>Carry.addStrings</code> from the first stop and <code>LongMultiplication.multiply</code> from the second. Plain machine arithmetic for numbers that fit in a <code>long</code>.</p>
+<div class="label">First try</div><p>To compute 3 times 100,000, add 3 to itself 100,000 times. The code below counts those additions, and the count is 100,000. To raise a number to the power of two billion the same way, you would multiply two billion times.</p>
+<div class="label">The wall</div><p>The work grows with the size of the multiplier, not with the number of digits it is written in. A multiplier ten times bigger means ten times the work, and one more digit multiplies the work by ten. A multiplier with ten digits needs ten billion additions. The length of the input is small and the cost is enormous, which is the signature of a loop that repeats once per unit.</p>
+<div class="label">The turn</div><p>Write the multiplier a different way: as a sum of powers of two. Eleven is 8 + 2 + 1. Then 13 times 11 is 13 times 8 plus 13 times 2 plus 13 times 1, which is 104 + 26 + 13 = 143. The multiples by powers of two are cheap, because doubling is only an addition: 13, 26, 52, 104. Which of them to keep? Halve 11 again and again, dropping the remainder: 11, 5, 2, 1. Each time the halved number is odd, keep that row of the doubled column.</p>
+<p>So the scribe's table has two columns, one doubling and one halving, and a tick wherever the halving column is odd. Four rows instead of eleven additions. For a multiplier near a billion it is thirty rows instead of a billion. The number of rows is the number of times you can halve before reaching zero, the base-two logarithm, and that number will come back many times on the Road.</p>
+<p>The table does not care what its operation is. Put multiplying where it had adding and squaring where it had doubling, and it computes powers. Put subtracting where it had adding and it divides: double the divisor while it still fits, then walk back down the table, taking a row off wherever one fits.</p>
+<div class="label">The tool</div><pre class="code"><code><span class="k">public</span> <span class="k">class</span> Doubling {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">long</span> steps;                          <span class="c">// rows of the table, rounds of the loop</span>
+
+    <span class="c">// a times b using only doubling, halving and adding (a, b &gt;= 0): the Egyptian table.</span>
+    <span class="k">public</span> <span class="k">static</span> <span class="k">long</span> multiply(<span class="k">long</span> a, <span class="k">long</span> b) {
+        <span class="k">long</span> total = 0;
+        <span class="k">while</span> (b &gt; 0) {
+            steps++;
+            <span class="k">if</span> ((b &amp; 1) == 1) total += a;              <span class="c">// this row is used: add the left column</span>
+            a += a;                                    <span class="c">// double the left column</span>
+            b &gt;&gt;= 1;                                   <span class="c">// halve the right column</span>
+        }
+        <span class="k">return</span> total;
+    }
+
+    <span class="c">// The slow way, for comparison: add a to itself b times.</span>
+    <span class="k">public</span> <span class="k">static</span> <span class="k">long</span> multiplyByRepeatedAdding(<span class="k">long</span> a, <span class="k">long</span> b) {
+        <span class="k">long</span> total = 0;
+        <span class="k">for</span> (<span class="k">long</span> k = 0; k &lt; b; k++) {
+            steps++;
+            total += a;
+        }
+        <span class="k">return</span> total;
+    }
+
+    <span class="c">// x to the power n (Pow(x, n)): the same table, with multiplying where it had adding.</span>
+    <span class="k">public</span> <span class="k">static</span> <span class="k">double</span> pow(<span class="k">double</span> x, <span class="k">long</span> n) {
+        <span class="k">if</span> (n &lt; 0) <span class="k">return</span> 1 / pow(x, -n);
+        <span class="k">double</span> total = 1;
+        <span class="k">while</span> (n &gt; 0) {
+            steps++;
+            <span class="k">if</span> ((n &amp; 1) == 1) total *= x;
+            x *= x;
+            n &gt;&gt;= 1;
+        }
+        <span class="k">return</span> total;
+    }
+
+    <span class="c">// a divided by b, rounded toward zero (Divide Two Integers; a and b fit in 32 bits). Double the divisor while it still fits,</span>
+    <span class="c">// then walk back down the table, taking a row off the remainder whenever it fits.</span>
+    <span class="k">public</span> <span class="k">static</span> <span class="k">long</span> divide(<span class="k">long</span> a, <span class="k">long</span> b) {
+        <span class="k">boolean</span> negative = (a &lt; 0) != (b &lt; 0);
+        <span class="k">long</span> rest = Math.abs(a), d = Math.abs(b), quotient = 0;
+        <span class="k">int</span> k = 0;
+        <span class="k">while</span> ((d &lt;&lt; (k + 1)) &lt;= rest) {               <span class="c">// the row after this one would still fit</span>
+            steps++;
+            k++;
+        }
+        <span class="k">for</span> (; k &gt;= 0; k--) {
+            steps++;
+            <span class="k">if</span> ((d &lt;&lt; k) &lt;= rest) {
+                rest -= d &lt;&lt; k;
+                quotient += 1L &lt;&lt; k;
+            }
+        }
+        <span class="k">return</span> negative ? -quotient : quotient;
+    }
+
+    <span class="c">// A long number (as text) times a small whole number. Doubling a long number is one addition from stop 1.</span>
+    <span class="k">public</span> <span class="k">static</span> <span class="k">String</span> timesSmall(<span class="k">String</span> big, <span class="k">long</span> n) {
+        <span class="k">String</span> total = <span class="s">&quot;0&quot;</span>;
+        <span class="k">while</span> (n &gt; 0) {
+            steps++;
+            <span class="k">if</span> ((n &amp; 1) == 1) total = Carry.addStrings(total, big);
+            big = Carry.addStrings(big, big);
+            n &gt;&gt;= 1;
+        }
+        <span class="k">return</span> total;
+    }
+
+    <span class="c">// base to the power n with every digit exact. The squaring is Multiply Strings from stop 2.</span>
+    <span class="k">public</span> <span class="k">static</span> <span class="k">String</span> bigPow(<span class="k">String</span> base, <span class="k">int</span> n) {
+        <span class="k">String</span> total = <span class="s">&quot;1&quot;</span>;
+        <span class="k">while</span> (n &gt; 0) {
+            steps++;
+            <span class="k">if</span> ((n &amp; 1) == 1) total = LongMultiplication.multiply(total, base);
+            n &gt;&gt;= 1;
+            <span class="k">if</span> (n &gt; 0) base = LongMultiplication.multiply(base, base);
+        }
+        <span class="k">return</span> total;
+    }</code></pre><details><summary>The checks that keep the story honest</summary><pre class="code"><code>    <span class="c">// ---- the checks (not part of the tool)</span>
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> selfCheck() {
+        <span class="k">assert</span> multiply(13, 11) == 143 &amp;&amp; multiply(0, 5) == 0 &amp;&amp; multiply(7, 1) == 7;
+        <span class="k">assert</span> multiplyByRepeatedAdding(13, 11) == 143;
+        <span class="k">assert</span> pow(2, 10) == 1024.0 &amp;&amp; pow(2, -2) == 0.25 &amp;&amp; pow(5, 0) == 1.0;
+        <span class="k">assert</span> divide(10, 3) == 3 &amp;&amp; divide(7, -3) == -2 &amp;&amp; divide(-9, -3) == 3 &amp;&amp; divide(1, 2) == 0;
+        <span class="k">for</span> (<span class="k">long</span> a = -200; a &lt;= 200; a += 7) <span class="k">for</span> (<span class="k">long</span> b = -30; b &lt;= 30; b++) <span class="k">if</span> (b != 0) <span class="k">assert</span> divide(a, b) == a / b;
+        <span class="k">assert</span> timesSmall(<span class="s">&quot;123456789012345678901234567890&quot;</span>, 1_000_000_007L)
+                .equals(<span class="k">new</span> java.math.BigInteger(<span class="s">&quot;123456789012345678901234567890&quot;</span>).multiply(java.math.BigInteger.valueOf(1_000_000_007L)).toString());
+        <span class="k">assert</span> bigPow(<span class="s">&quot;2&quot;</span>, 100).equals(java.math.BigInteger.TWO.pow(100).toString());
+        <span class="k">assert</span> bigPow(<span class="s">&quot;7&quot;</span>, 300).equals(java.math.BigInteger.valueOf(7).pow(300).toString());
+        steps = 0;
+        multiply(123_456_789L, 987_654_321L);
+        <span class="k">assert</span> steps == 30;                            <span class="c">// thirty halvings, not nearly a billion additions</span>
+        steps = 0;
+        multiplyByRepeatedAdding(3, 100_000);
+        <span class="k">assert</span> steps == 100_000;
+    }
+
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(<span class="k">String</span>[] args) {
+        selfCheck();
+        steps = 0;
+        System.out.println(<span class="s">&quot;13 x 11 = &quot;</span> + multiply(13, 11) + <span class="s">&quot;   (&quot;</span> + steps + <span class="s">&quot; rows)&quot;</span>);
+        steps = 0;
+        multiplyByRepeatedAdding(3, 100_000);
+        <span class="k">long</span> slow = steps;
+        steps = 0;
+        multiply(3, 100_000);
+        System.out.println(<span class="s">&quot;3 x 100000: &quot;</span> + slow + <span class="s">&quot; additions the slow way, &quot;</span> + steps + <span class="s">&quot; rows the Egyptian way&quot;</span>);
+        steps = 0;
+        System.out.println(<span class="s">&quot;1.0000001 ^ 2000000000 = &quot;</span> + pow(1.0000001, 2_000_000_000L) + <span class="s">&quot;   (&quot;</span> + steps + <span class="s">&quot; rounds)&quot;</span>);
+        steps = 0;
+        System.out.println(<span class="s">&quot;2147483647 / 3 = &quot;</span> + divide(2147483647L, 3) + <span class="s">&quot;   (&quot;</span> + steps + <span class="s">&quot; steps)&quot;</span>);
+        steps = 0;
+        <span class="k">String</span> p = bigPow(<span class="s">&quot;2&quot;</span>, 1000);
+        System.out.println(<span class="s">&quot;2^1000 has &quot;</span> + p.length() + <span class="s">&quot; digits and starts &quot;</span> + p.substring(0, 12) + <span class="s">&quot;...   (&quot;</span> + steps + <span class="s">&quot; rounds)&quot;</span>);
+    }
+}</code></pre></details><div class="label out">Run it</div><pre class="run"><code>13 x 11 = 143   (4 rows)
+3 x 100000: 100000 additions the slow way, 17 rows the Egyptian way
+1.0000001 ^ 2000000000 = 7.225902271890921E86   (31 rounds)
+2147483647 / 3 = 715827882   (59 steps)
+2^1000 has 302 digits and starts 107150860718...   (10 rounds)</code></pre>
+<div class="label">In pieces</div><ul class="pieces"><li><p>Doubling a long number is one addition of it to itself</p><div class="via"><a class="chip" href="#carry">from: Carry the one</a> <code>Carry.addStrings</code></div></li><li><p>Squaring a long number</p><div class="via"><a class="chip" href="#long-multiplication">from: A row for every digit</a> <code>LongMultiplication.multiply</code></div></li><li><p>The table itself: halve one column, double the other, keep the odd rows</p><div class="via"><span class="tag newtag">new here</span> <code>Doubling.multiply</code></div></li><li><p>The same table with multiplying instead of adding, for powers</p><div class="via"><span class="tag newtag">new here</span> <code>Doubling.pow</code></div></li><li><p>The table with a long-number multiply: exact huge powers</p><div class="via"><span class="tag newtag">new here</span> <code>Doubling.bigPow</code></div></li><li><p>The table built upward, then walked back down, for division</p><div class="via"><span class="tag newtag">new here</span> <code>Doubling.divide</code></div></li></ul>
+<div class="label">What it costs</div><p>Thirty rounds multiply 123,456,789 by 987,654,321, where adding would take nearly a billion steps. The run above gives the rest: 3 times 100,000 takes 17 rows against 100,000 additions, 1.0000001 raised to the power of two billion takes 31 rounds, dividing 2,147,483,647 by 3 takes 59 steps, and 2 to the power of 1,000, all 302 digits exact, takes 10 rounds, each of them a long multiplication. The cost is the number of bits in the multiplier, so doubling the multiplier adds one round. Memory is a few numbers.</p>
+<div class="label">Where it came from</div><p>The Rhind papyrus, copied by the scribe Ahmes around 1550 BCE from an older text, multiplies by doubling and adding <span class="tag documented">documented</span> <span class="src">source: the Rhind Mathematical Papyrus</span>. When the same table became the standard way to take powers is not recorded <span class="tag unknown">unknown</span>.</p>
+<div class="label">Problems this unlocks</div><ul class="chips"><li class="anchor"><b>LC 50</b> Pow(x, n)<span>anchor</span></li><li class="constraint"><b>LC 29</b> Divide Two Integers<span>constraint</span></li></ul>
+<blockquote class="hook"><p>Halving and doubling keep every answer exact, and so does everything else on the Road so far. But the world is full of numbers that no amount of exact adding and doubling will ever reach. The diagonal of a square is one. Scribes in Babylon met it on clay, and the way they approached it is a different kind of trick, one that works by being wrong on purpose.</p></blockquote>
+<p class="next"><a href="#babylon">Next: Guess, look, fix →</a></p>
+</article>
+<article class="stop" id="babylon"><p class="kicker">Stop 4 · book chapter 1</p><h3>Guess, look, fix</h3>
+<p>Every answer so far has been exact: whole numbers in, whole numbers out. Now ask for something that has no exact answer. The side of a square is 1 and you want the length of its diagonal, a number that multiplied by itself gives 2. Written out in digits it never ends and never repeats.</p>
+<p>On a clay tablet in the Yale collection, a scribe drew exactly this square and wrote beside the diagonal its length, correct to about six decimal places. The tablet does not say how he got it. You meet the same problem with the same limits: you may add, subtract, multiply and divide, and there is no formula in your toolbox that returns the square root. What you can do is test any number you like: multiply it by itself and see how far from 2 you land.</p>
+<div class="label">In hand</div><div class="chips"><a class="chip" href="#carry">Carry the one</a><a class="chip" href="#doubling">Double and halve</a></div><p>A loop, plain arithmetic, and two ideas from the earlier stops. One is a variable that survives from one round to the next: in <code>Carry</code> it was a spill, here it will be a guess. The other is halving, which shrank a number every round in the Egyptian table.</p>
+<div class="label">First try</div><p>Guess and check. Try 1, then 2, then 3, and keep going until the square passes the target. For the whole-number square root of two billion this takes 46,340 tries, each of which learns almost nothing: the answer to "is it this one?" is only yes or no.</p>
+<div class="label">The wall</div><p>Counting upward wastes the most useful thing a wrong guess gives you, which is a clue about how wrong it is. Take a guess g for the square root of x. Then x divided by g is a second guess, and g times (x divided by g) is exactly x. So if g is too big, x divided by g is too small, and the other way round. The true root always sits between the two. Counting up ignores that and creeps.</p>
+<div class="label">The turn</div><p>Use the mistake. Take the guess and its partner, x divided by g, and average them. The average lies between them, so it is closer to the root than the worse of the two, and in practice much closer than both. Run it for the square root of 2, starting from a careless guess of 2: the guesses are 2, 1.5, 1.41666, 1.4142156, 1.41421356237, and after five rounds every digit a calculator shows is right. Each round roughly doubles the number of correct digits.</p>
+<p>The invention is a guess, a measurement of its error, and a fix that uses the error. The same loop with whole numbers and rounding down gives the whole-number root that <code>Sqrt(x)</code> asks for.</p>
+<div class="label">The tool</div><pre class="code"><code><span class="k">public</span> <span class="k">class</span> Babylon {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">long</span> steps;                          <span class="c">// rounds of guess-and-fix</span>
+
+    <span class="c">// The square root of x (x &gt;= 0): make a guess, see how wrong it is, fix it, repeat.</span>
+    <span class="k">public</span> <span class="k">static</span> <span class="k">double</span> sqrt(<span class="k">double</span> x) {
+        <span class="k">if</span> (x == 0) <span class="k">return</span> 0;
+        <span class="k">double</span> guess = Math.max(x, 1);                 <span class="c">// any positive start will do</span>
+        <span class="k">while</span> (Math.abs(guess * guess - x) &gt; 1e-12 * x) {
+            steps++;
+            guess = (guess + x / guess) / 2;           <span class="c">// the fix: the average of the guess and x / guess</span>
+        }
+        <span class="k">return</span> guess;
+    }
+
+    <span class="c">// The whole-number square root, rounded down (Sqrt(x)).</span>
+    <span class="k">public</span> <span class="k">static</span> <span class="k">long</span> isqrt(<span class="k">long</span> x) {
+        <span class="k">if</span> (x &lt; 2) <span class="k">return</span> x;
+        <span class="k">long</span> guess = x;                                <span class="c">// start too big on purpose</span>
+        <span class="k">while</span> (guess &gt; x / guess) {                    <span class="c">// while guess * guess is still more than x</span>
+            steps++;
+            guess = (guess + x / guess) / 2;
+        }
+        <span class="k">return</span> guess;
+    }
+
+    <span class="c">// Print every guess on the way to the square root of x.</span>
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> trace(<span class="k">double</span> x) {
+        <span class="k">double</span> guess = Math.max(x, 1);
+        System.out.println(<span class="s">&quot;guess 0: &quot;</span> + guess);
+        <span class="k">for</span> (<span class="k">int</span> round = 1; Math.abs(guess * guess - x) &gt; 1e-12 * x; round++) {
+            guess = (guess + x / guess) / 2;
+            System.out.println(<span class="s">&quot;guess &quot;</span> + round + <span class="s">&quot;: &quot;</span> + guess);
+        }
+    }</code></pre><details><summary>The checks that keep the story honest</summary><pre class="code"><code>    <span class="c">// ---- the checks (not part of the tool)</span>
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> selfCheck() {
+        <span class="k">assert</span> Math.abs(sqrt(2) - Math.sqrt(2)) &lt; 1e-11;
+        <span class="k">assert</span> Math.abs(sqrt(0.25) - 0.5) &lt; 1e-11;
+        <span class="k">assert</span> isqrt(0) == 0 &amp;&amp; isqrt(1) == 1 &amp;&amp; isqrt(8) == 2 &amp;&amp; isqrt(9) == 3;
+        <span class="k">assert</span> isqrt(2147395600L) == 46340 &amp;&amp; isqrt(Integer.MAX_VALUE) == 46340;
+        <span class="k">assert</span> isqrt(1_000_000_000_000L) == 1_000_000;
+        <span class="k">for</span> (<span class="k">long</span> x = 0; x &lt;= 5000; x++) <span class="k">assert</span> isqrt(x) == (<span class="k">long</span>) Math.sqrt(x);
+        steps = 0;
+        isqrt(Integer.MAX_VALUE);
+        <span class="k">assert</span> steps &lt;= 40;                            <span class="c">// about 20 rounds, against 46,340 for counting up</span>
+    }
+
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(<span class="k">String</span>[] args) {
+        selfCheck();
+        trace(2);
+        steps = 0;
+        sqrt(2);
+        System.out.println(<span class="s">&quot;sqrt(2) took &quot;</span> + steps + <span class="s">&quot; rounds&quot;</span>);
+        steps = 0;
+        System.out.println(<span class="s">&quot;isqrt(2147483647) = &quot;</span> + isqrt(Integer.MAX_VALUE) + <span class="s">&quot; in &quot;</span> + steps + <span class="s">&quot; rounds&quot;</span>);
+        steps = 0;
+        System.out.println(<span class="s">&quot;isqrt(10^12) = &quot;</span> + isqrt(1_000_000_000_000L) + <span class="s">&quot; in &quot;</span> + steps + <span class="s">&quot; rounds&quot;</span>);
+    }
+}</code></pre></details><div class="label out">Run it</div><pre class="run"><code>guess 0: 2.0
+guess 1: 1.5
+guess 2: 1.4166666666666665
+guess 3: 1.4142156862745097
+guess 4: 1.4142135623746899
+guess 5: 1.414213562373095
+sqrt(2) took 5 rounds
+isqrt(2147483647) = 46340 in 19 rounds
+isqrt(10^12) = 1000000 in 23 rounds</code></pre>
+<div class="label">In pieces</div><ul class="pieces"><li><p>Keep a guess between rounds: the carried variable again, a guess instead of a spill</p><div class="via"><a class="chip" href="#carry">from: Carry the one</a></div></li><li><p>Start too big on purpose, so that early rounds roughly halve the guess</p><div class="via"><a class="chip" href="#doubling">from: Double and halve</a></div></li><li><p>Loop until the guess is close enough, fixing it each round</p><div class="via"><span class="tag newtag">new here</span> <code>Babylon.sqrt</code></div></li><li><p>The same fix with whole numbers, rounding down</p><div class="via"><span class="tag newtag">new here</span> <code>Babylon.isqrt</code></div></li></ul>
+<div class="label">What it costs</div><p>Five rounds for the square root of 2. For whole numbers the run above shows 19 rounds for the root of 2,147,483,647, against 46,340 steps of counting up, and 23 rounds for the root of a trillion, which counting up would take a million steps to reach. The number of rounds grows with the logarithm of x, not with x. Memory is one number.</p>
+<div class="label">Where it came from</div><p>The tablet is catalogued as YBC 7289, from about 1800 to 1600 BCE. It gives the ratio of the diagonal to the side as 1;24,51,10 in base sixty, which is 1.41421296 <span class="tag documented">documented</span> <span class="src">source: tablet YBC 7289, Yale Babylonian Collection</span>. How the scribe found it is not recorded <span class="tag unknown">unknown</span>. The averaging rule is usually called Heron's method, and Newton's method is its generalisation to other equations <span class="tag folklore">folklore</span>.</p>
+<div class="label">Problems this unlocks</div><ul class="chips"><li class="anchor"><b>LC 69</b> Sqrt(x)<span>anchor</span></li><li class="constraint"><b>LC 367</b> Valid Perfect Square<span>constraint</span></li></ul>
+<blockquote class="hook"><p>A small tool has just come out of this: the whole-number square root, in about twenty rounds. Small tools like that tend to turn up where you did not expect them. One such place is a question as old as counting itself: which numbers have no divisors except one and themselves? The Greek answer, written down in Alexandria, needs nothing but a row of boxes and a square root.</p></blockquote>
+<p class="next"><a href="#sieve">Next: Cross off the multiples →</a></p>
+</article>
+<article class="stop" id="sieve"><p class="kicker">Stop 5 · book chapter 3</p><h3>Cross off the multiples</h3>
+<p>Which of the numbers from 2 to a million are prime? Not "is this one prime?" but all of them, as a list. Primes are the numbers with no divisors except one and themselves, and they sit under a surprising amount of everything else, from fractions to the locks on a bank's website.</p>
+<p>Eratosthenes, who ran the library at Alexandria in the third century BCE, is the name attached to the answer, and the answer is short enough to carry out with a pencil.</p>
+<div class="label">In hand</div><div class="chips"><a class="chip" href="#babylon">Guess, look, fix</a></div><p>The whole-number square root from the last stop, <code>Babylon.isqrt</code>, which finds the root in about twenty rounds. And a row of numbered boxes, which in Java is an array: <code>composite[7]</code> is box number 7, and each box holds true or false. Arrays get a proper chapter in the next act. Here you only need to know that a box can be marked and looked at later.</p>
+<div class="label">First try</div><p>Test each number on its own. To see whether 91 is prime, divide it by 2, 3, 4 and so on, up to its square root. If nothing divides it, it is prime. The square root is enough because a composite number always has a factor no larger than its square root, which is where the last stop earns its keep. For 91 the test finds 7 dividing it and stops.</p>
+<p>Count the work. Below 1,000 this takes 5,287 divisions. Below 100,000 it takes 2,745,693.</p>
+<div class="label">The wall</div><p>Each number is tested as if it were the first one ever seen. When the test of 91 learns that 7 divides it, that fact is useful to every later number that 7 divides, 98 and 105 and a thousand more, and trial division throws it away. A hundred times more numbers costs about five hundred times more divisions in the run above, and the gap keeps widening.</p>
+<div class="label">The turn</div><p>Turn the question inside out. Instead of asking of each number what divides it, ask of each prime which numbers it divides, and cross all of those out in one sweep. Start with 2 and cross out 4, 6, 8, and so on. The next number that is not crossed out is 3, and it must be prime, because if anything smaller had divided it, that smaller number would already have crossed it out. Cross out the multiples of 3. The next one standing is 5, and so on.</p>
+<p>Two savings fall out of that. A prime p only needs to start crossing at p times p, because every smaller multiple of p, such as 3p, was already crossed out by a smaller prime. And you can stop sweeping once p times p passes the end of the row, since whatever is still unmarked by then is prime. That is where <code>Babylon.isqrt</code> sets the loop's limit.</p>
+<p>Nothing is ever divided. Every crossing-out is work that moves the answer forward.</p>
+<div class="label">The tool</div><p class="borrow">Borrowed from Java's library: Arrays (the library&#x27;s array helpers; arrays get their own chapter in Act 2)</p><pre class="code"><code><span class="k">public</span> <span class="k">class</span> Sieve {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">long</span> steps;                          <span class="c">// numbers crossed off (or divisions tried)</span>
+
+    <span class="c">// composite[i] is true when i (2 &lt;= i &lt;= n) is not prime.</span>
+    <span class="k">public</span> <span class="k">static</span> <span class="k">boolean</span>[] crossOff(<span class="k">int</span> n) {
+        <span class="k">boolean</span>[] composite = <span class="k">new</span> <span class="k">boolean</span>[n + 1];      <span class="c">// a row of boxes, all empty</span>
+        <span class="k">int</span> limit = (<span class="k">int</span>) Babylon.isqrt(n);            <span class="c">// a composite number has a factor no bigger than its square root</span>
+        <span class="k">for</span> (<span class="k">int</span> p = 2; p &lt;= limit; p++) {
+            <span class="k">if</span> (composite[p]) <span class="k">continue</span>;                <span class="c">// p was crossed off by a smaller number, so it is not prime</span>
+            <span class="k">for</span> (<span class="k">int</span> multiple = p * p; multiple &lt;= n; multiple += p) {   <span class="c">// below p * p, smaller primes got there first</span>
+                steps++;
+                composite[multiple] = <span class="k">true</span>;
+            }
+        }
+        <span class="k">return</span> composite;
+    }
+
+    <span class="c">// Count Primes: how many primes are strictly less than n.</span>
+    <span class="k">public</span> <span class="k">static</span> <span class="k">int</span> countPrimesBelow(<span class="k">int</span> n) {
+        <span class="k">if</span> (n &lt; 3) <span class="k">return</span> 0;
+        <span class="k">boolean</span>[] composite = crossOff(n - 1);
+        <span class="k">int</span> count = 0;
+        <span class="k">for</span> (<span class="k">int</span> i = 2; i &lt; n; i++) <span class="k">if</span> (!composite[i]) count++;
+        <span class="k">return</span> count;
+    }
+
+    <span class="k">public</span> <span class="k">static</span> <span class="k">int</span>[] primesUpTo(<span class="k">int</span> n) {
+        <span class="k">if</span> (n &lt; 2) <span class="k">return</span> <span class="k">new</span> <span class="k">int</span>[0];
+        <span class="k">boolean</span>[] composite = crossOff(n);
+        <span class="k">int</span>[] primes = <span class="k">new</span> <span class="k">int</span>[n + 1];
+        <span class="k">int</span> count = 0;
+        <span class="k">for</span> (<span class="k">int</span> i = 2; i &lt;= n; i++) <span class="k">if</span> (!composite[i]) primes[count++] = i;
+        <span class="k">return</span> java.util.Arrays.copyOf(primes, count);
+    }
+
+    <span class="c">// The first try, for comparison: test each number by dividing it by everything up to its square root.</span>
+    <span class="k">public</span> <span class="k">static</span> <span class="k">int</span> countByTrialDivision(<span class="k">int</span> n) {
+        <span class="k">int</span> count = 0;
+        <span class="k">for</span> (<span class="k">int</span> i = 2; i &lt; n; i++) {
+            <span class="k">boolean</span> prime = <span class="k">true</span>;
+            <span class="k">int</span> limit = (<span class="k">int</span>) Babylon.isqrt(i);
+            <span class="k">for</span> (<span class="k">int</span> d = 2; d &lt;= limit; d++) {
+                steps++;
+                <span class="k">if</span> (i % d == 0) { prime = <span class="k">false</span>; <span class="k">break</span>; }
+            }
+            <span class="k">if</span> (prime) count++;
+        }
+        <span class="k">return</span> count;
+    }</code></pre><details><summary>The checks that keep the story honest</summary><pre class="code"><code>    <span class="c">// ---- the checks (not part of the tool)</span>
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> selfCheck() {
+        <span class="k">assert</span> countPrimesBelow(10) == 4 &amp;&amp; countPrimesBelow(100) == 25 &amp;&amp; countPrimesBelow(0) == 0 &amp;&amp; countPrimesBelow(2) == 0;
+        <span class="k">assert</span> countPrimesBelow(1_000_000) == 78_498;
+        <span class="k">assert</span> java.util.Arrays.equals(primesUpTo(30), <span class="k">new</span> <span class="k">int</span>[]{2, 3, 5, 7, 11, 13, 17, 19, 23, 29});
+        <span class="k">assert</span> countByTrialDivision(10_000) == countPrimesBelow(10_000) &amp;&amp; countPrimesBelow(10_000) == 1229;
+    }
+
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(<span class="k">String</span>[] args) {
+        selfCheck();
+        System.out.println(<span class="s">&quot;primes up to 30: &quot;</span> + java.util.Arrays.toString(primesUpTo(30)));
+        <span class="k">for</span> (<span class="k">int</span> n : <span class="k">new</span> <span class="k">int</span>[]{1_000, 100_000}) {
+            steps = 0;
+            countByTrialDivision(n);
+            <span class="k">long</span> slow = steps;
+            steps = 0;
+            <span class="k">int</span> primes = countPrimesBelow(n);
+            System.out.println(<span class="s">&quot;below &quot;</span> + n + <span class="s">&quot;: &quot;</span> + primes + <span class="s">&quot; primes. Trial division &quot;</span> + slow + <span class="s">&quot; divisions, the sieve &quot;</span> + steps + <span class="s">&quot; crossings-off&quot;</span>);
+        }
+        steps = 0;
+        System.out.println(<span class="s">&quot;below 5,000,000: &quot;</span> + countPrimesBelow(5_000_000) + <span class="s">&quot; primes, &quot;</span> + steps + <span class="s">&quot; crossings-off&quot;</span>);
+    }
+}</code></pre></details><div class="label out">Run it</div><pre class="run"><code>primes up to 30: [2, 3, 5, 7, 11, 13, 17, 19, 23, 29]
+below 1000: 168 primes. Trial division 5287 divisions, the sieve 1409 crossings-off
+below 100000: 9592 primes. Trial division 2745693 divisions, the sieve 193076 crossings-off
+below 5,000,000: 348513 primes, 11192868 crossings-off</code></pre>
+<div class="label">In pieces</div><ul class="pieces"><li><p>Where to stop sweeping: the square root of the end of the row</p><div class="via"><a class="chip" href="#babylon">from: Guess, look, fix</a> <code>Babylon.isqrt</code></div></li><li><p>A row of boxes, one per number, marked when crossed out</p><div class="via"><span class="tag newtag">new here</span> <code>Sieve.crossOff</code></div></li><li><p>Sweep the multiples of each unmarked number, starting at its square</p><div class="via"><span class="tag newtag">new here</span> <code>Sieve.crossOff</code></div></li><li><p>Count the boxes left empty</p><div class="via"><span class="tag newtag">new here</span> <code>Sieve.countPrimesBelow</code></div></li><li><p>The first try, kept for the comparison</p><div class="via"><span class="tag newtag">new here</span> <code>Sieve.countByTrialDivision</code></div></li></ul>
+<div class="label">What it costs</div><p>The run above shows both methods side by side. Below 1,000 the sieve makes 1,409 crossings-off against 5,287 divisions. Below 100,000 it makes 193,076 against 2,745,693. Below five million it finds 348,513 primes with 11,192,868 crossings-off. The count grows only a little faster than the length of the row. The price is memory: one box for every number up to the limit. A row of five million boxes is nothing, and a row of a trillion would fill a disk. That limit will matter in the next stop.</p>
+<div class="label">Where it came from</div><p>Nicomachus of Gerasa describes the method in his <em>Introduction to Arithmetic</em>, around 100 CE, and credits it to Eratosthenes, who lived three centuries earlier <span class="tag documented">documented</span> <span class="src">source: Nicomachus of Gerasa, Introduction to Arithmetic</span>. As far as is known, no text of Eratosthenes on it survives.</p>
+<div class="label">Problems this unlocks</div><ul class="chips"><li class="anchor"><b>LC 204</b> Count Primes<span>anchor</span></li><li class="combo"><b>LC 2523</b> Closest Prime Numbers in Range<span>combo</span></li></ul>
+<blockquote class="hook"><p>The sieve finds every prime up to a limit, and with a list of primes you can take any number apart. That tempts you to answer a harder question the same way: given two huge numbers, what is the biggest number that divides both? Factor each of them with the sieve and compare. It works, right up to the moment the numbers get really big, and then the row of boxes you would need does not fit in any machine. Euclid's answer, written down around 300 BCE, is so short it looks as if it cannot work.</p></blockquote>
+<p class="next"><a href="#euclid">Next: The oldest loop still running →</a></p>
+</article>
+<article class="stop" id="euclid"><p class="kicker">Stop 6 · book chapter 4</p><h3>The oldest loop still running</h3>
+<p>Two numbers: 2,999,999,999,967 and 6,999,999,999,923. Both are multiples of one large prime, and you want the biggest number that divides them both, their greatest common divisor, the gcd. You need it to reduce a fraction to lowest terms, to find when two wheels turning at different speeds line up again, and in more puzzles than you would guess. With small numbers you would just spot a common factor. With numbers this size spotting is no use, and you need a method that cannot fail.</p>
+<div class="label">In hand</div><div class="chips"><a class="chip" href="#sieve">Cross off the multiples</a></div><p>The sieve from the last stop gives you every prime up to any limit, and, through it, the whole-number square root from the stop before. Those two are all it takes to break a number into primes.</p>
+<div class="label">First try</div><p>Factor both numbers with the sieve and keep what they share. For numbers around seven trillion you need the primes up to about 2.6 million, which the sieve produces without trouble. Then, for each prime, take the smaller of its powers in the two numbers, and multiply them together.</p>
+<p>It works. The run above shows the answer and the price: 192,969 primes tried to reach one answer.</p>
+<div class="label">The wall</div><p>There are two walls, and the second is the worse one. The first is that the cost grows with the square root of the numbers: one more digit makes the job about three times heavier, and the row of boxes has to be as long as that square root. At numbers near ten to the eighteenth, the row needs a billion boxes. The second is that the method does far more than the job needs. You asked for one number, the biggest shared divisor, and you computed every prime factor of both numbers to get it.</p>
+<div class="label">The turn</div><p>Euclid's <em>Elements</em> puts down a different observation. Whatever divides both a and b also divides their difference, and whatever divides b and the difference divides a again. So the pair (a, b) and the pair (b, a minus b) have exactly the same common divisors. The problem got smaller and the answer did not move. Keep replacing the larger number by the difference until the two numbers meet, and the meeting point is the answer.</p>
+<p>What stays the same while everything else shrinks is called an invariant, and it is the backbone of many proofs and many algorithms on the Road.</p>
+<p>Subtracting one step at a time is slow when one number is far bigger than the other: for 1,000,000 and 3 it takes 333,335 subtractions. But subtracting b from a many times over is exactly what the remainder does in one go. So replace the pair (a, b) by (b, a mod b). That is the whole algorithm, and for that pair it takes 2 rounds.</p>
+<p>The slowest inputs are consecutive Fibonacci numbers, and even two 19-digit ones take only 88 rounds. In 1844 Gabriel Lamé proved the general bound: the number of rounds never exceeds five times the number of digits of the smaller number.</p>
+<div class="label">The tool</div><pre class="code"><code><span class="k">public</span> <span class="k">class</span> Euclid {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">long</span> steps;                          <span class="c">// rounds of the loop</span>
+
+    <span class="c">// Euclid&#x27;s rule: gcd(a, b) = gcd(b, a mod b). The pair shrinks; the answer does not change.</span>
+    <span class="k">public</span> <span class="k">static</span> <span class="k">long</span> gcd(<span class="k">long</span> a, <span class="k">long</span> b) {
+        <span class="k">while</span> (b != 0) {
+            steps++;
+            <span class="k">long</span> rest = a % b;
+            a = b;
+            b = rest;
+        }
+        <span class="k">return</span> a;
+    }
+
+    <span class="c">// Euclid&#x27;s own version, as he wrote it: subtract the smaller from the larger until they meet.</span>
+    <span class="k">public</span> <span class="k">static</span> <span class="k">long</span> gcdBySubtraction(<span class="k">long</span> a, <span class="k">long</span> b) {
+        <span class="k">while</span> (a != b) {
+            steps++;
+            <span class="k">if</span> (a &gt; b) a -= b; <span class="k">else</span> b -= a;
+        }
+        <span class="k">return</span> a;
+    }
+
+    <span class="c">// The first try: factor both numbers with the primes from stop 5 and keep the primes they share.</span>
+    <span class="k">public</span> <span class="k">static</span> <span class="k">long</span> gcdByFactoring(<span class="k">long</span> a, <span class="k">long</span> b) {
+        <span class="k">int</span>[] primes = Sieve.primesUpTo((<span class="k">int</span>) Babylon.isqrt(Math.max(a, b)));
+        <span class="k">long</span> common = 1;
+        <span class="k">for</span> (<span class="k">int</span> p : primes) {
+            steps++;
+            <span class="k">long</span> inA = 1, inB = 1;                     <span class="c">// the biggest power of p inside a, and inside b</span>
+            <span class="k">while</span> (a % p == 0) { a /= p; inA *= p; }
+            <span class="k">while</span> (b % p == 0) { b /= p; inB *= p; }
+            common *= Math.min(inA, inB);              <span class="c">// they share the smaller power</span>
+        }
+        <span class="k">if</span> (a == b) common *= a;                       <span class="c">// what is left of each is 1 or one big prime; the same prime is shared</span>
+        <span class="k">return</span> common;
+    }
+
+    <span class="k">public</span> <span class="k">static</span> <span class="k">long</span> lcm(<span class="k">long</span> a, <span class="k">long</span> b) {
+        <span class="k">return</span> a / gcd(a, b) * b;
+    }
+
+    <span class="c">// Greatest Common Divisor of Strings: the longest piece that can be repeated to build both strings.</span>
+    <span class="k">public</span> <span class="k">static</span> <span class="k">String</span> gcdOfStrings(<span class="k">String</span> s, <span class="k">String</span> t) {
+        <span class="k">if</span> (!(s + t).equals(t + s)) <span class="k">return</span> <span class="s">&quot;&quot;</span>;         <span class="c">// if they do not agree in either order, no shared piece exists</span>
+        <span class="k">return</span> s.substring(0, (<span class="k">int</span>) gcd(s.length(), t.length()));
+    }</code></pre><details><summary>The checks that keep the story honest</summary><pre class="code"><code>    <span class="c">// ---- the checks (not part of the tool)</span>
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> selfCheck() {
+        <span class="k">assert</span> gcd(48, 18) == 6 &amp;&amp; gcd(17, 5) == 1 &amp;&amp; gcd(0, 5) == 5 &amp;&amp; gcd(5, 0) == 5 &amp;&amp; lcm(4, 6) == 12;
+        <span class="k">assert</span> gcdBySubtraction(48, 18) == 6;
+        <span class="k">assert</span> gcdByFactoring(48, 18) == 6 &amp;&amp; gcdByFactoring(17, 5) == 1 &amp;&amp; gcdByFactoring(13, 13) == 13;
+        <span class="k">long</span> p = 2L * 3 * 5 * 7 * 11 * 13 * 17 * 19 * 23, q = 2L * 3 * 5 * 7 * 29 * 31 * 37;
+        <span class="k">assert</span> gcdByFactoring(p, q) == gcd(p, q) &amp;&amp; gcd(p, q) == 210;
+        <span class="k">assert</span> gcdOfStrings(<span class="s">&quot;ABCABC&quot;</span>, <span class="s">&quot;ABC&quot;</span>).equals(<span class="s">&quot;ABC&quot;</span>) &amp;&amp; gcdOfStrings(<span class="s">&quot;ABABAB&quot;</span>, <span class="s">&quot;ABAB&quot;</span>).equals(<span class="s">&quot;AB&quot;</span>) &amp;&amp; gcdOfStrings(<span class="s">&quot;LEET&quot;</span>, <span class="s">&quot;CODE&quot;</span>).equals(<span class="s">&quot;&quot;</span>);
+        <span class="k">long</span> f89 = 1779979416004714189L, f90 = 2880067194370816120L;   <span class="c">// consecutive Fibonacci numbers: the slowest case</span>
+        steps = 0;
+        <span class="k">assert</span> gcd(f90, f89) == 1;
+        <span class="k">assert</span> steps == 88;
+    }
+
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(<span class="k">String</span>[] args) {
+        selfCheck();
+        steps = 0;
+        System.out.println(<span class="s">&quot;gcd(48, 18) = &quot;</span> + gcd(48, 18) + <span class="s">&quot;   (&quot;</span> + steps + <span class="s">&quot; rounds)&quot;</span>);
+        steps = 0;
+        System.out.println(<span class="s">&quot;by subtraction: gcd(1000000, 3) = &quot;</span> + gcdBySubtraction(1_000_000, 3) + <span class="s">&quot;   (&quot;</span> + steps + <span class="s">&quot; rounds)&quot;</span>);
+        steps = 0;
+        gcd(1_000_000, 3);
+        System.out.println(<span class="s">&quot;by remainder:   gcd(1000000, 3) in &quot;</span> + steps + <span class="s">&quot; rounds&quot;</span>);
+        <span class="k">long</span> a = 999_999_999_989L * 3, b = 999_999_999_989L * 7;
+        steps = 0;
+        System.out.println(<span class="s">&quot;by factoring: gcd(&quot;</span> + a + <span class="s">&quot;, &quot;</span> + b + <span class="s">&quot;) = &quot;</span> + gcdByFactoring(a, b) + <span class="s">&quot;   (&quot;</span> + steps + <span class="s">&quot; primes tried)&quot;</span>);
+        steps = 0;
+        System.out.println(<span class="s">&quot;by Euclid:    gcd(&quot;</span> + a + <span class="s">&quot;, &quot;</span> + b + <span class="s">&quot;) = &quot;</span> + gcd(a, b) + <span class="s">&quot;   (&quot;</span> + steps + <span class="s">&quot; rounds)&quot;</span>);
+        steps = 0;
+        gcd(2880067194370816120L, 1779979416004714189L);
+        System.out.println(<span class="s">&quot;two 19-digit numbers, the slowest pair: &quot;</span> + steps + <span class="s">&quot; rounds&quot;</span>);
+    }
+}</code></pre></details><div class="label out">Run it</div><pre class="run"><code>gcd(48, 18) = 6   (3 rounds)
+by subtraction: gcd(1000000, 3) = 1   (333335 rounds)
+by remainder:   gcd(1000000, 3) in 2 rounds
+by factoring: gcd(2999999999967, 6999999999923) = 999999999989   (192969 primes tried)
+by Euclid:    gcd(2999999999967, 6999999999923) = 999999999989   (3 rounds)
+two 19-digit numbers, the slowest pair: 88 rounds</code></pre>
+<div class="label">In pieces</div><ul class="pieces"><li><p>The primes up to a limit, to factor both numbers (the first try)</p><div class="via"><a class="chip" href="#sieve">from: Cross off the multiples</a> <code>Sieve.primesUpTo</code></div></li><li><p>How far to sieve: the square root of the larger number</p><div class="via"><a class="chip" href="#babylon">from: Guess, look, fix</a> <code>Babylon.isqrt</code></div></li><li><p>Replace the pair, keep the answer</p><div class="via"><span class="tag newtag">new here</span> <code>Euclid.gcd</code></div></li><li><p>Euclid's own subtraction form, for the comparison</p><div class="via"><span class="tag newtag">new here</span> <code>Euclid.gcdBySubtraction</code></div></li><li><p>Two strings share a repeating piece only if they agree in both orders; its length is the gcd of the lengths</p><div class="via"><span class="tag newtag">new here</span> <code>Euclid.gcdOfStrings</code></div></li></ul>
+<div class="label">What it costs</div><p>Three rounds for the pair that cost 192,969 primes the first way, and 88 rounds at most for two numbers as large as a <code>long</code> can hold. Every two rounds the larger number at least halves, which is why the count is logarithmic, the same kind of count as the doubling table. Memory is a few numbers.</p>
+<div class="label">Where it came from</div><p>Book VII of Euclid's <em>Elements</em>, around 300 BCE, gives the subtraction form in its first two propositions <span class="tag documented">documented</span> <span class="src">source: Euclid, Elements, Book VII, propositions 1 and 2</span>. It is often called the oldest algorithm still in everyday use <span class="tag folklore">folklore</span>. Lamé's bound is usually cited as the first analysis of how long an algorithm takes <span class="tag documented">documented</span> <span class="src">source: G. Lamé, Comptes Rendus de l'Académie des Sciences 19 (1844)</span>.</p>
+<div class="label">Problems this unlocks</div><ul class="chips"><li class="anchor"><b>LC 1071</b> Greatest Common Divisor of Strings<span>anchor</span></li><li class="constraint"><b>LC 1979</b> Find Greatest Common Divisor of Array<span>constraint</span></li></ul>
+<blockquote class="hook"><p>That is the end of the pencil. Every tool in this act works on one or two numbers at a time: a column and its carry, a guess, a table, a pair. But most real jobs involve a long list of them, every score in a class or every price in a day, and a list brings a new kind of trouble. The sieve gave you a first taste with its row of boxes. The next act is about those rows: how to hold a list of things, how to look through it, and why a list is where the first really expensive mistakes get made.</p></blockquote>
+</article>
+</main>
+<footer>Atlas 2.0 · built from the repository by tools/road.py. Every chapter's Java was compiled and run when this page was built.</footer>
+</body>
+</html>

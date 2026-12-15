@@ -1,0 +1,7 @@
+step,slug,title,act,book,builds_on,ideas,problems
+1,carry,Carry the one,1,0.5,,I-A0711,415 67 66 989
+2,long-multiplication,A row for every digit,1,0.6,carry,I-A0712,43
+3,doubling,Double and halve,1,2,carry long-multiplication,I-A0753 I-A0782 I-A0829 I-A0835 I-A0814,50 29
+4,babylon,"Guess, look, fix",1,1,carry doubling,I-A0781,69 367
+5,sieve,Cross off the multiples,1,3,babylon,I-A0744 I-A0760,204 2523
+6,euclid,The oldest loop still running,1,4,sieve,I-A0741 I-A0743,1071 1979

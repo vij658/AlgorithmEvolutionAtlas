@@ -1,0 +1,7 @@
+act,title,question,overture
+1,The pencil,"How did people calculate before there were machines, and what does a loop have to remember?","Before there were machines there were people with pens, and they had already solved problems this Road keeps coming back to. Six short stops: a digit and the carry that links it to the next; a row of products; a guess that mends itself; doubling and halving; crossing out; and the oldest loop still running. They use almost nothing, which is the point. Each new thing is small enough to see whole, and every later stop will lean on one of them."
+2,Rows of boxes,How do we represent and store data in memory?,
+3,Never do it twice,How do we avoid computing the same thing twice?,
+4,Halve it,How do we find what we need without looking at everything?,
+5,Two fingers,How do we process arrays and sequences faster than a loop inside a loop?,
+6,Look it up,"How do we reach any item in one step, however large the collection?",

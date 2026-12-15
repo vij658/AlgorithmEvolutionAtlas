@@ -255,3 +255,10 @@ date,idea_id,stage,result,pack_hash,tokens_est,session,note
 2026-12-15,I-A0085,card,ok,46892a58e0ad,1138,,
 2026-12-15,I-A0090,card,ok,034be457f33f,1389,,
 2026-12-15,I-A0092,card,ok,944a168b03d7,1056,,
+2026-12-15,I-A0053,verify,fail,410cc02d1da7,1022,,"Problems row 799 says delta constraint, but its placement records structure; the card and the placement must agree."
+2026-12-15,I-A0081,verify,ok,3b6fa40f3845,1017,,
+2026-12-15,I-A0082,verify,ok,c60297e82c3a,880,,
+2026-12-15,I-A0083,verify,ok,5e41e116cb54,808,,
+2026-12-15,I-A0085,verify,ok,46892a58e0ad,1139,,
+2026-12-15,I-A0090,verify,ok,034be457f33f,1390,,
+2026-12-15,I-A0092,verify,ok,944a168b03d7,1057,,

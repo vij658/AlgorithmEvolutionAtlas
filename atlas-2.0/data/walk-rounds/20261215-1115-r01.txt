@@ -1,0 +1,14 @@
+MEANS I-A0480 | The fewest brackets to add to balance a string: one pass counting open brackets still waiting, adding one whenever a closer comes with none open.
+KIND I-A0480 | problem
+PROBLEM 1487 | I-A0654 | anchor | I-L0011 | high | a hash map of the next suffix number per name; try suffixes until one is free
+PROBLEM 1488 | I-W0039 | combo | I-A0654 | high | keep dry days in a sorted set; when a full lake rains again, use the first dry day after its last rain
+PROBLEM 1492 | I-W0002 | anchor | I-L0025 | high | walk divisors up to the root and then their partners in order, counting to k
+PROBLEM 1497 | I-A0641 | constraint | I-L0030 | high | count remainders mod k; each remainder's count must match its partner's, and zero's must be even
+PROBLEM 1500 | I-W0037 | combo | I-A0654 | medium | title only (premium): a heap of freed ids for reuse and a hash map from chunk to its owners
+PROBLEM 1503 | I-L0042 | anchor | I-L0002 | high | ants passing each other are like ants walking through, so take the longest walk to an end
+PROBLEM 1513 | I-W0015 | combo | I-W0005 | high | each run of m ones holds 1 + 2 + ... + m substrings, taken mod a large prime
+PROBLEM 1524 | I-A0021 | combo | I-L0026 | high | count running totals that are odd and even; a stretch is odd when its two ends differ in parity
+PROBLEM 1529 | I-W0015 | anchor | I-L0025 | high | count the places where the target changes from the bit before it, starting from zero
+PROBLEM 1535 | I-L0042 | anchor | I-L0025 | high | keep the current winner and its streak; once k wins or the max is reached, it wins
+PROBLEM 1538 | I-L0033 | combo | I-L0005 | medium | title only (premium): compare each group query with a fixed one to sort indexes into two sides, then pick the bigger side
+PROBLEM 1541 | I-A0480 | anchor | I-L0025 | high | count open brackets needing two closers each, adding insertions for lone closers and unmatched opens

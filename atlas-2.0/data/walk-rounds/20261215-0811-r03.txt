@@ -1,0 +1,14 @@
+MEANS I-A0526 | Count the ways to tile a 2 by n board: the last column is one upright tile or the last two hold two flat ones, so the count follows a stairs-like rule.
+KIND I-A0526 | problem
+PROBLEM 4002 | I-A0761 | structure | | low | new problem known only from its title and tags: place the values with stars and bars, one binomial coefficient
+PROBLEM 4102 | I-A0643 | structure | | low | new problem known only from its title and tags: count letters and add the valid substrings each count allows
+PROBLEM 372 | I-A0754 | constraint | | high | the power comes as digits, so a to the power ending in digit d is (a to the earlier digits) to the 10 times a to d, all mod 1337
+PROBLEM 790 | I-A0526 | constraint | I-L0056 | high | trominoes add shapes that end with a half-filled column, so the count adds a term from three columns back
+PROBLEM 935 | I-L0056 | structure | | high | a table over (moves made, digit the knight is on), each move adding the counts of the digits a knight can come from
+PROBLEM 2184 | I-A0809 | combo | I-L0056, I-W0027 | medium | title only (premium): list every row of bricks by backtracking as a mask of crack places, then a table over rows joins rows whose masks do not overlap
+PROBLEM 2320 | I-A0382 | constraint | | high | each side counts placements with no two neighbours, a stairs-like rule; the two sides are independent, so square it
+PROBLEM 2550 | I-A0754 | structure | | high | only the two moves where all monkeys turn the same way avoid a collision, so the answer is 2 to the n minus 2
+PROBLEM 2961 | I-A0754 | structure | | high | compute the nested power for each row with fast powers mod 10 and then mod m, and keep the rows that match the target
+PROBLEM 3247 | I-A0754 | combo | I-A0817 | medium | title only (premium): count odd and even values; choose any evens and an odd number of odds, each a power of two
+PROBLEM 3335 | I-L0056 | combo | I-A0643 | high | count each letter, then step t times moving each count to the next letter and z's count to both a and b
+PROBLEM 3535 | I-A0161 | combo | I-A0754 | medium | title only (premium): spread conversion factors from the base unit by breadth-first search, with fast powers for division mod p

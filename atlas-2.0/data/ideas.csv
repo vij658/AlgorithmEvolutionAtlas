@@ -400,7 +400,7 @@ I-A0398,Ugly numbers,technique,7,Dynamic Programming,1D Dynamic Programming,D03:
 I-A0399,Tribonacci,unknown,7,Dynamic Programming,1D Dynamic Programming,D03:A1000-0399,I-A0381,,,
 I-A0400,Paint fence,problem,7,Dynamic Programming,1D Dynamic Programming,D03:A1000-0400,I-A0382,,,
 I-A0401,0/1 knapsack,technique,7,Dynamic Programming,Knapsack Family,D03:A1000-0401,I-L0062|I-L0056,"the capacity joins the item as a second part of the state, so the table has a row of boxes for each item",,"Pick items with a weight and a value to fill a capacity for the largest total value: for each item and each capacity, take the better of leaving it or taking it and using the capacity left."
-I-A0402,Unbounded knapsack,unknown,7,Dynamic Programming,Knapsack Family,D03:A1000-0402,I-A0401,,,
+I-A0402,Unbounded knapsack,technique,7,Dynamic Programming,Knapsack Family,D03:A1000-0402,I-A0401,,,A knapsack where each item may be taken any number of times: fill the capacities from small to large so an item can be added again on top of itself.
 I-A0403,Bounded knapsack with binary splitting,unknown,7,Dynamic Programming,Knapsack Family,D03:A1000-0403,I-A0401,,,
 I-A0404,Subset sum,technique,7,Dynamic Programming,Knapsack Family,D03:A1000-0404,I-A0401,,,"Can some of the numbers add up to exactly the target: the knapsack table with yes-or-no boxes, where a total is reachable if it was reachable without this number or from the total less this number."
 I-A0405,Target sum,problem,7,Dynamic Programming,Knapsack Family,D03:A1000-0405,I-A0404,,,"Put a plus or minus before each number to reach a target: the plus group and the minus group split the total, so count the subsets that add up to half of the total plus the target."

@@ -10,6 +10,12 @@ The lead is the supervising Claude session. You work for the lead. Re-read this 
 HOLD: 1 2-passA 2-passB 2-merge 3 4 5 6 7
 CHAIN: yes
 
+LEAD AWAY, written 2026-12-15 21:10 UTC. The lead has reached its usage limit and cannot fold or answer for a while. The owner has given you a fresh weekly credit and wants it spent, so you run alone: never wait for the lead, never ask, keep the chain going. Every rule below still holds (never push `atlas-2-0` or `main`, never merge, never force). What is open:
+
+1. THE ROAD (job 7) is the only open job. It was blocked from 19:23 UTC: four chapters that the lead's helpers wrote ahead of order (stops 236, 239, 240 and 244) stopped `road.py start`. The lead has taken them out of `atlas-2-0`; they stay in git history at commit e98779e. Your next `start` brings that change into your chain and serves the next stop in order. If `start` still refuses for that reason, delete those four files from `road/` in your own branch, commit, and start again. Keep going until `road.py start` says the Road is complete.
+2. THE LAYERS BOOK (job 9) is complete by the numbers: all ten layers have blocks and text, and every problem is coded or title only. Start no new lane. A job 9 session that finds nothing left in its lane writes a short report on its branch and stops.
+3. Do not change the tree (`data/ideas.csv`, `placements.csv`, the walk rounds) and do not start the cleanup list in `duet/LEAD-NOTES.md`: the owner reviews first. Your suggestions in `duet/SUGGESTIONS.md` are read when the lead is back.
+
 TASK NOW: WALK, and when the walk is complete, the ROAD (the section "AFTER THE WALK" at the end of this board). From the repository folder run exactly this, then follow what it prints:
 
     cd atlas-2.0 && git checkout atlas-2-0 && git pull --ff-only && python3 -I tools/walk.py start

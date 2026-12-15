@@ -1,0 +1,12 @@
+PROBLEM 3283 | I-A0809 | combo | I-A0161, I-L0056 | high | find knight distances between all pawns by search, then a table over (pawns left, where the knight is, whose turn) plays best for each side
+PROBLEM 3287 | I-L0056 | combo | I-W0030 | high | from the left, keep the set of OR values reachable with k picks at each place; do the same from the right and try every split
+PROBLEM 3307 | I-W0030 | structure | I-L0008 | high | the k-th letter's history is the bits of k minus 1: each set bit is one doubling that shifted it, so add the shifts of those operations
+PROBLEM 3435 | I-A0809 | combo | I-A0301 | high | try every set of letters to double; keep those whose order graph on the other letters has no cycle, and report the smallest ones
+PROBLEM 3530 | I-A0809 | combo | I-L0056 | high | a table over the set of placed nodes; a node can come next when all its prerequisites are in the set, and it earns its score times the position
+PROBLEM 3533 | I-A0809 | combo | I-L0056 | high | a table over (set of numbers used, remainder so far) says whether the rest can finish at 0, then build the smallest order from it
+PROBLEM 3575 | I-A0239 | structure | I-W0030 | high | each node merges its children's tables from digit mask to best sum, keeping only joins whose masks do not overlap
+PROBLEM 3615 | I-A0809 | combo | I-L0056 | high | a table over (nodes used, left end, right end) grows the palindrome from both ends with matching labels
+PROBLEM 3632 | I-A0722 | combo | I-A0038 | medium | title only (premium): keep prefix XORs in a trie with counts and, for each new prefix, count earlier ones whose XOR with it is at least k
+PROBLEM 3757 | I-A0498 | combo | | medium | new problem known from its title and tags: count by sums over subsets of masks and correct by inclusion and exclusion
+PROBLEM 3782 | I-L0028 | structure | I-L0008 | low | new problem known only from its title and tags: the survivor of alternating deletions follows from the bits of n
+PROBLEM 3845 | I-A0722 | combo | I-A0012 | medium | new problem known from its title and tags: slide a window kept valid by deques of its largest and smallest, and query a trie of prefix XORs inside it, removing those that leave

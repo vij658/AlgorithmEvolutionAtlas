@@ -213,13 +213,13 @@ I-A0211,Serialize and deserialize tree,technique,5,Trees,BST & Construction,D03:
 I-A0212,Recover BST swapped nodes,unknown,5,Trees,BST & Construction,D03:A1000-0212,I-A0203,,,
 I-A0213,BST iterator,unknown,5,Trees,BST & Construction,D03:A1000-0213,I-A0187|I-A0201,hold the left edge of the tree on a stack so each next call yields the following key in order,,
 I-A0214,Two sum in BST,technique,5,Trees,BST & Construction,D03:A1000-0214,I-A0213|I-A0001,Forward and reverse BST iterators act as two pointers over the sorted keys,,Find whether two keys in a search tree add up to a target: walk the keys in order from both ends at once and move the end that the sum says to move.
-I-A0215,Range sum of BST,problem,5,Trees,BST & Construction,D03:A1000-0215,I-A0201,,,
+I-A0215,Range sum of BST,problem,5,Trees,BST & Construction,D03:A1000-0215,I-A0201,,,The sum of BST values inside a range: walk the tree but skip a whole side when its values all fall outside the range.
 I-A0216,Trim BST,unknown,5,Trees,BST & Construction,D03:A1000-0216,I-A0201,,,
 I-A0217,Unique BSTs (Catalan),technique,5,Trees,BST & Construction,D03:A1000-0217,I-A0201|I-A0527,picking each key as the root splits the rest into left and right counts that multiply,,"The number of search trees on n keys: try each key as the root and multiply the counts for the keys left of it and right of it, which gives the Catalan numbers."
 I-A0218,Closest value in BST,unknown,5,Trees,BST & Construction,D03:A1000-0218,I-A0201,,,
 I-A0219,Flatten tree to list,unknown,5,Trees,BST & Construction,D03:A1000-0219,I-A0182,,,
 I-A0220,Convert BST to greater tree,problem,5,Trees,BST & Construction,D03:A1000-0220,I-A0181|I-A0201,"Reverse inorder visits keys from largest down, carrying a running sum",,
-I-A0221,LCA by recursion,unknown,5,Trees,Tree DP & LCA,D03:A1000-0221,I-A0183,,,
+I-A0221,LCA by recursion,technique,5,Trees,Tree DP & LCA,D03:A1000-0221,I-A0183,,,"The lowest common ancestor of two nodes: a node whose left and right parts each hold one of them, found by asking both children recursively."
 I-A0222,LCA by binary lifting,unknown,5,Trees,Tree DP & LCA,D03:A1000-0222,I-A0221|I-A0886,precompute ancestors at powers of two then jump both nodes up to their meeting point,,
 I-A0223,LCA by Euler tour and RMQ,unknown,5,Trees,Tree DP & LCA,D03:A1000-0223,I-A0237|I-A0886,in the tour the common ancestor is the shallowest node between the two first visits,,
 I-A0224,House robber III,problem,5,Trees,Tree DP & LCA,D03:A1000-0224,I-A0383|I-A0183,"Each node returns its best total with and without itself robbed, combined bottom-up",,
@@ -234,7 +234,7 @@ I-A0232,Sum of distances in tree,problem,5,Trees,Tree DP & LCA,D03:A1000-0232,I-
 I-A0233,Tree centroid,unknown,5,Trees,Tree DP & LCA,D03:A1000-0233,I-A0183,,,
 I-A0234,Centroid decomposition,unknown,5,Trees,Tree DP & LCA,D03:A1000-0234,I-A0233,,,
 I-A0235,Heavy-light decomposition,unknown,5,Trees,Tree DP & LCA,D03:A1000-0235,I-A0183,,,
-I-A0236,Tree isomorphism hashing,unknown,5,Trees,Tree DP & LCA,D03:A1000-0236,I-A0183|I-A0662,"Hash each subtree from the sorted hashes of its children, working bottom-up",,
+I-A0236,Tree isomorphism hashing,technique,5,Trees,Tree DP & LCA,D03:A1000-0236,I-A0183|I-A0662,"Hash each subtree from the sorted hashes of its children, working bottom-up",,"Decide whether two trees have the same shape by giving every subtree a code built from its children's codes, kept in a hash table."
 I-A0237,Euler tour flattening,unknown,5,Trees,Tree DP & LCA,D03:A1000-0237,I-A0182,,,
 I-A0238,Path queries with HLD,unknown,5,Trees,Tree DP & LCA,D03:A1000-0238,I-A0235|I-A0252,"Each heavy chain is a contiguous range in a segment tree, so a path is a few range queries",,
 I-A0239,Tree knapsack DP,unknown,5,Trees,Tree DP & LCA,D03:A1000-0239,I-A0401|I-A0183,"Merge the children's knapsack tables at each node, bounded by subtree sizes",,
@@ -272,7 +272,7 @@ I-A0270,"Cycle detection (directed, colors)",unknown,6,Graphs,Graph Traversal,D0
 I-A0271,Path existence,problem,6,Graphs,Graph Traversal,D03:A1000-0271,I-A0261,,,Whether two nodes of a graph are joined by some path: explore from one and see if the other is reached.
 I-A0272,All paths source to target,unknown,6,Graphs,Graph Traversal,D03:A1000-0272,I-A0261,,,
 I-A0273,Surrounded regions,problem,6,Graphs,Graph Traversal,D03:A1000-0273,I-A0280,,,"Capture every region of O cells that cannot reach the border: mark the border-connected cells by DFS first, then flip all the others."
-I-A0274,Pacific Atlantic water flow,problem,6,Graphs,Graph Traversal,D03:A1000-0274,I-A0280,,,
+I-A0274,Pacific Atlantic water flow,problem,6,Graphs,Graph Traversal,D03:A1000-0274,I-A0280,,,Cells from which water can reach both oceans: search uphill from each ocean's edge and keep the cells both searches reach.
 I-A0275,Course schedule detection,problem,6,Graphs,Graph Traversal,D03:A1000-0275,I-A0270,,,"Whether every course can be finished: the prerequisite graph must have no cycle, checked by DFS colours or by Kahn's order."
 I-A0276,Word ladder graph,unknown,6,Graphs,Graph Traversal,D03:A1000-0276,I-A0277,,,
 I-A0277,Shortest path in unweighted graph,technique,6,Graphs,Graph Traversal,D03:A1000-0277,I-A0263,,,"When every edge costs the same, breadth-first search reaches each node first by a shortest path, so its layer number is its distance."
@@ -313,7 +313,7 @@ I-A0311,All topological orders,unknown,6,Graphs,Topological Sort & DAGs,D03:A100
 I-A0312,Sequence reconstruction,problem,6,Graphs,Topological Sort & DAGs,D03:A1000-0312,I-A0301,,,
 I-A0313,Minimum height trees,problem,6,Graphs,Topological Sort & DAGs,D03:A1000-0313,I-A0301,,,
 I-A0314,Task ordering with dependencies,unknown,6,Graphs,Topological Sort & DAGs,D03:A1000-0314,I-A0301,,,
-I-A0315,Eventual safe states,unknown,6,Graphs,Topological Sort & DAGs,D03:A1000-0315,I-A0270,,,
+I-A0315,Eventual safe states,problem,6,Graphs,Topological Sort & DAGs,D03:A1000-0315,I-A0270,,,"Nodes from which every path ends at a dead end: drop nodes with no way out again and again, or find the nodes that cannot reach a cycle."
 I-A0316,Counting paths in DAG,unknown,6,Graphs,Topological Sort & DAGs,D03:A1000-0316,I-A0301,,,
 I-A0317,Transitive reduction,unknown,6,Graphs,Topological Sort & DAGs,D03:A1000-0317,I-A0300|I-A0302,remove an edge whenever its end can still be reached by some other route,,
 I-A0318,Condensation DAG,unknown,6,Graphs,Topological Sort & DAGs,D03:A1000-0318,I-A0341,,,
@@ -660,7 +660,7 @@ I-A0658,4Sum II,problem,10,Hashing,Hash Map Patterns,D03:A1000-0658,,,,
 I-A0659,Brick wall counting,unknown,10,Hashing,Hash Map Patterns,D03:A1000-0659,,,,
 I-A0660,Longest substring without repeats,problem,10,Hashing,Hash Map Patterns,D03:A1000-0660,I-A0009|I-A0643,"the window is valid while every letter in it is counted once, and a repeat is fixed by moving the left end",,"The longest stretch of a string with no letter twice: grow the right end, and when a letter repeats move the left end past its earlier copy."
 I-A0661,Rolling hash (Rabin-Karp),technique,10,Hashing,Hash Structures & Techniques,D03:A1000-0661,I-L0054|I-A0008|I-L0030,update the window's hash in one step by removing the leaving letter's share and adding the new letter,,"Keep a number for each window of a text that changes in one step as the window slides, so equal windows can be found by comparing numbers first."
-I-A0662,Polynomial hashing,unknown,10,Hashing,Hash Structures & Techniques,D03:A1000-0662,,,,
+I-A0662,Polynomial hashing,technique,10,Hashing,Hash Structures & Techniques,D03:A1000-0662,I-L0018|I-L0003|I-L0001|I-L0004,read the items as digits of a number in a large base and keep only its remainder by a large prime,,"Turn a sequence into one number by treating its items as digits in a large base and taking the remainder by a big prime, so equal sequences get equal codes and unequal ones rarely clash."
 I-A0663,Double hashing,unknown,10,Hashing,Hash Structures & Techniques,D03:A1000-0663,,,,
 I-A0664,Bloom filter,unknown,10,Hashing,Hash Structures & Techniques,D03:A1000-0664,,,,
 I-A0665,Counting Bloom filter,unknown,10,Hashing,Hash Structures & Techniques,D03:A1000-0665,,,,

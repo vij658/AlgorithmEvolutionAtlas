@@ -1,0 +1,109 @@
+problem_id,title,why
+3827,Count Monobit Integers,newer than what I can recall reliably; no code rather than a guessed statement
+3894,Traffic Signal Color,newer than what I can recall reliably; no code rather than a guessed statement
+4000,Largest Integer With Given Digit Sum,newer than what I can recall reliably; no code rather than a guessed statement
+4061,Minimum Queen Moves to Reach Target,newer than what I can recall reliably; no code rather than a guessed statement
+3235,Check if the Rectangle Corner Is Reachable,the edge cases where circles touch inside the rectangle are not recalled reliably; no code rather than a guess
+3697,Compute Decimal Representation,newer than what I can recall reliably; no code rather than a guessed statement
+3798,Largest Even Number,newer than what I can recall reliably; no code rather than a guessed statement
+3899,Angles of a Triangle,newer than what I can recall reliably; no code rather than a guessed statement
+3908,Valid Digit Number,newer than what I can recall reliably; no code rather than a guessed statement
+3925,Concatenate Array With Reverse,newer than what I can recall reliably; no code rather than a guessed statement
+3959,Check Good Integer,newer than what I can recall reliably; no code rather than a guessed statement
+3996,Even Number of Knight Moves,newer than what I can recall reliably; no code rather than a guessed statement
+4092,Binary Digit Score,newer than what I can recall reliably; no code rather than a guessed statement
+3431,Minimum Unlocked Indices to Sort Nums,the exact rule for unlocking is not recalled reliably; no code rather than a guess
+3751,Total Waviness of Numbers in Range I,newer than what I can recall reliably; no code rather than a guessed statement
+3803,Count Residue Prefixes,newer than what I can recall reliably; no code rather than a guessed statement
+3818,Minimum Prefix Removal to Make Array Strictly Increasing,newer than what I can recall reliably; no code rather than a guessed statement
+3856,Trim Trailing Vowels,newer than what I can recall reliably; no code rather than a guessed statement
+3870,Count Commas in Range,newer than what I can recall reliably; no code rather than a guessed statement
+3931,Check Adjacent Digit Differences,newer than what I can recall reliably; no code rather than a guessed statement
+3963,Create Grid With Exactly One Path,newer than what I can recall reliably; no code rather than a guessed statement
+4088,Difference Between Peaks and Valleys,newer than what I can recall reliably; no code rather than a guessed statement
+3727,Maximum Alternating Sum of Squares,newer than what I can recall reliably; no code rather than a guessed statement
+3759,Count Elements With at Least K Greater Values,newer than what I can recall reliably; no code rather than a guessed statement
+3774,Absolute Difference Between Maximum and Minimum K Elements,newer than what I can recall reliably; no code rather than a guessed statement
+3780,Maximum Sum of Three Numbers Divisible by Three,newer than what I can recall reliably; no code rather than a guessed statement
+4014,Minimum Total Price After Applying Discounts,newer than what I can recall reliably; no code rather than a guessed statement
+4093,Maximize Sum After At Most K Digit Rearrangements,newer than what I can recall reliably; no code rather than a guessed statement
+3695,Maximize Alternating Sum Using Swaps,newer than what I can recall reliably; no code rather than a guessed statement
+3726,Remove Zeros in Decimal Representation,newer than what I can recall reliably; no code rather than a guessed statement
+3754,Concatenate Non-Zero Digits and Multiply by Sum I,newer than what I can recall reliably; no code rather than a guessed statement
+3760,Maximum Substrings With Distinct Start,newer than what I can recall reliably; no code rather than a guessed statement
+3781,Maximum Score After Binary Swaps,newer than what I can recall reliably; no code rather than a guessed statement
+3790,Smallest All-Ones Multiple,newer than what I can recall reliably; no code rather than a guessed statement
+3806,Maximum Bitwise AND After Increment Operations,newer than what I can recall reliably; no code rather than a guessed statement
+3855,Sum of K-Digit Numbers in a Range,newer than what I can recall reliably; no code rather than a guessed statement
+3871,Count Commas in Range II,newer than what I can recall reliably; no code rather than a guessed statement
+3986,Number of Elapsed Seconds Between Two Times,newer than what I can recall reliably; no code rather than a guessed statement
+4022,K-th Digit in Infinite String,newer than what I can recall reliably; no code rather than a guessed statement
+4034,Minimum Bishop Moves to Reach Target,newer than what I can recall reliably; no code rather than a guessed statement
+4052,Cyclically Shift Rows and Columns,newer than what I can recall reliably; no code rather than a guessed statement
+3609,Minimum Moves to Reach Target in Grid,newer than what I can recall reliably; no code rather than a guessed statement
+3630,Partition Array for Maximum XOR and AND,newer than what I can recall reliably; no code rather than a guessed statement
+3666,Minimum Operations to Equalize Binary String,newer than what I can recall reliably; no code rather than a guessed statement
+3669,Balanced K-Factor Decomposition,newer than what I can recall reliably; no code rather than a guessed statement
+3677,Count Binary Palindromic Numbers,newer than what I can recall reliably; no code rather than a guessed statement
+3680,Generate Schedule,newer than what I can recall reliably; no code rather than a guessed statement
+3723,Maximize Sum of Squares of Digits,newer than what I can recall reliably; no code rather than a guessed statement
+3724,Minimum Operations to Transform Array,newer than what I can recall reliably; no code rather than a guessed statement
+3732,Maximum Product of Three Elements After One Replacement,newer than what I can recall reliably; no code rather than a guessed statement
+3752,Lexicographically Smallest Negated Permutation that Sums to Target,newer than what I can recall reliably; no code rather than a guessed statement
+3776,Minimum Moves to Balance Circular Array,newer than what I can recall reliably; no code rather than a guessed statement
+3782,Last Remaining Integer After Alternating Deletion Operations,newer than what I can recall reliably; no code rather than a guessed statement
+3789,Minimum Cost to Acquire Required Items,newer than what I can recall reliably; no code rather than a guessed statement
+3800,Minimum Cost to Make Two Binary Strings Equal,newer than what I can recall reliably; no code rather than a guessed statement
+3809,Best Reachable Tower,newer than what I can recall reliably; no code rather than a guessed statement
+3813,Vowel-Consonant Score,newer than what I can recall reliably; no code rather than a guessed statement
+3828,Final Element After Subarray Deletions,newer than what I can recall reliably; no code rather than a guessed statement
+3838,Weighted Word Mapping,newer than what I can recall reliably; no code rather than a guessed statement
+3847,Find the Score Difference in a Game,newer than what I can recall reliably; no code rather than a guessed statement
+3853,Merge Close Characters,newer than what I can recall reliably; no code rather than a guessed statement
+3854,Minimum Operations to Make Array Parity Alternating,newer than what I can recall reliably; no code rather than a guessed statement
+3857,Minimum Cost to Split into Ones,newer than what I can recall reliably; no code rather than a guessed statement
+3858,Minimum Bitwise OR From Grid,newer than what I can recall reliably; no code rather than a guessed statement
+3861,Minimum Capacity Box,newer than what I can recall reliably; no code rather than a guessed statement
+3863,Minimum Operations to Sort a String,newer than what I can recall reliably; no code rather than a guessed statement
+3867,Sum of GCD of Formed Pairs,newer than what I can recall reliably; no code rather than a guessed statement
+3872,Longest Arithmetic Sequence After Changing At Most One Element,newer than what I can recall reliably; no code rather than a guessed statement
+3876,Construct Uniform Parity Array II,newer than what I can recall reliably; no code rather than a guessed statement
+3884,First Matching Character From Both Ends,newer than what I can recall reliably; no code rather than a guessed statement
+3887,Incremental Even-Weighted Cycle Queries,newer than what I can recall reliably; no code rather than a guessed statement
+3898,Find the Degree of Each Vertex,newer than what I can recall reliably; no code rather than a guessed statement
+3909,Compare Sums of Bitonic Parts,newer than what I can recall reliably; no code rather than a guessed statement
+3914,Minimum Operations to Make Array Non Decreasing,newer than what I can recall reliably; no code rather than a guessed statement
+3932,Count K-th Roots in a Range,newer than what I can recall reliably; no code rather than a guessed statement
+3941,Password Strength,newer than what I can recall reliably; no code rather than a guessed statement
+3942,Minimum Operations to Sort a Permutation,newer than what I can recall reliably; no code rather than a guessed statement
+3954,Sum of Compatible Numbers in Range I,newer than what I can recall reliably; no code rather than a guessed statement
+3955,Valid Binary Strings With Cost Limit,newer than what I can recall reliably; no code rather than a guessed statement
+3961,Maximize Sum of Device Ratings,newer than what I can recall reliably; no code rather than a guessed statement
+3968,Maximum Manhattan Distance After All Moves,newer than what I can recall reliably; no code rather than a guessed statement
+3980,Minimum Operations to Transform Binary String,newer than what I can recall reliably; no code rather than a guessed statement
+3982,Sum of Integers with Maximum Digit Range,newer than what I can recall reliably; no code rather than a guessed statement
+3987,Minimum Total Cost to Process All Elements,newer than what I can recall reliably; no code rather than a guessed statement
+3993,Maximum Value of an Alternating Sequence,newer than what I can recall reliably; no code rather than a guessed statement
+3994,Minimum Adjacent Swaps to Partition Array,newer than what I can recall reliably; no code rather than a guessed statement
+4001,Aggregate Two Time Series,newer than what I can recall reliably; no code rather than a guessed statement
+4006,Count Valid Prefixes,newer than what I can recall reliably; no code rather than a guessed statement
+4010,Maximize Pair Strength Using GCD,newer than what I can recall reliably; no code rather than a guessed statement
+4020,Elevator Requests I,newer than what I can recall reliably; no code rather than a guessed statement
+4024,Nearest Available Drone,newer than what I can recall reliably; no code rather than a guessed statement
+4025,Minimize the Maximum Waiting Time at Synchronized Traffic Lights,newer than what I can recall reliably; no code rather than a guessed statement
+4036,Lexicographically Largest String After Pair Transformations,newer than what I can recall reliably; no code rather than a guessed statement
+4043,Count Rotations With Exactly K Equal Adjacent Pairs,newer than what I can recall reliably; no code rather than a guessed statement
+4056,Number of Intersecting Interval Pairs I,newer than what I can recall reliably; no code rather than a guessed statement
+4059,Lexicographically Largest Power Array,newer than what I can recall reliably; no code rather than a guessed statement
+4062,Transform Array Using Pair Operations,newer than what I can recall reliably; no code rather than a guessed statement
+4066,Maximum Equal Adjacent Pairs After at Most One Replacement,newer than what I can recall reliably; no code rather than a guessed statement
+4070,Minimum Rotations to Dial a Number I,newer than what I can recall reliably; no code rather than a guessed statement
+4071,Minimum Rotations to Dial a Number II,newer than what I can recall reliably; no code rather than a guessed statement
+4078,Three Fibonacci Sum,newer than what I can recall reliably; no code rather than a guessed statement
+4083,Minimum Deletions to Make Array Sharp,newer than what I can recall reliably; no code rather than a guessed statement
+4084,Last Visited Cell in a Directional Grid,newer than what I can recall reliably; no code rather than a guessed statement
+4103,Remove Elements by Type and Color,newer than what I can recall reliably; no code rather than a guessed statement
+4106,Find Mismatched Segments Between Two Strings,newer than what I can recall reliably; no code rather than a guessed statement
+4111,Count Consistent Subarrays I,newer than what I can recall reliably; no code rather than a guessed statement
+4117,Minimum Range After Sum Operations,newer than what I can recall reliably; no code rather than a guessed statement
+4125,Find the Mirror Exception,newer than what I can recall reliably; no code rather than a guessed statement

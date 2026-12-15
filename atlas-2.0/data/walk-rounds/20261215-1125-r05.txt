@@ -1,0 +1,20 @@
+MEANS I-A0492 | Count ways to give each person a different hat they like: go through the hats one by one, keeping which people already have one as a bit set.
+KIND I-A0492 | technique
+MEANS I-A0426 | Most cherries from a round trip on a grid, solved as two walkers moving forward together so a shared cell is counted once.
+MEANS I-A0332 | Sort out which spanning tree edges every cheapest tree needs and which some can use, by rebuilding the tree once without each edge and once forced to include it.
+KIND I-A0332 | technique
+DECOMPOSE I-A0994 | I-L0056 I-L0052 I-L0042 | table over step and node keeping the best score reaching each node, plus which node it came from, then trace back from the best end
+MEANS I-A0994 | The best sequence of hidden states for a run of observations: a table over time and state keeps the best score to each state and where it came from, then traces back.
+KIND I-A0994 | technique
+PROBLEM 1420 | I-L0056 | combo | I-A0021 I-L0030 | high | table over length, current maximum and number of new maxima, with running sums over smaller maxima
+PROBLEM 1434 | I-A0492 | anchor | I-W0030 | high | go through the hats, keeping the set of people with hats as bits and adding each hat to one person who likes it or to no one
+PROBLEM 1444 | I-L0056 | combo | I-A0026 | high | table over cuts left and the top left corner of what remains, using suffix sums to check each part has an apple
+PROBLEM 1463 | I-A0426 | constraint | I-L0061 | high | two robots go down row by row; the state is the row and both columns, counting a shared cell once
+PROBLEM 1473 | I-A0435 | constraint | I-L0061 | high | table over house, colour and number of neighbourhoods so far; painted houses keep their colour
+PROBLEM 1489 | I-A0332 | anchor | I-A0321 | high | build the cheapest tree without each edge to find needed ones, and with each forced in to find usable ones
+PROBLEM 1494 | I-W0030 | combo | I-L0056 I-A0305 | high | table over the set of courses taken; each term picks up to k courses whose prerequisites are all in the set
+PROBLEM 1510 | I-A0514 | combo | I-L0056 | high | a pile is a win if some square removal leaves a losing pile, filled from small piles up
+PROBLEM 1531 | I-L0056 | combo | I-A0706 | high | table over position and deletions left; from each place keep one letter and delete others to grow its run
+PROBLEM 1537 | I-A0019 | combo | I-L0042 | high | walk both sorted rows together; between shared values sum each side, and at a shared value add the larger
+PROBLEM 1548 | I-A0994 | anchor | I-L0052 | medium | title only: table over position in the target path and city, keeping the fewest name mismatches and the city it came from
+PROBLEM 1553 | I-L0053 | combo | I-L0004 | high | eat one at a time only to reach a multiple of two or three, then halve or cut to a third, with saved answers

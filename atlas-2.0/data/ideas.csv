@@ -330,7 +330,7 @@ I-A0328,Number of provinces,problem,6,Graphs,Union-Find & Spanning Trees,D03:A10
 I-A0329,Dynamic connectivity offline,unknown,6,Graphs,Union-Find & Spanning Trees,D03:A1000-0329,I-A0338|I-A0252,"Put each edge's lifetime on a segment tree over time and walk it, undoing unions on return",,
 I-A0330,Satisfiability of equality equations,problem,6,Graphs,Union-Find & Spanning Trees,D03:A1000-0330,I-A0321,,,"Whether a list of equal and not-equal facts about letters can all hold: join the equal letters into groups, then no not-equal pair may share a group."
 I-A0331,Min cost to connect points,problem,6,Graphs,Union-Find & Spanning Trees,D03:A1000-0331,I-A0324,,,"Join all points with the least total distance: a minimum spanning tree on the full graph of points, by Prim or Kruskal."
-I-A0332,Critical and pseudo-critical MST edges,unknown,6,Graphs,Union-Find & Spanning Trees,D03:A1000-0332,I-A0323,,,
+I-A0332,Critical and pseudo-critical MST edges,technique,6,Graphs,Union-Find & Spanning Trees,D03:A1000-0332,I-A0323,,,"Sort out which spanning tree edges every cheapest tree needs and which some can use, by rebuilding the tree once without each edge and once forced to include it."
 I-A0333,Weighted union-find,structure,6,Graphs,Union-Find & Spanning Trees,D03:A1000-0333,I-A0321,,,"Union-find where each node also keeps a weight relative to its parent, such as a ratio or a difference, so the relation between any two nodes in one group can be read off."
 I-A0334,Offline connectivity queries,technique,6,Graphs,Union-Find & Spanning Trees,D03:A1000-0334,I-A0321,,,"Answer many connectivity questions by reordering them, adding edges by rising weight or in reverse time, so union-find only ever joins groups."
 I-A0335,Bridges in graph,technique,6,Graphs,Union-Find & Spanning Trees,D03:A1000-0335,I-A0261,,,"The edges whose removal splits a graph: in one DFS, an edge to a child is a bridge when nothing below the child climbs back above it."
@@ -424,7 +424,7 @@ I-A0422,Unique paths with obstacles,problem,7,Dynamic Programming,Grid DP,D03:A1
 I-A0423,Minimum path sum,problem,7,Dynamic Programming,Grid DP,D03:A1000-0423,I-A0421,,,The cheapest path from the top left to the bottom right moving right or down: each box is its own cost plus the cheaper of the box above and the box to the left.
 I-A0424,Triangle minimum path,problem,7,Dynamic Programming,Grid DP,D03:A1000-0424,I-A0423,,,"The cheapest path from the top of a number triangle to its base: work up from the bottom row, each cell adding the smaller of the two below it."
 I-A0425,Dungeon game,problem,7,Dynamic Programming,Grid DP,D03:A1000-0425,I-A0423,,,"Least starting health to cross a grid moving right or down when cells add or take health, filled from the end backwards since the need at each cell depends on what comes after."
-I-A0426,Cherry pickup,problem,7,Dynamic Programming,Grid DP,D03:A1000-0426,I-A0423,,,
+I-A0426,Cherry pickup,problem,7,Dynamic Programming,Grid DP,D03:A1000-0426,I-A0423,,,"Most cherries from a round trip on a grid, solved as two walkers moving forward together so a shared cell is counted once."
 I-A0427,Maximal square,problem,7,Dynamic Programming,Grid DP,D03:A1000-0427,I-A0421,,,"The largest square of ones in a grid: a box holds one more than the smallest of the squares ending above, to the left and diagonally above."
 I-A0428,Maximal rectangle DP,unknown,7,Dynamic Programming,Grid DP,D03:A1000-0428,I-A0152|I-A0039,carry bar heights row by row and track each bar's left and right reach with running bounds,,
 I-A0429,Falling path sum,problem,7,Dynamic Programming,Grid DP,D03:A1000-0429,I-A0423,,,"The cheapest path from the top row to the bottom row of a grid, stepping down to the same or a neighbouring column: each box adds its cost to the cheapest of the boxes above it."
@@ -490,7 +490,7 @@ I-A0488,Smallest sufficient team,problem,7,Dynamic Programming,Bitmask DP,D03:A1
 I-A0489,Can I win game,unknown,7,Dynamic Programming,Bitmask DP,D03:A1000-0489,I-A0514|I-A0809,memo whether the player to move wins for each set of used numbers stored as a mask,,
 I-A0490,Matchsticks to square,problem,7,Dynamic Programming,Bitmask DP,D03:A1000-0490,I-A0484,,,
 I-A0491,Fair distribution of cookies,problem,7,Dynamic Programming,Bitmask DP,D03:A1000-0491,I-A0482,,,
-I-A0492,Ways to wear different hats,unknown,7,Dynamic Programming,Bitmask DP,D03:A1000-0492,I-A0809|I-A0381,go hat by hat and keep a mask of people already wearing one,,
+I-A0492,Ways to wear different hats,technique,7,Dynamic Programming,Bitmask DP,D03:A1000-0492,I-A0809|I-A0381,go hat by hat and keep a mask of people already wearing one,,"Count ways to give each person a different hat they like: go through the hats one by one, keeping which people already have one as a bit set."
 I-A0493,Minimum XOR sum pairing,problem,7,Dynamic Programming,Bitmask DP,D03:A1000-0493,I-A0483,,,"Pair each item of one row with one item of another so the sum of XORs is least: with few items, a table over the set of second-row items already used."
 I-A0494,Maximum students taking exam,problem,7,Dynamic Programming,Bitmask DP,D03:A1000-0494,I-A0809|I-A0421,row by row DP where a mask is one row's seating checked against the row above,,
 I-A0495,Broken profile tiling,technique,7,Dynamic Programming,Bitmask DP,D03:A1000-0495,I-A0496,,,"Fill a grid one cell at a time, keeping as state only the cells along the edge between the filled part and the rest, coded as a mask, so the table stays small."
@@ -992,7 +992,7 @@ I-A0990,PCA via SVD,unknown,19,Miscellaneous,ML & Modern Algorithms,D03:A1000-09
 I-A0991,Linear regression normal equation,unknown,19,Miscellaneous,ML & Modern Algorithms,D03:A1000-0991,,,,
 I-A0992,Logistic regression,unknown,19,Miscellaneous,ML & Modern Algorithms,D03:A1000-0992,,,,
 I-A0993,Perceptron,unknown,19,Miscellaneous,ML & Modern Algorithms,D03:A1000-0993,,,,
-I-A0994,Viterbi for HMM,unknown,19,Miscellaneous,ML & Modern Algorithms,D03:A1000-0994,,,,
+I-A0994,Viterbi for HMM,technique,19,Miscellaneous,ML & Modern Algorithms,D03:A1000-0994,I-L0056|I-L0052|I-L0042,"table over step and node keeping the best score reaching each node, plus which node it came from, then trace back from the best end",,"The best sequence of hidden states for a run of observations: a table over time and state keeps the best score to each state and where it came from, then traces back."
 I-A0995,Expectation maximization,unknown,19,Miscellaneous,ML & Modern Algorithms,D03:A1000-0995,,,,
 I-A0996,Attention softmax,unknown,19,Miscellaneous,ML & Modern Algorithms,D03:A1000-0996,,,,
 I-A0997,Beam search,unknown,19,Miscellaneous,ML & Modern Algorithms,D03:A1000-0997,,,,

@@ -1,0 +1,13 @@
+# Duet walk session 6, round 7: simulations, mostly a loop that does what the rules say
+PROBLEM 2257 | I-L0028 | structure | I-L0044 I-L0012 | high | mark guards and walls in a grid, sweep each guard's four lines until a wall or guard stops them, then count the cells left unmarked
+PROBLEM 2293 | I-L0028 | constraint | I-L0026 I-L0045 I-L0005 | high | halve the row again and again; new place i takes the smaller of the pair 2i and 2i plus 1 when i is even and the larger when it is odd
+PROBLEM 2934 | I-L0033 | constraint | I-L0005 I-L0042 | high | try both cases, last items kept or swapped; in each, count the places whose items must swap to stay under the two last items, failing if neither order works, and keep the fewer swaps
+PROBLEM 3100 | I-L0028 | constraint | I-L0005 | high | drink every full bottle, then trade empties for one full bottle at a time while the trade price allows, raising the price by one after each trade
+PROBLEM 3175 | I-L0033 | constraint | I-W0015 I-L0042 | high | the current winner meets each next player in turn; count its streak and stop when it reaches k; if no one gets there the strongest player wins
+PROBLEM 3248 | I-L0028 | constraint | I-L0045 | high | keep the row and column, move one cell for each command, and give the final cell as row times n plus column
+PROBLEM 3433 | I-L0028 | combo | I-A0111 I-W0016 I-L0043 | high | sort the events by time with going offline first at equal times, keep each user's back-online time, and add a mention per named user, per online user or per user
+PROBLEM 3522 | I-L0028 | constraint | I-L0043 I-L0012 | high | follow the instructions from the first, adding to the score or jumping, and stop when the place leaves the row or a place is visited a second time
+PROBLEM 3561 | I-W0023 | constraint | I-L0030 | high | push each letter unless it is next to the top letter in the alphabet, with z and a counted as neighbours, in which case pop the top
+PROBLEM 3612 | I-L0028 | constraint | I-L0047 I-A0046 | high | build the result as a stack of letters: a letter is pushed, the delete sign pops, the copy sign doubles the result and the reverse sign reverses it in place
+PROBLEM 3616 | I-L0042 | constraint | I-L0025 | low | title only (premium): guessed as walking the students in order, keeping the best so far, and counting how many times a better one replaces it
+PROBLEM 3792 | I-L0028 | constraint | I-L0003 I-L0030 | low | title only (premium): guessed as building blocks of growing length, multiplying each block's numbers and adding the products, with the remainder taken at each step

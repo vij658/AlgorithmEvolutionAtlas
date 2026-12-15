@@ -528,3 +528,181 @@ I-A0537,I-A0381,
 I-A0538,I-A0778|I-A0381,a state's expected cost is its step cost plus the probability-weighted expectations of its next states
 I-A0539,I-A0538|I-A0788,when states loop write each expectation as a linear equation and solve the system together
 I-A0540,I-A0765|I-A0381,count over sets of broken conditions with alternating signs and get each term by DP
+I-A0541,I-A0551|I-A0790,Transitions take the minimum of linear functions; keep their lower hull and query it per state
+I-A0542,I-A0252|I-A0541,Segment tree over x where each node keeps the line that wins at its midpoint
+I-A0543,I-A0551|I-A0084,Best split points move monotonically; solve the middle state then recurse on halves with narrowed split ranges
+I-A0544,I-A0461,
+I-A0545,I-A0012|I-A0551,Each state takes the best of a sliding range of earlier states; a monotonic deque gives it in O(1)
+I-A0546,I-A0861|I-A0551,Store a convex piecewise-linear DP function by its breakpoints in heaps so shifts and adds stay cheap
+I-A0547,I-A0071|I-A0551,Swap the count limit for a per-item penalty; binary search the penalty until the optimum uses exactly K
+I-A0548,I-A0543,
+I-A0549,I-A0404,
+I-A0550,I-A0421,
+I-A0551,I-A0381,
+I-A0552,I-A0551|I-A0600,Memoized recursion that also cuts branches whose bound cannot beat the best answer so far
+I-A0553,I-A0809|I-A0061,Enumerate subsets of each half; sort one side and match each from the other by binary search
+I-A0554,I-A0787|I-A0381,Write one linear DP step as a matrix and raise it to the nth power
+I-A0555,I-A0554|I-A0751,Find the shortest linear recurrence from terms by correcting with earlier discrepancies using modular division
+I-A0556,I-A0383,
+I-A0557,I-A0882|I-A0390,Each transition needs the best over a value or index range; a segment tree answers it in log time
+I-A0558,I-A0111|I-A0390,Sort items so every dependency comes earlier; then fill the DP in that order
+I-A0559,I-A0839|I-A0884,Finished left-half states update right-half states in a divide and conquer pass with a Fenwick tree
+I-A0560,I-A0809|I-A0421,Fill the grid cell by cell keeping the frontier's filled cells as a bitmask state
+I-A0561,,
+I-A0562,I-A0561,
+I-A0563,,
+I-A0564,I-A0563,
+I-A0565,I-A0561,
+I-A0566,I-A0565,
+I-A0567,I-A0566|I-A0562,Each number used at most once; sort and skip equal siblings so no combination repeats
+I-A0568,I-A0565,
+I-A0569,,
+I-A0570,I-A0141,
+I-A0571,I-A0561|I-A0702,Cut the next piece only where it is a palindrome and recurse on the remaining suffix
+I-A0572,I-A0579,
+I-A0573,,
+I-A0574,I-A0045,
+I-A0575,I-A0563,
+I-A0576,I-A0566|I-A0747,Divisors act as the coins; recurse with nondecreasing factors whose product reaches n
+I-A0577,I-A0565|I-A0801,Choose which LEDs are lit
+I-A0578,I-A0579,
+I-A0579,I-A0561,
+I-A0580,I-A0579|I-A0146,Try each operator between split numbers
+I-A0581,I-A0563,
+I-A0582,I-A0581,
+I-A0583,I-A0280,
+I-A0584,I-A0583|I-A0721,Walk the grid once following a trie of all words; drop paths with no matching prefix
+I-A0585,I-A0280,
+I-A0586,I-A0280,
+I-A0587,I-A0261,
+I-A0588,I-A0363,
+I-A0589,I-A0561,
+I-A0590,I-A0589,
+I-A0591,I-A0590,
+I-A0592,I-A0141|I-A0561,Count the extra brackets
+I-A0593,I-A0280|I-A0587,Grid DFS that counts only walks covering every free cell exactly once
+I-A0594,I-A0563,
+I-A0595,I-A0582,
+I-A0596,I-A0563,
+I-A0597,I-A0582,
+I-A0598,I-A0561,
+I-A0599,I-A0598,
+I-A0600,I-A0561,
+I-A0601,I-A0118,
+I-A0602,I-A0601|I-A0861,Sort by start and reuse the room that frees earliest; a min-heap tracks end times
+I-A0603,I-A0029,
+I-A0604,I-A0111|I-A0321,Take jobs by profit and drop each into its latest free slot found with union-find
+I-A0605,I-A0601|I-A0383,Greedy fails with weights; sort by end and take or skip each job using the last compatible one
+I-A0606,I-A0643,
+I-A0607,I-A0040,
+I-A0608,I-A0039,
+I-A0609,I-A0039,
+I-A0610,,
+I-A0611,I-A0627,
+I-A0612,I-A0001,
+I-A0613,I-A0111,
+I-A0614,I-A0111,
+I-A0615,I-A0030,
+I-A0616,I-A0111,
+I-A0617,I-A0111,
+I-A0618,I-A0606,
+I-A0619,I-A0617,
+I-A0620,I-A0029,
+I-A0621,I-A0625,
+I-A0622,I-A0323|I-A0632,Cut property: the lightest edge across a cut is safe; swap it into any optimal tree to prove it
+I-A0623,I-A0324|I-A0632,The lightest edge leaving the grown tree crosses a cut; swapping it into an optimal tree proves it safe
+I-A0624,I-A0281,
+I-A0625,I-A0861,
+I-A0626,I-A0741,
+I-A0627,,
+I-A0628,I-A0627|I-A0392,Greedy is optimal only when it matches the DP minimum; search for a counterexample up to a bound
+I-A0629,I-A0112,
+I-A0630,I-A0155,
+I-A0631,I-A0149,
+I-A0632,I-A0601,
+I-A0633,I-A0632|I-A0323,Independent sets with the exchange property make greedy by weight optimal; Kruskal is the graph case
+I-A0634,,
+I-A0635,I-A0366,
+I-A0636,I-A0363,
+I-A0637,I-A0861|I-A0608,Drive while fuel lasts; when stuck refuel from the largest station already passed using a max-heap
+I-A0638,I-A0858,
+I-A0639,,
+I-A0640,I-A0039,
+I-A0641,,
+I-A0642,I-A0704|I-A0643,Key each word by its sorted letters or letter counts and group words under that key
+I-A0643,,
+I-A0644,I-A0641,
+I-A0645,I-A0022,
+I-A0646,I-A0641,
+I-A0647,I-A0646,
+I-A0648,I-A0643,
+I-A0649,I-A0641|I-A0008,Keep each value's last index or a set of the last k values; check the distance on a repeat
+I-A0650,I-A0002,
+I-A0651,I-A0641,
+I-A0654,I-A0674,
+I-A0655,I-A0654,
+I-A0656,I-A0641|I-A0062,Map each key to its values in time order and answer a lookup by searching for the latest earlier time
+I-A0657,I-A0104,
+I-A0658,I-A0641,
+I-A0659,I-A0643|I-A0021,Count edge positions as prefix sums across rows; cut where the most edges line up
+I-A0660,I-A0009|I-A0641,Grow the window; on a repeat move the left edge past that character's last index kept in a map
+I-A0661,I-A0662|I-A0008,Slide a fixed window and update its polynomial hash in O(1) by dropping the left term and adding the right
+I-A0662,,
+I-A0663,I-A0675,
+I-A0664,I-A0655,
+I-A0665,I-A0664,
+I-A0666,I-A0675,
+I-A0667,I-A0654|I-A0062,Put servers and keys on a hash ring; a key goes to the next server clockwise found by binary search
+I-A0668,I-A0960|I-A0674,Two levels: hash into buckets then give each bucket its own collision-free table sized to its count squared
+I-A0669,I-A0670,
+I-A0670,I-A0960,
+I-A0671,I-A0960|I-A0808,Sum signed bits of feature hashes into one fingerprint; similar texts end up a few bits apart
+I-A0672,I-A0960|I-A0643,Several rows of hashed counters; the smallest counter over the rows bounds an item's frequency from above
+I-A0673,I-A0960|I-A0816,Track the longest run of trailing zeros of hashed values per register; combine registers to estimate distinct count
+I-A0674,,
+I-A0675,,
+I-A0676,I-A0675,
+I-A0677,I-A0803|I-A0960,Give each piece and square a random number; XOR them so a move updates the position hash in O(1)
+I-A0678,I-A0183,
+I-A0679,I-A0662,
+I-A0680,I-A0236,
+I-A0681,,
+I-A0682,I-A0681,
+I-A0683,I-A0681,
+I-A0684,I-A0661|I-A0681,Compare each window's hash with the pattern's and check characters directly only when the hashes are equal
+I-A0685,I-A0681,
+I-A0686,I-A0685,
+I-A0687,I-A0721|I-A0682,Build a trie of all patterns and add KMP-style failure links computed in BFS order
+I-A0688,I-A0111,
+I-A0689,I-A0688,
+I-A0690,I-A0734|I-A0682,Merge suffix trie states with equal end-position sets; add suffix links online one character at a time
+I-A0691,I-A0731|I-A0734,Compress the suffix trie's single-child chains into labelled edges; Ukkonen builds it online with suffix links
+I-A0692,I-A0716,
+I-A0693,I-A0682,
+I-A0694,I-A0682|I-A0702,Run the prefix function on the string plus a separator plus its reverse; the last value is the palindromic prefix
+I-A0695,I-A0693,
+I-A0696,I-A0682,
+I-A0697,,
+I-A0698,I-A0688,
+I-A0699,I-A0783|I-A0681,Score mismatches as sums of products with wildcards as zero; FFT convolution gives every alignment's score at once
+I-A0700,I-A0681|I-A0809,Keep which pattern prefixes still match as bits and update them all with one shift and AND per character
+I-A0701,I-A0046,
+I-A0702,I-A0001,
+I-A0703,,
+I-A0704,I-A0643,
+I-A0705,I-A0704|I-A0008,Slide a pattern-length window updating letter counts; report windows whose counts equal the pattern's
+I-A0706,I-A0003,
+I-A0707,,
+I-A0708,I-A0627,
+I-A0709,,
+I-A0710,,
+I-A0711,,
+I-A0712,I-A0711,
+I-A0713,,
+I-A0714,I-A0681,
+I-A0715,I-A0706,
+I-A0716,I-A0702,
+I-A0717,I-A0646,
+I-A0718,I-A0714,
+I-A0719,,
+I-A0720,I-A0702,

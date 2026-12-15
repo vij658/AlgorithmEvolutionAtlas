@@ -1,0 +1,13 @@
+# Duet walk session 4, round 1: frequency tables
+PROBLEM 2347 | I-A0643 | constraint | I-L0005 I-L0009 | high | five equal suits is a flush; otherwise count the ranks and the largest count picks three of a kind, pair or high card
+PROBLEM 2404 | I-A0643 | constraint | I-L0026 I-L0042 | high | count only the even values, then keep the most frequent, the smaller value on a tie
+PROBLEM 2451 | I-A0643 | combo | I-L0017 I-L0002 I-A0654 | high | turn each word into its row of neighbour differences, count the rows, and return the word whose row occurs once
+PROBLEM 2506 | I-A0643 | combo | I-L0008 I-W0005 I-A0654 | high | each word becomes the set of its letters as a 26-bit mask; equal masks are similar, so a mask seen c times gives c(c-1)/2 pairs
+PROBLEM 2784 | I-A0643 | constraint | I-L0042 I-L0005 | high | with n the largest value and length n plus 1, every value 1 to n minus 1 must occur once and n twice
+PROBLEM 3005 | I-A0643 | constraint | I-L0042 I-L0001 | high | count each value, find the top count, and add up the counts that equal it
+PROBLEM 3046 | I-A0643 | constraint | I-L0021 I-L0005 | high | two halves of distinct items can hold at most two copies of a value, so it works exactly when no count passes two
+PROBLEM 3184 | I-A0641 | constraint | I-L0030 I-L0043 | high | keep counts of hours mod 24; each hour pairs with the earlier hours whose remainder completes it to a multiple of 24
+PROBLEM 3238 | I-A0643 | constraint | I-L0044 I-L0005 | high | count picks per player and colour in a small grid; player i wins when some colour count is above i
+PROBLEM 3396 | I-A0643 | combo | I-L0032 I-W0012 | high | scan from the right with a seen table; the first repeat at index i means the prefix up to i must go, three at a time
+PROBLEM 3438 | I-A0643 | constraint | I-L0017 I-L0005 | high | count the digits, then return the first neighbouring pair of different digits where each digit d occurs exactly d times
+PROBLEM 3442 | I-A0643 | constraint | I-L0026 I-L0042 | high | count the letters; the answer is the largest odd count minus the smallest even count

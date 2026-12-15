@@ -1,0 +1,16 @@
+# Duet walk session 4, round 5: runs, local updates, grids and best-so-far tables
+MEANS I-A0039 | Store at every place the largest (or smallest) item seen so far, once from the left and once from the right, so any place can ask about everything on either side.
+KIND I-A0039 | technique
+DECOMPOSE I-A0039 | I-L0042 I-L0015 I-L0032 | write the running best into a box at every place, in a pass from each end
+PROBLEM 2526 | I-W0015 | constraint | I-L0005 | high | keep the length of the current run of the given value; answer yes once it reaches k
+PROBLEM 2660 | I-L0028 | constraint | I-L0010 I-L0045 | high | add each roll, doubled when either of the two rolls before it was a ten, then compare the two totals
+PROBLEM 2672 | I-L0025 | constraint | I-L0005 I-L0045 | high | keep the count of equal neighbours; on each recolour take away the old matches with both neighbours and add the new ones
+PROBLEM 2683 | I-A0803 | structure | | high | each original bit is used in exactly two of the given xors, so a valid start exists exactly when they all xor to zero
+PROBLEM 3030 | I-L0028 | structure | I-L0044 I-L0004 I-L0005 | medium | check every 3 by 3 region for small neighbour gaps, add its floor average to each of its cells, then average per cell
+PROBLEM 3071 | I-A0643 | combo | I-L0044 I-L0045 | high | count the values 0, 1 and 2 on the Y and off it, then try the six ways to pick one value for each part
+PROBLEM 3147 | I-L0056 | constraint | I-L0042 I-L0045 | high | from the right, each place's total is its energy plus the total k steps on; keep the best start
+PROBLEM 3159 | I-L0032 | constraint | I-L0015 | high | one scan writes down where the value occurs; each query reads its place from that list or says there is none
+PROBLEM 3195 | I-L0042 | structure | I-L0044 I-L0003 | high | keep the smallest and largest row and column holding a one; the area is height times width
+PROBLEM 3350 | I-W0015 | combo | I-L0042 I-L0004 | high | lengths of rising runs; best is the larger of half a run and the smaller of two touching runs
+PROBLEM 3440 | I-A0039 | combo | I-L0002 I-L0042 | high | list the gaps; moving one meeting joins its two neighbouring gaps, plus its own length when a gap elsewhere, found from best-so-far tables of gaps on each side, can hold it
+PROBLEM 3531 | I-L0042 | combo | I-A0654 | high | per row keep the least and greatest column, per column the least and greatest row; a building strictly inside both is covered

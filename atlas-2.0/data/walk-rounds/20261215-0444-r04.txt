@@ -1,0 +1,21 @@
+# Duet walk session 4, round 4: running totals, prefix tables and rings of a grid
+MEANS I-A0803 | Find the one item without a partner by xoring every item together: equal pairs cancel to zero and only the lone item is left.
+KIND I-A0803 | technique
+DECOMPOSE I-A0803 | I-L0008 I-L0020 I-L0033 | a value xored with itself is zero and xor can be regrouped, so in one pass every pair cancels
+MEANS I-A0038 | Answer xor over any stretch from a table of running xors: xoring the value up to its end with the value just before it leaves only the stretch.
+KIND I-A0038 | technique
+MEANS I-A0047 | Visit a grid ring by ring from the outside in: walk the top row, the right column, the bottom row and the left column, then step every border in by one.
+KIND I-A0047 | technique
+DECOMPOSE I-A0047 | I-L0044 I-L0045 I-L0028 | four walks around the edge, then the top, bottom, left and right limits each move one step inward
+PROBLEM 1177 | I-W0026 | combo | I-A0021 I-L0004 | high | prefix counts per letter give each substring's odd letters; replacing half of them, k or fewer, makes a palindrome
+PROBLEM 1352 | I-A0021 | structure | I-L0003 I-L0004 | high | keep running products and start over at a zero; the last k product is the last entry divided by the one k back, or zero if a zero lies inside
+PROBLEM 1653 | I-L0033 | combo | I-L0042 I-L0029 | high | for each cut, deletions are the b letters before it plus the a letters after it; keep running counts and the best cut
+PROBLEM 1685 | I-A0021 | constraint | I-L0003 I-L0029 | high | in a sorted row, the gaps to the left sum to value times count minus the left total, and to the right the right total minus value times count
+PROBLEM 1732 | I-L0042 | constraint | I-L0025 | high | add each gain to a running height and keep the highest height seen, starting at zero
+PROBLEM 1769 | I-L0033 | combo | I-L0025 I-L0001 | high | one pass each way, carrying how many balls lie behind and how many moves they cost so far
+PROBLEM 1894 | I-L0033 | constraint | I-L0004 | high | the total use per round goes into k some number of times; scan the remainder until a student cannot cover it
+PROBLEM 1895 | I-A0021 | structure | I-L0044 I-W0003 | high | prefix sums along rows, columns and both diagonals; try square sizes from large to small and check every corner
+PROBLEM 1914 | I-A0047 | combo | I-L0004 I-L0045 | high | read each ring into a row, shift it by k mod its length, and write it back around the ring
+PROBLEM 2109 | I-L0032 | constraint | I-L0005 | high | scan the text while a second finger runs over the sorted space positions, adding a space when they meet
+PROBLEM 2433 | I-A0038 | constraint | | high | each original item is the running xor at its place xored with the one before it
+PROBLEM 2482 | I-L0044 | constraint | I-L0025 I-L0003 I-L0002 | high | count ones per row and per column; each cell's value is twice those two counts minus the row length and the column length

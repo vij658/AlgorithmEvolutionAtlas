@@ -1,0 +1,15 @@
+# Duet walk session 4, round 8: strings read in runs and in chunks
+MEANS I-A0706 | Shorten a text by writing each run of one repeated letter as the letter and how many times it repeats.
+DECOMPOSE I-A0706 | I-W0015 I-L0032 | scan the text run by run and write each run as its length and its letter
+PROBLEM 2414 | I-W0015 | constraint | I-L0017 | high | the run grows while each letter is the one right after the letter before it in the alphabet
+PROBLEM 2586 | I-L0033 | constraint | I-L0010 | high | count the words in the range that start and end with a vowel
+PROBLEM 3163 | I-A0706 | constraint | I-L0005 | high | write each run as its count then its letter, cutting runs longer than nine into pieces
+PROBLEM 3210 | I-L0045 | constraint | I-L0004 | high | each letter is replaced by the one k places later, wrapping round by taking the place mod the length
+PROBLEM 3271 | I-L0030 | combo | I-L0017 I-L0045 | high | cut into pieces of length k, add the letters' values in each piece, and turn the sum mod 26 back into a letter
+PROBLEM 3324 | I-L0028 | constraint | I-L0017 | high | for each letter of the target add an a and step it up to the letter, writing down the screen after every key
+PROBLEM 3744 | I-L0045 | constraint | I-L0028 | low | title only (premium): guessed as finding which piece of the expansion holds place k without building it
+PROBLEM 3746 | I-A0643 | constraint | I-L0002 | medium | balanced pieces can always be removed until one letter is left over, so the answer is the gap between the two letter counts
+PROBLEM 3758 | I-W0016 | combo | I-A0654 | medium | title only (premium): split into words and look each number word up in a table of digits
+PROBLEM 3775 | I-W0016 | combo | I-A0046 I-L0010 | medium | count the vowels of the first word, then reverse in place every later word with the same count
+PROBLEM 3884 | I-A0001 | constraint | I-L0012 | medium | move one finger from each end toward the middle and stop at the first place where the two letters match
+PROBLEM 4071 | I-L0030 | constraint | I-L0042 | low | title only: guessed as dial turns counted modulo ten, taking the shorter way round for each digit

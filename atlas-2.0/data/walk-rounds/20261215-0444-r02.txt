@@ -1,0 +1,16 @@
+# Duet walk session 4, round 2: frequency tables, and the first unique item
+MEANS I-A0648 | Find the first item that occurs only once: count every item in one pass, then scan again in order and stop at the first item whose count is one.
+KIND I-A0648 | technique
+DECOMPOSE I-A0648 | I-A0643 I-L0032 I-L0012 | count everything first, then a second scan in the original order stops at the first count of one
+PROBLEM 3471 | I-A0643 | combo | I-L0042 I-A0008 | high | only the first and last values can sit in exactly one window of size k (any k between 1 and n), so check those two counts and keep the larger valid one
+PROBLEM 3541 | I-A0643 | constraint | I-L0042 I-L0009 | high | count the letters; add the top vowel count and the top consonant count
+PROBLEM 3581 | I-A0643 | combo | I-L0027 I-L0026 | low | title only (premium): guessed as spelling the number's digits as words and counting letters that occur an odd number of times
+PROBLEM 3662 | I-A0643 | constraint | I-L0005 I-L0032 | low | title only (premium): guessed as counting the letters, then keeping in order those whose count passes the test
+PROBLEM 3663 | I-A0643 | combo | I-L0027 I-L0042 | high | peel off the digits and count them; return the digit with the smallest count present, the smaller digit on a tie
+PROBLEM 3692 | I-A0643 | constraint | I-L0042 | medium | count letters, then count how many letters share each count; the count shared by most letters wins, the larger count on a tie
+PROBLEM 3712 | I-A0643 | constraint | I-L0040 I-L0003 | medium | count each value; every value whose count is a multiple of k adds value times count
+PROBLEM 3852 | I-A0643 | constraint | I-L0005 I-L0042 | low | title only: guessed as counting values and choosing the smallest two values whose counts differ
+PROBLEM 3866 | I-A0648 | constraint | I-L0026 | medium | count the even values, then scan in order and return the first even value counted once
+PROBLEM 3917 | I-A0643 | constraint | I-L0026 | low | title only: guessed as counting odd and even items so each index can be matched against those of the other parity
+PROBLEM 3921 | I-A0643 | constraint | I-L0028 I-L0005 | low | title only: guessed as counting and checking each score against the rules
+PROBLEM 3945 | I-A0643 | combo | I-L0027 I-L0001 | low | title only: guessed as counting the digits and adding up a score from the counts

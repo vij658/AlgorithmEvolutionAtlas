@@ -954,7 +954,7 @@ public class Layer2Problems {
     // asks: hydrogen and oxygen threads arrive in any order; let them pass in groups of two hydrogens and one oxygen.
     public static String lc1117BuildingH2o(String water) {
         StringBuffer out = new StringBuffer();
-        Layer2.Slots hydrogen = new Layer2.Slots(2), ready = new Layer2.Slots(0);
+        Layer2.Slots hydrogen = new Layer2.Slots(2), ready = new Layer2.Slots(0), oxygen = new Layer2.Slots(1);
         int hs = Layer1.countWhere(water.length(), i -> water.charAt(i) == 'H');
         List<Thread> ts = new ArrayList<>();
         for (char c : water.toCharArray()) {
@@ -964,8 +964,9 @@ public class Layer2Problems {
                 ready.give();                                              // one hydrogen waiting for its oxygen
             }));
             else ts.add(new Thread(() -> {
-                try { ready.take(); ready.take(); } catch (InterruptedException e) { return; }
+                try { oxygen.take(); ready.take(); ready.take(); } catch (InterruptedException e) { return; }   // one oxygen at a time, or two could each hold one hydrogen and wait forever
                 out.append('O');
+                oxygen.give();
                 hydrogen.give();                                           // the molecule is done: two new hydrogens may enter
                 hydrogen.give();
             }));

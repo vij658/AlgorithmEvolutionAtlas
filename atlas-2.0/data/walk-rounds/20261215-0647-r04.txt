@@ -1,0 +1,22 @@
+# Round 4: two fingers on a sorted row, and the sums built on them.
+REVISE I-A0006 | I-A0084 I-A0001 | fix the first value, then look for the pair on the sorted rest with two fingers, skipping repeated values | the pair search with two fingers only works on a sorted row, so sorting is a parent too
+MEANS I-A0006 | Find triples with a given sum: sort, fix each value in turn, and look for the other two among the values after it with two fingers moving inward.
+KIND I-A0006 | technique
+MEANS I-A0007 | Find quadruples with a given sum: sort, fix the first value, and solve three-sum on the rest, skipping repeated values at every level.
+KIND I-A0007 | technique
+MEANS I-A0005 | Two walls hold water up to the shorter one; start with the widest pair and always move the shorter wall inward, since only that can find a taller limit.
+DECOMPOSE I-A0020 | I-L0046 I-L0032 I-L0005 | three fingers split the row into small, middle, unread and large zones, and each step swaps one unread item into its zone
+MEANS I-A0020 | Sort a row of three kinds of values in one pass: swap small values to the front and large ones to the back while a middle finger reads.
+KIND I-A0020 | technique
+PROBLEM 3318 | I-A0008 | combo | I-A0643 I-A0111 | high | for each window count the values, order them by count and then by value, and add count times value for the top x
+PROBLEM 11 | I-A0005 | anchor | I-L0003 I-L0042 | high | width times the shorter wall, best kept as the fingers move
+PROBLEM 15 | I-A0006 | anchor | I-L0001 | high | target zero, repeated triples skipped
+PROBLEM 16 | I-A0006 | constraint | I-L0042 I-L0002 | high | no exact target needed: keep the sum whose distance to the target is smallest
+PROBLEM 18 | I-A0007 | anchor | I-L0006 | high | sums can overflow a 32-bit integer
+PROBLEM 75 | I-A0020 | anchor | I-L0005 | high | the three kinds are the values 0, 1 and 2; counting them is the simpler two-pass way
+PROBLEM 80 | I-A0003 | constraint | I-L0045 | high | write an item only when it differs from the item two places back in the kept part, so each value keeps at most two copies
+PROBLEM 167 | I-A0001 | anchor | I-L0001 | high | sum too small moves the left finger right, too large moves the right finger left
+PROBLEM 259 | I-A0006 | constraint | I-L0002 | high | premium, title only: when a triple's sum is below the target, every right finger between the two also works, so count them all at once
+PROBLEM 360 | I-A0001 | structure | I-L0003 I-L0009 | high | premium, title only: a parabola's largest values sit at the ends of a sorted input, so fill the answer from the back or the front with two fingers depending on the sign of the square term
+PROBLEM 369 | I-L0036 | structure | I-L0049 | high | premium, title only: find the last node that is not nine, add one to it and zero every node after it; add a new head if all are nine
+PROBLEM 611 | I-A0006 | constraint | I-L0001 I-L0005 | high | sort, fix the largest side, and count pairs whose sum exceeds it with two fingers moving inward

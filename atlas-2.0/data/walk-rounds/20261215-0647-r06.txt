@@ -1,0 +1,16 @@
+# Round 6: pairing from the ends, middle of a list, and sorting by sign or pivot in one pass.
+DECOMPOSE I-A0060 | I-L0033 I-L0045 | two write fingers, one stepping through the even places and one through the odd places
+MEANS I-A0060 | Lay out positives and negatives alternately in one pass: positives go to the next even place and negatives to the next odd place, each keeping its order.
+KIND I-A0060 | technique
+PROBLEM 1877 | I-A0001 | constraint | I-A0084 I-L0042 | high | sort, pair the smallest with the largest moving inward, and keep the largest pair sum
+PROBLEM 1885 | I-A0001 | combo | I-A0084 I-L0002 | medium | premium, title only: the pair condition reduces to two differences adding above zero, so sort the differences and count pairs with two fingers
+PROBLEM 2095 | I-A0127 | constraint | I-L0016 | high | let the fast walker start one step ahead so the slow one stops just before the middle, then unlink the middle
+PROBLEM 2130 | I-A0127 | combo | I-A0121 I-L0042 | high | find the middle, reverse the second half, and add the two halves node by node, keeping the largest sum
+PROBLEM 2149 | I-A0060 | anchor | I-L0005 | high | equal numbers of positives and negatives, starting with a positive
+PROBLEM 2161 | I-L0033 | constraint | I-L0005 | high | the order must be kept, so collect the smaller, equal and larger values in three passes or three lists and join them
+PROBLEM 2181 | I-L0049 | constraint | I-L0025 | high | walk the list adding values, and at each zero close the sum into a new node and start again
+PROBLEM 2330 | I-A0702 | constraint | I-L0025 | medium | premium, title only: count the mismatched pairs from the two ends; two or fewer can be fixed
+PROBLEM 2332 | I-L0028 | combo | I-A0084 I-A0019 I-A0654 | high | sort buses and passengers, fill each bus in order with a finger on the passengers, then step back from the last bus's last useful time past times already taken
+PROBLEM 2337 | I-A0019 | structure | I-L0005 I-L0012 | high | a finger in each string skips blanks; the letters must match in order, an L may only move left and an R only right
+PROBLEM 2393 | I-W0015 | constraint | I-L0025 | medium | premium, title only: the length of the increasing run ending at each place is the number of such subarrays ending there; add them up
+PROBLEM 2461 | I-A0008 | combo | I-A0643 I-L0042 | high | slide a window of k with a count of each value and a running sum; a window counts when its number of distinct values is k

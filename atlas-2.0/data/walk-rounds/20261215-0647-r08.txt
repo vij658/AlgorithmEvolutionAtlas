@@ -1,0 +1,13 @@
+# Round 8: prefix sums in one and two dimensions, difference arrays, and running-total lookups.
+PROBLEM 4127 | I-A0021 | combo | I-L0042 | low | reasoned from the title only: prefix sums give the revenue of any stretch, and the best choice is kept as the stretches are tried
+PROBLEM 363 | I-A0026 | combo | I-A0062 I-L0042 | high | fix a pair of rows, collapse the columns into one row of sums, and for each running total find the smallest earlier total at least the current minus k in a sorted list; a balanced tree makes inserts fast
+PROBLEM 798 | I-A0027 | structure | I-L0030 | high | each value scores for one stretch of rotations, wrapping around, so add one over that stretch in a difference array and take the rotation with the highest total
+PROBLEM 995 | I-A0027 | constraint | I-L0026 I-L0012 | high | go left to right and flip whenever the current bit, after the flips still covering it, is zero; mark where each flip ends so its effect stops there
+PROBLEM 1074 | I-A0022 | combo | I-A0026 | high | fix a pair of rows, collapse each column between them to a sum, and count stretches of columns with the target sum through a table of running totals
+PROBLEM 1526 | I-A0027 | structure | I-L0002 I-L0025 | high | every rise from one value to the next needs that many new operations, so the answer is the first value plus every positive rise
+PROBLEM 1542 | I-A0022 | structure | I-W0026 I-W0030 I-L0008 | high | keep the odd-or-even pattern of digit counts as a ten-bit mask; record the first place of each mask and look for the same mask or one differing in a single bit
+PROBLEM 1788 | I-A0021 | combo | I-A0654 I-L0042 | medium | premium, title only: a garden must start and end with the same value, and every positive value between them adds; keep prefix sums of positives and the first place of each value
+PROBLEM 1840 | I-A0039 | constraint | I-A0084 I-L0042 | high | sort the limits, tighten them from the left and then from the right by distance, and find the tallest peak that fits between each pair of neighbouring limits
+PROBLEM 2025 | I-A0022 | constraint | I-A0643 I-L0042 | high | count each split's difference of left and right sums on both sides of each place; changing one value shifts every later difference by the same amount, so look it up in the two tables
+PROBLEM 2106 | I-A0021 | combo | I-A0009 I-L0042 | high | the walk goes left then right or right then left; slide a window over fruit positions whose two ends can both be reached in k steps, summing with prefix sums
+PROBLEM 2132 | I-A0026 | combo | I-A0027 | high | two-dimensional prefix sums say where a stamp fits with no blocked cell; mark each fit in a two-dimensional difference array and check every empty cell is covered

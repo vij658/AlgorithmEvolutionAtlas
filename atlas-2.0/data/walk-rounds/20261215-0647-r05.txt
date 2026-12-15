@@ -1,0 +1,15 @@
+# Round 5: fingers on sorted rows, counted with prefix sums and powers of two.
+MEANS I-A0032 | Intersect two sorted lists of separate intervals: keep a finger in each, output the overlap of the two current intervals, and advance the one that ends first.
+KIND I-A0032 | technique
+PROBLEM 923 | I-A0643 | combo | I-W0003 I-L0003 I-L0030 | high | values are small, so count each value, try every pair of values with the third fixed by the target, and multiply the counts, choosing two or three alike when values repeat
+PROBLEM 948 | I-A0001 | constraint | I-A0084 I-L0042 | high | sort; buy a point with the cheapest token when power allows, otherwise sell a point for the largest token, keeping the best score seen
+PROBLEM 1498 | I-A0001 | combo | I-A0084 I-L0038 I-L0030 | high | sort; when the smallest and largest fit, every subset of the values between them with the smallest kept works, so add two to the power of the gap
+PROBLEM 1574 | I-A0019 | structure | I-L0042 I-L0005 | high | the kept part is a sorted prefix joined to a sorted suffix; walk a finger in each and keep the shortest gap where the join stays sorted
+PROBLEM 1616 | I-A0702 | combo | I-L0012 | high | match the first string's front with the second's back inward until they differ; the middle left must then read the same both ways in either string; try both orders
+PROBLEM 1658 | I-A0009 | constraint | I-L0002 | high | removing from both ends leaves a middle part, so find the longest window whose sum is the total minus x
+PROBLEM 1712 | I-A0021 | combo | I-A0062 I-A0063 I-L0030 | high | for each end of the first part, binary search the prefix sums for the range of ends of the middle part that keep the sums in order
+PROBLEM 1750 | I-A0001 | constraint | I-W0015 I-L0017 | high | while the two ends hold the same letter, move each finger past its whole run of that letter
+PROBLEM 1813 | I-A0001 | structure | I-W0016 I-A0703 | high | split both into words, match words from the front and from the back; the shorter sentence must be used up by the two matches
+PROBLEM 1855 | I-A0019 | structure | I-L0042 | high | both rows are non-increasing, so a finger in each moves only forward; keep the widest gap where the first value does not exceed the second
+PROBLEM 1861 | I-A0004 | combo | I-L0044 I-L0045 | high | in each row slide stones right past empty cells up to an obstacle, like moving items to one end, then write the grid turned a quarter
+PROBLEM 1868 | I-A0032 | structure | I-W0015 I-L0003 | medium | premium, title only: walk the two run lists with a finger each, multiply the current values over the shorter remaining run, and join neighbouring runs with the same product

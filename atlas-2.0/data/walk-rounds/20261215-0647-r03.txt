@@ -1,0 +1,20 @@
+# Round 3: matching text against a pattern, palindromic numbers, order by score, and grid simulations.
+DECOMPOSE I-A0681 | I-L0032 I-L0005 I-L0012 | at every start compare the pattern letter by letter and stop at the first mismatch
+MEANS I-A0681 | Look for a pattern in a text by trying every starting place and comparing letters one by one until a mismatch or a full match.
+KIND I-A0681 | technique
+DECOMPOSE I-A0718 | I-A0681 I-L0045 | every rotation of a string appears inside that string written twice in a row
+MEANS I-A0718 | One string is a rotation of another of the same length exactly when it appears inside the other written twice.
+KIND I-A0718 | idea
+BLOCK new:mirror-half | build palindromes from half | technique | I-L0034 I-L0027 | write the first half, then append its digits in reverse, sharing the middle digit for odd lengths | Make palindromic numbers in increasing order by counting through first halves and mirroring each one.
+PROBLEM 2098 | I-A0084 | combo | I-L0026 I-L0042 | medium | premium, title only: take the k largest; if the sum is odd, swap the smallest chosen odd for the largest unchosen even, or the smallest chosen even for the largest unchosen odd, keeping the better
+PROBLEM 2512 | I-A0111 | constraint | I-A0654 I-W0016 | high | score each report by looking its words up in the good and bad word sets, then sort by score down and id up and take k
+PROBLEM 2081 | new:mirror-half | combo | I-A0702 I-L0027 | high | make base-ten palindromes in increasing order and keep those whose base-k digits also read the same both ways, until n are found
+PROBLEM 2301 | I-A0681 | constraint | I-L0044 I-L0017 | high | mark allowed letter swaps in a table indexed by two letters; at each start a letter matches if it is equal or its swap is marked
+PROBLEM 2468 | I-W0013 | combo | I-L0028 I-L0025 I-L0012 | high | try part counts from one up; for each, the suffix lengths depend on how many part numbers have each digit length, so check whether the room left holds the message
+PROBLEM 686 | I-A0681 | combo | I-W0012 | high | repeat the first string until it is at least as long as the second, then check that and one more copy for a match; rolling hashes speed up the search
+PROBLEM 796 | I-A0718 | anchor | I-L0005 | high | equal lengths and the goal appears in the start written twice
+PROBLEM 426 | I-A0181 | structure | I-W0028 | high | premium, title only: walk the tree in order, linking each node to the one before it both ways, then join the last to the first
+PROBLEM 749 | I-L0028 | combo | I-A0280 I-A0654 I-L0042 | high | each day find every infected region and the healthy cells it threatens; wall off the region threatening the most, then let the others spread one step
+PROBLEM 2534 | I-L0028 | combo | I-W0006 | medium | premium, title only: keep those waiting to enter and to exit in two queues and step through the seconds, choosing which queue goes through by the stated priority
+PROBLEM 219 | I-A0654 | constraint | I-L0002 I-L0012 | high | remember each value's last index; a repeat within k places of it ends the search
+PROBLEM 1337 | I-A0111 | constraint | I-L0025 | high | count the soldiers in each row, then sort rows by count and then by index and take the first k; binary search can count each row faster

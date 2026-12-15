@@ -1,0 +1,19 @@
+# Session 11 round 5: binary search on the answer, scheduling by choose-or-skip, and two tree checks.
+DECOMPOSE I-A0605 | I-L0062 I-A0063 I-W0036 | sort the jobs by end, and for each job jump straight to the last job that ends before it starts
+MEANS I-A0605 | Pick jobs that do not overlap to earn the most: sort by end, and each job either is skipped or is taken on top of the best answer for the jobs that end before it starts.
+KIND I-A0605 | technique
+MEANS I-A0195 | Decide whether a binary tree is its own mirror image: compare its left part with its right part, matching each left child against the opposite right child.
+PROBLEM 878 | I-A0071 | combo | I-A0743 I-A0765 | high | guess a value; the magical numbers up to it are x div a plus x div b minus x div their lcm; halve to the smallest guess with at least n of them
+PROBLEM 1231 | I-A0071 | constraint | I-L0025 | high | guess the sweetness of the smallest piece; cut greedily whenever a piece reaches it and check there are more than k pieces; take the largest guess that works
+PROBLEM 1439 | I-W0036 | combo | I-W0003 | high | fold the rows in one by one: form every sum of the kept k smallest sums with the next row, sort them, and keep the k smallest again
+PROBLEM 1751 | I-A0605 | constraint | I-L0053 | high | the same choose-or-skip over events sorted by start, with the number of events still allowed added to the state
+PROBLEM 1889 | I-A0063 | combo | I-A0021 I-W0036 I-L0030 | high | sort the packages and keep running totals; for each supplier's sorted boxes, each box takes the packages up to it found by binary search, and the waste is box size times count minus their sum
+PROBLEM 2448 | I-W0034 | constraint | I-W0036 I-A0021 | high | the cost is a weighted distance, so the best target is a weighted median: sort by value and stop where the running cost weight reaches half the total
+PROBLEM 3231 | I-A0391 | structure | I-L0005 | medium | premium, title only: the fewest increasing pieces that cover the row equals the length of the longest non-increasing subsequence, found with the same pile and binary search method
+PROBLEM 3357 | I-A0071 | constraint | I-L0042 I-L0009 | medium | guess the largest allowed gap; the two fill values must sit near the smallest and largest neighbours of the gaps, and the check tries both on every run of blanks
+PROBLEM 3911 | I-A0071 | combo | I-A0021 | low | known by title and tags only: guess an even number and count the even numbers up to it that are not removed in the stretch with running totals; halve until the count reaches k
+PROBLEM 3971 | I-A0071 | anchor | I-L0001 | low | known by title and tags only: guess the threshold value and count how much can be taken above it; the largest workable threshold fixes the total
+PROBLEM 100 | I-A0196 | anchor | | high | compare the roots and then both pairs of children in the same way
+PROBLEM 101 | I-A0195 | anchor | I-A0196 | high | run the same-tree check on the two halves, pairing each left child with the opposite right child
+MEANS I-A0391 | Find the longest rising subsequence in n log n: keep the smallest possible last item for each length and place each new item by binary search.
+KIND I-A0391 | technique

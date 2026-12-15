@@ -193,7 +193,7 @@ I-A0191,Maximum depth,unknown,5,Trees,Tree Traversals & Recursion,D03:A1000-0191
 I-A0192,Minimum depth,unknown,5,Trees,Tree Traversals & Recursion,D03:A1000-0192,I-A0191,,,
 I-A0193,Diameter of tree,unknown,5,Trees,Tree Traversals & Recursion,D03:A1000-0193,I-A0191,,,
 I-A0194,Invert tree,unknown,5,Trees,Tree Traversals & Recursion,D03:A1000-0194,,,,
-I-A0195,Symmetric tree,problem,5,Trees,Tree Traversals & Recursion,D03:A1000-0195,I-A0196,,,
+I-A0195,Symmetric tree,problem,5,Trees,Tree Traversals & Recursion,D03:A1000-0195,I-A0196,,,"Decide whether a binary tree is its own mirror image: compare its left part with its right part, matching each left child against the opposite right child."
 I-A0196,Same tree,problem,5,Trees,Tree Traversals & Recursion,D03:A1000-0196,I-W0017|I-L0050|I-L0005,"recurse on both trees at once: two empty trees match, otherwise the roots must match and so must both pairs of children",,"Decide whether two binary trees have the same shape and the same values: compare the roots, then the left parts and the right parts the same way."
 I-A0197,Subtree of another tree,problem,5,Trees,Tree Traversals & Recursion,D03:A1000-0197,I-A0196,,,
 I-A0198,Path sum,problem,5,Trees,Tree Traversals & Recursion,D03:A1000-0198,,,,
@@ -389,7 +389,7 @@ I-A0387,Jump game DP,unknown,7,Dynamic Programming,1D Dynamic Programming,D03:A1
 I-A0388,Jump game II,problem,7,Dynamic Programming,1D Dynamic Programming,D03:A1000-0388,I-A0387,,,
 I-A0389,Maximum product subarray,problem,7,Dynamic Programming,1D Dynamic Programming,D03:A1000-0389,I-A0040|I-L0003,"keep the best and the worst product ending here, since a negative turns the worst into the best",,"The largest product of a stretch: carry both the largest and the smallest product ending here, because multiplying by a negative swaps them."
 I-A0390,Longest increasing subsequence O(n^2),problem,7,Dynamic Programming,1D Dynamic Programming,D03:A1000-0390,I-A0381,,,"The longest rising subsequence: the best length ending at each item is one more than the best among earlier smaller items, and the answer is the largest of them."
-I-A0391,LIS with binary search,unknown,7,Dynamic Programming,1D Dynamic Programming,D03:A1000-0391,I-A0390|I-A0062,keep the smallest tail for each length and place each value with a lower-bound search,,
+I-A0391,LIS with binary search,technique,7,Dynamic Programming,1D Dynamic Programming,D03:A1000-0391,I-A0390|I-A0062,keep the smallest tail for each length and place each value with a lower-bound search,,Find the longest rising subsequence in n log n: keep the smallest possible last item for each length and place each new item by binary search.
 I-A0392,Coin change (min coins),technique,7,Dynamic Programming,1D Dynamic Programming,D03:A1000-0392,I-A0382|I-L0042,"each table entry takes the best over every coin that could be the last one, so the running best joins the stair rule",,"The fewest coins that make an amount: one plus the fewest coins for what is left, taking the best over every coin that could come last."
 I-A0393,Coin change (ways),unknown,7,Dynamic Programming,1D Dynamic Programming,D03:A1000-0393,I-A0392,,,
 I-A0394,Perfect squares,problem,7,Dynamic Programming,1D Dynamic Programming,D03:A1000-0394,I-A0392,,,
@@ -603,7 +603,7 @@ I-A0601,Activity selection,unknown,9,Greedy,Scheduling & Selection,D03:A1000-060
 I-A0602,Interval partitioning,unknown,9,Greedy,Scheduling & Selection,D03:A1000-0602,,,,
 I-A0603,Minimum meeting rooms,unknown,9,Greedy,Scheduling & Selection,D03:A1000-0603,,,,
 I-A0604,Job sequencing with deadlines,unknown,9,Greedy,Scheduling & Selection,D03:A1000-0604,,,,
-I-A0605,Weighted job scheduling contrast,unknown,9,Greedy,Scheduling & Selection,D03:A1000-0605,,,,
+I-A0605,Weighted job scheduling contrast,technique,9,Greedy,Scheduling & Selection,D03:A1000-0605,I-L0062|I-A0063|I-W0036,"sort the jobs by end, and for each job jump straight to the last job that ends before it starts",,"Pick jobs that do not overlap to earn the most: sort by end, and each job either is skipped or is taken on top of the best answer for the jobs that end before it starts."
 I-A0606,Task scheduler greedy,technique,9,Greedy,Scheduling & Selection,D03:A1000-0606,I-A0643|I-L0042|I-L0003,"count each task, then the busiest count less one times n plus one, plus the number of tasks tied for busiest, and never fewer than the number of tasks",,"The fewest time slots to run tasks when equal tasks must be n slots apart: the most frequent task sets a frame of rounds, and the others fill its gaps."
 I-A0607,Gas station,problem,9,Greedy,Scheduling & Selection,D03:A1000-0607,,,,
 I-A0608,Jump game greedy,unknown,9,Greedy,Scheduling & Selection,D03:A1000-0608,,,,

@@ -1601,6 +1601,10 @@ public class Layer5Problems {
 
     // @problem 3831 Median of a Binary Search Tree Level (premium: number and title only)
 
+    // @problem 4040 Minimum Operations to Form Subset Sum I (title only)
+
+    // @problem 4041 Minimum Operations to Form Subset Sum II (title only)
+
     // ==== structure
 
     // @problem 30 Substring with Concatenation of All Words
@@ -2764,7 +2768,11 @@ public class Layer5Problems {
         return total;
     }
 
+    // @problem 3951 Minimum Energy to Maintain Brightness (title only)
+
     // @problem 3973 Distinct Gate Paths to LCA (premium: number and title only)
+
+    // @problem 3974 Maximum Total Sum of K Selected Elements (title only)
 
     // @problem 4018 Total Sum of Interaction Cost in Tree Groups II (premium: number and title only)
 
@@ -3868,6 +3876,8 @@ public class Layer5Problems {
         return best;
     }
 
+    // @problem 3547 Maximum Sum of Edge Values in a Graph (title only)
+
     // @problem 3553 Minimum Weighted Subgraph With the Required Paths II
     // asks: for each query of two sources and a destination in a weighted tree, the least total edge weight that links all three.
     public static long[] lc3553MinimumWeightedSubgraphWithTheRequiredPathsII(int[][] edges, int[][] queries) {
@@ -4208,13 +4218,34 @@ public class Layer5Problems {
         lc3826Fill(pre, prev, cur, mid + 1, hi, best, optHi);
     }
 
+    // @problem 3841 Palindromic Path Queries in a Tree (title only)
+
+    // @problem 3859 Count Subarrays With K Distinct Integers (title only)
+
+    // @problem 3869 Count Fancy Numbers in a Range (title only)
+
+    // @problem 3873 Maximum Points Activated with One Addition (title only)
+
+    // @problem 3900 Longest Balanced Substring After One Swap (title only)
+
     // @problem 3929 Minimum Partition Score II (premium: number and title only)
+
+    // @problem 3956 Maximum Sum of M Non-Overlapping Subarrays I (title only)
+
+    // @problem 3957 Maximum Sum of M Non-Overlapping Subarrays II (title only)
+
+    // @problem 3966 Count Good Integers in a Range (title only)
 
     // @problem 3972 Valid Subarrays With Matching Sum Digits II (premium: number and title only)
 
+    // @problem 4032 Longest Subarray With at Most K Distinct Prime Factors (title only)
+
     // @problem 4042 Valid K-Unique Subarrays II (premium: number and title only)
 
+    // @problem 4091 Count Magical Substring Pairs II (title only)
+
     // ---- the checks
+
     public static void selfCheck() {
         checksPart1();
         checksPart2();

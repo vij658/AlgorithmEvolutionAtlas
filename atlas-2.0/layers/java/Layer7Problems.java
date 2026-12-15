@@ -463,7 +463,13 @@ public class Layer7Problems {
         return top;
     }
 
+    // @problem 3882 Minimum XOR Path in a Grid (title only)
+
     // @problem 3939 Count Non Adjacent Subsets in a Rooted Tree (premium: number and title only)
+
+    // @problem 3983 Subsequence After One Replacement (title only)
+
+    // @problem 4112 Maximize Score After Zeroing Subtrees (title only)
 
     // ==== structure
 
@@ -648,9 +654,15 @@ public class Layer7Problems {
 
     // @problem 3787 Find Diameter Endpoints of a Tree (premium: number and title only)
 
+    // @problem 3906 Count Good Integers on a Grid Path (title only)
+
+    // @problem 3928 Minimum Cost to Buy Apples II (title only)
+
     // @problem 3991 Sort Array Using Prefix Reversals (premium: number and title only)
 
     // @problem 4047 Minimum Operations to Make XOR of All Elements Zero (premium: number and title only)
+
+    // @problem 4122 Earliest Signal Activation Times (title only)
 
     // ==== combo
 
@@ -902,7 +914,12 @@ public class Layer7Problems {
         return best[r - 1][c - 1];
     }
 
+    // @problem 3924 Minimum Threshold Path With Limited Heavy Edges (title only)
+
+    // @problem 4016 Maximum Area of Two Non-Overlapping Square Submatrices (title only)
+
     // ---- the checks
+
     public static void selfCheck() {
         checksPart1();
     }

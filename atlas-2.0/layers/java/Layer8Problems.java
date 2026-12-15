@@ -480,6 +480,12 @@ public class Layer8Problems {
         return best[0][n - 1][k];
     }
 
+    // @problem 3970 Shortest Path With At Most K Consecutive Identical Characters (title only)
+
+    // @problem 4003 Minimum Cost Path with Alternating Directions III (title only)
+
+    // @problem 4046 Minimum Cost Path With At Most K Turns (title only)
+
     // ==== structure
 
     // @problem 1638 Count Substrings That Differ by One Character
@@ -566,6 +572,8 @@ public class Layer8Problems {
     }
 
     // @problem 3778 Minimum Distance Excluding One Maximum Weighted Edge (premium: number and title only)
+
+    // @problem 3977 Minimum Time to Reach Target With Limited Power (title only)
 
     // ==== combo
 

@@ -1,0 +1,14 @@
+PROBLEM 435 | I-A0033 | anchor | | high | the most intervals that can stay comes from keeping by earliest end; the answer is the total minus that number
+MEANS I-A0033 | Remove the fewest intervals so the rest do not overlap: keep the most possible by earliest end and remove all the others.
+KIND I-A0033 | technique
+PROBLEM 616 | I-A0030 | combo | I-A0681 | medium | title only (premium): mark every place where a word occurs as an interval, join the overlapping or touching ones, and wrap each joined piece
+PROBLEM 646 | I-A0118 | anchor | | high | sort the pairs by their second value and keep each pair that starts after the last kept pair ends
+PROBLEM 986 | I-A0032 | anchor | | high | a finger in each list; output the overlap of the two current intervals and move past the one that ends first
+PROBLEM 1169 | I-A0654 | combo | I-W0003 | high | group transactions by name in a hash table and compare every pair in a group for a different city within sixty minutes, plus the amount rule
+PROBLEM 1229 | I-A0032 | constraint | I-W0036 | high | sort both calendars and walk them with two fingers; the first overlap at least as long as the meeting gives the answer
+PROBLEM 1272 | I-W0018 | structure | I-L0033 | high | go through the sorted intervals and keep the parts of each that lie before or after the removed one
+PROBLEM 1288 | I-W0036 | structure | I-L0042 | high | sort by start, and for equal starts by end from long to short; an interval is covered when its end does not pass the largest end so far
+PROBLEM 1520 | I-A0118 | combo | I-L0043 | high | for each letter's first place grow a piece until it holds every copy of the letters inside it; keep the most pieces that do not overlap, earliest end first
+PROBLEM 1942 | I-A0853 | structure | I-W0037 | high | sort by arrival; one priority queue frees chairs whose guests left, another hands out the smallest free chair
+PROBLEM 1943 | I-A0027 | structure | I-W0036 | high | add each colour at its start and take it away at its end, then walk the sorted points and output each stretch with a nonzero total
+PROBLEM 2015 | I-A0027 | structure | I-W0036 I-L0004 | medium | title only (premium): add height and count at each start and remove them at each end; walk the sorted points and output each stretch's whole average, joining equal neighbours

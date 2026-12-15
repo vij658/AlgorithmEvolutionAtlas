@@ -171,3 +171,180 @@ I-A0177,I-A0161,
 I-A0178,I-A0277,
 I-A0179,I-A0277,
 I-A0180,I-A0277,
+I-A0181,,
+I-A0182,,
+I-A0183,,
+I-A0184,I-A0161,
+I-A0185,I-A0184,
+I-A0186,I-A0181,
+I-A0187,I-A0181,
+I-A0188,I-A0184,
+I-A0189,I-A0182,
+I-A0190,I-A0184,
+I-A0191,,
+I-A0192,I-A0191,
+I-A0193,I-A0191,
+I-A0194,,
+I-A0195,I-A0196,
+I-A0196,,
+I-A0197,I-A0196,
+I-A0198,,
+I-A0199,I-A0198|I-A0022,carry the running root-to-node sum and count matching earlier sums in a map
+I-A0200,I-A0193,
+I-A0201,I-A0061,
+I-A0202,I-A0201|I-A0206,a node with two children takes its successor's key; then that successor is removed
+I-A0203,I-A0201|I-A0181,a tree is a BST exactly when its inorder walk is strictly increasing
+I-A0204,I-A0201|I-A0181,inorder visits BST keys in sorted order; stop at the kth visit
+I-A0205,I-A0201,
+I-A0206,I-A0201|I-A0181,next inorder key is the leftmost of the right subtree or the last left-turn ancestor
+I-A0207,I-A0201,
+I-A0208,I-A0181|I-A0182,preorder names the root; its place in inorder splits left and right subtrees
+I-A0209,I-A0181|I-A0183,postorder's last value is the root; its place in inorder splits the subtrees
+I-A0210,I-A0201|I-A0182,read preorder with value bounds so each value lands where BST order allows
+I-A0211,I-A0182,
+I-A0212,I-A0203,
+I-A0213,I-A0187,
+I-A0214,I-A0213|I-A0001,a forward and a backward iterator act as the two ends of the pointer scan
+I-A0215,I-A0201,
+I-A0216,I-A0201,
+I-A0217,I-A0201,
+I-A0218,I-A0201,
+I-A0219,I-A0182,
+I-A0220,I-A0201|I-A0181,walk inorder in reverse
+I-A0221,I-A0183,
+I-A0222,I-A0221|I-A0886,store each node's 2^k-th ancestor; lift to equal depth then jump both together
+I-A0223,I-A0237|I-A0886,the LCA is the shallowest node visited between the two nodes' first visits in the tour
+I-A0224,I-A0383|I-A0183,each node returns its best total with and without itself after its children report
+I-A0225,I-A0193,
+I-A0226,I-A0193|I-A0263,the farthest node from any start ends a diameter; search again from it
+I-A0227,I-A0182,
+I-A0228,I-A0198,
+I-A0229,I-A0224,
+I-A0230,I-A0183,
+I-A0231,I-A0183|I-A0182,a postorder pass gathers subtree values; a preorder pass moves the root to each child
+I-A0232,I-A0231,
+I-A0233,I-A0183,
+I-A0234,I-A0233,
+I-A0235,I-A0183,
+I-A0236,I-A0183|I-A0662,hash each subtree from its children's sorted hashes
+I-A0237,I-A0182,
+I-A0238,I-A0235|I-A0252,chains get contiguous positions so any path is a few segment tree ranges
+I-A0239,I-A0401|I-A0183,merge the children's knapsack tables at each node from the leaves up
+I-A0240,I-A0193,
+I-A0241,I-A0201|I-A0191,keep subtree heights and rotate when sibling heights differ by more than one
+I-A0242,I-A0241|I-A0247,red links glue 2-3 nodes into binary nodes; rotations and recolouring keep black height equal
+I-A0243,I-A0201|I-A0861,keys keep BST order while random priorities keep heap order
+I-A0244,I-A0241,
+I-A0245,I-A0247,
+I-A0246,I-A0245,
+I-A0247,I-A0201,
+I-A0248,I-A0201|I-A0207,when a node sits too deep
+I-A0249,I-A0061,
+I-A0250,I-A0241|I-A0204,store subtree sizes in a balanced tree so rank and kth descend in log time
+I-A0251,I-A0241|I-A0030,each node keeps the largest end below it so overlap searches skip subtrees
+I-A0252,I-A0021,
+I-A0253,I-A0252|I-A0027,range updates wait as pending tags pushed to children only when visited
+I-A0254,I-A0252|I-A0084,each segment node stores its range sorted
+I-A0255,I-A0252,
+I-A0259,I-A0201|I-A0101,split points at the median on alternating axes to get a balanced space partition
+I-A0260,,
+I-A0261,,
+I-A0262,I-A0261,
+I-A0263,I-A0161,
+I-A0264,I-A0261,
+I-A0265,I-A0280|I-A0264,each unvisited land cell starts one grid search; the count of starts is the answer
+I-A0266,I-A0280,
+I-A0267,I-A0261,
+I-A0268,I-A0263,
+I-A0269,I-A0261,
+I-A0270,I-A0261,
+I-A0271,I-A0261,
+I-A0272,I-A0261,
+I-A0273,I-A0280,
+I-A0274,I-A0280,
+I-A0275,I-A0270,
+I-A0276,I-A0277,
+I-A0277,I-A0263,
+I-A0278,I-A0263,
+I-A0279,I-A0277,
+I-A0280,I-A0261,
+I-A0281,I-A0277|I-A0861,a heap hands out the unsettled node with the smallest tentative distance to settle next
+I-A0282,I-A0281,
+I-A0283,,
+I-A0284,I-A0283|I-A0161,only nodes whose distance just dropped go back in a queue to relax again
+I-A0285,,
+I-A0286,I-A0283|I-A0281,Bellman-Ford potentials reweight edges to nonnegative so Dijkstra runs from every source
+I-A0287,I-A0281,
+I-A0288,I-A0277,
+I-A0289,I-A0281|I-A0876,small integer weights let buckets indexed by distance replace the heap
+I-A0290,I-A0283,
+I-A0291,I-A0283,
+I-A0292,I-A0281,
+I-A0293,I-A0281,
+I-A0294,I-A0281,
+I-A0295,I-A0281|I-A0279,run Dijkstra from both ends and stop once the settled sets meet
+I-A0296,I-A0302,
+I-A0297,I-A0281,
+I-A0298,I-A0281,
+I-A0299,I-A0298,
+I-A0300,I-A0285,
+I-A0301,I-A0161,
+I-A0302,I-A0261,
+I-A0303,I-A0301,
+I-A0304,I-A0301,
+I-A0305,I-A0301,
+I-A0306,I-A0296,
+I-A0307,I-A0301,
+I-A0308,I-A0306,
+I-A0309,I-A0301,
+I-A0310,I-A0301|I-A0861,a min-heap of ready nodes replaces Kahn's plain queue
+I-A0311,I-A0301,
+I-A0312,I-A0301,
+I-A0313,I-A0301,
+I-A0314,I-A0301,
+I-A0315,I-A0270,
+I-A0316,I-A0302,
+I-A0317,I-A0300|I-A0302,drop an edge when its target is already reachable another way
+I-A0318,I-A0341,
+I-A0319,I-A0301,
+I-A0320,I-A0301,
+I-A0321,,
+I-A0322,I-A0321,
+I-A0323,I-A0321,
+I-A0324,I-A0861,
+I-A0325,I-A0321,
+I-A0326,I-A0321,
+I-A0327,I-A0321,
+I-A0328,I-A0264,
+I-A0329,I-A0338|I-A0252,place each edge's lifetime on a segment tree over time; walk it with undoable unions
+I-A0330,I-A0321,
+I-A0331,I-A0324,
+I-A0332,I-A0323,
+I-A0333,I-A0321,
+I-A0334,I-A0321,
+I-A0335,I-A0261,
+I-A0336,I-A0261,
+I-A0337,I-A0323|I-A0222,swap in each non-tree edge for the heaviest tree edge on its path
+I-A0338,I-A0322,
+I-A0339,I-A0321|I-A0747,join each number with its prime factors so numbers sharing a factor connect
+I-A0340,I-A0321,
+I-A0341,I-A0302,
+I-A0342,I-A0335,
+I-A0343,I-A0342|I-A0318,implications form a graph; unsatisfiable when x and not-x share a component; assign by reverse order
+I-A0344,I-A0261,
+I-A0345,I-A0344|I-A0277,always augment along a shortest residual path found by breadth-first search
+I-A0346,I-A0344|I-A0263,BFS levels the residual graph; DFS pushes a blocking flow along level-increasing edges
+I-A0347,I-A0344,
+I-A0348,I-A0344,
+I-A0349,I-A0261,
+I-A0350,I-A0349|I-A0263,BFS layers expose all shortest augmenting paths; DFS augments many in one phase
+I-A0351,I-A0349,
+I-A0352,I-A0344|I-A0283,augment along cheapest residual paths
+I-A0353,I-A0344,
+I-A0354,I-A0344,
+I-A0355,I-A0354,
+I-A0356,I-A0348,
+I-A0357,I-A0348,
+I-A0358,I-A0324,
+I-A0359,I-A0261,
+I-A0360,I-A0359|I-A0285,pair odd-degree nodes by cheapest paths and repeat those paths so an Euler circuit exists

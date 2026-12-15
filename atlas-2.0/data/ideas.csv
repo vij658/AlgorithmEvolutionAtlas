@@ -761,7 +761,7 @@ I-A0759,Primitive roots,unknown,12,Math & Number Theory,Number Theory,D03:A1000-
 I-A0760,Count primes,problem,12,Math & Number Theory,Number Theory,D03:A1000-0760,,,,
 I-A0761,nCr with Pascal's triangle,technique,12,Math & Number Theory,Combinatorics & Counting,D03:A1000-0761,I-L0056|I-L0001,each entry of the triangle is the sum of the two entries above it,,"Count the ways to choose r of n items with Pascal's triangle: C(n, r) is C(n-1, r-1) plus C(n-1, r)."
 I-A0762,nCr modulo prime with factorials,technique,12,Math & Number Theory,Combinatorics & Counting,D03:A1000-0762,I-A0754|I-L0003,"precompute factorials modulo the prime and their inverses by Fermat's power, then C(n, r) is three lookups multiplied",,"Count choices modulo a prime fast: n! divided by r! and (n-r)!, with division done by multiplying by inverses from modular powers."
-I-A0763,Lucas theorem,unknown,12,Math & Number Theory,Combinatorics & Counting,D03:A1000-0763,,,,
+I-A0763,Lucas theorem,technique,12,Math & Number Theory,Combinatorics & Counting,D03:A1000-0763,I-A0761|I-L0004,write n and k in base p by repeated division; the binomial mod p is the product of the small binomials of their matching digits,,"For a prime p, find n choose k mod p by writing n and k in base p and multiplying the small binomial coefficients of their digits."
 I-A0764,Catalan numbers,unknown,12,Math & Number Theory,Combinatorics & Counting,D03:A1000-0764,,,,
 I-A0765,Inclusion-exclusion,idea,12,Math & Number Theory,Combinatorics & Counting,D03:A1000-0765,I-L0001|I-L0002|I-L0010,"an item in both sets is counted twice by the sum, so the overlap is taken off once",,"The size of a union is the sum of the sizes minus the overlaps of each pair, plus the overlaps of each three, and so on with alternating signs."
 I-A0766,Stars and bars,technique,12,Math & Number Theory,Combinatorics & Counting,D03:A1000-0766,I-A0761,"lay the n like items in a row and choose where the k-1 dividers go among the n+k-1 places, one binomial coefficient",,Count the ways to share n like items among k boxes: line up the items with k-1 dividers and choose the dividers' places.
@@ -785,7 +785,7 @@ I-A0783,Fast Fourier transform,unknown,12,Math & Number Theory,Numerical & Geome
 I-A0784,Number theoretic transform,unknown,12,Math & Number Theory,Numerical & Geometry,D03:A1000-0784,,,,
 I-A0785,Karatsuba multiplication,unknown,12,Math & Number Theory,Numerical & Geometry,D03:A1000-0785,,,,
 I-A0786,Strassen matrix multiply,unknown,12,Math & Number Theory,Numerical & Geometry,D03:A1000-0786,,,,
-I-A0787,Matrix exponentiation,unknown,12,Math & Number Theory,Numerical & Geometry,D03:A1000-0787,,,,
+I-A0787,Matrix exponentiation,technique,12,Math & Number Theory,Numerical & Geometry,D03:A1000-0787,I-A0753|I-L0003|I-L0001,"treat one step of a linear rule as a square table of numbers; multiplying two such tables (sums of products) chains steps, and squaring and multiplying by the bits of n does n steps in about log n products",,Run a fixed linear step n times in about log n work by writing the step as a matrix and raising it to the n-th power by repeated squaring.
 I-A0788,Gaussian elimination,unknown,12,Math & Number Theory,Numerical & Geometry,D03:A1000-0788,,,,
 I-A0789,Simpson integration,unknown,12,Math & Number Theory,Numerical & Geometry,D03:A1000-0789,,,,
 I-A0790,Convex hull (Graham scan),unknown,12,Math & Number Theory,Numerical & Geometry,D03:A1000-0790,,,,
@@ -794,7 +794,7 @@ I-A0792,Rotating calipers,unknown,12,Math & Number Theory,Numerical & Geometry,D
 I-A0793,Segment intersection sweep,unknown,12,Math & Number Theory,Numerical & Geometry,D03:A1000-0793,,,,
 I-A0794,Closest pair of points,technique,12,Math & Number Theory,Numerical & Geometry,D03:A1000-0794,I-L0055|I-W0036,"sort by x, solve each half, then check only points in the middle strip sorted by y, each against a few neighbours",,"The two closest points in the plane in n log n: split by x, solve each half, and check the narrow strip between them."
 I-A0795,Point in polygon,unknown,12,Math & Number Theory,Numerical & Geometry,D03:A1000-0795,,,,
-I-A0796,Polygon area (shoelace),unknown,12,Math & Number Theory,Numerical & Geometry,D03:A1000-0796,,,,
+I-A0796,Polygon area (shoelace),technique,12,Math & Number Theory,Numerical & Geometry,D03:A1000-0796,I-L0003|I-L0002|I-L0001,"for each edge, multiply crosswise the coordinates of its two ends and subtract; half the absolute sum of these is the area",,The area of a polygon from its corner coordinates: add the cross products of each pair of neighbouring corners and take half the absolute value.
 I-A0797,Pick's theorem,unknown,12,Math & Number Theory,Numerical & Geometry,D03:A1000-0797,,,,
 I-A0798,Half-plane intersection,unknown,12,Math & Number Theory,Numerical & Geometry,D03:A1000-0798,,,,
 I-A0799,Voronoi diagram (Fortune),unknown,12,Math & Number Theory,Numerical & Geometry,D03:A1000-0799,,,,

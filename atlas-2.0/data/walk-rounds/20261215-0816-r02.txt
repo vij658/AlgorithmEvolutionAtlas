@@ -1,0 +1,21 @@
+DECOMPOSE I-A0787 | I-A0753, I-L0003, I-L0001 | treat one step of a linear rule as a square table of numbers; multiplying two such tables (sums of products) chains steps, and squaring and multiplying by the bits of n does n steps in about log n products
+MEANS I-A0787 | Run a fixed linear step n times in about log n work by writing the step as a matrix and raising it to the n-th power by repeated squaring.
+KIND I-A0787 | technique
+DECOMPOSE I-A0763 | I-A0761, I-L0004 | write n and k in base p by repeated division; the binomial mod p is the product of the small binomials of their matching digits
+MEANS I-A0763 | For a prime p, find n choose k mod p by writing n and k in base p and multiplying the small binomial coefficients of their digits.
+KIND I-A0763 | technique
+DECOMPOSE I-A0796 | I-L0003, I-L0002, I-L0001 | for each edge, multiply crosswise the coordinates of its two ends and subtract; half the absolute sum of these is the area
+MEANS I-A0796 | The area of a polygon from its corner coordinates: add the cross products of each pair of neighbouring corners and take half the absolute value.
+KIND I-A0796 | technique
+PROBLEM 3145 | I-A0071 | combo | I-W0030, I-A0754 | high | binary search how many numbers' bits fill each index, count the total power of two up to an index bit by bit, and finish with a fast power mod m
+PROBLEM 3266 | I-W0037 | combo | I-A0754 | high | multiply the smallest with a priority queue until the largest would be passed, then share the remaining steps evenly using fast powers
+PROBLEM 3337 | I-A0787 | structure | I-A0643 | high | each letter turns into a fixed set of next letters, a 26 by 26 step; raise it to the t-th power and apply it to the letter counts
+PROBLEM 3405 | I-A0761 | combo | I-A0754 | high | choose which k neighbouring pairs match with a binomial, then m choices for the first and m-1 for each change, by fast powers
+PROBLEM 3463 | I-A0763 | structure | I-A0761 | high | each final digit is a sum weighted by binomials of n-2 mod 10; get them mod 2 and mod 5 by Lucas and join the two
+PROBLEM 3655 | I-A0887 | combo | I-A0027, I-A0751 | high | apply large-step queries directly; group small-step queries by step and use multiplicative difference arrays along each step, undoing with modular inverses
+PROBLEM 3700 | I-A0787 | combo | I-L0056 | high | the zigzag table over (last value, direction) is one fixed linear step, raised to the n-th power
+PROBLEM 3930 | I-A0884 | combo | I-A0754 | low | title only (premium): track the k-th largest with a Fenwick tree over compressed values and raise powers fast, with larger limits than version I
+PROBLEM 223 | I-A0032 | structure | | high | add the two areas and subtract the overlap, whose sides are the overlaps of the x and y intervals
+PROBLEM 812 | I-A0796 | structure | I-W0003 | high | try every triple of points and take the largest area from the cross product
+PROBLEM 537 | I-L0028 | structure | | medium | read the real and imaginary parts and multiply (a+bi)(c+di) step by step into ac-bd and ad+bc
+PROBLEM 887 | I-A0476 | anchor | | high | with e eggs and m drops you can cover floors(m-1, e-1) + floors(m-1, e) + 1; find the least m that covers n

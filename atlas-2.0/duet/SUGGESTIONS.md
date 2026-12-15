@@ -67,3 +67,43 @@ Suggestion: after any replan, have `road.py check` print each chapter whose next
 - I-A0774 and I-A0528 look like the same block (Stirling numbers of the second kind).
 - Floyd's cycle detection and the tortoise and hare appear as two blocks.
 - LC 1924 and LC 4073 were walked from their titles only.
+
+# The layers book (Job 9): a second review, from Duet's problems lane A
+
+Added 2026-12-15 at about 20:00 UTC, after all ten layers read done in `layers/progress.csv` (branch `duet-job-9-20261215-1650` at 5f06023). Same rules as above: proposals only, with the numbers behind them; nothing in `data/`, `tools/` or `road/` was changed. The counts come from the gate's own parser: a block counts as called when a problem calls it, or calls a block that calls it.
+
+## 11. The higher the layer, the less the code uses the block it is placed on
+
+Coded problems with at least one `// doubt:` line, by layer: L1 33 of 333, L2 125 of 713, L3 262 of 839, L4 229 of 453, L5 179 of 270, L6 44 of 127, L7 29 of 56, L8 34 of 44. In all, 968 doubt lines, and 250 of them say a named block "is not called". Some main blocks are skipped by nearly every problem placed on them: Two sum with hash map (16 of 17), Longest increasing subsequence O(n^2) (15 of 17), Prefix sum with hash map (14 of 15), Shortest path with extra state (9 of 10), 0/1 knapsack (5 of 5), Postorder traversal (16 of 30).
+
+Suggestion: these blocks were each written for one classic problem, so their methods solve that problem and nothing else. Give each a general form that the variants can call (prefix sum with a map that takes the key and the count to keep; the rising sequence with a rule for "fits after"; the knapsack with the item's weight and value as functions; the state search with the state as a parameter). The doubt lines in the problem files name what each variant needed, so they are the spec.
+
+## 12. 305 coded problems sit higher than any block their code calls
+
+A problem's layer is the highest of its main block and its also-blocks. When the code does not call the block that set that height (it uses `java.util` instead, or a simpler block), the problem sits too high: 111 problems by one layer, 82 by two, 55 by three, and 55 by four or more. Examples: 1389, 1816, 1961, 1017 and 1920 sit on layer 1 while their code calls only axioms.
+
+Suggestion: before the book is published, list these 305 (a few lines on top of `gate.py`'s parser) and decide for each whether the placement or the code is wrong. Where the also-block is only a generic tool (frequency counting, hash table, tabulation, grid of boxes: missed 42, 38, 38 and 33 times as also-blocks), dropping it from the placement would lower the problem to where its code stands.
+
+## 13. 80 blocks are reached by no coded problem
+
+By layer: 3, 4, 6, 16, 24, 12, 9, 3, 3 (layers 0 to 8). Only 5 of them have no problem at all; the others have problems that are premium, title only, or code that does not call them. Three are axioms that are ideas rather than code (call, counting steps, order is transitive). Others are classic blocks a reader expects to see used: Union by rank, Manacher's algorithm, Treap, Matrix exponentiation DP, Persistent segment tree, Insert interval.
+
+Suggestion: let the page mark such a block as "used by no problem yet", and give the idea-only axioms a `concept` mark so neither the page nor a later gate expects a call to them. For the classic ones, one free problem each would close the gap.
+
+## 14. 350 problems are title only, and 338 of them are numbered 3500 or above
+
+277 are numbered 3800 or above: the newest problems, which none of the lanes could recall well enough to code without guessing. Each has its reason in `layers/title-only.csv`. Lane C also flags that `data/` marks 490 The Maze as not premium.
+
+Suggestion: one pass with the statements at hand (by the lead, or by the owner pasting them in), layer by layer. The list sorted by layer and main block is easy to make from `title-only.csv` and `data/placements.csv`.
+
+## 15. The checks are the known examples; the random tests were not kept
+
+Every selfCheck uses examples from memory plus a few edge cases. Lane C also ran about 84,000 random cases against brute force in scratch for its hardest problems, and I did the same for a few (3729), but none of that is committed, so a later edit loses it.
+
+Suggestion: a small `layers/fuzz/` with brute-force twins for the riskiest problems (tables with an extra axis, state searches, digit counting), run by `gate.py --fuzz` before a fold rather than in every gate.
+
+## 16. The split page repeats the search index on every page
+
+`build.py` now writes an index and one page per layer when the single page passes 6 MB (it is 5.8 MB today, so the next layer stories will tip it). Each split page carries the whole search index, 279 KB, eleven times.
+
+Suggestion: put the index in one `search.js` beside the pages, loaded with a relative `<script src>`. It still opens from a folder with no server and no network, and saves about 2.8 MB across the set.

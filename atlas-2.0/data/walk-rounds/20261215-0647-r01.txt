@@ -1,0 +1,13 @@
+# Round 1: seen-marks on letters and small values, and one grid service.
+PROBLEM 3120 | I-L0043 | constraint | I-L0017 I-L0010 | high | mark lowercase and uppercase letters in two 26-box tables; a letter counts when both marks are set
+PROBLEM 3146 | I-L0043 | structure | I-L0017 I-L0002 I-L0025 | high | store each letter's place in the first string in a 26-box table, then add up the absolute gaps to its place in the second
+PROBLEM 3158 | I-L0043 | combo | I-L0008 | high | mark each value when first seen; on a second sighting xor it into the answer
+PROBLEM 3242 | I-L0044 | constraint | I-L0043 I-L0045 | high | keep each value's row and column in a table indexed by the value, then add the in-bounds side or corner neighbours
+PROBLEM 3450 | I-A0654 | constraint | I-L0042 | medium | premium, title only: keep a set of distinct students per bench and report the largest set
+PROBLEM 3487 | I-L0043 | constraint | I-L0042 I-L0025 I-L0009 | high | if nothing is positive the best is the largest single value; otherwise add each distinct positive value once
+PROBLEM 3668 | I-L0043 | constraint | I-L0033 | high | mark the friends, then keep the finishing order's entries that are marked, in order
+PROBLEM 3678 | I-L0043 | constraint | I-L0025 I-L0004 | high | find the average, mark the values, then step up from the first positive integer above the average to the first unmarked one
+PROBLEM 3718 | I-L0043 | constraint | I-W0021 | high | mark the values, then try k, 2k, 3k and so on until one is unmarked
+PROBLEM 3731 | I-L0043 | constraint | I-L0042 | high | mark the values and find the smallest and largest; list every value between them that is unmarked
+PROBLEM 3740 | I-L0043 | combo | I-A0008 I-L0042 I-L0002 | high | list each value's indices in order; the distance of a triple is twice its last index minus its first, so only three neighbouring indices need checking
+PROBLEM 3803 | I-L0043 | constraint | I-L0030 I-L0017 | medium | read prefixes left to right, counting distinct letters with a 26-box mark table, and compare that count with the prefix length modulo 3

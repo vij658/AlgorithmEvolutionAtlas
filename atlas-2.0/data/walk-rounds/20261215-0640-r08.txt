@@ -1,0 +1,13 @@
+# Round 8: seen-marks on small values, partners looked up in a set, and short simulations.
+PROBLEM 2441 | I-A0641 | constraint | I-L0042 | high | keep the values in a set; a positive k counts when minus k is in it, and the largest such k wins
+PROBLEM 2465 | I-A0001 | constraint | I-A0084 I-A0654 | high | sort, pair the smallest with the largest moving inward, and put each pair's sum in a set; the set size is the answer
+PROBLEM 2605 | I-L0043 | constraint | I-L0042 I-L0034 | high | a digit in both rows is the answer if one exists, the smallest such; otherwise put the smaller of the two smallest digits first in a two-digit number
+PROBLEM 2670 | I-A0643 | structure | I-L0002 | high | one pass from the left counts distinct values of each prefix and one from the right those of each suffix; subtract place by place
+PROBLEM 2682 | I-L0028 | constraint | I-L0030 I-L0043 | high | pass the ball i times k places on turn i, modulo n, marking each friend reached, until someone is reached twice; the unmarked friends lose
+PROBLEM 2716 | I-L0043 | constraint | I-L0017 | high | every repeated letter can be removed down to one copy, so the answer is the number of distinct letters
+PROBLEM 2744 | I-A0641 | structure | I-L0017 | high | the words are distinct, so for each word look up its reverse among the words seen so far
+PROBLEM 2815 | I-L0027 | combo | I-L0043 I-L0042 | high | find each number's largest digit and keep the best number for each such digit; a second number with the same digit forms a pair
+PROBLEM 2869 | I-L0043 | constraint | I-L0012 | high | read from the end, marking values from 1 to k, and stop when all k are marked
+PROBLEM 2956 | I-L0043 | constraint | I-L0010 | high | values are small, so mark each row's values; count the places in each row whose value is marked in the other
+PROBLEM 2996 | I-L0043 | constraint | I-L0033 I-L0001 | high | sum the opening run where each value is one more than the last, mark all values, then step up from the sum to the first unmarked one
+PROBLEM 3083 | I-L0043 | structure | I-L0044 | high | mark every pair of neighbouring letters in a 26 by 26 table, then look for any pair whose reverse is marked

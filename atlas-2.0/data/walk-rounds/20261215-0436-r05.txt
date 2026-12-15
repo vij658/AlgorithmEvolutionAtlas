@@ -1,0 +1,31 @@
+# Duet walk session 3, round 5: games (Nim, Sprague-Grundy), the sliding window regrounded, Manhattan distance
+MEANS I-A0514 | Solve a two-player game by trying every move from a position, assuming the opponent also plays best, and saving each position's result so it is worked out once.
+KIND I-A0514 | technique
+REVISE I-A0514 | I-L0053 I-L0042 I-L0010 | a position is won when some move leaves the opponent a lost position; each position is solved once and saved | Fibonacci numbers play no part; minimax needs saved recursion and picking the best move for the side to play
+MEANS I-A0512 | In Nim the player to move loses exactly when the xor of all pile sizes is zero, otherwise some move makes it zero.
+KIND I-A0512 | idea
+REVISE I-A0512 | I-L0008 I-L0020 I-L0022 | from xor zero every move makes it non-zero and from non-zero some move makes it zero, so by induction xor zero is the losing state | Nim rests on what xor does and on induction over positions, not on the single-number problem
+MEANS I-A0513 | Give each game position a number, the smallest one that no move reaches; a sum of separate games is lost exactly when the xor of these numbers is zero.
+KIND I-A0513 | idea
+MEANS I-A0008 | Slide a window of fixed length k along a row, updating its total in one step by adding the item that enters and subtracting the one that leaves.
+KIND I-A0008 | technique
+REVISE I-A0008 | I-L0025 I-L0045 I-L0033 I-L0002 | the window keeps one running total; each step adds the item that enters and subtracts the item k places back | both ends of a window move the same way, so it is not built from opposite-end pointers; it is a running total with index arithmetic
+MEANS I-A0168 | Report the average of the last k values of a stream: keep them in a queue and a running total that gains the newest value and loses the oldest.
+KIND I-A0168 | technique
+REVISE I-A0168 | I-A0008 I-W0006 | the last k values wait in a queue, so the value leaving the window is known when a new one arrives | a stream has no row to look back into, so the window needs a queue as well
+MEANS I-A0163 | Make a stack out of one queue: after adding a new item, move every older item from the front to the back, so the newest item is at the front.
+KIND I-A0163 | technique
+DECOMPOSE I-A0163 | I-W0006 I-L0047 | each push turns the queue round so the newest item comes out first, giving last in, first out
+BLOCK new:manhattan-rotate | Manhattan distance by sum and difference | idea | I-L0001 I-L0002 I-L0005 | the size of dx plus the size of dy equals the larger of the change in x plus y and the change in x minus y | The grid distance between two points is the largest of the gaps in x plus y and in x minus y, so the farthest pair comes from the extremes of these two values.
+PROBLEM 982 | I-L0043 | combo | I-W0003 I-L0008 | high | values are small, so count the and of every ordered pair in a table; then for each third item add the counts of the table values that share no bit with it
+PROBLEM 1575 | I-L0053 | combo | I-L0030 I-L0002 | high | count routes from each city with the fuel left; the answer is saved per city and fuel, taken modulo the large prime
+PROBLEM 2005 | I-A0513 | structure | I-L0050 I-W0008 | medium | title and tags only: on a tree the colon principle gives a node the xor over its children of their value plus one; the Fibonacci tree's values follow a pattern
+PROBLEM 2117 | I-L0030 | combo | I-L0040 I-L0007 I-L0018 | medium | count the twos and fives to strip trailing zeros, keep the last digits modulo a power of ten, and keep the leading digits with a floating-point number scaled down by ten
+PROBLEM 2183 | I-A0741 | combo | I-L0043 I-L0040 I-W0002 | high | replace each item by its gcd with k and count the gcds; two gcds make a valid pair when their product is a multiple of k
+PROBLEM 2344 | I-A0741 | combo | I-L0042 I-L0040 I-L0033 | high | fold Euclid over the second array; the smallest item dividing that gcd is kept, and every item below it must be deleted
+PROBLEM 3102 | new:manhattan-rotate | combo | I-L0042 | high | the largest distance is the larger spread of x plus y and of x minus y; try removing each point that sits at one of those extremes and keep the best
+PROBLEM 3666 | I-L0026 | combo | I-L0028 | low | title and tags only: a guess that the count of zeros and its parity against k decide how many flipping operations are needed
+PROBLEM 3855 | I-W0013 | combo | I-W0005 I-L0005 | medium | title only: clip the range to the numbers with exactly k digits and sum that run in one step with the formula for consecutive numbers
+PROBLEM 4060 | I-L0027 | constraint | I-L0026 | low | title only: a guess that each number's digits are peeled and counted by evenness
+PROBLEM 225 | I-A0163 | anchor | I-W0006 | high | turn the queue round after each push so the top of the stack is always at the front
+PROBLEM 346 | I-A0168 | anchor | I-W0006 | medium | title only: keep the last few values in a queue and a running total

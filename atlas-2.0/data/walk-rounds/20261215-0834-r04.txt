@@ -1,0 +1,17 @@
+PROBLEM 1054 | I-A0618 | structure | I-W0036 | high | count codes and lay them out from the commonest down on every second place, then fill the remaining places
+PROBLEM 406 | I-A0111 | combo | I-L0049 | high | sort by height from tall to short, ties by k from small to large, and insert each person at position k of the growing line
+PROBLEM 452 | I-A0034 | anchor | | high | sort balloons by end; shoot at the end of the first and skip every balloon that shot covers, then repeat
+MEANS I-A0034 | The fewest points that hit every interval: sort by end and shoot at the end of the first interval not yet hit.
+KIND I-A0034 | technique
+PROBLEM 791 | I-A0643 | structure | I-L0043 | high | count the letters of the word, write them out in the order's sequence, then add the letters the order leaves out
+PROBLEM 1057 | I-A0111 | structure | I-W0003 | medium | title only (premium): list every worker and bike pair with its distance, sort by distance then worker then bike, and assign pairs whose two sides are still free
+PROBLEM 1366 | I-A0111 | constraint | I-A0643 | high | count each team's votes at every rank and sort by those counts from first rank down, breaking ties by letter
+PROBLEM 1772 | I-A0111 | constraint | I-A0654 | medium | title only (premium): count each feature once per response that mentions it, then sort by count from high to low, ties by first position
+PROBLEM 1996 | I-A0111 | combo | I-L0042 | high | sort by attack from high to low with ties by defense from low to high; a character is weak when its defense is below the largest seen so far
+PROBLEM 214 | I-A0694 | anchor | | high | the longest palindrome at the start is found with the border table of the word joined to its reverse; the rest is reversed and put in front
+DECOMPOSE I-A0694 | I-A0682 I-A0046 | a prefix that is a palindrome equals a suffix of the reversed word, so the border table of word, separator and reverse finds the longest one
+MEANS I-A0694 | Make a word a palindrome by adding the fewest letters in front: find its longest palindromic start with the KMP border table, then mirror the rest.
+KIND I-A0694 | technique
+PROBLEM 1316 | I-A0661 | structure | I-A0654 | high | for every start and half-length compare the two halves by rolling hash and keep the distinct matching pieces in a hash set
+PROBLEM 1397 | I-A0522 | combo | I-A0682 | high | fill letters from the left, tracking whether the prefix still touches either bound and how much of the forbidden word is matched, moving that match with the KMP table
+PROBLEM 2430 | I-L0056 | combo | I-A0442 | high | a table of common prefix lengths of every two suffixes tells when a piece equals the next; the best deletions from each place come from the places after it

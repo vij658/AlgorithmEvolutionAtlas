@@ -1465,3 +1465,4 @@ date,idea_id,stage,result,pack_hash,tokens_est,session,note
 2026-12-15,I-A0608,skeleton,ok,,0,walk,walk: parents set
 2026-12-15,I-A0388,skeleton,ok,,0,walk,"walk: revised: the fewest jumps is solved by greedy layers of reach, not by the reachability table"
 2026-12-15,I-A0618,skeleton,ok,,0,walk,walk: parents set
+2026-12-15,I-A0694,skeleton,ok,,0,walk,walk: parents set

@@ -32,7 +32,7 @@ I-A0030,Merge intervals,problem,1,Array Manipulation,Prefix Sums & Intervals,D03
 I-A0031,Insert interval,problem,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0031,I-A0030,,,"Put a new interval into a sorted list of separate intervals: copy those ending before it, merge every one that overlaps it, then copy the rest."
 I-A0032,Interval list intersection,technique,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0032,I-A0019,,,"Intersect two sorted lists of separate intervals: keep a finger in each, output the overlap of the two current intervals, and advance the one that ends first."
 I-A0033,Non-overlapping intervals removal,technique,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0033,I-A0118,,,Remove the fewest intervals so the rest do not overlap: keep the most possible by earliest end and remove all the others.
-I-A0034,Minimum arrows to burst balloons,unknown,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0034,I-A0118,,,
+I-A0034,Minimum arrows to burst balloons,technique,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0034,I-A0118,,,The fewest points that hit every interval: sort by end and shoot at the end of the first interval not yet hit.
 I-A0035,Employee free time,problem,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0035,I-A0030,,,
 I-A0036,Skyline sweep line,technique,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0036,I-A0029|I-A0872,at each event report the tallest active height from a max-heap with lazy removal,,"Outline of overlapping buildings: sweep their left and right edges in order and, at each edge, report the tallest building still standing from a max-heap that drops finished ones late."
 I-A0037,Prefix product excluding self,technique,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0037,I-L0033|I-L0003|I-L0015,write the running product into each box before multiplying in that box's own item,,"Store at every place the product of everything strictly before it, built in one pass by multiplying in each item after it is used."
@@ -692,7 +692,7 @@ I-A0690,Suffix automaton,unknown,11,Strings,Pattern Matching,D03:A1000-0690,,,,
 I-A0691,Suffix tree (Ukkonen),unknown,11,Strings,Pattern Matching,D03:A1000-0691,,,,
 I-A0692,Manacher's algorithm,unknown,11,Strings,Pattern Matching,D03:A1000-0692,,,,
 I-A0693,Prefix function periods,unknown,11,Strings,Pattern Matching,D03:A1000-0693,,,,
-I-A0694,Shortest palindrome with KMP,unknown,11,Strings,Pattern Matching,D03:A1000-0694,,,,
+I-A0694,Shortest palindrome with KMP,technique,11,Strings,Pattern Matching,D03:A1000-0694,I-A0682|I-A0046,"a prefix that is a palindrome equals a suffix of the reversed word, so the border table of word, separator and reverse finds the longest one",,"Make a word a palindrome by adding the fewest letters in front: find its longest palindromic start with the KMP border table, then mirror the rest."
 I-A0695,Repeated substring pattern,problem,11,Strings,Pattern Matching,D03:A1000-0695,,,,
 I-A0696,Minimum rotation (Booth),unknown,11,Strings,Pattern Matching,D03:A1000-0696,,,,
 I-A0697,Lyndon factorization,unknown,11,Strings,Pattern Matching,D03:A1000-0697,,,,

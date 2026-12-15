@@ -216,6 +216,29 @@ def a_block_cannot_be_named_after_a_problem():
 
 
 @test
+def the_lead_can_rename_a_block_and_rewrite_its_meaning_and_nobody_else_can():
+    d, (z1, z2, z3) = seeded()
+    w = load(d).Walk(d)
+    title = w.lc['1']['title']
+    rows = {r['idea_id']: r for r in csv_rows(d, 'data/ideas.csv')}
+    old_name = rows[z1]['name']
+    before = digest(d)
+    rc, out = walk(d, 'apply', put(d, 'r1.txt', f"RENAME {z1} | zeta renamed | trying as a walker\n"), '--no-git')
+    assert rc == 1 and 'for the lead only' in out and digest(d) == before, out
+    rc, out = walk(d, 'apply', put(d, 'r2.txt', f"RENAME {z1} | {title} | the same as a problem\n"), '--no-git', '--lead')
+    assert rc == 1 and 'is the title of LC 1' in out and digest(d) == before, out
+    rc, out = walk(d, 'apply', put(d, 'r3.txt', f"RENAME {z1} | {rows[z2]['name']} | the same as another block\n"), '--no-git', '--lead')
+    assert rc == 1 and 'already exists' in out and digest(d) == before, out
+    rc, out = walk(d, 'apply', put(d, 'r4.txt', f"RENAME {z1} | zeta renamed | a clearer name\nREMEAN {z1} | A better one-sentence meaning. | the first was thin\n"), '--no-git', '--lead')
+    assert rc == 0, out
+    now = {r['idea_id']: r for r in csv_rows(d, 'data/ideas.csv')}
+    assert now[z1]['name'] == 'zeta renamed' and now[z1]['note'] == 'A better one-sentence meaning.' and old_name != 'zeta renamed'
+    assert any(r['idea_id'] == z1 and 'renamed' in r['note'] for r in csv_rows(d, 'data/pipeline.csv')), 'the rename is not in the ledger'
+    rc, out = walk(d, 'apply', put(d, 'r5.txt', f"RENAME {z1} | zeta renamed again |\n"), '--no-git', '--lead')
+    assert rc == 1 and 'needs the reason' in out, out
+
+
+@test
 def only_the_lead_may_make_many_axioms_and_an_axiom_cannot_carry_a_medium_problem_alone():
     d, (z1, z2, z3) = seeded()
     many = ''.join(f'BLOCK new:q{k} | zeta extra {k}x | foundation | | | Another test axiom number {k}.\n' for k in range(4))

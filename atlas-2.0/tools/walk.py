@@ -27,6 +27,8 @@ A round file is plain lines, fields separated by |  (no | inside a field). See d
   REVISE I-A0123 | I-L0004 | | the old parents were only the same category
   MEANS I-A0641 | Remember what you have seen so one pass can answer 'have I seen the partner of this?'
   KIND I-A0641 | technique
+  RENAME I-A0654 | hash table | the old name was a problem title            (the lead only)
+  REMEAN I-A0654 | A new one-sentence meaning. | the first one was wrong     (the lead only)
 
 The code counts, checks and decides what is allowed; the session judges what each problem stands on.
 Every round that is applied is also kept as a text file in data/walk-rounds/, so the whole registry can be replayed.
@@ -426,12 +428,12 @@ def cmd_axioms(a):
 
 def parse(text):
     ops, errs = [], []
-    shape = {'BLOCK': (6, 7), 'PROBLEM': (5, 6), 'DECOMPOSE': (3, 3), 'REVISE': (4, 4), 'MEANS': (2, 2), 'KIND': (2, 2)}
+    shape = {'BLOCK': (6, 7), 'PROBLEM': (5, 6), 'DECOMPOSE': (3, 3), 'REVISE': (4, 4), 'MEANS': (2, 2), 'KIND': (2, 2), 'RENAME': (3, 3), 'REMEAN': (3, 3)}
     for n, raw in enumerate(text.splitlines(), 1):
         ln = raw.strip()
         if not ln or ln.startswith('#'):
             continue
-        m = re.match(r'(BLOCK|PROBLEM|DECOMPOSE|REVISE|MEANS|KIND)\s+(.*)$', ln)
+        m = re.match(r'(BLOCK|PROBLEM|DECOMPOSE|REVISE|MEANS|KIND|RENAME|REMEAN)\s+(.*)$', ln)
         if not m:
             errs.append(f'line {n}: a line must start with BLOCK, PROBLEM, DECOMPOSE, REVISE, MEANS or KIND, not: {ln[:40]}')
             continue
@@ -575,6 +577,38 @@ def check_round(w, text, by, lead=False, redo=False):
             else:
                 ideas[iid]['kind'] = f[1]
                 changed.setdefault(iid, 'kind set')
+        elif o['verb'] in ('RENAME', 'REMEAN'):
+            if not lead:
+                errs.append(f"line {n}: {o['verb']} is for the lead only. If a name or a meaning is wrong, say so in /tmp/unsure.txt")
+                continue
+            iid = resolve(f[0], n, 'block')
+            if iid is None:
+                continue
+            if iid in new_rows:
+                errs.append(f'line {n}: {iid} is new in this file; correct its BLOCK line instead')
+            elif not f[2]:
+                errs.append(f"line {n}: {o['verb']} needs the reason in the last field")
+            elif o['verb'] == 'REMEAN':
+                if not f[1] or len(f[1]) > MAX_MEANS:
+                    errs.append(f'line {n}: one sentence of at most {MAX_MEANS} characters')
+                else:
+                    ideas[iid]['note'] = f[1]
+                    changed[iid] = (changed[iid] + '; ' if iid in changed else '') + 'meaning rewritten: ' + f[2]
+            else:
+                new_name, key = f[1], atlas.norm(f[1])
+                if not new_name or len(new_name) > MAX_NAME:
+                    errs.append(f'line {n}: a name of 1 to {MAX_NAME} characters')
+                elif key in title_keys:
+                    errs.append(f'line {n}: {new_name!r} is the title of LC {title_keys[key]}. A block is an idea, not a problem')
+                elif norm_names.get(key, iid) != iid:
+                    errs.append(f'line {n}: {new_name!r} already exists as {norm_names[key]}')
+                else:
+                    for k in [k for k, v in norm_names.items() if v == iid]:
+                        del norm_names[k]
+                    norm_names[key] = iid
+                    name_words[iid] = atlas.words(new_name)
+                    ideas[iid]['name'] = new_name
+                    changed[iid] = (changed[iid] + '; ' if iid in changed else '') + 'renamed: ' + f[2]
         elif o['verb'] == 'MEANS':
             iid = resolve(f[0], n, 'block')
             if iid is None:
@@ -673,7 +707,7 @@ def write_plan(w, plan, by):
     rows = list(ctx.ideas.values())
     for i, r in plan['ideas'].items():
         if i in ctx.ideas:
-            ctx.ideas[i].update({k: r[k] for k in ('needs', 'glue', 'note', 'kind')})
+            ctx.ideas[i].update({k: r[k] for k in ('name', 'needs', 'glue', 'note', 'kind')})
     rows += [plan['new'][i] for i in plan['new']]
     atlas.save(root, 'data/ideas.csv', atlas.IDEA_COLS, rows)
     if plan['redo']:
@@ -694,7 +728,7 @@ def write_plan(w, plan, by):
         led.append({'date': today, 'idea_id': i, 'stage': 'skeleton', 'result': 'ok', 'pack_hash': '', 'tokens_est': 0, 'session': by,
                     'note': 'walk: new axiom' if r['kind'] == 'foundation' else 'walk: new block'})
     for i, why in plan['changed'].items():
-        if i not in plan['new'] and (why == 'parents set' or why.startswith('revised')):
+        if i not in plan['new'] and any(k in why for k in ('parents set', 'revised', 'renamed', 'meaning rewritten')):
             led.append({'date': today, 'idea_id': i, 'stage': 'skeleton', 'result': 'ok', 'pack_hash': '', 'tokens_est': 0, 'session': by, 'note': 'walk: ' + why[:120]})
     if led:
         ctx.ledger.extend(led)

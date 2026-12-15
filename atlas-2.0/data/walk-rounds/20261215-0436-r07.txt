@@ -1,0 +1,16 @@
+# Duet walk session 3, round 7: counting words and values; counting sort grounded
+MEANS I-A0090 | Sort small whole numbers without comparing them: count how often each value occurs, then write each value out that many times, smallest first.
+KIND I-A0090 | technique
+DECOMPOSE I-A0090 | I-A0643 I-L0032 | after the counts are taken, a scan over the possible values in order writes each value as many times as it was counted
+PROBLEM 811 | I-A0643 | combo | I-A0654 I-W0016 I-L0034 | high | read the visit count, then add it to the domain and to every shorter domain made by cutting at each dot, in a hash map
+PROBLEM 819 | I-A0643 | combo | I-W0016 I-A0654 I-L0042 | high | fold to lower case and cut at anything that is not a letter; count the words not on the banned list and keep the most frequent
+PROBLEM 884 | I-A0643 | constraint | I-W0016 I-A0654 | high | count the words of both sentences together; the uncommon ones are those counted exactly once
+PROBLEM 961 | I-A0654 | constraint | I-L0012 | high | put items in a hash set and stop at the first one already there, since only the repeated value can appear twice
+PROBLEM 1002 | I-A0643 | combo | I-L0042 | high | count each word's letters and keep, for each letter, the smallest count over all words; write each letter that many times
+PROBLEM 1051 | I-A0090 | combo | I-L0005 I-L0033 | high | sort a copy of the heights by counting, since they are small, and count the places where the two rows differ
+PROBLEM 1128 | I-A0643 | combo | I-L0018 I-W0005 | high | write each domino smaller half first as one two-digit key; a key seen c times gives 1 plus 2 up to c minus 1 pairs
+PROBLEM 1160 | I-A0643 | constraint | I-L0005 I-L0001 | high | a word can be formed when each of its letter counts is within the counts of the given letters; add up the lengths of those words
+PROBLEM 1170 | I-A0643 | combo | I-A0021 I-L0042 | high | each word's score is the count of its smallest letter, at most ten; count the scores of the word list and sum from the top to answer each query
+PROBLEM 1207 | I-A0643 | combo | I-A0654 | high | count each value, then put the counts in a hash set; the counts are all different when the set is as big as the number of values
+PROBLEM 1394 | I-A0643 | combo | I-L0042 | high | count each value and keep the largest one whose count equals the value itself
+PROBLEM 1399 | I-A0643 | combo | I-L0027 I-L0042 | high | group 1 to n by digit sum, counting each group's size; count the groups that reach the largest size

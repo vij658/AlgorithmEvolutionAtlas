@@ -88,7 +88,7 @@ I-A0086,Quick sort (Hoare),unknown,2,Searching & Sorting,Sorting Algorithms,D03:
 I-A0087,Randomized quicksort,unknown,2,Searching & Sorting,Sorting Algorithms,D03:A1000-0087,I-A0085,,,
 I-A0088,Three-way quicksort,unknown,2,Searching & Sorting,Sorting Algorithms,D03:A1000-0088,I-A0085|I-A0020,Partition into less and equal and greater so runs of equal keys are never sorted again,,
 I-A0089,Heap sort,unknown,2,Searching & Sorting,Sorting Algorithms,D03:A1000-0089,I-A0842,,,
-I-A0090,Counting sort,unknown,2,Searching & Sorting,Sorting Algorithms,D03:A1000-0090,,,,
+I-A0090,Counting sort,technique,2,Searching & Sorting,Sorting Algorithms,D03:A1000-0090,I-A0643|I-L0032,"after the counts are taken, a scan over the possible values in order writes each value as many times as it was counted",,"Sort small whole numbers without comparing them: count how often each value occurs, then write each value out that many times, smallest first."
 I-A0091,Radix sort (LSD),unknown,2,Searching & Sorting,Sorting Algorithms,D03:A1000-0091,I-A0090,,,
 I-A0092,Bucket sort,unknown,2,Searching & Sorting,Sorting Algorithms,D03:A1000-0092,,,,
 I-A0093,Shell sort,unknown,2,Searching & Sorting,Sorting Algorithms,D03:A1000-0093,I-A0082,,,

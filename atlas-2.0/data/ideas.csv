@@ -237,7 +237,7 @@ I-A0235,Heavy-light decomposition,unknown,5,Trees,Tree DP & LCA,D03:A1000-0235,I
 I-A0236,Tree isomorphism hashing,technique,5,Trees,Tree DP & LCA,D03:A1000-0236,I-A0183|I-A0662,"Hash each subtree from the sorted hashes of its children, working bottom-up",,"Decide whether two trees have the same shape by giving every subtree a code built from its children's codes, kept in a hash table."
 I-A0237,Euler tour flattening,technique,5,Trees,Tree DP & LCA,D03:A1000-0237,I-A0182,,,"Lay a tree out in one row by the order a DFS enters each node, so every subtree becomes one unbroken stretch of the row."
 I-A0238,Path queries with HLD,unknown,5,Trees,Tree DP & LCA,D03:A1000-0238,I-A0235|I-A0252,"Each heavy chain is a contiguous range in a segment tree, so a path is a few range queries",,
-I-A0239,Tree knapsack DP,unknown,5,Trees,Tree DP & LCA,D03:A1000-0239,I-A0401|I-A0183,"Merge the children's knapsack tables at each node, bounded by subtree sizes",,
+I-A0239,Tree knapsack DP,technique,5,Trees,Tree DP & LCA,D03:A1000-0239,I-A0401|I-A0183,"Merge the children's knapsack tables at each node, bounded by subtree sizes",,"A knapsack on a tree: each node merges its children's tables of best value per budget one child at a time, bounded by subtree sizes so the total work stays small."
 I-A0240,Diameter via DP,unknown,5,Trees,Tree DP & LCA,D03:A1000-0240,I-A0193,,,
 I-A0241,AVL rotations,unknown,5,Trees,Advanced Trees,D03:A1000-0241,I-A0201|I-A0191,track each subtree height and rotate when two siblings differ by more than one,,
 I-A0242,Red-black tree,unknown,5,Trees,Advanced Trees,D03:A1000-0242,I-A0241|I-A0247,Encode 2-3 nodes as colored binary nodes and repair color rules with rotations,,

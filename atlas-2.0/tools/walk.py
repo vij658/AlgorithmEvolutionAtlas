@@ -1155,7 +1155,10 @@ def cmd_finish(a):
     print(f"WALK {'DONE' if ok else 'NOT PUSHED'} · {len(new_probs)} problems · {len(new_blocks)} new blocks · {br}"
           + ('' if ok else f'\nThe push failed: {msg}. Run exactly: git push origin refs/heads/{br}:refs/heads/{br}   and if that fails, tell Claude.'))
     print(f'CHECKS paths ok · gate: {gate[0]} · {wline[0]}')
-    print('NEXT  the lead reviews and folds the branch in. Then start again if the board says TASK NOW: WALK.')
+    if left:
+        print('NEXT  wait 2 minutes, then start again with python3 -I tools/walk.py start (the board lets you go on without waiting for the lead; if it does not, the tool says so).')
+    else:
+        print(f'NEXT  THE WALK IS COMPLETE. The next job is the road: cd atlas-2.0 && git checkout {BASE} && git pull --ff-only && python3 -I tools/road.py start')
     return 0 if ok else 1
 
 

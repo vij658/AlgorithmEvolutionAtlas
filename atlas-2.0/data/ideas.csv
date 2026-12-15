@@ -428,7 +428,7 @@ I-A0426,Cherry pickup,problem,7,Dynamic Programming,Grid DP,D03:A1000-0426,I-A04
 I-A0427,Maximal square,problem,7,Dynamic Programming,Grid DP,D03:A1000-0427,I-A0421,,,"The largest square of ones in a grid: a box holds one more than the smallest of the squares ending above, to the left and diagonally above."
 I-A0428,Maximal rectangle DP,unknown,7,Dynamic Programming,Grid DP,D03:A1000-0428,I-A0152|I-A0039,carry bar heights row by row and track each bar's left and right reach with running bounds,,
 I-A0429,Falling path sum,problem,7,Dynamic Programming,Grid DP,D03:A1000-0429,I-A0423,,,"The cheapest path from the top row to the bottom row of a grid, stepping down to the same or a neighbouring column: each box adds its cost to the cheapest of the boxes above it."
-I-A0430,Minimum falling path,unknown,7,Dynamic Programming,Grid DP,D03:A1000-0430,I-A0429,,,
+I-A0430,Minimum falling path,problem,7,Dynamic Programming,Grid DP,D03:A1000-0430,I-A0429,,,The cheapest path down a square grid moving straight or diagonally one column: each cell adds the smallest of the up to three cells above it.
 I-A0431,Out of boundary paths,problem,7,Dynamic Programming,Grid DP,D03:A1000-0431,I-A0421,,,
 I-A0432,Knight probability on board,problem,7,Dynamic Programming,Grid DP,D03:A1000-0432,I-A0431,,,"The chance a knight stays on the board after k random moves: a table of the chance of being on each square, spread an eighth to each jump at every step."
 I-A0433,Paths count modulo prime,unknown,7,Dynamic Programming,Grid DP,D03:A1000-0433,I-A0421|I-A0762,the count is a binomial coefficient; compute it with factorials and inverses mod p,,
@@ -644,7 +644,7 @@ I-A0642,Group anagrams,problem,10,Hashing,Hash Map Patterns,D03:A1000-0642,I-A07
 I-A0643,Frequency counting,technique,10,Hashing,Hash Map Patterns,D03:A1000-0643,I-L0043|I-L0033,one pass adds one to the box whose key is the current item,,"Count how often each item occurs by adding one to its box in a table keyed by the item, in a single pass."
 I-A0644,Longest consecutive sequence,problem,10,Hashing,Hash Map Patterns,D03:A1000-0644,I-A0655|I-W0015|I-L0059,"start counting only at values whose one-smaller value is missing, so each value is stepped over once",,The longest run of consecutive whole numbers among unsorted values: put them in a set and count upward only from values that start a run.
 I-A0645,Subarray sum with hash map,unknown,10,Hashing,Hash Map Patterns,D03:A1000-0645,,,,
-I-A0646,Isomorphic strings,problem,10,Hashing,Hash Map Patterns,D03:A1000-0646,,,,
+I-A0646,Isomorphic strings,problem,10,Hashing,Hash Map Patterns,D03:A1000-0646,I-L0043|I-L0033,Keep a letter-to-letter map in each direction during one pass and fail when either map would need a second partner.,,"Whether two strings share one pattern: map letters both ways in one pass, failing when a letter would need two partners."
 I-A0647,Word pattern,problem,10,Hashing,Hash Map Patterns,D03:A1000-0647,,,,
 I-A0648,First unique character,technique,10,Hashing,Hash Map Patterns,D03:A1000-0648,I-A0643|I-L0032|I-L0012,"count everything first, then a second scan in the original order stops at the first count of one",,"Find the first item that occurs only once: count every item in one pass, then scan again in order and stop at the first item whose count is one."
 I-A0649,Contains duplicate II,problem,10,Hashing,Hash Map Patterns,D03:A1000-0649,,,,

@@ -701,7 +701,7 @@ I-A0699,Wildcard match with FFT,unknown,11,Strings,Pattern Matching,D03:A1000-06
 I-A0700,Bitap algorithm,unknown,11,Strings,Pattern Matching,D03:A1000-0700,,,,
 I-A0701,Reverse words,unknown,11,Strings,String Manipulation,D03:A1000-0701,,,,
 I-A0702,Valid palindrome,problem,11,Strings,String Manipulation,D03:A1000-0702,I-A0001|I-L0017|I-L0005,"compare the ends moving inward, skipping what is not a letter or digit and ignoring case",,"A text reads the same both ways when its first and last letters match, then the next pair inward, and so on."
-I-A0703,Longest common prefix,problem,11,Strings,String Manipulation,D03:A1000-0703,,,,
+I-A0703,Longest common prefix,problem,11,Strings,String Manipulation,D03:A1000-0703,I-L0032|I-L0005|I-L0012,"the scan runs over positions, comparing every string there, and stops at the first mismatch or the end of the shortest",,Find the longest start shared by several strings: compare them letter by letter from the front and stop at the first place where any of them differs or ends.
 I-A0704,Anagram check,technique,11,Strings,String Manipulation,D03:A1000-0704,I-A0643|I-L0005,"count each row's items, then compare the two tables box by box",,Two rows hold the same items in some order exactly when every item occurs the same number of times in both.
 I-A0705,Anagram search with sliding window,unknown,11,Strings,String Manipulation,D03:A1000-0705,,,,
 I-A0706,String compression,problem,11,Strings,String Manipulation,D03:A1000-0706,,,,

@@ -2730,3 +2730,15 @@ problem_id,idea_id,delta,also_needs,confidence,by
 215,I-A0103,anchor,,high,walk-lead
 743,I-A0292,anchor,,high,walk-lead
 70,I-A0382,anchor,,high,walk-lead
+2299,I-L0033,constraint,I-L0017|I-L0010,high,walk
+2315,I-L0033,constraint,I-L0026,high,walk
+2490,I-L0032,constraint,I-L0045|I-L0005,high,walk
+2496,I-L0042,combo,I-L0034|I-L0017,high,walk
+2678,I-L0033,constraint,I-L0034|I-L0005,high,walk
+2710,I-L0032,constraint,I-L0012,high,walk
+2788,I-W0016,constraint,I-L0032,high,walk
+2828,I-L0032,constraint,I-L0005|I-L0012,high,walk
+2937,I-A0703,combo,I-L0001|I-L0002,high,walk
+2942,I-L0032,constraint,I-L0012,high,walk
+3019,I-L0033,constraint,I-L0017,high,walk
+3110,I-L0033,combo,I-L0017|I-L0002,high,walk

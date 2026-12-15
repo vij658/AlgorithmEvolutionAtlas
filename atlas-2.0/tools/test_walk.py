@@ -193,6 +193,16 @@ def a_name_that_exists_or_is_nearly_the_same_is_refused_unless_it_is_called_dist
 
 
 @test
+def a_block_cannot_be_named_after_a_problem():
+    d, (z1, z2, z3) = seeded()
+    w = load(d).Walk(d)
+    title = w.lc['1']['title']
+    easy = queue(d, 'Easy')[0]['id']
+    out = refuses(d, f"BLOCK new:t | {title} | technique | {z1} {z2} | one feeds the other | Take one piece off and keep the rest.\nPROBLEM {easy} | new:t | anchor | | high | x\n", 'is the title of LC 1')
+    assert 'a block is an idea' in out.lower() or 'A block is an idea' in out, out
+
+
+@test
 def only_the_lead_may_make_many_axioms_and_an_axiom_cannot_carry_a_medium_problem_alone():
     d, (z1, z2, z3) = seeded()
     many = ''.join(f'BLOCK new:q{k} | zeta extra {k}x | foundation | | | Another test axiom number {k}.\n' for k in range(4))
@@ -378,6 +388,26 @@ def a_session_runs_start_apply_finish_on_its_own_branch_and_the_checker_passes_i
                        capture_output=True, text=True)
     assert p.returncode == 0, p.stdout + p.stderr
     assert 'walk    ok' in p.stdout, p.stdout
+
+
+@test
+def the_lead_reads_a_walk_branch_with_review_and_a_session_cannot_use_the_lead_flags():
+    work, atlas, remote, (z1, z2, z3), base = protocol()
+    assert walk(atlas, 'start')[0] == 0
+    br = git(work, 'rev-parse', '--abbrev-ref', 'HEAD')
+    easy = queue(atlas, 'Easy')[:2]
+    text = (f"BLOCK new:peel | zeta peel | technique | {z1} {z2} | one feeds the other | Take one piece off and keep the rest.\n"
+            f"PROBLEM {easy[0]['id']} | new:peel | anchor | | low | x\nPROBLEM {easy[1]['id']} | {z3} | anchor | | high | y\n")
+    out = walk(atlas, 'apply', put(base, 'x.txt', text), '--lead')[1]
+    assert 'for the lead only' in out, out
+    out = walk(atlas, 'apply', put(base, 'x.txt', text), '--redo')[1]
+    assert 'for the lead only' in out, out
+    rc, out = walk(atlas, 'apply', put(base, 'r.txt', text))
+    assert rc == 0, out
+    git(work, 'fetch', '-q', 'origin')
+    rc, out = walk(atlas, 'review', '--head', f'origin/{br}')
+    assert rc == 0 and 'new blocks +1' in out and 'zeta peel' in out and 'built from: zeta one, zeta two' in out, out
+    assert 'LOW LC' in out and 'most used' in out and 'AXIOM ALONE' not in out, out
 
 
 @test

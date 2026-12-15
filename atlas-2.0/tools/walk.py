@@ -17,6 +17,7 @@ asked of it, down to something that needs nothing: an axiom. The tree grows as t
   python3 -I tools/walk.py check                  every block a walked problem uses must stand on axioms
   python3 -I tools/walk.py tree [--out FILE]      the layers: axioms first, then what is built on them
   python3 -I tools/walk.py finish                 report, commit and push the session's own branch
+  python3 -I tools/walk.py review --head REF      (the lead) what a walk branch added, to read before folding it
 
 A round file is plain lines, fields separated by |  (no | inside a field). See duet/WALK.md for the rules and examples:
 
@@ -43,6 +44,7 @@ import re
 import shutil
 import subprocess
 import sys
+import types
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -485,6 +487,7 @@ def check_round(w, text, by, lead=False, redo=False):
 
     norm_names = {atlas.norm(r['name']): i for i, r in ideas.items() if not r['merged_into']}
     name_words = {i: atlas.words(r['name']) for i, r in ideas.items() if not r['merged_into']}
+    title_keys = {atlas.norm(r['title']): pid for pid, r in w.lc.items()}
     new_rows, changed, newfound = {}, {}, 0
     for o in blocks:
         n, (h, name, kind, needs, glue, means, *rest) = o['n'], o['f']
@@ -512,7 +515,9 @@ def check_round(w, text, by, lead=False, redo=False):
             if len(ps) > MAX_PARENTS:
                 errs.append(f'line {n}: {name}: {len(ps)} parents; at most {MAX_PARENTS}. A block built from more is two blocks: make the middle one first')
         key = atlas.norm(name)
-        if key in norm_names:
+        if key in title_keys:
+            errs.append(f"line {n}: {name!r} is the title of LC {title_keys[key]}. A block is an idea, not a problem: name what the idea does (\"reverse the digits\", not \"Reverse Integer\")")
+        elif key in norm_names:
             errs.append(f"line {n}: {name!r} already exists as {norm_names[key]}. Use it; do not make a second one")
         else:
             distinct = set(refs(rest[0])) if rest else set()
@@ -718,6 +723,10 @@ def cmd_apply(a):
         die(f'{a.file} does not exist')
     branch = current_branch() if not a.no_git else ''
     on_walk = bool(BRANCH_RE.fullmatch(branch))
+    if (a.lead or a.redo) and on_walk:
+        die('--lead and --redo are for the lead only. A walk session runs `apply FILE` without them.')
+    if a.redo and not a.lead:
+        die('--redo goes with --lead and is for the lead only.')
     if not a.dry and not a.lead and not on_walk and not a.no_git:
         die(f'You are on {branch or "no branch"}. A walk is written on its own branch: run `python3 -I tools/walk.py start` first.')
     by = 'walk-lead' if a.lead else 'walk'
@@ -768,6 +777,66 @@ def cmd_apply(a):
     else:
         print(f'LEFT  {len(w3.queue())} problems · round {n_round} of {ROUNDS_PER_SESSION} done')
         print(f'NEXT  python3 -I tools/walk.py next -n {NEXT_N}')
+    return 0
+
+
+# ---------------------------------------------------------------- review (the lead reads a walk branch before folding it)
+
+def rows_at(ref, rel):
+    top, prefix = tree()
+    p = subprocess.run(['git', '-C', str(top), 'show', f'{ref}:{prefix}{rel}'], capture_output=True, text=True)
+    if p.returncode:
+        die(f'cannot read {rel} at {ref}: {p.stderr.strip()[:120]}')
+    return list(csv.DictReader(io.StringIO(p.stdout)))
+
+
+def cmd_review(a):
+    old_i = {r['idea_id']: r for r in rows_at(a.base, 'data/ideas.csv')}
+    new_i = {r['idea_id']: r for r in rows_at(a.head, 'data/ideas.csv')}
+    whole = lambda r: tuple(r[c] for c in atlas.PLACE_COLS)
+    old_p = {whole(r) for r in rows_at(a.base, 'data/placements.csv')}
+    place = [r for r in rows_at(a.head, 'data/placements.csv') if r['by'].startswith('walk') and whole(r) not in old_p]
+    lc = {r['id']: r for r in csv.DictReader(open(ROOT / 'data' / 'leetcode-problems.csv', newline='', encoding='utf8'))}
+    lvmap, _ = atlas.levels(new_i)
+    names = lambda ids: ', '.join(new_i[atlas.canon(new_i, x)]['name'] for x in atlas.split(ids)) or '-'
+    fresh = [i for i in new_i if i not in old_i]
+    parented = [i for i in new_i if i in old_i and not old_i[i]['needs'] and new_i[i]['needs']]
+    revised = [i for i in new_i if i in old_i and old_i[i]['needs'] and old_i[i]['needs'] != new_i[i]['needs']]
+    kinded = [i for i in new_i if i in old_i and old_i[i]['kind'] != new_i[i]['kind']]
+    near = types.SimpleNamespace(ideas={i: r for i, r in new_i.items() if i not in fresh})
+    print(f'REVIEW {a.head} against {a.base}')
+    print(f'  problems walked +{len(place)} · new blocks +{len(fresh)} ({sum(1 for i in fresh if new_i[i]["kind"] == "foundation")} axioms) · old ideas given parents {len(parented)} · parents revised {len(revised)} · kinds set {len(kinded)}')
+    if fresh:
+        print('NEW BLOCKS (judge the names, the parents and the glue; a name close to an existing block is a possible duplicate)')
+        for i in fresh:
+            r = new_i[i]
+            print(f"  {i} {r['name']} [{r['kind']}, layer {lvmap.get(i, 0)}] built from: {names(r['needs'])}" + (f" | glue: {r['glue']}" if r['glue'] else ''))
+            print(f"      means: {r['note']}")
+            close = [(s, j) for s, j in search(near, r['name'] + ' ' + r['note'], floor=0.45) if j != i][:2]
+            if close:
+                print('      close to: ' + '; '.join(f"{j} {near.ideas[j]['name']} ({s:.2f})" for s, j in close))
+    if parented:
+        print('OLD IDEAS GIVEN PARENTS')
+        for i in parented:
+            r = new_i[i]
+            print(f"  {i} {r['name']} [{r['kind']}] built from: {names(r['needs'])}" + (f" | glue: {r['glue']}" if r['glue'] else ''))
+    for i in revised:
+        print(f"REVISED {i} {new_i[i]['name']}: {names(old_i[i]['needs'])} -> {names(new_i[i]['needs'])}")
+    if place:
+        by_delta = collections.Counter(r['delta'] for r in place)
+        conf = collections.Counter(r['confidence'] for r in place)
+        print('PLACEMENTS  ' + ' · '.join(f'{k} {v}' for k, v in sorted(by_delta.items())) + '  |  ' + ' · '.join(f'{k} {v}' for k, v in sorted(conf.items())))
+        used = collections.Counter(r['idea_id'] for r in place)
+        print('  most used: ' + ' · '.join(f"{new_i[i]['name']} x{n}" for i, n in used.most_common(8)))
+        once = [i for i in fresh if used.get(i, 0) + sum(1 for r in place if i in atlas.split(r['also_needs'])) <= 1]
+        if once:
+            print(f'  new blocks used by only one problem: {len(once)} of {len(fresh)}: ' + ', '.join(new_i[i]['name'] for i in once[:8]))
+        low = [r for r in place if r['confidence'] == 'low']
+        for r in low[:10]:
+            print(f"  LOW LC {r['problem_id']} {lc.get(r['problem_id'], {}).get('title', '?')} -> {new_i[r['idea_id']]['name']} ({r['delta']})")
+        hard = [r for r in place if new_i[r['idea_id']]['kind'] == 'foundation' and lc.get(r['problem_id'], {}).get('difficulty') != 'Easy']
+        for r in hard:
+            print(f"  AXIOM ALONE on a non-Easy problem: LC {r['problem_id']} -> {new_i[r['idea_id']]['name']}")
     return 0
 
 
@@ -1035,6 +1104,10 @@ def main(argv=None):
     p.add_argument('--lead', action='store_true', help='the lead writes: ids I-L####, by walk-lead, no cap on axioms')
     p.add_argument('--no-git', action='store_true', help='write the data files only: no branch check, no archive, no commit (tests)')
     p.set_defaults(fn=cmd_apply)
+    rv = sp.add_parser('review')
+    rv.add_argument('--head', required=True, help='the walk branch, for example origin/duet-job-8-20261215-0408')
+    rv.add_argument('--base', default='origin/atlas-2-0')
+    rv.set_defaults(fn=cmd_review)
     sp.add_parser('status').set_defaults(fn=cmd_status)
     sp.add_parser('check').set_defaults(fn=cmd_check)
     t = sp.add_parser('tree')

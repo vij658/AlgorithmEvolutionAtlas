@@ -64,7 +64,7 @@ I-A0062,Lower bound,technique,2,Searching & Sorting,Binary Search,D03:A1000-0062
 I-A0063,Upper bound,technique,2,Searching & Sorting,Binary Search,D03:A1000-0063,I-A0062,,,The first position in a sorted row whose value is greater than the target; with the lower bound it brackets every copy of the target.
 I-A0064,First and last position,problem,2,Searching & Sorting,Binary Search,D03:A1000-0064,I-A0062|I-A0063,The lower bound gives the first position and the upper bound minus one gives the last,,"Where a target first and last appears in a sorted row that may repeat values: the lower bound, and the upper bound minus one."
 I-A0065,Search in rotated array,problem,2,Searching & Sorting,Binary Search,D03:A1000-0065,I-A0068|I-A0061,"find where the rotation starts, then run the ordinary search on the one piece that can hold the target",,"Find a value in a sorted row that was rotated around a hidden turning point: find the turning point by halving, then search the right piece as an ordinary sorted row."
-I-A0066,Rotated array with duplicates,unknown,2,Searching & Sorting,Binary Search,D03:A1000-0066,I-A0065,,,
+I-A0066,Rotated array with duplicates,technique,2,Searching & Sorting,Binary Search,D03:A1000-0066,I-A0065,,,"Search a rotated sorted row that may hold repeats: when the middle and both ends are equal the sorted half cannot be told, so drop one item from each end and go on."
 I-A0067,Find peak element,problem,2,Searching & Sorting,Binary Search,D03:A1000-0067,I-A0061|I-L0022,"if the middle is smaller than its right neighbour a peak lies to the right, otherwise at or to the left",,Find any position whose value is larger than both neighbours: compare the middle with its right neighbour and keep the side that must hold a peak.
 I-A0068,Minimum in rotated array,problem,2,Searching & Sorting,Binary Search,D03:A1000-0068,I-A0062,"the test is whether a value is at most the last one, which is no before the turning point and yes from it on",,"The smallest value in a sorted row that was rotated by an unknown amount: halve on the test whether the middle is at most the last value, which says no left of the turning point and yes from it on."
 I-A0069,Search insert position,problem,2,Searching & Sorting,Binary Search,D03:A1000-0069,I-A0062,,,"Where a target belongs in a sorted row, whether or not it is already there: the lower bound."
@@ -78,7 +78,7 @@ I-A0076,Aggressive cows placement,unknown,2,Searching & Sorting,Binary Search,D0
 I-A0077,Allocate books,unknown,2,Searching & Sorting,Binary Search,D03:A1000-0077,I-A0071,,,
 I-A0078,Find K closest elements,problem,2,Searching & Sorting,Binary Search,D03:A1000-0078,I-A0062|I-A0001,find the insertion point then widen a window toward whichever side is closer,,
 I-A0079,Binary search on real numbers,technique,2,Searching & Sorting,Binary Search,D03:A1000-0079,I-A0071|I-L0007,"the answer is a real number, so the halving stops after a fixed number of rounds or once the range is narrower than the tolerance",,Binary search over a range of real numbers: halve the range by testing its middle until it is narrower than the accuracy needed.
-I-A0080,Exponential search,unknown,2,Searching & Sorting,Binary Search,D03:A1000-0080,I-A0061,,,
+I-A0080,Exponential search,technique,2,Searching & Sorting,Binary Search,D03:A1000-0080,I-A0061|I-L0038,"double the right end until it passes the target, then run the ordinary halving inside the last doubling",,"Search a sorted row whose length is unknown: double the reach until it passes the target, then search inside the last stretch by halving, in about log of the position steps."
 I-A0081,Bubble sort,unknown,2,Searching & Sorting,Sorting Algorithms,D03:A1000-0081,,,,
 I-A0082,Insertion sort,unknown,2,Searching & Sorting,Sorting Algorithms,D03:A1000-0082,,,,
 I-A0083,Selection sort,unknown,2,Searching & Sorting,Sorting Algorithms,D03:A1000-0083,,,,
@@ -113,7 +113,7 @@ I-A0111,Sort by custom comparator,technique,2,Searching & Sorting,Selection & Or
 I-A0112,Largest number by concatenation,technique,2,Searching & Sorting,Selection & Order Statistics,D03:A1000-0112,I-A0111,,,Join numbers into the largest number by sorting with the rule: a goes before b when a written before b gives the bigger result.
 I-A0113,Sort characters by frequency,problem,2,Searching & Sorting,Selection & Order Statistics,D03:A1000-0113,I-A0643|I-A0111,count each character then sort the characters by count from high to low,,
 I-A0114,Wiggle sort,problem,2,Searching & Sorting,Selection & Order Statistics,D03:A1000-0114,,,,
-I-A0115,H-index,problem,2,Searching & Sorting,Selection & Order Statistics,D03:A1000-0115,,,,
+I-A0115,H-index,problem,2,Searching & Sorting,Selection & Order Statistics,D03:A1000-0115,I-A0090|I-L0005,"count papers by citations, capping at n, then add counts from the top down until the count reaches the citation level",,The h-index is the largest h such that at least h papers have h or more citations each; counting papers by citation level finds it in one sweep.
 I-A0116,Relative sort order,unknown,2,Searching & Sorting,Selection & Order Statistics,D03:A1000-0116,I-A0090,,,
 I-A0117,Meeting scheduling by sorting,unknown,2,Searching & Sorting,Selection & Order Statistics,D03:A1000-0117,I-A0032,,,
 I-A0118,Interval scheduling sorted by end,unknown,2,Searching & Sorting,Selection & Order Statistics,D03:A1000-0118,,,,
@@ -654,7 +654,7 @@ I-A0652,LRU via hash and list,unknown,10,Hashing,Hash Map Patterns,D03:A1000-065
 I-A0653,LFU cache,problem,10,Hashing,Hash Map Patterns,D03:A1000-0653,,,I-A0902,LFU cache listed twice under the same name; kept the cache entry
 I-A0654,hash table,structure,10,Hashing,Hash Map Patterns,D03:A1000-0654,I-L0043|I-L0054|I-L0049|I-L0021,"the hash picks the box; two keys must sometimes share a box, so each box keeps a short linked list of entries",,"Store key-value pairs so a lookup takes about one step: a hash turns each key into a box number, and keys that land in the same box share a short list there."
 I-A0655,Design hash set,structure,10,Hashing,Hash Map Patterns,D03:A1000-0655,I-A0654,a hash table that keeps only the keys,,"A set of keys with no values: a hash table that answers only whether a key is present, adding and removing in about one step."
-I-A0656,Time-based key-value store,problem,10,Hashing,Hash Map Patterns,D03:A1000-0656,,,,
+I-A0656,Time-based key-value store,problem,10,Hashing,Hash Map Patterns,D03:A1000-0656,I-A0654|I-A0063,"each key holds its values in time order, and a lookup halves for the last time not after the one asked",,A key-value store that keeps every value with the time it was set and answers what a key held at a given time by halving over that key's times.
 I-A0657,Top K frequent via hash,unknown,10,Hashing,Hash Map Patterns,D03:A1000-0657,,,,
 I-A0658,4Sum II,problem,10,Hashing,Hash Map Patterns,D03:A1000-0658,,,,
 I-A0659,Brick wall counting,unknown,10,Hashing,Hash Map Patterns,D03:A1000-0659,,,,

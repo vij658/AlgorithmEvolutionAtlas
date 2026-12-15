@@ -1,0 +1,22 @@
+# Round 2: short windows, rows that are sorted or nearly sorted, and answers found by halving.
+PROBLEM 2269 | I-A0008 | constraint | I-L0034 I-L0040 | high | every window of k digits of the number is read as a number, and it counts when it is not zero and divides the number
+PROBLEM 2379 | I-A0008 | constraint | I-L0042 | high | slide a window of k blocks keeping the count of white ones; the fewest whites in any window is the answer
+PROBLEM 3090 | I-A0009 | constraint | I-A0643 | high | grow the window and pull its left end forward while the newest letter occurs three times inside it
+PROBLEM 3206 | I-A0008 | structure | I-L0030 | high | the tiles form a circle, so check each tile against its two neighbours taken modulo n
+PROBLEM 3258 | I-W0003 | constraint | I-L0025 | high | the text is short, so grow every stretch from each start keeping counts of zeros and ones, and count it while either count is at most k; a variable window also works
+MEANS I-A0066 | Search a rotated sorted row that may hold repeats: when the middle and both ends are equal the sorted half cannot be told, so drop one item from each end and go on.
+KIND I-A0066 | technique
+PROBLEM 81 | I-A0066 | anchor | I-A0061 | high | repeats can hide the sorted half, which makes the worst case a full scan
+DECOMPOSE I-A0115 | I-A0090 I-L0005 | count papers by citations, capping at n, then add counts from the top down until the count reaches the citation level
+MEANS I-A0115 | The h-index is the largest h such that at least h papers have h or more citations each; counting papers by citation level finds it in one sweep.
+PROBLEM 275 | I-A0062 | combo | I-A0115 I-L0057 | high | the citations are sorted, so find the first place i whose value is at least the number of papers from i to the end
+PROBLEM 436 | I-A0062 | structure | I-A0084 | high | sort the starts with their original places; for each interval the lower bound of its end gives the right interval
+PROBLEM 540 | I-A0061 | constraint | I-L0057 I-L0026 | high | before the single item pairs start at even places, after it at odd places, so halve on whether the pair at an even middle matches
+REVISE I-A0080 | I-A0061 I-L0038 | double the right end until it passes the target, then run the ordinary halving inside the last doubling | finding the range by doubling is half of the idea and was missing from the old parents
+MEANS I-A0080 | Search a sorted row whose length is unknown: double the reach until it passes the target, then search inside the last stretch by halving, in about log of the position steps.
+KIND I-A0080 | technique
+PROBLEM 702 | I-A0080 | anchor | I-L0005 | medium | premium, title only: grow the search range by doubling, then halve inside it
+PROBLEM 911 | I-A0063 | combo | I-A0643 I-L0042 | high | precompute the leader after each vote by counting votes and keeping the best, then for a time find the last vote not after it by halving
+DECOMPOSE I-A0656 | I-A0654 I-A0063 | each key holds its values in time order, and a lookup halves for the last time not after the one asked
+MEANS I-A0656 | A key-value store that keeps every value with the time it was set and answers what a key held at a given time by halving over that key's times.
+PROBLEM 981 | I-A0656 | anchor | I-L0012 | high | times arrive in increasing order, so each key's list stays sorted without sorting

@@ -1,0 +1,24 @@
+# Duet walk session 1, round 8: the hash table, Kadane, rotation by reversal, and first array problems
+MEANS I-A0654 | Store key-value pairs so a lookup takes about one step: a hash turns each key into a box number, and keys that land in the same box share a short list there.
+KIND I-A0654 | structure
+DECOMPOSE I-A0654 | I-L0043 I-L0004 I-L0016 | a hash reduces any key to a box number by remainder, and keys that collide are chained by references in that box
+MEANS I-A0641 | Find two items adding to a target in one pass: before storing each item, look up whether its partner (target minus item) is already in the hash map.
+KIND I-A0641 | technique
+DECOMPOSE I-A0641 | I-A0654 I-L0033 I-L0002 | one pass asks the map for target minus the item before adding the item itself
+MEANS I-A0040 | Find the largest sum of a stretch in one pass: the best sum ending here is the item alone or the item added to the best ending just before; keep the overall best.
+KIND I-A0040 | technique
+DECOMPOSE I-A0040 | I-L0042 I-L0025 | the running sum is dropped and restarted whenever it falls below zero, and the running best keeps the largest it reached
+MEANS I-A0044 | Rotate a row by k places in place: reverse the whole row, then reverse the first k items and the rest separately.
+KIND I-A0044 | technique
+PROBLEM 4022 | I-W0013 | combo | I-L0027 I-L0004 | medium | title only: if the string is the counting numbers written one after another, skip whole bands of d-digit numbers, then one division finds the number and the digit
+PROBLEM 4034 | I-W0011 | combo | I-L0026 | medium | a bishop keeps its colour: different colours are unreachable, a shared diagonal takes one move, anything else two
+PROBLEM 4117 | I-L0042 | anchor | I-L0033 | low | title only: a guess that the operations shift items and the best range comes from the running smallest and largest
+PROBLEM 799 | I-A0053 | constraint | I-L0007 I-L0028 | high | pour everything into the top glass and go down row by row; whatever passes one cup splits in half to the two glasses below
+PROBLEM 1 | I-A0641 | anchor | | high | one pass with a hash map from value to position, asking for target minus the item first
+PROBLEM 53 | I-A0040 | anchor | | high | restart the running sum when it goes below zero and keep the best; divide and conquer also works
+PROBLEM 189 | I-A0044 | anchor | I-L0004 | high | take k mod n, then three reversals: all, the first k, the rest
+PROBLEM 217 | I-A0654 | anchor | I-L0033 I-L0012 | high | put items into a hash set one by one and stop at the first one already there; sorting and comparing neighbours also works
+PROBLEM 396 | I-L0033 | combo | I-L0045 I-L0003 | high | each rotation adds the total once and takes away n times the item that wraps round, so every value comes from the one before
+PROBLEM 463 | I-L0044 | combo | I-L0045 I-L0033 | high | each land cell gives 4 sides, minus 2 for every land neighbour to its right or below
+PROBLEM 485 | I-L0042 | constraint | I-L0025 | high | count the current run of ones, reset it on a zero, and keep the longest run
+PROBLEM 541 | I-A0046 | constraint | I-L0045 | high | step through in blocks of 2k and reverse the first k of each block in place

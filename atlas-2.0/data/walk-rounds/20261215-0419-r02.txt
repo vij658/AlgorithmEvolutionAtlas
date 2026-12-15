@@ -1,0 +1,14 @@
+# Duet walk session 1, round 2: small number facts, the sum of 1 to n, clock arithmetic
+BLOCK new:sum-1-to-n | sum of 1 to n | idea | I-L0001 I-L0020 I-L0003 | reorder the sum to pair the first term with the last: every pair adds to n plus 1, and there are n over 2 pairs | The whole numbers from 1 to n add up to n times (n plus 1) over 2, so a run of consecutive numbers is summed in one step.
+PROBLEM 2427 | I-A0741 | combo | I-W0002 | high | the common factors of a and b are exactly the divisors of their gcd, so count those
+PROBLEM 2455 | I-L0033 | constraint | I-L0040 I-L0004 | high | keep a sum and a count of the items divisible by 6 (even and divisible by 3), then one integer division
+PROBLEM 2481 | I-L0026 | anchor | I-L0009 | high | a cut through the centre gives two pieces when n is even, so n over 2 cuts; odd n needs n cuts; one piece needs none
+PROBLEM 2485 | new:sum-1-to-n | combo | I-A0781 | high | the two sides meet when x squared equals n(n+1)/2, so the answer is that number's square root if it is exact
+PROBLEM 2520 | I-L0027 | combo | I-L0040 | high | peel each digit and count those that divide the original number
+PROBLEM 2525 | I-L0010 | anchor | I-L0009 I-L0003 I-L0006 | high | two yes-or-no facts (bulky, heavy) decide the category; the volume can pass 32 bits
+PROBLEM 2544 | I-L0027 | constraint | I-L0025 | high | the sign alternates from the leftmost digit, so peel from the right and fix the sign by the digit count at the end
+PROBLEM 2549 | I-L0022 | anchor | I-L0004 | high | n mod (n minus 1) is 1, so n minus 1 joins the board, and by the same step every number down to 2 does: n minus 1 numbers, or 1 when n is 1
+PROBLEM 2562 | I-A0001 | combo | I-L0027 I-L0018 | high | pair the first and last items moving inward; joining a and b is a times ten to the digit count of b, plus b
+PROBLEM 2651 | I-L0004 | anchor | I-L0001 | high | add the delay and take the remainder by 24
+PROBLEM 2652 | I-L0040 | anchor | I-L0025 I-L0010 | high | add every number up to n that 3, 5 or 7 divides; inclusion-exclusion with the sum of 1 to n does it in one step
+PROBLEM 2656 | new:sum-1-to-n | combo | I-L0042 | high | always take the largest m and it grows by one each time: k times m plus the sum of 0 to k minus 1

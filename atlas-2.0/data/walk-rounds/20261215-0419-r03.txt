@@ -1,0 +1,13 @@
+# Duet walk session 1, round 3: rules played out, parity, rounding, digit by digit
+PROBLEM 2739 | I-L0028 | anchor | I-L0004 | high | burn fuel five litres at a time, topping up one litre from the spare tank while it lasts; ten km per litre
+PROBLEM 2806 | I-L0004 | anchor | I-L0001 I-L0002 I-L0003 | high | round to the nearest ten, ties upward, as (p plus 5) div 10 times 10, then subtract from 100
+PROBLEM 2833 | I-L0033 | combo | I-L0002 I-L0005 | high | count left moves, right moves and blanks; send every blank the way of the majority: the gap plus the blanks
+PROBLEM 2894 | I-W0005 | combo | I-L0040 | high | the multiples of m up to n are m times the sum of 1 to n div m; the answer is the total minus twice that
+PROBLEM 3024 | I-L0005 | anchor | I-L0001 I-L0010 | high | three sides make a triangle when each pair adds to more than the third; then count equal sides
+PROBLEM 3099 | I-L0027 | combo | I-L0040 | high | sum the digits, then test whether that sum divides the number
+PROBLEM 3178 | I-L0028 | anchor | I-L0004 | high | move the ball one step at a time and turn at the ends; the remainder by 2(n minus 1) gives it at once
+PROBLEM 3190 | I-L0033 | constraint | I-L0040 | high | each item not divisible by three needs exactly one step up or down, so count them
+PROBLEM 3222 | I-L0026 | constraint | I-L0004 I-L0005 | high | every turn uses one 75 coin and four 10 coins, so the turns are the smaller of x and y div 4; an odd count means Alice wins
+PROBLEM 3270 | I-L0027 | combo | I-L0042 I-L0034 | high | peel four digits from each number in step, keep the smallest digit at each place, and assemble the key
+PROBLEM 3274 | I-L0026 | anchor | I-L0017 I-L0001 | high | a square's colour is the parity of its column letter plus its row number, so compare the two parities
+PROBLEM 3360 | I-L0028 | anchor | I-L0026 | high | take 10, then 9, then 8 stones in turn until a move is impossible; the parity of the moves made names the winner

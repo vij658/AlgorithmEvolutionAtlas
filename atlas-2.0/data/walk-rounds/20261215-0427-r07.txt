@@ -1,0 +1,19 @@
+# Duet walk session 2, round 7: newer Easy array problems, most walked from the title only; sort by a custom rule grounded
+MEANS I-A0003 | Keep one copy of each value in a sorted row, in place: the fast finger reads every item and writes it at the slow finger only when it differs from the last kept item.
+MEANS I-A0111 | Sort with your own rule for which of two items comes first; the rule must be consistent, so if a beats b and b beats c then a beats c.
+KIND I-A0111 | technique
+DECOMPOSE I-A0111 | I-A0084 I-L0023 | the sort asks the rule, not the plain compare, which of two items goes first; a transitive rule keeps the result well defined
+MEANS I-A0112 | Join numbers into the largest number by sorting with the rule: a goes before b when a written before b gives the bigger result.
+KIND I-A0112 | technique
+PROBLEM 3925 | I-L0045 | anchor | I-L0032 | medium | the result has 2n boxes: box i holds item i and box n plus i holds item n minus 1 minus i
+PROBLEM 3936 | I-A0004 | constraint | I-L0033 | low | title only: a guess that each swap can fix one zero, so count the zeros that sit before the last block of zeros
+PROBLEM 3940 | I-A0003 | constraint | I-A0002 | medium | title only: keep an item only if it differs from the item k places back among those kept
+PROBLEM 3963 | I-L0044 | constraint | I-L0045 | low | title only: a guess that opening only the cells of one fixed route, such as the first row then the last column, leaves exactly one path
+PROBLEM 3978 | I-A0643 | constraint | I-L0045 | low | title only: a guess that the middle item must occur exactly once, checked with a count of each value
+PROBLEM 3982 | I-L0027 | combo | I-L0042 I-L0033 | medium | title only: a number's digit range is its largest digit minus its smallest; find the widest range and add up the numbers that reach it
+PROBLEM 4020 | I-L0028 | constraint | I-L0002 | low | title only: a guess that the elevator is followed request by request, adding up the floors it travels
+PROBLEM 4024 | I-L0042 | constraint | I-L0002 | low | title only: a guess that among available drones the one at the smallest distance wins, the smaller id on a tie
+PROBLEM 4052 | I-L0045 | combo | I-L0004 I-L0044 | low | title only: where each cell moves after the shifts is worked out by remainder on its row and column numbers
+PROBLEM 4083 | I-L0033 | constraint | I-L0005 | low | title only: what makes the array sharp is unknown to me; a guess that it is counted with one pass over neighbours
+PROBLEM 4088 | I-L0032 | constraint | I-L0005 I-L0002 | low | title only: a guess that peaks and valleys are inner items above or below both neighbours, and the answer compares their totals
+PROBLEM 4097 | I-A0112 | constraint | I-L0005 | low | title only: a guess that merging means writing numbers one after another, and the smallest result comes from sorting by the joined order

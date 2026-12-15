@@ -1,0 +1,12 @@
+PROBLEM 1172 | I-W0037 | combo | I-L0047 | high | keep the stacks in a list and a smallest-first queue of stacks with room; pop from the rightmost non-empty one
+PROBLEM 1183 | I-L0030 | combo | I-W0036 | medium | title only: cells with the same row and column remainder share a fate, so fill the classes that occur most often first
+PROBLEM 1187 | I-L0056 | combo | I-A0063 I-W0036 | high | keep a table from last value to fewest swaps; each step keeps the number or swaps in the next larger one from the sorted second array
+PROBLEM 1199 | I-A0854 | constraint | I-W0037 | medium | title only: like joining ropes, repeatedly merge the two smallest jobs into one costing the split time plus the larger
+PROBLEM 1210 | I-A0298 | anchor | I-A0277 | high | breadth-first search over the tail cell and whether the snake lies across or down
+PROBLEM 1240 | I-W0027 | combo | I-L0044 | high | fill the lowest leftmost empty cell with each square that fits, largest first, cutting branches that cannot beat the best
+PROBLEM 1246 | I-A0461 | combo | I-L0053 | high | table over stretches: remove the first item alone, or pair it with a matching item later and split the stretch there
+PROBLEM 1269 | I-L0056 | combo | I-L0030 | high | table over steps and position, with positions capped at what you can still walk back from
+PROBLEM 1278 | I-A0454 | constraint | I-L0056 | high | cost to turn each stretch into a palindrome, then a table over prefix and number of pieces
+PROBLEM 1284 | I-A0277 | combo | I-W0030 | high | the board as bits; breadth-first search where each move flips a cell and its neighbours
+PROBLEM 1289 | I-A0430 | constraint | I-L0042 | high | keep the best and second best of the row above, so each cell takes the best from a different column
+PROBLEM 1301 | I-L0056 | combo | I-A0423 I-L0030 | high | from the end backwards, each cell keeps the best score and the number of ways to get it

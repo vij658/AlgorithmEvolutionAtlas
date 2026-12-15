@@ -407,12 +407,12 @@ I-A0405,Target sum,problem,7,Dynamic Programming,Knapsack Family,D03:A1000-0405,
 I-A0406,Last stone weight II,problem,7,Dynamic Programming,Knapsack Family,D03:A1000-0406,I-A0404,,,
 I-A0407,Ones and zeroes,problem,7,Dynamic Programming,Knapsack Family,D03:A1000-0407,I-A0408,,,
 I-A0408,Multi-dimensional knapsack,technique,7,Dynamic Programming,Knapsack Family,D03:A1000-0408,I-A0401,,,"A knapsack with two or more limits at once, such as money and coupons: the table has one axis per limit, and each item is skipped or taken on every axis."
-I-A0409,Group knapsack,unknown,7,Dynamic Programming,Knapsack Family,D03:A1000-0409,I-A0401,,,
+I-A0409,Group knapsack,technique,7,Dynamic Programming,Knapsack Family,D03:A1000-0409,I-A0401,,,"A knapsack where items come in groups and at most one choice from each group may be taken: for each group, try every choice against the table of the groups before it."
 I-A0410,Fractional knapsack contrast,unknown,7,Dynamic Programming,Knapsack Family,D03:A1000-0410,I-A0401|I-A0617,splitting items lets a greedy by value per weight win where whole items need DP,,
 I-A0411,Knapsack with reconstruction,unknown,7,Dynamic Programming,Knapsack Family,D03:A1000-0411,I-A0401,,,
 I-A0412,Meet-in-the-middle knapsack,unknown,7,Dynamic Programming,Knapsack Family,D03:A1000-0412,I-A0553|I-A0401,list each half's subsets then pair them by sorting one half on weight with running best value,,
 I-A0413,Combination sum IV,problem,7,Dynamic Programming,Knapsack Family,D03:A1000-0413,I-A0393,,,"Count the ordered ways to make a total from numbers that may repeat: loop over the totals first and the numbers second, so every order is counted."
-I-A0414,Rod cutting,unknown,7,Dynamic Programming,Knapsack Family,D03:A1000-0414,I-A0402,,,
+I-A0414,Rod cutting,problem,7,Dynamic Programming,Knapsack Family,D03:A1000-0414,I-A0402,,,Cut a rod of length n into pieces to earn the most: the best for each length is the best over every first piece price plus the best for what is left.
 I-A0415,Coin change II,problem,7,Dynamic Programming,Knapsack Family,D03:A1000-0415,I-A0393,,,"Count the ways to make an amount from coins that may repeat: loop over the coins first and the amounts second, so each set of coins is counted once whatever the order."
 I-A0416,Partition into K subsets,problem,7,Dynamic Programming,Knapsack Family,D03:A1000-0416,I-A0396|I-A0809,mark used items in a mask and fill one bucket of the target sum at a time,,"Split numbers into k groups of equal sum: each group must reach the total divided by k, so fill groups one at a time and undo choices that overflow."
 I-A0417,Profitable schemes,problem,7,Dynamic Programming,Knapsack Family,D03:A1000-0417,I-A0408,,,

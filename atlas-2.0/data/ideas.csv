@@ -870,7 +870,7 @@ I-A0868,Soft heap,unknown,15,Heaps & Priority Queues,Heap Variants,D03:A1000-086
 I-A0869,Min-max heap,unknown,15,Heaps & Priority Queues,Heap Variants,D03:A1000-0869,,,,
 I-A0870,Double-ended priority queue,unknown,15,Heaps & Priority Queues,Heap Variants,D03:A1000-0870,,,,
 I-A0871,Indexed priority queue,unknown,15,Heaps & Priority Queues,Heap Variants,D03:A1000-0871,,,,
-I-A0872,Lazy deletion heap,unknown,15,Heaps & Priority Queues,Heap Variants,D03:A1000-0872,,,,
+I-A0872,Lazy deletion heap,technique,15,Heaps & Priority Queues,Heap Variants,D03:A1000-0872,I-W0037|I-A0654,leave stale entries in the queue and skip any whose stored value no longer matches the table when it reaches the top,,Change or remove items of a priority queue without searching it: record the current value in a table and throw away any top entry that no longer matches.
 I-A0873,Two-heap median,unknown,15,Heaps & Priority Queues,Heap Variants,D03:A1000-0873,,,,
 I-A0874,Heap with decrease-key for Dijkstra,unknown,15,Heaps & Priority Queues,Heap Variants,D03:A1000-0874,,,,
 I-A0875,Radix heap,unknown,15,Heaps & Priority Queues,Heap Variants,D03:A1000-0875,,,,
@@ -898,7 +898,7 @@ I-A0896,Interval tree stabbing query,unknown,16,Advanced Data Structures,Range Q
 I-A0897,Range tree,unknown,16,Advanced Data Structures,Range Query Structures,D03:A1000-0897,,,,
 I-A0898,Offline queries with BIT,unknown,16,Advanced Data Structures,Range Query Structures,D03:A1000-0898,,,,
 I-A0899,Square root tree,unknown,16,Advanced Data Structures,Range Query Structures,D03:A1000-0899,,,,
-I-A0900,Cartesian tree,unknown,16,Advanced Data Structures,Range Query Structures,D03:A1000-0900,,,,
+I-A0900,Cartesian tree,structure,16,Advanced Data Structures,Range Query Structures,D03:A1000-0900,I-L0050|I-A0149,"each item's parent is the smaller of its nearest larger items on the two sides, which the ordered stack finds in one pass",,A binary tree made from a row in which every node is larger than everything below it and an in-order visit gives back the row; an ordered stack builds it in one pass.
 I-A0901,LRU cache,problem,16,Advanced Data Structures,Cache & Storage Structures,D03:A1000-0901,I-A0654|I-L0049,"the table finds the node at once, and the list keeps nodes in order of use so the oldest sits at one end",,A store of limited size that throws out the item unused for longest: a table finds an item in one step and a list keeps the items in order of use.
 I-A0902,LFU cache,problem,16,Advanced Data Structures,Cache & Storage Structures,D03:A1000-0902,,,,
 I-A0903,Skip list ordered map,unknown,16,Advanced Data Structures,Cache & Storage Structures,D03:A1000-0903,,,,
@@ -1099,3 +1099,4 @@ I-W0035,build palindromes from half,technique,0,Building blocks,Blocks,walk:LC-2
 I-W0036,sort the row,technique,0,Building blocks,Blocks,walk:LC-1040,I-L0005|I-L0023|I-L0024,"a library sort puts each item no larger than the next, and transitivity makes every pair then in order",,"Put a row in rising order with the library sort (Arrays.sort, sorted), used as a black box that takes about n log n compares."
 I-W0037,priority queue,structure,0,Building blocks,Blocks,walk:LC-1046,I-L0005|I-L0023|I-L0024,"the bag promises that the item it gives up next is never beaten by one still inside, at about log n steps per add or remove",,"A bag that always gives up its largest (or smallest) item first, used as a black box: PriorityQueue in Java, heapq in Python."
 I-W0038,"last write wins, go backward",technique,0,Building blocks,Blocks,walk:LC-2718,I-L0032|I-L0043,walk the updates from last to first and mark what is already claimed,,"When later updates overwrite earlier ones, walk the updates from last to first so each one fills only the places no later update has claimed."
+I-W0039,sorted set,structure,0,Building blocks,Blocks,walk:LC-2034,I-L0005|I-L0023|I-L0024,keys stay in order under adds and removes,,"A set or map kept in key order, used as a black box: add, remove, smallest, largest and the nearest key above or below each take about log n steps (TreeMap, SortedList)."

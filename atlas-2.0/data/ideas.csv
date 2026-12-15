@@ -530,7 +530,7 @@ I-A0528,Stirling numbers,technique,7,Dynamic Programming,Counting & Probability 
 I-A0529,Partition numbers,unknown,7,Dynamic Programming,Counting & Probability DP,D03:A1000-0529,I-A0393,,,
 I-A0530,Derangements,technique,7,Dynamic Programming,Counting & Probability DP,D03:A1000-0530,I-A0381,,,"Count orders where no item stays in its own place: with n items, the first goes to one of n-1 places, giving D(n) = (n-1)(D(n-1) + D(n-2))."
 I-A0531,Bell numbers,unknown,7,Dynamic Programming,Counting & Probability DP,D03:A1000-0531,I-A0528,,,
-I-A0532,Dice probability,unknown,7,Dynamic Programming,Counting & Probability DP,D03:A1000-0532,I-A0381,,,
+I-A0532,Dice probability,technique,7,Dynamic Programming,Counting & Probability DP,D03:A1000-0532,I-A0381,,,"The chance of each total after rolling dice: a table where each total adds up the chances of the totals one roll before it, each times the chance of that face."
 I-A0533,Soup servings,problem,7,Dynamic Programming,Counting & Probability DP,D03:A1000-0533,I-A0532,,,"Two amounts shrink by one of four fixed serving pairs, each equally likely; memo the chance on the pair of amounts left, and for large amounts the answer is all but one."
 I-A0534,Random walk probability,unknown,7,Dynamic Programming,Counting & Probability DP,D03:A1000-0534,I-A0955|I-A0381,spread probability over positions one step at a time instead of simulating walks,,
 I-A0535,Knight dialer,problem,7,Dynamic Programming,Counting & Probability DP,D03:A1000-0535,I-A0381,,,

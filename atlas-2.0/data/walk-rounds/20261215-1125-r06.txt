@@ -1,0 +1,20 @@
+MEANS I-A0309 | Decide whether some steps can be put in an order that respects every before-after rule: repeatedly take steps with nothing left before them; if some never free up, there is a loop.
+KIND I-A0309 | technique
+DECOMPOSE I-A0772 | I-L0008 I-L0018 | a number's Gray code is it xor itself shifted right; going back xors together every right shift of the code
+MEANS I-A0772 | Gray code orders numbers so neighbours differ in one bit; the code of n is n xor n shifted right, and its inverse is the xor of all right shifts.
+KIND I-A0772 | idea
+DECOMPOSE I-A0774 | I-L0056 I-L0003 I-L0001 | each new item either joins one of the k groups already there or starts a new group, so the table adds k times one entry to the one beside it
+MEANS I-A0774 | The number of ways to split n labelled items into k non-empty unlabelled groups, filled in a table where each new item joins an old group or starts a new one.
+KIND I-A0774 | technique
+PROBLEM 1563 | I-A0461 | combo | I-A0021 | high | table over stretches; try each split, keep the smaller side's sum plus that side's best, with prefix sums for totals
+PROBLEM 1591 | I-A0309 | anchor | I-L0044 | high | each colour's bounding box must be printed before any other colour inside it; the grid works if that order has no loop
+PROBLEM 1595 | I-A0483 | constraint | I-W0030 | high | go through the first group keeping the second group's linked points as bits; points never linked join their cheapest partner at the end
+PROBLEM 1611 | I-A0772 | anchor | I-L0008 | medium | the steps follow Gray code order, so the answer is the inverse Gray code of n, the xor of all its right shifts
+PROBLEM 1639 | I-L0056 | combo | I-A0643 I-A0449 | high | count each letter per column, then a table over target place and column, using a column or skipping it
+PROBLEM 1675 | I-W0037 | combo | I-L0026 I-L0042 | high | double every odd number, then keep halving the largest while it is even, tracking the smallest and the best gap
+PROBLEM 1692 | I-A0774 | anchor | I-L0030 | medium | title only: ways to split n labelled candies into k non-empty bags, by the new candy joins a bag or starts one
+PROBLEM 1714 | I-A0887 | anchor | I-A0021 | medium | title only: for small steps keep suffix sums per step and start, for large steps just add the few terms
+PROBLEM 1719 | I-L0052 | combo | I-W0036 I-A0654 | medium | the root pairs with every node; sort by number of pairs, give each node the smallest larger-degree neighbour as parent, check subset rules and ties
+PROBLEM 1739 | I-W0005 | combo | I-L0039 | high | grow the largest full corner pile that fits using triangle numbers, then add floor boxes one at a time for the rest
+PROBLEM 1755 | I-A0553 | anchor | I-A0001 | high | list subset sums of each half, sort one, and pair them with two moving ends toward the goal
+PROBLEM 1761 | I-A0364 | constraint | I-L0042 | high | check every edge with each shared neighbour as a trio, the degree sum minus six, keeping the smallest

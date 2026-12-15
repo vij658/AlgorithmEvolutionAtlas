@@ -307,7 +307,7 @@ I-A0305,Parallel courses,problem,6,Graphs,Topological Sort & DAGs,D03:A1000-0305
 I-A0306,Longest path in DAG,unknown,6,Graphs,Topological Sort & DAGs,D03:A1000-0306,I-A0296,,,
 I-A0307,Build order with dependencies,unknown,6,Graphs,Topological Sort & DAGs,D03:A1000-0307,I-A0301,,,
 I-A0308,Critical path method,technique,6,Graphs,Topological Sort & DAGs,D03:A1000-0308,I-A0306,,,The shortest time to finish every task when tasks have durations and must follow their prerequisites: the longest path through the task graph.
-I-A0309,Cycle detection via toposort,unknown,6,Graphs,Topological Sort & DAGs,D03:A1000-0309,I-A0301,,,
+I-A0309,Cycle detection via toposort,technique,6,Graphs,Topological Sort & DAGs,D03:A1000-0309,I-A0301,,,"Decide whether some steps can be put in an order that respects every before-after rule: repeatedly take steps with nothing left before them; if some never free up, there is a loop."
 I-A0310,Lexicographically smallest topological order,unknown,6,Graphs,Topological Sort & DAGs,D03:A1000-0310,I-A0301|I-A0861,Swap Kahn's queue for a min-heap so the smallest ready node always leaves first,,
 I-A0311,All topological orders,unknown,6,Graphs,Topological Sort & DAGs,D03:A1000-0311,I-A0301|I-A0563,try every node with no remaining inputs in turn and undo the in-degree changes on the way back,,
 I-A0312,Sequence reconstruction,problem,6,Graphs,Topological Sort & DAGs,D03:A1000-0312,I-A0301,,,Whether one order is the only order that fits a set of short sequences: run Kahn's algorithm and check that the queue never holds more than one node.
@@ -770,9 +770,9 @@ I-A0768,Burnside's lemma,unknown,12,Math & Number Theory,Combinatorics & Countin
 I-A0769,Polya counting,unknown,12,Math & Number Theory,Combinatorics & Counting,D03:A1000-0769,,,,
 I-A0770,Permutation rank,unknown,12,Math & Number Theory,Combinatorics & Counting,D03:A1000-0770,,,,
 I-A0771,Kth permutation by factorials,unknown,12,Math & Number Theory,Combinatorics & Counting,D03:A1000-0771,,,,
-I-A0772,Gray code math,unknown,12,Math & Number Theory,Combinatorics & Counting,D03:A1000-0772,,,,
+I-A0772,Gray code math,idea,12,Math & Number Theory,Combinatorics & Counting,D03:A1000-0772,I-L0008|I-L0018,a number's Gray code is it xor itself shifted right; going back xors together every right shift of the code,,"Gray code orders numbers so neighbours differ in one bit; the code of n is n xor n shifted right, and its inverse is the xor of all right shifts."
 I-A0773,Bell triangle,unknown,12,Math & Number Theory,Combinatorics & Counting,D03:A1000-0773,,,,
-I-A0774,Stirling numbers of second kind,unknown,12,Math & Number Theory,Combinatorics & Counting,D03:A1000-0774,,,,
+I-A0774,Stirling numbers of second kind,technique,12,Math & Number Theory,Combinatorics & Counting,D03:A1000-0774,I-L0056|I-L0003|I-L0001,"each new item either joins one of the k groups already there or starts a new group, so the table adds k times one entry to the one beside it",,"The number of ways to split n labelled items into k non-empty unlabelled groups, filled in a table where each new item joins an old group or starts a new one."
 I-A0775,Partition function,unknown,12,Math & Number Theory,Combinatorics & Counting,D03:A1000-0775,,,,
 I-A0776,Pigeonhole constructions,unknown,12,Math & Number Theory,Combinatorics & Counting,D03:A1000-0776,,,,
 I-A0777,Generating functions,unknown,12,Math & Number Theory,Combinatorics & Counting,D03:A1000-0777,,,,

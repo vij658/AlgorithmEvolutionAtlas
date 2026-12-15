@@ -1315,3 +1315,601 @@ I-A0012,D01,239,is,judged,high,session
 I-A0012,D02,tag:Mono Deque,uses,judged,high,session
 I-A0012,D09,37.4.7,names,judged,high,session
 I-A0012,D09,44,part-of,judged,medium,session
+I-A0895,D02,tag:2D BIT,names,judged,high,duet-job-1
+I-A0886,D02,tag:2D Sparse Table,names,judged,medium,duet-job-1
+I-A0287,D02,tag:A* Search Algorithm,names,judged,high,duet-job-1
+I-A0972,D02,tag:A* Search Algorithm,uses,judged,medium,duet-job-1
+I-A0687,D02,tag:Aho-Corasick Automata,names,judged,high,duet-job-1
+I-A0547,D02,tag:Alien Trick,names,judged,high,duet-job-1
+I-A0161,D02,tag:BFS,names,judged,high,duet-job-1
+I-A0263,D02,tag:BFS,names,judged,high,duet-job-1
+I-A0884,D02,tag:BIT,names,judged,high,duet-job-1
+I-A0201,D02,tag:BST,names,judged,medium,duet-job-1
+I-A0202,D02,tag:BST,names,judged,medium,duet-job-1
+I-A0203,D02,tag:BST,names,judged,medium,duet-job-1
+I-A0561,D02,tag:Backtracking,uses,judged,medium,duet-job-1
+I-A0563,D02,tag:Backtracking,uses,judged,medium,duet-job-1
+I-A0581,D02,tag:Backtracking,uses,judged,medium,duet-job-1
+I-A0283,D02,tag:Bellman-Ford Algorithm,names,judged,high,duet-job-1
+I-A0279,D02,tag:Bi-BFS,names,judged,high,duet-job-1
+I-A0222,D02,tag:Binary Lifting,uses,judged,high,duet-job-1
+I-A0061,D02,tag:Binary Search,names,judged,high,duet-job-1
+I-A0071,D02,tag:Binary Search,names,judged,medium,duet-job-1
+I-A0761,D02,tag:Binomial Coefficients,names,judged,high,duet-job-1
+I-A0762,D02,tag:Binomial Coefficients,names,judged,medium,duet-job-1
+I-A0801,D02,tag:Bit Manipulation,names,judged,medium,duet-job-1
+I-A0803,D02,tag:Bit Manipulation,names,judged,medium,duet-job-1
+I-A0816,D02,tag:Bit Manipulation,names,judged,medium,duet-job-1
+I-A0801,D02,tag:Bit Manipulations,names,judged,medium,duet-job-1
+I-A0803,D02,tag:Bit Manipulations,names,judged,medium,duet-job-1
+I-A0816,D02,tag:Bit Manipulations,names,judged,medium,duet-job-1
+I-A0809,D02,tag:Bitmask,names,judged,medium,duet-job-1
+I-A0481,D02,tag:Bitmask,uses,judged,medium,duet-job-1
+I-A0809,D02,tag:Bitmasks,names,judged,medium,duet-job-1
+I-A0481,D02,tag:Bitmasks,uses,judged,medium,duet-job-1
+I-A0549,D02,tag:Bitset,names,judged,medium,duet-job-1
+I-A0420,D02,tag:Bitset,uses,judged,medium,duet-job-1
+I-A0379,D02,tag:Bitset,uses,judged,medium,duet-job-1
+I-A0549,D02,tag:Bitsets,names,judged,medium,duet-job-1
+I-A0420,D02,tag:Bitsets,uses,judged,medium,duet-job-1
+I-A0379,D02,tag:Bitsets,uses,judged,medium,duet-job-1
+I-A0054,D02,tag:Boyer–Moore Majority Vote Algorithm,names,judged,high,duet-job-1
+I-A0335,D02,tag:Bridge Finding Algorithm,names,judged,high,duet-job-1
+I-A0742,D02,tag:Bézout's identity,names,judged,medium,duet-job-1
+I-A0764,D02,tag:Catalan Number,names,judged,high,duet-job-1
+I-A0527,D02,tag:Catalan Number,names,judged,medium,duet-job-1
+I-A0761,D02,tag:Combinatorics,names,judged,medium,duet-job-1
+I-A0765,D02,tag:Combinatorics,names,judged,medium,duet-job-1
+I-A0766,D02,tag:Combinatorics,names,judged,medium,duet-job-1
+I-A0643,D02,tag:Counting,names,judged,medium,duet-job-1
+I-A0261,D02,tag:DFS,names,judged,high,duet-job-1
+I-A0262,D02,tag:DFS,names,judged,high,duet-job-1
+I-A0261,D02,tag:DFS + BFS,names,judged,medium,duet-job-1
+I-A0161,D02,tag:DFS + BFS,names,judged,medium,duet-job-1
+I-A0551,D02,tag:DP,names,judged,medium,duet-job-1
+I-A0012,D02,tag:Deque,uses,judged,high,duet-job-1
+I-A0288,D02,tag:Deque,uses,judged,high,duet-job-1
+I-A0175,D02,tag:Deque,uses,judged,medium,duet-job-1
+I-A0027,D02,tag:Difference Array,names,judged,high,duet-job-1
+I-A0028,D02,tag:Difference Array,uses,judged,medium,duet-job-1
+I-A0027,D02,tag:Difference Matrix,names,judged,medium,duet-job-1
+I-A0281,D02,tag:Dijkstra's Algorithm,names,judged,high,duet-job-1
+I-A0282,D02,tag:Dijkstra's Algorithm,names,judged,medium,duet-job-1
+I-A0758,D02,tag:Discrete Logarithm,names,judged,high,duet-job-1
+I-A0821,D02,tag:Divide and Conquer,names,judged,medium,duet-job-1
+I-A0823,D02,tag:Divide and Conquer,names,judged,medium,duet-job-1
+I-A0826,D02,tag:Divide and Conquer,names,judged,medium,duet-job-1
+I-A0901,D02,tag:Doubly Linked List,uses,judged,medium,duet-job-1
+I-A0741,D02,tag:Euclidean Algorithm,names,judged,high,duet-job-1
+I-A0750,D02,tag:Euler's Theorem,names,judged,medium,duet-job-1
+I-A0783,D02,tag:FFT,names,judged,high,duet-job-1
+I-A0747,D02,tag:Factorization,names,judged,high,duet-job-1
+I-A0498,D02,tag:Fast Subset Transform,names,judged,medium,duet-job-1
+I-A0285,D02,tag:Floyd-Warshall Algorithm,names,judged,high,duet-job-1
+I-A0643,D02,tag:Freq Table,names,judged,high,duet-job-1
+I-A0741,D02,tag:GCD,names,judged,high,duet-job-1
+I-A0514,D02,tag:Game,names,judged,medium,duet-job-1
+I-A0512,D02,tag:Game Theory,names,judged,medium,duet-job-1
+I-A0513,D02,tag:Game Theory,names,judged,medium,duet-job-1
+I-A0514,D02,tag:Game Theory,names,judged,medium,duet-job-1
+I-A0777,D02,tag:Generating Function,names,judged,high,duet-job-1
+I-A0790,D02,tag:Geometry,names,judged,medium,duet-job-1
+I-A0795,D02,tag:Geometry,names,judged,medium,duet-job-1
+I-A0796,D02,tag:Geometry,names,judged,medium,duet-job-1
+I-A0261,D02,tag:Graph,names,judged,medium,duet-job-1
+I-A0263,D02,tag:Graph,names,judged,medium,duet-job-1
+I-A0264,D02,tag:Graph,names,judged,medium,duet-job-1
+I-A0632,D02,tag:Greedy,names,judged,medium,duet-job-1
+I-A0633,D02,tag:Greedy,names,judged,medium,duet-job-1
+I-A0601,D02,tag:Greedy,names,judged,medium,duet-job-1
+I-A0235,D02,tag:HLD,names,judged,high,duet-job-1
+I-A0238,D02,tag:HLD,uses,judged,high,duet-job-1
+I-A0641,D02,tag:Hash,names,judged,medium,duet-job-1
+I-A0654,D02,tag:Hash,names,judged,medium,duet-job-1
+I-A0641,D02,tag:Hash Table,names,judged,medium,duet-job-1
+I-A0643,D02,tag:Hash Table,names,judged,medium,duet-job-1
+I-A0654,D02,tag:Hash Table,names,judged,medium,duet-job-1
+I-A0861,D02,tag:Heap,names,judged,high,duet-job-1
+I-A0841,D02,tag:Heap,names,judged,medium,duet-job-1
+I-A0359,D02,tag:Hierholzer's Algorithm,names,judged,high,duet-job-1
+I-A0350,D02,tag:Hopcroft-Karp Bipartite Matching,names,judged,high,duet-job-1
+I-A0351,D02,tag:Hungarian Bipartite Matching,names,judged,medium,duet-job-1
+I-A0349,D02,tag:Hungarian Bipartite Matching,names,judged,medium,duet-job-1
+I-A0351,D02,tag:Hungarian Weighted Bipartite Matching,names,judged,high,duet-job-1
+I-A0765,D02,tag:Inclusion-Exclusion Principle,names,judged,high,duet-job-1
+I-A0540,D02,tag:Inclusion-Exclusion Principle,uses,judged,medium,duet-job-1
+I-A0213,D02,tag:Iterator,names,judged,medium,duet-job-1
+I-A0286,D02,tag:Johnson Potential,names,judged,medium,duet-job-1
+I-A0682,D02,tag:KMP Algorithm,names,judged,high,duet-job-1
+I-A0694,D02,tag:KMP Algorithm,uses,judged,high,duet-job-1
+I-A0040,D02,tag:Kadane's Algorithm,names,judged,high,duet-job-1
+I-A0401,D02,tag:Knapsack DP,names,judged,high,duet-job-1
+I-A0402,D02,tag:Knapsack DP,names,judged,medium,duet-job-1
+I-A0323,D02,tag:Kruskal Algorithm,names,judged,high,duet-job-1
+I-A0323,D02,tag:Kruskal's Algorithm,names,judged,high,duet-job-1
+I-A0221,D02,tag:LCA,names,judged,high,duet-job-1
+I-A0222,D02,tag:LCA,names,judged,high,duet-job-1
+I-A0223,D02,tag:LCA,names,judged,high,duet-job-1
+I-A0689,D02,tag:LCP,names,judged,high,duet-job-1
+I-A0390,D02,tag:LIS,names,judged,high,duet-job-1
+I-A0391,D02,tag:LIS,names,judged,high,duet-job-1
+I-A0390,D02,tag:LIS DP,names,judged,high,duet-job-1
+I-A0029,D02,tag:Line Sweep,names,judged,high,duet-job-1
+I-A0036,D02,tag:Line Sweep,uses,judged,high,duet-job-1
+I-A0793,D02,tag:Line Sweep,uses,judged,medium,duet-job-1
+I-A0746,D02,tag:Linear Sieve of Eratosthenes,names,judged,high,duet-job-1
+I-A0744,D02,tag:Linear Sieve of Eratosthenes,names,judged,high,duet-job-1
+I-A0121,D02,tag:Linked List,names,judged,medium,duet-job-1
+I-A0129,D02,tag:Linked List,names,judged,medium,duet-job-1
+I-A0125,D02,tag:Linked List,names,judged,medium,duet-job-1
+I-A0390,D02,tag:Longest Increasing Subsequence,names,judged,high,duet-job-1
+I-A0391,D02,tag:Longest Increasing Subsequence,names,judged,high,duet-job-1
+I-A0682,D02,tag:Longest Prefix Suffix,names,judged,medium,duet-job-1
+I-A0693,D02,tag:Longest Prefix Suffix,names,judged,medium,duet-job-1
+I-A0763,D02,tag:Luca's Theorem,names,judged,high,duet-job-1
+I-A0763,D02,tag:Lucas's Theorem,names,judged,high,duet-job-1
+I-A0697,D02,tag:Lyndon word,names,judged,high,duet-job-1
+I-A0696,D02,tag:Lyndon word,uses,judged,medium,duet-job-1
+I-A0352,D02,tag:MCMF,names,judged,high,duet-job-1
+I-A0323,D02,tag:MST,names,judged,high,duet-job-1
+I-A0324,D02,tag:MST,names,judged,high,duet-job-1
+I-A0325,D02,tag:MST,names,judged,high,duet-job-1
+I-A0787,D02,tag:Matrix Fast Exponentiation,names,judged,high,duet-job-1
+I-A0554,D02,tag:Matrix Fast Exponentiation,uses,judged,high,duet-job-1
+I-A0365,D02,tag:Maximum Independent Set,names,judged,medium,duet-job-1
+I-A0323,D02,tag:Maximum Spanning Tree,names,judged,medium,duet-job-1
+I-A0848,D02,tag:Median,names,judged,medium,duet-job-1
+I-A0101,D02,tag:Median,names,judged,medium,duet-job-1
+I-A0553,D02,tag:Meet in the Middle,names,judged,high,duet-job-1
+I-A0412,D02,tag:Meet in the Middle,uses,judged,high,duet-job-1
+I-A0551,D02,tag:Memoization,names,judged,high,duet-job-1
+I-A0514,D02,tag:MiniMax,names,judged,high,duet-job-1
+I-A0975,D02,tag:MiniMax,uses,judged,medium,duet-job-1
+I-A0631,D02,tag:Mono Stack,names,judged,medium,duet-job-1
+I-A0149,D02,tag:Mono Stack,uses,judged,high,duet-job-1
+I-A0152,D02,tag:Mono Stack,uses,judged,high,duet-job-1
+I-A0791,D02,tag:Monotone Chain,names,judged,high,duet-job-1
+I-A0784,D02,tag:NTT,names,judged,high,duet-job-1
+I-A0741,D02,tag:Number Theory,names,judged,medium,duet-job-1
+I-A0744,D02,tag:Number Theory,names,judged,medium,duet-job-1
+I-A0751,D02,tag:Number Theory,names,judged,medium,duet-job-1
+I-A0741,D02,tag:Number Thoery,names,judged,medium,duet-job-1
+I-A0744,D02,tag:Number Thoery,names,judged,medium,duet-job-1
+I-A0751,D02,tag:Number Thoery,names,judged,medium,duet-job-1
+I-A0901,D02,tag:Ordered Dict,uses,judged,medium,duet-job-1
+I-A0250,D02,tag:Ordered Set,names,judged,medium,duet-job-1
+I-A0901,D02,tag:OrderedDict,uses,judged,medium,duet-job-1
+I-A0702,D02,tag:Palindrome,names,judged,medium,duet-job-1
+I-A0101,D02,tag:Paritial Sort,names,judged,medium,duet-job-1
+I-A0843,D02,tag:Paritial Sort,names,judged,medium,duet-job-1
+I-A0817,D02,tag:Parity,names,judged,high,duet-job-1
+I-A0101,D02,tag:Partial Sort,names,judged,medium,duet-job-1
+I-A0843,D02,tag:Partial Sort,names,judged,medium,duet-job-1
+I-A0338,D02,tag:Persistent Union Find,names,judged,medium,duet-job-1
+I-A0021,D02,tag:Prefix Sum,names,judged,high,duet-job-1
+I-A0022,D02,tag:Prefix Sum,names,judged,high,duet-job-1
+I-A0026,D02,tag:Prefix Sum,names,judged,high,duet-job-1
+I-A0021,D02,tag:Prefix Sum. Binary Search,names,judged,medium,duet-job-1
+I-A0061,D02,tag:Prefix Sum. Binary Search,names,judged,medium,duet-job-1
+I-A0021,D02,tag:Prefix sum,names,judged,high,duet-job-1
+I-A0324,D02,tag:Prim's Algorithm,names,judged,high,duet-job-1
+I-A0765,D02,tag:Principle of Inclusion and Exclusion,names,judged,high,duet-job-1
+I-A0540,D02,tag:Principle of Inclusion and Exclusion,uses,judged,medium,duet-job-1
+I-A0765,D02,tag:Principle of Inclusion-Exclusion,names,judged,high,duet-job-1
+I-A0540,D02,tag:Principle of Inclusion-Exclusion,uses,judged,medium,duet-job-1
+I-A0552,D02,tag:Pruning,names,judged,high,duet-job-1
+I-A0515,D02,tag:Pruning,names,judged,high,duet-job-1
+I-A0600,D02,tag:Pruning,names,judged,medium,duet-job-1
+I-A0260,D02,tag:Quad Tree,names,judged,high,duet-job-1
+I-A0164,D02,tag:Queue,names,judged,medium,duet-job-1
+I-A0161,D02,tag:Queue,uses,judged,medium,duet-job-1
+I-A0101,D02,tag:Quick Select,names,judged,high,duet-job-1
+I-A0886,D02,tag:RMQ,names,judged,high,duet-job-1
+I-A0882,D02,tag:RMQ,names,judged,high,duet-job-1
+I-A0223,D02,tag:RMQ,uses,judged,high,duet-job-1
+I-A0684,D02,tag:Rabin-Karp Algorithm,names,judged,high,duet-job-1
+I-A0661,D02,tag:Rabin-Karp Algorithm,names,judged,high,duet-job-1
+I-A0947,D02,tag:Random Algorithms,names,judged,medium,duet-job-1
+I-A0447,D02,tag:Regex,names,judged,high,duet-job-1
+I-A0447,D02,tag:Regular Expression,names,judged,medium,duet-job-1
+I-A0341,D02,tag:SCC,names,judged,high,duet-job-1
+I-A0342,D02,tag:SCC,names,judged,high,duet-job-1
+I-A0498,D02,tag:SOS DP,names,judged,high,duet-job-1
+I-A0008,D02,tag:Sliding window,names,judged,high,duet-job-1
+I-A0009,D02,tag:Sliding window,names,judged,high,duet-job-1
+I-A0002,D02,tag:Slow and Fast Pointers,names,judged,high,duet-job-1
+I-A0127,D02,tag:Slow and Fast Pointers,uses,judged,high,duet-job-1
+I-A0084,D02,tag:Sort,names,judged,medium,duet-job-1
+I-A0085,D02,tag:Sort,names,judged,medium,duet-job-1
+I-A0111,D02,tag:Sort,names,judged,medium,duet-job-1
+I-A0513,D02,tag:Sprague-Grundy Theorem,names,judged,high,duet-job-1
+I-A0887,D02,tag:Square Root Decomposition,names,judged,high,duet-job-1
+I-A0141,D02,tag:Stack,names,judged,medium,duet-job-1
+I-A0142,D02,tag:Stack,names,judged,medium,duet-job-1
+I-A0187,D02,tag:Stack,uses,judged,medium,duet-job-1
+I-A0481,D02,tag:State Compression,names,judged,medium,duet-job-1
+I-A0560,D02,tag:State Compression,names,judged,medium,duet-job-1
+I-A0482,D02,tag:Submask Enumeration,names,judged,high,duet-job-1
+I-A0352,D02,tag:Successive Shortest Path,names,judged,medium,duet-job-1
+I-A0342,D02,tag:Tarjan's Algorithm,names,judged,medium,duet-job-1
+I-A0335,D02,tag:Tarjan's Algorithm,names,judged,medium,duet-job-1
+I-A0221,D02,tag:Tarjan's Offline LCA Algorithm,names,judged,medium,duet-job-1
+I-A0342,D02,tag:Tarjan's Strongly Connected Components Algorithm,names,judged,high,duet-job-1
+I-A0301,D02,tag:Topological Sort,names,judged,high,duet-job-1
+I-A0302,D02,tag:Topological Sort,names,judged,high,duet-job-1
+I-A0181,D02,tag:Tree,names,judged,medium,duet-job-1
+I-A0184,D02,tag:Tree,names,judged,medium,duet-job-1
+I-A0191,D02,tag:Tree,names,judged,medium,duet-job-1
+I-A0224,D02,tag:Tree DP,uses,judged,high,duet-job-1
+I-A0240,D02,tag:Tree DP,uses,judged,high,duet-job-1
+I-A0239,D02,tag:Tree DP,uses,judged,high,duet-job-1
+I-A0193,D02,tag:Tree Diameter,names,judged,high,duet-job-1
+I-A0226,D02,tag:Tree Diameter,names,judged,high,duet-job-1
+I-A0240,D02,tag:Tree Diameter,names,judged,high,duet-job-1
+I-A0020,D02,tag:Tri Partition,names,judged,high,duet-job-1
+I-A0088,D02,tag:Tri Partition,uses,judged,medium,duet-job-1
+I-A0721,D02,tag:Trie,names,judged,high,duet-job-1
+I-A0214,D02,tag:Two BSTs,names,judged,medium,duet-job-1
+I-A0873,D02,tag:Two Heaps,names,judged,high,duet-job-1
+I-A0848,D02,tag:Two Heaps,uses,judged,high,duet-job-1
+I-A0001,D02,tag:Two Pointers,names,judged,high,duet-job-1
+I-A0002,D02,tag:Two Pointers,names,judged,high,duet-job-1
+I-A0129,D02,tag:Two Sorted Lists,names,judged,high,duet-job-1
+I-A0691,D02,tag:Ukkonen's Algorithm,names,judged,high,duet-job-1
+I-A0321,D02,tag:Union Find,names,judged,high,duet-job-1
+I-A0322,D02,tag:Union Find,names,judged,high,duet-job-1
+I-A0655,D02,tag:Unordered Set,names,judged,medium,duet-job-1
+I-A0338,D02,tag:Versioned Union Find,names,judged,medium,duet-job-1
+I-A0547,D02,tag:WQS Binary Search,names,judged,high,duet-job-1
+I-A0585,D02,tag:Warnsdorff's Rule,uses,judged,high,duet-job-1
+I-A0683,D02,tag:Z-Function,names,judged,high,duet-job-1
+I-A0781,D09,1,part-of,judged,medium,duet-job-1
+I-A0626,D09,2,part-of,judged,high,duet-job-1
+I-A0753,D09,2,part-of,judged,medium,duet-job-1
+I-A0744,D09,3,names,judged,high,duet-job-1
+I-A0741,D09,4,names,judged,high,duet-job-1
+I-A0742,D09,4,part-of,judged,medium,duet-job-1
+I-A0053,D09,11,part-of,judged,high,duet-job-1
+I-A0761,D09,11,part-of,judged,medium,duet-job-1
+I-A0838,D09,17,part-of,judged,medium,duet-job-1
+I-A0021,D09,18,part-of,judged,medium,duet-job-1
+I-A0044,D09,18,part-of,judged,medium,duet-job-1
+I-A0046,D09,18,part-of,judged,medium,duet-job-1
+I-A0681,D09,19,part-of,judged,medium,duet-job-1
+I-A0702,D09,19,part-of,judged,medium,duet-job-1
+I-A0704,D09,19,part-of,judged,medium,duet-job-1
+I-A0047,D09,20,part-of,judged,medium,duet-job-1
+I-A0048,D09,20,part-of,judged,medium,duet-job-1
+I-A0051,D09,20,part-of,judged,medium,duet-job-1
+I-A0121,D09,21,part-of,judged,medium,duet-job-1
+I-A0125,D09,21,part-of,judged,medium,duet-job-1
+I-A0129,D09,21,part-of,judged,medium,duet-job-1
+I-A0141,D09,22,part-of,judged,medium,duet-job-1
+I-A0144,D09,22,part-of,judged,medium,duet-job-1
+I-A0149,D09,22,part-of,judged,medium,duet-job-1
+I-A0164,D09,23,part-of,judged,medium,duet-job-1
+I-A0162,D09,23,part-of,judged,medium,duet-job-1
+I-A0161,D09,23,part-of,judged,medium,duet-job-1
+I-A0643,D09,24,names,judged,high,duet-job-1
+I-A0090,D09,24,part-of,judged,medium,duet-job-1
+I-A0561,D09,25,part-of,judged,medium,duet-job-1
+I-A0563,D09,25,part-of,judged,medium,duet-job-1
+I-A0052,D09,26,part-of,judged,medium,duet-job-1
+I-A0962,D09,26,part-of,judged,medium,duet-job-1
+I-A0021,D09,27,names,judged,high,duet-job-1
+I-A0022,D09,27,part-of,judged,high,duet-job-1
+I-A0025,D09,27,part-of,judged,medium,duet-job-1
+I-A0027,D09,28,names,judged,high,duet-job-1
+I-A0028,D09,28,part-of,judged,high,duet-job-1
+I-A0026,D09,29,names,judged,high,duet-job-1
+I-A0551,D09,30,names,judged,high,duet-job-1
+I-A0381,D09,30,part-of,judged,high,duet-job-1
+I-A0061,D09,31,names,judged,high,duet-job-1
+I-A0062,D09,31,part-of,judged,high,duet-job-1
+I-A0071,D09,31,part-of,judged,high,duet-job-1
+I-A0084,D09,32,part-of,judged,high,duet-job-1
+I-A0826,D09,32,part-of,judged,medium,duet-job-1
+I-A0838,D09,32,part-of,judged,medium,duet-job-1
+I-A0828,D09,35,part-of,judged,medium,duet-job-1
+I-A0381,D09,35,part-of,judged,medium,duet-job-1
+I-A0181,D09,35,part-of,judged,medium,duet-job-1
+I-A0001,D09,36,names,judged,high,duet-job-1
+I-A0006,D09,36,part-of,judged,high,duet-job-1
+I-A0005,D09,36,part-of,judged,medium,duet-job-1
+I-A0002,D09,38,names,judged,high,duet-job-1
+I-A0125,D09,38,part-of,judged,high,duet-job-1
+I-A0126,D09,38,part-of,judged,high,duet-job-1
+I-A0662,D09,39,part-of,judged,medium,duet-job-1
+I-A0960,D09,39,part-of,judged,medium,duet-job-1
+I-A0661,D09,39,part-of,judged,medium,duet-job-1
+I-A0654,D09,40,names,judged,medium,duet-job-1
+I-A0674,D09,40,part-of,judged,high,duet-job-1
+I-A0675,D09,40,part-of,judged,high,duet-job-1
+I-A0242,D09,42,part-of,judged,medium,duet-job-1
+I-A0250,D09,42,part-of,judged,medium,duet-job-1
+I-A0249,D09,42,part-of,judged,medium,duet-job-1
+I-A0149,D09,43,part-of,judged,high,duet-job-1
+I-A0152,D09,43,part-of,judged,high,duet-job-1
+I-A0151,D09,43,part-of,judged,medium,duet-job-1
+I-A0861,D09,45,names,judged,high,duet-job-1
+I-A0842,D09,45,part-of,judged,high,duet-job-1
+I-A0089,D09,45,part-of,judged,medium,duet-job-1
+I-A0181,D09,46,part-of,judged,medium,duet-job-1
+I-A0191,D09,46,part-of,judged,medium,duet-job-1
+I-A0184,D09,47,part-of,judged,medium,duet-job-1
+I-A0181,D09,47,part-of,judged,medium,duet-job-1
+I-A0193,D09,47,part-of,judged,medium,duet-job-1
+I-A0201,D09,48,part-of,judged,high,duet-job-1
+I-A0202,D09,48,part-of,judged,high,duet-job-1
+I-A0203,D09,48,part-of,judged,high,duet-job-1
+I-A0241,D09,49,names,judged,high,duet-job-1
+I-A0242,D09,50,names,judged,high,duet-job-1
+I-A0244,D09,51,names,judged,high,duet-job-1
+I-A0243,D09,52,names,judged,high,duet-job-1
+I-A0952,D09,52,part-of,judged,high,duet-job-1
+I-A0245,D09,53,names,judged,high,duet-job-1
+I-A0246,D09,53,part-of,judged,high,duet-job-1
+I-A0721,D09,54,names,judged,high,duet-job-1
+I-A0722,D09,54,part-of,judged,medium,duet-job-1
+I-A0884,D09,55,names,judged,high,duet-job-1
+I-A0885,D09,55,part-of,judged,high,duet-job-1
+I-A0895,D09,55,part-of,judged,medium,duet-job-1
+I-A0252,D09,56,names,judged,high,duet-job-1
+I-A0253,D09,56,part-of,judged,high,duet-job-1
+I-A0882,D09,56,part-of,judged,high,duet-job-1
+I-A0264,D09,57,part-of,judged,medium,duet-job-1
+I-A0261,D09,58,names,judged,high,duet-job-1
+I-A0262,D09,58,part-of,judged,high,duet-job-1
+I-A0263,D09,59,names,judged,high,duet-job-1
+I-A0161,D09,59,part-of,judged,high,duet-job-1
+I-A0321,D09,60,names,judged,high,duet-job-1
+I-A0322,D09,60,part-of,judged,high,duet-job-1
+I-A0341,D09,61,part-of,judged,high,duet-job-1
+I-A0342,D09,61,part-of,judged,high,duet-job-1
+I-A0336,D09,62,part-of,judged,high,duet-job-1
+I-A0335,D09,62,part-of,judged,high,duet-job-1
+I-A0301,D09,63,part-of,judged,high,duet-job-1
+I-A0302,D09,63,part-of,judged,high,duet-job-1
+I-A0281,D09,64,part-of,judged,high,duet-job-1
+I-A0283,D09,64,part-of,judged,high,duet-job-1
+I-A0285,D09,64,part-of,judged,high,duet-job-1
+I-A0323,D09,65,part-of,judged,high,duet-job-1
+I-A0324,D09,65,part-of,judged,high,duet-job-1
+I-A0325,D09,65,part-of,judged,high,duet-job-1
+I-A0359,D09,66,part-of,judged,high,duet-job-1
+I-A0361,D09,66,part-of,judged,high,duet-job-1
+I-A0344,D09,67,part-of,judged,high,duet-job-1
+I-A0345,D09,67,part-of,judged,high,duet-job-1
+I-A0346,D09,67,part-of,judged,high,duet-job-1
+I-A0581,D09,68,part-of,judged,high,duet-job-1
+I-A0561,D09,68,part-of,judged,medium,duet-job-1
+I-A0563,D09,68,part-of,judged,medium,duet-job-1
+I-A0551,D09,71,part-of,judged,medium,duet-job-1
+I-A0381,D09,71,part-of,judged,medium,duet-job-1
+I-A0383,D09,72,part-of,judged,high,duet-job-1
+I-A0382,D09,72,part-of,judged,high,duet-job-1
+I-A0390,D09,72,part-of,judged,medium,duet-job-1
+I-A0401,D09,73,part-of,judged,high,duet-job-1
+I-A0402,D09,73,part-of,judged,high,duet-job-1
+I-A0403,D09,73,part-of,judged,high,duet-job-1
+I-A0441,D09,74,part-of,judged,high,duet-job-1
+I-A0443,D09,74,part-of,judged,high,duet-job-1
+I-A0444,D09,74,part-of,judged,medium,duet-job-1
+I-A0461,D09,75,part-of,judged,high,duet-job-1
+I-A0462,D09,75,part-of,judged,high,duet-job-1
+I-A0463,D09,75,part-of,judged,medium,duet-job-1
+I-A0224,D09,76,part-of,judged,high,duet-job-1
+I-A0240,D09,76,part-of,judged,high,duet-job-1
+I-A0231,D09,76,part-of,judged,medium,duet-job-1
+I-A0481,D09,78,part-of,judged,high,duet-job-1
+I-A0485,D09,78,part-of,judged,high,duet-job-1
+I-A0498,D09,78,part-of,judged,medium,duet-job-1
+I-A0541,D09,79,part-of,judged,high,duet-job-1
+I-A0543,D09,79,part-of,judged,high,duet-job-1
+I-A0544,D09,79,part-of,judged,high,duet-job-1
+I-A0801,D09,80,part-of,judged,medium,duet-job-1
+I-A0803,D09,80,part-of,judged,medium,duet-job-1
+I-A0816,D09,80,part-of,judged,medium,duet-job-1
+I-A0809,D09,81,part-of,judged,high,duet-job-1
+I-A0482,D09,81,part-of,judged,medium,duet-job-1
+I-A0081,D09,83,part-of,judged,high,duet-job-1
+I-A0082,D09,83,part-of,judged,high,duet-job-1
+I-A0083,D09,83,part-of,judged,high,duet-job-1
+I-A0085,D09,84,part-of,judged,high,duet-job-1
+I-A0086,D09,84,part-of,judged,high,duet-job-1
+I-A0087,D09,84,part-of,judged,high,duet-job-1
+I-A0089,D09,85,names,judged,high,duet-job-1
+I-A0090,D09,87,part-of,judged,high,duet-job-1
+I-A0091,D09,87,part-of,judged,high,duet-job-1
+I-A0092,D09,87,part-of,judged,high,duet-job-1
+I-A0094,D09,88,part-of,judged,high,duet-job-1
+I-A0095,D09,88,part-of,judged,high,duet-job-1
+I-A0751,D09,91,part-of,judged,high,duet-job-1
+I-A0754,D09,91,part-of,judged,high,duet-job-1
+I-A0749,D09,92,part-of,judged,medium,duet-job-1
+I-A0752,D09,92,part-of,judged,medium,duet-job-1
+I-A0750,D09,92,part-of,judged,medium,duet-job-1
+I-A0761,D09,93,part-of,judged,high,duet-job-1
+I-A0765,D09,93,part-of,judged,medium,duet-job-1
+I-A0766,D09,93,part-of,judged,medium,duet-job-1
+I-A0753,D09,94,names,judged,high,duet-job-1
+I-A0754,D09,94,part-of,judged,high,duet-job-1
+I-A0787,D09,94,part-of,judged,medium,duet-job-1
+I-A0343,D09,98,part-of,judged,medium,duet-job-1
+I-A0555,D09,99,part-of,judged,medium,duet-job-1
+I-A0838,D09,99,part-of,judged,medium,duet-job-1
+I-A0788,D09,100,part-of,judged,high,duet-job-1
+I-A0787,D09,100,part-of,judged,medium,duet-job-1
+I-A0789,D09,101,part-of,judged,medium,duet-job-1
+I-A0781,D09,102,part-of,judged,high,duet-job-1
+I-A0079,D09,102,part-of,judged,high,duet-job-1
+I-A0981,D09,103,part-of,judged,high,duet-job-1
+I-A0982,D09,103,part-of,judged,high,duet-job-1
+I-A0783,D09,105,names,judged,high,duet-job-1
+I-A0784,D09,105,part-of,judged,high,duet-job-1
+I-A0778,D09,107,part-of,judged,medium,duet-job-1
+I-A0780,D09,107,part-of,judged,medium,duet-job-1
+I-A0538,D09,107,part-of,judged,medium,duet-job-1
+I-A0796,D09,110,part-of,judged,medium,duet-job-1
+I-A0795,D09,110,part-of,judged,medium,duet-job-1
+I-A0793,D09,110,part-of,judged,medium,duet-job-1
+I-A0681,D09,111,names,judged,high,duet-job-1
+I-A0682,D09,112,names,judged,high,duet-job-1
+I-A0694,D09,112,part-of,judged,medium,duet-job-1
+I-A0685,D09,114,part-of,judged,high,duet-job-1
+I-A0684,D09,114,part-of,judged,high,duet-job-1
+I-A0661,D09,114,part-of,judged,high,duet-job-1
+I-A0688,D09,116,part-of,judged,high,duet-job-1
+I-A0690,D09,116,part-of,judged,high,duet-job-1
+I-A0689,D09,116,part-of,judged,high,duet-job-1
+I-A0632,D09,117,part-of,judged,medium,duet-job-1
+I-A0633,D09,117,part-of,judged,medium,duet-job-1
+I-A0601,D09,117,part-of,judged,medium,duet-job-1
+I-A0118,D09,118,part-of,judged,high,duet-job-1
+I-A0030,D09,118,part-of,judged,high,duet-job-1
+I-A0601,D09,118,part-of,judged,high,duet-job-1
+I-A0608,D09,119,part-of,judged,high,duet-job-1
+I-A0388,D09,119,part-of,judged,high,duet-job-1
+I-A0387,D09,119,part-of,judged,high,duet-job-1
+I-A0111,D09,121,part-of,judged,medium,duet-job-1
+I-A0632,D09,121,part-of,judged,medium,duet-job-1
+I-A0034,D09,121,part-of,judged,medium,duet-job-1
+I-A0606,D09,122,part-of,judged,high,duet-job-1
+I-A0618,D09,122,part-of,judged,high,duet-job-1
+I-A0607,D09,123,names,judged,high,duet-job-1
+I-A0029,D09,124,part-of,judged,high,duet-job-1
+I-A0036,D09,124,part-of,judged,high,duet-job-1
+I-A0793,D09,124,part-of,judged,medium,duet-job-1
+I-A0947,D09,125,part-of,judged,medium,duet-job-1
+I-A0087,D09,125,part-of,judged,medium,duet-job-1
+I-A0942,D09,125,part-of,judged,medium,duet-job-1
+I-A0664,D09,128,part-of,judged,high,duet-job-1
+I-A0673,D09,128,part-of,judged,high,duet-job-1
+I-A0249,D09,129,names,judged,high,duet-job-1
+I-A0951,D09,129,part-of,judged,high,duet-job-1
+I-A0512,D09,130,part-of,judged,high,duet-job-1
+I-A0514,D09,130,part-of,judged,medium,duet-job-1
+I-A0514,D09,131,part-of,judged,high,duet-job-1
+I-A0515,D09,131,part-of,judged,high,duet-job-1
+I-A0513,D09,132,names,judged,high,duet-job-1
+I-A0255,D09,134,part-of,judged,high,duet-job-1
+I-A0891,D09,134,part-of,judged,high,duet-job-1
+I-A0889,D09,135,names,judged,high,duet-job-1
+I-A0237,D09,137,part-of,judged,medium,duet-job-1
+I-A0877,D09,138,names,judged,high,duet-job-1
+I-A0840,D09,139,part-of,judged,high,duet-job-1
+I-A0940,D09,140,part-of,judged,high,duet-job-1
+I-A0934,D09,141,part-of,judged,high,duet-job-1
+I-A0935,D09,141,part-of,judged,high,duet-job-1
+I-A0929,D09,142,part-of,judged,high,duet-job-1
+I-A0930,D09,142,part-of,judged,high,duet-job-1
+I-A0922,D09,142,part-of,judged,high,duet-job-1
+I-A0901,D09,143,part-of,judged,medium,duet-job-1
+I-A0942,D09,144,part-of,judged,high,duet-job-1
+I-A0672,D09,144,part-of,judged,high,duet-job-1
+I-A0673,D09,144,part-of,judged,medium,duet-job-1
+I-A0634,D09,146,part-of,judged,high,duet-job-1
+I-A0635,D09,146,part-of,judged,high,duet-job-1
+I-A0213,D09,147,part-of,judged,high,duet-job-1
+I-A0187,D09,147,part-of,judged,medium,duet-job-1
+I-A0095,D09,148,part-of,judged,medium,duet-job-1
+I-A0094,D09,148,part-of,judged,medium,duet-job-1
+I-A0329,D09,153,part-of,judged,high,duet-job-1
+I-A0338,D09,153,part-of,judged,high,duet-job-1
+I-A0349,D09,154,part-of,judged,high,duet-job-1
+I-A0351,D09,154,part-of,judged,high,duet-job-1
+I-A0350,D09,154,part-of,judged,high,duet-job-1
+I-A0352,D09,156,names,judged,high,duet-job-1
+I-A0245,D09,157,part-of,judged,high,duet-job-1
+I-A0246,D09,157,part-of,judged,high,duet-job-1
+I-A0915,D09,157,part-of,judged,medium,duet-job-1
+I-A0901,D09,158,part-of,judged,high,duet-job-1
+I-A0902,D09,158,part-of,judged,high,duet-job-1
+I-A0907,D09,160,part-of,judged,high,duet-job-1
+I-A0908,D09,160,part-of,judged,high,duet-job-1
+I-A0667,D09,160,part-of,judged,high,duet-job-1
+I-A0914,D09,162,part-of,judged,medium,duet-job-1
+I-A0678,D09,162,part-of,judged,medium,duet-job-1
+I-A0991,D09,ML-A2,part-of,judged,high,duet-job-1
+I-A0992,D09,ML-A2,part-of,judged,high,duet-job-1
+I-A0985,D09,ML-A3,names,judged,high,duet-job-1
+I-A0259,D09,ML-A3,part-of,judged,medium,duet-job-1
+I-A0987,D09,ML-A5,part-of,judged,high,duet-job-1
+I-A0988,D09,ML-A6,part-of,judged,high,duet-job-1
+I-A0989,D09,ML-A7,part-of,judged,high,duet-job-1
+I-A0984,D09,ML-A9,part-of,judged,high,duet-job-1
+I-A0990,D09,ML-A10,part-of,judged,high,duet-job-1
+I-A0993,D09,ML-B1,names,judged,high,duet-job-1
+I-A0993,D09,ML-B2,part-of,judged,medium,duet-job-1
+I-A0983,D09,ML-B3,part-of,judged,high,duet-job-1
+I-A0982,D09,ML-B5,part-of,judged,high,duet-job-1
+I-A0981,D09,ML-B5,part-of,judged,medium,duet-job-1
+I-A0996,D09,ML-D1,names,judged,high,duet-job-1
+I-A0996,D09,ML-D2,part-of,judged,high,duet-job-1
+I-A0998,D09,ML-D3,part-of,judged,medium,duet-job-1
+I-A0997,D09,ML-D3,part-of,judged,medium,duet-job-1
+I-A1000,D09,ML-E3,part-of,judged,high,duet-job-1
+I-A0669,D09,ML-G1,part-of,judged,medium,duet-job-1
+I-A0259,D09,ML-G1,part-of,judged,medium,duet-job-1
+I-A0754,D09,164,part-of,judged,medium,duet-job-1
+I-A0742,D09,164,part-of,judged,medium,duet-job-1
+I-A0678,D09,166,part-of,judged,medium,duet-job-1
+I-A0634,D09,167,part-of,judged,medium,duet-job-1
+I-A0635,D09,167,part-of,judged,medium,duet-job-1
+I-A0957,D09,169,names,judged,high,duet-job-1
+I-A0820,D09,3.4.3,names,judged,high,duet-job-1
+I-A0742,D09,4.5.1,names,judged,high,duet-job-1
+I-A0164,D09,18.4.3,part-of,judged,medium,duet-job-1
+I-A0038,D09,27.4.1,names,judged,high,duet-job-1
+I-A0037,D09,27.4.2,names,judged,high,duet-job-1
+I-A0039,D09,27.4.3,names,judged,high,duet-job-1
+I-A0022,D09,27.4.4,part-of,judged,medium,duet-job-1
+I-A0027,D09,27.4.5,names,judged,high,duet-job-1
+I-A0061,D09,31.4.1,names,judged,high,duet-job-1
+I-A0064,D09,31.4.4,names,judged,medium,duet-job-1
+I-A0062,D09,31.4.4,names,judged,medium,duet-job-1
+I-A0079,D09,31.4.6,names,judged,high,duet-job-1
+I-A0065,D09,31.4.7,names,judged,high,duet-job-1
+I-A0066,D09,31.4.7,part-of,judged,high,duet-job-1
+I-A0068,D09,31.4.7,part-of,judged,high,duet-job-1
+I-A0067,D09,31.4.8,names,judged,high,duet-job-1
+I-A0084,D09,32.5.1,part-of,judged,medium,duet-job-1
+I-A0085,D09,32.5.3,part-of,judged,medium,duet-job-1
+I-A0001,D09,36.4.1,names,judged,high,duet-job-1
+I-A0003,D09,36.4.2,part-of,judged,medium,duet-job-1
+I-A0004,D09,36.4.2,part-of,judged,medium,duet-job-1
+I-A0002,D09,36.4.3,names,judged,high,duet-job-1
+I-A0127,D09,36.4.3,part-of,judged,high,duet-job-1
+I-A0006,D09,36.4.4,part-of,judged,medium,duet-job-1
+I-A0007,D09,36.4.4,part-of,judged,medium,duet-job-1
+I-A0010,D09,37.4.3,names,judged,high,duet-job-1
+I-A0010,D09,37.4.4,uses,judged,medium,duet-job-1
+I-A0660,D09,37.4.5,part-of,judged,high,duet-job-1
+I-A0705,D09,37.4.6,names,judged,high,duet-job-1
+I-A0011,D09,37.4.6,part-of,judged,medium,duet-job-1
+I-A0661,D09,37.4.8,names,judged,high,duet-job-1
+I-A0721,D09,54.4.1,names,judged,high,duet-job-1
+I-A0731,D09,54.4.2,names,judged,high,duet-job-1
+I-A0731,D09,54.4.3,names,judged,high,duet-job-1
+I-A0732,D09,54.4.4,names,judged,high,duet-job-1
+I-A0725,D09,54.4.5,names,judged,high,duet-job-1
+I-A0885,D09,55.5.1,names,judged,medium,duet-job-1
+I-A0885,D09,55.5.2,names,judged,medium,duet-job-1
+I-A0250,D09,55.5.4,names,judged,medium,duet-job-1
+I-A0884,D09,55.5.4,part-of,judged,medium,duet-job-1
+I-A0253,D09,56.5.1,names,judged,high,duet-job-1
+I-A0883,D09,56.5.1,names,judged,high,duet-job-1
+I-A0561,D09,68.7.1,names,judged,high,duet-job-1
+I-A0562,D09,68.7.1,part-of,judged,high,duet-job-1
+I-A0563,D09,68.7.2,names,judged,high,duet-job-1
+I-A0564,D09,68.7.2,part-of,judged,high,duet-job-1
+I-A0570,D09,68.7.4,names,judged,high,duet-job-1
+I-A0583,D09,68.7.5,names,judged,high,duet-job-1
+I-A0581,D09,68.7.7,names,judged,high,duet-job-1
+I-A0582,D09,68.7.7,part-of,judged,high,duet-job-1
+I-A0403,D09,73.4.3,names,judged,high,duet-job-1
+I-A0403,D09,73.4.5,names,judged,medium,duet-job-1
+I-A0408,D09,73.4.6,names,judged,high,duet-job-1
+I-A0409,D09,73.4.7,names,judged,high,duet-job-1
+I-A0981,D09,103.6.1,names,judged,high,duet-job-1
+I-A0982,D09,103.6.3,names,judged,medium,duet-job-1

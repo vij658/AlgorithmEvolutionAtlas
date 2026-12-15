@@ -1,0 +1,14 @@
+MEANS I-A0272 | List every path from the source to the target in a graph without cycles: DFS that saves a copy of the path on reaching the target and undoes each step.
+KIND I-A0272 | problem
+PROBLEM 797 | I-A0272 | anchor | I-W0027 | high | DFS from the source, adding a copy of the path at the target and undoing each step
+PROBLEM 801 | I-L0056 | anchor | I-L0005 | high | two running costs per place, swapped or not, each built from the place before when the order still holds
+PROBLEM 809 | I-W0015 | combo | I-A0001 | high | compare the runs of letters in both strings: same letter, and a stretched run must be at least three long
+PROBLEM 813 | I-L0056 | combo | I-A0021 | high | a table over prefix and part count, trying each last part, with stretch sums from running totals
+PROBLEM 816 | I-L0032 | combo | I-L0009 | high | try each split into two parts and each dot place within them, keeping parts with no bad leading or trailing zeros
+PROBLEM 817 | I-A0654 | combo | I-L0049 | high | put the listed values in a hash set and count where a run of listed nodes along the list begins
+PROBLEM 822 | I-A0654 | combo | I-L0042 | high | a value on both sides of one card can never win; the smallest of the rest is the answer
+PROBLEM 823 | I-A0558 | anchor | I-A0654 | high | sort; each value's tree count is one plus, over factor pairs found in a hash map, the product of their counts
+PROBLEM 825 | I-A0643 | combo | I-A0021 | high | count people by age and, for each age, count the ages in its allowed range from running totals
+PROBLEM 826 | I-W0036 | combo | I-L0042 | high | sort jobs by difficulty and workers by skill, walking both while keeping the best profit within reach
+PROBLEM 831 | I-L0032 | anchor | I-L0009 | high | an email keeps first and last letters of the name around stars; a phone keeps the last four digits and a mask by the country code length
+PROBLEM 833 | I-W0036 | combo | I-L0032 | high | sort replacements by index, keep those whose source matches there, and build the result left to right

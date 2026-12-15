@@ -270,7 +270,7 @@ I-A0268,Bipartite check,technique,6,Graphs,Graph Traversal,D03:A1000-0268,I-A026
 I-A0269,Cycle detection (undirected),technique,6,Graphs,Graph Traversal,D03:A1000-0269,I-A0261,,,"Whether an undirected graph has a cycle: during a search, meeting a marked node that is not the one you came from shows a cycle; union-find shows it when an edge joins two nodes already in one group."
 I-A0270,"Cycle detection (directed, colors)",unknown,6,Graphs,Graph Traversal,D03:A1000-0270,I-A0261,,,
 I-A0271,Path existence,problem,6,Graphs,Graph Traversal,D03:A1000-0271,I-A0261,,,Whether two nodes of a graph are joined by some path: explore from one and see if the other is reached.
-I-A0272,All paths source to target,unknown,6,Graphs,Graph Traversal,D03:A1000-0272,I-A0261,,,
+I-A0272,All paths source to target,problem,6,Graphs,Graph Traversal,D03:A1000-0272,I-A0261,,,List every path from the source to the target in a graph without cycles: DFS that saves a copy of the path on reaching the target and undoes each step.
 I-A0273,Surrounded regions,problem,6,Graphs,Graph Traversal,D03:A1000-0273,I-A0280,,,"Capture every region of O cells that cannot reach the border: mark the border-connected cells by DFS first, then flip all the others."
 I-A0274,Pacific Atlantic water flow,problem,6,Graphs,Graph Traversal,D03:A1000-0274,I-A0280,,,Cells from which water can reach both oceans: search uphill from each ocean's edge and keep the cells both searches reach.
 I-A0275,Course schedule detection,problem,6,Graphs,Graph Traversal,D03:A1000-0275,I-A0270,,,"Whether every course can be finished: the prerequisite graph must have no cycle, checked by DFS colours or by Kahn's order."

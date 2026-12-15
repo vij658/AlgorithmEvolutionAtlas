@@ -1545,7 +1545,6 @@ public class Layer5 {
         for (int i = 0; i + 1 < s.length(); i++) if (s.charAt(i) == '+' && s.charAt(i + 1) == '+') out.add(s.substring(0, i) + "--" + s.substring(i + 2));
         return out;
     }
-    public static boolean canWinFlip(String s) { return Layer5.flipWins(s, new HashMap<>()); }
     public static boolean flipWins(String s, Map<String, Boolean> seen) {
         Boolean known = seen.get(s);
         if (known != null) return known;
@@ -1554,6 +1553,7 @@ public class Layer5 {
         seen.put(s, win);
         return win;
     }
+    public static boolean canWinFlip(String s) { return Layer5.flipWins(s, new HashMap<>()); }
 
     // @block I-A0511 Stone game II
     // From place i with limit m the mover takes x piles (1 to 2m); what the mover collects is what is left minus

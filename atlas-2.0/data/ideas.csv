@@ -302,11 +302,11 @@ I-A0300,Reachability by transitive closure,technique,6,Graphs,Shortest Paths,D03
 I-A0301,Kahn's algorithm,technique,6,Graphs,Topological Sort & DAGs,D03:A1000-0301,I-A0161,,,Order a graph's nodes so every edge points forward: repeatedly take a node with no incoming edge left and remove its edges.
 I-A0302,DFS topological sort,technique,6,Graphs,Topological Sort & DAGs,D03:A1000-0302,I-A0261,,,"Order a graph's nodes so every edge points forward: run DFS and list each node when it finishes, then read the list backward."
 I-A0303,Course schedule II,problem,6,Graphs,Topological Sort & DAGs,D03:A1000-0303,I-A0301,,,"An order to take every course so each comes after its prerequisites: a topological order of the graph, or none if it has a cycle."
-I-A0304,Alien dictionary,problem,6,Graphs,Topological Sort & DAGs,D03:A1000-0304,I-A0301,,,
-I-A0305,Parallel courses,problem,6,Graphs,Topological Sort & DAGs,D03:A1000-0305,I-A0301,,,
+I-A0304,Alien dictionary,problem,6,Graphs,Topological Sort & DAGs,D03:A1000-0304,I-A0301,,,"Recover a letter order from words already sorted by it: each first difference between neighbouring words gives an edge, and a topological order of the letters is the answer."
+I-A0305,Parallel courses,problem,6,Graphs,Topological Sort & DAGs,D03:A1000-0305,I-A0301,,,The fewest terms to take every course when a term may hold any courses whose prerequisites are done: the number of layers in a topological order.
 I-A0306,Longest path in DAG,unknown,6,Graphs,Topological Sort & DAGs,D03:A1000-0306,I-A0296,,,
 I-A0307,Build order with dependencies,unknown,6,Graphs,Topological Sort & DAGs,D03:A1000-0307,I-A0301,,,
-I-A0308,Critical path method,unknown,6,Graphs,Topological Sort & DAGs,D03:A1000-0308,I-A0306,,,
+I-A0308,Critical path method,technique,6,Graphs,Topological Sort & DAGs,D03:A1000-0308,I-A0306,,,The shortest time to finish every task when tasks have durations and must follow their prerequisites: the longest path through the task graph.
 I-A0309,Cycle detection via toposort,unknown,6,Graphs,Topological Sort & DAGs,D03:A1000-0309,I-A0301,,,
 I-A0310,Lexicographically smallest topological order,unknown,6,Graphs,Topological Sort & DAGs,D03:A1000-0310,I-A0301|I-A0861,Swap Kahn's queue for a min-heap so the smallest ready node always leaves first,,
 I-A0311,All topological orders,unknown,6,Graphs,Topological Sort & DAGs,D03:A1000-0311,I-A0301|I-A0563,try every node with no remaining inputs in turn and undo the in-degree changes on the way back,,
@@ -435,7 +435,7 @@ I-A0433,Paths count modulo prime,unknown,7,Dynamic Programming,Grid DP,D03:A1000
 I-A0434,Gold mine,unknown,7,Dynamic Programming,Grid DP,D03:A1000-0434,I-A0429,,,
 I-A0435,Paint house,problem,7,Dynamic Programming,Grid DP,D03:A1000-0435,I-A0381,,,Paint a row of houses so no two neighbours share a colour at the least cost: each house's best cost per colour adds the cheapest other colour of the house before.
 I-A0436,Count square submatrices,unknown,7,Dynamic Programming,Grid DP,D03:A1000-0436,I-A0427,,,
-I-A0437,Longest increasing path in matrix,unknown,7,Dynamic Programming,Grid DP,D03:A1000-0437,I-A0280|I-A0381,DFS from each cell with memo; strictly rising moves cannot loop so each answer is reused,,
+I-A0437,Longest increasing path in matrix,problem,7,Dynamic Programming,Grid DP,D03:A1000-0437,I-A0280|I-A0381,DFS from each cell with memo; strictly rising moves cannot loop so each answer is reused,,"The longest strictly rising path in a grid: a DFS from each cell with its answer remembered, since rising moves can never loop back."
 I-A0438,Largest plus sign,problem,7,Dynamic Programming,Grid DP,D03:A1000-0438,I-A0039,,,
 I-A0439,Bomb enemy,problem,7,Dynamic Programming,Grid DP,D03:A1000-0439,I-A0039,,,
 I-A0440,Number of corner rectangles,problem,7,Dynamic Programming,Grid DP,D03:A1000-0440,I-A0643,,,
@@ -515,7 +515,7 @@ I-A0513,Sprague-Grundy,idea,7,Dynamic Programming,State Machine & Game DP,D03:A1
 I-A0514,Minimax with memo,technique,7,Dynamic Programming,State Machine & Game DP,D03:A1000-0514,I-L0053|I-L0042|I-L0010,a position is won when some move leaves the opponent a lost position; each position is solved once and saved,,"Solve a two-player game by trying every move from a position, assuming the opponent also plays best, and saving each position's result so it is worked out once."
 I-A0515,Alpha-beta pruning,unknown,7,Dynamic Programming,State Machine & Game DP,D03:A1000-0515,I-A0514,,,
 I-A0516,Can I win,problem,7,Dynamic Programming,State Machine & Game DP,D03:A1000-0516,I-A0489,,,
-I-A0517,Cat and mouse,problem,7,Dynamic Programming,State Machine & Game DP,D03:A1000-0517,I-A0514|I-A0278,label known end states then spread wins and losses backward with BFS counting each state's open moves,,
+I-A0517,Cat and mouse,problem,7,Dynamic Programming,State Machine & Game DP,D03:A1000-0517,I-A0514|I-A0278,label known end states then spread wins and losses backward with BFS counting each state's open moves,,"Who wins a chase game on a graph with perfect play: mark the decided end states, then spread wins and losses backward, counting each state's moves still open."
 I-A0518,Predict winner on intervals,unknown,7,Dynamic Programming,State Machine & Game DP,D03:A1000-0518,I-A0470,,,
 I-A0519,Coins in a line,unknown,7,Dynamic Programming,State Machine & Game DP,D03:A1000-0519,I-A0470,,,
 I-A0520,Divisor game,problem,7,Dynamic Programming,State Machine & Game DP,D03:A1000-0520,I-A0514,,,"Two players take turns subtracting a proper divisor of n; the first player wins exactly when n is even, since an odd n has only odd divisors and leaves an even n."

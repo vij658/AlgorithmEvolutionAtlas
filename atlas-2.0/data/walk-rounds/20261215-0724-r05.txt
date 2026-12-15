@@ -1,0 +1,20 @@
+DECOMPOSE I-A0584 | I-A0721 I-A0583 | grow the word search from every cell while the letters walked so far stay a path in the trie of wanted words; a trie node that ends a word records it
+MEANS I-A0584 | Find every word from a list on a letter grid: one backtracking search per cell guided by a trie of all the words, so dead prefixes stop at once.
+KIND I-A0584 | technique
+DECOMPOSE I-A0735 | I-A0721 I-A0654 | store, for every word, each suffix joined to the word by a marker in a trie (or each prefix and suffix pair in a hash table), with the largest index
+MEANS I-A0735 | Find the latest word with a given beginning and ending: put each word into a trie once per suffix, as suffix, marker, word, and walk suffix, marker, prefix.
+PROBLEM 212 | I-A0584 | anchor | | high | backtracking on the grid guided by a trie, pruning found words
+PROBLEM 588 | I-A0721 | structure | I-A0654 | low | title only (premium): a trie of path parts with child maps; a file node keeps its content
+PROBLEM 642 | I-A0724 | anchor | I-A0643 | low | title only (premium): trie with sentence counts, the top three for the typed prefix
+PROBLEM 745 | I-A0735 | anchor | | high | suffix, marker, word inserted into a trie keeping the largest index
+PROBLEM 2416 | I-A0722 | constraint | | high | trie with pass counts; a word's score is the sum of counts along its path
+PROBLEM 2781 | I-A0009 | combo | I-A0655 | high | for each right end, check the short endings against a hash set of forbidden strings and move the left end past any match
+PROBLEM 3045 | I-A0722 | structure | | high | a trie keyed by pairs (letter i from the front, letter i from the back), counting words that end at each node
+PROBLEM 3093 | I-A0721 | structure | I-L0042 | high | insert words reversed; each node keeps the best index (shortest, then earliest); walk each query reversed
+PROBLEM 374 | I-A0061 | anchor | | high | binary search guided by the higher or lower answer
+PROBLEM 399 | I-A0333 | anchor | | high | weighted union-find keeps each variable's ratio to its root
+PROBLEM 505 | I-A0281 | structure | | high | Dijkstra where a move rolls the ball until a wall, costing the cells rolled
+PROBLEM 787 | I-A0291 | anchor | | high | Bellman-Ford limited to k plus 1 rounds, or BFS by stops
+MEANS I-A0333 | Union-find where each node also keeps a weight relative to its parent, such as a ratio or a difference, so the relation between any two nodes in one group can be read off.
+KIND I-A0333 | structure
+MEANS I-A0291 | The cheapest route with at most k stops: relax all flights for k plus 1 rounds from the previous round's costs only, so no route uses more stops.

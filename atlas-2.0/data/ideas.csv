@@ -289,7 +289,7 @@ I-A0287,A* search,unknown,6,Graphs,Shortest Paths,D03:A1000-0287,I-A0281,,,
 I-A0288,0-1 BFS,technique,6,Graphs,Shortest Paths,D03:A1000-0288,I-A0277,,,Shortest paths when every edge costs 0 or 1: a deque where a 0 edge puts the node at the front and a 1 edge at the back.
 I-A0289,Dial's algorithm,unknown,6,Graphs,Shortest Paths,D03:A1000-0289,I-A0281|I-A0876,"With small integer weights, buckets indexed by distance replace the heap",,
 I-A0290,Negative cycle detection,unknown,6,Graphs,Shortest Paths,D03:A1000-0290,I-A0283,,,
-I-A0291,Cheapest flights within K stops,problem,6,Graphs,Shortest Paths,D03:A1000-0291,I-A0283,,,
+I-A0291,Cheapest flights within K stops,problem,6,Graphs,Shortest Paths,D03:A1000-0291,I-A0283,,,"The cheapest route with at most k stops: relax all flights for k plus 1 rounds from the previous round's costs only, so no route uses more stops."
 I-A0292,Network delay time,problem,6,Graphs,Shortest Paths,D03:A1000-0292,I-A0281,,,"The time for a signal from one node to reach every other in a weighted directed graph: the largest shortest distance, or impossible if some node is never reached."
 I-A0293,Path with minimum effort,problem,6,Graphs,Shortest Paths,D03:A1000-0293,I-A0282,,,
 I-A0294,Swim in rising water,problem,6,Graphs,Shortest Paths,D03:A1000-0294,I-A0282,,,
@@ -331,7 +331,7 @@ I-A0329,Dynamic connectivity offline,unknown,6,Graphs,Union-Find & Spanning Tree
 I-A0330,Satisfiability of equality equations,problem,6,Graphs,Union-Find & Spanning Trees,D03:A1000-0330,I-A0321,,,"Whether a list of equal and not-equal facts about letters can all hold: join the equal letters into groups, then no not-equal pair may share a group."
 I-A0331,Min cost to connect points,unknown,6,Graphs,Union-Find & Spanning Trees,D03:A1000-0331,I-A0324,,,
 I-A0332,Critical and pseudo-critical MST edges,unknown,6,Graphs,Union-Find & Spanning Trees,D03:A1000-0332,I-A0323,,,
-I-A0333,Weighted union-find,unknown,6,Graphs,Union-Find & Spanning Trees,D03:A1000-0333,I-A0321,,,
+I-A0333,Weighted union-find,structure,6,Graphs,Union-Find & Spanning Trees,D03:A1000-0333,I-A0321,,,"Union-find where each node also keeps a weight relative to its parent, such as a ratio or a difference, so the relation between any two nodes in one group can be read off."
 I-A0334,Offline connectivity queries,unknown,6,Graphs,Union-Find & Spanning Trees,D03:A1000-0334,I-A0321,,,
 I-A0335,Bridges in graph,unknown,6,Graphs,Union-Find & Spanning Trees,D03:A1000-0335,I-A0261,,,
 I-A0336,Articulation points,technique,6,Graphs,Union-Find & Spanning Trees,D03:A1000-0336,I-A0261,,,"The nodes whose removal splits a graph: in one DFS, a node is a cut point when some child's subtree cannot climb above it by a back edge."
@@ -582,7 +582,7 @@ I-A0580,Expression add operators,problem,8,Backtracking,Combinatorial Generation
 I-A0581,N-Queens,problem,8,Backtracking,Constraint Search,D03:A1000-0581,,,,
 I-A0582,Sudoku solver,problem,8,Backtracking,Constraint Search,D03:A1000-0582,,,,
 I-A0583,Word search,problem,8,Backtracking,Constraint Search,D03:A1000-0583,I-A0280|I-W0027|I-L0012,"step only to a neighbour holding the next letter, mark a cell while it is on the path and unmark it when the walk backs up",,"Decide whether a word can be traced through a grid by steps to side neighbours, using no cell twice: a depth-first walk from every cell that keeps only the current path marked."
-I-A0584,Word search II with trie,unknown,8,Backtracking,Constraint Search,D03:A1000-0584,,,,
+I-A0584,Word search II with trie,technique,8,Backtracking,Constraint Search,D03:A1000-0584,I-A0721|I-A0583,grow the word search from every cell while the letters walked so far stay a path in the trie of wanted words; a trie node that ends a word records it,,"Find every word from a list on a letter grid: one backtracking search per cell guided by a trie of all the words, so dead prefixes stop at once."
 I-A0585,Knight's tour,unknown,8,Backtracking,Constraint Search,D03:A1000-0585,,,,
 I-A0586,Rat in a maze,unknown,8,Backtracking,Constraint Search,D03:A1000-0586,,,,
 I-A0587,Hamiltonian path backtracking,unknown,8,Backtracking,Constraint Search,D03:A1000-0587,,,,
@@ -733,7 +733,7 @@ I-A0731,Radix (compressed) trie,unknown,11,Strings,Tries & Text Structures,D03:A
 I-A0732,Ternary search tree,unknown,11,Strings,Tries & Text Structures,D03:A1000-0732,,,,
 I-A0733,DAWG,unknown,11,Strings,Tries & Text Structures,D03:A1000-0733,,,,
 I-A0734,Suffix trie,unknown,11,Strings,Tries & Text Structures,D03:A1000-0734,,,,
-I-A0735,Prefix and suffix search,problem,11,Strings,Tries & Text Structures,D03:A1000-0735,,,,
+I-A0735,Prefix and suffix search,problem,11,Strings,Tries & Text Structures,D03:A1000-0735,I-A0721|I-A0654,"store, for every word, each suffix joined to the word by a marker in a trie (or each prefix and suffix pair in a hash table), with the largest index",,"Find the latest word with a given beginning and ending: put each word into a trie once per suffix, as suffix, marker, word, and walk suffix, marker, prefix."
 I-A0736,Word squares,problem,11,Strings,Tries & Text Structures,D03:A1000-0736,,,,
 I-A0737,Boggle with trie,unknown,11,Strings,Tries & Text Structures,D03:A1000-0737,,,,
 I-A0738,Index pairs of a string,problem,11,Strings,Tries & Text Structures,D03:A1000-0738,,,,

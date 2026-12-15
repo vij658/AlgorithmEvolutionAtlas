@@ -183,7 +183,7 @@ I-A0181,Inorder traversal,technique,5,Trees,Tree Traversals & Recursion,D03:A100
 I-A0182,Preorder traversal,technique,5,Trees,Tree Traversals & Recursion,D03:A1000-0182,I-W0017|I-L0050,"visit the node first, then its left part, then its right part",,"Visit a tree node by node: first the node itself, then its left part, then its right part, each the same way."
 I-A0183,Postorder traversal,technique,5,Trees,Tree Traversals & Recursion,D03:A1000-0183,I-W0017|I-L0050,"visit both children before the node itself, so the node can use its children's answers",,"Visit a tree's left part, then its right part, then the node itself, so each node is handled after everything below it."
 I-A0184,Level order traversal,technique,5,Trees,Tree Traversals & Recursion,D03:A1000-0184,I-W0006|I-L0050,take one level's nodes off the queue together and put their children on for the next level,,"Visit a tree one level at a time from the top: a queue holds the current level, and its nodes' children form the next one."
-I-A0185,Zigzag level order,unknown,5,Trees,Tree Traversals & Recursion,D03:A1000-0185,I-A0184,,,
+I-A0185,Zigzag level order,technique,5,Trees,Tree Traversals & Recursion,D03:A1000-0185,I-A0184,,,"Level order that reads every other level from right to left, by reversing those levels or filling them from the back."
 I-A0186,Morris traversal,unknown,5,Trees,Tree Traversals & Recursion,D03:A1000-0186,I-A0181,,,
 I-A0187,Iterative traversal with stack,unknown,5,Trees,Tree Traversals & Recursion,D03:A1000-0187,I-A0181,,,
 I-A0188,Vertical order traversal,technique,5,Trees,Tree Traversals & Recursion,D03:A1000-0188,I-A0184,,,"List a tree's nodes column by column from left to right, each column from top to bottom, by giving every node a column and a row while walking it."
@@ -324,7 +324,7 @@ I-A0322,Union by rank,unknown,6,Graphs,Union-Find & Spanning Trees,D03:A1000-032
 I-A0323,Kruskal MST,technique,6,Graphs,Union-Find & Spanning Trees,D03:A1000-0323,I-A0321|I-A0111,scan edges from lightest to heaviest and keep one only if union-find shows its ends apart,,"The cheapest set of edges joining every node: take edges from cheapest up and keep each one that joins two groups not yet joined, checked with union-find."
 I-A0324,Prim MST,unknown,6,Graphs,Union-Find & Spanning Trees,D03:A1000-0324,I-A0861,,,
 I-A0325,Boruvka MST,unknown,6,Graphs,Union-Find & Spanning Trees,D03:A1000-0325,I-A0321,,,
-I-A0326,Redundant connection,problem,6,Graphs,Union-Find & Spanning Trees,D03:A1000-0326,I-A0321,,,
+I-A0326,Redundant connection,problem,6,Graphs,Union-Find & Spanning Trees,D03:A1000-0326,I-A0321,,,The edge that turns a tree into a graph with one cycle: add edges into union-find and report the first one whose ends are already joined.
 I-A0327,Accounts merge,problem,6,Graphs,Union-Find & Spanning Trees,D03:A1000-0327,I-A0321|I-A0641,map each address to the first account that has it so union-find can join accounts sharing one,,"Merge accounts that share any email: union the emails of each account, then list each group's emails in sorted order under its name."
 I-A0328,Number of provinces,problem,6,Graphs,Union-Find & Spanning Trees,D03:A1000-0328,I-A0264,,,
 I-A0329,Dynamic connectivity offline,unknown,6,Graphs,Union-Find & Spanning Trees,D03:A1000-0329,I-A0338|I-A0252,"Put each edge's lifetime on a segment tree over time and walk it, undoing unions on return",,

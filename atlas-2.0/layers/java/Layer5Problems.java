@@ -265,9 +265,19 @@ public class Layer5Problems {
     // asks: the k points nearest the origin.
     public static int[][] lc973KClosestPointsToOrigin(int[][] points, int k) { return Layer5.kClosestPoints(points, k); }
 
+    // @problem 981 Time Based Key-Value Store
+    // asks: a store that keeps every value set for a key with its time and returns the latest one at or before a given time.
+    // doubt: the lookup halves with the upper bound of layer 3, the fast form of the stop-early scan, so Layer0.firstIndex is not called.
+    public static Layer5.TimeMap lc981TimeBasedKeyValueStore() { return new Layer5.TimeMap(); }
+
     // @problem 1004 Max Consecutive Ones III
     // asks: the longest run of ones in a 0/1 row if at most k zeros may be turned into ones.
     public static int lc1004MaxConsecutiveOnesIII(int[] nums, int k) { return Layer5.longestOnesWithFlips(nums, k); }
+
+    // @problem 1025 Divisor Game
+    // asks: whether the first player wins a game where each move subtracts a proper divisor of the number.
+    // doubt: the block plays the game out with memory; the even-number rule (Layer1.isEven) is the pattern it finds, checked in selfCheck rather than called.
+    public static boolean lc1025DivisorGame(int n) { return Layer5.divisorGameWins(n); }
 
     // @problem 1066 Campus Bikes II (premium: number and title only)
 
@@ -279,9 +289,69 @@ public class Layer5Problems {
     // asks: sort one row so values follow the order of a second row, the rest rising at the end.
     public static int[] lc1122RelativeSortArray(int[] arr1, int[] arr2) { return Layer5.relativeSort(arr1, arr2); }
 
+    // @problem 1137 N-th Tribonacci Number
+    // asks: the n-th number of the sequence where each term adds the three before it.
+    public static int lc1137NThTribonacciNumber(int n) { return (int) Layer5.tribonacci(n); }
+
+    // @problem 1140 Stone Game II
+    // asks: the most stones the first player can take when each turn takes 1 to 2M piles from the front and M grows.
+    // doubt: the block works out the best take with its own memo; the plain win-or-lose game of Layer4.wins is not called.
+    public static int lc1140StoneGameII(int[] piles) { return (int) Layer5.stoneGameII(piles); }
+
     // @problem 1192 Critical Connections in a Network
     // asks: every link whose loss would split the network.
     public static List<int[]> lc1192CriticalConnectionsInANetwork(int n, int[][] connections) { return Layer5.bridges(n, connections); }
+
+    // @problem 1220 Count Vowels Permutation
+    // asks: how many strings of n vowels follow fixed rules about which vowel may follow which.
+    public static int lc1220CountVowelsPermutation(int n) { return (int) Layer5.vowelStrings(n); }
+
+    // @problem 1223 Dice Roll Simulation
+    // asks: how many sequences of n die rolls never show a face more times in a row than its limit.
+    // doubt: the table tracks the last face and its run length, more than the total that Layer5.diceWays tracks, so that block and Layer3.tabulate are not called.
+    public static int lc1223DiceRollSimulation(int n, int[] rollMax) {
+        long mod = Layer1.MOD;
+        long[][] ways = new long[6][16];                // ways[face][run]
+        for (int f = 0; f < 6; f++) ways[f][1] = 1;
+        for (int roll = 1; roll < n; roll++) {
+            long[][] next = new long[6][16];
+            for (int f = 0; f < 6; f++) for (int r = 1; r <= rollMax[f]; r++) {
+                if (ways[f][r] == 0) continue;
+                for (int g = 0; g < 6; g++) {
+                    if (g != f) next[g][1] = (next[g][1] + ways[f][r]) % mod;
+                    else if (r < rollMax[f]) next[f][r + 1] = (next[f][r + 1] + ways[f][r]) % mod;
+                }
+            }
+            ways = next;
+        }
+        long total = 0;
+        for (long[] row : ways) for (long w : row) total = (total + w) % mod;
+        return (int) total;
+    }
+
+    // @problem 1235 Maximum Profit in Job Scheduling
+    // asks: the most profit from jobs that do not overlap, each with a start, an end and a profit.
+    public static int lc1235MaximumProfitInJobScheduling(int[] startTime, int[] endTime, int[] profit) {
+        int[][] jobs = new int[profit.length][];
+        for (int i = 0; i < jobs.length; i++) jobs[i] = new int[]{startTime[i], endTime[i], profit[i]};
+        return (int) Layer5.weightedJobs(jobs);
+    }
+
+    // @problem 1259 Handshakes That Don't Cross
+    // asks: in how many ways an even number of people round a table can shake hands in pairs without crossing arms.
+    // doubt: the count is the Catalan number of half the people, taken modulo a large prime, which the block's plain long table cannot hold for large n; Layer5.catalan is not called.
+    public static int lc1259HandshakesThatDontCross(int numPeople) {
+        int m = numPeople / 2;
+        long[] c = new long[m + 1];
+        c[0] = 1;
+        for (int i = 1; i <= m; i++) for (int k = 0; k < i; k++) c[i] = (c[i] + c[k] * c[i - 1 - k]) % Layer1.MOD;
+        return (int) c[m];
+    }
+
+    // @problem 1434 Number of Ways to Wear Different Hats to Each Other
+    // asks: in how many ways n people can each wear a different hat from the hats they like.
+    // doubt: the block tests each person's place in the mask with a shift, so Layer1.has is not called.
+    public static int lc1434NumberOfWaysToWearDifferentHatsToEachOther(int[][] hats) { return (int) Layer5.hatWays(hats); }
 
     // @problem 1858 Longest Word With All Prefixes (premium: number and title only)
 
@@ -452,6 +522,54 @@ public class Layer5Problems {
     // asks: the value of an expression with the four operations and brackets, dividing toward zero.
     public static int lc772BasicCalculatorIII(String s) { return (int) Layer5.calculate(s); }
 
+    // @problem 893 Groups of Special-Equivalent Strings
+    // asks: how many groups the words fall into when letters may be swapped only among even places or among odd places.
+    // doubt: a word's key is its even-place letters sorted, then its odd-place letters sorted; the letter-count key of Layer5.anagramGroups cannot tell the two sets apart, so it is not called.
+    public static int lc893GroupsOfSpecialEquivalentStrings(String[] words) {
+        Set<String> keys = new HashSet<>();
+        for (String w : words) {
+            StringBuilder even = new StringBuilder(), odd = new StringBuilder();
+            for (int i = 0; i < w.length(); i++) (Layer1.isEven(i) ? even : odd).append(w.charAt(i));
+            keys.add(Layer1.sortLetters(even.toString()) + "|" + Layer1.sortLetters(odd.toString()));
+        }
+        return keys.size();
+    }
+
+    // @problem 960 Delete Columns to Make Sorted III
+    // asks: the fewest columns to delete so that every row on its own reads in non-decreasing order.
+    // doubt: the table is the rising-run table over columns, where one column may follow another only if no row falls between them; Layer5.risingEndingAt compares single values and is not called.
+    public static int lc960DeleteColumnsToMakeSortedIII(String[] strs) {
+        int m = strs[0].length(), best = 0;
+        int[] keep = new int[m];
+        for (int j = 0; j < m; j++) {
+            keep[j] = 1;
+            for (int i = 0; i < j; i++) {
+                boolean fits = true;
+                for (String s : strs) if (s.charAt(i) > s.charAt(j)) { fits = false; break; }
+                if (fits) keep[j] = Math.max(keep[j], keep[i] + 1);
+            }
+            best = Math.max(best, keep[j]);
+        }
+        return m - best;
+    }
+
+    // @problem 1000 Minimum Cost to Merge Stones
+    // asks: the least cost to merge piles into one when each move joins k neighbouring piles at the cost of their total.
+    // doubt: the table splits each range at every point as the chain block does, but adds the range's total when it closes into one pile, so Layer5.matrixChain is not called.
+    public static int lc1000MinimumCostToMergeStones(int[] stones, int k) {
+        int n = stones.length;
+        if ((n - 1) % (k - 1) != 0) return -1;
+        long[] pre = Layer3.prefix(stones);
+        long[][] cost = new long[n][n];
+        for (int len = k; len <= n; len++) for (int i = 0; i + len - 1 < n; i++) {
+            int j = i + len - 1;
+            cost[i][j] = Long.MAX_VALUE;
+            for (int mid = i; mid < j; mid += k - 1) cost[i][j] = Math.min(cost[i][j], cost[i][mid] + cost[mid + 1][j]);
+            if ((j - i) % (k - 1) == 0) cost[i][j] += Layer3.stretch(pre, i, j);
+        }
+        return (int) cost[0][n - 1];
+    }
+
     // @problem 1022 Sum of Root To Leaf Binary Numbers
     // asks: the total of the binary numbers read along each path from the root to a leaf.
     // doubt: the root-to-leaf block reads base ten, so the same carry-down is written for base two with Layer0.placeWeight's rule as a doubling; Layer5.rootToLeafNumbers is not called.
@@ -509,6 +627,11 @@ public class Layer5Problems {
         return best;
     }
 
+    // @problem 1155 Number of Dice Rolls With Target Sum
+    // asks: in how many ways n dice with k faces can show a given total, modulo a large prime.
+    // doubt: the block rolls a table forward one die at a time, so the general Layer3.tabulate is not called.
+    public static int lc1155NumberOfDiceRollsWithTargetSum(int n, int k, int target) { return (int) Layer5.diceWays(n, k, target); }
+
     // @problem 1203 Sort Items by Groups Respecting Dependencies
     // asks: an order of items that keeps each group together and respects every "before" rule, or nothing.
     public static int[] lc1203SortItemsByGroupsRespectingDependencies(int n, int m, int[] group, int[][] beforeItems) {
@@ -530,6 +653,81 @@ public class Layer5Problems {
         int k = 0;
         for (int gr : order) for (int v : byGroup.get(gr)) out[k++] = v;
         return out;
+    }
+
+    // @problem 1218 Longest Arithmetic Subsequence of Given Difference
+    // asks: the longest run of picks, kept in order, where each pick exceeds the one before by a fixed difference.
+    // doubt: with the step fixed, the best run ending at a value is looked up by the value before it, the earlier-ends shape of the rising-run block in linear time; Layer5.risingEndingAt and the layer-3 hash table are not called.
+    public static int lc1218LongestArithmeticSubsequenceOfGivenDifference(int[] arr, int difference) {
+        Map<Integer, Integer> bestEndingAt = new HashMap<>();
+        int best = 0;
+        for (int x : arr) {
+            int len = bestEndingAt.getOrDefault(x - difference, 0) + 1;
+            bestEndingAt.put(x, len);
+            best = Math.max(best, len);
+        }
+        return best;
+    }
+
+    // @problem 1230 Toss Strange Coins
+    // asks: the chance that exactly target coins land heads when each coin has its own chance.
+    // doubt: the coins differ, so the table spreads each total by that coin's own chance rather than evenly over faces; Layer5.diceTotals and Layer0.multiply are not called.
+    public static double lc1230TossStrangeCoins(double[] prob, int target) {
+        double[] p = new double[target + 2];
+        p[0] = 1;
+        for (double q : prob) for (int h = target; h >= 0; h--) p[h] = p[h] * (1 - q) + (h > 0 ? p[h - 1] * q : 0);
+        return p[target];
+    }
+
+    // @problem 1361 Validate Binary Tree Nodes
+    // asks: whether n nodes with given left and right children form exactly one binary tree.
+    public static boolean lc1361ValidateBinaryTreeNodes(int n, int[] leftChild, int[] rightChild) {
+        List<Integer> kids = new ArrayList<>();
+        List<List<Integer>> adj = new ArrayList<>();
+        for (int i = 0; i < n; i++) adj.add(new ArrayList<>());
+        for (int i = 0; i < n; i++) for (int c : new int[]{leftChild[i], rightChild[i]}) if (c >= 0) { kids.add(c); adj.get(i).add(c); adj.get(c).add(i); }
+        Map<Integer, Integer> parents = Layer3.frequencies(kids.stream().mapToInt(Integer::intValue).toArray());
+        for (int p : parents.values()) if (p > 1) return false;
+        if (parents.size() != n - 1) return false;              // exactly one node has no parent
+        int[] label = Layer5.componentLabels(adj);
+        for (int x : label) if (x != label[0]) return false;
+        return true;
+    }
+
+    // @problem 1391 Check if There is a Valid Path in a Grid
+    // asks: whether the street pieces of a grid join the top-left cell to the bottom-right one.
+    // doubt: two cells are joined only when both pieces point at each other, so the walk checks each piece's openings; Layer5.largestIsland and the direct-address table of layer 1 are not called.
+    public static boolean lc1391CheckIfThereIsAValidPathInAGrid(int[][] grid) {
+        int rows = grid.length, cols = grid[0].length;
+        int[][][] open = {{}, {{0, -1}, {0, 1}}, {{-1, 0}, {1, 0}}, {{0, -1}, {1, 0}}, {{0, 1}, {1, 0}}, {{0, -1}, {-1, 0}}, {{0, 1}, {-1, 0}}};
+        boolean[][] seen = new boolean[rows][cols];
+        Deque<int[]> st = new ArrayDeque<>();
+        st.push(new int[]{0, 0});
+        seen[0][0] = true;
+        while (!st.isEmpty()) {
+            int[] p = st.pop();
+            if (p[0] == rows - 1 && p[1] == cols - 1) return true;
+            for (int[] d : open[grid[p[0]][p[1]]]) {
+                int r = p[0] + d[0], c = p[1] + d[1];
+                if (!Layer1.inside(r, c, rows, cols) || seen[r][c]) continue;
+                boolean back = false;
+                for (int[] e : open[grid[r][c]]) if (e[0] == -d[0] && e[1] == -d[1]) back = true;
+                if (back) { seen[r][c] = true; st.push(new int[]{r, c}); }
+            }
+        }
+        return false;
+    }
+
+    // @problem 1411 Number of Ways to Paint N × 3 Grid
+    // asks: in how many ways an n by 3 grid can be coloured with three colours so no two touching cells match.
+    // doubt: a row is either of the two-colour kind (aba) or the three-colour kind (abc), and the counts roll forward between kinds; the per-colour table of Layer5.paintHouses and Layer3.tabulate are not called.
+    public static int lc1411NumberOfWaysToPaintNx3Grid(int n) {
+        long two = 6, three = 6;
+        for (int i = 1; i < n; i++) {
+            long t2 = (3 * two + 2 * three) % Layer1.MOD, t3 = (2 * two + 2 * three) % Layer1.MOD;
+            two = t2; three = t3;
+        }
+        return (int) ((two + three) % Layer1.MOD);
     }
 
     // @problem 1586 Binary Search Tree Iterator II (premium: number and title only)
@@ -693,6 +891,24 @@ public class Layer5Problems {
         return best;
     }
 
+    // @problem 1027 Longest Arithmetic Sequence
+    // asks: the length of the longest run of picks, kept in order, with equal steps.
+    // doubt: each end keeps a table from step to the longest run ending there, the earlier-ends shape of the rising-run block; Layer5.risingEndingAt and the layer-3 hash table are not called.
+    public static int lc1027LongestArithmeticSubsequence(int[] nums) {
+        int n = nums.length, best = Math.min(n, 2);
+        List<Map<Integer, Integer>> ends = new ArrayList<>();
+        for (int i = 0; i < n; i++) {
+            Map<Integer, Integer> here = new HashMap<>();
+            for (int j = 0; j < i; j++) {
+                int d = nums[i] - nums[j], len = ends.get(j).getOrDefault(d, 1) + 1;
+                here.merge(d, len, Math::max);
+                best = Math.max(best, len);
+            }
+            ends.add(here);
+        }
+        return best;
+    }
+
     // @problem 1171 Remove Zero Sum Consecutive Nodes from Linked List
     // asks: a linked list with every run of nodes that sums to zero taken out, until none is left.
     // doubt: the last node at each running sum is looked up in a table and the list relinked past it, so Layer5.stretchesWithSum and the layer-2 list helpers are not called.
@@ -704,6 +920,37 @@ public class Layer5Problems {
         sum = 0;
         for (Layer1.ListNode p = front; p != null; p = p.next) { sum += p.val; p.next = last.get(sum).next; }
         return front.next;
+    }
+
+    // @problem 1256 Encode Number
+    // asks: a hidden code for whole numbers, found from examples to be the number plus one in binary without its first 1.
+    // doubt: the queue block lists the codes in order, too slowly for large numbers; the code of num is read straight from num + 1 in binary, so Layer5.binaryNumbers and Layer0.placeWeight stand in the checks.
+    public static String lc1256EncodeNumber(int num) { return Integer.toBinaryString(Layer0.add(num, 1)).substring(1); }
+
+    // @problem 1306 Jump Game III
+    // asks: whether, jumping left or right by the value under you, you can reach a place holding 0.
+    // doubt: the jumps go one way, so the graph is directed and walked with Layer4.dfsOrder; Layer5.pathExists joins both ways, and the layer-2 queue is not needed, so neither is called.
+    public static boolean lc1306JumpGameIII(int[] arr, int start) {
+        int n = arr.length;
+        List<int[]> edges = new ArrayList<>();
+        for (int i = 0; i < n; i++) for (int j : new int[]{i - arr[i], i + arr[i]}) if (j >= 0 && j < n) edges.add(new int[]{i, j});
+        for (int v : Layer4.dfsOrder(Layer2.adjacency(n, edges.toArray(new int[0][]), true), start)) if (arr[v] == 0) return true;
+        return false;
+    }
+
+    // @problem 1348 Tweet Counts Per Frequency
+    // asks: how many tweets of a name fall in each minute, hour or day chunk of a time range.
+    // doubt: the times are kept sorted per name and counted into chunks by whole division; the time-keyed store of Layer5.TimeMap answers only the latest value, so it is not called.
+    public static List<Integer> lc1348TweetCountsPerFrequency(String[][] tweets, String freq, String name, int start, int end) {
+        int size = freq.equals("minute") ? 60 : freq.equals("hour") ? 3600 : 86400;
+        int[] count = new int[Layer0.quotient(end - start, size) + 1];
+        for (String[] t : tweets) {
+            int time = Integer.parseInt(t[1]);
+            if (t[0].equals(name) && time >= start && time <= end) count[Layer0.quotient(time - start, size)]++;
+        }
+        List<Integer> out = new ArrayList<>();
+        for (int c : count) out.add(c);
+        return out;
     }
 
     // @problem 1490 Clone N-ary Tree (premium: number and title only)
@@ -937,6 +1184,106 @@ public class Layer5Problems {
         return (int) total;
     }
 
+    // @problem 1246 Palindrome Removal
+    // asks: the fewest moves to empty a row when each move removes one palindromic stretch.
+    // doubt: the table over ranges pairs the first value with a later equal value instead of trying products at a split, so Layer5.matrixChain is not called.
+    public static int lc1246PalindromeRemoval(int[] arr) {
+        int n = arr.length;
+        int[][] moves = new int[n + 1][n + 1];          // moves[i][j] for arr[i..j-1]
+        for (int len = 1; len <= n; len++) for (int i = 0; i + len <= n; i++) {
+            int j = i + len;
+            int best = 1 + moves[i + 1][j];
+            if (len >= 2 && arr[i] == arr[i + 1]) best = Math.min(best, 1 + moves[i + 2][j]);
+            for (int k = i + 2; k < j; k++) if (arr[i] == arr[k]) best = Math.min(best, moves[i + 1][k] + moves[k + 1][j]);
+            moves[i][j] = best;
+        }
+        return moves[0][n];
+    }
+
+    // @problem 1311 Get Watched Videos by Your Friends
+    // asks: the videos watched by friends exactly k steps away, by how often they were watched, ties by name.
+    public static List<String> lc1311GetWatchedVideosByYourFriends(List<List<String>> watchedVideos, int[][] friends, int id, int level) {
+        List<List<Integer>> adj = new ArrayList<>();
+        for (int[] f : friends) { List<Integer> row = new ArrayList<>(); for (int x : f) row.add(x); adj.add(row); }
+        List<List<Integer>> levels = Layer5.bfsLevels(adj, id);
+        if (level >= levels.size()) return new ArrayList<>();
+        List<String> names = new ArrayList<>();
+        Map<String, Integer> code = new HashMap<>();
+        List<Integer> seen = new ArrayList<>();
+        for (int p : levels.get(level)) for (String v : watchedVideos.get(p)) {
+            if (!code.containsKey(v)) { code.put(v, names.size()); names.add(v); }
+            seen.add(code.get(v));
+        }
+        Map<Integer, Integer> count = Layer3.frequencies(seen.stream().mapToInt(Integer::intValue).toArray());
+        List<String> out = new ArrayList<>(names);
+        out.sort(Comparator.comparing((String v) -> count.get(code.get(v))).thenComparing(v -> v));
+        return out;
+    }
+
+    // @problem 1383 Maximum Performance of a Team
+    // asks: the best total speed times least efficiency for a team of at most k engineers, modulo a large prime.
+    // doubt: the k fastest so far stay in one heap that grows as efficiency falls; Layer5.kLargest starts afresh each call, so it is not called.
+    public static int lc1383MaximumPerformanceOfATeam(int n, int[] speed, int[] efficiency, int k) {
+        Integer[] order = new Integer[n];
+        for (int i = 0; i < n; i++) order[i] = i;
+        Arrays.sort(order, (a, b) -> efficiency[b] - efficiency[a]);
+        PriorityQueue<Integer> heap = Layer1.minHeap();
+        long sum = 0, best = 0;
+        for (int i : order) {
+            heap.add(speed[i]); sum += speed[i];
+            if (heap.size() > k) sum -= heap.poll();
+            best = Math.max(best, sum * efficiency[i]);
+        }
+        return (int) (best % Layer1.MOD);
+    }
+
+    // @problem 1397 Find All Good Strings
+    // asks: how many strings of length n between two given strings, in dictionary order, do not contain an evil word.
+    // doubt: the digit machine of the block counts decimal numbers; here the "digits" are letters and the machine is the KMP matcher of the evil word, so the same count is written out over letters and Layer5.countUpTo is not called.
+    public static int lc1397FindAllGoodStrings(int n, String s1, String s2, String evil) {
+        int[] border = Layer4.borders(evil);
+        long good1 = goodUpTo(s1, evil, border), good2 = goodUpTo(s2, evil, border);
+        long ownGood = s1.contains(evil) ? 0 : 1;
+        return (int) Layer1.mod(good2 - good1 + ownGood, Layer1.MOD);
+    }
+    // Strings of the same length as limit, at most limit, without evil: (place, matched so far, still tight).
+    public static long goodUpTo(String limit, String evil, int[] border) {
+        int n = limit.length(), m = evil.length();
+        long[][] loose = new long[n + 1][m];                // loose[pos][k]: ways to finish freely
+        for (int k = 0; k < m; k++) loose[n][k] = 1;
+        for (int pos = n - 1; pos >= 0; pos--) for (int k = 0; k < m; k++) {
+            long s = 0;
+            for (char c = 'a'; c <= 'z'; c++) { int nk = kmpStep(evil, border, k, c); if (nk < m) s += loose[pos + 1][nk]; }
+            loose[pos][k] = s % Layer1.MOD;
+        }
+        long total = 0;
+        int k = 0;
+        for (int pos = 0; pos < n; pos++) {
+            for (char c = 'a'; c < limit.charAt(pos); c++) { int nk = kmpStep(evil, border, k, c); if (nk < m) total += loose[pos + 1][nk]; }
+            k = kmpStep(evil, border, k, limit.charAt(pos));
+            if (k == m) return total % Layer1.MOD;
+        }
+        return (total + 1) % Layer1.MOD;
+    }
+    public static int kmpStep(String p, int[] border, int k, char c) {
+        while (k > 0 && p.charAt(k) != c) k = border[k - 1];
+        return p.charAt(k) == c ? k + 1 : 0;
+    }
+
+    // @problem 1406 Stone Game III
+    // asks: the winner of a game where each player takes one to three stones from the front of a row, scoring their values.
+    // doubt: the table of best leads runs from the back, as the end-taking game of layer 4 does, but takes one to three from the front; Layer4.bestScoreDifference and Layer5.stoneGameII are not called.
+    public static String lc1406StoneGameIII(int[] stoneValue) {
+        int n = stoneValue.length;
+        long[] lead = new long[n + 1];
+        for (int i = n - 1; i >= 0; i--) {
+            lead[i] = Long.MIN_VALUE;
+            long took = 0;
+            for (int x = 0; x < 3 && i + x < n; x++) { took += stoneValue[i + x]; lead[i] = Math.max(lead[i], took - lead[i + x + 1]); }
+        }
+        return lead[0] > 0 ? "Alice" : lead[0] < 0 ? "Bob" : "Tie";
+    }
+
     // @problem 2852 Sum of Remoteness of All Cells (premium: number and title only)
 
     // @problem 2927 Distribute Candies Among Children III (premium: number and title only)
@@ -1139,19 +1486,37 @@ public class Layer5Problems {
         assert lc875KokoEatingBananas(new int[]{30, 11, 23, 4, 20}, 5) == 30;
         assert lc887SuperEggDrop(1, 2) == 2 && lc887SuperEggDrop(2, 6) == 3 && lc887SuperEggDrop(3, 14) == 4;
         assert lc887SuperEggDrop(2, 6) == Layer5.eggDrop(2, 6);
+        assert lc893GroupsOfSpecialEquivalentStrings(new String[]{"abcd", "cdab", "cbad", "xyzz", "zzxy", "zzyx"}) == 3;
+        assert lc893GroupsOfSpecialEquivalentStrings(new String[]{"abc", "acb", "bac", "bca", "cab", "cba"}) == 3;
         assert lc907SumOfSubarrayMinimums(new int[]{3, 1, 2, 4}) == 17;
         assert lc907SumOfSubarrayMinimums(new int[]{11, 81, 94, 43, 3}) == 444;
         assert lc928MinimizeMalwareSpreadII(new int[][]{{1, 1, 0}, {1, 1, 0}, {0, 0, 1}}, new int[]{0, 1}) == 0;
         assert lc928MinimizeMalwareSpreadII(new int[][]{{1, 1, 0}, {1, 1, 1}, {0, 1, 1}}, new int[]{0, 1}) == 1;
         assert lc928MinimizeMalwareSpreadII(new int[][]{{1, 1, 0, 0}, {1, 1, 1, 0}, {0, 1, 1, 1}, {0, 0, 1, 1}}, new int[]{0, 1}) == 1;
+        assert lc960DeleteColumnsToMakeSortedIII(new String[]{"babca", "bbazb"}) == 3;
+        assert lc960DeleteColumnsToMakeSortedIII(new String[]{"edcba"}) == 4;
+        assert lc960DeleteColumnsToMakeSortedIII(new String[]{"ghi", "def", "abc"}) == 0;
         int[][] p973 = lc973KClosestPointsToOrigin(new int[][]{{1, 3}, {-2, 2}}, 1);
         assert p973.length == 1 && p973[0][0] == -2 && p973[0][1] == 2;
+        Layer5.TimeMap m981 = lc981TimeBasedKeyValueStore();
+        m981.set("foo", "bar", 1);
+        assert m981.get("foo", 1).equals("bar") && m981.get("foo", 3).equals("bar") && m981.get("foo", 0).equals("");
+        m981.set("foo", "bar2", 4);
+        assert m981.get("foo", 4).equals("bar2") && m981.get("foo", 5).equals("bar2");
         assert lc992SubarraysWithKDifferentIntegers(new int[]{1, 2, 1, 2, 3}, 2) == 7;
         assert lc992SubarraysWithKDifferentIntegers(new int[]{1, 2, 1, 3, 4}, 3) == 3;
+        assert lc1000MinimumCostToMergeStones(new int[]{3, 2, 4, 1}, 2) == 20;
+        assert lc1000MinimumCostToMergeStones(new int[]{3, 2, 4, 1}, 3) == -1;
+        assert lc1000MinimumCostToMergeStones(new int[]{3, 5, 1, 2, 6}, 3) == 25;
         assert lc1004MaxConsecutiveOnesIII(new int[]{1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 0}, 2) == 6;
         assert lc1004MaxConsecutiveOnesIII(new int[]{0, 0, 1, 1, 0, 0, 1, 1, 1, 0, 1, 1, 0, 0, 0, 1, 1, 1, 1}, 3) == 10;
         assert lc1022SumOfRootToLeafBinaryNumbers(Layer2.tree(1, 0, 1, 0, 1, 0, 1)) == 22;
         assert binaryLeafTotal(Layer2.tree(0), 0) == 0;
+        assert lc1025DivisorGame(2) && !lc1025DivisorGame(3);
+        assert lc1025DivisorGame(100) == Layer1.isEven(100);
+        assert lc1027LongestArithmeticSubsequence(new int[]{3, 6, 9, 12}) == 4;
+        assert lc1027LongestArithmeticSubsequence(new int[]{9, 4, 7, 2, 10}) == 3;
+        assert lc1027LongestArithmeticSubsequence(new int[]{20, 1, 15, 3, 10, 5, 8}) == 4;
         assert !lc1036EscapeALargeMaze(new int[][]{{0, 1}, {1, 0}}, new int[]{0, 0}, new int[]{0, 2});
         assert lc1036EscapeALargeMaze(new int[0][], new int[]{0, 0}, new int[]{999999, 999999});
         assert escapes(new Layer4.KeySet(), 3, new int[]{0, 0}, new int[]{0, 0});
@@ -1162,6 +1527,11 @@ public class Layer5Problems {
         assert Arrays.equals(lc1122RelativeSortArray(new int[]{2, 3, 1, 3, 2, 4, 6, 7, 9, 2, 19}, new int[]{2, 1, 4, 3, 9, 6}), new int[]{2, 2, 2, 1, 4, 3, 3, 9, 6, 7, 19});
         assert lc1124LongestWellPerformingInterval(new int[]{9, 9, 6, 0, 6, 6, 9}) == 3;
         assert lc1124LongestWellPerformingInterval(new int[]{6, 6, 6}) == 0;
+        assert lc1137NThTribonacciNumber(4) == 4 && lc1137NThTribonacciNumber(25) == 1389537 && lc1137NThTribonacciNumber(0) == 0;
+        assert lc1140StoneGameII(new int[]{2, 7, 9, 4, 4}) == 10;
+        assert lc1140StoneGameII(new int[]{1, 2, 3, 4, 5, 100}) == 104;
+        assert lc1155NumberOfDiceRollsWithTargetSum(1, 6, 3) == 1 && lc1155NumberOfDiceRollsWithTargetSum(2, 6, 7) == 6;
+        assert lc1155NumberOfDiceRollsWithTargetSum(30, 30, 500) == 222616187;
         assert Arrays.equals(Layer1.toArray(lc1171RemoveZeroSumConsecutiveNodesFromLinkedList(Layer1.list(1, 2, -3, 3, 1))), new int[]{3, 1});
         assert Arrays.equals(Layer1.toArray(lc1171RemoveZeroSumConsecutiveNodesFromLinkedList(Layer1.list(1, 2, 3, -3, -2))), new int[]{1});
         List<int[]> b1192 = lc1192CriticalConnectionsInANetwork(4, new int[][]{{0, 1}, {1, 2}, {2, 0}, {1, 3}});
@@ -1169,6 +1539,53 @@ public class Layer5Problems {
         int[] o1203 = lc1203SortItemsByGroupsRespectingDependencies(8, 2, new int[]{-1, -1, 1, 0, 0, 1, 0, -1}, new int[][]{{}, {6}, {5}, {6}, {3, 6}, {}, {}, {}});
         assert o1203.length == 8 && Arrays.stream(o1203).boxed().collect(java.util.stream.Collectors.toList()).indexOf(6) < Arrays.stream(o1203).boxed().collect(java.util.stream.Collectors.toList()).indexOf(3);
         assert lc1203SortItemsByGroupsRespectingDependencies(8, 2, new int[]{-1, -1, 1, 0, 0, 1, 0, -1}, new int[][]{{}, {6}, {5}, {6}, {3}, {}, {4}, {}}).length == 0;
+        assert lc1218LongestArithmeticSubsequenceOfGivenDifference(new int[]{1, 2, 3, 4}, 1) == 4;
+        assert lc1218LongestArithmeticSubsequenceOfGivenDifference(new int[]{1, 5, 7, 8, 5, 3, 4, 2, 1}, -2) == 4;
+        assert lc1220CountVowelsPermutation(1) == 5 && lc1220CountVowelsPermutation(2) == 10 && lc1220CountVowelsPermutation(5) == 68;
+        assert lc1223DiceRollSimulation(2, new int[]{1, 1, 2, 2, 2, 3}) == 34;
+        assert lc1223DiceRollSimulation(2, new int[]{1, 1, 1, 1, 1, 1}) == 30;
+        assert lc1223DiceRollSimulation(3, new int[]{1, 1, 1, 2, 2, 3}) == 181;
+        assert Math.abs(lc1230TossStrangeCoins(new double[]{0.4}, 1) - 0.4) < 1e-9;
+        assert Math.abs(lc1230TossStrangeCoins(new double[]{0.5, 0.5, 0.5, 0.5, 0.5}, 0) - 0.03125) < 1e-9;
+        assert lc1235MaximumProfitInJobScheduling(new int[]{1, 2, 3, 3}, new int[]{3, 4, 5, 6}, new int[]{50, 10, 40, 70}) == 120;
+        assert lc1235MaximumProfitInJobScheduling(new int[]{1, 2, 3, 4, 6}, new int[]{3, 5, 10, 6, 9}, new int[]{20, 20, 100, 70, 60}) == 150;
+        assert lc1235MaximumProfitInJobScheduling(new int[]{1, 1, 1}, new int[]{2, 3, 4}, new int[]{5, 6, 4}) == 6;
+        assert lc1246PalindromeRemoval(new int[]{1, 2}) == 2;
+        assert lc1246PalindromeRemoval(new int[]{1, 3, 4, 1, 5}) == 3;
+        assert lc1246PalindromeRemoval(new int[]{1, 2, 1}) == 1;
+        assert lc1256EncodeNumber(23).equals("1000") && lc1256EncodeNumber(107).equals("101100") && lc1256EncodeNumber(0).equals("");
+        assert lc1256EncodeNumber(9).equals(Layer5.binaryNumbers(10).get(9).substring(1)) && Layer0.placeWeight(2, 3) == 8;
+        assert lc1259HandshakesThatDontCross(4) == 2 && lc1259HandshakesThatDontCross(6) == 5;
+        assert lc1259HandshakesThatDontCross(20) == Layer5.catalan(10)[10];
+        assert lc1306JumpGameIII(new int[]{4, 2, 3, 0, 3, 1, 2}, 5);
+        assert !lc1306JumpGameIII(new int[]{3, 0, 2, 1, 2}, 2);
+        List<List<String>> w1311 = Arrays.asList(Arrays.asList("A", "B"), Arrays.asList("C"), Arrays.asList("B", "C"), Arrays.asList("D"));
+        int[][] f1311 = {{1, 2}, {0, 3}, {0, 3}, {1, 2}};
+        assert lc1311GetWatchedVideosByYourFriends(w1311, f1311, 0, 1).equals(Arrays.asList("B", "C"));
+        assert lc1311GetWatchedVideosByYourFriends(w1311, f1311, 0, 2).equals(Arrays.asList("D"));
+        String[][] t1348 = {{"tweet3", "0"}, {"tweet3", "60"}, {"tweet3", "10"}};
+        assert lc1348TweetCountsPerFrequency(t1348, "minute", "tweet3", 0, 59).equals(Arrays.asList(2));
+        assert lc1348TweetCountsPerFrequency(t1348, "minute", "tweet3", 0, 60).equals(Arrays.asList(2, 1));
+        assert lc1361ValidateBinaryTreeNodes(4, new int[]{1, -1, 3, -1}, new int[]{2, -1, -1, -1});
+        assert !lc1361ValidateBinaryTreeNodes(4, new int[]{1, -1, 3, -1}, new int[]{2, 3, -1, -1});
+        assert !lc1361ValidateBinaryTreeNodes(2, new int[]{1, 0}, new int[]{-1, -1});
+        assert !lc1361ValidateBinaryTreeNodes(4, new int[]{1, 0, 3, -1}, new int[]{-1, -1, -1, -1});
+        assert lc1383MaximumPerformanceOfATeam(6, new int[]{2, 10, 3, 1, 5, 8}, new int[]{5, 4, 3, 9, 7, 2}, 2) == 60;
+        assert lc1383MaximumPerformanceOfATeam(6, new int[]{2, 10, 3, 1, 5, 8}, new int[]{5, 4, 3, 9, 7, 2}, 3) == 68;
+        assert lc1391CheckIfThereIsAValidPathInAGrid(new int[][]{{2, 4, 3}, {6, 5, 2}});
+        assert !lc1391CheckIfThereIsAValidPathInAGrid(new int[][]{{1, 2, 1}, {1, 2, 1}});
+        assert !lc1391CheckIfThereIsAValidPathInAGrid(new int[][]{{1, 1, 2}});
+        assert lc1397FindAllGoodStrings(2, "aa", "da", "b") == 51;
+        assert lc1397FindAllGoodStrings(8, "leetcode", "leetgoes", "leet") == 0;
+        assert lc1397FindAllGoodStrings(2, "gx", "gz", "x") == 2;
+        assert goodUpTo("b", "a", Layer4.borders("a")) == 1 && kmpStep("ab", new int[]{0, 0}, 1, 'b') == 2;
+        assert lc1406StoneGameIII(new int[]{1, 2, 3, 7}).equals("Bob");
+        assert lc1406StoneGameIII(new int[]{1, 2, 3, -9}).equals("Alice");
+        assert lc1406StoneGameIII(new int[]{1, 2, 3, 6}).equals("Tie");
+        assert lc1411NumberOfWaysToPaintNx3Grid(1) == 12 && lc1411NumberOfWaysToPaintNx3Grid(5000) == 30228214;
+        assert lc1434NumberOfWaysToWearDifferentHatsToEachOther(new int[][]{{3, 4}, {4, 5}, {5}}) == 1;
+        assert lc1434NumberOfWaysToWearDifferentHatsToEachOther(new int[][]{{3, 5, 1}, {3, 5}}) == 4;
+        assert lc1434NumberOfWaysToWearDifferentHatsToEachOther(new int[][]{{1, 2, 3, 4}, {1, 2, 3, 4}, {1, 2, 3, 4}, {1, 2, 3, 4}}) == 24;
     }
 }
 

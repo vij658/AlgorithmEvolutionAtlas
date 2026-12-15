@@ -611,6 +611,8 @@ def check_round(w, text, by, lead=False, redo=False):
             errs.append(f"line {n}: delta {delta!r} is not one of {', '.join(DELTAS)}")
         if conf not in CONF:
             errs.append(f"line {n}: confidence {conf!r} is not one of {', '.join(CONF)}")
+        if conf == 'high' and note and note[0].lower().startswith('title only'):
+            errs.append(f"line {n}: LC {pid}: a note that says title only cannot be confidence high. Use medium if you reasoned from the title and tags, low if it is a guess")
         if len(al) > MAX_ALSO:
             errs.append(f'line {n}: at most {MAX_ALSO} also-blocks; a problem that needs more is really a new block built from them')
         if m and m in al:

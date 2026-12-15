@@ -179,6 +179,17 @@ def every_kind_of_mistake_is_refused_and_nothing_is_written():
 
 
 @test
+def a_title_only_guess_cannot_be_called_high_confidence():
+    d, (z1, z2, z3) = seeded()
+    easy = queue(d, 'Easy')[0]['id']
+    before = digest(d)
+    rc, out = walk(d, 'apply', put(d, 'guess.txt', f"PROBLEM {easy} | {z1} | anchor | | high | title only: walk in from both ends\n"), '--no-git')
+    assert rc == 1 and 'title only cannot be confidence high' in out and digest(d) == before, out
+    rc, out = walk(d, 'apply', put(d, 'guess2.txt', f"PROBLEM {easy} | {z1} | anchor | | medium | title only: walk in from both ends\n"), '--no-git', '--dry')
+    assert rc == 0, out
+
+
+@test
 def a_name_that_exists_or_is_nearly_the_same_is_refused_unless_it_is_called_distinct():
     d, (z1, z2, z3) = seeded()
     easy = queue(d, 'Easy')[:2]

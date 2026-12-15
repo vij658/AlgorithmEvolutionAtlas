@@ -1,0 +1,19 @@
+DECOMPOSE I-A0808 | I-L0008 I-L0025 | Xor the two numbers so only differing bits are set, then count the set bits.
+MEANS I-A0808 | The number of bit places where two numbers differ: xor them and count the ones.
+MEANS I-A0487 | Count orders of 1 to n where each value and its place divide one another: place values one position at a time, tracking the used values as a bitmask.
+KIND I-A0487 | problem
+DECOMPOSE I-A0974 | I-A0261 I-L0044 | Open a cell; if no mine touches it, open its neighbours the same way, otherwise show the count.
+MEANS I-A0974 | Reveal a minesweeper click: show the count of touching mines, and when it is zero, spread to the neighbours by search.
+KIND I-A0974 | problem
+PROBLEM 471 | I-A0461 | constraint | I-W0027 | medium | title only (premium): for each stretch, the shortest of splitting it in two or writing it as a repeated piece
+PROBLEM 472 | I-A0395 | constraint | I-A0721 | high | sort by length and check each word breaks into shorter words already added
+PROBLEM 473 | I-A0416 | constraint | I-W0027 | high | four equal sides: place sticks from longest down into four sides, skipping sides of equal length already tried
+PROBLEM 477 | I-A0808 | constraint | I-L0003 | high | for each bit place, ones times zeros counts the pairs differing there
+PROBLEM 490 | I-A0271 | structure | I-L0028 | high | search over stopping points, where each move rolls until a wall
+PROBLEM 510 | I-A0206 | constraint | I-L0005 | medium | title only (premium): with parent links, go down the right part's left spine, or climb until coming up from a left child
+PROBLEM 516 | I-A0444 | anchor | I-L0056 | high | a table over stretches: equal ends add two to the inner stretch, otherwise drop one end
+PROBLEM 519 | I-A0057 | structure | I-A0654 | high | a shuffle over the flattened grid where the swaps are kept in a hash map instead of a full row
+PROBLEM 523 | I-A0024 | constraint | I-A0654 | high | store the first place of each running total mod k; the same remainder two or more places later works
+PROBLEM 526 | I-A0487 | anchor | I-W0030 | high | place values one position at a time, trying unused values that divide or are divided by the position
+PROBLEM 529 | I-A0974 | anchor | I-A0261 | high | a mine ends the game; otherwise count touching mines and spread when the count is zero
+PROBLEM 531 | I-L0044 | combo | I-L0043 | medium | title only (premium): count black cells per row and column; a black cell is lonely when both counts are one

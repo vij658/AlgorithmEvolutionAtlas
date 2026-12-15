@@ -485,7 +485,7 @@ I-A0483,Assign tasks to workers,unknown,7,Dynamic Programming,Bitmask DP,D03:A10
 I-A0484,Partition to K equal subsets with mask,unknown,7,Dynamic Programming,Bitmask DP,D03:A1000-0484,I-A0416|I-A0809,mask of used items; the running sum modulo the target says how full the current bucket is,,
 I-A0485,Shortest path visiting all nodes,problem,7,Dynamic Programming,Bitmask DP,D03:A1000-0485,I-A0278|I-A0809,"BFS over states of current node plus visited mask, starting from every node at once",,
 I-A0486,Maximum compatibility score,problem,7,Dynamic Programming,Bitmask DP,D03:A1000-0486,I-A0483,,,"Pair each student with one mentor to maximise the total score: DP over the mask of mentors already taken, with students assigned in order."
-I-A0487,Beautiful arrangements,unknown,7,Dynamic Programming,Bitmask DP,D03:A1000-0487,I-A0483,,,
+I-A0487,Beautiful arrangements,problem,7,Dynamic Programming,Bitmask DP,D03:A1000-0487,I-A0483,,,"Count orders of 1 to n where each value and its place divide one another: place values one position at a time, tracking the used values as a bitmask."
 I-A0488,Smallest sufficient team,problem,7,Dynamic Programming,Bitmask DP,D03:A1000-0488,I-A0809|I-A0392,DP over the covered-skills mask; each person ORs in skills like adding a coin and the smallest team wins,,
 I-A0489,Can I win game,unknown,7,Dynamic Programming,Bitmask DP,D03:A1000-0489,I-A0514|I-A0809,memo whether the player to move wins for each set of used numbers stored as a mask,,
 I-A0490,Matchsticks to square,problem,7,Dynamic Programming,Bitmask DP,D03:A1000-0490,I-A0484,,,
@@ -806,7 +806,7 @@ I-A0804,Single number II,problem,13,Bit Manipulation,Bit Tricks,D03:A1000-0804,I
 I-A0805,Single number III,problem,13,Bit Manipulation,Bit Tricks,D03:A1000-0805,,,,
 I-A0806,Missing number via XOR,problem,13,Bit Manipulation,Bit Tricks,D03:A1000-0806,I-L0058|I-L0033,XOR every index from 0 to n and every value in one pass; each present number cancels with its index and only the missing one remains,,"Find the one number missing from 0 to n by XOR-ing all the indexes and all the values together, since every number that is present cancels itself."
 I-A0807,Reverse bits,problem,13,Bit Manipulation,Bit Tricks,D03:A1000-0807,I-L0008|I-L0011|I-L0018,"take the lowest bit of the number and push it in from the right of the answer, once per bit place",,"Mirror the bits of a fixed-width number: move the lowest bit of the input onto the answer from the right, once for every bit place."
-I-A0808,Hamming distance,problem,13,Bit Manipulation,Bit Tricks,D03:A1000-0808,,,,
+I-A0808,Hamming distance,problem,13,Bit Manipulation,Bit Tricks,D03:A1000-0808,I-L0008|I-L0025,"Xor the two numbers so only differing bits are set, then count the set bits.",,The number of bit places where two numbers differ: xor them and count the ones.
 I-A0809,Subsets via bitmask,technique,13,Bit Manipulation,Bit Tricks,D03:A1000-0809,I-W0030|I-L0011,count from 0 to 2^n minus 1; each number's set bits name the chosen items,,List every subset of n items by counting from 0 to 2^n minus 1 and reading each number's bits as choices.
 I-A0810,Gray code via bits,unknown,13,Bit Manipulation,Bit Tricks,D03:A1000-0810,,,,
 I-A0811,Swap without temp,unknown,13,Bit Manipulation,Bit Tricks,D03:A1000-0811,,,,
@@ -972,7 +972,7 @@ I-A0970,Magic square generation,unknown,19,Miscellaneous,Classic Puzzles,D03:A10
 I-A0971,Pancake flipping,unknown,19,Miscellaneous,Classic Puzzles,D03:A1000-0971,,,,
 I-A0972,15-puzzle with A*,unknown,19,Miscellaneous,Classic Puzzles,D03:A1000-0972,,,,
 I-A0973,Rubik's cube basics,unknown,19,Miscellaneous,Classic Puzzles,D03:A1000-0973,,,,
-I-A0974,Minesweeper reveal,unknown,19,Miscellaneous,Classic Puzzles,D03:A1000-0974,,,,
+I-A0974,Minesweeper reveal,problem,19,Miscellaneous,Classic Puzzles,D03:A1000-0974,I-A0261|I-L0044,"Open a cell; if no mine touches it, open its neighbours the same way, otherwise show the count.",,"Reveal a minesweeper click: show the count of touching mines, and when it is zero, spread to the neighbours by search."
 I-A0975,Tic-tac-toe minimax,unknown,19,Miscellaneous,Classic Puzzles,D03:A1000-0975,,,,
 I-A0976,Connect four search,unknown,19,Miscellaneous,Classic Puzzles,D03:A1000-0976,,,,
 I-A0977,Conway's look-and-say,unknown,19,Miscellaneous,Classic Puzzles,D03:A1000-0977,,,,

@@ -105,7 +105,8 @@ def title_only(root=ROOT):
 TAG = re.compile(r'^\s*// @(block|problem) (\S+) (.*)$')
 METHOD = re.compile(r'^\s*public static (?:<[^>]+>\s+)?(?:final\s+)?(?:class\s+(\w+)|[\w\[\]<>,.? ]+?\s+(\w+)\s*\()')
 FIELD = re.compile(r'^\s*public static final [\w\[\]<>]+ (\w+ = [^;]*)')
-CALL = re.compile(r'\bLayer(\d+)(Problems)?\.(\w+)')
+CALL = re.compile(r'\bLayer(\d+)(Problems)?\.(?:<[^()]*?>)?(\w+)')          # also Layer1.<Integer>name
+CALL_ESC = re.compile(r'\bLayer(\d+)(Problems)?\.(?:&lt;.*?&gt;)?(\w+)')         # the same, after html escaping
 
 
 def strip_comments_and_strings(line):
@@ -277,7 +278,7 @@ def code_html(lines, defs, here):
             target = defs.get(key)
             text = m.group(0)
             return f'<a class="call" href="#{target}">{text}</a>' if target and target != here else text
-        esc = CALL.sub(link, esc)
+        esc = CALL_ESC.sub(link, esc)
         esc = re.sub(r'(//[^\n]*)$', r'<span class="cm">\1</span>', esc) if '"' not in esc.split('//')[0] else esc
         out.append(esc)
     return '<pre class="code"><code>' + '\n'.join(out) + '</code></pre>'

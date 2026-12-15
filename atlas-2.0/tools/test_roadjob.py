@@ -78,7 +78,12 @@ def chapter(atlas, slug):
     """A chapter that passes the gate for the stop SLUG, built from the row of data/road.csv (the story is filler, the shape is real)."""
     row = next(r for r in csv.DictReader(open(atlas / 'data' / 'road.csv', encoding='utf8')) if r['slug'] == slug)
     titles = {r['id']: r['title'] for r in csv.DictReader(open(atlas / 'data' / 'leetcode-problems.csv', encoding='utf8'))}
-    cls = ''.join(w[:1].upper() + w[1:] for w in slug.split('-'))
+    sys.path.insert(0, str(atlas / 'tools'))
+    import importlib.util
+    spec = importlib.util.spec_from_file_location('road_copy', atlas / 'tools' / 'road.py')
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    cls = mod.camel(slug)
     probs = row['problems'].split()
     unlocked = '\n'.join(f"- LC {p} {titles[p]} · {'anchor' if k == 0 else 'constraint'}" for k, p in enumerate(probs))
     para = ' '.join(['The reader has a long list and needs one answer from it before lunch.'] * 12)
@@ -308,6 +313,17 @@ def a_skipped_stop_is_left_for_the_next_session_and_its_dependents_wait():
     assert 'accumulator' not in row['builds_on'].split(), row                     # a stop that stands on the skipped one is not served
     rc, out = tool(atlas, 'road.py', 'next')                                       # next shows the same stop again, it does not skip
     assert rc == 0 and f'STOP {served} of' in out, out[:200]
+
+
+@test
+def a_class_name_never_starts_with_a_digit_or_hides_a_library_class():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location('road_here', REAL / 'tools' / 'road.py')
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    assert [mod.camel(x) for x in ('carry', 'long-multiplication', 'binary-search')] == ['Carry', 'LongMultiplication', 'BinarySearch']
+    assert mod.camel('priority-queue') == 'StopPriorityQueue' and mod.camel('hash-map') == 'StopHashMap' and mod.camel('stack') == 'StopStack'
+    assert mod.camel('2d-prefix-sums') == 'Stop2dPrefixSums' and mod.camel('3-sum') == 'Stop3Sum'
 
 
 def main():

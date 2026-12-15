@@ -202,7 +202,15 @@ def cmd_plan(a):
         for r in rows[st['kept']:st['kept'] + a.show]:
             print(f"  {r['step']:>3} act {r['act']:<2} {r['slug']:<34} builds on: {r['builds_on'] or '-'} | {len(r['ideas'].split())} blocks, {len(r['problems'].split())} problems")
         return 0
+    old_rows, old_acts = read('data/road.csv'), read('data/road-acts.csv')
     write_csv('data/road.csv', ROW_COLS, rows)
     write_csv('data/road-acts.csv', ACT_COLS, acts)
+    import road                                            # the order file must pass its own gate; if it does not, the old files come back
+    errs, by = road.check_order(road.load_road())
+    if errs:
+        write_csv('data/road.csv', ROW_COLS, old_rows)
+        write_csv('data/road-acts.csv', ACT_COLS, old_acts)
+        print('STOP the derived Road fails its own order check, so nothing was written: ' + errs[0])
+        return 1
     print('wrote data/road.csv and data/road-acts.csv')
     return 0

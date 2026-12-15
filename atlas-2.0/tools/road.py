@@ -42,8 +42,27 @@ DELTAS = ('anchor', 'constraint', 'structure', 'combo')
 CHECKS_MARK = re.compile(r'^[ \t]*// -{2,} the checks.*$', re.M)
 
 
+# Class names that a stop's own class must not take. A class of the same name in the default package hides the library class a later
+# chapter may borrow (a stop called "priority queue" would hide java.util.PriorityQueue), and a Java class name cannot start with a digit.
+JAVA_NAMES = frozenset("""
+Object String StringBuilder StringBuffer Math StrictMath Integer Long Short Byte Character Boolean Double Float Number Void System Thread
+Runnable Iterable Comparable CharSequence Class ClassLoader Enum Record Exception Error Throwable RuntimeException Process Runtime Package
+Cloneable AutoCloseable Appendable Readable ThreadLocal StackTraceElement Override Deprecated FunctionalInterface SafeVarargs SuppressWarnings
+List ArrayList LinkedList Map HashMap TreeMap LinkedHashMap Set HashSet TreeSet LinkedHashSet Queue Deque ArrayDeque Stack Vector PriorityQueue
+Arrays Collections Objects Optional Iterator ListIterator Collection Comparator BitSet Random Scanner StringJoiner StringTokenizer Date Calendar
+Timer EnumMap EnumSet IdentityHashMap WeakHashMap Hashtable Dictionary Properties Formatter UUID Locale Currency Spliterator Spliterators
+NavigableMap NavigableSet SortedMap SortedSet AbstractList AbstractMap AbstractSet AbstractQueue AbstractCollection OptionalInt OptionalLong
+OptionalDouble IntSummaryStatistics LongSummaryStatistics DoubleSummaryStatistics Stream IntStream LongStream DoubleStream Collectors Collector
+Function BiFunction Supplier Consumer BiConsumer Predicate BiPredicate UnaryOperator BinaryOperator IntFunction IntPredicate IntUnaryOperator
+IntBinaryOperator ToIntFunction ToLongFunction ToDoubleFunction BigInteger BigDecimal MathContext File Reader Writer InputStream OutputStream
+PrintStream BufferedReader BufferedWriter IOException Files Path Paths Pattern Matcher Instant Duration LocalDate LocalTime LocalDateTime
+AtomicInteger AtomicLong ConcurrentHashMap CopyOnWriteArrayList BlockingQueue ExecutorService Executors Future TimeUnit Lock ReentrantLock
+""".split())
+
+
 def camel(slug):
-    return ''.join(w[:1].upper() + w[1:] for w in slug.split('-'))
+    c = ''.join(w[:1].upper() + w[1:] for w in slug.split('-'))
+    return 'Stop' + c if not c[:1].isalpha() or c in JAVA_NAMES else c
 
 
 def words(text):
@@ -198,7 +217,7 @@ def check_chapter(slug, rows, by, lc, run_java=True):
     if front.get('stop') != slug:
         errs.append(f"front matter says stop: {front.get('stop')}, the file is {slug}")
     if front.get('class') != camel(slug):
-        errs.append(f"class must be {camel(slug)} (the stop's name in CamelCase), not {front.get('class')}")
+        errs.append(f"class must be {camel(slug)} (the stop's name in CamelCase; Stop is put in front if the name starts with a digit or is the name of a library class), not {front.get('class')}")
     if front.get('builds_on', '').split() != row['parents']:
         errs.append(f"builds_on is `{front.get('builds_on', '')}` but data/road.csv says `{row['builds_on']}`")
     if front.get('title') != row['title']:

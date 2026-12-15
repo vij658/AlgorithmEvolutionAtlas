@@ -298,11 +298,22 @@ def cmd_start(a):
             git('branch', '-q', '-D', br, ok=True)
             die(f'The walk is not complete: {left} problems are left. Do the walk first: cd atlas-2.0 && git checkout {BASE} && git pull --ff-only && python3 -I tools/walk.py start')
         git('config', f'branch.{br}.roadstart', git('rev-parse', 'HEAD').strip())
-        rows = road.load_road()
-        todo = [r for r in rows if not committed(r['slug'])]
-        if todo and not any(r['ideas'] for r in todo):
-            roadplan.cmd_plan(argparse.Namespace(dry=False, show=0))
-            git('add', '--', 'data/road.csv', 'data/road-acts.csv')
+        # The stops after the written ones are derived from the tree again at every start (it is the same answer unless the tree changed):
+        # the Road follows the tree, and the stops with a chapter stay where they are.
+        try:
+            rc = roadplan.cmd_plan(argparse.Namespace(dry=False, show=0))
+            why = 'the derived Road failed its own order check'
+        except Exception as e:                                                      # a plan that cannot be derived must not stop a session
+            rc, why = 1, f'{type(e).__name__}: {e}'
+        if rc:
+            git('checkout', '--', 'data/road.csv', 'data/road-acts.csv', ok=True)
+            if any(not r['ideas'] for r in road.load_road() if not committed(r['slug'])):
+                git('checkout', '-q', BASE)
+                git('branch', '-q', '-D', br, ok=True)
+                die(f'The Road could not be derived from the tree ({why}). Write this in /tmp/unsure.txt, tell the owner, and do nothing else on the road.')
+            print(f'Note: the stops could not be derived again ({why}), so the plan in data/road.csv stands.\n')
+        git('add', '--', 'data/road.csv', 'data/road-acts.csv', ok=True)
+        if subprocess.run(['git', '-C', str(ROOT), 'diff', '--cached', '--quiet']).returncode:
             git(*walk.ident(), 'commit', '-q', '-m', 'road: the stops derived from the tree')
             git('config', f'branch.{br}.roadstart', git('rev-parse', 'HEAD').strip())
             print('The stops after the written ones were derived from the tree and written to data/road.csv.\n')

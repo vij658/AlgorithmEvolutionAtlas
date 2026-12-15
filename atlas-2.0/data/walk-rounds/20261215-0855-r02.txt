@@ -1,0 +1,12 @@
+PROBLEM 1572 | I-L0044 | anchor | I-L0026 | high | add both diagonals, taking the centre once when the size is odd
+PROBLEM 1576 | I-L0032 | anchor | I-L0009 | high | fill each question mark with a letter from a, b, c that differs from both neighbours
+PROBLEM 1582 | I-L0044 | combo | I-L0043 | high | count ones per row and per column; a one is special when both counts are one
+PROBLEM 1588 | I-L0003 | combo | I-L0026 | high | each item lies in (left choices times right choices) stretches, about half of odd length; add value times that count
+PROBLEM 1598 | I-L0025 | anchor | I-L0009 | high | keep the depth: up one for a folder, down one for a parent step but not below zero
+PROBLEM 1603 | I-L0043 | anchor | I-L0025 | high | a count of free spaces per car size, taken one at a time
+PROBLEM 1624 | I-L0043 | anchor | I-L0042 | high | remember each letter's first place and keep the largest gap to a later repeat
+PROBLEM 1629 | I-L0042 | anchor | I-L0002 | high | each press lasts the time since the one before; keep the longest, breaking ties by the larger letter
+PROBLEM 1636 | I-A0113 | constraint | I-A0111 | high | count values, then sort by count up and by value down for ties
+PROBLEM 1640 | I-A0654 | anchor | I-L0032 | high | map each piece by its first value and walk the row matching whole pieces
+PROBLEM 1646 | I-L0056 | anchor | I-L0026 | high | fill the row by the even and odd rules from the start and keep the largest
+PROBLEM 1656 | I-L0043 | anchor | I-L0032 | high | store each value at its id and, after each insert, hand out the unbroken run from the pointer

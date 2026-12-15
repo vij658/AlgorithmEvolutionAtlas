@@ -1,7 +1,7 @@
 layer,blocks,blocks_written,problems,problems_coded,problems_title_only,status,branch,date
 0,24,24,37,32,5,done,duet-job-9-20261215-1417,2026-12-15
 1,49,49,412,333,79,done,duet-job-9-20261215-1445,2026-12-15
-2,78,78,877,0,0,started,duet-job-9-20261215-1445,2026-12-15
+2,78,78,877,713,164,done,duet-job-9-20261215-1445,2026-12-15
 3,124,0,1149,0,0,not started,,
 4,145,0,633,0,0,not started,,
 5,106,0,328,0,0,not started,,

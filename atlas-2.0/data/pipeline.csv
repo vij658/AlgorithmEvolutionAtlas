@@ -1310,3 +1310,8 @@ date,idea_id,stage,result,pack_hash,tokens_est,session,note
 2026-12-15,I-A0128,skeleton,ok,,0,walk,"walk: revised: the old parent named the two-finger idea but not the linked list it walks, and the gap between the fingers is t"
 2026-12-15,I-A0139,skeleton,ok,,0,walk,walk: parents set
 2026-12-15,I-W0028,skeleton,ok,,0,walk,walk: new block
+2026-12-15,I-A0149,skeleton,ok,,0,walk,walk: parents set
+2026-12-15,I-A0570,skeleton,ok,,0,walk,walk: parents set
+2026-12-15,I-A0144,skeleton,ok,,0,walk,walk: parents set
+2026-12-15,I-A0147,skeleton,ok,,0,walk,"walk: revised: matching brackets alone does not expand anything: the stack must also hold the count, built from its digits, an"
+2026-12-15,I-A0158,skeleton,ok,,0,walk,walk: parents set

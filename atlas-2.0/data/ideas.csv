@@ -142,21 +142,21 @@ I-A0140,Flatten multilevel list,unknown,3,Linked Lists,Linked List Patterns,D03:
 I-A0141,Balanced parentheses,technique,4,Stacks & Queues,Stack Patterns,D03:A1000-0141,I-L0047|I-L0005,an opener waits on the stack; a closer is compared with the newest waiting opener and must cancel it,,"Check that every closing bracket matches the newest unclosed opening one: push each opener, and pop one for each closer."
 I-A0142,Min stack,problem,4,Stacks & Queues,Stack Patterns,D03:A1000-0142,I-L0047|I-L0042,each box on the stack also remembers the running best from the bottom up to itself,,"A stack that also reports its smallest item in one step, because each box stores the smallest value at or below it."
 I-A0143,Max stack,problem,4,Stacks & Queues,Stack Patterns,D03:A1000-0143,I-A0142,,,
-I-A0144,Evaluate reverse Polish notation,problem,4,Stacks & Queues,Stack Patterns,D03:A1000-0144,,,,
+I-A0144,Evaluate reverse Polish notation,problem,4,Stacks & Queues,Stack Patterns,D03:A1000-0144,I-L0047|I-L0032,"push each number; an operator pops the two newest, applies itself with the older one first, and pushes the result",,Work out an expression written with each operator after its two operands: numbers wait on a stack until an operator combines the newest two.
 I-A0145,Infix to postfix (shunting-yard),unknown,4,Stacks & Queues,Stack Patterns,D03:A1000-0145,I-A0144,,,
 I-A0146,Basic calculator,problem,4,Stacks & Queues,Stack Patterns,D03:A1000-0146,I-A0145,,,
-I-A0147,Decode string,problem,4,Stacks & Queues,Stack Patterns,D03:A1000-0147,I-A0141,,,
+I-A0147,Decode string,problem,4,Stacks & Queues,Stack Patterns,D03:A1000-0147,I-A0141|I-L0034,"an opener saves the text so far and the count on the stack, a closer repeats the inner text and appends it to what it saved",,"Expand text where a count before brackets means repeat what is inside that many times, with brackets inside brackets."
 I-A0148,Simplify path,problem,4,Stacks & Queues,Stack Patterns,D03:A1000-0148,,,,
-I-A0149,Next greater element,unknown,4,Stacks & Queues,Stack Patterns,D03:A1000-0149,,,,
+I-A0149,Next greater element,technique,4,Stacks & Queues,Stack Patterns,D03:A1000-0149,I-L0047|I-L0032|I-L0005,"items still waiting for a larger one stay on the stack in falling order, and each new item pops and answers every smaller item on top before it waits itself",,"For every item in a row find the first later item that is larger: keep a stack of items still waiting, and each new item answers every smaller one on top."
 I-A0150,Next smaller element,unknown,4,Stacks & Queues,Stack Patterns,D03:A1000-0150,I-A0149,,,
-I-A0151,Daily temperatures,problem,4,Stacks & Queues,Stack Patterns,D03:A1000-0151,I-A0149,,,
+I-A0151,Daily temperatures,problem,4,Stacks & Queues,Stack Patterns,D03:A1000-0151,I-A0149,,,"For each day, how many days until a warmer one: the next greater element of each temperature, counted as a distance."
 I-A0152,Largest rectangle in histogram,problem,4,Stacks & Queues,Stack Patterns,D03:A1000-0152,I-A0150,,,
 I-A0153,Maximal rectangle,problem,4,Stacks & Queues,Stack Patterns,D03:A1000-0153,I-A0152,,,
 I-A0154,Stock span,unknown,4,Stacks & Queues,Stack Patterns,D03:A1000-0154,I-A0149,,,
 I-A0155,Remove K digits,problem,4,Stacks & Queues,Stack Patterns,D03:A1000-0155,I-A0150,,,
 I-A0156,Remove duplicate letters,problem,4,Stacks & Queues,Stack Patterns,D03:A1000-0156,I-A0155|I-A0643,Keep an increasing stack but pop a letter only when counts show it appears again later,,
 I-A0157,132 pattern,problem,4,Stacks & Queues,Stack Patterns,D03:A1000-0157,I-A0149,,,
-I-A0158,Asteroid collision,problem,4,Stacks & Queues,Stack Patterns,D03:A1000-0158,,,,
+I-A0158,Asteroid collision,problem,4,Stacks & Queues,Stack Patterns,D03:A1000-0158,I-W0023,right-movers wait on the stack; a left-mover breaks smaller right-movers on top until it meets one at least its size or none is left,,"Rocks move right or left along a line; when a right-mover meets a left-mover the smaller breaks, and both break if equal. Find what is left."
 I-A0159,Validate stack sequences,problem,4,Stacks & Queues,Stack Patterns,D03:A1000-0159,,,,
 I-A0160,Sum of subarray minimums,problem,4,Stacks & Queues,Stack Patterns,D03:A1000-0160,I-A0150,,,
 I-A0161,BFS queue template,technique,4,Stacks & Queues,Queues & Deques,D03:A1000-0161,I-W0006|I-W0007|I-L0043,"the queue decides who is next, the adjacency list says who is joined, and a table of marks stops any node entering twice",,"Visit a graph outward from a start: take the node at the front of a queue, and put each neighbour not yet marked at the back, marking it."
@@ -568,7 +568,7 @@ I-A0566,Combination sum,problem,8,Backtracking,Combinatorial Generation,D03:A100
 I-A0567,Combination sum II,problem,8,Backtracking,Combinatorial Generation,D03:A1000-0567,,,,
 I-A0568,Combination sum III,problem,8,Backtracking,Combinatorial Generation,D03:A1000-0568,,,,
 I-A0569,Letter combinations of phone number,unknown,8,Backtracking,Combinatorial Generation,D03:A1000-0569,,,,
-I-A0570,Generate parentheses,problem,8,Backtracking,Combinatorial Generation,D03:A1000-0570,,,,
+I-A0570,Generate parentheses,problem,8,Backtracking,Combinatorial Generation,D03:A1000-0570,I-W0027|I-W0022,"add an opener while fewer than n are used and a closer while the depth is above zero, undoing each choice on return",,List every well-formed string of n pairs of brackets by building it one bracket at a time and never letting it go wrong.
 I-A0571,Palindrome partitioning,problem,8,Backtracking,Combinatorial Generation,D03:A1000-0571,,,,
 I-A0572,Restore IP addresses,problem,8,Backtracking,Combinatorial Generation,D03:A1000-0572,,,,
 I-A0573,Gray code generation,unknown,8,Backtracking,Combinatorial Generation,D03:A1000-0573,,,,

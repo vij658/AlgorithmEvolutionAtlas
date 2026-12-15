@@ -1,0 +1,25 @@
+# Duet walk session 5, round 5: stacks and bracket depth
+MEANS I-A0149 | For every item in a row find the first later item that is larger: keep a stack of items still waiting, and each new item answers every smaller one on top.
+KIND I-A0149 | technique
+DECOMPOSE I-A0149 | I-L0047 I-L0032 I-L0005 | items still waiting for a larger one stay on the stack in falling order, and each new item pops and answers every smaller item on top before it waits itself
+MEANS I-A0570 | List every well-formed string of n pairs of brackets by building it one bracket at a time and never letting it go wrong.
+DECOMPOSE I-A0570 | I-W0027 I-W0022 | add an opener while fewer than n are used and a closer while the depth is above zero, undoing each choice on return
+MEANS I-A0144 | Work out an expression written with each operator after its two operands: numbers wait on a stack until an operator combines the newest two.
+DECOMPOSE I-A0144 | I-L0047 I-L0032 | push each number; an operator pops the two newest, applies itself with the older one first, and pushes the result
+MEANS I-A0147 | Expand text where a count before brackets means repeat what is inside that many times, with brackets inside brackets.
+REVISE I-A0147 | I-A0141 I-L0034 | an opener saves the text so far and the count on the stack, a closer repeats the inner text and appends it to what it saved | matching brackets alone does not expand anything: the stack must also hold the count, built from its digits, and the text that came before
+MEANS I-A0158 | Rocks move right or left along a line; when a right-mover meets a left-mover the smaller breaks, and both break if equal. Find what is left.
+DECOMPOSE I-A0158 | I-W0023 | right-movers wait on the stack; a left-mover breaks smaller right-movers on top until it meets one at least its size or none is left
+PROBLEM 3427 | I-A0021 | constraint | I-L0029 | high | each place adds the sum of the stretch that ends at it and starts nums[i] places earlier, one subtraction of two running totals
+PROBLEM 22 | I-A0570 | anchor | | high | build the string by backtracking under the two depth rules
+PROBLEM 150 | I-A0144 | anchor | | high | a stack of numbers, combined two at a time by each operator
+PROBLEM 388 | I-L0047 | constraint | I-W0016 I-L0042 | high | split into lines, the tabs give the depth, keep the path length at each depth on a stack and keep the longest path that ends in a file
+PROBLEM 394 | I-A0147 | anchor | | high | a stack of saved text and counts, one entry per open bracket
+PROBLEM 678 | I-W0022 | constraint | I-L0042 | high | keep the lowest and highest depth the stars allow; fail if the highest drops below zero, keep the lowest at zero, and the lowest must end at zero
+PROBLEM 735 | I-A0158 | anchor | | high | a stack of survivors, cancelled from the top by each left-mover
+MEANS I-A0151 | For each day, how many days until a warmer one: the next greater element of each temperature, counted as a distance.
+PROBLEM 739 | I-A0151 | anchor | I-A0149 | high | the next warmer day is the next greater element, and the answer is how far away it is
+PROBLEM 853 | I-L0042 | constraint | I-A0111 I-L0007 | high | sort the cars from closest to the target, work out each arrival time, and a car that arrives later than the fleet ahead starts a new fleet
+PROBLEM 856 | I-W0022 | constraint | I-L0038 | high | each innermost pair is worth two to the power of its depth, so add that whenever a closer comes right after an opener
+PROBLEM 921 | I-W0022 | constraint | I-L0025 | high | count each closer that would take the depth below zero, then add whatever depth is left at the end
+PROBLEM 1003 | I-W0023 | structure | I-L0047 | high | push each letter, and whenever the top three are a, b, c pop them; the word is valid if the stack ends empty

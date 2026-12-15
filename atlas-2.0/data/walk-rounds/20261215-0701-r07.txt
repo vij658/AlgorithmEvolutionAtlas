@@ -1,0 +1,14 @@
+# Session 11 round 7: rolling hashes, search-tree walks in order, and a few small simulations.
+PROBLEM 1297 | I-A0008 | combo | I-A0643 I-A0654 | high | a longer substring that repeats contains a repeating one of the smallest size, so slide only windows of the smallest size, check the letter count, and count each window's text in a table
+PROBLEM 1554 | I-A0661 | structure | I-A0655 I-L0030 | high | for each place, take every word's hash with that letter left out and look for a repeat in a set; check a hit letter by letter
+PROBLEM 2156 | I-A0661 | constraint | I-L0030 | high | the powers grow to the right, so roll the hash from the end of the text toward the front and keep the leftmost window that matches
+PROBLEM 2168 | I-A0643 | combo | I-W0003 I-A0661 I-A0655 | medium | premium, title only: grow every substring from each start with digit counts, and when all present digits share one count put its hash in a set
+PROBLEM 3722 | I-A0046 | combo | I-L0042 I-L0005 | medium | try reversing each prefix and each suffix length, build the result and keep the smallest text
+PROBLEM 1274 | I-L0055 | structure | I-L0012 | high | ask about the whole rectangle; if it holds ships and is bigger than one point, cut it into four quarters and ask about each, stopping when ten are found
+MEANS I-A0078 | Find the k items of a sorted row nearest a target: find where the target would go, then widen a window on both sides toward whichever end is closer.
+PROBLEM 501 | I-A0181 | combo | I-W0015 I-L0042 | high | the in-order visit lists the values sorted, so equal values come together; count each run and keep the values with the longest run
+PROBLEM 530 | I-A0181 | combo | I-L0042 I-L0002 | high | the in-order visit lists the values sorted, so the smallest gap is between neighbours in that order
+PROBLEM 3364 | I-A0021 | combo | I-W0003 I-L0042 | high | with running totals, try every stretch whose length is in range and keep the smallest positive sum
+PROBLEM 3507 | I-L0028 | combo | I-L0042 I-L0005 | high | while the row is not in order, find the leftmost neighbouring pair with the smallest sum, replace it by its sum and count one step
+PROBLEM 658 | I-A0078 | anchor | | high | find where the target would go, then grow the window toward the closer side until it holds k items
+PROBLEM 1171 | I-A0022 | structure | I-L0049 | high | key each node by the running total up to it, keeping the last node for each total; on a second walk link each node past to the last node with the same total

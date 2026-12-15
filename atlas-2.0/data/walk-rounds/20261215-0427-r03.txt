@@ -1,0 +1,14 @@
+# Duet walk session 2, round 3: runs with a rule, running bests chained, grids, and the right-angle rule for lengths
+BLOCK new:pythagoras | Pythagorean theorem | idea | I-L0003 I-L0001 | the square on the long side of a right triangle equals the squares on the two short sides added | In a right triangle the long side squared is the sum of the other two sides squared, so a straight-line length comes from two perpendicular gaps.
+PROBLEM 2733 | I-L0042 | constraint | I-L0012 | high | find the smallest and largest, then return any item that is neither; looking at only three items also works
+PROBLEM 2760 | I-W0015 | constraint | I-L0026 I-L0042 | high | a run starts at an even item under the limit and grows while the parity flips and items stay under the limit; keep the longest
+PROBLEM 2765 | I-W0015 | constraint | I-L0002 I-L0042 | high | a run grows while the steps go up one, down one in turn; a broken run may restart at the item before
+PROBLEM 2798 | I-L0033 | anchor | I-L0005 | high | count the items that reach the target
+PROBLEM 2855 | I-L0033 | constraint | I-L0045 I-L0005 | high | a row that can be shifted into order has at most one drop, and the last item must not exceed the first; the answer is the items after the drop
+PROBLEM 2873 | I-L0042 | combo | I-L0003 I-L0002 | high | the small size allows three nested loops; the one-pass way keeps the best left item and the best difference so far
+PROBLEM 2874 | I-L0042 | combo | I-L0003 I-L0002 | high | one pass keeping the best first item seen, the best first minus middle seen, and the best product with the current item as third
+PROBLEM 2923 | I-L0044 | constraint | I-L0033 | high | the champion's row beats everyone, so find the row whose count of wins is n minus 1
+PROBLEM 2946 | I-L0045 | combo | I-L0004 I-L0044 | high | shifting by k leaves a row unchanged exactly when each item equals the item k places on, counted modulo the row length
+PROBLEM 2951 | I-L0032 | constraint | I-L0005 | high | an inner item is a peak when it beats both neighbours; a plain scan, no binary search needed
+PROBLEM 3000 | new:pythagoras | constraint | I-L0042 | high | compare the diagonals by length squared so no square root is needed; on a tie keep the larger area
+PROBLEM 3033 | I-L0042 | structure | I-L0044 | high | find each column's largest value, then put it where the column holds minus one

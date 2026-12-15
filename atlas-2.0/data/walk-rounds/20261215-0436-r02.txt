@@ -1,0 +1,13 @@
+# Duet walk session 3, round 2: more short string problems, several known only by title
+PROBLEM 3136 | I-L0033 | constraint | I-L0017 I-L0010 | high | one pass checks every character is a letter or digit and notes whether a vowel and a consonant appeared; and that with the length test
+PROBLEM 3280 | I-L0027 | combo | I-L0034 I-W0016 | high | cut the date at the dashes, build each part as a number, peel it into base-two digits, and join the parts again
+PROBLEM 3340 | I-L0033 | combo | I-L0026 I-L0017 | high | add each digit to one of two totals by whether its place is even or odd, then compare the totals
+PROBLEM 3456 | I-W0015 | constraint | I-L0005 | high | a run of one letter that is exactly k long is enough, since its neighbours already differ from it
+PROBLEM 3498 | I-L0033 | combo | I-L0017 I-L0003 | high | a letter's reversed place is 26 minus its distance from a; add that times the letter's position counted from one
+PROBLEM 3582 | I-W0016 | combo | I-L0017 | medium | cut the caption into words, keep letters only, capitalise each word after the first, put a hash sign in front and cut to the length limit
+PROBLEM 3726 | I-L0027 | combo | I-L0034 | medium | title only: peel the digits, skip the zeros, and build a number from the rest in the same order
+PROBLEM 3794 | I-A0046 | constraint | I-L0005 | medium | title only: reverse just the first k characters in place
+PROBLEM 3813 | I-L0033 | constraint | I-L0017 | low | title only: a guess that one pass counts vowels and consonants and the score is built from the two counts
+PROBLEM 3823 | I-A0046 | constraint | I-L0017 | medium | title only: two fingers reverse the letters among the letter places, then the same for the other characters among theirs
+PROBLEM 3838 | I-L0033 | constraint | I-L0043 I-L0017 | low | title only: a guess that each letter maps to a weight read from a table and one pass adds the weights
+PROBLEM 3856 | I-L0032 | constraint | I-L0012 | medium | title only: scan from the right while the letter is a vowel and cut there

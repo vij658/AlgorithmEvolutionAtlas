@@ -1251,3 +1251,20 @@ date,idea_id,stage,result,pack_hash,tokens_est,session,note
 2026-12-14,I-A0381,skeleton,ok,,0,walk-lead,walk: parents set
 2026-12-14,I-A0392,skeleton,ok,,0,walk-lead,"walk: revised: the answer is a minimum over choices, not a sum"
 2026-12-14,I-A0061,skeleton,ok,,0,walk-lead,walk: parents set
+2026-12-15,I-A0703,skeleton,ok,,0,walk,walk: parents set
+2026-12-15,I-W0020,skeleton,ok,,0,walk,walk: new block
+2026-12-15,I-W0021,skeleton,ok,,0,walk,walk: new block
+2026-12-15,I-A0051,skeleton,ok,,0,walk,walk: parents set
+2026-12-15,I-A0048,skeleton,ok,,0,walk,"walk: revised: turning a grid needs the grid and the swap across the diagonal, not only the reversal of a row"
+2026-12-15,I-W0022,skeleton,ok,,0,walk,walk: new block
+2026-12-15,I-W0023,skeleton,ok,,0,walk,walk: new block
+2026-12-15,I-W0024,skeleton,ok,,0,walk,walk: new block
+2026-12-15,I-A0079,skeleton,ok,,0,walk,"walk: revised: a search over real numbers also leans on floating-point numbers, which decide when it can stop"
+2026-12-15,I-W0025,skeleton,ok,,0,walk,walk: new block
+2026-12-15,I-A0514,skeleton,ok,,0,walk,walk: revised: Fibonacci numbers play no part; minimax needs saved recursion and picking the best move for the side to play
+2026-12-15,I-A0512,skeleton,ok,,0,walk,"walk: revised: Nim rests on what xor does and on induction over positions, not on the single-number problem"
+2026-12-15,I-A0008,skeleton,ok,,0,walk,"walk: revised: both ends of a window move the same way, so it is not built from opposite-end pointers; it is a running total w"
+2026-12-15,I-A0168,skeleton,ok,,0,walk,"walk: revised: a stream has no row to look back into, so the window needs a queue as well"
+2026-12-15,I-A0163,skeleton,ok,,0,walk,walk: parents set
+2026-12-15,I-W0026,skeleton,ok,,0,walk,walk: new block
+2026-12-15,I-A0090,skeleton,ok,,0,walk,walk: parents set

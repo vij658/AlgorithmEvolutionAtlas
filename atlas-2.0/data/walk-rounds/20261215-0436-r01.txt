@@ -1,0 +1,15 @@
+# Duet walk session 3, round 1: short string checks, and the longest common prefix
+MEANS I-A0703 | Find the longest start shared by several strings: compare them letter by letter from the front and stop at the first place where any of them differs or ends.
+DECOMPOSE I-A0703 | I-L0032 I-L0005 I-L0012 | the scan runs over positions, comparing every string there, and stops at the first mismatch or the end of the shortest
+PROBLEM 2299 | I-L0033 | constraint | I-L0017 I-L0010 | high | one pass notes whether a lower, upper, digit and special character appeared and whether any letter equals the one before; then and the facts with the length test
+PROBLEM 2315 | I-L0033 | constraint | I-L0026 | high | count the bar characters seen so far; count a star only while that count is even, which means it lies outside every pair
+PROBLEM 2490 | I-L0032 | constraint | I-L0045 I-L0005 | high | at each space the letter before must equal the letter after, and the last letter must equal the first
+PROBLEM 2496 | I-L0042 | combo | I-L0034 I-L0017 | high | a string of digits is worth its number and any other string its length; keep the largest worth
+PROBLEM 2678 | I-L0033 | constraint | I-L0034 I-L0005 | high | the age sits at fixed places in each record; build it from its two digits and count the ones above sixty
+PROBLEM 2710 | I-L0032 | constraint | I-L0012 | high | scan from the right while the character is zero and cut there
+PROBLEM 2788 | I-W0016 | constraint | I-L0032 | high | cut each string at the given separator instead of a space and drop the empty pieces
+PROBLEM 2828 | I-L0032 | constraint | I-L0005 I-L0012 | high | the lengths must match, then the first letter of each word must equal the letter at the same place
+PROBLEM 2937 | I-A0703 | combo | I-L0001 I-L0002 | high | only the ends can be cut, so keep the longest common prefix of all three; none means impossible, else cut the total length minus three times it
+PROBLEM 2942 | I-L0032 | constraint | I-L0012 | high | for each word scan its letters and keep its index at the first match
+PROBLEM 3019 | I-L0033 | constraint | I-L0017 | high | fold each letter to one case by its code, then count the places where it differs from the letter before
+PROBLEM 3110 | I-L0033 | combo | I-L0017 I-L0002 | high | add up the size of the difference between the codes of each pair of neighbouring letters

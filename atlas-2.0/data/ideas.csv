@@ -6,7 +6,7 @@ I-A0004,Move zeroes to end,technique,1,Array Manipulation,Two Pointers & Sliding
 I-A0005,Container with most water,problem,1,Array Manipulation,Two Pointers & Sliding Window,D03:A1000-0005,I-A0001,,,
 I-A0006,Three-sum sorted scan,unknown,1,Array Manipulation,Two Pointers & Sliding Window,D03:A1000-0006,I-A0001,,,
 I-A0007,Four-sum via two-sum reduction,unknown,1,Array Manipulation,Two Pointers & Sliding Window,D03:A1000-0007,I-A0006,,,
-I-A0008,Fixed-size sliding window,unknown,1,Array Manipulation,Two Pointers & Sliding Window,D03:A1000-0008,I-A0001,"Both edges move the same way instead of toward each other, and the window's answer is updated by what enters and leaves.",,
+I-A0008,Fixed-size sliding window,technique,1,Array Manipulation,Two Pointers & Sliding Window,D03:A1000-0008,I-L0025|I-L0045|I-L0033|I-L0002,the window keeps one running total; each step adds the item that enters and subtracts the item k places back,,"Slide a window of fixed length k along a row, updating its total in one step by adding the item that enters and subtracting the one that leaves."
 I-A0009,Variable-size sliding window,unknown,1,Array Manipulation,Two Pointers & Sliding Window,D03:A1000-0009,I-A0008,The right edge always grows; the left edge moves only while the window breaks the condition.,,
 I-A0010,Longest subarray with at most K distinct,unknown,1,Array Manipulation,Two Pointers & Sliding Window,D03:A1000-0010,I-A0009|I-A0643,Hash counts of values in the window tell when there are too many distinct ones and the left end must move,,
 I-A0011,Minimum window containing target,unknown,1,Array Manipulation,Two Pointers & Sliding Window,D03:A1000-0011,I-A0009|I-A0643,Count how many required characters are covered; shrink from the left while all stay covered,,
@@ -46,10 +46,10 @@ I-A0044,Array rotation by reversal,technique,1,Array Manipulation,In-place & Mat
 I-A0045,Next permutation,problem,1,Array Manipulation,In-place & Matrix,D03:A1000-0045,I-A0046,,,
 I-A0046,Reverse in place,technique,1,Array Manipulation,In-place & Matrix,D03:A1000-0046,I-A0001|I-L0046,"swap the items under the two fingers, then move both fingers one step inward",,Reverse a row without a second row by swapping the two ends and moving both fingers inward until they meet.
 I-A0047,Spiral matrix traversal,unknown,1,Array Manipulation,In-place & Matrix,D03:A1000-0047,,,,
-I-A0048,Rotate image in place,unknown,1,Array Manipulation,In-place & Matrix,D03:A1000-0048,I-A0046,,,
+I-A0048,Rotate image in place,technique,1,Array Manipulation,In-place & Matrix,D03:A1000-0048,I-A0046|I-L0044|I-L0046,"swap each cell with its mirror across the main diagonal, then reverse every row",,"Turn a square grid a quarter turn in place: swap every cell across the main diagonal, then reverse each row."
 I-A0049,Set matrix zeroes,problem,1,Array Manipulation,In-place & Matrix,D03:A1000-0049,,,,
 I-A0050,Diagonal traversal,unknown,1,Array Manipulation,In-place & Matrix,D03:A1000-0050,,,,
-I-A0051,Search sorted 2D matrix staircase,unknown,1,Array Manipulation,In-place & Matrix,D03:A1000-0051,,,,
+I-A0051,Search sorted 2D matrix staircase,technique,1,Array Manipulation,In-place & Matrix,D03:A1000-0051,I-L0044|I-L0005|I-L0023,"start at the corner where one step makes the value smaller and the other larger, so each comparison drops a whole row or column",,"Search a grid sorted along rows and columns from the top-right corner: a larger value rules out the column and moves left, a smaller one rules out the row and moves down."
 I-A0052,Game of life in place,unknown,1,Array Manipulation,In-place & Matrix,D03:A1000-0052,,,,
 I-A0053,Pascal's triangle rows,technique,1,Array Manipulation,In-place & Matrix,D03:A1000-0053,I-L0001|I-L0032,"each new row adds neighbouring pairs of the row above, with 1 at both ends",,Build each row of Pascal's triangle from the one above: the ends are 1 and every inner entry is the sum of the two entries above it.
 I-A0054,Boyer-Moore majority vote,unknown,1,Array Manipulation,In-place & Matrix,D03:A1000-0054,,,,
@@ -77,7 +77,7 @@ I-A0075,Kth smallest in sorted matrix,unknown,2,Searching & Sorting,Binary Searc
 I-A0076,Aggressive cows placement,unknown,2,Searching & Sorting,Binary Search,D03:A1000-0076,I-A0071,,,
 I-A0077,Allocate books,unknown,2,Searching & Sorting,Binary Search,D03:A1000-0077,I-A0071,,,
 I-A0078,Find K closest elements,problem,2,Searching & Sorting,Binary Search,D03:A1000-0078,I-A0062|I-A0001,find the insertion point then widen a window toward whichever side is closer,,
-I-A0079,Binary search on real numbers,unknown,2,Searching & Sorting,Binary Search,D03:A1000-0079,I-A0071,,,
+I-A0079,Binary search on real numbers,technique,2,Searching & Sorting,Binary Search,D03:A1000-0079,I-A0071|I-L0007,"the answer is a real number, so the halving stops after a fixed number of rounds or once the range is narrower than the tolerance",,Binary search over a range of real numbers: halve the range by testing its middle until it is narrower than the accuracy needed.
 I-A0080,Exponential search,unknown,2,Searching & Sorting,Binary Search,D03:A1000-0080,I-A0061,,,
 I-A0081,Bubble sort,unknown,2,Searching & Sorting,Sorting Algorithms,D03:A1000-0081,,,,
 I-A0082,Insertion sort,unknown,2,Searching & Sorting,Sorting Algorithms,D03:A1000-0082,,,,
@@ -88,7 +88,7 @@ I-A0086,Quick sort (Hoare),unknown,2,Searching & Sorting,Sorting Algorithms,D03:
 I-A0087,Randomized quicksort,unknown,2,Searching & Sorting,Sorting Algorithms,D03:A1000-0087,I-A0085,,,
 I-A0088,Three-way quicksort,unknown,2,Searching & Sorting,Sorting Algorithms,D03:A1000-0088,I-A0085|I-A0020,Partition into less and equal and greater so runs of equal keys are never sorted again,,
 I-A0089,Heap sort,unknown,2,Searching & Sorting,Sorting Algorithms,D03:A1000-0089,I-A0842,,,
-I-A0090,Counting sort,unknown,2,Searching & Sorting,Sorting Algorithms,D03:A1000-0090,,,,
+I-A0090,Counting sort,technique,2,Searching & Sorting,Sorting Algorithms,D03:A1000-0090,I-A0643|I-L0032,"after the counts are taken, a scan over the possible values in order writes each value as many times as it was counted",,"Sort small whole numbers without comparing them: count how often each value occurs, then write each value out that many times, smallest first."
 I-A0091,Radix sort (LSD),unknown,2,Searching & Sorting,Sorting Algorithms,D03:A1000-0091,I-A0090,,,
 I-A0092,Bucket sort,unknown,2,Searching & Sorting,Sorting Algorithms,D03:A1000-0092,,,,
 I-A0093,Shell sort,unknown,2,Searching & Sorting,Sorting Algorithms,D03:A1000-0093,I-A0082,,,
@@ -161,12 +161,12 @@ I-A0159,Validate stack sequences,problem,4,Stacks & Queues,Stack Patterns,D03:A1
 I-A0160,Sum of subarray minimums,problem,4,Stacks & Queues,Stack Patterns,D03:A1000-0160,I-A0150,,,
 I-A0161,BFS queue template,technique,4,Stacks & Queues,Queues & Deques,D03:A1000-0161,I-W0006|I-W0007|I-L0043,"the queue decides who is next, the adjacency list says who is joined, and a table of marks stops any node entering twice",,"Visit a graph outward from a start: take the node at the front of a queue, and put each neighbour not yet marked at the back, marking it."
 I-A0162,Queue using two stacks,technique,4,Stacks & Queues,Queues & Deques,D03:A1000-0162,I-L0047|I-W0006,"pouring one stack into another reverses it, and two reversals put the oldest item first",,"Build a queue from two stacks: new items go on one, and when the other runs dry the first is poured into it, which puts the oldest on top."
-I-A0163,Stack using two queues,unknown,4,Stacks & Queues,Queues & Deques,D03:A1000-0163,,,,
+I-A0163,Stack using two queues,technique,4,Stacks & Queues,Queues & Deques,D03:A1000-0163,I-W0006|I-L0047,"each push turns the queue round so the newest item comes out first, giving last in, first out",,"Make a stack out of one queue: after adding a new item, move every older item from the front to the back, so the newest item is at the front."
 I-A0164,Circular queue,unknown,4,Stacks & Queues,Queues & Deques,D03:A1000-0164,,,,
 I-A0165,Sliding window max with deque,unknown,4,Stacks & Queues,Queues & Deques,D03:A1000-0165,,,I-A0012,same idea listed again under Queues and Deques
 I-A0166,Shortest subarray with sum at least K,problem,4,Stacks & Queues,Queues & Deques,D03:A1000-0166,I-A0021|I-A0012,Keep prefix sums in a monotonic deque and pop from the front while the gap reaches K,,
 I-A0167,Jump game VI with deque,unknown,4,Stacks & Queues,Queues & Deques,D03:A1000-0167,I-A0387|I-A0012,"each score is its value plus the best of the previous K scores, kept in a monotonic deque",,
-I-A0168,Moving average from stream,unknown,4,Stacks & Queues,Queues & Deques,D03:A1000-0168,I-A0008,,,
+I-A0168,Moving average from stream,technique,4,Stacks & Queues,Queues & Deques,D03:A1000-0168,I-A0008|I-W0006,"the last k values wait in a queue, so the value leaving the window is known when a new one arrives",,Report the average of the last k values of a stream: keep them in a queue and a running total that gains the newest value and loses the oldest.
 I-A0169,Hit counter,unknown,4,Stacks & Queues,Queues & Deques,D03:A1000-0169,,,,
 I-A0170,Task scheduler with cooldown,unknown,4,Stacks & Queues,Queues & Deques,D03:A1000-0170,I-A0643|I-A0861,A max-heap of counts picks the busiest ready task while a queue holds tasks still cooling down,,
 I-A0171,Rotting oranges multi-source BFS,unknown,4,Stacks & Queues,Queues & Deques,D03:A1000-0171,I-A0278,,,
@@ -510,9 +510,9 @@ I-A0508,Student attendance record,unknown,7,Dynamic Programming,State Machine & 
 I-A0509,Dice roll with constraints,unknown,7,Dynamic Programming,State Machine & Game DP,D03:A1000-0509,I-A0381,,,
 I-A0510,Flip game,problem,7,Dynamic Programming,State Machine & Game DP,D03:A1000-0510,I-A0514,,,
 I-A0511,Stone game II,problem,7,Dynamic Programming,State Machine & Game DP,D03:A1000-0511,I-A0514|I-A0021,memo on (start index; M); suffix sums give what the mover can still collect,,
-I-A0512,Nim game theory,unknown,7,Dynamic Programming,State Machine & Game DP,D03:A1000-0512,I-A0803,,,
-I-A0513,Sprague-Grundy,unknown,7,Dynamic Programming,State Machine & Game DP,D03:A1000-0513,I-A0512|I-A0514,a position's value is the smallest number no move reaches; separate games combine by XOR,,
-I-A0514,Minimax with memo,unknown,7,Dynamic Programming,State Machine & Game DP,D03:A1000-0514,I-A0381,,,
+I-A0512,Nim game theory,idea,7,Dynamic Programming,State Machine & Game DP,D03:A1000-0512,I-L0008|I-L0020|I-L0022,"from xor zero every move makes it non-zero and from non-zero some move makes it zero, so by induction xor zero is the losing state",,"In Nim the player to move loses exactly when the xor of all pile sizes is zero, otherwise some move makes it zero."
+I-A0513,Sprague-Grundy,idea,7,Dynamic Programming,State Machine & Game DP,D03:A1000-0513,I-A0512|I-A0514,a position's value is the smallest number no move reaches; separate games combine by XOR,,"Give each game position a number, the smallest one that no move reaches; a sum of separate games is lost exactly when the xor of these numbers is zero."
+I-A0514,Minimax with memo,technique,7,Dynamic Programming,State Machine & Game DP,D03:A1000-0514,I-L0053|I-L0042|I-L0010,a position is won when some move leaves the opponent a lost position; each position is solved once and saved,,"Solve a two-player game by trying every move from a position, assuming the opponent also plays best, and saving each position's result so it is worked out once."
 I-A0515,Alpha-beta pruning,unknown,7,Dynamic Programming,State Machine & Game DP,D03:A1000-0515,I-A0514,,,
 I-A0516,Can I win,problem,7,Dynamic Programming,State Machine & Game DP,D03:A1000-0516,I-A0489,,,
 I-A0517,Cat and mouse,problem,7,Dynamic Programming,State Machine & Game DP,D03:A1000-0517,I-A0514|I-A0278,label known end states then spread wins and losses backward with BFS counting each state's open moves,,
@@ -701,7 +701,7 @@ I-A0699,Wildcard match with FFT,unknown,11,Strings,Pattern Matching,D03:A1000-06
 I-A0700,Bitap algorithm,unknown,11,Strings,Pattern Matching,D03:A1000-0700,,,,
 I-A0701,Reverse words,unknown,11,Strings,String Manipulation,D03:A1000-0701,,,,
 I-A0702,Valid palindrome,problem,11,Strings,String Manipulation,D03:A1000-0702,I-A0001|I-L0017|I-L0005,"compare the ends moving inward, skipping what is not a letter or digit and ignoring case",,"A text reads the same both ways when its first and last letters match, then the next pair inward, and so on."
-I-A0703,Longest common prefix,problem,11,Strings,String Manipulation,D03:A1000-0703,,,,
+I-A0703,Longest common prefix,problem,11,Strings,String Manipulation,D03:A1000-0703,I-L0032|I-L0005|I-L0012,"the scan runs over positions, comparing every string there, and stops at the first mismatch or the end of the shortest",,Find the longest start shared by several strings: compare them letter by letter from the front and stop at the first place where any of them differs or ends.
 I-A0704,Anagram check,technique,11,Strings,String Manipulation,D03:A1000-0704,I-A0643|I-L0005,"count each row's items, then compare the two tables box by box",,Two rows hold the same items in some order exactly when every item occurs the same number of times in both.
 I-A0705,Anagram search with sliding window,unknown,11,Strings,String Manipulation,D03:A1000-0705,,,,
 I-A0706,String compression,problem,11,Strings,String Manipulation,D03:A1000-0706,,,,
@@ -1071,3 +1071,10 @@ I-L0050,binary tree,structure,0,Building blocks,Blocks,walk:LC-94,I-L0048,"each 
 I-L0051,tortoise and hare,technique,0,Building blocks,Blocks,walk:LC-141,I-L0049|I-L0021,"the gap grows by one step each round, so on a loop the two walkers must land on the same node",,"Send two walkers along one chain, one twice as fast as the other: on a loop the faster must catch the slower, otherwise it reaches the end first."
 I-L0052,graph,idea,0,Building blocks,Blocks,walk:LC-200,I-L0048|I-L0015,"a node keeps a row of references instead of one, and many nodes may point at the same node",,"Things joined by links: nodes and the edges between them, which may run one way or both, form paths, loops and clusters."
 I-L0053,memoization,technique,0,Building blocks,Blocks,walk:LC-70,I-W0017|I-L0043,"before solving, look in the box numbered by the inputs; after solving, write the answer there",,"Save each answer under its inputs, so a question asked twice is read from a box instead of solved twice."
+I-W0020,Bezout's identity,idea,0,Building blocks,Blocks,walk:LC-1250,I-A0741|I-L0003|I-L0001,"running Euclid's steps backwards writes each remainder, and at last the gcd, as a sum of multiples of the two numbers",,"Whole-number multiples of a and b can add up to exactly their greatest common divisor, and every sum of such multiples is a multiple of it."
+I-W0021,visit every multiple,technique,0,Building blocks,Blocks,walk:LC-1819,I-L0040|I-L0001|I-L0011|I-L0024,"stepping by d from d lands only on multiples of d, and the steps over all d add up to about m log m",,"For each d up to m, step through d, 2d, 3d and so on up to m, so every number is reached from each of its divisors at a total cost near m log m."
+I-W0022,bracket depth counter,technique,0,Building blocks,Blocks,walk:LC-1021,I-L0025|I-L0001|I-L0002|I-L0005,"an opener adds one and a closer takes one away, so the count is the depth; it must never drop below zero and must end at zero",,"With one kind of bracket a running count gives the nesting depth at every place and shows whether the brackets match, with no stack needed."
+I-W0023,cancel neighbours on a stack,technique,0,Building blocks,Blocks,walk:LC-1047,I-L0047|I-L0032|I-L0005,"each new item is compared with the top, and a pair that cancels is removed by a pop, which brings the earlier neighbour back to the top",,"Remove pairs of neighbours that cancel, again and again, in one scan: push each item unless it cancels the top, in which case pop the top."
+I-W0024,geometric series,idea,0,Building blocks,Blocks,walk:LC-483,I-L0003|I-L0002|I-L0019|I-L0018,"times k the sum moves every term up one place, so k times the sum minus the sum leaves only the last term times k minus 1",,The sum 1 plus k plus k^2 up to k^m equals k^(m+1) minus 1 over k minus 1; in base k it is written as m plus 1 ones.
+I-W0025,Manhattan distance by sum and difference,idea,0,Building blocks,Blocks,walk:LC-3102,I-L0001|I-L0002|I-L0005,the size of dx plus the size of dy equals the larger of the change in x plus y and the change in x minus y,,"The grid distance between two points is the largest of the gaps in x plus y and in x minus y, so the farthest pair comes from the extremes of these two values."
+I-W0026,palindrome from counts,idea,0,Building blocks,Blocks,walk:LC-266,I-A0643|I-L0026,"letters pair off across the middle, so at most one letter may be left without a partner, and it sits in the centre",,Some ordering of a set of letters reads the same both ways exactly when at most one letter occurs an odd number of times.

@@ -522,6 +522,22 @@ def verify_marks_a_card_and_the_fix_queue_works():
 
 
 @test
+def a_card_redone_after_it_passed_is_checked_again():
+    root = seeded()
+    good(root)
+    ok(root, 'log', 'I-A0001', 'card', 'ok')
+    ok(root, 'verify', 'I-A0001', 'ok')
+    must('I-A0001' not in ok(root, 'next', 'verify'), 'a verified card is not waiting for a check')
+    ok(root, 'link', 'I-A0001', 'D01', '239', '--role', 'uses')
+    put_card(root, card_text(pack_hash(root)))
+    ok(root, 'log', 'I-A0001', 'card', 'ok')
+    out = ok(root, 'next', 'verify')
+    must('I-A0001' in out.split('\n', 1)[1], 'a card rewritten after an earlier version passed must be offered for checking again:\n' + out)
+    ok(root, 'verify', 'I-A0001', 'ok')
+    must('I-A0001' not in ok(root, 'next', 'verify'), 'once the new version passes it leaves the queue')
+
+
+@test
 def a_card_cannot_claim_verified_by_itself():
     root = seeded()
     p = good(root)

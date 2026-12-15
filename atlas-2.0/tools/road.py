@@ -4,6 +4,14 @@
   python3 -I tools/road.py order                     the stops in order: step, slug, written or planned, builds on
   python3 -I tools/road.py check [SLUG ...]          gate chapters (no SLUG: every written chapter), plus the order file
   python3 -I tools/road.py build [--out views/road.html]   build the reader page (runs the Java so its output can be shown)
+  python3 -I tools/road.py plan [--dry] [--show N]   derive the stops after the written ones from the finished tree (roadplan.py)
+
+The road session that Duet runs (job 7, roadjob.py, guide duet/ROAD.md):
+  python3 -I tools/road.py start        make the branch duet-job-7-DATE-TIME, print the guide and the first stop
+  python3 -I tools/road.py done SLUG    gate the chapter, commit it, push the branch, serve the next stop
+  python3 -I tools/road.py next         show the stop you are on again
+  python3 -I tools/road.py skip         give up on the stop you are on for this session; serve the next one
+  python3 -I tools/road.py finish       after six chapters: report, status note, push
 
 A chapter is `road/SLUG.md`: a short front matter, eleven sections in a fixed order, and one Java class in "The tool".
 The Road's order and each stop's parents are in `data/road.csv`. The rule the gate enforces is the one that makes it a
@@ -22,6 +30,7 @@ import sys
 import tempfile
 
 HERE = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
 ROOT = HERE.parent
 SECTIONS = ['The scene', 'In hand', 'First try', 'The wall', 'The turn', 'The tool', 'In pieces', 'What it costs',
             'Where it came from', 'Unlocked', 'The hook']
@@ -510,6 +519,10 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sp = ap.add_subparsers(dest='cmd', required=True)
     sp.add_parser('order').set_defaults(fn=cmd_order)
+    pl = sp.add_parser('plan', help='derive the stops after the written ones from the tree (order, groups, builds_on, problems)')
+    pl.add_argument('--dry', action='store_true', help='print the first stops, write nothing')
+    pl.add_argument('--show', type=int, default=40)
+    pl.set_defaults(fn=lambda a: __import__('roadplan').cmd_plan(a))
     c = sp.add_parser('check')
     c.add_argument('slugs', nargs='*')
     c.add_argument('--no-java', action='store_true', help='skip compiling and running the Java')
@@ -518,6 +531,21 @@ def main(argv=None):
     b.add_argument('--out')
     b.add_argument('--no-java', action='store_true')
     b.set_defaults(fn=cmd_build)
+    # The road session (job 7) lives in roadjob.py; it is imported only when one of these commands runs, so road.py stands alone.
+    def job(name):
+        def run(a):
+            import roadjob
+            return getattr(roadjob, name)(a)
+        return run
+    sp.add_parser('start', help='begin a road session (job 7): make the branch, print the guide and the first stop').set_defaults(fn=job('cmd_start'))
+    sp.add_parser('next', help='show the stop you are on again').set_defaults(fn=job('cmd_next'))
+    sp.add_parser('skip', help='give up on the stop you are on for this session and serve the next one').set_defaults(fn=job('cmd_skip'))
+    d = sp.add_parser('done', help='gate the chapter just written, commit it and push the branch')
+    d.add_argument('slug')
+    d.set_defaults(fn=job('cmd_done'))
+    f = sp.add_parser('finish', help='check the session, write the report and the status note, push the branch')
+    f.add_argument('--unsure', default='/tmp/unsure.txt')
+    f.set_defaults(fn=job('cmd_finish'))
     a = ap.parse_args(argv)
     return a.fn(a)
 

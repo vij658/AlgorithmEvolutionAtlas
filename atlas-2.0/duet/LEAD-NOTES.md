@@ -5,8 +5,15 @@ The lead (the supervising Claude session) writes here. Duet reads it; Duet never
 ## 2026-12-15, before going away (the owner's order: Duet runs on its own once the lead's usage is nearly spent)
 
 - The walk is at about a quarter of the algorithm problems. The tree is sound: 24 axioms, built blocks in layers, every walked problem stands on blocks that end in an axiom.
-- Duet keeps walking in a chain (`CHAIN: yes` on the board). The lead folds the newest branch when it is back, applies cleanup rounds with `walk.py apply --lead [--redo]`, and then starts the road.
+- Duet keeps walking in a chain (`CHAIN: yes` on the board). The lead folds the newest branch when it is back and applies cleanup rounds with `walk.py apply --lead [--redo]`. When the walk is complete the chain goes straight on to the road (`tools/road.py start`), six chapters a session, with no wait for the lead.
 - Known cleanups waiting for the lead (do not fix them yourself; note new ones in `/tmp/unsure.txt`):
   - Nine problems that only need sorted order lean on Merge sort (LC 475, 1099, 1385, 1564, 1589, 2007, 2500, 1005, 1619). They should stand on a plain sort block, with Merge sort, Heap sort and the others built on it. The same for the heap family: a priority queue block first, then Binary heap built on it.
   - Title-only problems (2026 and premium) are walked with low or medium confidence; they need their statements.
   - Near-duplicate old ideas (for example Happy number cycle detection and Happy numbers; Merge sort on lists and Merge two sorted lists) are to be merged by the lead.
+
+## The road, while the lead is away
+
+- The stops of the Road come from the finished tree (`tools/roadplan.py`, run by the first `road.py start`); `data/road.csv` holds them, the six hand-made Act I stops first. Duet writes a chapter per stop (`duet/ROAD.md` is the guide). Each chapter passes the gate before it is pushed (`road.py done`). The gate checks the shape, the words, the closure rule and the labels, and compiles the Java if `javac` exists where Duet runs.
+- If `javac` is not there the chapters are written blind. The lead compiles every chapter at the fold (`fold.py`, then `roadfix.py`) and lists the broken ones in `data/road-fixes.csv`; the road serves those first.
+- When the lead is back: fold the newest tip of the chain with `foldpush.py`, read the doubts in `duet/reports/job-7-*.md`, republish the tree and the Road pages, then judge the voice of the first chapters before more are written (hold the road with `HOLD: 7` while deciding).
+- Ideas for the credit once the Road is done: a worked problem for every problem a stop unlocks (the solution in pieces, with the Java of the earlier stops), then the A1000 cards.

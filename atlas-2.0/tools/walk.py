@@ -1046,8 +1046,8 @@ def cmd_start(a):
         if not Walk().queue():
             git('checkout', '-q', BASE)
             git('branch', '-q', '-D', br, ok=True)
-            print('THE WALK IS COMPLETE: every algorithm problem is walked. Do not start another walk. Read the board in AGENTS.md (section 0) for what comes next '
-                  'and do that; if it names nothing, write one line to duet/STATUS.md through the road tool if it exists, and tell the owner "the walk is complete".')
+            print('THE WALK IS COMPLETE: every algorithm problem is walked. Do not start another walk. The next job is the road, the story of the tree told one chapter per stop. '
+                  f'Run exactly this (it refuses by itself if the board says STOP or HOLD for it):\n\n    cd atlas-2.0 && git checkout {BASE} && git pull --ff-only && python3 -I tools/road.py start\n')
             return 0
         print(f'Branch {br}, made from {base_ref}. You may change only data/ideas.csv, data/placements.csv, data/pipeline.csv, data/walk-rounds/ and your report.\n')
     if text:

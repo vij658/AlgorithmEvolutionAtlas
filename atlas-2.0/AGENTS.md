@@ -5,12 +5,12 @@ You are working in the `atlas-2.0/` folder of https://github.com/vij658/Algorith
 <!-- BOARD -->
 ## 0. Board: orders from the lead (read this first)
 
-The lead is the supervising Claude session. You work for the lead. Re-read this board every 10 minutes and act on the task it names. Updated 2026-12-15 06:52 UTC.
+The lead is the supervising Claude session. You work for the lead. Re-read this board every 10 minutes and act on the task it names. Updated 2026-12-15 07:09 UTC.
 
 HOLD: 1 2-passA 2-passB 2-merge 3 4 5 6
 CHAIN: yes
 
-TASK NOW: WALK. From the repository folder run exactly this, then follow what it prints:
+TASK NOW: WALK, and when the walk is complete, the ROAD (the section "AFTER THE WALK" at the end of this board). From the repository folder run exactly this, then follow what it prints:
 
     cd atlas-2.0 && git checkout atlas-2-0 && git pull --ff-only && python3 -I tools/walk.py start
 
@@ -23,7 +23,7 @@ THE OWNER'S STANDING ORDER: "If the lead has not given you instructions you star
 3. `duet/STATUS.md` is the status note. `finish` rewrites it each session: what is done, which branches wait for the lead, what comes next. Read it first if you start cold. Do not edit it by hand.
 4. Never push `atlas-2-0` or `main`, never merge, never force. Push only your own `duet-job-*` branch, by name. When the lead is back online it folds the newest branch of your chain and takes over; until then you are on your own.
 5. A HOLD above lapses 45 minutes after the Updated time at the top of this board. Only a `STOP:` line stops you for good.
-6. The jobs, in order: (a) the walk, until `start` says THE WALK IS COMPLETE; (b) then "After the walk", at the end of this board.
+6. The jobs, in order: (a) the walk, until `start` says THE WALK IS COMPLETE; (b) then the road, "After the walk" at the end of this board, until `road.py start` says the Road is complete. Then write one line in `duet/STATUS.md` through the tool, tell the owner, and stop.
 
 The method. The owner has set it, like the axioms of physics. There is a small set of axioms: blocks that depend on nothing (add, subtract, compare, divide with remainder, a loop, a numbered box). Every other block is built from earlier blocks, is stored once, and is reused, never re-derived. A solved problem such as (a+b)^2 is built from blocks and then becomes a block of bigger problems. We do not scan all problems and sort them into piles. We walk them one at a time. For each problem ask: what must already exist to solve this? If the block exists, link it. If it does not, create it, ask the same question of it, and go down until something needs nothing: that is an axiom. The dependency tree grows as the walk goes, and the order of learning is the tree's layers.
 
@@ -35,7 +35,13 @@ What this means for you:
 4. Doubts and questions go in `/tmp/unsure.txt`; `finish` puts them in your report. The lead answers by changing this board.
 5. The tools, tests, templates and instruction files are the lead's. Do not edit them.
 
-AFTER THE WALK: not ready yet. If `start` says the walk is complete and this line is still here, run `git checkout atlas-2-0 && git pull --ff-only`, read this board again in 10 minutes, and tell the owner "the walk is complete; waiting for the lead".
+AFTER THE WALK: THE ROAD. When `walk.py start` prints THE WALK IS COMPLETE, run exactly this (it refuses by itself if the board says STOP or HOLD for the road, and it says so if the walk is not complete yet):
+
+    cd atlas-2.0 && git checkout atlas-2-0 && git pull --ff-only && python3 -I tools/road.py start
+
+The Road is the tree told as one story, a chapter for every stop, in the order the tree needs (`data/road.csv`). The first time, `start` derives the stops from the finished tree. It makes your branch `duet-job-7-DATE-TIME` from your newest unfolded branch, prints the guide (`duet/ROAD.md`), a finished chapter for the voice (`road/carry.md`), and the first stop with everything the chapter needs: the blocks it teaches, the Java classes of earlier stops it may call, and the problems it unlocks. Write the chapter in the file the tool made, run `python3 -I tools/road.py done SLUG`, and the tool gates it, commits it, pushes your branch and serves the next stop. One session is six chapters. After the sixth, write `/tmp/unsure.txt` and run `python3 -I tools/road.py finish`; wait 2 minutes and run the start command again. The standing order above holds here too: chain, keep going without asking, never push `atlas-2-0` or `main`, never merge, never force.
+
+The Road is long (about 140 stops) and the owner wants the weekly credit spent on it, so write each chapter as the chapter a reader would enjoy, not the shortest one that passes the gate. The flow is what matters: the reader met every earlier stop, and each chapter ends on the question the next one answers. If the lead has listed chapters in `data/road-fixes.csv` (the lead compiles every chapter, because the Java may not compile where you are), `start` serves those first: fix them before writing anything new.
 <!-- /BOARD -->
 
 ## 1. Start

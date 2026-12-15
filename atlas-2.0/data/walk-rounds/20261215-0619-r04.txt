@@ -1,0 +1,15 @@
+# Duet walk session 5, round 4: linked lists, one walk at a time
+BLOCK new:doubly | doubly linked list | structure | I-L0049 I-L0016 | each node keeps a second reference, to the node before it, so the chain can be walked both ways and a node can unlink itself | A linked list whose nodes point both forward and back, so from any node you can walk either way and remove it in one step. | I-L0049
+MEANS I-A0137 | Rearrange a list as first, last, second, second last and so on: find the middle, reverse the back half, then weave the two halves together.
+PROBLEM 143 | I-A0137 | anchor | | high | middle by the slow and fast walkers, reverse the second half, then take nodes from each half in turn
+PROBLEM 156 | I-A0121 | structure | I-L0050 | medium | title only (premium): walk down the left edge turning each node's links around, the way an iterative list reversal turns each next pointer
+PROBLEM 457 | I-L0051 | structure | I-L0030 I-L0005 | high | each index points to the index its step lands on, taken mod n, so run the two walkers on that function, keeping only moves in one direction and loops longer than one
+PROBLEM 708 | I-L0049 | constraint | I-L0005 | medium | title only (premium): walk round the loop to the place between a smaller and a larger value, or to the drop from the largest back to the smallest, and link the new node there
+PROBLEM 1634 | I-A0129 | constraint | I-L0001 | medium | title only (premium): both lists are ordered by power, so merge them, adding the coefficients when the powers match and dropping terms that become zero
+PROBLEM 2046 | I-L0049 | constraint | I-L0005 I-A0121 | medium | title only (premium): the negative values appear in reverse order, so move each negative node to the front as the walk meets it
+PROBLEM 2326 | I-A0047 | constraint | I-L0049 | high | fill the grid ring by ring with values taken from the list, and fill the rest with minus one
+PROBLEM 2807 | I-A0741 | structure | I-L0049 | high | for each pair of neighbouring nodes, link a new node holding their greatest common divisor between them
+PROBLEM 2816 | I-A0136 | constraint | I-A0121 | high | doubling is adding the number to itself: reverse the list, double with a carry, reverse back; the cleverer pass adds one where the next digit is five or more
+PROBLEM 3063 | I-A0643 | structure | I-L0049 | medium | title only (premium): count each value in one walk, then build a new list of the counts
+PROBLEM 3294 | new:doubly | anchor | I-L0049 | medium | title only (premium): from the given node walk back to the head, then forward, writing each value into a row
+PROBLEM 3639 | I-A0071 | constraint | I-W0005 I-W0015 | medium | halve on the time; a time works when the substrings containing a starred place, all substrings minus those inside star-free runs, reach k; the backward version unstars places on a doubly linked list

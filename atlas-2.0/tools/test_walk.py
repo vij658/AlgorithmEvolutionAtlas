@@ -42,6 +42,8 @@ def copy_atlas(d):
         wr.writeheader()
         wr.writerows(rows)
     shutil.rmtree(d / 'data' / 'walk-rounds', ignore_errors=True)
+    for old in (d / 'duet' / 'reports').glob('job-8-*.md'):                # reports of real sessions are not part of a test's start
+        old.unlink()
 
 
 def tree():
@@ -379,8 +381,8 @@ def a_session_runs_start_apply_finish_on_its_own_branch_and_the_checker_passes_i
     assert len(rounds) == 1 and 'zeta peel' in rounds[0].read_text(encoding='utf8')
     rc, out = walk(atlas, 'finish', '--unsure', unsure(base, 'LC 1 | peel | thin\n'))
     assert rc == 0 and 'WALK DONE' in out, out
-    rep = list((atlas / 'duet' / 'reports').glob('job-8-*.md'))
-    assert len(rep) == 1
+    rep = list((atlas / 'duet' / 'reports').glob(f"job-8-{br[len('duet-job-8-'):]}.md"))
+    assert len(rep) == 1, rep
     txt = rep[0].read_text(encoding='utf8')
     assert '2 problems walked this session' in txt and 'zeta peel' in txt and '| LC 1 | peel | thin |' in txt, txt
     git(work, 'fetch', '-q', 'origin')
@@ -418,6 +420,7 @@ def a_second_walk_waits_until_the_lead_has_folded_the_first_and_then_continues_w
     easy = queue(atlas, 'Easy')[:2]
     rc, out = walk(atlas, 'apply', put(base, 'r.txt', f"BLOCK new:peel | zeta peel | technique | {z1} | | Peel.\nPROBLEM {easy[0]['id']} | new:peel | anchor | | high | x\n"))
     assert rc == 0, out
+    first_id = int(re.search(r'\+ I-W(\d{4}) zeta peel', out).group(1))      # the real registry may already hold walk blocks
     assert walk(atlas, 'finish', '--unsure', unsure(base))[0] == 0
     git(work, 'checkout', '-q', 'atlas-2-0')
     rc, out = walk(atlas, 'start')
@@ -429,7 +432,7 @@ def a_second_walk_waits_until_the_lead_has_folded_the_first_and_then_continues_w
     br2 = git(work, 'rev-parse', '--abbrev-ref', 'HEAD')
     assert br2 != br and re.fullmatch(r'duet-job-8-\d{8}-\d{4}(-r\d+)?', br2), br2
     rc, out = walk(atlas, 'apply', put(base, 'r2.txt', f"BLOCK new:more | zeta more | technique | {z2} | | More.\nPROBLEM {easy[1]['id']} | new:more | anchor | | high | y\n"))
-    assert rc == 0 and '+ I-W0002 zeta more' in out, out
+    assert rc == 0 and f'+ I-W{first_id + 1:04d} zeta more' in out, out
 
 
 @test

@@ -1,0 +1,15 @@
+MEANS I-A0452 | The cheapest way to make two strings equal by deleting letters, each costing its letter code: the common-subsequence table counting cost instead of length.
+KIND I-A0452 | problem
+MEANS I-A0224 | Rob a binary tree with no parent and child both taken: each node returns its best with itself taken and without, combined from the children up.
+PROBLEM 3950 | I-A0801 | combo | I-L0008 | medium | new problem known from its title and tags: n and (n shifted right by one) marks each pair of neighbouring ones; it must have exactly one bit
+PROBLEM 4092 | I-L0008 | anchor | I-L0026 | low | new problem known only from its title and tags: read the bits one by one and score them by their place
+PROBLEM 161 | I-A0443 | constraint | I-L0032 | medium | title only (premium): walk both strings to the first difference, then the rests must match after skipping or replacing one letter
+PROBLEM 392 | I-A0002 | structure | | high | one finger on each string; the short finger moves only on a match, and the short string is a subsequence if it reaches the end
+PROBLEM 583 | I-A0441 | constraint | | high | keep the longest common subsequence and delete everything else from both
+PROBLEM 712 | I-A0452 | anchor | I-L0017 | high | the table over prefix pairs keeps the cheapest deletion cost
+PROBLEM 1682 | I-A0444 | constraint | | medium | title only (premium): the palindromic table also remembers the outer letter so neighbouring pairs differ and the length stays even
+PROBLEM 1168 | I-A0323 | structure | | medium | title only (premium): a well is an edge to one extra node, so the cheapest spanning tree over all pipes and wells answers
+PROBLEM 2097 | I-A0359 | anchor | | high | start at the node with one more out than in and walk an Euler path through the pairs
+PROBLEM 337 | I-A0224 | anchor | | high | each node returns its best with and without itself taken
+PROBLEM 1110 | I-A0183 | constraint | I-A0655 | high | delete nodes from the bottom up; a kept child of a deleted node becomes a new root
+PROBLEM 2378 | I-A0224 | structure | | medium | title only (premium): each node returns its best with and without its edge to the parent chosen, so no two chosen edges touch

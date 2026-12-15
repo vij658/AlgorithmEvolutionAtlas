@@ -1,0 +1,16 @@
+PROBLEM 2075 | I-L0045 | anchor | I-L0044 | high | columns are length over rows; read each diagonal from the top row, then drop trailing spaces
+PROBLEM 2077 | I-A0364 | anchor | I-L0052 | medium | title only: count the triangles, three rooms each joined to the other two, counting each once
+PROBLEM 2079 | I-L0028 | anchor | I-L0025 | high | walk along the row; when the can is short, add the trip back to the river and out again
+PROBLEM 2113 | I-L0030 | combo | I-L0045 | medium | title only: the array repeats every two n minutes, so reduce each query time and index into the shrinking or growing part
+PROBLEM 2120 | I-L0028 | anchor | I-L0044 | high | for each start in the instructions, move step by step until the robot would leave the grid
+PROBLEM 2128 | I-L0032 | combo | I-L0008 | medium | title only: it works when every row equals the first row or its complement
+PROBLEM 2139 | I-L0026 | anchor | I-L0004 | high | work back from the target: halve while doubles remain and the number is even, else take one off
+PROBLEM 2162 | I-L0027 | combo | I-L0004 I-L0042 | high | try the two splits into minutes and seconds that fit in two digits each and price the typed digits
+PROBLEM 2166 | I-W0030 | combo | I-L0025 | high | keep the bits, a flipped flag and a count of ones, so flip and count take one step
+PROBLEM 2196 | I-L0050 | combo | I-A0654 | high | make each node once by value, link children, and the root is the one parent never named as a child
+PROBLEM 3829 | I-W0006 | combo | I-A0654 | medium | from the title and tag: match riders and drivers in arrival order, skipping cancelled riders when they reach the front
+PROBLEM 10 | I-A0447 | anchor | I-L0056 | high | table over prefixes of text and pattern; a star either drops its letter or eats one more matching character
+MEANS I-A0364 | Find groups of nodes in a graph where every pair is joined; for small groups like triangles, check each edge against the neighbours both ends share.
+KIND I-A0364 | technique
+MEANS I-A0447 | Decide whether a pattern with any-letter and repeat marks matches a whole string, by a table over prefixes of both where each mark adds a few simple choices.
+KIND I-A0447 | technique

@@ -362,7 +362,7 @@ I-A0360,Chinese postman,unknown,6,Graphs,SCC & Network Flow,D03:A1000-0360,I-A03
 I-A0361,Hamiltonian path DP,unknown,6,Graphs,Special Graph Problems,D03:A1000-0361,I-A0809|I-A0381,DP over the visited-set mask and the last vertex; extend the path one edge at a time,,
 I-A0362,Travelling salesman bitmask,unknown,6,Graphs,Special Graph Problems,D03:A1000-0362,I-A0361,,,
 I-A0363,Graph coloring,unknown,6,Graphs,Special Graph Problems,D03:A1000-0363,I-A0268,,,
-I-A0364,Clique finding,unknown,6,Graphs,Special Graph Problems,D03:A1000-0364,I-A0561,,,
+I-A0364,Clique finding,technique,6,Graphs,Special Graph Problems,D03:A1000-0364,I-A0561,,,"Find groups of nodes in a graph where every pair is joined; for small groups like triangles, check each edge against the neighbours both ends share."
 I-A0365,Maximum independent set on tree,unknown,6,Graphs,Special Graph Problems,D03:A1000-0365,I-A0224,,,
 I-A0366,Vertex cover,unknown,6,Graphs,Special Graph Problems,D03:A1000-0366,I-A0365,,,
 I-A0367,Dominating set,unknown,6,Graphs,Special Graph Problems,D03:A1000-0367,I-A0229,,,
@@ -445,7 +445,7 @@ I-A0443,Edit distance,problem,7,Dynamic Programming,String DP,D03:A1000-0443,I-A
 I-A0444,Longest palindromic subsequence,problem,7,Dynamic Programming,String DP,D03:A1000-0444,I-A0441,,,"The longest subsequence that reads the same both ways: a table over stretches, matching end letters add two and otherwise one end is dropped."
 I-A0445,Longest palindromic substring DP,technique,7,Dynamic Programming,String DP,D03:A1000-0445,I-A0702|I-A0381,a range is a palindrome when its ends match and the inner range is one; fill by length,,A table of which stretches read the same both ways: a stretch does when its two ends match and the stretch just inside it does.
 I-A0446,Count palindromic substrings,problem,7,Dynamic Programming,String DP,D03:A1000-0446,I-A0445,,,"Count all palindromic substrings of a text, for example by expanding around each of the 2n-1 centres and counting each successful step."
-I-A0447,Regex matching,unknown,7,Dynamic Programming,String DP,D03:A1000-0447,I-A0448,,,
+I-A0447,Regex matching,technique,7,Dynamic Programming,String DP,D03:A1000-0447,I-A0448,,,"Decide whether a pattern with any-letter and repeat marks matches a whole string, by a table over prefixes of both where each mark adds a few simple choices."
 I-A0448,Wildcard matching,problem,7,Dynamic Programming,String DP,D03:A1000-0448,I-A0441,,,Match a text against a pattern with ? for any letter and * for any run: a table over prefixes where a star takes nothing or one more letter.
 I-A0449,Distinct subsequences,problem,7,Dynamic Programming,String DP,D03:A1000-0449,I-A0441,,,
 I-A0450,Interleaving string,problem,7,Dynamic Programming,String DP,D03:A1000-0450,I-A0441,,,

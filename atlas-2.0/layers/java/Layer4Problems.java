@@ -249,6 +249,95 @@ public class Layer4Problems {
 
     // @problem 314 Binary Tree Vertical Order Traversal (premium: number and title only)
 
+    // @problem 336 Palindrome Pairs
+    // asks: every ordered pair of words whose join reads the same both ways.
+    public static List<String> lc336PalindromePairs(String... words) {
+        List<String> out = new ArrayList<>();
+        for (int[] p : Layer4.palindromePairs(words)) {
+            assert Layer3.plainPalindrome(words[p[0]] + words[p[1]], 0, words[p[0]].length() + words[p[1]].length() - 1);
+            out.add(p[0] + "," + p[1]);
+        }
+        Collections.sort(out);
+        return out;
+    }
+
+    // @problem 338 Counting Bits
+    // asks: the number of 1 bits for every number from 0 to n.
+    public static int[] lc338CountingBits(int n) { return Layer4.bitCounts(n); }
+
+    // @problem 346 Moving Average from Data Stream (premium: number and title only)
+
+    // @problem 353 Design Snake Game (premium: number and title only)
+
+    // @problem 365 Water and Jug Problem
+    // asks: whether two jugs can measure exactly the target amount.
+    public static boolean lc365WaterAndJugProblem(int x, int y, int target) {
+        boolean can = Layer4.canMeasure(x, y, target);
+        assert !can || target == 0 || target % Layer2.gcd(x, y) == 0;
+        return can;
+    }
+
+    // @problem 370 Range Addition (premium: number and title only)
+
+    // @problem 380 Insert Delete GetRandom O(1)
+    // asks: a set with add, remove and a fair random pick, all in constant time.
+    public static Layer4.RandomizedSet lc380RandomizedSet(long seed) { return new Layer4.RandomizedSet(seed); }
+
+    // @problem 386 Lexicographical Numbers
+    // asks: 1 to n in dictionary order.
+    // doubt: the early stop at n happens inside the lexical-order walk.
+    public static List<Integer> lc386LexicographicalNumbers(int n) { return Layer4.lexicalOrder(n); }
+
+    // @problem 387 First Unique Character in a String
+    // asks: the first letter that appears only once, or -1.
+    public static int lc387FirstUniqueCharacterInAString(String s) { return Layer4.firstUniqueIndex(s); }
+
+    // @problem 394 Decode String
+    // asks: expand a text where k[part] means part written k times.
+    public static String lc394DecodeString(String s) { return Layer4.decode(s); }
+
+    // @problem 435 Non-overlapping Intervals
+    // asks: the fewest intervals to drop so the rest do not overlap.
+    public static int lc435NonOverlappingIntervals(int[][] intervals) { return Layer4.fewestRemovals(intervals); }
+
+    // @problem 452 Minimum Number of Arrows to Burst Balloons
+    // asks: the fewest vertical arrows that burst every balloon.
+    public static int lc452MinimumNumberOfArrowsToBurstBalloons(int[][] points) { return Layer4.fewestArrows(points); }
+
+    // @problem 454 4Sum II
+    // asks: how many picks, one from each of four rows, add up to zero.
+    // doubt: the four-sum block keeps its own count of pair sums; that count is the frequency move, not called again.
+    public static long lc454FourSumII(int[] a, int[] b, int[] c, int[] d) { return Layer4.fourSumCount(a, b, c, d); }
+
+    // @problem 456 132 Pattern
+    // asks: whether some i < j < k has a[i] < a[k] < a[j].
+    public static boolean lc456OneThreeTwoPattern(int[] nums) { return Layer4.has132(nums); }
+
+    // @problem 462 Minimum Moves to Equal Array Elements II
+    // asks: the fewest single steps to make all values equal.
+    // doubt: the median-distance block adds up the distances itself.
+    public static long lc462MinimumMovesToEqualArrayElementsII(int[] nums) { return Layer4.medianDistance(nums); }
+
+    // @problem 480 Sliding Window Median
+    // asks: the median of every window of k.
+    // doubt: the window-median block removes old values from its two heaps directly; the lazy deletion heap would make that faster and is not used.
+    public static double[] lc480SlidingWindowMedian(int[] nums, int k) { return Layer4.windowMedians(nums, k); }
+
+    // @problem 509 Fibonacci Number
+    // asks: the n-th Fibonacci number.
+    public static long lc509FibonacciNumber(int n) { return Layer4.fibMemo(n); }
+
+    // @problem 543 Diameter of Binary Tree
+    // asks: the longest path between any two nodes, in edges.
+    public static int lc543DiameterOfBinaryTree(Layer2.TreeNode root) { return Layer4.diameter(root); }
+
+    // @problem 545 Boundary of Binary Tree (premium: number and title only)
+
+    // @problem 554 Brick Wall
+    // asks: where a vertical line crosses the fewest bricks.
+    // doubt: the brick-wall block counts edge positions with its own map.
+    public static int lc554BrickWall(int[][] wall) { return Layer4.fewestBricksCrossed(wall); }
+
     // ==== constraint
 
     // @problem 16 3 Sum Closest
@@ -301,6 +390,100 @@ public class Layer4Problems {
     // doubt: the ugly-number block merges with one finger per prime; the priority queue it is placed with is another way to pick the smallest product.
     public static long lc313SuperUglyNumber(int n, int[] primes) { long[] u = Layer4.uglyNumbers(n, primes); return u[n - 1]; }
 
+    // @problem 324 Wiggle Sort II
+    // asks: reorder so values go strictly low, high, low, high.
+    public static int[] lc324WiggleSortII(int[] nums) {
+        int[] out = Layer4.wiggleStrict(nums);
+        for (int i = 1; i < out.length; i++) assert Layer0.compare(out[i - 1], out[i]) == (i % 2 == 1 ? -1 : 1);
+        return out;
+    }
+
+    // @problem 381 Insert Delete GetRandom O(1) - Duplicates allowed
+    // asks: the same three moves when a value may be held more than once.
+    // doubt: the set block keeps one place per value; with repeats each value needs a set of places, so the class is written here around the same swap-with-last move.
+    public static class lc381RandomizedCollection {
+        final List<Integer> row = new ArrayList<>();
+        final Map<Integer, Set<Integer>> where = new HashMap<>();
+        final Random dice;
+        public lc381RandomizedCollection(long seed) { dice = new Random(seed); }
+        public boolean insert(int v) {
+            Set<Integer> at = where.computeIfAbsent(v, x -> new LinkedHashSet<>());
+            at.add(row.size());
+            row.add(v);
+            return at.size() == 1;
+        }
+        public boolean remove(int v) {
+            Set<Integer> at = where.get(v);
+            if (at == null || at.isEmpty()) return false;
+            int i = at.iterator().next(), last = row.size() - 1, moved = row.get(last);
+            at.remove(i);
+            row.set(i, moved);
+            Set<Integer> movedAt = where.get(moved);
+            movedAt.remove(last);
+            if (i != last) movedAt.add(i);
+            row.remove(last);
+            return true;
+        }
+        public int getRandom() { return row.get(dice.nextInt(row.size())); }
+    }
+
+    // @problem 409 Longest Palindrome
+    // asks: the longest palindrome that can be built from these letters.
+    public static int lc409LongestPalindrome(String s) {
+        int len = Layer4.longestPalindromeFromLetters(s);
+        assert Layer0.remainder(len, 2) == 1 || !Layer4.canFormPalindrome(s) || len == s.length();
+        return len;
+    }
+
+    // @problem 428 Serialize and Deserialize N-ary Tree (premium: number and title only)
+
+    // @problem 440 K-th Smallest in Lexicographical Order
+    // asks: the k-th number from 1 to n in dictionary order.
+    // doubt: the lexical-order block lists every number; for n up to a billion this walks the trie by counting whole subtrees instead.
+    public static int lc440KThSmallestInLexicographicalOrder(int n, int k) {
+        long cur = 1;
+        k--;
+        while (k > 0) {
+            long steps = 0, first = cur, last = cur;
+            while (first <= n) { steps += Math.min(n, last) - first + 1; first *= 10; last = last * 10 + 9; }
+            if (steps <= k) { k -= steps; cur++; } else { k--; cur *= 10; }
+        }
+        return (int) cur;
+    }
+
+    // @problem 449 Serialize and Deserialize BST
+    // asks: write a search tree as compact text and read it back.
+    public static Layer2.TreeNode lc449SerializeAndDeserializeBst(Layer2.TreeNode root) {
+        List<Integer> pre = Layer3.preorderValues(root);
+        String text = Layer4.serialize(root);
+        assert Layer3.sameTree(Layer4.deserialize(text), root);
+        int[] keys = new int[pre.size()];
+        for (int i = 0; i < keys.length; i++) keys[i] = pre.get(i);
+        return Layer4.bstFromPreorder(keys);                                    // a search tree needs only its preorder, no null markers
+    }
+
+    // @problem 491 Increasing Subsequences
+    // asks: every distinct non-decreasing subsequence of length two or more.
+    // doubt: the general backtracking helper picks from a fixed menu each step; here the choices are later places, with one set per level to skip repeats.
+    public static List<List<Integer>> lc491IncreasingSubsequences(int[] nums) {
+        List<List<Integer>> out = new ArrayList<>();
+        grow(nums, 0, new ArrayList<Integer>(), out);
+        return out;
+    }
+    static void grow(int[] a, int from, List<Integer> path, List<List<Integer>> out) {
+        if (path.size() >= 2) out.add(new ArrayList<>(path));
+        Layer4.KeySet tried = new Layer4.KeySet();
+        for (int i = from; i < a.length; i++) {
+            if (!path.isEmpty() && a[i] < path.get(path.size() - 1)) continue;
+            if (!tried.add(Integer.toString(a[i]))) continue;
+            path.add(a[i]);
+            grow(a, i + 1, path, out);
+            path.remove(path.size() - 1);
+        }
+    }
+
+    // @problem 510 Inorder Successor in BST II (premium: number and title only)
+
     // ==== structure
 
     // @problem 109 Convert Sorted List to Binary Search Tree
@@ -309,6 +492,38 @@ public class Layer4Problems {
     public static Layer2.TreeNode lc109ConvertSortedListToBinarySearchTree(Layer1.ListNode head) { return Layer4.balancedBST(Layer1.toArray(head)); }
 
     // @problem 170 Two Sum III - Data structure design (premium: number and title only)
+
+    // @problem 341 Flatten Nested List Iterator (premium: number and title only)
+
+    // @problem 385 Mini Parser
+    // asks: read a nested list written as text into numbers and lists.
+    // doubt: the decode block expands repeat counts; this one only reuses its idea of one stack frame per open bracket.
+    public static Object lc385MiniParser(String s) {
+        if (s.charAt(0) != '[') return Integer.parseInt(s);
+        Layer2.Stack<List<Object>> open = new Layer2.Stack<>();
+        Object top = null;
+        int i = 0;
+        while (i < s.length()) {
+            char c = s.charAt(i);
+            if (c == '[') { open.push(new ArrayList<Object>()); i++; }
+            else if (c == ']') { List<Object> done = open.pop(); if (open.isEmpty()) top = done; else open.peek().add(done); i++; }
+            else if (c == ',') i++;
+            else { int j = i + 1; while (j < s.length() && Character.isDigit(s.charAt(j))) j++; open.peek().add(Integer.parseInt(s.substring(i, j))); i = j; }
+        }
+        return top;
+    }
+
+    // @problem 489 Robot Room Cleaner (premium: number and title only)
+
+    // @problem 556 Next Greater Element III
+    // asks: the next larger number with the same digits, or -1 if none fits in 32 bits.
+    public static int lc556NextGreaterElementIII(int n) {
+        int[] d = Layer1.digits(n);
+        if (!Layer4.nextPermutation(d)) return -1;
+        long v = 0;
+        for (int x : d) v = Layer1.appendDigit(v, x, 10);
+        return v > Integer.MAX_VALUE ? -1 : (int) v;
+    }
 
     // ==== combo
 
@@ -324,6 +539,138 @@ public class Layer4Problems {
     // @problem 272 Closest Binary Search Tree Value II (premium: number and title only)
 
     // @problem 296 Best Meeting Point (premium: number and title only)
+
+    // @problem 327 Count of Range Sum
+    // asks: how many stretches have a sum between lower and upper.
+    // doubt: the inversion block counts on ints with one rule; here the merge step counts prefix pairs inside a window, so the merge is written again over long prefix sums.
+    public static long lc327CountOfRangeSum(int[] nums, int lower, int upper) {
+        long[] pre = Layer3.prefix(nums);
+        return rangeCount(pre, 0, pre.length, lower, upper, new long[pre.length]);
+    }
+    static long rangeCount(long[] p, int lo, int hi, long lower, long upper, long[] tmp) {
+        if (hi - lo <= 1) return 0;
+        int mid = (lo + hi) >>> 1;
+        long count = rangeCount(p, lo, mid, lower, upper, tmp) + rangeCount(p, mid, hi, lower, upper, tmp);
+        int a = mid, b = mid;
+        for (int i = lo; i < mid; i++) {
+            while (a < hi && p[a] - p[i] < lower) a++;
+            while (b < hi && p[b] - p[i] <= upper) b++;
+            count += b - a;
+        }
+        int i = lo, j = mid, k = lo;
+        while (i < mid || j < hi) tmp[k++] = (j >= hi || (i < mid && p[i] <= p[j])) ? p[i++] : p[j++];
+        System.arraycopy(tmp, lo, p, lo, hi - lo);
+        return count;
+    }
+
+    // @problem 333 Largest BST Subtree (premium: number and title only)
+
+    // @problem 352 Data Stream as Disjoint Intervals
+    // asks: keep a stream of numbers summed up as sorted disjoint ranges.
+    // doubt: the insert-interval block rebuilds a whole array; a sorted map lets each number join its neighbours in log time, so the join is written here.
+    public static class lc352SummaryRanges {
+        final TreeMap<Integer, Integer> ranges = Layer1.sortedMap();
+        public void addNum(int v) {
+            Map.Entry<Integer, Integer> left = ranges.floorEntry(v), right = ranges.ceilingEntry(v + 1);
+            if (left != null && left.getValue() >= v) return;
+            int start = v, end = v;
+            if (left != null && left.getValue() == v - 1) { start = left.getKey(); ranges.remove(start); }
+            if (right != null && right.getKey() == v + 1) { end = right.getValue(); ranges.remove(right.getKey()); }
+            ranges.put(start, end);
+        }
+        public int[][] getIntervals() {
+            int[][] out = new int[ranges.size()][];
+            int i = 0;
+            for (Map.Entry<Integer, Integer> e : ranges.entrySet()) out[i++] = new int[]{e.getKey(), e.getValue()};
+            return out;
+        }
+    }
+
+    // @problem 355 Design Twitter
+    // asks: post, follow, unfollow, and show the ten newest posts a user can see.
+    // doubt: the string-keyed hash table and the key set fit poorly for whole lists of posts; the plain maps here do the same job, and the heap merges the newest posts.
+    public static class lc355Twitter {
+        int clock;
+        final Map<Integer, List<int[]>> posts = new HashMap<>();
+        final Map<Integer, Set<Integer>> follows = new HashMap<>();
+        public void postTweet(int user, int tweet) { posts.computeIfAbsent(user, u -> new ArrayList<>()).add(new int[]{clock++, tweet}); }
+        public void follow(int a, int b) { if (a != b) follows.computeIfAbsent(a, u -> new HashSet<>()).add(b); }
+        public void unfollow(int a, int b) { Set<Integer> s = follows.get(a); if (s != null) s.remove(b); }
+        public List<Integer> getNewsFeed(int user) {
+            PriorityQueue<int[]> newest = Layer1.heap((x, y) -> Integer.compare(y[0], x[0]));
+            Set<Integer> who = new HashSet<>(follows.getOrDefault(user, Collections.<Integer>emptySet()));
+            who.add(user);
+            for (int u : who) for (int[] p : posts.getOrDefault(u, Collections.<int[]>emptyList())) newest.add(p);
+            List<Integer> out = new ArrayList<>();
+            while (out.size() < 10 && !newest.isEmpty()) out.add(newest.poll()[1]);
+            return out;
+        }
+    }
+
+    // @problem 363 Max Sum of Rectangle No Larger Than K
+    // asks: the largest rectangle sum that does not exceed k.
+    // doubt: the lower bound block works on a fixed sorted row; here the prefix sums arrive one by one, so a sorted set takes their place.
+    public static long lc363MaxSumOfRectangleNoLargerThanK(int[][] matrix, int k) {
+        int rows = matrix.length, cols = matrix[0].length;
+        long best = Long.MIN_VALUE;
+        for (int top = 0; top < rows; top++) for (int bottom = top; bottom < rows; bottom++) {
+            TreeSet<Long> seen = Layer1.sortedSet();
+            seen.add(0L);
+            long run = 0;
+            for (int c = 0; c < cols; c++) {
+                run += Layer4.rectangleSum(matrix, top, c, bottom, c);
+                Long need = seen.ceiling(run - k);
+                if (need != null) best = Layer2.keepMax(best, run - need);
+                seen.add(run);
+            }
+        }
+        return best;
+    }
+
+    // @problem 364 Nested List Weight Sum II (premium: number and title only)
+
+    // @problem 407 Trapping Rain Water II
+    // asks: how much rain a height map holds.
+    // doubt: the two-pointer block is the one-row version; in a grid the lowest wall is taken from a heap that starts at the border.
+    public static long lc407TrappingRainWaterII(int[][] height) {
+        int rows = height.length, cols = height[0].length;
+        boolean[][] seen = new boolean[rows][cols];
+        PriorityQueue<int[]> wall = Layer1.heap((a, b) -> Integer.compare(a[0], b[0]));
+        for (int r = 0; r < rows; r++) for (int c = 0; c < cols; c++)
+            if (r == 0 || c == 0 || r == rows - 1 || c == cols - 1) { wall.add(new int[]{height[r][c], r, c}); seen[r][c] = true; }
+        long water = 0;
+        while (!wall.isEmpty()) {
+            int[] w = wall.poll();
+            for (int[] d : Layer1.steps4()) {
+                int r = w[1] + d[0], c = w[2] + d[1];
+                if (!Layer1.inside(r, c, rows, cols) || seen[r][c]) continue;
+                seen[r][c] = true;
+                water += Math.max(0, w[0] - height[r][c]);
+                wall.add(new int[]{Math.max(w[0], height[r][c]), r, c});
+            }
+        }
+        return water;
+    }
+
+    // @problem 464 Can I Win
+    // asks: whether the first player can force a win picking unused numbers toward a total.
+    // doubt: the minimax block plays a fixed take-one-to-three game; here the state is the set of used numbers, so the memo is keyed by a bit mask.
+    public static boolean lc464CanIWin(int maxChoosable, int desired) {
+        if (desired <= 0) return true;
+        if ((long) maxChoosable * (maxChoosable + 1) / 2 < desired) return false;
+        return canWin(0, desired, maxChoosable, new HashMap<Integer, Boolean>());
+    }
+    static boolean canWin(int used, int left, int max, Map<Integer, Boolean> memo) {
+        Boolean known = memo.get(used);
+        if (known != null) return known;
+        boolean win = false;
+        for (int i = 1; i <= max && !win; i++) {
+            if (Layer1.has(used, i - 1)) continue;
+            win = i >= left || !canWin(used | (1 << (i - 1)), left - i, max, memo);
+        }
+        memo.put(used, win);
+        return win;
+    }
 
     // ---- the checks
     public static void selfCheck() {
@@ -396,13 +743,56 @@ public class Layer4Problems {
         assert na.sumRange(0, 2) == 9;
         na.update(1, 2);
         assert na.sumRange(0, 2) == 8;
+        assert lc336PalindromePairs("abcd", "dcba", "lls", "s", "sssll").equals(Arrays.asList("0,1", "1,0", "2,4", "3,2")) && lc336PalindromePairs("a", "").equals(Arrays.asList("0,1", "1,0"));
+        assert Arrays.equals(lc338CountingBits(5), new int[]{0, 1, 1, 2, 1, 2});
+        assert lc365WaterAndJugProblem(3, 5, 4) && !lc365WaterAndJugProblem(2, 6, 5) && lc365WaterAndJugProblem(1, 2, 3);
+        Layer4.RandomizedSet rs = lc380RandomizedSet(7);
+        assert rs.insert(1) && !rs.remove(2) && rs.insert(2) && rs.remove(1) && !rs.insert(2);
+        assert lc386LexicographicalNumbers(13).equals(Arrays.asList(1, 10, 11, 12, 13, 2, 3, 4, 5, 6, 7, 8, 9));
+        assert lc387FirstUniqueCharacterInAString("leetcode") == 0 && lc387FirstUniqueCharacterInAString("loveleetcode") == 2 && lc387FirstUniqueCharacterInAString("aabb") == -1;
+        assert lc394DecodeString("3[a]2[bc]").equals("aaabcbc") && lc394DecodeString("3[a2[c]]").equals("accaccacc");
+        assert lc435NonOverlappingIntervals(new int[][]{{1, 2}, {2, 3}, {3, 4}, {1, 3}}) == 1 && lc435NonOverlappingIntervals(new int[][]{{1, 2}, {1, 2}, {1, 2}}) == 2;
+        assert lc452MinimumNumberOfArrowsToBurstBalloons(new int[][]{{10, 16}, {2, 8}, {1, 6}, {7, 12}}) == 2 && lc452MinimumNumberOfArrowsToBurstBalloons(new int[][]{{1, 2}, {3, 4}, {5, 6}, {7, 8}}) == 4;
+        assert lc454FourSumII(new int[]{1, 2}, new int[]{-2, -1}, new int[]{-1, 2}, new int[]{0, 2}) == 2;
+        assert !lc456OneThreeTwoPattern(new int[]{1, 2, 3, 4}) && lc456OneThreeTwoPattern(new int[]{3, 1, 4, 2}) && lc456OneThreeTwoPattern(new int[]{-1, 3, 2, 0});
+        assert lc462MinimumMovesToEqualArrayElementsII(new int[]{1, 2, 3}) == 2 && lc462MinimumMovesToEqualArrayElementsII(new int[]{1, 10, 2, 9}) == 16;
+        assert Arrays.equals(lc480SlidingWindowMedian(new int[]{1, 3, -1, -3, 5, 3, 6, 7}, 3), new double[]{1, -1, -1, 3, 5, 6});
+        assert lc509FibonacciNumber(2) == 1 && lc509FibonacciNumber(4) == 3 && lc509FibonacciNumber(30) == 832040;
+        assert lc543DiameterOfBinaryTree(Layer2.tree(1, 2, 3, 4, 5)) == 3 && lc543DiameterOfBinaryTree(Layer2.tree(1, 2)) == 1;
+        assert lc554BrickWall(new int[][]{{1, 2, 2, 1}, {3, 1, 2}, {1, 3, 2}, {2, 4}, {3, 1, 2}, {1, 3, 1, 1}}) == 2 && lc554BrickWall(new int[][]{{1}, {1}, {1}}) == 3;
         assert lc16ThreeSumClosest(new int[]{-1, 2, 1, -4}, 1) == 2 && lc16ThreeSumClosest(new int[]{0, 0, 0}, 1) == 0;
         assert Arrays.equals(Layer1.toArray(lc24SwapNodesInPairs(Layer1.list(1, 2, 3, 4))), new int[]{2, 1, 4, 3}) && Arrays.equals(Layer1.toArray(lc24SwapNodesInPairs(Layer1.list(1, 2, 3))), new int[]{2, 1, 3});
         assert lc113PathSumII(Layer2.tree(5, 4, 8, 11, null, 13, 4, 7, 2, null, null, 5, 1), 22).size() == 2;
         assert lc154FindMinimumInRotatedSortedArrayII(new int[]{1, 3, 5}) == 1 && lc154FindMinimumInRotatedSortedArrayII(new int[]{2, 2, 2, 0, 1}) == 0;
         assert lc209MinimumSizeSubarraySum(7, new int[]{2, 3, 1, 2, 4, 3}) == 2 && lc209MinimumSizeSubarraySum(11, new int[]{1, 1, 1, 1, 1, 1, 1, 1}) == 0;
         assert lc313SuperUglyNumber(12, new int[]{2, 7, 13, 19}) == 32 && lc313SuperUglyNumber(1, new int[]{2, 3, 5}) == 1;
+        assert lc324WiggleSortII(new int[]{1, 5, 1, 1, 6, 4}).length == 6 && lc324WiggleSortII(new int[]{1, 3, 2, 2, 3, 1}).length == 6;
+        lc381RandomizedCollection rc = new lc381RandomizedCollection(7);
+        assert rc.insert(1) && !rc.insert(1) && rc.insert(2) && rc.remove(1) && rc.remove(1) && !rc.remove(1) && rc.getRandom() == 2;
+        assert lc409LongestPalindrome("abccccdd") == 7 && lc409LongestPalindrome("a") == 1;
+        assert lc440KThSmallestInLexicographicalOrder(13, 2) == 10 && lc440KThSmallestInLexicographicalOrder(1, 1) == 1 && lc440KThSmallestInLexicographicalOrder(100, 10) == 17;
+        assert Layer3.sameTree(lc449SerializeAndDeserializeBst(Layer2.tree(2, 1, 3)), Layer2.tree(2, 1, 3));
+        assert lc491IncreasingSubsequences(new int[]{4, 6, 7, 7}).size() == 8 && lc491IncreasingSubsequences(new int[]{4, 4, 3, 2, 1}).size() == 1;
         assert Layer3.inorderValues(lc109ConvertSortedListToBinarySearchTree(Layer1.list(-10, -3, 0, 5, 9))).equals(Arrays.asList(-10, -3, 0, 5, 9));
+        assert lc385MiniParser("324").equals(324) && lc385MiniParser("[123,[456,[789]]]").toString().equals("[123, [456, [789]]]");
+        assert lc556NextGreaterElementIII(12) == 21 && lc556NextGreaterElementIII(21) == -1 && lc556NextGreaterElementIII(2147483486) == -1;
         assert lc187RepeatedDnaSequences("AAAAACCCCCAAAAACCCCCCAAAAAGGGTTT").equals(Arrays.asList("AAAAACCCCC", "CCCCCAAAAA")) && lc187RepeatedDnaSequences("AAAAAAAAAAAAA").equals(Arrays.asList("AAAAAAAAAA"));
+        assert lc327CountOfRangeSum(new int[]{-2, 5, -1}, -2, 2) == 3 && lc327CountOfRangeSum(new int[]{0}, 0, 0) == 1;
+        lc352SummaryRanges sr = new lc352SummaryRanges();
+        sr.addNum(1); sr.addNum(3); sr.addNum(7);
+        assert Arrays.deepEquals(sr.getIntervals(), new int[][]{{1, 1}, {3, 3}, {7, 7}});
+        sr.addNum(2); sr.addNum(6); sr.addNum(2);
+        assert Arrays.deepEquals(sr.getIntervals(), new int[][]{{1, 3}, {6, 7}});
+        lc355Twitter tw = new lc355Twitter();
+        tw.postTweet(1, 5);
+        assert tw.getNewsFeed(1).equals(Arrays.asList(5));
+        tw.follow(1, 2); tw.postTweet(2, 6);
+        assert tw.getNewsFeed(1).equals(Arrays.asList(6, 5));
+        tw.unfollow(1, 2);
+        assert tw.getNewsFeed(1).equals(Arrays.asList(5));
+        assert lc363MaxSumOfRectangleNoLargerThanK(new int[][]{{1, 0, 1}, {0, -2, 3}}, 2) == 2 && lc363MaxSumOfRectangleNoLargerThanK(new int[][]{{2, 2, -1}}, 3) == 3;
+        assert lc407TrappingRainWaterII(new int[][]{{1, 4, 3, 1, 3, 2}, {3, 2, 1, 3, 2, 4}, {2, 3, 3, 2, 3, 1}}) == 4;
+        assert lc407TrappingRainWaterII(new int[][]{{3, 3, 3, 3, 3}, {3, 2, 2, 2, 3}, {3, 2, 1, 2, 3}, {3, 2, 2, 2, 3}, {3, 3, 3, 3, 3}}) == 10;
+        assert !lc464CanIWin(10, 11) && lc464CanIWin(10, 0) && lc464CanIWin(10, 1);
     }
 }

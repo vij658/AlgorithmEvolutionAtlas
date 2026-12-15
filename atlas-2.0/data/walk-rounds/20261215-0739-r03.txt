@@ -1,0 +1,12 @@
+PROBLEM 3599 | I-L0056 | combo | I-A0021 I-L0008 | medium | the smallest largest piece xor for each prefix and number of pieces, with piece xors read off running xors
+PROBLEM 3603 | I-A0423 | constraint | | medium | the cheapest cost to each cell, where moves and waits alternate and a wait pays the cell's cost
+PROBLEM 3628 | I-A0021 | combo | I-L0003 | medium | count the target subsequences with running letter counts, then try putting the first letter at the front, the last at the end, or the middle at its best place
+PROBLEM 3647 | I-A0408 | structure | I-A0549 | medium | title only (premium): keep which pairs of bag loads are reachable, as bits, and take the heaviest pair
+PROBLEM 3654 | I-A0022 | combo | I-L0056 I-L0030 | medium | the smallest sum left for each prefix: keep it, or delete back to the last place with the same running remainder, the best per remainder in a table
+PROBLEM 3665 | I-A0421 | constraint | | medium | count paths moving right or down, where a mirror turns the move, so each cell keeps counts for arriving from the left and from above
+PROBLEM 3693 | I-A0385 | constraint | I-L0003 | medium | the cheapest cost to each step from up to three steps back, paying the step's cost and the square of the jump
+PROBLEM 3717 | I-L0056 | anchor | | low | title only (premium): a table of the fewest operations for each prefix and last value
+PROBLEM 3742 | I-A0423 | constraint | | medium | the best score at each cell for each amount of cost spent, moving right or down within the limit
+PROBLEM 3811 | I-A0022 | combo | I-L0008 I-L0056 | medium | ways to cut each prefix so piece xors alternate between two targets, counted per running xor and which target comes next
+PROBLEM 3840 | I-A0383 | constraint | | medium | skip a house, or take it when the house before was not taken or has a different colour
+PROBLEM 3882 | I-A0423 | constraint | I-W0030 I-L0008 | medium | keep the set of xor values reachable at each cell, as bits, and take the smallest at the end

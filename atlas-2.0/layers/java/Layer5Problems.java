@@ -425,6 +425,23 @@ public class Layer5Problems {
 
     // @problem 2431 Maximize Total Tastiness of Purchased Fruits (premium: number and title only)
 
+    // @problem 3670 Maximum Product of Two Integers With No Common Bits
+    // asks: the largest product of two values that share no set bit.
+    // doubt: the sum over subsets keeps the largest submask value rather than a total, so Layer5.subsetTotals is not called.
+    public static long lc3670MaximumProductOfTwoIntegersWithNoCommonBits(int[] nums) {
+        int top = 0;
+        for (int x : nums) top = Math.max(top, x);
+        int bits = 1;
+        while ((1 << bits) <= top) bits++;
+        int full = (1 << bits) - 1;
+        int[] best = new int[1 << bits];
+        for (int x : nums) best[x] = Math.max(best[x], x);
+        for (int b = 0; b < bits; b++) for (int mask = 0; mask <= full; mask++) if ((mask >> b & 1) == 1) best[mask] = Math.max(best[mask], best[mask ^ 1 << b]);
+        long answer = 0;
+        for (int x : nums) answer = Math.max(answer, (long) x * best[full & ~x]);
+        return answer;
+    }
+
     // ==== constraint
 
     // @problem 159 Longest Substring with At Most Two Distinct Characters (premium: number and title only)
@@ -1508,6 +1525,38 @@ public class Layer5Problems {
         return total;
     }
 
+    // @problem 3562 Maximum Profit from Trading Stocks with Discounts
+    // asks: the most profit within a budget from buying shares for employees, where anyone whose direct boss bought pays half price, rounded down.
+    // doubt: the tree knapsack keeps two tables per employee, one for each choice of the boss, and merges them by budget, so Layer5.treeTable is not called.
+    public static int lc3562MaximumProfitFromTradingStocksWithDiscounts(int n, int[] present, int[] future, int[][] hierarchy, int budget) {
+        List<List<Integer>> kids = new ArrayList<>();
+        for (int i = 0; i < n; i++) kids.add(new ArrayList<>());
+        for (int[] h : hierarchy) kids.get(h[0] - 1).add(h[1] - 1);
+        return (int) lc3562Walk(0, kids, present, future, budget)[0][budget];
+    }
+    private static long[][] lc3562Walk(int v, List<List<Integer>> kids, int[] present, int[] future, int budget) {
+        long[] notBought = new long[budget + 1], bought = new long[budget + 1];
+        for (int c : kids.get(v)) {
+            long[][] child = lc3562Walk(c, kids, present, future, budget);
+            notBought = lc3562Merge(notBought, child[0]);
+            bought = lc3562Merge(bought, child[1]);
+        }
+        long[][] out = new long[2][budget + 1];
+        for (int bossBought = 0; bossBought < 2; bossBought++) {
+            int cost = bossBought == 1 ? present[v] / 2 : present[v];
+            for (int b = 0; b <= budget; b++) {
+                out[bossBought][b] = notBought[b];
+                if (b >= cost) out[bossBought][b] = Math.max(out[bossBought][b], bought[b - cost] + future[v] - cost);
+            }
+        }
+        return out;
+    }
+    private static long[] lc3562Merge(long[] a, long[] b) {
+        long[] out = new long[a.length];
+        for (int i = 0; i < a.length; i++) for (int j = 0; i + j < a.length; j++) out[i + j] = Math.max(out[i + j], a[i] + b[j]);
+        return out;
+    }
+
     // @problem 3831 Median of a Binary Search Tree Level (premium: number and title only)
 
     // ==== structure
@@ -2454,7 +2503,125 @@ public class Layer5Problems {
         return out;
     }
 
+    // @problem 3532 Path Existence Queries in a Graph I
+    // asks: for each pair of nodes, whether they connect in a graph that joins sorted values differing by at most maxDiff.
+    // doubt: only neighbours in sorted order need joining, and the parts come from the labels, so the prefix sums of Layer3.prefix are not needed.
+    public static boolean[] lc3532PathExistenceQueriesInAGraphI(int n, int[] nums, int maxDiff, int[][] queries) {
+        List<int[]> edges = new ArrayList<>();
+        for (int i = 1; i < n; i++) if (nums[i] - nums[i - 1] <= maxDiff) edges.add(new int[]{i - 1, i});
+        int[] label = Layer5.componentLabels(Layer2.adjacency(n, edges.toArray(new int[0][]), false));
+        boolean[] out = new boolean[queries.length];
+        for (int i = 0; i < queries.length; i++) out[i] = label[queries[i][0]] == label[queries[i][1]];
+        return out;
+    }
+
+    // @problem 3534 Path Existence Queries in a Graph II
+    // asks: the fewest steps between nodes in a graph joining values that differ by at most maxDiff, or -1, for each query.
+    // doubt: the jump tables of the lifting block, but over sorted places jumping to the farthest reachable one, which a tree's parents do not give; Layer5.Lifting and Layer2.inward are not called.
+    public static int[] lc3534PathExistenceQueriesInAGraphII(int n, int[] nums, int maxDiff, int[][] queries) {
+        Integer[] order = new Integer[n];
+        for (int i = 0; i < n; i++) order[i] = i;
+        Arrays.sort(order, Comparator.comparingInt(i -> nums[i]));
+        int[] sorted = new int[n], place = new int[n];
+        for (int i = 0; i < n; i++) { sorted[i] = nums[order[i]]; place[order[i]] = i; }
+        int levels = 1;
+        while ((1 << levels) < n) levels++;
+        int[][] up = new int[levels + 1][n];
+        for (int i = 0, j = 0; i < n; i++) { while (j + 1 < n && sorted[j + 1] - sorted[i] <= maxDiff) j++; up[0][i] = Math.max(j, i); }
+        for (int b = 1; b <= levels; b++) for (int i = 0; i < n; i++) up[b][i] = up[b - 1][up[b - 1][i]];
+        int[] out = new int[queries.length];
+        for (int q = 0; q < queries.length; q++) {
+            int a = place[queries[q][0]], z = place[queries[q][1]];
+            if (a > z) { int t = a; a = z; z = t; }
+            if (a == z) { out[q] = 0; continue; }
+            int cur = a, steps = 0;
+            for (int b = levels; b >= 0; b--) if (up[b][cur] < z) { cur = up[b][cur]; steps += 1 << b; }
+            out[q] = up[0][cur] >= z ? steps + 1 : -1;
+        }
+        return out;
+    }
+
+    // @problem 3575 Maximum Good Subtree Score
+    // asks: summed over every node, the largest total of values chosen in its subtree with no decimal digit used twice, modulo a large prime.
+    // doubt: the tree table is indexed by the set of digits used rather than by a count, and merges children over disjoint digit sets, so Layer5.treeTable is not called.
+    public static int lc3575MaximumGoodSubtreeScore(int[] vals, int[] par) {
+        int n = vals.length;
+        List<List<Integer>> kids = new ArrayList<>();
+        for (int i = 0; i < n; i++) kids.add(new ArrayList<>());
+        for (int i = 1; i < n; i++) kids.get(par[i]).add(i);
+        long[] total = {0};
+        lc3575Walk(0, kids, vals, total);
+        return (int) total[0];
+    }
+    private static long[] lc3575Walk(int v, List<List<Integer>> kids, int[] vals, long[] total) {
+        long none = Long.MIN_VALUE / 4;
+        long[] best = new long[1024];
+        Arrays.fill(best, none);
+        best[0] = 0;
+        for (int c : kids.get(v)) {
+            long[] child = lc3575Walk(c, kids, vals, total), merged = best.clone();
+            for (int a = 0; a < 1024; a++) {
+                if (best[a] == none) continue;
+                int free = 1023 & ~a;
+                for (int b = free; b > 0; b = (b - 1) & free) if (child[b] != none) merged[a | b] = Math.max(merged[a | b], best[a] + child[b]);
+            }
+            best = merged;
+        }
+        int mine = lc3575Digits(vals[v]);
+        if (mine >= 0) for (int a = 1023; a >= 0; a--) if (best[a] != none && (a & mine) == 0) best[a | mine] = Math.max(best[a | mine], best[a] + vals[v]);
+        long top = 0;
+        for (long x : best) top = Math.max(top, x);
+        total[0] = (total[0] + top) % Layer1.MOD;
+        return best;
+    }
+    private static int lc3575Digits(int x) {
+        int mask = 0;
+        for (char ch : Integer.toString(x).toCharArray()) { int d = ch - '0'; if (Layer1.has(mask, d)) return -1; mask |= 1 << d; }
+        return mask;
+    }
+
+    // @problem 3645 Maximum Total from Optimal Activation Order
+    // asks: the most value from switching elements on in the best order, where switching on needs fewer active than the element's limit and reaching x active retires every limit up to x.
+    public static long lc3645MaximumTotalFromOptimalActivationOrder(int[] value, int[] limit) {
+        Map<Integer, Integer> groups = Layer3.frequencies(limit);
+        Map<Integer, int[]> byLimit = new HashMap<>();
+        Map<Integer, Integer> filled = new HashMap<>();
+        for (Map.Entry<Integer, Integer> e : groups.entrySet()) byLimit.put(e.getKey(), new int[e.getValue()]);
+        for (int i = 0; i < value.length; i++) { int at = filled.merge(limit[i], 1, Integer::sum) - 1; byLimit.get(limit[i])[at] = value[i]; }
+        long total = 0;
+        for (Map.Entry<Integer, int[]> e : byLimit.entrySet()) for (int v : Layer5.kLargest(e.getValue(), Math.min(e.getKey(), e.getValue().length))) total += v;
+        return total;
+    }
+
     // @problem 3647 Maximum Weight in Two Bags (premium: number and title only)
+
+    // @problem 3704 Count No-Zero Pairs That Sum to N
+    // asks: how many ordered pairs of positive numbers without any zero digit add up to n.
+    // doubt: two numbers are written digit by digit from the right with a carry and a flag for each that has ended, which the one-number machine of Layer5.countUpTo does not hold.
+    public static long lc3704CountNoZeroPairsThatSumToN(long n) {
+        String s = Long.toString(n);
+        int len = s.length();
+        long[] ways = new long[8];          // state = carry * 4 + aEnded * 2 + bEnded
+        ways[0] = 1;
+        for (int i = 0; i < len; i++) {
+            int want = s.charAt(len - 1 - i) - '0';
+            long[] next = new long[8];
+            for (int st = 0; st < 8; st++) {
+                if (ways[st] == 0) continue;
+                int carry = st >> 2;
+                for (int aEnd = st >> 1 & 1; aEnd <= (i == 0 ? 0 : 1); aEnd++)
+                    for (int bEnd = st & 1; bEnd <= (i == 0 ? 0 : 1); bEnd++)
+                        for (int da = aEnd == 1 ? 0 : 1; da <= (aEnd == 1 ? 0 : 9); da++)
+                            for (int db = bEnd == 1 ? 0 : 1; db <= (bEnd == 1 ? 0 : 9); db++) {
+                                int sum = da + db + carry;
+                                if (sum % 10 != want) continue;
+                                next[(sum / 10) * 4 + aEnd * 2 + bEnd] += ways[st];
+                            }
+            }
+            ways = next;
+        }
+        return ways[0] + ways[1] + ways[2] + ways[3];
+    }
 
     // @problem 3973 Distinct Gate Paths to LCA (premium: number and title only)
 
@@ -3434,7 +3601,238 @@ public class Layer5Problems {
         return true;
     }
 
+    // @problem 3493 Properties Graph
+    // asks: how many connected parts a graph has when two lists are joined if they share at least k distinct values.
+    public static int lc3493PropertiesGraph(int[][] properties, int k) {
+        int n = properties.length;
+        List<Layer4.KeySet> sets = new ArrayList<>();
+        for (int[] p : properties) { Layer4.KeySet s = new Layer4.KeySet(); for (int v : p) s.add(Integer.toString(v)); sets.add(s); }
+        List<int[]> edges = new ArrayList<>();
+        for (int i = 0; i < n; i++) for (int j = i + 1; j < n; j++) {
+            Layer4.KeySet counted = new Layer4.KeySet();
+            int common = 0;
+            for (int v : properties[j]) { String key = Integer.toString(v); if (sets.get(i).contains(key) && counted.add(key)) common++; }
+            if (common >= k) edges.add(new int[]{i, j});
+        }
+        int[] label = Layer5.componentLabels(Layer2.adjacency(n, edges.toArray(new int[0][]), false));
+        Set<Integer> parts = new HashSet<>();
+        for (int l : label) parts.add(l);
+        return parts.size();
+    }
+
+    // @problem 3519 Count Numbers with Non-Decreasing Digits
+    // asks: how many numbers between two decimal strings have digits that never fall when written in base b, modulo a large prime.
+    // doubt: the limits run to 100 decimal places and are rewritten in base b with BigInteger, then counted with binomials of multisets; Layer5.countUpTo and Layer0.placeWeight are not called.
+    public static int lc3519CountNumbersWithNonDecreasingDigits(String l, String r, int b) {
+        java.math.BigInteger low = new java.math.BigInteger(l).subtract(java.math.BigInteger.ONE);
+        long m = Layer1.MOD;
+        return (int) Layer1.mod(lc3519UpTo(new java.math.BigInteger(r).toString(b), b) - lc3519UpTo(low.toString(b), b), m);
+    }
+    private static long lc3519UpTo(String digits, int b) {          // non-falling numbers in 0..digits, leading zeros allowed
+        int n = digits.length();
+        long m = Layer1.MOD;
+        long[][] choose = new long[n + b + 1][n + b + 1];
+        for (int i = 0; i < choose.length; i++) { choose[i][0] = 1; for (int j = 1; j <= i; j++) choose[i][j] = (choose[i - 1][j - 1] + choose[i - 1][j]) % m; }
+        long total = 0;
+        int prev = 0;
+        for (int i = 0; i < n; i++) {
+            int top = Character.digit(digits.charAt(i), b), rest = n - 1 - i;
+            for (int d = prev; d < top; d++) total = (total + choose[rest + b - 1 - d][rest]) % m;
+            if (top < prev) return total;
+            prev = top;
+        }
+        return (total + 1) % m;
+    }
+
+    // @problem 3543 Maximum Weighted K-Edge Path
+    // asks: the largest weight below t of a path with exactly k edges in a directed acyclic graph, or -1.
+    // doubt: the table is indexed by edges used, node and weight, filled edge count by edge count, so neither Layer3.tabulate nor Layer5.dfsTopoOrder is called.
+    public static int lc3543MaximumWeightedKEdgePath(int n, int[][] edges, int k, int t) {
+        if (t <= 0) return -1;
+        boolean[][] can = new boolean[n][t];
+        for (int v = 0; v < n; v++) can[v][0] = true;
+        for (int step = 0; step < k; step++) {
+            boolean[][] next = new boolean[n][t];
+            for (int[] e : edges) for (int s = 0; s + e[2] < t; s++) if (can[e[0]][s]) next[e[1]][s + e[2]] = true;
+            can = next;
+        }
+        int best = -1;
+        for (int v = 0; v < n; v++) for (int s = t - 1; s > best; s--) if (can[v][s]) { best = s; break; }
+        return best;
+    }
+
+    // @problem 3553 Minimum Weighted Subgraph With the Required Paths II
+    // asks: for each query of two sources and a destination in a weighted tree, the least total edge weight that links all three.
+    public static long[] lc3553MinimumWeightedSubgraphWithTheRequiredPathsII(int[][] edges, int[][] queries) {
+        int n = edges.length + 1;
+        Layer5.Lifting up = new Layer5.Lifting(Layer2.adjacency(n, edges, false), 0);
+        long[] dist = lc3553RootDistances(n, edges, up);
+        long[] out = new long[queries.length];
+        for (int i = 0; i < queries.length; i++) {
+            int a = queries[i][0], b = queries[i][1], c = queries[i][2];
+            long around = lc3553Between(up, dist, a, b) + lc3553Between(up, dist, b, c) + lc3553Between(up, dist, a, c);
+            out[i] = Layer0.quotient(around, 2L);
+        }
+        return out;
+    }
+    private static long[] lc3553RootDistances(int n, int[][] edges, Layer5.Lifting up) {
+        long[] dist = new long[n];
+        Integer[] order = new Integer[n];
+        for (int i = 0; i < n; i++) order[i] = i;
+        Arrays.sort(order, Comparator.comparingInt(v -> up.depth[v]));
+        long[] parentEdge = new long[n];
+        for (int[] e : edges) { int child = up.depth[e[0]] > up.depth[e[1]] ? e[0] : e[1]; parentEdge[child] = e[2]; }
+        for (int v : order) if (up.depth[v] > 0) dist[v] = dist[up.up[0][v]] + parentEdge[v];
+        return dist;
+    }
+    private static long lc3553Between(Layer5.Lifting up, long[] dist, int a, int b) { return dist[a] + dist[b] - 2 * dist[up.lca(a, b)]; }
+
+    // @problem 3558 Number of Ways to Assign Edge Weights I
+    // asks: in how many ways the edges to a deepest node of a tree rooted at 1 can weigh 1 or 2 so the path cost is odd, modulo a large prime.
+    public static int lc3558NumberOfWaysToAssignEdgeWeightsI(int[][] edges) {
+        int n = edges.length + 1;
+        int depth = Layer5.bfsLevels(Layer2.adjacency(n + 1, edges, false), 1).size() - 1;
+        return (int) Layer2.matPow(new long[][]{{2}}, depth - 1, Layer1.MOD)[0][0];
+    }
+
+    // @problem 3559 Number of Ways to Assign Edge Weights II
+    // asks: for each pair of tree nodes, in how many ways the path's edges can weigh 1 or 2 with an odd total, modulo a large prime.
+    public static int[] lc3559NumberOfWaysToAssignEdgeWeightsII(int[][] edges, int[][] queries) {
+        int n = edges.length + 1;
+        Layer5.Lifting up = new Layer5.Lifting(Layer2.adjacency(n + 1, edges, false), 1);
+        int[] out = new int[queries.length];
+        for (int i = 0; i < queries.length; i++) {
+            int a = queries[i][0], b = queries[i][1];
+            int d = up.depth[a] + up.depth[b] - 2 * up.depth[up.lca(a, b)];
+            out[i] = d == 0 ? 0 : (int) Layer2.matPow(new long[][]{{2}}, d - 1, Layer1.MOD)[0][0];
+        }
+        return out;
+    }
+
+    // @problem 3585 Find Weighted Median Node in Tree
+    // asks: for each path in a weighted tree, the first node from its start where the weight walked reaches at least half the path's total.
+    // doubt: weighted root distances are summed along parents rather than with an array prefix, so Layer3.prefix is not called.
+    public static int[] lc3585FindWeightedMedianNodeInTree(int n, int[][] edges, int[][] queries) {
+        Layer5.Lifting up = new Layer5.Lifting(Layer2.adjacency(n, edges, false), 0);
+        long[] dist = lc3553RootDistances(n, edges, up);
+        int[] out = new int[queries.length];
+        for (int q = 0; q < queries.length; q++) {
+            int u = queries[q][0], v = queries[q][1], c = up.lca(u, v);
+            long total = dist[u] + dist[v] - 2 * dist[c];
+            if (2 * (dist[u] - dist[c]) >= total) {
+                if (total == 0) { out[q] = u; continue; }
+                int x = u;                                     // highest point on u's side still short of half
+                for (int j = up.up.length - 1; j >= 0; j--) {
+                    int y = up.up[j][x];
+                    if (up.depth[y] >= up.depth[c] && 2 * (dist[u] - dist[y]) < total) x = y;
+                }
+                out[q] = up.up[0][x];
+            } else {
+                int x = v;                                     // nearest point to c on v's side already at half
+                for (int j = up.up.length - 1; j >= 0; j--) {
+                    int y = up.up[j][x];
+                    if (up.depth[y] > up.depth[c] && 2 * (dist[u] + dist[y] - 2 * dist[c]) >= total) x = y;
+                }
+                out[q] = x;
+            }
+        }
+        return out;
+    }
+
+    // @problem 3590 Kth Smallest Path XOR Sum
+    // asks: for each query, the k-th smallest distinct root-to-node XOR among the nodes of a subtree, or -1.
+    // doubt: subtree sets are merged smaller into larger in order of depth, and XOR is applied whole rather than bit by bit, so Layer0.bit is not called.
+    public static int[] lc3590KthSmallestPathXorSum(int[] par, int[] vals, int[][] queries) {
+        int n = par.length;
+        List<List<Integer>> kids = new ArrayList<>();
+        for (int i = 0; i < n; i++) kids.add(new ArrayList<>());
+        for (int i = 1; i < n; i++) kids.get(par[i]).add(i);
+        int[] xor = new int[n], order = new int[n];
+        xor[0] = vals[0];
+        int size = 1;
+        for (int t = 0; t < size; t++) for (int c : kids.get(order[t])) { xor[c] = xor[order[t]] ^ vals[c]; order[size++] = c; }
+        List<List<Integer>> asked = new ArrayList<>();
+        for (int i = 0; i < n; i++) asked.add(new ArrayList<>());
+        for (int q = 0; q < queries.length; q++) asked.get(queries[q][0]).add(q);
+        List<Set<Integer>> seen = new ArrayList<>(Collections.nCopies(n, (Set<Integer>) null));
+        List<Layer5.OrderTree> trees = new ArrayList<>(Collections.nCopies(n, (Layer5.OrderTree) null));
+        int[] out = new int[queries.length];
+        for (int t = n - 1; t >= 0; t--) {
+            int v = order[t];
+            if (seen.get(v) == null) { seen.set(v, new HashSet<>()); trees.set(v, new Layer5.OrderTree()); }
+            if (seen.get(v).add(xor[v])) trees.get(v).add(xor[v]);
+            for (int q : asked.get(v)) { int k = queries[q][1]; out[q] = k <= seen.get(v).size() ? trees.get(v).select(k) : -1; }
+            if (v == 0) continue;
+            int p = par[v];
+            if (seen.get(p) == null || seen.get(p).size() < seen.get(v).size()) {
+                Set<Integer> s = seen.get(p); Layer5.OrderTree o = trees.get(p);
+                seen.set(p, seen.get(v)); trees.set(p, trees.get(v));
+                if (s != null) for (int x : s) if (seen.get(p).add(x)) trees.get(p).add(x);
+            } else for (int x : seen.get(v)) if (seen.get(p).add(x)) trees.get(p).add(x);
+        }
+        return out;
+    }
+
     // @problem 3610 Minimum Number of Primes to Sum to Target (premium: number and title only)
+
+    // @problem 3621 Number of Integers With Popcount-Depth Equal to K I
+    // asks: how many numbers from 1 to n need exactly k rounds of taking the count of set bits to reach 1.
+    // doubt: the limit is counted in binary with binomials, since the state is a count of set bits, so the decimal Layer5.countUpTo is not called.
+    public static long lc3621NumberOfIntegersWithPopcountDepthEqualToKI(long n, int k) {
+        if (k == 0) return 1;
+        long[][] choose = new long[64][64];
+        for (int i = 0; i < 64; i++) { choose[i][0] = 1; for (int j = 1; j <= i; j++) choose[i][j] = choose[i - 1][j - 1] + choose[i - 1][j]; }
+        long[] withOnes = new long[64];                 // numbers in 0..n with c ones
+        int ones = 0;
+        for (int b = 62; b >= 0; b--) {
+            if ((n >> b & 1) == 0) continue;
+            for (int c = 0; c <= b; c++) withOnes[ones + c] += choose[b][c];
+            ones++;
+        }
+        withOnes[ones]++;
+        long total = 0;
+        for (int c = 1; c < 64; c++) {
+            int depth = 0;
+            for (int x = c; x != 1; x = Layer2.popCount(x)) depth++;
+            if (depth == k - 1) total += withOnes[c];
+        }
+        return k == 1 ? total - 1 : total;                 // 1 itself has depth 0
+    }
+
+    // @problem 3654 Minimum Sum After Divisible Sum Deletions
+    // asks: the smallest total left after repeatedly deleting stretches whose sum is divisible by k.
+    // doubt: the map holds, for each prefix remainder, the smallest total kept so far rather than a count, so neither Layer5.stretchesWithSum nor Layer3.tabulate is called.
+    public static long lc3654MinimumSumAfterDivisibleSumDeletions(int[] nums, int k) {
+        Map<Long, Long> least = new HashMap<>();
+        long pre = 0, kept = 0;
+        least.put(0L, 0L);
+        for (int x : nums) {
+            pre = (pre + x) % k;
+            kept += x;
+            Long back = least.get(pre);
+            if (back != null) kept = Math.min(kept, back);
+            least.merge(pre, kept, Math::min);
+        }
+        return kept;
+    }
+
+    // @problem 3685 Subsequence Sum After Capping Elements
+    // asks: for each cap x from 1 to n, whether some subsequence of the values, each capped at x, sums to k.
+    // doubt: the subset-sum table grows as the cap passes each value, and capped values are tried by count, so Layer5.subsetSum is not called.
+    public static boolean[] lc3685SubsequenceSumAfterCappingElements(int[] nums, int k) {
+        int n = nums.length;
+        int[] sorted = Layer1.sort(nums.clone());
+        boolean[] reach = new boolean[k + 1];
+        reach[0] = true;
+        boolean[] out = new boolean[n];
+        int used = 0;
+        for (int x = 1; x <= n; x++) {
+            while (used < n && sorted[used] < x) { int v = sorted[used++]; for (int s = k; s >= v; s--) if (reach[s - v]) reach[s] = true; }
+            int capped = n - used;
+            for (int j = 0; j <= capped && (long) j * x <= k; j++) if (reach[k - j * x]) { out[x - 1] = true; break; }
+        }
+        return out;
+    }
 
     // @problem 3929 Minimum Partition Score II (premium: number and title only)
 
@@ -3448,6 +3846,7 @@ public class Layer5Problems {
         checksPart2();
         checksPart3();
         checksPart4();
+        checksPart5();
     }
 
     private static void checksPart1() {
@@ -4029,6 +4428,58 @@ public class Layer5Problems {
         assert lc3489ZeroArrayTransformationIV(new int[]{0, 0}, new int[][]{{0, 1, 1}}) == 0;
         assert lc3490CountBeautifulNumbers(10, 20) == 2;
         assert lc3490CountBeautifulNumbers(1, 15) == 10;
+        assert lc3493PropertiesGraph(new int[][]{{1, 2}, {1, 1}, {3, 4}, {4, 5}, {5, 6}, {7, 7}}, 1) == 3;
+        assert lc3493PropertiesGraph(new int[][]{{1, 2, 3}, {2, 3, 4}, {4, 3, 5}}, 2) == 1;
+        assert lc3493PropertiesGraph(new int[][]{{1, 1}, {1, 1}}, 2) == 2;
+        assert lc3519CountNumbersWithNonDecreasingDigits("23", "28", 8) == 3;
+        assert lc3519CountNumbersWithNonDecreasingDigits("2", "7", 2) == 2;
+        assert lc3519CountNumbersWithNonDecreasingDigits("1", "20", 10) == 18;
+        assert Arrays.equals(lc3532PathExistenceQueriesInAGraphI(2, new int[]{1, 3}, 1, new int[][]{{0, 0}, {0, 1}}), new boolean[]{true, false});
+        assert Arrays.equals(lc3532PathExistenceQueriesInAGraphI(4, new int[]{2, 5, 6, 8}, 2, new int[][]{{0, 1}, {0, 2}, {1, 3}, {2, 3}}), new boolean[]{false, false, true, true});
+        assert Arrays.equals(lc3534PathExistenceQueriesInAGraphII(5, new int[]{1, 8, 3, 4, 2}, 3, new int[][]{{0, 3}, {2, 4}}), new int[]{1, 1});
+        assert Arrays.equals(lc3534PathExistenceQueriesInAGraphII(5, new int[]{5, 3, 1, 9, 10}, 2, new int[][]{{0, 1}, {0, 2}, {2, 3}, {4, 3}}), new int[]{1, 2, -1, 1});
+        assert Arrays.equals(lc3534PathExistenceQueriesInAGraphII(3, new int[]{3, 6, 1}, 1, new int[][]{{0, 0}, {0, 1}, {1, 2}}), new int[]{0, -1, -1});
+        assert lc3543MaximumWeightedKEdgePath(3, new int[][]{{0, 1, 1}, {1, 2, 2}}, 2, 4) == 3;
+        assert lc3543MaximumWeightedKEdgePath(3, new int[][]{{0, 1, 2}, {0, 2, 3}}, 1, 3) == 2;
+        assert lc3543MaximumWeightedKEdgePath(3, new int[][]{{0, 1, 6}, {1, 2, 8}}, 1, 6) == -1;
+        assert Arrays.equals(lc3553MinimumWeightedSubgraphWithTheRequiredPathsII(new int[][]{{0, 1, 2}, {1, 2, 3}, {1, 3, 5}, {1, 4, 4}, {2, 5, 6}}, new int[][]{{2, 3, 4}, {0, 2, 5}}), new long[]{12, 11});
+        assert Arrays.equals(lc3553MinimumWeightedSubgraphWithTheRequiredPathsII(new int[][]{{1, 0, 8}, {0, 2, 7}}, new int[][]{{0, 1, 2}}), new long[]{15});
+        assert lc3558NumberOfWaysToAssignEdgeWeightsI(new int[][]{{1, 2}}) == 1;
+        assert lc3558NumberOfWaysToAssignEdgeWeightsI(new int[][]{{1, 2}, {1, 3}, {3, 4}, {3, 5}}) == 2;
+        assert Arrays.equals(lc3559NumberOfWaysToAssignEdgeWeightsII(new int[][]{{1, 2}}, new int[][]{{1, 1}, {1, 2}}), new int[]{0, 1});
+        assert Arrays.equals(lc3559NumberOfWaysToAssignEdgeWeightsII(new int[][]{{1, 2}, {1, 3}, {3, 4}, {3, 5}}, new int[][]{{1, 4}, {3, 4}, {2, 5}}), new int[]{2, 1, 4});
+        assert lc3562MaximumProfitFromTradingStocksWithDiscounts(2, new int[]{1, 2}, new int[]{4, 3}, new int[][]{{1, 2}}, 3) == 5;
+        assert lc3562MaximumProfitFromTradingStocksWithDiscounts(2, new int[]{3, 4}, new int[]{5, 8}, new int[][]{{1, 2}}, 4) == 4;
+        assert lc3562MaximumProfitFromTradingStocksWithDiscounts(3, new int[]{4, 6, 8}, new int[]{7, 9, 11}, new int[][]{{1, 2}, {1, 3}}, 10) == 10;
+        assert lc3562MaximumProfitFromTradingStocksWithDiscounts(3, new int[]{5, 2, 3}, new int[]{8, 5, 6}, new int[][]{{1, 2}, {2, 3}}, 7) == 12;
+        assert lc3575MaximumGoodSubtreeScore(new int[]{2, 3}, new int[]{-1, 0}) == 8;
+        assert lc3575MaximumGoodSubtreeScore(new int[]{1, 5, 2}, new int[]{-1, 0, 0}) == 15;
+        assert lc3575MaximumGoodSubtreeScore(new int[]{34, 1, 2}, new int[]{-1, 0, 1}) == 42;
+        assert lc3575MaximumGoodSubtreeScore(new int[]{3, 22, 5}, new int[]{-1, 0, 1}) == 18;
+    }
+
+    private static void checksPart5() {
+        assert Arrays.equals(lc3585FindWeightedMedianNodeInTree(2, new int[][]{{0, 1, 7}}, new int[][]{{1, 0}, {0, 1}}), new int[]{0, 1});
+        assert Arrays.equals(lc3585FindWeightedMedianNodeInTree(3, new int[][]{{0, 1, 2}, {2, 0, 4}}, new int[][]{{0, 1}, {2, 0}, {1, 2}}), new int[]{1, 0, 2});
+        assert Arrays.equals(lc3585FindWeightedMedianNodeInTree(5, new int[][]{{0, 1, 2}, {0, 2, 5}, {1, 3, 1}, {2, 4, 3}}, new int[][]{{3, 4}, {1, 2}}), new int[]{2, 2});
+        assert Arrays.equals(lc3590KthSmallestPathXorSum(new int[]{-1, 0, 0}, new int[]{1, 1, 1}, new int[][]{{0, 1}, {0, 2}, {0, 3}}), new int[]{0, 1, -1});
+        assert Arrays.equals(lc3590KthSmallestPathXorSum(new int[]{-1, 0, 1}, new int[]{5, 2, 7}, new int[][]{{0, 1}, {1, 2}, {1, 3}, {2, 1}, {2, 2}}), new int[]{0, 7, -1, 0, -1});
+        assert lc3621NumberOfIntegersWithPopcountDepthEqualToKI(4, 1) == 2;
+        assert lc3621NumberOfIntegersWithPopcountDepthEqualToKI(7, 2) == 3;
+        assert lc3621NumberOfIntegersWithPopcountDepthEqualToKI(1, 0) == 1;
+        assert lc3645MaximumTotalFromOptimalActivationOrder(new int[]{3, 5, 8}, new int[]{2, 1, 3}) == 16;
+        assert lc3645MaximumTotalFromOptimalActivationOrder(new int[]{4, 2, 6}, new int[]{1, 1, 1}) == 6;
+        assert lc3645MaximumTotalFromOptimalActivationOrder(new int[]{4, 1, 5, 2}, new int[]{3, 3, 2, 3}) == 12;
+        assert lc3654MinimumSumAfterDivisibleSumDeletions(new int[]{1, 1, 1}, 2) == 1;
+        assert lc3654MinimumSumAfterDivisibleSumDeletions(new int[]{3, 1, 4, 1, 5}, 3) == 5;
+        assert lc3670MaximumProductOfTwoIntegersWithNoCommonBits(new int[]{1, 2, 3, 4, 5, 6, 7}) == 12;
+        assert lc3670MaximumProductOfTwoIntegersWithNoCommonBits(new int[]{5, 6, 4}) == 0;
+        assert lc3670MaximumProductOfTwoIntegersWithNoCommonBits(new int[]{64, 8, 32}) == 2048;
+        assert Arrays.equals(lc3685SubsequenceSumAfterCappingElements(new int[]{4, 3, 2, 4}, 5), new boolean[]{false, false, true, true});
+        assert Arrays.equals(lc3685SubsequenceSumAfterCappingElements(new int[]{1, 2, 3, 4, 5}, 3), new boolean[]{true, true, true, true, true});
+        assert lc3704CountNoZeroPairsThatSumToN(2) == 1;
+        assert lc3704CountNoZeroPairsThatSumToN(3) == 2;
+        assert lc3704CountNoZeroPairsThatSumToN(11) == 8;
     }
 }
 

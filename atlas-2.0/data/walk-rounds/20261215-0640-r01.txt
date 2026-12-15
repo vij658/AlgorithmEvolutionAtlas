@@ -1,0 +1,23 @@
+# Round 1: memo over what is left, heads of many lists, and windows of fixed length.
+MEANS I-A0533 | Two amounts shrink by one of four fixed serving pairs, each equally likely; memo the chance on the pair of amounts left, and for large amounts the answer is all but one.
+PROBLEM 808 | I-A0533 | anchor | I-W0012 I-L0007 I-L0012 | high | count in units of 25 rounded up, memo the chance on the two amounts left, and stop at 1 once the amount is large
+PROBLEM 3040 | I-L0053 | structure | I-L0061 | high | the state is the pair of ends still in the row; try each of the three possible first scores and memo how many moves keep that score
+MEANS I-A0130 | Merge k sorted chains into one: a heap holds the front node of each chain, so the smallest is always taken next and its successor takes its place.
+PROBLEM 23 | I-A0130 | anchor | I-A0861 | high | a heap of the k front nodes; pairwise merging by halves is the divide and conquer alternative
+MEANS I-A0123 | Walk a linked list in blocks of k nodes, reverse each full block in place and stitch it to the block before; a short last block stays as it is.
+KIND I-A0123 | technique
+PROBLEM 25 | I-A0123 | anchor | I-A0121 | high | count k nodes ahead first; reverse only a full block and link its new head to the previous block's tail
+REVISE I-A0501 | I-W0029 I-L0002 | each later price is paired with the lowest earlier price, and their difference is the profit | only the lowest price so far is needed, not a stored row of running bests from both sides
+MEANS I-A0501 | One buy then one later sell: keep the lowest price seen so far and, at each day, the best of today's price minus that lowest price.
+KIND I-A0501 | problem
+PROBLEM 121 | I-A0501 | anchor | I-L0042 | high | keep the lowest price so far and the best difference
+DECOMPOSE I-A0705 | I-A0008 I-A0704 | the window keeps letter counts, adding the letter that enters and removing the one that leaves, and compares its counts with the pattern's
+MEANS I-A0705 | Find every place a pattern's letters appear in any order: slide a window as long as the pattern, keeping letter counts, and report each start where the counts match.
+KIND I-A0705 | technique
+PROBLEM 438 | I-A0705 | anchor | I-L0043 | high | a window of the pattern's length with 26 letter counts; record every start where the counts equal the pattern's
+PROBLEM 643 | I-A0008 | anchor | I-L0042 I-L0007 | high | best window total of length k, divided by k at the end
+PROBLEM 1176 | I-A0008 | constraint | I-L0005 | medium | premium, title only: each window of k days is compared with a lower and an upper limit to score a point lost or gained
+PROBLEM 1652 | I-A0008 | structure | I-L0030 | high | the row is a circle, so the window of the next or previous k values wraps around by taking places modulo n
+PROBLEM 1876 | I-A0008 | constraint | I-L0005 I-L0010 | high | every window of three letters counts when its three letters differ pairwise
+PROBLEM 1984 | I-A0008 | constraint | I-A0084 I-L0042 | high | sort the scores; any k scores in a row of the sorted list span highest minus lowest, so keep the smallest span
+PROBLEM 2062 | I-W0003 | constraint | I-W0030 I-L0012 | high | the text is short, so grow every stretch from each start, stop at a consonant, and count it when all five vowels have been seen

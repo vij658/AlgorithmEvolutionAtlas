@@ -121,14 +121,14 @@ I-A0119,Sort a nearly sorted array,unknown,2,Searching & Sorting,Selection & Ord
 I-A0120,Minimum swaps to sort,unknown,2,Searching & Sorting,Selection & Order Statistics,D03:A1000-0120,I-A0096,,,
 I-A0121,Reverse list iteratively,technique,3,Linked Lists,Linked List Patterns,D03:A1000-0121,I-L0049|I-L0014,"keep the previous node in a variable; at each node aim its reference back at it, then step forward",,"Walk the list once, aiming each node's reference back at the node before it, so the chain runs the other way."
 I-A0122,Reverse list recursively,unknown,3,Linked Lists,Linked List Patterns,D03:A1000-0122,I-A0121,,,
-I-A0123,Reverse in groups of K,unknown,3,Linked Lists,Linked List Patterns,D03:A1000-0123,I-A0121,,,
+I-A0123,Reverse in groups of K,technique,3,Linked Lists,Linked List Patterns,D03:A1000-0123,I-A0121,,,"Walk a linked list in blocks of k nodes, reverse each full block in place and stitch it to the block before; a short last block stays as it is."
 I-A0124,Reverse between positions,unknown,3,Linked Lists,Linked List Patterns,D03:A1000-0124,I-A0121,,,
 I-A0125,Detect cycle (Floyd),unknown,3,Linked Lists,Linked List Patterns,D03:A1000-0125,I-A0002,,,
 I-A0126,Find cycle start,unknown,3,Linked Lists,Linked List Patterns,D03:A1000-0126,I-A0125,,,
 I-A0127,Middle node slow-fast,unknown,3,Linked Lists,Linked List Patterns,D03:A1000-0127,I-A0002,,,
 I-A0128,Nth node from end,technique,3,Linked Lists,Linked List Patterns,D03:A1000-0128,I-A0002|I-L0049,"send one finger n nodes ahead, then move both together; when the front one runs off the end the back one is n from the end",,"Reach the node n places from the end of a linked list in one pass: a front finger starts n nodes ahead, then both move one step at a time."
 I-A0129,Merge two sorted lists,problem,3,Linked Lists,Linked List Patterns,D03:A1000-0129,I-L0049|I-L0005|I-L0023,"compare the two fronts, hook the smaller onto the result and repeat; transitivity keeps the result in order",,Join two sorted chains into one sorted chain by repeatedly taking the smaller of the two front nodes.
-I-A0130,Merge K sorted lists,problem,3,Linked Lists,Linked List Patterns,D03:A1000-0130,I-A0129|I-A0861,A heap holds the current head of every list so the smallest node is always linked next,,
+I-A0130,Merge K sorted lists,problem,3,Linked Lists,Linked List Patterns,D03:A1000-0130,I-A0129|I-A0861,A heap holds the current head of every list so the smallest node is always linked next,,"Merge k sorted chains into one: a heap holds the front node of each chain, so the smallest is always taken next and its successor takes its place."
 I-A0131,Sort list with merge sort,unknown,3,Linked Lists,Linked List Patterns,D03:A1000-0131,I-A0084|I-A0127|I-A0129,"find the middle with slow and fast pointers, sort each half, then join them with a list merge",,
 I-A0132,Remove duplicates from sorted list,problem,3,Linked Lists,Linked List Patterns,D03:A1000-0132,,,,
 I-A0133,Delete node given only the node,unknown,3,Linked Lists,Linked List Patterns,D03:A1000-0133,,,,
@@ -499,7 +499,7 @@ I-A0497,Hamiltonian cycle count,unknown,7,Dynamic Programming,Bitmask DP,D03:A10
 I-A0498,Sum over subsets (SOS DP),unknown,7,Dynamic Programming,Bitmask DP,D03:A1000-0498,I-A0482|I-A0026,treat each bit as a dimension and take prefix sums one bit at a time,,
 I-A0499,Counting set bit transitions,unknown,7,Dynamic Programming,Bitmask DP,D03:A1000-0499,I-A0809,,,
 I-A0500,Stickers to spell word,problem,7,Dynamic Programming,Bitmask DP,D03:A1000-0500,I-A0809|I-A0381,memo over the mask of target letters still missing and try stickers that cover the first one,,
-I-A0501,Stock buy-sell I,unknown,7,Dynamic Programming,State Machine & Game DP,D03:A1000-0501,I-A0039,,,
+I-A0501,Stock buy-sell I,problem,7,Dynamic Programming,State Machine & Game DP,D03:A1000-0501,I-W0029|I-L0002,"each later price is paired with the lowest earlier price, and their difference is the profit",,"One buy then one later sell: keep the lowest price seen so far and, at each day, the best of today's price minus that lowest price."
 I-A0502,Stock with cooldown,unknown,7,Dynamic Programming,State Machine & Game DP,D03:A1000-0502,I-A0506,,,
 I-A0503,Stock with fee,unknown,7,Dynamic Programming,State Machine & Game DP,D03:A1000-0503,I-A0506,,,
 I-A0504,Stock with at most K transactions,unknown,7,Dynamic Programming,State Machine & Game DP,D03:A1000-0504,I-A0505,,,
@@ -531,7 +531,7 @@ I-A0529,Partition numbers,unknown,7,Dynamic Programming,Counting & Probability D
 I-A0530,Derangements,unknown,7,Dynamic Programming,Counting & Probability DP,D03:A1000-0530,I-A0381,,,
 I-A0531,Bell numbers,unknown,7,Dynamic Programming,Counting & Probability DP,D03:A1000-0531,I-A0528,,,
 I-A0532,Dice probability,unknown,7,Dynamic Programming,Counting & Probability DP,D03:A1000-0532,I-A0381,,,
-I-A0533,Soup servings,problem,7,Dynamic Programming,Counting & Probability DP,D03:A1000-0533,I-A0532,,,
+I-A0533,Soup servings,problem,7,Dynamic Programming,Counting & Probability DP,D03:A1000-0533,I-A0532,,,"Two amounts shrink by one of four fixed serving pairs, each equally likely; memo the chance on the pair of amounts left, and for large amounts the answer is all but one."
 I-A0534,Random walk probability,unknown,7,Dynamic Programming,Counting & Probability DP,D03:A1000-0534,I-A0955|I-A0381,spread probability over positions one step at a time instead of simulating walks,,
 I-A0535,Knight dialer,problem,7,Dynamic Programming,Counting & Probability DP,D03:A1000-0535,I-A0381,,,
 I-A0536,Count vowel permutations,unknown,7,Dynamic Programming,Counting & Probability DP,D03:A1000-0536,I-A0381,,,
@@ -703,7 +703,7 @@ I-A0701,Reverse words,unknown,11,Strings,String Manipulation,D03:A1000-0701,,,,
 I-A0702,Valid palindrome,problem,11,Strings,String Manipulation,D03:A1000-0702,I-A0001|I-L0017|I-L0005,"compare the ends moving inward, skipping what is not a letter or digit and ignoring case",,"A text reads the same both ways when its first and last letters match, then the next pair inward, and so on."
 I-A0703,Longest common prefix,problem,11,Strings,String Manipulation,D03:A1000-0703,I-L0032|I-L0005|I-L0012,"the scan runs over positions, comparing every string there, and stops at the first mismatch or the end of the shortest",,Find the longest start shared by several strings: compare them letter by letter from the front and stop at the first place where any of them differs or ends.
 I-A0704,Anagram check,technique,11,Strings,String Manipulation,D03:A1000-0704,I-A0643|I-L0005,"count each row's items, then compare the two tables box by box",,Two rows hold the same items in some order exactly when every item occurs the same number of times in both.
-I-A0705,Anagram search with sliding window,unknown,11,Strings,String Manipulation,D03:A1000-0705,,,,
+I-A0705,Anagram search with sliding window,technique,11,Strings,String Manipulation,D03:A1000-0705,I-A0008|I-A0704,"the window keeps letter counts, adding the letter that enters and removing the one that leaves, and compares its counts with the pattern's",,"Find every place a pattern's letters appear in any order: slide a window as long as the pattern, keeping letter counts, and report each start where the counts match."
 I-A0706,String compression,problem,11,Strings,String Manipulation,D03:A1000-0706,I-W0015|I-L0032,scan the text run by run and write each run as its length and its letter,,Shorten a text by writing each run of one repeated letter as the letter and how many times it repeats.
 I-A0707,Zigzag conversion,problem,11,Strings,String Manipulation,D03:A1000-0707,,,,
 I-A0708,Integer to Roman,problem,11,Strings,String Manipulation,D03:A1000-0708,,,,

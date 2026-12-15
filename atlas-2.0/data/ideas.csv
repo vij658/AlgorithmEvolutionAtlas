@@ -30,7 +30,7 @@ I-A0028,Car pooling via difference array,problem,1,Array Manipulation,Prefix Sum
 I-A0029,Meeting rooms sweep line,unknown,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0029,I-A0027|I-A0111,sort start and end events by time and keep a running count of open meetings,,
 I-A0030,Merge intervals,problem,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0030,,,,
 I-A0031,Insert interval,problem,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0031,I-A0030,,,
-I-A0032,Interval list intersection,unknown,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0032,I-A0019,,,
+I-A0032,Interval list intersection,technique,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0032,I-A0019,,,"Intersect two sorted lists of separate intervals: keep a finger in each, output the overlap of the two current intervals, and advance the one that ends first."
 I-A0033,Non-overlapping intervals removal,unknown,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0033,I-A0118,,,
 I-A0034,Minimum arrows to burst balloons,unknown,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0034,I-A0118,,,
 I-A0035,Employee free time,problem,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0035,I-A0030,,,

@@ -1,0 +1,14 @@
+# Round 3: running totals and runs stored at every place, and the twos and fives behind trailing zeros.
+BLOCK new:trailing-zeros | trailing zeros of a product | idea | I-L0040 I-L0018 I-L0003 | a zero at the end is a factor of ten, and ten is two times five, so the zeros are the fewer of the twos and fives | The number of zeros at the end of a product is the smaller of how many factors of two and how many factors of five its pieces hold together.
+PROBLEM 2100 | I-W0015 | structure | I-A0039 | high | store the length of the falling run ending at each day from the left and of the rising run from the right; a day is good when both reach the time
+PROBLEM 2121 | I-A0021 | constraint | I-A0654 I-L0003 | high | group the positions of each value; within a group the gaps to the left add up to position times count minus the left total, and the same on the right
+PROBLEM 2155 | I-L0029 | combo | I-L0042 I-L0033 | high | the score at each split is zeros so far plus ones left; keep the best score and every split that reaches it
+PROBLEM 2219 | I-L0029 | combo | I-L0042 | medium | premium, title only: at each place the score is the better of the total up to it and the total from it, both from running totals; keep the best
+PROBLEM 2245 | I-A0021 | structure | new:trailing-zeros I-L0044 I-L0042 | high | count the twos and fives in each cell; running totals along every row and column give each arm of a cornered path, so try the four turns at every cell
+PROBLEM 2256 | I-A0021 | constraint | I-L0004 I-L0042 | high | at each place compare the rounded-down average of the front with that of the back, both from running totals, and keep the smallest gap
+PROBLEM 2270 | I-L0029 | constraint | I-L0006 | high | the left total is a running total and the right total is the whole minus it; the totals need a wide integer
+PROBLEM 2391 | I-A0021 | constraint | I-L0033 | high | every unit of garbage costs a minute, and each truck also drives to the last house that holds its kind, which is a running total of travel times
+PROBLEM 2420 | I-W0015 | structure | I-A0039 | high | the same as robbing the bank on good days: a falling run of length k ending just before and a rising run of length k starting just after
+PROBLEM 2438 | I-A0021 | structure | I-L0008 I-A0753 I-L0030 | high | the powers are the set bits of n, so a product over a stretch is two to the sum of their exponents, kept as running totals and raised by fast power modulo the prime
+PROBLEM 2489 | I-A0022 | constraint | I-L0003 | medium | premium, title only: score each zero and one so that a stretch with the right ratio adds to zero, then count the earlier equal running totals
+PROBLEM 2559 | I-A0021 | constraint | I-L0010 | high | mark the words that start and end with a vowel, keep a running count, and answer each range with two lookups

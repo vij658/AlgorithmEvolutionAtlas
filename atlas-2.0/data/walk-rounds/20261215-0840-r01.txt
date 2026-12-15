@@ -1,0 +1,12 @@
+PROBLEM 2440 | I-A0183 | structure | I-W0002 | high | for each divisor of the total as the target piece sum, a postorder walk returns each subtree's leftover sum and cuts whenever it reaches the target exactly
+PROBLEM 2449 | I-W0036 | structure | I-L0026 | high | odd and even values stay apart; sort each group in both arrays, pair them in order, and add the positive gaps divided by two
+PROBLEM 2459 | I-A0120 | structure | I-L0042 | medium | title only (premium): follow the cycles of where each item must go; a cycle holding the empty space costs its length minus one, others cost one more, for both end positions
+PROBLEM 2472 | I-A0118 | combo | I-A0716 | high | only palindromes of length k or k plus one are needed; scan from the left and take the first one that ends earliest after the last cut
+PROBLEM 2479 | I-A0725 | combo | I-A0183 | medium | title only (premium): compute subtree sums in postorder, then walk again and match each subtree's sum against a trie of sums of subtrees already finished elsewhere
+PROBLEM 2499 | I-A0643 | structure | I-L0033 | medium | the places where both arrays match must be swapped among themselves; if one value fills more than half of them, add the cheapest other places that hold neither that value
+PROBLEM 2528 | I-A0071 | combo | I-A0027 | high | binary search the minimum power; check by sweeping left to right and, when a city falls short, adding stations as far right as still reach it, tracked with a difference array
+PROBLEM 2551 | I-W0036 | structure | I-L0001 | high | each cut adds the two values beside it, so sort the neighbour sums and take the k minus 1 largest minus the k minus 1 smallest
+PROBLEM 2561 | I-A0643 | combo | I-W0036 | high | every fruit must have an even total; the extra copies of each basket are swapped cheapest with dearest, each costing the smaller value or twice the global smallest
+PROBLEM 2589 | I-W0036 | structure | I-L0043 | high | sort tasks by end; count the seconds already on in a task's window and switch on the missing ones as late as possible
+PROBLEM 2604 | I-A0071 | structure | I-W0036 | medium | title only (premium): binary search the time; sort hens and grains and let each hen, in order, eat the leftmost grains it can reach and return from in time
+PROBLEM 2663 | I-L0028 | structure | I-L0005 I-L0012 | high | from the last letter go back raising letters until one fits with the two before it, then fill the rest with the smallest letters that avoid palindromes of length two or three

@@ -231,4 +231,4 @@ The orders preorder, inorder and postorder for walking a tree were named and tre
 
 ## The hook
 
-The office's database logs every change to the volunteers' records, a million updates in the order they were made: each says *set boxes 300 to 700 to Tuesday*, or similar, and a later update overwrites an earlier one. The office wants the final value of each of 100,000 boxes. Replaying every update from the first touches hundreds of millions of boxes. What if we read the log backwards, from the last update to the first?
+The volunteers' rota for next year is a grid, 1,000 volunteers by 365 days, each box holding the hours that volunteer works that day. The office's system logs a million changes in the order they were made, each setting a whole volunteer's row or a whole day's column to a number of hours, and a later change overwrites an earlier one. The office wants the total hours on the final rota. Replaying every change from the first writes hundreds of millions of boxes. What if we read the log backwards, from the last change to the first?

@@ -1,0 +1,16 @@
+MEANS I-A0225 | The longest path in a tree whose nodes all share one value: each node returns its longest same-value arm, and two arms joined at a node make a path.
+MEANS I-A0143 | A stack that can also find and remove its largest item, kept beside a sorted structure so both ends of the job stay fast.
+MEANS I-A0216 | Cut a search tree down to the values in a range: a node outside the range is replaced by its trimmed child on the side toward the range.
+KIND I-A0216 | problem
+PROBLEM 665 | I-L0032 | constraint | I-L0005 | high | at the first drop, lower the earlier value or raise the later one, whichever keeps order, and allow only one drop
+PROBLEM 669 | I-A0216 | anchor | I-A0183 | high | trim the children first; a node below the range is replaced by its trimmed right side, above it by its left
+PROBLEM 671 | I-A0182 | constraint | I-L0042 | high | the root is the smallest; visit nodes and keep the smallest value larger than it
+PROBLEM 674 | I-W0015 | anchor | I-L0042 | high | length of the current rising run, reset when it breaks, keeping the best
+PROBLEM 682 | I-L0047 | anchor | I-L0001 | high | push scores, pop for a cancel, and push sums or doubles from the top
+PROBLEM 687 | I-A0225 | anchor | I-A0183 | high | each node returns its longest same-value arm down; join two arms through the node for the best path
+PROBLEM 693 | I-L0008 | anchor | I-W0030 | high | xor the number with itself shifted by one; the result must be all ones
+PROBLEM 696 | I-W0015 | combo | I-L0042 | high | lengths of runs of equal bits; each neighbouring pair of runs adds the smaller length
+PROBLEM 716 | I-A0143 | anchor | I-W0039 | medium | a stack beside a sorted structure of values with positions, so the largest can be removed from anywhere
+PROBLEM 734 | I-A0654 | anchor | I-L0005 | medium | title only: store similar pairs in a hash set and check each pair of words is equal or listed
+PROBLEM 747 | I-L0042 | anchor | I-L0005 | high | find the largest and second largest, then compare the largest with twice the second
+PROBLEM 760 | I-A0654 | anchor | I-L0033 | medium | title only: map each value of the second row to a position, then read off each value of the first

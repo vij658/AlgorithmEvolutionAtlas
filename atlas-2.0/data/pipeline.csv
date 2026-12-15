@@ -1294,3 +1294,12 @@ date,idea_id,stage,result,pack_hash,tokens_est,session,note
 2026-12-15,I-A0716,skeleton,ok,,0,walk,walk: parents set
 2026-12-15,I-A0642,skeleton,ok,,0,walk,walk: parents set
 2026-12-15,I-A0706,skeleton,ok,,0,walk,walk: parents set
+2026-12-14,I-L0057,skeleton,ok,,0,walk-lead,walk: new block
+2026-12-14,I-L0058,skeleton,ok,,0,walk-lead,walk: new block
+2026-12-14,I-A0062,skeleton,ok,,0,walk-lead,"walk: revised: searching for an item is the special case of finding where a test flips, and the flip form also answers where a"
+2026-12-14,I-A0071,skeleton,ok,,0,walk-lead,walk: revised: the array is gone: the range is the set of candidate answers and the lower bound loop runs on a check function
+2026-12-14,I-A0070,skeleton,ok,,0,walk-lead,"walk: revised: the square root is the largest number whose square fits, which is the answer to a yes-or-no test over a range o"
+2026-12-14,I-A0068,skeleton,ok,,0,walk-lead,"walk: revised: the rotation makes the row two sorted runs, and the first yes of that test is the start of the lower run"
+2026-12-14,I-A0065,skeleton,ok,,0,walk-lead,"walk: revised: the rotated row is two sorted pieces, and the minimum finder says where they join"
+2026-12-14,I-A0067,skeleton,ok,,0,walk-lead,walk: revised: the kept half always holds a peak by induction: climbing either ends at the edge or turns down at a peak
+2026-12-14,I-A0803,skeleton,ok,,0,walk-lead,"walk: revised: the cancelling itself is a separate fact worth knowing on its own, and the old parents only named its ingredien"

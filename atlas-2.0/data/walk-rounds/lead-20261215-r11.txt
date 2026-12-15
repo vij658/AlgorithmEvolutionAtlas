@@ -1,0 +1,41 @@
+# Binary search, one idea at a time: a yes-or-no test that flips once.
+BLOCK new:monotone-predicate | monotone predicate | idea | I-L0023 I-L0010 | the test and the order agree: moving right can only turn no into yes, never back | A yes-or-no test along an ordered range that says no up to one point and yes from there on, never flipping back; the point where it flips is what a search can find.
+BLOCK new:xor-cancels | xor cancels itself | idea | I-L0008 I-L0020 | a value xored with itself is zero and xor can be regrouped, so equal values meet and vanish whatever the order | Combining a value with itself by xor gives zero and zero changes nothing, so in a long xor every value that appears twice disappears and only the unpaired ones are left.
+KIND I-A0062 | technique
+MEANS I-A0062 | The first position in a sorted row whose value is not less than the target, which is also where a missing target would go; found by halving on that test.
+REVISE I-A0062 | I-A0061 new:monotone-predicate | run the halving loop on the test is this value at least the target, and keep the first place that says yes | searching for an item is the special case of finding where a test flips, and the flip form also answers where a missing item belongs
+KIND I-A0063 | technique
+MEANS I-A0063 | The first position in a sorted row whose value is greater than the target; with the lower bound it brackets every copy of the target.
+KIND I-A0064 | problem
+MEANS I-A0064 | Where a target first and last appears in a sorted row that may repeat values: the lower bound, and the upper bound minus one.
+MEANS I-A0069 | Where a target belongs in a sorted row, whether or not it is already there: the lower bound.
+KIND I-A0071 | technique
+MEANS I-A0071 | Search over the possible answers instead of over a row: halve the range of candidates by asking whether the middle one is enough, and keep the smallest that is.
+REVISE I-A0071 | I-A0062 new:monotone-predicate | the yes-or-no test is a whole check of whether a candidate is enough, and more budget never hurts, so the test flips once | the array is gone: the range is the set of candidate answers and the lower bound loop runs on a check function
+KIND I-A0070 | technique
+MEANS I-A0070 | The whole-number square root of n, found by halving the range from zero to n on the test whether the middle value squared is more than n.
+REVISE I-A0070 | I-A0071 | the range is zero to n and the test is whether the middle squared is more than n | the square root is the largest number whose square fits, which is the answer to a yes-or-no test over a range of candidates
+MEANS I-A0072 | The slowest eating speed that finishes every pile within the hours allowed: halve on the speed, and a speed works if the hours its piles need add up to no more than the limit.
+MEANS I-A0073 | Cut a row into at most m pieces so that the largest piece sum is as small as possible: halve on that largest sum, and a value works if a left-to-right greedy cut needs at most m pieces.
+KIND I-A0068 | problem
+MEANS I-A0068 | The smallest value in a sorted row that was rotated by an unknown amount: halve on the test whether the middle is at most the last value, which says no left of the turning point and yes from it on.
+REVISE I-A0068 | I-A0062 | the test is whether a value is at most the last one, which is no before the turning point and yes from it on | the rotation makes the row two sorted runs, and the first yes of that test is the start of the lower run
+KIND I-A0065 | problem
+MEANS I-A0065 | Find a value in a sorted row that was rotated around a hidden turning point: find the turning point by halving, then search the right piece as an ordinary sorted row.
+REVISE I-A0065 | I-A0068 I-A0061 | find where the rotation starts, then run the ordinary search on the one piece that can hold the target | the rotated row is two sorted pieces, and the minimum finder says where they join
+MEANS I-A0067 | Find any position whose value is larger than both neighbours: compare the middle with its right neighbour and keep the side that must hold a peak.
+REVISE I-A0067 | I-A0061 I-L0022 | if the middle is smaller than its right neighbour a peak lies to the right, otherwise at or to the left | the kept half always holds a peak by induction: climbing either ends at the edge or turns down at a peak
+PROBLEM 278 | I-A0062 | anchor | new:monotone-predicate | high | the versions are no up to the first bad one and yes from there on, so the first yes is found by halving
+PROBLEM 35 | I-A0069 | anchor | | high | the first index whose value is at least the target is both the match and the insert point
+PROBLEM 34 | I-A0064 | anchor | I-A0063 | high | the first position is the lower bound, the last is the upper bound minus one
+PROBLEM 744 | I-A0063 | anchor | I-L0017 | high | the first letter greater than the target, and wrapping to the first letter when none is
+PROBLEM 1011 | I-A0071 | anchor | I-L0033 I-L0025 | high | halve on the ship capacity; a capacity works if packing the loads in order into days never exceeds the days allowed
+PROBLEM 875 | I-A0072 | anchor | I-W0012 I-L0025 | high | halve on the eating speed; hours needed is the sum over piles of the pile divided by the speed rounded up
+PROBLEM 410 | I-A0073 | anchor | I-L0033 I-L0025 | high | halve on the largest piece sum; the greedy cut counts how many pieces that sum forces
+PROBLEM 153 | I-A0068 | anchor | | high | compare the middle with the last value to tell which side of the turning point it is on
+PROBLEM 33 | I-A0065 | anchor | | high | find the turning point, then search the sorted piece that can hold the target
+PROBLEM 162 | I-A0067 | anchor | | high | follow the rising side, since a peak must lie that way
+PROBLEM 852 | I-A0067 | constraint | | high | the row rises then falls exactly once, so the peak is the one place the slope turns
+PROBLEM 74 | I-A0061 | structure | I-L0044 I-L0004 I-L0045 | high | number the cells row by row so the grid is one sorted row, then split the middle index into row and column with a division and its remainder
+PROBLEM 1482 | I-A0071 | constraint | I-L0033 | high | halve on the days; a day count works if scanning the row finds enough runs of k adjacent bloomed flowers
+REVISE I-A0803 | new:xor-cancels I-L0033 | xor all the values in one pass and the pairs cancel, leaving the single one | the cancelling itself is a separate fact worth knowing on its own, and the old parents only named its ingredients

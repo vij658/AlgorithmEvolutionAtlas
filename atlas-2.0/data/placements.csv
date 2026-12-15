@@ -4114,3 +4114,15 @@ problem_id,idea_id,delta,also_needs,confidence,by
 734,I-A0654,anchor,I-L0005,medium,walk
 747,I-L0042,anchor,I-L0005,high,walk
 760,I-A0654,anchor,I-L0033,medium,walk
+766,I-L0044,anchor,I-L0005,high,walk
+771,I-L0043,anchor,I-L0033,high,walk
+800,I-L0004,anchor,I-L0018,medium,walk
+804,I-A0654,anchor,I-L0043,high,walk
+806,I-L0028,anchor,I-L0043,high,walk
+824,I-L0032,anchor,I-L0009,high,walk
+830,I-W0015,anchor,I-L0005,high,walk
+836,I-W0018,anchor,I-L0010,high,walk
+840,I-L0044,combo,I-L0001,high,walk
+844,I-L0047,anchor,I-L0005,high,walk
+859,I-A0643,combo,I-L0005,high,walk
+860,I-L0025,anchor,I-L0009,high,walk

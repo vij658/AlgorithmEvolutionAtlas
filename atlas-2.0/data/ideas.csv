@@ -593,7 +593,7 @@ I-A0591,Matchsticks to square (backtrack),unknown,8,Backtracking,Constraint Sear
 I-A0592,Remove invalid parentheses,problem,8,Backtracking,Constraint Search,D03:A1000-0592,,,,
 I-A0593,Unique paths III,problem,8,Backtracking,Constraint Search,D03:A1000-0593,,,,
 I-A0594,Android unlock patterns,problem,8,Backtracking,Constraint Search,D03:A1000-0594,I-W0027|I-L0043,"backtrack over keys, allowed to jump over a key only when that middle key is already used, read from a table of middle keys",,"Count unlock patterns on a 3 by 3 pad: backtracking where a move that passes over a key needs that key used, with symmetry to cut the work."
-I-A0595,Crossword fill,unknown,8,Backtracking,Constraint Search,D03:A1000-0595,,,,
+I-A0595,Crossword fill,technique,8,Backtracking,Constraint Search,D03:A1000-0595,I-L0044|I-L0032|I-L0005,"try the word in every gap of a row or column that is bounded by walls or edges, reading both ways, and compare letter by letter",,"Place a word on a board of open, blocked and lettered cells: find each run of open cells between walls whose length matches, then check every letter fits in one direction or the other."
 I-A0596,Magic square search,unknown,8,Backtracking,Constraint Search,D03:A1000-0596,,,,
 I-A0597,Zebra puzzle CSP,unknown,8,Backtracking,Constraint Search,D03:A1000-0597,,,,
 I-A0598,Exact cover (Algorithm X),unknown,8,Backtracking,Constraint Search,D03:A1000-0598,,,,

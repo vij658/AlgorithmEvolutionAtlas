@@ -1130,10 +1130,10 @@ problem_id,idea_id,delta,also_needs,confidence,by
 2015,I-A0029,structure,,high,duet-job-3
 2016,I-A0501,structure,I-L0005,high,walk
 2017,I-A0021,combo,I-L0042,high,walk
-2018,I-A0595,structure,,medium,duet-job-3
+2018,I-A0595,anchor,I-L0044,high,walk
 2019,I-A0825,structure,,high,duet-job-3
 2021,I-A0029,constraint,,high,duet-job-3
-2023,I-A0641,structure,,medium,duet-job-3
+2023,I-A0641,combo,I-A0643,high,walk
 2024,I-A0017,constraint,,high,walk
 2025,I-A0022,constraint,I-A0643|I-L0042,high,walk
 2030,I-A0630,constraint,,high,duet-job-3
@@ -1148,12 +1148,12 @@ problem_id,idea_id,delta,also_needs,confidence,by
 2040,I-A0105,structure,,high,duet-job-3
 2044,I-A0561,constraint,I-L0008,high,walk
 2045,I-A0297,structure,,medium,duet-job-3
-2049,I-A0183,structure,,high,duet-job-3
+2049,I-A0183,combo,I-L0003|I-L0042,high,walk
 2050,I-A0308,anchor,I-A0301,high,walk
 2053,I-A0648,structure,I-L0012,high,walk
 2054,I-A0605,structure,,high,duet-job-3
 2055,I-A0021,combo,I-A0039,high,walk
-2059,I-A0277,structure,,high,duet-job-3
+2059,I-A0277,anchor,I-L0008,high,walk
 2062,I-A0009,structure,,medium,duet-job-3
 2063,I-A0160,structure,,medium,duet-job-3
 2064,I-A0071,constraint,I-W0012,high,walk
@@ -1161,7 +1161,7 @@ problem_id,idea_id,delta,also_needs,confidence,by
 2067,I-A0008,combo,I-A0643,medium,walk
 2070,I-A0063,combo,I-W0036|I-L0042,high,walk
 2071,I-A0071,combo,I-W0039,high,walk
-2074,I-A0123,constraint,,high,duet-job-3
+2074,I-A0123,constraint,I-L0026,high,walk
 2076,I-A0321,constraint,,high,walk
 2077,I-A0364,structure,,medium,duet-job-3
 2080,I-A0061,structure,,high,duet-job-3
@@ -4541,3 +4541,10 @@ problem_id,idea_id,delta,also_needs,confidence,by
 1962,I-W0037,anchor,I-L0004,high,walk
 1975,I-L0026,combo,I-L0042,high,walk
 1980,I-L0045,anchor,I-L0008,high,walk
+1993,I-A0261,combo,I-L0043|I-L0052,high,walk
+2028,I-L0025,combo,I-L0004|I-L0009,high,walk
+2029,I-L0030,combo,I-A0643|I-L0026,medium,walk
+2038,I-W0015,anchor,I-L0025,high,walk
+2043,I-L0043,anchor,I-L0009,high,walk
+2058,I-L0049,anchor,I-L0042|I-L0005,high,walk
+2061,I-L0028,anchor,I-L0044,medium,walk

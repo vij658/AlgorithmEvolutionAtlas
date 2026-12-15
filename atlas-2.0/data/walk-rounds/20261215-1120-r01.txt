@@ -1,0 +1,15 @@
+DECOMPOSE I-A0595 | I-L0044 I-L0032 I-L0005 | try the word in every gap of a row or column that is bounded by walls or edges, reading both ways, and compare letter by letter
+MEANS I-A0595 | Place a word on a board of open, blocked and lettered cells: find each run of open cells between walls whose length matches, then check every letter fits in one direction or the other.
+KIND I-A0595 | technique
+PROBLEM 1993 | I-A0261 | combo | I-L0043 I-L0052 | high | keep who locked each node; upgrade walks up to check no ancestor is locked and down to find and clear locked descendants
+PROBLEM 2018 | I-A0595 | anchor | I-L0044 | high | try each slot bounded by walls or edges, forward and reversed, letting open cells take any letter
+PROBLEM 2023 | I-A0641 | combo | I-A0643 | high | count each string, then for each split of the target pair the prefix count with the suffix count
+PROBLEM 2028 | I-L0025 | combo | I-L0004 I-L0009 | high | the missing rolls must add to the total minus the known sum; if that fits between n and 6n, spread it evenly
+PROBLEM 2029 | I-L0030 | combo | I-A0643 I-L0026 | medium | only remainders mod 3 matter; the winner depends on the counts of ones and twos and whether the zero count is even
+PROBLEM 2038 | I-W0015 | anchor | I-L0025 | high | each run of a colour gives length minus two moves; Alice wins when her total moves exceed Bob's
+PROBLEM 2043 | I-L0043 | anchor | I-L0009 | high | keep balances in an array by account number and check the account and the balance before each change
+PROBLEM 2049 | I-A0183 | combo | I-L0003 I-L0042 | high | subtree sizes from children up; removing a node leaves its child parts and the rest, so multiply their sizes
+PROBLEM 2058 | I-L0049 | anchor | I-L0042 I-L0005 | high | walk with the previous value, note the first and last critical place and the smallest gap between neighbours
+PROBLEM 2059 | I-A0277 | anchor | I-L0008 | high | breadth-first over values, stepping by add, subtract and xor; reaching the goal or leaving the range ends a path
+PROBLEM 2061 | I-L0028 | anchor | I-L0044 | medium | title only: move the robot and turn at walls, counting new cells until a position and direction repeats
+PROBLEM 2074 | I-A0123 | constraint | I-L0026 | high | groups grow one at a time; reverse a group only when its actual length is even, including the last one

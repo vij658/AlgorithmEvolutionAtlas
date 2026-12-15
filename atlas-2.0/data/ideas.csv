@@ -741,7 +741,7 @@ I-A0739,Lexicographic numbers with trie,unknown,11,Strings,Tries & Text Structur
 I-A0740,Map sum pairs,problem,11,Strings,Tries & Text Structures,D03:A1000-0740,,,,
 I-A0741,Euclid's GCD,technique,12,Math & Number Theory,Number Theory,D03:A1000-0741,I-L0040|I-L0004|I-L0011,"replace (a, b) by (b, a mod b): the same common divisors, smaller numbers, until the remainder is zero",,"The greatest common divisor of a and b is the same as that of b and a mod b, so keep replacing the pair until the remainder is zero."
 I-A0742,Extended Euclid,unknown,12,Math & Number Theory,Number Theory,D03:A1000-0742,,,,
-I-A0743,LCM,unknown,12,Math & Number Theory,Number Theory,D03:A1000-0743,,,,
+I-A0743,LCM,technique,12,Math & Number Theory,Number Theory,D03:A1000-0743,I-A0741|I-L0003|I-L0004,"the product of a and b counts their shared factors twice, so divide it once by the gcd",,"The smallest number that both a and b divide: a times b divided by their greatest common divisor, best done as a divided by the gcd, then times b."
 I-A0744,Sieve of Eratosthenes,technique,12,Math & Number Theory,Number Theory,D03:A1000-0744,I-L0041|I-L0015|I-L0011,"a prime's multiples are not prime, so cross them out by stepping; what is never crossed out is prime",,List the primes up to n by crossing out the multiples of each prime in turn; whatever is never crossed out is prime.
 I-A0745,Segmented sieve,unknown,12,Math & Number Theory,Number Theory,D03:A1000-0745,,,,
 I-A0746,Linear sieve,unknown,12,Math & Number Theory,Number Theory,D03:A1000-0746,,,,

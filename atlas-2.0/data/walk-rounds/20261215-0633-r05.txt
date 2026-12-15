@@ -1,0 +1,16 @@
+# Round 5: newer running-total problems, runs stored from both ends, the gcd and lcm of what is left, and components on a sorted line.
+DECOMPOSE I-A0743 | I-A0741 I-L0003 I-L0004 | the product of a and b counts their shared factors twice, so divide it once by the gcd
+MEANS I-A0743 | The smallest number that both a and b divide: a times b divided by their greatest common divisor, best done as a divided by the gcd, then times b.
+KIND I-A0743 | technique
+PROBLEM 3096 | I-L0029 | constraint | I-L0033 | high | a playable level is worth plus one and a closed one minus one; take the first split, leaving at least one level, where the running total beats the total minus it
+PROBLEM 3152 | I-A0021 | constraint | I-L0026 | high | count, as a running total, the neighbouring pairs with the same parity; a query is special when no such pair lies inside it
+PROBLEM 3153 | I-A0643 | combo | I-L0027 I-W0003 | high | the numbers have the same length, so for each digit place count the ten digits; pairs that differ there are all pairs minus the pairs that share a digit
+PROBLEM 3334 | I-A0741 | combo | I-A0743 I-L0042 | high | try leaving out each item in turn, or none, and take the gcd times the lcm of the rest; the row is short, and running gcds and lcms from both ends would do it in one pass
+PROBLEM 3361 | I-A0021 | structure | I-L0030 I-L0005 | high | running totals of the forward and backward costs around the alphabet, read twice to wrap; each letter takes the cheaper direction
+PROBLEM 3532 | I-A0264 | structure | I-A0021 | high | the values are sorted, so the linked groups are runs with no gap above the limit; a running count of such gaps names each node's group
+PROBLEM 3540 | I-A0021 | constraint | I-L0030 | low | premium, title only: guessed as houses on a loop with times in both directions, where each move takes the cheaper way round from running totals; please re-walk from the statement
+PROBLEM 3598 | I-A0039 | combo | I-A0703 | high | find the common prefix of every neighbouring pair; removing one word drops two pairs and adds one, so use the best pair from the left and from the right plus the new pair
+PROBLEM 3728 | I-A0022 | structure | I-A0654 | high | a stable stretch has equal ends whose value equals the sum between them; key the table by the end value together with the running total, and add each left end only once it is two places behind
+PROBLEM 3737 | I-W0003 | constraint | I-L0025 | high | the row is short, so grow every stretch from each start while counting the target; the larger version counts plus one and minus one totals instead
+PROBLEM 3738 | I-W0015 | structure | I-A0039 | high | store the rising run ending at each place and starting at each place; replacing one item joins the run before it to the run after it when they fit, otherwise extends one of them by one
+PROBLEM 3756 | I-A0021 | structure | I-L0034 I-L0030 I-A0753 | high | keep a running number built from the non-zero digits modulo the prime, their count and the digit sum; a range's number is the later value less the earlier value shifted by the right power of ten

@@ -39,7 +39,7 @@ I-A0037,Prefix product excluding self,technique,1,Array Manipulation,Prefix Sums
 I-A0038,Prefix XOR queries,technique,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0038,I-A0021|I-A0803,XOR undoes itself so two prefix values XORed give the range in between,,Answer xor over any stretch from a table of running xors: xoring the value up to its end with the value just before it leaves only the stretch.
 I-A0039,Running max/min arrays,technique,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0039,I-L0042|I-L0015|I-L0032,"write the running best into a box at every place, in a pass from each end",,"Store at every place the largest (or smallest) item seen so far, once from the left and once from the right, so any place can ask about everything on either side."
 I-A0040,Maximum subarray (Kadane),technique,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0040,I-L0042|I-L0025,"the running sum is dropped and restarted whenever it falls below zero, and the running best keeps the largest it reached",,Find the largest sum of a stretch in one pass: the best sum ending here is the item alone or the item added to the best ending just before; keep the overall best.
-I-A0041,Cyclic sort,unknown,1,Array Manipulation,In-place & Matrix,D03:A1000-0041,,,,
+I-A0041,Cyclic sort,technique,1,Array Manipulation,In-place & Matrix,D03:A1000-0041,I-L0046|I-L0043,"while the value in box i is in range and not already in its own box, swap it into the box its value names",,"Sort values 1 to n in place by swapping each value straight into the box its value names, so every value moves at most once more."
 I-A0042,Find missing number by index marking,unknown,1,Array Manipulation,In-place & Matrix,D03:A1000-0042,I-A0041,,,
 I-A0043,Find duplicate via Floyd cycle,technique,1,Array Manipulation,In-place & Matrix,D03:A1000-0043,I-A0126,,,"Find the one repeated value in a row of n plus 1 values from 1 to n: read each value as a pointer to a place, and the repeat is where the chain's loop begins."
 I-A0044,Array rotation by reversal,technique,1,Array Manipulation,In-place & Matrix,D03:A1000-0044,I-A0046,,,"Rotate a row by k places in place: reverse the whole row, then reverse the first k items and the rest separately."
@@ -57,7 +57,7 @@ I-A0055,Majority element n/3,unknown,1,Array Manipulation,In-place & Matrix,D03:
 I-A0056,Product of array except self,problem,1,Array Manipulation,In-place & Matrix,D03:A1000-0056,I-A0037,,,"Each place gets the product of all other items, without division: a left-to-right pass of products before it times a right-to-left pass of products after it."
 I-A0057,Fisher-Yates shuffle array,unknown,1,Array Manipulation,In-place & Matrix,D03:A1000-0057,,,,
 I-A0058,Sort colors by counting,unknown,1,Array Manipulation,In-place & Matrix,D03:A1000-0058,I-A0090,,,
-I-A0059,First missing positive,problem,1,Array Manipulation,In-place & Matrix,D03:A1000-0059,I-A0041,,,
+I-A0059,First missing positive,problem,1,Array Manipulation,In-place & Matrix,D03:A1000-0059,I-A0041,,,"The smallest positive whole number missing from a row: put each value v into box v by swapping, then the first box holding the wrong value names the answer."
 I-A0060,Rearrange by alternating sign,technique,1,Array Manipulation,In-place & Matrix,D03:A1000-0060,I-L0033|I-L0045,"two write fingers, one stepping through the even places and one through the odd places",,"Lay out positives and negatives alternately in one pass: positives go to the next even place and negatives to the next odd place, each keeping its order."
 I-A0061,Classic binary search,technique,2,Searching & Sorting,Binary Search,D03:A1000-0061,I-L0023|I-L0005|I-L0045|I-L0011,"compare with the middle; the order says which half cannot hold the target, so drop that half and repeat",,"Find a value in sorted items by comparing with the middle one and discarding the half that cannot hold it, so n items take about log n steps."
 I-A0062,Lower bound,technique,2,Searching & Sorting,Binary Search,D03:A1000-0062,I-A0061|I-L0057,"run the halving loop on the test is this value at least the target, and keep the first place that says yes",,"The first position in a sorted row whose value is not less than the target, which is also where a missing target would go; found by halving on that test."
@@ -216,7 +216,7 @@ I-A0214,Two sum in BST,technique,5,Trees,BST & Construction,D03:A1000-0214,I-A02
 I-A0215,Range sum of BST,problem,5,Trees,BST & Construction,D03:A1000-0215,I-A0201,,,The sum of BST values inside a range: walk the tree but skip a whole side when its values all fall outside the range.
 I-A0216,Trim BST,unknown,5,Trees,BST & Construction,D03:A1000-0216,I-A0201,,,
 I-A0217,Unique BSTs (Catalan),technique,5,Trees,BST & Construction,D03:A1000-0217,I-A0201|I-A0527,picking each key as the root splits the rest into left and right counts that multiply,,"The number of search trees on n keys: try each key as the root and multiply the counts for the keys left of it and right of it, which gives the Catalan numbers."
-I-A0218,Closest value in BST,unknown,5,Trees,BST & Construction,D03:A1000-0218,I-A0201,,,
+I-A0218,Closest value in BST,technique,5,Trees,BST & Construction,D03:A1000-0218,I-A0201,,,"The BST value nearest a target: walk down from the root toward the target, keeping the closest value seen."
 I-A0219,Flatten tree to list,unknown,5,Trees,BST & Construction,D03:A1000-0219,I-A0182,,,
 I-A0220,Convert BST to greater tree,problem,5,Trees,BST & Construction,D03:A1000-0220,I-A0181|I-A0201,"Reverse inorder visits keys from largest down, carrying a running sum",,Replace each BST value by the sum of all values not smaller: walk the tree in reverse inorder with a running total.
 I-A0221,LCA by recursion,technique,5,Trees,Tree DP & LCA,D03:A1000-0221,I-A0183,,,"The lowest common ancestor of two nodes: a node whose left and right parts each hold one of them, found by asking both children recursively."
@@ -230,7 +230,7 @@ I-A0228,Sum root-to-leaf numbers,problem,5,Trees,Tree DP & LCA,D03:A1000-0228,I-
 I-A0229,Binary tree cameras,problem,5,Trees,Tree DP & LCA,D03:A1000-0229,I-A0224,,,"The fewest cameras to watch every node of a tree: post-order, place a camera at a parent of any unwatched leaf, giving each node one of three states."
 I-A0230,Distribute coins in tree,problem,5,Trees,Tree DP & LCA,D03:A1000-0230,I-A0183,,,"The fewest moves to give every node one coin: each subtree passes up its extra or missing coins, and every coin crossing an edge is one move."
 I-A0231,Subtree sums with rerooting,unknown,5,Trees,Tree DP & LCA,D03:A1000-0231,I-A0183|I-A0182,one bottom-up pass collects subtree totals and one top-down pass shifts the root to each child,,
-I-A0232,Sum of distances in tree,problem,5,Trees,Tree DP & LCA,D03:A1000-0232,I-A0231,,,
+I-A0232,Sum of distances in tree,problem,5,Trees,Tree DP & LCA,D03:A1000-0232,I-A0231,,,"The sum of distances from every node to all others: compute it for one root, then move the root across each edge, adjusting by the subtree sizes."
 I-A0233,Tree centroid,unknown,5,Trees,Tree DP & LCA,D03:A1000-0233,I-A0183,,,
 I-A0234,Centroid decomposition,unknown,5,Trees,Tree DP & LCA,D03:A1000-0234,I-A0233,,,
 I-A0235,Heavy-light decomposition,unknown,5,Trees,Tree DP & LCA,D03:A1000-0235,I-A0183,,,
@@ -752,15 +752,15 @@ I-A0750,Euler's totient,unknown,12,Math & Number Theory,Number Theory,D03:A1000-
 I-A0751,Modular inverse,unknown,12,Math & Number Theory,Number Theory,D03:A1000-0751,,,,
 I-A0752,Chinese remainder theorem,unknown,12,Math & Number Theory,Number Theory,D03:A1000-0752,,,,
 I-A0753,Fast exponentiation,technique,12,Math & Number Theory,Number Theory,D03:A1000-0753,I-L0038|I-L0003,square the base each round; the exponent's bits choose which squares to multiply in,,Compute a power with about log n multiplications: square the base each round and multiply it in whenever the matching bit of the exponent is one.
-I-A0754,Modular exponentiation,unknown,12,Math & Number Theory,Number Theory,D03:A1000-0754,,,,
+I-A0754,Modular exponentiation,technique,12,Math & Number Theory,Number Theory,D03:A1000-0754,I-A0753|I-L0004,"square and multiply by the binary digits of the power, taking the remainder after every product",,"Raise a number to a large power modulo m in about log of the power steps, by squaring and taking remainders as you go."
 I-A0755,Fermat's little theorem,unknown,12,Math & Number Theory,Number Theory,D03:A1000-0755,,,,
 I-A0756,Wilson's theorem,unknown,12,Math & Number Theory,Number Theory,D03:A1000-0756,,,,
 I-A0757,Mobius function,unknown,12,Math & Number Theory,Number Theory,D03:A1000-0757,,,,
 I-A0758,Baby-step giant-step,unknown,12,Math & Number Theory,Number Theory,D03:A1000-0758,,,,
 I-A0759,Primitive roots,unknown,12,Math & Number Theory,Number Theory,D03:A1000-0759,,,,
 I-A0760,Count primes,problem,12,Math & Number Theory,Number Theory,D03:A1000-0760,,,,
-I-A0761,nCr with Pascal's triangle,unknown,12,Math & Number Theory,Combinatorics & Counting,D03:A1000-0761,,,,
-I-A0762,nCr modulo prime with factorials,unknown,12,Math & Number Theory,Combinatorics & Counting,D03:A1000-0762,,,,
+I-A0761,nCr with Pascal's triangle,technique,12,Math & Number Theory,Combinatorics & Counting,D03:A1000-0761,I-L0056|I-L0001,each entry of the triangle is the sum of the two entries above it,,"Count the ways to choose r of n items with Pascal's triangle: C(n, r) is C(n-1, r-1) plus C(n-1, r)."
+I-A0762,nCr modulo prime with factorials,technique,12,Math & Number Theory,Combinatorics & Counting,D03:A1000-0762,I-A0754|I-L0003,"precompute factorials modulo the prime and their inverses by Fermat's power, then C(n, r) is three lookups multiplied",,"Count choices modulo a prime fast: n! divided by r! and (n-r)!, with division done by multiplying by inverses from modular powers."
 I-A0763,Lucas theorem,unknown,12,Math & Number Theory,Combinatorics & Counting,D03:A1000-0763,,,,
 I-A0764,Catalan numbers,unknown,12,Math & Number Theory,Combinatorics & Counting,D03:A1000-0764,,,,
 I-A0765,Inclusion-exclusion,idea,12,Math & Number Theory,Combinatorics & Counting,D03:A1000-0765,I-L0001|I-L0002|I-L0010,"an item in both sets is counted twice by the sum, so the overlap is taken off once",,"The size of a union is the sum of the sizes minus the overlaps of each pair, plus the overlaps of each three, and so on with alternating signs."

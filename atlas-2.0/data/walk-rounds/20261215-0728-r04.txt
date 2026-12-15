@@ -1,0 +1,28 @@
+DECOMPOSE I-A0041 | I-L0046 I-L0043 | while the value in box i is in range and not already in its own box, swap it into the box its value names
+MEANS I-A0041 | Sort values 1 to n in place by swapping each value straight into the box its value names, so every value moves at most once more.
+KIND I-A0041 | technique
+DECOMPOSE I-A0761 | I-L0056 I-L0001 | each entry of the triangle is the sum of the two entries above it
+MEANS I-A0761 | Count the ways to choose r of n items with Pascal's triangle: C(n, r) is C(n-1, r-1) plus C(n-1, r).
+KIND I-A0761 | technique
+DECOMPOSE I-A0754 | I-A0753 I-L0004 | square and multiply by the binary digits of the power, taking the remainder after every product
+MEANS I-A0754 | Raise a number to a large power modulo m in about log of the power steps, by squaring and taking remainders as you go.
+KIND I-A0754 | technique
+DECOMPOSE I-A0762 | I-A0754 I-L0003 | precompute factorials modulo the prime and their inverses by Fermat's power, then C(n, r) is three lookups multiplied
+MEANS I-A0762 | Count choices modulo a prime fast: n! divided by r! and (n-r)!, with division done by multiplying by inverses from modular powers.
+KIND I-A0762 | technique
+MEANS I-A0059 | The smallest positive whole number missing from a row: put each value v into box v by swapping, then the first box holding the wrong value names the answer.
+MEANS I-A0232 | The sum of distances from every node to all others: compute it for one root, then move the root across each edge, adjusting by the subtree sizes.
+MEANS I-A0218 | The BST value nearest a target: walk down from the root toward the target, keeping the closest value seen.
+KIND I-A0218 | technique
+PROBLEM 1516 | I-A0261 | structure | | low | title only (premium): find both nodes and their parents, check whether the new parent lies under the moved node, and relink
+PROBLEM 1569 | I-A0761 | combo | I-W0017 | high | the first item is the root; ways equal choose(left plus right, left) times the ways for each side
+PROBLEM 1916 | I-A0762 | combo | I-A0183 | high | ways for a subtree are the product of child ways times the multinomial of child sizes
+PROBLEM 1948 | I-A0236 | structure | I-A0721 | high | build the folder trie, give each subtree a code of its children, and delete folders whose code appears twice
+PROBLEM 2003 | I-A0059 | structure | I-A0261 | medium | only the ancestors of the node holding 1 can have an answer above 1; walk up from it, adding each new subtree's values to a seen set
+PROBLEM 2322 | I-A0183 | combo | I-L0008 | high | subtree xors and entry and exit times; try every pair of edges and sort out whether one subtree holds the other
+PROBLEM 2360 | I-A0261 | structure | I-L0042 | high | each node has one way out; walk from each unvisited node with step times and measure a cycle when the walk meets itself
+PROBLEM 2458 | I-A0191 | combo | I-A0182 | high | precompute heights, then pass down the best height available without each subtree
+PROBLEM 2476 | I-A0181 | combo | I-A0062 | high | inorder gives the sorted values, then binary search each query
+PROBLEM 2581 | I-A0232 | structure | I-A0655 | high | count correct guesses for root 0, then reroot along each edge changing the count by that edge's guesses
+PROBLEM 2791 | I-A0038 | combo | I-W0026 I-A0643 | high | a bit mask of odd letters from the root; two nodes pair when masks are equal or differ in one bit
+PROBLEM 2973 | I-A0183 | combo | I-W0036 | high | each subtree keeps its three largest and two smallest costs; the best product of three comes from those

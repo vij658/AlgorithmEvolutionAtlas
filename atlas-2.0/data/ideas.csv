@@ -20,12 +20,12 @@ I-A0018,Trapping rain water two-pointer,unknown,1,Array Manipulation,Two Pointer
 I-A0019,Merge two sorted arrays in place,technique,1,Array Manipulation,Two Pointers & Sliding Window,D03:A1000-0019,I-L0032|I-L0005,"one finger walks each row, and the compare decides which finger writes and moves next",,Merge two sorted rows into one sorted row: keep a finger in each and always write out the smaller of the two items they point at; filling from the back lets it run in place.
 I-A0020,Dutch national flag partition,unknown,1,Array Manipulation,Two Pointers & Sliding Window,D03:A1000-0020,,,,
 I-A0021,Prefix sum array,structure,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0021,I-L0033|I-L0029,store the running total at every position so any stretch is one subtraction,,Store the running total at every position so that the sum of any stretch is one subtraction.
-I-A0022,Prefix sum with hash map,unknown,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0022,I-A0021|I-A0641,Keep earlier prefix sums in a map and look up the one that differs from the current sum by the target,,
-I-A0023,Subarray sum equals K,problem,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0023,I-A0022,,,
+I-A0022,Prefix sum with hash map,technique,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0022,I-A0021|I-A0641,Keep earlier prefix sums in a map and look up the one that differs from the current sum by the target,,"Count or find stretches with a given sum in one pass: keep a table of how often each running total has occurred, and look up the running total minus the target."
+I-A0023,Subarray sum equals K,problem,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0023,I-A0022,,,"Count the stretches of a row whose items add up to k, negative items allowed, by looking up earlier running totals that are exactly k less than the current one."
 I-A0024,Subarray sum divisible by K,unknown,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0024,I-A0022,,,
 I-A0025,Range sum query immutable,problem,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0025,I-A0021,,,
-I-A0026,2D prefix sum,unknown,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0026,I-A0021,,,
-I-A0027,Difference array range update,unknown,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0027,I-A0021,,,
+I-A0026,2D prefix sum,technique,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0026,I-A0021|I-L0044,"the corner total is the cell plus the total above plus the total to the left minus the overlap counted twice, and a rectangle is read back the same way",,"Store at each cell the total of the rectangle from the top-left corner to it, so any rectangle's total comes from four stored corners."
+I-A0027,Difference array range update,technique,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0027,I-A0021,,,Add a value to a whole stretch in one step by adding it at the stretch's start and taking it away just past its end; a running total afterwards rebuilds the row.
 I-A0028,Car pooling via difference array,unknown,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0028,I-A0027,,,
 I-A0029,Meeting rooms sweep line,unknown,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0029,I-A0027|I-A0111,sort start and end events by time and keep a running count of open meetings,,
 I-A0030,Merge intervals,problem,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0030,,,,
@@ -50,9 +50,9 @@ I-A0048,Rotate image in place,technique,1,Array Manipulation,In-place & Matrix,D
 I-A0049,Set matrix zeroes,problem,1,Array Manipulation,In-place & Matrix,D03:A1000-0049,I-L0044|I-L0043|I-L0032,"mark the rows and columns that hold a zero in two tables, then clear every cell whose row or column is marked",,"Set every row and column that holds a zero to zero: one pass records which rows and columns hold a zero, a second pass clears the cells in them."
 I-A0050,Diagonal traversal,technique,1,Array Manipulation,In-place & Matrix,D03:A1000-0050,I-L0044|I-L0045|I-L0026,row plus column names the diagonal; whether that sum is even or odd sets the direction,,"Visit a grid one diagonal at a time: every box on a diagonal has the same row plus column, and the direction can flip from one diagonal to the next."
 I-A0051,Search sorted 2D matrix staircase,technique,1,Array Manipulation,In-place & Matrix,D03:A1000-0051,I-L0044|I-L0005|I-L0023,"start at the corner where one step makes the value smaller and the other larger, so each comparison drops a whole row or column",,"Search a grid sorted along rows and columns from the top-right corner: a larger value rules out the column and moves left, a smaller one rules out the row and moves down."
-I-A0052,Game of life in place,unknown,1,Array Manipulation,In-place & Matrix,D03:A1000-0052,,,,
+I-A0052,Game of life in place,problem,1,Array Manipulation,In-place & Matrix,D03:A1000-0052,I-L0044|I-L0028|I-L0008,"each cell counts live neighbours from the old state, the next state goes into a spare bit of the same cell, and a last pass shifts it into place",,"Advance a grid of live and dead cells one step where each cell's next state depends on its eight neighbours, writing the new states into the same grid."
 I-A0053,Pascal's triangle rows,technique,1,Array Manipulation,In-place & Matrix,D03:A1000-0053,I-L0001|I-L0032,"each new row adds neighbouring pairs of the row above, with 1 at both ends",,Build each row of Pascal's triangle from the one above: the ends are 1 and every inner entry is the sum of the two entries above it.
-I-A0054,Boyer-Moore majority vote,unknown,1,Array Manipulation,In-place & Matrix,D03:A1000-0054,,,,
+I-A0054,Boyer-Moore majority vote,technique,1,Array Manipulation,In-place & Matrix,D03:A1000-0054,I-L0033|I-L0005,"each different item cancels one vote of the candidate, and a value in more than half the places outlasts every cancellation",,"Find the value that fills more than half a row in one pass: keep one candidate and a vote count, add a vote for a match and take one away otherwise."
 I-A0055,Majority element n/3,unknown,1,Array Manipulation,In-place & Matrix,D03:A1000-0055,I-A0054,,,
 I-A0056,Product of array except self,problem,1,Array Manipulation,In-place & Matrix,D03:A1000-0056,I-A0037,,,"Each place gets the product of all other items, without division: a left-to-right pass of products before it times a right-to-left pass of products after it."
 I-A0057,Fisher-Yates shuffle array,unknown,1,Array Manipulation,In-place & Matrix,D03:A1000-0057,,,,
@@ -172,7 +172,7 @@ I-A0170,Task scheduler with cooldown,unknown,4,Stacks & Queues,Queues & Deques,D
 I-A0171,Rotting oranges multi-source BFS,unknown,4,Stacks & Queues,Queues & Deques,D03:A1000-0171,I-A0278,,,
 I-A0172,0-1 BFS with deque,unknown,4,Stacks & Queues,Queues & Deques,D03:A1000-0172,,,I-A0288,0-1 BFS with deque and 0-1 BFS are the same algorithm; kept the shortest-paths entry
 I-A0173,Number of recent calls,problem,4,Stacks & Queues,Queues & Deques,D03:A1000-0173,,,,
-I-A0174,Design snake game,problem,4,Stacks & Queues,Queues & Deques,D03:A1000-0174,,,,
+I-A0174,Design snake game,problem,4,Stacks & Queues,Queues & Deques,D03:A1000-0174,I-L0060|I-A0654|I-L0028,"the body is a deque with the head at one end, and a table of occupied cells answers in one step whether the new head hits the body",,"Run a snake on a board: the head moves one cell per turn, the tail follows unless food was eaten, and the game ends when the head hits a wall or the body."
 I-A0175,Deque palindrome checker,unknown,4,Stacks & Queues,Queues & Deques,D03:A1000-0175,,,,
 I-A0176,Josephus queue simulation,unknown,4,Stacks & Queues,Queues & Deques,D03:A1000-0176,,,,
 I-A0177,Generate binary numbers with queue,unknown,4,Stacks & Queues,Queues & Deques,D03:A1000-0177,I-A0161,,,
@@ -561,13 +561,13 @@ I-A0559,Offline DP with CDQ,unknown,7,Dynamic Programming,DP Optimization Tricks
 I-A0560,Profile DP compression,unknown,7,Dynamic Programming,DP Optimization Tricks,D03:A1000-0560,,,,
 I-A0561,Subsets,problem,8,Backtracking,Combinatorial Generation,D03:A1000-0561,I-W0017|I-L0009|I-L0038,"one call per item tries both choices, so the number of subsets doubles with each item",,"List every subset of n items: for each item in turn, branch into leaving it out and putting it in, giving 2 to the power n choices."
 I-A0562,Subsets with duplicates,unknown,8,Backtracking,Combinatorial Generation,D03:A1000-0562,,,,
-I-A0563,Permutations,problem,8,Backtracking,Combinatorial Generation,D03:A1000-0563,,,,
+I-A0563,Permutations,problem,8,Backtracking,Combinatorial Generation,D03:A1000-0563,I-W0027|I-L0043,"a table of used marks says which items are still free, and backtracking marks an item before going deeper and clears it on return",,"List every ordering of n distinct items: at each place try every item not used yet, go on to the next place, then free the item again."
 I-A0564,Permutations with duplicates,unknown,8,Backtracking,Combinatorial Generation,D03:A1000-0564,,,,
 I-A0565,Combinations,problem,8,Backtracking,Combinatorial Generation,D03:A1000-0565,I-W0027|I-L0005,"after choosing an item, choose the next only from the items after it, and stop when k are chosen",,"List every way to choose k items out of n, each set once: choose items in increasing order so the same set is never built twice."
 I-A0566,Combination sum,problem,8,Backtracking,Combinatorial Generation,D03:A1000-0566,,,,
 I-A0567,Combination sum II,problem,8,Backtracking,Combinatorial Generation,D03:A1000-0567,,,,
 I-A0568,Combination sum III,problem,8,Backtracking,Combinatorial Generation,D03:A1000-0568,,,,
-I-A0569,Letter combinations of phone number,unknown,8,Backtracking,Combinatorial Generation,D03:A1000-0569,,,,
+I-A0569,Letter combinations of phone number,problem,8,Backtracking,Combinatorial Generation,D03:A1000-0569,I-W0027|I-L0043,"a table from digit to its letters gives the choices at each level, and backtracking adds one letter per digit and removes it on the way back",,"List every word a string of phone digits can spell: for each digit in turn try each of its letters, then go on to the next digit."
 I-A0570,Generate parentheses,problem,8,Backtracking,Combinatorial Generation,D03:A1000-0570,I-W0027|I-W0022,"add an opener while fewer than n are used and a closer while the depth is above zero, undoing each choice on return",,List every well-formed string of n pairs of brackets by building it one bracket at a time and never letting it go wrong.
 I-A0571,Palindrome partitioning,problem,8,Backtracking,Combinatorial Generation,D03:A1000-0571,,,,
 I-A0572,Restore IP addresses,problem,8,Backtracking,Combinatorial Generation,D03:A1000-0572,,,,
@@ -799,7 +799,7 @@ I-A0797,Pick's theorem,unknown,12,Math & Number Theory,Numerical & Geometry,D03:
 I-A0798,Half-plane intersection,unknown,12,Math & Number Theory,Numerical & Geometry,D03:A1000-0798,,,,
 I-A0799,Voronoi diagram (Fortune),unknown,12,Math & Number Theory,Numerical & Geometry,D03:A1000-0799,,,,
 I-A0800,Delaunay triangulation,unknown,12,Math & Number Theory,Numerical & Geometry,D03:A1000-0800,,,,
-I-A0801,Count set bits (Kernighan),unknown,13,Bit Manipulation,Bit Tricks,D03:A1000-0801,,,,
+I-A0801,Count set bits (Kernighan),technique,13,Bit Manipulation,Bit Tricks,D03:A1000-0801,I-L0008|I-L0025,"x and (x minus 1) clears the lowest 1 bit, so counting the clearings until zero counts the 1 bits",,"Count the 1 bits of a number by clearing the lowest one again and again: x and (x minus 1) drops exactly that bit, so the loop runs once per 1 bit."
 I-A0802,Power of two check,unknown,13,Bit Manipulation,Bit Tricks,D03:A1000-0802,,,,
 I-A0803,Single number via XOR,technique,13,Bit Manipulation,Bit Tricks,D03:A1000-0803,I-L0058|I-L0033,"xor all the values in one pass and the pairs cancel, leaving the single one",,Find the one item without a partner by xoring every item together: equal pairs cancel to zero and only the lone item is left.
 I-A0804,Single number II,problem,13,Bit Manipulation,Bit Tricks,D03:A1000-0804,,,,
@@ -960,7 +960,7 @@ I-A0958,Hill climbing with restarts,unknown,18,Randomized Algorithms,Randomized 
 I-A0959,Bloom filter false positive analysis,unknown,18,Randomized Algorithms,Randomized Techniques,D03:A1000-0959,,,,
 I-A0960,Universal hashing,unknown,18,Randomized Algorithms,Randomized Techniques,D03:A1000-0960,,,,
 I-A0961,Tower of Hanoi puzzle,unknown,19,Miscellaneous,Classic Puzzles,D03:A1000-0961,,,,
-I-A0962,Josephus problem,unknown,19,Miscellaneous,Classic Puzzles,D03:A1000-0962,,,,
+I-A0962,Josephus problem,technique,19,Miscellaneous,Classic Puzzles,D03:A1000-0962,I-L0030|I-L0022,"after one removal the circle is the same game with one fewer person, renumbered from the next one, so the answer for n comes from the answer for n minus 1 plus k, modulo n",,"Who is left when n people in a circle remove every k-th one: the survivor's place for n people is the place for n minus 1 people moved on by k, modulo n."
 I-A0963,Flood fill paint,unknown,19,Miscellaneous,Classic Puzzles,D03:A1000-0963,,,,
 I-A0964,Conway's game of life,unknown,19,Miscellaneous,Classic Puzzles,D03:A1000-0964,,,,
 I-A0965,Water jug problem,unknown,19,Miscellaneous,Classic Puzzles,D03:A1000-0965,,,,

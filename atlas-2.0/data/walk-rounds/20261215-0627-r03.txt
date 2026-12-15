@@ -1,0 +1,13 @@
+# Duet walk session 6, round 3: counts with a rule on top, several recent problems read from the title
+PROBLEM 3223 | I-A0643 | constraint | I-L0026 | high | each operation takes two copies of a letter, so a letter seen c times leaves one copy when c is odd and two when c is even
+PROBLEM 3365 | I-A0704 | structure | I-A0654 I-L0004 | high | cut both strings into k pieces of equal length; the pieces can be rearranged exactly when the two collections of pieces have the same counts
+PROBLEM 3371 | I-A0643 | constraint | I-L0002 I-L0026 I-L0042 | high | if x is the outlier, the total minus x is twice the special sum, so check that half of it is in the counts (not the same copy as x) and keep the largest such x
+PROBLEM 3659 | I-A0643 | constraint | I-L0040 I-L0042 | high | the length must divide into groups of k, and no value may occur more times than there are groups
+PROBLEM 3664 | I-A0643 | constraint | I-L0042 I-L0004 | medium | cards holding the letter split into letter-first, letter-second and doubled; within each side pairs are limited by the most common other letter, and doubled cards fill the gaps
+PROBLEM 3713 | I-A0643 | constraint | I-W0003 I-L0042 I-L0003 | high | from each start extend to the right keeping letter counts, distinct letters and the largest count; the stretch is balanced when largest count times distinct letters equals its length
+PROBLEM 3773 | I-A0643 | constraint | I-W0015 I-L0042 | low | title only (premium): guessed as measuring each run of equal items, counting how often each run length occurs and keeping the largest count
+PROBLEM 3784 | I-A0643 | constraint | I-L0042 I-L0002 | medium | add up the deletion cost of each letter; keeping the letter with the largest total costs the overall total minus that
+PROBLEM 3805 | I-A0643 | structure | I-A0654 I-L0030 I-W0005 | medium | shift every word so its first letter becomes a, which makes two words a pair exactly when their shifted forms match; a group of c equal forms gives c times c minus 1 over 2 pairs
+PROBLEM 3837 | I-A0643 | constraint | I-L0032 | low | title only (premium): guessed as counting, for each place, equal values seen at least a set distance earlier, adding a value to the table only once it is far enough behind
+PROBLEM 3839 | I-A0643 | structure | I-A0654 | low | guessed from the title: words with the same leading part form one group, so count words by that prefix in a table and count the groups with more than one word
+PROBLEM 3843 | I-A0643 | constraint | I-A0654 I-L0032 | medium | count each value, then count how many values share each count, and return the first value in the row whose count no other value has

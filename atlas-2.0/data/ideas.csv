@@ -22,11 +22,11 @@ I-A0020,Dutch national flag partition,unknown,1,Array Manipulation,Two Pointers 
 I-A0021,Prefix sum array,structure,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0021,I-L0033|I-L0029,store the running total at every position so any stretch is one subtraction,,Store the running total at every position so that the sum of any stretch is one subtraction.
 I-A0022,Prefix sum with hash map,technique,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0022,I-A0021|I-A0641,Keep earlier prefix sums in a map and look up the one that differs from the current sum by the target,,"Count or find stretches with a given sum in one pass: keep a table of how often each running total has occurred, and look up the running total minus the target."
 I-A0023,Subarray sum equals K,problem,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0023,I-A0022,,,"Count the stretches of a row whose items add up to k, negative items allowed, by looking up earlier running totals that are exactly k less than the current one."
-I-A0024,Subarray sum divisible by K,unknown,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0024,I-A0022,,,
+I-A0024,Subarray sum divisible by K,problem,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0024,I-A0022|I-L0030,"keep remainders of the running totals instead of the totals themselves, so equal remainders stand for a divisible stretch",,"Count the stretches whose sum is divisible by k: two running totals with the same remainder bound such a stretch, so count how often each remainder has appeared."
 I-A0025,Range sum query immutable,problem,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0025,I-A0021,,,
 I-A0026,2D prefix sum,technique,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0026,I-A0021|I-L0044,"the corner total is the cell plus the total above plus the total to the left minus the overlap counted twice, and a rectangle is read back the same way",,"Store at each cell the total of the rectangle from the top-left corner to it, so any rectangle's total comes from four stored corners."
 I-A0027,Difference array range update,technique,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0027,I-A0021,,,Add a value to a whole stretch in one step by adding it at the stretch's start and taking it away just past its end; a running total afterwards rebuilds the row.
-I-A0028,Car pooling via difference array,unknown,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0028,I-A0027,,,
+I-A0028,Car pooling via difference array,problem,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0028,I-A0027,,,"Can a car with fixed seats carry every trip: add each trip's riders over its stretch with a difference array, and check that the running total never goes past the seats."
 I-A0029,Meeting rooms sweep line,unknown,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0029,I-A0027|I-A0111,sort start and end events by time and keep a running count of open meetings,,
 I-A0030,Merge intervals,problem,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0030,,,,
 I-A0031,Insert interval,problem,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0031,I-A0030,,,
@@ -427,7 +427,7 @@ I-A0425,Dungeon game,problem,7,Dynamic Programming,Grid DP,D03:A1000-0425,I-A042
 I-A0426,Cherry pickup,problem,7,Dynamic Programming,Grid DP,D03:A1000-0426,I-A0423,,,
 I-A0427,Maximal square,problem,7,Dynamic Programming,Grid DP,D03:A1000-0427,I-A0421,,,"The largest square of ones in a grid: a box holds one more than the smallest of the squares ending above, to the left and diagonally above."
 I-A0428,Maximal rectangle DP,unknown,7,Dynamic Programming,Grid DP,D03:A1000-0428,I-A0152|I-A0039,carry bar heights row by row and track each bar's left and right reach with running bounds,,
-I-A0429,Falling path sum,unknown,7,Dynamic Programming,Grid DP,D03:A1000-0429,I-A0423,,,
+I-A0429,Falling path sum,problem,7,Dynamic Programming,Grid DP,D03:A1000-0429,I-A0423,,,"The cheapest path from the top row to the bottom row of a grid, stepping down to the same or a neighbouring column: each box adds its cost to the cheapest of the boxes above it."
 I-A0430,Minimum falling path,unknown,7,Dynamic Programming,Grid DP,D03:A1000-0430,I-A0429,,,
 I-A0431,Out of boundary paths,problem,7,Dynamic Programming,Grid DP,D03:A1000-0431,I-A0421,,,
 I-A0432,Knight probability on board,unknown,7,Dynamic Programming,Grid DP,D03:A1000-0432,I-A0431,,,
@@ -741,7 +741,7 @@ I-A0739,Lexicographic numbers with trie,unknown,11,Strings,Tries & Text Structur
 I-A0740,Map sum pairs,problem,11,Strings,Tries & Text Structures,D03:A1000-0740,,,,
 I-A0741,Euclid's GCD,technique,12,Math & Number Theory,Number Theory,D03:A1000-0741,I-L0040|I-L0004|I-L0011,"replace (a, b) by (b, a mod b): the same common divisors, smaller numbers, until the remainder is zero",,"The greatest common divisor of a and b is the same as that of b and a mod b, so keep replacing the pair until the remainder is zero."
 I-A0742,Extended Euclid,unknown,12,Math & Number Theory,Number Theory,D03:A1000-0742,,,,
-I-A0743,LCM,unknown,12,Math & Number Theory,Number Theory,D03:A1000-0743,,,,
+I-A0743,LCM,technique,12,Math & Number Theory,Number Theory,D03:A1000-0743,I-A0741|I-L0003|I-L0004,"the product of a and b counts their shared factors twice, so divide it once by the gcd",,"The smallest number that both a and b divide: a times b divided by their greatest common divisor, best done as a divided by the gcd, then times b."
 I-A0744,Sieve of Eratosthenes,technique,12,Math & Number Theory,Number Theory,D03:A1000-0744,I-L0041|I-L0015|I-L0011,"a prime's multiples are not prime, so cross them out by stepping; what is never crossed out is prime",,List the primes up to n by crossing out the multiples of each prime in turn; whatever is never crossed out is prime.
 I-A0745,Segmented sieve,unknown,12,Math & Number Theory,Number Theory,D03:A1000-0745,,,,
 I-A0746,Linear sieve,unknown,12,Math & Number Theory,Number Theory,D03:A1000-0746,,,,
@@ -841,10 +841,10 @@ I-A0839,CDQ divide and conquer,unknown,14,Divide & Conquer,Divide & Conquer Patt
 I-A0840,Parallel prefix scan,unknown,14,Divide & Conquer,Divide & Conquer Patterns,D03:A1000-0840,,,,
 I-A0841,Build min-heap,unknown,15,Heaps & Priority Queues,Heap Patterns,D03:A1000-0841,,,,
 I-A0842,Heapify,unknown,15,Heaps & Priority Queues,Heap Patterns,D03:A1000-0842,,,,
-I-A0843,K largest elements,unknown,15,Heaps & Priority Queues,Heap Patterns,D03:A1000-0843,,,,
+I-A0843,K largest elements,technique,15,Heaps & Priority Queues,Heap Patterns,D03:A1000-0843,I-A0103,the heap that finds the k-th largest holds all k largest once every item has passed through it,,"Find the k largest items of a row: keep a heap of the k largest seen so far with the smallest on top, and push the top out whenever a larger item arrives."
 I-A0844,K smallest elements,unknown,15,Heaps & Priority Queues,Heap Patterns,D03:A1000-0844,,,,
 I-A0845,Top K frequent words,problem,15,Heaps & Priority Queues,Heap Patterns,D03:A1000-0845,,,,
-I-A0846,K closest points,unknown,15,Heaps & Priority Queues,Heap Patterns,D03:A1000-0846,,,,
+I-A0846,K closest points,problem,15,Heaps & Priority Queues,Heap Patterns,D03:A1000-0846,I-A0103|I-W0019,"keep the k nearest in a heap with the farthest on top, comparing squared distances",,"Find the k points nearest a centre: keep a heap of the k nearest seen so far with the farthest on top, comparing squared distances so no square root is needed."
 I-A0847,Merge K sorted lists with heap,unknown,15,Heaps & Priority Queues,Heap Patterns,D03:A1000-0847,,,,
 I-A0848,Median from data stream,unknown,15,Heaps & Priority Queues,Heap Patterns,D03:A1000-0848,,,,
 I-A0849,Sliding window median with heaps,unknown,15,Heaps & Priority Queues,Heap Patterns,D03:A1000-0849,,,,
@@ -1089,3 +1089,7 @@ I-L0059,amortized cost,idea,0,Building blocks,Blocks,walk:LC-496,I-L0024|I-L0020
 I-L0060,deque,structure,0,Building blocks,Blocks,walk:LC-239,I-W0006|I-L0047,both ends are open: items leave the front when they expire and the back when they stop mattering,,"A row that can be added to and taken from at both ends, so it works as a queue, a stack, or both at once."
 I-L0061,state,idea,0,Building blocks,Blocks,walk:LC-416,I-W0017|I-L0014,"name each subproblem by the few values that decide its future, so two calls with the same values are the same subproblem",,"The few values that decide what can still happen from here, such as the place in the row and the capacity left; two paths that reach the same state have the same future, so they can share one answer."
 I-L0062,choose or skip,technique,0,Building blocks,Blocks,walk:LC-416,I-L0061|I-L0009|I-L0042,"for each item take it or leave it, and the best from this state is the better of the two smaller states that follow",,"Decide the items one at a time, taking this one or leaving it; the best result from here is the better of what each choice leaves, and a table tries every choice without repeating work."
+I-W0029,best earlier partner,technique,0,Building blocks,Blocks,walk:LC-1014,I-L0042|I-L0020,"split the pair's score into an earlier part and a later part, so each later item meets the running best of the earlier part",,"When the score of a pair is a part from the earlier item plus a part from the later one, one pass keeps the best earlier part seen so far and adds each later part to it."
+I-W0030,bits as flags,structure,0,Building blocks,Blocks,walk:LC-1371,I-L0008|I-L0018,"bit i of one number is the yes-or-no fact about item i, so setting, clearing and flipping a fact is one bitwise step",,"Keep yes-or-no facts about a few items as the bits of one number, so the whole set fits in one box and can be flipped, compared or used as a table index in one step."
+I-W0031,pair largest with largest,idea,0,Building blocks,Blocks,walk:LC-1589,I-L0019|I-L0003|I-L0005,"uncrossing two partners changes the sum by a product of two differences, never negative when both rows run the same way",,"To make a sum of products as large as possible, pair the largest with the largest, the next with the next, and so on; pairing them in opposite orders makes it smallest."
+I-W0032,trailing zeros of a product,idea,0,Building blocks,Blocks,walk:LC-2245,I-L0040|I-L0018|I-L0003,"a zero at the end is a factor of ten, and ten is two times five, so the zeros are the fewer of the twos and fives",,The number of zeros at the end of a product is the smaller of how many factors of two and how many factors of five its pieces hold together.

@@ -1,0 +1,13 @@
+# Round 8: fingers on sorted rows, runs between markers, and short rows where every stretch can be tried.
+PROBLEM 977 | I-A0001 | structure | I-L0003 | high | the largest square sits at one of the two ends, so fill the answer from the back with whichever end squares larger
+PROBLEM 1099 | I-A0001 | constraint | I-A0084 | medium | premium, title only: sort, then move the two ends inward, keeping the best sum that stays under k
+PROBLEM 1385 | I-A0062 | constraint | I-A0084 | high | sort the second row; for each value the lower bound of value minus d says whether anything lies within d
+PROBLEM 2200 | I-A0039 | constraint | I-L0005 | high | store the nearest key position on each side of every index, as with the distance to a character; an index counts when either lies within k
+PROBLEM 2511 | I-W0015 | constraint | I-L0042 | high | count the run of empty places that has one of our forts at one end and an enemy fort at the other, keeping the longest such run
+PROBLEM 2540 | I-A0019 | constraint | I-L0012 | high | step the finger on the smaller value in each sorted row, and stop at the first value both share
+PROBLEM 2570 | I-A0019 | constraint | I-L0001 | high | both lists are sorted by id, so merge them and add the values when the ids are equal
+PROBLEM 2609 | I-W0015 | constraint | I-L0042 | high | a balanced part is a run of zeros then a run of ones, worth twice the shorter run; keep the best over neighbouring runs
+PROBLEM 2970 | I-W0003 | constraint | I-L0033 | high | the row is short, so try removing every stretch and check that what is left rises strictly
+PROBLEM 3095 | I-W0003 | constraint | I-L0008 | high | the row is short, so grow every stretch from each start with a running or, and stop at the first that reaches k
+PROBLEM 3174 | I-W0023 | constraint | I-L0017 | high | push each letter; a digit pops the nearest letter before it, and what remains on the stack is the answer
+PROBLEM 3992 | I-A0643 | constraint | I-L0043 | low | title only, not judged from the statement: guessed as counting the letters and placing them so the banned pair never touches; please re-walk

@@ -1,0 +1,15 @@
+# Round 2: running totals and running bests from both ends, xor masks, and a row-by-row table whose step cost splits in two.
+MEANS I-A0429 | The cheapest path from the top row to the bottom row of a grid, stepping down to the same or a neighbouring column: each box adds its cost to the cheapest of the boxes above it.
+KIND I-A0429 | problem
+PROBLEM 1737 | I-A0021 | structure | I-A0643 I-L0042 | high | running totals over the 26 letters rather than over positions: for each dividing letter, count what must change in each string, and for the third rule keep the most common letter of both
+PROBLEM 1744 | I-A0021 | constraint | I-W0018 I-L0006 | high | the candies eaten by a day lie between one per day and the cap per day, so a query is yes when that stretch overlaps the running totals before and through its type
+PROBLEM 1749 | I-L0029 | constraint | I-L0042 | high | any stretch is the difference of two running totals, so the answer is the largest running total minus the smallest, with zero counted as the empty start
+PROBLEM 1762 | I-L0042 | constraint | I-L0032 | medium | premium, title only: scan from the side of the view and keep the tallest building passed; a building sees past everything shorter than itself
+PROBLEM 1829 | I-L0058 | combo | I-L0008 I-L0033 | high | the xor of all numbers is kept and the last one is xored out again for each query; the best partner flips every bit of it within the allowed width
+PROBLEM 1915 | I-A0038 | structure | I-W0030 I-A0022 I-W0026 | high | ten bits hold the odd-or-even count of each letter; a stretch qualifies when its two ends have masks that are equal or differ in one bit, so count each earlier mask and the ten masks one bit away
+PROBLEM 1937 | I-A0429 | combo | I-W0029 | high | each row's best for a column is its points plus the best of the row above less the column distance; that distance splits into a part from each column, so one pass from each side finds it
+PROBLEM 1966 | I-A0039 | constraint | I-A0061 | medium | premium, title only: a number is always found by the search when it is larger than everything to its left and smaller than everything to its right
+PROBLEM 1983 | I-A0022 | constraint | I-L0002 | medium | premium, title only: subtract one row from the other; equal range sums mean a stretch whose difference adds to zero, so keep the first place each running total appears
+PROBLEM 2012 | I-A0039 | constraint | I-L0005 | high | the largest value to the left and the smallest to the right decide the score of 2, and the two neighbours decide the score of 1
+PROBLEM 2017 | I-A0021 | combo | I-L0042 | high | the first robot drops down at one column; the second then takes the better of the top row after it or the bottom row before it, and the first picks the column where that is smallest
+PROBLEM 2055 | I-A0021 | combo | I-A0039 | high | for each place store the nearest candle on each side and the count of plates so far; a query takes the plates between its inner candles

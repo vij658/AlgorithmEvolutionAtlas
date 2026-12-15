@@ -1341,3 +1341,11 @@ date,idea_id,stage,result,pack_hash,tokens_est,session,note
 2026-12-15,I-A0383,skeleton,ok,,0,walk-lead,"walk: revised: the choice at each house is take or skip, joined to the lookback of climbing stairs"
 2026-12-15,I-A0401,skeleton,ok,,0,walk-lead,"walk: revised: the old parent house robber is one case of take or skip, and knapsack adds a capacity to it"
 2026-12-15,I-A0395,skeleton,ok,,0,walk-lead,walk: revised: the table over prefixes asks the set whether the last piece is a word
+2026-12-15,I-W0029,skeleton,ok,,0,walk,walk: new block
+2026-12-15,I-W0030,skeleton,ok,,0,walk,walk: new block
+2026-12-15,I-W0031,skeleton,ok,,0,walk,walk: new block
+2026-12-15,I-W0032,skeleton,ok,,0,walk,walk: new block
+2026-12-15,I-A0024,skeleton,ok,,0,walk,"walk: revised: the old parent missed the remainder, which is the one new thing this idea adds to the running-total table"
+2026-12-15,I-A0743,skeleton,ok,,0,walk,walk: parents set
+2026-12-15,I-A0846,skeleton,ok,,0,walk,walk: parents set
+2026-12-15,I-A0843,skeleton,ok,,0,walk,walk: parents set

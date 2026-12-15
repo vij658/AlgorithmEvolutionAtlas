@@ -73,7 +73,7 @@ I-A0071,Binary search on answer (capacity),technique,2,Searching & Sorting,Binar
 I-A0072,Koko eating bananas,problem,2,Searching & Sorting,Binary Search,D03:A1000-0072,I-A0071,,,"The slowest eating speed that finishes every pile within the hours allowed: halve on the speed, and a speed works if the hours its piles need add up to no more than the limit."
 I-A0073,Split array largest sum,problem,2,Searching & Sorting,Binary Search,D03:A1000-0073,I-A0071,,,"Cut a row into at most m pieces so that the largest piece sum is as small as possible: halve on that largest sum, and a value works if a left-to-right greedy cut needs at most m pieces."
 I-A0074,Median of two sorted arrays,problem,2,Searching & Sorting,Binary Search,D03:A1000-0074,I-A0061,,,Find the median of two sorted rows without merging them: binary search for the cut in the shorter row that leaves exactly half of all items on the left.
-I-A0075,Kth smallest in sorted matrix,unknown,2,Searching & Sorting,Binary Search,D03:A1000-0075,I-A0071|I-A0051,Binary search the value and count entries not above it with a staircase walk,,
+I-A0075,Kth smallest in sorted matrix,problem,2,Searching & Sorting,Binary Search,D03:A1000-0075,I-A0071|I-A0051,Binary search the value and count entries not above it with a staircase walk,,"The k-th smallest value in a grid sorted along rows and columns: binary search on the value, counting entries at or below it with a staircase walk."
 I-A0076,Aggressive cows placement,problem,2,Searching & Sorting,Binary Search,D03:A1000-0076,I-A0071,,,Place items as far apart as possible: binary search the smallest allowed gap and check each guess by placing greedily from the left.
 I-A0077,Allocate books,unknown,2,Searching & Sorting,Binary Search,D03:A1000-0077,I-A0071,,,
 I-A0078,Find K closest elements,problem,2,Searching & Sorting,Binary Search,D03:A1000-0078,I-A0062|I-A0001,find the insertion point then widen a window toward whichever side is closer,,"Find the k items of a sorted row nearest a target: find where the target would go, then widen a window on both sides toward whichever end is closer."
@@ -737,7 +737,7 @@ I-A0735,Prefix and suffix search,problem,11,Strings,Tries & Text Structures,D03:
 I-A0736,Word squares,problem,11,Strings,Tries & Text Structures,D03:A1000-0736,,,,
 I-A0737,Boggle with trie,unknown,11,Strings,Tries & Text Structures,D03:A1000-0737,,,,
 I-A0738,Index pairs of a string,problem,11,Strings,Tries & Text Structures,D03:A1000-0738,,,,
-I-A0739,Lexicographic numbers with trie,unknown,11,Strings,Tries & Text Structures,D03:A1000-0739,,,,
+I-A0739,Lexicographic numbers with trie,technique,11,Strings,Tries & Text Structures,D03:A1000-0739,I-A0182|I-L0003,"Visit the numbers as a tree where each number's children are it times ten plus each digit, in preorder.",,List 1 to n in dictionary order by a preorder walk of the tree whose children of x are 10x to 10x plus 9.
 I-A0740,Map sum pairs,problem,11,Strings,Tries & Text Structures,D03:A1000-0740,,,,
 I-A0741,Euclid's GCD,technique,12,Math & Number Theory,Number Theory,D03:A1000-0741,I-L0040|I-L0004|I-L0011,"replace (a, b) by (b, a mod b): the same common divisors, smaller numbers, until the remainder is zero",,"The greatest common divisor of a and b is the same as that of b and a mod b, so keep replacing the pair until the remainder is zero."
 I-A0742,Extended Euclid,unknown,12,Math & Number Theory,Number Theory,D03:A1000-0742,,,,
@@ -963,7 +963,7 @@ I-A0961,Tower of Hanoi puzzle,unknown,19,Miscellaneous,Classic Puzzles,D03:A1000
 I-A0962,Josephus problem,technique,19,Miscellaneous,Classic Puzzles,D03:A1000-0962,I-L0030|I-L0022,"after one removal the circle is the same game with one fewer person, renumbered from the next one, so the answer for n comes from the answer for n minus 1 plus k, modulo n",,"Who is left when n people in a circle remove every k-th one: the survivor's place for n people is the place for n minus 1 people moved on by k, modulo n."
 I-A0963,Flood fill paint,unknown,19,Miscellaneous,Classic Puzzles,D03:A1000-0963,,,,
 I-A0964,Conway's game of life,unknown,19,Miscellaneous,Classic Puzzles,D03:A1000-0964,,,,
-I-A0965,Water jug problem,unknown,19,Miscellaneous,Classic Puzzles,D03:A1000-0965,,,,
+I-A0965,Water jug problem,problem,19,Miscellaneous,Classic Puzzles,D03:A1000-0965,I-W0020|I-A0741,"Every amount you can measure is a multiple of the two jugs' gcd, and each such multiple up to their total can be reached.",,Whether two jugs can measure an amount: yes exactly when it is at most their total and a multiple of the gcd of their sizes.
 I-A0966,Egg dropping puzzle,unknown,19,Miscellaneous,Classic Puzzles,D03:A1000-0966,,,,
 I-A0967,Knight's tour puzzle,unknown,19,Miscellaneous,Classic Puzzles,D03:A1000-0967,,,,
 I-A0968,Eight queens count,unknown,19,Miscellaneous,Classic Puzzles,D03:A1000-0968,,,,

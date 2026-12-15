@@ -1,0 +1,20 @@
+DECOMPOSE I-A0965 | I-W0020 I-A0741 | Every amount you can measure is a multiple of the two jugs' gcd, and each such multiple up to their total can be reached.
+MEANS I-A0965 | Whether two jugs can measure an amount: yes exactly when it is at most their total and a multiple of the gcd of their sizes.
+KIND I-A0965 | problem
+MEANS I-A0075 | The k-th smallest value in a grid sorted along rows and columns: binary search on the value, counting entries at or below it with a staircase walk.
+KIND I-A0075 | problem
+DECOMPOSE I-A0739 | I-A0182 I-L0003 | Visit the numbers as a tree where each number's children are it times ten plus each digit, in preorder.
+MEANS I-A0739 | List 1 to n in dictionary order by a preorder walk of the tree whose children of x are 10x to 10x plus 9.
+KIND I-A0739 | technique
+PROBLEM 334 | I-A0391 | constraint | I-L0042 | high | keep the smallest and the smallest second value of a rising pair; any value above both finishes a triple
+PROBLEM 348 | I-L0043 | anchor | I-L0025 | medium | title only (premium): per player counts for each row, column and both diagonals; a count reaching n wins
+PROBLEM 361 | I-L0044 | combo | I-A0039 | medium | title only (premium): count enemies in each wall-to-wall stretch of a row and a column, reused across the stretch
+PROBLEM 365 | I-A0965 | anchor | I-A0741 | high | the target must be at most both jugs together and a multiple of their gcd
+PROBLEM 375 | I-A0461 | constraint | I-L0042 | high | for each range, try each guess and pay it plus the worse of the two sides, keeping the cheapest guess
+PROBLEM 378 | I-A0075 | anchor | I-A0051 | high | binary search the value, counting entries not above it from the bottom-left corner
+PROBLEM 379 | I-W0006 | anchor | I-L0043 | medium | title only (premium): a queue of free numbers and a table marking which are taken
+PROBLEM 385 | I-A0147 | structure | I-L0047 | high | a stack of open lists: an open bracket pushes a new one, a number is added to the top, a close bracket pops into the one below
+PROBLEM 386 | I-A0739 | anchor | I-L0012 | high | go to times ten when it fits, otherwise to plus one, backing up over trailing nines and numbers above n
+PROBLEM 393 | I-W0030 | anchor | I-L0008 | high | read the leading bits of each byte to know how many follow, and check each follower starts with one then zero
+PROBLEM 413 | I-W0015 | constraint | I-L0025 | high | the length of the current run of equal gaps; each new item adds that run length minus one to the count
+PROBLEM 418 | I-L0028 | anchor | I-L0053 | medium | title only (premium): fill rows word by word, remembering for each starting word where the next row starts

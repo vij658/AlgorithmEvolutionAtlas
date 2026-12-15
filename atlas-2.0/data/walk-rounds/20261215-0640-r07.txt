@@ -1,0 +1,16 @@
+# Round 7: tables keyed by letters or small values, and one block for cutting a row into square-root pieces.
+PROBLEM 2227 | I-A0654 | structure | I-A0643 | high | encrypt letter by letter through a table; for decrypt, encrypt every dictionary word once and count the results, so a query is one lookup
+DECOMPOSE I-A0887 | I-L0045 I-L0004 I-L0024 | pieces of about the square root of n balance the steps spent on whole pieces against the steps spent on single items
+MEANS I-A0887 | Cut a row into pieces of about square root of n items and keep a summary for each piece, so a query or change touches a few whole pieces and a few loose items.
+KIND I-A0887 | technique
+PROBLEM 3943 | I-A0643 | combo | I-A0887 | low | title only, not judged from the statement: guessed from its tags as value counts kept per square-root piece so increments and pair counts stay cheap; please re-walk
+PROBLEM 242 | I-A0704 | anchor | I-L0043 | high | 26 letter counts, one text adds and the other subtracts, and every count must end at zero
+PROBLEM 2206 | I-A0643 | constraint | I-L0026 | high | every value must occur an even number of times
+PROBLEM 2215 | I-A0654 | constraint | I-L0010 | high | put each row's values in a set; keep the values of one set that the other lacks, both ways
+PROBLEM 2309 | I-L0043 | constraint | I-L0017 | high | mark which letters appear in each case, then go from Z down and return the first marked in both
+PROBLEM 2325 | I-L0043 | structure | I-L0017 | high | give each new letter of the key the next letter of the alphabet in a table, then translate the message through it
+PROBLEM 2351 | I-L0043 | constraint | I-L0012 | high | mark letters as they are read and stop at the first one already marked
+PROBLEM 2357 | I-L0043 | constraint | I-L0005 | high | each step clears the smallest positive value, so the answer is the number of distinct positive values
+PROBLEM 2367 | I-L0043 | structure | I-L0001 | high | mark the values; for each x the triplet exists when x plus d and x plus 2d are marked
+PROBLEM 2395 | I-A0654 | constraint | I-L0001 | high | put the sum of every two neighbours in a set and stop at the first sum seen before
+PROBLEM 2399 | I-L0043 | constraint | I-L0002 I-L0017 | high | remember where each letter first appears; at its second appearance the gap minus one must equal the given distance

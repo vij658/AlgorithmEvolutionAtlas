@@ -885,7 +885,7 @@ I-A0883,Lazy propagation range add,unknown,16,Advanced Data Structures,Range Que
 I-A0884,Fenwick tree prefix sums,unknown,16,Advanced Data Structures,Range Query Structures,D03:A1000-0884,,,,
 I-A0885,Fenwick range update,unknown,16,Advanced Data Structures,Range Query Structures,D03:A1000-0885,,,,
 I-A0886,Sparse table RMQ,unknown,16,Advanced Data Structures,Range Query Structures,D03:A1000-0886,,,,
-I-A0887,Sqrt decomposition,unknown,16,Advanced Data Structures,Range Query Structures,D03:A1000-0887,,,,
+I-A0887,Sqrt decomposition,technique,16,Advanced Data Structures,Range Query Structures,D03:A1000-0887,I-L0045|I-L0004|I-L0024,pieces of about the square root of n balance the steps spent on whole pieces against the steps spent on single items,,"Cut a row into pieces of about square root of n items and keep a summary for each piece, so a query or change touches a few whole pieces and a few loose items."
 I-A0888,Mo's algorithm,unknown,16,Advanced Data Structures,Range Query Structures,D03:A1000-0888,,,,
 I-A0889,Wavelet tree,unknown,16,Advanced Data Structures,Range Query Structures,D03:A1000-0889,,,,
 I-A0890,Merge sort tree queries,unknown,16,Advanced Data Structures,Range Query Structures,D03:A1000-0890,,,,

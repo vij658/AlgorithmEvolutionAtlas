@@ -266,7 +266,7 @@ I-A0264,Connected components,technique,6,Graphs,Graph Traversal,D03:A1000-0264,I
 I-A0265,Number of islands,problem,6,Graphs,Graph Traversal,D03:A1000-0265,I-A0280|I-A0264,Each unvisited land cell starts one grid search that marks a whole island,,Count the groups of land cells joined side to side: start a grid search at every unvisited land cell and count the searches.
 I-A0266,Flood fill,problem,6,Graphs,Graph Traversal,D03:A1000-0266,I-A0280,,,Change a joined region of same-coloured cells to a new colour: start at one cell and spread to every neighbour of the old colour.
 I-A0267,Clone graph,problem,6,Graphs,Graph Traversal,D03:A1000-0267,I-A0261,,,"Make a deep copy of a graph: walk it and keep a map from each original node to its copy, so every edge is copied once."
-I-A0268,Bipartite check,unknown,6,Graphs,Graph Traversal,D03:A1000-0268,I-A0263,,,
+I-A0268,Bipartite check,technique,6,Graphs,Graph Traversal,D03:A1000-0268,I-A0263,,,"Whether a graph's nodes can be split into two sides with every edge crossing: colour by BFS or DFS, giving each neighbour the other colour, and fail on a clash."
 I-A0269,Cycle detection (undirected),unknown,6,Graphs,Graph Traversal,D03:A1000-0269,I-A0261,,,
 I-A0270,"Cycle detection (directed, colors)",unknown,6,Graphs,Graph Traversal,D03:A1000-0270,I-A0261,,,
 I-A0271,Path existence,problem,6,Graphs,Graph Traversal,D03:A1000-0271,I-A0261,,,Whether two nodes of a graph are joined by some path: explore from one and see if the other is reached.
@@ -286,7 +286,7 @@ I-A0284,SPFA,unknown,6,Graphs,Shortest Paths,D03:A1000-0284,I-A0283|I-A0161,"Rel
 I-A0285,Floyd-Warshall,unknown,6,Graphs,Shortest Paths,D03:A1000-0285,,,,
 I-A0286,Johnson's algorithm,unknown,6,Graphs,Shortest Paths,D03:A1000-0286,I-A0283|I-A0281,Bellman-Ford potentials reweight every edge to nonnegative so Dijkstra can run from each source,,
 I-A0287,A* search,unknown,6,Graphs,Shortest Paths,D03:A1000-0287,I-A0281,,,
-I-A0288,0-1 BFS,unknown,6,Graphs,Shortest Paths,D03:A1000-0288,I-A0277,,,
+I-A0288,0-1 BFS,technique,6,Graphs,Shortest Paths,D03:A1000-0288,I-A0277,,,Shortest paths when every edge costs 0 or 1: a deque where a 0 edge puts the node at the front and a 1 edge at the back.
 I-A0289,Dial's algorithm,unknown,6,Graphs,Shortest Paths,D03:A1000-0289,I-A0281|I-A0876,"With small integer weights, buckets indexed by distance replace the heap",,
 I-A0290,Negative cycle detection,unknown,6,Graphs,Shortest Paths,D03:A1000-0290,I-A0283,,,
 I-A0291,Cheapest flights within K stops,problem,6,Graphs,Shortest Paths,D03:A1000-0291,I-A0283,,,

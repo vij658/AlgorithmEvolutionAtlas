@@ -1,0 +1,16 @@
+PROBLEM 2493 | I-A0268 | combo | I-A0263 I-A0264 | high | each component must be two-colourable; BFS by levels from every node gives its best group count, and the best per component is added up
+PROBLEM 2583 | I-A0263 | combo | I-W0036 | high | sum each level, sort the sums, take the kth largest
+PROBLEM 2641 | I-A0263 | structure | | high | per level, each node's new value is the level sum minus the sum of itself and its sibling
+PROBLEM 2658 | I-A0265 | structure | I-L0042 | high | flood each water region adding its fish, keep the largest total
+PROBLEM 2685 | I-A0264 | constraint | | high | a component is complete when its edge count is k(k-1)/2 for its k nodes
+PROBLEM 2773 | I-A0191 | constraint | | low | title only (premium): depth by recursion where the leaves link in a ring, so stop at leaves by checking those links
+PROBLEM 2852 | I-A0264 | combo | I-L0003 | low | title only (premium): each region's sum times the number of cells outside it
+PROBLEM 2998 | I-A0161 | structure | I-A0655 | high | BFS over values from x with the four moves and a visited set, until y is reached
+PROBLEM 3067 | I-A0261 | combo | I-W0003 | medium | from each server, DFS into every branch counting nodes at distance divisible by the signal speed, then pair counts across branches
+PROBLEM 3157 | I-A0263 | constraint | I-L0042 | low | title only (premium): sum each level and keep the smallest
+PROBLEM 3286 | I-A0288 | constraint | | high | cells cost 1 or 0 health, so 0-1 BFS finds the least health lost
+PROBLEM 3310 | I-A0161 | structure | I-A0655 | high | mark every method reachable from the bad one; if any unmarked method calls a marked one, remove nothing
+MEANS I-A0268 | Whether a graph's nodes can be split into two sides with every edge crossing: colour by BFS or DFS, giving each neighbour the other colour, and fail on a clash.
+KIND I-A0268 | technique
+MEANS I-A0288 | Shortest paths when every edge costs 0 or 1: a deque where a 0 edge puts the node at the front and a 1 edge at the back.
+KIND I-A0288 | technique

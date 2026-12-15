@@ -1,0 +1,16 @@
+MEANS I-A0140 | Flatten a linked list whose nodes may hang child lists: splice each child list in right after its node, depth first, and keep the links both ways.
+KIND I-A0140 | problem
+DECOMPOSE I-A0658 | I-A0654 I-W0003 | Store every sum from the first two rows in a hash map of counts, then look up the opposite of every sum from the other two.
+MEANS I-A0658 | Count ways to pick one value from each of four rows that add to zero: count pair sums of two rows, then match pair sums of the other two.
+PROBLEM 419 | I-L0044 | anchor | I-L0010 | high | count only each ship's top-left cell: an X with no X above it and none to its left
+PROBLEM 427 | I-A0260 | anchor | I-L0044 | high | build a leaf for a square whose cells agree, else split into four quarters built the same way
+PROBLEM 430 | I-A0140 | anchor | I-L0047 | high | walk the list; at a node with a child, splice the child list in and continue, remembering where to resume
+PROBLEM 433 | I-A0179 | structure | I-A0654 | high | BFS over genes, each linking to bank genes one letter away
+PROBLEM 439 | I-L0047 | anchor | I-L0032 | medium | title only (premium): read from the right, pushing values and resolving each condition with the two values on top
+PROBLEM 442 | I-A0042 | constraint | I-L0043 | high | flip the sign at each value's box; a box already negative marks a repeat
+PROBLEM 445 | I-A0136 | constraint | I-L0047 | high | push both lists' digits on stacks so adding can start from the lowest digit, building the result from the front
+PROBLEM 449 | I-A0211 | constraint | I-A0210 | high | write the preorder only; rebuild it with upper and lower limits, so no markers are needed
+PROBLEM 454 | I-A0658 | anchor | I-A0643 | high | count sums of the first two rows, then add the count of the negated sum of each pair from the other two
+PROBLEM 467 | I-W0015 | combo | I-L0043 | high | the longest run of next-letter steps ending at each letter; the answer adds the best per letter
+PROBLEM 468 | I-L0032 | combo | I-L0018 | high | split on dots or colons and check each part's count, length, digits and range for its version
+PROBLEM 469 | I-L0033 | anchor | I-L0003 | medium | title only (premium): the cross product at every corner must keep one sign, ignoring zeros

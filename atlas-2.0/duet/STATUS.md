@@ -25,4 +25,4 @@ Updated: 2026-12-15 03:10 UTC
 
 ## Supervisor's claims
 
-- (the supervisor writes here: job, branch, time UTC)
+- Lead, 2026-12-15 03:25 UTC: owns the tools, tests, templates and instruction files, the Road design and chapter format, and jobs 4, 5 and 6 (on hold; see the board in `AGENTS.md`). Folds Duet's branches after `check_job`. Duet owns jobs 1, 2 and 3 until told otherwise.

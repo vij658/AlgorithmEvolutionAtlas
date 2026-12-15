@@ -26,3 +26,32 @@ I-A0167,I-A0387|I-A0012,Each score is its value plus the best of the previous K 
 I-A0178,I-A0161,,I-A0277,
 I-A0179,I-A0161,,I-A0277,
 I-A0180,I-A0161,,I-A0277,
+I-A0201,,,I-A0061,
+I-A0203,I-A0201,,I-A0201|I-A0181,a tree is a BST exactly when its inorder walk is strictly increasing
+I-A0213,I-A0187|I-A0201,Keep a stack of left-spine nodes to hand out BST keys in sorted order lazily,I-A0187,
+I-A0217,I-A0201|I-A0527,Each root choice splits the keys into two sides whose counts multiply,I-A0201,
+I-A0222,I-A0221,,I-A0221|I-A0886,store each node's 2^k-th ancestor; lift to equal depth then jump both together
+I-A0223,I-A0221|I-A0237|I-A0886,"The LCA is the shallowest node between the two first visits in the Euler tour, found by range minimum",I-A0237|I-A0886,the LCA is the shallowest node visited between the two nodes' first visits in the tour
+I-A0226,I-A0193|I-A0277,A BFS from any node ends at a diameter endpoint; a second BFS from there measures it,I-A0193|I-A0263,the farthest node from any start ends a diameter; search again from it
+I-A0231,I-A0183,,I-A0183|I-A0182,a postorder pass gathers subtree values; a preorder pass moves the root to each child
+I-A0241,I-A0201|I-A0202,"After an insert or delete, rotate wherever two subtree heights differ by more than one",I-A0201|I-A0191,keep subtree heights and rotate when sibling heights differ by more than one
+I-A0251,I-A0201,,I-A0241|I-A0030,each node keeps the largest end below it so overlap searches skip subtrees
+I-A0252,I-A0021|I-A0821,Halve the range recursively and store each half's aggregate in a node,I-A0021,
+I-A0259,I-A0201,,I-A0201|I-A0101,split points at the median on alternating axes to get a balanced space partition
+I-A0260,I-A0821,,,
+I-A0268,I-A0261,,I-A0263,
+I-A0288,I-A0263,,I-A0277,
+I-A0293,I-A0282,,I-A0281,
+I-A0294,I-A0282,,I-A0281,
+I-A0296,I-A0301,,I-A0302,
+I-A0311,I-A0301|I-A0563,"Branch on every ready node in turn, restoring in-degrees when the search backs up",I-A0301,
+I-A0316,I-A0301,,I-A0302,
+I-A0317,I-A0300,,I-A0300|I-A0302,drop an edge when its target is already reachable another way
+I-A0320,I-A0307,,I-A0301,
+I-A0323,I-A0321|I-A0111,"Take edges from lightest up, skipping any whose ends union-find already joins",I-A0321,
+I-A0327,I-A0321|I-A0641,A hash map from each email to its owner lets union-find join accounts that share one,I-A0321,
+I-A0341,I-A0261|I-A0302,DFS the reversed graph in decreasing finish order; each new start peels off one component,I-A0302,
+I-A0342,I-A0261,,I-A0335,
+I-A0343,I-A0341,,I-A0342|I-A0318,implications form a graph; unsatisfiable when x and not-x share a component; assign by reverse order
+I-A0344,I-A0271,,I-A0261,
+I-A0349,I-A0261|I-A0268,"From each free left node, search alternating paths and flip them when a free right node appears",I-A0261,

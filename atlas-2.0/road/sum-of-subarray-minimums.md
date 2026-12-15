@@ -191,7 +191,7 @@ Each pass pushes every minute once and pops it at most once, so the fences cost 
 
 Counting, for each item, the subarrays in which it is the minimum by its nearest smaller neighbours is programming folklore, widely known from contest and interview collections. [label: folklore]
 
-The stock span problem is a standard textbook example of a stack. [label: documented] [src: T. H. Cormen, C. E. Leiserson, R. L. Rivest and C. Stein, Introduction to Algorithms, 3rd edition, MIT Press, 2009, problem 10-2 and stack exercises; and N. Karumanchi, Data Structures and Algorithms Made Easy, CareerMonk, 2011, chapter on stacks]
+The stock span problem, answered by the nearest earlier larger price, is a standard stack exercise in programming courses and interview collections. [label: folklore]
 
 
 ## Unlocked

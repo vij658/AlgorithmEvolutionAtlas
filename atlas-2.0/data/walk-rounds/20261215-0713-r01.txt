@@ -1,0 +1,15 @@
+# Session 13 round 1: hard table problems and designs on sorted sets.
+DECOMPOSE I-A0644 | I-A0655 I-W0015 I-L0059 | start counting only at values whose one-smaller value is missing, so each value is stepped over once
+MEANS I-A0644 | The longest run of consecutive whole numbers among unsorted values: put them in a set and count upward only from values that start a run.
+PROBLEM 3815 | I-W0039 | combo | I-A0654 | low | known by title and tags only: keep a table from item to a sorted set of its bids and from user to their bids, so the top bid and removals are quick
+PROBLEM 3885 | I-W0039 | combo | I-A0654 I-W0037 | low | known by title and tags only: keep events in a table by id and in a sorted set by time or priority, changing both on each update
+PROBLEM 711 | I-A0280 | combo | I-A0655 I-W0036 | medium | premium, title only: collect each island's cells, make all eight turns and flips, shift and sort each, keep the smallest as its shape, and count the shapes in a set
+PROBLEM 1153 | I-L0043 | combo | I-L0021 | medium | premium, title only: each letter of the first text must always map to the same letter of the second; if the texts differ, the second must leave some letter unused as a spare
+PROBLEM 128 | I-A0644 | anchor | | high | put the values in a set and count upward only from values whose one-smaller value is missing
+PROBLEM 2306 | I-L0043 | combo | I-A0655 I-L0003 | high | group the name endings by first letter; for each pair of letters, endings only in the first group times endings only in the second, twice, give the valid names
+PROBLEM 2524 | I-A0008 | combo | I-A0643 I-A0753 I-L0030 | medium | premium, title only: slide a window of length k with counts; when a count changes, take out the old power and put in the new one, all modulo the prime
+PROBLEM 3104 | I-A0643 | combo | I-W0003 | medium | premium, title only: a self-contained substring must start at the first place of some letter, so try those few starts and grow each while checking that every letter inside has all its places inside
+PROBLEM 3261 | I-A0009 | combo | I-A0021 I-A0062 | high | for each left end find the farthest valid right end with the window; a query adds the full stretches before the first left end that reaches past it, using running totals and a binary search
+PROBLEM 3548 | I-A0021 | combo | I-A0654 | medium | try every straight cut with running totals; when the sums differ, check with a table of values whether the larger part can lose one cell of that difference and stay joined
+PROBLEM 3999 | I-A0654 | combo | I-L0017 | low | known by title and tags only: bring each string to a normal form under the allowed changes and count the different forms in a table
+PROBLEM 4042 | I-A0010 | combo | I-A0021 | low | premium, title only: count windows by their number of different values with the window method and running totals

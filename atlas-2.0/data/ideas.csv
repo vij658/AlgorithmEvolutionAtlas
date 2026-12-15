@@ -642,7 +642,7 @@ I-A0640,Maximum swap,problem,9,Greedy,Greedy Structures & Proofs,D03:A1000-0640,
 I-A0641,Two sum with hash map,technique,10,Hashing,Hash Map Patterns,D03:A1000-0641,I-A0654|I-L0033|I-L0002,one pass asks the map for target minus the item before adding the item itself,,"Find two items adding to a target in one pass: before storing each item, look up whether its partner (target minus item) is already in the hash map."
 I-A0642,Group anagrams,problem,10,Hashing,Hash Map Patterns,D03:A1000-0642,I-A0704|I-A0654,"the anagram test's letter counts become a key, and the hash map gathers the words under each key",,"Put words into groups of anagrams: each word's letter counts, or its letters sorted, make a key that all its anagrams share, so a hash map collects each group."
 I-A0643,Frequency counting,technique,10,Hashing,Hash Map Patterns,D03:A1000-0643,I-L0043|I-L0033,one pass adds one to the box whose key is the current item,,"Count how often each item occurs by adding one to its box in a table keyed by the item, in a single pass."
-I-A0644,Longest consecutive sequence,problem,10,Hashing,Hash Map Patterns,D03:A1000-0644,,,,
+I-A0644,Longest consecutive sequence,problem,10,Hashing,Hash Map Patterns,D03:A1000-0644,I-A0655|I-W0015|I-L0059,"start counting only at values whose one-smaller value is missing, so each value is stepped over once",,The longest run of consecutive whole numbers among unsorted values: put them in a set and count upward only from values that start a run.
 I-A0645,Subarray sum with hash map,unknown,10,Hashing,Hash Map Patterns,D03:A1000-0645,,,,
 I-A0646,Isomorphic strings,problem,10,Hashing,Hash Map Patterns,D03:A1000-0646,,,,
 I-A0647,Word pattern,problem,10,Hashing,Hash Map Patterns,D03:A1000-0647,,,,

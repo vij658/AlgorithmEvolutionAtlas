@@ -3905,3 +3905,15 @@ problem_id,idea_id,delta,also_needs,confidence,by
 3542,I-A0149,structure,I-L0047,high,walk
 3557,I-A0118,combo,I-L0043,high,walk
 3576,I-L0033,structure,I-L0028,high,walk
+3587,I-L0033,structure,I-L0026|I-L0002,high,walk
+3627,I-W0036,structure,I-L0026,high,walk
+3635,I-L0042,structure,I-L0005,high,walk
+3638,I-L0042,structure,I-L0033,high,walk
+3645,I-A0843,structure,I-A0643,medium,walk
+3675,I-L0042,structure,I-L0030,high,walk
+3689,I-L0042,structure,I-L0003,high,walk
+3711,I-W0037,structure,I-L0042,medium,walk
+3720,I-A0643,combo,I-A0045,medium,walk
+3723,I-L0028,structure,I-L0004|I-L0003,medium,walk
+3724,I-L0033,structure,I-L0002|I-L0042,high,walk
+3727,I-W0036,structure,I-W0012|I-L0003,high,walk

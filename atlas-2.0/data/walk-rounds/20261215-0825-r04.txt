@@ -1,0 +1,13 @@
+PROBLEM 3587 | I-L0033 | structure | I-L0026 I-L0002 | high | for each of the two parity patterns that fit the counts, the evens keep their order, so the cost is the sum of distances from each even's place to its target place
+PROBLEM 3627 | I-W0036 | structure | I-L0026 | high | sort; each triple pairs one small value with two large ones, so add every second value going down from the top, a third of the length times
+PROBLEM 3635 | I-L0042 | structure | I-L0005 | high | for each order of the two kinds, find the earliest finish of the first kind, then for every ride of the second kind start at the later of that time and its opening
+PROBLEM 3638 | I-L0042 | structure | I-L0033 | high | scan keeping the largest weight of the open shipment, and close it as soon as a lighter parcel arrives
+PROBLEM 3645 | I-A0843 | structure | I-A0643 | medium | group the elements by their limit and add the largest values of each group, as many as its limit
+PROBLEM 3675 | I-L0042 | structure | I-L0030 | high | each letter needs as many shifts as its distance forward to a, wrapping around, and one shift moves every copy, so the answer is the largest distance
+PROBLEM 3689 | I-L0042 | structure | I-L0003 | high | the whole row already has the largest spread, so every chosen subarray can be it: k times the maximum minus the minimum
+PROBLEM 3711 | I-W0037 | structure | I-L0042 | medium | title only (premium): take each transaction in order and keep the taken ones in a priority queue; when the balance goes below zero, drop the most costly one taken
+PROBLEM 3720 | I-A0643 | combo | I-A0045 | medium | count the letters; from the right, find the last place where some unused letter beats the target's letter, put the smallest such letter there, and lay the rest out sorted
+PROBLEM 3723 | I-L0028 | structure | I-L0004 I-L0003 | medium | place as many nines as the digit sum allows, then the remainder, then zeros, failing if the sum is more than nine per digit
+PROBLEM 3724 | I-L0033 | structure | I-L0002 I-L0042 | high | pay the differences position by position, plus one for the copy, plus the least distance from the extra target value to any pair's range
+PROBLEM 3727 | I-W0036 | structure | I-W0012 I-L0003 | high | sort by size; the larger half of the values, rounded up, go to the plus places and the rest to the minus places
+MEANS I-A0045 | The next arrangement in dictionary order: find the last place that can grow, swap in the smallest larger value after it, and reverse the tail.

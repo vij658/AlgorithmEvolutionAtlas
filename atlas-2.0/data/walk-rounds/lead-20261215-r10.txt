@@ -1,0 +1,17 @@
+# Top floors, part 4: split and join, and filling a table of answers.
+BLOCK new:divide-and-conquer | divide and conquer | technique | I-W0017 I-L0045 | split at the middle box, solve both halves by the same call, then combine the two answers | Cut a problem into two halves, solve each the same way, then combine: halving each time makes the depth about log n. | I-A0543 I-A0839
+BLOCK new:tabulation | tabulation | technique | I-L0015 I-L0023 I-L0011 | fill the table from the smallest case upward, so every entry a later one needs is already there | Solve a problem by filling a table of answers to its smaller versions, in an order where each entry uses only earlier ones; the last entry is the answer.
+REVISE I-A0084 | I-A0019 new:divide-and-conquer | sort each half by the same call, then merge the two sorted halves | merge sort is the halving idea plus the merge; recursion and box arithmetic alone do not say the cut is in the middle
+KIND I-A0551 | idea
+MEANS I-A0551 | Two ways to keep answers to smaller questions: look them up as the recursion asks for them, or fill the whole table in order before anyone asks.
+DECOMPOSE I-A0551 | I-L0053 new:tabulation | the same table of answers, filled on demand from the top or in order from the bottom
+MEANS I-A0383 | The most money from a row of houses when no two neighbours may be robbed: each entry is the better of skipping this house or taking it plus the entry two back.
+REVISE I-A0383 | I-A0382 I-L0042 | the stair rule looks two entries back; here each entry is the better of skipping the house or robbing it | house robber is the stair rule with a best-of choice added
+MEANS I-A0421 | Count the routes from the top-left to the bottom-right of a grid moving only right or down: each cell holds the sum of the cell above it and the cell to its left.
+REVISE I-A0421 | I-A0382 I-L0044 new:tabulation | the stair rule again on a grid: each cell adds the cell above and the cell to its left, filled row by row | a grid has two directions to come from, and the table must be filled in an order that has both ready
+MEANS I-A0441 | The longest run of letters that appear in both texts in the same order, not necessarily side by side: a grid of prefix pairs filled from the corner.
+REVISE I-A0441 | I-A0421 I-L0005 | the same grid fill, but a cell takes the diagonal plus one when the two letters match and otherwise the better of left and above | the cell now depends on a comparison of two letters
+PROBLEM 912 | I-A0084 | anchor | | high | cut in half, sort each half, merge the two sorted halves
+PROBLEM 198 | I-A0383 | anchor | | high | best[i] is the larger of best[i-1] and best[i-2] plus the money in house i
+PROBLEM 62 | I-A0421 | anchor | | high | paths[r][c] is paths[r-1][c] plus paths[r][c-1]
+PROBLEM 1143 | I-A0441 | anchor | | high | a grid of prefix pairs: equal letters extend the diagonal, otherwise take the better neighbour

@@ -1268,3 +1268,16 @@ date,idea_id,stage,result,pack_hash,tokens_est,session,note
 2026-12-15,I-A0163,skeleton,ok,,0,walk,walk: parents set
 2026-12-15,I-W0026,skeleton,ok,,0,walk,walk: new block
 2026-12-15,I-A0090,skeleton,ok,,0,walk,walk: parents set
+2026-12-14,I-L0054,skeleton,ok,,0,walk-lead,walk: new block
+2026-12-14,I-A0654,skeleton,ok,,0,walk-lead,"walk: revised: a hash table needs the hash function, the chain for boxes that are shared, and the fact that sharing is certain"
+2026-12-14,I-A0655,skeleton,ok,,0,walk-lead,walk: parents set
+2026-12-14,I-A0721,skeleton,ok,,0,walk-lead,walk: parents set
+2026-12-14,I-A0321,skeleton,ok,,0,walk-lead,walk: parents set
+2026-12-14,I-A0901,skeleton,ok,,0,walk-lead,walk: parents set
+2026-12-14,I-L0055,skeleton,ok,,0,walk-lead,walk: new block
+2026-12-14,I-L0056,skeleton,ok,,0,walk-lead,walk: new block
+2026-12-14,I-A0084,skeleton,ok,,0,walk-lead,walk: revised: merge sort is the halving idea plus the merge; recursion and box arithmetic alone do not say the cut is in the 
+2026-12-14,I-A0551,skeleton,ok,,0,walk-lead,walk: parents set
+2026-12-14,I-A0383,skeleton,ok,,0,walk-lead,walk: revised: house robber is the stair rule with a best-of choice added
+2026-12-14,I-A0421,skeleton,ok,,0,walk-lead,"walk: revised: a grid has two directions to come from, and the table must be filled in an order that has both ready"
+2026-12-14,I-A0441,skeleton,ok,,0,walk-lead,walk: revised: the cell now depends on a comparison of two letters

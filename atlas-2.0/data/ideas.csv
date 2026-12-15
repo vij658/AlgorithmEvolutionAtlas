@@ -82,7 +82,7 @@ I-A0080,Exponential search,unknown,2,Searching & Sorting,Binary Search,D03:A1000
 I-A0081,Bubble sort,unknown,2,Searching & Sorting,Sorting Algorithms,D03:A1000-0081,,,,
 I-A0082,Insertion sort,unknown,2,Searching & Sorting,Sorting Algorithms,D03:A1000-0082,,,,
 I-A0083,Selection sort,unknown,2,Searching & Sorting,Sorting Algorithms,D03:A1000-0083,,,,
-I-A0084,Merge sort,technique,2,Searching & Sorting,Sorting Algorithms,D03:A1000-0084,I-A0019|I-W0017|I-L0045,"the middle box splits the row, each half is sorted by a recursive call, and the two sorted halves are merged",,"Sort a row by cutting it in half, sorting each half the same way, then merging the two sorted halves; it takes about n log n steps."
+I-A0084,Merge sort,technique,2,Searching & Sorting,Sorting Algorithms,D03:A1000-0084,I-A0019|I-L0055,"sort each half by the same call, then merge the two sorted halves",,"Sort a row by cutting it in half, sorting each half the same way, then merging the two sorted halves; it takes about n log n steps."
 I-A0085,Quick sort (Lomuto),unknown,2,Searching & Sorting,Sorting Algorithms,D03:A1000-0085,,,,
 I-A0086,Quick sort (Hoare),unknown,2,Searching & Sorting,Sorting Algorithms,D03:A1000-0086,I-A0085|I-A0001,partition with two pointers moving inward and swapping each misplaced pair,,
 I-A0087,Randomized quicksort,unknown,2,Searching & Sorting,Sorting Algorithms,D03:A1000-0087,I-A0085,,,
@@ -319,7 +319,7 @@ I-A0317,Transitive reduction,unknown,6,Graphs,Topological Sort & DAGs,D03:A1000-
 I-A0318,Condensation DAG,unknown,6,Graphs,Topological Sort & DAGs,D03:A1000-0318,I-A0341,,,
 I-A0319,Toposort on reversed graph,unknown,6,Graphs,Topological Sort & DAGs,D03:A1000-0319,I-A0301,,,
 I-A0320,Install order resolution,unknown,6,Graphs,Topological Sort & DAGs,D03:A1000-0320,I-A0307,,,
-I-A0321,Union-find with path compression,unknown,6,Graphs,Union-Find & Spanning Trees,D03:A1000-0321,,,,
+I-A0321,Union-find with path compression,technique,6,Graphs,Union-Find & Spanning Trees,D03:A1000-0321,I-L0016|I-L0015|I-L0011,"each item holds the number of its parent, following parents ends at a root, and joining two groups points one root at the other",,"Keep items in groups where each item points at a parent and the root names the group: find walks up to the root, and union points one root at the other."
 I-A0322,Union by rank,unknown,6,Graphs,Union-Find & Spanning Trees,D03:A1000-0322,I-A0321,,,
 I-A0323,Kruskal MST,unknown,6,Graphs,Union-Find & Spanning Trees,D03:A1000-0323,I-A0321|I-A0111,scan edges from lightest to heaviest and keep one only if union-find shows its ends apart,,
 I-A0324,Prim MST,unknown,6,Graphs,Union-Find & Spanning Trees,D03:A1000-0324,I-A0861,,,
@@ -381,7 +381,7 @@ I-A0379,Transitive closure with bitsets,unknown,6,Graphs,Special Graph Problems,
 I-A0380,Dijkstra on implicit graph,unknown,6,Graphs,Special Graph Problems,D03:A1000-0380,I-A0281,,,
 I-A0381,Fibonacci with memo,technique,7,Dynamic Programming,1D Dynamic Programming,D03:A1000-0381,I-W0008|I-L0053,"the rule fib(n) = fib(n-1) + fib(n-2), with each answer kept in a box the first time it is found",,"Compute the Fibonacci numbers by recursion but save each answer, so the work grows in step with n instead of doubling at every step."
 I-A0382,Climbing stairs,problem,7,Dynamic Programming,1D Dynamic Programming,D03:A1000-0382,I-A0381,,,"Count the ways to climb n stairs taking one or two at a time: ways(n) = ways(n-1) + ways(n-2), the Fibonacci rule again."
-I-A0383,House robber,problem,7,Dynamic Programming,1D Dynamic Programming,D03:A1000-0383,I-A0381,,,
+I-A0383,House robber,problem,7,Dynamic Programming,1D Dynamic Programming,D03:A1000-0383,I-A0382|I-L0042,the stair rule looks two entries back; here each entry is the better of skipping the house or robbing it,,The most money from a row of houses when no two neighbours may be robbed: each entry is the better of skipping this house or taking it plus the entry two back.
 I-A0384,House robber circular,unknown,7,Dynamic Programming,1D Dynamic Programming,D03:A1000-0384,I-A0383,,,
 I-A0385,Min cost climbing stairs,problem,7,Dynamic Programming,1D Dynamic Programming,D03:A1000-0385,I-A0382,,,
 I-A0386,Decode ways,problem,7,Dynamic Programming,1D Dynamic Programming,D03:A1000-0386,I-A0382,,,
@@ -419,7 +419,7 @@ I-A0417,Profitable schemes,problem,7,Dynamic Programming,Knapsack Family,D03:A10
 I-A0418,Knapsack on tree,unknown,7,Dynamic Programming,Knapsack Family,D03:A1000-0418,I-A0239,,,
 I-A0419,Dependency knapsack,unknown,7,Dynamic Programming,Knapsack Family,D03:A1000-0419,I-A0418,,,
 I-A0420,Bitset knapsack optimization,unknown,7,Dynamic Programming,Knapsack Family,D03:A1000-0420,I-A0404|I-A0549,store reachable sums as bits and add an item by OR with a shifted copy,,
-I-A0421,Unique paths,problem,7,Dynamic Programming,Grid DP,D03:A1000-0421,I-A0382,,,
+I-A0421,Unique paths,problem,7,Dynamic Programming,Grid DP,D03:A1000-0421,I-A0382|I-L0044|I-L0056,"the stair rule again on a grid: each cell adds the cell above and the cell to its left, filled row by row",,Count the routes from the top-left to the bottom-right of a grid moving only right or down: each cell holds the sum of the cell above it and the cell to its left.
 I-A0422,Unique paths with obstacles,unknown,7,Dynamic Programming,Grid DP,D03:A1000-0422,I-A0421,,,
 I-A0423,Minimum path sum,problem,7,Dynamic Programming,Grid DP,D03:A1000-0423,I-A0421,,,
 I-A0424,Triangle minimum path,unknown,7,Dynamic Programming,Grid DP,D03:A1000-0424,I-A0423,,,
@@ -439,7 +439,7 @@ I-A0437,Longest increasing path in matrix,unknown,7,Dynamic Programming,Grid DP,
 I-A0438,Largest plus sign,problem,7,Dynamic Programming,Grid DP,D03:A1000-0438,I-A0039,,,
 I-A0439,Bomb enemy,problem,7,Dynamic Programming,Grid DP,D03:A1000-0439,I-A0039,,,
 I-A0440,Number of corner rectangles,problem,7,Dynamic Programming,Grid DP,D03:A1000-0440,I-A0643,,,
-I-A0441,Longest common subsequence,problem,7,Dynamic Programming,String DP,D03:A1000-0441,I-A0421,,,
+I-A0441,Longest common subsequence,problem,7,Dynamic Programming,String DP,D03:A1000-0441,I-A0421|I-L0005,"the same grid fill, but a cell takes the diagonal plus one when the two letters match and otherwise the better of left and above",,"The longest run of letters that appear in both texts in the same order, not necessarily side by side: a grid of prefix pairs filled from the corner."
 I-A0442,Longest common substring,unknown,7,Dynamic Programming,String DP,D03:A1000-0442,I-A0441,,,
 I-A0443,Edit distance,problem,7,Dynamic Programming,String DP,D03:A1000-0443,I-A0441,,,
 I-A0444,Longest palindromic subsequence,problem,7,Dynamic Programming,String DP,D03:A1000-0444,I-A0441,,,
@@ -549,7 +549,7 @@ I-A0547,Aliens trick (lambda optimization),unknown,7,Dynamic Programming,DP Opti
 I-A0548,SMAWK,unknown,7,Dynamic Programming,DP Optimization Tricks,D03:A1000-0548,,,,
 I-A0549,Bitset DP,unknown,7,Dynamic Programming,DP Optimization Tricks,D03:A1000-0549,,,,
 I-A0550,Rolling array space optimization,unknown,7,Dynamic Programming,DP Optimization Tricks,D03:A1000-0550,,,,
-I-A0551,Memoization vs tabulation,unknown,7,Dynamic Programming,DP Optimization Tricks,D03:A1000-0551,,,,
+I-A0551,Memoization vs tabulation,idea,7,Dynamic Programming,DP Optimization Tricks,D03:A1000-0551,I-L0053|I-L0056,"the same table of answers, filled on demand from the top or in order from the bottom",,"Two ways to keep answers to smaller questions: look them up as the recursion asks for them, or fill the whole table in order before anyone asks."
 I-A0552,Top-down with pruning,unknown,7,Dynamic Programming,DP Optimization Tricks,D03:A1000-0552,,,,
 I-A0553,Meet in the middle,unknown,7,Dynamic Programming,DP Optimization Tricks,D03:A1000-0553,,,,
 I-A0554,Matrix exponentiation DP,unknown,7,Dynamic Programming,DP Optimization Tricks,D03:A1000-0554,,,,
@@ -652,8 +652,8 @@ I-A0650,Happy number cycle detection,unknown,10,Hashing,Hash Map Patterns,D03:A1
 I-A0651,Insert delete getRandom O(1),problem,10,Hashing,Hash Map Patterns,D03:A1000-0651,,,,
 I-A0652,LRU via hash and list,unknown,10,Hashing,Hash Map Patterns,D03:A1000-0652,,,I-A0901,LRU via hash and list and LRU cache are the same design; kept the cache entry
 I-A0653,LFU cache,problem,10,Hashing,Hash Map Patterns,D03:A1000-0653,,,I-A0902,LFU cache listed twice under the same name; kept the cache entry
-I-A0654,Design hash map,structure,10,Hashing,Hash Map Patterns,D03:A1000-0654,I-L0043|I-L0004|I-L0016,"a hash reduces any key to a box number by remainder, and keys that collide are chained by references in that box",,"Store key-value pairs so a lookup takes about one step: a hash turns each key into a box number, and keys that land in the same box share a short list there."
-I-A0655,Design hash set,unknown,10,Hashing,Hash Map Patterns,D03:A1000-0655,,,,
+I-A0654,hash table,structure,10,Hashing,Hash Map Patterns,D03:A1000-0654,I-L0043|I-L0054|I-L0049|I-L0021,"the hash picks the box; two keys must sometimes share a box, so each box keeps a short linked list of entries",,"Store key-value pairs so a lookup takes about one step: a hash turns each key into a box number, and keys that land in the same box share a short list there."
+I-A0655,Design hash set,structure,10,Hashing,Hash Map Patterns,D03:A1000-0655,I-A0654,a hash table that keeps only the keys,,"A set of keys with no values: a hash table that answers only whether a key is present, adding and removing in about one step."
 I-A0656,Time-based key-value store,problem,10,Hashing,Hash Map Patterns,D03:A1000-0656,,,,
 I-A0657,Top K frequent via hash,unknown,10,Hashing,Hash Map Patterns,D03:A1000-0657,,,,
 I-A0658,4Sum II,problem,10,Hashing,Hash Map Patterns,D03:A1000-0658,,,,
@@ -719,7 +719,7 @@ I-A0717,String isomorphism mapping,unknown,11,Strings,String Manipulation,D03:A1
 I-A0718,Rotate string check,unknown,11,Strings,String Manipulation,D03:A1000-0718,,,,
 I-A0719,Compare version numbers,problem,11,Strings,String Manipulation,D03:A1000-0719,,,,
 I-A0720,Break a palindrome,problem,11,Strings,String Manipulation,D03:A1000-0720,,,,
-I-A0721,Trie insert and search,unknown,11,Strings,Tries & Text Structures,D03:A1000-0721,,,,
+I-A0721,Trie insert and search,structure,11,Strings,Tries & Text Structures,D03:A1000-0721,I-L0048|I-L0043,"each node holds a table with one box per letter pointing at the next node, so a word is a path",,"A tree of letters in which every word is a path from the root, so words that share a beginning share the first part of the path and a prefix question is one walk down."
 I-A0722,Trie with counts,unknown,11,Strings,Tries & Text Structures,D03:A1000-0722,,,,
 I-A0723,Word dictionary with wildcard,unknown,11,Strings,Tries & Text Structures,D03:A1000-0723,,,,
 I-A0724,Autocomplete system,unknown,11,Strings,Tries & Text Structures,D03:A1000-0724,,,,
@@ -899,7 +899,7 @@ I-A0897,Range tree,unknown,16,Advanced Data Structures,Range Query Structures,D0
 I-A0898,Offline queries with BIT,unknown,16,Advanced Data Structures,Range Query Structures,D03:A1000-0898,,,,
 I-A0899,Square root tree,unknown,16,Advanced Data Structures,Range Query Structures,D03:A1000-0899,,,,
 I-A0900,Cartesian tree,unknown,16,Advanced Data Structures,Range Query Structures,D03:A1000-0900,,,,
-I-A0901,LRU cache,problem,16,Advanced Data Structures,Cache & Storage Structures,D03:A1000-0901,,,,
+I-A0901,LRU cache,problem,16,Advanced Data Structures,Cache & Storage Structures,D03:A1000-0901,I-A0654|I-L0049,"the table finds the node at once, and the list keeps nodes in order of use so the oldest sits at one end",,A store of limited size that throws out the item unused for longest: a table finds an item in one step and a list keeps the items in order of use.
 I-A0902,LFU cache,problem,16,Advanced Data Structures,Cache & Storage Structures,D03:A1000-0902,,,,
 I-A0903,Skip list ordered map,unknown,16,Advanced Data Structures,Cache & Storage Structures,D03:A1000-0903,,,,
 I-A0904,Ring buffer log,unknown,16,Advanced Data Structures,Cache & Storage Structures,D03:A1000-0904,,,,
@@ -1078,3 +1078,6 @@ I-W0023,cancel neighbours on a stack,technique,0,Building blocks,Blocks,walk:LC-
 I-W0024,geometric series,idea,0,Building blocks,Blocks,walk:LC-483,I-L0003|I-L0002|I-L0019|I-L0018,"times k the sum moves every term up one place, so k times the sum minus the sum leaves only the last term times k minus 1",,The sum 1 plus k plus k^2 up to k^m equals k^(m+1) minus 1 over k minus 1; in base k it is written as m plus 1 ones.
 I-W0025,Manhattan distance by sum and difference,idea,0,Building blocks,Blocks,walk:LC-3102,I-L0001|I-L0002|I-L0005,the size of dx plus the size of dy equals the larger of the change in x plus y and the change in x minus y,,"The grid distance between two points is the largest of the gaps in x plus y and in x minus y, so the farthest pair comes from the extremes of these two values."
 I-W0026,palindrome from counts,idea,0,Building blocks,Blocks,walk:LC-266,I-A0643|I-L0026,"letters pair off across the middle, so at most one letter may be left without a partner, and it sits in the centre",,Some ordering of a set of letters reads the same both ways exactly when at most one letter occurs an odd number of times.
+I-L0054,hash function,idea,0,Building blocks,Blocks,walk:LC-706,I-L0030|I-L0017|I-L0018,"read the key's characters as the digits of one big number, then keep only the remainder after dividing by the number of boxes",,"Turn any key into a box number: equal keys always give the same number, and different keys usually, but not always, give different ones."
+I-L0055,divide and conquer,technique,0,Building blocks,Blocks,walk:LC-912,I-W0017|I-L0045,"split at the middle box, solve both halves by the same call, then combine the two answers",,"Cut a problem into two halves, solve each the same way, then combine: halving each time makes the depth about log n."
+I-L0056,tabulation,technique,0,Building blocks,Blocks,walk:LC-62,I-L0015|I-L0023|I-L0011,"fill the table from the smallest case upward, so every entry a later one needs is already there",,"Solve a problem by filling a table of answers to its smaller versions, in an order where each entry uses only earlier ones; the last entry is the answer."

@@ -1,0 +1,12 @@
+PROBLEM 1927 | I-L0033 | combo | I-L0026 | high | compare the half sums and question counts; Bob wins only when the gap equals nine times half the question difference
+PROBLEM 1930 | I-L0043 | combo | I-W0030 | high | for each letter take its first and last place and count distinct letters between them
+PROBLEM 1936 | I-W0012 | anchor | I-L0033 | high | for each gap, add the gap minus one divided by the step, rounded down
+PROBLEM 1946 | I-L0032 | combo | I-L0009 | high | start changing at the first digit that grows and keep going while digits do not shrink
+PROBLEM 1953 | I-L0042 | anchor | I-L0025 | high | if the biggest project is more than the rest plus one, you work twice the rest plus one; else all weeks
+PROBLEM 1958 | I-L0044 | anchor | I-L0028 | high | from the move walk each of the eight directions over opposite colours to a same-colour cell
+PROBLEM 1959 | I-L0056 | combo | I-L0042 | high | a table over prefix and resizes left; each last stretch costs its max times its length minus its sum
+PROBLEM 1962 | I-W0037 | anchor | I-L0004 | high | a max heap of piles; k times halve the largest and put it back
+PROBLEM 1973 | I-A0183 | constraint | I-L0025 | medium | title only (premium): each node returns the sum below it and is counted when its value equals that sum
+PROBLEM 1975 | I-L0026 | combo | I-L0042 | high | signs can be moved in pairs, so add absolute values and lose twice the smallest if the count of negatives is odd
+PROBLEM 1980 | I-L0045 | anchor | I-L0008 | high | flip the i-th bit of the i-th string to build a string that differs from each one
+PROBLEM 1992 | I-A0265 | structure | I-L0044 | high | at each top-left farmland cell, walk right and down to its corner and record the rectangle

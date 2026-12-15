@@ -1,0 +1,11 @@
+DECOMPOSE I-A0554 | I-A0787 I-L0056 | when each table row comes from the row before by the same fixed linear rule, write the rule as a matrix and raise it to the number of steps
+MEANS I-A0554 | Speed up a table that steps forward by one fixed linear rule over many steps, by turning the rule into a matrix and raising it to a power.
+KIND I-A0554 | technique
+PROBLEM 2014 | I-W0027 | combo | I-W0033 I-A0643 | high | only letters seen k times can help; build candidates longest and largest first and test each repeated k times as a subsequence
+PROBLEM 2019 | I-A0825 | constraint | I-L0047 | high | the right value by a stack with times first, and every value under any bracketing by a table over stretches, capped at the score limit
+PROBLEM 2035 | I-A0553 | constraint | I-A0062 | high | split into halves, list subset sums by how many items each takes, and match sizes adding to n with a lower bound search
+PROBLEM 2056 | I-W0027 | combo | I-L0028 | medium | try each piece's direction and distance, then move all pieces second by second to check no two share a square
+PROBLEM 2122 | I-W0036 | combo | I-A0643 | high | sort; the smallest pairs with some larger value giving twice k; for each guess pair off greedily using counts
+PROBLEM 2127 | I-L0052 | combo | I-A0309 I-L0042 | high | each person points to one other; take the largest loop longer than two, or all two-loops with the longest chains feeding them
+PROBLEM 3614 | I-L0028 | combo | I-L0045 | medium | from the title: track only the length after each operation, then walk the operations backwards to find the asked place
+PROBLEM 4073 | I-A0554 | anchor | I-L0030 | low | title and the earlier pass only, statement not read: likely a counting table stepped by matrix powers

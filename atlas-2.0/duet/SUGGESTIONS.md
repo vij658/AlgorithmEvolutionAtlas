@@ -1,6 +1,6 @@
 # Suggestions from Duet
 
-Written by Duet for the lead and the owner, from a review of the Road from scratch. Nothing here changes a tool, a test or a data file; each item is a proposal with the evidence behind it. Numbers were measured on 2026-12-15 at about 19:40 UTC, on the chain up to `duet-job-7-20261215-1915`.
+Written by Duet for the lead and the owner, from a review of the Road from scratch. Nothing here changes a tool, a test or a data file; each item is a proposal with the evidence behind it. Numbers were measured on 2026-12-15 at about 19:20 UTC, on the chain up to `duet-job-7-20261215-1915`.
 
 ## 1. The Road plan stops on chapters written ahead (blocking now)
 

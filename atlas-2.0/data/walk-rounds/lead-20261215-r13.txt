@@ -1,0 +1,36 @@
+# Dynamic programming, the spine: name the state, then take it or leave it.
+BLOCK new:state | state | idea | I-W0017 I-L0014 | name each subproblem by the few values that decide its future, so two calls with the same values are the same subproblem | The few values that decide what can still happen from here, such as the place in the row and the capacity left; two paths that reach the same state have the same future, so they can share one answer.
+BLOCK new:choose-or-skip | choose or skip | technique | new:state I-L0009 I-L0042 | for each item take it or leave it, and the best from this state is the better of the two smaller states that follow | Decide the items one at a time, taking this one or leaving it; the best result from here is the better of what each choice leaves, and a table tries every choice without repeating work.
+REVISE I-L0053 | I-W0017 new:state I-L0043 | key the table by the state, so every call that reaches the same state reads the saved answer | the table is keyed by the state, and naming the state is the real work of the idea
+REVISE I-L0056 | I-L0015 I-L0023 I-L0011 new:state | give every state a box and fill the boxes in an order where each one's inputs are already filled | the boxes are the states, and the order is the order in which each state's inputs exist
+REVISE I-A0383 | I-A0382 new:choose-or-skip | look back one or two places as climbing stairs does, and at each house take the better of robbing it or skipping it | the choice at each house is take or skip, joined to the lookback of climbing stairs
+KIND I-A0384 | problem
+MEANS I-A0384 | Rob houses along a circle: the first and last are neighbours, so solve the straight row twice, once without the first house and once without the last, and keep the better.
+KIND I-A0401 | technique
+MEANS I-A0401 | Pick items with a weight and a value to fill a capacity for the largest total value: for each item and each capacity, take the better of leaving it or taking it and using the capacity left.
+REVISE I-A0401 | new:choose-or-skip I-L0056 | the capacity joins the item as a second part of the state, so the table has a row of boxes for each item | the old parent house robber is one case of take or skip, and knapsack adds a capacity to it
+KIND I-A0404 | technique
+MEANS I-A0404 | Can some of the numbers add up to exactly the target: the knapsack table with yes-or-no boxes, where a total is reachable if it was reachable without this number or from the total less this number.
+MEANS I-A0396 | Split a row of numbers into two groups with equal sums: that needs a subset adding up to half the total, so it is subset sum on the half.
+KIND I-A0405 | problem
+MEANS I-A0405 | Put a plus or minus before each number to reach a target: the plus group and the minus group split the total, so count the subsets that add up to half of the total plus the target.
+KIND I-A0390 | problem
+MEANS I-A0390 | The longest rising subsequence: the best length ending at each item is one more than the best among earlier smaller items, and the answer is the largest of them.
+MEANS I-A0415 | Count the ways to make an amount from coins that may repeat: loop over the coins first and the amounts second, so each set of coins is counted once whatever the order.
+MEANS I-A0443 | The fewest insertions, deletions and replacements that turn one word into another: each box of the table is the best for two prefixes, built from the box above, to the left, or diagonal.
+KIND I-A0395 | problem
+REVISE I-A0395 | I-L0056 I-A0655 | a prefix can be split if some shorter split prefix is followed by a word that is in the set | the table over prefixes asks the set whether the last piece is a word
+MEANS I-A0395 | Can a string be cut into words from a list: a prefix can be cut if a shorter prefix that can be cut is followed by a piece that is in the word set.
+MEANS I-A0386 | Count the ways to read a digit string as letters: like climbing stairs, a place can be reached by one digit if it is valid or by two digits if they form 10 to 26.
+MEANS I-A0423 | The cheapest path from the top left to the bottom right moving right or down: each box is its own cost plus the cheaper of the box above and the box to the left.
+MEANS I-A0427 | The largest square of ones in a grid: a box holds one more than the smallest of the squares ending above, to the left and diagonally above.
+PROBLEM 300 | I-A0390 | anchor | | high | the best length ending at each item looks back over the earlier smaller items, so the table has one box per item
+PROBLEM 416 | I-A0396 | anchor | | high | half of the total is the target, and the yes-or-no table asks whether some subset reaches it
+PROBLEM 494 | I-A0405 | anchor | | high | the signs split the numbers into two groups, which turns the count into the number of subsets adding up to half of the total plus the target
+PROBLEM 518 | I-A0415 | anchor | | high | looping over coins in the outer loop counts each set of coins once, while looping over the amount first would count orders
+PROBLEM 72 | I-A0443 | anchor | | high | a box for each pair of prefixes: equal letters copy the diagonal, otherwise one more than the best of the three neighbours
+PROBLEM 139 | I-A0395 | anchor | | high | a prefix is cuttable if some earlier cuttable prefix is followed by a word from the set
+PROBLEM 91 | I-A0386 | anchor | | high | one digit if it is not zero, two digits if they read 10 to 26, added as in climbing stairs
+PROBLEM 64 | I-A0423 | anchor | | high | the same grid table as unique paths, with a cost taking the place of the count and a minimum taking the place of the sum
+PROBLEM 221 | I-A0427 | anchor | | high | a box is the smaller of three neighbours plus one when its own cell is a one
+PROBLEM 213 | I-A0384 | anchor | | high | the circle breaks into two straight rows, one without the first house and one without the last

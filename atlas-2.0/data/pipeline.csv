@@ -1334,3 +1334,10 @@ date,idea_id,stage,result,pack_hash,tokens_est,session,note
 2026-12-15,I-A0174,skeleton,ok,,0,walk,walk: parents set
 2026-12-15,I-A0962,skeleton,ok,,0,walk,walk: parents set
 2026-12-15,I-A0026,skeleton,ok,,0,walk,walk: revised: the old parent was only the one-row prefix sum; the grid and the add-two-take-the-overlap step are what make it
+2026-12-15,I-L0061,skeleton,ok,,0,walk-lead,walk: new block
+2026-12-15,I-L0062,skeleton,ok,,0,walk-lead,walk: new block
+2026-12-15,I-L0053,skeleton,ok,,0,walk-lead,"walk: revised: the table is keyed by the state, and naming the state is the real work of the idea"
+2026-12-15,I-L0056,skeleton,ok,,0,walk-lead,"walk: revised: the boxes are the states, and the order is the order in which each state's inputs exist"
+2026-12-15,I-A0383,skeleton,ok,,0,walk-lead,"walk: revised: the choice at each house is take or skip, joined to the lookback of climbing stairs"
+2026-12-15,I-A0401,skeleton,ok,,0,walk-lead,"walk: revised: the old parent house robber is one case of take or skip, and knapsack adds a capacity to it"
+2026-12-15,I-A0395,skeleton,ok,,0,walk-lead,walk: revised: the table over prefixes asks the set whether the last piece is a word

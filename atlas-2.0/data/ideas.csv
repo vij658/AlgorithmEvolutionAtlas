@@ -528,7 +528,7 @@ I-A0526,Tiling a 2xn board,problem,7,Dynamic Programming,Counting & Probability 
 I-A0527,Catalan counting,technique,7,Dynamic Programming,Counting & Probability DP,D03:A1000-0527,I-A0381,,,"Count the ways to split a sequence into a first block and the rest, where both sides are counted the same way: the Catalan numbers, each the sum of products of two earlier ones."
 I-A0528,Stirling numbers,technique,7,Dynamic Programming,Counting & Probability DP,D03:A1000-0528,I-A0761,,,"The number of ways to split n labelled items into k non-empty unlabelled groups, built by placing the last item in an old group or a new one."
 I-A0529,Partition numbers,unknown,7,Dynamic Programming,Counting & Probability DP,D03:A1000-0529,I-A0393,,,
-I-A0530,Derangements,unknown,7,Dynamic Programming,Counting & Probability DP,D03:A1000-0530,I-A0381,,,
+I-A0530,Derangements,technique,7,Dynamic Programming,Counting & Probability DP,D03:A1000-0530,I-A0381,,,"Count orders where no item stays in its own place: with n items, the first goes to one of n-1 places, giving D(n) = (n-1)(D(n-1) + D(n-2))."
 I-A0531,Bell numbers,unknown,7,Dynamic Programming,Counting & Probability DP,D03:A1000-0531,I-A0528,,,
 I-A0532,Dice probability,unknown,7,Dynamic Programming,Counting & Probability DP,D03:A1000-0532,I-A0381,,,
 I-A0533,Soup servings,problem,7,Dynamic Programming,Counting & Probability DP,D03:A1000-0533,I-A0532,,,"Two amounts shrink by one of four fixed serving pairs, each equally likely; memo the chance on the pair of amounts left, and for large amounts the answer is all but one."

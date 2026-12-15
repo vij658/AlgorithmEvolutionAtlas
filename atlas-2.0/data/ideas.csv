@@ -446,7 +446,7 @@ I-A0444,Longest palindromic subsequence,problem,7,Dynamic Programming,String DP,
 I-A0445,Longest palindromic substring DP,technique,7,Dynamic Programming,String DP,D03:A1000-0445,I-A0702|I-A0381,a range is a palindrome when its ends match and the inner range is one; fill by length,,A table of which stretches read the same both ways: a stretch does when its two ends match and the stretch just inside it does.
 I-A0446,Count palindromic substrings,problem,7,Dynamic Programming,String DP,D03:A1000-0446,I-A0445,,,"Count all palindromic substrings of a text, for example by expanding around each of the 2n-1 centres and counting each successful step."
 I-A0447,Regex matching,unknown,7,Dynamic Programming,String DP,D03:A1000-0447,I-A0448,,,
-I-A0448,Wildcard matching,problem,7,Dynamic Programming,String DP,D03:A1000-0448,I-A0441,,,
+I-A0448,Wildcard matching,problem,7,Dynamic Programming,String DP,D03:A1000-0448,I-A0441,,,Match a text against a pattern with ? for any letter and * for any run: a table over prefixes where a star takes nothing or one more letter.
 I-A0449,Distinct subsequences,problem,7,Dynamic Programming,String DP,D03:A1000-0449,I-A0441,,,
 I-A0450,Interleaving string,problem,7,Dynamic Programming,String DP,D03:A1000-0450,I-A0441,,,
 I-A0451,Shortest common supersequence,problem,7,Dynamic Programming,String DP,D03:A1000-0451,I-A0441,,,"The shortest string that holds both texts as subsequences: walk the longest common subsequence table back, writing shared letters once and the rest from each side."

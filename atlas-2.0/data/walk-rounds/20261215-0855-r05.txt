@@ -1,0 +1,12 @@
+PROBLEM 1812 | I-L0026 | anchor | I-L0043 | high | the square is white when the column's number plus the row is odd
+PROBLEM 1816 | I-L0032 | anchor | I-L0012 | high | count spaces and cut just before the k-th one
+PROBLEM 1822 | I-L0033 | anchor | I-L0026 | high | return zero on any zero, otherwise the sign from whether the count of negatives is even
+PROBLEM 1826 | I-L0032 | anchor | I-L0005 | medium | title only (premium): find the first place the readings differ and test which sensor's tail fits the other shifted by one
+PROBLEM 1827 | I-L0033 | anchor | I-L0042 | high | raise each value to one more than the one before when needed, adding up the raises
+PROBLEM 1832 | I-W0030 | anchor | I-L0033 | high | set a bit for each letter and check all 26 are set
+PROBLEM 1837 | I-L0004 | anchor | I-L0018 | high | peel digits in base k by division with remainder and add them up
+PROBLEM 1844 | I-L0045 | anchor | I-L0001 | high | each digit becomes the letter before it shifted by that digit
+PROBLEM 1848 | I-L0033 | anchor | I-L0042 | high | keep the smallest distance from the start to any place holding the target
+PROBLEM 1869 | I-W0015 | anchor | I-L0042 | high | the longest run of ones and of zeros, then compare
+PROBLEM 1878 | I-L0044 | combo | I-A0021 I-L0042 | high | running sums along both diagonals give each rhombus edge in a few subtractions; keep the three largest distinct sums
+PROBLEM 1880 | I-L0018 | anchor | I-L0001 | high | read each word as a number with letters as digits and check the sum

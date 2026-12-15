@@ -4245,3 +4245,15 @@ problem_id,idea_id,delta,also_needs,confidence,by
 1796,I-L0042,constraint,I-L0005,high,walk
 1800,I-W0015,anchor,I-L0042,high,walk
 1805,I-A0654,anchor,I-L0032,high,walk
+1812,I-L0026,anchor,I-L0043,high,walk
+1816,I-L0032,anchor,I-L0012,high,walk
+1822,I-L0033,anchor,I-L0026,high,walk
+1826,I-L0032,anchor,I-L0005,medium,walk
+1827,I-L0033,anchor,I-L0042,high,walk
+1832,I-W0030,anchor,I-L0033,high,walk
+1837,I-L0004,anchor,I-L0018,high,walk
+1844,I-L0045,anchor,I-L0001,high,walk
+1848,I-L0033,anchor,I-L0042,high,walk
+1869,I-W0015,anchor,I-L0042,high,walk
+1878,I-L0044,combo,I-A0021|I-L0042,high,walk
+1880,I-L0018,anchor,I-L0001,high,walk

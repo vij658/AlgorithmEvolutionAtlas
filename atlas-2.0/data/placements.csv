@@ -3917,3 +3917,15 @@ problem_id,idea_id,delta,also_needs,confidence,by
 3723,I-L0028,structure,I-L0004|I-L0003,medium,walk
 3724,I-L0033,structure,I-L0002|I-L0042,high,walk
 3727,I-W0036,structure,I-W0012|I-L0003,high,walk
+3730,I-W0036,combo,I-A0001|I-L0003,medium,walk
+3732,I-W0036,structure,I-L0003|I-L0042,medium,walk
+3752,I-W0005,combo,I-L0042|I-W0036,medium,walk
+3763,I-W0036,structure,I-A0090,low,walk
+3767,I-W0036,structure,I-L0042,medium,walk
+3776,I-L0028,structure,I-L0003|I-L0030,medium,walk
+3796,I-A0039,structure,I-L0033,medium,walk
+3828,I-L0042,structure,I-L0005,medium,walk
+3849,I-L0033,structure,I-L0008|I-A0643,high,walk
+3854,I-L0033,structure,I-L0026,medium,walk
+3858,I-W0030,structure,I-L0008|I-L0033,high,walk
+3863,I-L0042,structure,I-L0005,low,walk

@@ -81,7 +81,7 @@ I-A0079,Binary search on real numbers,technique,2,Searching & Sorting,Binary Sea
 I-A0080,Exponential search,technique,2,Searching & Sorting,Binary Search,D03:A1000-0080,I-A0061|I-L0038,"double the right end until it passes the target, then run the ordinary halving inside the last doubling",,"Search a sorted row whose length is unknown: double the reach until it passes the target, then search inside the last stretch by halving, in about log of the position steps."
 I-A0081,Bubble sort,unknown,2,Searching & Sorting,Sorting Algorithms,D03:A1000-0081,,,,
 I-A0082,Insertion sort,unknown,2,Searching & Sorting,Sorting Algorithms,D03:A1000-0082,,,,
-I-A0083,Selection sort,unknown,2,Searching & Sorting,Sorting Algorithms,D03:A1000-0083,,,,
+I-A0083,Selection sort,technique,2,Searching & Sorting,Sorting Algorithms,D03:A1000-0083,I-L0042|I-L0046,"find the smallest item of the unsorted part with a running best, swap it to the front of that part, and repeat",,"Sort by repeatedly finding the smallest item left and swapping it into the next place, about n squared compares."
 I-A0084,Merge sort,technique,2,Searching & Sorting,Sorting Algorithms,D03:A1000-0084,I-A0019|I-L0055,"sort each half by the same call, then merge the two sorted halves",,"Sort a row by cutting it in half, sorting each half the same way, then merging the two sorted halves; it takes about n log n steps."
 I-A0085,Quick sort (Lomuto),unknown,2,Searching & Sorting,Sorting Algorithms,D03:A1000-0085,,,,
 I-A0086,Quick sort (Hoare),unknown,2,Searching & Sorting,Sorting Algorithms,D03:A1000-0086,I-A0085|I-A0001,partition with two pointers moving inward and swapping each misplaced pair,,
@@ -96,7 +96,7 @@ I-A0094,Tim sort runs,unknown,2,Searching & Sorting,Sorting Algorithms,D03:A1000
 I-A0095,Intro sort,unknown,2,Searching & Sorting,Sorting Algorithms,D03:A1000-0095,I-A0085|I-A0089,Quicksort that switches to heap sort when recursion grows too deep so the worst case stays n log n,,
 I-A0096,Cycle sort,unknown,2,Searching & Sorting,Sorting Algorithms,D03:A1000-0096,,,,
 I-A0097,Bitonic sort,unknown,2,Searching & Sorting,Sorting Algorithms,D03:A1000-0097,I-A0084,,,
-I-A0098,Pancake sort,unknown,2,Searching & Sorting,Sorting Algorithms,D03:A1000-0098,I-A0046|I-A0083,flip the largest remaining item to the top then flip it down into place,,
+I-A0098,Pancake sort,problem,2,Searching & Sorting,Sorting Algorithms,D03:A1000-0098,I-A0046|I-A0083,flip the largest remaining item to the top then flip it down into place,,"Sort a row using only flips of a prefix: bring the largest unplaced item to the front with one flip, then to its place with a second."
 I-A0099,Odd-even sort,unknown,2,Searching & Sorting,Sorting Algorithms,D03:A1000-0099,I-A0081,,,
 I-A0100,External merge sort,unknown,2,Searching & Sorting,Sorting Algorithms,D03:A1000-0100,I-A0084|I-A0110,Sort chunks that fit in memory then merge all sorted chunks from disk in one k-way pass,,
 I-A0101,Quickselect,unknown,2,Searching & Sorting,Selection & Order Statistics,D03:A1000-0101,I-A0085,,,
@@ -198,7 +198,7 @@ I-A0196,Same tree,problem,5,Trees,Tree Traversals & Recursion,D03:A1000-0196,I-W
 I-A0197,Subtree of another tree,problem,5,Trees,Tree Traversals & Recursion,D03:A1000-0197,I-A0196,,,Decide whether one tree appears whole inside another: at every node of the big tree run the same-tree check against the small one.
 I-A0198,Path sum,problem,5,Trees,Tree Traversals & Recursion,D03:A1000-0198,,,,
 I-A0199,Path sum III with prefix sums,unknown,5,Trees,Tree Traversals & Recursion,D03:A1000-0199,I-A0198|I-A0022,"Keep prefix-sum counts along the current root path, removing each count when the walk backtracks",,
-I-A0200,Binary tree maximum path sum,problem,5,Trees,Tree Traversals & Recursion,D03:A1000-0200,I-A0193,,,
+I-A0200,Binary tree maximum path sum,problem,5,Trees,Tree Traversals & Recursion,D03:A1000-0200,I-A0193,,,The largest sum of any path in a binary tree: each node returns its best downward path to its parent and tries the path that bends through it.
 I-A0201,BST insert,technique,5,Trees,BST & Construction,D03:A1000-0201,I-A0061|I-L0050,"the tree keeps smaller keys on the left and larger on the right, so one walk down discards a side at every step",,"Find or add a key in a binary search tree: walk down, going left when the key is smaller and right when larger, and hang a new node where the walk falls off."
 I-A0202,BST delete,technique,5,Trees,BST & Construction,D03:A1000-0202,I-A0201|I-A0206,"A node with two children is replaced by its inorder successor, which is then removed",,"Remove a key from a search tree: a node with at most one child is replaced by that child, and one with two takes the next larger key and that key's node is removed instead."
 I-A0203,Validate BST,technique,5,Trees,BST & Construction,D03:A1000-0203,I-A0201|I-A0181,a binary search tree reads in strictly rising order when walked inorder,,"Check that a binary tree is a search tree: every node must lie inside the range its ancestors allow, or equally the in-order visit must rise strictly."
@@ -882,9 +882,9 @@ I-A0880,Priority search tree,unknown,15,Heaps & Priority Queues,Heap Variants,D0
 I-A0881,Segment tree point update,unknown,16,Advanced Data Structures,Range Query Structures,D03:A1000-0881,,,,
 I-A0882,Range minimum segment tree,unknown,16,Advanced Data Structures,Range Query Structures,D03:A1000-0882,,,,
 I-A0883,Lazy propagation range add,unknown,16,Advanced Data Structures,Range Query Structures,D03:A1000-0883,,,,
-I-A0884,Fenwick tree prefix sums,unknown,16,Advanced Data Structures,Range Query Structures,D03:A1000-0884,,,,
+I-A0884,Fenwick tree prefix sums,structure,16,Advanced Data Structures,Range Query Structures,D03:A1000-0884,I-A0021|I-L0008|I-L0038,"box i holds the sum of a stretch whose length is the lowest set bit of i, so a prefix sum or an update walks about log n boxes",,"A row of boxes that each hold the sum of a power-of-two stretch ending there, so prefix sums and single changes both take about log n steps."
 I-A0885,Fenwick range update,unknown,16,Advanced Data Structures,Range Query Structures,D03:A1000-0885,,,,
-I-A0886,Sparse table RMQ,unknown,16,Advanced Data Structures,Range Query Structures,D03:A1000-0886,,,,
+I-A0886,Sparse table RMQ,structure,16,Advanced Data Structures,Range Query Structures,D03:A1000-0886,I-L0056|I-L0038,table entry for start i and power j is the min of two entries for power j minus 1; a query covers its range with two overlapping power-of-two stretches,,"A table of the minimum (or maximum) of every stretch whose length is a power of two, so any range minimum is read from two overlapping stretches in one step after n log n work."
 I-A0887,Sqrt decomposition,technique,16,Advanced Data Structures,Range Query Structures,D03:A1000-0887,I-L0045|I-L0004|I-L0024,pieces of about the square root of n balance the steps spent on whole pieces against the steps spent on single items,,"Cut a row into pieces of about square root of n items and keep a summary for each piece, so a query or change touches a few whole pieces and a few loose items."
 I-A0888,Mo's algorithm,unknown,16,Advanced Data Structures,Range Query Structures,D03:A1000-0888,,,,
 I-A0889,Wavelet tree,unknown,16,Advanced Data Structures,Range Query Structures,D03:A1000-0889,,,,

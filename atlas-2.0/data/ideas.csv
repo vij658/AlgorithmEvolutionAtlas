@@ -178,7 +178,7 @@ I-A0176,Josephus queue simulation,unknown,4,Stacks & Queues,Queues & Deques,D03:
 I-A0177,Generate binary numbers with queue,unknown,4,Stacks & Queues,Queues & Deques,D03:A1000-0177,I-A0161,,,
 I-A0178,Perfect squares BFS,unknown,4,Stacks & Queues,Queues & Deques,D03:A1000-0178,I-A0277,,,
 I-A0179,Word ladder BFS,problem,4,Stacks & Queues,Queues & Deques,D03:A1000-0179,I-A0277,,,The fewest one-letter changes from one word to another through a word list: BFS where each word links to words one letter away.
-I-A0180,Open the lock BFS,unknown,4,Stacks & Queues,Queues & Deques,D03:A1000-0180,I-A0277,,,
+I-A0180,Open the lock BFS,problem,4,Stacks & Queues,Queues & Deques,D03:A1000-0180,I-A0277,,,"The fewest wheel turns to open a lock while avoiding dead codes: BFS over codes, each linked to the codes one turn of one wheel away."
 I-A0181,Inorder traversal,technique,5,Trees,Tree Traversals & Recursion,D03:A1000-0181,I-W0017|I-L0050,"recurse into the left child, visit the node, then recurse into the right child",,"Visit a tree's left part, then the node itself, then the right part; in a search tree this lists the items in sorted order."
 I-A0182,Preorder traversal,technique,5,Trees,Tree Traversals & Recursion,D03:A1000-0182,I-W0017|I-L0050,"visit the node first, then its left part, then its right part",,"Visit a tree node by node: first the node itself, then its left part, then its right part, each the same way."
 I-A0183,Postorder traversal,technique,5,Trees,Tree Traversals & Recursion,D03:A1000-0183,I-W0017|I-L0050,"visit both children before the node itself, so the node can use its children's answers",,"Visit a tree's left part, then its right part, then the node itself, so each node is handled after everything below it."

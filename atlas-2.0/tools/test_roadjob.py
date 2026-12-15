@@ -375,6 +375,59 @@ def where_java_is_not_installed_a_chapter_still_passes_the_gate_with_a_note_for_
     assert 'Java is not installed here, so the code was not compiled' in report
 
 
+@test
+def an_act_whose_stops_all_have_chapters_is_served_for_its_header_which_is_gated_written_and_reported():
+    work, atlas, remote, base = protocol()
+    assert tool(atlas, 'road.py', 'start')[0] == 0
+    rows = list(csv.DictReader(open(atlas / 'data' / 'road.csv', encoding='utf8')))
+    for r in rows:
+        if r['slug'] == 'accumulator':                          # in this copy the first new stop is an act of its own
+            r['act'] = '99'
+    with open(atlas / 'data' / 'road.csv', 'w', encoding='utf8', newline='') as fh:
+        wr = csv.DictWriter(fh, fieldnames=list(rows[0].keys()), lineterminator='\n')
+        wr.writeheader()
+        wr.writerows(rows)
+    acts = list(csv.DictReader(open(atlas / 'data' / 'road-acts.csv', encoding='utf8')))
+    cols = list(acts[0].keys())
+    acts.append({'act': '99', 'title': 'Foundations (9)', 'question': 'What does foundations add to what we already know?', 'overture': ''})
+    with open(atlas / 'data' / 'road-acts.csv', 'w', encoding='utf8', newline='') as fh:
+        wr = csv.DictWriter(fh, fieldnames=cols, lineterminator='\n')
+        wr.writeheader()
+        wr.writerows(acts)
+    git(work, 'add', '-A')
+    git(work, 'commit', '-q', '-m', 'test: act 99')
+    (atlas / 'road' / 'accumulator.md').write_text(chapter(atlas, 'accumulator'), encoding='utf8')
+    rc, out = tool(atlas, 'road.py', 'done', 'accumulator')
+    assert rc == 0 and out.startswith('OK accumulator') and 'the header of act 99' in out and 'Foundations (9)' in out, out[:500]
+    assert 'its hook:' in out and 'its turn:' in out and 'STOP 8 of' not in out, out[:900]
+    assert 'the header of act 99' in tool(atlas, 'road.py', 'next')[1]
+    bad = base / 'overture.txt'
+    bad.write_text('Too short.')
+    rc, out = tool(atlas, 'road.py', 'act', '99', '--title', 'Foundations (9)', '--question', 'Why', '--overture-file', str(bad))
+    assert rc == 1 and 'ERROR act 99' in out and 'placeholder' in out and 'needs 60 to 220' in out, out
+    rc, out = tool(atlas, 'road.py', 'act', '2', '--title', 'The row and the ledger', '--question', 'What can you answer by walking once?', '--overture-file', str(bad))
+    assert rc != 0 and 'not waiting for a header' in out, out
+    rc, out = tool(atlas, 'road.py', 'skip')                                    # a header can be left for the next session
+    assert rc == 0 and 'STOP 8 of' in out, out[:400]
+    good = base / 'good.txt'
+    good.write_text(' '.join(['The reader has a running total and a loop that remembers one thing.'] * 4) + '\n\n'
+                    + ' '.join(['Now the row comes back for a second look.'] * 6) + '\n')
+    rc, out = tool(atlas, 'road.py', 'act', '99', '--title', 'The row and the ledger', '--question', 'What can you answer by walking the row once?', '--overture-file', str(good))
+    assert rc == 0 and out.startswith('OK act 99: The row and the ledger') and 'STOP 8 of' in out, out[:500]
+    now = {r['act']: r for r in csv.DictReader(open(atlas / 'data' / 'road-acts.csv', encoding='utf8'))}
+    assert now['99']['title'] == 'The row and the ledger' and now['99']['overture'].count('\n\n') == 1 and now['2']['overture'] == '', now['99']
+    assert 'road: the header of act 99' in git(work, 'log', '--format=%s', '-3')
+    rc, out = tool(atlas, 'road.py', 'build', '--no-java', '--out', str(base / 'road.html'))
+    assert rc == 0, out[:600]
+    html_text = (base / 'road.html').read_text(encoding='utf8')
+    assert 'The row and the ledger' in html_text and html_text.count('<p>The reader has a running total') == 1, 'overture paragraphs'
+    (base / 'unsure.txt').write_text('none\n')
+    rc, out = tool(atlas, 'road.py', 'finish', '--unsure', str(base / 'unsure.txt'))
+    assert rc == 0, out
+    report = next((atlas / 'duet' / 'reports').glob('job-7-*.md')).read_text(encoding='utf8')
+    assert 'Act headers written' in report and 'act 99: The row and the ledger' in report, report
+
+
 def main():
     pick = sys.argv[sys.argv.index('-k') + 1] if '-k' in sys.argv else ''
     run = [t for t in TESTS if pick in t.__name__]

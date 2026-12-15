@@ -6,6 +6,10 @@ You write the Road, one stop at a time. A stop is one idea (a few blocks of the 
 
 `python3 -I tools/road.py start` makes your branch and serves the first stop. Each stop comes as a pack: the blocks it teaches (what each means and what it is built from), the stops whose Java you may call, and the problems it unlocks. The tool has already made `road/SLUG.md` with the front matter and the eleven headings. Fill it in, then run `python3 -I tools/road.py done SLUG`. It gates the chapter, commits it, pushes your branch and serves the next stop. After six chapters it says STOP: write `/tmp/unsure.txt` (up to 8 lines, `item | what you chose | why you are unsure`, or `none`) and run `python3 -I tools/road.py finish`. Then wait 2 minutes and start again; do not wait for the lead. Never edit anything but `road/*.md` (and, to rename an act, `data/road-acts.csv`).
 
+## An act header, when the tool asks for one
+
+The stops come in acts. When every stop of an act has its chapter, the tool serves the act itself ("NOW road · the header of act N") before the next stop. The plan only made a placeholder title for it. You write the real header: a title, a question and an overture, the pages the reader meets before the act's first stop. The pack shows the act's stops with the turn and the hook of each, and the act before it, so the overture can pick up where that one left off. Be concrete and warm; the title is a thing or a trouble ("The row and the ledger"), never a topic label. Save the overture to `/tmp/overture.txt` and run the command the pack prints. An act header does not count among your six chapters.
+
 ## The eleven sections, in this order
 
 1. **The scene** (80+ words). A real situation with a real number in it. Someone needs something done and the machine has to do it. Prose only.

@@ -10,6 +10,7 @@ import argparse
 import csv
 import datetime
 import fnmatch
+import io
 import pathlib
 import posixpath
 import re
@@ -134,6 +135,52 @@ def turn_line(slug):
     return (t[:260] + '…') if len(t) > 260 else t
 
 
+def hook_line(slug):
+    front, secs, order, err = road.parse_chapter(slug)
+    if err:
+        return ''
+    t = ' '.join(secs.get('The hook', '').split())
+    return (t[:240] + '…') if len(t) > 240 else t
+
+
+def acts_ready():
+    """The acts whose stops all have a chapter and whose header (the overture) is still empty: the plan made the title, nobody has written it."""
+    rows = road.load_road()
+    acts = {r['act']: r for r in road.read_csv('data/road-acts.csv')}
+    out = []
+    for n in sorted({r['act'] for r in rows}, key=int):
+        if acts.get(n, {}).get('overture', '').strip():
+            continue
+        if all(committed(r['slug']) for r in rows if r['act'] == n):
+            out.append(n)
+    return out
+
+
+def act_pack(n, rows, by):
+    acts = {r['act']: r for r in road.read_csv('data/road-acts.csv')}
+    mine = [r for r in rows if r['act'] == n]
+    out = [f"ACT {n} of {len(acts)} has all its chapters and no header. The plan's title \"{acts[n]['title']}\" is a placeholder.", '',
+           'The stops of this act, in order (read any chapter in road/ if you need more than these lines):']
+    for r in mine:
+        out.append(f"- STOP {r['step']} {r['slug']} \"{r['title']}\"")
+        t, h = turn_line(r['slug']), hook_line(r['slug'])
+        if t:
+            out.append(f'    its turn: {t}')
+        if h:
+            out.append(f'    its hook: {h}')
+    prev = acts.get(str(int(n) - 1))
+    if prev and prev['overture'].strip():
+        o = ' '.join(prev['overture'].split())
+        out += ['', f"The act before it: \"{prev['title']}\" ({prev['question']})", f"    its overture: {o[:900]}{'…' if len(o) > 900 else ''}"]
+    out += ['', 'Write the header of this act. It is what the reader sees before the first stop of the act.',
+            '- title: 2 to 8 words, concrete (a thing, a place, a problem), like the titles of the acts before it. Not a topic label ("Array Manipulation") and no number in brackets.',
+            '- question: one sentence that ends with "?": what the reader will be able to do at the end of the act that they cannot do now.',
+            '- overture: 70 to 160 words of prose in the voice of the chapters. Say where the last act left the reader, what trouble the reader is in now, and one image for what this act does about it. No lists, no headings, no code, no problem numbers, every quotation under 16 words.',
+            '', 'Save the overture to /tmp/overture.txt and run (the title and the question in quotes):',
+            f"python3 -I tools/road.py act {n} --title \"...\" --question \"...?\" --overture-file /tmp/overture.txt"]
+    return '\n'.join(out)
+
+
 def make_skeleton(row):
     today = datetime.date.today().isoformat()
     head = (f"---\nstop: {row['slug']}\ntitle: {row['title']}\nclass: {road.camel(row['slug'])}\nbuilds_on: {row['builds_on']}\n"
@@ -209,6 +256,9 @@ def next_work(skip=()):
             return 'fix', r['slug'], r['errors']
     rows = road.load_road()
     errs, by = road.check_order(rows)
+    for n in acts_ready():
+        if f'act-{n}' not in skip:
+            return 'act', f'act-{n}', ''
     for r in rows:
         if r['slug'] in skip or committed(r['slug']):
             continue
@@ -224,6 +274,10 @@ def show_next(br, first=False):
         die('data/road.csv has errors, so nothing can be served: ' + errs[0])
     kind, slug, why = next_work(skipped(br))
     done = chapters_this_session(br) if BRANCH_RE.fullmatch(br or '') else []
+    if kind == 'act':
+        print(f'NOW   road · the header of act {slug[4:]} · branch {br}')
+        print(act_pack(slug[4:], rows, by))
+        return 0
     if len(done) >= SIZE:
         print(f'STOP {len(done)} chapters written this session ({", ".join(done)}). Write /tmp/unsure.txt, then run: python3 -I tools/road.py finish')
         return 0
@@ -343,7 +397,9 @@ def cmd_skip(a):
     if not slug:
         return show_next(br)
     f = ROOT / 'road' / f'{slug}.md'
-    if f.exists() and not committed(slug):
+    if kind == 'act':
+        pass                                                                    # an act header has no draft to park
+    elif f.exists() and not committed(slug):
         dest = pathlib.Path('/tmp/road-drafts')
         dest.mkdir(parents=True, exist_ok=True)
         (dest / f'{slug}.md').write_text(f.read_text(encoding='utf8'), encoding='utf8')
@@ -382,6 +438,47 @@ def cmd_done(a):
           + ('' if ok else f'\nThe push failed: {msg}. It will go with the next one.'))
     print()
     return show_next(br)
+
+
+def cmd_act(a):
+    br = walk.current_branch()
+    if not BRANCH_RE.fullmatch(br):
+        die(f'You are on {br or "no branch"}, not a road branch. Run `python3 -I tools/road.py start`.')
+    rows = road.load_road()
+    errs, by = road.check_order(rows)
+    if errs:
+        die('data/road.csv has errors: ' + errs[0])
+    n = str(a.n).strip()
+    if n not in acts_ready():
+        die(f'Act {n} is not waiting for a header (it has stops without a chapter, or its header is written already). Run `python3 -I tools/road.py next` to see what is waiting.')
+    ov = pathlib.Path(a.overture_file)
+    if not ov.exists():
+        die(f'{a.overture_file} does not exist. Write the overture there first.')
+    acts = road.read_csv('data/road-acts.csv')
+    cur = next(r for r in acts if r['act'] == n)
+    e = road.check_act(a.title, a.question, ov.read_text(encoding='utf8'), cur['title'])
+    if e:
+        print('\n'.join(f'ERROR act {n}: {x}' for x in e))
+        print(f'Fix it and run the same command again. If it stays wrong after two tries, run `python3 -I tools/road.py skip` and say so in /tmp/unsure.txt.')
+        return 1
+    paras = [' '.join(x.split()) for x in re.split(r'\n\s*\n', ov.read_text(encoding='utf8').strip()) if x.strip()]
+    cur.update(title=' '.join(a.title.split()), question=' '.join(a.question.split()), overture='\n\n'.join(paras))
+    roadplan.write_csv('data/road-acts.csv', roadplan.ACT_COLS, acts)
+    git('add', '--', 'data/road-acts.csv', ok=True)
+    if subprocess.run(['git', '-C', str(ROOT), 'diff', '--cached', '--quiet']).returncode:
+        git(*walk.ident(), 'commit', '-q', '-m', f'road: the header of act {n}')
+    ok, msg = push(br)
+    print(f'OK act {n}: {cur["title"]}' + ('' if ok else f'\nThe push failed: {msg}. It will go with the next one.'))
+    print()
+    return show_next(br)
+
+
+def acts_written_this_session(br):
+    """(act, title) for the acts whose header was written since the session began."""
+    prefix = walk.tree()[1]
+    old = git('show', f'{session_start_sha(br)}:{prefix}data/road-acts.csv', ok=True)
+    before = {r['act'] for r in csv.DictReader(io.StringIO(old)) if r.get('overture', '').strip()} if old else set()
+    return [(r['act'], r['title']) for r in road.read_csv('data/road-acts.csv') if r['overture'].strip() and r['act'] not in before]
 
 
 def push(branch):
@@ -438,6 +535,9 @@ def cmd_finish(a):
     lines = [f'# Job 7: the road ({stamp})', '', f'Run by a Claude Duet task on branch `{br}`.', '',
              f'**Result:** {len(mine)} chapters this session ({done_all} of {len(rows)} stops have a chapter).', '', '## Chapters', '']
     lines += [f'- `{s}`: {by[s]["title"]}' for s in mine] or ['- none']
+    heads = acts_written_this_session(br)
+    if heads:
+        lines += ['', '## Act headers written', ''] + [f'- act {n}: {t}' for n, t in heads]
     skip = sorted(skipped(br))
     if skip:
         lines += ['', '## Skipped (not written; they wait for the next session)', ''] + [f'- `{x}`' for x in skip]

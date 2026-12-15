@@ -1,0 +1,15 @@
+DECOMPOSE I-A0981 | I-L0007, I-L0011, I-L0005 | from a guess, step in the direction that lowers the cost; if the cost does not fall, shrink the step and try again, until the step is tiny
+MEANS I-A0981 | Find a low point of a smooth cost by stepping downhill from a guess and shrinking the step when a move no longer helps.
+KIND I-A0981 | technique
+PROBLEM 3375 | I-A0654 | structure | I-L0005 | high | if any value is below k it cannot work; otherwise each distinct value above k costs one step
+PROBLEM 3875 | I-A0817 | structure | | low | new problem known only from its title and tags: build the array by parity of each value
+PROBLEM 4056 | I-W0003 | structure | I-L0005 | low | new problem known only from its title and tags: with small input, test every pair of intervals for overlap
+PROBLEM 1367 | I-A0261 | combo | I-A0681 | high | from each tree node, try to match the list downward with a second search, and stop at the first full match
+PROBLEM 1764 | I-A0681 | structure | | high | find each group in order in the array starting after the last match, greedily taking the earliest place
+PROBLEM 1910 | I-A0681 | combo | I-L0028 | high | keep removing the leftmost copy of the part until it no longer occurs, or build the result on a stack and trim whenever its end matches
+PROBLEM 2800 | I-A0681 | combo | I-W0003 | high | try all six orders, joining each next string with its largest overlap or skipping it if already inside, and keep the shortest then smallest
+PROBLEM 3006 | I-A0681 | combo | I-A0062 | high | find every start of a and of b, then for each start of a binary search for a start of b within k
+PROBLEM 3023 | I-A0682 | structure | | medium | title only (premium): read the stream one bit at a time and track the current match length with a border table
+PROBLEM 3034 | I-A0681 | structure | | high | turn neighbouring pairs into up, flat or down marks, then count where the pattern matches
+PROBLEM 1515 | I-A0981 | structure | | medium | step the centre downhill on the total distance, halving the step when no direction helps, until the step is tiny
+PROBLEM 3029 | I-A0681 | structure | | high | after t steps the kept part is the suffix from t times k; the first t where that suffix is a prefix of the word, or the word is used up, is the answer

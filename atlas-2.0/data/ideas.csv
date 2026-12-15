@@ -979,7 +979,7 @@ I-A0977,Conway's look-and-say,unknown,19,Miscellaneous,Classic Puzzles,D03:A1000
 I-A0978,Collatz sequence,problem,19,Miscellaneous,Classic Puzzles,D03:A1000-0978,I-L0026|I-L0028,"halve an even number, triple an odd one and add one, and count steps until reaching one",,Repeatedly halve an even number or triple an odd one and add one; the number of steps to reach one is its Collatz length.
 I-A0979,Happy numbers,unknown,19,Miscellaneous,Classic Puzzles,D03:A1000-0979,,,,
 I-A0980,Lights out via Gaussian elimination,unknown,19,Miscellaneous,Classic Puzzles,D03:A1000-0980,,,,
-I-A0981,Gradient descent,unknown,19,Miscellaneous,ML & Modern Algorithms,D03:A1000-0981,,,,
+I-A0981,Gradient descent,technique,19,Miscellaneous,ML & Modern Algorithms,D03:A1000-0981,I-L0007|I-L0011|I-L0005,"from a guess, step in the direction that lowers the cost; if the cost does not fall, shrink the step and try again, until the step is tiny",,Find a low point of a smooth cost by stepping downhill from a guess and shrinking the step when a move no longer helps.
 I-A0982,Stochastic gradient descent,unknown,19,Miscellaneous,ML & Modern Algorithms,D03:A1000-0982,,,,
 I-A0983,Backpropagation,unknown,19,Miscellaneous,ML & Modern Algorithms,D03:A1000-0983,,,,
 I-A0984,K-means clustering,unknown,19,Miscellaneous,ML & Modern Algorithms,D03:A1000-0984,,,,

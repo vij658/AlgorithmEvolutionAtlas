@@ -585,7 +585,7 @@ I-A0583,Word search,problem,8,Backtracking,Constraint Search,D03:A1000-0583,I-A0
 I-A0584,Word search II with trie,technique,8,Backtracking,Constraint Search,D03:A1000-0584,I-A0721|I-A0583,grow the word search from every cell while the letters walked so far stay a path in the trie of wanted words; a trie node that ends a word records it,,"Find every word from a list on a letter grid: one backtracking search per cell guided by a trie of all the words, so dead prefixes stop at once."
 I-A0585,Knight's tour,unknown,8,Backtracking,Constraint Search,D03:A1000-0585,,,,
 I-A0586,Rat in a maze,unknown,8,Backtracking,Constraint Search,D03:A1000-0586,,,,
-I-A0587,Hamiltonian path backtracking,unknown,8,Backtracking,Constraint Search,D03:A1000-0587,,,,
+I-A0587,Hamiltonian path backtracking,technique,8,Backtracking,Constraint Search,D03:A1000-0587,I-W0027|I-L0052,"extend the path to an unvisited neighbour, mark it, and back up when stuck; succeed when every node is on the path",,"Find a path that visits every node once by backtracking: extend to an unused neighbour, and undo the step when no extension is left."
 I-A0588,Graph coloring backtracking,unknown,8,Backtracking,Constraint Search,D03:A1000-0588,,,,
 I-A0589,Subset sum backtracking,unknown,8,Backtracking,Constraint Search,D03:A1000-0589,,,,
 I-A0590,Partition to K subsets,unknown,8,Backtracking,Constraint Search,D03:A1000-0590,,,,

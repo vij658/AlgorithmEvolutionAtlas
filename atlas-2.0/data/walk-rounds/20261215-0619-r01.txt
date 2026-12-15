@@ -1,0 +1,13 @@
+# Duet walk session 5, round 1: simulations that a running count or one pass replaces
+PROBLEM 4106 | I-W0015 | constraint | I-L0032 I-L0005 | low | title only: guessed as walking both strings side by side and keeping each run of places where the letters differ
+PROBLEM 495 | I-L0033 | constraint | I-W0018 I-L0002 | high | each attack adds the duration, or only the gap to the next attack when the next one comes before the poison wears off
+PROBLEM 2073 | I-L0033 | constraint | I-L0005 | high | a person in front of k buys at most as many tickets as k wants, one behind k at most one fewer, so add those minimums in one pass
+PROBLEM 2210 | I-L0033 | constraint | I-L0005 I-W0015 | high | skip runs of equal values, then a place is a hill or a valley when the nearest different value on each side is smaller, or larger, than it
+PROBLEM 2243 | I-L0028 | constraint | I-L0017 I-L0027 | high | while the text is longer than k, cut it into pieces of k, add the digits of each piece and write the sums back as text
+PROBLEM 2303 | I-L0033 | constraint | I-L0003 I-L0005 I-L0007 | high | go through the brackets in order, tax the part of the income that falls inside each one at its rate, and stop when the income runs out
+PROBLEM 2960 | I-L0033 | constraint | I-L0025 I-L0002 | high | instead of lowering every later battery, keep a count of devices already tested and subtract it when a battery is reached
+PROBLEM 3168 | I-W0022 | structure | I-L0042 | high | an enter adds a person and a leave takes one away, and the largest count reached is the number of chairs
+PROBLEM 3200 | I-L0028 | constraint | I-L0026 I-L0042 | high | build rows of 1, 2, 3 balls taking turns between the two colours, try both colours first and keep the taller triangle
+PROBLEM 3894 | I-L0009 | anchor | I-L0005 | low | title only: guessed as choosing the colour by which range the timer value falls into
+PROBLEM 54 | I-A0047 | anchor | | high | walk the outer ring, then move every border in by one, until the borders cross
+PROBLEM 59 | I-A0047 | constraint | I-L0025 | high | the same ring-by-ring walk, writing 1, 2, 3 and so on into the cells instead of reading them

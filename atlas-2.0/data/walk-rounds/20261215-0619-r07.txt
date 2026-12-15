@@ -1,0 +1,20 @@
+# Duet walk session 5, round 7: queues, digits and letter counts
+MEANS I-A0169 | Count the hits of the last few minutes: keep the hit times in a queue in order and drop old ones from the front before counting.
+KIND I-A0169 | problem
+DECOMPOSE I-A0169 | I-W0006 I-L0005 | times arrive in order, so every hit older than the window sits at the front and is dropped there before the queue's length is read
+MEANS I-A0606 | The fewest time slots to run tasks when equal tasks must be n slots apart: the most frequent task sets a frame of rounds, and the others fill its gaps.
+KIND I-A0606 | technique
+DECOMPOSE I-A0606 | I-A0643 I-L0042 I-L0003 | count each task, then the busiest count less one times n plus one, plus the number of tasks tied for busiest, and never fewer than the number of tasks
+PROBLEM 2764 | I-L0047 | constraint | I-L0050 | medium | title only (premium): keep the path from the root on a stack, pop until the top is the next node's parent, and fail if the parent is not on the path
+PROBLEM 3703 | I-W0023 | constraint | I-W0015 | medium | keep runs of the same bracket with their lengths on a stack, and when a run of k closers follows at least k openers remove k of each
+PROBLEM 362 | I-A0169 | anchor | | medium | title only (premium): a queue of hit times, dropping those older than the window
+PROBLEM 622 | I-A0164 | anchor | | high | a fixed row with a front and a length, positions taken modulo the size
+PROBLEM 788 | I-L0027 | constraint | I-L0010 | high | check every number up to n: all its digits must stay digits when turned upside down and at least one must change; digit counting with memory is the cleverer way
+PROBLEM 2843 | I-L0027 | constraint | I-L0026 | high | for each number with an even count of digits, compare the digit sum of the first half with that of the second
+MEANS I-A0104 | Find the k values that occur most often: count each value, then keep the k with the largest counts in a small heap.
+PROBLEM 347 | I-A0104 | anchor | | high | count each value, then keep the k most frequent in a heap; grouping values by count in buckets is the cleverer linear way
+PROBLEM 423 | I-A0643 | constraint | I-L0002 | high | some letters belong to one digit word only, so count those words first, subtract their letters, and the rest follow in turn
+PROBLEM 451 | I-A0643 | combo | I-A0111 | high | count each letter, then write the letters out sorted by count, most frequent first
+PROBLEM 621 | I-A0606 | anchor | | high | the busiest task sets the frame of rounds and the rest fill its gaps
+PROBLEM 869 | I-A0643 | constraint | I-L0027 I-L0038 | high | compare the digit counts of n with those of every power of two that has as many digits
+PROBLEM 916 | I-A0643 | constraint | I-L0042 | high | for each letter keep the largest count any word of the second list needs, then a word of the first list is universal when it has at least that many of each

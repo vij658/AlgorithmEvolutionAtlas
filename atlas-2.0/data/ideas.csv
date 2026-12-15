@@ -47,7 +47,7 @@ I-A0045,Next permutation,problem,1,Array Manipulation,In-place & Matrix,D03:A100
 I-A0046,Reverse in place,technique,1,Array Manipulation,In-place & Matrix,D03:A1000-0046,I-A0001|I-L0046,"swap the items under the two fingers, then move both fingers one step inward",,Reverse a row without a second row by swapping the two ends and moving both fingers inward until they meet.
 I-A0047,Spiral matrix traversal,technique,1,Array Manipulation,In-place & Matrix,D03:A1000-0047,I-L0044|I-L0045|I-L0028,"four walks around the edge, then the top, bottom, left and right limits each move one step inward",,"Visit a grid ring by ring from the outside in: walk the top row, the right column, the bottom row and the left column, then step every border in by one."
 I-A0048,Rotate image in place,technique,1,Array Manipulation,In-place & Matrix,D03:A1000-0048,I-A0046|I-L0044|I-L0046,"swap each cell with its mirror across the main diagonal, then reverse every row",,"Turn a square grid a quarter turn in place: swap every cell across the main diagonal, then reverse each row."
-I-A0049,Set matrix zeroes,problem,1,Array Manipulation,In-place & Matrix,D03:A1000-0049,,,,
+I-A0049,Set matrix zeroes,problem,1,Array Manipulation,In-place & Matrix,D03:A1000-0049,I-L0044|I-L0043|I-L0032,"mark the rows and columns that hold a zero in two tables, then clear every cell whose row or column is marked",,"Set every row and column that holds a zero to zero: one pass records which rows and columns hold a zero, a second pass clears the cells in them."
 I-A0050,Diagonal traversal,technique,1,Array Manipulation,In-place & Matrix,D03:A1000-0050,I-L0044|I-L0045|I-L0026,row plus column names the diagonal; whether that sum is even or odd sets the direction,,"Visit a grid one diagonal at a time: every box on a diagonal has the same row plus column, and the direction can flip from one diagonal to the next."
 I-A0051,Search sorted 2D matrix staircase,technique,1,Array Manipulation,In-place & Matrix,D03:A1000-0051,I-L0044|I-L0005|I-L0023,"start at the corner where one step makes the value smaller and the other larger, so each comparison drops a whole row or column",,"Search a grid sorted along rows and columns from the top-right corner: a larger value rules out the column and moves left, a smaller one rules out the row and moves down."
 I-A0052,Game of life in place,unknown,1,Array Manipulation,In-place & Matrix,D03:A1000-0052,,,,
@@ -102,7 +102,7 @@ I-A0100,External merge sort,unknown,2,Searching & Sorting,Sorting Algorithms,D03
 I-A0101,Quickselect,unknown,2,Searching & Sorting,Selection & Order Statistics,D03:A1000-0101,I-A0085,,,
 I-A0102,Median of medians,unknown,2,Searching & Sorting,Selection & Order Statistics,D03:A1000-0102,I-A0101,,,
 I-A0103,Kth largest via heap,technique,2,Searching & Sorting,Selection & Order Statistics,D03:A1000-0103,I-A0861,,,Keep a heap of the k largest items seen so far; its smallest member sits on top and is the k-th largest once every item has passed through.
-I-A0104,Top K frequent elements,problem,2,Searching & Sorting,Selection & Order Statistics,D03:A1000-0104,I-A0643|I-A0103,Count each value with a hash map then keep the K most frequent in a heap of size K,,
+I-A0104,Top K frequent elements,problem,2,Searching & Sorting,Selection & Order Statistics,D03:A1000-0104,I-A0643|I-A0103,Count each value with a hash map then keep the K most frequent in a heap of size K,,"Find the k values that occur most often: count each value, then keep the k with the largest counts in a small heap."
 I-A0105,Kth smallest pair distance,unknown,2,Searching & Sorting,Selection & Order Statistics,D03:A1000-0105,I-A0071|I-A0009,Binary search the distance and count pairs within it by a sliding window over the sorted values,,
 I-A0106,Median maintenance with two heaps,unknown,2,Searching & Sorting,Selection & Order Statistics,D03:A1000-0106,,,I-A0873,Median maintenance with two heaps and two-heap median are the same technique; kept the heap entry
 I-A0107,Count inversions with merge sort,unknown,2,Searching & Sorting,Selection & Order Statistics,D03:A1000-0107,I-A0084,,,
@@ -126,7 +126,7 @@ I-A0124,Reverse between positions,unknown,3,Linked Lists,Linked List Patterns,D0
 I-A0125,Detect cycle (Floyd),unknown,3,Linked Lists,Linked List Patterns,D03:A1000-0125,I-A0002,,,
 I-A0126,Find cycle start,unknown,3,Linked Lists,Linked List Patterns,D03:A1000-0126,I-A0125,,,
 I-A0127,Middle node slow-fast,unknown,3,Linked Lists,Linked List Patterns,D03:A1000-0127,I-A0002,,,
-I-A0128,Nth node from end,unknown,3,Linked Lists,Linked List Patterns,D03:A1000-0128,I-A0002,,,
+I-A0128,Nth node from end,technique,3,Linked Lists,Linked List Patterns,D03:A1000-0128,I-A0002|I-L0049,"send one finger n nodes ahead, then move both together; when the front one runs off the end the back one is n from the end",,"Reach the node n places from the end of a linked list in one pass: a front finger starts n nodes ahead, then both move one step at a time."
 I-A0129,Merge two sorted lists,problem,3,Linked Lists,Linked List Patterns,D03:A1000-0129,I-L0049|I-L0005|I-L0023,"compare the two fronts, hook the smaller onto the result and repeat; transitivity keeps the result in order",,Join two sorted chains into one sorted chain by repeatedly taking the smaller of the two front nodes.
 I-A0130,Merge K sorted lists,problem,3,Linked Lists,Linked List Patterns,D03:A1000-0130,I-A0129|I-A0861,A heap holds the current head of every list so the smallest node is always linked next,,
 I-A0131,Sort list with merge sort,unknown,3,Linked Lists,Linked List Patterns,D03:A1000-0131,I-A0084|I-A0127|I-A0129,"find the middle with slow and fast pointers, sort each half, then join them with a list merge",,
@@ -134,29 +134,29 @@ I-A0132,Remove duplicates from sorted list,problem,3,Linked Lists,Linked List Pa
 I-A0133,Delete node given only the node,unknown,3,Linked Lists,Linked List Patterns,D03:A1000-0133,,,,
 I-A0134,Palindrome linked list,problem,3,Linked Lists,Linked List Patterns,D03:A1000-0134,I-A0127|I-A0121,Reverse the half after the middle and compare it node by node with the first half,,
 I-A0135,Intersection of two lists,unknown,3,Linked Lists,Linked List Patterns,D03:A1000-0135,,,,
-I-A0136,Add two numbers as lists,unknown,3,Linked Lists,Linked List Patterns,D03:A1000-0136,,,,
-I-A0137,Reorder list,problem,3,Linked Lists,Linked List Patterns,D03:A1000-0137,I-A0127|I-A0121,Find the middle and reverse the second half then weave the two halves together,,
+I-A0136,Add two numbers as lists,problem,3,Linked Lists,Linked List Patterns,D03:A1000-0136,I-L0037|I-L0049,"the lists hold the lowest digit first, so walk both at once and add column by column, passing the carry on and adding one last node if a carry is left",,"Add two numbers stored as linked lists of digits, lowest digit first, and return the sum as a list in the same form."
+I-A0137,Reorder list,problem,3,Linked Lists,Linked List Patterns,D03:A1000-0137,I-A0127|I-A0121,Find the middle and reverse the second half then weave the two halves together,,"Rearrange a list as first, last, second, second last and so on: find the middle, reverse the back half, then weave the two halves together."
 I-A0138,Partition list around value,unknown,3,Linked Lists,Linked List Patterns,D03:A1000-0138,,,,
-I-A0139,Copy list with random pointer,problem,3,Linked Lists,Linked List Patterns,D03:A1000-0139,,,,
+I-A0139,Copy list with random pointer,problem,3,Linked Lists,Linked List Patterns,D03:A1000-0139,I-L0049|I-A0654,"a first pass makes a copy of every node and records old to new in a table, a second pass sets each copy's next and random through the table",,Make a deep copy of a linked list whose nodes also point to a random node: a table from each old node to its copy lets every pointer be copied.
 I-A0140,Flatten multilevel list,unknown,3,Linked Lists,Linked List Patterns,D03:A1000-0140,I-A0261,,,
 I-A0141,Balanced parentheses,technique,4,Stacks & Queues,Stack Patterns,D03:A1000-0141,I-L0047|I-L0005,an opener waits on the stack; a closer is compared with the newest waiting opener and must cancel it,,"Check that every closing bracket matches the newest unclosed opening one: push each opener, and pop one for each closer."
 I-A0142,Min stack,problem,4,Stacks & Queues,Stack Patterns,D03:A1000-0142,I-L0047|I-L0042,each box on the stack also remembers the running best from the bottom up to itself,,"A stack that also reports its smallest item in one step, because each box stores the smallest value at or below it."
 I-A0143,Max stack,problem,4,Stacks & Queues,Stack Patterns,D03:A1000-0143,I-A0142,,,
-I-A0144,Evaluate reverse Polish notation,problem,4,Stacks & Queues,Stack Patterns,D03:A1000-0144,,,,
+I-A0144,Evaluate reverse Polish notation,problem,4,Stacks & Queues,Stack Patterns,D03:A1000-0144,I-L0047|I-L0032,"push each number; an operator pops the two newest, applies itself with the older one first, and pushes the result",,Work out an expression written with each operator after its two operands: numbers wait on a stack until an operator combines the newest two.
 I-A0145,Infix to postfix (shunting-yard),unknown,4,Stacks & Queues,Stack Patterns,D03:A1000-0145,I-A0144,,,
 I-A0146,Basic calculator,problem,4,Stacks & Queues,Stack Patterns,D03:A1000-0146,I-A0145,,,
-I-A0147,Decode string,problem,4,Stacks & Queues,Stack Patterns,D03:A1000-0147,I-A0141,,,
+I-A0147,Decode string,problem,4,Stacks & Queues,Stack Patterns,D03:A1000-0147,I-A0141|I-L0034,"an opener saves the text so far and the count on the stack, a closer repeats the inner text and appends it to what it saved",,"Expand text where a count before brackets means repeat what is inside that many times, with brackets inside brackets."
 I-A0148,Simplify path,problem,4,Stacks & Queues,Stack Patterns,D03:A1000-0148,,,,
-I-A0149,Next greater element,unknown,4,Stacks & Queues,Stack Patterns,D03:A1000-0149,,,,
+I-A0149,Next greater element,technique,4,Stacks & Queues,Stack Patterns,D03:A1000-0149,I-L0047|I-L0032|I-L0005,"items still waiting for a larger one stay on the stack in falling order, and each new item pops and answers every smaller item on top before it waits itself",,"For every item in a row find the first later item that is larger: keep a stack of items still waiting, and each new item answers every smaller one on top."
 I-A0150,Next smaller element,unknown,4,Stacks & Queues,Stack Patterns,D03:A1000-0150,I-A0149,,,
-I-A0151,Daily temperatures,problem,4,Stacks & Queues,Stack Patterns,D03:A1000-0151,I-A0149,,,
+I-A0151,Daily temperatures,problem,4,Stacks & Queues,Stack Patterns,D03:A1000-0151,I-A0149,,,"For each day, how many days until a warmer one: the next greater element of each temperature, counted as a distance."
 I-A0152,Largest rectangle in histogram,problem,4,Stacks & Queues,Stack Patterns,D03:A1000-0152,I-A0150,,,
 I-A0153,Maximal rectangle,problem,4,Stacks & Queues,Stack Patterns,D03:A1000-0153,I-A0152,,,
 I-A0154,Stock span,unknown,4,Stacks & Queues,Stack Patterns,D03:A1000-0154,I-A0149,,,
 I-A0155,Remove K digits,problem,4,Stacks & Queues,Stack Patterns,D03:A1000-0155,I-A0150,,,
 I-A0156,Remove duplicate letters,problem,4,Stacks & Queues,Stack Patterns,D03:A1000-0156,I-A0155|I-A0643,Keep an increasing stack but pop a letter only when counts show it appears again later,,
 I-A0157,132 pattern,problem,4,Stacks & Queues,Stack Patterns,D03:A1000-0157,I-A0149,,,
-I-A0158,Asteroid collision,problem,4,Stacks & Queues,Stack Patterns,D03:A1000-0158,,,,
+I-A0158,Asteroid collision,problem,4,Stacks & Queues,Stack Patterns,D03:A1000-0158,I-W0023,right-movers wait on the stack; a left-mover breaks smaller right-movers on top until it meets one at least its size or none is left,,"Rocks move right or left along a line; when a right-mover meets a left-mover the smaller breaks, and both break if equal. Find what is left."
 I-A0159,Validate stack sequences,problem,4,Stacks & Queues,Stack Patterns,D03:A1000-0159,,,,
 I-A0160,Sum of subarray minimums,problem,4,Stacks & Queues,Stack Patterns,D03:A1000-0160,I-A0150,,,
 I-A0161,BFS queue template,technique,4,Stacks & Queues,Queues & Deques,D03:A1000-0161,I-W0006|I-W0007|I-L0043,"the queue decides who is next, the adjacency list says who is joined, and a table of marks stops any node entering twice",,"Visit a graph outward from a start: take the node at the front of a queue, and put each neighbour not yet marked at the back, marking it."
@@ -167,7 +167,7 @@ I-A0165,Sliding window max with deque,unknown,4,Stacks & Queues,Queues & Deques,
 I-A0166,Shortest subarray with sum at least K,problem,4,Stacks & Queues,Queues & Deques,D03:A1000-0166,I-A0021|I-A0012,Keep prefix sums in a monotonic deque and pop from the front while the gap reaches K,,
 I-A0167,Jump game VI with deque,unknown,4,Stacks & Queues,Queues & Deques,D03:A1000-0167,I-A0387|I-A0012,"each score is its value plus the best of the previous K scores, kept in a monotonic deque",,
 I-A0168,Moving average from stream,technique,4,Stacks & Queues,Queues & Deques,D03:A1000-0168,I-A0008|I-W0006,"the last k values wait in a queue, so the value leaving the window is known when a new one arrives",,Report the average of the last k values of a stream: keep them in a queue and a running total that gains the newest value and loses the oldest.
-I-A0169,Hit counter,unknown,4,Stacks & Queues,Queues & Deques,D03:A1000-0169,,,,
+I-A0169,Hit counter,problem,4,Stacks & Queues,Queues & Deques,D03:A1000-0169,I-W0006|I-L0005,"times arrive in order, so every hit older than the window sits at the front and is dropped there before the queue's length is read",,Count the hits of the last few minutes: keep the hit times in a queue in order and drop old ones from the front before counting.
 I-A0170,Task scheduler with cooldown,unknown,4,Stacks & Queues,Queues & Deques,D03:A1000-0170,I-A0643|I-A0861,A max-heap of counts picks the busiest ready task while a queue holds tasks still cooling down,,
 I-A0171,Rotting oranges multi-source BFS,unknown,4,Stacks & Queues,Queues & Deques,D03:A1000-0171,I-A0278,,,
 I-A0172,0-1 BFS with deque,unknown,4,Stacks & Queues,Queues & Deques,D03:A1000-0172,,,I-A0288,0-1 BFS with deque and 0-1 BFS are the same algorithm; kept the shortest-paths entry
@@ -194,7 +194,7 @@ I-A0192,Minimum depth,unknown,5,Trees,Tree Traversals & Recursion,D03:A1000-0192
 I-A0193,Diameter of tree,unknown,5,Trees,Tree Traversals & Recursion,D03:A1000-0193,I-A0191,,,
 I-A0194,Invert tree,unknown,5,Trees,Tree Traversals & Recursion,D03:A1000-0194,,,,
 I-A0195,Symmetric tree,problem,5,Trees,Tree Traversals & Recursion,D03:A1000-0195,I-A0196,,,
-I-A0196,Same tree,problem,5,Trees,Tree Traversals & Recursion,D03:A1000-0196,,,,
+I-A0196,Same tree,problem,5,Trees,Tree Traversals & Recursion,D03:A1000-0196,I-W0017|I-L0050|I-L0005,"recurse on both trees at once: two empty trees match, otherwise the roots must match and so must both pairs of children",,"Decide whether two binary trees have the same shape and the same values: compare the roots, then the left parts and the right parts the same way."
 I-A0197,Subtree of another tree,problem,5,Trees,Tree Traversals & Recursion,D03:A1000-0197,I-A0196,,,
 I-A0198,Path sum,problem,5,Trees,Tree Traversals & Recursion,D03:A1000-0198,,,,
 I-A0199,Path sum III with prefix sums,unknown,5,Trees,Tree Traversals & Recursion,D03:A1000-0199,I-A0198|I-A0022,"Keep prefix-sum counts along the current root path, removing each count when the walk backtracks",,
@@ -212,7 +212,7 @@ I-A0210,Build BST from preorder,unknown,5,Trees,BST & Construction,D03:A1000-021
 I-A0211,Serialize and deserialize tree,unknown,5,Trees,BST & Construction,D03:A1000-0211,I-A0182,,,
 I-A0212,Recover BST swapped nodes,unknown,5,Trees,BST & Construction,D03:A1000-0212,I-A0203,,,
 I-A0213,BST iterator,unknown,5,Trees,BST & Construction,D03:A1000-0213,I-A0187|I-A0201,hold the left edge of the tree on a stack so each next call yields the following key in order,,
-I-A0214,Two sum in BST,unknown,5,Trees,BST & Construction,D03:A1000-0214,I-A0213|I-A0001,Forward and reverse BST iterators act as two pointers over the sorted keys,,
+I-A0214,Two sum in BST,technique,5,Trees,BST & Construction,D03:A1000-0214,I-A0213|I-A0001,Forward and reverse BST iterators act as two pointers over the sorted keys,,Find whether two keys in a search tree add up to a target: walk the keys in order from both ends at once and move the end that the sum says to move.
 I-A0215,Range sum of BST,problem,5,Trees,BST & Construction,D03:A1000-0215,I-A0201,,,
 I-A0216,Trim BST,unknown,5,Trees,BST & Construction,D03:A1000-0216,I-A0201,,,
 I-A0217,Unique BSTs (Catalan),unknown,5,Trees,BST & Construction,D03:A1000-0217,I-A0201|I-A0527,picking each key as the root splits the rest into left and right counts that multiply,,
@@ -563,12 +563,12 @@ I-A0561,Subsets,problem,8,Backtracking,Combinatorial Generation,D03:A1000-0561,I
 I-A0562,Subsets with duplicates,unknown,8,Backtracking,Combinatorial Generation,D03:A1000-0562,,,,
 I-A0563,Permutations,problem,8,Backtracking,Combinatorial Generation,D03:A1000-0563,,,,
 I-A0564,Permutations with duplicates,unknown,8,Backtracking,Combinatorial Generation,D03:A1000-0564,,,,
-I-A0565,Combinations,problem,8,Backtracking,Combinatorial Generation,D03:A1000-0565,,,,
+I-A0565,Combinations,problem,8,Backtracking,Combinatorial Generation,D03:A1000-0565,I-W0027|I-L0005,"after choosing an item, choose the next only from the items after it, and stop when k are chosen",,"List every way to choose k items out of n, each set once: choose items in increasing order so the same set is never built twice."
 I-A0566,Combination sum,problem,8,Backtracking,Combinatorial Generation,D03:A1000-0566,,,,
 I-A0567,Combination sum II,problem,8,Backtracking,Combinatorial Generation,D03:A1000-0567,,,,
 I-A0568,Combination sum III,problem,8,Backtracking,Combinatorial Generation,D03:A1000-0568,,,,
 I-A0569,Letter combinations of phone number,unknown,8,Backtracking,Combinatorial Generation,D03:A1000-0569,,,,
-I-A0570,Generate parentheses,problem,8,Backtracking,Combinatorial Generation,D03:A1000-0570,,,,
+I-A0570,Generate parentheses,problem,8,Backtracking,Combinatorial Generation,D03:A1000-0570,I-W0027|I-W0022,"add an opener while fewer than n are used and a closer while the depth is above zero, undoing each choice on return",,List every well-formed string of n pairs of brackets by building it one bracket at a time and never letting it go wrong.
 I-A0571,Palindrome partitioning,problem,8,Backtracking,Combinatorial Generation,D03:A1000-0571,,,,
 I-A0572,Restore IP addresses,problem,8,Backtracking,Combinatorial Generation,D03:A1000-0572,,,,
 I-A0573,Gray code generation,unknown,8,Backtracking,Combinatorial Generation,D03:A1000-0573,,,,
@@ -581,7 +581,7 @@ I-A0579,Splitting a string into values,unknown,8,Backtracking,Combinatorial Gene
 I-A0580,Expression add operators,problem,8,Backtracking,Combinatorial Generation,D03:A1000-0580,,,,
 I-A0581,N-Queens,problem,8,Backtracking,Constraint Search,D03:A1000-0581,,,,
 I-A0582,Sudoku solver,problem,8,Backtracking,Constraint Search,D03:A1000-0582,,,,
-I-A0583,Word search,problem,8,Backtracking,Constraint Search,D03:A1000-0583,,,,
+I-A0583,Word search,problem,8,Backtracking,Constraint Search,D03:A1000-0583,I-A0280|I-W0027|I-L0012,"step only to a neighbour holding the next letter, mark a cell while it is on the path and unmark it when the walk backs up",,"Decide whether a word can be traced through a grid by steps to side neighbours, using no cell twice: a depth-first walk from every cell that keeps only the current path marked."
 I-A0584,Word search II with trie,unknown,8,Backtracking,Constraint Search,D03:A1000-0584,,,,
 I-A0585,Knight's tour,unknown,8,Backtracking,Constraint Search,D03:A1000-0585,,,,
 I-A0586,Rat in a maze,unknown,8,Backtracking,Constraint Search,D03:A1000-0586,,,,
@@ -604,7 +604,7 @@ I-A0602,Interval partitioning,unknown,9,Greedy,Scheduling & Selection,D03:A1000-
 I-A0603,Minimum meeting rooms,unknown,9,Greedy,Scheduling & Selection,D03:A1000-0603,,,,
 I-A0604,Job sequencing with deadlines,unknown,9,Greedy,Scheduling & Selection,D03:A1000-0604,,,,
 I-A0605,Weighted job scheduling contrast,unknown,9,Greedy,Scheduling & Selection,D03:A1000-0605,,,,
-I-A0606,Task scheduler greedy,unknown,9,Greedy,Scheduling & Selection,D03:A1000-0606,,,,
+I-A0606,Task scheduler greedy,technique,9,Greedy,Scheduling & Selection,D03:A1000-0606,I-A0643|I-L0042|I-L0003,"count each task, then the busiest count less one times n plus one, plus the number of tasks tied for busiest, and never fewer than the number of tasks",,"The fewest time slots to run tasks when equal tasks must be n slots apart: the most frequent task sets a frame of rounds, and the others fill its gaps."
 I-A0607,Gas station,problem,9,Greedy,Scheduling & Selection,D03:A1000-0607,,,,
 I-A0608,Jump game greedy,unknown,9,Greedy,Scheduling & Selection,D03:A1000-0608,,,,
 I-A0609,Candy distribution,unknown,9,Greedy,Scheduling & Selection,D03:A1000-0609,,,,
@@ -1083,3 +1083,5 @@ I-L0055,divide and conquer,technique,0,Building blocks,Blocks,walk:LC-912,I-W001
 I-L0056,tabulation,technique,0,Building blocks,Blocks,walk:LC-62,I-L0015|I-L0023|I-L0011,"fill the table from the smallest case upward, so every entry a later one needs is already there",,"Solve a problem by filling a table of answers to its smaller versions, in an order where each entry uses only earlier ones; the last entry is the answer."
 I-L0057,monotone predicate,idea,0,Building blocks,Blocks,walk:LC-278,I-L0023|I-L0010,"the test and the order agree: moving right can only turn no into yes, never back",,"A yes-or-no test along an ordered range that says no up to one point and yes from there on, never flipping back; the point where it flips is what a search can find."
 I-L0058,xor cancels itself,idea,0,Building blocks,Blocks,walk:LC-278,I-L0008|I-L0020,"a value xored with itself is zero and xor can be regrouped, so equal values meet and vanish whatever the order",,"Combining a value with itself by xor gives zero and zero changes nothing, so in a long xor every value that appears twice disappears and only the unpaired ones are left."
+I-W0027,backtracking,technique,0,Building blocks,Blocks,walk:LC-79,I-W0017|I-L0014,change the shared state before going one level deeper and change it back on the way out,,"Explore choices by recursion on one shared state: make a choice, go deeper, then undo the choice on return so the next branch sees the state as it was."
+I-W0028,doubly linked list,structure,0,Building blocks,Blocks,walk:LC-3294,I-L0049|I-L0016,"each node keeps a second reference, to the node before it, so the chain can be walked both ways and a node can unlink itself",,"A linked list whose nodes point both forward and back, so from any node you can walk either way and remove it in one step."

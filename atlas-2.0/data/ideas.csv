@@ -229,7 +229,7 @@ I-A0227,Count good nodes,technique,5,Trees,Tree DP & LCA,D03:A1000-0227,I-A0182,
 I-A0228,Sum root-to-leaf numbers,problem,5,Trees,Tree DP & LCA,D03:A1000-0228,I-A0198,,,
 I-A0229,Binary tree cameras,problem,5,Trees,Tree DP & LCA,D03:A1000-0229,I-A0224,,,"The fewest cameras to watch every node of a tree: post-order, place a camera at a parent of any unwatched leaf, giving each node one of three states."
 I-A0230,Distribute coins in tree,problem,5,Trees,Tree DP & LCA,D03:A1000-0230,I-A0183,,,"The fewest moves to give every node one coin: each subtree passes up its extra or missing coins, and every coin crossing an edge is one move."
-I-A0231,Subtree sums with rerooting,unknown,5,Trees,Tree DP & LCA,D03:A1000-0231,I-A0183|I-A0182,one bottom-up pass collects subtree totals and one top-down pass shifts the root to each child,,
+I-A0231,Subtree sums with rerooting,technique,5,Trees,Tree DP & LCA,D03:A1000-0231,I-A0183|I-A0182,one bottom-up pass collects subtree totals and one top-down pass shifts the root to each child,,"Answer a question for every node as root: solve it once for one root from the leaves up, then move the root across each edge and fix the answer using subtree sizes or sums."
 I-A0232,Sum of distances in tree,problem,5,Trees,Tree DP & LCA,D03:A1000-0232,I-A0231,,,"The sum of distances from every node to all others: compute it for one root, then move the root across each edge, adjusting by the subtree sizes."
 I-A0233,Tree centroid,unknown,5,Trees,Tree DP & LCA,D03:A1000-0233,I-A0183,,,
 I-A0234,Centroid decomposition,unknown,5,Trees,Tree DP & LCA,D03:A1000-0234,I-A0233,,,
@@ -459,19 +459,19 @@ I-A0457,Make palindrome by insertions,unknown,7,Dynamic Programming,String DP,D0
 I-A0458,Uncrossed lines,problem,7,Dynamic Programming,String DP,D03:A1000-0458,I-A0441,,,
 I-A0459,Word break II,problem,7,Dynamic Programming,String DP,D03:A1000-0459,I-A0395|I-A0571,once word break marks which splits work; backtrack through them to list every sentence,,
 I-A0460,Longest string chain,problem,7,Dynamic Programming,String DP,D03:A1000-0460,I-A0390,,,
-I-A0461,Matrix chain multiplication,unknown,7,Dynamic Programming,Interval DP,D03:A1000-0461,I-A0381,,,
-I-A0462,Burst balloons,problem,7,Dynamic Programming,Interval DP,D03:A1000-0462,I-A0461,,,
+I-A0461,Matrix chain multiplication,technique,7,Dynamic Programming,Interval DP,D03:A1000-0461,I-A0381,,,The cheapest order to multiply a chain of matrices: a table over stretches where each stretch tries every last split and adds the cost of joining the two sides.
+I-A0462,Burst balloons,problem,7,Dynamic Programming,Interval DP,D03:A1000-0462,I-A0461,,,"Burst balloons for the most coins: think of the last balloon burst in each stretch, so the two sides are independent, and fill a table over stretches."
 I-A0463,Optimal BST,unknown,7,Dynamic Programming,Interval DP,D03:A1000-0463,I-A0461|I-A0201,try each key as root of a key range and add that range's total search weight,,
 I-A0464,Minimum cost to merge stones,problem,7,Dynamic Programming,Interval DP,D03:A1000-0464,I-A0461|I-A0021,range DP on how many piles remain; prefix sums give each merge's cost,,
-I-A0465,Strange printer,problem,7,Dynamic Programming,Interval DP,D03:A1000-0465,I-A0461,,,
-I-A0466,Remove boxes,problem,7,Dynamic Programming,Interval DP,D03:A1000-0466,I-A0461,,,
+I-A0465,Strange printer,problem,7,Dynamic Programming,Interval DP,D03:A1000-0465,I-A0461,,,"The fewest turns for a printer that prints runs of one letter: a table over stretches, where the first letter may share a turn with a later equal letter."
+I-A0466,Remove boxes,problem,7,Dynamic Programming,Interval DP,D03:A1000-0466,I-A0461,,,"Remove runs of equal boxes for points squared: a table over (stretch, how many boxes equal to its last are waiting to join it)."
 I-A0467,Palindrome removal,problem,7,Dynamic Programming,Interval DP,D03:A1000-0467,I-A0461,,,
 I-A0468,Guess number higher or lower II,problem,7,Dynamic Programming,Interval DP,D03:A1000-0468,I-A0461|I-A0514,for each range try every guess and pay for the worse side then keep the cheapest guess,,
 I-A0469,Stone game,problem,7,Dynamic Programming,Interval DP,D03:A1000-0469,I-A0470,,,
 I-A0470,Predict the winner,problem,7,Dynamic Programming,Interval DP,D03:A1000-0470,I-A0461|I-A0514,best score lead on a range: take either end minus the opponent's best lead on the rest,,
 I-A0471,Minimum score triangulation,unknown,7,Dynamic Programming,Interval DP,D03:A1000-0471,I-A0478,,,
 I-A0472,Boolean parenthesization,unknown,7,Dynamic Programming,Interval DP,D03:A1000-0472,I-A0461,,,
-I-A0473,Cutting sticks,unknown,7,Dynamic Programming,Interval DP,D03:A1000-0473,I-A0461,,,
+I-A0473,Cutting sticks,problem,7,Dynamic Programming,Interval DP,D03:A1000-0473,I-A0461,,,"Cut a stick at given marks where each cut costs the current length: a table over pairs of marks, trying each mark between them as the first cut."
 I-A0474,Zuma game,problem,7,Dynamic Programming,Interval DP,D03:A1000-0474,I-A0461,,,
 I-A0475,Merge stones with K piles,unknown,7,Dynamic Programming,Interval DP,D03:A1000-0475,I-A0464,,,
 I-A0476,Egg drop,problem,7,Dynamic Programming,Interval DP,D03:A1000-0476,I-A0381,,,"With a few eggs and many floors, the fewest drops that always find the breaking floor: try each first drop and take the worse of the two outcomes, remembered per state."

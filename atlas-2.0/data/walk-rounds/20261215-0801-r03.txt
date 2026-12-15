@@ -1,0 +1,21 @@
+MEANS I-A0231 | Answer a question for every node as root: solve it once for one root from the leaves up, then move the root across each edge and fix the answer using subtree sizes or sums.
+KIND I-A0231 | technique
+KIND I-A0473 | problem
+MEANS I-A0461 | The cheapest order to multiply a chain of matrices: a table over stretches where each stretch tries every last split and adds the cost of joining the two sides.
+KIND I-A0461 | technique
+MEANS I-A0462 | Burst balloons for the most coins: think of the last balloon burst in each stretch, so the two sides are independent, and fill a table over stretches.
+MEANS I-A0466 | Remove runs of equal boxes for points squared: a table over (stretch, how many boxes equal to its last are waiting to join it).
+MEANS I-A0465 | The fewest turns for a printer that prints runs of one letter: a table over stretches, where the first letter may share a turn with a later equal letter.
+MEANS I-A0473 | Cut a stick at given marks where each cut costs the current length: a table over pairs of marks, trying each mark between them as the first cut.
+PROBLEM 1216 | I-A0444 | constraint | | medium | title only (premium): the string is a k-palindrome when its length minus its longest palindromic subsequence is at most k
+PROBLEM 1458 | I-A0441 | structure | | high | the table over prefix pairs keeps the best dot product, taking a pair of items or skipping one from either side, with at least one pair taken
+PROBLEM 1771 | I-A0444 | constraint | | high | join the two words and fill the palindromic table, counting only pairs whose left end is in the first word and right end in the second
+PROBLEM 1134 | I-L0027 | anchor | I-L0003 | medium | title only (premium): peel the digits, raise each to the number of digits and add them, then compare with the number
+PROBLEM 312 | I-A0462 | anchor | | high | for each stretch try every balloon as the last one burst there
+PROBLEM 546 | I-A0466 | anchor | | high | a table over (left, right, boxes equal to the right one waiting) tries removing now or joining an earlier equal box
+PROBLEM 664 | I-A0465 | anchor | | high | for each stretch, print the first letter alone or share its turn with a later equal letter
+PROBLEM 1547 | I-A0473 | anchor | I-W0036 | high | sort the marks with both ends added and fill the table over pairs of marks
+PROBLEM 2313 | I-A0224 | structure | | medium | title only (premium): each node returns the fewest flips to make it true and to make it false, from its children's pairs
+PROBLEM 2538 | I-A0231 | structure | | high | find each node's best path sum down each side, then move the root across every edge to get the best path from every root, minus that root's price
+PROBLEM 2646 | I-A0224 | combo | I-A0261 | high | count how often each node is used by walking each trip's path, then each node returns its best total halved and not halved, with no two halved neighbours
+PROBLEM 2858 | I-A0231 | constraint | | high | count reversals needed from one root, then moving the root across an edge changes the count by one up or down

@@ -247,3 +247,10 @@ problem_id,title,why
 3382,Maximum Area Rectangle With Point Constraints II,the empty-rectangle test is not recalled reliably enough to check; no code rather than a guess
 3395,Subsequences with a Unique Middle Mode I,the mode counting cases are not recalled reliably enough to check; no code rather than a guess
 3420,Count Non-Decreasing Subarrays After K Operations,the cost bookkeeping is not recalled reliably enough to check; no code rather than a guess
+3474,Lexicographically Smallest Generated String,the greedy fix for the false windows is not recalled reliably enough to check; no code rather than a guess
+3486,Longest Special Path II,the one-repeat window rule is not recalled reliably enough to check; no code rather than a guess
+3501,Maximize Active Section with Trade II,the trade rule over query ranges is not recalled reliably enough to check; no code rather than a guess
+3539,Find Sum of Array Product of Magical Sequences,the carry counting is not recalled reliably enough to check; no code rather than a guess
+3605,Minimum Stability Factor of Array,the stability rule is not recalled reliably enough to check; no code rather than a guess
+3691,Maximum Total Subarray Value II,the distinct-subarray rule is not recalled reliably enough to check; no code rather than a guess
+3734,Lexicographically Smallest Palindromic Permutation Greater Than Target,the half-and-middle cases are not recalled reliably enough to check; no code rather than a guess

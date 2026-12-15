@@ -1,0 +1,12 @@
+PROBLEM 3768 | I-A0884 | combo | I-A0008 | medium | known from the title and tags: slide a fixed window and update its inversion count with a Fenwick tree over compressed values as items enter and leave
+PROBLEM 3801 | I-A0482 | combo | I-L0056, I-A0062 | medium | known from the title and tags: a table over sets of lists merged, trying submask splits, with each merge's cost found by binary search over the sorted values
+PROBLEM 3915 | I-A0884 | combo | I-L0056 | low | new problem known only from its title and tags: a table of best sums ending at each item, read from a Fenwick tree over compressed values once items are k apart
+PROBLEM 3920 | I-A0391 | combo | I-A0111 | low | new problem known only from its title and tags: sort candidate fixed points and take the longest rising chain by binary search
+PROBLEM 3989 | I-A0809 | combo | I-L0056 | low | new problem known only from its title and tags: a table over masks of choices, with running sums and binary search
+PROBLEM 4013 | I-A0884 | combo | I-A0021 | low | new problem known only from its title and tags: running scores counted for earlier positions with a Fenwick tree over compressed values
+PROBLEM 4027 | I-A0809 | combo | I-L0056 | low | new problem known only from its title and tags: a table over masks of requests served, with sorting and binary search
+PROBLEM 4029 | I-L0056 | combo | I-W0036 | low | title only (premium): sort the requests and fill a table over them, with binary search for the next one
+PROBLEM 4033 | I-A0009 | combo | I-A0643 | low | new problem known only from its title and tags: a window with value counts, counting stretches with exactly k values of a kind
+PROBLEM 4068 | I-L0056 | combo | I-W0036, I-A0062 | low | new problem known only from its title and tags: sort meetings and fill a table where each choice finds the next allowed meeting by binary search
+PROBLEM 1201 | I-A0071 | combo | I-A0765, I-A0741 | high | binary search on the answer; count multiples of a, b or c up to it with inclusion and exclusion using lcms from the gcd
+PROBLEM 1621 | I-A0761 | structure | I-A0754 | high | choosing segments is choosing 2k points from n+k-1 places, so the answer is one binomial coefficient mod 1e9+7

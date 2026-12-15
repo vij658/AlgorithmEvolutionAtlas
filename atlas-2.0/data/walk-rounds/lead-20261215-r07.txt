@@ -1,0 +1,31 @@
+# Top floors, part 1: the stack, the chain and the tree. They rest on the numbered box and the reference.
+BLOCK new:stack | stack | structure | I-L0015 I-L0014 I-L0045 | a count of boxes in use marks the top; push writes there and adds one, pop subtracts one and reads | A row of boxes touched at one end only: put an item on top or take the top one off, so the last item in is the first item out.
+BLOCK new:node | linked node | structure | I-L0016 I-L0015 | one box holds the value and the next box holds a reference to another node | One item that carries the address of the next one, so a chain can grow without its items sitting side by side.
+BLOCK new:linked-list | linked list | structure | new:node I-L0011 | start at the head, read the node, follow its reference, and stop when the reference names nothing | A chain of linked nodes: reaching item k means walking k steps from the head, but adding or removing after a node you hold takes one step. | I-A0134
+BLOCK new:binary-tree | binary tree | structure | new:node | each node holds two references, left and right, and an empty reference ends a branch | A node with up to two children, each the top of a smaller tree of the same shape. | I-A0200 I-A0201 I-A0202 I-A0203 I-A0204 I-A0213 I-A0216 I-A0229 I-A0463 I-A0895
+KIND I-A0141 | technique
+MEANS I-A0141 | Check that every closing bracket matches the newest unclosed opening one: push each opener, and pop one for each closer.
+DECOMPOSE I-A0141 | new:stack I-L0005 | an opener waits on the stack; a closer is compared with the newest waiting opener and must cancel it
+MEANS I-A0142 | A stack that also reports its smallest item in one step, because each box stores the smallest value at or below it.
+DECOMPOSE I-A0142 | new:stack I-L0042 | each box on the stack also remembers the running best from the bottom up to itself
+KIND I-A0162 | technique
+MEANS I-A0162 | Build a queue from two stacks: new items go on one, and when the other runs dry the first is poured into it, which puts the oldest on top.
+DECOMPOSE I-A0162 | new:stack I-W0006 | pouring one stack into another reverses it, and two reversals put the oldest item first
+KIND I-A0121 | technique
+MEANS I-A0121 | Walk the list once, aiming each node's reference back at the node before it, so the chain runs the other way.
+DECOMPOSE I-A0121 | new:linked-list I-L0014 | keep the previous node in a variable; at each node aim its reference back at it, then step forward
+MEANS I-A0129 | Join two sorted chains into one sorted chain by repeatedly taking the smaller of the two front nodes.
+DECOMPOSE I-A0129 | new:linked-list I-L0005 I-L0023 | compare the two fronts, hook the smaller onto the result and repeat; transitivity keeps the result in order
+KIND I-A0181 | technique
+MEANS I-A0181 | Visit a tree's left part, then the node itself, then the right part; in a search tree this lists the items in sorted order.
+DECOMPOSE I-A0181 | I-W0017 new:binary-tree | recurse into the left child, visit the node, then recurse into the right child
+PROBLEM 20 | I-A0141 | anchor | | high | push each opener; a closer must match the top opener; the stack must end empty
+PROBLEM 155 | I-A0142 | anchor | | high | each box stores the smallest at or below it, so the minimum is read off the top
+PROBLEM 232 | I-A0162 | anchor | I-W0006 | high | two stacks make a queue: pour the input stack into the output stack only when the output is empty
+PROBLEM 206 | I-A0121 | anchor | | high | aim each node back at the one before it while walking forward
+PROBLEM 21 | I-A0129 | anchor | | high | take the smaller front node each time until one chain runs out
+BLOCK new:tortoise-hare | tortoise and hare | technique | new:linked-list I-L0021 | the gap grows by one step each round, so on a loop the two walkers must land on the same node | Send two walkers along one chain, one twice as fast as the other: on a loop the faster must catch the slower, otherwise it reaches the end first.
+PROBLEM 141 | new:tortoise-hare | anchor | | high | tortoise one step, hare two steps; they meet exactly when there is a loop
+PROBLEM 94 | I-A0181 | anchor | | high | left subtree, then the node, then the right subtree
+PROBLEM 104 | I-W0017 | anchor | new:binary-tree I-L0005 | high | a node's depth is one more than the deeper child's depth; an empty branch has depth zero
+PROBLEM 226 | I-W0017 | combo | new:binary-tree I-L0046 | high | swap the two children of every node, recursing into each

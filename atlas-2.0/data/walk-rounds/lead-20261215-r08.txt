@@ -1,0 +1,37 @@
+# Top floors, part 2: graphs and their searches, the heap, remembering answers, halving the search.
+BLOCK new:graph | graph | idea | I-L0048 I-L0015 | a node keeps a row of references instead of one, and many nodes may point at the same node | Things joined by links: nodes and the edges between them, which may run one way or both, form paths, loops and clusters.
+BLOCK new:memoization | memoization | technique | I-W0017 I-L0043 | before solving, look in the box numbered by the inputs; after solving, write the answer there | Save each answer under its inputs, so a question asked twice is read from a box instead of solved twice.
+REVISE I-W0007 | new:graph I-L0044 | box v of the outer row holds the row of nodes joined to v | a graph kept as a row of rows needs the graph idea as well as the grid
+KIND I-A0261 | technique
+MEANS I-A0261 | Explore a graph by going as deep as possible along one path before backing up: mark a node, then visit each unmarked neighbour the same way.
+DECOMPOSE I-A0261 | I-W0017 I-W0007 I-L0043 | mark the node, then call the same visit on every neighbour that is not marked yet
+KIND I-A0280 | technique
+MEANS I-A0280 | Depth-first search on a grid: the neighbours of a cell are the cells beside it, and a table of marks stops any cell being entered twice.
+REVISE I-A0280 | I-A0261 I-L0044 I-L0045 | the neighbours of a cell are the cells beside it, found by index arithmetic on its row and column | a grid has no stored links, so it needs the grid and the box arithmetic as well as depth-first search
+KIND I-A0264 | technique
+MEANS I-A0264 | Count the separate clusters of a graph: start a search from every unmarked node and count how many searches it takes to mark everything.
+MEANS I-A0265 | Count the groups of land cells joined side to side: start a grid search at every unvisited land cell and count the searches.
+KIND I-A0861 | structure
+MEANS I-A0861 | A complete tree kept in a row where every parent is no larger than its children, so the smallest sits on top and a change is repaired along one path.
+DECOMPOSE I-A0861 | I-W0004 I-L0005 I-L0046 | after an add or remove, swap an item with its parent or child until the order holds again, along one path
+KIND I-A0103 | technique
+MEANS I-A0103 | Keep a heap of the k largest items seen so far; its smallest member sits on top and is the k-th largest once every item has passed through.
+KIND I-A0281 | technique
+MEANS I-A0281 | Shortest distances when edges have costs: always settle the unsettled node with the smallest distance so far, taken from a heap, then improve its neighbours.
+MEANS I-A0292 | The time for a signal from one node to reach every other in a weighted directed graph: the largest shortest distance, or impossible if some node is never reached.
+KIND I-A0381 | technique
+MEANS I-A0381 | Compute the Fibonacci numbers by recursion but save each answer, so the work grows in step with n instead of doubling at every step.
+DECOMPOSE I-A0381 | I-W0008 new:memoization | the rule fib(n) = fib(n-1) + fib(n-2), with each answer kept in a box the first time it is found
+MEANS I-A0382 | Count the ways to climb n stairs taking one or two at a time: ways(n) = ways(n-1) + ways(n-2), the Fibonacci rule again.
+KIND I-A0392 | technique
+MEANS I-A0392 | The fewest coins that make an amount: one plus the fewest coins for what is left, taking the best over every coin that could come last.
+REVISE I-A0392 | I-A0382 I-L0042 | each table entry takes the best over every coin that could be the last one, so the running best joins the stair rule | the answer is a minimum over choices, not a sum
+KIND I-A0061 | technique
+MEANS I-A0061 | Find a value in sorted items by comparing with the middle one and discarding the half that cannot hold it, so n items take about log n steps.
+DECOMPOSE I-A0061 | I-L0023 I-L0005 I-L0045 I-L0011 | compare with the middle; the order says which half cannot hold the target, so drop that half and repeat
+PROBLEM 200 | I-A0265 | anchor | | high | every unmarked land cell starts a search that marks its whole island; count the searches
+PROBLEM 215 | I-A0103 | anchor | | high | keep a heap of size k and drop the smallest when it grows past k
+PROBLEM 743 | I-A0292 | anchor | | high | Dijkstra from the source; the answer is the largest distance, or minus one if a node is never reached
+PROBLEM 70 | I-A0382 | anchor | | high | the ways to reach step n are the ways to reach n-1 plus the ways to reach n-2
+PROBLEM 322 | I-A0392 | anchor | | high | table[amount] is one plus the smallest table[amount - coin]; unreachable stays infinite
+PROBLEM 704 | I-A0061 | anchor | | high | compare with the middle, drop the half that cannot hold the target

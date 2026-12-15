@@ -1231,3 +1231,23 @@ date,idea_id,stage,result,pack_hash,tokens_est,session,note
 2026-12-15,I-W0019,skeleton,ok,,0,walk,walk: new block
 2026-12-15,I-A0111,skeleton,ok,,0,walk,walk: parents set
 2026-12-15,I-A0704,skeleton,ok,,0,walk,walk: parents set
+2026-12-14,I-L0047,skeleton,ok,,0,walk-lead,walk: new block
+2026-12-14,I-L0048,skeleton,ok,,0,walk-lead,walk: new block
+2026-12-14,I-L0049,skeleton,ok,,0,walk-lead,walk: new block
+2026-12-14,I-L0050,skeleton,ok,,0,walk-lead,walk: new block
+2026-12-14,I-L0051,skeleton,ok,,0,walk-lead,walk: new block
+2026-12-14,I-A0141,skeleton,ok,,0,walk-lead,walk: parents set
+2026-12-14,I-A0142,skeleton,ok,,0,walk-lead,walk: parents set
+2026-12-14,I-A0162,skeleton,ok,,0,walk-lead,walk: parents set
+2026-12-14,I-A0121,skeleton,ok,,0,walk-lead,walk: parents set
+2026-12-14,I-A0129,skeleton,ok,,0,walk-lead,walk: parents set
+2026-12-14,I-A0181,skeleton,ok,,0,walk-lead,walk: parents set
+2026-12-14,I-L0052,skeleton,ok,,0,walk-lead,walk: new block
+2026-12-14,I-L0053,skeleton,ok,,0,walk-lead,walk: new block
+2026-12-14,I-W0007,skeleton,ok,,0,walk-lead,walk: revised: a graph kept as a row of rows needs the graph idea as well as the grid
+2026-12-14,I-A0261,skeleton,ok,,0,walk-lead,walk: parents set
+2026-12-14,I-A0280,skeleton,ok,,0,walk-lead,"walk: revised: a grid has no stored links, so it needs the grid and the box arithmetic as well as depth-first search"
+2026-12-14,I-A0861,skeleton,ok,,0,walk-lead,walk: parents set
+2026-12-14,I-A0381,skeleton,ok,,0,walk-lead,walk: parents set
+2026-12-14,I-A0392,skeleton,ok,,0,walk-lead,"walk: revised: the answer is a minimum over choices, not a sum"
+2026-12-14,I-A0061,skeleton,ok,,0,walk-lead,walk: parents set

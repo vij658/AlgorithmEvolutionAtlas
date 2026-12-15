@@ -1,0 +1,12 @@
+PROBLEM 2684 | I-A0423 | structure | I-L0042 | high | go column by column; a cell is reachable from one of the three cells to its left with a smaller value, and the last reachable column answers
+PROBLEM 2707 | I-A0395 | structure | I-L0042 | high | the fewest extra letters for each prefix: drop one letter, or end on a dictionary word; a trie speeds up the word checks
+PROBLEM 2746 | I-L0056 | combo | I-L0017 | medium | keep the shortest length for each pair of first and last letter; each new word goes on either side, saving one when the touching letters match
+PROBLEM 2767 | I-A0395 | structure | I-L0018 | high | a prefix ends on a piece that reads as a power of five in binary with no leading zero; take the fewest pieces
+PROBLEM 2770 | I-A0390 | structure | | high | the most jumps to each place is one more than the best earlier place within the target difference
+PROBLEM 2771 | I-L0056 | combo | I-L0042 | high | the longest run ending at each place with a value taken from the first row or from the second, each extending the run that fits
+PROBLEM 2786 | I-L0056 | combo | I-L0026 | high | keep the best score ending on an even value and on an odd value; changing parity costs x
+PROBLEM 2826 | I-A0390 | structure | | high | keep the longest non-falling subsequence; everything else must change
+PROBLEM 2830 | I-A0605 | constraint | | high | offers end on houses; the best up to each house is the best up to the one before, or an offer ending here on top of the best before its start
+PROBLEM 2896 | I-L0056 | combo | I-L0026 | medium | an odd number of differing places cannot be fixed; otherwise pair the differing places, neighbours by small flips or any two by the paid flip
+PROBLEM 2901 | I-A0390 | constraint | I-L0032 | high | the longest chain ending at each word among earlier words of equal length one letter apart and another group, then walk back the choices
+PROBLEM 2919 | I-L0056 | combo | I-L0042 | high | every three neighbours need one at least k; the cost of raising each place plus the cheapest of the three before it

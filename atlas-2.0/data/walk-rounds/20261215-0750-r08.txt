@@ -1,0 +1,15 @@
+DECOMPOSE I-A0547 | I-L0056, I-A0071 | add a fixed penalty for each piece, solve the table with no limit on pieces, and halve on the penalty until the best answer uses exactly the wanted number of pieces
+MEANS I-A0547 | Drop the limit on how many pieces a DP may use by charging a penalty per piece, then halve on the penalty until the best answer uses the wanted count.
+KIND I-A0547 | technique
+PROBLEM 3563 | I-L0056 | structure | | medium | a table over stretches says which can be removed completely, then a second table builds the smallest string from each place to the end
+PROBLEM 3579 | I-L0056 | constraint | I-A0643 | medium | the best for each prefix tries every last stretch, whose cost with and without reversing comes from counting mismatched letter pairs
+PROBLEM 3620 | I-A0071 | combo | I-L0056 | high | halve on the least edge cost allowed; with that limit, a table in topological order checks for a path within the budget
+PROBLEM 3651 | I-A0423 | combo | I-A0021 | high | for each number of teleports used, the grid table also allows jumping to any cell of no larger value, found with running minimums over values
+PROBLEM 3686 | I-L0056 | constraint | I-L0026 | high | count subsequences by (parity of the last item, how many in a row share it), never letting three in a row match
+PROBLEM 3699 | I-L0056 | constraint | I-A0021 | high | a table over (last value, going up or down) whose next row is a running sum of the row before
+PROBLEM 3704 | I-A0522 | structure | | medium | go over the digits of n carrying the carry and whether each number has ended, with no zero digits inside either number
+PROBLEM 3743 | I-L0056 | constraint | | low | new problem known from its title and tags: a table over pieces, trying each place to break the cycle open
+PROBLEM 3753 | I-A0522 | constraint | | medium | go digit by digit carrying the last two digits and adding each peak or valley as it forms
+PROBLEM 3791 | I-A0522 | constraint | | medium | go digit by digit carrying the difference between digit sums at even and odd places
+PROBLEM 3797 | I-L0056 | constraint | I-A0021 | medium | a table over cells row by row, where each row's reachable cells within the distance limit are summed with running sums
+PROBLEM 3826 | I-A0547 | combo | I-A0021 | medium | charge a penalty per piece and solve the unlimited table with running sums, halving the penalty until the piece count fits

@@ -1,0 +1,12 @@
+PROBLEM 2785 | I-A0090 | constraint | | high | count the vowels by letter and write them back into the vowel places from smallest code up
+PROBLEM 3085 | I-A0643 | combo | I-W0036 | high | count the letters and sort the counts; try each count as the smallest kept, deleting counts below it and the excess above it plus k
+PROBLEM 3167 | I-A0643 | structure | I-L0027 | medium | title only (premium): read each letter with its number, add up the numbers per letter, and write the letters in order with their totals
+PROBLEM 691 | I-W0027 | combo | I-A0809, I-A0654 | high | the state is the set of target letters still missing; try each sticker that covers the first missing letter and remember each state's best
+PROBLEM 847 | I-A0278 | combo | I-W0030 | high | start from every node at once and search over (node, set of nodes seen) until some state has seen them all
+PROBLEM 943 | I-A0481 | structure | | high | the cost between two words is what the second adds after their overlap; find the cheapest order with the table over (set used, last word) and rebuild it
+PROBLEM 2151 | I-A0809 | constraint | | high | with few people, try every set of good people and keep the largest set whose statements all agree with it
+PROBLEM 2157 | I-A0321 | combo | I-W0030, I-A0654 | high | each word is a letter mask; join it with any mask that differs by adding, removing or swapping one letter, found by lookup
+PROBLEM 2247 | I-A0481 | constraint | | medium | title only (premium): a table over (set of cities visited, current city) keeps the best cost, stopping at k highways
+PROBLEM 2403 | I-A0809 | combo | I-L0056 | medium | title only (premium): the state is the set of monsters killed, which fixes the daily gain, and each step adds one more monster
+PROBLEM 3141 | I-A0278 | combo | I-W0030 | medium | title only (premium): start from every complement at once and spread by one-bit flips; the distance to a number gives the best Hamming distance
+PROBLEM 3276 | I-A0809 | combo | I-L0056 | high | go through the values from large to small with the set of used rows as state, taking each value from at most one unused row

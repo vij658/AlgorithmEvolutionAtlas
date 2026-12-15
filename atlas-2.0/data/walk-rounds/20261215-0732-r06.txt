@@ -1,0 +1,14 @@
+MEANS I-A0408 | A knapsack with two or more limits at once, such as money and coupons: the table has one axis per limit, and each item is skipped or taken on every axis.
+KIND I-A0408 | technique
+PROBLEM 2380 | I-L0028 | anchor | I-L0042 | high | swap every 01 to 10 each second until none is left; one pass with the count of zeros seen gives it faster
+PROBLEM 2431 | I-A0408 | anchor | | medium | title only (premium): two limits, money and coupons, with each fruit skipped, bought, or bought with a coupon
+PROBLEM 2447 | I-A0741 | combo | I-W0003 I-L0012 | high | from each start extend the stretch keeping its gcd, and stop once k no longer divides it
+PROBLEM 2464 | I-L0056 | combo | I-A0741 | medium | title only (premium): the fewest pieces for each prefix, trying every last piece whose ends share a factor above one
+PROBLEM 2466 | I-A0382 | constraint | I-L0030 | high | ways to reach each length add the ways from length minus zero and length minus one, counted modulo the prime
+PROBLEM 2470 | I-A0743 | combo | I-W0003 I-L0012 | high | from each start extend the stretch keeping its lcm, and stop once it no longer divides k
+PROBLEM 2495 | I-L0026 | combo | I-L0033 | medium | title only (premium): a product is even once one even number is inside, so each end adds one more than the place of the last even number
+PROBLEM 2501 | I-A0644 | structure | I-L0003 | high | put the values in a set and follow each value to its square while the square is present
+PROBLEM 2510 | I-A0423 | structure | I-L0042 | medium | title only (premium): keep the fewest and the most ones on any path to each cell; every count between them is reachable
+PROBLEM 2533 | I-A0382 | constraint | I-L0030 | medium | title only (premium): lengths are built from blocks of the two group sizes, so ways add like stairs with those two steps
+PROBLEM 2555 | I-A0009 | combo | I-W0029 | high | slide a window of width k over sorted prizes and add the best window that ends before it starts
+PROBLEM 2556 | I-A0280 | constraint | | high | find one path and block its cells, then search again; no second path means one flip disconnects

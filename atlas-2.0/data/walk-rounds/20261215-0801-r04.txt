@@ -1,0 +1,14 @@
+MEANS I-A0239 | A knapsack on a tree: each node merges its children's tables of best value per budget one child at a time, bounded by subtree sizes so the total work stays small.
+KIND I-A0239 | technique
+PROBLEM 2920 | I-A0183 | constraint | I-L0056 | high | remember states (node, halvings applied above it), capped near 14 since coins shrink to zero, and each node takes the better of its two choices
+PROBLEM 3203 | I-A0226 | constraint | | high | find both diameters; joining the two centres gives the larger of the old diameters and half of each rounded up plus one
+PROBLEM 3241 | I-A0231 | constraint | | high | edges cost 1 or 2 by the parity of the node reached; find each node's farthest time down, then move the root to get the farthest time from every start
+PROBLEM 3313 | I-A0226 | constraint | | medium | title only (premium): the last nodes marked are diameter ends, so find both ends and give each node the farther one
+PROBLEM 3544 | I-A0183 | constraint | I-L0056 | high | remember states (node, distance from the last inversion above, inverted or not) and take the better of inverting here or not
+PROBLEM 3562 | I-A0239 | constraint | | high | each node merges its children's budget tables twice, once for when its parent bought and once for when not, since buying halves the child's price
+PROBLEM 3772 | I-A0231 | structure | | high | each node's best connected piece below it takes a child only when the child adds more good than bad; then move the root to cover pieces above
+PROBLEM 3939 | I-A0224 | constraint | | medium | title only (premium): each node counts the subsets of its subtree with and without itself, multiplying over children
+PROBLEM 3949 | I-A0183 | constraint | I-L0056 | medium | title only (premium): the same bottom-up table over (node, distance from the last inversion, parity) as the first version
+PROBLEM 3967 | I-A0183 | structure | I-A0261 | low | title only (premium): a task finishes after the tasks below it, so finish times come from the bottom up
+PROBLEM 4082 | I-A0546 | combo | I-W0037 | low | title only (premium): each node merges its children's cost lines kept as heaps, the smaller heap into the larger
+PROBLEM 4100 | I-A0261 | structure | I-L0058 | low | new problem known only from its title and tags: a search carrying the XOR parity of the path so far, with the cheapest cost for each node and parity

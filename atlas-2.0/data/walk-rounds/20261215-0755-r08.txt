@@ -1,0 +1,12 @@
+PROBLEM 3309 | I-A0112 | constraint | I-L0008 | high | with three numbers, try every order and join their bits, keeping the largest
+PROBLEM 3323 | I-A0030 | combo | I-A0009 | medium | title only (premium): merge the intervals, then slide a window over the merged groups to find the most that one new interval of length k can join
+PROBLEM 3380 | I-W0003 | combo | I-A0654 | high | try every pair of points as opposite corners, check the other two corners exist and no other point lies inside or on the edge
+PROBLEM 3394 | I-A0030 | constraint | | high | project the rectangles on each axis and merge; two cuts exist on an axis when the merge leaves at least three groups
+PROBLEM 3413 | I-A0009 | combo | I-W0036, I-A0021 | high | sort the segments; the best window of k bags starts at some segment's start or ends at some segment's end, so slide from both sides
+PROBLEM 3431 | I-W0036 | constraint | | low | new problem known only from its title and tags: compare with the sorted row and unlock where an item must move past a larger one
+PROBLEM 3446 | I-A0050 | constraint | I-W0036 | high | sort each diagonal, falling on and below the main one and rising above it
+PROBLEM 3551 | I-A0120 | constraint | I-A0111 | high | sort a copy by digit sum and then value to learn where each item goes, then count swaps by cycles
+PROBLEM 3567 | I-W0036 | structure | I-L0042 | high | for each k by k window, sort its distinct values and keep the least gap between neighbours
+PROBLEM 3607 | I-A0321 | combo | I-W0039 | high | group stations into grids with union-find; each grid keeps its working stations in a sorted set, and a check takes the smallest
+PROBLEM 3608 | I-A0321 | combo | I-W0036 | high | add edges from the latest time down and stop at the first time the graph falls below k groups
+PROBLEM 3613 | I-A0323 | constraint | | high | add edges from cheapest with union-find until exactly k groups remain; the last weight added is the answer

@@ -1,0 +1,14 @@
+MEANS I-A0524 | Count the numbers up to N that use only digits from a given set: shorter numbers are counted by powers, and same-length ones digit by digit while the prefix equals N's.
+KIND I-A0524 | technique
+PROBLEM 2614 | I-A0747 | constraint | I-A0050 | high | test each value on the two diagonals for being prime by trying divisors up to its square root, and keep the largest prime
+PROBLEM 2748 | I-A0741 | combo | I-W0003 | high | for every pair, take the first digit of one and the last digit of the other and count those with gcd 1
+PROBLEM 2778 | I-L0033 | structure | I-L0004 | high | add the squares of the items whose 1-based place divides the length
+PROBLEM 3162 | I-W0003 | structure | I-L0004 | high | check every pair for divisibility by k times the second number
+PROBLEM 3411 | I-W0003 | combo | I-A0743 | high | try every stretch, growing it while tracking product, gcd and lcm, and keep the longest where product equals gcd times lcm
+PROBLEM 3591 | I-A0643 | combo | I-A0744 | high | count each value and check whether any count is prime
+PROBLEM 233 | I-A0522 | constraint | | high | count the ones at each place by the digits above and below it, which is the digit-by-digit count written out
+PROBLEM 600 | I-A0522 | constraint | I-W0008 | high | read n in binary; numbers of a given length without two ones in a row are Fibonacci counts, and walk the bits adding them
+PROBLEM 902 | I-A0524 | anchor | | high | count shorter numbers by powers of the set size, then same-length ones digit by digit
+PROBLEM 1067 | I-A0522 | constraint | | medium | title only (premium): count how often a digit appears in all numbers up to a limit, place by place, and subtract the two ends
+PROBLEM 3519 | I-A0522 | combo | I-L0018 | high | write the limits in base b and count numbers whose digits never fall, going digit by digit with the last digit as state
+PROBLEM 118 | I-A0053 | anchor | | high | build each row from the one above

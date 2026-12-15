@@ -1,0 +1,14 @@
+MEANS I-A0335 | The edges whose removal splits a graph: in one DFS, an edge to a child is a bridge when nothing below the child climbs back above it.
+KIND I-A0335 | technique
+PROBLEM 1998 | I-A0339 | combo | I-W0036 I-A0744 | high | union numbers through their prime factors from a smallest-factor sieve; sorting is possible when each value and the sorted value at its place share a group
+PROBLEM 2076 | I-A0321 | constraint | | high | before each union, check that no restricted pair would end up with both roots in the joined group
+PROBLEM 2092 | I-A0321 | constraint | I-W0036 | high | take meetings by time; union within one time, then reset everyone at that time who did not end up joined to the secret holder
+PROBLEM 2307 | I-A0333 | anchor | | medium | title only (premium): keep each variable's ratio to its root; an equation between joined variables must match the stored ratio
+PROBLEM 2382 | I-A0334 | structure | I-L0042 | high | add the removed places back in reverse, joining with live neighbours and summing the group, and keep the best group sum
+PROBLEM 2612 | I-A0277 | constraint | I-W0039 I-L0026 | medium | BFS over positions; a reversal reaches a range of one parity, so keep unvisited places per parity in a sorted set and take the range out at once
+PROBLEM 2617 | I-A0277 | structure | I-W0039 I-L0044 | medium | BFS over cells; keep each row's and column's unvisited cells in sorted sets so the cells in reach are taken out once
+PROBLEM 3108 | I-A0321 | combo | I-L0008 | high | a walk may repeat edges, so the cheapest cost is the and of every weight in the group; different groups give minus one
+PROBLEM 3235 | I-A0321 | structure | I-L0003 I-L0005 | medium | join circles that overlap, and tie circles to the rectangle sides they touch; the corner is cut off when the left or top side is joined to the right or bottom side
+PROBLEM 3873 | I-A0321 | combo | I-A0264 | low | new problem known only from its title and tags: group the points, then try which single added link joins the largest groups
+PROBLEM 3887 | I-A0333 | constraint | I-L0008 | low | new problem known only from its title and tags: keep each node's parity to its root; a new edge closing a cycle is even when the parities add up even
+PROBLEM 1192 | I-A0335 | anchor | | high | one DFS with discovery times; an edge is critical when the child cannot climb above it

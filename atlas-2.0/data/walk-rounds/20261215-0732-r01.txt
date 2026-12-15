@@ -1,0 +1,19 @@
+MEANS I-A0334 | Answer many connectivity questions by reordering them, adding edges by rising weight or in reverse time, so union-find only ever joins groups.
+KIND I-A0334 | technique
+DECOMPOSE I-A0747 | I-L0041 I-L0004 I-L0011 | try each divisor up to the square root and divide it out while it still divides; what is left above one is a last prime
+MEANS I-A0747 | Split a number into its primes by trying divisors from two up to its square root, dividing each one out as often as it goes.
+KIND I-A0747 | technique
+MEANS I-A0339 | Group numbers that share a prime factor: union each number with its primes in union-find, then report the size of the biggest group.
+KIND I-A0339 | problem
+PROBLEM 765 | I-A0321 | structure | | high | union the two seats of each sofa with the couples sitting there; a group of k couples needs k minus 1 swaps; a greedy swap pass also works
+PROBLEM 803 | I-A0334 | constraint | I-L0044 | high | remove every hit brick, then add them back in reverse and count how many bricks newly join the group tied to the roof
+PROBLEM 839 | I-A0321 | structure | I-L0032 | high | union two words when they differ in exactly two places, found by comparing letter by letter; count the groups
+PROBLEM 924 | I-A0321 | combo | I-A0643 | high | group the nodes; a group with exactly one infected node is saved by removing it, so pick the largest such group
+PROBLEM 928 | I-A0264 | combo | I-A0643 | medium | drop the infected nodes, find the clean groups, and credit an infected node with each group only it touches
+PROBLEM 952 | I-A0339 | anchor | | high | union each number with its prime factors and measure the biggest group
+PROBLEM 1559 | I-A0269 | structure | I-A0280 | high | search cells of the same letter; reaching a marked cell that is not the one you came from closes a cycle
+PROBLEM 1579 | I-A0321 | constraint | I-A0269 | high | two union-finds, shared edges first; an edge whose ends are already joined for its users can go
+PROBLEM 1627 | I-A0321 | combo | I-A0744 | high | for each divisor above the threshold union it with all its multiples, stepping as in the sieve; then answer each query by find
+PROBLEM 1632 | I-A0321 | combo | I-W0036 I-L0044 | medium | take values in rising order; join equal values sharing a row or column, and give each group one more than the highest rank in its rows and columns
+PROBLEM 1697 | I-A0334 | anchor | I-W0036 | high | sort edges and queries by limit; add every edge under a query's limit before asking whether its ends are joined
+PROBLEM 1970 | I-A0334 | structure | I-L0044 | high | add land back from the last day, uniting with land neighbours and two virtual rows; the first day top meets bottom is the answer

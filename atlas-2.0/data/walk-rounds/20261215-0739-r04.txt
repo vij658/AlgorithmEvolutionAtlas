@@ -1,0 +1,17 @@
+MEANS I-A0502 | Buy and sell as often as you like but rest one day after each sale: track the best money while holding, just sold, and resting.
+KIND I-A0502 | problem
+DECOMPOSE I-A0546 | I-W0037 I-L0056 | the table over values is a convex broken line, so keep only its bend points in priority queues and shift them as each item arrives
+MEANS I-A0546 | Run a DP whose cost over values is a convex broken line by storing only its bend points in heaps, so each item updates the whole line in about log n steps.
+KIND I-A0546 | technique
+PROBLEM 3883 | I-L0056 | combo | I-A0021 I-L0027 | medium | for each place, the allowed values are those with the given digit sum; count arrays ending at each value from running sums over smaller values
+PROBLEM 3891 | I-L0056 | anchor | | low | new problem known only from its title and tags: a table over places that keeps the fewest increases for the most special places
+PROBLEM 3983 | I-A0441 | constraint | | low | new problem known only from its title and tags: match the target as a subsequence while one letter may be replaced, tracking whether the replacement is used
+PROBLEM 4016 | I-A0427 | combo | I-A0039 | medium | the largest square ending at each cell, then the best square on each side of every split line from running best arrays
+PROBLEM 4050 | I-A0392 | structure | | low | new problem known only from its title and tags: the fewest days to reach each score exactly from the day scores allowed
+PROBLEM 4069 | I-A0502 | constraint | | low | title only (premium): the cooldown states with a changed rule
+PROBLEM 4072 | I-A0040 | constraint | I-L0026 | medium | best alternating sums ending here with and without one deletion, the sign set by the parity of the position in the stretch
+PROBLEM 4104 | I-L0056 | combo | I-W0015 | low | new problem known only from its title and tags: count valid substrings ending at each place from the counts at the place before
+PROBLEM 4110 | I-L0056 | combo | I-L0030 | low | title only (premium): a table by the remainders of the last two items, as in the earlier valid-subsequence problems
+PROBLEM 4113 | I-A0514 | structure | I-L0030 | low | new problem known only from its title and tags: positions are remainders of the running sum and who moves; memoised win or loss
+PROBLEM 4118 | I-A0546 | combo | I-W0037 | low | new problem known only from its title and tags: the cost to make the left part rise and the right part fall, each a convex table kept by its bend points
+PROBLEM 2729 | I-A0643 | combo | I-L0027 | high | write n, 2n and 3n side by side and check each digit 1 to 9 appears once and no zero

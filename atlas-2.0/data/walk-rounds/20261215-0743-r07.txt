@@ -1,0 +1,15 @@
+DECOMPOSE I-A0818 | I-L0056, I-L0008 | the count for i is the count for i shifted right by one, plus its last bit, and that smaller number is already in the table
+MEANS I-A0818 | Count the 1 bits of every number from 0 to n in one pass: each number has the bits of its half plus its own last bit, so each entry reads an earlier one.
+KIND I-A0818 | technique
+PROBLEM 338 | I-A0818 | anchor | | high | fill the table from 0 up, each entry from its half
+PROBLEM 1986 | I-A0809 | combo | I-L0056 | high | with few tasks, the state is the set of tasks done as a mask, and each state keeps the fewest sessions and the least time used in the last one
+PROBLEM 2135 | I-W0030 | structure | I-A0654 | high | each word is a mask of its letters; for each target, remove one of its letters and look the mask up among the start words
+PROBLEM 2152 | I-A0809 | structure | I-L0056 | medium | title only (premium): with few points, the state is the set of points still to cover, and each step draws one line through two of them
+PROBLEM 2174 | I-A0809 | structure | I-L0056 | medium | title only (premium): the small grid fits in one mask, and each move clears one row and one column, so search over masks
+PROBLEM 2212 | I-A0809 | anchor | | high | with 12 sections, try every set of sections to win, each needing one more arrow than the other side
+PROBLEM 2397 | I-A0809 | constraint | I-W0030 | high | each row is a mask; try every choice of columns of the given size and count rows that lie inside it
+PROBLEM 2411 | I-L0043 | structure | I-L0008 | high | go from the right, keeping for each bit the nearest index that has it; the farthest of those is where the shortest best stretch ends
+PROBLEM 2802 | I-W0030 | structure | I-L0008 | medium | title only (premium): numbers made of two digits are binary numbers in disguise, so read k plus 1 in binary without its top bit and swap each bit for a digit
+PROBLEM 2959 | I-A0809 | combo | I-A0285 | high | with few branches, try every set of branches to keep and check all distances among them with Floyd-Warshall
+PROBLEM 2992 | I-A0809 | combo | I-L0056 | medium | title only (premium): fill positions in order; the state is the set of numbers used as a mask, and a number fits a position when they share the needed divisibility
+PROBLEM 3376 | I-A0809 | combo | I-L0056 | high | with few locks, the state is the set of broken locks; the sword's factor follows from how many are broken, so each state adds one more lock

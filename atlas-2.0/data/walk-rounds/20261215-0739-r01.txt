@@ -1,0 +1,12 @@
+PROBLEM 3196 | I-L0056 | combo | I-L0042 | high | keep the best total when the current item is added and when it is subtracted; a subtracted item must follow an added one
+PROBLEM 3201 | I-L0026 | combo | I-L0033 | high | a valid subsequence is all even, all odd or alternating parity; count each in one pass and keep the longest
+PROBLEM 3202 | I-L0056 | combo | I-L0030 | high | keep the longest subsequence for each pair of last and previous remainder; a new item extends the pair whose sum has the same remainder
+PROBLEM 3212 | I-A0026 | structure | | high | prefix counts of X and of Y from the top-left corner; a corner rectangle counts when both are equal and at least one X
+PROBLEM 3253 | I-A0395 | structure | I-A0721 | medium | title only (premium): the cheapest cost to build each prefix, ending on a word whose cost is added; a trie finds the words that fit
+PROBLEM 3259 | I-L0056 | combo | I-L0042 | high | keep the best total ending on each drink; switching drinks skips one hour
+PROBLEM 3290 | I-L0056 | combo | I-L0003 | high | the best score using the first j weights on the first i places: skip place i, or pair it with weight j
+PROBLEM 3316 | I-A0441 | constraint | | high | a grid over source and pattern places; each source place is matched to the pattern, or skipped and counted as a removal when it is a target place
+PROBLEM 3381 | I-A0021 | combo | I-L0004 I-L0042 | high | keep the smallest running total seen at each index remainder; a stretch of length divisible by k ends at the same remainder
+PROBLEM 3393 | I-A0421 | combo | I-L0008 I-L0030 | high | count paths to each cell for every xor value so far, adding from above and from the left
+PROBLEM 3409 | I-A0390 | constraint | | medium | the longest subsequence ending at each value with its last gap at least d, kept as a best over d so each step looks up values within reach
+PROBLEM 3418 | I-A0423 | constraint | | high | the best amount at each cell for each number of robbers already stopped, up to two

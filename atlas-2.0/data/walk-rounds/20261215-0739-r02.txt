@@ -1,0 +1,16 @@
+MEANS I-A0504 | Buy and sell with at most k trades: keep the best money for each trade count while holding and while not holding, updated day by day.
+KIND I-A0504 | problem
+MEANS I-A0435 | Paint a row of houses so no two neighbours share a colour at the least cost: each house's best cost per colour adds the cheapest other colour of the house before.
+MEANS I-A0444 | The longest subsequence that reads the same both ways: a table over stretches, matching end letters add two and otherwise one end is dropped.
+PROBLEM 3429 | I-A0435 | constraint | | high | paint the houses in mirrored pairs from the outside in, keeping the best cost per pair of colours, with neighbours and mirrors both different
+PROBLEM 3434 | I-A0040 | combo | I-A0643 | high | for each other value, count plus one for it and minus one for k in a best-stretch scan; add the count of k outside
+PROBLEM 3466 | I-L0056 | combo | I-L0042 | low | title only (premium): the best coins ending at each mile in each lane with the number of lane changes used so far
+PROBLEM 3472 | I-A0444 | constraint | I-L0017 | high | the table also tracks letter changes spent, each costing the shorter way round the alphabet
+PROBLEM 3473 | I-L0056 | combo | I-A0021 I-L0042 | high | the best sum of j pieces in the first i places, each piece at least m long, using running totals and the best start so far
+PROBLEM 3489 | I-A0404 | combo | I-A0071 | medium | for each place, the earliest number of queries whose chosen values can add up to it exactly; the answer is the largest of these
+PROBLEM 3524 | I-L0056 | combo | I-L0030 | high | count the subarrays ending at each place by the remainder of their product, carried from the place before
+PROBLEM 3543 | I-L0056 | combo | I-A0302 | medium | the sums reachable at each node with each number of edges, kept as sets below the limit and passed along the edges in order
+PROBLEM 3573 | I-A0504 | constraint | | high | the k-transaction table gains short positions: sell first and buy back later
+PROBLEM 3578 | I-L0056 | combo | I-A0012 I-A0021 | high | ways to cut each prefix add the ways of every earlier cut whose last piece stays within k, a window kept by min and max deques with running sums of ways
+PROBLEM 3583 | I-A0643 | combo | I-L0003 | high | for each middle value, the count of its double on the left times the count on the right
+PROBLEM 3592 | I-A0415 | structure | | high | go up the amounts; when the given count is more than the coins so far make, that amount is a coin, and the ways are updated with it

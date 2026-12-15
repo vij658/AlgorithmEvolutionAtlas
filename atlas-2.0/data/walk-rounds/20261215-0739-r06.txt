@@ -1,0 +1,19 @@
+MEANS I-A0304 | Recover a letter order from words already sorted by it: each first difference between neighbouring words gives an edge, and a topological order of the letters is the answer.
+MEANS I-A0437 | The longest strictly rising path in a grid: a DFS from each cell with its answer remembered, since rising moves can never loop back.
+KIND I-A0437 | problem
+MEANS I-A0517 | Who wins a chase game on a graph with perfect play: mark the decided end states, then spread wins and losses backward, counting each state's moves still open.
+MEANS I-A0305 | The fewest terms to take every course when a term may hold any courses whose prerequisites are done: the number of layers in a topological order.
+MEANS I-A0308 | The shortest time to finish every task when tasks have durations and must follow their prerequisites: the longest path through the task graph.
+KIND I-A0308 | technique
+PROBLEM 1027 | I-A0390 | structure | I-A0654 | high | the longest chain ending at each item for each common difference, kept in a table per item
+PROBLEM 1218 | I-A0390 | constraint | I-A0654 | high | the difference is fixed, so a table from value to the longest chain ending there gives each step in one lookup
+PROBLEM 3938 | I-A0040 | structure | I-L0044 | low | new problem known only from its title and tags: best stretch sums along rows and columns of the grid, combined where two paths cross
+PROBLEM 3976 | I-A0040 | constraint | I-L0056 | low | new problem known only from its title and tags: best stretch ending here before, inside and after the part that is multiplied
+PROBLEM 269 | I-A0304 | anchor | | medium | title only (premium): edges from the first differing letters of neighbouring words, then a topological order
+PROBLEM 329 | I-A0437 | anchor | | high | DFS from every cell, remembering the longest rising path that starts there
+PROBLEM 913 | I-A0517 | anchor | | high | states are mouse, cat and whose turn; spread known results backward from the end states
+PROBLEM 1136 | I-A0305 | anchor | | medium | title only (premium): Kahn's order by layers; the number of layers is the number of terms, or minus one on a cycle
+PROBLEM 1203 | I-A0301 | constraint | | high | order the groups topologically, then the items inside each group, and join the two orders
+PROBLEM 1728 | I-A0517 | constraint | I-L0044 | high | the same backward spreading, with moves of several cells on a grid and a turn limit
+PROBLEM 2050 | I-A0308 | anchor | I-A0301 | high | take courses in Kahn order; each finishes at its own time plus the latest finish among its prerequisites
+PROBLEM 2246 | I-A0193 | constraint | | high | at each node add the two longest child paths whose first letter differs from the node's own

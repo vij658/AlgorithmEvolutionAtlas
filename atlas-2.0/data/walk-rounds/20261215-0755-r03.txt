@@ -1,0 +1,14 @@
+MEANS I-A0402 | A knapsack where each item may be taken any number of times: fill the capacities from small to large so an item can be added again on top of itself.
+KIND I-A0402 | technique
+PROBLEM 2305 | I-A0482 | combo | I-L0056 | high | a table over (children served, set of bags handed out) tries every submask of the bags left for the next child
+PROBLEM 188 | I-A0504 | anchor | | high | keep the best cash for each count of transactions, holding or not holding a share
+PROBLEM 446 | I-A0390 | structure | I-A0654 | high | each place keeps a table from step size to how many runs of length two or more end there, extended from every earlier place
+PROBLEM 960 | I-A0390 | constraint | | high | keep the longest set of columns that rise in every row together; a column follows an earlier one only if no row falls
+PROBLEM 1691 | I-A0390 | combo | I-W0036 | high | sort each box's sides and then the boxes, so a stack is a rising subsequence weighted by height
+PROBLEM 2111 | I-A0391 | constraint | | high | split into k chains by place mod k; each chain keeps its longest non-falling subsequence and changes the rest
+PROBLEM 2272 | I-A0040 | constraint | | high | for each pair of letters, run the best-stretch scan with one letter as plus one and the other as minus one, and the stretch must hold a minus
+PROBLEM 956 | I-A0401 | structure | | high | the table maps the difference between the two supports to the tallest shorter side, and each rod goes left, right or nowhere
+PROBLEM 1449 | I-A0402 | constraint | | high | first find the most digits that cost exactly the target, then build the largest number taking the biggest digit that still fits
+PROBLEM 2518 | I-A0404 | constraint | | high | count the subsets whose sum stays below k; the good splits are all splits minus twice those
+PROBLEM 2585 | I-A0409 | structure | | high | each type is a group whose choices are 0 up to its count of questions; count the ways to reach the target
+PROBLEM 2742 | I-A0401 | constraint | | high | a paid wall covers its own time plus one wall; the table finds the least cost to cover all walls

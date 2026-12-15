@@ -1,0 +1,16 @@
+DECOMPOSE I-A0804 | I-L0008, I-A0643 | for each bit position count how many numbers have it; counts that are not a multiple of three come from the single number
+MEANS I-A0804 | Every number appears three times except one: count each bit position over all numbers, and the bits whose counts leave a remainder after dividing by three spell the lone number.
+MEANS I-A0498 | For every mask, combine the values of all its submasks in about 2^n times n steps, by folding in one bit at a time instead of listing every submask.
+KIND I-A0498 | technique
+PROBLEM 3437 | I-A0563 | constraint | | medium | title only (premium): build orderings place by place, only taking a number whose parity differs from the last one
+PROBLEM 3566 | I-A0809 | constraint | | high | with few numbers, try every subset and check that both it and the rest multiply to the target
+PROBLEM 3568 | I-A0161 | combo | I-W0030 | high | search over (cell, litter collected as a mask, energy left), each state entered once
+PROBLEM 3595 | I-A0804 | constraint | I-L0008 | low | title only (premium): count each bit position and read the leftover counts to separate what appears once from what appears twice
+PROBLEM 3670 | I-A0498 | anchor | I-W0030 | high | for every mask keep the largest number that fits inside it; each number pairs with the best inside its complement
+PROBLEM 3702 | I-A0803 | constraint | I-L0058 | high | if the XOR of all is not zero take everything; if all are zero take nothing; otherwise drop one nonzero number
+PROBLEM 3766 | I-A0062 | structure | I-L0008 | high | list the binary palindromes up to the limit once, then find the nearest one to each number by binary search
+PROBLEM 3825 | I-A0391 | constraint | I-L0008 | high | for each bit, run the longest rising subsequence over the numbers that have that bit, and keep the best
+PROBLEM 3877 | I-L0056 | structure | I-L0008 | high | a table over (prefix, XOR so far) keeps the most numbers kept; the answer is the length minus the most kept that reach the target
+PROBLEM 3955 | I-W0027 | structure | | low | new problem known only from its title and tags: build the string bit by bit and cut a branch once its cost passes the limit
+PROBLEM 4090 | I-A0021 | structure | I-W0030 | low | new problem known only from its title and tags: keep running masks over prefixes and compare stretches by their masks
+PROBLEM 1095 | I-A0067 | combo | I-A0062 | high | find the peak by halving, then search the rising side and, if needed, the falling side

@@ -1,0 +1,12 @@
+PROBLEM 3177 | I-L0056 | constraint | I-A0654 | high | for each number of changes, keep the best length ending at each value and the best overall; a new item extends the same value or the overall best with one change more
+PROBLEM 3197 | I-W0003 | structure | I-L0042 | high | try every way to cut the grid into three rectangles with two lines, and add the least box around the ones in each part
+PROBLEM 3209 | I-L0056 | structure | I-A0654, I-L0008 | high | carry a small table of AND values of stretches ending here with their counts, and add the count for k at each place
+PROBLEM 3213 | I-L0056 | combo | I-A0721 | high | the cheapest cost to build each prefix tries every word that matches from there, found by walking a trie of the words
+PROBLEM 3225 | I-L0056 | combo | I-A0021 | high | go column by column, keeping the heights painted in this column and the one before, scoring the white cells beside black ones with column sums
+PROBLEM 3269 | I-L0056 | structure | | medium | title only (premium): a table over (places used in the first row, places used in the second) keeps the least last number so far
+PROBLEM 3277 | I-L0056 | structure | I-L0058 | high | the score of a stretch is the XOR of the scores of the stretch without its first and without its last, then keep the best inside each range
+PROBLEM 3320 | I-L0056 | constraint | | high | a table over (round, the move just made, score difference) counts sequences that never repeat a move twice in a row
+PROBLEM 3332 | I-L0056 | structure | | high | a table over (day, city) keeps the best points: stay and earn the stay score, or travel from any city
+PROBLEM 3333 | I-L0056 | combo | I-A0021, I-W0015 | high | all ways are the product of run lengths; subtract the ways that are too short, counted by a table over (runs, length) sped up with running sums
+PROBLEM 3351 | I-L0056 | constraint | I-A0654 | high | for each value keep how many good subsequences end at it and their total, built from those ending at one less and one more
+PROBLEM 3359 | I-A0149 | combo | I-L0056 | medium | title only (premium): each cell knows how far the sorted run stretches to its right, and a stack in order counts the rectangles ending there, as with histograms

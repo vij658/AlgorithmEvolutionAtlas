@@ -1,0 +1,17 @@
+MEANS I-A0237 | Lay a tree out in one row by the order a DFS enters each node, so every subtree becomes one unbroken stretch of the row.
+KIND I-A0237 | technique
+MEANS I-A0510 | A two-player flipping game on a string of plus and minus signs: a position is won when some flip leaves the other player a lost position, remembered per string.
+MEANS I-A0416 | Split numbers into k groups of equal sum: each group must reach the total divided by k, so fill groups one at a time and undo choices that overflow.
+KIND I-A0416 | problem
+PROBLEM 1857 | I-A0301 | combo | I-L0042 I-L0056 | high | take nodes in Kahn order and pass each colour's best count along every edge; a cycle leaves nodes untaken
+PROBLEM 2277 | I-A0277 | combo | I-A0221 | low | title only (premium): BFS distances from every node; a node lies on the path when its distances to both ends add up to theirs, and the nearest such node answers
+PROBLEM 2509 | I-A0221 | structure | I-W0004 | high | with level-by-level numbers, halve the larger label until the two meet; the steps plus one close the cycle
+PROBLEM 2846 | I-A0222 | combo | I-A0643 | high | count each weight on the path from the root to every node; path counts come from the two ends and their LCA, and the most common weight stays
+PROBLEM 3553 | I-A0222 | combo | I-L0004 | medium | the smallest tree joining three nodes weighs half of the three pairwise distances, each found through the LCA
+PROBLEM 3585 | I-A0222 | combo | I-A0021 | medium | path weight from root sums and the LCA; jump up by powers of two to the first node where half the path weight is reached
+PROBLEM 3841 | I-A0222 | combo | I-A0884 I-A0237 I-W0030 | medium | each letter is a bit; the xor of letters on a path has at most one bit set for a palindrome; updates go into a Fenwick tree over the Euler tour
+PROBLEM 3973 | I-A0222 | structure | | low | title only (premium): lift both gates to their lowest common ancestor and count the distinct ways up
+PROBLEM 294 | I-A0510 | anchor | | medium | title only (premium): try every flip and remember whether each string is a win; Sprague-Grundy numbers are the faster way
+PROBLEM 343 | I-L0056 | combo | I-L0003 | high | the best product for n is the best split into a first piece and the best product of the rest; the math answer uses as many threes as it can
+PROBLEM 651 | I-L0056 | combo | I-L0003 | medium | title only (premium): the best count after i presses is either one more than i minus 1 or a block copied and pasted several times
+PROBLEM 698 | I-A0416 | anchor | I-W0027 | high | fill k buckets to the target sum by backtracking, largest numbers first; a mask DP is the other way

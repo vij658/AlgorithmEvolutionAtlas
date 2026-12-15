@@ -1,0 +1,18 @@
+DECOMPOSE I-A0082 | I-W0036, I-L0005, I-L0046 | grow a sorted front part; each new item moves left past every larger item by swaps until it sits in order
+MEANS I-A0082 | Sort by growing a sorted front: take the next item and slide it left past the larger items until it fits, about n squared steps, fast on nearly sorted rows.
+KIND I-A0082 | technique
+DECOMPOSE I-A0081 | I-W0036, I-L0005, I-L0046 | pass over the row swapping neighbours that are out of order; each pass carries the largest remaining item to the end
+MEANS I-A0081 | Sort by passing over the row again and again, swapping any two neighbours in the wrong order, until a pass makes no swap.
+KIND I-A0081 | technique
+PROBLEM 4041 | I-A0404 | constraint | | low | new problem known only from its title and tags: the subset-sum table also counts the fewest changes to reach each total
+PROBLEM 405 | I-L0027 | structure | I-L0008 | high | peel four bits at a time from the low end, map each group to a hex digit, and treat the negative number as its unsigned bits
+PROBLEM 147 | I-A0082 | structure | I-L0049 | high | move each node of the list into place in a growing sorted list, starting the search from a dummy head
+PROBLEM 522 | I-A0002 | constraint | I-W0036 | high | sort the strings longest first; the first one that is not a subsequence of any other string answers
+PROBLEM 524 | I-A0002 | constraint | I-A0111 | high | check each word as a subsequence of s with two fingers, keeping the longest and then the smallest in order
+PROBLEM 1329 | I-A0050 | constraint | I-W0036 | high | gather each diagonal by row minus column, sort it, and write it back in order
+PROBLEM 1333 | I-A0111 | constraint | | high | keep the restaurants that pass the filters, then sort by rating and then id, both from high to low
+PROBLEM 1353 | I-W0037 | combo | I-W0036 | high | sort events by start; each day add those starting today to a priority queue of end days, drop the ended ones, and attend the one ending first
+PROBLEM 1536 | I-A0081 | constraint | | high | each row needs enough zeros at its end; for each place, bring up the nearest row below that fits by neighbour swaps and count them
+PROBLEM 1626 | I-A0390 | combo | I-W0036 | high | sort players by age and then score, so a team is a non-falling run of scores; the best total ending at each player builds on earlier ones
+PROBLEM 1727 | I-W0036 | combo | I-L0042 | high | each cell keeps the height of ones above it; sort each row's heights from tall to short and try each width
+PROBLEM 1887 | I-W0036 | structure | I-L0033 | high | after sorting, each item takes as many steps as there are distinct smaller values before it

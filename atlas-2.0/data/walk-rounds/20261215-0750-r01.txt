@@ -1,0 +1,15 @@
+DECOMPOSE I-A0806 | I-L0058, I-L0033 | XOR every index from 0 to n and every value in one pass; each present number cancels with its index and only the missing one remains
+MEANS I-A0806 | Find the one number missing from 0 to n by XOR-ing all the indexes and all the values together, since every number that is present cancels itself.
+KIND I-A0806 | problem
+PROBLEM 137 | I-A0804 | anchor | | high | count each bit over all numbers; the counts not divisible by three spell the lone number
+PROBLEM 268 | I-A0806 | anchor | | high | XOR the indexes and the values; what is left is the missing number
+PROBLEM 1239 | I-W0027 | combo | I-W0030 | high | each word with no repeated letter becomes a mask; try adding each word in turn when it shares no letter with the mask so far
+PROBLEM 1461 | I-A0008 | structure | I-W0030, I-L0043 | high | slide a window of k bits, keep it as a number, and mark it in a table of size 2^k; all codes are there when every box is marked
+PROBLEM 1506 | I-A0806 | structure | I-L0058 | medium | title only (premium): every node except the root appears once as a child, so XOR all nodes and all children and the root is what stays
+PROBLEM 1999 | I-W0027 | structure | | medium | title only (premium): build numbers from the two digits, shorter first and smaller first, and stop at the first multiple larger than the given number
+PROBLEM 2275 | I-A0643 | structure | I-L0008 | high | count for each bit how many numbers have it; the largest count is the largest group whose AND stays above zero
+PROBLEM 2419 | I-W0015 | constraint | I-L0042 | high | the best AND is the largest value, so the answer is the longest run of that value
+PROBLEM 2425 | I-A0803 | constraint | I-L0026 | high | each number of one row meets every number of the other, so it counts only when the other row has odd length
+PROBLEM 2505 | I-A0021 | combo | I-L0008 | medium | title only (premium): every bit that a running total or an item can reach can be reached by some subsequence, so OR the items and the running totals
+PROBLEM 2527 | I-A0803 | constraint | I-L0058 | high | the triple terms cancel in pairs by symmetry, leaving the XOR of all numbers
+PROBLEM 2997 | I-A0801 | combo | I-L0058 | high | XOR everything with k and count the 1 bits left; each one needs one flip

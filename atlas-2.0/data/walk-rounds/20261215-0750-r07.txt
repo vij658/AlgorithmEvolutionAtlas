@@ -1,0 +1,12 @@
+PROBLEM 3363 | I-A0423 | structure | | high | the first child must walk the diagonal; each of the other two finds its best path in its own half of the grid by a table over cells
+PROBLEM 3389 | I-L0056 | combo | I-A0643 | medium | for each target count, go through the letters in order with a table that lets the extra of one letter be turned into the next letter cheaply
+PROBLEM 3414 | I-A0605 | constraint | | high | the same take-or-skip table with a count of intervals used up to four, keeping the smallest list of indexes among equal scores
+PROBLEM 3441 | I-L0056 | constraint | | high | a table over (place, letter, run length so far) with runs of at least three, then rebuild the smallest caption from it
+PROBLEM 3448 | I-L0056 | structure | I-A0643 | high | for each modulus from 1 to 9 keep counts of prefixes by remainder, and at each digit add the count for that digit's modulus
+PROBLEM 3459 | I-L0056 | structure | | high | remember states (cell, direction, turned yet, expected value) and take the longest from each start with a 1
+PROBLEM 3490 | I-A0522 | constraint | I-A0654 | high | go digit by digit carrying the digit sum and the digit product, remembered in a hash table since products take few values
+PROBLEM 3500 | I-L0056 | constraint | I-A0021 | high | rewrite the cost so each cut adds k times the rest of the cost sum, then the best for each prefix tries every last piece
+PROBLEM 3505 | I-A0013 | combo | I-L0056 | high | the cost to make each window of length x equal is the distance to its median, kept by two heaps as the window slides; a table then picks k windows that do not overlap
+PROBLEM 3509 | I-L0056 | constraint | I-A0654 | medium | remember states (place, alternating sum, next sign, product capped at the limit) as a set reachable so far
+PROBLEM 3525 | I-A0252 | structure | I-L0056 | high | each tree node keeps its product mod k and how many prefixes of its range end at each remainder, so two halves combine in k steps
+PROBLEM 3538 | I-L0056 | constraint | I-A0021 | medium | a table over (sign kept, merges used, time of the last sign kept) with running sums of the times

@@ -1,0 +1,15 @@
+MEANS I-A0413 | Count the ordered ways to make a total from numbers that may repeat: loop over the totals first and the numbers second, so every order is counted.
+MEANS I-A0340 | Join cells in order of rising height with union-find; the first height at which the start and the end share a group is the answer.
+KIND I-A0340 | technique
+PROBLEM 2392 | I-A0301 | structure | I-L0044 | high | order the row rules and the column rules separately with Kahn; each number goes to its place in both orders, and a cycle means no matrix
+PROBLEM 377 | I-A0413 | anchor | | high | the ways to reach each total add the ways to reach the total minus each number
+PROBLEM 474 | I-A0408 | anchor | | high | a knapsack with two limits, zeros and ones, keeping the most strings
+PROBLEM 2787 | I-A0401 | constraint | I-L0030 | high | each power of x is used at most once; count the ways to reach n, modulo the prime
+PROBLEM 2915 | I-A0404 | constraint | I-L0042 | high | the subset-sum table keeps the most items that reach each sum exactly
+PROBLEM 3946 | I-A0401 | structure | I-A0643 | low | new problem known only from its title and tags: count each item kind, then a knapsack over the budget for the most items
+PROBLEM 4040 | I-A0404 | constraint | | low | new problem known only from its title and tags: which sums are reachable, and the fewest changes to make the target one of them
+PROBLEM 499 | I-A0282 | constraint | I-L0005 | high | Dijkstra where a move rolls until a wall or the hole, with ties broken by the smaller direction string
+PROBLEM 675 | I-A0277 | combo | I-W0036 I-L0044 | high | sort the trees by height and add the BFS distance between each one and the next
+PROBLEM 773 | I-A0277 | structure | | high | BFS over board layouts written as strings, swapping the blank with a neighbour; A star is the faster way
+PROBLEM 778 | I-A0340 | anchor | I-L0044 | high | add cells by rising height, uniting neighbours, until the corners join; Dijkstra on the largest height also works
+PROBLEM 864 | I-A0298 | anchor | I-W0030 | high | BFS over cell and set of keys held, with the keys kept as bits

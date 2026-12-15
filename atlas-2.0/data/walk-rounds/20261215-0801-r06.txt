@@ -1,0 +1,12 @@
+PROBLEM 2437 | I-L0028 | structure | I-L0003 | high | count the choices for the unknown hour digits and the unknown minute digits apart, then multiply
+PROBLEM 2928 | I-W0003 | structure | | high | try every amount for the first two children and check the third gets an allowed amount
+PROBLEM 3032 | I-A0643 | structure | I-L0027 | medium | title only (premium): for each number in the range, peel its digits and count it when no digit repeats
+PROBLEM 3483 | I-A0643 | constraint | I-L0026 | high | count the digits, then try every three-digit number with a non-zero first digit and an even last digit that the counts allow
+PROBLEM 3954 | I-L0028 | structure | I-W0030 | low | new problem known only from its title and tags: go through the range and test each number's bits against the rule
+PROBLEM 274 | I-A0115 | anchor | | high | count papers by citations capped at n and sweep down until the running count reaches the level
+PROBLEM 318 | I-W0030 | combo | I-W0003 | high | each word becomes a mask of its letters; every pair whose masks share no bit gives a product of lengths
+PROBLEM 692 | I-A0643 | combo | I-A0111 | high | count each word, then sort by count falling and word rising, and take the first k
+PROBLEM 1338 | I-A0643 | combo | I-W0036 | high | count each value, sort the counts from large to small, and remove values until half the row is gone
+PROBLEM 1481 | I-A0643 | combo | I-W0036 | high | count each value, sort the counts from small to large, and remove whole values while k lasts
+PROBLEM 1615 | I-W0003 | structure | I-L0043 | high | count each city's roads, then try every pair and subtract one when the two are joined directly
+PROBLEM 2250 | I-A0062 | combo | I-W0036 | high | heights are small, so bucket the rectangles by height with sorted lengths; for each point add, over heights at or above it, the lengths at or past it by binary search

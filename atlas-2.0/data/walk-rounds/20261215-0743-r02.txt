@@ -1,0 +1,13 @@
+REVISE I-A0111 | I-W0036 I-L0023 | the library sort asks your rule, not the plain compare, which of two items goes first; a transitive rule keeps the order well defined | a comparator is handed to the library sort as a black box, so it stands on sort the row, not on Merge sort (the tool-first rule)
+PROBLEM 762 | I-A0801 | constraint | I-L0041 | high | count the one bits of each number in the range and check the count is prime
+PROBLEM 1356 | I-A0111 | combo | I-A0801 | high | sort with a rule that compares the count of one bits first and the value second
+PROBLEM 2220 | I-A0801 | combo | I-L0008 | high | the flips needed are the one bits of the xor of the two numbers
+PROBLEM 2595 | I-L0008 | anchor | I-L0026 | high | walk the bits from the lowest, counting ones at even and at odd places
+PROBLEM 2917 | I-L0008 | combo | I-L0032 | high | for each bit place, count the numbers that have it and keep the bit when at least k do
+PROBLEM 2965 | I-A0643 | anchor | | high | count every value of the grid; the one seen twice and the one never seen answer
+PROBLEM 2980 | I-L0026 | anchor | I-L0032 | high | an or ends in zero only when every number in it is even, so two even numbers are enough
+PROBLEM 3199 | I-A0801 | combo | I-L0026 | medium | title only (premium): the xor of three numbers has even bit count when their bit-count parities add up even; count by parity
+PROBLEM 3226 | I-A0801 | constraint | I-L0008 | high | only ones of n may turn to zero; if k has a one where n has none it is impossible, else count the ones of their xor
+PROBLEM 3289 | I-A0643 | anchor | | high | count each value; the two seen twice answer
+PROBLEM 3314 | I-L0008 | combo | I-L0011 | high | try x from zero upward until x or (x plus 1) equals the prime; two has no answer
+PROBLEM 3370 | I-L0008 | anchor | I-L0011 | high | double a run of ones (1, 3, 7, ...) until it reaches n

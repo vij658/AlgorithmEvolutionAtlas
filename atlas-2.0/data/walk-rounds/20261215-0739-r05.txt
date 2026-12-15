@@ -1,0 +1,12 @@
+PROBLEM 2859 | I-A0801 | constraint | I-L0032 | high | count the one bits of each index and add the values whose index has exactly k
+PROBLEM 3304 | I-L0028 | anchor | I-L0017 | high | keep appending the shifted copy until the string is long enough; the letter's shift equals the one bits of k minus 1
+PROBLEM 3750 | I-A0801 | combo | I-L0008 | medium | reverse the bits of the number and count the places where it differs from itself
+PROBLEM 3827 | I-L0008 | anchor | I-L0011 | medium | numbers whose bits are all one are 1, 3, 7 and so on, so count those up to n and add zero
+PROBLEM 4030 | I-A0702 | constraint | I-L0017 | low | new problem known only from its title and tags: compare letter codes from both ends inward
+PROBLEM 309 | I-A0502 | anchor | | high | the best money while holding, just sold, and resting, day by day
+PROBLEM 368 | I-A0390 | structure | I-W0036 | high | sort; each value extends the longest chain ending at an earlier value that divides it; walk back the choices
+PROBLEM 376 | I-A0390 | constraint | I-L0042 | high | the longest wiggle ending up and ending down at each item; one pass with two counters also works
+PROBLEM 673 | I-A0390 | constraint | | high | keep both the longest length and how many ways reach it at each item
+PROBLEM 740 | I-A0383 | structure | I-A0643 | high | add up the points of each value, then rob the values in order with neighbours forbidden
+PROBLEM 873 | I-A0390 | structure | I-A0654 | high | the longest chain ending in each pair of items, finding the item before through a table of value to place
+PROBLEM 918 | I-A0040 | constraint | | high | the best stretch either does not wrap, by Kadane, or wraps, which is the total minus the worst stretch

@@ -79,8 +79,8 @@ I-A0077,Allocate books,unknown,2,Searching & Sorting,Binary Search,D03:A1000-007
 I-A0078,Find K closest elements,problem,2,Searching & Sorting,Binary Search,D03:A1000-0078,I-A0062|I-A0001,find the insertion point then widen a window toward whichever side is closer,,"Find the k items of a sorted row nearest a target: find where the target would go, then widen a window on both sides toward whichever end is closer."
 I-A0079,Binary search on real numbers,technique,2,Searching & Sorting,Binary Search,D03:A1000-0079,I-A0071|I-L0007,"the answer is a real number, so the halving stops after a fixed number of rounds or once the range is narrower than the tolerance",,Binary search over a range of real numbers: halve the range by testing its middle until it is narrower than the accuracy needed.
 I-A0080,Exponential search,technique,2,Searching & Sorting,Binary Search,D03:A1000-0080,I-A0061|I-L0038,"double the right end until it passes the target, then run the ordinary halving inside the last doubling",,"Search a sorted row whose length is unknown: double the reach until it passes the target, then search inside the last stretch by halving, in about log of the position steps."
-I-A0081,Bubble sort,unknown,2,Searching & Sorting,Sorting Algorithms,D03:A1000-0081,,,,
-I-A0082,Insertion sort,unknown,2,Searching & Sorting,Sorting Algorithms,D03:A1000-0082,,,,
+I-A0081,Bubble sort,technique,2,Searching & Sorting,Sorting Algorithms,D03:A1000-0081,I-W0036|I-L0005|I-L0046,pass over the row swapping neighbours that are out of order; each pass carries the largest remaining item to the end,,"Sort by passing over the row again and again, swapping any two neighbours in the wrong order, until a pass makes no swap."
+I-A0082,Insertion sort,technique,2,Searching & Sorting,Sorting Algorithms,D03:A1000-0082,I-W0036|I-L0005|I-L0046,grow a sorted front part; each new item moves left past every larger item by swaps until it sits in order,,"Sort by growing a sorted front: take the next item and slide it left past the larger items until it fits, about n squared steps, fast on nearly sorted rows."
 I-A0083,Selection sort,technique,2,Searching & Sorting,Sorting Algorithms,D03:A1000-0083,I-L0042|I-L0046,"find the smallest item of the unsorted part with a running best, swap it to the front of that part, and repeat",,"Sort by repeatedly finding the smallest item left and swapping it into the next place, about n squared compares."
 I-A0084,Merge sort,technique,2,Searching & Sorting,Sorting Algorithms,D03:A1000-0084,I-A0019|I-L0055,"sort each half by the same call, then merge the two sorted halves",,"Sort a row by cutting it in half, sorting each half the same way, then merging the two sorted halves; it takes about n log n steps."
 I-A0085,Quick sort (Lomuto),unknown,2,Searching & Sorting,Sorting Algorithms,D03:A1000-0085,,,,
@@ -94,7 +94,7 @@ I-A0092,Bucket sort,unknown,2,Searching & Sorting,Sorting Algorithms,D03:A1000-0
 I-A0093,Shell sort,unknown,2,Searching & Sorting,Sorting Algorithms,D03:A1000-0093,I-A0082,,,
 I-A0094,Tim sort runs,unknown,2,Searching & Sorting,Sorting Algorithms,D03:A1000-0094,I-A0084|I-A0082,Find natural runs and grow short ones by insertion sort before merging runs of similar size,,
 I-A0095,Intro sort,unknown,2,Searching & Sorting,Sorting Algorithms,D03:A1000-0095,I-A0085|I-A0089,Quicksort that switches to heap sort when recursion grows too deep so the worst case stays n log n,,
-I-A0096,Cycle sort,unknown,2,Searching & Sorting,Sorting Algorithms,D03:A1000-0096,,,,
+I-A0096,Cycle sort,technique,2,Searching & Sorting,Sorting Algorithms,D03:A1000-0096,I-W0036|I-L0046|I-L0015,"when each item knows the box it belongs in, swap it straight there and keep swapping the item that comes out until the cycle closes",,"Sort by sending each item straight to the box where it belongs, swapping out whatever is there, so every item moves along its cycle at most once."
 I-A0097,Bitonic sort,unknown,2,Searching & Sorting,Sorting Algorithms,D03:A1000-0097,I-A0084,,,
 I-A0098,Pancake sort,problem,2,Searching & Sorting,Sorting Algorithms,D03:A1000-0098,I-A0046|I-A0083,flip the largest remaining item to the top then flip it down into place,,"Sort a row using only flips of a prefix: bring the largest unplaced item to the front with one flip, then to its place with a second."
 I-A0099,Odd-even sort,unknown,2,Searching & Sorting,Sorting Algorithms,D03:A1000-0099,I-A0081,,,
@@ -109,16 +109,16 @@ I-A0107,Count inversions with merge sort,technique,2,Searching & Sorting,Selecti
 I-A0108,Reverse pairs,problem,2,Searching & Sorting,Selection & Order Statistics,D03:A1000-0108,I-A0107,,,"Count pairs where an earlier item is more than twice a later one: while merge sorting, count across the two halves with a second pointer before merging."
 I-A0109,Count smaller numbers after self,problem,2,Searching & Sorting,Selection & Order Statistics,D03:A1000-0109,I-A0107,,,"For each item, how many later items are smaller: count while merge sorting, or add items from the right into a Fenwick tree over values."
 I-A0110,Merge K sorted arrays,unknown,2,Searching & Sorting,Selection & Order Statistics,D03:A1000-0110,I-A0019|I-A0861,hold each array's next item in a min-heap and keep popping the smallest,,
-I-A0111,Sort by custom comparator,technique,2,Searching & Sorting,Selection & Order Statistics,D03:A1000-0111,I-A0084|I-L0023,"the sort asks the rule, not the plain compare, which of two items goes first; a transitive rule keeps the result well defined",,"Sort with your own rule for which of two items comes first; the rule must be consistent, so if a beats b and b beats c then a beats c."
+I-A0111,Sort by custom comparator,technique,2,Searching & Sorting,Selection & Order Statistics,D03:A1000-0111,I-W0036|I-L0023,"the library sort asks your rule, not the plain compare, which of two items goes first; a transitive rule keeps the order well defined",,"Sort with your own rule for which of two items comes first; the rule must be consistent, so if a beats b and b beats c then a beats c."
 I-A0112,Largest number by concatenation,technique,2,Searching & Sorting,Selection & Order Statistics,D03:A1000-0112,I-A0111,,,Join numbers into the largest number by sorting with the rule: a goes before b when a written before b gives the bigger result.
-I-A0113,Sort characters by frequency,problem,2,Searching & Sorting,Selection & Order Statistics,D03:A1000-0113,I-A0643|I-A0111,count each character then sort the characters by count from high to low,,
+I-A0113,Sort characters by frequency,problem,2,Searching & Sorting,Selection & Order Statistics,D03:A1000-0113,I-A0643|I-A0111,count each character then sort the characters by count from high to low,,"Reorder a string so the most frequent letters come first: count each letter, then sort the letters by their counts and write each out that many times."
 I-A0114,Wiggle sort,problem,2,Searching & Sorting,Selection & Order Statistics,D03:A1000-0114,I-A0084|I-L0045,"after sorting, the smaller half goes to the even places and the larger half to the odd places",,"Rearrange a row so it goes down, up, down, up: sort it, then deal the small half and the large half into alternate places."
 I-A0115,H-index,problem,2,Searching & Sorting,Selection & Order Statistics,D03:A1000-0115,I-A0090|I-L0005,"count papers by citations, capping at n, then add counts from the top down until the count reaches the citation level",,The h-index is the largest h such that at least h papers have h or more citations each; counting papers by citation level finds it in one sweep.
 I-A0116,Relative sort order,unknown,2,Searching & Sorting,Selection & Order Statistics,D03:A1000-0116,I-A0090,,,
 I-A0117,Meeting scheduling by sorting,unknown,2,Searching & Sorting,Selection & Order Statistics,D03:A1000-0117,I-A0032,,,
 I-A0118,Interval scheduling sorted by end,unknown,2,Searching & Sorting,Selection & Order Statistics,D03:A1000-0118,,,,
 I-A0119,Sort a nearly sorted array,unknown,2,Searching & Sorting,Selection & Order Statistics,D03:A1000-0119,I-A0861,,,
-I-A0120,Minimum swaps to sort,unknown,2,Searching & Sorting,Selection & Order Statistics,D03:A1000-0120,I-A0096,,,
+I-A0120,Minimum swaps to sort,technique,2,Searching & Sorting,Selection & Order Statistics,D03:A1000-0120,I-A0096,,,"The fewest swaps that sort a row of distinct items: follow where each item must go, and each cycle of length c takes c minus 1 swaps."
 I-A0121,Reverse list iteratively,technique,3,Linked Lists,Linked List Patterns,D03:A1000-0121,I-L0049|I-L0014,"keep the previous node in a variable; at each node aim its reference back at it, then step forward",,"Walk the list once, aiming each node's reference back at the node before it, so the chain runs the other way."
 I-A0122,Reverse list recursively,unknown,3,Linked Lists,Linked List Patterns,D03:A1000-0122,I-A0121,,,
 I-A0123,Reverse in groups of K,technique,3,Linked Lists,Linked List Patterns,D03:A1000-0123,I-A0121,,,"Walk a linked list in blocks of k nodes, reverse each full block in place and stitch it to the block before; a short last block stays as it is."
@@ -144,7 +144,7 @@ I-A0142,Min stack,problem,4,Stacks & Queues,Stack Patterns,D03:A1000-0142,I-L004
 I-A0143,Max stack,problem,4,Stacks & Queues,Stack Patterns,D03:A1000-0143,I-A0142,,,
 I-A0144,Evaluate reverse Polish notation,problem,4,Stacks & Queues,Stack Patterns,D03:A1000-0144,I-L0047|I-L0032,"push each number; an operator pops the two newest, applies itself with the older one first, and pushes the result",,Work out an expression written with each operator after its two operands: numbers wait on a stack until an operator combines the newest two.
 I-A0145,Infix to postfix (shunting-yard),unknown,4,Stacks & Queues,Stack Patterns,D03:A1000-0145,I-A0144,,,
-I-A0146,Basic calculator,problem,4,Stacks & Queues,Stack Patterns,D03:A1000-0146,I-A0145,,,
+I-A0146,Basic calculator,problem,4,Stacks & Queues,Stack Patterns,D03:A1000-0146,I-A0145,,,"Work out an expression with plus, minus and brackets: keep the running total and sign, and push them on a stack at an opening bracket to resume at the closing one."
 I-A0147,Decode string,problem,4,Stacks & Queues,Stack Patterns,D03:A1000-0147,I-A0141|I-L0034,"an opener saves the text so far and the count on the stack, a closer repeats the inner text and appends it to what it saved",,"Expand text where a count before brackets means repeat what is inside that many times, with brackets inside brackets."
 I-A0148,Simplify path,problem,4,Stacks & Queues,Stack Patterns,D03:A1000-0148,,,,
 I-A0149,Next greater element,technique,4,Stacks & Queues,Stack Patterns,D03:A1000-0149,I-L0047|I-L0059|I-L0032|I-L0005,"the stack holds items still waiting for something bigger, so it stays in order, and an arrival pops every waiting item it beats",,"A stack kept in order: before pushing a new item, pop every item it beats, so each popped item learns which later item beat it first and every item is pushed and popped once."
@@ -222,22 +222,22 @@ I-A0220,Convert BST to greater tree,problem,5,Trees,BST & Construction,D03:A1000
 I-A0221,LCA by recursion,technique,5,Trees,Tree DP & LCA,D03:A1000-0221,I-A0183,,,"The lowest common ancestor of two nodes: a node whose left and right parts each hold one of them, found by asking both children recursively."
 I-A0222,LCA by binary lifting,technique,5,Trees,Tree DP & LCA,D03:A1000-0222,I-A0221|I-A0886,precompute ancestors at powers of two then jump both nodes up to their meeting point,,"Jump up a tree in powers of two: store each node's 2^k-th ancestor, lift the deeper node to the same depth, then lift both while their ancestors differ."
 I-A0223,LCA by Euler tour and RMQ,unknown,5,Trees,Tree DP & LCA,D03:A1000-0223,I-A0237|I-A0886,in the tour the common ancestor is the shallowest node between the two first visits,,
-I-A0224,House robber III,problem,5,Trees,Tree DP & LCA,D03:A1000-0224,I-A0383|I-A0183,"Each node returns its best total with and without itself robbed, combined bottom-up",,
+I-A0224,House robber III,problem,5,Trees,Tree DP & LCA,D03:A1000-0224,I-A0383|I-A0183,"Each node returns its best total with and without itself robbed, combined bottom-up",,"Rob a binary tree with no parent and child both taken: each node returns its best with itself taken and without, combined from the children up."
 I-A0225,Longest univalue path,problem,5,Trees,Tree DP & LCA,D03:A1000-0225,I-A0193,,,
 I-A0226,Tree diameter by two BFS,technique,5,Trees,Tree DP & LCA,D03:A1000-0226,I-A0193|I-A0277,the farthest node from any start is one end of a longest path so a second search measures it,,"The longest path in a tree: BFS from any node to the farthest node, then BFS from there; the second distance is the diameter."
 I-A0227,Count good nodes,technique,5,Trees,Tree DP & LCA,D03:A1000-0227,I-A0182,,,Count the nodes that are at least as large as every node on the path above them: carry the largest value so far down the tree.
 I-A0228,Sum root-to-leaf numbers,problem,5,Trees,Tree DP & LCA,D03:A1000-0228,I-A0198,,,
 I-A0229,Binary tree cameras,problem,5,Trees,Tree DP & LCA,D03:A1000-0229,I-A0224,,,"The fewest cameras to watch every node of a tree: post-order, place a camera at a parent of any unwatched leaf, giving each node one of three states."
 I-A0230,Distribute coins in tree,problem,5,Trees,Tree DP & LCA,D03:A1000-0230,I-A0183,,,"The fewest moves to give every node one coin: each subtree passes up its extra or missing coins, and every coin crossing an edge is one move."
-I-A0231,Subtree sums with rerooting,unknown,5,Trees,Tree DP & LCA,D03:A1000-0231,I-A0183|I-A0182,one bottom-up pass collects subtree totals and one top-down pass shifts the root to each child,,
+I-A0231,Subtree sums with rerooting,technique,5,Trees,Tree DP & LCA,D03:A1000-0231,I-A0183|I-A0182,one bottom-up pass collects subtree totals and one top-down pass shifts the root to each child,,"Answer a question for every node as root: solve it once for one root from the leaves up, then move the root across each edge and fix the answer using subtree sizes or sums."
 I-A0232,Sum of distances in tree,problem,5,Trees,Tree DP & LCA,D03:A1000-0232,I-A0231,,,"The sum of distances from every node to all others: compute it for one root, then move the root across each edge, adjusting by the subtree sizes."
 I-A0233,Tree centroid,unknown,5,Trees,Tree DP & LCA,D03:A1000-0233,I-A0183,,,
 I-A0234,Centroid decomposition,unknown,5,Trees,Tree DP & LCA,D03:A1000-0234,I-A0233,,,
 I-A0235,Heavy-light decomposition,unknown,5,Trees,Tree DP & LCA,D03:A1000-0235,I-A0183,,,
 I-A0236,Tree isomorphism hashing,technique,5,Trees,Tree DP & LCA,D03:A1000-0236,I-A0183|I-A0662,"Hash each subtree from the sorted hashes of its children, working bottom-up",,"Decide whether two trees have the same shape by giving every subtree a code built from its children's codes, kept in a hash table."
-I-A0237,Euler tour flattening,unknown,5,Trees,Tree DP & LCA,D03:A1000-0237,I-A0182,,,
+I-A0237,Euler tour flattening,technique,5,Trees,Tree DP & LCA,D03:A1000-0237,I-A0182,,,"Lay a tree out in one row by the order a DFS enters each node, so every subtree becomes one unbroken stretch of the row."
 I-A0238,Path queries with HLD,unknown,5,Trees,Tree DP & LCA,D03:A1000-0238,I-A0235|I-A0252,"Each heavy chain is a contiguous range in a segment tree, so a path is a few range queries",,
-I-A0239,Tree knapsack DP,unknown,5,Trees,Tree DP & LCA,D03:A1000-0239,I-A0401|I-A0183,"Merge the children's knapsack tables at each node, bounded by subtree sizes",,
+I-A0239,Tree knapsack DP,technique,5,Trees,Tree DP & LCA,D03:A1000-0239,I-A0401|I-A0183,"Merge the children's knapsack tables at each node, bounded by subtree sizes",,"A knapsack on a tree: each node merges its children's tables of best value per budget one child at a time, bounded by subtree sizes so the total work stays small."
 I-A0240,Diameter via DP,unknown,5,Trees,Tree DP & LCA,D03:A1000-0240,I-A0193,,,
 I-A0241,AVL rotations,unknown,5,Trees,Advanced Trees,D03:A1000-0241,I-A0201|I-A0191,track each subtree height and rotate when two siblings differ by more than one,,
 I-A0242,Red-black tree,unknown,5,Trees,Advanced Trees,D03:A1000-0242,I-A0241|I-A0247,Encode 2-3 nodes as colored binary nodes and repair color rules with rotations,,
@@ -302,11 +302,11 @@ I-A0300,Reachability by transitive closure,technique,6,Graphs,Shortest Paths,D03
 I-A0301,Kahn's algorithm,technique,6,Graphs,Topological Sort & DAGs,D03:A1000-0301,I-A0161,,,Order a graph's nodes so every edge points forward: repeatedly take a node with no incoming edge left and remove its edges.
 I-A0302,DFS topological sort,technique,6,Graphs,Topological Sort & DAGs,D03:A1000-0302,I-A0261,,,"Order a graph's nodes so every edge points forward: run DFS and list each node when it finishes, then read the list backward."
 I-A0303,Course schedule II,problem,6,Graphs,Topological Sort & DAGs,D03:A1000-0303,I-A0301,,,"An order to take every course so each comes after its prerequisites: a topological order of the graph, or none if it has a cycle."
-I-A0304,Alien dictionary,problem,6,Graphs,Topological Sort & DAGs,D03:A1000-0304,I-A0301,,,
-I-A0305,Parallel courses,problem,6,Graphs,Topological Sort & DAGs,D03:A1000-0305,I-A0301,,,
+I-A0304,Alien dictionary,problem,6,Graphs,Topological Sort & DAGs,D03:A1000-0304,I-A0301,,,"Recover a letter order from words already sorted by it: each first difference between neighbouring words gives an edge, and a topological order of the letters is the answer."
+I-A0305,Parallel courses,problem,6,Graphs,Topological Sort & DAGs,D03:A1000-0305,I-A0301,,,The fewest terms to take every course when a term may hold any courses whose prerequisites are done: the number of layers in a topological order.
 I-A0306,Longest path in DAG,unknown,6,Graphs,Topological Sort & DAGs,D03:A1000-0306,I-A0296,,,
 I-A0307,Build order with dependencies,unknown,6,Graphs,Topological Sort & DAGs,D03:A1000-0307,I-A0301,,,
-I-A0308,Critical path method,unknown,6,Graphs,Topological Sort & DAGs,D03:A1000-0308,I-A0306,,,
+I-A0308,Critical path method,technique,6,Graphs,Topological Sort & DAGs,D03:A1000-0308,I-A0306,,,The shortest time to finish every task when tasks have durations and must follow their prerequisites: the longest path through the task graph.
 I-A0309,Cycle detection via toposort,unknown,6,Graphs,Topological Sort & DAGs,D03:A1000-0309,I-A0301,,,
 I-A0310,Lexicographically smallest topological order,unknown,6,Graphs,Topological Sort & DAGs,D03:A1000-0310,I-A0301|I-A0861,Swap Kahn's queue for a min-heap so the smallest ready node always leaves first,,
 I-A0311,All topological orders,unknown,6,Graphs,Topological Sort & DAGs,D03:A1000-0311,I-A0301|I-A0563,try every node with no remaining inputs in turn and undo the in-degree changes on the way back,,
@@ -332,13 +332,13 @@ I-A0330,Satisfiability of equality equations,problem,6,Graphs,Union-Find & Spann
 I-A0331,Min cost to connect points,problem,6,Graphs,Union-Find & Spanning Trees,D03:A1000-0331,I-A0324,,,"Join all points with the least total distance: a minimum spanning tree on the full graph of points, by Prim or Kruskal."
 I-A0332,Critical and pseudo-critical MST edges,unknown,6,Graphs,Union-Find & Spanning Trees,D03:A1000-0332,I-A0323,,,
 I-A0333,Weighted union-find,structure,6,Graphs,Union-Find & Spanning Trees,D03:A1000-0333,I-A0321,,,"Union-find where each node also keeps a weight relative to its parent, such as a ratio or a difference, so the relation between any two nodes in one group can be read off."
-I-A0334,Offline connectivity queries,unknown,6,Graphs,Union-Find & Spanning Trees,D03:A1000-0334,I-A0321,,,
-I-A0335,Bridges in graph,unknown,6,Graphs,Union-Find & Spanning Trees,D03:A1000-0335,I-A0261,,,
+I-A0334,Offline connectivity queries,technique,6,Graphs,Union-Find & Spanning Trees,D03:A1000-0334,I-A0321,,,"Answer many connectivity questions by reordering them, adding edges by rising weight or in reverse time, so union-find only ever joins groups."
+I-A0335,Bridges in graph,technique,6,Graphs,Union-Find & Spanning Trees,D03:A1000-0335,I-A0261,,,"The edges whose removal splits a graph: in one DFS, an edge to a child is a bridge when nothing below the child climbs back above it."
 I-A0336,Articulation points,technique,6,Graphs,Union-Find & Spanning Trees,D03:A1000-0336,I-A0261,,,"The nodes whose removal splits a graph: in one DFS, a node is a cut point when some child's subtree cannot climb above it by a back edge."
 I-A0337,Second best MST,unknown,6,Graphs,Union-Find & Spanning Trees,D03:A1000-0337,I-A0323|I-A0222,"Try each unused edge, dropping the heaviest tree edge on its path found by binary lifting",,
 I-A0338,Union-find with rollback,structure,6,Graphs,Union-Find & Spanning Trees,D03:A1000-0338,I-A0322,,,"Union-find without path compression that records each union on a stack, so the latest unions can be undone in reverse order."
-I-A0339,Largest component by common factor,unknown,6,Graphs,Union-Find & Spanning Trees,D03:A1000-0339,I-A0321|I-A0747,"Union each number with its prime factors, then measure the largest set",,
-I-A0340,Swim via union-find,unknown,6,Graphs,Union-Find & Spanning Trees,D03:A1000-0340,I-A0321,,,
+I-A0339,Largest component by common factor,problem,6,Graphs,Union-Find & Spanning Trees,D03:A1000-0339,I-A0321|I-A0747,"Union each number with its prime factors, then measure the largest set",,"Group numbers that share a prime factor: union each number with its primes in union-find, then report the size of the biggest group."
+I-A0340,Swim via union-find,technique,6,Graphs,Union-Find & Spanning Trees,D03:A1000-0340,I-A0321,,,Join cells in order of rising height with union-find; the first height at which the start and the end share a group is the answer.
 I-A0341,Kosaraju SCC,unknown,6,Graphs,SCC & Network Flow,D03:A1000-0341,I-A0302,,,
 I-A0342,Tarjan SCC,technique,6,Graphs,SCC & Network Flow,D03:A1000-0342,I-A0335,,,Find the strongly connected groups of a directed graph in one DFS: track each node's lowest reachable discovery time and pop a group from the stack when a node is its own lowest.
 I-A0343,2-SAT,unknown,6,Graphs,SCC & Network Flow,D03:A1000-0343,I-A0341|I-A0318,each clause becomes two implications; a variable and its negation in one component means no answer and otherwise components are assigned in reverse topological order,,
@@ -400,25 +400,25 @@ I-A0398,Ugly numbers,technique,7,Dynamic Programming,1D Dynamic Programming,D03:
 I-A0399,Tribonacci,unknown,7,Dynamic Programming,1D Dynamic Programming,D03:A1000-0399,I-A0381,,,
 I-A0400,Paint fence,problem,7,Dynamic Programming,1D Dynamic Programming,D03:A1000-0400,I-A0382,,,
 I-A0401,0/1 knapsack,technique,7,Dynamic Programming,Knapsack Family,D03:A1000-0401,I-L0062|I-L0056,"the capacity joins the item as a second part of the state, so the table has a row of boxes for each item",,"Pick items with a weight and a value to fill a capacity for the largest total value: for each item and each capacity, take the better of leaving it or taking it and using the capacity left."
-I-A0402,Unbounded knapsack,unknown,7,Dynamic Programming,Knapsack Family,D03:A1000-0402,I-A0401,,,
+I-A0402,Unbounded knapsack,technique,7,Dynamic Programming,Knapsack Family,D03:A1000-0402,I-A0401,,,A knapsack where each item may be taken any number of times: fill the capacities from small to large so an item can be added again on top of itself.
 I-A0403,Bounded knapsack with binary splitting,unknown,7,Dynamic Programming,Knapsack Family,D03:A1000-0403,I-A0401,,,
 I-A0404,Subset sum,technique,7,Dynamic Programming,Knapsack Family,D03:A1000-0404,I-A0401,,,"Can some of the numbers add up to exactly the target: the knapsack table with yes-or-no boxes, where a total is reachable if it was reachable without this number or from the total less this number."
 I-A0405,Target sum,problem,7,Dynamic Programming,Knapsack Family,D03:A1000-0405,I-A0404,,,"Put a plus or minus before each number to reach a target: the plus group and the minus group split the total, so count the subsets that add up to half of the total plus the target."
 I-A0406,Last stone weight II,problem,7,Dynamic Programming,Knapsack Family,D03:A1000-0406,I-A0404,,,
 I-A0407,Ones and zeroes,problem,7,Dynamic Programming,Knapsack Family,D03:A1000-0407,I-A0408,,,
-I-A0408,Multi-dimensional knapsack,unknown,7,Dynamic Programming,Knapsack Family,D03:A1000-0408,I-A0401,,,
-I-A0409,Group knapsack,unknown,7,Dynamic Programming,Knapsack Family,D03:A1000-0409,I-A0401,,,
+I-A0408,Multi-dimensional knapsack,technique,7,Dynamic Programming,Knapsack Family,D03:A1000-0408,I-A0401,,,"A knapsack with two or more limits at once, such as money and coupons: the table has one axis per limit, and each item is skipped or taken on every axis."
+I-A0409,Group knapsack,technique,7,Dynamic Programming,Knapsack Family,D03:A1000-0409,I-A0401,,,"A knapsack where items come in groups and at most one choice from each group may be taken: for each group, try every choice against the table of the groups before it."
 I-A0410,Fractional knapsack contrast,unknown,7,Dynamic Programming,Knapsack Family,D03:A1000-0410,I-A0401|I-A0617,splitting items lets a greedy by value per weight win where whole items need DP,,
 I-A0411,Knapsack with reconstruction,unknown,7,Dynamic Programming,Knapsack Family,D03:A1000-0411,I-A0401,,,
 I-A0412,Meet-in-the-middle knapsack,unknown,7,Dynamic Programming,Knapsack Family,D03:A1000-0412,I-A0553|I-A0401,list each half's subsets then pair them by sorting one half on weight with running best value,,
-I-A0413,Combination sum IV,problem,7,Dynamic Programming,Knapsack Family,D03:A1000-0413,I-A0393,,,
-I-A0414,Rod cutting,unknown,7,Dynamic Programming,Knapsack Family,D03:A1000-0414,I-A0402,,,
+I-A0413,Combination sum IV,problem,7,Dynamic Programming,Knapsack Family,D03:A1000-0413,I-A0393,,,"Count the ordered ways to make a total from numbers that may repeat: loop over the totals first and the numbers second, so every order is counted."
+I-A0414,Rod cutting,problem,7,Dynamic Programming,Knapsack Family,D03:A1000-0414,I-A0402,,,Cut a rod of length n into pieces to earn the most: the best for each length is the best over every first piece price plus the best for what is left.
 I-A0415,Coin change II,problem,7,Dynamic Programming,Knapsack Family,D03:A1000-0415,I-A0393,,,"Count the ways to make an amount from coins that may repeat: loop over the coins first and the amounts second, so each set of coins is counted once whatever the order."
-I-A0416,Partition into K subsets,unknown,7,Dynamic Programming,Knapsack Family,D03:A1000-0416,I-A0396|I-A0809,mark used items in a mask and fill one bucket of the target sum at a time,,
+I-A0416,Partition into K subsets,problem,7,Dynamic Programming,Knapsack Family,D03:A1000-0416,I-A0396|I-A0809,mark used items in a mask and fill one bucket of the target sum at a time,,"Split numbers into k groups of equal sum: each group must reach the total divided by k, so fill groups one at a time and undo choices that overflow."
 I-A0417,Profitable schemes,problem,7,Dynamic Programming,Knapsack Family,D03:A1000-0417,I-A0408,,,
 I-A0418,Knapsack on tree,unknown,7,Dynamic Programming,Knapsack Family,D03:A1000-0418,I-A0239,,,
 I-A0419,Dependency knapsack,unknown,7,Dynamic Programming,Knapsack Family,D03:A1000-0419,I-A0418,,,
-I-A0420,Bitset knapsack optimization,unknown,7,Dynamic Programming,Knapsack Family,D03:A1000-0420,I-A0404|I-A0549,store reachable sums as bits and add an item by OR with a shifted copy,,
+I-A0420,Bitset knapsack optimization,technique,7,Dynamic Programming,Knapsack Family,D03:A1000-0420,I-A0404|I-A0549,store reachable sums as bits and add an item by OR with a shifted copy,,"Keep the set of reachable sums as the bits of one big number, so adding an item is one shift and one or over the whole set."
 I-A0421,Unique paths,problem,7,Dynamic Programming,Grid DP,D03:A1000-0421,I-A0382|I-L0044|I-L0056,"the stair rule again on a grid: each cell adds the cell above and the cell to its left, filled row by row",,Count the routes from the top-left to the bottom-right of a grid moving only right or down: each cell holds the sum of the cell above it and the cell to its left.
 I-A0422,Unique paths with obstacles,unknown,7,Dynamic Programming,Grid DP,D03:A1000-0422,I-A0421,,,
 I-A0423,Minimum path sum,problem,7,Dynamic Programming,Grid DP,D03:A1000-0423,I-A0421,,,The cheapest path from the top left to the bottom right moving right or down: each box is its own cost plus the cheaper of the box above and the box to the left.
@@ -433,24 +433,24 @@ I-A0431,Out of boundary paths,problem,7,Dynamic Programming,Grid DP,D03:A1000-04
 I-A0432,Knight probability on board,unknown,7,Dynamic Programming,Grid DP,D03:A1000-0432,I-A0431,,,
 I-A0433,Paths count modulo prime,unknown,7,Dynamic Programming,Grid DP,D03:A1000-0433,I-A0421|I-A0762,the count is a binomial coefficient; compute it with factorials and inverses mod p,,
 I-A0434,Gold mine,unknown,7,Dynamic Programming,Grid DP,D03:A1000-0434,I-A0429,,,
-I-A0435,Paint house,problem,7,Dynamic Programming,Grid DP,D03:A1000-0435,I-A0381,,,
+I-A0435,Paint house,problem,7,Dynamic Programming,Grid DP,D03:A1000-0435,I-A0381,,,Paint a row of houses so no two neighbours share a colour at the least cost: each house's best cost per colour adds the cheapest other colour of the house before.
 I-A0436,Count square submatrices,unknown,7,Dynamic Programming,Grid DP,D03:A1000-0436,I-A0427,,,
-I-A0437,Longest increasing path in matrix,unknown,7,Dynamic Programming,Grid DP,D03:A1000-0437,I-A0280|I-A0381,DFS from each cell with memo; strictly rising moves cannot loop so each answer is reused,,
+I-A0437,Longest increasing path in matrix,problem,7,Dynamic Programming,Grid DP,D03:A1000-0437,I-A0280|I-A0381,DFS from each cell with memo; strictly rising moves cannot loop so each answer is reused,,"The longest strictly rising path in a grid: a DFS from each cell with its answer remembered, since rising moves can never loop back."
 I-A0438,Largest plus sign,problem,7,Dynamic Programming,Grid DP,D03:A1000-0438,I-A0039,,,
 I-A0439,Bomb enemy,problem,7,Dynamic Programming,Grid DP,D03:A1000-0439,I-A0039,,,
 I-A0440,Number of corner rectangles,problem,7,Dynamic Programming,Grid DP,D03:A1000-0440,I-A0643,,,
 I-A0441,Longest common subsequence,problem,7,Dynamic Programming,String DP,D03:A1000-0441,I-A0421|I-L0005,"the same grid fill, but a cell takes the diagonal plus one when the two letters match and otherwise the better of left and above",,"The longest run of letters that appear in both texts in the same order, not necessarily side by side: a grid of prefix pairs filled from the corner."
-I-A0442,Longest common substring,unknown,7,Dynamic Programming,String DP,D03:A1000-0442,I-A0441,,,
+I-A0442,Longest common substring,technique,7,Dynamic Programming,String DP,D03:A1000-0442,I-A0441,,,"The longest stretch two rows share: a table where each pair of places holds one more than the pair before when the items match, and zero when they do not."
 I-A0443,Edit distance,problem,7,Dynamic Programming,String DP,D03:A1000-0443,I-A0441,,,"The fewest insertions, deletions and replacements that turn one word into another: each box of the table is the best for two prefixes, built from the box above, to the left, or diagonal."
-I-A0444,Longest palindromic subsequence,problem,7,Dynamic Programming,String DP,D03:A1000-0444,I-A0441,,,
+I-A0444,Longest palindromic subsequence,problem,7,Dynamic Programming,String DP,D03:A1000-0444,I-A0441,,,"The longest subsequence that reads the same both ways: a table over stretches, matching end letters add two and otherwise one end is dropped."
 I-A0445,Longest palindromic substring DP,unknown,7,Dynamic Programming,String DP,D03:A1000-0445,I-A0702|I-A0381,a range is a palindrome when its ends match and the inner range is one; fill by length,,
 I-A0446,Count palindromic substrings,unknown,7,Dynamic Programming,String DP,D03:A1000-0446,I-A0445,,,
 I-A0447,Regex matching,unknown,7,Dynamic Programming,String DP,D03:A1000-0447,I-A0448,,,
 I-A0448,Wildcard matching,problem,7,Dynamic Programming,String DP,D03:A1000-0448,I-A0441,,,
 I-A0449,Distinct subsequences,problem,7,Dynamic Programming,String DP,D03:A1000-0449,I-A0441,,,
 I-A0450,Interleaving string,problem,7,Dynamic Programming,String DP,D03:A1000-0450,I-A0441,,,
-I-A0451,Shortest common supersequence,problem,7,Dynamic Programming,String DP,D03:A1000-0451,I-A0441,,,
-I-A0452,Minimum ASCII delete sum,unknown,7,Dynamic Programming,String DP,D03:A1000-0452,I-A0441,,,
+I-A0451,Shortest common supersequence,problem,7,Dynamic Programming,String DP,D03:A1000-0451,I-A0441,,,"The shortest string that holds both texts as subsequences: walk the longest common subsequence table back, writing shared letters once and the rest from each side."
+I-A0452,Minimum ASCII delete sum,problem,7,Dynamic Programming,String DP,D03:A1000-0452,I-A0441,,,"The cheapest way to make two strings equal by deleting letters, each costing its letter code: the common-subsequence table counting cost instead of length."
 I-A0453,Scramble string,problem,7,Dynamic Programming,String DP,D03:A1000-0453,I-A0461,,,
 I-A0454,Palindrome partitioning min cuts,unknown,7,Dynamic Programming,String DP,D03:A1000-0454,I-A0445|I-A0395,precompute which ranges are palindromes then cut the string with a 1D DP over end positions,,
 I-A0455,Longest repeating subsequence,unknown,7,Dynamic Programming,String DP,D03:A1000-0455,I-A0441,,,
@@ -459,73 +459,73 @@ I-A0457,Make palindrome by insertions,unknown,7,Dynamic Programming,String DP,D0
 I-A0458,Uncrossed lines,problem,7,Dynamic Programming,String DP,D03:A1000-0458,I-A0441,,,
 I-A0459,Word break II,problem,7,Dynamic Programming,String DP,D03:A1000-0459,I-A0395|I-A0571,once word break marks which splits work; backtrack through them to list every sentence,,
 I-A0460,Longest string chain,problem,7,Dynamic Programming,String DP,D03:A1000-0460,I-A0390,,,
-I-A0461,Matrix chain multiplication,unknown,7,Dynamic Programming,Interval DP,D03:A1000-0461,I-A0381,,,
-I-A0462,Burst balloons,problem,7,Dynamic Programming,Interval DP,D03:A1000-0462,I-A0461,,,
+I-A0461,Matrix chain multiplication,technique,7,Dynamic Programming,Interval DP,D03:A1000-0461,I-A0381,,,The cheapest order to multiply a chain of matrices: a table over stretches where each stretch tries every last split and adds the cost of joining the two sides.
+I-A0462,Burst balloons,problem,7,Dynamic Programming,Interval DP,D03:A1000-0462,I-A0461,,,"Burst balloons for the most coins: think of the last balloon burst in each stretch, so the two sides are independent, and fill a table over stretches."
 I-A0463,Optimal BST,unknown,7,Dynamic Programming,Interval DP,D03:A1000-0463,I-A0461|I-A0201,try each key as root of a key range and add that range's total search weight,,
 I-A0464,Minimum cost to merge stones,problem,7,Dynamic Programming,Interval DP,D03:A1000-0464,I-A0461|I-A0021,range DP on how many piles remain; prefix sums give each merge's cost,,
-I-A0465,Strange printer,problem,7,Dynamic Programming,Interval DP,D03:A1000-0465,I-A0461,,,
-I-A0466,Remove boxes,problem,7,Dynamic Programming,Interval DP,D03:A1000-0466,I-A0461,,,
+I-A0465,Strange printer,problem,7,Dynamic Programming,Interval DP,D03:A1000-0465,I-A0461,,,"The fewest turns for a printer that prints runs of one letter: a table over stretches, where the first letter may share a turn with a later equal letter."
+I-A0466,Remove boxes,problem,7,Dynamic Programming,Interval DP,D03:A1000-0466,I-A0461,,,"Remove runs of equal boxes for points squared: a table over (stretch, how many boxes equal to its last are waiting to join it)."
 I-A0467,Palindrome removal,problem,7,Dynamic Programming,Interval DP,D03:A1000-0467,I-A0461,,,
 I-A0468,Guess number higher or lower II,problem,7,Dynamic Programming,Interval DP,D03:A1000-0468,I-A0461|I-A0514,for each range try every guess and pay for the worse side then keep the cheapest guess,,
 I-A0469,Stone game,problem,7,Dynamic Programming,Interval DP,D03:A1000-0469,I-A0470,,,
 I-A0470,Predict the winner,problem,7,Dynamic Programming,Interval DP,D03:A1000-0470,I-A0461|I-A0514,best score lead on a range: take either end minus the opponent's best lead on the rest,,
 I-A0471,Minimum score triangulation,unknown,7,Dynamic Programming,Interval DP,D03:A1000-0471,I-A0478,,,
 I-A0472,Boolean parenthesization,unknown,7,Dynamic Programming,Interval DP,D03:A1000-0472,I-A0461,,,
-I-A0473,Cutting sticks,unknown,7,Dynamic Programming,Interval DP,D03:A1000-0473,I-A0461,,,
+I-A0473,Cutting sticks,problem,7,Dynamic Programming,Interval DP,D03:A1000-0473,I-A0461,,,"Cut a stick at given marks where each cut costs the current length: a table over pairs of marks, trying each mark between them as the first cut."
 I-A0474,Zuma game,problem,7,Dynamic Programming,Interval DP,D03:A1000-0474,I-A0461,,,
 I-A0475,Merge stones with K piles,unknown,7,Dynamic Programming,Interval DP,D03:A1000-0475,I-A0464,,,
-I-A0476,Egg drop,unknown,7,Dynamic Programming,Interval DP,D03:A1000-0476,I-A0381,,,
+I-A0476,Egg drop,problem,7,Dynamic Programming,Interval DP,D03:A1000-0476,I-A0381,,,"With a few eggs and many floors, the fewest drops that always find the breaking floor: try each first drop and take the worse of the two outcomes, remembered per state."
 I-A0477,Unique BST count,unknown,7,Dynamic Programming,Interval DP,D03:A1000-0477,I-A0217,,,
 I-A0478,Polygon triangulation,unknown,7,Dynamic Programming,Interval DP,D03:A1000-0478,I-A0461,,,
 I-A0479,Longest valid parentheses,problem,7,Dynamic Programming,Interval DP,D03:A1000-0479,I-A0141|I-A0381,the valid length ending at each closing bracket extends the match found just before its partner,,
 I-A0480,Minimum insertions to balance,unknown,7,Dynamic Programming,Interval DP,D03:A1000-0480,I-A0141,,,
 I-A0481,Travelling salesman DP,technique,7,Dynamic Programming,Bitmask DP,D03:A1000-0481,I-A0361,,,"The shortest tour through every city: DP over (set of cities visited, city you are in), each state built from a set one smaller."
-I-A0482,Subset enumeration 3^n,unknown,7,Dynamic Programming,Bitmask DP,D03:A1000-0482,I-A0809,,,
+I-A0482,Subset enumeration 3^n,technique,7,Dynamic Programming,Bitmask DP,D03:A1000-0482,I-A0809,,,"Visit every submask of every mask, by stepping sub to (sub minus 1) AND mask; over all masks of n bits this is 3^n steps in total."
 I-A0483,Assign tasks to workers,unknown,7,Dynamic Programming,Bitmask DP,D03:A1000-0483,I-A0809|I-A0381,place people in order and record which tasks are already taken as a mask,,
 I-A0484,Partition to K equal subsets with mask,unknown,7,Dynamic Programming,Bitmask DP,D03:A1000-0484,I-A0416|I-A0809,mask of used items; the running sum modulo the target says how full the current bucket is,,
 I-A0485,Shortest path visiting all nodes,problem,7,Dynamic Programming,Bitmask DP,D03:A1000-0485,I-A0278|I-A0809,"BFS over states of current node plus visited mask, starting from every node at once",,
-I-A0486,Maximum compatibility score,unknown,7,Dynamic Programming,Bitmask DP,D03:A1000-0486,I-A0483,,,
+I-A0486,Maximum compatibility score,problem,7,Dynamic Programming,Bitmask DP,D03:A1000-0486,I-A0483,,,"Pair each student with one mentor to maximise the total score: DP over the mask of mentors already taken, with students assigned in order."
 I-A0487,Beautiful arrangements,unknown,7,Dynamic Programming,Bitmask DP,D03:A1000-0487,I-A0483,,,
 I-A0488,Smallest sufficient team,problem,7,Dynamic Programming,Bitmask DP,D03:A1000-0488,I-A0809|I-A0392,DP over the covered-skills mask; each person ORs in skills like adding a coin and the smallest team wins,,
 I-A0489,Can I win game,unknown,7,Dynamic Programming,Bitmask DP,D03:A1000-0489,I-A0514|I-A0809,memo whether the player to move wins for each set of used numbers stored as a mask,,
 I-A0490,Matchsticks to square,problem,7,Dynamic Programming,Bitmask DP,D03:A1000-0490,I-A0484,,,
 I-A0491,Fair distribution of cookies,problem,7,Dynamic Programming,Bitmask DP,D03:A1000-0491,I-A0482,,,
 I-A0492,Ways to wear different hats,unknown,7,Dynamic Programming,Bitmask DP,D03:A1000-0492,I-A0809|I-A0381,go hat by hat and keep a mask of people already wearing one,,
-I-A0493,Minimum XOR sum pairing,unknown,7,Dynamic Programming,Bitmask DP,D03:A1000-0493,I-A0483,,,
+I-A0493,Minimum XOR sum pairing,problem,7,Dynamic Programming,Bitmask DP,D03:A1000-0493,I-A0483,,,"Pair each item of one row with one item of another so the sum of XORs is least: with few items, a table over the set of second-row items already used."
 I-A0494,Maximum students taking exam,problem,7,Dynamic Programming,Bitmask DP,D03:A1000-0494,I-A0809|I-A0421,row by row DP where a mask is one row's seating checked against the row above,,
-I-A0495,Broken profile tiling,unknown,7,Dynamic Programming,Bitmask DP,D03:A1000-0495,I-A0496,,,
+I-A0495,Broken profile tiling,technique,7,Dynamic Programming,Bitmask DP,D03:A1000-0495,I-A0496,,,"Fill a grid one cell at a time, keeping as state only the cells along the edge between the filled part and the rest, coded as a mask, so the table stays small."
 I-A0496,Domino tiling profile,unknown,7,Dynamic Programming,Bitmask DP,D03:A1000-0496,I-A0526|I-A0809,sweep column by column with a mask of cells the previous column already covered,,
 I-A0497,Hamiltonian cycle count,unknown,7,Dynamic Programming,Bitmask DP,D03:A1000-0497,I-A0361,,,
-I-A0498,Sum over subsets (SOS DP),unknown,7,Dynamic Programming,Bitmask DP,D03:A1000-0498,I-A0482|I-A0026,treat each bit as a dimension and take prefix sums one bit at a time,,
+I-A0498,Sum over subsets (SOS DP),technique,7,Dynamic Programming,Bitmask DP,D03:A1000-0498,I-A0482|I-A0026,treat each bit as a dimension and take prefix sums one bit at a time,,"For every mask, combine the values of all its submasks in about 2^n times n steps, by folding in one bit at a time instead of listing every submask."
 I-A0499,Counting set bit transitions,unknown,7,Dynamic Programming,Bitmask DP,D03:A1000-0499,I-A0809,,,
 I-A0500,Stickers to spell word,problem,7,Dynamic Programming,Bitmask DP,D03:A1000-0500,I-A0809|I-A0381,memo over the mask of target letters still missing and try stickers that cover the first one,,
 I-A0501,Stock buy-sell I,problem,7,Dynamic Programming,State Machine & Game DP,D03:A1000-0501,I-W0029|I-L0002,"each later price is paired with the lowest earlier price, and their difference is the profit",,"One buy then one later sell: keep the lowest price seen so far and, at each day, the best of today's price minus that lowest price."
-I-A0502,Stock with cooldown,unknown,7,Dynamic Programming,State Machine & Game DP,D03:A1000-0502,I-A0506,,,
+I-A0502,Stock with cooldown,problem,7,Dynamic Programming,State Machine & Game DP,D03:A1000-0502,I-A0506,,,"Buy and sell as often as you like but rest one day after each sale: track the best money while holding, just sold, and resting."
 I-A0503,Stock with fee,unknown,7,Dynamic Programming,State Machine & Game DP,D03:A1000-0503,I-A0506,,,
-I-A0504,Stock with at most K transactions,unknown,7,Dynamic Programming,State Machine & Game DP,D03:A1000-0504,I-A0505,,,
+I-A0504,Stock with at most K transactions,problem,7,Dynamic Programming,State Machine & Game DP,D03:A1000-0504,I-A0505,,,"Buy and sell with at most k trades: keep the best money for each trade count while holding and while not holding, updated day by day."
 I-A0505,Stock with two transactions,unknown,7,Dynamic Programming,State Machine & Game DP,D03:A1000-0505,I-A0501,,,
 I-A0506,Stock with infinite transactions,unknown,7,Dynamic Programming,State Machine & Game DP,D03:A1000-0506,I-A0501,,,
 I-A0507,Paint house K colors,unknown,7,Dynamic Programming,State Machine & Game DP,D03:A1000-0507,I-A0435|I-A0039,keep the best and second best of the previous row so each new cell takes O(1),,
 I-A0508,Student attendance record,unknown,7,Dynamic Programming,State Machine & Game DP,D03:A1000-0508,I-A0381,,,
 I-A0509,Dice roll with constraints,unknown,7,Dynamic Programming,State Machine & Game DP,D03:A1000-0509,I-A0381,,,
-I-A0510,Flip game,problem,7,Dynamic Programming,State Machine & Game DP,D03:A1000-0510,I-A0514,,,
+I-A0510,Flip game,problem,7,Dynamic Programming,State Machine & Game DP,D03:A1000-0510,I-A0514,,,"A two-player flipping game on a string of plus and minus signs: a position is won when some flip leaves the other player a lost position, remembered per string."
 I-A0511,Stone game II,problem,7,Dynamic Programming,State Machine & Game DP,D03:A1000-0511,I-A0514|I-A0021,memo on (start index; M); suffix sums give what the mover can still collect,,
 I-A0512,Nim game theory,idea,7,Dynamic Programming,State Machine & Game DP,D03:A1000-0512,I-L0008|I-L0020|I-L0022,"from xor zero every move makes it non-zero and from non-zero some move makes it zero, so by induction xor zero is the losing state",,"In Nim the player to move loses exactly when the xor of all pile sizes is zero, otherwise some move makes it zero."
 I-A0513,Sprague-Grundy,idea,7,Dynamic Programming,State Machine & Game DP,D03:A1000-0513,I-A0512|I-A0514,a position's value is the smallest number no move reaches; separate games combine by XOR,,"Give each game position a number, the smallest one that no move reaches; a sum of separate games is lost exactly when the xor of these numbers is zero."
 I-A0514,Minimax with memo,technique,7,Dynamic Programming,State Machine & Game DP,D03:A1000-0514,I-L0053|I-L0042|I-L0010,a position is won when some move leaves the opponent a lost position; each position is solved once and saved,,"Solve a two-player game by trying every move from a position, assuming the opponent also plays best, and saving each position's result so it is worked out once."
 I-A0515,Alpha-beta pruning,unknown,7,Dynamic Programming,State Machine & Game DP,D03:A1000-0515,I-A0514,,,
 I-A0516,Can I win,problem,7,Dynamic Programming,State Machine & Game DP,D03:A1000-0516,I-A0489,,,
-I-A0517,Cat and mouse,problem,7,Dynamic Programming,State Machine & Game DP,D03:A1000-0517,I-A0514|I-A0278,label known end states then spread wins and losses backward with BFS counting each state's open moves,,
+I-A0517,Cat and mouse,problem,7,Dynamic Programming,State Machine & Game DP,D03:A1000-0517,I-A0514|I-A0278,label known end states then spread wins and losses backward with BFS counting each state's open moves,,"Who wins a chase game on a graph with perfect play: mark the decided end states, then spread wins and losses backward, counting each state's moves still open."
 I-A0518,Predict winner on intervals,unknown,7,Dynamic Programming,State Machine & Game DP,D03:A1000-0518,I-A0470,,,
 I-A0519,Coins in a line,unknown,7,Dynamic Programming,State Machine & Game DP,D03:A1000-0519,I-A0470,,,
 I-A0520,Divisor game,problem,7,Dynamic Programming,State Machine & Game DP,D03:A1000-0520,I-A0514,,,"Two players take turns subtracting a proper divisor of n; the first player wins exactly when n is even, since an odd n has only odd divisors and leaves an even n."
 I-A0521,Count paths modulo prime,unknown,7,Dynamic Programming,Counting & Probability DP,D03:A1000-0521,I-A0433,,,
-I-A0522,Digit DP,unknown,7,Dynamic Programming,Counting & Probability DP,D03:A1000-0522,I-A0381,,,
+I-A0522,Digit DP,technique,7,Dynamic Programming,Counting & Probability DP,D03:A1000-0522,I-A0381,,,"Count the numbers up to a limit that meet a rule on their digits: fill digits from the left, carrying only what the rule needs and whether the prefix still equals the limit, and remember each state."
 I-A0523,Numbers without repeated digits,technique,7,Dynamic Programming,Counting & Probability DP,D03:A1000-0523,I-A0522|I-A0809,digit DP that also carries a mask of the digits already used,,"Count numbers up to some bound whose digits are all different, by choosing digits place by place from the ones not yet used."
-I-A0524,Numbers at most N from digit set,unknown,7,Dynamic Programming,Counting & Probability DP,D03:A1000-0524,I-A0522,,,
-I-A0525,Count integers by digit sum,unknown,7,Dynamic Programming,Counting & Probability DP,D03:A1000-0525,I-A0522,,,
+I-A0524,Numbers at most N from digit set,technique,7,Dynamic Programming,Counting & Probability DP,D03:A1000-0524,I-A0522,,,"Count the numbers up to N that use only digits from a given set: shorter numbers are counted by powers, and same-length ones digit by digit while the prefix equals N's."
+I-A0525,Count integers by digit sum,technique,7,Dynamic Programming,Counting & Probability DP,D03:A1000-0525,I-A0522,,,"Count the numbers up to a limit whose digits add to a given sum: go digit by digit, carrying the sum so far and whether the prefix still equals the limit's."
 I-A0526,Tiling a 2xn board,unknown,7,Dynamic Programming,Counting & Probability DP,D03:A1000-0526,I-A0382,,,
-I-A0527,Catalan counting,unknown,7,Dynamic Programming,Counting & Probability DP,D03:A1000-0527,I-A0381,,,
+I-A0527,Catalan counting,technique,7,Dynamic Programming,Counting & Probability DP,D03:A1000-0527,I-A0381,,,"Count the ways to split a sequence into a first block and the rest, where both sides are counted the same way: the Catalan numbers, each the sum of products of two earlier ones."
 I-A0528,Stirling numbers,unknown,7,Dynamic Programming,Counting & Probability DP,D03:A1000-0528,I-A0761,,,
 I-A0529,Partition numbers,unknown,7,Dynamic Programming,Counting & Probability DP,D03:A1000-0529,I-A0393,,,
 I-A0530,Derangements,unknown,7,Dynamic Programming,Counting & Probability DP,D03:A1000-0530,I-A0381,,,
@@ -544,14 +544,14 @@ I-A0542,Li Chao tree,unknown,7,Dynamic Programming,DP Optimization Tricks,D03:A1
 I-A0543,Divide and conquer optimization,unknown,7,Dynamic Programming,DP Optimization Tricks,D03:A1000-0543,,,,
 I-A0544,Knuth optimization,unknown,7,Dynamic Programming,DP Optimization Tricks,D03:A1000-0544,,,,
 I-A0545,Monotone queue optimization,technique,7,Dynamic Programming,DP Optimization Tricks,D03:A1000-0545,I-L0056|I-A0012,the best earlier entry within a moving range of the table is kept in a deque of falling or rising values,,Speed up a table where each entry takes the best of the entries in a sliding range behind it: keep those candidates in an ordered deque so each step costs about one.
-I-A0546,Slope trick,unknown,7,Dynamic Programming,DP Optimization Tricks,D03:A1000-0546,,,,
-I-A0547,Aliens trick (lambda optimization),unknown,7,Dynamic Programming,DP Optimization Tricks,D03:A1000-0547,,,,
+I-A0546,Slope trick,technique,7,Dynamic Programming,DP Optimization Tricks,D03:A1000-0546,I-W0037|I-L0056,"the table over values is a convex broken line, so keep only its bend points in priority queues and shift them as each item arrives",,"Run a DP whose cost over values is a convex broken line by storing only its bend points in heaps, so each item updates the whole line in about log n steps."
+I-A0547,Aliens trick (lambda optimization),technique,7,Dynamic Programming,DP Optimization Tricks,D03:A1000-0547,I-L0056|I-A0071,"add a fixed penalty for each piece, solve the table with no limit on pieces, and halve on the penalty until the best answer uses exactly the wanted number of pieces",,"Drop the limit on how many pieces a DP may use by charging a penalty per piece, then halve on the penalty until the best answer uses the wanted count."
 I-A0548,SMAWK,unknown,7,Dynamic Programming,DP Optimization Tricks,D03:A1000-0548,,,,
-I-A0549,Bitset DP,unknown,7,Dynamic Programming,DP Optimization Tricks,D03:A1000-0549,,,,
+I-A0549,Bitset DP,technique,7,Dynamic Programming,DP Optimization Tricks,D03:A1000-0549,I-W0030|I-L0056,"a table row of yes-or-no answers is packed into bits, so one shift or and updates the whole row at once",,"Store a DP row of yes-or-no answers as bits, so word-wide bit operations update many entries in one step."
 I-A0550,Rolling array space optimization,unknown,7,Dynamic Programming,DP Optimization Tricks,D03:A1000-0550,,,,
 I-A0551,Memoization vs tabulation,idea,7,Dynamic Programming,DP Optimization Tricks,D03:A1000-0551,I-L0053|I-L0056,"the same table of answers, filled on demand from the top or in order from the bottom",,"Two ways to keep answers to smaller questions: look them up as the recursion asks for them, or fill the whole table in order before anyone asks."
 I-A0552,Top-down with pruning,unknown,7,Dynamic Programming,DP Optimization Tricks,D03:A1000-0552,,,,
-I-A0553,Meet in the middle,unknown,7,Dynamic Programming,DP Optimization Tricks,D03:A1000-0553,,,,
+I-A0553,Meet in the middle,technique,7,Dynamic Programming,DP Optimization Tricks,D03:A1000-0553,I-A0809|I-A0654,"list every result of each half by trying all its subsets, then match each result of one half with the other half by lookup",,"Split a search over n choices into two halves of n over 2, list every result of each half, then join the halves by lookup or sorted search."
 I-A0554,Matrix exponentiation DP,unknown,7,Dynamic Programming,DP Optimization Tricks,D03:A1000-0554,,,,
 I-A0555,Linear recurrence (Berlekamp-Massey),unknown,7,Dynamic Programming,DP Optimization Tricks,D03:A1000-0555,,,,
 I-A0556,DP on broken sequences,unknown,7,Dynamic Programming,DP Optimization Tricks,D03:A1000-0556,,,,
@@ -579,8 +579,8 @@ I-A0577,Binary watch,problem,8,Backtracking,Combinatorial Generation,D03:A1000-0
 I-A0578,Additive number,unknown,8,Backtracking,Combinatorial Generation,D03:A1000-0578,,,,
 I-A0579,Splitting a string into values,unknown,8,Backtracking,Combinatorial Generation,D03:A1000-0579,,,,
 I-A0580,Expression add operators,problem,8,Backtracking,Combinatorial Generation,D03:A1000-0580,,,,
-I-A0581,N-Queens,problem,8,Backtracking,Constraint Search,D03:A1000-0581,,,,
-I-A0582,Sudoku solver,problem,8,Backtracking,Constraint Search,D03:A1000-0582,,,,
+I-A0581,N-Queens,problem,8,Backtracking,Constraint Search,D03:A1000-0581,I-W0027|I-L0043,"place one queen per row; tables of taken columns and both diagonals say at once which squares are safe, and each placement is undone on the way back",,"Place n queens on an n by n board so none attack: one queen per row, trying each safe column and undoing the choice when the rows below cannot be filled."
+I-A0582,Sudoku solver,problem,8,Backtracking,Constraint Search,D03:A1000-0582,I-W0027|I-L0043,"fill empty cells one at a time; tables of used digits per row, column and box say at once which digits fit, and a dead end undoes the last choice",,"Fill a Sudoku grid by trying each digit that is still free in the cell's row, column and box, going deeper, and undoing the digit when the rest cannot be filled."
 I-A0583,Word search,problem,8,Backtracking,Constraint Search,D03:A1000-0583,I-A0280|I-W0027|I-L0012,"step only to a neighbour holding the next letter, mark a cell while it is on the path and unmark it when the walk backs up",,"Decide whether a word can be traced through a grid by steps to side neighbours, using no cell twice: a depth-first walk from every cell that keeps only the current path marked."
 I-A0584,Word search II with trie,technique,8,Backtracking,Constraint Search,D03:A1000-0584,I-A0721|I-A0583,grow the word search from every cell while the letters walked so far stay a path in the trie of wanted words; a trie node that ends a word records it,,"Find every word from a list on a letter grid: one backtracking search per cell guided by a trie of all the words, so dead prefixes stop at once."
 I-A0585,Knight's tour,unknown,8,Backtracking,Constraint Search,D03:A1000-0585,,,,
@@ -745,7 +745,7 @@ I-A0743,LCM,technique,12,Math & Number Theory,Number Theory,D03:A1000-0743,I-A07
 I-A0744,Sieve of Eratosthenes,technique,12,Math & Number Theory,Number Theory,D03:A1000-0744,I-L0041|I-L0015|I-L0011,"a prime's multiples are not prime, so cross them out by stepping; what is never crossed out is prime",,List the primes up to n by crossing out the multiples of each prime in turn; whatever is never crossed out is prime.
 I-A0745,Segmented sieve,unknown,12,Math & Number Theory,Number Theory,D03:A1000-0745,,,,
 I-A0746,Linear sieve,unknown,12,Math & Number Theory,Number Theory,D03:A1000-0746,,,,
-I-A0747,Prime factorization by trial,unknown,12,Math & Number Theory,Number Theory,D03:A1000-0747,,,,
+I-A0747,Prime factorization by trial,technique,12,Math & Number Theory,Number Theory,D03:A1000-0747,I-L0041|I-L0004|I-L0011,try each divisor up to the square root and divide it out while it still divides; what is left above one is a last prime,,"Split a number into its primes by trying divisors from two up to its square root, dividing each one out as often as it goes."
 I-A0748,Pollard's rho,unknown,12,Math & Number Theory,Number Theory,D03:A1000-0748,,,,
 I-A0749,Miller-Rabin primality,unknown,12,Math & Number Theory,Number Theory,D03:A1000-0749,,,,
 I-A0750,Euler's totient,unknown,12,Math & Number Theory,Number Theory,D03:A1000-0750,,,,
@@ -800,12 +800,12 @@ I-A0798,Half-plane intersection,unknown,12,Math & Number Theory,Numerical & Geom
 I-A0799,Voronoi diagram (Fortune),unknown,12,Math & Number Theory,Numerical & Geometry,D03:A1000-0799,,,,
 I-A0800,Delaunay triangulation,unknown,12,Math & Number Theory,Numerical & Geometry,D03:A1000-0800,,,,
 I-A0801,Count set bits (Kernighan),technique,13,Bit Manipulation,Bit Tricks,D03:A1000-0801,I-L0008|I-L0025,"x and (x minus 1) clears the lowest 1 bit, so counting the clearings until zero counts the 1 bits",,"Count the 1 bits of a number by clearing the lowest one again and again: x and (x minus 1) drops exactly that bit, so the loop runs once per 1 bit."
-I-A0802,Power of two check,unknown,13,Bit Manipulation,Bit Tricks,D03:A1000-0802,,,,
+I-A0802,Power of two check,technique,13,Bit Manipulation,Bit Tricks,D03:A1000-0802,I-L0008|I-L0018|I-L0002,"subtracting one flips the lowest one bit and every zero below it, so a single one bit leaves nothing in common",,"A positive number is a power of two exactly when it has one bit set, which shows as n and (n minus 1) being zero."
 I-A0803,Single number via XOR,technique,13,Bit Manipulation,Bit Tricks,D03:A1000-0803,I-L0058|I-L0033,"xor all the values in one pass and the pairs cancel, leaving the single one",,Find the one item without a partner by xoring every item together: equal pairs cancel to zero and only the lone item is left.
-I-A0804,Single number II,problem,13,Bit Manipulation,Bit Tricks,D03:A1000-0804,,,,
+I-A0804,Single number II,problem,13,Bit Manipulation,Bit Tricks,D03:A1000-0804,I-L0008|I-A0643,for each bit position count how many numbers have it; counts that are not a multiple of three come from the single number,,"Every number appears three times except one: count each bit position over all numbers, and the bits whose counts leave a remainder after dividing by three spell the lone number."
 I-A0805,Single number III,problem,13,Bit Manipulation,Bit Tricks,D03:A1000-0805,,,,
-I-A0806,Missing number via XOR,unknown,13,Bit Manipulation,Bit Tricks,D03:A1000-0806,,,,
-I-A0807,Reverse bits,problem,13,Bit Manipulation,Bit Tricks,D03:A1000-0807,,,,
+I-A0806,Missing number via XOR,problem,13,Bit Manipulation,Bit Tricks,D03:A1000-0806,I-L0058|I-L0033,XOR every index from 0 to n and every value in one pass; each present number cancels with its index and only the missing one remains,,"Find the one number missing from 0 to n by XOR-ing all the indexes and all the values together, since every number that is present cancels itself."
+I-A0807,Reverse bits,problem,13,Bit Manipulation,Bit Tricks,D03:A1000-0807,I-L0008|I-L0011|I-L0018,"take the lowest bit of the number and push it in from the right of the answer, once per bit place",,"Mirror the bits of a fixed-width number: move the lowest bit of the input onto the answer from the right, once for every bit place."
 I-A0808,Hamming distance,problem,13,Bit Manipulation,Bit Tricks,D03:A1000-0808,,,,
 I-A0809,Subsets via bitmask,technique,13,Bit Manipulation,Bit Tricks,D03:A1000-0809,I-W0030|I-L0011,count from 0 to 2^n minus 1; each number's set bits name the chosen items,,List every subset of n items by counting from 0 to 2^n minus 1 and reading each number's bits as choices.
 I-A0810,Gray code via bits,unknown,13,Bit Manipulation,Bit Tricks,D03:A1000-0810,,,,
@@ -813,10 +813,10 @@ I-A0811,Swap without temp,unknown,13,Bit Manipulation,Bit Tricks,D03:A1000-0811,
 I-A0812,Bitwise AND of range,unknown,13,Bit Manipulation,Bit Tricks,D03:A1000-0812,,,,
 I-A0813,Maximum XOR pair,unknown,13,Bit Manipulation,Bit Tricks,D03:A1000-0813,,,,
 I-A0814,Divide without operator,technique,13,Bit Manipulation,Bit Tricks,D03:A1000-0814,I-L0038|I-L0002|I-L0005,"double the divisor while it still fits, then subtract the doublings back down, largest first",,"Divide using only subtraction and doubling: double the divisor while it fits, then subtract the doublings from largest to smallest, adding up the quotient."
-I-A0815,Add without plus,unknown,13,Bit Manipulation,Bit Tricks,D03:A1000-0815,,,,
-I-A0816,Lowest set bit trick,unknown,13,Bit Manipulation,Bit Tricks,D03:A1000-0816,,,,
-I-A0817,Parity of number,unknown,13,Bit Manipulation,Bit Tricks,D03:A1000-0817,,,,
-I-A0818,Counting bits with DP,unknown,13,Bit Manipulation,Bit Tricks,D03:A1000-0818,,,,
+I-A0815,Add without plus,technique,13,Bit Manipulation,Bit Tricks,D03:A1000-0815,I-L0008|I-L0036|I-L0011,xor adds every column without carries and the and shifted left gives the carries; repeat until no carry is left,,"Add two numbers with bit operations only: xor gives the sum without carries, the shifted and gives the carries, and the two are combined again until no carry remains."
+I-A0816,Lowest set bit trick,technique,13,Bit Manipulation,Bit Tricks,D03:A1000-0816,I-L0008|I-L0002,"x AND (0 minus x) keeps only the lowest 1 bit, because negation flips every bit above it and leaves that bit and the zeros below it as they were",,"Pick out the lowest 1 bit of a number in one step with x AND minus x, or drop it with x AND (x minus 1)."
+I-A0817,Parity of number,technique,13,Bit Manipulation,Bit Tricks,D03:A1000-0817,I-A0801|I-L0026,count the 1 bits and ask whether the count is even or odd,,"Whether a number has an even or odd count of 1 bits; the parity of an XOR is the sum of the two parities, so parities combine without the numbers."
+I-A0818,Counting bits with DP,technique,13,Bit Manipulation,Bit Tricks,D03:A1000-0818,I-L0056|I-L0008,"the count for i is the count for i shifted right by one, plus its last bit, and that smaller number is already in the table",,"Count the 1 bits of every number from 0 to n in one pass: each number has the bits of its half plus its own last bit, so each entry reads an earlier one."
 I-A0819,Isolate rightmost bit,unknown,13,Bit Manipulation,Bit Tricks,D03:A1000-0819,,,,
 I-A0820,Bitset sieve,unknown,13,Bit Manipulation,Bit Tricks,D03:A1000-0820,,,,
 I-A0821,Binary search as D&C,unknown,14,Divide & Conquer,Divide & Conquer Patterns,D03:A1000-0821,,,,

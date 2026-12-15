@@ -1,0 +1,14 @@
+MEANS I-A0113 | Reorder a string so the most frequent letters come first: count each letter, then sort the letters by their counts and write each out that many times.
+MEANS I-A0451 | The shortest string that holds both texts as subsequences: walk the longest common subsequence table back, writing shared letters once and the rest from each side.
+PROBLEM 3893 | I-A0111 | combo | I-A0062 | medium | title only (premium): sort intervals by their ends and, for each one, count by binary search how many others overlap it
+PROBLEM 3905 | I-A0278 | constraint | I-W0036 | medium | new problem known from its title and tags: start from every source at once, and when two reach a cell at the same time, settle it by the sorted order of their colours
+PROBLEM 3907 | I-A0884 | combo | I-W0036 | medium | title only (premium): compress values by sorting, then scan with one Fenwick tree per parity and ask the opposite tree how many smaller values came before
+PROBLEM 3913 | I-A0113 | constraint | | medium | new problem known from its title and tags: count only the vowels, sort them by count, and write them back into the vowel places
+PROBLEM 3960 | I-A0643 | structure | I-W0036 | low | new problem known only from its title and tags: grow each stretch counting values and test the balance of the counts
+PROBLEM 3975 | I-A0030 | structure | | low | new problem known only from its title and tags: sort intervals by start and keep those not covered by the occupied ones
+PROBLEM 4011 | I-A0021 | combo | I-A0884 | low | new problem known only from its title and tags: running counts of even and odd items turn the ratio test into a comparison of two prefix values, counted with a Fenwick tree
+PROBLEM 4031 | I-A0654 | structure | I-W0036 | low | new problem known only from its title and tags: put the present numbers in a set and list the missing ones in order
+PROBLEM 4101 | I-W0036 | structure | | low | title only (premium): sort the row and walk it listing the numbers that are skipped
+PROBLEM 140 | I-A0395 | combo | I-W0027 | high | at each place try every word that starts there, going deeper only where the rest can be cut, and remember the sentences of each suffix
+PROBLEM 354 | I-A0391 | combo | I-A0111 | high | sort by width rising and height falling for equal widths, then the longest rising run of heights
+PROBLEM 1092 | I-A0451 | anchor | | high | fill the common-subsequence table, then walk it back writing each shared letter once and every other letter in order

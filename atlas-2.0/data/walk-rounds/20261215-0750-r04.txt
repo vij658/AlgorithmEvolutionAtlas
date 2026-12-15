@@ -1,0 +1,16 @@
+MEANS I-A0409 | A knapsack where items come in groups and at most one choice from each group may be taken: for each group, try every choice against the table of the groups before it.
+KIND I-A0409 | technique
+MEANS I-A0414 | Cut a rod of length n into pieces to earn the most: the best for each length is the best over every first piece price plus the best for what is left.
+KIND I-A0414 | problem
+PROBLEM 2209 | I-L0056 | structure | I-A0021 | high | a table over (place, carpets left): either lay a carpet here and jump its length, or leave this tile and count it if white
+PROBLEM 2218 | I-A0409 | anchor | I-A0021 | high | each pile is a group whose choices are its top 1, 2, 3 coins; take at most one choice per pile within k coins
+PROBLEM 2267 | I-A0549 | structure | I-A0423 | high | each cell keeps the set of open-bracket balances it can reach, as bits, built from the cell above and the cell to the left
+PROBLEM 2289 | I-A0149 | combo | I-L0056 | high | a stack in order where each item remembers how many steps it takes to be removed; an item that pops smaller ones takes one more than the largest it pops
+PROBLEM 2312 | I-A0414 | structure | | high | cut a piece of wood across either side at every point; the best for each size is its price or the best split
+PROBLEM 2318 | I-L0056 | constraint | I-A0741 | high | a table over (length, last roll, roll before) keeps neighbours with gcd 1 and no repeat within two places
+PROBLEM 2328 | I-A0437 | constraint | | high | count the rising paths from each cell instead of the longest, remembering each cell's count
+PROBLEM 2361 | I-L0056 | structure | | medium | title only (premium): a table over (station, which line you are on) keeps the cheapest cost of arriving
+PROBLEM 2435 | I-A0423 | constraint | | high | each cell keeps the number of paths for each remainder of the sum mod k
+PROBLEM 2478 | I-L0056 | constraint | I-A0021 | high | a table over (pieces, end place) where a piece may start only at a prime after a non-prime, sped up by running sums
+PROBLEM 2484 | I-A0021 | structure | I-A0643 | high | for each middle place, multiply the counts of each two-digit pair on the left with its mirror on the right, from running pair counts
+PROBLEM 2547 | I-L0056 | constraint | I-A0643 | high | the best cost to split the first i items tries every last piece, counting its repeated items as the piece grows

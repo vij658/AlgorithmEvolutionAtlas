@@ -1,0 +1,21 @@
+DECOMPOSE I-A0780 | I-L0004 I-L0043 | Count the outcomes that count and divide by all equally likely outcomes.
+MEANS I-A0780 | The chance of an event when all outcomes are equally likely: the number of outcomes in the event divided by the number of all outcomes.
+KIND I-A0780 | idea
+DECOMPOSE I-A0923 | I-A0926 I-L0045 | Each fork is a one-slot lock; to avoid everyone waiting in a circle, one philosopher picks up forks in the opposite order, or at most n-1 may try at once.
+MEANS I-A0923 | Let philosophers share forks without all getting stuck: each fork is a one-slot lock and the order of picking them up is set so no circle of waits can form.
+KIND I-A0923 | problem
+DECOMPOSE I-A0810 | I-A0573 I-L0008 | Xor every code of the reflected list with the start value, so the cycle begins at that value and neighbours still differ in one bit.
+MEANS I-A0810 | A cycle of all n-bit numbers starting at a given value, neighbours one bit apart: take the reflected code list and xor each item with the start.
+KIND I-A0810 | technique
+PROBLEM 1209 | I-L0047 | constraint | I-W0015 | high | a stack of letters with run counts; pop a run when it reaches k
+PROBLEM 1217 | I-L0026 | anchor | I-L0042 | high | moves by two are free, so the cost is the smaller count of chips on odd or on even places
+PROBLEM 1222 | I-L0044 | anchor | I-L0012 | high | from the king look along the eight directions and take the first queen in each
+PROBLEM 1223 | I-A0509 | anchor | I-L0056 | high | a table over rolls, last face and its current run length, adding ways while the run stays under its cap
+PROBLEM 1226 | I-A0923 | anchor | I-A0926 | medium | each fork is a lock, and the picking order is set so no circle of waits forms
+PROBLEM 1227 | I-A0780 | anchor | I-L0022 | high | by induction on the passengers, the chance the last one gets their seat is one half for two or more
+PROBLEM 1230 | I-A0532 | constraint | I-L0003 | high | a table of the chance of j heads after each coin, mixing the cases where the coin lands heads or tails
+PROBLEM 1238 | I-A0810 | anchor | I-L0008 | high | xor every Gray code with the start value
+PROBLEM 1244 | I-A0654 | combo | I-W0036 | high | scores in a hash map; the top k are found by sorting or a heap when asked
+PROBLEM 1245 | I-A0226 | anchor | I-A0263 | high | BFS to the farthest node, then again from there
+PROBLEM 1253 | I-L0044 | anchor | I-L0009 | high | columns with two get ones in both rows; columns with one go to the row with more left to place
+PROBLEM 1254 | I-A0265 | constraint | I-A0273 | high | sink land touching the border first, then count the remaining land groups

@@ -1,0 +1,15 @@
+DECOMPOSE I-A0701 | I-A0046 I-L0032 | Reverse the whole string, then reverse each word back, finding words by scanning for spaces.
+MEANS I-A0701 | Put the words of a sentence in reverse order in place: reverse the whole string, then reverse each word on its own.
+KIND I-A0701 | problem
+PROBLEM 557 | I-A0701 | constraint | I-A0046 | high | only the second step: reverse each word on its own, found by scanning for spaces
+PROBLEM 561 | I-W0036 | anchor | I-W0031 | high | sort and add every other value, pairing each with its neighbour
+PROBLEM 563 | I-A0183 | constraint | I-L0025 | high | each subtree returns its sum; add the gap between left and right sums to a running total
+PROBLEM 566 | I-L0045 | anchor | I-L0044 | high | map each item's place in reading order to its new row and column by division and remainder
+PROBLEM 598 | I-L0042 | anchor | I-L0003 | high | only the cells covered by every operation get the most, so multiply the smallest row and column limits
+PROBLEM 605 | I-L0033 | anchor | I-L0009 | high | plant in a plot whenever it and both neighbours are empty, counting as you go
+PROBLEM 606 | I-A0182 | structure | I-L0009 | high | write the node, then its children in brackets, keeping empty brackets only for a missing left child before a right one
+PROBLEM 617 | I-A0196 | structure | I-L0001 | high | walk both trees together, adding values where both have a node and taking the one that exists otherwise
+PROBLEM 628 | I-W0036 | anchor | I-L0003 | high | sort; the best is the top three or the two most negative times the largest
+PROBLEM 645 | I-A0042 | constraint | I-L0043 | high | mark each value's box; the value seen twice and the box never marked are the answer
+PROBLEM 657 | I-L0025 | anchor | I-L0001 | high | add up the moves on each axis and check both totals are zero
+PROBLEM 661 | I-L0044 | anchor | I-L0004 | high | for each cell average the cells around it that exist, dividing down

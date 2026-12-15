@@ -14,3 +14,175 @@ date,idea_id,stage,result,pack_hash,tokens_est,session,note
 2026-12-15,I-A0652,resolve,ok,,0,,merged into I-A0901. LRU via hash and list and LRU cache are the same design; kept the cache entry
 2026-12-15,I-A0653,resolve,ok,,0,,merged into I-A0902. LFU cache listed twice under the same name; kept the cache entry
 2026-12-15,I-A0106,resolve,ok,,0,,merged into I-A0873. Median maintenance with two heaps and two-heap median are the same technique; kept the heap entry
+2026-12-15,I-A0002,skeleton,ok,980251b4c241,584,,agreed by two blind passes
+2026-12-15,I-A0003,skeleton,ok,07ecc55d5259,431,,agreed by two blind passes
+2026-12-15,I-A0004,skeleton,ok,8d41c2bb5f89,422,,agreed by two blind passes
+2026-12-15,I-A0005,skeleton,ok,b9a6a73c3d25,450,,agreed by two blind passes
+2026-12-15,I-A0006,skeleton,ok,d4e2883f3d4e,455,,agreed by two blind passes
+2026-12-15,I-A0007,skeleton,ok,b1444dd284c6,418,,agreed by two blind passes
+2026-12-15,I-A0010,skeleton,ok,28a9b76f987a,574,,agreed by two blind passes
+2026-12-15,I-A0011,skeleton,ok,48c5f6965345,473,,agreed by two blind passes
+2026-12-15,I-A0013,skeleton,ok,a487e45d60ac,404,,agreed by two blind passes
+2026-12-15,I-A0014,skeleton,ok,31b31bf496b9,399,,agreed by two blind passes
+2026-12-15,I-A0015,skeleton,ok,9e932bde4567,399,,agreed by two blind passes
+2026-12-15,I-A0016,skeleton,ok,4b61f3a9878f,363,,agreed by two blind passes
+2026-12-15,I-A0017,skeleton,ok,9fa7f7a8c0ff,441,,agreed by two blind passes
+2026-12-15,I-A0018,skeleton,ok,5304fe8c644c,389,,agreed by two blind passes
+2026-12-15,I-A0019,skeleton,ok,d1105da5cc7f,346,,agreed by two blind passes
+2026-12-15,I-A0020,skeleton,ok,bc643fea3e4b,385,,agreed by two blind passes
+2026-12-15,I-A0021,skeleton,ok,05da0bce4d36,635,,agreed by two blind passes
+2026-12-15,I-A0022,skeleton,ok,9ac7d9ae6288,546,,agreed by two blind passes
+2026-12-15,I-A0023,skeleton,ok,7797134ce96f,332,,agreed by two blind passes
+2026-12-15,I-A0024,skeleton,ok,44903f959d5d,327,,agreed by two blind passes
+2026-12-15,I-A0025,skeleton,ok,03eb2709087e,406,,agreed by two blind passes
+2026-12-15,I-A0026,skeleton,ok,47436ec223eb,518,,agreed by two blind passes
+2026-12-15,I-A0027,skeleton,ok,9c932944ce12,542,,agreed by two blind passes
+2026-12-15,I-A0028,skeleton,ok,35b14be72d19,456,,agreed by two blind passes
+2026-12-15,I-A0030,skeleton,ok,4fcb31e2623a,433,,agreed by two blind passes
+2026-12-15,I-A0031,skeleton,ok,2bd98028be60,328,,agreed by two blind passes
+2026-12-15,I-A0033,skeleton,ok,5da37ec55153,329,,agreed by two blind passes
+2026-12-15,I-A0034,skeleton,ok,9fe5b0a84d32,410,,agreed by two blind passes
+2026-12-15,I-A0035,skeleton,ok,891750173993,342,,agreed by two blind passes
+2026-12-15,I-A0037,skeleton,ok,b6d7bf0bb7a6,385,,agreed by two blind passes
+2026-12-15,I-A0039,skeleton,ok,bb65dec96ec5,384,,agreed by two blind passes
+2026-12-15,I-A0040,skeleton,ok,f3ddf07a2828,378,,agreed by two blind passes
+2026-12-15,I-A0041,skeleton,ok,d4524ebdf1f7,320,,agreed by two blind passes
+2026-12-15,I-A0043,skeleton,ok,e612a61846e6,322,,agreed by two blind passes
+2026-12-15,I-A0044,skeleton,ok,245776021fee,396,,agreed by two blind passes
+2026-12-15,I-A0045,skeleton,ok,dcc4efea43f9,326,,agreed by two blind passes
+2026-12-15,I-A0047,skeleton,ok,41445af21653,368,,agreed by two blind passes
+2026-12-15,I-A0048,skeleton,ok,be9e275c15c2,374,,agreed by two blind passes
+2026-12-15,I-A0049,skeleton,ok,62b1ef8e2d01,320,,agreed by two blind passes
+2026-12-15,I-A0050,skeleton,ok,d3a2f38f988e,316,,agreed by two blind passes
+2026-12-15,I-A0051,skeleton,ok,1c02ded69a10,373,,agreed by two blind passes
+2026-12-15,I-A0052,skeleton,ok,beb46cf810ee,371,,agreed by two blind passes
+2026-12-15,I-A0053,skeleton,ok,1f276c26dc0a,353,,agreed by two blind passes
+2026-12-15,I-A0054,skeleton,ok,c09fb3d326b0,366,,agreed by two blind passes
+2026-12-15,I-A0055,skeleton,ok,a59ad1ddd5c2,324,,agreed by two blind passes
+2026-12-15,I-A0056,skeleton,ok,523a572b146e,332,,agreed by two blind passes
+2026-12-15,I-A0057,skeleton,ok,f86cb380a271,316,,agreed by two blind passes
+2026-12-15,I-A0058,skeleton,ok,5886c1ec2d54,321,,agreed by two blind passes
+2026-12-15,I-A0059,skeleton,ok,edecd992be5a,326,,agreed by two blind passes
+2026-12-15,I-A0060,skeleton,ok,2830db50e49c,316,,agreed by two blind passes
+2026-12-15,I-A0061,skeleton,ok,24dd4723a693,532,,agreed by two blind passes
+2026-12-15,I-A0062,skeleton,ok,9fae7460515b,516,,agreed by two blind passes
+2026-12-15,I-A0064,skeleton,ok,b64f94997182,426,,agreed by two blind passes
+2026-12-15,I-A0065,skeleton,ok,1b08fa34af3a,404,,agreed by two blind passes
+2026-12-15,I-A0066,skeleton,ok,6b2cda404a95,400,,agreed by two blind passes
+2026-12-15,I-A0067,skeleton,ok,83396f202cd3,400,,agreed by two blind passes
+2026-12-15,I-A0068,skeleton,ok,35fd03deaf53,400,,agreed by two blind passes
+2026-12-15,I-A0069,skeleton,ok,e0b08233c61e,322,,agreed by two blind passes
+2026-12-15,I-A0070,skeleton,ok,0cb828d62720,318,,agreed by two blind passes
+2026-12-15,I-A0072,skeleton,ok,69b26f654f33,327,,agreed by two blind passes
+2026-12-15,I-A0073,skeleton,ok,64b00bd7c352,328,,agreed by two blind passes
+2026-12-15,I-A0074,skeleton,ok,96190c406351,325,,agreed by two blind passes
+2026-12-15,I-A0075,skeleton,ok,b55a9a5ce1e1,356,,agreed by two blind passes
+2026-12-15,I-A0076,skeleton,ok,c312e49f918e,322,,agreed by two blind passes
+2026-12-15,I-A0077,skeleton,ok,be6e53066ab8,322,,agreed by two blind passes
+2026-12-15,I-A0080,skeleton,ok,7a1f22630af9,318,,agreed by two blind passes
+2026-12-15,I-A0081,skeleton,ok,03ef6e5a79cb,304,,agreed by two blind passes
+2026-12-15,I-A0082,skeleton,ok,9faa1fb9e3bf,307,,agreed by two blind passes
+2026-12-15,I-A0083,skeleton,ok,3c1489817d38,300,,agreed by two blind passes
+2026-12-15,I-A0085,skeleton,ok,7452212f65b0,445,,agreed by two blind passes
+2026-12-15,I-A0087,skeleton,ok,1f46ef2eec62,343,,agreed by two blind passes
+2026-12-15,I-A0088,skeleton,ok,26938c4272aa,345,,agreed by two blind passes
+2026-12-15,I-A0089,skeleton,ok,ed8e355a7133,440,,agreed by two blind passes
+2026-12-15,I-A0090,skeleton,ok,aa4d39fa4cd4,474,,agreed by two blind passes
+2026-12-15,I-A0091,skeleton,ok,a336a92d7863,350,,agreed by two blind passes
+2026-12-15,I-A0092,skeleton,ok,065471f52516,364,,agreed by two blind passes
+2026-12-15,I-A0093,skeleton,ok,2f01f6d23d38,302,,agreed by two blind passes
+2026-12-15,I-A0094,skeleton,ok,884183f82af3,371,,agreed by two blind passes
+2026-12-15,I-A0095,skeleton,ok,a0f373d23e2f,374,,agreed by two blind passes
+2026-12-15,I-A0096,skeleton,ok,cee1390816fa,270,,agreed by two blind passes
+2026-12-15,I-A0099,skeleton,ok,928721ee9a85,274,,agreed by two blind passes
+2026-12-15,I-A0100,skeleton,ok,63cbd185a3dd,308,,agreed by two blind passes
+2026-12-15,I-A0101,skeleton,ok,5c1372fc61be,510,,agreed by two blind passes
+2026-12-15,I-A0102,skeleton,ok,4deef394baa7,317,,agreed by two blind passes
+2026-12-15,I-A0103,skeleton,ok,4041d067fdca,322,,agreed by two blind passes
+2026-12-15,I-A0104,skeleton,ok,5b58fc31a101,357,,agreed by two blind passes
+2026-12-15,I-A0105,skeleton,ok,9340b1af7e82,403,,agreed by two blind passes
+2026-12-15,I-A0107,skeleton,ok,84b1fd3a4b61,324,,agreed by two blind passes
+2026-12-15,I-A0108,skeleton,ok,a7db2d2592ca,326,,agreed by two blind passes
+2026-12-15,I-A0109,skeleton,ok,3894b31e4832,322,,agreed by two blind passes
+2026-12-15,I-A0111,skeleton,ok,97f1257e853c,466,,agreed by two blind passes
+2026-12-15,I-A0112,skeleton,ok,97099b13cbea,320,,agreed by two blind passes
+2026-12-15,I-A0114,skeleton,ok,ce23c1506fe7,328,,agreed by two blind passes
+2026-12-15,I-A0115,skeleton,ok,5290b28f3faa,314,,agreed by two blind passes
+2026-12-15,I-A0118,skeleton,ok,5db8ba264f81,398,,agreed by two blind passes
+2026-12-15,I-A0119,skeleton,ok,975b72def5af,317,,agreed by two blind passes
+2026-12-15,I-A0121,skeleton,ok,b58402faaed3,502,,agreed by two blind passes
+2026-12-15,I-A0123,skeleton,ok,a224ff4c52c7,322,,agreed by two blind passes
+2026-12-15,I-A0124,skeleton,ok,b265ab092030,322,,agreed by two blind passes
+2026-12-15,I-A0125,skeleton,ok,b4c727fa5dec,580,,agreed by two blind passes
+2026-12-15,I-A0126,skeleton,ok,f011f6b3f8bf,401,,agreed by two blind passes
+2026-12-15,I-A0127,skeleton,ok,b5085bd30802,420,,agreed by two blind passes
+2026-12-15,I-A0129,skeleton,ok,ef9c53dfe303,534,,agreed by two blind passes
+2026-12-15,I-A0130,skeleton,ok,0dedb1e90ffb,358,,agreed by two blind passes
+2026-12-15,I-A0132,skeleton,ok,ac762a361adf,323,,agreed by two blind passes
+2026-12-15,I-A0133,skeleton,ok,192ce3bae458,314,,agreed by two blind passes
+2026-12-15,I-A0134,skeleton,ok,2c3d53f4e9b0,360,,agreed by two blind passes
+2026-12-15,I-A0135,skeleton,ok,4d82512b8b80,314,,agreed by two blind passes
+2026-12-15,I-A0136,skeleton,ok,d81359f116b5,314,,agreed by two blind passes
+2026-12-15,I-A0137,skeleton,ok,2571ec4d09bf,357,,agreed by two blind passes
+2026-12-15,I-A0138,skeleton,ok,677cefb5de48,314,,agreed by two blind passes
+2026-12-15,I-A0139,skeleton,ok,d2fed348fba1,322,,agreed by two blind passes
+2026-12-15,I-A0141,skeleton,ok,65d99d056e62,472,,agreed by two blind passes
+2026-12-15,I-A0142,skeleton,ok,af1e0a8e0c55,443,,agreed by two blind passes
+2026-12-15,I-A0143,skeleton,ok,adc5db962ddf,364,,agreed by two blind passes
+2026-12-15,I-A0144,skeleton,ok,9c3004f93dcf,402,,agreed by two blind passes
+2026-12-15,I-A0145,skeleton,ok,02cdb143af8c,306,,agreed by two blind passes
+2026-12-15,I-A0146,skeleton,ok,1f970d34c8a2,306,,agreed by two blind passes
+2026-12-15,I-A0147,skeleton,ok,927ad3d99e88,302,,agreed by two blind passes
+2026-12-15,I-A0148,skeleton,ok,fb9ca8f3b332,294,,agreed by two blind passes
+2026-12-15,I-A0150,skeleton,ok,312e43abed24,307,,agreed by two blind passes
+2026-12-15,I-A0151,skeleton,ok,e762f129cece,410,,agreed by two blind passes
+2026-12-15,I-A0152,skeleton,ok,826acf023616,486,,agreed by two blind passes
+2026-12-15,I-A0153,skeleton,ok,541584847add,305,,agreed by two blind passes
+2026-12-15,I-A0154,skeleton,ok,acc458cb321b,298,,agreed by two blind passes
+2026-12-15,I-A0155,skeleton,ok,a129f7ea2ceb,307,,agreed by two blind passes
+2026-12-15,I-A0156,skeleton,ok,c916f4aa2bc2,336,,agreed by two blind passes
+2026-12-15,I-A0157,skeleton,ok,3f93f8286766,301,,agreed by two blind passes
+2026-12-15,I-A0158,skeleton,ok,a6655cc50868,296,,agreed by two blind passes
+2026-12-15,I-A0159,skeleton,ok,889c77d8cbd3,298,,agreed by two blind passes
+2026-12-15,I-A0160,skeleton,ok,122d1dfd0c03,304,,agreed by two blind passes
+2026-12-15,I-A0161,skeleton,ok,36963e510674,600,,agreed by two blind passes
+2026-12-15,I-A0162,skeleton,ok,10afaa267a97,376,,agreed by two blind passes
+2026-12-15,I-A0163,skeleton,ok,c89218348e26,298,,agreed by two blind passes
+2026-12-15,I-A0164,skeleton,ok,36f77b790cd7,461,,agreed by two blind passes
+2026-12-15,I-A0166,skeleton,ok,6aaf8250d2b7,352,,agreed by two blind passes
+2026-12-15,I-A0168,skeleton,ok,e9db2295c76c,316,,agreed by two blind passes
+2026-12-15,I-A0169,skeleton,ok,ac172ea51d04,298,,agreed by two blind passes
+2026-12-15,I-A0170,skeleton,ok,fdabeedb1761,337,,agreed by two blind passes
+2026-12-15,I-A0171,skeleton,ok,c73b44a28f22,304,,agreed by two blind passes
+2026-12-15,I-A0173,skeleton,ok,79ce47dd554e,304,,agreed by two blind passes
+2026-12-15,I-A0174,skeleton,ok,2595a2192b5a,315,,agreed by two blind passes
+2026-12-15,I-A0175,skeleton,ok,e2254b8cccb4,366,,agreed by two blind passes
+2026-12-15,I-A0176,skeleton,ok,3cf82de7ca5d,298,,agreed by two blind passes
+2026-12-15,I-A0177,skeleton,ok,47f3c55f78d7,304,,agreed by two blind passes
+2026-12-15,I-A0029,skeleton,ok,13cea0a2fe5e,509,,needs set
+2026-12-15,I-A0032,skeleton,ok,8624d0f83668,334,,needs set
+2026-12-15,I-A0036,skeleton,ok,153e7777289e,503,,needs set
+2026-12-15,I-A0038,skeleton,ok,d4fb889b2cec,408,,needs set
+2026-12-15,I-A0042,skeleton,ok,50b77be58f41,321,,needs set
+2026-12-15,I-A0046,skeleton,ok,1e55a360ec51,409,,needs set
+2026-12-15,I-A0063,skeleton,ok,9f7e6a1d61a3,398,,needs set
+2026-12-15,I-A0071,skeleton,ok,8455b024b637,510,,needs set
+2026-12-15,I-A0078,skeleton,ok,92d9e9cb4b31,354,,needs set
+2026-12-15,I-A0079,skeleton,ok,fe144a74c919,469,,needs set
+2026-12-15,I-A0084,skeleton,ok,8689418a42b4,524,,needs set
+2026-12-15,I-A0086,skeleton,ok,9438916c5815,361,,needs set
+2026-12-15,I-A0097,skeleton,ok,f9688cc3be18,274,,needs set
+2026-12-15,I-A0098,skeleton,ok,0e315fb887eb,303,,needs set
+2026-12-15,I-A0110,skeleton,ok,0f74dcd32daf,354,,needs set
+2026-12-15,I-A0113,skeleton,ok,d288d79ad03e,356,,needs set
+2026-12-15,I-A0116,skeleton,ok,2f1f72c61d23,317,,needs set
+2026-12-15,I-A0117,skeleton,ok,9d1ad79d625f,320,,needs set
+2026-12-15,I-A0120,skeleton,ok,e59691d4397b,316,,needs set
+2026-12-15,I-A0122,skeleton,ok,f460dd6df608,322,,needs set
+2026-12-15,I-A0128,skeleton,ok,5eea33b669c7,322,,needs set
+2026-12-15,I-A0131,skeleton,ok,8f1b42af6560,369,,needs set
+2026-12-15,I-A0140,skeleton,ok,77614855dfbb,320,,needs set
+2026-12-15,I-A0167,skeleton,ok,50ff316ee6ce,341,,needs set
+2026-12-15,I-A0178,skeleton,ok,a59125158d29,308,,needs set
+2026-12-15,I-A0179,skeleton,ok,06ca1bc17644,308,,needs set
+2026-12-15,I-A0180,skeleton,ok,89b68010c0c1,308,,needs set

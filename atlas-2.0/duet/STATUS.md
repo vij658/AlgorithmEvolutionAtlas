@@ -2,8 +2,8 @@
 
 Duet keeps this file current: what it has running and which jobs and branches it has claimed. The supervising Claude session notes its own claims in the section at the end (or in `AGENTS.md`), so the two never work on the same job at once. Questions go in `QUESTIONS.md` in this folder.
 
-Updated: 2026-12-15 02:47 UTC
-`atlas-2-0` at: 54fa259 (Fold in the check-queue and placement-label fix)
+Updated: 2026-12-15 02:55 UTC
+`atlas-2-0` at: cba42c0 (this file added). Before it: 8429a59, Job 2 round 2 pass B folded.
 
 ## Split of the work
 
@@ -12,7 +12,7 @@ Updated: 2026-12-15 02:47 UTC
 
 ## Duet has running
 
-- Fold Job 2 round 2, passes A and B, then run and fold `2-merge`. Branches `duet-job-2-passA-r2` (1a1785c) and `duet-job-2-passB-r2` (88e804f).
+- Job 2 round 2: passes A and B are folded (40d0c16 and 8429a59, from `duet-job-2-passA-r2` and `duet-job-2-passB-r2`). Now running and then folding `2-merge` for those 177 ideas.
 - Nothing else. Job 5 round 6 (`duet-job-5-20261215-0238`) is already folded: `atlas-2-0` e65276c, then 54fa259 with the fix.
 
 ## Ready for the supervisor to fold

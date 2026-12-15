@@ -1,0 +1,17 @@
+MEANS I-A0205 | The lowest common ancestor in a search tree: walk down from the root and stop at the first node whose value lies between the two targets.
+KIND I-A0205 | problem
+DECOMPOSE I-A0133 | I-L0049 | Copy the next node's value into this node and unlink the next node, since the node before it cannot be reached.
+MEANS I-A0133 | Delete a list node when only that node is given: copy the next node's value into it and skip over the next node.
+KIND I-A0133 | problem
+PROBLEM 171 | I-L0018 | anchor | I-L0003 | high | read the letters as digits of base 26 with A as one, multiplying by 26 at each step
+PROBLEM 172 | I-L0004 | anchor | I-L0011 | high | count factors of five by adding n divided by 5, by 25, by 125 and so on
+PROBLEM 203 | I-L0049 | anchor | I-L0009 | high | start from a dummy node in front and unlink every next node holding the value
+PROBLEM 205 | I-L0043 | anchor | I-L0033 | high | map letters both ways in one pass and fail when a letter would need two partners
+PROBLEM 234 | I-A0127 | combo | I-A0121 | high | find the middle with slow and fast pointers, reverse the second half, then compare the halves
+PROBLEM 235 | I-A0205 | anchor | I-L0005 | high | go left when both values are smaller, right when both are larger, and stop at the split
+PROBLEM 237 | I-A0133 | anchor | I-L0049 | high | copy the next value in and skip the next node
+PROBLEM 243 | I-L0033 | anchor | I-L0042 | medium | title only (premium): one pass keeping the last place of each word and the smallest gap seen
+PROBLEM 249 | I-A0642 | constraint | I-L0030 | medium | title only (premium): key each word by the shifts between neighbouring letters mod 26 and group words with the same key
+PROBLEM 263 | I-L0004 | anchor | I-L0011 | high | keep dividing out 2, 3 and 5 while they divide evenly, and check one is left
+PROBLEM 270 | I-A0218 | anchor | I-L0005 | medium | title only (premium): walk down toward the target and keep the nearest value seen
+PROBLEM 276 | I-L0056 | anchor | I-L0003 | medium | title only (premium): a small table of ways ending with two posts the same colour or different, built post by post

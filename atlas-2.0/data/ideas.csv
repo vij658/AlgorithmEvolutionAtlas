@@ -190,7 +190,7 @@ I-A0188,Vertical order traversal,technique,5,Trees,Tree Traversals & Recursion,D
 I-A0189,Boundary traversal,unknown,5,Trees,Tree Traversals & Recursion,D03:A1000-0189,I-A0182,,,
 I-A0190,Right side view,technique,5,Trees,Tree Traversals & Recursion,D03:A1000-0190,I-A0184,,,The value seen from the right at each level of a binary tree: run level order and keep the last node of every level.
 I-A0191,Maximum depth,technique,5,Trees,Tree Traversals & Recursion,D03:A1000-0191,I-W0017|I-L0050|I-L0042,a node's depth is one more than the deeper of its two children,,"The number of nodes on the longest path from the root down to a leaf, found by recursion as one more than the deeper child."
-I-A0192,Minimum depth,unknown,5,Trees,Tree Traversals & Recursion,D03:A1000-0192,I-A0191,,,
+I-A0192,Minimum depth,problem,5,Trees,Tree Traversals & Recursion,D03:A1000-0192,I-A0191,,,The fewest nodes on a path from the root down to a leaf: search level by level and stop at the first leaf found.
 I-A0193,Diameter of tree,technique,5,Trees,Tree Traversals & Recursion,D03:A1000-0193,I-A0191,,,The longest path between any two nodes of a tree: at each node add the depths of its two children and keep the largest sum.
 I-A0194,Invert tree,unknown,5,Trees,Tree Traversals & Recursion,D03:A1000-0194,,,,
 I-A0195,Symmetric tree,problem,5,Trees,Tree Traversals & Recursion,D03:A1000-0195,I-A0196,,,"Decide whether a binary tree is its own mirror image: compare its left part with its right part, matching each left child against the opposite right child."
@@ -504,7 +504,7 @@ I-A0502,Stock with cooldown,problem,7,Dynamic Programming,State Machine & Game D
 I-A0503,Stock with fee,unknown,7,Dynamic Programming,State Machine & Game DP,D03:A1000-0503,I-A0506,,,
 I-A0504,Stock with at most K transactions,problem,7,Dynamic Programming,State Machine & Game DP,D03:A1000-0504,I-A0505,,,"Buy and sell with at most k trades: keep the best money for each trade count while holding and while not holding, updated day by day."
 I-A0505,Stock with two transactions,unknown,7,Dynamic Programming,State Machine & Game DP,D03:A1000-0505,I-A0501,,,
-I-A0506,Stock with infinite transactions,unknown,7,Dynamic Programming,State Machine & Game DP,D03:A1000-0506,I-A0501,,,
+I-A0506,Stock with infinite transactions,problem,7,Dynamic Programming,State Machine & Game DP,D03:A1000-0506,I-A0501,,,Most profit when you may buy and sell as often as you like: add up every rise from one day to the next.
 I-A0507,Paint house K colors,unknown,7,Dynamic Programming,State Machine & Game DP,D03:A1000-0507,I-A0435|I-A0039,keep the best and second best of the previous row so each new cell takes O(1),,
 I-A0508,Student attendance record,unknown,7,Dynamic Programming,State Machine & Game DP,D03:A1000-0508,I-A0381,,,
 I-A0509,Dice roll with constraints,unknown,7,Dynamic Programming,State Machine & Game DP,D03:A1000-0509,I-A0381,,,

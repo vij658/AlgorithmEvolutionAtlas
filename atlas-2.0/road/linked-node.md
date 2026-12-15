@@ -334,4 +334,4 @@ Breadth-first search was used by Konrad Zuse in 1945 and published by Edward F. 
 
 ## The hook
 
-The queue took members from the front and added them at the back. Turn it the other way: the club's cloakroom hangs coats on a single rail, each new coat in front of the last, and the attendant always hands back the coat at the front first, the one hung most recently. Some things work exactly like that, last in and first out: undoing your last edit, or checking that every bracket in a long formula is closed in the right order. What does a row look like that is only ever used from one end?
+The walk outward took members off the front of the queue in the order they joined it. At the summer outing the same queue boards the club's minibuses: 230 members, 14 seats a bus, the first 14 onto the first bus and so on. Whole-number division says 230 / 14 is 16, but 16 buses seat only 224, and six people would be left at the kerb. How do you get the right number of buses from a single division, with no special case for the leftover?

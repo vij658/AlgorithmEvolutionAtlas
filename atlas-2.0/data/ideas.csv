@@ -443,7 +443,7 @@ I-A0441,Longest common subsequence,problem,7,Dynamic Programming,String DP,D03:A
 I-A0442,Longest common substring,technique,7,Dynamic Programming,String DP,D03:A1000-0442,I-A0441,,,"The longest stretch two rows share: a table where each pair of places holds one more than the pair before when the items match, and zero when they do not."
 I-A0443,Edit distance,problem,7,Dynamic Programming,String DP,D03:A1000-0443,I-A0441,,,"The fewest insertions, deletions and replacements that turn one word into another: each box of the table is the best for two prefixes, built from the box above, to the left, or diagonal."
 I-A0444,Longest palindromic subsequence,problem,7,Dynamic Programming,String DP,D03:A1000-0444,I-A0441,,,"The longest subsequence that reads the same both ways: a table over stretches, matching end letters add two and otherwise one end is dropped."
-I-A0445,Longest palindromic substring DP,unknown,7,Dynamic Programming,String DP,D03:A1000-0445,I-A0702|I-A0381,a range is a palindrome when its ends match and the inner range is one; fill by length,,
+I-A0445,Longest palindromic substring DP,technique,7,Dynamic Programming,String DP,D03:A1000-0445,I-A0702|I-A0381,a range is a palindrome when its ends match and the inner range is one; fill by length,,A table of which stretches read the same both ways: a stretch does when its two ends match and the stretch just inside it does.
 I-A0446,Count palindromic substrings,problem,7,Dynamic Programming,String DP,D03:A1000-0446,I-A0445,,,"Count all palindromic substrings of a text, for example by expanding around each of the 2n-1 centres and counting each successful step."
 I-A0447,Regex matching,unknown,7,Dynamic Programming,String DP,D03:A1000-0447,I-A0448,,,
 I-A0448,Wildcard matching,problem,7,Dynamic Programming,String DP,D03:A1000-0448,I-A0441,,,
@@ -690,7 +690,7 @@ I-A0688,Suffix array,unknown,11,Strings,Pattern Matching,D03:A1000-0688,,,,
 I-A0689,LCP array,unknown,11,Strings,Pattern Matching,D03:A1000-0689,,,,
 I-A0690,Suffix automaton,unknown,11,Strings,Pattern Matching,D03:A1000-0690,,,,
 I-A0691,Suffix tree (Ukkonen),unknown,11,Strings,Pattern Matching,D03:A1000-0691,,,,
-I-A0692,Manacher's algorithm,unknown,11,Strings,Pattern Matching,D03:A1000-0692,,,,
+I-A0692,Manacher's algorithm,technique,11,Strings,Pattern Matching,D03:A1000-0692,I-A0716|I-L0042|I-L0045,"inside the rightmost palindrome found so far, a centre's radius starts from its mirror's radius, so no letter is compared twice",,Find the longest palindrome around every centre in linear time by starting each centre from its mirror inside the rightmost palindrome seen so far.
 I-A0693,Prefix function periods,unknown,11,Strings,Pattern Matching,D03:A1000-0693,,,,
 I-A0694,Shortest palindrome with KMP,technique,11,Strings,Pattern Matching,D03:A1000-0694,I-A0682|I-A0046,"a prefix that is a palindrome equals a suffix of the reversed word, so the border table of word, separator and reverse finds the longest one",,"Make a word a palindrome by adding the fewest letters in front: find its longest palindromic start with the KMP border table, then mirror the rest."
 I-A0695,Repeated substring pattern,problem,11,Strings,Pattern Matching,D03:A1000-0695,,,,
@@ -940,7 +940,7 @@ I-A0938,Lamport clocks,unknown,17,Concurrency & System Design,Concurrency & Dist
 I-A0939,Consistent hashing for shards,unknown,17,Concurrency & System Design,Concurrency & Distributed Patterns,D03:A1000-0939,,,,
 I-A0940,MapReduce word count,unknown,17,Concurrency & System Design,Concurrency & Distributed Patterns,D03:A1000-0940,,,,
 I-A0941,Fisher-Yates shuffle,unknown,18,Randomized Algorithms,Randomized Techniques,D03:A1000-0941,,,,
-I-A0942,Reservoir sampling,unknown,18,Randomized Algorithms,Randomized Techniques,D03:A1000-0942,,,,
+I-A0942,Reservoir sampling,technique,18,Randomized Algorithms,Randomized Techniques,D03:A1000-0942,I-L0032|I-L0022|I-L0004,replacing the kept item by the i-th with chance one in i keeps every item seen so far equally likely,,Pick one item uniformly from a stream of unknown length in one pass: the i-th item replaces the kept one with chance one in i.
 I-A0943,Weighted reservoir sampling,unknown,18,Randomized Algorithms,Randomized Techniques,D03:A1000-0943,,,,
 I-A0944,Randomized quicksort pivot,unknown,18,Randomized Algorithms,Randomized Techniques,D03:A1000-0944,,,,
 I-A0945,Karger's min cut,unknown,18,Randomized Algorithms,Randomized Techniques,D03:A1000-0945,,,,

@@ -551,7 +551,7 @@ I-A0549,Bitset DP,technique,7,Dynamic Programming,DP Optimization Tricks,D03:A10
 I-A0550,Rolling array space optimization,unknown,7,Dynamic Programming,DP Optimization Tricks,D03:A1000-0550,,,,
 I-A0551,Memoization vs tabulation,idea,7,Dynamic Programming,DP Optimization Tricks,D03:A1000-0551,I-L0053|I-L0056,"the same table of answers, filled on demand from the top or in order from the bottom",,"Two ways to keep answers to smaller questions: look them up as the recursion asks for them, or fill the whole table in order before anyone asks."
 I-A0552,Top-down with pruning,unknown,7,Dynamic Programming,DP Optimization Tricks,D03:A1000-0552,,,,
-I-A0553,Meet in the middle,unknown,7,Dynamic Programming,DP Optimization Tricks,D03:A1000-0553,,,,
+I-A0553,Meet in the middle,technique,7,Dynamic Programming,DP Optimization Tricks,D03:A1000-0553,I-A0809|I-A0654,"list every result of each half by trying all its subsets, then match each result of one half with the other half by lookup",,"Split a search over n choices into two halves of n over 2, list every result of each half, then join the halves by lookup or sorted search."
 I-A0554,Matrix exponentiation DP,unknown,7,Dynamic Programming,DP Optimization Tricks,D03:A1000-0554,,,,
 I-A0555,Linear recurrence (Berlekamp-Massey),unknown,7,Dynamic Programming,DP Optimization Tricks,D03:A1000-0555,,,,
 I-A0556,DP on broken sequences,unknown,7,Dynamic Programming,DP Optimization Tricks,D03:A1000-0556,,,,

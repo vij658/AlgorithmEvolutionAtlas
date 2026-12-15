@@ -1,0 +1,15 @@
+DECOMPOSE I-A0553 | I-A0809, I-A0654 | list every result of each half by trying all its subsets, then match each result of one half with the other half by lookup
+MEANS I-A0553 | Split a search over n choices into two halves of n over 2, list every result of each half, then join the halves by lookup or sorted search.
+KIND I-A0553 | technique
+PROBLEM 3830 | I-L0056 | constraint | I-W0015 | low | new problem known only from its title and tags: keep the alternating run ending at each place with and without one item removed
+PROBLEM 3836 | I-L0056 | structure | | low | new problem known only from its title and tags: a table over (place, pairs made so far)
+PROBLEM 3850 | I-A0553 | combo | I-L0056 | low | new problem known only from its title and tags: count the reachable values of each half separately and join the halves by lookup
+PROBLEM 3864 | I-L0056 | combo | I-A0021 | low | new problem known only from its title and tags: split stretches in halves, costing each with running counts of ones
+PROBLEM 3869 | I-A0522 | combo | I-A0161 | low | new problem known only from its title and tags: count by digits with inclusion and exclusion over the patterns found by search
+PROBLEM 3906 | I-A0522 | structure | I-A0423 | low | new problem known only from its title and tags: count by digits where the digits are read along a path in a grid
+PROBLEM 3929 | I-A0547 | combo | I-A0021 | medium | title only (premium): charge a penalty per piece and halve on it, solving the unlimited table with running sums
+PROBLEM 3956 | I-A0547 | combo | I-A0040 | medium | new problem known from its title and tags: charge a penalty per stretch and find the best stretches without a count limit, halving on the penalty
+PROBLEM 3957 | I-A0547 | combo | I-A0012 | medium | new problem known from its title and tags: the same penalty search, with a deque of window values for the larger case
+PROBLEM 3962 | I-A0040 | combo | I-W0037 | low | new problem known only from its title and tags: for each stretch, swap its smallest items for the largest outside it, kept in priority queues
+PROBLEM 3966 | I-A0522 | combo | I-A0021 | low | new problem known only from its title and tags: count by digits up to each limit and subtract
+PROBLEM 3981 | I-L0056 | structure | I-A0021 | low | new problem known only from its title and tags: a table over (letters of the target built, place in each string), summed with running sums

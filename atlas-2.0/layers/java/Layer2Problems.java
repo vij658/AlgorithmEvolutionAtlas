@@ -304,17 +304,187 @@ public class Layer2Problems {
         return patches;
     }
 
+    // @problem 371 Sum of Two Integers
+    // asks: add two numbers without using plus or minus.
+    // doubt: the fixed width is what makes the carry fall off the top after 32 rounds; no call stands for it.
+    public static int lc371SumOfTwoIntegers(int a, int b) {
+        return Layer2.addByBits(a, b);
+    }
+
+    // @problem 374 Guess Number Higher or Lower
+    // asks: find a hidden number from 1 to n, where each guess is told too high, too low or right.
+    public static int lc374GuessNumberHigherOrLower(int n, IntUnaryOperator guess) {
+        return (int) Layer2.firstTrue(1, n, x -> guess.applyAsInt((int) x) <= 0);   // from the hidden number on, the guess is never too low
+    }
+
     // @problem 379 Design Phone Directory (premium: number and title only)
+
+    // @problem 382 Linked List Random Node
+    // asks: a random node value from a linked list, every node equally likely.
+    public static int lc382LinkedListRandomNode(Layer1.ListNode head, Random random) {
+        int k = Layer2.reservoirPick(Layer2.length(head), random);
+        return Layer2.nodeAt(head, k).val;
+    }
+
+    // @problem 384 Shuffle an Array
+    // asks: a fair random order of a list.
+    public static int[] lc384ShuffleAnArray(int[] nums, Random random) {
+        return Layer2.shuffle(nums.clone(), random);
+    }
+
+    // @problem 399 Evaluate Division
+    // asks: answer ratio questions between variables from a list of known ratios, or -1.
+    public static double[] lc399EvaluateDivision(List<List<String>> equations, double[] values, List<List<String>> queries) {
+        Map<String, Integer> id = new HashMap<>();
+        for (List<String> e : equations) for (String v : e) id.putIfAbsent(v, id.size());
+        Layer2.WeightedUnionFind uf = new Layer2.WeightedUnionFind(id.size());
+        for (int i = 0; i < values.length; i++) uf.union(id.get(equations.get(i).get(0)), id.get(equations.get(i).get(1)), values[i]);
+        double[] out = new double[queries.size()];
+        for (int q = 0; q < out.length; q++) {
+            Integer a = id.get(queries.get(q).get(0)), b = id.get(queries.get(q).get(1));
+            double r = a == null || b == null ? Double.NaN : uf.ratio(a, b);
+            out[q] = Double.isNaN(r) ? -1 : r;
+        }
+        return out;
+    }
+
+    // @problem 415 Add Strings
+    // asks: the sum of two numbers written as digit strings, without converting them whole.
+    public static String lc415AddStrings(String num1, String num2) {
+        int[] a = new int[num1.length()], b = new int[num2.length()];
+        for (int i = 0; i < a.length; i++) a[i] = Layer0.digitValue(num1.charAt(i));
+        for (int i = 0; i < b.length; i++) b[i] = Layer0.digitValue(num2.charAt(i));
+        StringBuilder out = new StringBuilder();
+        for (int d : Layer2.addColumns(a, b, 10)) out.append(d);
+        return out.toString();
+    }
 
     // @problem 439 Ternary Expression Parser (premium: number and title only)
 
     // @problem 469 Convex Polygon (premium: number and title only)
 
+    // @problem 498 Diagonal Traverse
+    // asks: read a grid along its diagonals, alternating up and down.
+    public static int[] lc498DiagonalTraverse(int[][] mat) {
+        return Layer2.zigzagDiagonals(mat);
+    }
+
+    // @problem 502 IPO
+    // asks: the most capital after at most k projects, each needing some capital to start and adding a profit.
+    public static int lc502Ipo(int k, int w, int[] profits, int[] capital) {
+        return (int) Layer2.growCapital(k, w, profits, capital);
+    }
+
+    // @problem 507 Perfect Number
+    // asks: whether a number equals the sum of its divisors other than itself.
+    public static boolean lc507PerfectNumber(int num) {
+        List<Long> ds = Layer2.divisors(num);
+        int[] parts = new int[ds.size() - 1];
+        for (int i = 0; i < parts.length; i++) parts[i] = (int) (long) ds.get(i);   // every divisor but num itself
+        return num > 1 && Layer1.sum(parts) == num;
+    }
+
     // @problem 536 Construct Binary Tree from String (premium: number and title only)
+
+    // @problem 544 Output Contest Matches
+    // asks: the bracket of a knockout contest where the strongest meets the weakest in every round.
+    public static String lc544OutputContestMatches(int n) {
+        String[] teams = new String[n];
+        for (int i = 0; i < n; i++) teams[i] = String.valueOf(i + 1);
+        int[] m = {n};
+        Layer2.simulate(() -> {
+            if (m[0] == 1) return false;
+            for (int i = 0; i < m[0] / 2; i++) teams[i] = "(" + teams[i] + "," + teams[Layer1.mirror(m[0], i)] + ")";   // first meets last
+            m[0] /= 2;
+            return true;
+        });
+        return teams[0];
+    }
 
     // @problem 573 Squirrel Simulation (premium: number and title only)
 
+    // @problem 592 Fraction Addition and Subtraction
+    // asks: the sum of fractions written as text, in lowest terms.
+    public static String lc592FractionAdditionAndSubtraction(String expression) {
+        List<long[]> terms = new ArrayList<>();                          // {numerator, denominator}
+        Layer1.scan(expression.length(), i -> {
+            char c = expression.charAt(i);
+            if (i == 0 || c == '+' || c == '-') {
+                int j = c == '+' || c == '-' ? i + 1 : i, slash = expression.indexOf('/', j), end = slash + 1;
+                while (end < expression.length() && Character.isDigit(expression.charAt(end))) end++;
+                long num = Long.parseLong(expression.substring(j, slash)) * (c == '-' ? -1 : 1);
+                terms.add(new long[]{num, Long.parseLong(expression.substring(slash + 1, end))});
+            }
+        });
+        long num = 0, den = 1;
+        for (long[] t : terms) {
+            num = num * t[1] + t[0] * den;
+            den *= t[1];
+            long g = Layer2.gcd(num, den);
+            num /= g;
+            den /= g;
+        }
+        return num + "/" + den;
+    }
+
+    // @problem 598 Range Addition II
+    // asks: how many cells hold the largest value after adding one to top-left rectangles of a grid.
+    public static int lc598RangeAdditionIi(int m, int n, int[][] ops) {
+        long rows = Layer2.keepMin(m, Layer2.minOf(ops.length, i -> ops[i][0]));   // every operation covers the smallest corner
+        long cols = Layer2.keepMin(n, Layer2.minOf(ops.length, i -> ops[i][1]));
+        return (int) Layer0.multiply(rows, cols);
+    }
+
+    // @problem 605 Can Place Flowers
+    // asks: whether n more flowers fit in a bed where no two flowers may be neighbours.
+    public static boolean lc605CanPlaceFlowers(int[] flowerbed, int n) {
+        int[] bed = flowerbed.clone();
+        long placed = Layer2.onePass(bed.length, 0, (acc, i) -> {
+            int k = (int) i;
+            boolean free = bed[k] == 0 && (k == 0 || bed[k - 1] == 0) && (k == bed.length - 1 || bed[k + 1] == 0);
+            if (free) bed[k] = 1;                                        // planting as early as possible never hurts
+            return acc + Layer0.choose(free, 1, 0);
+        });
+        return placed >= n;
+    }
+
     // @problem 625 Minimum Factorization (premium: number and title only)
+
+    // @problem 636 Exclusive Time of Functions
+    // asks: how long each function ran on its own, from a log of start and end times on one thread.
+    public static int[] lc636ExclusiveTimeOfFunctions(int n, List<String> logs) {
+        int[] time = new int[n];
+        Layer2.IntStack running = new Layer2.IntStack();
+        int prev = 0;
+        for (String log : logs) {
+            String[] p = log.split(":");
+            int id = Integer.parseInt(p[0]), at = Integer.parseInt(p[2]);
+            if (p[1].equals("start")) {
+                if (!running.isEmpty()) time[running.peek()] += Layer0.subtract(at, prev);   // the paused function had the time until now
+                running.push(id);
+                prev = at;
+            } else {
+                time[running.pop()] += Layer0.subtract(at, prev) + 1;
+                prev = at + 1;
+            }
+        }
+        return time;
+    }
+
+    // @problem 649 Dota2 Senate
+    // asks: which of two parties wins when senators in turn ban an opponent, repeating until one party is left.
+    public static String lc649Dota2Senate(String senate) {
+        int n = senate.length();
+        Layer2.IntQueue r = new Layer2.IntQueue(), d = new Layer2.IntQueue();
+        for (int i = 0; i < n; i++) if (senate.charAt(i) == 'R') r.offer(i); else d.offer(i);
+        Layer2.simulate(() -> {
+            if (r.isEmpty() || d.isEmpty()) return false;
+            int a = r.poll(), b = d.poll();
+            if (a < b) r.offer(a + n); else d.offer(b + n);              // the earlier one bans the other and votes again next round
+            return true;
+        });
+        return r.isEmpty() ? "Dire" : "Radiant";
+    }
 
     // @problem 1167 Minimum Cost to Connect Sticks (premium: number and title only)
 
@@ -414,7 +584,211 @@ public class Layer2Problems {
         return r * r == num;
     }
 
+    // @problem 388 Longest Absolute File Path
+    // asks: the length of the longest path to a file, in a folder tree written with newlines and tabs.
+    public static int lc388LongestAbsoluteFilePath(String input) {
+        Layer2.IntStack lens = new Layer2.IntStack();                    // path length at each depth so far
+        long best = 0;
+        for (String hidden : Layer2.words(input.replace(' ', '\u0001').replace('\n', ' '))) {   // spaces in names hidden, lines split
+            String line = hidden.replace('\u0001', ' ');
+            int depth = 0;
+            while (line.charAt(depth) == '\t') depth++;
+            while (lens.size > depth) lens.pop();
+            int len = (lens.isEmpty() ? 0 : lens.peek() + 1) + line.length() - depth;
+            lens.push(len);
+            if (line.indexOf('.') >= 0) best = Layer2.keepMax(best, len);
+        }
+        return (int) best;
+    }
+
+    // @problem 390 Elimination Game
+    // asks: the last number left after crossing out every other number of 1..n, left to right then right to left, again and again.
+    public static int lc390EliminationGame(int n) {
+        long[] head = {1}, remaining = {n};
+        int[] round = {0};
+        Layer2.simulate(() -> {
+            if (remaining[0] <= 1) return false;
+            long gap = (long) Layer1.pow(2, round[0]);                       // after k rounds neighbours are 2^k apart
+            if (Layer1.isEven(round[0]) || Layer1.isOdd(remaining[0])) head[0] += gap;   // the first number is crossed out
+            remaining[0] /= 2;
+            round[0]++;
+            return true;
+        });
+        return (int) head[0];
+    }
+
+    // @problem 398 Random Pick Index
+    // asks: a random place where a given value appears, every such place equally likely.
+    public static int lc398RandomPickIndex(int[] nums, int target, Random random) {
+        int count = Layer1.countWhere(nums.length, i -> Layer0.compare(nums[i], target) == 0);
+        int k = Layer2.reservoirPick(count, random);
+        for (int i = 0; i < nums.length; i++) if (nums[i] == target && k-- == 0) return i;
+        return -1;
+    }
+
+    // @problem 413 Arithmetic Slices
+    // asks: how many stretches of at least three numbers have equal steps.
+    public static int lc413ArithmeticSlices(int[] nums) {
+        int m = Layer0.max(0, nums.length - 1);
+        int[] step = new int[m];
+        for (int i = 0; i < m; i++) step[i] = nums[i + 1] - nums[i];
+        int[] run = Layer2.runLengths(m, j -> step[j] == step[j - 1]);   // equal steps ending at each step
+        return (int) Layer1.fold(run, 0, (acc, r) -> acc + r - 1);       // a run of r steps ends r - 1 new slices
+    }
+
+    // @problem 414 Third Maximum Number
+    // asks: the third largest distinct value, or the largest if there are fewer than three.
+    public static int lc414ThirdMaximumNumber(int[] nums) {
+        int n = nums.length;
+        long first = Layer2.maxOf(n, i -> nums[i]);
+        long second = Layer2.maxOf(n, i -> Layer0.compare(nums[i], first) < 0 ? nums[i] : Long.MIN_VALUE);
+        long third = Layer2.maxOf(n, i -> Layer0.compare(nums[i], second) < 0 ? nums[i] : Long.MIN_VALUE);
+        return (int) (third == Long.MIN_VALUE ? first : third);
+    }
+
+    // @problem 441 Arranging Coins
+    // asks: how many full rows of a staircase, row k holding k coins, n coins can build.
+    public static int lc441ArrangingCoins(int n) {
+        return (int) Layer2.firstTrue(0, n, k -> Layer1.sumTo(k + 1) > n);   // the last k whose triangle still fits
+    }
+
+    // @problem 443 String Compression
+    // asks: rewrite a character array in place as each character followed by its run length when above one.
+    public static int lc443StringCompression(char[] chars) {
+        List<int[]> runs = Layer2.runs(chars.length, i -> chars[i] == chars[i - 1]);
+        int w = 0;
+        for (int[] r : runs) {
+            char c = chars[r[0]];
+            int len = r[1] - r[0] + 1;
+            chars[w++] = c;                                              // the writer never passes the reader
+            if (len > 1) for (int d : Layer1.digits(len)) chars[w++] = Layer0.character('0' + d);
+        }
+        return w;
+    }
+
+    // @problem 477 Total Hamming Distance
+    // asks: the sum of bit differences over every pair of numbers in a list.
+    // doubt: the pair distances are summed bit column by bit column, ones times zeros; the checks compare with Layer2.hamming on each pair.
+    public static int lc477TotalHammingDistance(int[] nums) {
+        long total = 0;
+        for (int b = 0; b < 32; b++) {
+            int bit = b;
+            long ones = Layer1.countWhere(nums.length, i -> Layer0.bit(nums[i], bit) == 1);
+            total += Layer0.multiply(ones, nums.length - ones);
+        }
+        return (int) total;
+    }
+
+    // @problem 481 Magical String
+    // asks: how many 1s are among the first n characters of the string of 1s and 2s that describes its own run lengths.
+    public static int lc481MagicalString(int n) {
+        int[] s = new int[Layer0.max(n, 3) + 2];
+        s[0] = 1; s[1] = 2; s[2] = 2;
+        int[] head = {2}, tail = {3};
+        Layer2.simulate(() -> {
+            if (tail[0] >= n) return false;
+            int next = Layer1.wrap(s[tail[0] - 1], 2) + 1;               // runs alternate 1 and 2
+            for (int k = 0; k < s[head[0]] && tail[0] < s.length; k++) s[tail[0]++] = next;
+            head[0]++;                                                   // the head reads the length of the next run
+            return true;
+        });
+        return Layer1.countWhere(n, i -> s[i] == 1);
+    }
+
+    // @problem 485 Max Consecutive Ones
+    // asks: the longest run of 1s in a list of 0s and 1s.
+    // doubt: the running count sits in a one-box variable inside the pass; Layer1.fold cannot also report the best.
+    public static int lc485MaxConsecutiveOnes(int[] nums) {
+        long[] run = Layer0.variable(0);
+        return (int) Layer2.maxOf(nums.length, i -> run[0] = nums[i] == 1 ? run[0] + 1 : 0);
+    }
+
+    // @problem 492 Construct the Rectangle
+    // asks: the length and width of a rectangle with a given area, length at least width, as close as possible.
+    public static int[] lc492ConstructTheRectangle(int area) {
+        List<Long> ds = Layer2.divisors(area);
+        int k = Layer0.firstIndex(0, ds.size(), i -> ds.get(i) * ds.get(i) > area);   // first divisor past the square root
+        long width = ds.get((k < 0 ? ds.size() : k) - 1);
+        return new int[]{(int) (area / width), (int) width};
+    }
+
+    // @problem 495 Teemo Attacking
+    // asks: the total poisoned time when each attack poisons for a fixed time and a new attack resets the timer.
+    public static int lc495TeemoAttacking(int[] t, int d) {
+        int n = t.length;
+        return (int) Layer2.onePass(n, 0, (acc, i) -> {
+            int k = (int) i;
+            long cut = k + 1 < n ? Layer1.overlapLength(t[k], (long) t[k] + d, t[k + 1], (long) t[k + 1] + d) : 0;   // time the next attack repeats
+            return Layer0.add(acc, Layer0.subtract((long) d, cut));
+        });
+    }
+
+    // @problem 522 Longest Uncommon Subsequence II
+    // asks: the longest string in a list that is not a subsequence of any other string there, or -1.
+    private static boolean lc522Within(String s, String t) {
+        int[] next = {0};
+        return Layer2.compact(t.chars().toArray(), c -> {
+            if (next[0] < s.length() && c == s.charAt(next[0])) { next[0]++; return true; }
+            return false;
+        }) == s.length();
+    }
+    public static int lc522LongestUncommonSubsequenceIi(String[] strs) {
+        String[] byLength = Layer1.sort(strs.clone(), (a, b) -> b.length() - a.length());   // longest first
+        for (int i = 0; i < byLength.length; i++) {
+            boolean alone = true;
+            for (int j = 0; j < byLength.length && alone; j++) if (i != j && lc522Within(byLength[i], byLength[j])) alone = false;
+            if (alone) return byLength[i].length();
+        }
+        return -1;
+    }
+
+    // @problem 524 Longest Word in Dictionary through Deleting
+    // asks: the longest dictionary word, smallest first on ties, that can be made by deleting letters from a string.
+    public static String lc524LongestWordInDictionaryThroughDeleting(String s, List<String> dictionary) {
+        int[] order = Layer2.orderOf(dictionary.size(), (a, b) -> {
+            String x = dictionary.get(a), y = dictionary.get(b);
+            return x.length() != y.length() ? y.length() - x.length() : x.compareTo(y);   // longer first, then alphabetical
+        });
+        for (int i : order) {
+            String w = dictionary.get(i);
+            int[] next = {0};
+            int kept = Layer2.compact(s.chars().toArray(), c -> {
+                if (next[0] < w.length() && c == w.charAt(next[0])) { next[0]++; return true; }
+                return false;
+            });
+            if (kept == w.length()) return w;
+        }
+        return "";
+    }
+
+    // @problem 540 Single Element in a Sorted Array
+    // asks: the one value that appears once in a sorted list where every other value appears twice, in log time.
+    // doubt: the halving needs a monotone test, and this one is; Layer1.firstYes would walk, so Layer2.firstTrue is used.
+    public static int lc540SingleElementInASortedArray(int[] nums) {
+        int n = nums.length;
+        long at = Layer2.firstTrue(0, n - 2, i -> Layer1.isEven(i) ? nums[(int) i] != nums[(int) i + 1] : nums[(int) i] != nums[(int) i - 1]);
+        return nums[(int) at];                                           // pairs break at the single one and stay broken after
+    }
+
     // @problem 624 Maximum Distance in Arrays (premium: number and title only)
+
+    // @problem 648 Replace Words
+    // asks: replace each word in a sentence by the shortest dictionary root it starts with.
+    public static String lc648ReplaceWords(List<String> dictionary, String sentence) {
+        Layer2.Trie roots = new Layer2.Trie();
+        for (String r : dictionary) roots.insert(r);
+        List<String> out = new ArrayList<>();
+        for (String w : Layer2.words(sentence)) {
+            String use = w;
+            for (int k = 1; k <= w.length(); k++) {
+                Layer2.Trie t = roots.walk(w.substring(0, k));
+                if (t == null) break;
+                if (t.ends) { use = w.substring(0, k); break; }
+            }
+            out.add(use);
+        }
+        return String.join(" ", out);
+    }
 
     // @problem 708 Insert into a Sorted Circular Linked List (premium: number and title only)
 
@@ -496,7 +870,81 @@ public class Layer2Problems {
 
     // @problem 369 Plus One Linked List (premium: number and title only)
 
+    // @problem 392 Is Subsequence
+    // asks: whether one string can be made from another by deleting characters.
+    public static boolean lc392IsSubsequence(String s, String t) {
+        int[] next = {0};                                                // the slow finger: the next letter of s to find
+        int kept = Layer2.compact(t.chars().toArray(), c -> {
+            if (next[0] < s.length() && c == s.charAt(next[0])) { next[0]++; return true; }
+            return false;
+        });
+        return kept == s.length();
+    }
+
     // @problem 484 Find Permutation (premium: number and title only)
+
+    // @problem 506 Relative Ranks
+    // asks: each athlete's place by score, the top three as medals.
+    public static String[] lc506RelativeRanks(int[] score) {
+        int[] order = Layer2.orderOf(score.length, (a, b) -> Integer.compare(score[b], score[a]));   // highest first
+        String[] medals = {"Gold Medal", "Silver Medal", "Bronze Medal"};
+        String[] out = new String[score.length];
+        for (int place = 0; place < order.length; place++) out[order[place]] = place < 3 ? medals[place] : String.valueOf(place + 1);
+        return out;
+    }
+
+    // @problem 537 Complex Number Multiplication
+    // asks: the product of two complex numbers written as text like 1+-1i.
+    // doubt: the rules here are one multiplication; there is nothing to run step by step.
+    public static String lc537ComplexNumberMultiplication(String num1, String num2) {
+        String[] x = num1.substring(0, num1.length() - 1).split("\\+"), y = num2.substring(0, num2.length() - 1).split("\\+");
+        int a = Integer.parseInt(x[0]), b = Integer.parseInt(x[1]), c = Integer.parseInt(y[0]), d = Integer.parseInt(y[1]);
+        return (a * c - b * d) + "+" + (a * d + b * c) + "i";
+    }
+
+    // @problem 565 Array Nesting
+    // asks: the longest cycle in a permutation followed from each start.
+    // doubt: these are the cycles cyclic sort walks, but here they are measured, not undone, so no sorting call is made.
+    public static int lc565ArrayNesting(int[] nums) {
+        boolean[] seen = new boolean[nums.length];
+        int best = 0;
+        for (int i = 0; i < nums.length; i++) {
+            int len = 0;
+            for (int j = i; Layer1.mark(seen, j); j = Layer1.at(nums, j)) len++;
+            best = Layer0.max(best, len);
+        }
+        return best;
+    }
+
+    // @problem 633 Sum of Square Numbers
+    // asks: whether a number is a sum of two squares.
+    public static boolean lc633SumOfSquareNumbers(int c) {
+        int top = (int) Layer2.isqrtNewton(c);
+        boolean[] found = {false};
+        Layer2.inward(top + 1, (a, b) -> {
+            int cmp = Layer0.compare(Layer0.multiply((long) a, a) + Layer0.multiply((long) b, b), c);
+            if (cmp == 0) found[0] = true;
+            return -cmp;                                                 // too big: the larger square steps down
+        });
+        long h = Layer2.isqrtNewton(c / 2);
+        return found[0] || (c % 2 == 0 && 2 * h * h == c);               // the fingers never meet on one square twice
+    }
+
+    // @problem 667 Beautiful Arrangement II
+    // asks: an order of 1..n whose neighbour differences take exactly k different values.
+    public static int[] lc667BeautifulArrangementIi(int n, int k) {
+        int[] out = new int[n];
+        int[] w = {0};
+        for (int v = 1; v < n - k; v++) out[w[0]++] = v;                 // the plain start only adds the difference 1
+        int base = n - k;
+        Layer2.inward(k + 1, (lo, hi) -> {                               // then low, high, low, high: differences k, k-1, ..., 1
+            out[w[0]++] = base + lo;
+            out[w[0]++] = base + Layer1.mirror(k + 1, lo);
+            return 0;
+        });
+        if (w[0] < n) out[w[0]] = base + k / 2;                          // the middle value when k + 1 is odd
+        return out;
+    }
 
     // @problem 1057 Campus Bikes (premium: number and title only)
 
@@ -683,9 +1131,222 @@ public class Layer2Problems {
         return crosses[0];
     }
 
+    // @problem 396 Rotate Function
+    // asks: the largest weighted sum, position times value, over all rotations of a list.
+    public static int lc396RotateFunction(int[] nums) {
+        int n = nums.length;
+        long sum = Layer1.sum(nums);
+        long f = Layer2.onePass(n, 0, (acc, i) -> acc + Layer0.multiply(i, (long) nums[(int) i]));
+        long best = f;
+        for (int k = 1; k < n; k++) {
+            f = f + sum - Layer0.multiply((long) n, (long) nums[Layer1.mirror(n, k - 1)]);   // the item at n - k jumps to the front
+            best = Layer2.keepMax(best, f);
+        }
+        return (int) best;
+    }
+
+    // @problem 397 Integer Replacement
+    // asks: the fewest steps to bring n to 1, halving when even and adding or taking one when odd.
+    public static int lc397IntegerReplacement(int n) {
+        long[] x = {n};
+        return (int) Layer2.simulate(() -> {
+            if (x[0] == 1) return false;
+            if (Layer1.isEven(x[0])) x[0] /= 2;
+            else if (x[0] != 3 && Layer0.bit((int) (x[0] & 3), 1) == 1) x[0]++;   // ending in 11, going up clears more bits
+            else x[0]--;
+            return true;
+        });
+    }
+
+    // @problem 406 Queue Reconstruction by Height
+    // asks: rebuild a queue from each person's height and how many people at least as tall stand in front.
+    public static int[][] lc406QueueReconstructionByHeight(int[][] people) {
+        int[][] order = Layer2.sortRows(people.clone(), Layer2.byColumns(-1, 1));   // tallest first, then fewer in front
+        Layer1.ListNode front = new Layer1.ListNode(-1);
+        for (int i = 0; i < order.length; i++) Layer2.insertAfter(Layer2.nodeAt(front, order[i][1]), i);   // shorter ones never disturb taller counts
+        int[] idx = Layer1.toArray(front.next);
+        int[][] out = new int[idx.length][];
+        for (int j = 0; j < idx.length; j++) out[j] = order[idx[j]];
+        return out;
+    }
+
     // @problem 411 Minimum Unique Word Abbreviation (premium: number and title only)
 
+    // @problem 420 Strong Password Checker
+    // asks: the fewest single-character edits to make a password 6 to 20 long, with a lower, an upper and a digit, and no triple repeats.
+    public static int lc420StrongPasswordChecker(String p) {
+        int n = p.length();
+        int missing = (p.chars().anyMatch(Character::isLowerCase) ? 0 : 1) + (p.chars().anyMatch(Character::isUpperCase) ? 0 : 1)
+                    + (p.chars().anyMatch(Character::isDigit) ? 0 : 1);
+        int replace = 0;
+        int[] byRest = new int[3];                                       // long runs grouped by length mod 3
+        for (int[] r : Layer2.runs(n, i -> p.charAt(i) == p.charAt(i - 1))) {
+            int len = r[1] - r[0] + 1;
+            if (len >= 3) { replace += len / 3; byRest[(int) Layer1.mod(len, 3)]++; }
+        }
+        int delete = Layer0.max(0, n - 20), left = delete, cut = replace;
+        int use = Layer0.min(byRest[0], left);                           // one deletion saves a replacement in a 3k run
+        cut -= use; left -= use;
+        use = Layer0.min(byRest[1] * 2, left) / 2;                       // two deletions in a 3k+1 run
+        cut -= use; left -= use * 2;
+        cut -= Layer0.min(cut, left / 3);                                // three deletions anywhere else
+        return Layer0.choose(n < 6, Layer0.max(missing, 6 - n),
+               Layer0.choose(n <= 20, Layer0.max(missing, replace), delete + Layer0.max(missing, cut)));
+    }
+
+    // @problem 453 Minimum Moves to Equal Array Elements
+    // asks: the fewest moves to make a list equal, where a move adds one to all but one item.
+    public static int lc453MinimumMovesToEqualArrayElements(int[] nums) {
+        long low = Layer2.minOf(nums.length, i -> nums[i]);             // raising all but one is lowering one
+        return (int) (Layer1.sum(nums) - low * nums.length);
+    }
+
+    // @problem 463 Island Perimeter
+    // asks: the perimeter of the one island of land cells in a grid.
+    public static int lc463IslandPerimeter(int[][] grid) {
+        int rows = grid.length, cols = grid[0].length;
+        return (int) Layer2.onePass(rows * cols, 0, (acc, i) -> {
+            int r = Layer1.rowOf((int) i, cols), c = Layer1.colOf((int) i, cols);
+            if (grid[r][c] == 0) return acc;
+            long sides = 4;
+            for (int[] d : Layer1.steps4())
+                if (Layer1.inside(r + d[0], c + d[1], rows, cols) && grid[r + d[0]][c + d[1]] == 1) sides--;   // a shared side is inside
+            return acc + sides;
+        });
+    }
+
     // @problem 465 Optimal Account Balancing (premium: number and title only)
+
+    // @problem 467 Unique Substrings in Wraparound String
+    // asks: how many different substrings of a string also appear in the endless alphabet a..z a..z.
+    public static int lc467UniqueSubstringsInWraparoundString(String s) {
+        int n = s.length();
+        int[] run = Layer2.runLengths(n, i -> Layer1.wrap(Layer0.letterIndex(s.charAt(i - 1)) + 1, 26) == Layer0.letterIndex(s.charAt(i)));
+        int[] best = new int[26];                                        // longest good run ending in each letter
+        for (int i = 0; i < n; i++) {
+            int c = Layer0.letterIndex(s.charAt(i));
+            best[c] = Layer0.max(Layer1.at(best, c), run[i]);
+        }
+        return (int) Layer1.sum(best);
+    }
+
+    // @problem 479 Largest Palindrome Product
+    // asks: the largest palindrome that is a product of two n-digit numbers, mod 1337.
+    // doubt: the divisor pairs are tried by hand from the largest n-digit factor down to the square root, because
+    // Layer2.divisors lists all divisors and is too slow for 16-digit palindromes.
+    public static int lc479LargestPalindromeProduct(int n) {
+        if (n == 1) return 9;
+        long upper = Layer1.smallestWithDigits(n + 1) - 1, lower = Layer1.smallestWithDigits(n);
+        for (long half = upper; half >= lower; half--) {
+            long pal = half * Layer1.smallestWithDigits(n + 1) + Layer2.reverseDigits(half);   // 2n digits, mirrored
+            for (long d = upper; d * d >= pal; d--)
+                if (Layer1.divides(d, pal)) return (int) Layer1.mod(pal, 1337);
+        }
+        return -1;
+    }
+
+    // @problem 483 Smallest Good Base
+    // asks: the smallest base in which a number is written with only 1s.
+    // doubt: geometricSum forms k^m, which overflows 64 bits for the largest bases, so the sum is built term by term,
+    // and the one candidate base for each length is the (m-1)-th root, so no search is needed.
+    public static String lc483SmallestGoodBase(String number) {
+        long n = Long.parseLong(number);
+        for (int m = 63; m >= 3; m--) {                                  // m ones; more ones mean a smaller base
+            long k = (long) Math.pow(n, 1.0 / (m - 1));
+            for (long cand = Layer0.max(2L, k - 1); cand <= k + 1; cand++) {
+                long sum = 1, term = 1;
+                for (int t = 1; t < m && sum < n; t++) {
+                    if (term > (n - sum) / cand) { sum = n + 1; break; }  // would pass n: stop before overflow
+                    term *= cand;
+                    sum += term;
+                }
+                if (sum == n) return String.valueOf(cand);
+            }
+        }
+        return String.valueOf(n - 1);                                    // two ones always work: 1 * (n - 1) + 1
+    }
+
+    // @problem 553 Optimal Division
+    // asks: where to put brackets in a chain of divisions so the value is as large as possible.
+    // doubt: the answer is text; no division with remainder is ever carried out.
+    public static String lc553OptimalDivision(int[] nums) {
+        StringBuilder out = new StringBuilder();
+        boolean wrap = nums.length > 2;                                  // divide the first by everything else divided out
+        Layer2.onePass(nums.length, 0, (written, i) -> {
+            out.append(Layer0.choose(i == 0, "", Layer0.choose(i == 1 && wrap, "/(", "/"))).append(nums[(int) i]);
+            return written + 1;
+        });
+        return wrap ? out.append(')').toString() : out.toString();
+    }
+
+    // @problem 564 Find the Closest Palindrome
+    // asks: the palindrome nearest to a number, not the number itself, the smaller one on a tie.
+    public static String lc564FindTheClosestPalindrome(String n) {
+        long num = Long.parseLong(n);
+        int len = n.length();
+        long half = Long.parseLong(n.substring(0, (len + 1) / 2));
+        boolean odd = Layer1.isOdd(len);
+        long[] cands = {Layer2.mirrorHalf(half, odd), Layer2.mirrorHalf(half + 1, odd), Layer2.mirrorHalf(half - 1, odd),
+                        Layer1.smallestWithDigits(len) - 1, Layer1.smallestWithDigits(len + 1) + 1};   // 99..9 and 10..01
+        long best = -1;
+        for (long c : cands) {
+            if (c == num || c < 0) continue;
+            int cmp = best < 0 ? -1 : Layer0.compare(Math.abs(c - num), Math.abs(best - num));
+            if (cmp < 0 || (cmp == 0 && c < best)) best = c;
+        }
+        return String.valueOf(best);
+    }
+
+    // @problem 591 Tag Validator
+    // asks: whether a piece of code is wrapped in one valid closed tag, with valid nested tags and data sections inside.
+    public static boolean lc591TagValidator(String code) {
+        Layer2.Stack<String> open = new Layer2.Stack<>();
+        int[] i = {0};
+        boolean[] ok = {code.length() > 0};
+        Layer2.simulate(() -> {                                          // one token per step
+            if (!ok[0] || i[0] >= code.length()) return false;
+            if (i[0] > 0 && open.isEmpty()) { ok[0] = false; return false; }   // text after the outer tag closed
+            if (code.startsWith("<![CDATA[", i[0])) {
+                int j = code.indexOf("]]>", i[0] + 9);
+                if (open.isEmpty() || j < 0) { ok[0] = false; return false; }
+                i[0] = j + 3;
+                return true;
+            }
+            if (code.startsWith("</", i[0])) {
+                int j = code.indexOf('>', i[0] + 2);
+                if (j < 0 || open.isEmpty() || !open.peek().equals(code.substring(i[0] + 2, j))) { ok[0] = false; return false; }
+                open.pop();
+                i[0] = j + 1;
+                return true;
+            }
+            if (code.charAt(i[0]) == '<') {
+                int j = code.indexOf('>', i[0] + 1);
+                String name = j < 0 ? "" : code.substring(i[0] + 1, j);
+                if (name.isEmpty() || name.length() > 9 || !name.chars().allMatch(Character::isUpperCase)) { ok[0] = false; return false; }
+                open.push(name);
+                i[0] = j + 1;
+                return true;
+            }
+            if (open.isEmpty()) { ok[0] = false; return false; }
+            i[0]++;
+            return true;
+        });
+        return ok[0] && open.isEmpty();
+    }
+
+    // @problem 630 Course Schedule III
+    // asks: the most courses you can finish, each with a length and a last day.
+    public static int lc630CourseScheduleIii(int[][] courses) {
+        List<int[]> byDeadline = Layer2.orderBySwapRule(Arrays.asList(courses), (a, b) -> a[1] < b[1]);   // swapping two out of deadline order never helps
+        PriorityQueue<Integer> taken = Layer1.maxHeap();
+        long time = 0;
+        for (int[] c : byDeadline) {
+            taken.add(c[0]);
+            time += c[0];
+            if (time > c[1]) time -= taken.poll();                      // drop the longest course taken so far
+        }
+        return taken.size();
+    }
 
     // @problem 1085 Sum of Digits in the Minimum Number (premium: number and title only)
 
@@ -766,6 +1427,28 @@ public class Layer2Problems {
         for (int k = 1; k <= 30; k++) { assert lc319BulbSwitcher(k) == Layer1.countWhere(k + 1, v -> v > 0 && Layer2.divisors(v).size() % 2 == 1); }
         assert lc330PatchingArray(new int[]{1, 3}, 6) == 1;
         assert lc330PatchingArray(new int[]{1, 5, 10}, 20) == 2;
+        assert lc371SumOfTwoIntegers(2, 3) == 5;
+        assert lc371SumOfTwoIntegers(-2, 3) == 1;
+        assert lc374GuessNumberHigherOrLower(10, g -> Integer.compare(6, g)) == 6;
+        assert Arrays.asList(1, 2, 3).contains(lc382LinkedListRandomNode(Layer1.list(1, 2, 3), new Random(3)));
+        assert Layer1.sum(lc384ShuffleAnArray(new int[]{1, 2, 3}, new Random(5))) == 6;
+        assert Arrays.toString(lc399EvaluateDivision(Arrays.asList(Arrays.asList("a", "b"), Arrays.asList("b", "c")), new double[]{2.0, 3.0}, Arrays.asList(Arrays.asList("a", "c"), Arrays.asList("b", "a"), Arrays.asList("a", "e"), Arrays.asList("x", "x")))).equals("[6.0, 0.5, -1.0, -1.0]");
+        assert lc415AddStrings("456", "77").equals("533");
+        assert lc415AddStrings("0", "0").equals("0");
+        assert Arrays.equals(lc498DiagonalTraverse(new int[][]{{1, 2, 3}, {4, 5, 6}, {7, 8, 9}}), new int[]{1, 2, 4, 7, 5, 3, 6, 8, 9});
+        assert lc502Ipo(2, 0, new int[]{1, 2, 3}, new int[]{0, 1, 1}) == 4;
+        assert lc507PerfectNumber(28);
+        assert !lc507PerfectNumber(1);
+        assert lc544OutputContestMatches(4).equals("((1,4),(2,3))");
+        assert lc592FractionAdditionAndSubtraction("-1/2+1/2").equals("0/1");
+        assert lc592FractionAdditionAndSubtraction("1/3-1/2").equals("-1/6");
+        assert lc598RangeAdditionIi(3, 3, new int[][]{{2, 2}, {3, 3}}) == 4;
+        assert lc598RangeAdditionIi(3, 3, new int[0][]) == 9;
+        assert lc605CanPlaceFlowers(new int[]{1, 0, 0, 0, 1}, 1);
+        assert !lc605CanPlaceFlowers(new int[]{1, 0, 0, 0, 1}, 2);
+        assert Arrays.equals(lc636ExclusiveTimeOfFunctions(2, Arrays.asList("0:start:0", "1:start:2", "1:end:5", "0:end:6")), new int[]{3, 4});
+        assert lc649Dota2Senate("RD").equals("Radiant");
+        assert lc649Dota2Senate("RDD").equals("Dire");
         assert lc7ReverseInteger(-123) == -321;
         assert lc7ReverseInteger(1534236469) == 0;
         assert Arrays.equals(Layer1.toArray(lc61RotateList(Layer1.list(1, 2, 3, 4, 5), 2)), new int[]{4, 5, 1, 2, 3});
@@ -774,12 +1457,49 @@ public class Layer2Problems {
         assert lc164MaximumGap(new int[]{10}) == 0;
         assert lc367ValidPerfectSquare(16);
         assert !lc367ValidPerfectSquare(14);
+        assert lc388LongestAbsoluteFilePath("dir\n\tsubdir1\n\tsubdir2\n\t\tfile.ext") == 20;
+        assert lc388LongestAbsoluteFilePath("a") == 0;
+        assert lc390EliminationGame(9) == 6;
+        assert lc390EliminationGame(1) == 1;
+        assert Arrays.asList(2, 3, 4).contains(lc398RandomPickIndex(new int[]{1, 2, 3, 3, 3}, 3, new Random(2)));
+        assert lc413ArithmeticSlices(new int[]{1, 2, 3, 4}) == 3;
+        assert lc413ArithmeticSlices(new int[]{1}) == 0;
+        assert lc414ThirdMaximumNumber(new int[]{2, 2, 3, 1}) == 1;
+        assert lc414ThirdMaximumNumber(new int[]{1, 2}) == 2;
+        assert lc441ArrangingCoins(8) == 3;
+        assert lc441ArrangingCoins(Integer.MAX_VALUE) == 65535;
+        assert ((Function<char[], String>) c -> new String(c, 0, lc443StringCompression(c))).apply("aabbccc".toCharArray()).equals("a2b2c3");
+        assert ((Function<char[], String>) c -> new String(c, 0, lc443StringCompression(c))).apply("abbbbbbbbbbbb".toCharArray()).equals("ab12");
+        assert lc477TotalHammingDistance(new int[]{4, 14, 2}) == Layer2.hamming(4, 14) + Layer2.hamming(4, 2) + Layer2.hamming(14, 2);
+        assert lc481MagicalString(6) == 3;
+        assert lc481MagicalString(1) == 1;
+        assert lc485MaxConsecutiveOnes(new int[]{1, 1, 0, 1, 1, 1}) == 3;
+        assert Arrays.equals(lc492ConstructTheRectangle(37), new int[]{37, 1});
+        assert Arrays.equals(lc492ConstructTheRectangle(122122), new int[]{427, 286});
+        assert lc495TeemoAttacking(new int[]{1, 2}, 2) == 3;
+        assert lc495TeemoAttacking(new int[]{1, 4}, 2) == 4;
+        assert lc522LongestUncommonSubsequenceIi(new String[]{"aba", "cdc", "eae"}) == 3;
+        assert lc522LongestUncommonSubsequenceIi(new String[]{"aaa", "aaa", "aa"}) == -1;
+        assert lc524LongestWordInDictionaryThroughDeleting("abpcplea", Arrays.asList("ale", "apple", "monkey", "plea")).equals("apple");
+        assert lc540SingleElementInASortedArray(new int[]{1, 1, 2, 3, 3, 4, 4, 8, 8}) == 2;
+        assert lc540SingleElementInASortedArray(new int[]{1, 1, 2}) == 2;
+        assert lc648ReplaceWords(Arrays.asList("cat", "bat", "rat"), "the cattle was rattled by the battery").equals("the cat was rat by the bat");
         assert z73[0][1] == 0 && z73[1][1] == 1;
         assert lc74SearchA2dMatrix(new int[][]{{1, 3, 5, 7}, {10, 11, 16, 20}}, 11);
         assert !lc74SearchA2dMatrix(new int[][]{{1, 3}}, 4);
         assert lc134GasStation(new int[]{1, 2, 3, 4, 5}, new int[]{3, 4, 5, 1, 2}) == 3;
         assert lc134GasStation(new int[]{2, 3, 4}, new int[]{3, 4, 3}) == -1;
         assert Arrays.equals(Layer1.toArray(lc147InsertionSortList(Layer1.list(4, 2, 1, 3))), new int[]{1, 2, 3, 4});
+        assert lc392IsSubsequence("abc", "ahbgdc");
+        assert !lc392IsSubsequence("axc", "ahbgdc");
+        assert Arrays.equals(lc506RelativeRanks(new int[]{10, 3, 8, 9, 4}), new String[]{"Gold Medal", "5", "Bronze Medal", "Silver Medal", "4"});
+        assert lc537ComplexNumberMultiplication("1+-1i", "1+-1i").equals("0+-2i");
+        assert lc565ArrayNesting(new int[]{5, 4, 0, 3, 1, 6, 2}) == 4;
+        assert lc633SumOfSquareNumbers(5);
+        assert lc633SumOfSquareNumbers(8);
+        assert !lc633SumOfSquareNumbers(3);
+        assert Arrays.equals(lc667BeautifulArrangementIi(3, 2), new int[]{1, 3, 2});
+        assert Arrays.equals(lc667BeautifulArrangementIi(3, 1), new int[]{1, 2, 3});
         assert lc65ValidNumber("-90E3");
         assert lc65ValidNumber("3.");
         assert !lc65ValidNumber("1e");
@@ -798,5 +1518,35 @@ public class Layer2Problems {
         assert lc318MaximumProductOfWordLengths(new String[]{"abcw", "baz", "foo", "bar", "xtfn", "abcdef"}) == 16;
         assert lc335SelfCrossing(new int[]{2, 1, 1, 2});
         assert !lc335SelfCrossing(new int[]{1, 2, 3, 4});
+        assert lc396RotateFunction(new int[]{4, 3, 2, 6}) == 26;
+        assert lc397IntegerReplacement(8) == 3;
+        assert lc397IntegerReplacement(7) == 4;
+        assert lc397IntegerReplacement(Integer.MAX_VALUE) == 32;
+        assert Arrays.deepEquals(lc406QueueReconstructionByHeight(new int[][]{{7, 0}, {4, 4}, {7, 1}, {5, 0}, {6, 1}, {5, 2}}), new int[][]{{5, 0}, {7, 0}, {5, 2}, {6, 1}, {4, 4}, {7, 1}});
+        assert lc420StrongPasswordChecker("a") == 5;
+        assert lc420StrongPasswordChecker("aA1") == 3;
+        assert lc420StrongPasswordChecker("1337C0d3") == 0;
+        assert lc420StrongPasswordChecker("aaa111") == 2;
+        assert lc420StrongPasswordChecker("aaaaaaaaaaaaaaaaaaaaa") == 7;
+        assert lc453MinimumMovesToEqualArrayElements(new int[]{1, 2, 3}) == 3;
+        assert lc463IslandPerimeter(new int[][]{{0, 1, 0, 0}, {1, 1, 1, 0}, {0, 1, 0, 0}, {1, 1, 0, 0}}) == 16;
+        assert lc467UniqueSubstringsInWraparoundString("zab") == 6;
+        assert lc467UniqueSubstringsInWraparoundString("cac") == 2;
+        assert lc479LargestPalindromeProduct(2) == 987;
+        assert lc479LargestPalindromeProduct(1) == 9;
+        assert lc483SmallestGoodBase("13").equals("3");
+        assert lc483SmallestGoodBase("4681").equals("8");
+        assert lc483SmallestGoodBase("1000000000000000000").equals("999999999999999999");
+        assert lc553OptimalDivision(new int[]{1000, 100, 10, 2}).equals("1000/(100/10/2)");
+        assert lc553OptimalDivision(new int[]{2, 3}).equals("2/3");
+        assert lc564FindTheClosestPalindrome("123").equals("121");
+        assert lc564FindTheClosestPalindrome("1").equals("0");
+        assert lc564FindTheClosestPalindrome("99").equals("101");
+        assert lc564FindTheClosestPalindrome("10").equals("9");
+        assert lc591TagValidator("<DIV>This is the first line <![CDATA[<div>]]></DIV>");
+        assert !lc591TagValidator("<A></A><B></B>");
+        assert !lc591TagValidator("<DIV>  unmatched <  </DIV>");
+        assert !lc591TagValidator("<A>  <B> </A>   </B>");
+        assert lc630CourseScheduleIii(new int[][]{{100, 200}, {200, 1300}, {1000, 1250}, {2000, 3200}}) == 3;
     }
 }

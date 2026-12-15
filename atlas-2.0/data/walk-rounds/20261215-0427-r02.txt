@@ -1,0 +1,26 @@
+# Duet walk session 2, round 2: grids, overlapping stretches, the slow and fast finger, and the first sort (merge sort, grounded on recursion and merging)
+BLOCK new:recursion | recursion | technique | I-L0013 I-L0009 I-L0022 | the smallest case is answered directly, any other case calls the same steps on a smaller input, and induction shows every size gets answered | A procedure that solves a problem by calling itself on smaller versions of it, until a case small enough to answer at once.
+MEANS I-A0019 | Merge two sorted rows into one sorted row: keep a finger in each and always write out the smaller of the two items they point at; filling from the back lets it run in place.
+KIND I-A0019 | technique
+DECOMPOSE I-A0019 | I-L0032 I-L0005 | one finger walks each row, and the compare decides which finger writes and moves next
+MEANS I-A0084 | Sort a row by cutting it in half, sorting each half the same way, then merging the two sorted halves; it takes about n log n steps.
+KIND I-A0084 | technique
+REVISE I-A0084 | I-A0019 new:recursion I-L0045 | the middle box splits the row, each half is sorted by a recursive call, and the two sorted halves are merged | merging alone does not sort anything; the halving and the recursive calls on each half are what make it a sort
+MEANS I-A0002 | Walk two fingers the same way at different paces: the fast one visits every place and the slow one moves only when a rule says, so the slow one marks where to write or a midpoint.
+KIND I-A0002 | technique
+DECOMPOSE I-A0002 | I-L0032 I-L0045 | two positions move in the same direction, the fast one every step and the slow one only when the rule allows
+MEANS I-A0004 | Push all zeros to the end in place: the fast finger reads every item and each non-zero is written at the slow finger, which then steps on; the rest is filled with zeros.
+KIND I-A0004 | technique
+BLOCK new:intervals-overlap | intervals overlap | idea | I-L0005 I-L0010 | two stretches overlap exactly when each one starts no later than the other ends | Two stretches on a line share a point exactly when neither ends before the other begins.
+PROBLEM 2319 | I-L0044 | constraint | I-L0045 I-L0010 | high | a box is on a diagonal when its row equals its column or they add to n minus 1; check each box against that rule
+PROBLEM 2373 | I-L0042 | structure | I-L0044 | high | for each 3 by 3 window of the grid keep the largest value
+PROBLEM 2432 | I-L0042 | constraint | I-L0002 | high | a task's length is its end time minus the end before it; keep the longest, and on a tie the smaller id
+PROBLEM 2446 | new:intervals-overlap | anchor | I-L0005 | high | times are fixed-width text, so comparing them as strings orders them correctly
+PROBLEM 2460 | I-A0004 | combo | I-L0028 | high | first double an item and zero its equal neighbour, left to right; then push the zeros to the end
+PROBLEM 2500 | I-A0084 | combo | I-L0042 I-L0044 | high | sort each row, then add up the largest value of each column; any sort works, merge sort is the grounded one
+PROBLEM 2515 | I-L0042 | constraint | I-L0045 I-L0002 | high | the distance on a circle is the smaller of the plain gap and n minus the gap; keep the smallest over matching words
+PROBLEM 2535 | I-L0027 | combo | I-L0033 | high | add up the items, add up all their digits, and take the difference
+PROBLEM 2553 | I-L0027 | anchor | I-L0032 | high | peel each number's digits and lay them out in the order they are written
+PROBLEM 2639 | I-L0042 | structure | I-L0044 I-L0027 | high | a number's width is how many digits it has, plus one for a minus sign; keep the widest per column
+PROBLEM 2643 | I-L0042 | structure | I-L0044 I-L0033 | high | count the ones in each row and keep the row with the most, the earliest on a tie
+PROBLEM 2717 | I-L0045 | constraint | I-L0002 I-L0005 | high | moving 1 to the front and n to the back costs their distances to the ends, less one when they must cross

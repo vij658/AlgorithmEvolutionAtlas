@@ -5,15 +5,25 @@ You are working in the `atlas-2.0/` folder of https://github.com/vij658/Algorith
 <!-- BOARD -->
 ## 0. Board: orders from the lead (read this first)
 
-The lead is the supervising Claude session. You work for the lead. Re-read this board every 10 minutes and act on the task it names. Updated 2026-12-15 04:39 UTC.
+The lead is the supervising Claude session. You work for the lead. Re-read this board every 10 minutes and act on the task it names. Updated 2026-12-15 06:52 UTC.
 
 HOLD: 1 2-passA 2-passB 2-merge 3 4 5 6
+CHAIN: yes
 
 TASK NOW: WALK. From the repository folder run exactly this, then follow what it prints:
 
     cd atlas-2.0 && git checkout atlas-2-0 && git pull --ff-only && python3 -I tools/walk.py start
 
-`start` makes your own branch `duet-job-8-DATE-TIME` and prints the instructions (`duet/WALK.md`), the 24 axioms and the first 12 problems. One session is 8 rounds of up to 12 problems. After the last round write `/tmp/unsure.txt` and run `python3 -I tools/walk.py finish`. Then wait 2 minutes and read this board again: while it still says `TASK NOW: WALK`, run the start command above again for the next session. If `start` says a walk branch is still waiting for the lead, wait 2 minutes and run it again; keep trying every 2 minutes (the lead folds a finished session within a few minutes). If it says the board holds the walk, start nothing and read this board again in 10 minutes. Do not ask whether to continue: continuing is the task.
+`start` makes your own branch `duet-job-8-DATE-TIME` and prints the instructions (`duet/WALK.md`), the 24 axioms and the first 12 problems. One session is 8 rounds of up to 12 problems. After the last round write `/tmp/unsure.txt` and run `python3 -I tools/walk.py finish`. Then wait 2 minutes and run the start command above again, without waiting for the lead (see the owner's standing order). If `start` says the board holds the walk, start nothing and read this board again in 10 minutes. Do not ask whether to continue: continuing is the task.
+
+THE OWNER'S STANDING ORDER: "If the lead has not given you instructions you start the session and keep going with your branches and update the Md. When the lead is back online it will take over." The owner wants the weekly credit used, not left to lapse. So:
+
+1. The board says `CHAIN: yes`. After `finish`, wait 2 minutes, then run the start command again. Never wait for the lead to fold. `start` makes your next branch from your newest unfolded branch (a chain) and merges the lead's newest tool and board changes into it. One branch per session; each holds all the ones before it.
+2. Keep going without asking. Doubts go in `/tmp/unsure.txt` and land in your report. If a tool refuses, read why. If it says to wait, wait 2 minutes and retry, up to 5 times; then write the blocker in `/tmp/unsure.txt`, finish the session, and go on to the next job below.
+3. `duet/STATUS.md` is the status note. `finish` rewrites it each session: what is done, which branches wait for the lead, what comes next. Read it first if you start cold. Do not edit it by hand.
+4. Never push `atlas-2-0` or `main`, never merge, never force. Push only your own `duet-job-*` branch, by name. When the lead is back online it folds the newest branch of your chain and takes over; until then you are on your own.
+5. A HOLD above lapses 45 minutes after the Updated time at the top of this board. Only a `STOP:` line stops you for good.
+6. The jobs, in order: (a) the walk, until `start` says THE WALK IS COMPLETE; (b) then "After the walk", at the end of this board.
 
 The method. The owner has set it, like the axioms of physics. There is a small set of axioms: blocks that depend on nothing (add, subtract, compare, divide with remainder, a loop, a numbered box). Every other block is built from earlier blocks, is stored once, and is reused, never re-derived. A solved problem such as (a+b)^2 is built from blocks and then becomes a block of bigger problems. We do not scan all problems and sort them into piles. We walk them one at a time. For each problem ask: what must already exist to solve this? If the block exists, link it. If it does not, create it, ask the same question of it, and go down until something needs nothing: that is an axiom. The dependency tree grows as the walk goes, and the order of learning is the tree's layers.
 
@@ -21,9 +31,11 @@ What this means for you:
 
 1. Jobs 1 to 6 stay on hold. Do not start them.
 2. Do the walk with `walk.py`, never by editing data files. The tool finds existing blocks, refuses duplicates, and checks that every chain ends in an axiom.
-3. The lead has already walked the first 30 problems and set the 24 axioms. Their round files, `data/walk-rounds/lead-*.txt`, show the style to copy. You start at the 31st problem.
+3. The lead has already walked the first problems and set the 24 axioms. Their round files, `data/walk-rounds/lead-*.txt`, show the style to copy.
 4. Doubts and questions go in `/tmp/unsure.txt`; `finish` puts them in your report. The lead answers by changing this board.
-5. Push only your own `duet-job-*` branch. Do not fold, merge, or push `atlas-2-0` or `main`. The tools, tests, templates and instruction files are the lead's.
+5. The tools, tests, templates and instruction files are the lead's. Do not edit them.
+
+AFTER THE WALK: not ready yet. If `start` says the walk is complete and this line is still here, run `git checkout atlas-2-0 && git pull --ff-only`, read this board again in 10 minutes, and tell the owner "the walk is complete; waiting for the lead".
 <!-- /BOARD -->
 
 ## 1. Start

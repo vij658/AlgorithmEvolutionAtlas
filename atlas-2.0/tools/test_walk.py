@@ -6,10 +6,12 @@ local bare repository standing in for GitHub.
   python3 -I tools/test_walk.py            run all
   python3 -I tools/test_walk.py -k cycle   run the tests whose name contains "cycle"
 """
+import datetime
 import csv
 import hashlib
 import importlib.util
 import json
+import os
 import pathlib
 import re
 import shutil
@@ -42,6 +44,8 @@ def copy_atlas(d):
         wr.writeheader()
         wr.writerows(rows)
     shutil.rmtree(d / 'data' / 'walk-rounds', ignore_errors=True)
+    board = d / 'AGENTS.md'                                              # the real board allows chaining; each test says so itself when it needs it
+    board.write_text(re.sub(r'^CHAIN:.*\n', '', board.read_text(encoding='utf8'), flags=re.M), encoding='utf8')
     for old in (d / 'duet' / 'reports').glob('job-8-*.md'):                # reports of real sessions are not part of a test's start
         old.unlink()
 
@@ -475,6 +479,8 @@ def the_board_can_hold_the_walk_and_a_walk_cannot_start_off_its_branch_or_apply_
     agents = atlas / 'AGENTS.md'
     t = agents.read_text(encoding='utf8')
     assert 'HOLD:' in t
+    now = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d %H:%M')
+    t = re.sub(r'Updated \d{4}-\d\d-\d\d \d\d:\d\d UTC', f'Updated {now} UTC', t)
     agents.write_text(re.sub(r'^HOLD:.*$', 'HOLD: 1 8', t, count=1, flags=re.M), encoding='utf8')
     rc, out = walk(atlas, 'start')
     assert rc == 1 and 'on hold by the lead' in out, out
@@ -529,6 +535,57 @@ def rounds_stop_after_eight_and_a_chain_is_allowed_only_when_the_board_says_so()
     assert rc == 0 and 'allows chaining' in out and br in out, out
     rc, out = walk(atlas, 'apply', put(base, 'rn.txt', f"PROBLEM {q[8]['id']} | {z1} | anchor | | high | x\n"))
     assert rc == 0 and 'round 1 of 8' in out, out
+
+
+@test
+def a_hold_lapses_when_the_board_is_old_and_a_stop_never_lapses():
+    work, atlas, remote, (z1, z2, z3), base = protocol()
+    agents = atlas / 'AGENTS.md'
+    t = agents.read_text(encoding='utf8')
+    old_stamp = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(minutes=90)).strftime('%Y-%m-%d %H:%M')
+    t = re.sub(r'Updated \d{4}-\d\d-\d\d \d\d:\d\d UTC', f'Updated {old_stamp} UTC', t)
+    held = re.sub(r'^HOLD:.*$', 'HOLD: 1 8', t, count=1, flags=re.M)
+    agents.write_text(re.sub(r'^(HOLD:.*)$', r'\1\nSTOP: all', held, count=1, flags=re.M), encoding='utf8')
+    rc, out = walk(atlas, 'start')
+    assert rc == 1 and 'owner has stopped the walk' in out, out               # only the owner's stop is for good
+    agents.write_text(held, encoding='utf8')
+    git(work, 'commit', '-q', '-am', 'a hold the lead left behind')
+    rc, out = walk(atlas, 'start')
+    assert rc == 0 and 'Branch duet-job-8-' in out, out                       # the lead went away and left a hold: Duet goes on
+
+
+@test
+def a_walk_branch_the_lead_has_left_unfolded_for_a_while_is_continued_without_asking():
+    work, atlas, remote, (z1, z2, z3), base = protocol()
+    assert walk(atlas, 'start')[0] == 0
+    br = git(work, 'rev-parse', '--abbrev-ref', 'HEAD')
+    easy = queue(atlas, 'Easy')[:2]
+    assert walk(atlas, 'apply', put(base, 'r.txt', f"PROBLEM {easy[0]['id']} | {z1} | anchor | | high | x\n"))[0] == 0
+    assert walk(atlas, 'finish', '--unsure', unsure(base))[0] == 0
+    git(work, 'checkout', '-q', 'atlas-2-0')
+    rc, out = walk(atlas, 'start')
+    assert rc == 1 and 'has not been folded in by the lead yet' in out, out   # a lead that is only a minute late is waited for
+    old = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(minutes=40)).strftime('%Y-%m-%dT%H:%M:%S+0000')
+    env = dict(os.environ, GIT_COMMITTER_DATE=old, GIT_AUTHOR_DATE=old)
+    subprocess.run(['git', '-C', str(work), 'checkout', '-q', br], check=True)
+    subprocess.run(['git', '-C', str(work), 'commit', '-q', '--amend', '--no-edit', '--date', old], check=True, env=env)
+    subprocess.run(['git', '-C', str(work), 'push', '-q', '-f', 'origin', f'{br}:{br}'], check=True)       # a test remote, never the real one
+    git(work, 'checkout', '-q', 'atlas-2-0')
+    rc, out = walk(atlas, 'start')
+    assert rc == 0 and 'is away' in out and br in out and 'Never push atlas-2-0 or main' in out, out
+    br2 = git(work, 'rev-parse', '--abbrev-ref', 'HEAD')
+    assert br2 != br and git(work, 'merge-base', '--is-ancestor', br, br2, ok=True) is not None
+    git(work, 'checkout', '-q', 'atlas-2-0')                                   # the lead changes an instruction file while the chain runs
+    (atlas / 'duet' / 'LEAD-NOTES.md').write_text('a note from the lead\n', encoding='utf8')
+    git(work, 'add', '-A')
+    git(work, 'commit', '-q', '-m', 'lead note')
+    git(work, 'push', '-q', 'origin', 'atlas-2-0:atlas-2-0')
+    git(work, 'branch', '-q', '-D', br2)
+    rc, out = walk(atlas, 'start')
+    assert rc == 0 and 'were merged into this chain' in out and (atlas / 'duet' / 'LEAD-NOTES.md').exists(), out
+    br2 = git(work, 'rev-parse', '--abbrev-ref', 'HEAD')
+    rc, out = walk(atlas, 'apply', put(base, 'r2.txt', f"PROBLEM {easy[1]['id']} | {z1} | anchor | | high | y\n"))
+    assert rc == 0, out
 
 
 def main():

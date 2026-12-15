@@ -52,6 +52,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import atlas  # noqa: E402
 import check_job  # noqa: E402
+import status_md  # noqa: E402
 
 ROOT = HERE.parent
 BASE = 'atlas-2-0'
@@ -70,6 +71,8 @@ MAX_GLUE = 140
 MAX_NAME = 60
 ROUNDS_PER_SESSION = 8
 NEXT_N = 12
+HOLD_MAX_MIN = 45        # a HOLD on the walk lapses this many minutes after the board was last updated: a lead who has gone away cannot strand Duet
+LEAD_PATIENCE_MIN = 12   # an unfolded walk branch older than this means the lead is away: the next walk continues from it (a chain)
 BLOCK_CATEGORY = ('0', 'Building blocks')
 NEAR = 0.60                 # word overlap (Jaccard) at which a new block is refused unless the line says it is distinct
 
@@ -967,10 +970,27 @@ def board():
         return '', {}
     keys = {}
     for ln in m.group(1).splitlines():
-        mm = re.match(r'(HOLD|CHAIN):\s*(.*)$', ln)
+        mm = re.match(r'(HOLD|CHAIN|STOP):\s*(.*)$', ln)
         if mm:
             keys[mm.group(1)] = mm.group(2).split()
     return m.group(1).strip(), keys
+
+
+def board_age_min(text):
+    """Minutes since the board's `Updated YYYY-MM-DD HH:MM UTC` stamp, or None when it has no stamp."""
+    m = re.search(r'Updated (\d{4}-\d\d-\d\d) (\d\d):(\d\d) UTC', text)
+    if not m:
+        return None
+    then = datetime.datetime.strptime(f'{m.group(1)} {m.group(2)}:{m.group(3)}', '%Y-%m-%d %H:%M').replace(tzinfo=datetime.timezone.utc)
+    return (datetime.datetime.now(datetime.timezone.utc) - then).total_seconds() / 60
+
+
+def lead_is_away(pending):
+    """True when the newest unfolded walk branch has waited longer than the lead normally takes to fold it."""
+    if not pending:
+        return False
+    t = git('log', '-1', '--format=%ct', pending[-1], ok=True).strip()
+    return bool(t) and (datetime.datetime.now(datetime.timezone.utc).timestamp() - int(t)) / 60 > LEAD_PATIENCE_MIN
 
 
 def unfolded_walk_branches():
@@ -984,7 +1004,10 @@ def unfolded_walk_branches():
 def cmd_start(a):
     text, keys = board()
     hold = set(keys.get('HOLD', []))
-    if KEY in hold or 'all' in hold:
+    age = board_age_min(text)
+    if keys.get('STOP') and any(k in ('all', KEY) for k in keys['STOP']):
+        die('The owner has stopped the walk (STOP on the board). Do no work. Tell the owner: "the walk is stopped".')
+    if (KEY in hold or 'all' in hold) and (age is None or age < HOLD_MAX_MIN):
         die('The walk is on hold by the lead. Do no work. Read the board in AGENTS.md (section 0) and tell the owner: "the walk is on hold".')
     cur = current_branch()
     if BRANCH_RE.fullmatch(cur):
@@ -998,9 +1021,10 @@ def cmd_start(a):
         pending = unfolded_walk_branches()
         base_ref = f'origin/{BASE}'
         if pending:
-            if 'yes' in keys.get('CHAIN', []):
+            if 'yes' in keys.get('CHAIN', []) or lead_is_away(pending):
                 base_ref = pending[-1]
-                print(f'The lead allows chaining: this walk continues from {base_ref.split("/", 1)[1]}.\n')
+                print(('The lead allows chaining' if 'yes' in keys.get('CHAIN', []) else f'The lead has not folded for over {LEAD_PATIENCE_MIN} minutes, so it is away; the owner said to keep going')
+                      + f': this walk continues from {base_ref.split("/", 1)[1]}. Never push {BASE} or main; the lead folds the chain when it is back.\n')
             else:
                 die('A walk branch has not been folded in by the lead yet: ' + ', '.join(p.split('/', 1)[1] for p in pending)
                     + '. Wait for the lead (it takes a few minutes), then start again. Two walks at once would give two blocks the same id.')
@@ -1012,6 +1036,19 @@ def cmd_start(a):
             k += 1
             br = f'duet-job-8-{stamp}-r{k}'
         git('checkout', '-q', '-b', br, base_ref)
+        if base_ref != f'origin/{BASE}' and not git_ok('merge-base', '--is-ancestor', f'origin/{BASE}', 'HEAD'):
+            m = subprocess.run(['git', '-C', str(ROOT), *ident(), 'merge', '--no-ff', '-q', '-m', f'Bring {BASE} into the chain', f'origin/{BASE}'], capture_output=True, text=True)
+            if m.returncode:
+                git('merge', '--abort', ok=True)
+                print(f"Note: the lead's newest changes on {BASE} would not merge into the chain cleanly, so the chain goes on without them. The lead sorts it out at the fold.\n")
+            else:
+                print(f"The lead's newest changes on {BASE} (tools, board, instructions) were merged into this chain, so you work with the current rules.\n")
+        if not Walk().queue():
+            git('checkout', '-q', BASE)
+            git('branch', '-q', '-D', br, ok=True)
+            print('THE WALK IS COMPLETE: every algorithm problem is walked. Do not start another walk. Read the board in AGENTS.md (section 0) for what comes next '
+                  'and do that; if it names nothing, write one line to duet/STATUS.md through the road tool if it exists, and tell the owner "the walk is complete".')
+            return 0
         print(f'Branch {br}, made from {base_ref}. You may change only data/ideas.csv, data/placements.csv, data/pipeline.csv, data/walk-rounds/ and your report.\n')
     if text:
         print("BOARD (the lead's orders; they come before anything below)\n" + text + '\n')
@@ -1100,7 +1137,18 @@ def cmd_finish(a):
     rp = ROOT / rel
     rp.parent.mkdir(parents=True, exist_ok=True)
     rp.write_text('\n'.join(lines) + '\n', encoding='utf8')
-    git('add', '--', rel, *FILES, ROUNDS_DIR, ok=True)
+    left = len(w.queue())
+    pend = [b.split('/', 1)[1] for b in unfolded_walk_branches() if b.split('/', 1)[1] != br] + [br]
+    status_md.put(ROOT, 'walk', '\n'.join([
+        '## The walk', '',
+        f'- {len(w.walked)} algorithm problems walked, {left} to go; {len(w.ideas)} ideas in the registry. This session: +{len(new_probs)} problems, +{len(new_blocks)} new blocks.',
+        '- ' + ('The walk is COMPLETE: the next job is the road (see the board).' if not left else 'The walk goes on: start again; the tool continues from the newest branch below if the lead has not folded it.'), '',
+        '### Branches the lead has not folded yet (oldest first; the newest holds all the ones before it)', ''] + [f'- `{b}`' for b in pend] + ['',
+        '### For the lead when it is back', '',
+        f'1. Review the newest branch: `python3 -I tools/check_job.py 8 origin/atlas-2-0 origin/{br} --fetch` and `python3 -I tools/walk.py review --head origin/{br}`.',
+        '2. Fold it in (`git merge --no-ff`), run `walk.py check` and `atlas.py gate --all`, rebuild the tree page, push `atlas-2-0` by name.',
+        '3. The doubts are in the "Least sure of" tables of `duet/reports/job-8-*.md`. Answer them with `REVISE` or `--redo` rounds.']), br)
+    git('add', '--', rel, 'duet/STATUS.md', *FILES, ROUNDS_DIR, ok=True)
     if subprocess.run(['git', '-C', str(ROOT), 'diff', '--cached', '--quiet']).returncode:
         git(*ident(), 'commit', '-q', '-m', f'walk: report for {br}')
     ok, msg = push_branch(br)

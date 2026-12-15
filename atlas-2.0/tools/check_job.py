@@ -48,7 +48,7 @@ ALLOWED = {
 
 
 # The walk runs through tools/walk.py, not tools/job.py, so it is kept out of ALLOWED (which job.py reads as its list of jobs).
-OTHER = {'8': ['data/ideas.csv', 'data/placements.csv', 'data/walk-rounds/*.txt', LEDGER]}
+OTHER = {'8': ['data/ideas.csv', 'data/placements.csv', 'data/walk-rounds/*.txt', 'duet/STATUS.md', LEDGER]}
 
 
 def allowed(key, path):

@@ -185,7 +185,7 @@ I-A0183,Postorder traversal,technique,5,Trees,Tree Traversals & Recursion,D03:A1
 I-A0184,Level order traversal,technique,5,Trees,Tree Traversals & Recursion,D03:A1000-0184,I-W0006|I-L0050,take one level's nodes off the queue together and put their children on for the next level,,"Visit a tree one level at a time from the top: a queue holds the current level, and its nodes' children form the next one."
 I-A0185,Zigzag level order,technique,5,Trees,Tree Traversals & Recursion,D03:A1000-0185,I-A0184,,,"Level order that reads every other level from right to left, by reversing those levels or filling them from the back."
 I-A0186,Morris traversal,unknown,5,Trees,Tree Traversals & Recursion,D03:A1000-0186,I-A0181,,,
-I-A0187,Iterative traversal with stack,unknown,5,Trees,Tree Traversals & Recursion,D03:A1000-0187,I-A0181,,,
+I-A0187,Iterative traversal with stack,technique,5,Trees,Tree Traversals & Recursion,D03:A1000-0187,I-A0181,,,"Walk a tree without recursion by keeping the path in your own stack: push nodes going left, pop one to visit, then turn to its right child."
 I-A0188,Vertical order traversal,technique,5,Trees,Tree Traversals & Recursion,D03:A1000-0188,I-A0184,,,"List a tree's nodes column by column from left to right, each column from top to bottom, by giving every node a column and a row while walking it."
 I-A0189,Boundary traversal,unknown,5,Trees,Tree Traversals & Recursion,D03:A1000-0189,I-A0182,,,
 I-A0190,Right side view,technique,5,Trees,Tree Traversals & Recursion,D03:A1000-0190,I-A0184,,,The value seen from the right at each level of a binary tree: run level order and keep the last node of every level.
@@ -211,7 +211,7 @@ I-A0209,Build from inorder and postorder,unknown,5,Trees,BST & Construction,D03:
 I-A0210,Build BST from preorder,unknown,5,Trees,BST & Construction,D03:A1000-0210,I-A0182|I-A0201,"Consume preorder keys once, using value bounds to decide where each subtree ends",,
 I-A0211,Serialize and deserialize tree,technique,5,Trees,BST & Construction,D03:A1000-0211,I-A0182,,,"Turn a binary tree into a line of text and back: write it in preorder with a marker for each missing child, and read it back in the same order."
 I-A0212,Recover BST swapped nodes,unknown,5,Trees,BST & Construction,D03:A1000-0212,I-A0203,,,
-I-A0213,BST iterator,unknown,5,Trees,BST & Construction,D03:A1000-0213,I-A0187|I-A0201,hold the left edge of the tree on a stack so each next call yields the following key in order,,
+I-A0213,BST iterator,problem,5,Trees,BST & Construction,D03:A1000-0213,I-A0187|I-A0201,hold the left edge of the tree on a stack so each next call yields the following key in order,,"Hand out a search tree's values in sorted order one at a time, keeping only the left spine of what is still to come on a stack."
 I-A0214,Two sum in BST,technique,5,Trees,BST & Construction,D03:A1000-0214,I-A0213|I-A0001,Forward and reverse BST iterators act as two pointers over the sorted keys,,Find whether two keys in a search tree add up to a target: walk the keys in order from both ends at once and move the end that the sum says to move.
 I-A0215,Range sum of BST,problem,5,Trees,BST & Construction,D03:A1000-0215,I-A0201,,,The sum of BST values inside a range: walk the tree but skip a whole side when its values all fall outside the range.
 I-A0216,Trim BST,unknown,5,Trees,BST & Construction,D03:A1000-0216,I-A0201,,,
@@ -347,7 +347,7 @@ I-A0345,Edmonds-Karp,unknown,6,Graphs,SCC & Network Flow,D03:A1000-0345,I-A0344|
 I-A0346,Dinic's algorithm,unknown,6,Graphs,SCC & Network Flow,D03:A1000-0346,I-A0344|I-A0263,Build a BFS level graph and push a blocking flow through it each phase,,
 I-A0347,Push-relabel,unknown,6,Graphs,SCC & Network Flow,D03:A1000-0347,I-A0344,,,
 I-A0348,Min-cut from max-flow,unknown,6,Graphs,SCC & Network Flow,D03:A1000-0348,I-A0344,,,
-I-A0349,Bipartite matching (Kuhn),unknown,6,Graphs,SCC & Network Flow,D03:A1000-0349,I-A0261|I-A0268,from each unmatched left node search for an alternating path and flip it when it reaches an unmatched right node,,
+I-A0349,Bipartite matching (Kuhn),technique,6,Graphs,SCC & Network Flow,D03:A1000-0349,I-A0261|I-A0268,from each unmatched left node search for an alternating path and flip it when it reaches an unmatched right node,,"Pair nodes on two sides as much as possible: for each left node, look by DFS for a path that frees a partner by re-pairing others, and take it when found."
 I-A0350,Hopcroft-Karp,unknown,6,Graphs,SCC & Network Flow,D03:A1000-0350,I-A0349|I-A0263,Use a BFS layering to find many shortest augmenting paths in each phase,,
 I-A0351,Hungarian algorithm,unknown,6,Graphs,SCC & Network Flow,D03:A1000-0351,I-A0349,,,
 I-A0352,Min-cost max-flow,unknown,6,Graphs,SCC & Network Flow,D03:A1000-0352,I-A0344|I-A0283,"Augment along the cheapest residual path each time, found with Bellman-Ford or potentials",,

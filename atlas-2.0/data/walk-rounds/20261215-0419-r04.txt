@@ -1,0 +1,13 @@
+# Duet walk session 1, round 4: newer Easy number problems, mostly digits and remainders
+PROBLEM 3492 | I-L0004 | anchor | I-L0003 I-L0005 | high | the deck holds n times n containers and the weight limit allows maxWeight div w: take the smaller
+PROBLEM 3512 | I-L0033 | constraint | I-L0004 | high | each step lowers the sum by one, so the steps needed are the sum's remainder by k
+PROBLEM 3516 | I-L0005 | anchor | I-L0002 | high | compare the two distances to z; equal distances give 0
+PROBLEM 3560 | I-L0005 | anchor | I-L0002 I-L0003 I-L0009 | medium | a log longer than k is cut once into k and the rest, costing their product; logs that fit cost nothing
+PROBLEM 3602 | I-L0027 | constraint | I-L0017 I-L0003 | high | write n squared in base 16 and n cubed in base 36 by peeling remainders, with letters for digits past nine, then join the two
+PROBLEM 3622 | I-L0027 | combo | I-L0040 I-L0025 | high | one peel of the digits gives both the sum and the product; test whether their total divides n
+PROBLEM 3658 | I-A0741 | combo | I-W0005 | high | the first n odd numbers sum to n squared and the first n even ones to n(n+1), so the gcd is n
+PROBLEM 3697 | I-L0027 | anchor | I-L0018 | high | each non-zero digit times its power of ten is one part; list the parts from the largest place down
+PROBLEM 3745 | I-L0042 | constraint | I-L0033 | medium | a plus b minus c is largest with the two largest items added and the smallest taken away; one pass keeps all three
+PROBLEM 3754 | I-L0027 | combo | I-L0034 I-L0025 | high | keep the non-zero digits in order to build x, sum them, and multiply x by that sum
+PROBLEM 3783 | I-L0035 | anchor | I-L0002 | high | reverse the digits and take the absolute difference with n
+PROBLEM 3798 | I-L0026 | anchor | I-L0032 | medium | a number is even exactly when its last digit is even, so drop digits from the end back to the last even one

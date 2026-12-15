@@ -628,7 +628,7 @@ def a_new_proposal_name_starts_empty():
     bad(root, 'needs', '--compare', 'fresh', 'fresher', said='no proposal called fresh')
 
 
-DOC_FILES = ['CLAUDE.md', 'README.md', 'PIPELINE.md', 'ATLAS-2.0.md', 'templates/card.md']
+DOC_FILES = ['CLAUDE.md', 'AGENTS.md', 'README.md', 'PIPELINE.md', 'ATLAS-2.0.md', 'templates/card.md']
 
 
 @test

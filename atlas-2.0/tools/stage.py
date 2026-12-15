@@ -16,7 +16,7 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PUBLIC_FILES = [
-    'README.md', 'ATLAS-2.0.md', 'PIPELINE.md', 'CHANGELOG.md', 'CLAUDE.md',
+    'README.md', 'AGENTS.md', 'ATLAS-2.0.md', 'PIPELINE.md', 'CHANGELOG.md', 'CLAUDE.md',
     'data/leetcode-problems.csv', 'data/ATTRIBUTION.md', 'data/UPSTREAM.txt', 'data/LICENSE-kamyu104.md',
     'data/dimensions.csv', 'data/a1000-items.csv', 'data/crosswalk-a1000-lc.csv',
     'data/atlas-chapters.csv', 'data/atlas-sections.csv', 'data/atlas-edges.csv', 'data/atlas-problems.csv',

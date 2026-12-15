@@ -161,23 +161,34 @@ def derive(written_slugs):
                                               CONF_RANK.get(w.walked[p]['confidence'], 3), int(p)))[:MAX_PROBLEMS]
         s['row'] = {'step': str(base + n + 1), 'slug': s['slug'], 'title': s['title'], 'act': '', 'book': '', 'builds_on': ' '.join(par),
                     'ideas': ' '.join(s['blocks']), 'problems': ' '.join(pids), 'wall': '', 'turn': ideas[s['head']]['note']}
-    # acts: chunks of about ACT_SIZE stops; a boundary moves to the nearest change of category within three stops
-    bounds, n_all = [], len(stops)
+    # acts: chunks of about ACT_SIZE stops; a boundary moves to the nearest change of category within three stops.
+    # An act that has a written stop is kept as it is (its title, question and overture may have been written), and the stops after the
+    # last written one first fill that act up to ACT_SIZE; the acts after it are numbered on from the highest act in use.
+    old_acts = read('data/road-acts.csv')
+    used = {r['act'] for r in keep}
+    acts = [a for a in old_acts if a['act'] == '1' or a['act'] in used]
+    top = max([int(a['act']) for a in acts] + [1])
+    open_act = keep[-1]['act'] if keep and keep[-1]['act'] not in ('', '1') else None
+    head = max(0, ACT_SIZE - sum(1 for r in keep if r['act'] == open_act)) if open_act else 0
+    for s in stops[:head]:
+        s['row']['act'] = open_act
+    rest = stops[head:]
+    bounds, n_all = [], len(rest)
     k = ACT_SIZE
     while k < n_all - ACT_SIZE // 2:
-        best = min(range(max(1, k - 3), min(n_all - 1, k + 3) + 1), key=lambda j: (stops[j]['fam'][0] == stops[j - 1]['fam'][0], abs(j - k)))
+        best = min(range(max(1, k - 3), min(n_all - 1, k + 3) + 1), key=lambda j: (rest[j]['fam'][0] == rest[j - 1]['fam'][0], abs(j - k)))
         bounds.append(best)
         k = best + ACT_SIZE
     cuts = [0] + bounds + [n_all]
-    acts = [r for r in read('data/road-acts.csv') if r['act'] == '1']
-    seen_cat = collections.Counter()
+    seen_cat = collections.Counter(a['title'].split(' (')[0] for a in acts)
     for a0, a1 in zip(cuts, cuts[1:]):
-        chunk = stops[a0:a1]
+        chunk = rest[a0:a1]
         if not chunk:
             continue
         cat = collections.Counter(s['fam'][0] for s in chunk).most_common(1)[0][0]
         seen_cat[cat] += 1
-        no = str(len(acts) + 1)
+        top += 1
+        no = str(top)
         acts.append({'act': no, 'title': cat + (f' ({seen_cat[cat]})' if seen_cat[cat] > 1 else ''),
                      'question': f'What does {cat.lower()} add to what we already know?', 'overture': ''})
         for s in chunk:

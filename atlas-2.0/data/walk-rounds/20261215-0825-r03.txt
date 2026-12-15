@@ -1,0 +1,12 @@
+PROBLEM 3469 | I-L0053 | structure | I-L0042 | high | the state is the one leftover value and where the unread part starts; each step pays the larger of two of the next three values and keeps the third
+PROBLEM 3476 | I-A0643 | combo | I-W0036 | medium | title only (premium): group tasks by the skill they need, give each worker the best task of its skill, and let the extra worker take the best task left over
+PROBLEM 3478 | I-A0843 | structure | I-W0036 | high | sort by the first array; keep the k largest second values seen among strictly smaller firsts in a priority queue with its running sum
+PROBLEM 3494 | I-A0021 | structure | I-L0042 I-L0003 | high | with prefix sums of the skills, each potion starts at the latest time any wizard would otherwise be busy, found as a maximum over wizards
+PROBLEM 3496 | I-L0042 | structure | I-L0026 | medium | title only (premium): everything is scored except what remains, so an odd length leaves the smallest value and an even length the smallest neighbouring pair
+PROBLEM 3499 | I-W0015 | structure | I-L0042 | high | the ones count stays; the best trade adds the largest sum of two zero runs that sit on either side of one run of ones
+PROBLEM 3511 | I-A0021 | combo | I-L0042 | low | title only (premium): scan with prefix sums and replace a value with a huge one whenever some recent stretch would not stay positive
+PROBLEM 3517 | I-W0035 | structure | I-A0090 | high | the word is already a palindrome, so sort its first half by counting and mirror it around the middle letter
+PROBLEM 3523 | I-L0042 | structure | I-L0033 | high | each kept element is one at least as large as everything before it, so count how often the running maximum is reached or raised
+PROBLEM 3542 | I-A0149 | structure | I-L0047 | high | keep a stack of increasing values; a positive value costs one more operation unless the same value already sits on top after popping larger ones
+PROBLEM 3557 | I-A0118 | combo | I-L0043 | high | scan and remember where each letter was last seen since the last cut; cut as soon as the current letter was seen at least three places back
+PROBLEM 3576 | I-L0033 | structure | I-L0028 | high | try both targets; from the left flip each wrong value together with its neighbour and check the flips stay within k

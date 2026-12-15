@@ -1491,7 +1491,7 @@ problem_id,idea_id,delta,also_needs,confidence,by
 2606,I-A0040,constraint,I-L0043,high,walk
 2607,I-A0741,structure,I-W0034,high,walk
 2608,I-A0263,constraint,I-L0042,high,walk
-2610,I-A0643,structure,,medium,duet-job-3
+2610,I-A0643,structure,I-L0044,high,walk
 2611,I-A0632,structure,,medium,duet-job-3
 2612,I-A0263,combo,I-A0321,medium,duet-job-3
 2613,I-A0794,constraint,,low,walk
@@ -1506,8 +1506,8 @@ problem_id,idea_id,delta,also_needs,confidence,by
 2646,I-A0224,combo,I-A0261,high,walk
 2652,I-A0765,constraint,,high,duet-job-3
 2653,I-A0008,combo,I-L0043,high,walk
-2654,I-A0741,structure,,high,duet-job-3
-2655,I-A0030,structure,,medium,duet-job-3
+2654,I-A0741,combo,I-W0003,high,walk
+2655,I-A0030,structure,I-W0036,medium,walk
 2657,I-A0643,constraint,I-L0033,high,walk
 2658,I-A0265,structure,I-L0042,high,walk
 2659,I-A0884,combo,I-W0036,high,walk
@@ -1594,7 +1594,7 @@ problem_id,idea_id,delta,also_needs,confidence,by
 2850,I-A0563,structure,I-L0042,high,walk
 2851,I-A0787,combo,I-A0683,medium,duet-job-3
 2852,I-A0264,combo,I-L0003,low,walk
-2856,I-A0643,structure,,medium,duet-job-3
+2856,I-A0643,structure,I-L0026,high,walk
 2857,I-A0641,constraint,I-L0008|I-L0001,high,walk
 2858,I-A0232,constraint,,high,duet-job-3
 2859,I-A0801,constraint,I-L0032,high,walk
@@ -1936,7 +1936,7 @@ problem_id,idea_id,delta,also_needs,confidence,by
 3351,I-A0551,combo,I-A0643,medium,duet-job-3
 3352,I-A0522,combo,I-A0801,high,walk
 3354,I-A0021,constraint,,medium,duet-job-3
-3355,I-A0027,constraint,,high,duet-job-3
+3355,I-A0027,constraint,I-L0005,high,walk
 3356,I-A0027,combo,I-A0071,high,duet-job-3
 3357,I-A0071,constraint,I-L0042|I-L0009,medium,walk
 3359,I-A0631,combo,I-A0551,medium,duet-job-3
@@ -3960,3 +3960,10 @@ problem_id,idea_id,delta,also_needs,confidence,by
 2406,I-A0853,anchor,,high,walk
 2417,I-L0027,structure,I-L0026|I-L0028,medium,walk
 2546,I-L0033,structure,I-L0008,high,walk
+2745,I-L0028,structure,I-L0005|I-L0003,high,walk
+2811,I-L0033,structure,I-L0001,high,walk
+2829,I-W0005,structure,I-L0004,high,walk
+2834,I-W0005,structure,I-L0004|I-L0030,high,walk
+2849,I-L0028,structure,I-L0002|I-L0005,high,walk
+3346,I-A0021,combo,I-A0643,high,walk
+3356,I-A0071,combo,I-A0027,high,walk

@@ -1,0 +1,12 @@
+PROBLEM 2610 | I-A0643 | structure | I-L0044 | high | count each value; the copy number of a value tells which row it goes in, so the rows needed equal the largest count
+PROBLEM 2654 | I-A0741 | combo | I-W0003 | high | with some 1 present, each other value takes one step; otherwise find the shortest stretch whose gcd is 1, spend its length minus one to make a 1, then spread it
+PROBLEM 2655 | I-A0030 | structure | I-W0036 | medium | title only (premium): sort the ranges, join the overlapping ones, and output every gap between joined ranges and the ends
+PROBLEM 2745 | I-L0028 | structure | I-L0005 I-L0003 | high | AA and BB pieces must alternate, so use the smaller count of each plus one extra when they differ, and every AB piece fits; each piece has two letters
+PROBLEM 2811 | I-L0033 | structure | I-L0001 | high | arrays of two or fewer always split; otherwise peel ends off as long as some neighbouring pair sums to at least m
+PROBLEM 2829 | I-W0005 | structure | I-L0004 | high | take 1 up to half of k, since each pairs with a number above, then continue from k upward; add the two runs with the sum of 1 to n
+PROBLEM 2834 | I-W0005 | structure | I-L0004 I-L0030 | high | the same pick as the k-avoiding array, with sums from the formula for 1 to n taken modulo the large prime
+PROBLEM 2849 | I-L0028 | structure | I-L0002 I-L0005 | high | the fewest steps is the larger of the row and column gaps, and extra time can be wasted, except standing still for exactly one second
+PROBLEM 2856 | I-A0643 | structure | I-L0026 | high | if the commonest value is more than half, it leaves twice its count minus n; otherwise only the parity of n remains
+PROBLEM 3346 | I-A0021 | combo | I-A0643 | high | count values and their prefix sums; for each target value, the reachable ones are those within k, and the operations convert at most the allowed number
+PROBLEM 3355 | I-A0027 | constraint | I-L0005 | high | add each query over its range with a difference array and check every value is covered at least as many times as it is large
+PROBLEM 3356 | I-A0071 | combo | I-A0027 | high | binary search the number of queries used, checking each guess with a difference array of their decrements

@@ -238,3 +238,8 @@ date,idea_id,stage,result,pack_hash,tokens_est,session,note
 2026-12-15,I-A0057,card,ok,3eb3684fa3b5,955,,
 2026-12-15,I-A0060,card,ok,460034b796ef,795,,
 2026-12-15,I-A0061,card,ok,8d8374049591,1481,,
+2026-12-15,I-A0049,verify,ok,a74bca78f2e9,844,,
+2026-12-15,I-A0052,verify,ok,f3dadcc6ba6e,993,,
+2026-12-15,I-A0053,verify,fail,410cc02d1da7,1022,,"Row #799 says constraint but its placement says structure; constraint fits (same triangle, one overflow rule added), so the card and placements.csv disagree and the placement delta needs fixing before this can pass."
+2026-12-15,I-A0054,verify,ok,f1d29d971bfd,1088,,
+2026-12-15,I-A0057,verify,ok,3eb3684fa3b5,956,,

@@ -115,7 +115,7 @@ I-A0113,Sort characters by frequency,problem,2,Searching & Sorting,Selection & O
 I-A0114,Wiggle sort,problem,2,Searching & Sorting,Selection & Order Statistics,D03:A1000-0114,I-A0084|I-L0045,"after sorting, the smaller half goes to the even places and the larger half to the odd places",,"Rearrange a row so it goes down, up, down, up: sort it, then deal the small half and the large half into alternate places."
 I-A0115,H-index,problem,2,Searching & Sorting,Selection & Order Statistics,D03:A1000-0115,I-A0090|I-L0005,"count papers by citations, capping at n, then add counts from the top down until the count reaches the citation level",,The h-index is the largest h such that at least h papers have h or more citations each; counting papers by citation level finds it in one sweep.
 I-A0116,Relative sort order,unknown,2,Searching & Sorting,Selection & Order Statistics,D03:A1000-0116,I-A0090,,,
-I-A0117,Meeting scheduling by sorting,unknown,2,Searching & Sorting,Selection & Order Statistics,D03:A1000-0117,I-A0032,,,
+I-A0117,Meeting scheduling by sorting,technique,2,Searching & Sorting,Selection & Order Statistics,D03:A1000-0117,I-A0032,,,"Plan with meetings by sorting them by start time, so overlaps and gaps show up between neighbours in one pass."
 I-A0118,Interval scheduling sorted by end,unknown,2,Searching & Sorting,Selection & Order Statistics,D03:A1000-0118,,,,
 I-A0119,Sort a nearly sorted array,unknown,2,Searching & Sorting,Selection & Order Statistics,D03:A1000-0119,I-A0861,,,
 I-A0120,Minimum swaps to sort,technique,2,Searching & Sorting,Selection & Order Statistics,D03:A1000-0120,I-A0096,,,"The fewest swaps that sort a row of distinct items: follow where each item must go, and each cycle of length c takes c minus 1 swaps."

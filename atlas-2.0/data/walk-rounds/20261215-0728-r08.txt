@@ -1,0 +1,15 @@
+PROBLEM 2603 | I-A0313 | structure | | high | peel leaves without coins, then two more rounds of leaves; twice the remaining edges is the answer
+PROBLEM 2608 | I-A0263 | constraint | I-L0042 | high | BFS from every node; an edge to an already reached node that is not the parent closes a cycle of known length
+PROBLEM 2709 | I-A0321 | combo | I-A0744 | high | sieve smallest prime factors, union each number with its primes, and check one group remains
+PROBLEM 2814 | I-A0278 | combo | I-A0263 | low | title only (premium): BFS from all flooded cells gives flood times, then BFS for the person that stays ahead of the water
+PROBLEM 3373 | I-A0268 | combo | I-L0042 | high | colour each tree in two colours; targets of a node are its own colour count plus the larger colour count of the other tree
+PROBLEM 3695 | I-A0321 | combo | I-W0036 | medium | union swappable places; in each group put the largest values on even places by sorting
+PROBLEM 3786 | I-A0232 | structure | I-A0183 | low | new problem known only from its title and tags: per group, each edge adds group nodes below times group nodes above
+PROBLEM 3902 | I-A0185 | constraint | | low | new and title only (premium): zigzag level order with a sum per level
+PROBLEM 3924 | I-A0071 | combo | I-A0288 | low | new problem known only from its title and tags: binary search the threshold, then 0-1 BFS counts heavy edges
+PROBLEM 4047 | I-A0279 | structure | | low | new and title only (premium): BFS from both ends over xor states
+PROBLEM 305 | I-A0321 | constraint | | low | title only (premium): add land one cell at a time, uniting with land neighbours and counting groups
+PROBLEM 685 | I-A0326 | constraint | | high | first find a node with two parents; then union-find finds which candidate edge to drop
+MEANS I-A0185 | Level order that reads every other level from right to left, by reversing those levels or filling them from the back.
+KIND I-A0185 | technique
+MEANS I-A0326 | The edge that turns a tree into a graph with one cycle: add edges into union-find and report the first one whose ends are already joined.

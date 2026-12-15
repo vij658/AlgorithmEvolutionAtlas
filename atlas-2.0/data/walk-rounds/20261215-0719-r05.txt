@@ -1,0 +1,16 @@
+DECOMPOSE I-A0727 | I-A0721 I-A0261 | put every word in a trie, then search it moving only through nodes where a word ends, keeping the longest and smallest
+MEANS I-A0727 | The longest word that can be built one letter at a time from other words in the list: a trie searched only through nodes that end a word.
+PROBLEM 1530 | I-A0183 | combo | | high | each node returns counts of leaves at each distance up to the limit, and pairs across its two children are counted
+PROBLEM 1568 | I-A0336 | combo | I-A0265 | high | the answer is at most 2; 0 if already split, 1 if some land cell is a cut point, else 2
+PROBLEM 1644 | I-A0221 | constraint | | low | title only (premium): LCA by recursion that also checks both nodes exist
+PROBLEM 1676 | I-A0221 | constraint | I-A0655 | low | title only (premium): LCA by recursion over a set of target nodes
+PROBLEM 1743 | I-A0654 | structure | I-L0052 | high | map each value to its neighbours; start at a value with one neighbour and walk the chain
+PROBLEM 1858 | I-A0727 | anchor | | low | title only (premium): trie searched only through word ends
+PROBLEM 1905 | I-A0265 | constraint | I-A0266 | high | flood each island of the second grid and check every cell is land in the first
+PROBLEM 2096 | I-A0221 | combo | I-A0182 | high | find the path from the root to each node, drop the shared start, then turn the rest of the start's path into ups
+PROBLEM 2265 | I-A0183 | anchor | | high | each subtree returns sum and count; compare the node with the average
+PROBLEM 2359 | I-A0263 | structure | I-L0042 | high | each node has at most one way out, so walk from each start recording distances, then take the best of the larger distance
+PROBLEM 2467 | I-A0261 | combo | I-L0042 | medium | first record when Bob reaches each node on his path to the root, then DFS from the root for Alice sharing or taking gates by time
+PROBLEM 2477 | I-A0183 | structure | I-L0004 | high | each edge carries the people of the subtree below; cars needed are that count divided by seats, rounded up
+MEANS I-A0336 | The nodes whose removal splits a graph: in one DFS, a node is a cut point when some child's subtree cannot climb above it by a back edge.
+KIND I-A0336 | technique

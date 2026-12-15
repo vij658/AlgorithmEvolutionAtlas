@@ -1,0 +1,23 @@
+DECOMPOSE I-A0662 | I-L0018 I-L0003 I-L0001 I-L0004 | read the items as digits of a number in a large base and keep only its remainder by a large prime
+MEANS I-A0662 | Turn a sequence into one number by treating its items as digits in a large base and taking the remainder by a big prime, so equal sequences get equal codes and unequal ones rarely clash.
+KIND I-A0662 | technique
+MEANS I-A0274 | Cells from which water can reach both oceans: search uphill from each ocean's edge and keep the cells both searches reach.
+MEANS I-A0236 | Decide whether two trees have the same shape by giving every subtree a code built from its children's codes, kept in a hash table.
+KIND I-A0236 | technique
+MEANS I-A0315 | Nodes from which every path ends at a dead end: drop nodes with no way out again and again, or find the nodes that cannot reach a cycle.
+KIND I-A0315 | problem
+MEANS I-A0221 | The lowest common ancestor of two nodes: a node whose left and right parts each hold one of them, found by asking both children recursively.
+KIND I-A0221 | technique
+MEANS I-A0215 | The sum of BST values inside a range: walk the tree but skip a whole side when its values all fall outside the range.
+PROBLEM 364 | I-A0261 | combo | I-L0025 | low | title only (premium): find the deepest level first, then weight each value by its distance from the bottom
+PROBLEM 417 | I-A0274 | anchor | | high | two searches from the ocean edges going uphill
+PROBLEM 508 | I-A0183 | combo | I-A0643 | high | post-order subtree sums counted in a hash table; keep the most frequent
+PROBLEM 652 | I-A0236 | anchor | | high | a code per subtree from its children's codes; a code seen twice marks a duplicate
+PROBLEM 662 | I-A0184 | structure | | high | number nodes like a heap, 2i and 2i+1, and per level take last minus first plus one
+PROBLEM 676 | I-A0721 | constraint | I-W0017 | medium | walk the trie allowing exactly one changed letter, by recursion over the children
+PROBLEM 802 | I-A0315 | anchor | | high | reverse edges and peel off nodes with no way out, or DFS colours
+PROBLEM 814 | I-A0183 | anchor | | high | prune children first; a node with no 1 below it and value 0 is cut
+PROBLEM 841 | I-A0261 | anchor | | high | DFS from room 0 using the keys found; check every room was reached
+PROBLEM 865 | I-A0221 | structure | I-A0191 | high | each node returns its depth and the answer node; equal depths on both sides make this node the answer
+PROBLEM 889 | I-A0208 | structure | I-A0183 | medium | the node after the root in preorder is the left child; its place in postorder sets the size of the left part
+PROBLEM 938 | I-A0215 | anchor | | high | skip a side outside the range

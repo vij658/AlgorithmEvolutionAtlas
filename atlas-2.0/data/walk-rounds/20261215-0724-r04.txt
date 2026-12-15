@@ -1,0 +1,19 @@
+PROBLEM 1562 | I-A0321 | structure | I-A0643 | high | union each new 1 with its neighbours, keep group sizes and a count of groups of size m
+PROBLEM 1722 | I-A0321 | combo | I-A0643 | high | union swappable places; in each group count source values and match them against target values
+PROBLEM 3493 | I-A0264 | combo | I-A0655 | high | two items are joined when their sets share at least k values; count components with union-find or search
+PROBLEM 3526 | I-A0243 | combo | I-L0008 | low | title only (premium): an implicit treap keeps xor of each subtree and a reverse flag passed down lazily
+PROBLEM 1319 | I-A0321 | constraint | | high | need n minus 1 cables; extra cables equal edges minus n plus groups; answer is groups minus 1
+PROBLEM 444 | I-A0312 | anchor | | low | title only (premium): the order is unique when Kahn's queue never holds two nodes
+PROBLEM 666 | I-A0198 | structure | I-A0654 | low | title only (premium): map each encoded position to its value, then sum root-to-leaf paths
+PROBLEM 851 | I-A0261 | structure | I-L0053 | high | DFS over richer people with memo; each person keeps the quietest among themselves and those richer
+PROBLEM 1557 | I-A0643 | constraint | | high | nodes with no incoming edge are exactly the answer
+PROBLEM 2115 | I-A0301 | structure | I-A0654 | high | supplies start the queue; a recipe joins once all its ingredients are made
+PROBLEM 2192 | I-A0302 | combo | I-A0655 | high | in topological order, each node's ancestors are its parents and their ancestors, kept as sorted sets
+PROBLEM 3481 | I-A0302 | combo | I-L0053 | low | title only (premium): expand each key once, after the keys it uses, with memo
+MEANS I-A0302 | Order a graph's nodes so every edge points forward: run DFS and list each node when it finishes, then read the list backward.
+KIND I-A0302 | technique
+KIND I-A0243 | structure
+KIND I-A0301 | technique
+MEANS I-A0243 | A binary search tree whose nodes also carry random priorities kept in heap order, so rotations keep it balanced on average.
+MEANS I-A0301 | Order a graph's nodes so every edge points forward: repeatedly take a node with no incoming edge left and remove its edges.
+MEANS I-A0312 | Whether one order is the only order that fits a set of short sequences: run Kahn's algorithm and check that the queue never holds more than one node.

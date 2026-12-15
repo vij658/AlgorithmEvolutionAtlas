@@ -1,0 +1,24 @@
+DECOMPOSE I-A0723 | I-A0721 I-W0017 | a dot in the pattern tries every child of the current node by recursion; other letters follow one edge
+MEANS I-A0723 | A word store whose search pattern may hold a wildcard letter: walk the trie, and at a wildcard try every child.
+KIND I-A0723 | problem
+DECOMPOSE I-A0722 | I-A0721 I-L0025 | every node keeps a count of words that pass through it and that end at it, raised on insert and lowered on erase
+MEANS I-A0722 | A trie whose nodes also count how many words pass through and end there, so it can answer how many words have a prefix and support erasing.
+KIND I-A0722 | structure
+DECOMPOSE I-A0724 | I-A0721 I-W0036 | walk the trie along the typed prefix, then read the few best words stored under that node in sorted order
+MEANS I-A0724 | Suggest the best few words that begin with what has been typed so far: walk the prefix in a trie and list the top words below it.
+KIND I-A0724 | problem
+DECOMPOSE I-A0725 | I-A0721 I-L0008 I-L0042 | store each number as a path of bits from high to low; for each number walk the trie taking the opposite bit whenever it exists
+MEANS I-A0725 | The largest xor of two numbers in a list: put the numbers' bits into a trie, and for each number greedily follow the opposite bit from the top down.
+KIND I-A0725 | technique
+PROBLEM 211 | I-A0723 | anchor | | high | trie with wildcard search
+PROBLEM 421 | I-A0725 | anchor | | high | bit trie, greedy opposite bit
+PROBLEM 648 | I-A0721 | constraint | | high | for each word walk the trie of roots and stop at the first root that ends
+PROBLEM 677 | I-A0722 | structure | I-A0654 | high | each trie node keeps the sum of values below it; a hash table remembers old values so an update adds only the change
+PROBLEM 820 | I-A0721 | constraint | | medium | put the words in reversed; only words that end at a leaf need their own part of the encoding
+PROBLEM 1166 | I-A0721 | structure | I-A0654 | low | title only (premium): a trie of path parts, each node holding a value
+PROBLEM 1233 | I-A0721 | constraint | I-W0036 | high | sort folders, or put them in a trie of path parts and keep only those with no ending folder above them
+PROBLEM 1268 | I-A0724 | anchor | I-W0036 | high | sort the products, then for each typed prefix read the first three matches
+PROBLEM 1698 | I-A0721 | structure | | low | title only (premium): insert every suffix into a trie and count its nodes
+PROBLEM 1804 | I-A0722 | anchor | | low | title only (premium): trie with counts that also erases
+PROBLEM 2261 | I-A0721 | structure | I-A0008 | medium | for every start extend while the count of divisible items stays within k, adding letters to a trie and counting new nodes
+PROBLEM 3043 | I-A0721 | constraint | I-A0703 | high | put every number's digits from one list in a trie, then walk each number of the other list as far as it matches

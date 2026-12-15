@@ -1,0 +1,13 @@
+PROBLEM 2407 | I-A0252 | combo | I-A0390 | high | best run ending at each value is a range maximum over the values within k below, kept in a segment tree over values
+PROBLEM 2426 | I-A0884 | structure | | high | rewrite as a value difference that must not exceed a shifted earlier difference; count earlier ones with a Fenwick tree over compressed values
+PROBLEM 3187 | I-A0884 | structure | | high | mark peaks in a Fenwick tree; an update rechecks only the three nearby spots, and a query counts peaks strictly inside
+PROBLEM 3245 | I-A0884 | combo | I-W0039 | medium | break points in a sorted set and run lengths counted in Fenwick trees, so each size query sums over runs long enough
+PROBLEM 3624 | I-A0884 | combo | I-L0008 | medium | the depth of each number is small; keep one Fenwick tree per depth over positions and update on change
+PROBLEM 3777 | I-A0884 | structure | | medium | deletions equal the count of neighbouring equal pairs inside the range, kept in a Fenwick tree under flips
+PROBLEM 4017 | I-A0884 | structure | | low | new problem known only from its title and tags: peaks counted in a Fenwick tree under updates
+PROBLEM 4051 | I-A0884 | combo | I-A0021 | low | new problem known only from its title and tags: prefix sums counted in a Fenwick tree over compressed values
+PROBLEM 4128 | I-A0884 | structure | | low | new problem known only from its title and tags: range sums with weights kept in Fenwick trees
+PROBLEM 1025 | I-A0520 | anchor | I-L0026 | high | the first player wins exactly when n is even
+PROBLEM 2475 | I-A0643 | structure | I-L0003 | high | count each value; triples of different values from counts with a running total before and after
+PROBLEM 2913 | I-W0003 | constraint | I-A0655 | high | every start, extend and keep a set of distinct values; add the square of its size
+MEANS I-A0520 | Two players take turns subtracting a proper divisor of n; the first player wins exactly when n is even, since an odd n has only odd divisors and leaves an even n.

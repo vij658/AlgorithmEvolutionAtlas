@@ -1,0 +1,14 @@
+# Session 13 round 2: rolling hashes with binary search on length, and windows over sorted sets.
+MEANS I-A0013 | The median of every window of fixed width: keep the window's lower and upper halves in two queues or sorted sets, moving one item in and one out at each step.
+PROBLEM 4064 | I-A0024 | constraint | I-A0021 | low | known by title and tags only: the remainder-key scan, run with a second key for stretches where one item is negated, keeping the earliest place of each key
+PROBLEM 4091 | I-A0022 | combo | I-L0043 | low | known by title and tags only: key each prefix by its running counts and look up earlier keys that make a magical pair
+PROBLEM 4095 | I-A0643 | combo | I-A0654 | low | known by title and tags only: track counts of counts as stretches grow so the staircase rule is checked in one step
+PROBLEM 3477 | I-L0028 | combo | I-W0003 | high | for each fruit in order, scan the baskets from the left for the first unused one big enough and mark it; count the fruits that find none
+PROBLEM 1044 | I-A0071 | combo | I-A0661 I-A0655 | high | a repeat of length L means one of every shorter length, so binary search the length and look for a repeated rolling hash among the windows
+PROBLEM 1147 | I-A0661 | combo | I-A0001 | high | move one finger from each end and cut a chunk as soon as the piece on the left equals the piece on the right, compared by hash; taking the earliest match is best
+PROBLEM 1923 | I-A0071 | combo | I-A0661 I-A0655 | high | binary search the length; for each length keep the set of window hashes common to every path so far and see whether any survives
+PROBLEM 3735 | I-A0661 | combo | I-A0046 I-A0062 | medium | premium, title only: compare candidate strings fast by finding their first difference with hashes and binary search, keeping the smallest
+PROBLEM 3934 | I-A0071 | combo | I-A0661 I-A0643 | low | known by title and tags only: binary search the length and count window hashes to see whether some window of that length occurs once
+PROBLEM 480 | I-A0013 | anchor | I-A0872 | high | keep the lower half in a largest-first queue and the upper half in a smallest-first queue, removing leaving items lazily and keeping the halves balanced
+PROBLEM 1606 | I-W0039 | combo | I-W0037 I-L0030 | high | keep free servers in a sorted set and busy ones in a queue by finish time; each request frees finished servers, then takes the first free server at or after its turn, wrapping round
+PROBLEM 1825 | I-W0039 | combo | I-W0006 I-A0008 | high | keep the last m items in a queue and split them across three sorted sets, the smallest k, the middle and the largest k, with the middle's sum; each add and leave rebalances the sets

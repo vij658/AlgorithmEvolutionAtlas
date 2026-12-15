@@ -1,0 +1,16 @@
+PROBLEM 327 | I-A0107 | combo | I-A0021 | high | prefix sums, then while merge sorting them count, for each right-half prefix, the left-half prefixes within the range with two moving pointers
+PROBLEM 261 | I-A0269 | constraint | I-A0321 | low | title only (premium): a tree has n minus 1 edges and no cycle, checked with union-find
+PROBLEM 323 | I-A0264 | anchor | I-A0321 | low | title only (premium): count components by search or union-find
+PROBLEM 721 | I-A0327 | anchor | | high | union accounts sharing an email, then gather and sort each group's emails
+PROBLEM 737 | I-A0321 | structure | I-A0654 | high | union similar words, then each word pair must share a root
+PROBLEM 947 | I-A0321 | structure | | high | union each stone's row and column; removable stones are stones minus groups
+PROBLEM 959 | I-A0321 | structure | | medium | split each cell into four triangles and union them by the slash and across cell sides; count groups
+PROBLEM 990 | I-A0330 | anchor | | high | union all equalities, then no inequality may join one group
+PROBLEM 1061 | I-A0321 | constraint | | low | title only (premium): union equal letters keeping the smallest letter as the root
+PROBLEM 1101 | I-A0321 | constraint | I-W0036 | low | title only (premium): sort logs by time and union until one group is left
+PROBLEM 1202 | I-A0321 | combo | I-W0036 | high | union swappable positions; sort the letters inside each group and put them back in order
+PROBLEM 1258 | I-A0321 | combo | I-W0027 | medium | group synonyms with union-find, then build every sentence by trying each word of the group, sorted
+MEANS I-A0269 | Whether an undirected graph has a cycle: during a search, meeting a marked node that is not the one you came from shows a cycle; union-find shows it when an edge joins two nodes already in one group.
+KIND I-A0269 | technique
+MEANS I-A0327 | Merge accounts that share any email: union the emails of each account, then list each group's emails in sorted order under its name.
+MEANS I-A0330 | Whether a list of equal and not-equal facts about letters can all hold: join the equal letters into groups, then no not-equal pair may share a group.

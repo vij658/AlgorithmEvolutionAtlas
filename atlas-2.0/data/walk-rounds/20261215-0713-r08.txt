@@ -1,0 +1,24 @@
+DECOMPOSE I-A0083 | I-L0042 I-L0046 | find the smallest item of the unsorted part with a running best, swap it to the front of that part, and repeat
+MEANS I-A0083 | Sort by repeatedly finding the smallest item left and swapping it into the next place, about n squared compares.
+KIND I-A0083 | technique
+DECOMPOSE I-A0884 | I-A0021 I-L0008 I-L0038 | box i holds the sum of a stretch whose length is the lowest set bit of i, so a prefix sum or an update walks about log n boxes
+MEANS I-A0884 | A row of boxes that each hold the sum of a power-of-two stretch ending there, so prefix sums and single changes both take about log n steps.
+KIND I-A0884 | structure
+DECOMPOSE I-A0886 | I-L0056 I-L0038 | table entry for start i and power j is the min of two entries for power j minus 1; a query covers its range with two overlapping power-of-two stretches
+MEANS I-A0886 | A table of the minimum (or maximum) of every stretch whose length is a power of two, so any range minimum is read from two overlapping stretches in one step after n log n work.
+KIND I-A0886 | structure
+MEANS I-A0098 | Sort a row using only flips of a prefix: bring the largest unplaced item to the front with one flip, then to its place with a second.
+KIND I-A0098 | problem
+MEANS I-A0200 | The largest sum of any path in a binary tree: each node returns its best downward path to its parent and tries the path that bends through it.
+PROBLEM 969 | I-A0098 | anchor | | high | two flips per item, largest first
+PROBLEM 1409 | I-A0884 | structure | | medium | give each item a slot in a long row, move a queried item to a new slot in front, and read its position as a Fenwick prefix count
+PROBLEM 1756 | I-A0887 | structure | | low | title only (premium): pieces of about square root size so finding the kth item and moving it to the back are both cheap
+PROBLEM 4099 | I-A0884 | constraint | I-W0036 | low | new problem known only from its title and tags: sorting work counted with a Fenwick tree while locked places stay put
+PROBLEM 2907 | I-A0884 | combo | I-A0039 | low | title only (premium): for each middle item, the best profit to its left among lower prices and to its right among higher prices
+PROBLEM 3479 | I-A0252 | structure | | high | segment tree of basket capacities; for each fruit go down to the leftmost basket large enough, then set it to zero
+PROBLEM 3719 | I-W0003 | constraint | I-A0655 | medium | try every start and extend, keeping sets of distinct even and odd values; record the longest stretch where their counts match
+PROBLEM 3933 | I-A0886 | constraint | | low | read as a two-dimensional range maximum, answered with a sparse table on both axes
+PROBLEM 117 | I-A0184 | structure | I-L0048 | high | link each level as a list while walking the level above through the links already made
+PROBLEM 124 | I-A0200 | anchor | I-A0183 | high | post-order: best downward gain from each child, clipped at zero, and the best bend through the node
+PROBLEM 2924 | I-A0643 | constraint | | high | count how many teams beat each team; the champion is the only team nobody beats
+PROBLEM 3660 | I-A0039 | constraint | | medium | the largest value to the left and the smallest to the right decide whether two parts join; fill answers from the right

@@ -1,0 +1,19 @@
+MEANS I-A0230 | The fewest moves to give every node one coin: each subtree passes up its extra or missing coins, and every coin crossing an edge is one move.
+KIND I-A0230 | problem
+MEANS I-A0188 | List a tree's nodes column by column from left to right, each column from top to bottom, by giving every node a column and a row while walking it.
+KIND I-A0188 | technique
+MEANS I-A0220 | Replace each BST value by the sum of all values not smaller: walk the tree in reverse inorder with a running total.
+DECOMPOSE I-A0198 | I-A0182 I-L0025 | carry the sum of the path so far down the tree and check it at each leaf
+MEANS I-A0198 | Whether some root-to-leaf path adds up to a target: carry the running sum down and test it at the leaves.
+PROBLEM 951 | I-A0196 | constraint | | high | two nodes match if their children match as they are or swapped
+PROBLEM 971 | I-A0182 | constraint | | high | walk in preorder against the given order; when the left child is not the next value, flip this node
+PROBLEM 979 | I-A0230 | anchor | | high | each subtree returns coins minus nodes; add its size to the moves
+PROBLEM 987 | I-A0188 | constraint | I-W0036 | high | collect (column, row, value) for each node and sort
+PROBLEM 988 | I-A0182 | structure | I-L0042 | medium | carry the path down; at each leaf build the string from leaf to root and keep the smallest
+PROBLEM 1026 | I-A0182 | structure | I-L0042 | high | carry the largest and smallest ancestor values down; the best difference is checked at every node
+PROBLEM 1038 | I-A0220 | anchor | | high | reverse inorder with a running total
+PROBLEM 1080 | I-A0198 | structure | I-A0183 | medium | carry the path sum down; a leaf below the limit is cut, and a node whose children were all cut is cut too
+PROBLEM 1123 | I-A0221 | structure | I-A0191 | high | same as smallest subtree with all deepest nodes: return depth and node
+PROBLEM 1145 | I-A0183 | structure | | high | count the sizes of the opponent node's left part, right part and the rest; win if any is more than half
+PROBLEM 1161 | I-A0184 | constraint | I-L0042 | high | sum each level and keep the level with the largest sum
+PROBLEM 1261 | I-A0182 | structure | I-A0655 | high | rebuild the values top down (2x+1, 2x+2) and keep them in a hash set

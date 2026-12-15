@@ -1,0 +1,28 @@
+DECOMPOSE I-A0566 | I-W0027 I-L0025 | at each step choose a candidate at or after the last one used, subtract it from the remaining target, and back up when the target drops below zero
+MEANS I-A0566 | List every way to reach a target sum from candidates that may be reused: backtracking that never goes back to an earlier candidate, so each set appears once.
+DECOMPOSE I-A0567 | I-A0566 I-W0036 | sort the candidates and, at one depth, skip a candidate equal to the one just tried; each candidate is used at most once
+MEANS I-A0567 | Combination sum where each item is used once and the list has repeats: sort, then skip equal items at the same depth.
+DECOMPOSE I-A0568 | I-A0566 I-L0025 | choose rising digits 1 to 9, stopping when k digits are chosen or the sum passes the target
+MEANS I-A0568 | Every set of k different digits from 1 to 9 adding to n: backtracking over rising digits with a count and a running sum.
+DECOMPOSE I-A0564 | I-A0563 I-W0036 | sort, then at one position skip a value equal to the previous one when that previous one is not in use
+MEANS I-A0564 | Every distinct ordering of a list that has repeats: backtracking over a sorted list that skips an equal value at the same position.
+KIND I-A0564 | technique
+DECOMPOSE I-A0562 | I-A0561 I-W0036 | sort, then at one depth skip an item equal to the one just tried
+MEANS I-A0562 | Every distinct subset of a list with repeats: backtracking over the sorted list, skipping equal items at the same depth.
+KIND I-A0562 | technique
+DECOMPOSE I-A0571 | I-W0027 I-A0702 | at each start try every end whose piece is a palindrome, then continue from the next letter
+MEANS I-A0571 | Every way to cut a string into palindromes: backtracking that cuts off a palindrome prefix and repeats on the rest.
+PROBLEM 3367 | I-A0183 | combo | I-W0036 | high | each node returns its best with and without the parent edge; sort the gains of its children and keep at most k
+PROBLEM 3425 | I-A0261 | combo | I-A0009 I-A0021 | high | DFS keeps a window on the root path with no repeated value, using the last depth of each value and distance prefix sums
+PROBLEM 3486 | I-A0261 | combo | I-A0009 I-A0021 | medium | the same window on the path, now allowing one value twice by tracking the two latest repeat starts
+PROBLEM 3515 | I-A0884 | combo | I-A0182 | high | Euler tour numbers each subtree as a range; changing an edge weight adds to that range in a Fenwick tree
+PROBLEM 3590 | I-A0250 | combo | I-L0008 | medium | path xors from the root; merge each child's sorted set into the largest one and answer the kth smallest
+PROBLEM 4018 | I-A0232 | structure | | low | title only (premium) and new: sum of distances counted per group from subtree sizes
+PROBLEM 39 | I-A0566 | anchor | | high | backtracking with reuse, never going back to an earlier candidate
+PROBLEM 40 | I-A0567 | anchor | | high | sorted, skip equal items at one depth
+PROBLEM 47 | I-A0564 | anchor | | high | sorted, skip an equal value at one position
+PROBLEM 90 | I-A0562 | anchor | | high | sorted, skip equal items at one depth
+PROBLEM 131 | I-A0571 | anchor | | high | cut a palindrome prefix and recurse
+PROBLEM 267 | I-A0564 | constraint | I-W0026 | low | title only (premium): build half of the palindrome from counts and list its distinct orders
+MEANS I-A0250 | A balanced search tree whose nodes also count their subtree sizes, so it can find the kth smallest item or the rank of an item in about log n steps.
+KIND I-A0250 | structure

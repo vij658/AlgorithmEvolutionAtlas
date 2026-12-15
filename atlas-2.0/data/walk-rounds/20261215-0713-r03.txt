@@ -1,0 +1,21 @@
+# Session 13 round 3: sorted sets for ranks and intervals, then easy tree and grid searches.
+DECOMPOSE I-A0030 | I-W0036 I-W0018 I-L0033 | sort by start, then stretch the last kept interval while the next one overlaps it
+MEANS I-A0030 | Join overlapping intervals: sort them by start and sweep once, extending the last joined interval whenever the next one overlaps it.
+REVISE I-A0252 | I-L0055 I-W0004 | each node keeps the summary of its range, made from its two halves, so a range is covered by about log n nodes | a segment tree halves ranges like divide and conquer and is stored as a tree numbered level by level; binary search and running totals are not what it is built from
+MEANS I-A0252 | A tree over a row in which each node keeps a summary, such as the sum or the minimum, of its range, so a range query or a single change touches about log n nodes.
+KIND I-A0252 | structure
+MEANS I-A0255 | A segment tree that keeps every past version: each change copies only the nodes on one path, so a query can ask any version, such as the items among the first r.
+KIND I-A0255 | structure
+MEANS I-A0266 | Change a joined region of same-coloured cells to a new colour: start at one cell and spread to every neighbour of the old colour.
+PROBLEM 2102 | I-W0039 | combo | I-W0037 | high | keep the locations in one sorted order by score then name with a pointer that steps one place per query; two queues split at the pointer also work
+PROBLEM 2276 | I-W0039 | combo | I-A0030 | high | keep the covered intervals apart in a sorted map from start to end; an add swallows every interval it overlaps and the covered count is kept as a running total
+PROBLEM 3072 | I-W0039 | combo | I-A0063 I-L0005 | high | keep each side's items in a sorted list too, so how many exceed a value is a binary search; a Fenwick tree over ranks also works
+PROBLEM 3321 | I-A0008 | combo | I-A0643 I-W0039 | high | slide a window with counts, and keep the pairs of count and value in two sorted sets, the top x and the rest, with the top set's weighted sum moved as items cross
+PROBLEM 3762 | I-A0255 | combo | I-W0034 I-A0021 I-L0030 | medium | a range can be equalised only if all its items leave one remainder; the cost is the distance of the quotients to their median, found with a versioned segment tree and running totals
+PROBLEM 339 | I-W0017 | constraint | I-L0003 | medium | premium, title only: recurse into each inner list with the depth one higher and add each number times its depth
+PROBLEM 559 | I-A0191 | structure | | high | one more than the deepest child, over a list of children
+PROBLEM 695 | I-A0280 | constraint | I-L0042 | high | start a grid search from every unvisited land cell, count the cells it reaches, and keep the largest count
+PROBLEM 733 | I-A0266 | anchor | | high | spread from the start cell to every neighbour with the old colour and paint it, doing nothing if the colours are already the same
+PROBLEM 897 | I-A0181 | combo | I-L0048 | high | walk in order and hang each node as the right child of the one before, clearing its left child
+PROBLEM 965 | I-W0017 | anchor | I-L0050 | high | each node must equal the root's value and so must both its subtrees
+PROBLEM 993 | I-A0184 | constraint | I-L0005 | high | run level order recording each node's parent; the two values are cousins when they sit on one level with different parents

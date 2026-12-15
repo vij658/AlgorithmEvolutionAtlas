@@ -1,0 +1,15 @@
+DECOMPOSE I-A0587 | I-W0027 I-L0052 | extend the path to an unvisited neighbour, mark it, and back up when stuck; succeed when every node is on the path
+MEANS I-A0587 | Find a path that visits every node once by backtracking: extend to an unused neighbour, and undo the step when no extension is left.
+PROBLEM 3211 | I-W0027 | constraint | | high | build the string letter by letter; a 0 may follow only a 1
+PROBLEM 3565 | I-A0587 | constraint | | low | title only (premium): backtracking over grid cells that must meet the numbered cells in order
+PROBLEM 126 | I-A0179 | combo | I-W0027 | high | BFS by levels records each word's parents on shortest paths, then backtracking lists all paths
+PROBLEM 317 | I-A0263 | combo | I-L0001 | low | title only (premium): BFS from each building adding distances and reach counts into every empty cell
+PROBLEM 815 | I-A0277 | structure | I-A0654 | high | BFS over bus routes: from each stop's routes to the stops they serve, each route taken once
+PROBLEM 1036 | I-A0263 | constraint | I-A0655 | high | the blocked cells can enclose only a small area, so BFS from each end and stop once it leaves that area
+PROBLEM 1377 | I-A0261 | structure | I-L0003 | high | walk from the root dividing the chance by the number of unvisited children; staying is only possible at a leaf
+PROBLEM 1932 | I-A0203 | combo | I-A0654 | high | map roots by value; attach each leaf to the tree whose root matches, then check the final tree and that every tree was used
+PROBLEM 2204 | I-A0278 | combo | I-A0269 | low | title only (premium): peel leaves to find the cycle, then BFS from all cycle nodes at once
+PROBLEM 2258 | I-A0071 | combo | I-A0278 | high | BFS from all fires gives burn times; binary search the wait and check the walk by BFS
+PROBLEM 2386 | I-W0037 | structure | I-W0036 | high | the largest sum minus the kth smallest subtraction; a priority queue grows subtractions from the sorted absolute values
+PROBLEM 2503 | I-W0037 | combo | I-W0036 I-A0062 | high | sort queries, grow the reached area from the corner with a priority queue by cell value, and count cells below each query
+KIND I-A0587 | technique

@@ -1,0 +1,14 @@
+PROBLEM 1654 | I-A0298 | structure | | high | BFS over (position, whether the last move was backward), with forbidden spots and an upper bound on position
+PROBLEM 1660 | I-A0184 | constraint | I-A0655 | low | title only (premium): level order from the right; a node whose right child was already seen on this level is the bad one
+PROBLEM 1730 | I-A0277 | constraint | | low | title only (premium): BFS from the start over open cells to the nearest food
+PROBLEM 1765 | I-A0278 | anchor | | high | BFS from all water cells at once; each height is the BFS distance
+PROBLEM 1778 | I-A0277 | combo | I-A0261 | low | title only (premium): explore the hidden grid by DFS to map it, then BFS on the map
+PROBLEM 1926 | I-A0277 | constraint | | high | BFS from the entrance; the first border cell reached is the nearest exit
+PROBLEM 2101 | I-A0261 | structure | I-W0003 | high | a bomb points to every bomb within its radius; search from each bomb and keep the largest reach
+PROBLEM 2316 | I-A0264 | combo | I-L0003 | high | component sizes; pairs across components are counted with a running total of sizes
+PROBLEM 2368 | I-A0161 | constraint | I-A0655 | high | BFS from node 0 that never enters a restricted node
+PROBLEM 2415 | I-A0263 | constraint | I-L0026 | high | BFS by levels; on odd levels reverse the values of the level
+PROBLEM 2445 | I-A0182 | structure | I-L0026 | low | title only (premium): carry the number of flips above each node down the tree; an odd count flips it
+PROBLEM 2492 | I-A0264 | constraint | I-L0042 | high | the smallest road in the component holding city 1 and city n
+MEANS I-A0298 | A shortest path where the place alone is not enough: search over (place, extra fact) pairs, such as keys held or the last move, so each pair is visited once.
+KIND I-A0298 | technique

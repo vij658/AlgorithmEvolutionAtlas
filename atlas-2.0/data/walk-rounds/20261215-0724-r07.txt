@@ -1,0 +1,13 @@
+PROBLEM 3243 | I-A0277 | constraint | | high | after each new road run BFS again from city 0
+PROBLEM 3341 | I-A0282 | constraint | | high | Dijkstra on the grid where you may enter a room only after its opening time
+PROBLEM 3342 | I-A0298 | combo | I-A0282 | high | Dijkstra on the grid with move cost alternating 1 and 2, so the state keeps which step comes next
+PROBLEM 3419 | I-A0071 | combo | I-A0161 | high | binary search the largest allowed weight; with edges reversed, every node must be reached from node 0
+PROBLEM 3604 | I-A0281 | constraint | | high | Dijkstra where an edge can only be used inside its time window, waiting when early
+PROBLEM 3650 | I-A0281 | structure | | high | add each edge reversed at double cost, then plain Dijkstra
+PROBLEM 3778 | I-A0298 | structure | I-A0281 | low | new problem known only from its title and tags: Dijkstra over (node, whether the free edge was used)
+PROBLEM 3970 | I-A0298 | constraint | I-A0281 | medium | Dijkstra over (node, last letter, run length), refusing a run longer than k
+PROBLEM 493 | I-A0108 | anchor | | high | count during merge sort with a second pointer for the doubled comparison
+PROBLEM 1505 | I-A0884 | combo | I-L0042 | medium | greedily bring the smallest digit within reach to the front; a Fenwick tree counts digits already moved to find each position
+PROBLEM 1649 | I-A0884 | constraint | | high | for each new number, count smaller and larger numbers already placed with a Fenwick tree over values
+PROBLEM 2179 | I-A0884 | combo | I-L0003 | high | map one row onto the other's positions; for each middle, smaller before times larger after from Fenwick counts
+MEANS I-A0108 | Count pairs where an earlier item is more than twice a later one: while merge sorting, count across the two halves with a second pointer before merging.

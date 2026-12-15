@@ -1,0 +1,12 @@
+PROBLEM 763 | I-L0043 | anchor | I-L0042 | high | note each letter's last place, then cut when the scan reaches the farthest last place seen in the part
+PROBLEM 764 | I-A0039 | combo | I-L0044 | high | run lengths of ones from all four directions at each cell; the plus size is the smallest of the four
+PROBLEM 775 | I-L0033 | anchor | I-L0005 | high | the counts match only if no value sits more than one place from its index
+PROBLEM 776 | I-A0216 | structure | I-L0005 | medium | title only (premium): split each side recursively and reattach the piece that belongs with the node
+PROBLEM 777 | I-A0001 | constraint | I-L0005 | high | skip X in both strings with a finger each; the other letters must match, L may only move left and R only right
+PROBLEM 779 | I-L0026 | anchor | I-L0008 | high | the symbol flips once for each set bit of k minus one, so it is that count's parity
+PROBLEM 781 | I-A0643 | combo | I-W0012 | high | rabbits giving answer a come in groups of a plus one; count each answer and round up the groups
+PROBLEM 785 | I-A0268 | anchor | I-A0263 | high | colour each part of the graph by BFS and fail on an edge with both ends the same colour
+PROBLEM 789 | I-W0025 | anchor | I-L0005 | high | you escape only if every ghost is farther from the target than you, by Manhattan distance
+PROBLEM 792 | I-W0033 | combo | I-A0654 | high | put each word in a bucket by its next needed letter and move buckets forward as the string is read
+PROBLEM 794 | I-A0643 | anchor | I-L0044 | high | count marks and check winners: X has the same count as O or one more, and a winner's count fits who moved last
+PROBLEM 795 | I-W0015 | combo | I-L0025 | high | count stretches whose max is at most the upper bound, minus those whose max is below the lower bound

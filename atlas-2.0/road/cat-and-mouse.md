@@ -16,7 +16,7 @@ The hedge maze behind the school has fifty bends, joined by paths, and one bend 
 
 ## In hand
 
-From stop 107 (state) the habit of asking what decides the rest of a game: here it is three things, the mouse's bend, the cat's bend and whose turn it is, so 50 bends make 5,000 positions. A position is a win for the player to move if some move reaches a position the other player loses, and a loss if every move does. From stop 160 (multi-source BFS) the trick of putting every starting square in the queue first and spreading outwards in rings.
+From stop 50 (state) the habit of asking what decides the rest of a game: here it is three things, the mouse's bend, the cat's bend and whose turn it is, so 50 bends make 5,000 positions. A position is a win for the player to move if some move reaches a position the other player loses, and a loss if every move does. From stop 161 (multi-source BFS) the trick of putting every starting square in the queue first and spreading outwards in rings.
 
 
 ## First try
@@ -31,7 +31,7 @@ On a maze of 10 bends, the boxes give the wrong answer on 41 of 1,000 seeded maz
 
 ## The turn
 
-Start from the end instead of the beginning. Some positions are decided before anyone moves: the mouse in the hole is a mouse win, the mouse and cat on one bend is a cat win. Put all of them in the queue at once, as the bus stations went in at stop 160. Take a decided position out and look at every position one move before it. If the player who made that move wins here, that earlier position is a win for that player, since one good move is enough. If not, cross that move off the earlier position's count of moves still open; when the count reaches zero, every move loses, so the earlier position is a loss. Each newly decided position goes in the queue. When the queue empties, whatever is still undecided is a draw: neither player can force the end. Each position is decided once and each move is crossed off once.
+Start from the end instead of the beginning. Some positions are decided before anyone moves: the mouse in the hole is a mouse win, the mouse and cat on one bend is a cat win. Put all of them in the queue at once, as the bus stations went in at stop 161. Take a decided position out and look at every position one move before it. If the player who made that move wins here, that earlier position is a win for that player, since one good move is enough. If not, cross that move off the earlier position's count of moves still open; when the count reaches zero, every move loses, so the earlier position is a loss. Each newly decided position goes in the queue. When the queue empties, whatever is still undecided is a draw: neither player can force the end. Each position is decided once and each move is crossed off once.
 
 
 ## The tool

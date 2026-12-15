@@ -640,7 +640,7 @@ I-A0638,Smallest range covering K lists,unknown,9,Greedy,Greedy Structures & Pro
 I-A0639,Patching array,problem,9,Greedy,Greedy Structures & Proofs,D03:A1000-0639,,,,
 I-A0640,Maximum swap,problem,9,Greedy,Greedy Structures & Proofs,D03:A1000-0640,,,,
 I-A0641,Two sum with hash map,technique,10,Hashing,Hash Map Patterns,D03:A1000-0641,I-A0654|I-L0033|I-L0002,one pass asks the map for target minus the item before adding the item itself,,"Find two items adding to a target in one pass: before storing each item, look up whether its partner (target minus item) is already in the hash map."
-I-A0642,Group anagrams,problem,10,Hashing,Hash Map Patterns,D03:A1000-0642,,,,
+I-A0642,Group anagrams,problem,10,Hashing,Hash Map Patterns,D03:A1000-0642,I-A0704|I-A0654,"the anagram test's letter counts become a key, and the hash map gathers the words under each key",,"Put words into groups of anagrams: each word's letter counts, or its letters sorted, make a key that all its anagrams share, so a hash map collects each group."
 I-A0643,Frequency counting,technique,10,Hashing,Hash Map Patterns,D03:A1000-0643,I-L0043|I-L0033,one pass adds one to the box whose key is the current item,,"Count how often each item occurs by adding one to its box in a table keyed by the item, in a single pass."
 I-A0644,Longest consecutive sequence,problem,10,Hashing,Hash Map Patterns,D03:A1000-0644,,,,
 I-A0645,Subarray sum with hash map,unknown,10,Hashing,Hash Map Patterns,D03:A1000-0645,,,,
@@ -714,7 +714,7 @@ I-A0712,Multiply strings,problem,11,Strings,String Manipulation,D03:A1000-0712,I
 I-A0713,Text justification,problem,11,Strings,String Manipulation,D03:A1000-0713,,,,
 I-A0714,Implement strStr,problem,11,Strings,String Manipulation,D03:A1000-0714,,,,
 I-A0715,Count and say,problem,11,Strings,String Manipulation,D03:A1000-0715,,,,
-I-A0716,Longest palindrome by expansion,unknown,11,Strings,String Manipulation,D03:A1000-0716,,,,
+I-A0716,Longest palindrome by expansion,technique,11,Strings,String Manipulation,D03:A1000-0716,I-L0032|I-L0005|I-L0012,"from every centre, one between letters or on a letter, two fingers step apart until the letters differ",,Find the longest palindrome inside a text by trying each of the 2n minus 1 centres and moving two fingers outward while their letters match.
 I-A0717,String isomorphism mapping,unknown,11,Strings,String Manipulation,D03:A1000-0717,,,,
 I-A0718,Rotate string check,unknown,11,Strings,String Manipulation,D03:A1000-0718,,,,
 I-A0719,Compare version numbers,problem,11,Strings,String Manipulation,D03:A1000-0719,,,,

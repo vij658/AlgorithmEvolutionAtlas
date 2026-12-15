@@ -1,0 +1,18 @@
+# Duet walk session 4, round 7: letters, anagrams and palindromes
+MEANS I-A0716 | Find the longest palindrome inside a text by trying each of the 2n minus 1 centres and moving two fingers outward while their letters match.
+KIND I-A0716 | technique
+DECOMPOSE I-A0716 | I-L0032 I-L0005 I-L0012 | from every centre, one between letters or on a letter, two fingers step apart until the letters differ
+MEANS I-A0642 | Put words into groups of anagrams: each word's letter counts, or its letters sorted, make a key that all its anagrams share, so a hash map collects each group.
+DECOMPOSE I-A0642 | I-A0704 I-A0654 | the anagram test's letter counts become a key, and the hash map gathers the words under each key
+PROBLEM 2423 | I-A0643 | combo | I-W0003 I-L0005 | high | try taking away each letter in turn, then check that every count still above zero is the same
+PROBLEM 2839 | I-A0704 | structure | I-L0026 | high | a swap two apart keeps letters on even places and on odd places, so each of those two pairs must hold the same letters in both strings
+PROBLEM 3232 | I-L0033 | constraint | I-W0013 I-L0005 | high | add up the one-digit numbers and the two-digit numbers; Alice wins when either sum beats the rest
+PROBLEM 3345 | I-L0027 | combo | I-L0040 I-L0003 | high | from n upward, multiply each number's digits; within ten steps a zero digit appears, so the first product divisible by t is close
+PROBLEM 5 | I-A0716 | anchor | | high | expand around every centre and keep the longest; Manacher's algorithm does it in linear time
+PROBLEM 49 | I-A0642 | anchor | | high | key each word by its sorted letters or letter counts and collect the groups in a hash map
+PROBLEM 271 | I-L0034 | combo | I-L0045 I-L0032 | medium | title only (premium): write each string's length before it, so decoding reads a number and then exactly that many characters
+PROBLEM 481 | I-L0028 | constraint | I-L0045 | high | build the string by reading it as run lengths: one finger reads the next length, another writes runs of alternating 1s and 2s
+PROBLEM 555 | I-L0042 | combo | I-A0046 I-L0005 | medium | turn each string to the larger of itself and its reverse, then try every cut point in every string, both ways round, keeping the largest result
+PROBLEM 1347 | I-A0704 | constraint | I-L0002 | high | count letters in both; the steps are the total by which the first string's counts fall short of the second's
+PROBLEM 1451 | I-A0111 | constraint | I-W0016 I-L0017 | high | split into words, sort by length keeping ties in order, then fix the capital letter on the first word
+PROBLEM 2288 | I-W0016 | combo | I-L0034 I-L0003 I-L0004 | high | split into words; a dollar sign followed only by digits is a price, worked in cents and written back with two decimals

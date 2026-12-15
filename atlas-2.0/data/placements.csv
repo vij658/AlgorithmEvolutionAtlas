@@ -2,7 +2,7 @@ problem_id,idea_id,delta,also_needs,confidence,by
 1,I-A0641,anchor,,high,walk
 2,I-A0136,anchor,,high,duet-job-3
 3,I-A0660,anchor,,high,duet-job-3
-5,I-A0716,anchor,,high,duet-job-3
+5,I-A0716,anchor,,high,walk
 9,I-A0702,structure,,medium,duet-job-3
 10,I-A0447,anchor,,high,duet-job-3
 15,I-A0006,anchor,,high,duet-job-3
@@ -727,7 +727,7 @@ problem_id,idea_id,delta,also_needs,confidence,by
 1343,I-A0008,constraint,,high,duet-job-3
 1345,I-A0277,structure,,high,duet-job-3
 1346,I-A0641,constraint,,high,duet-job-3
-1347,I-A0704,constraint,,high,duet-job-3
+1347,I-A0704,constraint,I-L0002,high,walk
 1348,I-A0656,structure,,medium,duet-job-3
 1351,I-A0051,constraint,I-L0001,high,walk
 1352,I-A0021,structure,I-L0003|I-L0004,high,walk
@@ -796,7 +796,7 @@ problem_id,idea_id,delta,also_needs,confidence,by
 1447,I-A0741,combo,I-W0003,high,walk
 1448,I-A0227,anchor,,high,duet-job-3
 1449,I-A0402,combo,I-A0411,high,duet-job-3
-1451,I-A0111,structure,,medium,duet-job-3
+1451,I-A0111,constraint,I-W0016|I-L0017,high,walk
 1456,I-A0008,constraint,,high,duet-job-3
 1457,I-A0228,structure,,medium,duet-job-3
 1458,I-A0441,structure,,high,duet-job-3
@@ -1364,7 +1364,7 @@ problem_id,idea_id,delta,also_needs,confidence,by
 2420,I-A0021,structure,,medium,duet-job-3
 2421,I-A0321,structure,,high,duet-job-3
 2422,I-A0001,structure,,medium,duet-job-3
-2423,I-A0643,constraint,,high,duet-job-3
+2423,I-A0643,combo,I-W0003|I-L0005,high,walk
 2425,I-A0803,structure,,high,duet-job-3
 2426,I-A0884,structure,,high,duet-job-3
 2427,I-A0741,combo,I-W0002,high,walk
@@ -2829,3 +2829,11 @@ problem_id,idea_id,delta,also_needs,confidence,by
 3909,I-L0033,constraint,I-L0005,medium,walk
 3942,I-L0028,constraint,I-L0005,low,walk
 4062,I-L0028,constraint,I-L0008,low,walk
+2839,I-A0704,structure,I-L0026,high,walk
+3232,I-L0033,constraint,I-W0013|I-L0005,high,walk
+3345,I-L0027,combo,I-L0040|I-L0003,high,walk
+49,I-A0642,anchor,,high,walk
+271,I-L0034,combo,I-L0045|I-L0032,medium,walk
+481,I-L0028,constraint,I-L0045,high,walk
+555,I-L0042,combo,I-A0046|I-L0005,medium,walk
+2288,I-W0016,combo,I-L0034|I-L0003|I-L0004,high,walk

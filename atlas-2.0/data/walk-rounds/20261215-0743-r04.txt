@@ -1,0 +1,12 @@
+PROBLEM 2385 | I-A0263 | structure | I-A0261 | high | first record each node's parent so the tree becomes an undirected graph, then spread from the start one layer per minute
+PROBLEM 2925 | I-A0183 | constraint | | high | keep at least one node on every root-to-leaf path: from the bottom up, the cheapest set to keep is the node itself or its children's best, and the score is the total minus that
+PROBLEM 3372 | I-A0161 | structure | I-A0263 | high | count nodes within k of each node in the first tree by search from every node, and add the best count within k minus 1 over the second tree
+PROBLEM 3965 | I-A0183 | structure | I-A0261 | low | new problem known only from its title and tags: a task can finish only after the tasks below it, so finish times come from the bottom up
+PROBLEM 4015 | I-A0261 | structure | I-A0183 | low | new problem known only from its title and tags: one depth-first pass carries what each node adds to the weighted sum
+PROBLEM 4108 | I-A0183 | constraint | | low | new problem known only from its title and tags: from the bottom up, keep an edge only when red nodes sit on both sides of it
+PROBLEM 4112 | I-A0183 | constraint | I-A0224 | low | new problem known only from its title and tags: each subtree returns its best score with and without being zeroed
+PROBLEM 506 | I-A0111 | structure | | high | sort the indices by score from high to low, then hand out medals and place numbers in that order
+PROBLEM 1370 | I-A0643 | structure | | high | count each letter, then sweep the 26 boxes up and down taking one from each until all are used
+PROBLEM 1859 | I-L0043 | anchor | I-L0032 | high | each word's last digit is its place, so drop each word straight into that box
+PROBLEM 2229 | I-A0654 | constraint | I-W0036 | medium | title only (premium): the row is consecutive when it holds no repeats and its largest minus smallest is its length minus 1
+PROBLEM 2273 | I-A0704 | anchor | | high | keep a word only when it is not an anagram of the last word kept

@@ -1,0 +1,14 @@
+MEANS I-A0482 | Visit every submask of every mask, by stepping sub to (sub minus 1) AND mask; over all masks of n bits this is 3^n steps in total.
+KIND I-A0482 | technique
+PROBLEM 3995 | I-L0056 | structure | | low | new problem known only from its title and tags: the cheapest cost for each prefix tries each last conversion
+PROBLEM 4023 | I-L0056 | structure | | low | new problem known only from its title and tags: a table over (requests served, where the elevator is)
+PROBLEM 4046 | I-A0298 | constraint | I-A0281 | medium | new problem known from its title and tags: search over (cell, direction, turns used), settling the cheapest state first
+PROBLEM 4123 | I-L0056 | structure | | low | new problem known only from its title and tags: the cheapest cost for each prefix tries each last deletion
+PROBLEM 4124 | I-A0546 | constraint | I-W0037 | medium | title only (premium): make the rising side and the falling side with the slope trick from both ends, and join them at the best peak
+PROBLEM 1365 | I-A0090 | constraint | I-A0021 | high | count each value, take running totals of the counts, and each number's answer is the total below its value
+PROBLEM 1608 | I-A0115 | constraint | | high | count numbers by value with larger ones capped, then sweep down to find x with exactly x numbers at or above it
+PROBLEM 2089 | I-A0090 | constraint | | high | count the numbers below the target and equal to it; the indexes after sorting follow without sorting
+PROBLEM 2164 | I-W0036 | structure | I-L0045 | high | pull out the even places and the odd places, sort one rising and the other falling, and put them back
+PROBLEM 2231 | I-A0090 | structure | I-L0026 | high | count the even digits and the odd digits apart, then refill each place with the largest digit left of its parity
+PROBLEM 2248 | I-A0643 | constraint | I-L0043 | high | count each number over all rows; those counted once per row are in every row, listed in rising order
+PROBLEM 2002 | I-A0809 | combo | I-A0482 | high | mark every subset that spells a palindrome, then pair masks that share no position and keep the largest product of sizes

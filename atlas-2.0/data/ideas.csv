@@ -480,7 +480,7 @@ I-A0478,Polygon triangulation,unknown,7,Dynamic Programming,Interval DP,D03:A100
 I-A0479,Longest valid parentheses,problem,7,Dynamic Programming,Interval DP,D03:A1000-0479,I-A0141|I-A0381,the valid length ending at each closing bracket extends the match found just before its partner,,
 I-A0480,Minimum insertions to balance,unknown,7,Dynamic Programming,Interval DP,D03:A1000-0480,I-A0141,,,
 I-A0481,Travelling salesman DP,technique,7,Dynamic Programming,Bitmask DP,D03:A1000-0481,I-A0361,,,"The shortest tour through every city: DP over (set of cities visited, city you are in), each state built from a set one smaller."
-I-A0482,Subset enumeration 3^n,unknown,7,Dynamic Programming,Bitmask DP,D03:A1000-0482,I-A0809,,,
+I-A0482,Subset enumeration 3^n,technique,7,Dynamic Programming,Bitmask DP,D03:A1000-0482,I-A0809,,,"Visit every submask of every mask, by stepping sub to (sub minus 1) AND mask; over all masks of n bits this is 3^n steps in total."
 I-A0483,Assign tasks to workers,unknown,7,Dynamic Programming,Bitmask DP,D03:A1000-0483,I-A0809|I-A0381,place people in order and record which tasks are already taken as a mask,,
 I-A0484,Partition to K equal subsets with mask,unknown,7,Dynamic Programming,Bitmask DP,D03:A1000-0484,I-A0416|I-A0809,mask of used items; the running sum modulo the target says how full the current bucket is,,
 I-A0485,Shortest path visiting all nodes,problem,7,Dynamic Programming,Bitmask DP,D03:A1000-0485,I-A0278|I-A0809,"BFS over states of current node plus visited mask, starting from every node at once",,

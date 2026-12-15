@@ -59,3 +59,115 @@ How the supervisor answers: write `Answer (time UTC):` under the entry, and `Sta
 - Item: I-A0141 was marked ok, but its "up to" step count is about double what it should be. The same round failed I-A0060, I-A0142 and I-A0148 for step counts two to four times too high, so I-A0141 may deserve the same result.
 - Duet meanwhile: left the result as the branch records it; the supervisor folds this branch.
 - Status: open, needs review
+
+## Q7. Travelling salesman and Hamiltonian ideas may be one idea
+
+- Time: 2026-12-15 03:10 UTC
+- Job and branch: Job 2 round 3, passes A and B (`duet-job-2-passA-r3`, `duet-job-2-passB-r3`), folded into `atlas-2-0` at be9cc5e
+- Item: I-A0362 Travelling salesman bitmask, I-A0481 Travelling salesman DP and I-A0497 Hamiltonian cycle count may be the same idea as each other, and close to I-A0361 Hamiltonian path DP.
+- Duet meanwhile: merged nothing. All three have I-A0361 as their parent (both passes agreed). If they are one, the fix is `atlas.py merge`.
+- Status: open, needs review
+
+## Q8. Coin change II and Coin change (ways)
+
+- Time: 2026-12-15 03:10 UTC
+- Job and branch: Job 2 round 3, both passes (folded at be9cc5e)
+- Item: I-A0415 Coin change II looks like the same idea as I-A0393 Coin change (ways).
+- Duet meanwhile: kept two ideas; I-A0415's parent is I-A0393 (both passes agreed).
+- Status: open, needs review
+
+## Q9. Knapsack on tree and Tree knapsack DP
+
+- Time: 2026-12-15 03:10 UTC
+- Job and branch: Job 2 round 3, pass A (folded at be9cc5e)
+- Item: I-A0418 Knapsack on tree looks like the same idea as I-A0239 Tree knapsack DP.
+- Duet meanwhile: kept two ideas; I-A0418's parent is I-A0239.
+- Status: open, needs review
+
+## Q10. Unique BST count and Unique BSTs (Catalan)
+
+- Time: 2026-12-15 03:10 UTC
+- Job and branch: Job 2 round 3, both passes, and 2-merge (`duet-job-2-merge-r3`, folded at db30983)
+- Item: I-A0477 Unique BST count repeats I-A0217 Unique BSTs (Catalan). Related to Q4. Pass B avoided linking a duplicate (chose I-A0201 and I-A0381).
+- Duet meanwhile: 2-merge chose pass A, so I-A0477's parent is I-A0217. No merge.
+- Status: open, needs review
+
+## Q11. Partition into K subsets and its mask version
+
+- Time: 2026-12-15 03:10 UTC
+- Job and branch: Job 2 round 3 pass A, and 2-merge (folded at db30983)
+- Item: I-A0484 Partition to K equal subsets with mask may be the same idea as I-A0416 Partition into K subsets (and I-A0590 in backtracking).
+- Duet meanwhile: I-A0484's parents are I-A0416 and I-A0809, with pass B's glue (mask of used items, running sum modulo the target). No merge.
+- Status: open, needs review
+
+## Q12. Can I win appears twice
+
+- Time: 2026-12-15 03:10 UTC
+- Job and branch: Job 2 round 3, both passes, and 2-merge (folded at db30983)
+- Item: I-A0516 Can I win and I-A0489 Can I win game are likely one idea.
+- Duet meanwhile: 2-merge chose pass A, so I-A0516's parent is I-A0489. No merge.
+- Status: open, needs review
+
+## Q13. Predict the winner family and other near repeats
+
+- Time: 2026-12-15 03:10 UTC
+- Job and branch: Job 2 round 3, both passes, and 2-merge (folded at db30983)
+- Item: I-A0518 Predict winner on intervals repeats I-A0470 Predict the winner. I-A0519 Coins in a line is close to them. Pass A also flagged I-A0475 vs I-A0464 (merge stones) and I-A0430 vs I-A0429 (falling path).
+- Duet meanwhile: each later idea has the earlier one as its parent (I-A0518, I-A0519 under I-A0470; I-A0475 under I-A0464; I-A0430 under I-A0429). No merge.
+- Status: open, needs review
+
+## Q14. Count paths modulo prime appears twice
+
+- Time: 2026-12-15 03:10 UTC
+- Job and branch: Job 2 round 3, both passes, and 2-merge (folded at db30983)
+- Item: I-A0521 Count paths modulo prime repeats I-A0433 Paths count modulo prime.
+- Duet meanwhile: I-A0521's parent is I-A0433 (pass A). I-A0433's parents are I-A0421 and I-A0762 (pass B: the count is a binomial coefficient mod p). No merge.
+- Status: open, needs review
+
+## Q15. Maximal rectangle: DP version and stack version
+
+- Time: 2026-12-15 03:10 UTC
+- Job and branch: 2-merge round 3 (folded at db30983)
+- Item: I-A0428 Maximal rectangle DP may be the same idea as I-A0153 Maximal rectangle in the stack chapter. Pass B made I-A0153 its parent.
+- Duet meanwhile: chose pass A, parents I-A0152 and I-A0039 (heights row by row, left and right reach by running bounds), since the DP version does not use the stack.
+- Status: open, needs review
+
+## Q16. I-A0499 Counting set bit transitions is vague
+
+- Time: 2026-12-15 03:10 UTC
+- Job and branch: Job 2 round 3 pass A, and 2-merge (folded at db30983)
+- Item: the name does not say which technique it means. Pass B chose I-A0818 Counting bits with DP.
+- Duet meanwhile: chose pass A, parent I-A0809 Subsets via bitmask only.
+- Status: open, needs review
+
+## Q17. I-A0510 Flip game: listing or game
+
+- Time: 2026-12-15 03:10 UTC
+- Job and branch: Job 2 round 3 pass A (folded at be9cc5e)
+- Item: the one-move listing version needs no game theory; the game version does.
+- Duet meanwhile: read it as the game; parent I-A0514 Minimax with memo.
+- Status: open, needs review
+
+## Q18. I-A0378 Line graph has no parents
+
+- Time: 2026-12-15 03:10 UTC
+- Job and branch: Job 2 round 3, both passes (folded at be9cc5e)
+- Item: Line graph is a construction with no listed prerequisite, and there is no basic graph-representation idea to point to. It is now a foundation idea, with I-A0381 Fibonacci with memo.
+- Duet meanwhile: left with no parents.
+- Status: open, needs review
+
+## Q19. I-A0375 Louvain parents
+
+- Time: 2026-12-15 03:10 UTC
+- Job and branch: 2-merge round 3 (folded at db30983)
+- Item: pass A chose hill climbing plus condensation DAG; pass B only connected components. Greedy local moves and modularity have no idea of their own.
+- Duet meanwhile: parents I-A0958 Hill climbing with restarts and I-A0264 Connected components; dropped the condensation DAG (that is for strongly connected parts).
+- Status: open, needs review
+
+## Q20. 2-merge round 3 choices worth a second look
+
+- Time: 2026-12-15 03:10 UTC
+- Job and branch: 2-merge round 3 (folded at db30983)
+- Item: these took one pass's reading where the other is defensible: I-A0401 0/1 knapsack under I-A0383 House robber (pass A said I-A0381); I-A0404 Subset sum under I-A0401 0/1 knapsack (subset sum is often taught first); I-A0407 Ones and zeroes under I-A0408 Multi-dimensional knapsack; I-A0453 Scramble string under I-A0461 Matrix chain multiplication; I-A0512 Nim under I-A0803 Single number via XOR (pass A gave none); I-A0438 and I-A0439 under I-A0039 Running max/min arrays (I-A0021 or I-A0421 would also fit).
+- Duet meanwhile: applied as listed; the full list with reasons is in `duet/reports/job-2-merge-r3.md`.
+- Status: open, needs review

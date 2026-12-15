@@ -348,3 +348,183 @@ I-A0357,I-A0348,
 I-A0358,I-A0324,
 I-A0359,I-A0261,
 I-A0360,I-A0359|I-A0285,pair odd-degree nodes by cheapest paths and repeat those paths so an Euler circuit exists
+I-A0361,I-A0809|I-A0381,DP over (visited-set mask; last vertex) extends a path one edge at a time
+I-A0362,I-A0361,
+I-A0363,I-A0268,
+I-A0364,I-A0561,
+I-A0365,I-A0224,
+I-A0366,I-A0365,
+I-A0367,I-A0229,
+I-A0368,I-A0236,
+I-A0369,I-A0336,
+I-A0370,I-A0268,
+I-A0371,I-A0323|I-A0270,take each node's cheapest incoming edge then contract any directed cycle and repeat
+I-A0372,I-A0955,
+I-A0373,I-A0372,
+I-A0374,I-A0277|I-A0316,count shortest paths by BFS then add up dependencies in reverse BFS order
+I-A0375,I-A0264,
+I-A0376,I-A0277,
+I-A0377,I-A0277|I-A0269,BFS from every vertex; a non-tree edge closes a cycle of length d(u)+d(v)+1
+I-A0378,,
+I-A0379,I-A0300|I-A0549,store each vertex's reachable set as a bitset and OR rows together
+I-A0380,I-A0281,
+I-A0381,,
+I-A0382,I-A0381,
+I-A0383,I-A0381,
+I-A0384,I-A0383,
+I-A0385,I-A0382,
+I-A0386,I-A0382,
+I-A0387,I-A0381,
+I-A0388,I-A0387,
+I-A0389,I-A0040,
+I-A0390,I-A0381,
+I-A0391,I-A0390|I-A0062,keep the smallest tail for each length; lower bound finds where a new value goes
+I-A0392,I-A0382,
+I-A0393,I-A0392,
+I-A0394,I-A0392,
+I-A0395,I-A0381,
+I-A0396,I-A0404,
+I-A0397,I-A0381,
+I-A0398,I-A0381,
+I-A0399,I-A0381,
+I-A0400,I-A0382,
+I-A0401,I-A0383,
+I-A0402,I-A0401,
+I-A0403,I-A0401,
+I-A0404,I-A0401,
+I-A0405,I-A0404,
+I-A0406,I-A0404,
+I-A0407,I-A0408,
+I-A0408,I-A0401,
+I-A0409,I-A0401,
+I-A0410,I-A0617|I-A0401,greedy by value density works only when items can be split; whole items need the DP
+I-A0411,I-A0401,
+I-A0412,I-A0553|I-A0401,list subset sums of each half; sort one list and binary search the best partner
+I-A0413,I-A0393,
+I-A0414,I-A0402,
+I-A0415,I-A0393,
+I-A0416,I-A0396,
+I-A0417,I-A0408,
+I-A0418,I-A0239,
+I-A0419,I-A0418,
+I-A0420,I-A0404|I-A0549,keep reachable sums as one bitset and shift-OR it for each item
+I-A0421,I-A0382,
+I-A0422,I-A0421,
+I-A0423,I-A0421,
+I-A0424,I-A0423,
+I-A0425,I-A0423,
+I-A0426,I-A0423,
+I-A0427,I-A0421,
+I-A0428,I-A0153,
+I-A0429,I-A0423,
+I-A0430,I-A0429,
+I-A0431,I-A0421,
+I-A0432,I-A0431,
+I-A0433,I-A0421|I-A0762,the count is a binomial coefficient; compute it with factorials and inverses mod p
+I-A0434,I-A0429,
+I-A0435,I-A0381,
+I-A0436,I-A0427,
+I-A0437,I-A0280|I-A0381,memoized DFS: each cell is one plus the best answer among larger neighbours
+I-A0438,I-A0421,
+I-A0439,I-A0021,
+I-A0440,I-A0643,
+I-A0441,I-A0421,
+I-A0442,I-A0441,
+I-A0443,I-A0441,
+I-A0444,I-A0441,
+I-A0445,I-A0702|I-A0381,a table marks which substrings are palindromes; fill it by increasing length
+I-A0446,I-A0445,
+I-A0447,I-A0448,
+I-A0448,I-A0441,
+I-A0449,I-A0441,
+I-A0450,I-A0421,
+I-A0451,I-A0441,
+I-A0452,I-A0441,
+I-A0453,I-A0461,
+I-A0454,I-A0445|I-A0395,precompute the palindrome table then cut prefixes word-break style at the fewest cuts
+I-A0455,I-A0441,
+I-A0456,I-A0444,
+I-A0457,I-A0444,
+I-A0458,I-A0441,
+I-A0459,I-A0395,
+I-A0460,I-A0390,
+I-A0461,I-A0381,
+I-A0462,I-A0461,
+I-A0463,I-A0461|I-A0201,choose a root for each key range; its cost adds the weight of the whole range
+I-A0464,I-A0461|I-A0021,split each interval at every point; prefix sums give the cost of the final merge
+I-A0465,I-A0461,
+I-A0466,I-A0461,
+I-A0467,I-A0461,
+I-A0468,I-A0461|I-A0514,guess k inside the range and pay k plus the worse of the two sides
+I-A0469,I-A0470,
+I-A0470,I-A0461|I-A0514,keep the score difference over a range; take the better end against the best reply
+I-A0471,I-A0478,
+I-A0472,I-A0461,
+I-A0473,I-A0461,
+I-A0474,I-A0461,
+I-A0475,I-A0464,
+I-A0476,I-A0381,
+I-A0477,I-A0201|I-A0381,try each key as root; the count is the product of left and right counts
+I-A0478,I-A0461,
+I-A0479,I-A0141|I-A0381,dp at a closing bracket extends the match by the length stored before its opener
+I-A0480,I-A0141,
+I-A0481,I-A0361,
+I-A0482,I-A0809,
+I-A0483,I-A0809|I-A0381,DP over the set of tasks already given out; the next worker is its popcount
+I-A0484,I-A0416|I-A0809,mask of used items; the running sum modulo the target says how full the current bucket is
+I-A0485,I-A0278|I-A0809,BFS over (node; visited mask) states starting from every node at once
+I-A0486,I-A0483,
+I-A0487,I-A0483,
+I-A0488,I-A0809|I-A0392,DP over the covered-skills mask; each person ORs in skills like adding a coin
+I-A0489,I-A0514|I-A0809,memoize win or lose on the mask of numbers already taken
+I-A0490,I-A0484,
+I-A0491,I-A0482,
+I-A0492,I-A0809|I-A0381,go hat by hat and keep a mask of people already wearing one
+I-A0493,I-A0483,
+I-A0494,I-A0809|I-A0421,one mask per row; check it against itself and the row above
+I-A0495,I-A0496,
+I-A0496,I-A0809|I-A0526,mask of cells that stick into the next column; fill column by column
+I-A0497,I-A0361,
+I-A0498,I-A0482,
+I-A0499,I-A0818,
+I-A0500,I-A0809|I-A0381,memo over the mask of target letters still missing; each sticker clears some
+I-A0501,I-A0039,
+I-A0502,I-A0506,
+I-A0503,I-A0506,
+I-A0504,I-A0505,
+I-A0505,I-A0501,
+I-A0506,I-A0501,
+I-A0507,I-A0435|I-A0039,keep the best and second best of the previous row so each new cell takes O(1)
+I-A0508,I-A0381,
+I-A0509,I-A0381,
+I-A0510,I-A0514,
+I-A0511,I-A0514|I-A0021,memo on (start index; M); suffix sums give what the mover can still collect
+I-A0512,I-A0803,
+I-A0513,I-A0512,
+I-A0514,I-A0381,
+I-A0515,I-A0514,
+I-A0516,I-A0514|I-A0809,memoize win or lose on the mask of numbers already taken
+I-A0517,I-A0514|I-A0278,label states win or lose backwards from the end states with a BFS over moves
+I-A0518,I-A0470,
+I-A0519,I-A0514,
+I-A0520,I-A0514,
+I-A0521,I-A0421,
+I-A0522,I-A0381,
+I-A0523,I-A0522,
+I-A0524,I-A0522,
+I-A0525,I-A0522,
+I-A0526,I-A0382,
+I-A0527,I-A0381,
+I-A0528,I-A0761,
+I-A0529,I-A0393,
+I-A0530,I-A0381,
+I-A0531,I-A0528,
+I-A0532,I-A0381,
+I-A0533,I-A0532,
+I-A0534,I-A0955|I-A0381,each step spreads the probability of every position to its neighbours
+I-A0535,I-A0381,
+I-A0536,I-A0381,
+I-A0537,I-A0381,
+I-A0538,I-A0381|I-A0778,a state's expectation is its cost plus the probability-weighted expectations of next states
+I-A0539,I-A0538|I-A0788,when states loop the expectations form linear equations; solve them by elimination
+I-A0540,I-A0765,

@@ -55,3 +55,33 @@ I-A0342,I-A0261,,I-A0335,
 I-A0343,I-A0341,,I-A0342|I-A0318,implications form a graph; unsatisfiable when x and not-x share a component; assign by reverse order
 I-A0344,I-A0271,,I-A0261,
 I-A0349,I-A0261|I-A0268,"From each free left node, search alternating paths and flip them when a free right node appears",I-A0261,
+I-A0361,I-A0809|I-A0551,DP state is the set of visited vertices as a mask plus the vertex where the path ends,I-A0809|I-A0381,DP over (visited-set mask; last vertex) extends a path one edge at a time
+I-A0375,I-A0958|I-A0318,move nodes greedily to raise modularity then collapse each community into one node and repeat,I-A0264,
+I-A0392,I-A0381,,I-A0382,
+I-A0398,I-A0381|I-A0129,build the sequence in order by merging multiples of 2 3 and 5 with one pointer each,I-A0381,
+I-A0401,I-A0381,,I-A0383,
+I-A0404,I-A0381,,I-A0401,
+I-A0407,I-A0401,,I-A0408,
+I-A0416,I-A0396|I-A0809,mark used items in a mask and fill one bucket of the target sum at a time,I-A0396,
+I-A0428,I-A0152|I-A0039,carry bar heights row by row and track each bar's left and right reach with running bounds,I-A0153,
+I-A0433,I-A0421,,I-A0421|I-A0762,the count is a binomial coefficient; compute it with factorials and inverses mod p
+I-A0438,I-A0039,,I-A0421,
+I-A0439,I-A0039,,I-A0021,
+I-A0450,I-A0441,,I-A0421,
+I-A0453,I-A0381,,I-A0461,
+I-A0459,I-A0395|I-A0571,"once word break marks which splits work, backtrack through them to list every sentence",I-A0395,
+I-A0477,I-A0217,,I-A0201|I-A0381,try each key as root; the count is the product of left and right counts
+I-A0484,I-A0416,,I-A0416|I-A0809,mask of used items; the running sum modulo the target says how full the current bucket is
+I-A0488,I-A0809|I-A0381,turn required skills into a mask and keep the smallest team for each covered mask,I-A0809|I-A0392,DP over the covered-skills mask; each person ORs in skills like adding a coin
+I-A0492,I-A0483,,I-A0809|I-A0381,go hat by hat and keep a mask of people already wearing one
+I-A0498,I-A0482|I-A0026,treat each bit as a dimension and take prefix sums one bit at a time,I-A0482,
+I-A0499,I-A0809,,I-A0818,
+I-A0507,I-A0435,,I-A0435|I-A0039,keep the best and second best of the previous row so each new cell takes O(1)
+I-A0511,I-A0470|I-A0021,memo on start and M; suffix sums let the best take equal the rest minus the rival's best,I-A0514|I-A0021,memo on (start index; M); suffix sums give what the mover can still collect
+I-A0512,,,I-A0803,
+I-A0513,I-A0512|I-A0514,a position's value is the smallest number no move reaches; separate games combine by XOR,I-A0512,
+I-A0516,I-A0489,,I-A0514|I-A0809,memoize win or lose on the mask of numbers already taken
+I-A0519,I-A0470,,I-A0514,
+I-A0521,I-A0433,,I-A0421,
+I-A0523,I-A0522|I-A0809,digit DP that also carries a mask of the digits already used,I-A0522,
+I-A0540,I-A0765|I-A0381,count over sets of broken conditions with alternating signs and get each term by DP,I-A0765,

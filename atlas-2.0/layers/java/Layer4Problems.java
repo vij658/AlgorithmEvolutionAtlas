@@ -682,6 +682,12 @@ public class Layer4Problems {
         }
     }
 
+    // @problem 3810 Minimum Operations to Reach Target Array (title only)
+
+    // @problem 3971 Maximum Total Value (title only)
+
+    // @problem 4073 Count Good Strings (title only)
+
     // ==== constraint
 
     // @problem 16 3 Sum Closest
@@ -948,6 +954,8 @@ public class Layer4Problems {
         Layer1.swap(a, i, j);
         return a;
     }
+
+    // @problem 1063 Number of Valid Subarrays (premium: number and title only)
 
     // @problem 1110 Delete Nodes And Return Forest
     // asks: the roots left after deleting the given keys.
@@ -2059,6 +2067,32 @@ public class Layer4Problems {
         }
         return best;
     }
+
+    // @problem 3819 Rotate Non Negative Elements (title only)
+
+    // @problem 3824 Minimum K to Reduce Array Within Limit (title only)
+
+    // @problem 3866 First Unique Even Element (title only)
+
+    // @problem 3902 Zigzag Level Sum of Binary Tree (premium: number and title only)
+
+    // @problem 3913 Sort Vowels by Frequency (title only)
+
+    // @problem 3933 Largest Local Values in a Matrix II (title only)
+
+    // @problem 3997 Count Dominant Nodes in a Binary Tree (title only)
+
+    // @problem 4074 Maximum Product Pair With Target Sum (title only)
+
+    // @problem 4075 Longest Resilient Subarray I (title only)
+
+    // @problem 4076 Longest Resilient Subarray II (title only)
+
+    // @problem 4089 Count Subarrays With Loose Bounds (title only)
+
+    // @problem 4099 Minimum Operations to Sort With Locked Indices (title only)
+
+    // @problem 4124 Minimum Operations to Make Mountain Array II (premium: number and title only)
 
     // ==== structure
 
@@ -3422,6 +3456,48 @@ public class Layer4Problems {
         return best == Long.MAX_VALUE ? -1 : (int) best;
     }
 
+    // @problem 3763 Maximum Total Sum with Threshold Constraints (premium: number and title only)
+
+    // @problem 3772 Maximum Subgraph Score in a Tree (title only)
+
+    // @problem 3777 Minimum Deletions to Make Alternating Substring (title only)
+
+    // @problem 3821 Find Nth Smallest Integer With K One Bits (title only)
+
+    // @problem 3822 Design Order Management System (premium: number and title only)
+
+    // @problem 3881 Direction Assignments with Exactly K Visible People (title only)
+
+    // @problem 3923 Minimum Generations to Target Point (title only)
+
+    // @problem 3946 Maximum Number of Items From Sale I (title only)
+
+    // @problem 3965 Finish Time of Tasks I (title only)
+
+    // @problem 3967 Finish Time of Tasks II (premium: number and title only)
+
+    // @problem 4002 Count Valid Sequences (title only)
+
+    // @problem 4008 Minimum Initial Strength to Defeat All Monsters (title only)
+
+    // @problem 4015 Weighted Sum of a Tree (title only)
+
+    // @problem 4017 Peaks in Array II (title only)
+
+    // @problem 4028 Minimum Operations to Make a Rotated Palindrome II (premium: number and title only)
+
+    // @problem 4080 Design Bus Seat Booking System (title only)
+
+    // @problem 4100 Minimum Cost Path With Even XOR Parity (title only)
+
+    // @problem 4105 Repeated String Match II (title only)
+
+    // @problem 4113 Game of Divisible Sums (title only)
+
+    // @problem 4121 Minimum Cost to Make All Array Elements Equal (title only)
+
+    // @problem 4128 Weighted Range Sum Queries (title only)
+
     // ==== combo
 
     // @problem 187 Repeated DNA Sequences
@@ -3700,6 +3776,8 @@ public class Layer4Problems {
         int[] want = Layer4.countingSort(heights, 1, 100);
         return Layer2.total(heights.length, i -> Layer0.compare(heights[i], want[i]) != 0 ? 1 : 0);
     }
+
+    // @problem 1062 Longest Repeating Substring (premium: number and title only)
 
     // @problem 1147 Longest Chunked Palindrome Decomposition
     // asks: the most pieces a text splits into so the pieces mirror each other.
@@ -6344,6 +6422,78 @@ public class Layer4Problems {
 
     // @problem 3735 Lexicographically Smallest String After Reverse II (premium: number and title only)
 
+    // @problem 3762 Minimum Operations to Equalize Subarrays (title only)
+
+    // @problem 3768 Minimum Inversion Count in Subarrays of Fixed Length (title only)
+
+    // @problem 3779 Minimum Number of Operations to Have Distinct Elements (title only)
+
+    // @problem 3795 Minimum Subarray Length With Distinct Sum At Least K (title only)
+
+    // @problem 3804 Number of Centered Subarrays (title only)
+
+    // @problem 3807 Minimum Cost to Repair Edges to Traverse a Graph (premium: number and title only)
+
+    // @problem 3820 Pythagorean Distance Nodes in a Tree (title only)
+
+    // @problem 3835 Count Subarrays With Cost Less Than or Equal to K (title only)
+
+    // @problem 3845 Maximum Subarray XOR with Bounded Range (title only)
+
+    // @problem 3848 Check Digitorial Permutation (title only)
+
+    // @problem 3850 Count Sequences to K (title only)
+
+    // @problem 3851 Maximum Requests Without Violating the Limit (premium: number and title only)
+
+    // @problem 3874 Valid Subarrays With Exactly One Peak (premium: number and title only)
+
+    // @problem 3879 Maximum Distinct Path Sum in a Binary Tree (title only)
+
+    // @problem 3888 Minimum Operations to Make All Grid Elements Equal (premium: number and title only)
+
+    // @problem 3907 Count Smaller Elements With Opposite Parity (premium: number and title only)
+
+    // @problem 3910 Count Connected Subgraphs with Even Node Sum (title only)
+
+    // @problem 3911 K-th Smallest Remaining Even Integer in Subarray Queries (title only)
+
+    // @problem 3915 Maximum Sum of Alternating Subsequence With Distance at Least K (title only)
+
+    // @problem 3930 Power Update After K-th Largest Insertion II (premium: number and title only)
+
+    // @problem 3934 Smallest Unique Subarray (title only)
+
+    // @problem 3935 Power Update After K-th Largest Insertion I (premium: number and title only)
+
+    // @problem 3964 Minimum Lights to Illuminate a Road (title only)
+
+    // @problem 4004 Minimum Moves to Balance Circular Array II (premium: number and title only)
+
+    // @problem 4009 Minimum Possible Maximum Waiting Time (title only)
+
+    // @problem 4011 Count Subarrays With Even Odd Ratio I (title only)
+
+    // @problem 4013 Count Subarrays With Even Odd Ratio II (title only)
+
+    // @problem 4033 Valid K-Unique Subarrays I (title only)
+
+    // @problem 4051 Count Subarrays with Distant Sums (title only)
+
+    // @problem 4055 Count Shadow Pairs II (title only)
+
+    // @problem 4067 Longest Subarray With Restricted Pair Sums (title only)
+
+    // @problem 4081 Prime Subset Selection II (title only)
+
+    // @problem 4082 Minimum Operations to Stabilize a Binary Tree (premium: number and title only)
+
+    // @problem 4109 Count Valid Suffix Sorts II (title only)
+
+    // @problem 4118 Minimum Operations to Make Mountain Array I (title only)
+
+    // @problem 4126 Count Valid K-Distance Strings (title only)
+
     // ---- the checks
     public static void selfCheck() {
         checksPart1();
@@ -6351,6 +6501,7 @@ public class Layer4Problems {
         checksPart3();
         checksPart4();
         checksPart5();
+        checksPart6();
     }
 
     private static void checksPart1() {
@@ -6617,13 +6768,13 @@ public class Layer4Problems {
         assert lc3090MaximumLengthSubstringWithTwoOccurrences("bcbbbcba") == 4 && lc3090MaximumLengthSubstringWithTwoOccurrences("aaaa") == 2;
         assert lc3184CountPairsThatFormACompleteDayI(new int[]{12, 12, 30, 24, 24}) == 2 && lc3184CountPairsThatFormACompleteDayI(new int[]{72, 48, 24, 3}) == 3;
         assert lc3185CountPairsThatFormACompleteDayII(new int[]{12, 12, 30, 24, 24}) == 2 && lc3185CountPairsThatFormACompleteDayII(new int[]{72, 48, 24, 3}) == 3;
+    }
+
+    private static void checksPart3() {
         assert lc3224MinimumArrayChangesToMakeDifferencesEqual(new int[]{1, 0, 1, 2, 4, 3}, 4) == 2 && lc3224MinimumArrayChangesToMakeDifferencesEqual(new int[]{0, 1, 2, 3, 3, 6, 5, 4}, 6) == 2;
         assert Arrays.equals(lc3241TimeTakenToMarkAllNodes(new int[][]{{0, 1}, {0, 2}}), new int[]{2, 4, 3}) && Arrays.equals(lc3241TimeTakenToMarkAllNodes(new int[][]{{0, 1}}), new int[]{1, 2});
         assert Arrays.equals(lc3241TimeTakenToMarkAllNodes(new int[][]{{2, 4}, {0, 1}, {2, 3}, {0, 2}}), new int[]{4, 6, 3, 5, 5});
         assert lc3355ZeroArrayTransformationI(new int[]{1, 0, 1}, new int[][]{{0, 2}}) && !lc3355ZeroArrayTransformationI(new int[]{4, 3, 2, 1}, new int[][]{{1, 3}, {0, 2}});
-    }
-
-    private static void checksPart3() {
         assert lc3639MinimumTimeToActivateString("abc", new int[]{1, 0, 2}, 2) == 0 && lc3639MinimumTimeToActivateString("cat", new int[]{0, 2, 1}, 6) == 2 && lc3639MinimumTimeToActivateString("xy", new int[]{0, 1}, 4) == -1;
         assert lc3719LongestBalancedSubarrayI(new int[]{2, 5, 4, 3}) == 4 && lc3719LongestBalancedSubarrayI(new int[]{3, 2, 2, 5, 4}) == 5 && lc3719LongestBalancedSubarrayI(new int[]{1, 2, 3, 2}) == 3;
         assert Layer3.inorderValues(lc109ConvertSortedListToBinarySearchTree(Layer1.list(-10, -3, 0, 5, 9))).equals(Arrays.asList(-10, -3, 0, 5, 9));
@@ -6717,6 +6868,9 @@ public class Layer4Problems {
         assert lc3154FindNumberOfWaysToReachTheKThStair(0) == 2 && lc3154FindNumberOfWaysToReachTheKThStair(1) == 4;
         assert lc3187PeaksInArray(new int[]{3, 1, 4, 2, 5}, new int[][]{{2, 3, 4}, {1, 0, 4}}).equals(Arrays.asList(0)) && lc3187PeaksInArray(new int[]{4, 1, 4, 2, 1, 5}, new int[][]{{2, 2, 4}, {1, 0, 2}, {1, 0, 4}}).equals(Arrays.asList(0, 1));
         assert lc3212CountSubmatricesWithEqualFrequencyOfXAndY(new char[][]{{'X', 'Y', '.'}, {'Y', '.', '.'}}) == 3 && lc3212CountSubmatricesWithEqualFrequencyOfXAndY(new char[][]{{'X', 'X'}, {'X', 'Y'}}) == 0 && lc3212CountSubmatricesWithEqualFrequencyOfXAndY(new char[][]{{'.', '.'}, {'.', '.'}}) == 0;
+    }
+
+    private static void checksPart4() {
         assert Arrays.equals(lc3275KThNearestObstacleQueries(new int[][]{{1, 2}, {3, 4}, {2, 3}, {-3, 0}}, 2), new int[]{-1, 7, 5, 3}) && Arrays.equals(lc3275KThNearestObstacleQueries(new int[][]{{5, 5}, {4, 4}, {3, 3}}, 1), new int[]{10, 8, 6});
         assert lc3303FindTheOccurrenceOfFirstAlmostEqualSubstring("abcdefg", "bcdffg") == 1 && lc3303FindTheOccurrenceOfFirstAlmostEqualSubstring("ababbababa", "bacaba") == 4 && lc3303FindTheOccurrenceOfFirstAlmostEqualSubstring("abcd", "dba") == -1 && lc3303FindTheOccurrenceOfFirstAlmostEqualSubstring("dde", "d") == 0;
         assert lc3310RemoveMethodsFromProject(4, 1, new int[][]{{1, 2}, {0, 1}, {3, 2}}).equals(Arrays.asList(0, 1, 2, 3)) && lc3310RemoveMethodsFromProject(5, 0, new int[][]{{1, 2}, {0, 2}, {0, 1}, {3, 4}}).equals(Arrays.asList(3, 4)) && lc3310RemoveMethodsFromProject(3, 2, new int[][]{{1, 2}, {0, 1}, {2, 0}}).isEmpty();
@@ -6729,9 +6883,6 @@ public class Layer4Problems {
         assert lc3690SplitAndMergeArrayTransformation(new int[]{3, 1, 2}, new int[]{1, 2, 3}) == 1 && lc3690SplitAndMergeArrayTransformation(new int[]{1, 1, 2, 3, 4, 5}, new int[]{5, 4, 3, 2, 1, 1}) == 3;
         assert lc3761MinimumAbsoluteDistanceBetweenMirrorPairs(new int[]{12, 21, 45, 33, 54}) == 1 && lc3761MinimumAbsoluteDistanceBetweenMirrorPairs(new int[]{120, 21}) == 1 && lc3761MinimumAbsoluteDistanceBetweenMirrorPairs(new int[]{21, 120}) == -1;
         assert lc187RepeatedDnaSequences("AAAAACCCCCAAAAACCCCCCAAAAAGGGTTT").equals(Arrays.asList("AAAAACCCCC", "CCCCCAAAAA")) && lc187RepeatedDnaSequences("AAAAAAAAAAAAA").equals(Arrays.asList("AAAAAAAAAA"));
-    }
-
-    private static void checksPart4() {
         assert lc327CountOfRangeSum(new int[]{-2, 5, -1}, -2, 2) == 3 && lc327CountOfRangeSum(new int[]{0}, 0, 0) == 1;
         lc352SummaryRanges sr = new lc352SummaryRanges();
         sr.addNum(1); sr.addNum(3); sr.addNum(7);
@@ -6834,6 +6985,9 @@ public class Layer4Problems {
         assert lc2398MaximumNumberOfRobotsWithinBudget(new int[]{3, 6, 1, 3, 4}, new int[]{2, 1, 3, 4, 5}, 25) == 3 && lc2398MaximumNumberOfRobotsWithinBudget(new int[]{11, 12, 19}, new int[]{10, 8, 7}, 19) == 0;
         assert lc2442CountNumberOfDistinctIntegersAfterReverseOperations(new int[]{1, 13, 10, 12, 31}) == 6 && lc2442CountNumberOfDistinctIntegersAfterReverseOperations(new int[]{2, 2, 2}) == 1;
         assert lc2467MostProfitablePathInATree(new int[][]{{0, 1}, {1, 2}, {1, 3}, {3, 4}}, 3, new int[]{-2, 4, 2, -4, 6}) == 6 && lc2467MostProfitablePathInATree(new int[][]{{0, 1}}, 1, new int[]{-7280, 2350}) == -7280;
+    }
+
+    private static void checksPart5() {
         assert lc2513MinimizeTheMaximumOfTwoArrays(2, 7, 1, 3) == 4 && lc2513MinimizeTheMaximumOfTwoArrays(3, 5, 2, 1) == 3 && lc2513MinimizeTheMaximumOfTwoArrays(2, 4, 8, 2) == 15;
         assert lc2514CountAnagrams("too hot") == 18 && lc2514CountAnagrams("aa") == 1;
         assert lc2528MaximizeTheMinimumPoweredCity(new int[]{1, 2, 4, 5, 0}, 1, 2) == 5 && lc2528MaximizeTheMinimumPoweredCity(new int[]{4, 4, 4, 4}, 0, 3) == 4;
@@ -6868,9 +7022,6 @@ public class Layer4Problems {
         assert lc2977MinimumCostToConvertStringII("abcd", "acbe", new String[]{"a", "b", "c", "c", "e", "d"}, new String[]{"b", "c", "b", "e", "b", "e"}, new int[]{2, 5, 5, 1, 2, 20}) == 28;
         assert lc2977MinimumCostToConvertStringII("abcdefgh", "acdeeghh", new String[]{"bcd", "fgh", "thh"}, new String[]{"cde", "thh", "ghh"}, new int[]{1, 3, 5}) == 9;
         assert lc2977MinimumCostToConvertStringII("abcdefgh", "addddddd", new String[]{"bcd", "defgh"}, new String[]{"ddd", "ddddd"}, new int[]{100, 1578}) == -1;
-    }
-
-    private static void checksPart5() {
         assert lc3003MaximizeTheNumberOfPartitionsAfterOperations("accca", 2) == 3 && lc3003MaximizeTheNumberOfPartitionsAfterOperations("aabaab", 3) == 1 && lc3003MaximizeTheNumberOfPartitionsAfterOperations("xxyz", 1) == 4;
         assert lc3007MaximumNumberThatSumOfThePricesIsLessThanOrEqualToK(9, 1) == 6 && lc3007MaximumNumberThatSumOfThePricesIsLessThanOrEqualToK(7, 2) == 9;
         assert lc3008FindBeautifulIndicesInTheGivenArrayII("isawsquirrelnearmysquirrelhouseohmy", "my", "squirrel", 15).equals(Arrays.asList(16, 33)) && lc3008FindBeautifulIndicesInTheGivenArrayII("abcd", "a", "a", 4).equals(Arrays.asList(0));
@@ -6937,5 +7088,8 @@ public class Layer4Problems {
         assert lc3715SumOfPerfectSquareAncestors(3, new int[][]{{0, 1}, {1, 2}}, new int[]{2, 8, 2}) == 3 && lc3715SumOfPerfectSquareAncestors(3, new int[][]{{0, 1}, {0, 2}}, new int[]{1, 2, 4}) == 1 && lc3715SumOfPerfectSquareAncestors(4, new int[][]{{0, 1}, {0, 2}, {1, 3}}, new int[]{1, 2, 9, 4}) == 2;
         assert lc3720LexicographicallySmallestPermutationGreaterThanTarget("abc", "bba").equals("bca") && lc3720LexicographicallySmallestPermutationGreaterThanTarget("leet", "code").equals("eelt") && lc3720LexicographicallySmallestPermutationGreaterThanTarget("baba", "bbaa").equals("");
         assert lc3733MinimumTimeToCompleteAllDeliveries(new int[]{3, 1}, new int[]{2, 3}) == 5 && lc3733MinimumTimeToCompleteAllDeliveries(new int[]{1, 3}, new int[]{2, 2}) == 7 && lc3733MinimumTimeToCompleteAllDeliveries(new int[]{2, 1}, new int[]{3, 4}) == 3;
+    }
+
+    private static void checksPart6() {
     }
 }

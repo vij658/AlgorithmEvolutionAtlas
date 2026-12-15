@@ -1,0 +1,12 @@
+PROBLEM 2052 | I-L0056 | combo | I-L0003 | medium | title only (premium): best cost to place the first i words, trying each set of words for the last row; the last row is free
+PROBLEM 2093 | I-A0298 | anchor | | medium | title only (premium): Dijkstra over pairs of city and discounts already used
+PROBLEM 2140 | I-A0383 | constraint | | high | from the back: skip a question, or take it and jump past the ones its brainpower blocks
+PROBLEM 2189 | I-A0401 | structure | | low | title only (premium): each row size is used at most once and rows shrink upward, so count ways to reach the card total with distinct row sizes
+PROBLEM 2222 | I-A0021 | combo | I-L0003 | high | for each middle building, the count of the other type on its left times the count on its right
+PROBLEM 2266 | I-A0386 | constraint | I-A0706 | high | split into runs of one key; within a run the ways follow the stairs rule with steps up to three, or four on keys 7 and 9
+PROBLEM 2291 | I-A0401 | anchor | | medium | title only (premium): each stock is an item with a cost and a profit, and the budget is the capacity
+PROBLEM 2297 | I-A0149 | combo | I-L0056 I-A0150 | medium | title only (premium): the allowed jumps go to the next greater-or-equal and next smaller places, found by stacks; then the cheapest cost fills right to left
+PROBLEM 2304 | I-A0423 | constraint | | high | each cell's best cost is its value plus the cheapest cell of the row above with its move cost
+PROBLEM 2327 | I-L0056 | combo | I-A0021 | high | new people each day are those told by everyone still sharing, a sliding sum over earlier days; keep counts modulo the large prime
+PROBLEM 2369 | I-A0395 | structure | | high | a prefix is valid when a shorter valid prefix is followed by a good block of two or three
+PROBLEM 2370 | I-A0390 | constraint | I-L0017 | high | keep the best length ending in each letter; a new letter extends the best of the letters within k of it

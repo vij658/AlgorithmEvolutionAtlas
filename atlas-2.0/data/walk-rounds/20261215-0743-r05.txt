@@ -1,0 +1,12 @@
+PROBLEM 2363 | I-A0643 | anchor | I-W0036 | high | add up the weights per value in one table, then list the values in rising order
+PROBLEM 2418 | I-A0111 | anchor | | high | sort the names by their heights from tall to short
+PROBLEM 2824 | I-A0001 | constraint | I-W0036 | high | after sorting, when the two ends sum below the target every pair with the left end counts, so add them all and move left
+PROBLEM 2974 | I-W0036 | structure | | high | after sorting, each neighbouring pair goes out in swapped order
+PROBLEM 3194 | I-A0001 | structure | I-W0036 | high | after sorting, pair the smallest with the largest moving inward and keep the least average
+PROBLEM 3491 | I-A0721 | constraint | I-W0036 | medium | title only (premium): put every number in a trie and ask whether one number ends where another still goes on
+PROBLEM 3606 | I-A0111 | structure | I-A0654 | high | keep only the valid active coupons, then sort by the fixed order of business lines and then by code
+PROBLEM 3667 | I-A0111 | anchor | | medium | title only (premium): sort with a comparator that looks at the size of each number and ignores its sign
+PROBLEM 3684 | I-W0036 | structure | I-A0654 | high | drop the repeats, sort from large to small, and add the positive ones among the first k
+PROBLEM 3769 | I-A0111 | constraint | I-L0008 | high | the sort key is each number's bits read backwards, with the number itself breaking ties
+PROBLEM 3774 | I-W0036 | structure | | high | after sorting, the k largest are the last k and the k smallest the first k; subtract their sums
+PROBLEM 3842 | I-A0643 | constraint | I-W0036 | high | count the toggles of each bulb; those toggled an odd number of times are on, listed in rising order

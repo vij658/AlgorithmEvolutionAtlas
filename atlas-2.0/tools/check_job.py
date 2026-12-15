@@ -3,7 +3,7 @@
 
   python3 -I tools/check_job.py KEY BASE HEAD [--fetch] [--no-tests] [--no-run] [--repo PATH]
 
-KEY names the job: 0, 1, 2-passA, 2-passB, 2-merge, 3, 4, 5 or 6. BASE and HEAD are git refs, for example
+KEY names the job: 0, 1, 2-passA, 2-passB, 2-merge, 3, 4, 5, 6 or 8 (the walk). BASE and HEAD are git refs, for example
 origin/atlas-2-0 and origin/duet-job-1. It does two things and prints one line for each:
 
   1. It lists what HEAD changed since it left BASE and fails if a single path is outside what that job may touch.
@@ -47,9 +47,13 @@ ALLOWED = {
 }
 
 
+# The walk runs through tools/walk.py, not tools/job.py, so it is kept out of ALLOWED (which job.py reads as its list of jobs).
+OTHER = {'8': ['data/ideas.csv', 'data/placements.csv', 'data/walk-rounds/*.txt', LEDGER]}
+
+
 def allowed(key, path):
     d, n = posixpath.split(path)
-    for pat in ALLOWED[key] + [REPORT.format(key=key)]:
+    for pat in (ALLOWED[key] if key in ALLOWED else OTHER[key]) + [REPORT.format(key=key)]:
         pd, pn = posixpath.split(pat)
         if d == pd and fnmatch.fnmatchcase(n, pn):
             return True
@@ -96,7 +100,7 @@ def run_in(tree, *cmd):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(prog='check_job.py', description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter, allow_abbrev=False)
-    ap.add_argument('key', choices=sorted(ALLOWED))
+    ap.add_argument('key', choices=sorted(ALLOWED) + sorted(OTHER))
     ap.add_argument('base')
     ap.add_argument('head')
     ap.add_argument('--fetch', action='store_true', help='run git fetch origin first')
@@ -143,6 +147,12 @@ def main(argv=None):
         if rc:
             print(f'FAIL job {a.key}: the gate found errors; do not merge it.')
             return 1
+        if a.key == '8':
+            rc, last = run_in(td, 'tools/walk.py', 'check')
+            print(f'walk    {"ok" if rc == 0 else "FAILED"}: {last}')
+            if rc:
+                print(f'FAIL job {a.key}: a walked problem uses a block that stands on nothing; do not merge it.')
+                return 1
         if not a.no_tests:
             rc, last = run_in(td, 'tools/test_atlas.py')
             print(f'tests   {"ok" if rc == 0 else "FAILED"}: {last}')

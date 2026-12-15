@@ -12,6 +12,8 @@ Read this first, in every session (chat, Claude Code or Duet). It is short on pu
 
 Stop after the number of ideas the job gives you. Do not open data files with `cat` or Read: ask the tools (`find`, `pack`, `candidates`, `status`). `python3 -I tools/atlas.py -h` lists every command.
 
+The Walk is the main way the registry grows now: the tree of axioms and blocks. Do not edit `data/ideas.csv`, `placements.csv` or the ledger by hand for it. Use `python3 -I tools/walk.py` (`find`, `show`, `axioms`, `status`, `apply FILE`), as `duet/WALK.md` describes. Every problem walked stands on blocks, and every chain of blocks ends in an axiom; `walk.py check` proves it.
+
 Other stages use the same shape. Skeleton: `needs` sets an idea's parents. Resolve: `candidates D02|D09` then `link --batch`, or `link --none`. Placement: `candidates D01` then `place --batch`, or `place --none`. Check: a fresh session runs `verify IDEA ok|fail`, and takes back a wrong placement with `place --drop PROBLEM IDEA --note WHY`. You never verify a card you wrote.
 
 ## Rules

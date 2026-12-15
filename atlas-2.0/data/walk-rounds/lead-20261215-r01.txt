@@ -1,0 +1,31 @@
+# The axioms: blocks that depend on nothing. Seeded by the lead. A walker may propose a new one (at most 3 per round file,
+# each read by the lead), but most things that feel like axioms are built on something.
+#
+# Arithmetic on numbers: what one machine instruction does
+BLOCK new:add | add | foundation | | | Combine two quantities into one: their sum.
+BLOCK new:subtract | subtract | foundation | | | Find how much one quantity exceeds another: their difference.
+BLOCK new:multiply | multiply | foundation | | | Combine two numbers in one step into their product, which is repeated addition done at once.
+BLOCK new:divide-with-remainder | divide with remainder | foundation | | | Split one whole number by another into a quotient and what is left over: the operators / and %.
+BLOCK new:compare | compare | foundation | | | Decide whether one value is smaller than, equal to, or larger than another.
+BLOCK new:fixed-width-integer | fixed-width integer | foundation | | | A machine number has a fixed number of bits, so it has a largest value and wraps around when pushed past it.
+BLOCK new:floating-point-number | floating-point number | foundation | | | A number with a fractional part is stored as an approximation, so results can be slightly off and equality tests are unsafe.
+BLOCK new:bitwise-operations | bitwise operations | foundation | | | And, or, xor, not and shifts act on every bit of a number at once.
+# Logic and control
+BLOCK new:branch | branch | foundation | | | Choose between two actions on a yes-or-no test: if and else.
+BLOCK new:boolean-logic | boolean logic | foundation | | | Combine yes-or-no facts with and, or and not.
+BLOCK new:repeat | repeat | foundation | | | Do a step again and again while a condition holds: a loop, counted or conditional.
+BLOCK new:stop-early | stop early | foundation | | | Leave a loop or a function the moment the answer is known: break and return.
+BLOCK new:call | call | foundation | | | Give a sequence of steps a name, then run it by name, passing values in and getting one back.
+# Memory
+BLOCK new:variable | variable | foundation | | | A named box that holds one value, which can be read or overwritten.
+BLOCK new:numbered-box | numbered box | foundation | | | Memory is a row of boxes numbered from zero; box i can be read or written in one step.
+BLOCK new:reference | reference | foundation | | | A box can hold the number of another box, so one thing can point at another.
+BLOCK new:character-code | character code | foundation | | | A letter is a small whole number; text is a row of numbers that are shown as letters.
+# Facts of mathematics that everything leans on
+BLOCK new:positional-notation | positional notation | foundation | | | A digit's worth depends on its place: a number is the sum of each digit times the base to the power of its position.
+BLOCK new:distributive-law | distributive law | foundation | | | a times (b plus c) equals a times b plus a times c: multiplication spreads over addition.
+BLOCK new:regroup-and-reorder | regroup and reorder | foundation | | | Sums and products come out the same in any order and any grouping.
+BLOCK new:pigeonhole | pigeonhole | foundation | | | Put more things than boxes and some box holds at least two.
+BLOCK new:induction | induction | foundation | | | If it holds for the smallest case, and each case follows from the one before, it holds for every case.
+BLOCK new:order-is-transitive | order is transitive | foundation | | | If a comes before b and b comes before c, then a comes before c.
+BLOCK new:counting-steps | counting steps | foundation | | | Cost is the number of basic steps taken, as a function of the size of the input.

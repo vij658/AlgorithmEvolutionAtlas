@@ -1,0 +1,23 @@
+# Ground floor, part 3: doubling, guessing, and what divides what. Powers, roots, division, primes, gcd.
+BLOCK new:binary-doubling | binary doubling | idea | I-L0001 I-L0018 I-L0011 | any whole number is a sum of powers of two, so doubling and keeping the right doublings builds it | Doubling again and again reaches any size in about log base 2 steps, and any whole number is the sum of the doublings its binary digits pick.
+BLOCK new:guess-and-refine | guess and refine | idea | I-L0011 I-L0005 | each round replaces the guess with a better one made from it, and stops when the guess stops changing | Start from any guess and keep replacing it with a better one made from itself; stop when it stops getting better.
+BLOCK new:divisibility | divisibility | idea | I-L0004 | | One number divides another exactly when the remainder is zero; then the second is a multiple of the first.
+BLOCK new:prime-number | prime number | idea | new:divisibility | | A whole number above one whose only divisors are one and itself: the atoms from which every whole number is built by multiplying.
+BLOCK new:running-best | running best | idea | I-L0025 I-L0005 | the accumulator is replaced only when the new item beats it | Keep the largest (or smallest) item seen so far while moving through the row.
+MEANS I-A0753 | Compute a power with about log n multiplications: square the base each round and multiply it in whenever the matching bit of the exponent is one.
+DECOMPOSE I-A0753 | new:binary-doubling I-L0003 | square the base each round; the exponent's bits choose which squares to multiply in
+MEANS I-A0781 | Find a square root by averaging a guess with the number divided by the guess; each round roughly doubles the number of correct digits.
+DECOMPOSE I-A0781 | new:guess-and-refine I-L0004 | the new guess is the average of the old guess and the number divided by it
+MEANS I-A0814 | Divide using only subtraction and doubling: double the divisor while it fits, then subtract the doublings from largest to smallest, adding up the quotient.
+DECOMPOSE I-A0814 | new:binary-doubling I-L0002 I-L0005 | double the divisor while it still fits, then subtract the doublings back down, largest first
+MEANS I-A0744 | List the primes up to n by crossing out the multiples of each prime in turn; whatever is never crossed out is prime.
+DECOMPOSE I-A0744 | new:prime-number I-L0015 I-L0011 | a prime's multiples are not prime, so cross them out by stepping; what is never crossed out is prime
+MEANS I-A0741 | The greatest common divisor of a and b is the same as that of b and a mod b, so keep replacing the pair until the remainder is zero.
+DECOMPOSE I-A0741 | new:divisibility I-L0004 I-L0011 | replace (a, b) by (b, a mod b): the same common divisors, smaller numbers, until the remainder is zero
+PROBLEM 50 | I-A0753 | anchor | I-L0007 | high | square the base each round; the exponent's bits choose the squares
+PROBLEM 69 | I-A0781 | anchor | I-L0006 | high | average the guess with x over the guess until it stops falling
+PROBLEM 367 | I-A0781 | constraint | | high | the same root, then one comparison: is the square exact?
+PROBLEM 29 | I-A0814 | anchor | I-L0006 I-L0008 | high | double the divisor until it no longer fits, then subtract back down
+PROBLEM 204 | I-A0744 | anchor | I-L0033 | high | cross out multiples, then count what is left
+PROBLEM 1979 | I-A0741 | anchor | new:running-best | high | find the smallest and largest, then one gcd
+PROBLEM 1071 | I-A0741 | structure | I-L0017 | medium | gcd of the two lengths, once the strings pass a join test

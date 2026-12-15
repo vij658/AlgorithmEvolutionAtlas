@@ -27,9 +27,13 @@ To see the result, open `views/atlas.html` in a browser (one file, no server, no
 | `PIPELINE.md` | The stages from seed to publish, who does each one, and how the checks work. |
 | `data/` | The facts, as plain files: the registry, the problem list, the ideas, links, placements, cards and the ledger. |
 | `templates/card.md` | The template for a card. |
-| `tools/` | `atlas.py` (the one command), `job.py` (runs a Duet job), `check_job.py` (checks a job's branch before it is merged), the build scripts and the tests. |
+| `tools/` | `atlas.py` (the one command), `job.py` (runs a Duet job), `walk.py` (the Walk), `check_job.py` (checks a job's branch before it is merged), the build scripts and the tests. |
 | `duet/` | The Duet kit: one prompt, one card per job, the report templates, the reports and the cost log. |
 | `views/` | Generated pages. |
+
+## The Walk: the tree of building blocks
+
+The Atlas is being built the way physics is: a few **axioms** that depend on nothing (add, compare, a loop, a numbered box), and above them **blocks**, each built from earlier blocks, written down once and reused. Problems are walked one at a time; for each one the question is what must already exist to solve it. A block that exists is linked, one that does not is made and asked the same question, down to the axioms. The tree's layers are the order of learning, so they decide the order of the Road. Run `python3 -I tools/walk.py status` for where it stands, `walk.py show ID` for one block all the way down, `walk.py tree` for the layers. The tool is `tools/walk.py`, its instructions are `duet/WALK.md`, and every round is kept in `data/walk-rounds/`.
 
 ## Running a Duet job
 

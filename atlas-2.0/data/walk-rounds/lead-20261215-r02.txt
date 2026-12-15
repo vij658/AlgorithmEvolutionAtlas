@@ -1,0 +1,22 @@
+# Ground floor, part 1: one number at a time. Ten problems, built straight on the axioms.
+BLOCK new:accumulator | accumulator | technique | I-L0014 I-L0011 | one variable lives outside the loop and is updated once per round | A loop that carries one small piece of memory from round to round: a running total, a count, the best so far.
+BLOCK new:even-or-odd | even or odd | idea | I-L0004 | | Every whole number is even or odd, and the remainder after dividing by two says which: zero or one. | I-A0099
+BLOCK new:digit-extraction | digit extraction | technique | I-L0004 I-L0018 I-L0011 | the last digit is n mod 10 and the rest is n div 10, repeated until nothing is left | Peel a number into its digits from the right: the remainder by ten is the last digit and the quotient is everything else.
+BLOCK new:simulation | step-by-step simulation | technique | I-L0011 I-L0009 new:accumulator | the loop runs until the rules say the process ends, and the accumulator counts the steps | Do exactly what the rules say, one step at a time, counting or recording as you go.
+BLOCK new:range-by-prefixes | range by two prefixes | idea | I-L0002 new:accumulator | the accumulator gives the total up to each point, and the part between two points is one total minus the other | The total over a stretch is the total up to its end minus the total up to just before its start.
+BLOCK new:modular-arithmetic | modular arithmetic | idea | I-L0004 I-L0019 | write each number as a multiple of m plus its remainder and expand: the multiples of m drop out | Adding or multiplying numbers leaves a remainder that depends only on the remainders of the parts, so you may reduce at any step.
+BLOCK new:casting-out-nines | casting out nines | idea | new:modular-arithmetic I-L0018 | each place is worth a power of ten, and ten leaves remainder one mod nine, so every place weighs the same | A number and the sum of its digits leave the same remainder after dividing by nine, so a long number can be checked or shrunk digit by digit.
+BLOCK new:scan-the-row | scan the row | technique | I-L0015 I-L0011 | the loop counter is the box number | Visit the boxes of a row in order, one at a time, first to last or last to first.
+BLOCK new:one-pass | one pass over the row | technique | new:scan-the-row new:accumulator | the accumulator is updated from the item in each box | Visit every item once while carrying one running value: a total, a count, or the best so far.
+BLOCK new:assemble-digits | assemble from digits | technique | I-L0003 I-L0001 I-L0018 I-L0011 | each new digit pushes what you have one place left and drops in at the end | Build a number from its digits sweeping left to right: multiply what you have by the base, then add the next digit.
+BLOCK new:reverse-digits | reverse the digits | problem | new:digit-extraction new:assemble-digits | peel from the right and assemble from the left, so the order flips | Reverse a number by peeling digits off its right end and building a new number from them in that order.
+PROBLEM 2235 | I-L0001 | anchor | | high | the plain case: one add
+PROBLEM 2469 | I-L0003 | combo | I-L0001 I-L0007 | high | multiply, then add, on decimal numbers
+PROBLEM 1281 | new:digit-extraction | anchor | new:accumulator I-L0003 I-L0001 I-L0002 | high | peel the digits, carry a running product and a running sum, then one subtraction
+PROBLEM 2413 | new:even-or-odd | anchor | I-L0003 | high | double it unless it is already even
+PROBLEM 1342 | new:simulation | anchor | new:even-or-odd I-L0002 I-L0004 | high | halve when even, subtract one when odd, count the steps
+PROBLEM 1523 | new:range-by-prefixes | anchor | new:even-or-odd | high | odds up to n is (n+1)/2, and the range is the difference of two such counts
+PROBLEM 258 | new:casting-out-nines | anchor | new:digit-extraction | high | a number and its digit sum agree mod 9, so the digital root is one remainder
+PROBLEM 1295 | new:one-pass | anchor | new:digit-extraction new:even-or-odd | high | scan the row, counting the numbers whose digit count is even
+PROBLEM 9 | new:reverse-digits | anchor | I-L0005 | high | reverse the number, then compare it with the original
+PROBLEM 7 | new:reverse-digits | constraint | I-L0006 | high | the same, but the reversed number must still fit in 32 bits

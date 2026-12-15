@@ -1,0 +1,10 @@
+# The Algorithms 1000 ideas that the first thirty problems stand on were of unknown kind. Each is now classed.
+KIND I-A0753 | technique
+KIND I-A0814 | technique
+KIND I-A0781 | technique
+KIND I-A0741 | technique
+KIND I-A0744 | technique
+KIND I-A0001 | technique
+KIND I-A0046 | technique
+KIND I-A0711 | problem
+KIND I-A0021 | structure

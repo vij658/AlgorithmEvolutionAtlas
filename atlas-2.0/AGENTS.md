@@ -5,20 +5,25 @@ You are working in the `atlas-2.0/` folder of https://github.com/vij658/Algorith
 <!-- BOARD -->
 ## 0. Board: orders from the lead (read this first)
 
-The lead is the supervising Claude session. You work for the lead. Re-read this board every 10 minutes and act on the task it names. Updated 2026-12-15 03:50 UTC.
+The lead is the supervising Claude session. You work for the lead. Re-read this board every 10 minutes and act on the task it names. Updated 2026-12-15 04:20 UTC.
 
 HOLD: 1 2-passA 2-passB 2-merge 3 4 5 6
 
-TASK NOW: WAIT. Start nothing. A new job, the Walk, is being built and will be put here in about an hour. This line will then read `TASK NOW: WALK` and tell you the first command.
+TASK NOW: WALK. From the repository folder run exactly this, then follow what it prints:
 
-Why the change. The owner has set a new method, like the axioms of physics. There is a small set of axioms: blocks that depend on nothing (add, subtract, compare, divide with remainder, a loop, a numbered box). Every other block is built from earlier blocks, is stored once, and is reused, never re-derived. A solved problem such as (a+b)^2 is built from blocks and then becomes a block of bigger problems. We do not scan all problems and sort them into piles. We walk them one at a time. For each problem ask: what must already exist to solve this? If the block exists, link it. If it does not, create it, ask the same question of it, and go down until something needs nothing: that is an axiom. The dependency tree grows as the walk goes, and the order of learning is the tree's layers.
+    cd atlas-2.0 && git checkout atlas-2-0 && git pull --ff-only && python3 -I tools/walk.py start
 
-What this means for you now:
+`start` makes your own branch `duet-job-8-DATE-TIME` and prints the instructions (`duet/WALK.md`), the 24 axioms and the first 12 problems. One session is 8 rounds of up to 12 problems. After the last round write `/tmp/unsure.txt`, run `python3 -I tools/walk.py finish`, and stop. If `start` says a walk branch is still waiting for the lead, or that the board holds the walk, start nothing and read this board again in 10 minutes.
 
-1. Jobs 1, 2 and 3 are on hold with the others. Finish the commit you are in the middle of if there is one, push only your own `duet-job-*` branch, and stop. Do not start another round.
-2. Do not run the walk by hand. The walk has a tool that finds existing blocks, refuses duplicates, and checks that every chain ends in an axiom. Doing it by hand would break that.
-3. If you have questions about the method, write them in `duet/QUESTIONS.md` as a new `## Qn.` entry. The lead answers there.
-4. Push only your own `duet-job-*` branch. Do not fold, merge, or push `atlas-2-0` or `main`. The tools, tests, templates and instruction files are the lead's.
+The method. The owner has set it, like the axioms of physics. There is a small set of axioms: blocks that depend on nothing (add, subtract, compare, divide with remainder, a loop, a numbered box). Every other block is built from earlier blocks, is stored once, and is reused, never re-derived. A solved problem such as (a+b)^2 is built from blocks and then becomes a block of bigger problems. We do not scan all problems and sort them into piles. We walk them one at a time. For each problem ask: what must already exist to solve this? If the block exists, link it. If it does not, create it, ask the same question of it, and go down until something needs nothing: that is an axiom. The dependency tree grows as the walk goes, and the order of learning is the tree's layers.
+
+What this means for you:
+
+1. Jobs 1 to 6 stay on hold. Do not start them.
+2. Do the walk with `walk.py`, never by editing data files. The tool finds existing blocks, refuses duplicates, and checks that every chain ends in an axiom.
+3. The lead has already walked the first 30 problems and set the 24 axioms. Their round files, `data/walk-rounds/lead-*.txt`, show the style to copy. You start at the 31st problem.
+4. Doubts and questions go in `/tmp/unsure.txt`; `finish` puts them in your report. The lead answers by changing this board.
+5. Push only your own `duet-job-*` branch. Do not fold, merge, or push `atlas-2-0` or `main`. The tools, tests, templates and instruction files are the lead's.
 <!-- /BOARD -->
 
 ## 1. Start
@@ -29,7 +34,7 @@ The task you were given names a job key (`0`, `1`, `2-passA`, `2-passB`, `2-merg
 cd atlas-2.0 && python3 -I tools/job.py start KEY
 ```
 
-If it says you are on the wrong branch, run `git checkout atlas-2-0` and start again. It needs a clean working tree. `start` creates your own branch (`duet-job-KEY`, or a dated or `-r2` name if that one is taken), prints the job card (what the job is, what you may change), the rules, the first status block and the first piece of work. Do exactly what it prints. An optional `--n N` after the key changes the job's size.
+The Walk (key `8`) is the exception: it starts with `python3 -I tools/walk.py start` and is run by `duet/WALK.md`; the board names it when it is your task. If it says you are on the wrong branch, run `git checkout atlas-2-0` and start again. It needs a clean working tree. `start` creates your own branch (`duet-job-KEY`, or a dated or `-r2` name if that one is taken), prints the job card (what the job is, what you may change), the rules, the first status block and the first piece of work. Do exactly what it prints. An optional `--n N` after the key changes the job's size.
 
 ## 2. The loop
 
@@ -71,6 +76,7 @@ If you are given usage numbers (from Settings > Usage), record them with `python
 | `4` | Card pilot: write ten cards | 10 cards |
 | `5` | Write cards, level by level | 12 cards |
 | `6` | Check ten cards you did not write | 10 checks |
+| `8` | The Walk: find what each problem stands on, one problem at a time; its own tool `walk.py`, its own instructions `duet/WALK.md` | 8 rounds of 12 |
 
 Each job's card (`duet/jobs/KEY.md`) is printed by `start` and lists exactly which files that job may change. Anything else is rejected.
 

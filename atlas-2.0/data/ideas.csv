@@ -1,5 +1,5 @@
 idea_id,name,kind,category_no,category,subcategory,origin,needs,glue,merged_into,note
-I-A0001,Opposite-end two pointers,unknown,1,Array Manipulation,Two Pointers & Sliding Window,D03:A1000-0001,,,,
+I-A0001,Opposite-end two pointers,technique,1,Array Manipulation,Two Pointers & Sliding Window,D03:A1000-0001,I-L0032|I-L0005,"two positions instead of one, one moving in from each end until they meet",,"Hold two fingers on the row, one at each end, and move them toward each other, deciding at each step which finger moves."
 I-A0002,Fast and slow pointers,unknown,1,Array Manipulation,Two Pointers & Sliding Window,D03:A1000-0002,,,,
 I-A0003,Remove duplicates from sorted array,problem,1,Array Manipulation,Two Pointers & Sliding Window,D03:A1000-0003,I-A0002,,,
 I-A0004,Move zeroes to end,unknown,1,Array Manipulation,Two Pointers & Sliding Window,D03:A1000-0004,I-A0002,,,
@@ -19,7 +19,7 @@ I-A0017,Longest repeating character replacement,problem,1,Array Manipulation,Two
 I-A0018,Trapping rain water two-pointer,unknown,1,Array Manipulation,Two Pointers & Sliding Window,D03:A1000-0018,I-A0001|I-A0039,Move the side with the smaller running maximum because its water level is already settled,,
 I-A0019,Merge two sorted arrays in place,unknown,1,Array Manipulation,Two Pointers & Sliding Window,D03:A1000-0019,,,,
 I-A0020,Dutch national flag partition,unknown,1,Array Manipulation,Two Pointers & Sliding Window,D03:A1000-0020,,,,
-I-A0021,Prefix sum array,unknown,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0021,,,,
+I-A0021,Prefix sum array,structure,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0021,I-L0033|I-L0029,store the running total at every position so any stretch is one subtraction,,Store the running total at every position so that the sum of any stretch is one subtraction.
 I-A0022,Prefix sum with hash map,unknown,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0022,I-A0021|I-A0641,Keep earlier prefix sums in a map and look up the one that differs from the current sum by the target,,
 I-A0023,Subarray sum equals K,problem,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0023,I-A0022,,,
 I-A0024,Subarray sum divisible by K,unknown,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0024,I-A0022,,,
@@ -44,7 +44,7 @@ I-A0042,Find missing number by index marking,unknown,1,Array Manipulation,In-pla
 I-A0043,Find duplicate via Floyd cycle,unknown,1,Array Manipulation,In-place & Matrix,D03:A1000-0043,I-A0126,,,
 I-A0044,Array rotation by reversal,unknown,1,Array Manipulation,In-place & Matrix,D03:A1000-0044,I-A0046,,,
 I-A0045,Next permutation,problem,1,Array Manipulation,In-place & Matrix,D03:A1000-0045,I-A0046,,,
-I-A0046,Reverse in place,unknown,1,Array Manipulation,In-place & Matrix,D03:A1000-0046,I-A0001,,,
+I-A0046,Reverse in place,technique,1,Array Manipulation,In-place & Matrix,D03:A1000-0046,I-A0001,,,Reverse a row without a second row by swapping the two ends and moving both fingers inward until they meet.
 I-A0047,Spiral matrix traversal,unknown,1,Array Manipulation,In-place & Matrix,D03:A1000-0047,,,,
 I-A0048,Rotate image in place,unknown,1,Array Manipulation,In-place & Matrix,D03:A1000-0048,I-A0046,,,
 I-A0049,Set matrix zeroes,problem,1,Array Manipulation,In-place & Matrix,D03:A1000-0049,,,,
@@ -700,17 +700,17 @@ I-A0698,Burrows-Wheeler transform,unknown,11,Strings,Pattern Matching,D03:A1000-
 I-A0699,Wildcard match with FFT,unknown,11,Strings,Pattern Matching,D03:A1000-0699,,,,
 I-A0700,Bitap algorithm,unknown,11,Strings,Pattern Matching,D03:A1000-0700,,,,
 I-A0701,Reverse words,unknown,11,Strings,String Manipulation,D03:A1000-0701,,,,
-I-A0702,Valid palindrome,problem,11,Strings,String Manipulation,D03:A1000-0702,,,,
+I-A0702,Valid palindrome,problem,11,Strings,String Manipulation,D03:A1000-0702,I-A0001|I-L0017|I-L0005,"compare the ends moving inward, skipping what is not a letter or digit and ignoring case",,"A text reads the same both ways when its first and last letters match, then the next pair inward, and so on."
 I-A0703,Longest common prefix,problem,11,Strings,String Manipulation,D03:A1000-0703,,,,
 I-A0704,Anagram check,unknown,11,Strings,String Manipulation,D03:A1000-0704,,,,
 I-A0705,Anagram search with sliding window,unknown,11,Strings,String Manipulation,D03:A1000-0705,,,,
 I-A0706,String compression,problem,11,Strings,String Manipulation,D03:A1000-0706,,,,
 I-A0707,Zigzag conversion,problem,11,Strings,String Manipulation,D03:A1000-0707,,,,
 I-A0708,Integer to Roman,problem,11,Strings,String Manipulation,D03:A1000-0708,,,,
-I-A0709,Roman to integer,problem,11,Strings,String Manipulation,D03:A1000-0709,,,,
+I-A0709,Roman to integer,problem,11,Strings,String Manipulation,D03:A1000-0709,I-L0033|I-L0043|I-L0005,"add each symbol's value, but subtract it when the next symbol is larger",,"Read a Roman numeral left to right adding each symbol's value, except that a symbol smaller than the next one is subtracted."
 I-A0710,String to integer (atoi),problem,11,Strings,String Manipulation,D03:A1000-0710,,,,
-I-A0711,Add binary strings,unknown,11,Strings,String Manipulation,D03:A1000-0711,,,,
-I-A0712,Multiply strings,problem,11,Strings,String Manipulation,D03:A1000-0712,,,,
+I-A0711,Add binary strings,problem,11,Strings,String Manipulation,D03:A1000-0711,I-L0037,"the base is two, so a column sum is 0 to 3 and the carry is 0 or 1",,"Add two numbers written as strings of 0 and 1: add column by column from the right, carrying 0 or 1."
+I-A0712,Multiply strings,problem,11,Strings,String Manipulation,D03:A1000-0712,I-L0037|I-L0003|I-L0019|I-L0018,"a partial product per digit, shifted to its place, then all partials added by column addition",,"Multiply two long numbers digit by digit: each digit of one times the whole other, shifted into its place, then all the shifted partial products added."
 I-A0713,Text justification,problem,11,Strings,String Manipulation,D03:A1000-0713,,,,
 I-A0714,Implement strStr,problem,11,Strings,String Manipulation,D03:A1000-0714,,,,
 I-A0715,Count and say,problem,11,Strings,String Manipulation,D03:A1000-0715,,,,
@@ -739,10 +739,10 @@ I-A0737,Boggle with trie,unknown,11,Strings,Tries & Text Structures,D03:A1000-07
 I-A0738,Index pairs of a string,problem,11,Strings,Tries & Text Structures,D03:A1000-0738,,,,
 I-A0739,Lexicographic numbers with trie,unknown,11,Strings,Tries & Text Structures,D03:A1000-0739,,,,
 I-A0740,Map sum pairs,problem,11,Strings,Tries & Text Structures,D03:A1000-0740,,,,
-I-A0741,Euclid's GCD,unknown,12,Math & Number Theory,Number Theory,D03:A1000-0741,,,,
+I-A0741,Euclid's GCD,technique,12,Math & Number Theory,Number Theory,D03:A1000-0741,I-L0040|I-L0004|I-L0011,"replace (a, b) by (b, a mod b): the same common divisors, smaller numbers, until the remainder is zero",,"The greatest common divisor of a and b is the same as that of b and a mod b, so keep replacing the pair until the remainder is zero."
 I-A0742,Extended Euclid,unknown,12,Math & Number Theory,Number Theory,D03:A1000-0742,,,,
 I-A0743,LCM,unknown,12,Math & Number Theory,Number Theory,D03:A1000-0743,,,,
-I-A0744,Sieve of Eratosthenes,unknown,12,Math & Number Theory,Number Theory,D03:A1000-0744,,,,
+I-A0744,Sieve of Eratosthenes,technique,12,Math & Number Theory,Number Theory,D03:A1000-0744,I-L0041|I-L0015|I-L0011,"a prime's multiples are not prime, so cross them out by stepping; what is never crossed out is prime",,List the primes up to n by crossing out the multiples of each prime in turn; whatever is never crossed out is prime.
 I-A0745,Segmented sieve,unknown,12,Math & Number Theory,Number Theory,D03:A1000-0745,,,,
 I-A0746,Linear sieve,unknown,12,Math & Number Theory,Number Theory,D03:A1000-0746,,,,
 I-A0747,Prime factorization by trial,unknown,12,Math & Number Theory,Number Theory,D03:A1000-0747,,,,
@@ -751,7 +751,7 @@ I-A0749,Miller-Rabin primality,unknown,12,Math & Number Theory,Number Theory,D03
 I-A0750,Euler's totient,unknown,12,Math & Number Theory,Number Theory,D03:A1000-0750,,,,
 I-A0751,Modular inverse,unknown,12,Math & Number Theory,Number Theory,D03:A1000-0751,,,,
 I-A0752,Chinese remainder theorem,unknown,12,Math & Number Theory,Number Theory,D03:A1000-0752,,,,
-I-A0753,Fast exponentiation,unknown,12,Math & Number Theory,Number Theory,D03:A1000-0753,,,,
+I-A0753,Fast exponentiation,technique,12,Math & Number Theory,Number Theory,D03:A1000-0753,I-L0038|I-L0003,square the base each round; the exponent's bits choose which squares to multiply in,,Compute a power with about log n multiplications: square the base each round and multiply it in whenever the matching bit of the exponent is one.
 I-A0754,Modular exponentiation,unknown,12,Math & Number Theory,Number Theory,D03:A1000-0754,,,,
 I-A0755,Fermat's little theorem,unknown,12,Math & Number Theory,Number Theory,D03:A1000-0755,,,,
 I-A0756,Wilson's theorem,unknown,12,Math & Number Theory,Number Theory,D03:A1000-0756,,,,
@@ -779,7 +779,7 @@ I-A0777,Generating functions,unknown,12,Math & Number Theory,Combinatorics & Cou
 I-A0778,Linearity of expectation,unknown,12,Math & Number Theory,Combinatorics & Counting,D03:A1000-0778,,,,
 I-A0779,Birthday paradox simulation,unknown,12,Math & Number Theory,Combinatorics & Counting,D03:A1000-0779,,,,
 I-A0780,Probability by counting,unknown,12,Math & Number Theory,Combinatorics & Counting,D03:A1000-0780,,,,
-I-A0781,Newton's square root,unknown,12,Math & Number Theory,Numerical & Geometry,D03:A1000-0781,,,,
+I-A0781,Newton's square root,technique,12,Math & Number Theory,Numerical & Geometry,D03:A1000-0781,I-L0039|I-L0004,the new guess is the average of the old guess and the number divided by it,,Find a square root by averaging a guess with the number divided by the guess; each round roughly doubles the number of correct digits.
 I-A0782,Binary exponentiation of powers,unknown,12,Math & Number Theory,Numerical & Geometry,D03:A1000-0782,,,,
 I-A0783,Fast Fourier transform,unknown,12,Math & Number Theory,Numerical & Geometry,D03:A1000-0783,,,,
 I-A0784,Number theoretic transform,unknown,12,Math & Number Theory,Numerical & Geometry,D03:A1000-0784,,,,
@@ -812,7 +812,7 @@ I-A0810,Gray code via bits,unknown,13,Bit Manipulation,Bit Tricks,D03:A1000-0810
 I-A0811,Swap without temp,unknown,13,Bit Manipulation,Bit Tricks,D03:A1000-0811,,,,
 I-A0812,Bitwise AND of range,unknown,13,Bit Manipulation,Bit Tricks,D03:A1000-0812,,,,
 I-A0813,Maximum XOR pair,unknown,13,Bit Manipulation,Bit Tricks,D03:A1000-0813,,,,
-I-A0814,Divide without operator,unknown,13,Bit Manipulation,Bit Tricks,D03:A1000-0814,,,,
+I-A0814,Divide without operator,technique,13,Bit Manipulation,Bit Tricks,D03:A1000-0814,I-L0038|I-L0002|I-L0005,"double the divisor while it still fits, then subtract the doublings back down, largest first",,"Divide using only subtraction and doubling: double the divisor while it fits, then subtract the doublings from largest to smallest, adding up the quotient."
 I-A0815,Add without plus,unknown,13,Bit Manipulation,Bit Tricks,D03:A1000-0815,,,,
 I-A0816,Lowest set bit trick,unknown,13,Bit Manipulation,Bit Tricks,D03:A1000-0816,,,,
 I-A0817,Parity of number,unknown,13,Bit Manipulation,Bit Tricks,D03:A1000-0817,,,,
@@ -999,3 +999,49 @@ I-A0997,Beam search,unknown,19,Miscellaneous,ML & Modern Algorithms,D03:A1000-09
 I-A0998,Byte pair encoding,unknown,19,Miscellaneous,ML & Modern Algorithms,D03:A1000-0998,,,,
 I-A0999,PageRank for ranking,unknown,19,Miscellaneous,ML & Modern Algorithms,D03:A1000-0999,,,,
 I-A1000,Monte Carlo tree search,unknown,19,Miscellaneous,ML & Modern Algorithms,D03:A1000-1000,,,,
+I-L0001,add,foundation,0,Building blocks,Axioms,lead,,,,Combine two quantities into one: their sum.
+I-L0002,subtract,foundation,0,Building blocks,Axioms,lead,,,,Find how much one quantity exceeds another: their difference.
+I-L0003,multiply,foundation,0,Building blocks,Axioms,lead,,,,"Combine two numbers in one step into their product, which is repeated addition done at once."
+I-L0004,divide with remainder,foundation,0,Building blocks,Axioms,lead,,,,Split one whole number by another into a quotient and what is left over: the operators / and %.
+I-L0005,compare,foundation,0,Building blocks,Axioms,lead,,,,"Decide whether one value is smaller than, equal to, or larger than another."
+I-L0006,fixed-width integer,foundation,0,Building blocks,Axioms,lead,,,,"A machine number has a fixed number of bits, so it has a largest value and wraps around when pushed past it."
+I-L0007,floating-point number,foundation,0,Building blocks,Axioms,lead,,,,"A number with a fractional part is stored as an approximation, so results can be slightly off and equality tests are unsafe."
+I-L0008,bitwise operations,foundation,0,Building blocks,Axioms,lead,,,,"And, or, xor, not and shifts act on every bit of a number at once."
+I-L0009,branch,foundation,0,Building blocks,Axioms,lead,,,,Choose between two actions on a yes-or-no test: if and else.
+I-L0010,boolean logic,foundation,0,Building blocks,Axioms,lead,,,,"Combine yes-or-no facts with and, or and not."
+I-L0011,repeat,foundation,0,Building blocks,Axioms,lead,,,,"Do a step again and again while a condition holds: a loop, counted or conditional."
+I-L0012,stop early,foundation,0,Building blocks,Axioms,lead,,,,Leave a loop or a function the moment the answer is known: break and return.
+I-L0013,call,foundation,0,Building blocks,Axioms,lead,,,,"Give a sequence of steps a name, then run it by name, passing values in and getting one back."
+I-L0014,variable,foundation,0,Building blocks,Axioms,lead,,,,"A named box that holds one value, which can be read or overwritten."
+I-L0015,numbered box,foundation,0,Building blocks,Axioms,lead,,,,Memory is a row of boxes numbered from zero; box i can be read or written in one step.
+I-L0016,reference,foundation,0,Building blocks,Axioms,lead,,,,"A box can hold the number of another box, so one thing can point at another."
+I-L0017,character code,foundation,0,Building blocks,Axioms,lead,,,,A letter is a small whole number; text is a row of numbers that are shown as letters.
+I-L0018,positional notation,foundation,0,Building blocks,Axioms,lead,,,,A digit's worth depends on its place: a number is the sum of each digit times the base to the power of its position.
+I-L0019,distributive law,foundation,0,Building blocks,Axioms,lead,,,,a times (b plus c) equals a times b plus a times c: multiplication spreads over addition.
+I-L0020,regroup and reorder,foundation,0,Building blocks,Axioms,lead,,,,Sums and products come out the same in any order and any grouping.
+I-L0021,pigeonhole,foundation,0,Building blocks,Axioms,lead,,,,Put more things than boxes and some box holds at least two.
+I-L0022,induction,foundation,0,Building blocks,Axioms,lead,,,,"If it holds for the smallest case, and each case follows from the one before, it holds for every case."
+I-L0023,order is transitive,foundation,0,Building blocks,Axioms,lead,,,,"If a comes before b and b comes before c, then a comes before c."
+I-L0024,counting steps,foundation,0,Building blocks,Axioms,lead,,,,"Cost is the number of basic steps taken, as a function of the size of the input."
+I-L0025,accumulator,technique,0,Building blocks,Blocks,walk:LC-1281,I-L0014|I-L0011,one variable lives outside the loop and is updated once per round,,"A loop that carries one small piece of memory from round to round: a running total, a count, the best so far."
+I-L0026,even or odd,idea,0,Building blocks,Blocks,walk:LC-2413,I-L0004,,,"Every whole number is even or odd, and the remainder after dividing by two says which: zero or one."
+I-L0027,digit extraction,technique,0,Building blocks,Blocks,walk:LC-1281,I-L0004|I-L0018|I-L0011,"the last digit is n mod 10 and the rest is n div 10, repeated until nothing is left",,Peel a number into its digits from the right: the remainder by ten is the last digit and the quotient is everything else.
+I-L0028,step-by-step simulation,technique,0,Building blocks,Blocks,walk:LC-1342,I-L0011|I-L0009|I-L0025,"the loop runs until the rules say the process ends, and the accumulator counts the steps",,"Do exactly what the rules say, one step at a time, counting or recording as you go."
+I-L0029,range by two prefixes,idea,0,Building blocks,Blocks,walk:LC-1523,I-L0002|I-L0025,"the accumulator gives the total up to each point, and the part between two points is one total minus the other",,The total over a stretch is the total up to its end minus the total up to just before its start.
+I-L0030,modular arithmetic,idea,0,Building blocks,Blocks,walk:LC-258,I-L0004|I-L0019,write each number as a multiple of m plus its remainder and expand: the multiples of m drop out,,"Adding or multiplying numbers leaves a remainder that depends only on the remainders of the parts, so you may reduce at any step."
+I-L0031,casting out nines,idea,0,Building blocks,Blocks,walk:LC-258,I-L0030|I-L0018,"each place is worth a power of ten, and ten leaves remainder one mod nine, so every place weighs the same",,"A number and the sum of its digits leave the same remainder after dividing by nine, so a long number can be checked or shrunk digit by digit."
+I-L0032,scan the row,technique,0,Building blocks,Blocks,walk:LC-1295,I-L0015|I-L0011,the loop counter is the box number,,"Visit the boxes of a row in order, one at a time, first to last or last to first."
+I-L0033,one pass over the row,technique,0,Building blocks,Blocks,walk:LC-1295,I-L0032|I-L0025,the accumulator is updated from the item in each box,,"Visit every item once while carrying one running value: a total, a count, or the best so far."
+I-L0034,assemble from digits,technique,0,Building blocks,Blocks,walk:LC-9,I-L0003|I-L0001|I-L0018|I-L0011,each new digit pushes what you have one place left and drops in at the end,,"Build a number from its digits sweeping left to right: multiply what you have by the base, then add the next digit."
+I-L0035,reverse the digits,problem,0,Building blocks,Blocks,walk:LC-9,I-L0027|I-L0034,"peel from the right and assemble from the left, so the order flips",,Reverse a number by peeling digits off its right end and building a new number from them in that order.
+I-L0036,carry,idea,0,Building blocks,Blocks,walk:LC-66,I-L0001|I-L0004|I-L0018,"when a column's total reaches the base, write the remainder and pass the quotient to the next column",,"A column holds one digit, so whatever overflows moves one place to the left as a single extra to add there."
+I-L0037,column addition,technique,0,Building blocks,Blocks,walk:LC-415,I-L0036|I-L0032,"go from the last column to the first, adding the two digits and the carry in, writing the digit and passing the carry on",,"Add two long numbers column by column from the right, carrying each spill to the next column, so numbers of any length can be added."
+I-L0038,binary doubling,idea,0,Building blocks,Blocks,walk:LC-50,I-L0001|I-L0018|I-L0011,"any whole number is a sum of powers of two, so doubling and keeping the right doublings builds it",,"Doubling again and again reaches any size in about log base 2 steps, and any whole number is the sum of the doublings its binary digits pick."
+I-L0039,guess and refine,idea,0,Building blocks,Blocks,walk:LC-69,I-L0011|I-L0005,"each round replaces the guess with a better one made from it, and stops when the guess stops changing",,Start from any guess and keep replacing it with a better one made from itself; stop when it stops getting better.
+I-L0040,divisibility,idea,0,Building blocks,Blocks,walk:LC-204,I-L0004,,,One number divides another exactly when the remainder is zero; then the second is a multiple of the first.
+I-L0041,prime number,idea,0,Building blocks,Blocks,walk:LC-204,I-L0040,,,A whole number above one whose only divisors are one and itself: the atoms from which every whole number is built by multiplying.
+I-L0042,running best,idea,0,Building blocks,Blocks,walk:LC-1979,I-L0025|I-L0005,the accumulator is replaced only when the new item beats it,,Keep the largest (or smallest) item seen so far while moving through the row.
+I-L0043,direct-address table,structure,0,Building blocks,Blocks,walk:LC-13,I-L0015|I-L0017,"the key itself, as a number, is the box number where its value lives",,"When keys are small whole numbers, or letters read as numbers, use the key as the box number: one read finds the value and one write changes it."
+I-L0044,grid of boxes,structure,0,Building blocks,Blocks,walk:LC-1672,I-L0015|I-L0016,each box of the outer row holds the number of an inner row,,"A row whose boxes each hold a whole row: an item is found with two numbers, the row and then the place within it."
+I-L0045,index arithmetic,idea,0,Building blocks,Blocks,walk:LC-1929,I-L0015|I-L0001|I-L0003,"a box number is an ordinary number, so it can be computed from other numbers",,"Box numbers are numbers, so where to read or write can be worked out: i plus n, 2i, 2i plus 1, n minus 1 minus i."
+I-L0046,swap two boxes,technique,0,Building blocks,Blocks,walk:LC-344,I-L0014|I-L0015,a third variable holds one value while the two boxes exchange,,Exchange the contents of two boxes by holding one in a spare variable while the other is copied across.

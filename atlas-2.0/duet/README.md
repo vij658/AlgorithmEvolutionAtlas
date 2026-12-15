@@ -57,6 +57,11 @@ The PAGE is the whole Atlas viewer built from the job's branch, so you can open 
 | `4` | Card pilot: ten cards, to learn what a card costs | 10 cards | after `3` |
 | `6` | Check cards that you did not write | 10 checks | a fresh task, never the writer's |
 | `5` | Write cards, level by level; repeat as often as you like | 12 cards | after `4` and `6` |
+| `8` | The Walk: walk the problems one at a time and find what each stands on (axioms, then blocks built on them) | 8 rounds of 12 problems | the main job now; the others are on hold |
+
+### The Walk (job 8)
+
+The owner's method, like the axioms of physics: a few axioms depend on nothing, every other block is built from earlier blocks and stored once, and the problems are walked one at a time to find what each stands on. The order of learning is the layers of the tree that results. Job 8 differs from the others in three ways. It has its own tool, `tools/walk.py`, which finds existing blocks, refuses duplicates and checks that every chain ends in an axiom. It has its own instructions, `duet/WALK.md`, printed by `walk.py start`. And only one walk branch may wait at a time, because every round changes the same three data files: `start` refuses until the lead has folded the last one in. Start it with `cd atlas-2.0 && python3 -I tools/walk.py start`, not `job.py`. Each applied round is also kept in `data/walk-rounds/`, so the registry can be rebuilt by replaying them. The lead walked the first 30 problems and made the 24 axioms (`data/walk-rounds/lead-*.txt`) as the examples to copy.
 
 A job asks the session for a short list of what it was least sure of (`/tmp/unsure.txt`), and `finish` refuses to run without it. That list is how you learn where to look, and costs a session about a minute.
 

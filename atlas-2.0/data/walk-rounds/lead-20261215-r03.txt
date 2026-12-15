@@ -1,0 +1,12 @@
+# Ground floor, part 2: the spill that moves to the next column. Long addition and long multiplication.
+BLOCK new:carry | carry | idea | I-L0001 I-L0004 I-L0018 | when a column's total reaches the base, write the remainder and pass the quotient to the next column | A column holds one digit, so whatever overflows moves one place to the left as a single extra to add there.
+BLOCK new:column-addition | column addition | technique | new:carry I-L0032 | go from the last column to the first, adding the two digits and the carry in, writing the digit and passing the carry on | Add two long numbers column by column from the right, carrying each spill to the next column, so numbers of any length can be added.
+MEANS I-A0711 | Add two numbers written as strings of 0 and 1: add column by column from the right, carrying 0 or 1.
+DECOMPOSE I-A0711 | new:column-addition | the base is two, so a column sum is 0 to 3 and the carry is 0 or 1
+MEANS I-A0712 | Multiply two long numbers digit by digit: each digit of one times the whole other, shifted into its place, then all the shifted partial products added.
+DECOMPOSE I-A0712 | new:column-addition I-L0003 I-L0019 I-L0018 | a partial product per digit, shifted to its place, then all partials added by column addition
+PROBLEM 66 | new:carry | anchor | I-L0032 I-L0012 | high | add one: the carry stops at the first digit that is not nine
+PROBLEM 415 | new:column-addition | anchor | I-L0017 | high | digits arrive as characters, so each is turned into a number first
+PROBLEM 67 | I-A0711 | anchor | I-L0017 | high | the same procedure in base two
+PROBLEM 989 | new:column-addition | structure | I-L0027 | high | one number is an array of digits and the other is an integer whose digits are peeled off
+PROBLEM 43 | I-A0712 | anchor | I-L0017 | high | multiply digit by digit and add the shifted partial products

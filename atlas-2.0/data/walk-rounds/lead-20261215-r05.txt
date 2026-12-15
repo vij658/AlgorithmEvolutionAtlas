@@ -1,0 +1,22 @@
+# Ground floor, part 4: boxes, rows and rows of rows. Tables, running totals, rearranging, fingers from both ends.
+BLOCK new:direct-address-table | direct-address table | structure | I-L0015 I-L0017 | the key itself, as a number, is the box number where its value lives | When keys are small whole numbers, or letters read as numbers, use the key as the box number: one read finds the value and one write changes it.
+BLOCK new:grid | grid of boxes | structure | I-L0015 I-L0016 | each box of the outer row holds the number of an inner row | A row whose boxes each hold a whole row: an item is found with two numbers, the row and then the place within it.
+BLOCK new:index-arithmetic | index arithmetic | idea | I-L0015 I-L0001 I-L0003 | a box number is an ordinary number, so it can be computed from other numbers | Box numbers are numbers, so where to read or write can be worked out: i plus n, 2i, 2i plus 1, n minus 1 minus i.
+BLOCK new:swap | swap two boxes | technique | I-L0014 I-L0015 | a third variable holds one value while the two boxes exchange | Exchange the contents of two boxes by holding one in a spare variable while the other is copied across.
+MEANS I-A0709 | Read a Roman numeral left to right adding each symbol's value, except that a symbol smaller than the next one is subtracted.
+DECOMPOSE I-A0709 | I-L0033 new:direct-address-table I-L0005 | add each symbol's value, but subtract it when the next symbol is larger
+MEANS I-A0021 | Store the running total at every position so that the sum of any stretch is one subtraction.
+DECOMPOSE I-A0021 | I-L0033 I-L0029 | store the running total at every position so any stretch is one subtraction
+MEANS I-A0001 | Hold two fingers on the row, one at each end, and move them toward each other, deciding at each step which finger moves.
+DECOMPOSE I-A0001 | I-L0032 I-L0005 | two positions instead of one, one moving in from each end until they meet
+MEANS I-A0046 | Reverse a row without a second row by swapping the two ends and moving both fingers inward until they meet.
+MEANS I-A0702 | A text reads the same both ways when its first and last letters match, then the next pair inward, and so on.
+DECOMPOSE I-A0702 | I-A0001 I-L0017 I-L0005 | compare the ends moving inward, skipping what is not a letter or digit and ignoring case
+PROBLEM 13 | I-A0709 | anchor | | high | add values, subtract when the next is larger
+PROBLEM 1672 | I-L0033 | combo | new:grid I-L0042 | high | each row is one pass for its sum, and the outer pass keeps the best
+PROBLEM 1480 | I-A0021 | anchor | | high | write the running total into every box
+PROBLEM 1929 | new:index-arithmetic | anchor | I-L0032 | high | the copy lives n boxes further along
+PROBLEM 1920 | new:index-arithmetic | constraint | I-L0016 | high | the box number to read is itself found in a box
+PROBLEM 1470 | new:index-arithmetic | combo | I-L0032 | high | two halves feed boxes 2i and 2i plus 1
+PROBLEM 344 | I-A0046 | anchor | new:swap | high | swap the ends, move both fingers inward
+PROBLEM 125 | I-A0702 | anchor | | high | compare the ends moving inward, skipping what is not a letter or digit

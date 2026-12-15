@@ -559,7 +559,7 @@ I-A0557,DP with segment tree,unknown,7,Dynamic Programming,DP Optimization Trick
 I-A0558,DP over sorted order,unknown,7,Dynamic Programming,DP Optimization Tricks,D03:A1000-0558,,,,
 I-A0559,Offline DP with CDQ,unknown,7,Dynamic Programming,DP Optimization Tricks,D03:A1000-0559,,,,
 I-A0560,Profile DP compression,unknown,7,Dynamic Programming,DP Optimization Tricks,D03:A1000-0560,,,,
-I-A0561,Subsets,problem,8,Backtracking,Combinatorial Generation,D03:A1000-0561,,,,
+I-A0561,Subsets,problem,8,Backtracking,Combinatorial Generation,D03:A1000-0561,I-W0017|I-L0009|I-L0038,"one call per item tries both choices, so the number of subsets doubles with each item",,"List every subset of n items: for each item in turn, branch into leaving it out and putting it in, giving 2 to the power n choices."
 I-A0562,Subsets with duplicates,unknown,8,Backtracking,Combinatorial Generation,D03:A1000-0562,,,,
 I-A0563,Permutations,problem,8,Backtracking,Combinatorial Generation,D03:A1000-0563,,,,
 I-A0564,Permutations with duplicates,unknown,8,Backtracking,Combinatorial Generation,D03:A1000-0564,,,,

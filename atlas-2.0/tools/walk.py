@@ -297,9 +297,7 @@ def problem_pack(w, r, rev, tagged):
     old = [p for p in ctx.place if p['problem_id'] == r['id'] and not p['by'].startswith('walk')]
     if old:
         lines.append('  an earlier, rougher pass put it under (may be wrong): ' + '; '.join(f"{w.short(p['idea_id'])} {p['delta']}" for p in old[:3]))
-    hits = [i for _, i in search(w, r['title'] + ' ' + ' '.join(tags), floor=0.25)]
-    firm = [i for i in hits if w.ideas[i]['kind'] == 'foundation' or atlas.split(w.ideas[i]['needs'])]
-    show = (firm + [i for i in hits if i not in firm])[:6]
+    show = [i for _, i in search(w, r['title'] + ' ' + ' '.join(tags), floor=0.25)][:6]
     if show:
         lines.append('  blocks with similar words: ' + ' · '.join(w.short(i) for i in show))
     used, near = collections.Counter(), []
@@ -372,9 +370,7 @@ def search(w, text, floor=0.0):
 
 def cmd_find(a):
     w = Walk()
-    hits = [i for _, i in search(w, ' '.join(a.words))]
-    firm = [i for i in hits if w.ideas[i]['kind'] == 'foundation' or atlas.split(w.ideas[i]['needs'])]
-    show = (firm + [i for i in hits if i not in firm])[:a.top]
+    show = [i for _, i in search(w, ' '.join(a.words))][:a.top]
     for i in show:
         r = w.ideas[i]
         print(f"{w.short(i)}  built from: {used_names(w, atlas.split(r['needs'])) or '-'}" + (f"\n    means: {r['note']}" if r['note'] and not r['merged_into'] else ''))

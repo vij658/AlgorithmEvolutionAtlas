@@ -267,7 +267,7 @@ I-A0265,Number of islands,problem,6,Graphs,Graph Traversal,D03:A1000-0265,I-A028
 I-A0266,Flood fill,problem,6,Graphs,Graph Traversal,D03:A1000-0266,I-A0280,,,Change a joined region of same-coloured cells to a new colour: start at one cell and spread to every neighbour of the old colour.
 I-A0267,Clone graph,problem,6,Graphs,Graph Traversal,D03:A1000-0267,I-A0261,,,"Make a deep copy of a graph: walk it and keep a map from each original node to its copy, so every edge is copied once."
 I-A0268,Bipartite check,technique,6,Graphs,Graph Traversal,D03:A1000-0268,I-A0263,,,"Whether a graph's nodes can be split into two sides with every edge crossing: colour by BFS or DFS, giving each neighbour the other colour, and fail on a clash."
-I-A0269,Cycle detection (undirected),unknown,6,Graphs,Graph Traversal,D03:A1000-0269,I-A0261,,,
+I-A0269,Cycle detection (undirected),technique,6,Graphs,Graph Traversal,D03:A1000-0269,I-A0261,,,"Whether an undirected graph has a cycle: during a search, meeting a marked node that is not the one you came from shows a cycle; union-find shows it when an edge joins two nodes already in one group."
 I-A0270,"Cycle detection (directed, colors)",unknown,6,Graphs,Graph Traversal,D03:A1000-0270,I-A0261,,,
 I-A0271,Path existence,problem,6,Graphs,Graph Traversal,D03:A1000-0271,I-A0261,,,Whether two nodes of a graph are joined by some path: explore from one and see if the other is reached.
 I-A0272,All paths source to target,unknown,6,Graphs,Graph Traversal,D03:A1000-0272,I-A0261,,,
@@ -325,10 +325,10 @@ I-A0323,Kruskal MST,unknown,6,Graphs,Union-Find & Spanning Trees,D03:A1000-0323,
 I-A0324,Prim MST,unknown,6,Graphs,Union-Find & Spanning Trees,D03:A1000-0324,I-A0861,,,
 I-A0325,Boruvka MST,unknown,6,Graphs,Union-Find & Spanning Trees,D03:A1000-0325,I-A0321,,,
 I-A0326,Redundant connection,problem,6,Graphs,Union-Find & Spanning Trees,D03:A1000-0326,I-A0321,,,
-I-A0327,Accounts merge,problem,6,Graphs,Union-Find & Spanning Trees,D03:A1000-0327,I-A0321|I-A0641,map each address to the first account that has it so union-find can join accounts sharing one,,
+I-A0327,Accounts merge,problem,6,Graphs,Union-Find & Spanning Trees,D03:A1000-0327,I-A0321|I-A0641,map each address to the first account that has it so union-find can join accounts sharing one,,"Merge accounts that share any email: union the emails of each account, then list each group's emails in sorted order under its name."
 I-A0328,Number of provinces,problem,6,Graphs,Union-Find & Spanning Trees,D03:A1000-0328,I-A0264,,,
 I-A0329,Dynamic connectivity offline,unknown,6,Graphs,Union-Find & Spanning Trees,D03:A1000-0329,I-A0338|I-A0252,"Put each edge's lifetime on a segment tree over time and walk it, undoing unions on return",,
-I-A0330,Satisfiability of equality equations,problem,6,Graphs,Union-Find & Spanning Trees,D03:A1000-0330,I-A0321,,,
+I-A0330,Satisfiability of equality equations,problem,6,Graphs,Union-Find & Spanning Trees,D03:A1000-0330,I-A0321,,,"Whether a list of equal and not-equal facts about letters can all hold: join the equal letters into groups, then no not-equal pair may share a group."
 I-A0331,Min cost to connect points,unknown,6,Graphs,Union-Find & Spanning Trees,D03:A1000-0331,I-A0324,,,
 I-A0332,Critical and pseudo-critical MST edges,unknown,6,Graphs,Union-Find & Spanning Trees,D03:A1000-0332,I-A0323,,,
 I-A0333,Weighted union-find,unknown,6,Graphs,Union-Find & Spanning Trees,D03:A1000-0333,I-A0321,,,

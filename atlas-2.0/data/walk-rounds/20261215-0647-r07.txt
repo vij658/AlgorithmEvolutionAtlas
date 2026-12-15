@@ -1,0 +1,13 @@
+# Round 7: windows that grow and shrink, list halves, and several recent problems read from their titles.
+PROBLEM 2674 | I-A0127 | structure | I-L0016 | medium | premium, title only: on a circle the fast walker stops when it comes back to the head; cut after the slow one and close each half into its own circle
+PROBLEM 2730 | I-A0009 | constraint | I-L0005 | high | grow the window and, once it holds two neighbouring equal pairs, move the left end past the first pair
+PROBLEM 2938 | I-L0033 | constraint | I-L0025 | high | each white ball must pass every black ball before it, so add the count of black balls seen at each white one
+PROBLEM 3097 | I-A0009 | combo | I-W0030 I-A0643 | high | an or cannot be undone, so keep a count for each bit across the window; shrink from the left while the or still reaches k
+PROBLEM 3460 | I-A0703 | constraint | I-L0012 | medium | premium, title only: match the two strings letter by letter, allowing one skip in the first string at the first mismatch
+PROBLEM 3698 | I-A0021 | combo | I-L0042 I-L0002 | medium | find where the row stops rising from the left and stops falling from the right; only cuts where both sides keep their order are allowed, and prefix sums give each side's total
+PROBLEM 3844 | I-A0716 | constraint | I-A0702 | medium | expand from each centre; at the first mismatch allow one letter to be dropped on either side and keep expanding
+PROBLEM 3872 | I-W0015 | constraint | I-L0002 I-L0042 | low | reasoned from the title: keep the length of the equal-step run ending and starting at each place, and try changing each element to join the two runs around it
+PROBLEM 4001 | I-A0019 | structure | I-L0001 | low | reasoned from the title: walk both series by time with a finger in each, writing the earlier point and combining points with the same time
+PROBLEM 4075 | I-A0009 | constraint | I-L0042 | low | reasoned from the title only; the small version allows checking every subarray directly
+PROBLEM 4076 | I-A0009 | constraint | I-L0042 | low | reasoned from the title only: grow the window and shrink it from the left while it breaks the rule
+PROBLEM 4089 | I-A0009 | constraint | I-L0025 | low | reasoned from the title only: count, for each right end, how many left ends keep the window within the bounds

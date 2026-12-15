@@ -454,7 +454,7 @@ I-A0452,Minimum ASCII delete sum,problem,7,Dynamic Programming,String DP,D03:A10
 I-A0453,Scramble string,problem,7,Dynamic Programming,String DP,D03:A1000-0453,I-A0461,,,"Decide whether one string can come from another by splitting into two parts, maybe swapping them, and doing the same inside each part, checking every split with saved answers."
 I-A0454,Palindrome partitioning min cuts,technique,7,Dynamic Programming,String DP,D03:A1000-0454,I-A0445|I-A0395,precompute which ranges are palindromes then cut the string with a 1D DP over end positions,,"Fewest cuts so every piece of a string is a palindrome: mark which stretches are palindromes, then each prefix takes the best cut before a palindrome ending there."
 I-A0455,Longest repeating subsequence,unknown,7,Dynamic Programming,String DP,D03:A1000-0455,I-A0441,,,
-I-A0456,Count distinct palindromic subsequences,unknown,7,Dynamic Programming,String DP,D03:A1000-0456,I-A0444,,,
+I-A0456,Count distinct palindromic subsequences,technique,7,Dynamic Programming,String DP,D03:A1000-0456,I-A0444,,,"Count the different palindromes that appear as subsequences, by a table over stretches that adds inner counts when the ends match and subtracts repeats found inside."
 I-A0457,Make palindrome by insertions,unknown,7,Dynamic Programming,String DP,D03:A1000-0457,I-A0444,,,
 I-A0458,Uncrossed lines,problem,7,Dynamic Programming,String DP,D03:A1000-0458,I-A0441,,,
 I-A0459,Word break II,problem,7,Dynamic Programming,String DP,D03:A1000-0459,I-A0395|I-A0571,once word break marks which splits work; backtrack through them to list every sentence,,

@@ -649,6 +649,8 @@ public class Layer4Problems {
 
     // @problem 2291 Maximum Profit From Trading Stocks (premium: number and title only)
 
+    // @problem 2832 Maximal Range That Each Element Is Maximum in It (premium: number and title only)
+
     // ==== constraint
 
     // @problem 16 3 Sum Closest
@@ -1726,6 +1728,153 @@ public class Layer4Problems {
         return least[n];
     }
 
+    // @problem 2751 Robot Collisions
+    // asks: the healths of the robots left after head-on collisions that cost the winner one health.
+    // doubt: the asteroid block destroys the smaller rock outright; here the winner loses one health, so the stack rule is redone.
+    public static List<Integer> lc2751RobotCollisions(int[] positions, int[] healths, String directions) {
+        int n = positions.length;
+        int[] h = healths.clone();
+        int[] order = Layer2.orderOf(n, (a, b) -> Integer.compare(positions[a], positions[b]));
+        Deque<Integer> right = new ArrayDeque<>();
+        for (int i : order) {
+            if (directions.charAt(i) == 'R') { right.push(i); continue; }
+            while (h[i] > 0 && !right.isEmpty()) {
+                int j = right.peek();
+                if (h[j] < h[i]) { h[j] = 0; right.pop(); h[i]--; }
+                else if (h[j] > h[i]) { h[i] = 0; h[j]--; }
+                else { h[i] = 0; h[j] = 0; right.pop(); }
+            }
+        }
+        List<Integer> out = new ArrayList<>();
+        for (int i = 0; i < n; i++) if (h[i] > 0) out.add(h[i]);
+        return out;
+    }
+
+    // @problem 2785 Sort Vowels in a String
+    // asks: the text with its vowels sorted by character code and the other letters left in place.
+    public static String lc2785SortVowelsInAString(String s) {
+        List<Integer> codes = new ArrayList<>();
+        for (char c : s.toCharArray()) if ("aeiouAEIOU".indexOf(c) >= 0) codes.add(Layer0.code(c));
+        int[] v = new int[codes.size()];
+        for (int i = 0; i < v.length; i++) v[i] = codes.get(i);
+        int[] sorted = Layer4.countingSort(v, 'A', 'z');
+        StringBuilder out = new StringBuilder();
+        int j = 0;
+        for (char c : s.toCharArray()) out.append("aeiouAEIOU".indexOf(c) >= 0 ? Layer0.character(sorted[j++]) : c);
+        return out.toString();
+    }
+
+    // @problem 2787 Ways to Express an Integer as Sum of Powers
+    // asks: how many sets of distinct numbers have x-th powers adding up to n.
+    // doubt: the knapsack block finds the best value; here the ways are counted under the modulus with the same take-or-skip table.
+    public static long lc2787WaysToExpressAnIntegerAsSumOfPowers(int n, int x) {
+        long[] ways = new long[n + 1];
+        ways[0] = 1;
+        for (int b = 1; ; b++) {
+            long p = (long) Math.pow(b, x);
+            if (p > n) break;
+            for (int s = n; s >= p; s--) ways[s] = Layer1.addMod(ways[s], ways[s - (int) p], Layer1.MOD);   // each base used once
+        }
+        return ways[n];
+    }
+
+    // @problem 2840 Check if Strings Can be Made Equal With Operations II
+    // asks: whether swaps between places an even distance apart can turn one text into the other.
+    public static boolean lc2840CheckIfStringsCanBeMadeEqualWithOperationsII(String s1, String s2) {
+        StringBuilder[] parts = {new StringBuilder(), new StringBuilder(), new StringBuilder(), new StringBuilder()};
+        for (int i = 0; i < s1.length(); i++) {
+            int side = Layer1.isEven(i) ? 0 : 1;
+            parts[side].append(s1.charAt(i));
+            parts[2 + side].append(s2.charAt(i));
+        }
+        return Layer4.isAnagram(parts[0].toString(), parts[2].toString()) && Layer4.isAnagram(parts[1].toString(), parts[3].toString());
+    }
+
+    // @problem 2857 Count Pairs of Points With Distance k
+    // asks: how many point pairs have x-xor plus y-xor equal to k.
+    // doubt: two sum looks up one partner; here each split of k names a partner, looked up by count.
+    public static long lc2857CountPairsOfPointsWithDistanceK(List<List<Integer>> coordinates, int k) {
+        Map<Long, Integer> seen = new HashMap<>();
+        long pairs = 0;
+        for (List<Integer> p : coordinates) {
+            int x = p.get(0), y = p.get(1);
+            for (int a = 0; a <= k; a++) pairs += seen.getOrDefault(pointKey(Layer0.flipBits(x, a), Layer0.flipBits(y, k - a)), 0);
+            seen.merge(pointKey(x, y), 1, Integer::sum);
+        }
+        return pairs;
+    }
+    static long pointKey(int x, int y) { return Layer0.add(Layer0.multiply((long) x, 4_000_000L), (long) y); }
+
+    // @problem 2858 Minimum Edge Reversals So Every Node Is Reachable
+    // asks: for each node, the fewest edge flips so it reaches every other node.
+    // doubt: the rerooting block moves a distance sum; here moving the root across an edge changes the count by one up or down.
+    public static int[] lc2858MinimumEdgeReversalsSoEveryNodeIsReachable(int n, int[][] edges) {
+        List<List<int[]>> adj = new ArrayList<>();
+        for (int i = 0; i < n; i++) adj.add(new ArrayList<int[]>());
+        for (int[] e : edges) { adj.get(e[0]).add(new int[]{e[1], 0}); adj.get(e[1]).add(new int[]{e[0], 1}); }   // 1 means it points the wrong way
+        int[] ans = new int[n];
+        ans[0] = flipsBelow(0, -1, adj);
+        spreadFlips(0, -1, adj, ans);
+        return ans;
+    }
+    static int flipsBelow(int v, int p, List<List<int[]>> adj) {
+        int f = 0;
+        for (int[] e : adj.get(v)) if (e[0] != p) f += e[1] + flipsBelow(e[0], v, adj);
+        return f;
+    }
+    static void spreadFlips(int v, int p, List<List<int[]>> adj, int[] ans) {
+        for (int[] e : adj.get(v)) if (e[0] != p) { ans[e[0]] = ans[v] + (e[1] == 0 ? 1 : -1); spreadFlips(e[0], v, adj, ans); }
+    }
+
+    // @problem 2861 Maximum Number of Alloys
+    // asks: the most alloys one machine can make within the budget.
+    public static long lc2861MaximumNumberOfAlloys(int n, int k, int budget, List<List<Integer>> composition, List<Integer> stock, List<Integer> cost) {
+        long best = 0;
+        for (List<Integer> comp : composition)
+            best = Math.max(best, Layer4.largestStillOk(0, budget + 100_000_000L, t -> {
+                long spend = 0;
+                for (int j = 0; j < n && spend <= budget; j++) spend += Math.max(0, comp.get(j) * t - stock.get(j)) * cost.get(j);
+                return spend <= budget;
+            }));
+        return best;
+    }
+
+    // @problem 2904 Shortest and Lexicographically Smallest Beautiful String
+    // asks: the smallest among the shortest stretches with exactly k ones.
+    public static String lc2904ShortestAndLexicographicallySmallestBeautifulString(String s, int k) {
+        int[] ones = {0};
+        int len = Layer4.shortestValid(s.length(), r -> { if (s.charAt(r) == '1') ones[0]++; }, l -> { if (s.charAt(l) == '1') ones[0]--; }, () -> ones[0] >= k);
+        if (len == 0 || len > s.length()) return "";
+        String best = null;
+        for (int i = 0; i + len <= s.length(); i++) {
+            String w = s.substring(i, i + len);
+            if (w.chars().filter(c -> c == '1').count() == k && (best == null || Layer0.compare(w.compareTo(best), 0) < 0)) best = w;
+        }
+        return best == null ? "" : best;
+    }
+
+    // @problem 2913 Subarrays Distinct Element Sum of Squares I
+    // asks: the sum over all stretches of the squared number of distinct values.
+    public static long lc2913SubarraysDistinctElementSumOfSquaresI(List<Integer> nums) {
+        long[] total = {nums.size()};                                          // single values have one distinct each
+        Layer2.eachPair(nums.size(), (i, j) -> {
+            Layer4.KeySet d = new Layer4.KeySet();
+            for (int t = i; t <= j; t++) d.add(Integer.toString(nums.get(t)));
+            total[0] += (long) d.size() * d.size();
+        });
+        return total[0];
+    }
+
+    // @problem 2958 Length of Longest Subarray With at Most K Frequency
+    // asks: the longest stretch where no value appears more than k times.
+    // doubt: the counts move with the window, so a map is kept by hand rather than the frequency block.
+    public static int lc2958LengthOfLongestSubarrayWithAtMostKFrequency(int[] nums, int k) {
+        Map<Integer, Integer> count = new HashMap<>();
+        int[] over = {0};
+        return Layer4.longestValid(nums.length, r -> { if (count.merge(nums[r], 1, Integer::sum) == k + 1) over[0]++; },
+            l -> { if (count.merge(nums[l], -1, Integer::sum) == k) over[0]--; }, () -> over[0] == 0);
+    }
+
     // ==== structure
 
     // @problem 109 Convert Sorted List to Binary Search Tree
@@ -2662,6 +2811,101 @@ public class Layer4Problems {
             total += Layer4.medianDistance(group);
         }
         return total;
+    }
+
+    // @problem 2744 Find Maximum Number of String Pairs
+    // asks: how many words pair up with a later word that is their reverse.
+    // doubt: two sum looks up a partner number; here the partner is the reversed word, looked up in a key set.
+    // doubt: the reversal uses StringBuilder, not character codes.
+    public static int lc2744FindMaximumNumberOfStringPairs(String[] words) {
+        Layer4.KeySet seen = new Layer4.KeySet();
+        int pairs = 0;
+        for (String w : words) {
+            if (seen.contains(new StringBuilder(w).reverse().toString())) pairs++;
+            seen.add(w);
+        }
+        return pairs;
+    }
+
+    // @problem 2831 Find the Longest Equal Subarray
+    // asks: the longest run of one value after deleting at most k others.
+    public static int lc2831FindTheLongestEqualSubarray(List<Integer> nums, int k) {
+        Layer3.HashTable slot = new Layer3.HashTable();
+        List<List<Integer>> where = new ArrayList<>();
+        for (int i = 0; i < nums.size(); i++) {
+            String key = Integer.toString(nums.get(i));
+            if (slot.get(key) == null) { slot.put(key, where.size()); where.add(new ArrayList<Integer>()); }
+            where.get(slot.get(key)).add(i);
+        }
+        int best = 0;
+        for (List<Integer> p : where) {
+            int[] lo = {0}, hi = {-1};
+            best = Math.max(best, Layer4.longestValid(p.size(), r -> hi[0] = r, l -> lo[0] = l + 1,
+                () -> (p.get(hi[0]) - p.get(lo[0]) + 1) - (hi[0] - lo[0] + 1) <= k));   // others between the first and last kept
+        }
+        return best;
+    }
+
+    // @problem 2839 Check if Strings Can be Made Equal With Operations I
+    // asks: whether swaps of letters two apart can turn one four-letter text into the other.
+    public static boolean lc2839CheckIfStringsCanBeMadeEqualWithOperationsI(String s1, String s2) { return sameByParity(s1, s2); }
+    static boolean sameByParity(String a, String b) {
+        StringBuilder ae = new StringBuilder(), ao = new StringBuilder(), be = new StringBuilder(), bo = new StringBuilder();
+        for (int i = 0; i < a.length(); i++) {
+            (Layer1.isEven(i) ? ae : ao).append(a.charAt(i));
+            (Layer1.isEven(i) ? be : bo).append(b.charAt(i));
+        }
+        return Layer4.isAnagram(ae.toString(), be.toString()) && Layer4.isAnagram(ao.toString(), bo.toString());   // letters only move between places of one parity
+    }
+
+    // @problem 2848 Points That Intersect With Cars
+    // asks: how many whole points some car covers.
+    public static int lc2848PointsThatIntersectWithCars(List<List<Integer>> nums) {
+        int[][] cars = new int[nums.size()][];
+        for (int i = 0; i < cars.length; i++) cars[i] = new int[]{nums.get(i).get(0), nums.get(i).get(1)};
+        int count = 0;
+        for (long c : Layer4.coverCounts(101, cars)) if (c > 0) count++;
+        return count;
+    }
+
+    // @problem 2906 Construct Product Matrix
+    // asks: each cell replaced by the product of all other cells, modulo 12345.
+    // doubt: the product-except-self block does not reduce by a modulus; the same prefix and suffix products are run here under 12345, which has no inverses to divide by.
+    public static int[][] lc2906ConstructProductMatrix(int[][] grid) {
+        int rows = grid.length, cols = grid[0].length, n = rows * cols;
+        long m = 12345;
+        long[] before = new long[n + 1], after = new long[n + 1];
+        before[0] = 1; after[n] = 1;
+        for (int i = 0; i < n; i++) before[i + 1] = Layer1.mulMod(before[i], grid[Layer1.rowOf(i, cols)][Layer1.colOf(i, cols)], m);
+        for (int i = n - 1; i >= 0; i--) after[i] = Layer1.mulMod(after[i + 1], grid[Layer1.rowOf(i, cols)][Layer1.colOf(i, cols)], m);
+        int[][] out = new int[rows][cols];
+        for (int i = 0; i < n; i++) out[Layer1.rowOf(i, cols)][Layer1.colOf(i, cols)] = (int) Layer1.mulMod(before[i], after[i + 1], m);
+        return out;
+    }
+
+    // @problem 2926 Maximum Balanced Subsequence Sum
+    // asks: the largest sum of a subsequence where value gaps are at least the place gaps.
+    // doubt: the Fenwick block keeps prefix sums; here it must keep prefix maxima, so a small max tree is written.
+    // doubt: the table is filled in one pass over the values, not through the tabulate helper.
+    public static long lc2926MaximumBalancedSubsequenceSum(int[] nums) {
+        int n = nums.length;
+        long best = Long.MIN_VALUE;
+        for (int x : nums) best = Math.max(best, x);
+        if (best <= 0) return best;                                            // one value alone
+        int[] key = new int[n];
+        for (int i = 0; i < n; i++) key[i] = nums[i] - i;
+        int[] sorted = Layer1.sort(key.clone());
+        long[] tree = new long[n + 1];
+        for (int i = 0; i < n; i++) {
+            if (nums[i] <= 0) continue;
+            int pos = Layer3.upperBound(sorted, key[i]);                       // keys at most this one
+            long before = 0;
+            for (int p = pos; p > 0; p -= p & -p) before = Math.max(before, tree[p]);
+            long here = before + nums[i];
+            best = Math.max(best, here);
+            for (int p = pos; p <= n; p += p & -p) tree[p] = Math.max(tree[p], here);
+        }
+        return best;
     }
 
     // ==== combo
@@ -4043,6 +4287,323 @@ public class Layer4Problems {
         return moves;
     }
 
+    // @problem 2747 Count Zero Request Servers
+    // asks: for each query time, how many servers got no request in the x units before it.
+    // doubt: the window block keeps one longest window; here each query names its own window, so the two pointers walk the sorted logs by hand.
+    // doubt: the counts per server move with the window, so an array is kept by hand rather than the frequency block.
+    public static int[] lc2747CountZeroRequestServers(int n, int[][] logs, int x, int[] queries) {
+        int[][] lg = Layer1.sort(logs.clone(), (a, b) -> Integer.compare(a[1], b[1]));
+        Integer[] order = new Integer[queries.length];
+        for (int i = 0; i < order.length; i++) order[i] = i;
+        order = Layer1.sort(order, (a, b) -> Integer.compare(queries[a], queries[b]));
+        int[] hits = new int[n + 1], ans = new int[queries.length];
+        int busy = 0;
+        for (int q = 0, lo = 0, hi = 0; q < order.length; q++) {
+            int t = queries[order[q]];
+            while (hi < lg.length && lg[hi][1] <= t) if (hits[lg[hi++][0]]++ == 0) busy++;
+            while (lo < hi && lg[lo][1] < t - x) if (--hits[lg[lo++][0]] == 0) busy--;
+            ans[order[q]] = n - busy;
+        }
+        return ans;
+    }
+
+    // @problem 2762 Continuous Subarrays
+    // asks: how many stretches have all values within 2 of each other.
+    // doubt: the window-maximum block slides a fixed size; here the window's largest and smallest come from a sorted count map.
+    public static long lc2762ContinuousSubarrays(int[] nums) {
+        TreeMap<Integer, Integer> in = new TreeMap<>();
+        return Layer4.countValidWindows(nums.length, r -> in.merge(nums[r], 1, Integer::sum),
+            l -> { if (in.merge(nums[l], -1, Integer::sum) == 0) in.remove(nums[l]); },
+            () -> in.lastKey() - in.firstKey() <= 2);
+    }
+
+    // @problem 2772 Apply Operations to Make All Array Elements Equal to Zero
+    // asks: whether lowering windows of length k by one can bring every value to zero.
+    // doubt: the difference block takes all ranges up front; here each range is decided while walking, so its end marks are kept inline.
+    // doubt: no fixed window sums are needed, only where each window ends.
+    public static boolean lc2772ApplyOperationsToMakeAllArrayElementsEqualToZero(int[] nums, int k) {
+        int n = nums.length;
+        long[] ends = new long[n + 1];
+        long lowered = 0;
+        for (int i = 0; i < n; i++) {
+            lowered -= ends[i];
+            long need = nums[i] - lowered;
+            if (need < 0) return false;
+            if (need > 0) {
+                if (i + k > n) return false;                                   // no room for a window here
+                lowered += need;
+                ends[i + k] += need;
+            }
+        }
+        return true;
+    }
+
+    // @problem 2779 Maximum Beauty of an Array After Applying Operation
+    // asks: the most values that can be made equal when each moves at most k.
+    public static int lc2779MaximumBeautyOfAnArrayAfterApplyingOperation(int[] nums, int k) {
+        int[] a = Layer1.sort(nums.clone());
+        int[] lo = {0}, hi = {-1};
+        return Layer4.longestValid(a.length, r -> hi[0] = r, l -> lo[0] = l + 1, () -> a[hi[0]] - a[lo[0]] <= 2 * k);
+    }
+
+    // @problem 2781 Length of the Longest Valid Substring
+    // asks: the longest stretch that contains none of the forbidden words.
+    public static int lc2781LengthOfTheLongestValidSubstring(String word, List<String> forbidden) {
+        Layer4.KeySet bad = new Layer4.KeySet();
+        for (String f : forbidden) bad.add(f);
+        int[] lo = {0}, lastBad = {-1};
+        return Layer4.longestValid(word.length(), r -> {
+            for (int len = 1; len <= 10 && r - len + 1 >= 0; len++)
+                if (bad.contains(word.substring(r - len + 1, r + 1))) { lastBad[0] = Math.max(lastBad[0], r - len + 1); break; }   // the latest start ending here
+        }, l -> lo[0] = l + 1, () -> lastBad[0] < lo[0]);
+    }
+
+    // @problem 2791 Count Paths That Can Form a Palindrome in a Tree
+    // asks: how many node pairs have path letters that can be rearranged into a palindrome.
+    // doubt: the prefix exclusive or block runs on a list; here it runs from the root down each path, as letter masks.
+    // doubt: the palindrome-from-counts rule is used as a mask with at most one bit set, not by calling the block.
+    public static long lc2791CountPathsThatCanFormAPalindromeInATree(List<Integer> parent, String s) {
+        int n = parent.size();
+        int[] mask = new int[n];
+        boolean[] done = new boolean[n];
+        done[0] = true;
+        for (int v = 1; v < n; v++) rootMask(v, parent, s, mask, done);
+        Map<Integer, Integer> f = Layer3.frequencies(mask);
+        long pairs = 0;
+        for (Map.Entry<Integer, Integer> e : f.entrySet()) {
+            long c = e.getValue();
+            pairs += c * (c - 1) / 2;                                          // equal masks: every letter even
+            for (int b = 0; b < 26; b++) pairs += c * f.getOrDefault(Layer0.flipBits(e.getKey(), 1 << b), 0) * 1L;
+        }
+        long odd = 0;
+        for (Map.Entry<Integer, Integer> e : f.entrySet()) for (int b = 0; b < 26; b++) odd += (long) e.getValue() * f.getOrDefault(Layer0.flipBits(e.getKey(), 1 << b), 0);
+        return pairs - odd / 2;                                                // the one-letter pairs were counted from both ends
+    }
+    static int rootMask(int v, List<Integer> parent, String s, int[] mask, boolean[] done) {
+        if (!done[v]) { mask[v] = Layer0.flipBits(rootMask(parent.get(v), parent, s, mask, done), 1 << (s.charAt(v) - 'a')); done[v] = true; }
+        return mask[v];
+    }
+
+    // @problem 2799 Count Complete Subarrays in an Array
+    // asks: how many stretches hold every distinct value of the whole list.
+    public static long lc2799CountCompleteSubarraysInAnArray(int[] nums) {
+        int all = Layer3.frequencies(nums).size();
+        Map<Integer, Integer> in = new HashMap<>();
+        long missing = Layer4.countValidWindows(nums.length, r -> in.merge(nums[r], 1, Integer::sum),
+            l -> { if (in.merge(nums[l], -1, Integer::sum) == 0) in.remove(nums[l]); }, () -> in.size() < all);   // stretches still missing a value
+        return (long) nums.length * (nums.length + 1) / 2 - missing;
+    }
+
+    // @problem 2809 Minimum Time to Make Array Sum At Most x
+    // asks: the least seconds until the sum is at most x, when all values grow each second and one may be reset.
+    // doubt: the knapsack block fills by room; here the table counts how many resets were used, with the slow growers reset first.
+    public static int lc2809MinimumTimeToMakeArraySumAtMostX(List<Integer> nums1, List<Integer> nums2, int x) {
+        int n = nums1.size();
+        Integer[] order = new Integer[n];
+        for (int i = 0; i < n; i++) order[i] = i;
+        order = Layer1.sort(order, (a, b) -> Integer.compare(nums2.get(a), nums2.get(b)));
+        long[] saved = new long[n + 1];
+        for (int i = 0; i < n; i++) {
+            int v = order[i];
+            for (int j = i + 1; j >= 1; j--) saved[j] = Math.max(saved[j], saved[j - 1] + nums1.get(v) + (long) j * nums2.get(v));   // reset at second j
+        }
+        long s1 = 0, s2 = 0;
+        for (int i = 0; i < n; i++) { s1 += nums1.get(i); s2 += nums2.get(i); }
+        for (int t = 0; t <= n; t++) if (s1 + s2 * t - saved[t] <= x) return t;
+        return -1;
+    }
+
+    // @problem 2842 Count K-Subsequences of a String With Maximum Beauty
+    // asks: how many k-letter subsequences of distinct letters reach the largest total letter count.
+    public static long lc2842CountKSubsequencesOfAStringWithMaximumBeauty(String s, int k) {
+        List<Integer> f = new ArrayList<>();
+        for (int c : Layer3.letterFrequencies(s)) if (c > 0) f.add(c);
+        if (f.size() < k) return 0;
+        f = Layer1.sort(f, Comparator.<Integer>reverseOrder());
+        int cut = f.get(k - 1), above = 0, tied = 0;
+        long ways = 1;
+        for (int c : f) {
+            if (c > cut) { ways = Layer1.mulMod(ways, c, Layer1.MOD); above++; }
+            else if (c == cut) tied++;
+        }
+        int need = k - above;                                                  // letters still to pick among the tied ones
+        ways = Layer1.mulMod(ways, Layer4.choose(tied, need), Layer1.MOD);
+        return Layer1.mulMod(ways, Layer3.modPow(cut, need, Layer1.MOD), Layer1.MOD);
+    }
+
+    // @problem 2851 String Transformation
+    // asks: how many ways exactly k suffix moves turn s into t.
+    public static long lc2851StringTransformation(String s, String t, long k) {
+        int n = s.length();
+        List<Integer> shifts = Layer4.kmpFind(s + s.substring(0, n - 1), t);    // rotations of s that equal t
+        long m = Layer1.MOD;
+        long atOther = Layer3.linearRecurrence(new long[]{n - 2, n - 1}, new long[]{0, 1}, k, m);   // ways to sit at one given nonzero shift
+        long atZero = k == 0 ? 1 : Layer1.mulMod(n - 1, Layer3.linearRecurrence(new long[]{n - 2, n - 1}, new long[]{0, 1}, k - 1, m), m);
+        long total = 0;
+        for (int shift : shifts) total = Layer1.addMod(total, shift == 0 ? atZero : atOther, m);
+        return total;
+    }
+
+    // @problem 2866 Beautiful Towers II
+    // asks: the largest total height of towers under the limits that rise to one peak and then fall.
+    // doubt: the next-smaller block gives values; the places come from layer 3's previous and next smaller, which it is built on.
+    public static long lc2866BeautifulTowersII(List<Integer> maxHeights) {
+        int n = maxHeights.size();
+        int[] a = new int[n];
+        for (int i = 0; i < n; i++) a[i] = maxHeights.get(i);
+        int[] prev = Layer3.previousSmaller(a), next = Layer3.nextSmaller(a);
+        long[] left = new long[n], right = new long[n];
+        for (int i = 0; i < n; i++) left[i] = (prev[i] < 0 ? 0 : left[prev[i]]) + (long) a[i] * (i - prev[i]);
+        for (int i = n - 1; i >= 0; i--) { int nx = next[i] < 0 ? n : next[i]; right[i] = (next[i] < 0 ? 0 : right[nx]) + (long) a[i] * (nx - i); }
+        long best = 0;
+        for (int i = 0; i < n; i++) best = Layer2.keepMax(best, left[i] + right[i] - a[i]);   // the peak is counted on both sides
+        return best;
+    }
+
+    // @problem 2875 Minimum Size Subarray in Infinite Array
+    // asks: the shortest stretch of the endlessly repeated list adding up to the target.
+    // doubt: the window block measures longest or shortest valid; an exact sum needs the plain two pointers over two copies.
+    public static long lc2875MinimumSizeSubarrayInInfiniteArray(int[] nums, int target) {
+        int n = nums.length;
+        long total = Layer1.sum(nums);
+        long whole = Layer0.quotient((long) target, total), rest = Layer0.remainder((long) target, total);
+        if (rest == 0) return whole * n;
+        long run = 0, best = Long.MAX_VALUE;
+        for (int l = 0, r = 0; r < 2 * n; r++) {
+            run += nums[(int) Layer1.mod(r, n)];
+            while (run > rest) run -= nums[(int) Layer1.mod(l++, n)];
+            if (run == rest) best = Math.min(best, r - l + 1);
+        }
+        return best == Long.MAX_VALUE ? -1 : whole * n + best;
+    }
+
+    // @problem 2876 Count Visited Nodes in a Directed Graph
+    // asks: for each node, how many distinct nodes its one-way walk visits.
+    // doubt: with one edge out the walk is a loop with visit stamps, and the counts are stored as they are found rather than through the memo helper.
+    public static int[] lc2876CountVisitedNodesInADirectedGraph(List<Integer> edges) {
+        int n = edges.size();
+        int[] ans = new int[n], stamp = new int[n];
+        for (int s = 0; s < n; s++) {
+            if (ans[s] != 0) continue;
+            List<Integer> path = new ArrayList<>();
+            int v = s;
+            while (ans[v] == 0 && stamp[v] == 0) { stamp[v] = path.size() + 1; path.add(v); v = edges.get(v); }
+            int tail;
+            if (ans[v] != 0) tail = ans[v];
+            else {                                                             // closed a new cycle at v
+                int startAt = stamp[v] - 1, len = path.size() - startAt;
+                for (int i = startAt; i < path.size(); i++) ans[path.get(i)] = len;
+                path = path.subList(0, startAt);
+                tail = len;
+            }
+            for (int i = path.size() - 1; i >= 0; i--) ans[path.get(i)] = ++tail;
+            for (int u : path) stamp[u] = 0;
+        }
+        return ans;
+    }
+
+    // @problem 2907 Maximum Profitable Triplets With Increasing Prices I (premium: number and title only)
+
+    // @problem 2921 Maximum Profitable Triplets With Increasing Prices II (premium: number and title only)
+
+    // @problem 2929 Distribute Candies Among Children II
+    // asks: how many ways to share n candies among three children with at most limit each.
+    // doubt: the Pascal block would build a huge table for one count of pairs; the closed form m(m-1)/2 is used.
+    public static long lc2929DistributeCandiesAmongChildrenII(int n, int limit) {
+        long over = limit + 1L;
+        long one = waysThree(n - over), two = waysThree(n - 2 * over), three = waysThree(n - 3 * over);
+        return waysThree(n) - Layer1.unionSize(one, one, one, two, two, two, three);   // take away shares where some child has too many
+    }
+    static long waysThree(long n) { return n < 0 ? 0 : (n + 2) * (n + 1) / 2; }
+
+    // @problem 2935 Maximum Strong Pair XOR II
+    // asks: the largest exclusive or of a pair where the larger is at most twice the smaller.
+    // doubt: the bit-trie block cannot take values out, and the counting trie counts letters; a bit trie with counts is kept here as the window slides.
+    // doubt: the window rule is the plain two pointers over sorted values.
+    public static int lc2935MaximumStrongPairXorII(int[] nums) {
+        int[] a = Layer1.sort(nums.clone());
+        PairTrie trie = new PairTrie();
+        int best = 0;
+        for (int r = 0, l = 0; r < a.length; r++) {
+            trie.add(a[r], 1);
+            while ((long) a[l] * 2 < a[r]) trie.add(a[l++], -1);
+            best = Math.max(best, trie.best(a[r]));
+        }
+        return best;
+    }
+    static class PairTrie {
+        final PairTrie[] next = new PairTrie[2];
+        int count;
+        void add(int x, int d) { PairTrie t = this; for (int b = 20; b >= 0; b--) { int k = Layer0.bit(x, b); if (t.next[k] == null) t.next[k] = new PairTrie(); t = t.next[k]; t.count += d; } }
+        int best(int x) {
+            PairTrie t = this;
+            int out = 0;
+            for (int b = 20; b >= 0; b--) { int want = 1 - Layer0.bit(x, b); if (t.next[want] != null && t.next[want].count > 0) { out = Layer0.withBit(out, b); t = t.next[want]; } else t = t.next[1 - want]; }
+            return out;
+        }
+    }
+
+    // @problem 2941 Maximum GCD-Sum of a Subarray (premium: number and title only)
+
+    // @problem 2944 Minimum Number of Coins for Fruits
+    // asks: the least coins to get all fruit when buying fruit i gives the next i free.
+    // doubt: the window-minimum block slides a fixed size; the windows here grow, and they are short enough to scan.
+    public static long lc2944MinimumNumberOfCoinsForFruits(int[] prices) {
+        int n = prices.length;
+        long[] fromEnd = Layer3.tabulate(n, (box, t) -> {                      // t counts fruits from the end; box[0] is past the last
+            if (t == 0) return 0L;
+            int i = n + 1 - t;                                                 // the fruit bought, counted from 1
+            long rest = Long.MAX_VALUE;
+            for (int j = i + 1; j <= Math.min(n + 1, 2 * i + 1); j++) rest = Math.min(rest, box[n + 1 - j]);
+            return prices[i - 1] + rest;
+        });
+        return fromEnd[n];
+    }
+
+    // @problem 2954 Count the Number of Infection Sequences
+    // asks: how many orders can the infection spread in, from the first sick children outward.
+    // doubt: the Pascal block is not reduced by the modulus; the multinomial is built from factorials and inverses instead.
+    public static long lc2954CountTheNumberOfInfectionSequences(int n, int[] sick) {
+        long m = Layer1.MOD;
+        long[] fact = Layer2.factorialsMod(n, m);
+        long ways = fact[n - sick.length];
+        List<Integer> gaps = new ArrayList<>();
+        gaps.add(sick[0]);
+        for (int i = 1; i < sick.length; i++) {
+            int g = sick[i] - sick[i - 1] - 1;
+            gaps.add(g);
+            if (g > 0) ways = Layer1.mulMod(ways, Layer3.modPow(2, g - 1, m), m);   // an inner gap fills from either side
+        }
+        gaps.add(n - 1 - sick[sick.length - 1]);
+        for (int g : gaps) ways = Layer1.mulMod(ways, Layer4.inverseByFermat(fact[g], m), m);
+        return ways;
+    }
+
+    // @problem 2959 Number of Possible Sets of Closing Branches
+    // asks: how many sets of branches can close so the rest stay within the distance limit of each other.
+    public static int lc2959NumberOfPossibleSetsOfClosingBranches(int n, int maxDistance, int[][] roads) {
+        int[] count = {0};
+        Layer2.eachSubset(n, open -> {
+            List<int[]> kept = new ArrayList<>();
+            for (int[] r : roads) if (Layer1.has(open, r[0]) && Layer1.has(open, r[1])) kept.add(r);
+            long[][] d = Layer4.allPairs(n, kept.toArray(new int[0][]), false);
+            for (int i = 0; i < n; i++) for (int j = 0; j < n; j++) if (Layer1.has(open, i) && Layer1.has(open, j) && d[i][j] > maxDistance) return;
+            count[0]++;
+        });
+        return count[0];
+    }
+
+    // @problem 2962 Count Subarrays Where Max Element Appears at Least K Times
+    // asks: how many stretches hold the largest value at least k times.
+    public static long lc2962CountSubarraysWhereMaxElementAppearsAtLeastKTimes(int[] nums, int k) {
+        long top = Layer2.maxOf(nums.length, i -> nums[i]);
+        int[] seen = {0};
+        long fewer = Layer4.countValidWindows(nums.length, r -> { if (nums[r] == top) seen[0]++; }, l -> { if (nums[l] == top) seen[0]--; }, () -> seen[0] < k);
+        return (long) nums.length * (nums.length + 1) / 2 - fewer;
+    }
+
+    // @problem 2964 Number of Divisible Triplet Sums (premium: number and title only)
+
     // ---- the checks
     public static void selfCheck() {
         checksPart1();
@@ -4188,10 +4749,10 @@ public class Layer4Problems {
         assert lc1830MinimumNumberOfOperationsToMakeStringSorted("cba") == 5 && lc1830MinimumNumberOfOperationsToMakeStringSorted("aabaa") == 2 && lc1830MinimumNumberOfOperationsToMakeStringSorted("dcbae") == Layer4.rankOf("dcbae");
         assert lc2223SumOfScoresOfBuiltStrings("babab") == 9 && lc2223SumOfScoresOfBuiltStrings("azbazbzaz") == 14;
         assert lc2273FindResultantArrayAfterRemovingAnagrams(new String[]{"abba", "baba", "bbaa", "cd", "cd"}).equals(Arrays.asList("abba", "cd")) && lc2273FindResultantArrayAfterRemovingAnagrams(new String[]{"a", "b", "c", "d", "e"}).size() == 5;
-        assert lc16ThreeSumClosest(new int[]{-1, 2, 1, -4}, 1) == 2 && lc16ThreeSumClosest(new int[]{0, 0, 0}, 1) == 0;
     }
 
     private static void checksPart2() {
+        assert lc16ThreeSumClosest(new int[]{-1, 2, 1, -4}, 1) == 2 && lc16ThreeSumClosest(new int[]{0, 0, 0}, 1) == 0;
         assert Arrays.equals(Layer1.toArray(lc24SwapNodesInPairs(Layer1.list(1, 2, 3, 4))), new int[]{2, 1, 4, 3}) && Arrays.equals(Layer1.toArray(lc24SwapNodesInPairs(Layer1.list(1, 2, 3))), new int[]{2, 1, 3});
         assert lc113PathSumII(Layer2.tree(5, 4, 8, 11, null, 13, 4, 7, 2, null, null, 5, 1), 22).size() == 2;
         assert lc154FindMinimumInRotatedSortedArrayII(new int[]{1, 3, 5}) == 1 && lc154FindMinimumInRotatedSortedArrayII(new int[]{2, 2, 2, 0, 1}) == 0;
@@ -4287,12 +4848,29 @@ public class Layer4Problems {
         assert Arrays.deepEquals(lc2711DifferenceOfNumberOfDistinctValuesOnDiagonals(new int[][]{{1, 2, 3}, {3, 1, 5}, {3, 2, 1}}), new int[][]{{1, 1, 0}, {1, 0, 1}, {0, 1, 1}}) && Arrays.deepEquals(lc2711DifferenceOfNumberOfDistinctValuesOnDiagonals(new int[][]{{1}}), new int[][]{{0}});
         assert lc2730FindTheLongestSemiRepetitiveSubstring("52233") == 4 && lc2730FindTheLongestSemiRepetitiveSubstring("5494") == 4 && lc2730FindTheLongestSemiRepetitiveSubstring("1111111") == 2;
         assert lc2742PaintingTheWalls(new int[]{1, 2, 3, 2}, new int[]{1, 2, 3, 2}) == 3 && lc2742PaintingTheWalls(new int[]{2, 3, 4, 2}, new int[]{1, 1, 1, 1}) == 4;
+        assert lc2751RobotCollisions(new int[]{5, 4, 3, 2, 1}, new int[]{2, 17, 9, 15, 10}, "RRRRR").equals(Arrays.asList(2, 17, 9, 15, 10)) && lc2751RobotCollisions(new int[]{3, 5, 2, 6}, new int[]{10, 10, 15, 12}, "RLRL").equals(Arrays.asList(14));
+        assert lc2751RobotCollisions(new int[]{1, 2, 5, 6}, new int[]{10, 10, 11, 11}, "RLRL").isEmpty();
+        assert lc2785SortVowelsInAString("lEetcOde").equals("lEOtcede") && lc2785SortVowelsInAString("lYmpH").equals("lYmpH");
+        assert lc2787WaysToExpressAnIntegerAsSumOfPowers(10, 2) == 1 && lc2787WaysToExpressAnIntegerAsSumOfPowers(4, 1) == 2;
+        assert lc2840CheckIfStringsCanBeMadeEqualWithOperationsII("abcdba", "cabdab") && !lc2840CheckIfStringsCanBeMadeEqualWithOperationsII("abe", "bea");
+        assert lc2857CountPairsOfPointsWithDistanceK(Arrays.asList(Arrays.asList(1, 2), Arrays.asList(4, 2), Arrays.asList(1, 3), Arrays.asList(5, 2)), 5) == 2;
+        assert lc2857CountPairsOfPointsWithDistanceK(Arrays.asList(Arrays.asList(1, 3), Arrays.asList(1, 3), Arrays.asList(1, 3), Arrays.asList(1, 3), Arrays.asList(1, 3)), 0) == 10;
+        assert Arrays.equals(lc2858MinimumEdgeReversalsSoEveryNodeIsReachable(4, new int[][]{{2, 0}, {2, 1}, {1, 3}}), new int[]{1, 1, 0, 2}) && Arrays.equals(lc2858MinimumEdgeReversalsSoEveryNodeIsReachable(3, new int[][]{{1, 2}, {2, 0}}), new int[]{2, 0, 1});
+        assert lc2861MaximumNumberOfAlloys(3, 2, 15, Arrays.asList(Arrays.asList(1, 1, 1), Arrays.asList(1, 1, 10)), Arrays.asList(0, 0, 0), Arrays.asList(1, 2, 3)) == 2;
+        assert lc2861MaximumNumberOfAlloys(3, 2, 15, Arrays.asList(Arrays.asList(1, 1, 1), Arrays.asList(1, 1, 10)), Arrays.asList(0, 0, 100), Arrays.asList(1, 2, 3)) == 5;
+        assert lc2861MaximumNumberOfAlloys(2, 3, 10, Arrays.asList(Arrays.asList(2, 1), Arrays.asList(1, 2), Arrays.asList(1, 1)), Arrays.asList(1, 1), Arrays.asList(5, 5)) == 2;
+        assert lc2904ShortestAndLexicographicallySmallestBeautifulString("100011001", 3).equals("11001") && lc2904ShortestAndLexicographicallySmallestBeautifulString("1011", 2).equals("11") && lc2904ShortestAndLexicographicallySmallestBeautifulString("000", 1).equals("");
+        assert lc2913SubarraysDistinctElementSumOfSquaresI(Arrays.asList(1, 2, 1)) == 15 && lc2913SubarraysDistinctElementSumOfSquaresI(Arrays.asList(1, 1)) == 3;
+        assert lc2958LengthOfLongestSubarrayWithAtMostKFrequency(new int[]{1, 2, 3, 1, 2, 3, 1, 2}, 2) == 6 && lc2958LengthOfLongestSubarrayWithAtMostKFrequency(new int[]{1, 2, 1, 2, 1, 2, 1, 2}, 1) == 2 && lc2958LengthOfLongestSubarrayWithAtMostKFrequency(new int[]{5, 5, 5, 5, 5, 5, 5}, 4) == 4;
         assert Layer3.inorderValues(lc109ConvertSortedListToBinarySearchTree(Layer1.list(-10, -3, 0, 5, 9))).equals(Arrays.asList(-10, -3, 0, 5, 9));
         assert lc385MiniParser("324").equals(324) && lc385MiniParser("[123,[456,[789]]]").toString().equals("[123, [456, [789]]]");
         assert lc556NextGreaterElementIII(12) == 21 && lc556NextGreaterElementIII(21) == -1 && lc556NextGreaterElementIII(2147483486) == -1;
         assert lc798SmallestRotationWithHighestScore(new int[]{2, 3, 1, 4, 0}) == 3 && lc798SmallestRotationWithHighestScore(new int[]{1, 3, 0, 2, 4}) == 0;
         assert Arrays.equals(lc851LoudAndRich(new int[][]{{1, 0}, {2, 1}, {3, 1}, {3, 7}, {4, 3}, {5, 3}, {6, 3}}, new int[]{3, 2, 5, 4, 6, 1, 7, 0}), new int[]{5, 5, 2, 5, 4, 5, 6, 7});
         assert lc865SmallestSubtreeWithAllTheDeepestNodes(Layer2.tree(3, 5, 1, 6, 2, 0, 8, null, null, 7, 4)) == 2 && lc865SmallestSubtreeWithAllTheDeepestNodes(Layer2.tree(1)) == 1;
+    }
+
+    private static void checksPart3() {
         assert Arrays.equals(lc888FairCandySwap(new int[]{1, 1}, new int[]{2, 2}), new int[]{1, 2}) && Arrays.equals(lc888FairCandySwap(new int[]{2}, new int[]{1, 3}), new int[]{2, 3});
         assert Layer3.sameTree(lc889ConstructBinaryTreeFromPreorderAndPostorderTraversal(new int[]{1, 2, 4, 5, 3, 6, 7}, new int[]{4, 5, 2, 6, 7, 3, 1}), Layer2.tree(1, 2, 3, 4, 5, 6, 7));
         assert lc956TallestBillboard(new int[]{1, 2, 3, 6}) == 6 && lc956TallestBillboard(new int[]{1, 2, 3, 4, 5, 6}) == 10 && lc956TallestBillboard(new int[]{1, 2}) == 0;
@@ -4306,9 +4884,6 @@ public class Layer4Problems {
         assert Layer3.sameTree(lc1080InsufficientNodesInRootToLeafPaths(Layer2.tree(1, 2, -3, -5, null, 4, null), -1), Layer2.tree(1, null, -3, 4));
         assert lc1123LowestCommonAncestorOfDeepestLeaves(Layer2.tree(3, 5, 1, 6, 2, 0, 8, null, null, 7, 4)) == 2 && lc1123LowestCommonAncestorOfDeepestLeaves(Layer2.tree(0, 1, 3, null, 2)) == 2;
         assert lc1139Largest1BorderedSquare(new int[][]{{1, 1, 1}, {1, 0, 1}, {1, 1, 1}}) == 9 && lc1139Largest1BorderedSquare(new int[][]{{1, 1, 0, 0}}) == 1;
-    }
-
-    private static void checksPart3() {
         lc1261FindElements fe = new lc1261FindElements(Layer2.tree(-1, -1, -1, -1, -1));
         assert fe.find(1) && fe.find(3) && !fe.find(5);
         assert lc1298MaximumCandiesYouCanGetFromBoxes(new int[]{1, 0, 1, 0}, new int[]{7, 5, 4, 100}, new int[][]{{}, {}, {1}, {}}, new int[][]{{1, 2}, {3}, {}, {}}, new int[]{0}) == 16;
@@ -4367,6 +4942,12 @@ public class Layer4Problems {
         assert Arrays.deepEquals(lc2536IncrementSubmatricesByOne(3, new int[][]{{1, 1, 2, 2}, {0, 0, 1, 1}}), new int[][]{{1, 1, 0}, {1, 2, 1}, {0, 1, 1}}) && Arrays.deepEquals(lc2536IncrementSubmatricesByOne(2, new int[][]{{0, 0, 1, 1}}), new int[][]{{1, 1}, {1, 1}});
         assert lc2538DifferenceBetweenMaximumAndMinimumPriceSum(6, new int[][]{{0, 1}, {1, 2}, {1, 3}, {3, 4}, {3, 5}}, new int[]{9, 8, 7, 6, 10, 5}) == 24 && lc2538DifferenceBetweenMaximumAndMinimumPriceSum(3, new int[][]{{0, 1}, {1, 2}}, new int[]{1, 1, 1}) == 2;
         assert lc2607MakeKSubarraySumsEqual(new int[]{1, 4, 1, 3}, 2) == 1 && lc2607MakeKSubarraySumsEqual(new int[]{2, 5, 5, 7}, 3) == 5;
+        assert lc2744FindMaximumNumberOfStringPairs(new String[]{"cd", "ac", "dc", "ca", "zz"}) == 2 && lc2744FindMaximumNumberOfStringPairs(new String[]{"ab", "ba", "cc"}) == 1 && lc2744FindMaximumNumberOfStringPairs(new String[]{"aa", "ab"}) == 0;
+        assert lc2831FindTheLongestEqualSubarray(Arrays.asList(1, 3, 2, 3, 1, 3), 3) == 3 && lc2831FindTheLongestEqualSubarray(Arrays.asList(1, 1, 2, 2, 1, 1), 2) == 4;
+        assert lc2839CheckIfStringsCanBeMadeEqualWithOperationsI("abcd", "cdab") && !lc2839CheckIfStringsCanBeMadeEqualWithOperationsI("abcd", "dacb");
+        assert lc2848PointsThatIntersectWithCars(Arrays.asList(Arrays.asList(3, 6), Arrays.asList(1, 5), Arrays.asList(4, 7))) == 7 && lc2848PointsThatIntersectWithCars(Arrays.asList(Arrays.asList(1, 3), Arrays.asList(5, 8))) == 7;
+        assert Arrays.deepEquals(lc2906ConstructProductMatrix(new int[][]{{1, 2}, {3, 4}}), new int[][]{{24, 12}, {8, 6}}) && Arrays.deepEquals(lc2906ConstructProductMatrix(new int[][]{{12345}, {2}, {1}}), new int[][]{{2}, {0}, {0}});
+        assert lc2926MaximumBalancedSubsequenceSum(new int[]{3, 3, 5, 6}) == 14 && lc2926MaximumBalancedSubsequenceSum(new int[]{5, -1, -3, 8}) == 13 && lc2926MaximumBalancedSubsequenceSum(new int[]{-2, -1}) == -1;
         assert lc187RepeatedDnaSequences("AAAAACCCCCAAAAACCCCCCAAAAAGGGTTT").equals(Arrays.asList("AAAAACCCCC", "CCCCCAAAAA")) && lc187RepeatedDnaSequences("AAAAAAAAAAAAA").equals(Arrays.asList("AAAAAAAAAA"));
         assert lc327CountOfRangeSum(new int[]{-2, 5, -1}, -2, 2) == 3 && lc327CountOfRangeSum(new int[]{0}, 0, 0) == 1;
         lc352SummaryRanges sr = new lc352SummaryRanges();
@@ -4426,6 +5007,9 @@ public class Layer4Problems {
         assert lc1648SellDiminishingValuedColoredBalls(new int[]{2, 5}, 4) == 14 && lc1648SellDiminishingValuedColoredBalls(new int[]{3, 5}, 6) == 19;
         assert lc1703MinimumAdjacentSwapsForKConsecutiveOnes(new int[]{1, 0, 0, 1, 0, 1}, 2) == 1 && lc1703MinimumAdjacentSwapsForKConsecutiveOnes(new int[]{1, 0, 0, 0, 0, 0, 1, 1}, 3) == 5 && lc1703MinimumAdjacentSwapsForKConsecutiveOnes(new int[]{1, 1, 0, 1}, 2) == 0;
         assert lc1712WaysToSplitArrayIntoThreeSubarrays(new int[]{1, 1, 1}) == 1 && lc1712WaysToSplitArrayIntoThreeSubarrays(new int[]{1, 2, 2, 2, 5, 0}) == 3 && lc1712WaysToSplitArrayIntoThreeSubarrays(new int[]{3, 2, 1}) == 0;
+    }
+
+    private static void checksPart4() {
         assert Arrays.equals(lc1766TreeOfCoprimes(new int[]{2, 3, 3, 2}, new int[][]{{0, 1}, {1, 2}, {1, 3}}), new int[]{-1, 0, 0, 1});
         assert Arrays.equals(lc1766TreeOfCoprimes(new int[]{5, 6, 10, 2, 3, 6, 15}, new int[][]{{0, 1}, {0, 2}, {1, 3}, {1, 4}, {2, 5}, {2, 6}}), new int[]{-1, 0, -1, 0, 0, 0, -1});
         assert lc1802MaximumValueAtAGivenIndexInABoundedArray(4, 2, 6) == 2 && lc1802MaximumValueAtAGivenIndexInABoundedArray(6, 1, 10) == 3;
@@ -4445,9 +5029,6 @@ public class Layer4Problems {
         lc1993LockingTree locks = new lc1993LockingTree(new int[]{-1, 0, 0, 1, 1, 2, 2});
         assert locks.lock(2, 2) && !locks.unlock(2, 3) && locks.unlock(2, 2) && locks.lock(4, 5) && locks.upgrade(0, 1) && !locks.lock(0, 1);
         assert lc1998GcdSortOfAnArray(new int[]{7, 21, 3}) && !lc1998GcdSortOfAnArray(new int[]{5, 2, 6, 2}) && lc1998GcdSortOfAnArray(new int[]{10, 5, 9, 3, 15});
-    }
-
-    private static void checksPart4() {
         assert lc2009MinimumNumberOfOperationsToMakeArrayContinuous(new int[]{4, 2, 5, 3}) == 0 && lc2009MinimumNumberOfOperationsToMakeArrayContinuous(new int[]{1, 2, 3, 5, 6}) == 1 && lc2009MinimumNumberOfOperationsToMakeArrayContinuous(new int[]{1, 10, 100, 1000}) == 3;
         assert lc2023NumberOfPairsOfStringsWithConcatenationEqualToTarget(new String[]{"777", "7", "77", "77"}, "7777") == 4 && lc2023NumberOfPairsOfStringsWithConcatenationEqualToTarget(new String[]{"123", "4", "12", "34"}, "1234") == 2 && lc2023NumberOfPairsOfStringsWithConcatenationEqualToTarget(new String[]{"1", "1", "1"}, "11") == 6;
         assert lc2040KthSmallestProductOfTwoSortedArrays(new int[]{2, 5}, new int[]{3, 4}, 2) == 8 && lc2040KthSmallestProductOfTwoSortedArrays(new int[]{-4, -2, 0, 3}, new int[]{2, 4}, 6) == 0 && lc2040KthSmallestProductOfTwoSortedArrays(new int[]{-2, -1, 0, 1, 2}, new int[]{-3, -1, 2, 4, 5}, 3) == -6;
@@ -4482,5 +5063,24 @@ public class Layer4Problems {
         assert lc2588CountTheNumberOfBeautifulSubarrays(new int[]{4, 3, 1, 2, 4}) == 2 && lc2588CountTheNumberOfBeautifulSubarrays(new int[]{1, 10, 4}) == 0;
         assert lc2594MinimumTimeToRepairCars(new int[]{4, 2, 3, 1}, 10) == 16 && lc2594MinimumTimeToRepairCars(new int[]{5, 1, 8}, 6) == 16;
         assert lc2659MakeArrayEmpty(new int[]{3, 4, -1}) == 5 && lc2659MakeArrayEmpty(new int[]{1, 2, 4, 3}) == 5 && lc2659MakeArrayEmpty(new int[]{1, 2, 3}) == 3;
+        assert Arrays.equals(lc2747CountZeroRequestServers(3, new int[][]{{1, 3}, {2, 6}, {1, 5}}, 5, new int[]{10, 11}), new int[]{1, 2}) && Arrays.equals(lc2747CountZeroRequestServers(3, new int[][]{{2, 4}, {2, 1}, {1, 2}, {3, 1}}, 2, new int[]{3, 4}), new int[]{0, 1});
+        assert lc2762ContinuousSubarrays(new int[]{5, 4, 2, 4}) == 8 && lc2762ContinuousSubarrays(new int[]{1, 2, 3}) == 6;
+        assert lc2772ApplyOperationsToMakeAllArrayElementsEqualToZero(new int[]{2, 2, 3, 1, 1, 0}, 3) && !lc2772ApplyOperationsToMakeAllArrayElementsEqualToZero(new int[]{1, 3, 1, 1}, 2);
+        assert lc2779MaximumBeautyOfAnArrayAfterApplyingOperation(new int[]{4, 6, 1, 2}, 2) == 3 && lc2779MaximumBeautyOfAnArrayAfterApplyingOperation(new int[]{1, 1, 1, 1}, 10) == 4;
+        assert lc2781LengthOfTheLongestValidSubstring("cbaaaabc", Arrays.asList("aaa", "cb")) == 4 && lc2781LengthOfTheLongestValidSubstring("leetcode", Arrays.asList("de", "le", "e")) == 4;
+        assert lc2791CountPathsThatCanFormAPalindromeInATree(Arrays.asList(-1, 0, 0, 1, 1, 2), "acaabc") == 8 && lc2791CountPathsThatCanFormAPalindromeInATree(Arrays.asList(-1, 0, 0, 0, 0), "zzzzz") == 10;
+        assert lc2799CountCompleteSubarraysInAnArray(new int[]{1, 3, 1, 2, 2}) == 4 && lc2799CountCompleteSubarraysInAnArray(new int[]{5, 5, 5, 5}) == 10;
+        assert lc2809MinimumTimeToMakeArraySumAtMostX(Arrays.asList(1, 2, 3), Arrays.asList(1, 2, 3), 4) == 3 && lc2809MinimumTimeToMakeArraySumAtMostX(Arrays.asList(1, 2, 3), Arrays.asList(3, 3, 3), 4) == -1;
+        assert lc2842CountKSubsequencesOfAStringWithMaximumBeauty("bcca", 2) == 4 && lc2842CountKSubsequencesOfAStringWithMaximumBeauty("abbcd", 4) == 2 && lc2842CountKSubsequencesOfAStringWithMaximumBeauty("ab", 3) == 0;
+        assert lc2851StringTransformation("abcd", "cdab", 2) == 2 && lc2851StringTransformation("ababab", "ababab", 1) == 2;
+        assert lc2866BeautifulTowersII(Arrays.asList(5, 3, 4, 1, 1)) == 13 && lc2866BeautifulTowersII(Arrays.asList(6, 5, 3, 9, 2, 7)) == 22 && lc2866BeautifulTowersII(Arrays.asList(3, 2, 5, 5, 2, 3)) == 18;
+        assert lc2875MinimumSizeSubarrayInInfiniteArray(new int[]{1, 2, 3}, 5) == 2 && lc2875MinimumSizeSubarrayInInfiniteArray(new int[]{1, 1, 1, 2, 3}, 4) == 2 && lc2875MinimumSizeSubarrayInInfiniteArray(new int[]{2, 4, 6, 8}, 3) == -1;
+        assert Arrays.equals(lc2876CountVisitedNodesInADirectedGraph(Arrays.asList(1, 2, 0, 0)), new int[]{3, 3, 3, 4}) && Arrays.equals(lc2876CountVisitedNodesInADirectedGraph(Arrays.asList(1, 2, 3, 4, 0)), new int[]{5, 5, 5, 5, 5});
+        assert lc2929DistributeCandiesAmongChildrenII(5, 2) == 3 && lc2929DistributeCandiesAmongChildrenII(3, 3) == 10;
+        assert lc2935MaximumStrongPairXorII(new int[]{1, 2, 3, 4, 5}) == 7 && lc2935MaximumStrongPairXorII(new int[]{10, 100}) == 0 && lc2935MaximumStrongPairXorII(new int[]{500, 520, 2500, 3000}) == 1020;
+        assert lc2944MinimumNumberOfCoinsForFruits(new int[]{3, 1, 2}) == 4 && lc2944MinimumNumberOfCoinsForFruits(new int[]{1, 10, 1, 1}) == 2 && lc2944MinimumNumberOfCoinsForFruits(new int[]{26, 18, 6, 12, 49, 7, 45, 45}) == 39;
+        assert lc2954CountTheNumberOfInfectionSequences(5, new int[]{0, 4}) == 4 && lc2954CountTheNumberOfInfectionSequences(4, new int[]{1}) == 3;
+        assert lc2959NumberOfPossibleSetsOfClosingBranches(3, 5, new int[][]{{0, 1, 2}, {1, 2, 10}, {0, 2, 10}}) == 5 && lc2959NumberOfPossibleSetsOfClosingBranches(3, 5, new int[][]{{0, 1, 20}, {0, 1, 10}, {1, 2, 2}, {0, 2, 2}}) == 7 && lc2959NumberOfPossibleSetsOfClosingBranches(1, 10, new int[0][]) == 2;
+        assert lc2962CountSubarraysWhereMaxElementAppearsAtLeastKTimes(new int[]{1, 3, 2, 3, 3}, 2) == 6 && lc2962CountSubarraysWhereMaxElementAppearsAtLeastKTimes(new int[]{1, 4, 2, 1}, 3) == 0;
     }
 }

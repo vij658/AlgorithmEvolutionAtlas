@@ -1,0 +1,12 @@
+PROBLEM 2702 | I-A0071 | constraint | I-W0012 | medium | title only (premium): binary search the number of operations; a guess works when the extra hits each value still needs, each a round-up division, fit within it
+PROBLEM 2809 | I-A0401 | combo | I-W0036 | high | sort by growth rate; a knapsack-style table gives the largest reduction using j resets, and the answer is the first j where the total after j seconds minus that reduction fits
+PROBLEM 2813 | I-W0036 | structure | I-L0047 I-L0043 | high | sort by profit and take the top k; then swap each repeated-category item, from the cheapest kept on a stack, for an item of a new category while that raises the elegance
+PROBLEM 2818 | I-A0160 | combo | I-A0744 I-A0754 | high | sieve the prime scores; the nearest stronger score on each side tells how many subarrays each value wins; take values from largest down and raise them to their counts by fast power
+PROBLEM 2819 | I-A0021 | combo | I-W0036 I-A0062 | medium | title only (premium): sort prices with prefix sums; for each query binary search how many cheap ones to take from the left and the rest from the right
+PROBLEM 2835 | I-W0030 | structure | I-A0643 | high | count the powers of two by exponent; go up the bits of the target, using small ones when enough are there and otherwise splitting the next larger power, counting splits
+PROBLEM 2842 | I-A0761 | combo | I-A0643 I-W0036 | high | count letters and sort the counts; the best k letters take the largest counts, and ties at the border are chosen in C(tied, needed) ways, each multiplied by its count
+PROBLEM 2868 | I-L0028 | structure | I-L0005 | low | title only (premium): play the turns in order, each player answering with its smallest word that beats the last one, and the player who cannot answer loses
+PROBLEM 2872 | I-A0183 | structure | I-L0030 | high | a postorder walk returns each subtree's sum modulo k; every subtree whose sum is zero modulo k can be cut off as its own piece
+PROBLEM 2897 | I-W0030 | structure | I-A0643 I-L0003 | high | the operations only move bits between numbers, so count each bit and build k numbers greedily, each taking one of every bit still left
+PROBLEM 2931 | I-W0037 | structure | I-L0003 | high | each day buy the cheapest item on any shelf end, kept in a priority queue, since the cheapest should get the smallest day multiplier
+PROBLEM 2935 | I-A0725 | combo | I-A0722 I-A0009 | high | sort the numbers; keep in a trie with counts the window of values at least half the current one, and ask it for the best xor

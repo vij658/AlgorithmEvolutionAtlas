@@ -200,13 +200,13 @@ I-A0198,Path sum,problem,5,Trees,Tree Traversals & Recursion,D03:A1000-0198,,,,
 I-A0199,Path sum III with prefix sums,unknown,5,Trees,Tree Traversals & Recursion,D03:A1000-0199,I-A0198|I-A0022,"Keep prefix-sum counts along the current root path, removing each count when the walk backtracks",,
 I-A0200,Binary tree maximum path sum,problem,5,Trees,Tree Traversals & Recursion,D03:A1000-0200,I-A0193,,,
 I-A0201,BST insert,technique,5,Trees,BST & Construction,D03:A1000-0201,I-A0061|I-L0050,"the tree keeps smaller keys on the left and larger on the right, so one walk down discards a side at every step",,"Find or add a key in a binary search tree: walk down, going left when the key is smaller and right when larger, and hang a new node where the walk falls off."
-I-A0202,BST delete,unknown,5,Trees,BST & Construction,D03:A1000-0202,I-A0201|I-A0206,"A node with two children is replaced by its inorder successor, which is then removed",,
-I-A0203,Validate BST,unknown,5,Trees,BST & Construction,D03:A1000-0203,I-A0201|I-A0181,a binary search tree reads in strictly rising order when walked inorder,,
-I-A0204,Kth smallest in BST,unknown,5,Trees,BST & Construction,D03:A1000-0204,I-A0181|I-A0201,"Inorder walk of a BST yields keys in sorted order, so stop at the kth",,
+I-A0202,BST delete,technique,5,Trees,BST & Construction,D03:A1000-0202,I-A0201|I-A0206,"A node with two children is replaced by its inorder successor, which is then removed",,"Remove a key from a search tree: a node with at most one child is replaced by that child, and one with two takes the next larger key and that key's node is removed instead."
+I-A0203,Validate BST,technique,5,Trees,BST & Construction,D03:A1000-0203,I-A0201|I-A0181,a binary search tree reads in strictly rising order when walked inorder,,"Check that a binary tree is a search tree: every node must lie inside the range its ancestors allow, or equally the in-order visit must rise strictly."
+I-A0204,Kth smallest in BST,technique,5,Trees,BST & Construction,D03:A1000-0204,I-A0181|I-A0201,"Inorder walk of a BST yields keys in sorted order, so stop at the kth",,The k-th smallest key of a search tree: walk it in order and stop at the k-th node visited.
 I-A0205,LCA in BST,unknown,5,Trees,BST & Construction,D03:A1000-0205,I-A0201,,,
 I-A0206,Inorder successor,unknown,5,Trees,BST & Construction,D03:A1000-0206,I-A0181|I-A0201,"Successor is the next inorder key, found by descending with comparisons",,
 I-A0207,Sorted array to balanced BST,unknown,5,Trees,BST & Construction,D03:A1000-0207,I-A0201,,,
-I-A0208,Build from preorder and inorder,unknown,5,Trees,BST & Construction,D03:A1000-0208,I-A0181|I-A0182,Preorder names the root; its spot in inorder splits left and right subtrees,,
+I-A0208,Build from preorder and inorder,technique,5,Trees,BST & Construction,D03:A1000-0208,I-A0181|I-A0182,Preorder names the root; its spot in inorder splits left and right subtrees,,"Rebuild a binary tree from its node-first and left-node-right orders: the first item is the root, and its place in the in-order list splits the rest into the two subtrees."
 I-A0209,Build from inorder and postorder,unknown,5,Trees,BST & Construction,D03:A1000-0209,I-A0181|I-A0183,Postorder names the root last; its spot in inorder splits the subtrees,,
 I-A0210,Build BST from preorder,unknown,5,Trees,BST & Construction,D03:A1000-0210,I-A0182|I-A0201,"Consume preorder keys once, using value bounds to decide where each subtree ends",,
 I-A0211,Serialize and deserialize tree,unknown,5,Trees,BST & Construction,D03:A1000-0211,I-A0182,,,
@@ -215,7 +215,7 @@ I-A0213,BST iterator,unknown,5,Trees,BST & Construction,D03:A1000-0213,I-A0187|I
 I-A0214,Two sum in BST,technique,5,Trees,BST & Construction,D03:A1000-0214,I-A0213|I-A0001,Forward and reverse BST iterators act as two pointers over the sorted keys,,Find whether two keys in a search tree add up to a target: walk the keys in order from both ends at once and move the end that the sum says to move.
 I-A0215,Range sum of BST,problem,5,Trees,BST & Construction,D03:A1000-0215,I-A0201,,,
 I-A0216,Trim BST,unknown,5,Trees,BST & Construction,D03:A1000-0216,I-A0201,,,
-I-A0217,Unique BSTs (Catalan),unknown,5,Trees,BST & Construction,D03:A1000-0217,I-A0201|I-A0527,picking each key as the root splits the rest into left and right counts that multiply,,
+I-A0217,Unique BSTs (Catalan),technique,5,Trees,BST & Construction,D03:A1000-0217,I-A0201|I-A0527,picking each key as the root splits the rest into left and right counts that multiply,,"The number of search trees on n keys: try each key as the root and multiply the counts for the keys left of it and right of it, which gives the Catalan numbers."
 I-A0218,Closest value in BST,unknown,5,Trees,BST & Construction,D03:A1000-0218,I-A0201,,,
 I-A0219,Flatten tree to list,unknown,5,Trees,BST & Construction,D03:A1000-0219,I-A0182,,,
 I-A0220,Convert BST to greater tree,problem,5,Trees,BST & Construction,D03:A1000-0220,I-A0181|I-A0201,"Reverse inorder visits keys from largest down, carrying a running sum",,
@@ -396,7 +396,7 @@ I-A0394,Perfect squares,problem,7,Dynamic Programming,1D Dynamic Programming,D03
 I-A0395,Word break,problem,7,Dynamic Programming,1D Dynamic Programming,D03:A1000-0395,I-L0056|I-A0655,a prefix can be split if some shorter split prefix is followed by a word that is in the set,,Can a string be cut into words from a list: a prefix can be cut if a shorter prefix that can be cut is followed by a piece that is in the word set.
 I-A0396,Partition equal subset sum,problem,7,Dynamic Programming,1D Dynamic Programming,D03:A1000-0396,I-A0404,,,"Split a row of numbers into two groups with equal sums: that needs a subset adding up to half the total, so it is subset sum on the half."
 I-A0397,Integer break,problem,7,Dynamic Programming,1D Dynamic Programming,D03:A1000-0397,I-A0381,,,
-I-A0398,Ugly numbers,unknown,7,Dynamic Programming,1D Dynamic Programming,D03:A1000-0398,I-A0381|I-A0129,build the sequence in order by merging multiples of 2 3 and 5 with one pointer each,,
+I-A0398,Ugly numbers,technique,7,Dynamic Programming,1D Dynamic Programming,D03:A1000-0398,I-L0056|I-A0019|I-L0003,"each row of multiples is built from the table so far, and the three rows are merged with one finger each",,"List in order the numbers whose only prime factors are 2, 3 and 5: each next one is the smallest of 2, 3 and 5 times an earlier one, with one finger per factor."
 I-A0399,Tribonacci,unknown,7,Dynamic Programming,1D Dynamic Programming,D03:A1000-0399,I-A0381,,,
 I-A0400,Paint fence,problem,7,Dynamic Programming,1D Dynamic Programming,D03:A1000-0400,I-A0382,,,
 I-A0401,0/1 knapsack,technique,7,Dynamic Programming,Knapsack Family,D03:A1000-0401,I-L0062|I-L0056,"the capacity joins the item as a second part of the state, so the table has a row of boxes for each item",,"Pick items with a weight and a value to fill a capacity for the largest total value: for each item and each capacity, take the better of leaving it or taking it and using the capacity left."

@@ -51,7 +51,7 @@ I-A0049,Set matrix zeroes,problem,1,Array Manipulation,In-place & Matrix,D03:A10
 I-A0050,Diagonal traversal,unknown,1,Array Manipulation,In-place & Matrix,D03:A1000-0050,,,,
 I-A0051,Search sorted 2D matrix staircase,unknown,1,Array Manipulation,In-place & Matrix,D03:A1000-0051,,,,
 I-A0052,Game of life in place,unknown,1,Array Manipulation,In-place & Matrix,D03:A1000-0052,,,,
-I-A0053,Pascal's triangle rows,unknown,1,Array Manipulation,In-place & Matrix,D03:A1000-0053,,,,
+I-A0053,Pascal's triangle rows,technique,1,Array Manipulation,In-place & Matrix,D03:A1000-0053,I-L0001|I-L0032,"each new row adds neighbouring pairs of the row above, with 1 at both ends",,Build each row of Pascal's triangle from the one above: the ends are 1 and every inner entry is the sum of the two entries above it.
 I-A0054,Boyer-Moore majority vote,unknown,1,Array Manipulation,In-place & Matrix,D03:A1000-0054,,,,
 I-A0055,Majority element n/3,unknown,1,Array Manipulation,In-place & Matrix,D03:A1000-0055,I-A0054,,,
 I-A0056,Product of array except self,problem,1,Array Manipulation,In-place & Matrix,D03:A1000-0056,I-A0037,,,
@@ -159,7 +159,7 @@ I-A0157,132 pattern,problem,4,Stacks & Queues,Stack Patterns,D03:A1000-0157,I-A0
 I-A0158,Asteroid collision,problem,4,Stacks & Queues,Stack Patterns,D03:A1000-0158,,,,
 I-A0159,Validate stack sequences,problem,4,Stacks & Queues,Stack Patterns,D03:A1000-0159,,,,
 I-A0160,Sum of subarray minimums,problem,4,Stacks & Queues,Stack Patterns,D03:A1000-0160,I-A0150,,,
-I-A0161,BFS queue template,unknown,4,Stacks & Queues,Queues & Deques,D03:A1000-0161,,,,
+I-A0161,BFS queue template,technique,4,Stacks & Queues,Queues & Deques,D03:A1000-0161,I-W0006|I-W0007|I-L0043,"the queue decides who is next, the adjacency list says who is joined, and a table of marks stops any node entering twice",,"Visit a graph outward from a start: take the node at the front of a queue, and put each neighbour not yet marked at the back, marking it."
 I-A0162,Queue using two stacks,unknown,4,Stacks & Queues,Queues & Deques,D03:A1000-0162,,,,
 I-A0163,Stack using two queues,unknown,4,Stacks & Queues,Queues & Deques,D03:A1000-0163,,,,
 I-A0164,Circular queue,unknown,4,Stacks & Queues,Queues & Deques,D03:A1000-0164,,,,
@@ -261,7 +261,7 @@ I-A0259,K-d tree,unknown,5,Trees,Advanced Trees,D03:A1000-0259,I-A0201|I-A0101,c
 I-A0260,Quadtree,unknown,5,Trees,Advanced Trees,D03:A1000-0260,I-A0821,,,
 I-A0261,DFS recursive,unknown,6,Graphs,Graph Traversal,D03:A1000-0261,,,,
 I-A0262,DFS iterative,unknown,6,Graphs,Graph Traversal,D03:A1000-0262,I-A0261,,,
-I-A0263,BFS by levels,unknown,6,Graphs,Graph Traversal,D03:A1000-0263,I-A0161,,,
+I-A0263,BFS by levels,technique,6,Graphs,Graph Traversal,D03:A1000-0263,I-A0161,,,Breadth-first search taken one layer at a time: everything at distance d leaves the queue before anything at distance d plus 1.
 I-A0264,Connected components,unknown,6,Graphs,Graph Traversal,D03:A1000-0264,I-A0261,,,
 I-A0265,Number of islands,problem,6,Graphs,Graph Traversal,D03:A1000-0265,I-A0280|I-A0264,Each unvisited land cell starts one grid search that marks a whole island,,
 I-A0266,Flood fill,problem,6,Graphs,Graph Traversal,D03:A1000-0266,I-A0280,,,
@@ -275,7 +275,7 @@ I-A0273,Surrounded regions,problem,6,Graphs,Graph Traversal,D03:A1000-0273,I-A02
 I-A0274,Pacific Atlantic water flow,problem,6,Graphs,Graph Traversal,D03:A1000-0274,I-A0280,,,
 I-A0275,Course schedule detection,unknown,6,Graphs,Graph Traversal,D03:A1000-0275,I-A0270,,,
 I-A0276,Word ladder graph,unknown,6,Graphs,Graph Traversal,D03:A1000-0276,I-A0277,,,
-I-A0277,Shortest path in unweighted graph,unknown,6,Graphs,Graph Traversal,D03:A1000-0277,I-A0263,,,
+I-A0277,Shortest path in unweighted graph,technique,6,Graphs,Graph Traversal,D03:A1000-0277,I-A0263,,,"When every edge costs the same, breadth-first search reaches each node first by a shortest path, so its layer number is its distance."
 I-A0278,Multi-source BFS,unknown,6,Graphs,Graph Traversal,D03:A1000-0278,I-A0263,,,
 I-A0279,Bidirectional BFS,unknown,6,Graphs,Graph Traversal,D03:A1000-0279,I-A0277,,,
 I-A0280,Grid DFS with visited set,unknown,6,Graphs,Graph Traversal,D03:A1000-0280,I-A0261,,,
@@ -1050,3 +1050,6 @@ I-W0002,divisor pairs,idea,0,Building blocks,Blocks,walk:LC-492,I-L0040|I-L0003|
 I-W0003,every pair once,technique,0,Building blocks,Blocks,walk:LC-2176,I-L0032,"a second scan starts one box after the first finger, so each pair of positions is met exactly once",,Visit every pair of positions i before j with two nested scans; there are about n squared over two pairs.
 I-W0004,tree numbered level by level,structure,0,Building blocks,Blocks,walk:LC-1104,I-L0045|I-L0038,"number the nodes level by level from 1, so each level starts at a power of two and node k has children 2k and 2k+1",,"A complete binary tree kept as numbers: node k has children 2k and 2k+1 and parent k div 2, and level d holds the numbers from 2^d up to 2^(d+1) minus 1."
 I-W0005,sum of 1 to n,idea,0,Building blocks,Blocks,walk:LC-2485,I-L0001|I-L0020|I-L0003,"reorder the sum to pair the first term with the last: every pair adds to n plus 1, and there are n over 2 pairs",,"The whole numbers from 1 to n add up to n times (n plus 1) over 2, so a run of consecutive numbers is summed in one step."
+I-W0006,queue,structure,0,Building blocks,Blocks,walk:LC-2039,I-L0015|I-L0045,"two box numbers into one row: the front one is read and moved on, the back one is written and moved on",,"A row read at the front and written at the back, so items leave in the order they arrived: first in, first out."
+I-W0007,adjacency list,structure,0,Building blocks,Blocks,walk:LC-2039,I-L0044,box v of the outer row holds the row of nodes joined to v,,"A graph kept as a row of rows: the box for each node holds the list of nodes it is joined to, so a node's neighbours are read in one sweep."
+I-W0008,Fibonacci numbers,idea,0,Building blocks,Blocks,walk:LC-4078,I-L0001|I-L0025,keep the last two terms as the running memory; the next term is their sum,,"The sequence 1, 1, 2, 3, 5, 8 where each term is the sum of the two before it; it grows by about 1.6 times a step, so few terms stay below any bound."

@@ -1,0 +1,26 @@
+# Duet walk session 1, round 5: board games by parity, fractions, Pascal's row, and the first graph: a queue and a breadth-first search
+BLOCK new:queue | queue | structure | I-L0015 I-L0045 | two box numbers into one row: the front one is read and moved on, the back one is written and moved on | A row read at the front and written at the back, so items leave in the order they arrived: first in, first out.
+BLOCK new:adjacency-list | adjacency list | structure | I-L0044 | box v of the outer row holds the row of nodes joined to v | A graph kept as a row of rows: the box for each node holds the list of nodes it is joined to, so a node's neighbours are read in one sweep.
+BLOCK new:fibonacci | Fibonacci numbers | idea | I-L0001 I-L0025 | keep the last two terms as the running memory; the next term is their sum | The sequence 1, 1, 2, 3, 5, 8 where each term is the sum of the two before it; it grows by about 1.6 times a step, so few terms stay below any bound. | I-A0381
+MEANS I-A0161 | Visit a graph outward from a start: take the node at the front of a queue, and put each neighbour not yet marked at the back, marking it.
+KIND I-A0161 | technique
+DECOMPOSE I-A0161 | new:queue new:adjacency-list I-L0043 | the queue decides who is next, the adjacency list says who is joined, and a table of marks stops any node entering twice
+MEANS I-A0263 | Breadth-first search taken one layer at a time: everything at distance d leaves the queue before anything at distance d plus 1.
+KIND I-A0263 | technique
+MEANS I-A0277 | When every edge costs the same, breadth-first search reaches each node first by a shortest path, so its layer number is its distance.
+KIND I-A0277 | technique
+MEANS I-A0053 | Build each row of Pascal's triangle from the one above: the ends are 1 and every inner entry is the sum of the two entries above it.
+KIND I-A0053 | technique
+DECOMPOSE I-A0053 | I-L0001 I-L0032 | each new row adds neighbouring pairs of the row above, with 1 at both ends
+PROBLEM 3870 | I-L0027 | constraint | I-L0004 I-L0025 | medium | title only: a number with d digits is written with (d minus 1) div 3 commas, so count the digits of each number in the range
+PROBLEM 3908 | I-L0027 | anchor | I-L0009 | low | title only: a guess that validity is a test on the number's digits, read by peeling them
+PROBLEM 3959 | I-L0027 | anchor | I-L0009 | low | title only: a guess that the test is on the number's digits; the real rule is not known to me
+PROBLEM 3996 | I-L0026 | anchor | I-L0001 | medium | a knight move always lands on the other colour, so the number of moves has the parity of the colour difference
+PROBLEM 4061 | I-L0005 | anchor | I-L0002 I-L0010 | medium | zero moves on the target, one if they share a row, column or diagonal (equal coordinate differences), otherwise two
+PROBLEM 4078 | new:fibonacci | combo | I-W0003 | low | title only: list the Fibonacci numbers up to n and test sums of three of them; the exact rule is a guess
+PROBLEM 1447 | I-A0741 | combo | I-W0003 | high | every pair a below b up to n whose gcd is 1 is one simplified fraction
+PROBLEM 119 | I-A0053 | constraint | I-L0032 | high | keep one row and update it from the right, so each sum still reads the old values
+PROBLEM 397 | I-L0026 | combo | I-L0028 I-L0008 | medium | halve when even; when odd try both plus one and minus one (with a memo), or by the bits go up when n mod 4 is 3, except at 3
+PROBLEM 2001 | I-A0643 | combo | I-A0741 I-W0005 | high | reduce each width over height by their gcd and count equal ratios; c equal ratios make c(c minus 1)/2 pairs; the key is a pair, so a hash table stands in
+PROBLEM 2039 | I-A0277 | combo | I-L0004 I-L0042 | high | breadth-first distances from the master; a server sends again every patience seconds until its first reply returns at 2d, so its last send is ((2d minus 1) div p) times p; the latest finish plus one
+PROBLEM 2091 | I-L0042 | combo | I-L0045 | high | find where the min and max are, i before j; delete both from the front, both from the back, or one from each end, whichever removes fewer

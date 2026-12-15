@@ -1,0 +1,13 @@
+# Duet walk session 6, round 1: counting tables, each with one twist
+PROBLEM 1940 | I-A0643 | constraint | I-L0032 | medium | title only (premium): each row rises strictly, so a value is in every row exactly when its count equals the number of rows; collect those values in order
+PROBLEM 2007 | I-A0643 | combo | I-A0084 I-L0003 | high | sort, then take the smallest value left, which must be an original, and remove one copy of its double from the counts; fail if the double is missing
+PROBLEM 2013 | I-A0643 | structure | I-L0044 I-L0002 I-L0003 | high | count the points in a grid; for a query, each stored point on the same column fixes the side, and the two other corners' counts multiply
+PROBLEM 2131 | I-A0643 | combo | I-W0026 I-L0017 | high | pair each two-letter word with its reverse using the counts; words of one letter twice pair with themselves, and one leftover such word can sit in the middle
+PROBLEM 2150 | I-A0643 | constraint | I-A0654 | high | a value is lonely when it occurs once and neither its neighbour one below nor one above is in the table
+PROBLEM 2170 | I-A0643 | constraint | I-L0026 I-L0042 | high | count the values at even places and at odd places apart, keep the two most common of each, and if the top values clash use a second best on one side
+PROBLEM 2186 | I-A0704 | constraint | I-L0002 | high | count the letters of both strings; the steps are the sum, over letters, of how far the two counts differ
+PROBLEM 2244 | I-A0643 | combo | I-W0012 | high | a difficulty seen once makes it impossible; otherwise rounds of three cover a count c in c plus 2 div 3 rounds, with the rest made up by rounds of two
+PROBLEM 2284 | I-A0643 | constraint | I-W0016 I-A0654 I-L0042 | high | add each message's word count to its sender in a table, then keep the largest total, breaking ties by the larger name
+PROBLEM 2453 | I-A0643 | constraint | I-L0004 I-L0042 | high | values that share a remainder by the space are destroyed together, so count each remainder and pick the smallest value whose remainder is the most common
+PROBLEM 2491 | I-A0643 | constraint | I-L0004 I-L0003 | high | every team sums to the total divided by the number of teams, so each skill pairs with the target minus itself from the counts; sorting and pairing the ends also works
+PROBLEM 2531 | I-A0643 | constraint | I-L0043 I-L0010 | high | count the letters of both words, then try every pair of letters to swap, one from each word, and check whether the distinct counts come out equal

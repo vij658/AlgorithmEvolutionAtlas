@@ -1,0 +1,18 @@
+# Duet walk session 5, round 2: grids, two-sided scans and running totals
+BLOCK new:backtrack | backtracking | technique | I-W0017 I-L0014 | change the shared state before going one level deeper and change it back on the way out | Explore choices by recursion on one shared state: make a choice, go deeper, then undo the choice on return so the next branch sees the state as it was.
+MEANS I-A0049 | Set every row and column that holds a zero to zero: one pass records which rows and columns hold a zero, a second pass clears the cells in them.
+DECOMPOSE I-A0049 | I-L0044 I-L0043 I-L0032 | mark the rows and columns that hold a zero in two tables, then clear every cell whose row or column is marked
+MEANS I-A0583 | Decide whether a word can be traced through a grid by steps to side neighbours, using no cell twice: a depth-first walk from every cell that keeps only the current path marked.
+DECOMPOSE I-A0583 | I-A0280 new:backtrack I-L0012 | step only to a neighbour holding the next letter, mark a cell while it is on the path and unmark it when the walk backs up
+PROBLEM 73 | I-A0049 | anchor | | high | two marker tables for rows and columns; the cleverer version keeps the marks in the first row and column to save space
+PROBLEM 79 | I-A0583 | anchor | | high | try every starting cell and stop at the first full match
+PROBLEM 240 | I-A0051 | anchor | | high | start at the top-right corner and drop a row or a column with every comparison
+PROBLEM 885 | I-A0047 | constraint | I-L0028 I-L0005 | high | walk outward from the start in a spiral whose side lengths go 1, 1, 2, 2, 3, 3, and keep only the cells that fall inside the grid
+PROBLEM 1428 | I-A0051 | structure | I-L0012 | medium | title only (premium): rows of zeros then ones, so start top-right and step left on a one and down on a zero
+PROBLEM 581 | I-A0039 | anchor | I-L0042 | high | the right end is the last place smaller than the running max from the left, the left end the first place larger than the running min from the right
+PROBLEM 624 | I-L0042 | constraint | I-L0002 | medium | title only (premium): keep the smallest first value and largest last value of the arrays seen so far, and compare each new array with them
+PROBLEM 821 | I-A0039 | constraint | I-L0002 | high | a pass from each side records the distance since the target letter was last seen, and each place keeps the smaller
+PROBLEM 849 | I-W0015 | constraint | I-L0004 I-L0042 | high | an empty run between two people allows half its length rounded up, a run at either end allows its whole length; keep the best
+PROBLEM 1991 | I-L0029 | constraint | I-L0033 I-L0012 | high | with the total known, the right sum is the total minus the left sum minus the item; stop at the first match
+PROBLEM 2409 | I-W0018 | combo | I-A0021 I-L0017 | high | turn each month and day into a day of the year with running month lengths, then count the overlap of the two stays
+PROBLEM 2574 | I-L0029 | constraint | I-L0033 I-L0002 | high | the right sum at each place is the total minus the left sum minus the item, and the answer is their gap

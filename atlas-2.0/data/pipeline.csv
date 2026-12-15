@@ -1303,3 +1303,6 @@ date,idea_id,stage,result,pack_hash,tokens_est,session,note
 2026-12-14,I-A0065,skeleton,ok,,0,walk-lead,"walk: revised: the rotated row is two sorted pieces, and the minimum finder says where they join"
 2026-12-14,I-A0067,skeleton,ok,,0,walk-lead,walk: revised: the kept half always holds a peak by induction: climbing either ends at the edge or turns down at a peak
 2026-12-14,I-A0803,skeleton,ok,,0,walk-lead,"walk: revised: the cancelling itself is a separate fact worth knowing on its own, and the old parents only named its ingredien"
+2026-12-15,I-W0027,skeleton,ok,,0,walk,walk: new block
+2026-12-15,I-A0049,skeleton,ok,,0,walk,walk: parents set
+2026-12-15,I-A0583,skeleton,ok,,0,walk,walk: parents set

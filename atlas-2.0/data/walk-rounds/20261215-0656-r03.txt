@@ -1,0 +1,13 @@
+# Round 3: more windows over rows and texts.
+PROBLEM 1456 | I-A0008 | constraint | I-L0017 | high | slide a window of length k and keep a count of the vowels inside it
+PROBLEM 1477 | I-A0009 | combo | I-A0039 | high | values are positive, so a window finds every stretch with the target sum; keep the shortest one ending at or before each place, and join it with a stretch that starts after
+PROBLEM 1493 | I-A0015 | constraint | | high | the longest window with at most one zero, minus the one item that must be deleted
+PROBLEM 1508 | I-W0003 | combo | I-W0036 I-A0021 | high | list the total of every stretch from running totals, sort them and add the asked range; a heap of next sums or a binary search on the value is faster
+PROBLEM 1604 | I-A0008 | structure | I-A0654 I-W0036 | high | group the times by name, sort each group, and check whether any three in a row fall within one hour
+PROBLEM 1695 | I-A0660 | structure | I-A0021 | high | the same window with no repeated value, scored by its total instead of its length
+PROBLEM 1838 | I-A0009 | combo | I-W0036 | high | sort, then a window can be raised to its largest value when that value times the length minus the window's total fits in k
+PROBLEM 1839 | I-W0015 | constraint | I-L0042 | high | carry the current stretch of vowels that never go backwards in the order a, e, i, o, u, and count how many different vowels it holds
+PROBLEM 1852 | I-A0008 | constraint | I-A0643 | medium | premium, title only: slide a window of size k with a count for each value, and track how many values have a nonzero count
+PROBLEM 1888 | I-A0008 | structure | I-L0026 | high | moving the front to the back is a rotation, so join the text to itself and slide a window of length n counting mismatches with both alternating patterns
+PROBLEM 2024 | I-A0017 | constraint | | high | the same window, done once with T as the letter to keep and once with F
+PROBLEM 2067 | I-A0008 | combo | I-A0643 | medium | premium, title only: for each number of different letters, the window length is fixed at that number times the count, so slide it and check every letter inside has that count

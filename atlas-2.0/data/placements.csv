@@ -4278,3 +4278,15 @@ problem_id,idea_id,delta,also_needs,confidence,by
 2103,I-W0030,anchor,I-L0043,high,walk
 2114,I-L0042,anchor,I-L0025,high,walk
 2124,I-L0032,anchor,I-L0005,high,walk
+2129,I-L0032,anchor,I-L0009,high,walk
+2138,I-L0045,anchor,I-W0012,high,walk
+2154,I-A0654,anchor,I-L0011,high,walk
+2185,I-L0032,anchor,I-L0012,high,walk
+2194,I-L0011,anchor,I-L0018,high,walk
+2644,I-L0004,anchor,I-L0042,high,walk
+2877,I-L0044,anchor,I-L0045,medium,walk
+2878,I-L0044,anchor,I-L0025,medium,walk
+2879,I-L0044,anchor,I-L0045,medium,walk
+2880,I-L0044,constraint,I-L0033,medium,walk
+2881,I-L0044,constraint,I-L0003,medium,walk
+2882,I-A0654,anchor,I-L0044,medium,walk

@@ -479,7 +479,7 @@ I-A0477,Unique BST count,unknown,7,Dynamic Programming,Interval DP,D03:A1000-047
 I-A0478,Polygon triangulation,unknown,7,Dynamic Programming,Interval DP,D03:A1000-0478,I-A0461,,,
 I-A0479,Longest valid parentheses,problem,7,Dynamic Programming,Interval DP,D03:A1000-0479,I-A0141|I-A0381,the valid length ending at each closing bracket extends the match found just before its partner,,
 I-A0480,Minimum insertions to balance,unknown,7,Dynamic Programming,Interval DP,D03:A1000-0480,I-A0141,,,
-I-A0481,Travelling salesman DP,unknown,7,Dynamic Programming,Bitmask DP,D03:A1000-0481,I-A0361,,,
+I-A0481,Travelling salesman DP,technique,7,Dynamic Programming,Bitmask DP,D03:A1000-0481,I-A0361,,,"The shortest tour through every city: DP over (set of cities visited, city you are in), each state built from a set one smaller."
 I-A0482,Subset enumeration 3^n,unknown,7,Dynamic Programming,Bitmask DP,D03:A1000-0482,I-A0809,,,
 I-A0483,Assign tasks to workers,unknown,7,Dynamic Programming,Bitmask DP,D03:A1000-0483,I-A0809|I-A0381,place people in order and record which tasks are already taken as a mask,,
 I-A0484,Partition to K equal subsets with mask,unknown,7,Dynamic Programming,Bitmask DP,D03:A1000-0484,I-A0416|I-A0809,mask of used items; the running sum modulo the target says how full the current bucket is,,
@@ -521,7 +521,7 @@ I-A0519,Coins in a line,unknown,7,Dynamic Programming,State Machine & Game DP,D0
 I-A0520,Divisor game,problem,7,Dynamic Programming,State Machine & Game DP,D03:A1000-0520,I-A0514,,,"Two players take turns subtracting a proper divisor of n; the first player wins exactly when n is even, since an odd n has only odd divisors and leaves an even n."
 I-A0521,Count paths modulo prime,unknown,7,Dynamic Programming,Counting & Probability DP,D03:A1000-0521,I-A0433,,,
 I-A0522,Digit DP,unknown,7,Dynamic Programming,Counting & Probability DP,D03:A1000-0522,I-A0381,,,
-I-A0523,Numbers without repeated digits,unknown,7,Dynamic Programming,Counting & Probability DP,D03:A1000-0523,I-A0522|I-A0809,digit DP that also carries a mask of the digits already used,,
+I-A0523,Numbers without repeated digits,technique,7,Dynamic Programming,Counting & Probability DP,D03:A1000-0523,I-A0522|I-A0809,digit DP that also carries a mask of the digits already used,,"Count numbers up to some bound whose digits are all different, by choosing digits place by place from the ones not yet used."
 I-A0524,Numbers at most N from digit set,unknown,7,Dynamic Programming,Counting & Probability DP,D03:A1000-0524,I-A0522,,,
 I-A0525,Count integers by digit sum,unknown,7,Dynamic Programming,Counting & Probability DP,D03:A1000-0525,I-A0522,,,
 I-A0526,Tiling a 2xn board,unknown,7,Dynamic Programming,Counting & Probability DP,D03:A1000-0526,I-A0382,,,
@@ -592,7 +592,7 @@ I-A0590,Partition to K subsets,unknown,8,Backtracking,Constraint Search,D03:A100
 I-A0591,Matchsticks to square (backtrack),unknown,8,Backtracking,Constraint Search,D03:A1000-0591,,,,
 I-A0592,Remove invalid parentheses,problem,8,Backtracking,Constraint Search,D03:A1000-0592,,,,
 I-A0593,Unique paths III,problem,8,Backtracking,Constraint Search,D03:A1000-0593,,,,
-I-A0594,Android unlock patterns,problem,8,Backtracking,Constraint Search,D03:A1000-0594,,,,
+I-A0594,Android unlock patterns,problem,8,Backtracking,Constraint Search,D03:A1000-0594,I-W0027|I-L0043,"backtrack over keys, allowed to jump over a key only when that middle key is already used, read from a table of middle keys",,"Count unlock patterns on a 3 by 3 pad: backtracking where a move that passes over a key needs that key used, with symmetry to cut the work."
 I-A0595,Crossword fill,unknown,8,Backtracking,Constraint Search,D03:A1000-0595,,,,
 I-A0596,Magic square search,unknown,8,Backtracking,Constraint Search,D03:A1000-0596,,,,
 I-A0597,Zebra puzzle CSP,unknown,8,Backtracking,Constraint Search,D03:A1000-0597,,,,

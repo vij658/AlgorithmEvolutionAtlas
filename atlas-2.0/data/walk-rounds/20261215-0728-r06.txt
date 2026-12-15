@@ -1,0 +1,18 @@
+DECOMPOSE I-A0594 | I-W0027 I-L0043 | backtrack over keys, allowed to jump over a key only when that middle key is already used, read from a table of middle keys
+MEANS I-A0594 | Count unlock patterns on a 3 by 3 pad: backtracking where a move that passes over a key needs that key used, with symmetry to cut the work.
+PROBLEM 351 | I-A0594 | anchor | | low | title only (premium): backtracking with a table of keys between pairs
+PROBLEM 357 | I-A0523 | constraint | I-W0013 | high | count by length: 9 choices, then 9, 8, 7 and so on for each later digit
+PROBLEM 491 | I-W0027 | constraint | I-A0655 | high | backtracking that adds an item only if it is not smaller than the last, with a set per depth to skip repeats
+PROBLEM 1079 | I-W0027 | structure | I-A0643 | high | backtrack over letter counts, using one of each remaining letter in turn and counting every non-empty sequence
+PROBLEM 1219 | I-A0583 | structure | I-L0042 | high | backtracking from every gold cell, marking cells while on the path, keeping the best total
+PROBLEM 1593 | I-W0027 | constraint | I-A0655 | high | try every next piece not already in the set of used pieces and keep the most pieces
+PROBLEM 1718 | I-W0027 | constraint | | high | fill positions left to right trying the largest number first; a number above 1 also fills the place its own distance ahead
+PROBLEM 1774 | I-W0027 | structure | I-L0042 | high | for each base, try each topping zero, one or two times and keep the cost closest to the target
+PROBLEM 2443 | I-L0035 | constraint | | high | try every number up to n and check it plus its reverse
+PROBLEM 2698 | I-W0027 | combo | I-L0004 | high | for each i, try every way to cut the digits of i squared into parts that add to i
+PROBLEM 2741 | I-A0481 | structure | I-L0053 | high | DP over (used set, last item): the next item must divide or be divided by the last
+PROBLEM 2850 | I-A0563 | structure | I-L0042 | high | list cells with extra stones and empty cells; try every matching order and keep the smallest total distance
+MEANS I-A0523 | Count numbers up to some bound whose digits are all different, by choosing digits place by place from the ones not yet used.
+KIND I-A0523 | technique
+MEANS I-A0481 | The shortest tour through every city: DP over (set of cities visited, city you are in), each state built from a set one smaller.
+KIND I-A0481 | technique

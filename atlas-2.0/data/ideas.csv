@@ -816,7 +816,7 @@ I-A0814,Divide without operator,technique,13,Bit Manipulation,Bit Tricks,D03:A10
 I-A0815,Add without plus,technique,13,Bit Manipulation,Bit Tricks,D03:A1000-0815,I-L0008|I-L0036|I-L0011,xor adds every column without carries and the and shifted left gives the carries; repeat until no carry is left,,"Add two numbers with bit operations only: xor gives the sum without carries, the shifted and gives the carries, and the two are combined again until no carry remains."
 I-A0816,Lowest set bit trick,unknown,13,Bit Manipulation,Bit Tricks,D03:A1000-0816,,,,
 I-A0817,Parity of number,unknown,13,Bit Manipulation,Bit Tricks,D03:A1000-0817,,,,
-I-A0818,Counting bits with DP,unknown,13,Bit Manipulation,Bit Tricks,D03:A1000-0818,,,,
+I-A0818,Counting bits with DP,technique,13,Bit Manipulation,Bit Tricks,D03:A1000-0818,I-L0056|I-L0008,"the count for i is the count for i shifted right by one, plus its last bit, and that smaller number is already in the table",,"Count the 1 bits of every number from 0 to n in one pass: each number has the bits of its half plus its own last bit, so each entry reads an earlier one."
 I-A0819,Isolate rightmost bit,unknown,13,Bit Manipulation,Bit Tricks,D03:A1000-0819,,,,
 I-A0820,Bitset sieve,unknown,13,Bit Manipulation,Bit Tricks,D03:A1000-0820,,,,
 I-A0821,Binary search as D&C,unknown,14,Divide & Conquer,Divide & Conquer Patterns,D03:A1000-0821,,,,

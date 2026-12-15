@@ -1,0 +1,22 @@
+DECOMPOSE I-A0285 | I-L0056 I-L0052 I-L0042 | for each middle node k in turn, improve every pair's distance by going through k
+MEANS I-A0285 | Shortest distances between all pairs of nodes: a table of distances improved once per middle node, n cubed steps.
+KIND I-A0285 | technique
+PROBLEM 1102 | I-A0282 | constraint | I-A0071 | low | title only (premium): a best-first search that keeps the largest smallest value along the path
+PROBLEM 1129 | I-A0298 | anchor | I-A0161 | high | BFS over (node, colour of last edge)
+PROBLEM 1334 | I-A0285 | constraint | | high | all-pairs distances, then count reachable cities within the threshold for each city
+PROBLEM 1462 | I-A0300 | anchor | I-A0285 | high | transitive closure by the Floyd-Warshall loop, or a search from each course
+PROBLEM 1514 | I-A0281 | constraint | I-L0003 | high | Dijkstra that multiplies probabilities and takes the largest first
+PROBLEM 1631 | I-A0293 | anchor | | high | Dijkstra where a path costs its largest step
+PROBLEM 1810 | I-A0281 | combo | I-A0261 | low | title only (premium): map the hidden grid by DFS, then Dijkstra on the map
+PROBLEM 1976 | I-A0281 | combo | I-L0001 | high | Dijkstra that also counts shortest ways, adding counts on ties
+PROBLEM 2473 | I-A0281 | structure | | low | title only (premium): Dijkstra from each city, adding the return cost scaled by the factor
+PROBLEM 2662 | I-A0380 | structure | | high | nodes are the start, the target and road ends; moves between them cost the walking distance or a special road
+PROBLEM 2812 | I-A0278 | combo | I-A0282 | high | BFS from all thieves gives each cell its safeness, then a best-first search keeps the largest smallest safeness
+PROBLEM 3112 | I-A0281 | constraint | | high | Dijkstra that refuses to arrive at a node after it disappears
+MEANS I-A0380 | Dijkstra on a graph that is never built in full: the neighbours of a state are made when it is taken from the priority queue.
+KIND I-A0380 | technique
+KIND I-A0282 | technique
+KIND I-A0300 | technique
+MEANS I-A0282 | Dijkstra where the nodes are grid cells and each step to a neighbour has a cost read from the cells.
+MEANS I-A0300 | Which nodes can reach which: a yes-or-no table filled by the Floyd-Warshall loop, or by one search from every node.
+MEANS I-A0293 | A grid path whose cost is its largest single height change: Dijkstra with that cost rule, or binary search the limit and check reachability.

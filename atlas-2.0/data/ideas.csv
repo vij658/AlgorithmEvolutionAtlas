@@ -280,10 +280,10 @@ I-A0278,Multi-source BFS,technique,6,Graphs,Graph Traversal,D03:A1000-0278,I-A02
 I-A0279,Bidirectional BFS,technique,6,Graphs,Graph Traversal,D03:A1000-0279,I-A0277,,,"Shortest path between two known ends: grow a BFS from each end, the smaller side first, and stop when they meet."
 I-A0280,Grid DFS with visited set,technique,6,Graphs,Graph Traversal,D03:A1000-0280,I-A0261|I-L0044|I-L0045,"the neighbours of a cell are the cells beside it, found by index arithmetic on its row and column",,"Depth-first search on a grid: the neighbours of a cell are the cells beside it, and a table of marks stops any cell being entered twice."
 I-A0281,Dijkstra with heap,technique,6,Graphs,Shortest Paths,D03:A1000-0281,I-A0277|I-A0861,"Settle nodes in order of distance, using a min-heap to pick the closest unsettled node",,"Shortest distances when edges have costs: always settle the unsettled node with the smallest distance so far, taken from a heap, then improve its neighbours."
-I-A0282,Dijkstra on grid,unknown,6,Graphs,Shortest Paths,D03:A1000-0282,I-A0281,,,
+I-A0282,Dijkstra on grid,technique,6,Graphs,Shortest Paths,D03:A1000-0282,I-A0281,,,Dijkstra where the nodes are grid cells and each step to a neighbour has a cost read from the cells.
 I-A0283,Bellman-Ford,technique,6,Graphs,Shortest Paths,D03:A1000-0283,I-L0052|I-L0042|I-L0011,"repeat n minus 1 times: for every edge, lower the distance of its end if going through its start is shorter; a further drop means a negative cycle",,"Shortest paths from one start when edges may be negative: relax every edge again and again, n minus 1 rounds, and one more round that still improves shows a negative cycle."
 I-A0284,SPFA,unknown,6,Graphs,Shortest Paths,D03:A1000-0284,I-A0283|I-A0161,"Relax edges only out of nodes whose distance just dropped, kept in a queue",,
-I-A0285,Floyd-Warshall,unknown,6,Graphs,Shortest Paths,D03:A1000-0285,,,,
+I-A0285,Floyd-Warshall,technique,6,Graphs,Shortest Paths,D03:A1000-0285,I-L0056|I-L0052|I-L0042,"for each middle node k in turn, improve every pair's distance by going through k",,"Shortest distances between all pairs of nodes: a table of distances improved once per middle node, n cubed steps."
 I-A0286,Johnson's algorithm,unknown,6,Graphs,Shortest Paths,D03:A1000-0286,I-A0283|I-A0281,Bellman-Ford potentials reweight every edge to nonnegative so Dijkstra can run from each source,,
 I-A0287,A* search,unknown,6,Graphs,Shortest Paths,D03:A1000-0287,I-A0281,,,
 I-A0288,0-1 BFS,technique,6,Graphs,Shortest Paths,D03:A1000-0288,I-A0277,,,Shortest paths when every edge costs 0 or 1: a deque where a 0 edge puts the node at the front and a 1 edge at the back.
@@ -291,14 +291,14 @@ I-A0289,Dial's algorithm,unknown,6,Graphs,Shortest Paths,D03:A1000-0289,I-A0281|
 I-A0290,Negative cycle detection,unknown,6,Graphs,Shortest Paths,D03:A1000-0290,I-A0283,,,
 I-A0291,Cheapest flights within K stops,problem,6,Graphs,Shortest Paths,D03:A1000-0291,I-A0283,,,"The cheapest route with at most k stops: relax all flights for k plus 1 rounds from the previous round's costs only, so no route uses more stops."
 I-A0292,Network delay time,problem,6,Graphs,Shortest Paths,D03:A1000-0292,I-A0281,,,"The time for a signal from one node to reach every other in a weighted directed graph: the largest shortest distance, or impossible if some node is never reached."
-I-A0293,Path with minimum effort,problem,6,Graphs,Shortest Paths,D03:A1000-0293,I-A0282,,,
+I-A0293,Path with minimum effort,problem,6,Graphs,Shortest Paths,D03:A1000-0293,I-A0282,,,"A grid path whose cost is its largest single height change: Dijkstra with that cost rule, or binary search the limit and check reachability."
 I-A0294,Swim in rising water,problem,6,Graphs,Shortest Paths,D03:A1000-0294,I-A0282,,,
 I-A0295,Bidirectional Dijkstra,unknown,6,Graphs,Shortest Paths,D03:A1000-0295,I-A0281|I-A0279,Run Dijkstra from both ends and stop once the two settled sets meet,,
 I-A0296,Shortest path in DAG,unknown,6,Graphs,Shortest Paths,D03:A1000-0296,I-A0301,,,
 I-A0297,K shortest paths (Yen),unknown,6,Graphs,Shortest Paths,D03:A1000-0297,I-A0281,,,
 I-A0298,Shortest path with extra state,technique,6,Graphs,Shortest Paths,D03:A1000-0298,I-A0281,,,"A shortest path where the place alone is not enough: search over (place, extra fact) pairs, such as keys held or the last move, so each pair is visited once."
 I-A0299,Minimum cost path with fuel,unknown,6,Graphs,Shortest Paths,D03:A1000-0299,I-A0298,,,
-I-A0300,Reachability by transitive closure,unknown,6,Graphs,Shortest Paths,D03:A1000-0300,I-A0285,,,
+I-A0300,Reachability by transitive closure,technique,6,Graphs,Shortest Paths,D03:A1000-0300,I-A0285,,,"Which nodes can reach which: a yes-or-no table filled by the Floyd-Warshall loop, or by one search from every node."
 I-A0301,Kahn's algorithm,technique,6,Graphs,Topological Sort & DAGs,D03:A1000-0301,I-A0161,,,Order a graph's nodes so every edge points forward: repeatedly take a node with no incoming edge left and remove its edges.
 I-A0302,DFS topological sort,technique,6,Graphs,Topological Sort & DAGs,D03:A1000-0302,I-A0261,,,"Order a graph's nodes so every edge points forward: run DFS and list each node when it finishes, then read the list backward."
 I-A0303,Course schedule II,problem,6,Graphs,Topological Sort & DAGs,D03:A1000-0303,I-A0301,,,"An order to take every course so each comes after its prerequisites: a topological order of the graph, or none if it has a cycle."
@@ -378,7 +378,7 @@ I-A0376,Graph diameter,unknown,6,Graphs,Special Graph Problems,D03:A1000-0376,I-
 I-A0377,Girth of graph,unknown,6,Graphs,Special Graph Problems,D03:A1000-0377,I-A0277|I-A0269,BFS from every vertex; an edge closing back to the tree gives a cycle length,,
 I-A0378,Line graph,unknown,6,Graphs,Special Graph Problems,D03:A1000-0378,,,,
 I-A0379,Transitive closure with bitsets,unknown,6,Graphs,Special Graph Problems,D03:A1000-0379,I-A0300|I-A0549,keep each vertex's reachable set as a bitset and merge whole rows with word-wide OR,,
-I-A0380,Dijkstra on implicit graph,unknown,6,Graphs,Special Graph Problems,D03:A1000-0380,I-A0281,,,
+I-A0380,Dijkstra on implicit graph,technique,6,Graphs,Special Graph Problems,D03:A1000-0380,I-A0281,,,Dijkstra on a graph that is never built in full: the neighbours of a state are made when it is taken from the priority queue.
 I-A0381,Fibonacci with memo,technique,7,Dynamic Programming,1D Dynamic Programming,D03:A1000-0381,I-W0008|I-L0053,"the rule fib(n) = fib(n-1) + fib(n-2), with each answer kept in a box the first time it is found",,"Compute the Fibonacci numbers by recursion but save each answer, so the work grows in step with n instead of doubling at every step."
 I-A0382,Climbing stairs,problem,7,Dynamic Programming,1D Dynamic Programming,D03:A1000-0382,I-A0381,,,"Count the ways to climb n stairs taking one or two at a time: ways(n) = ways(n-1) + ways(n-2), the Fibonacci rule again."
 I-A0383,House robber,problem,7,Dynamic Programming,1D Dynamic Programming,D03:A1000-0383,I-A0382|I-L0062,"look back one or two places as climbing stairs does, and at each house take the better of robbing it or skipping it",,The most money from a row of houses when no two neighbours may be robbed: each entry is the better of skipping this house or taking it plus the entry two back.

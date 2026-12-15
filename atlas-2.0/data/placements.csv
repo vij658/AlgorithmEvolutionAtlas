@@ -49,15 +49,15 @@ problem_id,idea_id,delta,also_needs,confidence,by
 96,I-A0217,anchor,,high,duet-job-3
 98,I-A0203,anchor,,high,duet-job-3
 99,I-A0212,anchor,,high,duet-job-3
-102,I-A0184,anchor,,high,duet-job-3
+102,I-A0184,anchor,,high,walk
 103,I-A0185,anchor,,high,duet-job-3
 104,I-A0191,anchor,,high,duet-job-3
 105,I-A0208,anchor,,high,duet-job-3
 106,I-A0209,anchor,,high,duet-job-3
-107,I-A0184,constraint,,high,duet-job-3
+107,I-A0184,constraint,I-A0046,high,walk
 108,I-A0207,anchor,,high,duet-job-3
 109,I-A0207,structure,,high,duet-job-3
-110,I-A0191,constraint,,medium,duet-job-3
+110,I-A0191,constraint,I-L0002|I-L0012,high,walk
 111,I-A0192,anchor,,high,duet-job-3
 113,I-A0198,constraint,,high,duet-job-3
 114,I-A0219,anchor,,high,duet-job-3
@@ -296,7 +296,7 @@ problem_id,idea_id,delta,also_needs,confidence,by
 540,I-A0061,constraint,I-L0057|I-L0026,high,walk
 541,I-A0046,constraint,I-L0045,high,walk
 542,I-A0278,anchor,,high,duet-job-3
-543,I-A0193,anchor,,high,duet-job-3
+543,I-A0193,anchor,,high,walk
 545,I-A0189,anchor,,high,duet-job-3
 548,I-A0021,combo,I-A0654,medium,walk
 549,I-A0644,structure,,medium,duet-job-3
@@ -315,7 +315,7 @@ problem_id,idea_id,delta,also_needs,confidence,by
 583,I-A0441,constraint,,high,duet-job-3
 587,I-A0791,anchor,,high,duet-job-3
 588,I-A0721,structure,,medium,duet-job-3
-589,I-A0182,structure,,high,duet-job-3
+589,I-A0182,structure,,high,walk
 590,I-A0183,structure,,high,duet-job-3
 594,I-A0643,combo,I-A0654|I-L0042,high,walk
 599,I-A0641,structure,,medium,duet-job-3
@@ -333,7 +333,7 @@ problem_id,idea_id,delta,also_needs,confidence,by
 632,I-A0858,anchor,,high,duet-job-3
 633,I-A0001,structure,I-L0003|I-A0781,high,walk
 634,I-A0530,anchor,,high,duet-job-3
-637,I-A0184,constraint,,high,duet-job-3
+637,I-A0184,constraint,I-L0025|I-L0007,high,walk
 639,I-A0386,constraint,,high,duet-job-3
 641,I-A0164,structure,,high,walk
 642,I-A0724,anchor,,high,duet-job-3
@@ -367,7 +367,7 @@ problem_id,idea_id,delta,also_needs,confidence,by
 697,I-A0643,combo,I-A0654|I-L0042|I-L0002,high,walk
 698,I-A0590,anchor,,high,duet-job-3
 699,I-A0253,constraint,,high,duet-job-3
-700,I-A0201,anchor,,medium,duet-job-3
+700,I-A0201,anchor,,high,walk
 701,I-A0201,anchor,,high,duet-job-3
 702,I-A0080,anchor,I-L0005,medium,walk
 703,I-A0103,anchor,,high,walk
@@ -3176,3 +3176,8 @@ problem_id,idea_id,delta,also_needs,confidence,by
 3231,I-A0391,structure,I-L0005,medium,walk
 100,I-A0196,anchor,,high,walk
 101,I-A0195,anchor,I-A0196,high,walk
+257,I-A0182,combo,I-W0027,high,walk
+572,I-A0197,anchor,,high,walk
+2236,I-L0050,anchor,I-L0001,high,walk
+187,I-A0008,combo,I-A0655,high,walk
+1062,I-A0071,combo,I-A0661|I-A0655,medium,walk

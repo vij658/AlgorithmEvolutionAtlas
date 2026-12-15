@@ -1,0 +1,31 @@
+# Session 11 round 6: the easy tree problems, and repeated substrings by hashing.
+REVISE I-A0184 | I-W0006 I-L0050 | take one level's nodes off the queue together and put their children on for the next level | a tree has no cycles, so level order needs only a queue and the child links, not a graph's adjacency list and seen table
+MEANS I-A0184 | Visit a tree one level at a time from the top: a queue holds the current level, and its nodes' children form the next one.
+KIND I-A0184 | technique
+DECOMPOSE I-A0191 | I-W0017 I-L0050 I-L0042 | a node's depth is one more than the deeper of its two children
+MEANS I-A0191 | The number of nodes on the longest path from the root down to a leaf, found by recursion as one more than the deeper child.
+KIND I-A0191 | technique
+MEANS I-A0193 | The longest path between any two nodes of a tree: at each node add the depths of its two children and keep the largest sum.
+KIND I-A0193 | technique
+DECOMPOSE I-A0182 | I-W0017 I-L0050 | visit the node first, then its left part, then its right part
+MEANS I-A0182 | Visit a tree node by node: first the node itself, then its left part, then its right part, each the same way.
+KIND I-A0182 | technique
+MEANS I-A0197 | Decide whether one tree appears whole inside another: at every node of the big tree run the same-tree check against the small one.
+REVISE I-A0201 | I-A0061 I-L0050 | the tree keeps smaller keys on the left and larger on the right, so one walk down discards a side at every step | a search tree is a binary tree, which binary search alone does not provide
+MEANS I-A0201 | Find or add a key in a binary search tree: walk down, going left when the key is smaller and right when larger, and hang a new node where the walk falls off.
+KIND I-A0201 | technique
+DECOMPOSE I-A0661 | I-L0054 I-A0008 I-L0030 | update the window's hash in one step by removing the leaving letter's share and adding the new letter
+MEANS I-A0661 | Keep a number for each window of a text that changes in one step as the window slides, so equal windows can be found by comparing numbers first.
+KIND I-A0661 | technique
+PROBLEM 102 | I-A0184 | anchor | | high | take the queue one level at a time and list each level's values
+PROBLEM 107 | I-A0184 | constraint | I-A0046 | high | the same level order, with the list of levels reversed at the end
+PROBLEM 110 | I-A0191 | constraint | I-L0002 I-L0012 | high | compute each depth from the children and give up as soon as two child depths differ by more than one
+PROBLEM 257 | I-A0182 | combo | I-W0027 | high | walk down from the root carrying the path so far; write it out at each leaf and drop the last node on the way back
+PROBLEM 543 | I-A0193 | anchor | | high | at each node add the depths of its two children, keep the largest sum, and return one more than the deeper child
+PROBLEM 572 | I-A0197 | anchor | | high | at each node of the big tree check whether the small tree matches there
+PROBLEM 589 | I-A0182 | structure | | high | the same node-first visit, with a list of children in place of left and right
+PROBLEM 637 | I-A0184 | constraint | I-L0025 I-L0007 | high | level order, summing each level's values and dividing by its size
+PROBLEM 700 | I-A0201 | anchor | | high | walk down by comparing the target with each node until it is found or the walk falls off
+PROBLEM 2236 | I-L0050 | anchor | I-L0001 | high | add the two children's values and compare with the root's
+PROBLEM 187 | I-A0008 | combo | I-A0655 | high | slide a window of ten letters and keep the windows seen once and those seen twice in two sets; a rolling hash or two bits per letter makes each step cheaper
+PROBLEM 1062 | I-A0071 | combo | I-A0661 I-A0655 | medium | premium, title only: a repeated substring of length L means one of length L minus 1 too, so binary search the length and test each with rolling hashes in a set

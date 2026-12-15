@@ -180,26 +180,26 @@ I-A0178,Perfect squares BFS,unknown,4,Stacks & Queues,Queues & Deques,D03:A1000-
 I-A0179,Word ladder BFS,unknown,4,Stacks & Queues,Queues & Deques,D03:A1000-0179,I-A0277,,,
 I-A0180,Open the lock BFS,unknown,4,Stacks & Queues,Queues & Deques,D03:A1000-0180,I-A0277,,,
 I-A0181,Inorder traversal,technique,5,Trees,Tree Traversals & Recursion,D03:A1000-0181,I-W0017|I-L0050,"recurse into the left child, visit the node, then recurse into the right child",,"Visit a tree's left part, then the node itself, then the right part; in a search tree this lists the items in sorted order."
-I-A0182,Preorder traversal,unknown,5,Trees,Tree Traversals & Recursion,D03:A1000-0182,,,,
+I-A0182,Preorder traversal,technique,5,Trees,Tree Traversals & Recursion,D03:A1000-0182,I-W0017|I-L0050,"visit the node first, then its left part, then its right part",,"Visit a tree node by node: first the node itself, then its left part, then its right part, each the same way."
 I-A0183,Postorder traversal,technique,5,Trees,Tree Traversals & Recursion,D03:A1000-0183,I-W0017|I-L0050,"visit both children before the node itself, so the node can use its children's answers",,"Visit a tree's left part, then its right part, then the node itself, so each node is handled after everything below it."
-I-A0184,Level order traversal,unknown,5,Trees,Tree Traversals & Recursion,D03:A1000-0184,I-A0161,,,
+I-A0184,Level order traversal,technique,5,Trees,Tree Traversals & Recursion,D03:A1000-0184,I-W0006|I-L0050,take one level's nodes off the queue together and put their children on for the next level,,"Visit a tree one level at a time from the top: a queue holds the current level, and its nodes' children form the next one."
 I-A0185,Zigzag level order,unknown,5,Trees,Tree Traversals & Recursion,D03:A1000-0185,I-A0184,,,
 I-A0186,Morris traversal,unknown,5,Trees,Tree Traversals & Recursion,D03:A1000-0186,I-A0181,,,
 I-A0187,Iterative traversal with stack,unknown,5,Trees,Tree Traversals & Recursion,D03:A1000-0187,I-A0181,,,
 I-A0188,Vertical order traversal,unknown,5,Trees,Tree Traversals & Recursion,D03:A1000-0188,I-A0184,,,
 I-A0189,Boundary traversal,unknown,5,Trees,Tree Traversals & Recursion,D03:A1000-0189,I-A0182,,,
 I-A0190,Right side view,unknown,5,Trees,Tree Traversals & Recursion,D03:A1000-0190,I-A0184,,,
-I-A0191,Maximum depth,unknown,5,Trees,Tree Traversals & Recursion,D03:A1000-0191,,,,
+I-A0191,Maximum depth,technique,5,Trees,Tree Traversals & Recursion,D03:A1000-0191,I-W0017|I-L0050|I-L0042,a node's depth is one more than the deeper of its two children,,"The number of nodes on the longest path from the root down to a leaf, found by recursion as one more than the deeper child."
 I-A0192,Minimum depth,unknown,5,Trees,Tree Traversals & Recursion,D03:A1000-0192,I-A0191,,,
-I-A0193,Diameter of tree,unknown,5,Trees,Tree Traversals & Recursion,D03:A1000-0193,I-A0191,,,
+I-A0193,Diameter of tree,technique,5,Trees,Tree Traversals & Recursion,D03:A1000-0193,I-A0191,,,The longest path between any two nodes of a tree: at each node add the depths of its two children and keep the largest sum.
 I-A0194,Invert tree,unknown,5,Trees,Tree Traversals & Recursion,D03:A1000-0194,,,,
 I-A0195,Symmetric tree,problem,5,Trees,Tree Traversals & Recursion,D03:A1000-0195,I-A0196,,,"Decide whether a binary tree is its own mirror image: compare its left part with its right part, matching each left child against the opposite right child."
 I-A0196,Same tree,problem,5,Trees,Tree Traversals & Recursion,D03:A1000-0196,I-W0017|I-L0050|I-L0005,"recurse on both trees at once: two empty trees match, otherwise the roots must match and so must both pairs of children",,"Decide whether two binary trees have the same shape and the same values: compare the roots, then the left parts and the right parts the same way."
-I-A0197,Subtree of another tree,problem,5,Trees,Tree Traversals & Recursion,D03:A1000-0197,I-A0196,,,
+I-A0197,Subtree of another tree,problem,5,Trees,Tree Traversals & Recursion,D03:A1000-0197,I-A0196,,,Decide whether one tree appears whole inside another: at every node of the big tree run the same-tree check against the small one.
 I-A0198,Path sum,problem,5,Trees,Tree Traversals & Recursion,D03:A1000-0198,,,,
 I-A0199,Path sum III with prefix sums,unknown,5,Trees,Tree Traversals & Recursion,D03:A1000-0199,I-A0198|I-A0022,"Keep prefix-sum counts along the current root path, removing each count when the walk backtracks",,
 I-A0200,Binary tree maximum path sum,problem,5,Trees,Tree Traversals & Recursion,D03:A1000-0200,I-A0193,,,
-I-A0201,BST insert,unknown,5,Trees,BST & Construction,D03:A1000-0201,I-A0061,,,
+I-A0201,BST insert,technique,5,Trees,BST & Construction,D03:A1000-0201,I-A0061|I-L0050,"the tree keeps smaller keys on the left and larger on the right, so one walk down discards a side at every step",,"Find or add a key in a binary search tree: walk down, going left when the key is smaller and right when larger, and hang a new node where the walk falls off."
 I-A0202,BST delete,unknown,5,Trees,BST & Construction,D03:A1000-0202,I-A0201|I-A0206,"A node with two children is replaced by its inorder successor, which is then removed",,
 I-A0203,Validate BST,unknown,5,Trees,BST & Construction,D03:A1000-0203,I-A0201|I-A0181,a binary search tree reads in strictly rising order when walked inorder,,
 I-A0204,Kth smallest in BST,unknown,5,Trees,BST & Construction,D03:A1000-0204,I-A0181|I-A0201,"Inorder walk of a BST yields keys in sorted order, so stop at the kth",,
@@ -659,7 +659,7 @@ I-A0657,Top K frequent via hash,unknown,10,Hashing,Hash Map Patterns,D03:A1000-0
 I-A0658,4Sum II,problem,10,Hashing,Hash Map Patterns,D03:A1000-0658,,,,
 I-A0659,Brick wall counting,unknown,10,Hashing,Hash Map Patterns,D03:A1000-0659,,,,
 I-A0660,Longest substring without repeats,problem,10,Hashing,Hash Map Patterns,D03:A1000-0660,I-A0009|I-A0643,"the window is valid while every letter in it is counted once, and a repeat is fixed by moving the left end",,"The longest stretch of a string with no letter twice: grow the right end, and when a letter repeats move the left end past its earlier copy."
-I-A0661,Rolling hash (Rabin-Karp),unknown,10,Hashing,Hash Structures & Techniques,D03:A1000-0661,,,,
+I-A0661,Rolling hash (Rabin-Karp),technique,10,Hashing,Hash Structures & Techniques,D03:A1000-0661,I-L0054|I-A0008|I-L0030,update the window's hash in one step by removing the leaving letter's share and adding the new letter,,"Keep a number for each window of a text that changes in one step as the window slides, so equal windows can be found by comparing numbers first."
 I-A0662,Polynomial hashing,unknown,10,Hashing,Hash Structures & Techniques,D03:A1000-0662,,,,
 I-A0663,Double hashing,unknown,10,Hashing,Hash Structures & Techniques,D03:A1000-0663,,,,
 I-A0664,Bloom filter,unknown,10,Hashing,Hash Structures & Techniques,D03:A1000-0664,,,,

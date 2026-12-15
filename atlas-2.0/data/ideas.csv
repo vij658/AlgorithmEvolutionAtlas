@@ -641,7 +641,7 @@ I-A0639,Patching array,problem,9,Greedy,Greedy Structures & Proofs,D03:A1000-063
 I-A0640,Maximum swap,problem,9,Greedy,Greedy Structures & Proofs,D03:A1000-0640,,,,
 I-A0641,Two sum with hash map,unknown,10,Hashing,Hash Map Patterns,D03:A1000-0641,,,,
 I-A0642,Group anagrams,problem,10,Hashing,Hash Map Patterns,D03:A1000-0642,,,,
-I-A0643,Frequency counting,unknown,10,Hashing,Hash Map Patterns,D03:A1000-0643,,,,
+I-A0643,Frequency counting,technique,10,Hashing,Hash Map Patterns,D03:A1000-0643,I-L0043|I-L0033,one pass adds one to the box whose key is the current item,,"Count how often each item occurs by adding one to its box in a table keyed by the item, in a single pass."
 I-A0644,Longest consecutive sequence,problem,10,Hashing,Hash Map Patterns,D03:A1000-0644,,,,
 I-A0645,Subarray sum with hash map,unknown,10,Hashing,Hash Map Patterns,D03:A1000-0645,,,,
 I-A0646,Isomorphic strings,problem,10,Hashing,Hash Map Patterns,D03:A1000-0646,,,,
@@ -1045,3 +1045,7 @@ I-L0043,direct-address table,structure,0,Building blocks,Blocks,walk:LC-13,I-L00
 I-L0044,grid of boxes,structure,0,Building blocks,Blocks,walk:LC-1672,I-L0015|I-L0016,each box of the outer row holds the number of an inner row,,"A row whose boxes each hold a whole row: an item is found with two numbers, the row and then the place within it."
 I-L0045,index arithmetic,idea,0,Building blocks,Blocks,walk:LC-1929,I-L0015|I-L0001|I-L0003,"a box number is an ordinary number, so it can be computed from other numbers",,"Box numbers are numbers, so where to read or write can be worked out: i plus n, 2i, 2i plus 1, n minus 1 minus i."
 I-L0046,swap two boxes,technique,0,Building blocks,Blocks,walk:LC-344,I-L0014|I-L0015,a third variable holds one value while the two boxes exchange,,Exchange the contents of two boxes by holding one in a spare variable while the other is copied across.
+I-W0001,factorial,idea,0,Building blocks,Blocks,walk:LC-1175,I-L0003|I-L0025,the running product is multiplied by each whole number from 1 up to n,,n distinct things can be lined up in n times (n minus 1) times ... times 1 ways; the count is built as a running product.
+I-W0002,divisor pairs,idea,0,Building blocks,Blocks,walk:LC-492,I-L0040|I-L0003|I-L0005,"when d divides n so does n over d, and the two multiply to n, so one of them is never above the square root",,"Divisors of n come in pairs d and n/d; the smaller of each pair is at most the square root of n, so testing up to there finds every divisor."
+I-W0003,every pair once,technique,0,Building blocks,Blocks,walk:LC-2176,I-L0032,"a second scan starts one box after the first finger, so each pair of positions is met exactly once",,Visit every pair of positions i before j with two nested scans; there are about n squared over two pairs.
+I-W0004,tree numbered level by level,structure,0,Building blocks,Blocks,walk:LC-1104,I-L0045|I-L0038,"number the nodes level by level from 1, so each level starts at a power of two and node k has children 2k and 2k+1",,"A complete binary tree kept as numbers: node k has children 2k and 2k+1 and parent k div 2, and level d holds the numbers from 2^d up to 2^(d+1) minus 1."

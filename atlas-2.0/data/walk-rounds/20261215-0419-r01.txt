@@ -1,0 +1,20 @@
+# Duet walk session 1, round 1: divisors, factorials, numbering a tree, counting what you have seen
+BLOCK new:factorial | factorial | idea | I-L0003 I-L0025 | the running product is multiplied by each whole number from 1 up to n | n distinct things can be lined up in n times (n minus 1) times ... times 1 ways; the count is built as a running product.
+BLOCK new:divisor-pairs | divisor pairs | idea | I-L0040 I-L0003 I-L0005 | when d divides n so does n over d, and the two multiply to n, so one of them is never above the square root | Divisors of n come in pairs d and n/d; the smaller of each pair is at most the square root of n, so testing up to there finds every divisor.
+BLOCK new:every-pair | every pair once | technique | I-L0032 | a second scan starts one box after the first finger, so each pair of positions is met exactly once | Visit every pair of positions i before j with two nested scans; there are about n squared over two pairs.
+BLOCK new:heap-numbering | tree numbered level by level | structure | I-L0045 I-L0038 | number the nodes level by level from 1, so each level starts at a power of two and node k has children 2k and 2k+1 | A complete binary tree kept as numbers: node k has children 2k and 2k+1 and parent k div 2, and level d holds the numbers from 2^d up to 2^(d+1) minus 1.
+MEANS I-A0643 | Count how often each item occurs by adding one to its box in a table keyed by the item, in a single pass.
+KIND I-A0643 | technique
+DECOMPOSE I-A0643 | I-L0043 I-L0033 | one pass adds one to the box whose key is the current item
+PROBLEM 1175 | I-A0744 | combo | new:factorial I-L0030 | high | count the primes up to n with the sieve; primes fill the prime places in p! ways and the rest in (n-p)! ways, reduced mod 1e9+7
+PROBLEM 914 | I-A0741 | combo | I-A0643 | high | count each card value; a group size X works when it divides every count, so the gcd of the counts must be at least 2
+PROBLEM 492 | new:divisor-pairs | constraint | I-L0012 | high | start at the square root of the area and step down to the first divisor: that pair is the closest to square
+PROBLEM 504 | I-L0027 | constraint | I-L0017 | high | peel digits by remainder seven instead of ten; handle the sign apart and write the digits in reverse order
+PROBLEM 507 | new:divisor-pairs | anchor | I-L0025 | high | add both members of every divisor pair below the square root, then compare the sum with the number
+PROBLEM 1104 | new:heap-numbering | constraint | I-L0002 | high | walk up by halving the label; every other level is reversed, so reflect the label within its level (first plus last minus label)
+PROBLEM 2119 | I-L0035 | constraint | I-L0040 | high | reversing drops trailing zeros, so the number comes back only if it is zero or not divisible by ten
+PROBLEM 2133 | I-L0043 | structure | I-L0044 I-L0021 | high | for each row and each column mark the values seen in a fresh table; n boxes holding values 1..n are all present exactly when none repeats
+PROBLEM 2148 | I-L0042 | combo | I-L0033 | high | find the smallest and largest, then count the items strictly between them
+PROBLEM 2169 | I-A0741 | constraint | I-L0028 | high | the subtract-the-smaller form of Euclid; count the subtractions, or count a whole quotient at once by division
+PROBLEM 2176 | new:every-pair | anchor | I-L0040 I-L0005 | high | test every pair i before j: equal values and i times j divisible by k
+PROBLEM 2180 | I-L0027 | combo | I-L0026 I-L0025 | high | for every number up to num, sum its digits and count those with an even sum; a pattern gives about num over 2 directly

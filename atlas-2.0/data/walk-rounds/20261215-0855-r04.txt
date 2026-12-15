@@ -1,0 +1,12 @@
+PROBLEM 1742 | I-L0027 | anchor | I-L0043 | high | add each number's digits to get its box and count balls per box in a table
+PROBLEM 1752 | I-L0032 | anchor | I-L0030 | high | count places where a value is larger than the next one, wrapping round; at most one is allowed
+PROBLEM 1758 | I-L0026 | anchor | I-L0025 | high | count mismatches with the pattern starting with zero; the other pattern needs the rest
+PROBLEM 1763 | I-W0003 | anchor | I-W0030 | high | try every stretch, keeping lower and upper letter masks, and keep the longest where they match
+PROBLEM 1768 | I-A0001 | constraint | I-L0045 | high | take letters from the two strings in turn, then the rest of the longer one
+PROBLEM 1773 | I-L0033 | anchor | I-L0009 | high | pick the field the rule names and count items whose field matches
+PROBLEM 1779 | I-W0025 | anchor | I-L0042 | high | among points sharing x or y, keep the smallest Manhattan distance and the first index on ties
+PROBLEM 1784 | I-L0032 | anchor | I-L0005 | high | fail if a one ever follows a zero
+PROBLEM 1790 | I-L0032 | anchor | I-L0005 | high | collect places where the strings differ; zero, or two that cross, means one swap is enough
+PROBLEM 1796 | I-L0042 | constraint | I-L0005 | high | keep the largest and second largest different digits seen
+PROBLEM 1800 | I-W0015 | anchor | I-L0042 | high | sum of the current rising run, reset when it breaks, keeping the best
+PROBLEM 1805 | I-A0654 | anchor | I-L0032 | high | read each run of digits, drop leading zeros, and collect the results in a hash set

@@ -1,0 +1,14 @@
+# Duet walk session 3, round 6: counting letters and values, and when a set of letters can form a palindrome
+BLOCK new:palindrome-counts | palindrome from counts | idea | I-A0643 I-L0026 | letters pair off across the middle, so at most one letter may be left without a partner, and it sits in the centre | Some ordering of a set of letters reads the same both ways exactly when at most one letter occurs an odd number of times.
+PROBLEM 359 | I-A0654 | constraint | I-L0005 I-L0002 | medium | title only: keep the last time each message was let through in a hash map and compare the gap with the limit
+PROBLEM 2810 | I-A0046 | constraint | I-L0028 | high | type the letters in order and reverse the text so far whenever the faulty letter comes; a double-ended queue with a direction flag avoids the reversals
+PROBLEM 36 | I-L0043 | structure | I-L0044 I-L0045 I-L0004 | high | keep a seen table for each row, column and 3 by 3 box; a cell's box number is its row div 3 times 3 plus its column div 3
+PROBLEM 266 | new:palindrome-counts | anchor | I-L0017 | medium | title only: count the letters and allow at most one odd count
+PROBLEM 299 | I-A0643 | combo | I-L0032 I-L0005 I-L0002 | high | bulls are equal digits in the same place; for the rest, each digit matches the smaller of its two counts, and those are the cows
+PROBLEM 383 | I-A0643 | constraint | I-L0005 I-L0012 | high | count the magazine's letters, then take each note letter from its count and fail when one runs out
+PROBLEM 409 | new:palindrome-counts | constraint | I-L0004 | high | use every letter's count rounded down to even, and add one centre letter if any count was odd
+PROBLEM 447 | I-A0643 | combo | I-A0654 I-W0019 I-L0003 | high | for each centre point count the other points by squared distance in a hash map; c points at one distance give c times c minus 1 ordered pairs
+PROBLEM 575 | I-A0654 | constraint | I-L0005 I-L0004 | high | the answer is the smaller of the number of different kinds, found with a hash set, and half the count
+PROBLEM 594 | I-A0643 | combo | I-A0654 I-L0042 | high | count each value in a hash map; for each value with a partner one higher, the pair's counts add up; keep the best
+PROBLEM 697 | I-A0643 | combo | I-A0654 I-L0042 I-L0002 | high | record each value's count and its first and last place; among the values with the top count, keep the shortest span
+PROBLEM 748 | I-A0643 | constraint | I-L0017 I-L0042 I-L0005 | high | count the plate's letters ignoring case and digits; keep the shortest word whose letter counts cover them, the first on a tie

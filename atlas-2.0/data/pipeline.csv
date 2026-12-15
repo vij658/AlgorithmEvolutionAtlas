@@ -1266,3 +1266,4 @@ date,idea_id,stage,result,pack_hash,tokens_est,session,note
 2026-12-15,I-A0008,skeleton,ok,,0,walk,"walk: revised: both ends of a window move the same way, so it is not built from opposite-end pointers; it is a running total w"
 2026-12-15,I-A0168,skeleton,ok,,0,walk,"walk: revised: a stream has no row to look back into, so the window needs a queue as well"
 2026-12-15,I-A0163,skeleton,ok,,0,walk,walk: parents set
+2026-12-15,I-W0026,skeleton,ok,,0,walk,walk: new block

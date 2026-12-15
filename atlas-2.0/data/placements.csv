@@ -4198,3 +4198,15 @@ problem_id,idea_id,delta,also_needs,confidence,by
 1450,I-L0033,anchor,I-L0005,high,walk
 1464,I-L0042,anchor,I-L0003,high,walk
 1474,I-L0049,anchor,I-L0011,medium,walk
+1486,I-L0008,anchor,I-L0025,high,walk
+1491,I-L0042,anchor,I-L0004,high,walk
+1496,I-A0654,anchor,I-L0028,high,walk
+1502,I-W0036,anchor,I-L0002,high,walk
+1507,I-L0043,anchor,I-L0032,high,walk
+1518,I-L0028,anchor,I-L0004,high,walk
+1528,I-L0045,anchor,I-L0033,high,walk
+1534,I-W0003,anchor,I-L0005,high,walk
+1550,I-W0015,anchor,I-L0026,high,walk
+1556,I-L0027,anchor,I-L0004,high,walk
+1560,I-L0030,anchor,I-L0005,high,walk
+1566,I-W0015,constraint,I-L0005,high,walk

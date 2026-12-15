@@ -365,6 +365,483 @@ public class Layer6Problems {
     // asks: how many positive numbers up to n have all digits different.
     public static int lc2376CountSpecialIntegers(int n) { return (int) Layer6.countDistinctDigits(n) - 1; }
 
+    // ==== constraint
+
+    // @problem 325 Maximum Size Subarray Sum Equals k (premium: number and title only)
+
+    // @problem 334 Increasing Triplet Subsequence
+    // asks: whether three values appear in rising order at rising positions.
+    public static boolean lc334IncreasingTripletSubsequence(int[] nums) { return Layer6.longestRisingFast(nums) >= 3; }
+
+    // @problem 357 Count Numbers with Unique Digits
+    // asks: how many numbers from 0 below 10 to the power n have no digit twice.
+    public static int lc357CountNumbersWithUniqueDigits(int n) { return (int) Layer6.countDistinctDigits(Layer1.smallestWithDigits(n + 1) - 1); }
+
+    // @problem 523 Continuous Subarray Sum
+    // asks: whether some stretch of at least two items has a total that is a multiple of k.
+    public static boolean lc523ContinuousSubarraySum(int[] nums, int k) {
+        long singles = 0;                                       // stretches of one item that already divide
+        for (int x : nums) if (x % k == 0) singles++;
+        return Layer6.subarraysDivisibleBy(nums, k) > singles;
+    }
+
+    // @problem 639 Decode Ways II
+    // asks: how many ways a digit string with stars, each star any of 1 to 9, reads as letters, modulo 1e9+7.
+    // doubt: the block counts plain digits only; a star opens up to nine choices per place, so the same one-or-two-digit table is filled here.
+    public static int lc639DecodeWaysII(String s) {
+        long p = Layer1.MOD;
+        long[] w = Layer3.tabulate(s.length(), (box, i) -> {
+            if (i == 0) return 1L;
+            char a = s.charAt(i - 1);
+            long one = a == '*' ? 9 : a == '0' ? 0 : 1;
+            long ways = Layer1.mulMod(one, box[i - 1], p);
+            if (i >= 2) {
+                char b = s.charAt(i - 2);
+                long two;
+                if (b == '*' && a == '*') two = 15;
+                else if (b == '*') two = a <= '6' ? 2 : 1;
+                else if (a == '*') two = b == '1' ? 9 : b == '2' ? 6 : 0;
+                else { int v = (b - '0') * 10 + (a - '0'); two = v >= 10 && v <= 26 ? 1 : 0; }
+                ways = Layer1.addMod(ways, Layer1.mulMod(two, box[i - 2], p), p);
+            }
+            return ways;
+        });
+        return (int) w[s.length()];
+    }
+
+    // @problem 694 Number of Distinct Islands (premium: number and title only)
+
+    // @problem 790 Domino and Tromino Tiling
+    // asks: how many ways to tile a 2 by n board with dominoes and L-shaped trominoes, modulo 1e9+7.
+    // doubt: with trominoes the count follows f(n) = 2 f(n-1) + f(n-3), not the stairs rule, so the domino block is not called.
+    public static int lc790DominoAndTrominoTiling(int n) {
+        long p = Layer1.MOD;
+        long[] f = Layer3.tabulate(n, (box, i) -> i <= 1 ? 1L : i == 2 ? 2L : Layer1.addMod(Layer1.mulMod(2, box[i - 1], p), box[i - 3], p));
+        return (int) f[n];
+    }
+
+    // @problem 930 Binary Subarrays With Sum
+    // asks: how many stretches of a 0/1 array add to a goal.
+    public static int lc930BinarySubarraysWithSum(int[] nums, int goal) { return (int) Layer6.subarraysSumToK(nums, goal); }
+
+    // @problem 1012 Numbers With Repeated Digits
+    // asks: how many numbers from 1 to n have some digit at least twice.
+    public static int lc1012NumbersWithRepeatedDigits(int n) { return (int) Layer0.subtract((long) n, Layer6.countDistinctDigits(n) - 1); }
+
+    // @problem 1034 Coloring A Border
+    // asks: recolour only the border cells of the same-colour region holding a given cell.
+    public static int[][] lc1034ColoringABorder(int[][] grid, int row, int col, int color) {
+        int r = grid.length, c = grid[0].length;
+        int[][] marked = Layer6.floodFill(grid, row, col, -1);  // the region, marked with a colour no cell has
+        int[][] out = new int[r][];
+        for (int i = 0; i < r; i++) out[i] = grid[i].clone();
+        for (int i = 0; i < r; i++) for (int j = 0; j < c; j++) {
+            if (marked[i][j] != -1) continue;
+            boolean border = false;
+            for (int[] d : Layer1.steps4()) { int ni = i + d[0], nj = j + d[1]; if (!Layer1.inside(ni, nj, r, c) || marked[ni][nj] != -1) border = true; }
+            if (border) out[i][j] = color;
+        }
+        return out;
+    }
+
+    // @problem 1091 Shortest Path in Binary Matrix
+    // asks: the number of cells on the shortest eight-way path of zeros from the top-left to the bottom-right, or -1.
+    public static int lc1091ShortestPathInBinaryMatrix(int[][] grid) {
+        String[] rows = new String[grid.length];
+        for (int i = 0; i < grid.length; i++) { StringBuilder sb = new StringBuilder(); for (int v : grid[i]) sb.append(v); rows[i] = sb.toString(); }
+        return Layer6.shortestGridPath(rows);
+    }
+
+    // @problem 1197 Minimum Knight Moves (premium: number and title only)
+
+    // @problem 1254 Number of Closed Islands
+    // asks: how many islands of 0 cells (1 is water) touch no edge of the grid.
+    public static int lc1254NumberOfClosedIslands(int[][] grid) {
+        int r = grid.length, c = grid[0].length;
+        String[] board = new String[r];
+        for (int i = 0; i < r; i++) { StringBuilder sb = new StringBuilder(); for (int v : grid[i]) sb.append(v == 0 ? 'O' : 'X'); board[i] = sb.toString(); }
+        String[] kept = Layer6.captureRegions(board);           // land joined to the edge stays O
+        String[] closed = new String[r];
+        for (int i = 0; i < r; i++) { StringBuilder sb = new StringBuilder(); for (int j = 0; j < c; j++) sb.append(board[i].charAt(j) == 'O' && kept[i].charAt(j) == 'X' ? '1' : '0'); closed[i] = sb.toString(); }
+        return Layer6.numberOfIslands(closed);
+    }
+
+    // @problem 1278 Palindrome Partitioning III
+    // asks: the fewest letter changes so a string splits into exactly k pieces that each read the same both ways.
+    // doubt: the block counts cuts between pieces that already are palindromes; here pieces may be changed and their number is fixed, so the table over (pieces, prefix) is written here.
+    public static int lc1278PalindromePartitioningIII(String s, int k) {
+        int n = s.length();
+        int[][] change = new int[n][n];                         // letters to change so s[i..j] reads the same both ways
+        for (int len = 2; len <= n; len++) for (int i = 0; i + len - 1 < n; i++) { int j = i + len - 1; change[i][j] = (len > 2 ? change[i + 1][j - 1] : 0) + (s.charAt(i) == s.charAt(j) ? 0 : 1); }
+        int inf = Integer.MAX_VALUE / 2;
+        int[][] best = new int[k + 1][n + 1];
+        for (int[] row : best) Arrays.fill(row, inf);
+        best[0][0] = 0;
+        for (int parts = 1; parts <= k; parts++) for (int end = parts; end <= n; end++) for (int start = parts - 1; start < end; start++)
+            if (best[parts - 1][start] < inf) best[parts][end] = Math.min(best[parts][end], best[parts - 1][start] + change[start][end - 1]);
+        return best[k][n];
+    }
+
+    // @problem 1416 Restore The Array
+    // asks: how many ways a digit string splits into numbers from 1 to k with no leading zeros, modulo 1e9+7.
+    // doubt: the block allows only pieces of one or two digits up to 26; here a piece may be as long as k allows, so the table is filled here.
+    public static int lc1416RestoreTheArray(String s, int k) {
+        long p = Layer1.MOD;
+        int n = s.length();
+        long[] w = Layer3.tabulate(n, (box, i) -> {
+            if (i == 0) return 1L;
+            long ways = 0, value = 0, place = 1;
+            for (int j = i - 1; j >= 0 && i - j <= 10; j--) {      // s[j..i-1] is the last piece
+                value += (s.charAt(j) - '0') * place;
+                place *= 10;
+                if (value > k) break;
+                if (s.charAt(j) != '0' && value >= 1) ways = Layer1.addMod(ways, box[j], p);
+            }
+            return ways;
+        });
+        return (int) w[n];
+    }
+
+    // @problem 1590 Make Sum Divisible by P
+    // asks: the shortest stretch to remove, not the whole array, so the rest adds to a multiple of p, or -1.
+    // doubt: the block counts stretches with a remainder; here the shortest stretch with the total's remainder is wanted, so the remainder table keeps last positions here.
+    public static int lc1590MakeSumDivisibleByP(int[] nums, int p) {
+        long need = 0;
+        for (int x : nums) need = Layer1.mod(need + x, p);
+        if (need == 0) return 0;
+        Map<Long, Integer> last = new HashMap<>();
+        last.put(0L, -1);
+        long run = 0;
+        int best = nums.length;
+        for (int i = 0; i < nums.length; i++) {
+            run = Layer1.mod(run + nums[i], p);
+            Integer j = last.get(Layer1.mod(run - need, p));
+            if (j != null) best = Math.min(best, i - j);
+            last.put(run, i);
+        }
+        return best == nums.length ? -1 : best;
+    }
+
+    // @problem 1690 Stone Game VII
+    // asks: the best lead the first player keeps when each move takes an end stone and scores the sum of the stones left.
+    // doubt: the block's move scores the stone taken; here it scores the stones left, so the same table over stretches is written with prefix sums.
+    public static int lc1690StoneGameVII(int[] stones) {
+        int n = stones.length;
+        long[] pre = Layer3.prefix(stones);
+        long[][] lead = new long[n][n];
+        for (int i = n - 1; i >= 0; i--) for (int j = i + 1; j < n; j++)
+            lead[i][j] = Math.max(Layer3.stretch(pre, i + 1, j) - lead[i + 1][j], Layer3.stretch(pre, i, j - 1) - lead[i][j - 1]);
+        return (int) lead[0][n - 1];
+    }
+
+    // @problem 1730 Shortest Path to Get Food (premium: number and title only)
+
+    // @problem 1905 Count Sub Islands
+    // asks: how many islands of the second grid lie wholly on land of the first grid.
+    public static int lc1905CountSubIslands(int[][] grid1, int[][] grid2) {
+        int r = grid2.length, c = grid2[0].length;
+        int[][] g = grid2;
+        for (int i = 0; i < r; i++) for (int j = 0; j < c; j++) if (g[i][j] == 1 && grid1[i][j] == 0) g = Layer6.floodFill(g, i, j, 0);  // sink islands that leave grid1's land
+        String[] rows = new String[r];
+        for (int i = 0; i < r; i++) { StringBuilder sb = new StringBuilder(); for (int v : g[i]) sb.append(v); rows[i] = sb.toString(); }
+        return Layer6.numberOfIslands(rows);
+    }
+
+    // @problem 1926 Nearest Exit from Entrance in Maze
+    // asks: the fewest side steps from the entrance to an open border cell other than the entrance, or -1.
+    public static int lc1926NearestExitFromEntranceInMaze(char[][] maze, int[] entrance) {
+        int r = maze.length, c = maze[0].length;
+        List<List<Integer>> adj = new ArrayList<>();
+        for (int k = 0; k < r * c; k++) adj.add(new ArrayList<>());
+        for (int i = 0; i < r; i++) for (int j = 0; j < c; j++) if (maze[i][j] == '.')
+            for (int[] d : Layer1.steps4()) { int ni = i + d[0], nj = j + d[1]; if (Layer1.inside(ni, nj, r, c) && maze[ni][nj] == '.') adj.get(Layer1.cell(i, j, c)).add(Layer1.cell(ni, nj, c)); }
+        int start = Layer1.cell(entrance[0], entrance[1], c);
+        int[] dist = Layer6.unweightedDistances(adj, start);
+        int best = -1;
+        for (int i = 0; i < r; i++) for (int j = 0; j < c; j++) {
+            int v = Layer1.cell(i, j, c);
+            if ((i == 0 || j == 0 || i == r - 1 || j == c - 1) && v != start && dist[v] > 0 && (best < 0 || dist[v] < best)) best = dist[v];
+        }
+        return best;
+    }
+
+    // @problem 1964 Find the Longest Valid Obstacle Course at Each Position
+    // asks: for every place, the longest non-falling subsequence that ends with that place's obstacle.
+    // doubt: the block keeps only the final length of a strictly rising run; here each place needs its own length with ties allowed, so the tails search is run here with an upper bound.
+    public static int[] lc1964FindTheLongestValidObstacleCourseAtEachPosition(int[] obstacles) {
+        int[] tails = new int[obstacles.length], out = new int[obstacles.length];
+        int len = 0;
+        for (int i = 0; i < obstacles.length; i++) {
+            int at = Layer2.upperBound(Arrays.copyOf(tails, len), obstacles[i]);
+            tails[at] = obstacles[i];
+            if (at == len) len++;
+            out[i] = at + 1;
+        }
+        return out;
+    }
+
+    // @problem 2045 Second Minimum Time to Reach Destination
+    // asks: the second smallest strictly later time to go from node 1 to node n when every node's light turns red and green in turn.
+    public static int lc2045SecondMinimumTimeToReachDestination(int n, int[][] edges, int time, int change) {
+        List<List<Integer>> adj = new ArrayList<>();            // node v with an even walk is 2v, with an odd walk 2v+1
+        for (int k = 0; k < 2 * n; k++) adj.add(new ArrayList<>());
+        for (int[] e : edges) {
+            int a = e[0] - 1, b = e[1] - 1;
+            for (int par = 0; par < 2; par++) { adj.get(2 * a + par).add(2 * b + 1 - par); adj.get(2 * b + par).add(2 * a + 1 - par); }
+        }
+        int[] dist = Layer6.unweightedDistances(adj, 0);
+        int target = n - 1;
+        int d = dist[2 * target] >= 0 && (dist[2 * target + 1] < 0 || dist[2 * target] < dist[2 * target + 1]) ? dist[2 * target] : dist[2 * target + 1];
+        int other = dist[2 * target + (d % 2 == 0 ? 1 : 0)];
+        int steps = other == d + 1 ? d + 1 : d + 2;              // walks can bounce back and forth, adding two steps
+        long t = 0;
+        for (int s = 0; s < steps; s++) {
+            if (Layer0.remainder(Layer0.quotient(t, change), 2L) == 1) t = (Layer0.quotient(t, change) + 1) * change;  // wait for green
+            t += time;
+        }
+        return (int) t;
+    }
+
+    // @problem 2111 Minimum Operations to Make the Array K-Increasing
+    // asks: the fewest values to change so every item is at most the item k places later.
+    public static int lc2111MinimumOperationsToMakeTheArrayKIncreasing(int[] arr, int k) {
+        int changes = 0;
+        for (int s = 0; s < k; s++) {
+            List<int[]> group = new ArrayList<>();               // {value, place} of one chain
+            for (int i = s; i < arr.length; i += k) group.add(new int[]{arr[i], i});
+            List<int[]> sorted = new ArrayList<>(group);
+            sorted.sort(Layer2.byColumns(0, 1));
+            Map<Integer, Integer> rank = new HashMap<>();        // ties broken by place, so non-falling becomes strictly rising
+            for (int i = 0; i < sorted.size(); i++) rank.put(sorted.get(i)[1], i);
+            int[] ranks = new int[group.size()];
+            for (int i = 0; i < ranks.length; i++) ranks[i] = rank.get(group.get(i)[1]);
+            changes += group.size() - Layer6.longestRisingFast(ranks);
+        }
+        return changes;
+    }
+
+    // @problem 2140 Solving Questions With Brainpower
+    // asks: the most points from answering questions in order, where answering one skips the next few.
+    // doubt: the block skips exactly one house; here each question skips its own count, so the table is filled from the end here.
+    public static long lc2140SolvingQuestionsWithBrainpower(int[][] questions) {
+        int n = questions.length;
+        long[] best = Layer3.tabulate(n, (box, len) -> {         // best[len]: the most from the last len questions
+            if (len == 0) return 0L;
+            int[] q = questions[n - len];
+            return Math.max(box[len - 1], q[0] + box[Math.max(0, len - 1 - q[1])]);
+        });
+        return best[n];
+    }
+
+    // @problem 2247 Maximum Cost of Trip With K Highways (premium: number and title only)
+
+    // @problem 2266 Count Number of Texts
+    // asks: how many texts could make a run of key presses on a phone pad, modulo 1e9+7.
+    // doubt: each run of one key splits into groups of up to three or four presses, a stairs count rather than the two-digit decode table, so the decode block and the compression helper are not called; the runs come from the layer-2 run helper.
+    public static int lc2266CountNumberOfTexts(String pressedKeys) {
+        long p = Layer1.MOD;
+        int n = pressedKeys.length();
+        long[] three = Layer3.tabulate(n, (box, i) -> i == 0 ? 1L : Layer1.addMod(Layer1.addMod(box[i - 1], i >= 2 ? box[i - 2] : 0, p), i >= 3 ? box[i - 3] : 0, p));
+        long[] four = Layer3.tabulate(n, (box, i) -> i == 0 ? 1L : Layer1.addMod(Layer1.addMod(box[i - 1], i >= 2 ? box[i - 2] : 0, p), Layer1.addMod(i >= 3 ? box[i - 3] : 0, i >= 4 ? box[i - 4] : 0, p), p));
+        long ways = 1;
+        for (int[] run : Layer2.runs(n, i -> pressedKeys.charAt(i) == pressedKeys.charAt(i - 1))) {
+            char key = pressedKeys.charAt(run[0]);
+            int len = run[1] - run[0] + 1;
+            ways = Layer1.mulMod(ways, key == '7' || key == '9' ? four[len] : three[len], p);
+        }
+        return (int) ways;
+    }
+
+    // @problem 2328 Number of Increasing Paths in a Grid
+    // asks: how many strictly rising paths of side steps a grid holds, single cells included, modulo 1e9+7.
+    // doubt: the block remembers the longest rising path; here the remembered value is the count of paths, so the memo is written here.
+    public static int lc2328NumberOfIncreasingPathsInAGrid(int[][] grid) {
+        int r = grid.length, c = grid[0].length;
+        long p = Layer1.MOD;
+        Map<Long, Long> memo = new HashMap<>();
+        long total = 0;
+        for (int start = 0; start < r * c; start++) {
+            total = Layer1.addMod(total, Layer3.memoized(start, (cell, self) -> {
+                Long known = memo.get(cell);
+                if (known != null) return known;
+                int i = Layer1.rowOf((int) (long) cell, c), j = Layer1.colOf((int) (long) cell, c);
+                long ways = 1;
+                for (int[] d : Layer1.steps4()) { int ni = i + d[0], nj = j + d[1]; if (Layer1.inside(ni, nj, r, c) && grid[ni][nj] > grid[i][j]) ways = Layer1.addMod(ways, self.applyAsLong(Layer1.cell(ni, nj, c)), p); }
+                memo.put(cell, ways);
+                return ways;
+            }), p);
+        }
+        return (int) total;
+    }
+
+    // @problem 2612 Minimum Reverse Operations
+    // asks: for every place, the fewest reversals of length-k stretches that move a single 1 there from p, avoiding banned places.
+    // doubt: the graph has up to n times k edges, so the levels are walked here with sorted sets that drop each place once, instead of building the list for the block.
+    public static int[] lc2612MinimumReverseOperations(int n, int p, int[] banned, int k) {
+        int[] dist = new int[n];
+        Arrays.fill(dist, -1);
+        boolean[] ban = new boolean[n];
+        for (int b : banned) ban[b] = true;
+        List<TreeSet<Integer>> free = Arrays.asList(Layer1.sortedSet(), Layer1.sortedSet());   // unvisited places by parity
+        for (int i = 0; i < n; i++) if (!ban[i] && i != p) free.get(Layer1.isEven(i) ? 0 : 1).add(i);
+        dist[p] = 0;
+        Deque<Integer> q = new ArrayDeque<>();
+        q.add(p);
+        while (!q.isEmpty()) {
+            int i = q.poll();
+            int lo = 2 * Math.max(0, i - k + 1) + k - 1 - i, hi = 2 * Math.min(i, n - k) + k - 1 - i;
+            TreeSet<Integer> set = free.get(Layer1.isEven(lo) ? 0 : 1);
+            for (Integer j = set.ceiling(lo); j != null && j <= hi; j = set.ceiling(lo)) { set.remove(j); dist[j] = dist[i] + 1; q.add(j); }
+        }
+        return dist;
+    }
+
+    // @problem 2719 Count of Integers
+    // asks: how many numbers between two digit strings have a digit sum within a range, modulo 1e9+7.
+    // doubt: the numbers run to 22 digits, past a long, so the digit machine is run here on the digit strings instead of calling the block.
+    public static int lc2719CountOfIntegers(String num1, String num2, int min_sum, int max_sum) {
+        long p = Layer1.MOD;
+        ToLongFunction<String> upTo = s -> {                    // numbers 0..s with digit sum in range
+            long[] tight = new long[max_sum + 1], loose = new long[max_sum + 1];
+            tight[0] = 1;
+            for (char ch : s.toCharArray()) {
+                int d = ch - '0';
+                long[] nt = new long[max_sum + 1], nl = new long[max_sum + 1];
+                for (int sum = 0; sum <= max_sum; sum++) {
+                    for (int x = 0; x <= 9 && sum + x <= max_sum; x++) nl[sum + x] = Layer1.addMod(nl[sum + x], loose[sum], p);
+                    for (int x = 0; x < d && sum + x <= max_sum; x++) nl[sum + x] = Layer1.addMod(nl[sum + x], tight[sum], p);
+                    if (sum + d <= max_sum) nt[sum + d] = Layer1.addMod(nt[sum + d], tight[sum], p);
+                }
+                tight = nt; loose = nl;
+            }
+            long c = 0;
+            for (int sum = min_sum; sum <= max_sum; sum++) c = Layer1.addMod(c, Layer1.addMod(tight[sum], loose[sum], p), p);
+            return c;
+        };
+        int own = 0;
+        for (char ch : num1.toCharArray()) own += ch - '0';
+        long count = Layer1.mod(upTo.applyAsLong(num2) - upTo.applyAsLong(num1), p);
+        return (int) Layer1.addMod(count, own >= min_sum && own <= max_sum ? 1 : 0, p);
+    }
+
+    // @problem 2845 Count of Interesting Subarrays
+    // asks: how many stretches have a count of items with remainder k under the modulus that itself leaves remainder k.
+    // doubt: the block pairs equal remainders; here two running counts must differ by k, so the remainder table looks up that partner here.
+    public static long lc2845CountOfInterestingSubarrays(List<Integer> nums, int modulo, int k) {
+        Map<Long, Long> seen = new HashMap<>();
+        seen.put(0L, 1L);
+        long run = 0, count = 0;
+        for (int x : nums) {
+            if (x % modulo == k) run = Layer1.mod(run + 1, modulo);
+            count += seen.getOrDefault(Layer1.mod(run - k, modulo), 0L);
+            seen.merge(run, 1L, Long::sum);
+        }
+        return count;
+    }
+
+    // @problem 3243 Shortest Distance After Road Addition Queries I
+    // asks: after each new one-way road is added to a line of cities, the shortest road count from the first to the last.
+    public static int[] lc3243ShortestDistanceAfterRoadAdditionQueriesI(int n, int[][] queries) {
+        List<List<Integer>> adj = new ArrayList<>();
+        for (int i = 0; i < n; i++) { adj.add(new ArrayList<>()); if (i + 1 < n) adj.get(i).add(i + 1); }
+        int[] out = new int[queries.length];
+        for (int q = 0; q < queries.length; q++) {
+            adj.get(queries[q][0]).add(queries[q][1]);
+            out[q] = Layer6.unweightedDistances(adj, 0)[n - 1];
+        }
+        return out;
+    }
+
+    // @problem 3383 Minimum Runes to Add to Cast Spell (premium: number and title only)
+
+    // @problem 3573 Best Time to Buy and Sell Stock V
+    // asks: the most profit from at most k trades that are either buy-then-sell or sell-then-buy-back, never overlapping.
+    // doubt: the block knows only buy-then-sell trades; a short trade adds a third state, so the day-by-day table is written here.
+    public static long lc3573BestTimeToBuyAndSellStockV(int[] prices, int k) {
+        long neg = Long.MIN_VALUE / 4;
+        long[] free = new long[k + 1], longHeld = new long[k + 1], shortHeld = new long[k + 1];
+        Arrays.fill(free, neg); free[0] = 0;
+        Arrays.fill(longHeld, neg); Arrays.fill(shortHeld, neg);
+        for (int p : prices) for (int t = k; t >= 1; t--) {     // t is the trade now open or just closed
+            free[t] = Math.max(free[t], Math.max(longHeld[t] + p, shortHeld[t] - p));
+            longHeld[t] = Math.max(longHeld[t], free[t - 1] - p);
+            shortHeld[t] = Math.max(shortHeld[t], free[t - 1] + p);
+        }
+        long best = 0;
+        for (long f : free) best = Math.max(best, f);
+        return best;
+    }
+
+    // @problem 3665 Twisted Mirror Path Count
+    // asks: how many right-or-down paths cross a grid where a mirror turns a rightward move down and a downward move right, modulo 1e9+7.
+    // doubt: the block adds the cell above and the cell to the left; a mirror makes the arriving direction matter, so the table keeps two counts per cell here.
+    public static int lc3665TwistedMirrorPathCount(int[][] grid) {
+        int r = grid.length, c = grid[0].length;
+        long p = Layer1.MOD;
+        long[][] right = new long[r][c], down = new long[r][c]; // ways to arrive moving right, moving down
+        right[0][0] = 1;
+        for (int i = 0; i < r; i++) for (int j = 0; j < c; j++) {
+            long goRight, goDown;
+            if (grid[i][j] == 1) { goRight = down[i][j]; goDown = right[i][j]; }
+            else { goRight = Layer1.addMod(right[i][j], down[i][j], p); goDown = goRight; }
+            if (j + 1 < c) right[i][j + 1] = Layer1.addMod(right[i][j + 1], goRight, p);
+            if (i + 1 < r) down[i + 1][j] = Layer1.addMod(down[i + 1][j], goDown, p);
+        }
+        return (int) Layer1.addMod(right[r - 1][c - 1], down[r - 1][c - 1], p);
+    }
+
+    // @problem 3693 Climbing Stairs II
+    // asks: the cheapest climb to step n with jumps of one to three steps, a jump paying the landing step's cost plus the jump length squared.
+    // doubt: the block takes steps of one or two for the step's cost alone; here jumps reach three and pay a square, so the table is written here.
+    public static int lc3693ClimbingStairsII(int n, int[] costs) {
+        long[] best = Layer3.tabulate(n, (box, i) -> {
+            if (i == 0) return 0L;
+            long b = Long.MAX_VALUE;
+            for (int jump = 1; jump <= 3 && jump <= i; jump++) b = Math.min(b, box[i - jump] + costs[i - 1] + Layer0.multiply(jump, jump));
+            return b;
+        });
+        return (int) best[n];
+    }
+
+    // @problem 3729 Count Distinct Subarrays Divisible by K in Sorted Array
+    // asks: how many different stretches, compared by their values, of a sorted array have a total divisible by k.
+    public static long lc3729CountDistinctSubarraysDivisibleByKInSortedArray(int[] nums, int k) {
+        long count = Layer6.subarraysDivisibleBy(nums, k);
+        for (int[] run : Layer2.runs(nums.length, i -> nums[i] == nums[i - 1])) {   // only stretches inside one run repeat
+            int len = run[1] - run[0] + 1;
+            for (int t = 1; t <= len; t++) if ((long) t * nums[run[0]] % k == 0) count -= len - t;
+        }
+        return count;
+    }
+
+    // @problem 3816 Lexicographically Smallest String After Deleting Duplicate Characters (title only)
+
+    // @problem 3825 Longest Strictly Increasing Subsequence With Non-Zero Bitwise AND
+    // asks: the longest strictly rising subsequence whose values all share at least one set bit.
+    public static int lc3825LongestStrictlyIncreasingSubsequenceWithNonZeroBitwiseAND(int[] nums) {
+        int best = 0;
+        for (int b = 0; b < 31; b++) {
+            List<Integer> with = new ArrayList<>();
+            for (int x : nums) if (Layer0.bit(x, b) == 1) with.add(x);
+            int[] a = new int[with.size()];
+            for (int i = 0; i < a.length; i++) a[i] = with.get(i);
+            best = Math.max(best, Layer6.longestRisingFast(a));
+        }
+        return best;
+    }
+
+    // @problem 3840 House Robber V (title only)
+
+    // @problem 3905 Multi Source Flood Fill (title only)
+
+    // @problem 3990 Create Grid With Exactly K Paths II (premium: number and title only)
+
+    // @problem 4063 Longest Subarray Divisible by K with At Most One Negation I (title only)
+
+    // @problem 4064 Longest Subarray Divisible by K with At Most One Negation II (title only)
+
+    // @problem 4069 Best Time to Buy and Sell Stock with Cooldown II (premium: number and title only)
+
     // ---- the checks
     public static void selfCheck() {
         checksPart1();
@@ -432,5 +909,39 @@ public class Layer6Problems {
         assert lc1947MaximumCompatibilityScoreSum(new int[][]{{1, 1, 0}, {1, 0, 1}, {0, 0, 1}}, new int[][]{{1, 0, 0}, {0, 0, 1}, {1, 1, 0}}) == 8 && lc1947MaximumCompatibilityScoreSum(new int[][]{{0, 0}, {0, 0}, {0, 0}}, new int[][]{{1, 1}, {1, 1}, {1, 1}}) == 0;
         assert lc2059MinimumOperationsToConvertNumber(new int[]{2, 4, 12}, 2, 12) == 2 && lc2059MinimumOperationsToConvertNumber(new int[]{3, 5, 7}, 0, -4) == 2 && lc2059MinimumOperationsToConvertNumber(new int[]{2, 8, 16}, 0, 1) == -1;
         assert lc2376CountSpecialIntegers(20) == 19 && lc2376CountSpecialIntegers(5) == 5 && lc2376CountSpecialIntegers(135) == 110;
+        assert lc334IncreasingTripletSubsequence(new int[]{1, 2, 3, 4, 5}) && !lc334IncreasingTripletSubsequence(new int[]{5, 4, 3, 2, 1}) && lc334IncreasingTripletSubsequence(new int[]{2, 1, 5, 0, 4, 6});
+        assert lc357CountNumbersWithUniqueDigits(2) == 91 && lc357CountNumbersWithUniqueDigits(0) == 1 && lc357CountNumbersWithUniqueDigits(3) == 739;
+        assert lc523ContinuousSubarraySum(new int[]{23, 2, 4, 6, 7}, 6) && lc523ContinuousSubarraySum(new int[]{23, 2, 6, 4, 7}, 6) && !lc523ContinuousSubarraySum(new int[]{23, 2, 6, 4, 7}, 13) && !lc523ContinuousSubarraySum(new int[]{0}, 1);
+        assert lc639DecodeWaysII("*") == 9 && lc639DecodeWaysII("1*") == 18 && lc639DecodeWaysII("2*") == 15;
+        assert lc790DominoAndTrominoTiling(3) == 5 && lc790DominoAndTrominoTiling(1) == 1 && lc790DominoAndTrominoTiling(4) == 11;
+        assert lc930BinarySubarraysWithSum(new int[]{1, 0, 1, 0, 1}, 2) == 4 && lc930BinarySubarraysWithSum(new int[]{0, 0, 0, 0, 0}, 0) == 15;
+        assert lc1012NumbersWithRepeatedDigits(20) == 1 && lc1012NumbersWithRepeatedDigits(100) == 10 && lc1012NumbersWithRepeatedDigits(1000) == 262;
+        assert Arrays.deepEquals(lc1034ColoringABorder(new int[][]{{1, 1}, {1, 2}}, 0, 0, 3), new int[][]{{3, 3}, {3, 2}}) && Arrays.deepEquals(lc1034ColoringABorder(new int[][]{{1, 2, 2}, {2, 3, 2}}, 0, 1, 3), new int[][]{{1, 3, 3}, {2, 3, 3}});
+        assert Arrays.deepEquals(lc1034ColoringABorder(new int[][]{{1, 1, 1}, {1, 1, 1}, {1, 1, 1}}, 1, 1, 2), new int[][]{{2, 2, 2}, {2, 1, 2}, {2, 2, 2}});
+        assert lc1091ShortestPathInBinaryMatrix(new int[][]{{0, 1}, {1, 0}}) == 2 && lc1091ShortestPathInBinaryMatrix(new int[][]{{0, 0, 0}, {1, 1, 0}, {1, 1, 0}}) == 4 && lc1091ShortestPathInBinaryMatrix(new int[][]{{1, 0, 0}, {1, 1, 0}, {1, 1, 0}}) == -1;
+        assert lc1254NumberOfClosedIslands(new int[][]{{1, 1, 1, 1, 1, 1, 1, 0}, {1, 0, 0, 0, 0, 1, 1, 0}, {1, 0, 1, 0, 1, 1, 1, 0}, {1, 0, 0, 0, 0, 1, 0, 1}, {1, 1, 1, 1, 1, 1, 1, 0}}) == 2 && lc1254NumberOfClosedIslands(new int[][]{{0, 0, 1, 0, 0}, {0, 1, 0, 1, 0}, {0, 1, 1, 1, 0}}) == 1;
+        assert lc1278PalindromePartitioningIII("abc", 2) == 1 && lc1278PalindromePartitioningIII("aabbc", 3) == 0 && lc1278PalindromePartitioningIII("leetcode", 8) == 0;
+        assert lc1416RestoreTheArray("1000", 10000) == 1 && lc1416RestoreTheArray("1000", 10) == 0 && lc1416RestoreTheArray("1317", 2000) == 8;
+        assert lc1590MakeSumDivisibleByP(new int[]{3, 1, 4, 2}, 6) == 1 && lc1590MakeSumDivisibleByP(new int[]{6, 3, 5, 2}, 9) == 2 && lc1590MakeSumDivisibleByP(new int[]{1, 2, 3}, 3) == 0 && lc1590MakeSumDivisibleByP(new int[]{1, 2, 3}, 7) == -1;
+        assert lc1690StoneGameVII(new int[]{5, 3, 1, 4, 2}) == 6 && lc1690StoneGameVII(new int[]{7, 90, 5, 1, 100, 10, 10, 2}) == 122;
+        assert lc1905CountSubIslands(new int[][]{{1, 1, 1, 0, 0}, {0, 1, 1, 1, 1}, {0, 0, 0, 0, 0}, {1, 0, 0, 0, 0}, {1, 1, 0, 1, 1}}, new int[][]{{1, 1, 1, 0, 0}, {0, 0, 1, 1, 1}, {0, 1, 0, 0, 0}, {1, 0, 1, 1, 0}, {0, 1, 0, 1, 0}}) == 3;
+        assert lc1905CountSubIslands(new int[][]{{1, 0, 1, 0, 1}, {1, 1, 1, 1, 1}, {0, 0, 0, 0, 0}, {1, 1, 1, 1, 1}, {1, 0, 1, 0, 1}}, new int[][]{{0, 0, 0, 0, 0}, {1, 1, 1, 1, 1}, {0, 1, 0, 1, 0}, {0, 1, 0, 1, 0}, {1, 0, 0, 0, 1}}) == 2;
+        assert lc1926NearestExitFromEntranceInMaze(new char[][]{"++.+".toCharArray(), "...+".toCharArray(), "+++.".toCharArray()}, new int[]{1, 2}) == 1 && lc1926NearestExitFromEntranceInMaze(new char[][]{"+++".toCharArray(), "...".toCharArray(), "+++".toCharArray()}, new int[]{1, 0}) == 2 && lc1926NearestExitFromEntranceInMaze(new char[][]{".+".toCharArray()}, new int[]{0, 0}) == -1;
+        assert Arrays.equals(lc1964FindTheLongestValidObstacleCourseAtEachPosition(new int[]{1, 2, 3, 2}), new int[]{1, 2, 3, 3}) && Arrays.equals(lc1964FindTheLongestValidObstacleCourseAtEachPosition(new int[]{2, 2, 1}), new int[]{1, 2, 1}) && Arrays.equals(lc1964FindTheLongestValidObstacleCourseAtEachPosition(new int[]{3, 1, 5, 6, 4, 2}), new int[]{1, 1, 2, 3, 2, 2});
+        assert lc2045SecondMinimumTimeToReachDestination(5, new int[][]{{1, 2}, {1, 3}, {1, 4}, {3, 4}, {4, 5}}, 3, 5) == 13 && lc2045SecondMinimumTimeToReachDestination(2, new int[][]{{1, 2}}, 3, 2) == 11;
+        assert lc2111MinimumOperationsToMakeTheArrayKIncreasing(new int[]{5, 4, 3, 2, 1}, 1) == 4 && lc2111MinimumOperationsToMakeTheArrayKIncreasing(new int[]{4, 1, 5, 2, 6, 2}, 2) == 0 && lc2111MinimumOperationsToMakeTheArrayKIncreasing(new int[]{4, 1, 5, 2, 6, 2}, 3) == 2;
+        assert lc2140SolvingQuestionsWithBrainpower(new int[][]{{3, 2}, {4, 3}, {4, 4}, {2, 5}}) == 5 && lc2140SolvingQuestionsWithBrainpower(new int[][]{{1, 1}, {2, 2}, {3, 3}, {4, 4}, {5, 5}}) == 7;
+        assert lc2266CountNumberOfTexts("22233") == 8 && lc2266CountNumberOfTexts("222222222222222222222222222222222222") == 82876089;
+        assert lc2328NumberOfIncreasingPathsInAGrid(new int[][]{{1, 1}, {3, 4}}) == 8 && lc2328NumberOfIncreasingPathsInAGrid(new int[][]{{1}, {2}}) == 3;
+        assert Arrays.equals(lc2612MinimumReverseOperations(4, 0, new int[]{1, 2}, 4), new int[]{0, -1, -1, 1}) && Arrays.equals(lc2612MinimumReverseOperations(5, 0, new int[]{2, 4}, 3), new int[]{0, -1, -1, -1, -1}) && Arrays.equals(lc2612MinimumReverseOperations(4, 2, new int[]{0, 1, 3}, 1), new int[]{-1, -1, 0, -1});
+        assert lc2719CountOfIntegers("1", "12", 1, 8) == 11 && lc2719CountOfIntegers("1", "5", 1, 5) == 5;
+        assert lc2845CountOfInterestingSubarrays(Arrays.asList(3, 2, 4), 2, 1) == 3 && lc2845CountOfInterestingSubarrays(Arrays.asList(3, 1, 9, 6), 3, 0) == 2;
+        assert Arrays.equals(lc3243ShortestDistanceAfterRoadAdditionQueriesI(5, new int[][]{{2, 4}, {0, 2}, {0, 4}}), new int[]{3, 2, 1}) && Arrays.equals(lc3243ShortestDistanceAfterRoadAdditionQueriesI(4, new int[][]{{0, 3}, {0, 2}}), new int[]{1, 1});
+        assert lc3573BestTimeToBuyAndSellStockV(new int[]{1, 7, 9, 8, 2}, 2) == 14 && lc3573BestTimeToBuyAndSellStockV(new int[]{12, 16, 19, 19, 8, 1, 19, 13, 9}, 3) == 36;
+        assert lc3665TwistedMirrorPathCount(new int[][]{{0, 1, 0}, {0, 0, 1}, {1, 0, 0}}) == 5 && lc3665TwistedMirrorPathCount(new int[][]{{0, 0}, {0, 0}}) == 2 && lc3665TwistedMirrorPathCount(new int[][]{{0, 1, 1}, {1, 1, 0}}) == 1;
+        assert lc3693ClimbingStairsII(4, new int[]{1, 2, 3, 4}) == 13 && lc3693ClimbingStairsII(4, new int[]{5, 1, 6, 2}) == 11 && lc3693ClimbingStairsII(3, new int[]{9, 8, 3}) == 12;
+        assert lc3729CountDistinctSubarraysDivisibleByKInSortedArray(new int[]{1, 2, 3}, 3) == 3 && lc3729CountDistinctSubarraysDivisibleByKInSortedArray(new int[]{2, 2, 2, 2, 2, 2}, 6) == 2;
+        assert lc3729CountDistinctSubarraysDivisibleByKInSortedArray(new int[]{1, 1, 2, 2, 2, 4}, 2) == 12;
+        assert lc3825LongestStrictlyIncreasingSubsequenceWithNonZeroBitwiseAND(new int[]{5, 4, 7}) == 2 && lc3825LongestStrictlyIncreasingSubsequenceWithNonZeroBitwiseAND(new int[]{1, 2, 4}) == 1 && lc3825LongestStrictlyIncreasingSubsequenceWithNonZeroBitwiseAND(new int[]{3, 1, 2, 3}) == 2;
     }
 }

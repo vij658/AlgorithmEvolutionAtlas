@@ -1,0 +1,23 @@
+# Round 6: walkers at two speeds, splitting at operators, quadrants, and tables of counts.
+DECOMPOSE I-A0650 | I-L0027 I-L0051 | replacing a number by the sum of its digits' squares again and again makes a chain that ends at 1 or loops, and two walkers at different speeds tell which
+MEANS I-A0650 | Decide whether repeatedly summing the squares of a number's digits reaches 1: the values stay small, so the chain either hits 1 or loops, and a fast and a slow walker detect the loop.
+KIND I-A0650 | problem
+PROBLEM 202 | I-A0650 | anchor | I-L0003 | high | a set of seen values also finds the loop; the two-speed walk needs no extra memory
+REVISE I-A0127 | I-A0002 I-L0049 | on a chain the fast walker takes two links each step, so when it runs out the slow one stands at the middle | a linked list cannot be reached by index, so the chain itself is a parent, not only the two fingers on a row
+MEANS I-A0127 | Find the middle node of a linked list in one pass: move one walker one link and another two links each step; when the fast one reaches the end the slow one is at the middle.
+KIND I-A0127 | technique
+PROBLEM 876 | I-A0127 | anchor | I-L0012 | high | with an even count the second of the two middles is returned
+DECOMPOSE I-A0825 | I-L0055 I-L0053 | split the expression at each operator, combine every result of the left part with every result of the right, and memo the results of each piece
+MEANS I-A0825 | List every value an expression can take under all ways of placing brackets: split at each operator, get all values of both sides, and combine them pairwise.
+PROBLEM 241 | I-A0825 | anchor | I-L0034 | high | a piece with no operator is a number read from its digits
+PROBLEM 3537 | I-L0055 | structure | I-L0044 I-L0038 | high | fill the four quadrants of the 2 to the n grid in the required order, each one a smaller grid of the same kind with its numbers offset
+PROBLEM 1298 | I-A0161 | structure | I-L0043 | high | a box enters the queue once it is both reached and openable; keys and inner boxes found inside may release boxes that were waiting
+PROBLEM 350 | I-A0643 | constraint | I-L0005 | high | count the first row, then take each value of the second row while its count is above zero, lowering the count
+PROBLEM 500 | I-L0043 | constraint | I-L0005 | high | a table gives each letter its keyboard row; a word counts when all its letters give the same row
+PROBLEM 1133 | I-A0643 | constraint | I-L0042 | medium | premium, title only: count every value and keep the largest one counted exactly once
+PROBLEM 1189 | I-A0643 | constraint | I-L0042 I-L0004 | high | count the letters; the answer is the smallest of each needed letter's count divided by how often the word uses it
+MEANS I-A0131 | Sort a linked list by merge sort: split it at the middle found by a slow and a fast walker, sort both halves the same way, and merge the two sorted chains.
+KIND I-A0131 | technique
+PROBLEM 148 | I-A0131 | anchor | I-L0055 | high | a bottom-up merge of runs of length 1, 2, 4 avoids the recursion
+PROBLEM 1001 | I-A0643 | structure | I-A0654 I-W0011 | high | count lamps per row, column, diagonal and anti-diagonal in tables; a cell is lit when any of its four counts is above zero, and each query switches off lamps around it
+PROBLEM 1224 | I-A0643 | constraint | I-L0043 I-L0010 | high | keep how often each value occurs and how many values share each count; a prefix works when removing one item leaves all counts equal, which a few cases on these two tables decide

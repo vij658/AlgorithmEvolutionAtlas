@@ -125,11 +125,11 @@ I-A0123,Reverse in groups of K,technique,3,Linked Lists,Linked List Patterns,D03
 I-A0124,Reverse between positions,unknown,3,Linked Lists,Linked List Patterns,D03:A1000-0124,I-A0121,,,
 I-A0125,Detect cycle (Floyd),unknown,3,Linked Lists,Linked List Patterns,D03:A1000-0125,I-A0002,,,
 I-A0126,Find cycle start,unknown,3,Linked Lists,Linked List Patterns,D03:A1000-0126,I-A0125,,,
-I-A0127,Middle node slow-fast,unknown,3,Linked Lists,Linked List Patterns,D03:A1000-0127,I-A0002,,,
+I-A0127,Middle node slow-fast,technique,3,Linked Lists,Linked List Patterns,D03:A1000-0127,I-A0002|I-L0049,"on a chain the fast walker takes two links each step, so when it runs out the slow one stands at the middle",,Find the middle node of a linked list in one pass: move one walker one link and another two links each step; when the fast one reaches the end the slow one is at the middle.
 I-A0128,Nth node from end,technique,3,Linked Lists,Linked List Patterns,D03:A1000-0128,I-A0002|I-L0049,"send one finger n nodes ahead, then move both together; when the front one runs off the end the back one is n from the end",,"Reach the node n places from the end of a linked list in one pass: a front finger starts n nodes ahead, then both move one step at a time."
 I-A0129,Merge two sorted lists,problem,3,Linked Lists,Linked List Patterns,D03:A1000-0129,I-L0049|I-L0005|I-L0023,"compare the two fronts, hook the smaller onto the result and repeat; transitivity keeps the result in order",,Join two sorted chains into one sorted chain by repeatedly taking the smaller of the two front nodes.
 I-A0130,Merge K sorted lists,problem,3,Linked Lists,Linked List Patterns,D03:A1000-0130,I-A0129|I-A0861,A heap holds the current head of every list so the smallest node is always linked next,,"Merge k sorted chains into one: a heap holds the front node of each chain, so the smallest is always taken next and its successor takes its place."
-I-A0131,Sort list with merge sort,unknown,3,Linked Lists,Linked List Patterns,D03:A1000-0131,I-A0084|I-A0127|I-A0129,"find the middle with slow and fast pointers, sort each half, then join them with a list merge",,
+I-A0131,Sort list with merge sort,technique,3,Linked Lists,Linked List Patterns,D03:A1000-0131,I-A0084|I-A0127|I-A0129,"find the middle with slow and fast pointers, sort each half, then join them with a list merge",,"Sort a linked list by merge sort: split it at the middle found by a slow and a fast walker, sort both halves the same way, and merge the two sorted chains."
 I-A0132,Remove duplicates from sorted list,problem,3,Linked Lists,Linked List Patterns,D03:A1000-0132,,,,
 I-A0133,Delete node given only the node,unknown,3,Linked Lists,Linked List Patterns,D03:A1000-0133,,,,
 I-A0134,Palindrome linked list,problem,3,Linked Lists,Linked List Patterns,D03:A1000-0134,I-A0127|I-A0121,Reverse the half after the middle and compare it node by node with the first half,,
@@ -648,7 +648,7 @@ I-A0646,Isomorphic strings,problem,10,Hashing,Hash Map Patterns,D03:A1000-0646,,
 I-A0647,Word pattern,problem,10,Hashing,Hash Map Patterns,D03:A1000-0647,,,,
 I-A0648,First unique character,technique,10,Hashing,Hash Map Patterns,D03:A1000-0648,I-A0643|I-L0032|I-L0012,"count everything first, then a second scan in the original order stops at the first count of one",,"Find the first item that occurs only once: count every item in one pass, then scan again in order and stop at the first item whose count is one."
 I-A0649,Contains duplicate II,problem,10,Hashing,Hash Map Patterns,D03:A1000-0649,,,,
-I-A0650,Happy number cycle detection,unknown,10,Hashing,Hash Map Patterns,D03:A1000-0650,,,,
+I-A0650,Happy number cycle detection,problem,10,Hashing,Hash Map Patterns,D03:A1000-0650,I-L0027|I-L0051,"replacing a number by the sum of its digits' squares again and again makes a chain that ends at 1 or loops, and two walkers at different speeds tell which",,"Decide whether repeatedly summing the squares of a number's digits reaches 1: the values stay small, so the chain either hits 1 or loops, and a fast and a slow walker detect the loop."
 I-A0651,Insert delete getRandom O(1),problem,10,Hashing,Hash Map Patterns,D03:A1000-0651,,,,
 I-A0652,LRU via hash and list,unknown,10,Hashing,Hash Map Patterns,D03:A1000-0652,,,I-A0901,LRU via hash and list and LRU cache are the same design; kept the cache entry
 I-A0653,LFU cache,problem,10,Hashing,Hash Map Patterns,D03:A1000-0653,,,I-A0902,LFU cache listed twice under the same name; kept the cache entry
@@ -823,7 +823,7 @@ I-A0821,Binary search as D&C,unknown,14,Divide & Conquer,Divide & Conquer Patter
 I-A0822,Majority element D&C,unknown,14,Divide & Conquer,Divide & Conquer Patterns,D03:A1000-0822,,,,
 I-A0823,Count inversions D&C,unknown,14,Divide & Conquer,Divide & Conquer Patterns,D03:A1000-0823,,,,
 I-A0824,Skyline problem D&C,unknown,14,Divide & Conquer,Divide & Conquer Patterns,D03:A1000-0824,,,,
-I-A0825,Different ways to add parentheses,problem,14,Divide & Conquer,Divide & Conquer Patterns,D03:A1000-0825,,,,
+I-A0825,Different ways to add parentheses,problem,14,Divide & Conquer,Divide & Conquer Patterns,D03:A1000-0825,I-L0055|I-L0053,"split the expression at each operator, combine every result of the left part with every result of the right, and memo the results of each piece",,"List every value an expression can take under all ways of placing brackets: split at each operator, get all values of both sides, and combine them pairwise."
 I-A0826,Maximum subarray D&C,unknown,14,Divide & Conquer,Divide & Conquer Patterns,D03:A1000-0826,,,,
 I-A0827,Convex hull D&C,unknown,14,Divide & Conquer,Divide & Conquer Patterns,D03:A1000-0827,,,,
 I-A0828,Tower of Hanoi,unknown,14,Divide & Conquer,Divide & Conquer Patterns,D03:A1000-0828,,,,

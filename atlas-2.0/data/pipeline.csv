@@ -1333,3 +1333,4 @@ date,idea_id,stage,result,pack_hash,tokens_est,session,note
 2026-12-15,I-A0052,skeleton,ok,,0,walk,walk: parents set
 2026-12-15,I-A0174,skeleton,ok,,0,walk,walk: parents set
 2026-12-15,I-A0962,skeleton,ok,,0,walk,walk: parents set
+2026-12-15,I-A0026,skeleton,ok,,0,walk,walk: revised: the old parent was only the one-row prefix sum; the grid and the add-two-take-the-overlap step are what make it

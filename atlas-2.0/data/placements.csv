@@ -163,7 +163,7 @@ problem_id,idea_id,delta,also_needs,confidence,by
 299,I-A0643,combo,I-L0032|I-L0005|I-L0002,high,walk
 300,I-A0391,anchor,,high,duet-job-3
 302,I-A0061,structure,,medium,duet-job-3
-304,I-A0026,anchor,,high,duet-job-3
+304,I-A0026,anchor,,high,walk
 305,I-A0321,constraint,,high,duet-job-3
 306,I-A0578,anchor,,high,duet-job-3
 307,I-A0884,anchor,,high,duet-job-3
@@ -209,7 +209,7 @@ problem_id,idea_id,delta,also_needs,confidence,by
 367,I-A0070,constraint,,high,duet-job-3
 368,I-A0390,structure,,high,duet-job-3
 369,I-A0136,constraint,,medium,duet-job-3
-370,I-A0027,anchor,,high,duet-job-3
+370,I-A0027,anchor,,medium,walk
 371,I-A0815,anchor,,high,duet-job-3
 372,I-A0754,constraint,,high,duet-job-3
 373,I-A0844,constraint,,medium,duet-job-3
@@ -478,7 +478,7 @@ problem_id,idea_id,delta,also_needs,confidence,by
 911,I-A0062,structure,,medium,duet-job-3
 912,I-A0084,anchor,,high,walk-lead
 914,I-A0741,combo,I-A0643,high,walk
-915,I-A0039,anchor,,high,fix-verify-labels
+915,I-A0039,anchor,,high,walk
 916,I-A0643,constraint,I-L0042,high,walk
 917,I-A0046,constraint,I-L0017,high,walk
 918,I-A0040,constraint,,high,duet-job-3
@@ -532,7 +532,7 @@ problem_id,idea_id,delta,also_needs,confidence,by
 1001,I-A0643,structure,,medium,duet-job-3
 1002,I-A0643,combo,I-L0042,high,walk
 1003,I-A0141,structure,,medium,duet-job-3
-1004,I-A0015,anchor,,high,duet-job-3
+1004,I-A0015,anchor,,high,walk
 1008,I-A0210,anchor,,high,duet-job-3
 1010,I-A0641,constraint,,high,duet-job-3
 1011,I-A0071,anchor,I-L0033|I-L0025,high,walk-lead
@@ -2954,3 +2954,11 @@ problem_id,idea_id,delta,also_needs,confidence,by
 3612,I-L0028,constraint,I-L0047|I-A0046,high,walk
 3616,I-L0042,constraint,I-L0025,low,walk
 3792,I-L0028,constraint,I-L0003|I-L0030,low,walk
+3834,I-W0023,structure,I-L0001,medium,walk
+3847,I-L0028,constraint,I-L0002,low,walk
+3968,I-L0028,constraint,I-L0042|I-L0002,low,walk
+4084,I-L0028,structure,I-L0044|I-L0043,low,walk
+4096,I-L0028,structure,I-L0044,low,walk
+560,I-A0023,anchor,,high,walk
+769,I-L0042,constraint,I-L0032,high,walk
+807,I-L0042,structure,I-L0044|I-L0002,high,walk

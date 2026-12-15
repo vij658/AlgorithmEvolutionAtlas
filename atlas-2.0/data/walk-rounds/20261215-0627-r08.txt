@@ -1,0 +1,21 @@
+# Duet walk session 6, round 8: last simulations, then prefix sums in two dimensions, difference arrays and running bests
+MEANS I-A0026 | Store at each cell the total of the rectangle from the top-left corner to it, so any rectangle's total comes from four stored corners.
+KIND I-A0026 | technique
+REVISE I-A0026 | I-A0021 I-L0044 | the corner total is the cell plus the total above plus the total to the left minus the overlap counted twice, and a rectangle is read back the same way | the old parent was only the one-row prefix sum; the grid and the add-two-take-the-overlap step are what make it two-dimensional
+MEANS I-A0027 | Add a value to a whole stretch in one step by adding it at the stretch's start and taking it away just past its end; a running total afterwards rebuilds the row.
+KIND I-A0027 | technique
+MEANS I-A0022 | Count or find stretches with a given sum in one pass: keep a table of how often each running total has occurred, and look up the running total minus the target.
+KIND I-A0022 | technique
+MEANS I-A0023 | Count the stretches of a row whose items add up to k, negative items allowed, by looking up earlier running totals that are exactly k less than the current one.
+PROBLEM 3834 | I-W0023 | structure | I-L0001 | medium | push each item; while the top two are equal, pop them and push their sum, which may then match the new top
+PROBLEM 3847 | I-L0028 | constraint | I-L0002 | low | guessed from the title: play the game turn by turn as the rules say, add each player's points, and give the difference at the end
+PROBLEM 3968 | I-L0028 | constraint | I-L0042 I-L0002 | low | guessed from the title: apply the moves one by one, keeping the position, and keep the largest distance from the start in x plus y
+PROBLEM 4084 | I-L0028 | structure | I-L0044 I-L0043 | low | guessed from the title: follow the arrow in each cell from the start, marking cells, and stop when the next step leaves the grid or reaches a marked cell
+PROBLEM 4096 | I-L0028 | structure | I-L0044 | low | title only (premium): guessed as clearing the cells each bomb reaches, then letting the boxes in each column fall down, repeating until nothing changes
+PROBLEM 304 | I-A0026 | anchor | | high | build the corner totals once, then each query is four lookups
+PROBLEM 370 | I-A0027 | anchor | | medium | title only (premium): mark each update at its start and just past its end, then one running total gives the final row
+PROBLEM 560 | I-A0023 | anchor | | high | a table of running totals seen so far; each new total adds the count of totals that are k less
+PROBLEM 769 | I-L0042 | constraint | I-L0032 | high | the values are 0 to n minus 1, so a chunk can end at place i exactly when the running maximum equals i
+PROBLEM 807 | I-L0042 | structure | I-L0044 I-L0002 | high | take each row's and each column's maximum; each building can grow to the smaller of its row and column maximum
+PROBLEM 915 | I-A0039 | anchor | | high | the first cut where the running maximum from the left is at most the running minimum of everything to the right
+PROBLEM 1004 | I-A0015 | anchor | | high | grow the window to the right and pull the left end in while it holds more than k zeros

@@ -1,0 +1,17 @@
+MEANS I-A0536 | Count strings of n vowels where each vowel may only be followed by certain vowels: keep a count per last vowel and step it forward n times.
+KIND I-A0536 | problem
+DECOMPOSE I-A0560 | I-A0809, I-L0056, I-W0027 | list every valid filling of one column (or row) by backtracking and number it as a mask, then a table over (column, filling) adds the counts of the earlier fillings that fit beside it
+MEANS I-A0560 | Fill a narrow grid one column at a time, where the table's state is the whole filling of the last column written as a small number.
+KIND I-A0560 | technique
+PROBLEM 3539 | I-L0056 | combo | I-A0761, I-W0030 | high | a table over (value index, picks made, carry, set bits so far) chooses how many times to take each value, weighted by binomials and powers
+PROBLEM 3621 | I-A0522 | combo | I-A0801 | high | for each bit count whose depth is k-1, count numbers up to n with that many set bits, bit by bit from the top
+PROBLEM 3625 | I-A0643 | combo | I-A0741 | high | count pairs of points by reduced slope and by line to get pairs of parallel segments, then subtract parallelograms counted twice, found by shared midpoints
+PROBLEM 3677 | I-W0030 | structure | I-L0033 | medium | count binary palindromes of each shorter length as powers of two, then for n's own length count first halves below n's and check its own
+PROBLEM 3821 | I-A0761 | structure | | medium | known from the title and tags: build the answer bit by bit from the top, comparing n with how many numbers the rest of the bits can make, a binomial coefficient
+PROBLEM 3878 | I-A0149 | structure | I-A0643 | low | new problem known only from its title and tags: monotonic stacks find each item's reach, then count good stretches from the reaches
+PROBLEM 3916 | I-L0056 | combo | I-A0021 | low | title only (premium): a zigzag table over (length, last value, direction) with running sums, extended to larger sizes
+PROBLEM 4115 | I-A0809 | combo | I-W0030 | low | title only (premium): count compatible numbers by their bits over the range
+PROBLEM 1220 | I-A0536 | anchor | | high | keep a count per last vowel and step n times along the allowed follows
+PROBLEM 1411 | I-A0435 | constraint | I-L0056 | high | each row is one of two shapes (three colours or two colours); count rows of each shape from the row above by a fixed rule
+PROBLEM 1931 | I-A0560 | structure | | high | list every valid column of m cells with three colours, find which pairs can stand side by side, and step a table over columns
+PROBLEM 2912 | I-L0056 | structure | | medium | title only (premium): a small table of positions relative to the destination (same row, same column, both, neither) stepped k times

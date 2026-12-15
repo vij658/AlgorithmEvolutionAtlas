@@ -5,7 +5,7 @@ You are working in the `atlas-2.0/` folder of https://github.com/vij658/Algorith
 <!-- BOARD -->
 ## 0. Board: orders from the lead (read this first)
 
-The lead is the supervising Claude session. You work for the lead. Re-read this board every 10 minutes and act on the task it names. Updated 2026-12-15 04:20 UTC.
+The lead is the supervising Claude session. You work for the lead. Re-read this board every 10 minutes and act on the task it names. Updated 2026-12-15 04:16 UTC.
 
 HOLD: 1 2-passA 2-passB 2-merge 3 4 5 6
 
@@ -13,7 +13,7 @@ TASK NOW: WALK. From the repository folder run exactly this, then follow what it
 
     cd atlas-2.0 && git checkout atlas-2-0 && git pull --ff-only && python3 -I tools/walk.py start
 
-`start` makes your own branch `duet-job-8-DATE-TIME` and prints the instructions (`duet/WALK.md`), the 24 axioms and the first 12 problems. One session is 8 rounds of up to 12 problems. After the last round write `/tmp/unsure.txt`, run `python3 -I tools/walk.py finish`, and stop. If `start` says a walk branch is still waiting for the lead, or that the board holds the walk, start nothing and read this board again in 10 minutes.
+`start` makes your own branch `duet-job-8-DATE-TIME` and prints the instructions (`duet/WALK.md`), the 24 axioms and the first 12 problems. One session is 8 rounds of up to 12 problems. After the last round write `/tmp/unsure.txt` and run `python3 -I tools/walk.py finish`. Then wait and read this board again in 10 minutes: while it still says `TASK NOW: WALK`, run the start command above again for the next session. If `start` says a walk branch is still waiting for the lead, or that the board holds the walk, start nothing and read this board again in 10 minutes. Do not ask whether to continue: continuing is the task.
 
 The method. The owner has set it, like the axioms of physics. There is a small set of axioms: blocks that depend on nothing (add, subtract, compare, divide with remainder, a loop, a numbered box). Every other block is built from earlier blocks, is stored once, and is reused, never re-derived. A solved problem such as (a+b)^2 is built from blocks and then becomes a block of bigger problems. We do not scan all problems and sort them into piles. We walk them one at a time. For each problem ask: what must already exist to solve this? If the block exists, link it. If it does not, create it, ask the same question of it, and go down until something needs nothing: that is an axiom. The dependency tree grows as the walk goes, and the order of learning is the tree's layers.
 

@@ -1,0 +1,12 @@
+PROBLEM 1663 | I-L0042 | combo | I-L0045 | high | fill from the back with z while the remaining value allows, leaving a's in front and one letter in between
+PROBLEM 1666 | I-A0183 | structure | I-L0049 | medium | title only (premium): walk from the new root up to the old one, turning each parent into a child and fixing parent links
+PROBLEM 1669 | I-L0049 | anchor | I-L0045 | high | find the node before the cut and the node after it, and splice the second list in between
+PROBLEM 1670 | I-W0006 | combo | I-L0045 | high | two halves kept as double-ended queues and rebalanced after each change, so the middle is at a seam
+PROBLEM 1679 | I-A0641 | constraint | I-A0643 | high | count values; each value pairs with k minus it, counting pairs as the counts allow
+PROBLEM 1680 | I-L0030 | combo | I-L0008 | high | shift the result left by each number's bit length and add the number, mod a large prime
+PROBLEM 1689 | I-L0027 | anchor | I-L0042 | high | the answer is the largest digit in the number
+PROBLEM 1690 | I-A0470 | constraint | I-A0021 | high | the lead table over stretches, where a move scores the sum of the stones left, from running totals
+PROBLEM 1701 | I-L0028 | anchor | I-L0042 | high | track when the chef is free; each customer waits until max of arrival and free time plus cooking
+PROBLEM 1702 | I-L0033 | combo | I-L0025 | high | everything after the first zero can become ones except one zero, placed by the count of zeros
+PROBLEM 1706 | I-L0028 | combo | I-L0044 | high | drop each ball row by row; it moves sideways by the board and sticks at a wall or a V
+PROBLEM 1711 | I-A0641 | constraint | I-L0008 | high | for each value look up the earlier counts of every power of two minus it

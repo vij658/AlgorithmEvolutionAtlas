@@ -1,0 +1,13 @@
+# Round 3: searching over answers that only grow, and lookups in sorted rows.
+PROBLEM 1060 | I-A0062 | constraint | I-L0057 I-L0002 | medium | premium, title only: the count of missing values before a place is its value minus the first value minus its index, which only grows, so halve on it
+PROBLEM 1182 | I-A0062 | structure | I-A0643 | medium | premium, title only: keep the sorted places of each colour and find the nearest one to a query by its lower bound and the place before it
+PROBLEM 1215 | I-A0161 | structure | I-L0034 I-L0027 | medium | premium, title only: grow numbers digit by digit from 1 to 9, appending the last digit plus or minus one, in increasing order, and keep those inside the range
+PROBLEM 1292 | I-A0026 | combo | I-A0071 | high | each square's total comes from four corners; a bigger side only makes the smallest total larger, so halve on the side length
+PROBLEM 1300 | I-A0071 | constraint | I-L0005 | high | the sum with every value capped grows with the cap, so halve for the cap and compare it with the one below for the closer sum
+PROBLEM 1533 | I-A0061 | structure | I-L0005 | medium | premium, title only: weigh two equal halves against each other; the heavier one holds the large value
+PROBLEM 1618 | I-A0071 | constraint | I-W0009 | medium | premium, title only: a smaller font always fits if a larger one does, so halve over the font sizes with a fit check
+PROBLEM 1648 | I-A0071 | combo | I-W0005 I-L0030 | high | halve for the lowest price still sold, then add each colour's prices down to it as a run of consecutive numbers, modulo the prime
+PROBLEM 1760 | I-A0071 | constraint | I-W0012 | high | for a limit m a bag of a balls needs a over m rounded up minus one splits; halve for the smallest m that fits the budget
+PROBLEM 1802 | I-A0071 | combo | I-W0005 | high | for a peak value, the smallest row around it falls by one each step to one; sum each side as a run of consecutive numbers and halve on the peak
+PROBLEM 1818 | I-A0062 | structure | I-A0084 I-L0042 I-L0030 | high | sort a copy of the first row; for each place find the closest value by lower bound and keep the best saving, modulo the prime
+PROBLEM 1870 | I-A0071 | constraint | I-W0012 I-L0007 | high | every ride but the last waits for a whole hour, so round each time up; a faster speed never arrives later, so halve on the speed

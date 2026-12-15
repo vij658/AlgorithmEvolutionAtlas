@@ -1257,6 +1257,398 @@ public class Layer6Problems {
 
     // @problem 4050 Minimum Days to Score Exactly N Points (title only)
 
+    // ==== combo
+
+    // @problem 354 Russian Doll Envelopes
+    // asks: the most envelopes that nest one inside the next, each strictly wider and taller.
+    public static int lc354RussianDollEnvelopes(int[][] envelopes) {
+        int[][] sorted = Layer2.sortRows(envelopes.clone(), Layer2.byColumns(0, -2));   // width up; equal widths tallest first, so they cannot chain
+        int[] heights = new int[sorted.length];
+        for (int i = 0; i < heights.length; i++) heights[i] = sorted[i][1];
+        return Layer6.longestRisingFast(heights);
+    }
+
+    // @problem 675 Cut Off Trees for Golf Event
+    // asks: the fewest steps to cut every tree in order of height, starting at the top-left, or -1.
+    public static int lc675CutOffTreesForGolfEvent(List<List<Integer>> forest) {
+        int r = forest.size(), c = forest.get(0).size();
+        List<List<Integer>> adj = new ArrayList<>();
+        for (int k = 0; k < r * c; k++) adj.add(new ArrayList<>());
+        List<Integer> heights = new ArrayList<>();
+        for (int i = 0; i < r; i++) for (int j = 0; j < c; j++) {
+            int h = forest.get(i).get(j);
+            if (h == 0) continue;
+            if (h > 1) heights.add(h);
+            for (int[] d : Layer1.steps4()) { int ni = i + d[0], nj = j + d[1]; if (Layer1.inside(ni, nj, r, c) && forest.get(ni).get(nj) != 0) adj.get(Layer1.cell(i, j, c)).add(Layer1.cell(ni, nj, c)); }
+        }
+        int[] order = new int[heights.size()];
+        for (int i = 0; i < order.length; i++) order[i] = heights.get(i);
+        Layer1.sort(order);
+        Map<Integer, Integer> where = new HashMap<>();          // tree heights are all different
+        for (int i = 0; i < r; i++) for (int j = 0; j < c; j++) where.put(forest.get(i).get(j), Layer1.cell(i, j, c));
+        int at = 0, steps = 0;
+        for (int h : order) {
+            int d = Layer6.unweightedDistances(adj, at)[where.get(h)];
+            if (d < 0) return -1;
+            steps += d;
+            at = where.get(h);
+        }
+        return steps;
+    }
+
+    // @problem 827 Making A Large Island
+    // asks: the largest island possible after turning at most one water cell into land.
+    // doubt: the island block returns only a count; here each island's size and label are needed, so the labelling walk is written here, with the hash table holding sizes.
+    public static int lc827MakingALargeIsland(int[][] grid) {
+        int n = grid.length;
+        int[][] label = Layer1.grid(n, n, -1);
+        Layer3.HashTable size = new Layer3.HashTable();
+        int islands = 0, best = 0;
+        for (int i = 0; i < n; i++) for (int j = 0; j < n; j++) {
+            if (grid[i][j] != 1 || label[i][j] >= 0) continue;
+            int count = 0;
+            Deque<int[]> st = new ArrayDeque<>();
+            st.push(new int[]{i, j}); label[i][j] = islands;
+            while (!st.isEmpty()) {
+                int[] p = st.pop();
+                count++;
+                for (int[] d : Layer1.steps4()) { int ni = p[0] + d[0], nj = p[1] + d[1]; if (Layer1.inside(ni, nj, n, n) && grid[ni][nj] == 1 && label[ni][nj] < 0) { label[ni][nj] = islands; st.push(new int[]{ni, nj}); } }
+            }
+            size.put(String.valueOf(islands++), count);
+            best = Math.max(best, count);
+        }
+        for (int i = 0; i < n; i++) for (int j = 0; j < n; j++) {
+            if (grid[i][j] != 0) continue;
+            Set<Integer> near = new HashSet<>();
+            for (int[] d : Layer1.steps4()) { int ni = i + d[0], nj = j + d[1]; if (Layer1.inside(ni, nj, n, n) && label[ni][nj] >= 0) near.add(label[ni][nj]); }
+            int total = 1;
+            for (int l : near) total += size.get(String.valueOf(l));
+            best = Math.max(best, total);
+        }
+        return best;
+    }
+
+    // @problem 847 Shortest Path Visiting All Nodes
+    // asks: the length of the shortest walk that visits every node of a connected graph, starting and ending anywhere.
+    public static int lc847ShortestPathVisitingAllNodes(int[][] graph) {
+        int n = graph.length, full = (1 << n) - 1;
+        List<List<Integer>> adj = new ArrayList<>();            // state = visited set * n + current node
+        for (int s = 0; s < (1 << n) * n; s++) adj.add(new ArrayList<>());
+        for (int mask = 0; mask <= full; mask++) for (int v = 0; v < n; v++) if (Layer1.has(mask, v))
+            for (int w : graph[v]) adj.get(mask * n + v).add((mask | 1 << w) * n + w);
+        int[] starts = new int[n];
+        for (int v = 0; v < n; v++) starts[v] = (1 << v) * n + v;
+        int[] dist = Layer6.nearestSourceDistances(adj, starts);
+        int best = Integer.MAX_VALUE;
+        for (int v = 0; v < n; v++) if (dist[full * n + v] >= 0) best = Math.min(best, dist[full * n + v]);
+        return best;
+    }
+
+    // @problem 854 K-Similar Strings
+    // asks: the fewest swaps of two letters that turn one anagram into the other.
+    public static int lc854KSimilarStrings(String s1, String s2) {
+        Map<String, Integer> id = new HashMap<>();
+        List<List<Integer>> adj = new ArrayList<>();
+        Deque<String> todo = new ArrayDeque<>();
+        id.put(s1, 0); adj.add(new ArrayList<>()); todo.add(s1);
+        while (!todo.isEmpty()) {                               // only useful swaps: fix the first wrong place
+            String s = todo.poll();
+            int i = 0;
+            while (i < s.length() && s.charAt(i) == s2.charAt(i)) i++;
+            if (i == s.length()) continue;
+            for (int j = i + 1; j < s.length(); j++) if (s.charAt(j) == s2.charAt(i) && s.charAt(j) != s2.charAt(j)) {
+                char[] c = s.toCharArray();
+                Layer1.swap(c, i, j);
+                String t = new String(c);
+                if (!id.containsKey(t)) { id.put(t, adj.size()); adj.add(new ArrayList<>()); todo.add(t); }
+                adj.get(id.get(s)).add(id.get(t));
+            }
+        }
+        return Layer6.unweightedDistances(adj, 0)[id.get(s2)];
+    }
+
+    // @problem 934 Shortest Bridge
+    // asks: the fewest water cells to turn into land to join the two islands of a grid.
+    public static int lc934ShortestBridge(int[][] grid) {
+        int n = grid.length;
+        int[][] g = grid;
+        outer:
+        for (int i = 0; i < n; i++) for (int j = 0; j < n; j++) if (grid[i][j] == 1) { g = Layer6.floodFill(grid, i, j, 2); break outer; }   // the first island becomes 2
+        List<List<Integer>> adj = new ArrayList<>();
+        List<Integer> first = new ArrayList<>();
+        for (int k = 0; k < n * n; k++) adj.add(new ArrayList<>());
+        for (int i = 0; i < n; i++) for (int j = 0; j < n; j++) {
+            if (g[i][j] == 2) first.add(Layer1.cell(i, j, n));
+            for (int[] d : Layer1.steps4()) if (Layer1.inside(i + d[0], j + d[1], n, n)) adj.get(Layer1.cell(i, j, n)).add(Layer1.cell(i + d[0], j + d[1], n));
+        }
+        int[] sources = new int[first.size()];
+        for (int k = 0; k < sources.length; k++) sources[k] = first.get(k);
+        int[] dist = Layer6.nearestSourceDistances(adj, sources);
+        int best = Integer.MAX_VALUE;
+        for (int i = 0; i < n; i++) for (int j = 0; j < n; j++) if (g[i][j] == 1) best = Math.min(best, dist[Layer1.cell(i, j, n)] - 1);
+        return best;
+    }
+
+    // @problem 1284 Minimum Number of Flips to Convert Binary Matrix to Zero Matrix
+    // asks: the fewest flips, each flipping a cell and its side neighbours, to make a small 0/1 grid all zeros, or -1.
+    // doubt: the masks here are only built and flipped, never read one bit at a time, so the flag test is not needed; setting bits comes from layer 0.
+    public static int lc1284MinimumNumberOfFlipsToConvertBinaryMatrixToZeroMatrix(int[][] mat) {
+        int r = mat.length, c = mat[0].length, cells = r * c;
+        int[] press = new int[cells];                           // the bits one flip changes
+        for (int i = 0; i < r; i++) for (int j = 0; j < c; j++) {
+            int m = Layer0.withBit(0, Layer1.cell(i, j, c));
+            for (int[] d : Layer1.steps4()) if (Layer1.inside(i + d[0], j + d[1], r, c)) m = Layer0.withBit(m, Layer1.cell(i + d[0], j + d[1], c));
+            press[Layer1.cell(i, j, c)] = m;
+        }
+        List<List<Integer>> adj = new ArrayList<>();
+        for (int s = 0; s < (1 << cells); s++) { List<Integer> next = new ArrayList<>(); for (int p : press) next.add(Layer0.flipBits(s, p)); adj.add(next); }
+        int start = 0;
+        for (int i = 0; i < r; i++) for (int j = 0; j < c; j++) if (mat[i][j] == 1) start = Layer0.withBit(start, Layer1.cell(i, j, c));
+        return Layer6.unweightedDistances(adj, start)[0];
+    }
+
+    // @problem 1345 Jump Game IV
+    // asks: the fewest jumps from the first place to the last, stepping one left or right or to any place with the same value.
+    public static int lc1345JumpGameIV(int[] arr) {
+        int n = arr.length;
+        Layer3.HashTable valueId = new Layer3.HashTable();     // one extra node per value; each real move becomes two edges
+        int values = 0;
+        for (int v : arr) if (valueId.get(String.valueOf(v)) == null) valueId.put(String.valueOf(v), values++);
+        int mid = n, hub = 2 * n;                               // nodes: places, then midpoints between neighbours, then values
+        List<List<Integer>> adj = new ArrayList<>();
+        for (int k = 0; k < 2 * n + values; k++) adj.add(new ArrayList<>());
+        for (int i = 0; i + 1 < n; i++) { adj.get(i).add(mid + i); adj.get(mid + i).add(i); adj.get(i + 1).add(mid + i); adj.get(mid + i).add(i + 1); }
+        for (int i = 0; i < n; i++) { int h = hub + valueId.get(String.valueOf(arr[i])); adj.get(i).add(h); adj.get(h).add(i); }
+        return Layer6.unweightedDistances(adj, 0)[n - 1] / 2;
+    }
+
+    // @problem 1494 Parallel Courses II
+    // asks: the fewest terms to take n courses when each term holds at most k courses whose prerequisites are done.
+    public static int lc1494ParallelCoursesII(int n, int[][] relations, int k) {
+        int[][] edges = new int[relations.length][];
+        for (int i = 0; i < relations.length; i++) edges[i] = new int[]{relations[i][0] - 1, relations[i][1] - 1};
+        if (k >= n) return Layer6.fewestTerms(n, edges);        // no limit per term: Kahn's rounds
+        int[] before = new int[n];
+        for (int[] e : edges) before[e[1]] = Layer0.withBit(before[e[1]], e[0]);
+        int full = (1 << n) - 1;
+        long[] terms = Layer3.tabulate(full, (box, mask) -> {    // fewest terms to finish exactly the set mask
+            if (mask == 0) return 0L;
+            long best = Long.MAX_VALUE / 4;
+            for (int s = mask; s > 0; s = (s - 1) & mask) {
+                if (Layer1.bitCount(s) > k) continue;
+                int done = mask ^ s;
+                boolean ok = true;
+                for (int v = 0; v < n && ok; v++) if (Layer1.has(s, v) && (before[v] & done) != before[v]) ok = false;
+                if (ok) best = Math.min(best, box[done] + 1);
+            }
+            return best;
+        });
+        return (int) terms[full];
+    }
+
+    // @problem 1568 Minimum Number of Days to Disconnect Island
+    // asks: the fewest land cells to turn into water so the grid does not hold exactly one island.
+    public static int lc1568MinimumNumberOfDaysToDisconnectIsland(int[][] grid) {
+        int r = grid.length, c = grid[0].length;
+        String[] rows = new String[r];
+        int land = 0;
+        for (int i = 0; i < r; i++) { StringBuilder sb = new StringBuilder(); for (int v : grid[i]) { sb.append(v); land += v; } rows[i] = sb.toString(); }
+        if (Layer6.numberOfIslands(rows) != 1) return 0;
+        if (land == 1) return 1;
+        List<int[]> edges = new ArrayList<>();
+        for (int i = 0; i < r; i++) for (int j = 0; j < c; j++) if (grid[i][j] == 1) {
+            if (i + 1 < r && grid[i + 1][j] == 1) edges.add(new int[]{Layer1.cell(i, j, c), Layer1.cell(i + 1, j, c)});
+            if (j + 1 < c && grid[i][j + 1] == 1) edges.add(new int[]{Layer1.cell(i, j, c), Layer1.cell(i, j + 1, c)});
+        }
+        return Layer5.cutPoints(r * c, edges.toArray(new int[0][])).isEmpty() ? 2 : 1;   // a cut cell splits the island in one day
+    }
+
+    // @problem 1778 Shortest Path in a Hidden Grid (premium: number and title only)
+
+    // @problem 2039 The Time When the Network Becomes Idle
+    // asks: the first second when no message is travelling, when servers resend to the master every patience seconds until a reply comes.
+    public static int lc2039TheTimeWhenTheNetworkBecomesIdle(int[][] edges, int[] patience) {
+        int n = patience.length;
+        int[] dist = Layer6.unweightedDistances(Layer2.adjacency(n, edges, false), 0);
+        long latest = 0;
+        for (int v = 1; v < n; v++) {
+            long trip = 2L * dist[v];
+            long lastSent = Layer0.quotient(trip - 1, patience[v]) * patience[v];   // the last resend before the reply arrives
+            latest = Layer2.keepMax(latest, lastSent + trip);
+        }
+        return (int) latest + 1;
+    }
+
+    // @problem 2127 Maximum Employees to Be Invited to a Meeting
+    // asks: the most people seated at a round table where each sits next to their one favourite person.
+    // doubt: the peeling is done here to keep each chain's depth, so the cycle test by toposort is not called; every such graph has a loop anyway.
+    public static int lc2127MaximumEmployeesToBeInvitedToAMeeting(int[] favorite) {
+        int n = favorite.length;
+        int[][] edges = new int[n][];
+        for (int v = 0; v < n; v++) edges[v] = new int[]{v, favorite[v]};
+        int[] in = Layer2.inDegrees(n, edges);
+        int[] depth = new int[n];                               // longest chain ending at each node
+        Deque<Integer> q = new ArrayDeque<>();
+        for (int v = 0; v < n; v++) if (in[v] == 0) q.add(v);
+        while (!q.isEmpty()) { int v = q.poll(), w = favorite[v]; depth[w] = Math.max(depth[w], depth[v] + 1); if (--in[w] == 0) q.add(w); }
+        long bigLoop = 0, pairs = 0;
+        for (int v = 0; v < n; v++) {
+            if (in[v] == 0) continue;
+            int len = 0;
+            for (int w = v; in[w] > 0; w = favorite[w]) { in[w] = 0; len++; }
+            if (len == 2) pairs += 2 + depth[v] + depth[favorite[v]];
+            else bigLoop = Layer2.keepMax(bigLoop, len);
+        }
+        return (int) Math.max(bigLoop, pairs);
+    }
+
+    // @problem 2204 Distance to a Cycle in Undirected Graph (premium: number and title only)
+
+    // @problem 2258 Escape the Spreading Fire
+    // asks: the longest wait at the start that still lets you reach the safehouse ahead of a spreading fire, or -1, or 10^9 if any wait works.
+    public static int lc2258EscapeTheSpreadingFire(int[][] grid) {
+        int r = grid.length, c = grid[0].length;
+        List<List<Integer>> adj = new ArrayList<>();
+        List<Integer> fires = new ArrayList<>();
+        for (int k = 0; k < r * c; k++) adj.add(new ArrayList<>());
+        for (int i = 0; i < r; i++) for (int j = 0; j < c; j++) {
+            if (grid[i][j] == 1) fires.add(Layer1.cell(i, j, c));
+            if (grid[i][j] == 2) continue;
+            for (int[] d : Layer1.steps4()) { int ni = i + d[0], nj = j + d[1]; if (Layer1.inside(ni, nj, r, c) && grid[ni][nj] != 2) adj.get(Layer1.cell(i, j, c)).add(Layer1.cell(ni, nj, c)); }
+        }
+        int[] src = new int[fires.size()];
+        for (int k = 0; k < src.length; k++) src[k] = fires.get(k);
+        int[] fire = Layer6.nearestSourceDistances(adj, src); // minute the fire reaches each cell, -1 never
+        int goal = r * c - 1;
+        LongPredicate escapes = wait -> {
+            long[] at = new long[r * c];
+            Arrays.fill(at, -1);
+            at[0] = wait;
+            if (fire[0] >= 0 && fire[0] <= wait) return false;
+            Deque<Integer> q = new ArrayDeque<>();
+            q.add(0);
+            while (!q.isEmpty()) {
+                int v = q.poll();
+                for (int w : adj.get(v)) {
+                    if (at[w] >= 0) continue;
+                    long t = at[v] + 1;
+                    boolean safe = fire[w] < 0 || (w == goal ? t <= fire[w] : t < fire[w]);
+                    if (!safe) continue;
+                    at[w] = t;
+                    if (w == goal) return true;
+                    q.add(w);
+                }
+            }
+            return false;
+        };
+        if (!escapes.test(0)) return -1;
+        if (escapes.test(1_000_000_000)) return 1_000_000_000;
+        return (int) Layer4.largestStillOk(0, 1_000_000_000, escapes);
+    }
+
+    // @problem 2277 Closest Node to Path in Tree (premium: number and title only)
+
+    // @problem 2493 Divide Nodes Into the Maximum Number of Groups
+    // asks: the most groups for a graph's nodes so every edge joins neighbouring groups, or -1 if impossible.
+    public static int lc2493DivideNodesIntoTheMaximumNumberOfGroups(int n, int[][] edges) {
+        int[][] zero = new int[edges.length][];
+        for (int i = 0; i < edges.length; i++) zero[i] = new int[]{edges[i][0] - 1, edges[i][1] - 1};
+        if (!Layer6.isBipartite(n, zero)) return -1;
+        List<List<Integer>> adj = Layer2.adjacency(n, zero, false);
+        int[] label = Layer5.componentLabels(adj);
+        Map<Integer, Integer> most = new HashMap<>();           // best level count per component
+        for (int v = 0; v < n; v++) most.merge(label[v], Layer5.bfsLevels(adj, v).size(), Math::max);
+        int total = 0;
+        for (int g : most.values()) total += g;
+        return total;
+    }
+
+    // @problem 2814 Minimum Time Takes to Reach Destination Without Drowning (premium: number and title only)
+
+    // @problem 3141 Maximum Hamming Distances (premium: number and title only)
+
+    // @problem 3288 Length of the Longest Increasing Path
+    // asks: the longest chain of points rising in both x and y that includes a given point.
+    public static int lc3288LengthOfTheLongestIncreasingPath(int[][] coordinates, int k) {
+        int x = coordinates[k][0], y = coordinates[k][1];
+        List<int[]> below = new ArrayList<>(), above = new ArrayList<>();
+        for (int[] p : coordinates) { if (p[0] < x && p[1] < y) below.add(p); if (p[0] > x && p[1] > y) above.add(p); }
+        return 1 + lc3288Chain(below) + lc3288Chain(above);
+    }
+    static int lc3288Chain(List<int[]> pts) {
+        int[][] sorted = Layer2.sortRows(pts.toArray(new int[0][]), Layer2.byColumns(0, -2));   // x up; equal x tallest first
+        int[] ys = new int[sorted.length];
+        for (int i = 0; i < ys.length; i++) ys[i] = sorted[i][1];
+        return Layer6.longestRisingFast(ys);
+    }
+
+    // @problem 3373 Maximize the Number of Target Nodes After Connecting Trees II
+    // asks: for each node of the first tree, the most nodes at even distance after joining it to the second tree by one edge.
+    // doubt: a tree is always two-sided, so the bipartite test says nothing here; the sides come from the parity of breadth-first levels instead.
+    public static int[] lc3373MaximizeTheNumberOfTargetNodesAfterConnectingTreesII(int[][] edges1, int[][] edges2) {
+        int[] side1 = lc3373Sides(edges1), side2 = lc3373Sides(edges2);
+        int[] count1 = new int[2], count2 = new int[2];
+        for (int s : side1) count1[s]++;
+        for (int s : side2) count2[s]++;
+        long other = Layer2.keepMax(count2[0], count2[1]);     // the new edge can put either side of tree two at odd distance
+        int[] out = new int[side1.length];
+        for (int v = 0; v < out.length; v++) out[v] = (int) (count1[side1[v]] + other);
+        return out;
+    }
+    static int[] lc3373Sides(int[][] edges) {
+        int n = edges.length + 1;
+        List<List<Integer>> levels = Layer5.bfsLevels(Layer2.adjacency(n, edges, false), 0);
+        int[] side = new int[n];
+        for (int d = 0; d < levels.size(); d++) for (int v : levels.get(d)) side[v] = d % 2;
+        return side;
+    }
+
+    // @problem 3393 Count Paths With the Given XOR Value
+    // asks: how many right-or-down paths through a grid have values whose xor is k, modulo 1e9+7.
+    // doubt: the block keeps one count per cell; here each cell keeps a count per xor value, so the table is written here.
+    public static int lc3393CountPathsWithTheGivenXORValue(int[][] grid, int k) {
+        int r = grid.length, c = grid[0].length;
+        long p = Layer1.MOD;
+        long[][][] ways = new long[r][c][16];
+        ways[0][0][grid[0][0]] = 1;
+        for (int i = 0; i < r; i++) for (int j = 0; j < c; j++) for (int x = 0; x < 16; x++) {
+            if (i == 0 && j == 0) continue;
+            int before = Layer0.flipBits(x, grid[i][j]);          // xor before stepping on this cell
+            long w = 0;
+            if (i > 0) w = Layer1.addMod(w, ways[i - 1][j][before], p);
+            if (j > 0) w = Layer1.addMod(w, ways[i][j - 1][before], p);
+            ways[i][j][x] = w;
+        }
+        return (int) ways[r - 1][c - 1][k];
+    }
+
+    // @problem 3619 Count Islands With Total Value Divisible by K
+    // asks: how many islands of positive cells have a total that is a multiple of k.
+    // doubt: flood fill recolours one colour, but these cells hold different values, so the walk that sums an island is written here.
+    public static int lc3619CountIslandsWithTotalValueDivisibleByK(int[][] grid, int k) {
+        int r = grid.length, c = grid[0].length, count = 0;
+        boolean[][] seen = new boolean[r][c];
+        for (int i = 0; i < r; i++) for (int j = 0; j < c; j++) {
+            if (grid[i][j] == 0 || seen[i][j]) continue;
+            long total = 0;
+            Deque<int[]> st = new ArrayDeque<>();
+            st.push(new int[]{i, j}); seen[i][j] = true;
+            while (!st.isEmpty()) {
+                int[] q = st.pop();
+                total += grid[q[0]][q[1]];
+                for (int[] d : Layer1.steps4()) { int ni = q[0] + d[0], nj = q[1] + d[1]; if (Layer1.inside(ni, nj, r, c) && grid[ni][nj] > 0 && !seen[ni][nj]) { seen[ni][nj] = true; st.push(new int[]{ni, nj}); } }
+            }
+            if (Layer0.remainder(total, (long) k) == 0) count++;
+        }
+        return count;
+    }
+
+    // @problem 3671 Sum of Beautiful Subsequences (title only)
+
+    // @problem 3710 Maximum Partition Factor (title only)
+
+    // @problem 3920 Maximize Fixed Points After Deletions (title only)
+
     // ---- the checks
     public static void selfCheck() {
         checksPart1();
@@ -1396,5 +1788,25 @@ public class Layer6Problems {
         assert lc2658MaximumNumberOfFishInAGrid(new int[][]{{0, 2, 1, 0}, {4, 0, 0, 3}, {1, 0, 0, 4}, {0, 3, 2, 0}}) == 7 && lc2658MaximumNumberOfFishInAGrid(new int[][]{{1, 0, 0, 0}, {0, 0, 0, 0}, {0, 0, 0, 0}, {0, 0, 0, 1}}) == 1;
         assert lc2741SpecialPermutations(new int[]{2, 3, 6}) == 2 && lc2741SpecialPermutations(new int[]{1, 4, 3}) == 2;
         assert Arrays.equals(lc3149FindTheMinimumCostArrayPermutation(new int[]{1, 0, 2}), new int[]{0, 1, 2}) && Arrays.equals(lc3149FindTheMinimumCostArrayPermutation(new int[]{0, 2, 1}), new int[]{0, 2, 1});
+        assert lc354RussianDollEnvelopes(new int[][]{{5, 4}, {6, 4}, {6, 7}, {2, 3}}) == 3 && lc354RussianDollEnvelopes(new int[][]{{1, 1}, {1, 1}, {1, 1}}) == 1;
+        assert lc675CutOffTreesForGolfEvent(Arrays.asList(Arrays.asList(1, 2, 3), Arrays.asList(0, 0, 4), Arrays.asList(7, 6, 5))) == 6 && lc675CutOffTreesForGolfEvent(Arrays.asList(Arrays.asList(1, 2, 3), Arrays.asList(0, 0, 0), Arrays.asList(7, 6, 5))) == -1 && lc675CutOffTreesForGolfEvent(Arrays.asList(Arrays.asList(2, 3, 4), Arrays.asList(0, 0, 5), Arrays.asList(8, 7, 6))) == 6;
+        assert lc827MakingALargeIsland(new int[][]{{1, 0}, {0, 1}}) == 3 && lc827MakingALargeIsland(new int[][]{{1, 1}, {1, 0}}) == 4 && lc827MakingALargeIsland(new int[][]{{1, 1}, {1, 1}}) == 4;
+        assert lc847ShortestPathVisitingAllNodes(new int[][]{{1, 2, 3}, {0}, {0}, {0}}) == 4 && lc847ShortestPathVisitingAllNodes(new int[][]{{1}, {0, 2, 4}, {1, 3, 4}, {2}, {1, 2}}) == 4;
+        assert lc854KSimilarStrings("ab", "ba") == 1 && lc854KSimilarStrings("abc", "bca") == 2 && lc854KSimilarStrings("abac", "baca") == 2;
+        assert lc934ShortestBridge(new int[][]{{0, 1}, {1, 0}}) == 1 && lc934ShortestBridge(new int[][]{{0, 1, 0}, {0, 0, 0}, {0, 0, 1}}) == 2 && lc934ShortestBridge(new int[][]{{1, 1, 1, 1, 1}, {1, 0, 0, 0, 1}, {1, 0, 1, 0, 1}, {1, 0, 0, 0, 1}, {1, 1, 1, 1, 1}}) == 1;
+        assert lc1284MinimumNumberOfFlipsToConvertBinaryMatrixToZeroMatrix(new int[][]{{0, 0}, {0, 1}}) == 3 && lc1284MinimumNumberOfFlipsToConvertBinaryMatrixToZeroMatrix(new int[][]{{0}}) == 0 && lc1284MinimumNumberOfFlipsToConvertBinaryMatrixToZeroMatrix(new int[][]{{1, 0, 0}, {1, 0, 0}}) == -1;
+        assert lc1345JumpGameIV(new int[]{100, -23, -23, 404, 100, 23, 23, 23, 3, 404}) == 3 && lc1345JumpGameIV(new int[]{7}) == 0 && lc1345JumpGameIV(new int[]{7, 6, 9, 6, 9, 6, 9, 7}) == 1;
+        assert lc1494ParallelCoursesII(4, new int[][]{{2, 1}, {3, 1}, {1, 4}}, 2) == 3 && lc1494ParallelCoursesII(5, new int[][]{{2, 1}, {3, 1}, {4, 1}, {1, 5}}, 2) == 4 && lc1494ParallelCoursesII(3, new int[][]{{1, 2}, {2, 3}}, 3) == 3;
+        assert lc1568MinimumNumberOfDaysToDisconnectIsland(new int[][]{{0, 1, 1, 0}, {0, 1, 1, 0}, {0, 0, 0, 0}}) == 2 && lc1568MinimumNumberOfDaysToDisconnectIsland(new int[][]{{1, 1}}) == 2 && lc1568MinimumNumberOfDaysToDisconnectIsland(new int[][]{{1, 1, 1}}) == 1 && lc1568MinimumNumberOfDaysToDisconnectIsland(new int[][]{{1, 0, 1}}) == 0;
+        assert lc2039TheTimeWhenTheNetworkBecomesIdle(new int[][]{{0, 1}, {1, 2}}, new int[]{0, 2, 1}) == 8 && lc2039TheTimeWhenTheNetworkBecomesIdle(new int[][]{{0, 1}, {0, 2}, {1, 2}}, new int[]{0, 10, 10}) == 3;
+        assert lc2127MaximumEmployeesToBeInvitedToAMeeting(new int[]{2, 2, 1, 2}) == 3 && lc2127MaximumEmployeesToBeInvitedToAMeeting(new int[]{1, 2, 0}) == 3 && lc2127MaximumEmployeesToBeInvitedToAMeeting(new int[]{3, 0, 1, 4, 1}) == 4;
+        assert lc2258EscapeTheSpreadingFire(new int[][]{{0, 2, 0, 0, 0, 0, 0}, {0, 0, 0, 2, 2, 1, 0}, {0, 2, 0, 0, 1, 2, 0}, {0, 0, 2, 2, 2, 0, 2}, {0, 0, 0, 0, 0, 0, 0}}) == 3;
+        assert lc2258EscapeTheSpreadingFire(new int[][]{{0, 0, 0, 0}, {0, 1, 2, 0}, {0, 2, 0, 0}}) == -1 && lc2258EscapeTheSpreadingFire(new int[][]{{0, 0, 0}, {2, 2, 0}, {1, 2, 0}}) == 1000000000;
+        assert lc2493DivideNodesIntoTheMaximumNumberOfGroups(6, new int[][]{{1, 2}, {1, 4}, {1, 5}, {2, 6}, {2, 3}, {4, 6}}) == 4 && lc2493DivideNodesIntoTheMaximumNumberOfGroups(3, new int[][]{{1, 2}, {2, 3}, {3, 1}}) == -1;
+        assert lc3288LengthOfTheLongestIncreasingPath(new int[][]{{3, 1}, {2, 2}, {4, 1}, {0, 0}, {5, 3}}, 1) == 3 && lc3288LengthOfTheLongestIncreasingPath(new int[][]{{2, 1}, {7, 0}, {5, 6}}, 2) == 2;
+        assert Arrays.equals(lc3373MaximizeTheNumberOfTargetNodesAfterConnectingTreesII(new int[][]{{0, 1}, {0, 2}, {2, 3}, {2, 4}}, new int[][]{{0, 1}, {0, 2}, {0, 3}, {2, 7}, {1, 4}, {4, 5}, {4, 6}}), new int[]{8, 7, 7, 8, 8});
+        assert Arrays.equals(lc3373MaximizeTheNumberOfTargetNodesAfterConnectingTreesII(new int[][]{{0, 1}, {0, 2}, {0, 3}, {0, 4}}, new int[][]{{0, 1}, {1, 2}, {2, 3}}), new int[]{3, 6, 6, 6, 6});
+        assert lc3393CountPathsWithTheGivenXORValue(new int[][]{{2, 1, 5}, {7, 10, 0}, {12, 6, 4}}, 11) == 3 && lc3393CountPathsWithTheGivenXORValue(new int[][]{{1, 3, 3, 3}, {0, 3, 3, 2}, {3, 0, 1, 1}}, 2) == 5 && lc3393CountPathsWithTheGivenXORValue(new int[][]{{1, 1, 1, 2}, {3, 0, 3, 2}, {3, 0, 2, 2}}, 10) == 0;
+        assert lc3619CountIslandsWithTotalValueDivisibleByK(new int[][]{{0, 2, 1, 0, 0}, {0, 5, 0, 0, 5}, {0, 0, 1, 0, 0}, {0, 1, 4, 7, 0}, {0, 2, 0, 0, 8}}, 5) == 2 && lc3619CountIslandsWithTotalValueDivisibleByK(new int[][]{{3, 0, 3, 0}, {0, 3, 0, 3}, {3, 0, 3, 0}}, 3) == 6;
     }
 }

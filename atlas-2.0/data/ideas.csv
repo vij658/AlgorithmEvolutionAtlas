@@ -841,10 +841,10 @@ I-A0839,CDQ divide and conquer,unknown,14,Divide & Conquer,Divide & Conquer Patt
 I-A0840,Parallel prefix scan,unknown,14,Divide & Conquer,Divide & Conquer Patterns,D03:A1000-0840,,,,
 I-A0841,Build min-heap,unknown,15,Heaps & Priority Queues,Heap Patterns,D03:A1000-0841,,,,
 I-A0842,Heapify,unknown,15,Heaps & Priority Queues,Heap Patterns,D03:A1000-0842,,,,
-I-A0843,K largest elements,unknown,15,Heaps & Priority Queues,Heap Patterns,D03:A1000-0843,,,,
+I-A0843,K largest elements,technique,15,Heaps & Priority Queues,Heap Patterns,D03:A1000-0843,I-A0103,the heap that finds the k-th largest holds all k largest once every item has passed through it,,"Find the k largest items of a row: keep a heap of the k largest seen so far with the smallest on top, and push the top out whenever a larger item arrives."
 I-A0844,K smallest elements,unknown,15,Heaps & Priority Queues,Heap Patterns,D03:A1000-0844,,,,
 I-A0845,Top K frequent words,problem,15,Heaps & Priority Queues,Heap Patterns,D03:A1000-0845,,,,
-I-A0846,K closest points,unknown,15,Heaps & Priority Queues,Heap Patterns,D03:A1000-0846,,,,
+I-A0846,K closest points,problem,15,Heaps & Priority Queues,Heap Patterns,D03:A1000-0846,I-A0103|I-W0019,"keep the k nearest in a heap with the farthest on top, comparing squared distances",,"Find the k points nearest a centre: keep a heap of the k nearest seen so far with the farthest on top, comparing squared distances so no square root is needed."
 I-A0847,Merge K sorted lists with heap,unknown,15,Heaps & Priority Queues,Heap Patterns,D03:A1000-0847,,,,
 I-A0848,Median from data stream,unknown,15,Heaps & Priority Queues,Heap Patterns,D03:A1000-0848,,,,
 I-A0849,Sliding window median with heaps,unknown,15,Heaps & Priority Queues,Heap Patterns,D03:A1000-0849,,,,

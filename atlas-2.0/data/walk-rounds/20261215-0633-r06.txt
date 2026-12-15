@@ -1,0 +1,19 @@
+# Round 6: five recent problems walked from the title only, a multiples count, and the heap of the k best.
+DECOMPOSE I-A0846 | I-A0103 I-W0019 | keep the k nearest in a heap with the farthest on top, comparing squared distances
+MEANS I-A0846 | Find the k points nearest a centre: keep a heap of the k nearest seen so far with the farthest on top, comparing squared distances so no square root is needed.
+KIND I-A0846 | problem
+DECOMPOSE I-A0843 | I-A0103 | the heap that finds the k-th largest holds all k largest once every item has passed through it
+MEANS I-A0843 | Find the k largest items of a row: keep a heap of the k largest seen so far with the smallest on top, and push the top out whenever a larger item arrives.
+KIND I-A0843 | technique
+PROBLEM 3788 | I-A0039 | combo | I-A0021 | low | title only, not judged from the statement: guessed as a split scored from a running total on one side and a running best on the other; please re-walk
+PROBLEM 3862 | I-L0029 | constraint | I-A0021 | low | title only, not judged from the statement: guessed as comparing what lies before an index with what lies after it, from running totals; please re-walk
+PROBLEM 3904 | I-A0039 | constraint | I-L0005 | low | title only, not judged from the statement: guessed as testing each index against the largest before it and the smallest after it; please re-walk
+PROBLEM 3912 | I-A0039 | constraint | I-L0005 | low | title only, not judged from the statement: guessed as an item that beats everything on one side, from running maximums both ways; please re-walk
+PROBLEM 3979 | I-W0029 | constraint | I-L0042 | low | title only, not judged from the statement: guessed as the best pair under a rule, keeping the best earlier partner; please re-walk
+PROBLEM 1862 | I-W0021 | combo | I-A0021 I-A0643 I-L0004 | high | count each value, keep running counts by value, then for each present x step through its multiples: the values from kx up to just below (k+1)x add k each
+PROBLEM 703 | I-A0103 | anchor | | high | a heap of the k largest so far, smallest on top, answers each new score at the top
+PROBLEM 973 | I-A0846 | anchor | | high | a heap of the k nearest so far by squared distance; sorting all points by distance also works
+PROBLEM 1005 | I-A0084 | constraint | I-L0026 I-L0042 | high | sort and turn the most negative numbers positive first; if flips are left over and their count is odd, spend them on the smallest absolute value
+PROBLEM 1619 | I-A0084 | constraint | I-L0004 I-L0007 | high | sort, drop the lowest and highest twentieth, and average what is left
+PROBLEM 2099 | I-A0843 | constraint | I-A0111 | high | take the k largest by value, then sort the chosen positions back into their original order
+PROBLEM 3010 | I-L0042 | constraint | | high | the first item always starts the first piece, so the cost is it plus the two smallest of the rest, kept in one pass

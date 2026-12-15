@@ -1,0 +1,12 @@
+PROBLEM 288 | I-A0654 | anchor | I-A0643 | medium | title only (premium): map each abbreviation to the words that make it; a word is unique when its abbreviation maps to nothing else
+PROBLEM 290 | I-A0654 | anchor | I-L0033 | high | map letters to words and words to letters in one pass, failing on any clash
+PROBLEM 303 | I-A0021 | anchor | I-L0002 | high | running totals so each range sum is one subtraction
+PROBLEM 326 | I-L0004 | anchor | I-L0011 | high | keep dividing by three while it divides evenly and check one is left
+PROBLEM 387 | I-A0648 | anchor | I-A0643 | high | count letters, then the first letter with a count of one
+PROBLEM 400 | I-L0018 | combo | I-L0004 | high | skip whole blocks of 1-digit, 2-digit and longer numbers, then find the number and the digit inside it by division
+PROBLEM 401 | I-L0008 | anchor | I-L0011 | high | try every hour and minute and keep those whose set bits add up to the count
+PROBLEM 404 | I-A0182 | anchor | I-L0009 | high | visit every node and add a child's value when it is a left child with no children
+PROBLEM 408 | I-L0032 | combo | I-L0018 | medium | title only (premium): walk the word and the abbreviation together, reading numbers as skips and letters as matches
+PROBLEM 412 | I-L0004 | anchor | I-L0009 | high | check divisibility by 3 and by 5 for each number and choose the word
+PROBLEM 414 | I-L0042 | constraint | I-L0005 | high | keep the three largest different values seen in one pass
+PROBLEM 422 | I-L0044 | anchor | I-L0005 | medium | title only (premium): compare each cell with the cell across the diagonal, treating missing cells as mismatches

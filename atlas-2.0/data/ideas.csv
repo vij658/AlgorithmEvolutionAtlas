@@ -332,12 +332,12 @@ I-A0330,Satisfiability of equality equations,problem,6,Graphs,Union-Find & Spann
 I-A0331,Min cost to connect points,problem,6,Graphs,Union-Find & Spanning Trees,D03:A1000-0331,I-A0324,,,"Join all points with the least total distance: a minimum spanning tree on the full graph of points, by Prim or Kruskal."
 I-A0332,Critical and pseudo-critical MST edges,unknown,6,Graphs,Union-Find & Spanning Trees,D03:A1000-0332,I-A0323,,,
 I-A0333,Weighted union-find,structure,6,Graphs,Union-Find & Spanning Trees,D03:A1000-0333,I-A0321,,,"Union-find where each node also keeps a weight relative to its parent, such as a ratio or a difference, so the relation between any two nodes in one group can be read off."
-I-A0334,Offline connectivity queries,unknown,6,Graphs,Union-Find & Spanning Trees,D03:A1000-0334,I-A0321,,,
+I-A0334,Offline connectivity queries,technique,6,Graphs,Union-Find & Spanning Trees,D03:A1000-0334,I-A0321,,,"Answer many connectivity questions by reordering them, adding edges by rising weight or in reverse time, so union-find only ever joins groups."
 I-A0335,Bridges in graph,unknown,6,Graphs,Union-Find & Spanning Trees,D03:A1000-0335,I-A0261,,,
 I-A0336,Articulation points,technique,6,Graphs,Union-Find & Spanning Trees,D03:A1000-0336,I-A0261,,,"The nodes whose removal splits a graph: in one DFS, a node is a cut point when some child's subtree cannot climb above it by a back edge."
 I-A0337,Second best MST,unknown,6,Graphs,Union-Find & Spanning Trees,D03:A1000-0337,I-A0323|I-A0222,"Try each unused edge, dropping the heaviest tree edge on its path found by binary lifting",,
 I-A0338,Union-find with rollback,structure,6,Graphs,Union-Find & Spanning Trees,D03:A1000-0338,I-A0322,,,"Union-find without path compression that records each union on a stack, so the latest unions can be undone in reverse order."
-I-A0339,Largest component by common factor,unknown,6,Graphs,Union-Find & Spanning Trees,D03:A1000-0339,I-A0321|I-A0747,"Union each number with its prime factors, then measure the largest set",,
+I-A0339,Largest component by common factor,problem,6,Graphs,Union-Find & Spanning Trees,D03:A1000-0339,I-A0321|I-A0747,"Union each number with its prime factors, then measure the largest set",,"Group numbers that share a prime factor: union each number with its primes in union-find, then report the size of the biggest group."
 I-A0340,Swim via union-find,unknown,6,Graphs,Union-Find & Spanning Trees,D03:A1000-0340,I-A0321,,,
 I-A0341,Kosaraju SCC,unknown,6,Graphs,SCC & Network Flow,D03:A1000-0341,I-A0302,,,
 I-A0342,Tarjan SCC,technique,6,Graphs,SCC & Network Flow,D03:A1000-0342,I-A0335,,,Find the strongly connected groups of a directed graph in one DFS: track each node's lowest reachable discovery time and pop a group from the stack when a node is its own lowest.
@@ -745,7 +745,7 @@ I-A0743,LCM,technique,12,Math & Number Theory,Number Theory,D03:A1000-0743,I-A07
 I-A0744,Sieve of Eratosthenes,technique,12,Math & Number Theory,Number Theory,D03:A1000-0744,I-L0041|I-L0015|I-L0011,"a prime's multiples are not prime, so cross them out by stepping; what is never crossed out is prime",,List the primes up to n by crossing out the multiples of each prime in turn; whatever is never crossed out is prime.
 I-A0745,Segmented sieve,unknown,12,Math & Number Theory,Number Theory,D03:A1000-0745,,,,
 I-A0746,Linear sieve,unknown,12,Math & Number Theory,Number Theory,D03:A1000-0746,,,,
-I-A0747,Prime factorization by trial,unknown,12,Math & Number Theory,Number Theory,D03:A1000-0747,,,,
+I-A0747,Prime factorization by trial,technique,12,Math & Number Theory,Number Theory,D03:A1000-0747,I-L0041|I-L0004|I-L0011,try each divisor up to the square root and divide it out while it still divides; what is left above one is a last prime,,"Split a number into its primes by trying divisors from two up to its square root, dividing each one out as often as it goes."
 I-A0748,Pollard's rho,unknown,12,Math & Number Theory,Number Theory,D03:A1000-0748,,,,
 I-A0749,Miller-Rabin primality,unknown,12,Math & Number Theory,Number Theory,D03:A1000-0749,,,,
 I-A0750,Euler's totient,unknown,12,Math & Number Theory,Number Theory,D03:A1000-0750,,,,

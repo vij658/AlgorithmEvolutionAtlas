@@ -763,7 +763,7 @@ I-A0761,nCr with Pascal's triangle,unknown,12,Math & Number Theory,Combinatorics
 I-A0762,nCr modulo prime with factorials,unknown,12,Math & Number Theory,Combinatorics & Counting,D03:A1000-0762,,,,
 I-A0763,Lucas theorem,unknown,12,Math & Number Theory,Combinatorics & Counting,D03:A1000-0763,,,,
 I-A0764,Catalan numbers,unknown,12,Math & Number Theory,Combinatorics & Counting,D03:A1000-0764,,,,
-I-A0765,Inclusion-exclusion,unknown,12,Math & Number Theory,Combinatorics & Counting,D03:A1000-0765,,,,
+I-A0765,Inclusion-exclusion,idea,12,Math & Number Theory,Combinatorics & Counting,D03:A1000-0765,I-L0001|I-L0002|I-L0010,"an item in both sets is counted twice by the sum, so the overlap is taken off once",,"The size of a union is the sum of the sizes minus the overlaps of each pair, plus the overlaps of each three, and so on with alternating signs."
 I-A0766,Stars and bars,unknown,12,Math & Number Theory,Combinatorics & Counting,D03:A1000-0766,,,,
 I-A0767,Derangement formula,unknown,12,Math & Number Theory,Combinatorics & Counting,D03:A1000-0767,,,,
 I-A0768,Burnside's lemma,unknown,12,Math & Number Theory,Combinatorics & Counting,D03:A1000-0768,,,,
@@ -910,7 +910,7 @@ I-A0908,Sliding window log limiter,unknown,16,Advanced Data Structures,Cache & S
 I-A0909,Leaky bucket queue,unknown,16,Advanced Data Structures,Cache & Storage Structures,D03:A1000-0909,,,,
 I-A0910,Inverted index,unknown,16,Advanced Data Structures,Cache & Storage Structures,D03:A1000-0910,,,,
 I-A0911,Rope for text editing,unknown,16,Advanced Data Structures,Cache & Storage Structures,D03:A1000-0911,,,,
-I-A0912,Gap buffer editor,unknown,16,Advanced Data Structures,Cache & Storage Structures,D03:A1000-0912,,,,
+I-A0912,Gap buffer editor,structure,16,Advanced Data Structures,Cache & Storage Structures,D03:A1000-0912,I-L0047,"keep the text left of the cursor on one stack and the text right of it on a second, so moving the cursor pops from one and pushes on the other",,"An editor's text split at the cursor into two stacks, so typing, deleting and moving the cursor each touch only the tops."
 I-A0913,LSM tree,unknown,16,Advanced Data Structures,Cache & Storage Structures,D03:A1000-0913,,,,
 I-A0914,Write-ahead log,unknown,16,Advanced Data Structures,Cache & Storage Structures,D03:A1000-0914,,,,
 I-A0915,Bitmap index,unknown,16,Advanced Data Structures,Cache & Storage Structures,D03:A1000-0915,,,,

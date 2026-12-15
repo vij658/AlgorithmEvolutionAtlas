@@ -1304,7 +1304,7 @@ problem_id,idea_id,delta,also_needs,confidence,by
 2326,I-A0047,constraint,I-L0049,high,walk
 2328,I-A0437,structure,,high,duet-job-3
 2330,I-A0001,constraint,,high,duet-job-3
-2333,I-A0071,structure,,medium,duet-job-3
+2333,I-A0071,combo,I-L0003,high,walk
 2334,I-A0152,structure,,high,duet-job-3
 2336,I-A0861,structure,,medium,duet-job-3
 2337,I-A0001,structure,,medium,duet-job-3
@@ -1341,7 +1341,7 @@ problem_id,idea_id,delta,also_needs,confidence,by
 2384,I-A0643,structure,,medium,duet-job-3
 2385,I-A0263,structure,,high,duet-job-3
 2386,I-A0861,structure,,medium,duet-job-3
-2387,I-A0071,structure,,high,duet-job-3
+2387,I-A0071,combo,I-A0063,medium,walk
 2389,I-A0021,combo,I-A0061,high,duet-job-3
 2390,I-A0141,structure,,high,duet-job-3
 2391,I-A0021,constraint,I-L0033,high,walk
@@ -1453,7 +1453,7 @@ problem_id,idea_id,delta,also_needs,confidence,by
 2552,I-A0021,structure,,medium,duet-job-3
 2555,I-A0009,combo,I-A0039,medium,duet-job-3
 2556,I-A0261,structure,,medium,duet-job-3
-2557,I-A0071,structure,,medium,duet-job-3
+2557,I-A0071,combo,I-W0005|I-A0084,medium,walk
 2558,I-A0861,constraint,,high,duet-job-3
 2559,I-A0021,constraint,I-L0010,high,walk
 2560,I-A0071,combo,I-A0383,high,duet-job-3
@@ -2218,7 +2218,7 @@ problem_id,idea_id,delta,also_needs,confidence,by
 3703,I-A0141,structure,,medium,duet-job-3
 3704,I-A0525,structure,,medium,duet-job-3
 3707,I-A0021,structure,,high,duet-job-3
-3709,I-A0021,combo,I-A0061,high,duet-job-3
+3709,I-A0021,combo,I-A0062,medium,walk
 3710,I-A0071,combo,I-A0321,medium,duet-job-3
 3711,I-A0861,combo,I-A0632,high,duet-job-3
 3712,I-A0643,constraint,I-L0040|I-L0003,medium,walk
@@ -2238,7 +2238,7 @@ problem_id,idea_id,delta,also_needs,confidence,by
 3729,I-A0024,combo,I-A0643,medium,duet-job-3
 3730,I-A0111,combo,I-A0001,medium,duet-job-3
 3731,I-A0641,structure,,high,duet-job-3
-3733,I-A0071,structure,,high,duet-job-3
+3733,I-A0071,combo,I-A0765|I-A0743,medium,walk
 3734,I-A0045,combo,I-A0643,medium,duet-job-3
 3735,I-A0661,combo,I-A0061,medium,duet-job-3
 3737,I-A0022,structure,,medium,duet-job-3
@@ -2250,7 +2250,7 @@ problem_id,idea_id,delta,also_needs,confidence,by
 3743,I-A0551,structure,,low,duet-job-3
 3747,I-A0525,structure,,medium,duet-job-3
 3748,I-A0022,structure,,medium,duet-job-3
-3749,I-A0144,structure,,medium,duet-job-3
+3749,I-A0144,structure,I-L0047,low,walk
 3752,I-A0632,structure,,low,duet-job-3
 3753,I-A0525,combo,I-A0551,high,duet-job-3
 3755,I-A0022,structure,,high,duet-job-3
@@ -2266,7 +2266,7 @@ problem_id,idea_id,delta,also_needs,confidence,by
 3768,I-A0884,combo,I-A0008,high,duet-job-3
 3769,I-A0111,structure,,high,duet-job-3
 3770,I-A0744,combo,I-A0021,medium,duet-job-3
-3771,I-A0021,combo,I-A0061,high,duet-job-3
+3771,I-A0021,combo,I-A0062,low,walk
 3773,I-A0643,constraint,I-W0015|I-L0042,low,walk
 3774,I-A0111,structure,,high,duet-job-3
 3775,I-A0701,structure,,medium,duet-job-3
@@ -2302,7 +2302,7 @@ problem_id,idea_id,delta,also_needs,confidence,by
 3821,I-A0761,structure,,high,duet-job-3
 3822,I-A0654,structure,,medium,duet-job-3
 3823,I-A0046,constraint,I-L0017,medium,walk
-3824,I-A0071,structure,,high,duet-job-3
+3824,I-A0071,constraint,I-W0012,low,walk
 3825,I-A0391,constraint,,high,duet-job-3
 3826,I-A0547,combo,I-A0541,high,duet-job-3
 3830,I-A0021,structure,,medium,duet-job-3
@@ -2437,7 +2437,7 @@ problem_id,idea_id,delta,also_needs,confidence,by
 4008,I-A0027,structure,,medium,duet-job-3
 4009,I-A0071,combo,I-A0809,high,duet-job-3
 4011,I-A0022,structure,,medium,duet-job-3
-4012,I-A0021,combo,I-A0061,medium,duet-job-3
+4012,I-A0021,combo,I-A0062,low,walk
 4013,I-A0884,combo,I-A0021,high,duet-job-3
 4014,I-A0111,combo,I-A0632,medium,duet-job-3
 4015,I-A0261,structure,,medium,duet-job-3
@@ -3032,3 +3032,6 @@ problem_id,idea_id,delta,also_needs,confidence,by
 2080,I-A0063,structure,I-A0654|I-A0062,high,walk
 2137,I-A0079,constraint,I-L0007,medium,walk
 2300,I-A0062,structure,I-A0084|I-W0012,high,walk
+2936,I-A0062,structure,I-L0012,medium,walk
+2197,I-W0023,structure,I-A0741|I-A0743,high,walk
+2296,I-A0912,anchor,I-L0012,high,walk

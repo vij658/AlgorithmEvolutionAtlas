@@ -1,0 +1,12 @@
+PROBLEM 2673 | I-A0183 | structure | | high | from the leaves up, raise the cheaper child path to match its sibling, adding the gap, and pass up the larger path cost
+PROBLEM 2680 | I-A0021 | structure | I-W0030 | high | running ORs from the left and the right let you test doubling each number k times and OR it with all the others
+PROBLEM 2708 | I-W0036 | structure | I-L0003 | high | sort, multiply all positives and pairs of negatives from the most negative, and handle the cases of a single value or only zeros
+PROBLEM 2712 | I-L0033 | structure | I-L0042 | high | at each place where the letter changes, flip the shorter side, adding the smaller of i and n-i
+PROBLEM 2734 | I-L0033 | structure | | high | skip leading a's, then lower every letter of the next stretch without a; if all are a, change the last to z
+PROBLEM 2772 | I-A0027 | combo | I-A0008 | high | from the left, each value left over must be cleared by a window starting there; track active subtractions with a difference row
+PROBLEM 2789 | I-L0033 | structure | I-L0042 | high | walk from the right keeping a running sum, absorbing each value no larger than it and restarting otherwise
+PROBLEM 2825 | I-A0002 | structure | I-L0004 | high | match str2 in order inside str1 with two fingers, letting each letter match itself or its next letter around the alphabet
+PROBLEM 2844 | I-L0027 | structure | I-L0033 | high | a multiple of 25 ends in 00, 25, 50 or 75; for each, find from the right the nearest digits that form it and count deletions
+PROBLEM 2847 | I-W0036 | structure | I-L0004 | medium | title only (premium): divide by 9 down to 2 as often as possible, then write the digits from small to large
+PROBLEM 2860 | I-W0036 | structure | I-L0033 | high | sort and check each group size k: the k-th smallest must be below k and the next above it
+PROBLEM 2870 | I-A0643 | structure | I-L0004 | high | count each value; a count of 1 is impossible, otherwise it takes count divided by three rounded up

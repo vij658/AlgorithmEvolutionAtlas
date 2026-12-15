@@ -11,6 +11,7 @@ The road session that Duet runs (job 7, roadjob.py, guide duet/ROAD.md):
   python3 -I tools/road.py done SLUG    gate the chapter, commit it, push the branch, serve the next stop
   python3 -I tools/road.py next         show the stop you are on again
   python3 -I tools/road.py skip         give up on the stop you are on for this session; serve the next one
+  python3 -I tools/road.py act N --title T --question Q --overture-file F   write the header of an act whose stops all have chapters
   python3 -I tools/road.py finish       after six chapters: report, status note, push
 
 A chapter is `road/SLUG.md`: a short front matter, eleven sections in a fixed order, and one Java class in "The tool".
@@ -67,6 +68,32 @@ def camel(slug):
 
 def words(text):
     return len(re.findall(r"[A-Za-z0-9'’-]+", text))
+
+
+def check_act(title, question, overture, old_title=''):
+    """Errors in an act's header (title, question, overture). A plan-made title ("Array Manipulation (2)") is a placeholder and may not be kept."""
+    errs = []
+    t, q, o = title.strip(), question.strip(), overture.strip()
+    base = re.sub(r'\s*\(\d+\)\s*$', '', old_title).strip().lower()
+    if not 2 <= words(t) <= 8 or len(t) > 70 or '\n' in t:
+        errs.append('the title is 2 to 8 words on one line')
+    if re.search(r'\(\d+\)\s*$', t) or (base and t.lower() == base):
+        errs.append('the title is still the placeholder the plan made; name the act after what happens in it, not after a topic')
+    if not q.endswith('?') or not 5 <= words(q) <= 30 or '\n' in q:
+        errs.append('the question is one sentence of 5 to 30 words that ends with a question mark')
+    n = words(o)
+    if not 60 <= n <= 220:
+        errs.append(f'the overture has {n} words; it needs 60 to 220')
+    for ln in o.splitlines():
+        if re.match(r'\s*([-*+#>]\s|\d+[.)]\s|\||```)', ln):
+            errs.append(f'the overture is prose: no lists, headings, tables or code (line: {ln.strip()[:40]})')
+            break
+    if re.search(r'`|https?://|\bLC\s*\d', o + ' ' + t + ' ' + q):
+        errs.append('no code, links or problem numbers in an act header; the chapters carry those')
+    for para in re.findall(r'"([^"\n]{40,})"', o):
+        if words(para) >= 16:
+            errs.append('a quotation of 16 words or more: ' + para[:50])
+    return errs
 
 
 # ------------------------------------------------------------------ data
@@ -492,11 +519,14 @@ def cmd_build(a):
             act = acts[last]
             toc.append(f'<li class="act">Act {last}: {html.escape(act["title"])}</li>')
             body.append(f'<header class="act" id="act{last}"><p class="kicker">Act {last}</p><h2>{html.escape(act["title"])}</h2>'
-                        f'<p class="question">{html.escape(act["question"])}</p>' + (f'<p>{html.escape(act["overture"])}</p>' if act['overture'] else '') + '</header>')
+                        f'<p class="question">{html.escape(act["question"])}</p>' + ''.join(f'<p>{html.escape(par.strip())}</p>' for par in act['overture'].split('\n\n') if par.strip()) + '</header>')
         if r not in written:
             toc.append(f'<li class="planned">{r["step"]}. {html.escape(r["title"])}</li>')
             continue
         front, secs, order, err = parse_chapter(r['slug'])
+        if err or not secs or len(java_of(secs)) != 1 or not all(secs.get(x, '').strip() for x in SECTIONS):   # a draft, not a chapter yet
+            toc.append(f'<li class="planned">{r["step"]}. {html.escape(r["title"])}</li>')
+            continue
         ok, out = java_run(r['slug'], by) if not a.no_java else (None, '')
         toc.append(f'<li><a href="#{r["slug"]}">{r["step"]}. {html.escape(r["title"])}</a></li>')
         code = java_of(secs)[0]
@@ -530,7 +560,7 @@ def cmd_build(a):
     out = ROOT / (a.out or 'views/road.html')
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(page, encoding='utf8')
-    print(f'wrote {out.relative_to(ROOT)}: {len(written)} chapter(s), {len(page) // 1024} KB')
+    print(f'wrote {out.relative_to(ROOT) if out.is_relative_to(ROOT) else out}: {len(written)} chapter(s), {len(page) // 1024} KB')
     return 0
 
 
@@ -562,6 +592,12 @@ def main(argv=None):
     d = sp.add_parser('done', help='gate the chapter just written, commit it and push the branch')
     d.add_argument('slug')
     d.set_defaults(fn=job('cmd_done'))
+    ac = sp.add_parser('act', help='write the header of an act whose stops all have chapters: title, question, overture')
+    ac.add_argument('n')
+    ac.add_argument('--title', required=True)
+    ac.add_argument('--question', required=True)
+    ac.add_argument('--overture-file', required=True)
+    ac.set_defaults(fn=job('cmd_act'))
     f = sp.add_parser('finish', help='check the session, write the report and the status note, push the branch')
     f.add_argument('--unsure', default='/tmp/unsure.txt')
     f.set_defaults(fn=job('cmd_finish'))

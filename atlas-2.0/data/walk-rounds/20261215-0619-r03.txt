@@ -1,0 +1,21 @@
+# Duet walk session 5, round 3: small prefix-sum problems and the first list problems
+MEANS I-A0136 | Add two numbers stored as linked lists of digits, lowest digit first, and return the sum as a list in the same form.
+KIND I-A0136 | problem
+DECOMPOSE I-A0136 | I-L0037 I-L0049 | the lists hold the lowest digit first, so walk both at once and add column by column, passing the carry on and adding one last node if a carry is left
+MEANS I-A0128 | Reach the node n places from the end of a linked list in one pass: a front finger starts n nodes ahead, then both move one step at a time.
+KIND I-A0128 | technique
+REVISE I-A0128 | I-A0002 I-L0049 | send one finger n nodes ahead, then move both together; when the front one runs off the end the back one is n from the end | the old parent named the two-finger idea but not the linked list it walks, and the gap between the fingers is the whole trick
+MEANS I-A0139 | Make a deep copy of a linked list whose nodes also point to a random node: a table from each old node to its copy lets every pointer be copied.
+DECOMPOSE I-A0139 | I-L0049 I-A0654 | a first pass makes a copy of every node and records old to new in a table, a second pass sets each copy's next and random through the table
+PROBLEM 2903 | I-W0003 | constraint | I-L0002 I-L0005 I-L0012 | high | the row is short, so try every pair and stop at the first that is far enough apart in both index and value
+PROBLEM 2908 | I-A0039 | constraint | I-L0001 | high | for each middle, the smallest smaller value to its left and to its right come from running minimums; with a short row three nested loops also work
+PROBLEM 3028 | I-L0033 | constraint | I-L0005 | high | keep the ant's position as a running total and count the steps that bring it back to zero
+PROBLEM 3354 | I-L0029 | constraint | I-L0033 I-L0002 | high | from a zero the walk empties both sides only if the left and right sums are equal (both directions work) or differ by one (one direction works)
+PROBLEM 3432 | I-L0026 | constraint | I-L0029 | high | the difference is twice the left sum minus the total, so it is even for every cut when the total is even and for none otherwise
+PROBLEM 3502 | I-L0042 | constraint | I-L0033 | high | the cost to reach a place is the smallest cost among the people at or before it, a running minimum
+PROBLEM 3707 | I-L0029 | constraint | I-L0017 I-L0033 | medium | a letter's score is its place in the alphabet; cut where the left sum equals the total minus the left sum
+PROBLEM 3903 | I-A0039 | constraint | I-L0012 | low | title only: guessed as comparing a running value from the left with one from the right at each index and stopping at the first index that passes
+PROBLEM 4006 | I-L0033 | constraint | I-L0025 | low | title only: guessed as one pass with a running total that tests each prefix as it grows
+PROBLEM 2 | I-A0136 | anchor | | high | column addition on two lists that start at the lowest digit
+PROBLEM 19 | I-A0128 | constraint | I-L0049 | high | find the node just before the n-th from the end, starting from a placeholder node before the head so the head itself can be removed
+PROBLEM 138 | I-A0139 | anchor | | high | a table from old node to copy; the cleverer version weaves each copy right after its original to avoid the table

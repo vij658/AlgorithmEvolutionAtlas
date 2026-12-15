@@ -1306,3 +1306,6 @@ date,idea_id,stage,result,pack_hash,tokens_est,session,note
 2026-12-15,I-W0027,skeleton,ok,,0,walk,walk: new block
 2026-12-15,I-A0049,skeleton,ok,,0,walk,walk: parents set
 2026-12-15,I-A0583,skeleton,ok,,0,walk,walk: parents set
+2026-12-15,I-A0136,skeleton,ok,,0,walk,walk: parents set
+2026-12-15,I-A0128,skeleton,ok,,0,walk,"walk: revised: the old parent named the two-finger idea but not the linked list it walks, and the gap between the fingers is t"
+2026-12-15,I-A0139,skeleton,ok,,0,walk,walk: parents set

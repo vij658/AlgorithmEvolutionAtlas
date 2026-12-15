@@ -126,7 +126,7 @@ I-A0124,Reverse between positions,unknown,3,Linked Lists,Linked List Patterns,D0
 I-A0125,Detect cycle (Floyd),unknown,3,Linked Lists,Linked List Patterns,D03:A1000-0125,I-A0002,,,
 I-A0126,Find cycle start,unknown,3,Linked Lists,Linked List Patterns,D03:A1000-0126,I-A0125,,,
 I-A0127,Middle node slow-fast,unknown,3,Linked Lists,Linked List Patterns,D03:A1000-0127,I-A0002,,,
-I-A0128,Nth node from end,unknown,3,Linked Lists,Linked List Patterns,D03:A1000-0128,I-A0002,,,
+I-A0128,Nth node from end,technique,3,Linked Lists,Linked List Patterns,D03:A1000-0128,I-A0002|I-L0049,"send one finger n nodes ahead, then move both together; when the front one runs off the end the back one is n from the end",,"Reach the node n places from the end of a linked list in one pass: a front finger starts n nodes ahead, then both move one step at a time."
 I-A0129,Merge two sorted lists,problem,3,Linked Lists,Linked List Patterns,D03:A1000-0129,I-L0049|I-L0005|I-L0023,"compare the two fronts, hook the smaller onto the result and repeat; transitivity keeps the result in order",,Join two sorted chains into one sorted chain by repeatedly taking the smaller of the two front nodes.
 I-A0130,Merge K sorted lists,problem,3,Linked Lists,Linked List Patterns,D03:A1000-0130,I-A0129|I-A0861,A heap holds the current head of every list so the smallest node is always linked next,,
 I-A0131,Sort list with merge sort,unknown,3,Linked Lists,Linked List Patterns,D03:A1000-0131,I-A0084|I-A0127|I-A0129,"find the middle with slow and fast pointers, sort each half, then join them with a list merge",,
@@ -134,10 +134,10 @@ I-A0132,Remove duplicates from sorted list,problem,3,Linked Lists,Linked List Pa
 I-A0133,Delete node given only the node,unknown,3,Linked Lists,Linked List Patterns,D03:A1000-0133,,,,
 I-A0134,Palindrome linked list,problem,3,Linked Lists,Linked List Patterns,D03:A1000-0134,I-A0127|I-A0121,Reverse the half after the middle and compare it node by node with the first half,,
 I-A0135,Intersection of two lists,unknown,3,Linked Lists,Linked List Patterns,D03:A1000-0135,,,,
-I-A0136,Add two numbers as lists,unknown,3,Linked Lists,Linked List Patterns,D03:A1000-0136,,,,
+I-A0136,Add two numbers as lists,problem,3,Linked Lists,Linked List Patterns,D03:A1000-0136,I-L0037|I-L0049,"the lists hold the lowest digit first, so walk both at once and add column by column, passing the carry on and adding one last node if a carry is left",,"Add two numbers stored as linked lists of digits, lowest digit first, and return the sum as a list in the same form."
 I-A0137,Reorder list,problem,3,Linked Lists,Linked List Patterns,D03:A1000-0137,I-A0127|I-A0121,Find the middle and reverse the second half then weave the two halves together,,
 I-A0138,Partition list around value,unknown,3,Linked Lists,Linked List Patterns,D03:A1000-0138,,,,
-I-A0139,Copy list with random pointer,problem,3,Linked Lists,Linked List Patterns,D03:A1000-0139,,,,
+I-A0139,Copy list with random pointer,problem,3,Linked Lists,Linked List Patterns,D03:A1000-0139,I-L0049|I-A0654,"a first pass makes a copy of every node and records old to new in a table, a second pass sets each copy's next and random through the table",,Make a deep copy of a linked list whose nodes also point to a random node: a table from each old node to its copy lets every pointer be copied.
 I-A0140,Flatten multilevel list,unknown,3,Linked Lists,Linked List Patterns,D03:A1000-0140,I-A0261,,,
 I-A0141,Balanced parentheses,technique,4,Stacks & Queues,Stack Patterns,D03:A1000-0141,I-L0047|I-L0005,an opener waits on the stack; a closer is compared with the newest waiting opener and must cancel it,,"Check that every closing bracket matches the newest unclosed opening one: push each opener, and pop one for each closer."
 I-A0142,Min stack,problem,4,Stacks & Queues,Stack Patterns,D03:A1000-0142,I-L0047|I-L0042,each box on the stack also remembers the running best from the bottom up to itself,,"A stack that also reports its smallest item in one step, because each box stores the smallest value at or below it."

@@ -247,7 +247,7 @@ I-A0245,B-tree,unknown,5,Trees,Advanced Trees,D03:A1000-0245,I-A0247,,,
 I-A0246,B+ tree,unknown,5,Trees,Advanced Trees,D03:A1000-0246,I-A0245,,,
 I-A0247,2-3 tree,unknown,5,Trees,Advanced Trees,D03:A1000-0247,I-A0201,,,
 I-A0248,Scapegoat tree,unknown,5,Trees,Advanced Trees,D03:A1000-0248,I-A0201|I-A0207,"When a subtree grows too lopsided, rebuild it as a perfectly balanced BST",,
-I-A0249,Skip list,unknown,5,Trees,Advanced Trees,D03:A1000-0249,I-A0061,,,
+I-A0249,Skip list,structure,5,Trees,Advanced Trees,D03:A1000-0249,I-A0061,,,"A sorted linked list with extra express lanes on top, each lane skipping more items, so a search drops down lanes and finds a value in about log n steps."
 I-A0250,Order statistic tree,structure,5,Trees,Advanced Trees,D03:A1000-0250,I-A0241|I-A0204,Store subtree sizes in a balanced BST so rank and select take logarithmic time,,"A balanced search tree whose nodes also count their subtree sizes, so it can find the kth smallest item or the rank of an item in about log n steps."
 I-A0251,Interval tree,unknown,5,Trees,Advanced Trees,D03:A1000-0251,I-A0241|I-A0030,each node stores the largest end in its subtree so overlap queries can skip whole branches,,
 I-A0252,Segment tree,structure,5,Trees,Advanced Trees,D03:A1000-0252,I-L0055|I-W0004,"each node keeps the summary of its range, made from its two halves, so a range is covered by about log n nodes",,"A tree over a row in which each node keeps a summary, such as the sum or the minimum, of its range, so a range query or a single change touches about log n nodes."
@@ -467,8 +467,8 @@ I-A0465,Strange printer,problem,7,Dynamic Programming,Interval DP,D03:A1000-0465
 I-A0466,Remove boxes,problem,7,Dynamic Programming,Interval DP,D03:A1000-0466,I-A0461,,,"Remove runs of equal boxes for points squared: a table over (stretch, how many boxes equal to its last are waiting to join it)."
 I-A0467,Palindrome removal,problem,7,Dynamic Programming,Interval DP,D03:A1000-0467,I-A0461,,,
 I-A0468,Guess number higher or lower II,problem,7,Dynamic Programming,Interval DP,D03:A1000-0468,I-A0461|I-A0514,for each range try every guess and pay for the worse side then keep the cheapest guess,,
-I-A0469,Stone game,problem,7,Dynamic Programming,Interval DP,D03:A1000-0469,I-A0470,,,
-I-A0470,Predict the winner,problem,7,Dynamic Programming,Interval DP,D03:A1000-0470,I-A0461|I-A0514,best score lead on a range: take either end minus the opponent's best lead on the rest,,
+I-A0469,Stone game,problem,7,Dynamic Programming,Interval DP,D03:A1000-0469,I-A0470,,,"Two players take stones from either end of a row of piles; with an even count of piles the first player can always win, and the interval game confirms it."
+I-A0470,Predict the winner,problem,7,Dynamic Programming,Interval DP,D03:A1000-0470,I-A0461|I-A0514,best score lead on a range: take either end minus the opponent's best lead on the rest,,"Two players take numbers from either end of a row; for each stretch keep the best lead the player to move can get, so the first player wins when the whole row gives a lead of zero or more."
 I-A0471,Minimum score triangulation,unknown,7,Dynamic Programming,Interval DP,D03:A1000-0471,I-A0478,,,
 I-A0472,Boolean parenthesization,unknown,7,Dynamic Programming,Interval DP,D03:A1000-0472,I-A0461,,,
 I-A0473,Cutting sticks,problem,7,Dynamic Programming,Interval DP,D03:A1000-0473,I-A0461,,,"Cut a stick at given marks where each cut costs the current length: a table over pairs of marks, trying each mark between them as the first cut."
@@ -607,7 +607,7 @@ I-A0605,Weighted job scheduling contrast,technique,9,Greedy,Scheduling & Selecti
 I-A0606,Task scheduler greedy,technique,9,Greedy,Scheduling & Selection,D03:A1000-0606,I-A0643|I-L0042|I-L0003,"count each task, then the busiest count less one times n plus one, plus the number of tasks tied for busiest, and never fewer than the number of tasks",,"The fewest time slots to run tasks when equal tasks must be n slots apart: the most frequent task sets a frame of rounds, and the others fill its gaps."
 I-A0607,Gas station,problem,9,Greedy,Scheduling & Selection,D03:A1000-0607,,,,
 I-A0608,Jump game greedy,technique,9,Greedy,Scheduling & Selection,D03:A1000-0608,I-L0042|I-L0033,the farthest reach so far decides whether the next place can be stood on at all,,Decide if the end can be reached by keeping the farthest place reachable so far while walking left to right.
-I-A0609,Candy distribution,unknown,9,Greedy,Scheduling & Selection,D03:A1000-0609,,,,
+I-A0609,Candy distribution,problem,9,Greedy,Scheduling & Selection,D03:A1000-0609,I-L0033|I-L0005|I-L0001,"Walk once left to right and once right to left, giving each child one more than a lower-rated neighbour, and keep the larger of the two counts.",,"Give each child at least one candy and more than any lower-rated neighbour, with the least total: two sweeps, one from each side, and keep the larger count."
 I-A0610,Assign cookies,problem,9,Greedy,Scheduling & Selection,D03:A1000-0610,,,,
 I-A0611,Lemonade change,problem,9,Greedy,Scheduling & Selection,D03:A1000-0611,,,,
 I-A0612,Boats to save people,problem,9,Greedy,Scheduling & Selection,D03:A1000-0612,,,,

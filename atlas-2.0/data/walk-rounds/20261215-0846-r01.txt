@@ -1,0 +1,19 @@
+DECOMPOSE I-A0609 | I-L0033 I-L0005 I-L0001 | Walk once left to right and once right to left, giving each child one more than a lower-rated neighbour, and keep the larger of the two counts.
+MEANS I-A0609 | Give each child at least one candy and more than any lower-rated neighbour, with the least total: two sweeps, one from each side, and keep the larger count.
+KIND I-A0609 | problem
+MEANS I-A0469 | Two players take stones from either end of a row of piles; with an even count of piles the first player can always win, and the interval game confirms it.
+MEANS I-A0249 | A sorted linked list with extra express lanes on top, each lane skipping more items, so a search drops down lanes and finds a value in about log n steps.
+KIND I-A0249 | structure
+MEANS I-A0470 | Two players take numbers from either end of a row; for each stretch keep the best lead the player to move can get, so the first player wins when the whole row gives a lead of zero or more.
+PROBLEM 1326 | I-A0388 | structure | I-A0608 | high | turn each tap into the farthest point it reaches from each start, then count jumps as layers like Jump Game II
+PROBLEM 1908 | I-A0512 | anchor | I-L0008 | medium | title only (premium): the first player wins exactly when the xor of the pile sizes is not zero
+PROBLEM 135 | I-A0609 | anchor | I-L0025 | high | two sweeps, one from each side, each child takes the larger count, and the counts are added up
+PROBLEM 486 | I-A0470 | anchor | I-A0514 | high | for each stretch, the best lead the player to move can get by taking either end, minus the rival's best on what is left
+PROBLEM 877 | I-A0469 | anchor | I-A0470 | high | the same interval lead table as Predict the Winner; with an even count and odd total, the first player always wins
+PROBLEM 895 | I-A0643 | combo | I-L0047 I-A0654 | high | count each value and keep one stack per count level; pop from the highest level's stack
+PROBLEM 464 | I-A0514 | combo | I-W0030 | high | the numbers used so far as a bitmask; a position wins if some move reaches the target or leaves the rival a losing position
+PROBLEM 732 | I-A0029 | anchor | I-W0039 | high | keep start and end changes in a sorted map and sweep it after each booking for the deepest overlap
+PROBLEM 1851 | I-A0029 | combo | I-W0037 I-W0036 | high | sort queries and intervals; push intervals that have started into a heap by length and drop ones that ended before the query
+PROBLEM 169 | I-A0054 | anchor | I-L0033 | high | keep a candidate and a vote count; the value filling more than half the row survives
+PROBLEM 1206 | I-A0249 | anchor | I-L0049 | high | sorted linked lists in levels, each node raised a level by a coin flip; search drops a level whenever the next step overshoots
+PROBLEM 604 | I-L0032 | anchor | I-L0027 | medium | title only (premium): read a letter and the number after it, and hand out that letter until its count runs out

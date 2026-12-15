@@ -1,0 +1,18 @@
+# Session 12 round 5: harder windows, a DP sped up by a deque, and two level-order trees.
+DECOMPOSE I-A0545 | I-L0056 I-A0012 | the best earlier entry within a moving range of the table is kept in a deque of falling or rising values
+MEANS I-A0545 | Speed up a table where each entry takes the best of the entries in a sliding range behind it: keep those candidates in an ordered deque so each step costs about one.
+KIND I-A0545 | technique
+MEANS I-A0190 | The value seen from the right at each level of a binary tree: run level order and keep the last node of every level.
+KIND I-A0190 | technique
+PROBLEM 1687 | I-A0545 | combo | I-A0021 | medium | the best trips for the first i boxes take the best earlier cut within the box and weight limits plus the port changes in between from running totals; the deque keeps the best cut
+PROBLEM 2009 | I-A0009 | combo | I-W0036 I-A0655 | high | sort the distinct values and slide a window whose values span at most n minus 1; the items kept are the most that fit, and the rest must change
+PROBLEM 2302 | I-A0014 | structure | I-L0003 | high | the score grows when the window grows, so pull the left end in while sum times length reaches k and count the windows ending at each place
+PROBLEM 3134 | I-A0071 | combo | I-A0010 | high | guess a number of distinct values and count the stretches with at most that many with the window method; the median is the smallest guess whose count reaches half
+PROBLEM 3298 | I-A0011 | structure | I-A0643 | high | for each left end move the right end until the window's counts cover the word, and every longer window from that left end counts too
+PROBLEM 3329 | I-A0009 | combo | I-A0643 | medium | premium, title only: for each left end find the first right end where some letter reaches k, and every longer window from there counts
+PROBLEM 3445 | I-A0021 | combo | I-L0026 I-A0039 | medium | for each pair of letters keep running counts; at each right end look up the smallest earlier difference whose parities fit and that leaves a window of at least k
+PROBLEM 3859 | I-A0010 | combo | I-A0643 | low | known by title and tags only: count windows with exactly k distinct values as at most k minus at most k minus 1, with a count table per window
+PROBLEM 3944 | I-A0643 | combo | I-A0008 | low | premium, title only: count the remainders at even and odd places and keep the most common of each, changing the rest
+PROBLEM 3972 | I-A0022 | combo | I-L0027 | low | premium, title only: key each prefix by its running total and digit measure in a table and look up partners that make a valid stretch
+PROBLEM 116 | I-A0184 | structure | I-L0048 | high | the tree is perfect, so each level's next links can be laid using the links already set on the level above, with no queue
+PROBLEM 199 | I-A0190 | anchor | | high | run level order and keep the last value of each level

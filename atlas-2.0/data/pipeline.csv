@@ -1349,3 +1349,15 @@ date,idea_id,stage,result,pack_hash,tokens_est,session,note
 2026-12-15,I-A0743,skeleton,ok,,0,walk,walk: parents set
 2026-12-15,I-A0846,skeleton,ok,,0,walk,walk: parents set
 2026-12-15,I-A0843,skeleton,ok,,0,walk,walk: parents set
+2026-12-15,I-A0501,skeleton,ok,,0,walk,"walk: revised: only the lowest price so far is needed, not a stored row of running bests from both sides"
+2026-12-15,I-A0705,skeleton,ok,,0,walk,walk: parents set
+2026-12-15,I-A0115,skeleton,ok,,0,walk,walk: parents set
+2026-12-15,I-A0080,skeleton,ok,,0,walk,walk: revised: finding the range by doubling is half of the idea and was missing from the old parents
+2026-12-15,I-A0656,skeleton,ok,,0,walk,walk: parents set
+2026-12-15,I-W0033,skeleton,ok,,0,walk,walk: new block
+2026-12-15,I-A0765,skeleton,ok,,0,walk,walk: parents set
+2026-12-15,I-A0912,skeleton,ok,,0,walk,walk: parents set
+2026-12-15,I-A0650,skeleton,ok,,0,walk,walk: parents set
+2026-12-15,I-A0127,skeleton,ok,,0,walk,"walk: revised: a linked list cannot be reached by index, so the chain itself is a parent, not only the two fingers on a row"
+2026-12-15,I-A0825,skeleton,ok,,0,walk,walk: parents set
+2026-12-15,I-A0887,skeleton,ok,,0,walk,walk: parents set

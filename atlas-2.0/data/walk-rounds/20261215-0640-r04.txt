@@ -1,0 +1,14 @@
+# Round 4: more searches over answers, counts inside a range, and one new block for in-order matching.
+BLOCK new:subseq | subsequence check | technique | I-A0002 I-L0005 | the slow finger on the short text steps only when its letter equals the fast finger's letter in the long text | Decide whether a short text appears inside a long one in order, gaps allowed: walk the long text once and move a finger in the short one at each match.
+PROBLEM 1891 | I-A0071 | constraint | I-L0004 | medium | premium, title only: a shorter piece length always yields at least as many pieces, so halve on the length, counting pieces as each ribbon div the length
+PROBLEM 1898 | I-A0071 | combo | new:subseq | high | removing more of the listed places can only break the match, so halve on how many are removed and test the match with the removed places skipped
+PROBLEM 1901 | I-A0067 | structure | I-L0042 | high | halve on the columns: take the largest value in the middle column and move toward a larger side neighbour, which must hold a peak
+PROBLEM 1906 | I-A0021 | structure | I-L0043 I-L0042 | high | values are at most 100, so keep a running count per value; a query lists the values present in its stretch and takes the smallest gap between neighbours
+PROBLEM 1954 | I-A0071 | constraint | I-W0005 I-L0003 | medium | the apples inside a square of half-side n follow a closed formula that grows with n, so halve on n (or grow n one by one)
+PROBLEM 2048 | I-L0027 | combo | I-A0643 | high | the answers are small, so try each number above n and count its digits, keeping the first where every digit d occurs d times
+PROBLEM 2064 | I-A0071 | constraint | I-W0012 | high | with a cap of m per store each product type needs its amount over m rounded up stores; halve on m
+PROBLEM 2080 | I-A0063 | structure | I-A0654 I-A0062 | high | keep the sorted places of each value in a table; the count inside a range is the upper bound of its right end minus the lower bound of its left end
+PROBLEM 2137 | I-A0079 | constraint | I-L0007 | medium | premium, title only: halve on the final level as a real number, checking whether the water poured from fuller buckets, after the loss, fills the emptier ones
+PROBLEM 2187 | I-A0071 | constraint | I-L0004 | high | in time t a bus with trip time b makes t div b trips; more time never means fewer trips, so halve on t
+PROBLEM 2226 | I-A0071 | constraint | I-L0004 | high | with c candies per child a pile of p gives p div c children; halve on c for the largest that serves k children
+PROBLEM 2300 | I-A0062 | structure | I-A0084 I-W0012 | high | sort the potions; a spell needs a potion of at least success over its strength rounded up, found by lower bound

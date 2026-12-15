@@ -64,7 +64,7 @@ I-A0062,Lower bound,technique,2,Searching & Sorting,Binary Search,D03:A1000-0062
 I-A0063,Upper bound,technique,2,Searching & Sorting,Binary Search,D03:A1000-0063,I-A0062,,,The first position in a sorted row whose value is greater than the target; with the lower bound it brackets every copy of the target.
 I-A0064,First and last position,problem,2,Searching & Sorting,Binary Search,D03:A1000-0064,I-A0062|I-A0063,The lower bound gives the first position and the upper bound minus one gives the last,,"Where a target first and last appears in a sorted row that may repeat values: the lower bound, and the upper bound minus one."
 I-A0065,Search in rotated array,problem,2,Searching & Sorting,Binary Search,D03:A1000-0065,I-A0068|I-A0061,"find where the rotation starts, then run the ordinary search on the one piece that can hold the target",,"Find a value in a sorted row that was rotated around a hidden turning point: find the turning point by halving, then search the right piece as an ordinary sorted row."
-I-A0066,Rotated array with duplicates,unknown,2,Searching & Sorting,Binary Search,D03:A1000-0066,I-A0065,,,
+I-A0066,Rotated array with duplicates,technique,2,Searching & Sorting,Binary Search,D03:A1000-0066,I-A0065,,,"Search a rotated sorted row that may hold repeats: when the middle and both ends are equal the sorted half cannot be told, so drop one item from each end and go on."
 I-A0067,Find peak element,problem,2,Searching & Sorting,Binary Search,D03:A1000-0067,I-A0061|I-L0022,"if the middle is smaller than its right neighbour a peak lies to the right, otherwise at or to the left",,Find any position whose value is larger than both neighbours: compare the middle with its right neighbour and keep the side that must hold a peak.
 I-A0068,Minimum in rotated array,problem,2,Searching & Sorting,Binary Search,D03:A1000-0068,I-A0062,"the test is whether a value is at most the last one, which is no before the turning point and yes from it on",,"The smallest value in a sorted row that was rotated by an unknown amount: halve on the test whether the middle is at most the last value, which says no left of the turning point and yes from it on."
 I-A0069,Search insert position,problem,2,Searching & Sorting,Binary Search,D03:A1000-0069,I-A0062,,,"Where a target belongs in a sorted row, whether or not it is already there: the lower bound."
@@ -78,7 +78,7 @@ I-A0076,Aggressive cows placement,unknown,2,Searching & Sorting,Binary Search,D0
 I-A0077,Allocate books,unknown,2,Searching & Sorting,Binary Search,D03:A1000-0077,I-A0071,,,
 I-A0078,Find K closest elements,problem,2,Searching & Sorting,Binary Search,D03:A1000-0078,I-A0062|I-A0001,find the insertion point then widen a window toward whichever side is closer,,
 I-A0079,Binary search on real numbers,technique,2,Searching & Sorting,Binary Search,D03:A1000-0079,I-A0071|I-L0007,"the answer is a real number, so the halving stops after a fixed number of rounds or once the range is narrower than the tolerance",,Binary search over a range of real numbers: halve the range by testing its middle until it is narrower than the accuracy needed.
-I-A0080,Exponential search,unknown,2,Searching & Sorting,Binary Search,D03:A1000-0080,I-A0061,,,
+I-A0080,Exponential search,technique,2,Searching & Sorting,Binary Search,D03:A1000-0080,I-A0061|I-L0038,"double the right end until it passes the target, then run the ordinary halving inside the last doubling",,"Search a sorted row whose length is unknown: double the reach until it passes the target, then search inside the last stretch by halving, in about log of the position steps."
 I-A0081,Bubble sort,unknown,2,Searching & Sorting,Sorting Algorithms,D03:A1000-0081,,,,
 I-A0082,Insertion sort,unknown,2,Searching & Sorting,Sorting Algorithms,D03:A1000-0082,,,,
 I-A0083,Selection sort,unknown,2,Searching & Sorting,Sorting Algorithms,D03:A1000-0083,,,,
@@ -113,7 +113,7 @@ I-A0111,Sort by custom comparator,technique,2,Searching & Sorting,Selection & Or
 I-A0112,Largest number by concatenation,technique,2,Searching & Sorting,Selection & Order Statistics,D03:A1000-0112,I-A0111,,,Join numbers into the largest number by sorting with the rule: a goes before b when a written before b gives the bigger result.
 I-A0113,Sort characters by frequency,problem,2,Searching & Sorting,Selection & Order Statistics,D03:A1000-0113,I-A0643|I-A0111,count each character then sort the characters by count from high to low,,
 I-A0114,Wiggle sort,problem,2,Searching & Sorting,Selection & Order Statistics,D03:A1000-0114,,,,
-I-A0115,H-index,problem,2,Searching & Sorting,Selection & Order Statistics,D03:A1000-0115,,,,
+I-A0115,H-index,problem,2,Searching & Sorting,Selection & Order Statistics,D03:A1000-0115,I-A0090|I-L0005,"count papers by citations, capping at n, then add counts from the top down until the count reaches the citation level",,The h-index is the largest h such that at least h papers have h or more citations each; counting papers by citation level finds it in one sweep.
 I-A0116,Relative sort order,unknown,2,Searching & Sorting,Selection & Order Statistics,D03:A1000-0116,I-A0090,,,
 I-A0117,Meeting scheduling by sorting,unknown,2,Searching & Sorting,Selection & Order Statistics,D03:A1000-0117,I-A0032,,,
 I-A0118,Interval scheduling sorted by end,unknown,2,Searching & Sorting,Selection & Order Statistics,D03:A1000-0118,,,,
@@ -121,15 +121,15 @@ I-A0119,Sort a nearly sorted array,unknown,2,Searching & Sorting,Selection & Ord
 I-A0120,Minimum swaps to sort,unknown,2,Searching & Sorting,Selection & Order Statistics,D03:A1000-0120,I-A0096,,,
 I-A0121,Reverse list iteratively,technique,3,Linked Lists,Linked List Patterns,D03:A1000-0121,I-L0049|I-L0014,"keep the previous node in a variable; at each node aim its reference back at it, then step forward",,"Walk the list once, aiming each node's reference back at the node before it, so the chain runs the other way."
 I-A0122,Reverse list recursively,unknown,3,Linked Lists,Linked List Patterns,D03:A1000-0122,I-A0121,,,
-I-A0123,Reverse in groups of K,unknown,3,Linked Lists,Linked List Patterns,D03:A1000-0123,I-A0121,,,
+I-A0123,Reverse in groups of K,technique,3,Linked Lists,Linked List Patterns,D03:A1000-0123,I-A0121,,,"Walk a linked list in blocks of k nodes, reverse each full block in place and stitch it to the block before; a short last block stays as it is."
 I-A0124,Reverse between positions,unknown,3,Linked Lists,Linked List Patterns,D03:A1000-0124,I-A0121,,,
 I-A0125,Detect cycle (Floyd),unknown,3,Linked Lists,Linked List Patterns,D03:A1000-0125,I-A0002,,,
 I-A0126,Find cycle start,unknown,3,Linked Lists,Linked List Patterns,D03:A1000-0126,I-A0125,,,
-I-A0127,Middle node slow-fast,unknown,3,Linked Lists,Linked List Patterns,D03:A1000-0127,I-A0002,,,
+I-A0127,Middle node slow-fast,technique,3,Linked Lists,Linked List Patterns,D03:A1000-0127,I-A0002|I-L0049,"on a chain the fast walker takes two links each step, so when it runs out the slow one stands at the middle",,Find the middle node of a linked list in one pass: move one walker one link and another two links each step; when the fast one reaches the end the slow one is at the middle.
 I-A0128,Nth node from end,technique,3,Linked Lists,Linked List Patterns,D03:A1000-0128,I-A0002|I-L0049,"send one finger n nodes ahead, then move both together; when the front one runs off the end the back one is n from the end",,"Reach the node n places from the end of a linked list in one pass: a front finger starts n nodes ahead, then both move one step at a time."
 I-A0129,Merge two sorted lists,problem,3,Linked Lists,Linked List Patterns,D03:A1000-0129,I-L0049|I-L0005|I-L0023,"compare the two fronts, hook the smaller onto the result and repeat; transitivity keeps the result in order",,Join two sorted chains into one sorted chain by repeatedly taking the smaller of the two front nodes.
-I-A0130,Merge K sorted lists,problem,3,Linked Lists,Linked List Patterns,D03:A1000-0130,I-A0129|I-A0861,A heap holds the current head of every list so the smallest node is always linked next,,
-I-A0131,Sort list with merge sort,unknown,3,Linked Lists,Linked List Patterns,D03:A1000-0131,I-A0084|I-A0127|I-A0129,"find the middle with slow and fast pointers, sort each half, then join them with a list merge",,
+I-A0130,Merge K sorted lists,problem,3,Linked Lists,Linked List Patterns,D03:A1000-0130,I-A0129|I-A0861,A heap holds the current head of every list so the smallest node is always linked next,,"Merge k sorted chains into one: a heap holds the front node of each chain, so the smallest is always taken next and its successor takes its place."
+I-A0131,Sort list with merge sort,technique,3,Linked Lists,Linked List Patterns,D03:A1000-0131,I-A0084|I-A0127|I-A0129,"find the middle with slow and fast pointers, sort each half, then join them with a list merge",,"Sort a linked list by merge sort: split it at the middle found by a slow and a fast walker, sort both halves the same way, and merge the two sorted chains."
 I-A0132,Remove duplicates from sorted list,problem,3,Linked Lists,Linked List Patterns,D03:A1000-0132,,,,
 I-A0133,Delete node given only the node,unknown,3,Linked Lists,Linked List Patterns,D03:A1000-0133,,,,
 I-A0134,Palindrome linked list,problem,3,Linked Lists,Linked List Patterns,D03:A1000-0134,I-A0127|I-A0121,Reverse the half after the middle and compare it node by node with the first half,,
@@ -499,7 +499,7 @@ I-A0497,Hamiltonian cycle count,unknown,7,Dynamic Programming,Bitmask DP,D03:A10
 I-A0498,Sum over subsets (SOS DP),unknown,7,Dynamic Programming,Bitmask DP,D03:A1000-0498,I-A0482|I-A0026,treat each bit as a dimension and take prefix sums one bit at a time,,
 I-A0499,Counting set bit transitions,unknown,7,Dynamic Programming,Bitmask DP,D03:A1000-0499,I-A0809,,,
 I-A0500,Stickers to spell word,problem,7,Dynamic Programming,Bitmask DP,D03:A1000-0500,I-A0809|I-A0381,memo over the mask of target letters still missing and try stickers that cover the first one,,
-I-A0501,Stock buy-sell I,unknown,7,Dynamic Programming,State Machine & Game DP,D03:A1000-0501,I-A0039,,,
+I-A0501,Stock buy-sell I,problem,7,Dynamic Programming,State Machine & Game DP,D03:A1000-0501,I-W0029|I-L0002,"each later price is paired with the lowest earlier price, and their difference is the profit",,"One buy then one later sell: keep the lowest price seen so far and, at each day, the best of today's price minus that lowest price."
 I-A0502,Stock with cooldown,unknown,7,Dynamic Programming,State Machine & Game DP,D03:A1000-0502,I-A0506,,,
 I-A0503,Stock with fee,unknown,7,Dynamic Programming,State Machine & Game DP,D03:A1000-0503,I-A0506,,,
 I-A0504,Stock with at most K transactions,unknown,7,Dynamic Programming,State Machine & Game DP,D03:A1000-0504,I-A0505,,,
@@ -531,7 +531,7 @@ I-A0529,Partition numbers,unknown,7,Dynamic Programming,Counting & Probability D
 I-A0530,Derangements,unknown,7,Dynamic Programming,Counting & Probability DP,D03:A1000-0530,I-A0381,,,
 I-A0531,Bell numbers,unknown,7,Dynamic Programming,Counting & Probability DP,D03:A1000-0531,I-A0528,,,
 I-A0532,Dice probability,unknown,7,Dynamic Programming,Counting & Probability DP,D03:A1000-0532,I-A0381,,,
-I-A0533,Soup servings,problem,7,Dynamic Programming,Counting & Probability DP,D03:A1000-0533,I-A0532,,,
+I-A0533,Soup servings,problem,7,Dynamic Programming,Counting & Probability DP,D03:A1000-0533,I-A0532,,,"Two amounts shrink by one of four fixed serving pairs, each equally likely; memo the chance on the pair of amounts left, and for large amounts the answer is all but one."
 I-A0534,Random walk probability,unknown,7,Dynamic Programming,Counting & Probability DP,D03:A1000-0534,I-A0955|I-A0381,spread probability over positions one step at a time instead of simulating walks,,
 I-A0535,Knight dialer,problem,7,Dynamic Programming,Counting & Probability DP,D03:A1000-0535,I-A0381,,,
 I-A0536,Count vowel permutations,unknown,7,Dynamic Programming,Counting & Probability DP,D03:A1000-0536,I-A0381,,,
@@ -648,13 +648,13 @@ I-A0646,Isomorphic strings,problem,10,Hashing,Hash Map Patterns,D03:A1000-0646,,
 I-A0647,Word pattern,problem,10,Hashing,Hash Map Patterns,D03:A1000-0647,,,,
 I-A0648,First unique character,technique,10,Hashing,Hash Map Patterns,D03:A1000-0648,I-A0643|I-L0032|I-L0012,"count everything first, then a second scan in the original order stops at the first count of one",,"Find the first item that occurs only once: count every item in one pass, then scan again in order and stop at the first item whose count is one."
 I-A0649,Contains duplicate II,problem,10,Hashing,Hash Map Patterns,D03:A1000-0649,,,,
-I-A0650,Happy number cycle detection,unknown,10,Hashing,Hash Map Patterns,D03:A1000-0650,,,,
+I-A0650,Happy number cycle detection,problem,10,Hashing,Hash Map Patterns,D03:A1000-0650,I-L0027|I-L0051,"replacing a number by the sum of its digits' squares again and again makes a chain that ends at 1 or loops, and two walkers at different speeds tell which",,"Decide whether repeatedly summing the squares of a number's digits reaches 1: the values stay small, so the chain either hits 1 or loops, and a fast and a slow walker detect the loop."
 I-A0651,Insert delete getRandom O(1),problem,10,Hashing,Hash Map Patterns,D03:A1000-0651,,,,
 I-A0652,LRU via hash and list,unknown,10,Hashing,Hash Map Patterns,D03:A1000-0652,,,I-A0901,LRU via hash and list and LRU cache are the same design; kept the cache entry
 I-A0653,LFU cache,problem,10,Hashing,Hash Map Patterns,D03:A1000-0653,,,I-A0902,LFU cache listed twice under the same name; kept the cache entry
 I-A0654,hash table,structure,10,Hashing,Hash Map Patterns,D03:A1000-0654,I-L0043|I-L0054|I-L0049|I-L0021,"the hash picks the box; two keys must sometimes share a box, so each box keeps a short linked list of entries",,"Store key-value pairs so a lookup takes about one step: a hash turns each key into a box number, and keys that land in the same box share a short list there."
 I-A0655,Design hash set,structure,10,Hashing,Hash Map Patterns,D03:A1000-0655,I-A0654,a hash table that keeps only the keys,,"A set of keys with no values: a hash table that answers only whether a key is present, adding and removing in about one step."
-I-A0656,Time-based key-value store,problem,10,Hashing,Hash Map Patterns,D03:A1000-0656,,,,
+I-A0656,Time-based key-value store,problem,10,Hashing,Hash Map Patterns,D03:A1000-0656,I-A0654|I-A0063,"each key holds its values in time order, and a lookup halves for the last time not after the one asked",,A key-value store that keeps every value with the time it was set and answers what a key held at a given time by halving over that key's times.
 I-A0657,Top K frequent via hash,unknown,10,Hashing,Hash Map Patterns,D03:A1000-0657,,,,
 I-A0658,4Sum II,problem,10,Hashing,Hash Map Patterns,D03:A1000-0658,,,,
 I-A0659,Brick wall counting,unknown,10,Hashing,Hash Map Patterns,D03:A1000-0659,,,,
@@ -703,7 +703,7 @@ I-A0701,Reverse words,unknown,11,Strings,String Manipulation,D03:A1000-0701,,,,
 I-A0702,Valid palindrome,problem,11,Strings,String Manipulation,D03:A1000-0702,I-A0001|I-L0017|I-L0005,"compare the ends moving inward, skipping what is not a letter or digit and ignoring case",,"A text reads the same both ways when its first and last letters match, then the next pair inward, and so on."
 I-A0703,Longest common prefix,problem,11,Strings,String Manipulation,D03:A1000-0703,I-L0032|I-L0005|I-L0012,"the scan runs over positions, comparing every string there, and stops at the first mismatch or the end of the shortest",,Find the longest start shared by several strings: compare them letter by letter from the front and stop at the first place where any of them differs or ends.
 I-A0704,Anagram check,technique,11,Strings,String Manipulation,D03:A1000-0704,I-A0643|I-L0005,"count each row's items, then compare the two tables box by box",,Two rows hold the same items in some order exactly when every item occurs the same number of times in both.
-I-A0705,Anagram search with sliding window,unknown,11,Strings,String Manipulation,D03:A1000-0705,,,,
+I-A0705,Anagram search with sliding window,technique,11,Strings,String Manipulation,D03:A1000-0705,I-A0008|I-A0704,"the window keeps letter counts, adding the letter that enters and removing the one that leaves, and compares its counts with the pattern's",,"Find every place a pattern's letters appear in any order: slide a window as long as the pattern, keeping letter counts, and report each start where the counts match."
 I-A0706,String compression,problem,11,Strings,String Manipulation,D03:A1000-0706,I-W0015|I-L0032,scan the text run by run and write each run as its length and its letter,,Shorten a text by writing each run of one repeated letter as the letter and how many times it repeats.
 I-A0707,Zigzag conversion,problem,11,Strings,String Manipulation,D03:A1000-0707,,,,
 I-A0708,Integer to Roman,problem,11,Strings,String Manipulation,D03:A1000-0708,,,,
@@ -763,7 +763,7 @@ I-A0761,nCr with Pascal's triangle,unknown,12,Math & Number Theory,Combinatorics
 I-A0762,nCr modulo prime with factorials,unknown,12,Math & Number Theory,Combinatorics & Counting,D03:A1000-0762,,,,
 I-A0763,Lucas theorem,unknown,12,Math & Number Theory,Combinatorics & Counting,D03:A1000-0763,,,,
 I-A0764,Catalan numbers,unknown,12,Math & Number Theory,Combinatorics & Counting,D03:A1000-0764,,,,
-I-A0765,Inclusion-exclusion,unknown,12,Math & Number Theory,Combinatorics & Counting,D03:A1000-0765,,,,
+I-A0765,Inclusion-exclusion,idea,12,Math & Number Theory,Combinatorics & Counting,D03:A1000-0765,I-L0001|I-L0002|I-L0010,"an item in both sets is counted twice by the sum, so the overlap is taken off once",,"The size of a union is the sum of the sizes minus the overlaps of each pair, plus the overlaps of each three, and so on with alternating signs."
 I-A0766,Stars and bars,unknown,12,Math & Number Theory,Combinatorics & Counting,D03:A1000-0766,,,,
 I-A0767,Derangement formula,unknown,12,Math & Number Theory,Combinatorics & Counting,D03:A1000-0767,,,,
 I-A0768,Burnside's lemma,unknown,12,Math & Number Theory,Combinatorics & Counting,D03:A1000-0768,,,,
@@ -823,7 +823,7 @@ I-A0821,Binary search as D&C,unknown,14,Divide & Conquer,Divide & Conquer Patter
 I-A0822,Majority element D&C,unknown,14,Divide & Conquer,Divide & Conquer Patterns,D03:A1000-0822,,,,
 I-A0823,Count inversions D&C,unknown,14,Divide & Conquer,Divide & Conquer Patterns,D03:A1000-0823,,,,
 I-A0824,Skyline problem D&C,unknown,14,Divide & Conquer,Divide & Conquer Patterns,D03:A1000-0824,,,,
-I-A0825,Different ways to add parentheses,problem,14,Divide & Conquer,Divide & Conquer Patterns,D03:A1000-0825,,,,
+I-A0825,Different ways to add parentheses,problem,14,Divide & Conquer,Divide & Conquer Patterns,D03:A1000-0825,I-L0055|I-L0053,"split the expression at each operator, combine every result of the left part with every result of the right, and memo the results of each piece",,"List every value an expression can take under all ways of placing brackets: split at each operator, get all values of both sides, and combine them pairwise."
 I-A0826,Maximum subarray D&C,unknown,14,Divide & Conquer,Divide & Conquer Patterns,D03:A1000-0826,,,,
 I-A0827,Convex hull D&C,unknown,14,Divide & Conquer,Divide & Conquer Patterns,D03:A1000-0827,,,,
 I-A0828,Tower of Hanoi,unknown,14,Divide & Conquer,Divide & Conquer Patterns,D03:A1000-0828,,,,
@@ -885,7 +885,7 @@ I-A0883,Lazy propagation range add,unknown,16,Advanced Data Structures,Range Que
 I-A0884,Fenwick tree prefix sums,unknown,16,Advanced Data Structures,Range Query Structures,D03:A1000-0884,,,,
 I-A0885,Fenwick range update,unknown,16,Advanced Data Structures,Range Query Structures,D03:A1000-0885,,,,
 I-A0886,Sparse table RMQ,unknown,16,Advanced Data Structures,Range Query Structures,D03:A1000-0886,,,,
-I-A0887,Sqrt decomposition,unknown,16,Advanced Data Structures,Range Query Structures,D03:A1000-0887,,,,
+I-A0887,Sqrt decomposition,technique,16,Advanced Data Structures,Range Query Structures,D03:A1000-0887,I-L0045|I-L0004|I-L0024,pieces of about the square root of n balance the steps spent on whole pieces against the steps spent on single items,,"Cut a row into pieces of about square root of n items and keep a summary for each piece, so a query or change touches a few whole pieces and a few loose items."
 I-A0888,Mo's algorithm,unknown,16,Advanced Data Structures,Range Query Structures,D03:A1000-0888,,,,
 I-A0889,Wavelet tree,unknown,16,Advanced Data Structures,Range Query Structures,D03:A1000-0889,,,,
 I-A0890,Merge sort tree queries,unknown,16,Advanced Data Structures,Range Query Structures,D03:A1000-0890,,,,
@@ -910,7 +910,7 @@ I-A0908,Sliding window log limiter,unknown,16,Advanced Data Structures,Cache & S
 I-A0909,Leaky bucket queue,unknown,16,Advanced Data Structures,Cache & Storage Structures,D03:A1000-0909,,,,
 I-A0910,Inverted index,unknown,16,Advanced Data Structures,Cache & Storage Structures,D03:A1000-0910,,,,
 I-A0911,Rope for text editing,unknown,16,Advanced Data Structures,Cache & Storage Structures,D03:A1000-0911,,,,
-I-A0912,Gap buffer editor,unknown,16,Advanced Data Structures,Cache & Storage Structures,D03:A1000-0912,,,,
+I-A0912,Gap buffer editor,structure,16,Advanced Data Structures,Cache & Storage Structures,D03:A1000-0912,I-L0047,"keep the text left of the cursor on one stack and the text right of it on a second, so moving the cursor pops from one and pushes on the other",,"An editor's text split at the cursor into two stacks, so typing, deleting and moving the cursor each touch only the tops."
 I-A0913,LSM tree,unknown,16,Advanced Data Structures,Cache & Storage Structures,D03:A1000-0913,,,,
 I-A0914,Write-ahead log,unknown,16,Advanced Data Structures,Cache & Storage Structures,D03:A1000-0914,,,,
 I-A0915,Bitmap index,unknown,16,Advanced Data Structures,Cache & Storage Structures,D03:A1000-0915,,,,
@@ -1093,3 +1093,4 @@ I-W0029,best earlier partner,technique,0,Building blocks,Blocks,walk:LC-1014,I-L
 I-W0030,bits as flags,structure,0,Building blocks,Blocks,walk:LC-1371,I-L0008|I-L0018,"bit i of one number is the yes-or-no fact about item i, so setting, clearing and flipping a fact is one bitwise step",,"Keep yes-or-no facts about a few items as the bits of one number, so the whole set fits in one box and can be flipped, compared or used as a table index in one step."
 I-W0031,pair largest with largest,idea,0,Building blocks,Blocks,walk:LC-1589,I-L0019|I-L0003|I-L0005,"uncrossing two partners changes the sum by a product of two differences, never negative when both rows run the same way",,"To make a sum of products as large as possible, pair the largest with the largest, the next with the next, and so on; pairing them in opposite orders makes it smallest."
 I-W0032,trailing zeros of a product,idea,0,Building blocks,Blocks,walk:LC-2245,I-L0040|I-L0018|I-L0003,"a zero at the end is a factor of ten, and ten is two times five, so the zeros are the fewer of the twos and fives",,The number of zeros at the end of a product is the smaller of how many factors of two and how many factors of five its pieces hold together.
+I-W0033,subsequence check,technique,0,Building blocks,Blocks,walk:LC-1898,I-A0002|I-L0005,the slow finger on the short text steps only when its letter equals the fast finger's letter in the long text,,"Decide whether a short text appears inside a long one in order, gaps allowed: walk the long text once and move a finger in the short one at each match."

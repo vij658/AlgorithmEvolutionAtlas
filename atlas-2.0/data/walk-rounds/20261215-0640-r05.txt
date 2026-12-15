@@ -1,0 +1,19 @@
+# Round 5: searches over answers with a counting check, a stack that merges neighbours, and the two-stack editor.
+PROBLEM 2333 | I-A0071 | combo | I-L0003 | high | the k1 plus k2 steps should shave the largest gaps; halve on the level every gap is cut down to, then spend the leftover steps one each on gaps at that level
+PROBLEM 2387 | I-A0071 | combo | I-A0063 | medium | premium, title only: halve on the value; the count of entries not above it is a sum of upper bounds over the sorted rows, and the median is the first value whose count passes half
+PROBLEM 2557 | I-A0071 | combo | I-W0005 I-A0084 | medium | premium, title only: sort the banned values; halve on how far to take the smallest allowed numbers, summing each gap between banned values as a run of consecutive numbers
+PROBLEM 2936 | I-A0062 | structure | I-L0012 | medium | premium, title only: equal values sit together, so from each block's start halve for where its value ends, and count the jumps
+PROBLEM 3709 | I-A0021 | combo | I-A0062 | medium | title only: scores arrive in time order, so keep running totals and answer a time range by finding its two ends by halving
+DECOMPOSE I-A0765 | I-L0001 I-L0002 I-L0010 | an item in both sets is counted twice by the sum, so the overlap is taken off once
+MEANS I-A0765 | The size of a union is the sum of the sizes minus the overlaps of each pair, plus the overlaps of each three, and so on with alternating signs.
+KIND I-A0765 | idea
+PROBLEM 3733 | I-A0071 | combo | I-A0765 I-A0743 | medium | title only, from what I recall: halve on the time; slots one drone loses to recharging are the multiples of its interval, slots both lose are multiples of the lcm, and inclusion-exclusion says whether the deliveries fit
+PROBLEM 3771 | I-A0021 | combo | I-A0062 | low | title only, not judged from the statement: guessed as running totals of the costs with halving for how far each run gets; please re-walk
+PROBLEM 3824 | I-A0071 | constraint | I-W0012 | low | title only, not judged from the statement: guessed as halving on k with a check that counts the operations needed under that k; please re-walk
+PROBLEM 4012 | I-A0021 | combo | I-A0062 | low | title only, not judged from the statement: guessed as running totals of the work with halving to find how many tasks each shift finishes; please re-walk
+PROBLEM 2197 | I-W0023 | structure | I-A0741 I-A0743 | high | push each number; while it shares a factor with the top, pop the top and replace both by their lcm
+DECOMPOSE I-A0912 | I-L0047 | keep the text left of the cursor on one stack and the text right of it on a second, so moving the cursor pops from one and pushes on the other
+MEANS I-A0912 | An editor's text split at the cursor into two stacks, so typing, deleting and moving the cursor each touch only the tops.
+KIND I-A0912 | structure
+PROBLEM 2296 | I-A0912 | anchor | I-L0012 | high | left-of-cursor and right-of-cursor stacks; a move pops letters from one onto the other, and the last ten letters on the left are read from its top
+PROBLEM 3749 | I-A0144 | structure | I-L0047 | low | premium, title only, not judged from the statement: guessed as evaluating an expression with stacks for numbers and pending operators; please re-walk

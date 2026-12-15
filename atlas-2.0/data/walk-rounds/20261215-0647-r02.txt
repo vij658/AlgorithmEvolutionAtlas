@@ -1,0 +1,19 @@
+# Round 2: sorted order, the median, wiggle arrangements, and order by a computed key.
+BLOCK new:median-best | median minimizes total distance | idea | I-A0084 I-L0002 | moving the meeting point one step changes the total by how many values lie on each side | The point with the smallest sum of distances to a set of numbers is their middle value once sorted, because any other point has more values on one side.
+DECOMPOSE I-A0114 | I-A0084 I-L0045 | after sorting, the smaller half goes to the even places and the larger half to the odd places
+MEANS I-A0114 | Rearrange a row so it goes down, up, down, up: sort it, then deal the small half and the large half into alternate places.
+DECOMPOSE I-A0978 | I-L0026 I-L0028 | halve an even number, triple an odd one and add one, and count steps until reaching one
+MEANS I-A0978 | Repeatedly halve an even number or triple an odd one and add one; the number of steps to reach one is its Collatz length.
+KIND I-A0978 | problem
+PROBLEM 4048 | I-A0654 | constraint | I-L0002 I-L0010 | low | reasoned from the title only: list each value's positions in a table and count the values whose neighbouring positions are all the same distance apart
+PROBLEM 4074 | I-A0641 | constraint | I-L0042 I-L0003 | medium | reasoned from the title: for each value look up its partner that completes the target among those seen, keeping the largest product
+PROBLEM 324 | I-A0114 | constraint | I-L0005 | high | sort, then fill the even places from the middle down and the odd places from the end down so equal values never sit side by side; quickselect with a median gives the linear-time version
+PROBLEM 462 | new:median-best | anchor | I-L0002 I-L0025 | high | sort, take the middle value and add the distance of every value to it; quickselect finds the middle faster
+PROBLEM 1058 | I-A0111 | constraint | I-L0007 I-L0025 | medium | premium, title only: round everything down, then round up the ones that cost least to round up until the target is met, ordered by their fractional parts
+PROBLEM 1387 | I-A0111 | combo | I-A0978 I-L0053 | high | count each number's Collatz steps, remembering lengths already found, then sort by steps and then by value and take the k-th
+PROBLEM 1471 | I-A0001 | constraint | I-A0084 I-L0002 | high | sort to find the middle value, then take k values from the two ends, each time the one farther from the middle
+PROBLEM 1509 | I-A0084 | constraint | I-L0042 I-L0002 | high | after sorting, three moves remove some of the smallest and the rest of the largest; try the four splits and keep the smallest spread
+PROBLEM 1738 | I-A0026 | structure | I-A0038 I-A0103 | high | build a two-dimensional prefix table with xor in place of addition, then keep the k largest values with a heap
+PROBLEM 1968 | I-A0114 | constraint | I-L0001 | high | after a wiggle arrangement each value is above or below both neighbours, so it cannot equal their average
+PROBLEM 1985 | I-A0111 | structure | I-L0018 | high | compare the digit strings by length first and then letter by letter, sort with that rule and take the k-th from the top
+PROBLEM 2033 | new:median-best | constraint | I-L0030 I-L0004 | high | every value must leave the same remainder by x, or it is impossible; then move every value to the middle value and count steps of x

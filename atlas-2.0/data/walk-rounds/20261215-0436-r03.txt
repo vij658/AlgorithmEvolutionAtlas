@@ -1,0 +1,21 @@
+# Duet walk session 3, round 3: Bezout, stepping through multiples, the staircase search, rotating a grid
+BLOCK new:bezout | Bezout's identity | idea | I-A0741 I-L0003 I-L0001 | running Euclid's steps backwards writes each remainder, and at last the gcd, as a sum of multiples of the two numbers | Whole-number multiples of a and b can add up to exactly their greatest common divisor, and every sum of such multiples is a multiple of it.
+BLOCK new:visit-multiples | visit every multiple | technique | I-L0040 I-L0001 I-L0011 I-L0024 | stepping by d from d lands only on multiples of d, and the steps over all d add up to about m log m | For each d up to m, step through d, 2d, 3d and so on up to m, so every number is reached from each of its divisors at a total cost near m log m.
+MEANS I-A0051 | Search a grid sorted along rows and columns from the top-right corner: a larger value rules out the column and moves left, a smaller one rules out the row and moves down.
+KIND I-A0051 | technique
+DECOMPOSE I-A0051 | I-L0044 I-L0005 I-L0023 | start at the corner where one step makes the value smaller and the other larger, so each comparison drops a whole row or column
+MEANS I-A0048 | Turn a square grid a quarter turn in place: swap every cell across the main diagonal, then reverse each row.
+KIND I-A0048 | technique
+REVISE I-A0048 | I-A0046 I-L0044 I-L0046 | swap each cell with its mirror across the main diagonal, then reverse every row | turning a grid needs the grid and the swap across the diagonal, not only the reversal of a row
+PROBLEM 3931 | I-L0032 | constraint | I-L0002 I-L0017 | medium | title only: compare each digit with the next one and check the size of their difference against the rule
+PROBLEM 3986 | I-L0034 | combo | I-L0003 I-L0002 | medium | title only: turn each clock time into seconds from its hour, minute and second parts, then subtract
+PROBLEM 4043 | I-L0045 | combo | I-L0033 I-L0005 | low | title only: a guess that each rotation is read with wrap-round indexes and one pass counts its equal neighbouring pairs
+PROBLEM 4070 | I-L0033 | constraint | I-L0002 I-L0005 | medium | title only: each wheel turns the shorter way round a dial of ten, the smaller of the gap and ten minus the gap; add these up
+PROBLEM 1250 | new:bezout | anchor | I-A0741 I-L0033 | high | some multiples of the items add to one exactly when the gcd of the whole array is one, so fold Euclid over the array
+PROBLEM 1766 | I-A0261 | combo | I-A0741 I-L0043 I-L0047 | high | values are small, so precompute which pairs are coprime; during the depth-first walk keep a stack of nodes per value and take the deepest coprime one
+PROBLEM 1819 | new:visit-multiples | combo | I-A0741 I-L0043 | high | for each g, take the gcd of every multiple of g that is present; g is reachable exactly when that gcd equals g
+PROBLEM 3609 | I-L0028 | constraint | I-L0005 I-L0026 I-L0002 | medium | run the moves backwards from the target: the larger coordinate says which move came last, undone by halving or subtracting; count until the start or a dead end
+PROBLEM 1237 | I-A0051 | structure | I-L0005 | high | the function grows in both inputs, so treat it as a sorted grid: start x low and y high and step one of them after each comparison
+PROBLEM 1351 | I-A0051 | constraint | I-L0001 | high | walk the staircase from a corner; at each row the negatives form a tail, so add its length and move on
+PROBLEM 1886 | I-A0048 | constraint | I-L0005 I-L0012 | high | turn the grid a quarter turn up to four times and compare it with the target after each turn
+PROBLEM 3062 | I-L0049 | constraint | I-L0005 I-L0025 | medium | title only: walk the list two nodes at a time and keep a score for each side from the comparison of the pair

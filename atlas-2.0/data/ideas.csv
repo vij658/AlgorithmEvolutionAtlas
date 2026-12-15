@@ -850,8 +850,8 @@ I-A0848,Median from data stream,unknown,15,Heaps & Priority Queues,Heap Patterns
 I-A0849,Sliding window median with heaps,unknown,15,Heaps & Priority Queues,Heap Patterns,D03:A1000-0849,,,,
 I-A0850,Task scheduler with heap,unknown,15,Heaps & Priority Queues,Heap Patterns,D03:A1000-0850,,,,
 I-A0851,Reorganize string with heap,unknown,15,Heaps & Priority Queues,Heap Patterns,D03:A1000-0851,,,,
-I-A0852,IPO capital selection,unknown,15,Heaps & Priority Queues,Heap Patterns,D03:A1000-0852,,,,
-I-A0853,Meeting rooms II with heap,unknown,15,Heaps & Priority Queues,Heap Patterns,D03:A1000-0853,,,,
+I-A0852,IPO capital selection,problem,15,Heaps & Priority Queues,Heap Patterns,D03:A1000-0852,I-W0036|I-W0037,"sort projects by capital needed; as capital grows, push every newly affordable project's profit into a max priority queue and take the top",,"Pick up to k projects to grow capital: among the projects you can afford now, always take the most profitable one, using a sort and a max priority queue."
+I-A0853,Meeting rooms II with heap,problem,15,Heaps & Priority Queues,Heap Patterns,D03:A1000-0853,I-W0036|I-W0037,"sort meetings by start; a min priority queue holds end times of rooms in use, and a meeting reuses the room that frees first if it is free in time",,The fewest rooms for a set of meetings: sort by start and keep the end times of busy rooms in a min priority queue.
 I-A0854,Minimum cost to connect ropes,technique,15,Heaps & Priority Queues,Heap Patterns,D03:A1000-0854,I-W0037|I-L0001,"always join the two shortest, because each length is paid again at every join above it",,Join pieces two at a time for the least total cost when each join costs the sum of the two: always take the two smallest from a priority queue.
 I-A0855,Last stone weight,problem,15,Heaps & Priority Queues,Heap Patterns,D03:A1000-0855,,,,
 I-A0856,Ugly number II,problem,15,Heaps & Priority Queues,Heap Patterns,D03:A1000-0856,,,,

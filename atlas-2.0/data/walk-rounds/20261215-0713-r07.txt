@@ -1,0 +1,18 @@
+DECOMPOSE I-A0852 | I-W0036 I-W0037 | sort projects by capital needed; as capital grows, push every newly affordable project's profit into a max priority queue and take the top
+MEANS I-A0852 | Pick up to k projects to grow capital: among the projects you can afford now, always take the most profitable one, using a sort and a max priority queue.
+KIND I-A0852 | problem
+DECOMPOSE I-A0853 | I-W0036 I-W0037 | sort meetings by start; a min priority queue holds end times of rooms in use, and a meeting reuses the room that frees first if it is free in time
+MEANS I-A0853 | The fewest rooms for a set of meetings: sort by start and keep the end times of busy rooms in a min priority queue.
+KIND I-A0853 | problem
+PROBLEM 3076 | I-A0643 | structure | I-A0654 | medium | count in which strings each substring appears, then for each string pick the shortest, then smallest, substring found only in it
+PROBLEM 3597 | I-L0028 | structure | I-A0655 | high | grow the current piece letter by letter and cut it as soon as it is a piece not seen before, kept in a hash set
+PROBLEM 502 | I-A0852 | anchor | | high | sort by capital, max priority queue of affordable profits
+PROBLEM 857 | I-A0843 | combo | I-W0036 | high | sort workers by wage per quality; for each ratio keep the k smallest qualities with a max priority queue and a running sum
+PROBLEM 1354 | I-W0037 | structure | | medium | work backward: the largest item must be the last sum, so replace it using the rest, with remainder to jump many steps
+PROBLEM 2163 | I-W0037 | combo | I-A0021 | medium | best sum of n smallest from the left with a max priority queue and of n largest from the right with a min priority queue, then compare at each split
+PROBLEM 2254 | I-A0654 | structure | I-W0037 | low | title only (premium): videos kept by id in a hash table, freed ids reused smallest first from a min priority queue
+PROBLEM 2402 | I-A0853 | combo | I-W0037 | high | two min priority queues, free rooms by number and busy rooms by end time; a late meeting waits for the earliest end
+PROBLEM 2519 | I-W0037 | constraint | | low | title only (premium): read as counting indices with at least k smaller items on each side, kept with priority queues from both ends
+PROBLEM 2532 | I-L0028 | combo | I-W0037 | medium | simulate the bridge with priority queues of waiting and working workers on each side, ordered by efficiency and by finish time
+PROBLEM 3256 | I-A0843 | combo | I-W0003 | medium | keep the three largest cells of each row, then try triples of rows and their kept cells with distinct columns
+PROBLEM 3257 | I-A0843 | combo | I-W0003 | medium | same as the smaller version: keep top three cells per row, limit candidate rows, and try combinations with distinct columns

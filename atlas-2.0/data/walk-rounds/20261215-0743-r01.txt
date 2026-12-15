@@ -1,0 +1,20 @@
+DECOMPOSE I-A0807 | I-L0008 I-L0011 I-L0018 | take the lowest bit of the number and push it in from the right of the answer, once per bit place
+MEANS I-A0807 | Mirror the bits of a fixed-width number: move the lowest bit of the input onto the answer from the right, once for every bit place.
+DECOMPOSE I-A0802 | I-L0008 I-L0018 I-L0002 | subtracting one flips the lowest one bit and every zero below it, so a single one bit leaves nothing in common
+MEANS I-A0802 | A positive number is a power of two exactly when it has one bit set, which shows as n and (n minus 1) being zero.
+KIND I-A0802 | technique
+DECOMPOSE I-A0815 | I-L0008 I-L0036 I-L0011 | xor adds every column without carries and the and shifted left gives the carries; repeat until no carry is left
+MEANS I-A0815 | Add two numbers with bit operations only: xor gives the sum without carries, the shifted and gives the carries, and the two are combined again until no carry remains.
+KIND I-A0815 | technique
+PROBLEM 3123 | I-A0281 | combo | | high | Dijkstra from the start and from the end; an edge lies on a shortest path when the two distances and its weight add up to the shortest length
+PROBLEM 3928 | I-A0281 | structure | | low | new problem known only from its title and tags: Dijkstra from every city, adding the cost to buy there and the cost to come back
+PROBLEM 3977 | I-A0298 | structure | | low | new problem known only from its title and tags: Dijkstra over node and power left
+PROBLEM 4003 | I-A0298 | constraint | I-L0044 | low | new problem known only from its title and tags: Dijkstra over cell and which move comes next, with paid waits
+PROBLEM 136 | I-A0803 | anchor | | high | xor every value; the pairs cancel and the single one is left
+PROBLEM 190 | I-A0807 | anchor | | high | move the lowest bit onto the answer thirty-two times
+PROBLEM 191 | I-A0801 | anchor | | high | clear the lowest one bit until nothing is left, counting the steps
+PROBLEM 231 | I-A0802 | anchor | | high | positive and n and (n minus 1) is zero
+PROBLEM 342 | I-A0802 | constraint | I-L0026 | high | a power of two whose single bit sits at an even place
+PROBLEM 371 | I-A0815 | anchor | I-L0006 | high | xor and shifted and, repeated until the carry is zero; fixed-width numbers make negatives work
+PROBLEM 389 | I-A0803 | structure | I-L0017 | high | xor the letter codes of both strings; the added letter is what is left
+PROBLEM 476 | I-L0008 | anchor | I-L0011 | high | build a mask of ones as wide as the number and xor it

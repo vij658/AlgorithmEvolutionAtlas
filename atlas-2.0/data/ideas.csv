@@ -800,12 +800,12 @@ I-A0798,Half-plane intersection,unknown,12,Math & Number Theory,Numerical & Geom
 I-A0799,Voronoi diagram (Fortune),unknown,12,Math & Number Theory,Numerical & Geometry,D03:A1000-0799,,,,
 I-A0800,Delaunay triangulation,unknown,12,Math & Number Theory,Numerical & Geometry,D03:A1000-0800,,,,
 I-A0801,Count set bits (Kernighan),technique,13,Bit Manipulation,Bit Tricks,D03:A1000-0801,I-L0008|I-L0025,"x and (x minus 1) clears the lowest 1 bit, so counting the clearings until zero counts the 1 bits",,"Count the 1 bits of a number by clearing the lowest one again and again: x and (x minus 1) drops exactly that bit, so the loop runs once per 1 bit."
-I-A0802,Power of two check,unknown,13,Bit Manipulation,Bit Tricks,D03:A1000-0802,,,,
+I-A0802,Power of two check,technique,13,Bit Manipulation,Bit Tricks,D03:A1000-0802,I-L0008|I-L0018|I-L0002,"subtracting one flips the lowest one bit and every zero below it, so a single one bit leaves nothing in common",,"A positive number is a power of two exactly when it has one bit set, which shows as n and (n minus 1) being zero."
 I-A0803,Single number via XOR,technique,13,Bit Manipulation,Bit Tricks,D03:A1000-0803,I-L0058|I-L0033,"xor all the values in one pass and the pairs cancel, leaving the single one",,Find the one item without a partner by xoring every item together: equal pairs cancel to zero and only the lone item is left.
 I-A0804,Single number II,problem,13,Bit Manipulation,Bit Tricks,D03:A1000-0804,,,,
 I-A0805,Single number III,problem,13,Bit Manipulation,Bit Tricks,D03:A1000-0805,,,,
 I-A0806,Missing number via XOR,unknown,13,Bit Manipulation,Bit Tricks,D03:A1000-0806,,,,
-I-A0807,Reverse bits,problem,13,Bit Manipulation,Bit Tricks,D03:A1000-0807,,,,
+I-A0807,Reverse bits,problem,13,Bit Manipulation,Bit Tricks,D03:A1000-0807,I-L0008|I-L0011|I-L0018,"take the lowest bit of the number and push it in from the right of the answer, once per bit place",,"Mirror the bits of a fixed-width number: move the lowest bit of the input onto the answer from the right, once for every bit place."
 I-A0808,Hamming distance,problem,13,Bit Manipulation,Bit Tricks,D03:A1000-0808,,,,
 I-A0809,Subsets via bitmask,technique,13,Bit Manipulation,Bit Tricks,D03:A1000-0809,I-W0030|I-L0011,count from 0 to 2^n minus 1; each number's set bits name the chosen items,,List every subset of n items by counting from 0 to 2^n minus 1 and reading each number's bits as choices.
 I-A0810,Gray code via bits,unknown,13,Bit Manipulation,Bit Tricks,D03:A1000-0810,,,,
@@ -813,7 +813,7 @@ I-A0811,Swap without temp,unknown,13,Bit Manipulation,Bit Tricks,D03:A1000-0811,
 I-A0812,Bitwise AND of range,unknown,13,Bit Manipulation,Bit Tricks,D03:A1000-0812,,,,
 I-A0813,Maximum XOR pair,unknown,13,Bit Manipulation,Bit Tricks,D03:A1000-0813,,,,
 I-A0814,Divide without operator,technique,13,Bit Manipulation,Bit Tricks,D03:A1000-0814,I-L0038|I-L0002|I-L0005,"double the divisor while it still fits, then subtract the doublings back down, largest first",,"Divide using only subtraction and doubling: double the divisor while it fits, then subtract the doublings from largest to smallest, adding up the quotient."
-I-A0815,Add without plus,unknown,13,Bit Manipulation,Bit Tricks,D03:A1000-0815,,,,
+I-A0815,Add without plus,technique,13,Bit Manipulation,Bit Tricks,D03:A1000-0815,I-L0008|I-L0036|I-L0011,xor adds every column without carries and the and shifted left gives the carries; repeat until no carry is left,,"Add two numbers with bit operations only: xor gives the sum without carries, the shifted and gives the carries, and the two are combined again until no carry remains."
 I-A0816,Lowest set bit trick,unknown,13,Bit Manipulation,Bit Tricks,D03:A1000-0816,,,,
 I-A0817,Parity of number,unknown,13,Bit Manipulation,Bit Tricks,D03:A1000-0817,,,,
 I-A0818,Counting bits with DP,unknown,13,Bit Manipulation,Bit Tricks,D03:A1000-0818,,,,

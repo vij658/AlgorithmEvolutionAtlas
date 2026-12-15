@@ -73,7 +73,7 @@ problem_id,idea_id,delta,also_needs,confidence,by
 127,I-A0179,anchor,,high,walk
 132,I-A0454,anchor,,high,duet-job-3
 135,I-A0609,anchor,,high,duet-job-3
-136,I-A0803,anchor,,high,duet-job-3
+136,I-A0803,anchor,,high,walk
 141,I-A0125,anchor,,high,duet-job-3
 142,I-A0126,anchor,,high,walk
 144,I-A0182,anchor,,high,duet-job-3
@@ -98,7 +98,7 @@ problem_id,idea_id,delta,also_needs,confidence,by
 187,I-A0661,anchor,,high,duet-job-3
 188,I-A0504,anchor,,high,duet-job-3
 189,I-A0044,anchor,I-L0004,high,walk
-191,I-A0801,anchor,,high,duet-job-3
+191,I-A0801,anchor,,high,walk
 199,I-A0190,anchor,,high,walk
 201,I-A0812,anchor,,high,duet-job-3
 202,I-A0650,anchor,I-L0003,high,walk
@@ -122,7 +122,7 @@ problem_id,idea_id,delta,also_needs,confidence,by
 227,I-A0146,constraint,,high,duet-job-3
 229,I-A0055,anchor,,high,duet-job-3
 230,I-A0204,anchor,,high,walk
-231,I-A0802,anchor,,high,duet-job-3
+231,I-A0802,anchor,,high,walk
 232,I-A0162,anchor,I-W0006,high,walk-lead
 233,I-A0522,anchor,,medium,duet-job-3
 235,I-A0205,anchor,,high,duet-job-3
@@ -188,7 +188,7 @@ problem_id,idea_id,delta,also_needs,confidence,by
 339,I-A0261,structure,,medium,duet-job-3
 340,I-A0010,anchor,,medium,walk
 341,I-A0187,structure,,medium,duet-job-3
-342,I-A0802,constraint,,high,duet-job-3
+342,I-A0802,constraint,I-L0026,high,walk
 344,I-A0046,anchor,I-L0046,high,walk-lead
 345,I-A0001,constraint,,high,duet-job-3
 346,I-A0168,anchor,I-W0006,medium,walk
@@ -210,7 +210,7 @@ problem_id,idea_id,delta,also_needs,confidence,by
 368,I-A0390,structure,I-W0036,high,walk
 369,I-A0136,constraint,,medium,duet-job-3
 370,I-A0027,anchor,,medium,walk
-371,I-A0815,anchor,,high,duet-job-3
+371,I-A0815,anchor,I-L0006,high,walk
 372,I-A0754,constraint,,high,duet-job-3
 373,I-A0844,constraint,,medium,duet-job-3
 374,I-A0061,anchor,,high,walk
@@ -224,7 +224,7 @@ problem_id,idea_id,delta,also_needs,confidence,by
 386,I-A0739,anchor,,high,duet-job-3
 387,I-A0648,anchor,,high,duet-job-3
 388,I-A0148,structure,,medium,duet-job-3
-389,I-A0803,structure,,high,duet-job-3
+389,I-A0803,structure,I-L0017,high,walk
 390,I-A0962,structure,,low,duet-job-3
 392,I-A0441,constraint,,medium,duet-job-3
 395,I-A0009,constraint,,medium,duet-job-3
@@ -1763,7 +1763,7 @@ problem_id,idea_id,delta,also_needs,confidence,by
 3120,I-A0643,structure,,medium,duet-job-3
 3121,I-A0643,structure,,medium,duet-job-3
 3122,I-A0551,combo,I-A0643,medium,duet-job-3
-3123,I-A0281,combo,I-A0296,high,duet-job-3
+3123,I-A0281,combo,,high,walk
 3125,I-A0816,structure,,medium,duet-job-3
 3128,I-A0643,structure,,medium,duet-job-3
 3129,I-A0551,structure,,medium,duet-job-3
@@ -2374,7 +2374,7 @@ problem_id,idea_id,delta,also_needs,confidence,by
 3924,I-A0288,combo,I-A0071,high,duet-job-3
 3926,I-A0643,combo,I-W0016,low,walk
 3927,I-A0744,structure,,medium,duet-job-3
-3928,I-A0281,structure,,high,duet-job-3
+3928,I-A0281,structure,,low,walk
 3929,I-A0547,combo,I-A0541,high,duet-job-3
 3930,I-A0884,combo,I-A0753,high,duet-job-3
 3932,I-A0061,combo,I-A0753,high,duet-job-3
@@ -2416,7 +2416,7 @@ problem_id,idea_id,delta,also_needs,confidence,by
 3974,I-A0111,structure,,medium,duet-job-3
 3975,I-A0030,structure,,medium,duet-job-3
 3976,I-A0040,constraint,I-L0056,low,walk
-3977,I-A0298,structure,,high,duet-job-3
+3977,I-A0298,structure,,low,walk
 3979,I-A0021,structure,,medium,duet-job-3
 3981,I-A0551,combo,I-A0021,high,duet-job-3
 3983,I-A0551,constraint,,medium,duet-job-3
@@ -2429,7 +2429,7 @@ problem_id,idea_id,delta,also_needs,confidence,by
 3998,I-A0021,structure,I-L0026,low,walk
 3999,I-A0642,constraint,,medium,duet-job-3
 4002,I-A0766,structure,,high,duet-job-3
-4003,I-A0298,structure,,high,duet-job-3
+4003,I-A0298,constraint,I-L0044,low,walk
 4004,I-A0546,combo,I-A0352,medium,duet-job-3
 4005,I-A0643,structure,,low,duet-job-3
 4006,I-A0021,structure,,medium,duet-job-3
@@ -3467,3 +3467,5 @@ problem_id,idea_id,delta,also_needs,confidence,by
 773,I-A0277,structure,,high,walk
 778,I-A0340,anchor,I-L0044,high,walk
 2045,I-A0277,constraint,I-L0004,high,walk
+190,I-A0807,anchor,,high,walk
+476,I-L0008,anchor,I-L0011,high,walk

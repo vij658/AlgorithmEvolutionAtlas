@@ -1,0 +1,13 @@
+# Duet walk session 6, round 4: last of the recent counting problems, then the first lookups in a sorted row
+PROBLEM 3848 | I-A0704 | combo | I-W0001 I-L0027 | medium | guessed from the title: add up the factorials of the digits, then the number is a digitorial permutation when that sum and the number have the same digit counts
+PROBLEM 3889 | I-A0643 | constraint | I-L0017 I-L0002 | low | guessed from the title: count each letter, pair it with its mirror letter (a with z, b with y) and add up how far each pair of counts differs
+PROBLEM 3926 | I-A0643 | combo | I-W0016 | low | guessed from the title: cut the text into words, keep only the words that pass the rule, and count how often each one occurs
+PROBLEM 4007 | I-A0643 | structure | I-A0654 I-L0042 | low | guessed from the title: remember where each height first appears, and the widest fence ends at a later post of the same height
+PROBLEM 4066 | I-L0033 | constraint | I-L0005 I-L0042 | medium | count the equal neighbour pairs, then for each place try copying its left or right neighbour, which only changes the two pairs touching it, and keep the best gain
+PROBLEM 4107 | I-A0643 | constraint | I-L0032 | low | guessed from the title: scan the suffixes from the right keeping letter counts, and test each suffix against the sorting rule using the counts
+PROBLEM 441 | I-W0005 | constraint | I-A0061 | high | the largest k whose sum 1 to k fits in n; search k by halving, or simply take away 1, 2, 3 and so on until the coins run out
+PROBLEM 475 | I-A0062 | combo | I-A0084 I-L0042 | high | sort the heaters; for each house the first heater at or after it and the one before give its nearest distance, and the radius is the largest of these
+PROBLEM 1064 | I-A0062 | constraint | I-L0057 | medium | title only (premium): in a sorted row of distinct values, value minus index never goes down, so search for the first place where it reaches zero
+PROBLEM 1103 | I-L0028 | constraint | I-L0004 | high | hand out 1, 2, 3 candies in turn, person index taken modulo the number of people, and give the last person whatever is left
+PROBLEM 1150 | I-A0062 | constraint | I-L0045 | medium | title only (premium): find the first place holding the target; it is a majority exactly when the place half the length further on still holds it
+PROBLEM 1287 | I-W0015 | constraint | I-L0004 | high | equal values sit together in a sorted row, so the value whose run is longer than a quarter of the length is the answer; checking a place against the one a quarter further on is quicker

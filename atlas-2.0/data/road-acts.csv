@@ -11,7 +11,7 @@ act,title,question,overture
 10,The raffle and the volunteers' office,"How do you halve, cut and count your way through a list of a million gifts, tickets or volunteers instead of walking all of it?","The last act ended with the telethon over and its records tidied: the best few pledges kept, smaller answers stored in tables, a shelf of recent donors kept in order of use. Now the charity has to live with what the night left behind. A million gifts to sort and count, letters to send to the right old addresses, a raffle with a million tickets, a script edited on air, and a sign-up sheet of 200,000 volunteers. The questions arrive one after another, and each first try walks the whole list again, or counts every ticket, or follows every chain to its end. This act is about finding the shape that lets you skip most of the walk: a question that switches once so you can halve, a list cut into pieces or into two stacks, a chain that tells you when it loops, a middle value that settles a whole crowd."
 11,The morning after the raffle,"How do you keep a finger, a window or a mark in place so that each step reuses what the last one learned instead of starting again?","The last act ended with the raffle drawn and the volunteers counted, every question answered by halving, cutting or counting instead of walking the whole list. Now the night is over and the records come back to bite. Donor messages have to be searched for a single word, ticket codes read off a spinning rim, a prize fund split three ways, two rotas laid side by side, a ledger of gifts and refunds, a drum's long run of colours, a year of notes about who knows whom, pledges that arrive faster than anyone can sort them, offices reporting up a tree, and a rota rewritten a million times. Each first try starts again from nothing at every step. This act keeps a finger, a window or a mark in place and lets it remember what the last step learned, so the next step starts where the last one stopped."
 12,Searching & Sorting,What does searching & sorting add to what we already know?,
-13,Array Manipulation (2),What does array manipulation add to what we already know?,
+13,Array Manipulation,What does array manipulation add to what we already know?,
 14,Dynamic Programming,What does dynamic programming add to what we already know?,
 15,Graphs,What does graphs add to what we already know?,
 16,Trees,What does trees add to what we already know?,
@@ -22,9 +22,9 @@ act,title,question,overture
 21,Dynamic Programming (2),What does dynamic programming add to what we already know?,
 22,Dynamic Programming (3),What does dynamic programming add to what we already know?,
 23,Dynamic Programming (4),What does dynamic programming add to what we already know?,
-24,Array Manipulation (3),What does array manipulation add to what we already know?,
+24,Array Manipulation (2),What does array manipulation add to what we already know?,
 25,Dynamic Programming (5),What does dynamic programming add to what we already know?,
-26,Array Manipulation (4),What does array manipulation add to what we already know?,
+26,Array Manipulation (3),What does array manipulation add to what we already know?,
 27,Trees (3),What does trees add to what we already know?,
 28,Trees (4),What does trees add to what we already know?,
 29,Dynamic Programming (6),What does dynamic programming add to what we already know?,

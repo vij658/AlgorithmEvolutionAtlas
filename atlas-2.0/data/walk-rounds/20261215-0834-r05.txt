@@ -1,0 +1,12 @@
+PROBLEM 3008 | I-A0682 | combo | I-A0062 | high | find every place each of the two words occurs with KMP, then for each place of the first, binary search for a place of the second within k
+PROBLEM 3036 | I-A0682 | constraint | I-L0005 | high | turn the array into a row of rises, equals and falls, then count the pattern's occurrences in it with KMP
+PROBLEM 3037 | I-A0682 | structure | I-L0033 | medium | title only (premium): read the stream one bit at a time and move the match length with the KMP table until the whole pattern matches
+PROBLEM 3455 | I-A0682 | combo | I-A0062 | high | split the pattern at its two stars, find each part's occurrences with KMP, and for each middle match pair the closest first part ending before it and last part starting after it
+PROBLEM 4105 | I-A0682 | structure | I-L0004 | low | reasoned from title and tags: count how many copies are needed with a round-up division, then test the joined copies with KMP, using periods to bound the work
+PROBLEM 2223 | I-A0683 | anchor | I-L0025 | high | each suffix's score is its common start with the whole string, which the Z values give; add them all, plus the full length
+PROBLEM 2851 | I-A0787 | combo | I-A0682 | high | count the rotations that turn the start into the target with KMP on the doubled word, then count k-step move sequences with a two-state matrix raised to the k-th power
+PROBLEM 3031 | I-A0683 | constraint | I-L0012 | high | after each multiple of k removed, the word is restored when the rest is a prefix of it, which a Z value at that place shows; stop at the first such time
+PROBLEM 3303 | I-A0683 | structure | I-A0046 | high | Z values from the front and from the back (on the reversed strings) give matching starts and ends; a place works when they cover all but one letter
+PROBLEM 134 | I-L0033 | structure | I-L0025 | high | if total gas is at least total cost a start exists; scan with a running tank and restart just after any place where it goes negative
+PROBLEM 731 | I-A0029 | constraint | I-W0039 | high | keep start and end changes in a sorted map; add a booking, sweep the running count, and undo the booking if the count ever reaches three
+PROBLEM 1419 | I-L0033 | structure | I-L0043 I-L0042 | high | count frogs at each letter of the call; each letter moves one frog to the next stage, a new c needs a frog, and the most active at once is the answer

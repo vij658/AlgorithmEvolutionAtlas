@@ -406,7 +406,7 @@ I-A0404,Subset sum,technique,7,Dynamic Programming,Knapsack Family,D03:A1000-040
 I-A0405,Target sum,problem,7,Dynamic Programming,Knapsack Family,D03:A1000-0405,I-A0404,,,"Put a plus or minus before each number to reach a target: the plus group and the minus group split the total, so count the subsets that add up to half of the total plus the target."
 I-A0406,Last stone weight II,problem,7,Dynamic Programming,Knapsack Family,D03:A1000-0406,I-A0404,,,
 I-A0407,Ones and zeroes,problem,7,Dynamic Programming,Knapsack Family,D03:A1000-0407,I-A0408,,,
-I-A0408,Multi-dimensional knapsack,unknown,7,Dynamic Programming,Knapsack Family,D03:A1000-0408,I-A0401,,,
+I-A0408,Multi-dimensional knapsack,technique,7,Dynamic Programming,Knapsack Family,D03:A1000-0408,I-A0401,,,"A knapsack with two or more limits at once, such as money and coupons: the table has one axis per limit, and each item is skipped or taken on every axis."
 I-A0409,Group knapsack,unknown,7,Dynamic Programming,Knapsack Family,D03:A1000-0409,I-A0401,,,
 I-A0410,Fractional knapsack contrast,unknown,7,Dynamic Programming,Knapsack Family,D03:A1000-0410,I-A0401|I-A0617,splitting items lets a greedy by value per weight win where whole items need DP,,
 I-A0411,Knapsack with reconstruction,unknown,7,Dynamic Programming,Knapsack Family,D03:A1000-0411,I-A0401,,,

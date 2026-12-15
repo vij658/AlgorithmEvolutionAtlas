@@ -1,0 +1,19 @@
+PROBLEM 3004 | I-A0183 | constraint | | low | title only (premium): each subtree returns its size and whether it is all one color
+PROBLEM 3249 | I-A0183 | constraint | | high | each node returns its subtree size; a node is good when all its children's sizes match
+PROBLEM 3319 | I-A0183 | combo | I-W0036 | high | each subtree returns its size if perfect, else marks it not perfect; sort the perfect sizes and take the kth largest
+PROBLEM 3331 | I-A0261 | structure | I-A0654 | medium | DFS keeping, for each letter, the deepest ancestor with that letter on the path; reattach each node there, then count sizes
+PROBLEM 3593 | I-A0183 | structure | I-L0042 | medium | each child returns its largest path cost; the node counts children below the largest, each needing one increment
+PROBLEM 3997 | I-A0227 | constraint | | low | new problem known only from its title and tags: count nodes that beat every node on some path, like counting good nodes
+PROBLEM 315 | I-A0109 | anchor | | high | merge sort counting, or a Fenwick tree over values from the right
+PROBLEM 127 | I-A0179 | anchor | | high | BFS over words changing one letter at a time
+PROBLEM 286 | I-A0278 | anchor | | low | title only (premium): BFS from all gates at once
+PROBLEM 310 | I-A0313 | anchor | | high | peel leaves layer by layer; the last one or two nodes are the centers
+PROBLEM 314 | I-A0188 | anchor | I-A0184 | low | title only (premium): level order with column numbers
+PROBLEM 513 | I-A0184 | constraint | | high | level order; the first node of the last level
+MEANS I-A0313 | The roots that give a tree its smallest height: remove the leaves layer by layer, and the one or two nodes left last are the centers.
+KIND I-A0109 | problem
+KIND I-A0179 | problem
+KIND I-A0278 | technique
+MEANS I-A0109 | For each item, how many later items are smaller: count while merge sorting, or add items from the right into a Fenwick tree over values.
+MEANS I-A0179 | The fewest one-letter changes from one word to another through a word list: BFS where each word links to words one letter away.
+MEANS I-A0278 | BFS that starts from many sources at once by putting them all in the queue first, so each cell learns its distance to the nearest source.

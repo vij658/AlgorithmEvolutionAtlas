@@ -107,7 +107,7 @@ I-A0105,Kth smallest pair distance,unknown,2,Searching & Sorting,Selection & Ord
 I-A0106,Median maintenance with two heaps,unknown,2,Searching & Sorting,Selection & Order Statistics,D03:A1000-0106,,,I-A0873,Median maintenance with two heaps and two-heap median are the same technique; kept the heap entry
 I-A0107,Count inversions with merge sort,technique,2,Searching & Sorting,Selection & Order Statistics,D03:A1000-0107,I-A0084,,,"Count the pairs that are out of order by merge sort: while merging, each item taken from the right half jumps over every item still waiting in the left half."
 I-A0108,Reverse pairs,problem,2,Searching & Sorting,Selection & Order Statistics,D03:A1000-0108,I-A0107,,,
-I-A0109,Count smaller numbers after self,unknown,2,Searching & Sorting,Selection & Order Statistics,D03:A1000-0109,I-A0107,,,
+I-A0109,Count smaller numbers after self,problem,2,Searching & Sorting,Selection & Order Statistics,D03:A1000-0109,I-A0107,,,"For each item, how many later items are smaller: count while merge sorting, or add items from the right into a Fenwick tree over values."
 I-A0110,Merge K sorted arrays,unknown,2,Searching & Sorting,Selection & Order Statistics,D03:A1000-0110,I-A0019|I-A0861,hold each array's next item in a min-heap and keep popping the smallest,,
 I-A0111,Sort by custom comparator,technique,2,Searching & Sorting,Selection & Order Statistics,D03:A1000-0111,I-A0084|I-L0023,"the sort asks the rule, not the plain compare, which of two items goes first; a transitive rule keeps the result well defined",,"Sort with your own rule for which of two items comes first; the rule must be consistent, so if a beats b and b beats c then a beats c."
 I-A0112,Largest number by concatenation,technique,2,Searching & Sorting,Selection & Order Statistics,D03:A1000-0112,I-A0111,,,Join numbers into the largest number by sorting with the rule: a goes before b when a written before b gives the bigger result.
@@ -177,7 +177,7 @@ I-A0175,Deque palindrome checker,unknown,4,Stacks & Queues,Queues & Deques,D03:A
 I-A0176,Josephus queue simulation,unknown,4,Stacks & Queues,Queues & Deques,D03:A1000-0176,,,,
 I-A0177,Generate binary numbers with queue,unknown,4,Stacks & Queues,Queues & Deques,D03:A1000-0177,I-A0161,,,
 I-A0178,Perfect squares BFS,unknown,4,Stacks & Queues,Queues & Deques,D03:A1000-0178,I-A0277,,,
-I-A0179,Word ladder BFS,unknown,4,Stacks & Queues,Queues & Deques,D03:A1000-0179,I-A0277,,,
+I-A0179,Word ladder BFS,problem,4,Stacks & Queues,Queues & Deques,D03:A1000-0179,I-A0277,,,The fewest one-letter changes from one word to another through a word list: BFS where each word links to words one letter away.
 I-A0180,Open the lock BFS,unknown,4,Stacks & Queues,Queues & Deques,D03:A1000-0180,I-A0277,,,
 I-A0181,Inorder traversal,technique,5,Trees,Tree Traversals & Recursion,D03:A1000-0181,I-W0017|I-L0050,"recurse into the left child, visit the node, then recurse into the right child",,"Visit a tree's left part, then the node itself, then the right part; in a search tree this lists the items in sorted order."
 I-A0182,Preorder traversal,technique,5,Trees,Tree Traversals & Recursion,D03:A1000-0182,I-W0017|I-L0050,"visit the node first, then its left part, then its right part",,"Visit a tree node by node: first the node itself, then its left part, then its right part, each the same way."
@@ -276,7 +276,7 @@ I-A0274,Pacific Atlantic water flow,problem,6,Graphs,Graph Traversal,D03:A1000-0
 I-A0275,Course schedule detection,problem,6,Graphs,Graph Traversal,D03:A1000-0275,I-A0270,,,"Whether every course can be finished: the prerequisite graph must have no cycle, checked by DFS colours or by Kahn's order."
 I-A0276,Word ladder graph,unknown,6,Graphs,Graph Traversal,D03:A1000-0276,I-A0277,,,
 I-A0277,Shortest path in unweighted graph,technique,6,Graphs,Graph Traversal,D03:A1000-0277,I-A0263,,,"When every edge costs the same, breadth-first search reaches each node first by a shortest path, so its layer number is its distance."
-I-A0278,Multi-source BFS,unknown,6,Graphs,Graph Traversal,D03:A1000-0278,I-A0263,,,
+I-A0278,Multi-source BFS,technique,6,Graphs,Graph Traversal,D03:A1000-0278,I-A0263,,,"BFS that starts from many sources at once by putting them all in the queue first, so each cell learns its distance to the nearest source."
 I-A0279,Bidirectional BFS,unknown,6,Graphs,Graph Traversal,D03:A1000-0279,I-A0277,,,
 I-A0280,Grid DFS with visited set,technique,6,Graphs,Graph Traversal,D03:A1000-0280,I-A0261|I-L0044|I-L0045,"the neighbours of a cell are the cells beside it, found by index arithmetic on its row and column",,"Depth-first search on a grid: the neighbours of a cell are the cells beside it, and a table of marks stops any cell being entered twice."
 I-A0281,Dijkstra with heap,technique,6,Graphs,Shortest Paths,D03:A1000-0281,I-A0277|I-A0861,"Settle nodes in order of distance, using a min-heap to pick the closest unsettled node",,"Shortest distances when edges have costs: always settle the unsettled node with the smallest distance so far, taken from a heap, then improve its neighbours."
@@ -311,7 +311,7 @@ I-A0309,Cycle detection via toposort,unknown,6,Graphs,Topological Sort & DAGs,D0
 I-A0310,Lexicographically smallest topological order,unknown,6,Graphs,Topological Sort & DAGs,D03:A1000-0310,I-A0301|I-A0861,Swap Kahn's queue for a min-heap so the smallest ready node always leaves first,,
 I-A0311,All topological orders,unknown,6,Graphs,Topological Sort & DAGs,D03:A1000-0311,I-A0301|I-A0563,try every node with no remaining inputs in turn and undo the in-degree changes on the way back,,
 I-A0312,Sequence reconstruction,problem,6,Graphs,Topological Sort & DAGs,D03:A1000-0312,I-A0301,,,
-I-A0313,Minimum height trees,problem,6,Graphs,Topological Sort & DAGs,D03:A1000-0313,I-A0301,,,
+I-A0313,Minimum height trees,problem,6,Graphs,Topological Sort & DAGs,D03:A1000-0313,I-A0301,,,"The roots that give a tree its smallest height: remove the leaves layer by layer, and the one or two nodes left last are the centers."
 I-A0314,Task ordering with dependencies,unknown,6,Graphs,Topological Sort & DAGs,D03:A1000-0314,I-A0301,,,
 I-A0315,Eventual safe states,problem,6,Graphs,Topological Sort & DAGs,D03:A1000-0315,I-A0270,,,"Nodes from which every path ends at a dead end: drop nodes with no way out again and again, or find the nodes that cannot reach a cycle."
 I-A0316,Counting paths in DAG,unknown,6,Graphs,Topological Sort & DAGs,D03:A1000-0316,I-A0301,,,

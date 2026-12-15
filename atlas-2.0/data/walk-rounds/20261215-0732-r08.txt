@@ -1,0 +1,12 @@
+PROBLEM 2944 | I-L0056 | combo | I-A0012 | high | the cheapest way to have fruit i bought adds its price to the cheapest state among the fruits it gives free; a deque of minimums makes it linear
+PROBLEM 2976 | I-A0285 | structure | I-L0001 | high | Floyd-Warshall over the 26 letters, then add the cheapest change for every place
+PROBLEM 2979 | I-A0392 | structure | | medium | title only (premium): mark which totals two prices can reach and take the largest one left out; for two primes it is their product minus both
+PROBLEM 3020 | I-A0643 | combo | I-L0003 | high | count each value, then follow x, x squared and so on while two copies exist; ones are counted on their own
+PROBLEM 3101 | I-W0015 | constraint | I-L0001 | high | the length of the alternating run ending at each place is how many such subarrays end there
+PROBLEM 3122 | I-L0056 | combo | I-A0643 | high | count each digit per column; the cheapest cost for each column and digit avoids the digit chosen for the column before
+PROBLEM 3129 | I-L0056 | combo | I-L0030 | high | count arrays by zeros used, ones used and the last value, never letting a run pass the limit
+PROBLEM 3135 | I-A0442 | structure | | medium | title only (premium): keep the longest common stretch and cut the rest from both ends; binary search with rolling hashes is the faster way
+PROBLEM 3144 | I-A0395 | structure | I-A0643 | high | the fewest pieces for each prefix, ending on a piece where every present letter has the same count
+PROBLEM 3148 | I-W0029 | structure | I-L0044 | high | a path score telescopes to the last value minus the first, so keep the smallest value above or to the left of each cell
+PROBLEM 3176 | I-A0390 | constraint | | high | the longest subsequence ending at each item with j changes so far, from earlier items with the same or another value
+PROBLEM 3183 | I-A0415 | constraint | | medium | title only (premium): count ways with the unlimited coins, then add the ways that use the limited coin zero, one or two times

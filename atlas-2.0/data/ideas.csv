@@ -296,7 +296,7 @@ I-A0294,Swim in rising water,problem,6,Graphs,Shortest Paths,D03:A1000-0294,I-A0
 I-A0295,Bidirectional Dijkstra,unknown,6,Graphs,Shortest Paths,D03:A1000-0295,I-A0281|I-A0279,Run Dijkstra from both ends and stop once the two settled sets meet,,
 I-A0296,Shortest path in DAG,unknown,6,Graphs,Shortest Paths,D03:A1000-0296,I-A0301,,,
 I-A0297,K shortest paths (Yen),unknown,6,Graphs,Shortest Paths,D03:A1000-0297,I-A0281,,,
-I-A0298,Shortest path with extra state,unknown,6,Graphs,Shortest Paths,D03:A1000-0298,I-A0281,,,
+I-A0298,Shortest path with extra state,technique,6,Graphs,Shortest Paths,D03:A1000-0298,I-A0281,,,"A shortest path where the place alone is not enough: search over (place, extra fact) pairs, such as keys held or the last move, so each pair is visited once."
 I-A0299,Minimum cost path with fuel,unknown,6,Graphs,Shortest Paths,D03:A1000-0299,I-A0298,,,
 I-A0300,Reachability by transitive closure,unknown,6,Graphs,Shortest Paths,D03:A1000-0300,I-A0285,,,
 I-A0301,Kahn's algorithm,unknown,6,Graphs,Topological Sort & DAGs,D03:A1000-0301,I-A0161,,,

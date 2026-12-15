@@ -171,3 +171,180 @@ I-A0177,I-A0161,
 I-A0178,I-A0161,
 I-A0179,I-A0161,
 I-A0180,I-A0161,
+I-A0181,,
+I-A0182,,
+I-A0183,,
+I-A0184,I-A0161,
+I-A0185,I-A0184,
+I-A0186,I-A0181,
+I-A0187,I-A0181,
+I-A0188,I-A0184,
+I-A0189,I-A0182,
+I-A0190,I-A0184,
+I-A0191,,
+I-A0192,I-A0191,
+I-A0193,I-A0191,
+I-A0194,,
+I-A0195,I-A0196,
+I-A0196,,
+I-A0197,I-A0196,
+I-A0198,,
+I-A0199,I-A0198|I-A0022,"Keep prefix-sum counts along the current root path, removing each count when the walk backtracks"
+I-A0200,I-A0193,
+I-A0201,,
+I-A0202,I-A0201|I-A0206,"A node with two children is replaced by its inorder successor, which is then removed"
+I-A0203,I-A0201,
+I-A0204,I-A0181|I-A0201,"Inorder walk of a BST yields keys in sorted order, so stop at the kth"
+I-A0205,I-A0201,
+I-A0206,I-A0181|I-A0201,"Successor is the next inorder key, found by descending with comparisons"
+I-A0207,I-A0201,
+I-A0208,I-A0181|I-A0182,Preorder names the root; its spot in inorder splits left and right subtrees
+I-A0209,I-A0181|I-A0183,Postorder names the root last; its spot in inorder splits the subtrees
+I-A0210,I-A0182|I-A0201,"Consume preorder keys once, using value bounds to decide where each subtree ends"
+I-A0211,I-A0182,
+I-A0212,I-A0203,
+I-A0213,I-A0187|I-A0201,Keep a stack of left-spine nodes to hand out BST keys in sorted order lazily
+I-A0214,I-A0213|I-A0001,Forward and reverse BST iterators act as two pointers over the sorted keys
+I-A0215,I-A0201,
+I-A0216,I-A0201,
+I-A0217,I-A0201|I-A0527,Each root choice splits the keys into two sides whose counts multiply
+I-A0218,I-A0201,
+I-A0219,I-A0182,
+I-A0220,I-A0181|I-A0201,"Reverse inorder visits keys from largest down, carrying a running sum"
+I-A0221,I-A0183,
+I-A0222,I-A0221,
+I-A0223,I-A0221|I-A0237|I-A0886,"The LCA is the shallowest node between the two first visits in the Euler tour, found by range minimum"
+I-A0224,I-A0383|I-A0183,"Each node returns its best total with and without itself robbed, combined bottom-up"
+I-A0225,I-A0193,
+I-A0226,I-A0193|I-A0277,A BFS from any node ends at a diameter endpoint; a second BFS from there measures it
+I-A0227,I-A0182,
+I-A0228,I-A0198,
+I-A0229,I-A0224,
+I-A0230,I-A0183,
+I-A0231,I-A0183,
+I-A0232,I-A0231,
+I-A0233,I-A0183,
+I-A0234,I-A0233,
+I-A0235,I-A0183,
+I-A0236,I-A0183|I-A0662,"Hash each subtree from the sorted hashes of its children, working bottom-up"
+I-A0237,I-A0182,
+I-A0238,I-A0235|I-A0252,"Each heavy chain is a contiguous range in a segment tree, so a path is a few range queries"
+I-A0239,I-A0401|I-A0183,"Merge the children's knapsack tables at each node, bounded by subtree sizes"
+I-A0240,I-A0193,
+I-A0241,I-A0201|I-A0202,"After an insert or delete, rotate wherever two subtree heights differ by more than one"
+I-A0242,I-A0241|I-A0247,Encode 2-3 nodes as colored binary nodes and repair color rules with rotations
+I-A0243,I-A0201|I-A0861,"Keys keep BST order while random priorities keep heap order, restored by rotations"
+I-A0244,I-A0241,
+I-A0245,I-A0247,
+I-A0246,I-A0245,
+I-A0247,I-A0201,
+I-A0248,I-A0201|I-A0207,"When a subtree grows too lopsided, rebuild it as a perfectly balanced BST"
+I-A0249,I-A0061,
+I-A0250,I-A0241|I-A0204,Store subtree sizes in a balanced BST so rank and select take logarithmic time
+I-A0251,I-A0201,
+I-A0252,I-A0021|I-A0821,Halve the range recursively and store each half's aggregate in a node
+I-A0253,I-A0252|I-A0027,Hold range updates as pending tags on nodes and push them down only when visited
+I-A0254,I-A0252|I-A0084,"Each segment node keeps its range sorted, built by merging its two children"
+I-A0255,I-A0252,
+I-A0259,I-A0201,
+I-A0260,I-A0821,
+I-A0261,,
+I-A0262,I-A0261,
+I-A0263,I-A0161,
+I-A0264,I-A0261,
+I-A0265,I-A0280|I-A0264,Each unvisited land cell starts one grid search that marks a whole island
+I-A0266,I-A0280,
+I-A0267,I-A0261,
+I-A0268,I-A0261,
+I-A0269,I-A0261,
+I-A0270,I-A0261,
+I-A0271,I-A0261,
+I-A0272,I-A0261,
+I-A0273,I-A0280,
+I-A0274,I-A0280,
+I-A0275,I-A0270,
+I-A0276,I-A0277,
+I-A0277,I-A0263,
+I-A0278,I-A0263,
+I-A0279,I-A0277,
+I-A0280,I-A0261,
+I-A0281,I-A0277|I-A0861,"Settle nodes in order of distance, using a min-heap to pick the closest unsettled node"
+I-A0282,I-A0281,
+I-A0283,,
+I-A0284,I-A0283|I-A0161,"Relax edges only out of nodes whose distance just dropped, kept in a queue"
+I-A0285,,
+I-A0286,I-A0283|I-A0281,Bellman-Ford potentials reweight every edge to nonnegative so Dijkstra can run from each source
+I-A0287,I-A0281,
+I-A0288,I-A0263,
+I-A0289,I-A0281|I-A0876,"With small integer weights, buckets indexed by distance replace the heap"
+I-A0290,I-A0283,
+I-A0291,I-A0283,
+I-A0292,I-A0281,
+I-A0293,I-A0282,
+I-A0294,I-A0282,
+I-A0295,I-A0281|I-A0279,Run Dijkstra from both ends and stop once the two settled sets meet
+I-A0296,I-A0301,
+I-A0297,I-A0281,
+I-A0298,I-A0281,
+I-A0299,I-A0298,
+I-A0300,I-A0285,
+I-A0301,I-A0161,
+I-A0302,I-A0261,
+I-A0303,I-A0301,
+I-A0304,I-A0301,
+I-A0305,I-A0301,
+I-A0306,I-A0296,
+I-A0307,I-A0301,
+I-A0308,I-A0306,
+I-A0309,I-A0301,
+I-A0310,I-A0301|I-A0861,Swap Kahn's queue for a min-heap so the smallest ready node always leaves first
+I-A0311,I-A0301|I-A0563,"Branch on every ready node in turn, restoring in-degrees when the search backs up"
+I-A0312,I-A0301,
+I-A0313,I-A0301,
+I-A0314,I-A0301,
+I-A0315,I-A0270,
+I-A0316,I-A0301,
+I-A0317,I-A0300,
+I-A0318,I-A0341,
+I-A0319,I-A0301,
+I-A0320,I-A0307,
+I-A0321,,
+I-A0322,I-A0321,
+I-A0323,I-A0321|I-A0111,"Take edges from lightest up, skipping any whose ends union-find already joins"
+I-A0324,I-A0861,
+I-A0325,I-A0321,
+I-A0326,I-A0321,
+I-A0327,I-A0321|I-A0641,A hash map from each email to its owner lets union-find join accounts that share one
+I-A0328,I-A0264,
+I-A0329,I-A0338|I-A0252,"Put each edge's lifetime on a segment tree over time and walk it, undoing unions on return"
+I-A0330,I-A0321,
+I-A0331,I-A0324,
+I-A0332,I-A0323,
+I-A0333,I-A0321,
+I-A0334,I-A0321,
+I-A0335,I-A0261,
+I-A0336,I-A0261,
+I-A0337,I-A0323|I-A0222,"Try each unused edge, dropping the heaviest tree edge on its path found by binary lifting"
+I-A0338,I-A0322,
+I-A0339,I-A0321|I-A0747,"Union each number with its prime factors, then measure the largest set"
+I-A0340,I-A0321,
+I-A0341,I-A0261|I-A0302,DFS the reversed graph in decreasing finish order; each new start peels off one component
+I-A0342,I-A0261,
+I-A0343,I-A0341,
+I-A0344,I-A0271,
+I-A0345,I-A0344|I-A0277,"Always augment along a shortest residual path found by BFS, which bounds the rounds"
+I-A0346,I-A0344|I-A0263,Build a BFS level graph and push a blocking flow through it each phase
+I-A0347,I-A0344,
+I-A0348,I-A0344,
+I-A0349,I-A0261|I-A0268,"From each free left node, search alternating paths and flip them when a free right node appears"
+I-A0350,I-A0349|I-A0263,Use a BFS layering to find many shortest augmenting paths in each phase
+I-A0351,I-A0349,
+I-A0352,I-A0344|I-A0283,"Augment along the cheapest residual path each time, found with Bellman-Ford or potentials"
+I-A0353,I-A0344,
+I-A0354,I-A0344,
+I-A0355,I-A0354,
+I-A0356,I-A0348,
+I-A0357,I-A0348,
+I-A0358,I-A0324,
+I-A0359,I-A0261,
+I-A0360,I-A0359|I-A0285,"Duplicate shortest paths between paired odd-degree nodes, then walk an Euler tour"

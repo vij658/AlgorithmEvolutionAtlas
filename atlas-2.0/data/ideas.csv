@@ -26,7 +26,7 @@ I-A0024,Subarray sum divisible by K,problem,1,Array Manipulation,Prefix Sums & I
 I-A0025,Range sum query immutable,problem,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0025,I-A0021,,,
 I-A0026,2D prefix sum,technique,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0026,I-A0021|I-L0044,"the corner total is the cell plus the total above plus the total to the left minus the overlap counted twice, and a rectangle is read back the same way",,"Store at each cell the total of the rectangle from the top-left corner to it, so any rectangle's total comes from four stored corners."
 I-A0027,Difference array range update,technique,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0027,I-A0021,,,Add a value to a whole stretch in one step by adding it at the stretch's start and taking it away just past its end; a running total afterwards rebuilds the row.
-I-A0028,Car pooling via difference array,unknown,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0028,I-A0027,,,
+I-A0028,Car pooling via difference array,problem,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0028,I-A0027,,,"Can a car with fixed seats carry every trip: add each trip's riders over its stretch with a difference array, and check that the running total never goes past the seats."
 I-A0029,Meeting rooms sweep line,unknown,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0029,I-A0027|I-A0111,sort start and end events by time and keep a running count of open meetings,,
 I-A0030,Merge intervals,problem,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0030,,,,
 I-A0031,Insert interval,problem,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0031,I-A0030,,,

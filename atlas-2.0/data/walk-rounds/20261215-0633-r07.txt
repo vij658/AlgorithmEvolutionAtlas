@@ -1,0 +1,15 @@
+# Round 7: difference arrays for trips and target differences, sorted order from a search tree, and the read-and-write fingers.
+MEANS I-A0028 | Can a car with fixed seats carry every trip: add each trip's riders over its stretch with a difference array, and check that the running total never goes past the seats.
+KIND I-A0028 | problem
+PROBLEM 1094 | I-A0028 | anchor | | high | riders join at the pickup and leave at the drop-off; the running total over the stops must stay within the seats
+PROBLEM 1109 | I-A0027 | anchor | | high | each booking adds its seats at its first flight and takes them away after its last; a running total gives every flight
+PROBLEM 3015 | I-W0003 | constraint | I-L0042 | high | the row is short, so for every pair of houses take the smaller of the straight distance and the two ways through the extra street, and count each distance
+PROBLEM 3224 | I-A0027 | constraint | I-L0005 | high | each pair costs nothing at its own difference, one change up to the largest difference one change can reach, and two beyond; add these stretches over all target differences and take the smallest
+PROBLEM 783 | I-A0181 | constraint | I-L0042 | high | in order the keys of a search tree come out sorted, so the smallest gap is between neighbours; keep the previous key and the best gap
+PROBLEM 1314 | I-A0026 | constraint | I-L0045 | high | each block total is a rectangle total from the 2D running table, with its corners clipped to the grid
+PROBLEM 1504 | I-A0152 | constraint | I-L0044 I-L0042 | medium | heights of ones stand on each row as a bar chart; for each cell walk left keeping the lowest bar, adding it to the count; a monotonic stack does the same in one pass
+PROBLEM 26 | I-A0003 | anchor | | high | the read finger passes every item, and the write finger keeps it only when it differs from the last kept one
+PROBLEM 27 | I-A0004 | constraint | | high | the read finger passes every item and the write finger keeps those that are not the given value; what is left past it does not matter
+PROBLEM 283 | I-A0004 | anchor | | high | write each non-zero at the write finger in order, then fill the rest with zeros
+PROBLEM 633 | I-A0001 | structure | I-L0003 I-A0781 | high | one finger at zero and one at the square root of c, moved by whether the sum of their squares is too small or too big
+PROBLEM 653 | I-A0214 | anchor | I-A0181 | high | the keys of a search tree in order are sorted, so two fingers from both ends find the pair; a set of keys seen on one traversal also works

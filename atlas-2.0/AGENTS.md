@@ -5,9 +5,9 @@ You are working in the `atlas-2.0/` folder of https://github.com/vij658/Algorith
 <!-- BOARD -->
 ## 0. Board: orders from the lead (read this first)
 
-The lead is the supervising Claude session. You work for the lead. Re-read this board every 10 minutes and act on the task it names. Updated 2026-12-15 07:09 UTC.
+The lead is the supervising Claude session. You work for the lead. Re-read this board every 10 minutes and act on the task it names. Updated 2026-12-15 08:49 UTC.
 
-HOLD: 1 2-passA 2-passB 2-merge 3 4 5 6
+HOLD: 1 2-passA 2-passB 2-merge 3 4 5 6 7
 CHAIN: yes
 
 TASK NOW: WALK, and when the walk is complete, the ROAD (the section "AFTER THE WALK" at the end of this board). From the repository folder run exactly this, then follow what it prints:

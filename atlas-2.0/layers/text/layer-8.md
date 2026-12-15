@@ -176,4 +176,4 @@ Layer 8 carries 57 problems. Many are searches with an extra fact in the state, 
 
 ## Where it leads
 
-Layer 9 is the last and smallest layer. Dijkstra on a grid learns to price a path by its steepest step, the falling path learns to avoid the column just used, wildcard matching grows into regular expressions where a star repeats the mark before it, and the longest palindromic subsequence leads to counting distinct palindromes and to the fewest insertions that make a palindrome.
+Layer 9 is the last and smallest layer. Dijkstra on a grid learns to price a path by its steepest step, the falling path is read back to name the columns of one cheapest fall, wildcard matching grows into regular expressions where a star repeats the mark before it, and the longest palindromic subsequence leads to counting distinct palindromes and to the fewest insertions that make a palindrome.

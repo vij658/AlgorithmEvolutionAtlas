@@ -1,0 +1,14 @@
+MEANS I-A0457 | Fewest letters to add so a string reads the same both ways: its length minus the longest palindromic subsequence, found by a table over stretches.
+KIND I-A0457 | technique
+PROBLEM 1307 | I-W0027 | combo | I-L0037 | high | give letters digits column by column from the right, carrying as in written addition, with no leading zeros
+PROBLEM 1312 | I-A0457 | anchor | I-L0056 | high | the length minus the longest palindromic subsequence, by a table over stretches
+PROBLEM 1320 | I-L0056 | combo | I-L0061 I-L0045 | high | table over position and where the free finger rests; a letter's place on the keyboard comes from division
+PROBLEM 1330 | I-L0042 | combo | I-L0005 | medium | the gain from a middle reversal is twice the smallest pair maximum minus the largest pair minimum; check ends apart
+PROBLEM 1335 | I-L0056 | combo | I-L0042 | high | table over days and jobs done; each day takes a final run of jobs costing that run's maximum
+PROBLEM 1345 | I-A0277 | combo | I-A0654 | high | breadth-first search where a place links to its neighbours and to equal values, clearing each value's list once used
+PROBLEM 1349 | I-A0560 | anchor | I-W0030 | high | each row's seating as bits, kept only if no two sit side by side and no one sits diagonally behind the row before
+PROBLEM 1359 | I-W0001 | combo | I-L0030 | high | adding the i-th order gives i times (2i minus 1) new places, so multiply these step by step mod the prime
+PROBLEM 1363 | I-L0030 | combo | I-A0090 | high | count digits; if the sum's remainder is off, drop the smallest one or two digits that fix it, then write largest first
+PROBLEM 1388 | I-A0384 | constraint | I-L0056 | high | pick a third of the slices with no two neighbours on a circle, solving the row twice without the first or the last
+PROBLEM 1406 | I-A0514 | combo | I-A0511 | high | from each place the best lead the mover can get by taking one, two or three, saved from the back
+PROBLEM 1416 | I-A0386 | constraint | I-L0030 | high | like decoding, but a place can be reached from any earlier start whose number has no leading zero and is at most k

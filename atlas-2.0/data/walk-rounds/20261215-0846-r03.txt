@@ -1,0 +1,16 @@
+MEANS I-A0192 | The fewest nodes on a path from the root down to a leaf: search level by level and stop at the first leaf found.
+KIND I-A0192 | problem
+MEANS I-A0506 | Most profit when you may buy and sell as often as you like: add up every rise from one day to the next.
+KIND I-A0506 | problem
+PROBLEM 24 | I-A0123 | constraint | I-L0049 | high | reverse in groups of two: relink each pair and stitch it to the pair before
+PROBLEM 38 | I-W0015 | anchor | I-L0028 | high | read each term as runs of equal digits and write the run's length then its digit, step after step
+PROBLEM 58 | I-L0032 | anchor | I-L0012 | high | scan from the end, skip trailing spaces, then count letters until a space
+PROBLEM 83 | I-L0049 | anchor | I-L0005 | high | walk the sorted list and unlink the next node while it equals the current one
+PROBLEM 88 | I-A0019 | anchor | I-L0045 | high | fill from the back with the larger of the two last items so nothing is overwritten
+PROBLEM 111 | I-A0192 | anchor | I-A0263 | high | level by level search that stops at the first leaf
+PROBLEM 112 | I-A0198 | anchor | I-L0002 | high | go down subtracting each node's value and check for zero at a leaf
+PROBLEM 122 | I-A0506 | anchor | I-L0033 | high | add every day-to-day rise
+PROBLEM 157 | I-L0028 | anchor | I-L0011 | medium | title only (premium): call the four-character reader again and copy what it gives until n characters or the end
+PROBLEM 165 | I-L0032 | anchor | I-L0005 | high | split on dots and compare the numbers part by part, treating missing parts as zero
+PROBLEM 168 | I-L0018 | constraint | I-L0004 | high | base 26 with no zero: take one away before each divide with remainder
+PROBLEM 170 | I-A0641 | structure | I-A0643 | medium | title only (premium): store counts of added numbers; a lookup checks each stored value's partner, allowing a pair of equal values only with count two

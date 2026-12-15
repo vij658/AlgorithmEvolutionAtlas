@@ -1,0 +1,15 @@
+DECOMPOSE I-A0766 | I-A0761 | lay the n like items in a row and choose where the k-1 dividers go among the n+k-1 places, one binomial coefficient
+MEANS I-A0766 | Count the ways to share n like items among k boxes: line up the items with k-1 dividers and choose the dividers' places.
+KIND I-A0766 | technique
+PROBLEM 3886 | I-A0021 | combo | I-A0741 | low | new problem known only from its title and tags: running sums checked against divisibility at each split
+PROBLEM 3953 | I-L0056 | combo | I-A0741 | low | new problem known only from its title and tags: a table that tracks gcd values with inclusion and exclusion over divisors
+PROBLEM 4037 | I-A0021 | combo | I-A0744 | low | new problem known only from its title and tags: running sums from both sides checked at each split, larger limits than version I
+PROBLEM 1283 | I-A0071 | constraint | | high | binary search on the divisor; each try adds the rounded-up quotients and compares with the threshold
+PROBLEM 1467 | I-W0027 | combo | I-A0761 | high | backtrack over how many balls of each colour go to the first box, weighting each split by binomial coefficients and checking equal totals and distinct counts
+PROBLEM 1643 | I-A0761 | structure | | high | at each step, the number of paths starting with a right move is a binomial coefficient; compare k with it to choose the move
+PROBLEM 1735 | I-A0766 | combo | I-A0747 | high | factor k and share each prime's power among the n places by stars and bars, then multiply across primes
+PROBLEM 2262 | I-L0033 | structure | I-L0043 | high | each letter adds to the substrings that start after its last earlier copy and end at or after it; keep last positions in a 26-box table
+PROBLEM 2338 | I-A0766 | combo | I-L0056, I-A0747 | high | for each end value, the chain of divisions shares out its prime powers among the n places by stars and bars; add over all end values
+PROBLEM 2354 | I-A0801 | combo | I-A0643, I-A0021 | high | count distinct values by their number of set bits; a pair is excellent when the two bit counts add to at least k, counted with running sums
+PROBLEM 2376 | I-A0523 | anchor | | high | count numbers up to n with all digits different, place by place from the unused digits
+PROBLEM 2514 | I-A0751 | combo | I-A0643 | high | each word gives its length factorial over its letter-count factorials; multiply them using modular inverses

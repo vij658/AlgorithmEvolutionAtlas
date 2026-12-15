@@ -1,0 +1,12 @@
+PROBLEM 3398 | I-A0071 | combo | I-W0015 | high | binary search the longest allowed run; a run of length m needs m divided by one more than the limit flips, and a limit of one is checked against the two alternating patterns
+PROBLEM 3399 | I-A0071 | combo | I-W0015 | high | the same binary search on the run limit as the first version, counting flips per run, with the limit of one handled by the alternating patterns
+PROBLEM 3406 | I-L0042 | structure | I-L0005 | medium | title only (premium): find the largest suffix with two rival starts, then cut it to the longest length one friend's piece may have
+PROBLEM 3410 | I-A0252 | combo | I-A0040 | high | a segment tree keeps the best subarray sum of each range; for each distinct value set its places to zero, read the root, and put them back
+PROBLEM 3449 | I-A0071 | combo | I-W0012 | medium | binary search the smallest score; walk left to right, paying back-and-forth moves so each place collects enough visits, and check the moves stay within m
+PROBLEM 3464 | I-A0076 | structure | I-W0036 I-A0062 | high | unroll the square's border into one line, sort the points, binary search the gap, and check each guess by greedily picking points with binary search jumps around the loop
+PROBLEM 3474 | I-A0683 | combo | I-L0028 | medium | place the second word wherever a T asks for it, checking overlaps agree, fill the free spots with a, then for each F window that matches, change its last free spot to b
+PROBLEM 3480 | I-A0039 | structure | I-L0042 | medium | for each right end keep the two latest left bounds set by conflicting pairs; count subarrays with the latest, and credit the gain to its pair if it were removed
+PROBLEM 3495 | I-A0021 | structure | I-W0012 I-L0018 | high | a number needs as many steps as its base-four length; sum those over each range by power-of-four blocks, then two at a time gives half the total rounded up
+PROBLEM 3501 | I-A0886 | combo | I-W0015 | medium | split the string into runs; for each query trim the cut runs at the ends and read the best pair of neighbouring zero runs inside with a sparse table
+PROBLEM 3506 | I-W0037 | structure | I-L0042 | medium | title only (premium): like building a code tree, keep times in a priority queue and repeatedly merge the two smallest into the larger plus the split time
+PROBLEM 3518 | I-A0643 | combo | I-A0761 I-W0035 | high | count the letters of half the word; build the half from the left, choosing at each place the smallest letter whose count of arrangements left still reaches k, then mirror it

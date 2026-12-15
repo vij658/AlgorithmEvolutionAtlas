@@ -1,0 +1,18 @@
+MEANS I-A0432 | The chance a knight stays on the board after k random moves: a table of the chance of being on each square, spread an eighth to each jump at every step.
+KIND I-A0432 | problem
+MEANS I-A0503 | Most profit from many trades with a fee on each: two running bests, holding a share and not holding one, the fee taken at each sale.
+KIND I-A0503 | problem
+DECOMPOSE I-A0640 | I-L0027 I-A0039 I-L0046 | Find, from the right, the largest digit at or after each place; at the first place where a larger digit lies later, swap with its last copy.
+MEANS I-A0640 | Make a number as large as possible with at most one swap of two digits: swap the first digit that has a larger one after it with the last copy of the largest later digit.
+PROBLEM 650 | I-A0747 | structure | I-L0025 | high | copying and pasting to multiply the count costs the factor's size, so add up the prime factors
+PROBLEM 655 | I-A0182 | constraint | I-L0045 | high | find the height, then place each node in the middle of its column range, halving the range at each level
+PROBLEM 659 | I-A0643 | combo | I-A0654 | high | count values; extend a chain ending just below each value if one exists, else start a new chain of three or fail
+PROBLEM 667 | I-A0001 | structure | I-L0045 | high | take values alternately from the low and high ends for the first k places, then continue in order
+PROBLEM 670 | I-A0640 | anchor | I-L0027 | high | the last place of each digit, then swap the first digit with a larger digit later
+PROBLEM 672 | I-W0030 | anchor | I-L0026 | high | the pattern repeats every few bulbs, so only the first three bulbs and how many presses matter
+PROBLEM 681 | I-L0028 | anchor | I-L0030 | high | step forward one minute at a time, wrapping at midnight, until every digit is one of the allowed ones
+PROBLEM 688 | I-A0432 | anchor | I-L0056 | high | a table of the chance to be on each square after each move, spreading an eighth to each knight jump
+PROBLEM 694 | I-A0265 | constraint | I-A0654 | medium | title only (premium): record each island's cells relative to its first cell and count distinct shapes in a hash set
+PROBLEM 707 | I-L0049 | anchor | I-L0045 | high | a dummy head and a size, walking to the node before an index to add or remove
+PROBLEM 714 | I-A0503 | anchor | I-L0042 | high | two running bests, holding and not holding, with the fee paid on each sale
+PROBLEM 722 | I-L0032 | combo | I-L0009 | high | scan the source with a flag for being inside a block comment, dropping line comments and joining lines across blocks

@@ -1,0 +1,12 @@
+PROBLEM 766 | I-L0044 | anchor | I-L0005 | high | compare every cell with the cell up and to the left of it
+PROBLEM 771 | I-L0043 | anchor | I-L0033 | high | mark the jewel letters in a table and count stones whose letter is marked
+PROBLEM 800 | I-L0004 | anchor | I-L0018 | medium | title only (premium): round each two-digit hex part to the nearest value whose two digits are equal
+PROBLEM 804 | I-A0654 | anchor | I-L0043 | high | turn each word into its code from a letter table and count distinct codes in a hash set
+PROBLEM 806 | I-L0028 | anchor | I-L0043 | high | lay letters along a line by their widths and start a new line when the next one does not fit
+PROBLEM 824 | I-L0032 | anchor | I-L0009 | high | change each word by whether it starts with a vowel and add a growing tail of letters
+PROBLEM 830 | I-W0015 | anchor | I-L0005 | high | report each run of equal letters of length three or more by its start and end
+PROBLEM 836 | I-W0018 | anchor | I-L0010 | high | two rectangles overlap when their spans overlap on both axes with positive length
+PROBLEM 840 | I-L0044 | combo | I-L0001 | high | check every three-by-three block for the digits one to nine with equal row, column and diagonal sums
+PROBLEM 844 | I-L0047 | anchor | I-L0005 | high | build each string with a stack that pops on a backspace, then compare
+PROBLEM 859 | I-A0643 | combo | I-L0005 | high | equal strings need a repeated letter; otherwise exactly two places must differ and be crossed
+PROBLEM 860 | I-L0025 | anchor | I-L0009 | high | count fives and tens; give change with a ten and a five when you can, else three fives

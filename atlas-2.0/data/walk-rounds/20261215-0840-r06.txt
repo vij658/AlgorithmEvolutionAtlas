@@ -1,0 +1,18 @@
+DECOMPOSE I-A0953 | I-L0011 I-L0009 I-L0004 | Draw from a range you can make evenly, and when the draw falls outside the wanted part, throw it away and draw again.
+MEANS I-A0953 | Get an even choice over an awkward set by drawing evenly from a bigger, easy set and retrying whenever the draw lands outside the set you want.
+KIND I-A0953 | technique
+DECOMPOSE I-A0632 | I-W0036 I-L0046 I-L0005 I-L0022 | Show that swapping two neighbours that break the rule never makes things better, so the order sorted by that rule is best.
+MEANS I-A0632 | Prove a greedy order is best by showing that swapping any two neighbours that break the order never helps, then sort by that rule.
+KIND I-A0632 | technique
+PROBLEM 3888 | I-A0027 | combo | I-L0044 | low | title only (premium): spread each operation's change over a range of the grid and settle every cell with one pass of running changes
+PROBLEM 3892 | I-W0037 | combo | I-L0062 | low | reasoned from title and tags: price the cost of raising each spot into a peak and take the cheapest ones that don't touch, with a heap
+PROBLEM 3897 | I-A0632 | combo | I-A0111 I-A0754 | low | reasoned from title and tags: order the binary pieces by which of two joins gives the bigger number, then build the value mod a prime
+PROBLEM 3948 | I-A0643 | combo | I-L0042 | low | reasoned from title and tags: count values left in the suffix and take the largest missing value greedily at each cut
+PROBLEM 4004 | I-A0546 | combo | I-W0034 I-W0037 | low | title only (premium): moves around a circle cost the distance, handled as a convex cost line kept in heaps
+PROBLEM 4059 | I-A0632 | combo | I-A0111 I-L0008 | low | reasoned from title and tags: sort by a rule that compares two joins, with bit tricks for the powers
+PROBLEM 4081 | I-A0744 | combo | I-A0401 | low | reasoned from title and tags: sieve the primes, then choose a subset like a knapsack
+PROBLEM 470 | I-A0953 | anchor | I-L0003 | high | two draws make an even number from 1 to 49; keep it only when it is 40 or less and take it mod 10
+PROBLEM 478 | I-A0953 | constraint | I-L0003 | high | draw an even point in the square around the circle and retry until it lands inside the circle
+PROBLEM 497 | I-A0021 | combo | I-A0062 | high | running totals of point counts per rectangle; draw a number and find its rectangle by binary search, then the point inside it
+PROBLEM 56 | I-A0030 | anchor | I-W0036 | high | sort by start and extend the last joined interval while the next one overlaps
+PROBLEM 57 | I-A0030 | constraint | I-W0018 | high | copy the intervals before the new one, join every one that overlaps it, then copy the rest

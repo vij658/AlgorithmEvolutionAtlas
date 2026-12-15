@@ -1,0 +1,14 @@
+MEANS I-A0180 | The fewest wheel turns to open a lock while avoiding dead codes: BFS over codes, each linked to the codes one turn of one wheel away.
+KIND I-A0180 | problem
+PROBLEM 723 | I-L0028 | anchor | I-L0044 | high | mark every run of three or more in rows and columns, clear them, let candies fall, and repeat until stable
+PROBLEM 725 | I-L0049 | anchor | I-L0004 | high | the part size is length divided by k, and the first remainder parts get one more node
+PROBLEM 728 | I-L0027 | anchor | I-L0004 | high | check each number's digits: none is zero and each divides the number
+PROBLEM 729 | I-W0039 | anchor | I-W0018 | high | in a sorted set of bookings, check the neighbours on each side of the new start for overlap
+PROBLEM 738 | I-L0027 | constraint | I-L0009 | high | find the first place digits drop, step back over equal digits, lower that digit by one, and fill the rest with nines
+PROBLEM 742 | I-A0277 | structure | I-A0261 | high | link each node to its parent by a first search, then BFS from the target to the first leaf
+PROBLEM 750 | I-W0003 | combo | I-L0044 | high | for each pair of rows, count the columns where both have a one; c columns make c times c minus one over two rectangles
+PROBLEM 751 | I-W0030 | anchor | I-L0042 | high | from each start address take the largest block its lowest set bit and the remaining count allow
+PROBLEM 752 | I-A0180 | anchor | I-A0654 | high | BFS over the lock codes, each wheel turned up or down, skipping dead codes kept in a hash set
+PROBLEM 754 | I-W0005 | anchor | I-L0026 | high | step until 1 + 2 + ... + k reaches the target with an even overshoot; flipping one step fixes an even gap
+PROBLEM 755 | I-L0028 | anchor | I-L0005 | high | drop each unit: move left while it can fall, else right, else stay at the drop place
+PROBLEM 756 | I-W0027 | anchor | I-L0053 | high | build each upper row from allowed triples, trying every choice, and remember rows that failed

@@ -1,0 +1,15 @@
+DECOMPOSE I-A0585 | I-W0027, I-L0045 | from the start square try each knight move to an unvisited square, numbering squares as you go and undoing on a dead end; trying squares with the fewest onward moves first rarely needs undoing
+MEANS I-A0585 | Move a knight so it visits every square of a board once, by backtracking over moves, best tried toward squares with the fewest exits.
+KIND I-A0585 | problem
+PROBLEM 2571 | I-W0030 | structure | I-L0033 | high | read the bits from the low end: a lone one costs one subtraction, a run of ones costs one addition that turns it into a single higher one
+PROBLEM 2576 | I-W0036 | structure | I-A0002 | high | sort, then match the smaller half with the larger half using two fingers, each small item taking the first big item at least twice it
+PROBLEM 2587 | I-W0036 | structure | I-A0021 | high | sort from large to small and count how long the running sum stays positive
+PROBLEM 2592 | I-W0036 | structure | I-A0002 | high | sort, then match each item with the next strictly larger one using two fingers, counting matches
+PROBLEM 2599 | I-W0037 | combo | I-A0021 | medium | title only (premium): keep the negatives seen in a priority queue and, when the running sum drops below zero, move the most negative to the end
+PROBLEM 2601 | I-A0744 | combo | I-A0062 | high | sieve primes; from the left, subtract from each value the largest prime that keeps it above the previous value, found by binary search
+PROBLEM 2606 | I-A0040 | constraint | I-L0043 | high | give each letter its value from a table, then take the best stretch sum, with an empty stretch allowed
+PROBLEM 2607 | I-A0741 | structure | I-W0034 | high | equal window sums force places a gcd(k, n) step apart around the circle to be equal; move each group to its median
+PROBLEM 2611 | I-W0036 | structure | | high | give everything to the second mouse, then sort the gains of switching each cheese to the first and take the k largest
+PROBLEM 2616 | I-A0071 | constraint | I-W0036 | high | sort and binary search the largest gap allowed; greedily pair neighbours within it and check for p pairs
+PROBLEM 2645 | I-L0033 | structure | | high | count how many abc rounds the word needs, a new one each time a letter is not after the one before, and subtract the length from three times that
+PROBLEM 2664 | I-A0585 | anchor | | medium | title only (premium): backtrack over knight moves, trying squares with the fewest exits first

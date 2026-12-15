@@ -1,0 +1,12 @@
+PROBLEM 1374 | I-L0026 | anchor | I-L0009 | high | n of one letter when n is odd, otherwise n minus one of one letter and one of another
+PROBLEM 1380 | I-L0044 | combo | I-A0039 | high | find each row's minimum and each column's maximum, and keep values that are both
+PROBLEM 1389 | I-L0045 | anchor | I-L0011 | high | insert each value at its index, shifting the later items right
+PROBLEM 1403 | I-W0036 | anchor | I-L0025 | high | sort from largest and take values until their sum passes the rest
+PROBLEM 1417 | I-A0643 | combo | I-L0026 | high | split letters and digits; if the counts differ by at most one, alternate starting with the bigger group
+PROBLEM 1431 | I-L0042 | anchor | I-L0005 | high | find the most candies, then check each kid plus the extra against it
+PROBLEM 1436 | I-A0654 | anchor | I-L0033 | high | mark every city a path leaves from; the destination is the one never marked
+PROBLEM 1441 | I-L0047 | anchor | I-L0028 | high | walk the numbers 1 up, pushing each and popping it again when it is not in the target
+PROBLEM 1446 | I-W0015 | anchor | I-L0042 | high | the longest run of one letter, keeping the best run length
+PROBLEM 1450 | I-L0033 | anchor | I-L0005 | high | count students whose start is not after the time and end is not before it
+PROBLEM 1464 | I-L0042 | anchor | I-L0003 | high | keep the two largest values, then multiply each minus one
+PROBLEM 1474 | I-L0049 | anchor | I-L0011 | medium | title only (premium): walk the list, keep a stretch of nodes, then unlink the next stretch, and repeat

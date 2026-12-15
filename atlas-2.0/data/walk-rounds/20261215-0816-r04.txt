@@ -1,0 +1,15 @@
+DECOMPOSE I-A0057 | I-L0046, I-L0011, I-L0045 | from the last place down to the first, swap each place with a randomly chosen place at or before it, so every order is equally likely
+MEANS I-A0057 | Shuffle a row fairly in place: walk from the end and swap each item with a random item at or before it.
+KIND I-A0057 | technique
+PROBLEM 384 | I-A0057 | anchor | | high | keep the original row for reset and shuffle a copy with random swaps from the end
+PROBLEM 939 | I-A0654 | structure | I-W0003 | high | put the points in a hash set, try every pair as opposite corners, and check that the other two corners exist
+PROBLEM 717 | I-L0033 | structure | | high | walk the bits: a 1 starts a two-bit character, a 0 a one-bit character; see whether the walk lands on the last bit
+PROBLEM 2037 | I-W0036 | structure | | high | sort seats and students and pair them in order, adding the distances
+PROBLEM 2144 | I-W0036 | structure | | high | sort prices from high to low and pay for two of every three, so the free one is the cheapest of each group
+PROBLEM 2160 | I-W0036 | structure | I-L0027 | high | sort the four digits and make the two smallest the tens digits of the two new numbers
+PROBLEM 2224 | I-L0004 | structure | | high | take the minute gap and divide it greedily by 60, 15, 5 and 1, adding the quotients
+PROBLEM 2259 | I-L0033 | structure | I-L0005 | high | remove the first copy of the digit that is followed by a bigger digit; if none, remove its last copy
+PROBLEM 2383 | I-L0033 | structure | | high | walk through opponents, adding training whenever energy or experience is not strictly larger, then gaining their experience
+PROBLEM 2389 | I-A0021 | combo | I-W0036, I-A0063 | high | sort, take running sums, and for each query find by binary search how many smallest values fit
+PROBLEM 2566 | I-L0027 | structure | I-L0028 | high | for the largest, turn the first digit that is not 9 into 9 everywhere; for the smallest, turn the first digit into 0 everywhere
+PROBLEM 2578 | I-W0036 | structure | I-L0027 | high | sort the digits and deal them in turn to the two numbers

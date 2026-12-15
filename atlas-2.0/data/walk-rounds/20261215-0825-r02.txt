@@ -1,0 +1,15 @@
+PROBLEM 3302 | I-W0033 | combo | I-A0039 I-L0033 | high | for each place in the first word record how much of the second word's tail it can still match; then go left to right and spend the one change at the earliest place where the tail still fits
+PROBLEM 3326 | I-A0744 | structure | I-L0033 I-L0005 | high | the best division leaves a number's smallest prime factor; from the right, shrink any value larger than the next one to that factor, failing if it is still larger
+PROBLEM 3362 | I-W0037 | combo | I-A0027 I-W0036 | high | sweep positions with queries sorted by start; keep the open ones in a priority queue by end and use the farthest-reaching one whenever the value is not yet covered, tracking applied ones with a difference array
+PROBLEM 3366 | I-L0056 | structure | I-L0062 I-W0012 | high | a table over the index and how many of each operation are left; each value is left alone, halved rounding up, lowered by k, or both in the better order
+PROBLEM 3397 | I-W0036 | structure | I-L0042 | high | sort; give each value the smallest number in its allowed range that is above the last number given, and count those that fit
+PROBLEM 3403 | I-L0042 | structure | I-L0005 | medium | with one friend the answer is the whole word; otherwise every start offers its longest allowed piece and the largest piece by comparison wins (the largest suffix gives a faster way)
+PROBLEM 3424 | I-W0036 | structure | I-L0002 I-L0005 | high | compare the cost of fixing values in place with the split cost plus the cost after sorting both arrays and pairing them in order
+PROBLEM 3443 | I-L0033 | structure | I-L0042 I-L0025 | high | after each move count steps toward and against each diagonal direction; up to k steps against can be turned, each adding two to the distance
+PROBLEM 3457 | I-W0036 | structure | I-W0012 I-L0026 | high | sort; the odd days take the largest pizzas, and each even day takes the second largest of its group, skipping one between picks
+PROBLEM 3462 | I-A0843 | structure | I-W0036 | high | from each row keep its largest values up to the row limit, pool them, and take the k largest
+PROBLEM 3468 | I-L0033 | structure | I-L0002 I-W0018 | high | the gaps between neighbours are fixed, so each bound gives a range for the first value; intersect all ranges and count what remains
+PROBLEM 3458 | I-A0118 | combo | I-L0043 | high | for each letter's first place grow a piece until it holds every copy of the letters inside it; then pick the most pieces that do not overlap by earliest end
+DECOMPOSE I-A0118 | I-W0036 I-W0018 I-L0033 | with intervals sorted by end, keeping one that starts after the last kept end never blocks a better choice
+MEANS I-A0118 | Choose the most intervals that do not overlap: sort them by end and keep each one that starts after the last kept interval ends.
+KIND I-A0118 | technique

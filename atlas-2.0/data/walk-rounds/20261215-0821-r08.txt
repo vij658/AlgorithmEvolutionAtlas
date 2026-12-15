@@ -1,0 +1,12 @@
+PROBLEM 3012 | I-A0643 | structure | I-L0004 | high | if some value is not a multiple of the smallest, one remains; otherwise the copies of the smallest pair off, leaving half rounded up
+PROBLEM 3016 | I-A0643 | structure | I-W0036 | high | count the letters, sort the counts from high to low, and give each group of eight one more push
+PROBLEM 3035 | I-A0643 | structure | I-W0036 | high | count letter pairs over all words, sort words by length, and fill the shortest first while pairs remain
+PROBLEM 3048 | I-A0071 | combo | I-L0033 | high | binary search the second; each index is marked at its last chance, and the time before must cover all its decrements
+PROBLEM 3075 | I-W0036 | structure | | high | sort from high to low and take the first k, each lowered by the number taken before it but never below zero
+PROBLEM 3081 | I-W0037 | combo | I-A0643 | high | fill each question mark with the letter of smallest count so far from a priority queue, then sort the chosen letters and place them in order
+PROBLEM 3106 | I-L0033 | structure | I-L0005 | high | from the left, turn each letter toward a as far as the remaining budget allows, using the shorter way around
+PROBLEM 3107 | I-W0036 | structure | I-L0033 | high | sort; move the median to k, then fix the values on the wrong side of it, adding the gaps
+PROBLEM 3111 | I-W0036 | structure | I-L0033 | high | sort the x values and start a new rectangle whenever a point is more than w beyond the current one's start
+PROBLEM 3119 | I-A0090 | structure | I-W0015 | medium | title only (premium): count pothole runs by length, then fix the longest runs first while the budget allows
+PROBLEM 3170 | I-W0037 | structure | I-L0043 | high | keep the letters in a priority queue by letter and latest place; each star removes the smallest letter, the latest copy of it
+PROBLEM 3189 | I-W0036 | structure | I-W0034 | medium | title only (premium): sort the rooks' rows and columns and move them to 0 to n-1 in order, adding the distances

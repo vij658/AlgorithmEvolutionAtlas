@@ -1,0 +1,12 @@
+PROBLEM 1721 | I-A0128 | structure | I-L0046 | high | find the k-th node from the front and, with a gap of k between two fingers, the k-th from the end; swap their values
+PROBLEM 1726 | I-A0658 | structure | I-A0643 | high | count pair products; each product seen c times gives c times c minus one over two pairs of pairs, times eight orders
+PROBLEM 1733 | I-A0654 | combo | I-A0643 | high | find friend pairs that share no language; for each language count those people who lack it, and teach the best one
+PROBLEM 1734 | I-A0806 | structure | I-L0008 | high | xor of all 1 to n with the xor of every other encoded value gives the first item; the rest follow
+PROBLEM 1740 | I-A0221 | structure | I-A0183 | medium | title only (premium): find the common ancestor and add the two depths below it
+PROBLEM 1746 | I-A0040 | constraint | I-L0042 | medium | title only (premium): two running bests, with and without the square used, as in Kadane
+PROBLEM 1753 | I-W0036 | anchor | I-L0004 | high | if the largest pile beats the other two together, the answer is their sum, else half the total
+PROBLEM 1759 | I-W0015 | combo | I-W0005 | high | each run of one letter of length m gives 1 + 2 + ... + m substrings
+PROBLEM 1770 | I-L0056 | constraint | I-L0042 | high | a table over how many were taken from the left after each step, taking from the left or right end
+PROBLEM 1775 | I-A0643 | combo | I-L0042 | high | count possible gains per op on each side and take the largest gains first until the gap closes
+PROBLEM 1780 | I-L0027 | constraint | I-L0018 | high | write n in base 3; it works when no digit is two
+PROBLEM 1785 | I-W0012 | anchor | I-L0002 | high | the gap to the goal divided by the limit, rounded up

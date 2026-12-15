@@ -1,0 +1,12 @@
+PROBLEM 1641 | I-A0761 | structure | | high | choosing a sorted string of n vowels is choosing how many of each vowel, one binomial coefficient
+PROBLEM 2063 | I-L0033 | structure | | high | each vowel at a place lies in (place+1) times (n-place) substrings; add these in one pass
+PROBLEM 2083 | I-A0643 | structure | | medium | title only (premium): count each letter; a letter seen c times starts and ends c(c+1)/2 substrings
+PROBLEM 2110 | I-W0015 | structure | | high | track the length of the current falling-by-one run and add it at each day
+PROBLEM 2198 | I-A0643 | combo | I-W0003 | medium | title only (premium): count values, try every triple of values, and check which one divides the sum
+PROBLEM 2221 | I-L0028 | structure | I-A0761 | high | replace the row by sums of neighbours mod 10 until one value is left; the weights are binomial coefficients
+PROBLEM 2348 | I-W0015 | structure | | high | track the length of the current run of zeros and add it at each place
+PROBLEM 2400 | I-A0761 | structure | | high | reaching the end in k steps fixes how many steps go right, so the answer is one binomial coefficient, or 0 when parity or distance rule it out
+PROBLEM 2450 | I-A0754 | structure | | medium | title only (premium): each starting place of a flip is free or not, so the count is a power of two mod 1e9+7
+PROBLEM 2539 | I-A0761 | combo | I-A0643 | medium | title only (premium): count each letter, then for each common frequency multiply the ways to choose that many of each letter
+PROBLEM 2572 | I-L0056 | combo | I-A0809, I-A0747 | high | turn each number into a mask of the small primes it uses, skip ones with a square factor, and count subsets whose masks do not overlap with a table over masks
+PROBLEM 2588 | I-A0038 | combo | I-A0643 | high | a stretch is beautiful when its XOR is zero, so count equal running XOR values with a table

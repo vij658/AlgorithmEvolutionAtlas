@@ -1,0 +1,12 @@
+PROBLEM 2165 | I-A0090 | structure | I-L0027 | high | count the digits; for a positive number write them smallest first but with the smallest non-zero digit in front, for a negative number largest first
+PROBLEM 2178 | I-L0033 | structure | I-L0004 | high | take 2, 4, 6 and so on while the rest stays larger than the next one, then add what is left to the last
+PROBLEM 2182 | I-A0643 | structure | I-L0033 | high | count letters and write from the largest letter, inserting one copy of the next largest whenever the repeat limit is reached
+PROBLEM 2195 | I-W0036 | structure | I-L0003 | high | sort the distinct values and fill the gaps below and between them with the smallest missing numbers, summing each run by the series formula
+PROBLEM 2207 | I-A0643 | structure | I-L0033 | high | count the pairs in one pass, then add the larger of the two letter counts, since the new letter goes at the best end
+PROBLEM 2214 | I-L0033 | structure | I-L0042 | medium | title only (premium): total damage plus one, minus the armour used on the biggest hit, capped by the armour
+PROBLEM 2216 | I-L0033 | structure | | high | walk the row building the result; delete an item when it would sit at an even place equal to the next one, and fix an odd length at the end
+PROBLEM 2241 | I-L0028 | structure | I-L0004 | medium | keep counts of each note; to withdraw, take as many of each note as possible from largest to smallest and undo if the amount is not met
+PROBLEM 2268 | I-A0643 | structure | I-W0036 | medium | title only (premium): count letters, sort the counts from high to low, and give each group of nine one more press
+PROBLEM 2279 | I-W0036 | structure | I-L0033 | high | sort the space left in each bag and fill the smallest gaps first while rocks remain
+PROBLEM 2285 | I-A0643 | structure | I-W0036 | high | count each city's roads, sort the counts, and give the largest importance to the busiest city
+PROBLEM 2294 | I-W0036 | structure | I-L0033 | high | sort, then start a new group whenever the current value is more than k above the group's first

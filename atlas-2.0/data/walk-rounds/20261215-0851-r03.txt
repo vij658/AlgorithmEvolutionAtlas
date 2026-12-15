@@ -1,0 +1,12 @@
+PROBLEM 925 | I-A0001 | constraint | I-L0005 | high | walk both strings with a finger each; an extra typed letter must repeat the one before it
+PROBLEM 929 | I-A0654 | anchor | I-L0032 | high | clean each local part (drop dots, cut at plus), then count distinct addresses in a hash set
+PROBLEM 933 | I-W0006 | anchor | I-L0005 | high | push each call time and pop from the front while it is older than the window
+PROBLEM 941 | I-L0032 | anchor | I-L0005 | high | climb while rising, then descend while falling; valid when both parts exist and the end is reached
+PROBLEM 942 | I-A0001 | structure | I-L0009 | high | hand out the smallest unused number for an I and the largest for a D, closing in from both ends
+PROBLEM 949 | I-A0563 | anchor | I-L0042 | high | try every order of the four digits and keep the latest valid time
+PROBLEM 953 | I-L0043 | combo | I-L0005 | high | rank each letter by its place in the alien order, then compare each neighbouring pair of words letter by letter
+PROBLEM 970 | I-L0011 | anchor | I-A0654 | high | multiply up the powers of each base below the limit and collect pair sums in a hash set
+PROBLEM 976 | I-W0036 | anchor | I-L0005 | high | sort and check each three neighbours from the largest down; the first that makes a triangle wins
+PROBLEM 984 | I-L0009 | anchor | I-L0042 | high | write the letter with more left, unless the last two letters are already that letter
+PROBLEM 985 | I-L0025 | anchor | I-L0026 | high | keep the sum of even values and fix it as each query changes one value
+PROBLEM 997 | I-L0043 | anchor | I-L0033 | high | count each person's trust given and received; the judge gives none and receives everyone else's

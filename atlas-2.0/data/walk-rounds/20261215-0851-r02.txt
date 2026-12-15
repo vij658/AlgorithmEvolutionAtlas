@@ -1,0 +1,12 @@
+PROBLEM 867 | I-L0044 | anchor | I-L0045 | high | copy each cell to the place with row and column swapped
+PROBLEM 868 | I-L0008 | anchor | I-L0042 | high | walk the bits keeping the last set bit's place and the largest gap between set bits
+PROBLEM 872 | I-A0182 | structure | I-L0005 | high | list each tree's leaves left to right and compare the lists
+PROBLEM 874 | I-L0028 | anchor | I-A0654 | high | step the robot one square at a time, stopping at obstacles kept in a hash set, tracking the farthest squared distance
+PROBLEM 883 | I-L0044 | anchor | I-L0042 | high | count non-empty cells for the top, plus the tallest in each row and each column
+PROBLEM 888 | I-A0641 | structure | I-L0004 | high | the swap must close half the gap in totals; look up each partner value in a hash set
+PROBLEM 892 | I-L0044 | anchor | I-L0002 | high | each tower adds its faces, minus twice the overlap with each neighbour
+PROBLEM 893 | I-A0642 | constraint | I-L0026 | high | key each word by letter counts at even places and at odd places, and count distinct keys
+PROBLEM 896 | I-L0033 | anchor | I-L0005 | high | one pass noting whether any step goes up and any goes down; fail if both
+PROBLEM 905 | I-A0020 | constraint | I-L0026 | high | swap even values to the front with two fingers
+PROBLEM 908 | I-L0042 | anchor | I-L0002 | high | the gap between max and min shrinks by twice k, but not below zero
+PROBLEM 922 | I-A0020 | constraint | I-L0026 | high | one finger on even places and one on odd places, swapping when both hold the wrong parity

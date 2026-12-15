@@ -1,0 +1,13 @@
+PROBLEM 398 | I-A0942 | constraint | I-L0005 | high | walk the array once and run the one-in-i choice only over the places holding the target
+PROBLEM 44 | I-A0448 | anchor | | high | a table of whether each pattern prefix matches each text prefix, where a star matches empty or eats one more letter; a greedy two-finger walk back to the last star also works
+MEANS I-A0448 | Match a text against a pattern with ? for any letter and * for any run: a table over prefixes where a star takes nothing or one more letter.
+PROBLEM 321 | I-A0155 | combo | I-L0005 | high | for each split of k, take the largest subsequence of that length from each array with a monotonic stack, merge by comparing remaining suffixes, and keep the best
+PROBLEM 358 | I-W0037 | combo | I-A0643 I-W0006 | medium | title only (premium): count letters and take the commonest available from a priority queue; a used letter waits in a queue for k steps before it can return
+PROBLEM 753 | I-A0359 | structure | I-L0052 | high | each password of n-1 digits is a node and each digit an edge; an Eulerian walk through all edges gives the shortest string holding every password
+PROBLEM 1383 | I-A0843 | combo | I-W0036 | high | sort engineers by efficiency from high to low; keep the k fastest speeds seen in a priority queue with their sum, and each engineer's efficiency times that sum is a candidate
+PROBLEM 1402 | I-W0036 | structure | I-L0025 | high | sort from best to worst and keep adding dishes while the running sum of those taken stays positive, since each addition raises every earlier dish's time by one
+PROBLEM 1665 | I-A0111 | structure | I-L0042 | high | do the tasks with the largest gap between needed and spent energy first; then the start energy is the largest shortfall met along the way
+PROBLEM 1707 | I-A0725 | constraint | I-W0036 | high | sort queries by their limit and add numbers to the trie in increasing order, so each query only sees numbers no larger than its limit
+PROBLEM 1793 | I-A0152 | structure | I-L0042 | high | the subarray must hold k, so grow it outward from k, always toward the larger neighbour, and keep the best minimum times width
+PROBLEM 1815 | I-L0053 | combo | I-L0030 I-A0643 | high | only group sizes modulo the batch matter; count them, pair up those that complete a batch, and search the rest with memoized counts
+PROBLEM 1938 | I-A0725 | combo | I-A0722 I-A0261 | high | walk the tree depth first, adding each node's value to a trie with counts on entry and removing it on exit, and answer each node's queries while it is on the path

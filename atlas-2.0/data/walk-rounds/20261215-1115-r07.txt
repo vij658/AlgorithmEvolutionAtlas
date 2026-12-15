@@ -1,0 +1,15 @@
+DECOMPOSE I-A0579 | I-W0027 I-L0018 | Try each length for the next number, read its value, and go on only when it meets the rule with the number before.
+MEANS I-A0579 | Split a digit string into numbers that follow a rule from one to the next: backtracking over each next number's length, reading its value as you go.
+KIND I-A0579 | technique
+PROBLEM 1849 | I-A0579 | anchor | I-L0002 | high | each next number must be exactly one less than the last; try each first number and follow
+PROBLEM 1850 | I-A0045 | combo | I-L0046 | high | step the next arrangement k times, then count neighbour swaps to turn the original into it
+PROBLEM 1860 | I-L0028 | anchor | I-L0042 | high | each second take i bits from the larger stick until neither can give
+PROBLEM 1864 | I-A0643 | combo | I-L0026 | high | count zeros and ones; try each valid alternating pattern and count half of the mismatches
+PROBLEM 1881 | I-L0032 | combo | I-L0005 | high | insert the digit before the first digit smaller than it, or larger for a negative number
+PROBLEM 1882 | I-A0853 | structure | I-W0037 | high | two heaps, free servers by weight and index and busy ones by finish time; release finished ones before each task
+PROBLEM 1899 | I-W0030 | anchor | I-L0033 | high | keep triplets with no value over the target and mark which target values they reach
+PROBLEM 1904 | I-W0012 | combo | I-L0004 | high | turn times into minutes, add a day if logout is earlier, round start up and end down to quarter hours
+PROBLEM 1911 | I-A0506 | structure | I-L0042 | high | two running bests, the best sum ending on an added item and on a subtracted item
+PROBLEM 1913 | I-L0042 | anchor | I-L0003 | high | keep the two largest and two smallest and subtract the products
+PROBLEM 1918 | I-A0071 | combo | I-A0009 | medium | title only (premium): binary search the sum and count stretches not above it with a sliding window
+PROBLEM 1921 | I-W0036 | combo | I-W0012 | high | turn each monster into the minute it arrives, sort, and shoot one per minute until one arrives first

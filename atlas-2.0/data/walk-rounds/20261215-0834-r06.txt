@@ -1,0 +1,20 @@
+PROBLEM 1032 | I-A0721 | structure | I-A0046 | high | store the words reversed in a trie and, after each letter, walk the stream backward from its newest letter down the trie until a word ends or the path breaks (Aho-Corasick is the faster way)
+PROBLEM 3292 | I-A0683 | combo | I-A0388 | high | Z values of each word joined to the target give the longest valid piece starting at every place; then the fewest pieces is the fewest-jumps game on those reaches
+PROBLEM 292 | I-A0512 | anchor | I-L0004 | high | with one pile and moves of 1 to 3 stones, the player to move loses exactly when the count is a multiple of four
+PROBLEM 1163 | I-L0042 | structure | I-L0005 | medium | the answer is the largest suffix; keep the best start and a rival start, compare them letter by letter, and drop whichever falls behind past the point of difference
+PROBLEM 1392 | I-A0682 | anchor | | high | the last value of the KMP border table is the length of the longest prefix that is also a suffix
+PROBLEM 1745 | I-A0445 | structure | I-W0003 | high | fill the table of palindromic stretches, then try every pair of cuts and check all three pieces in the table
+MEANS I-A0445 | A table of which stretches read the same both ways: a stretch does when its two ends match and the stretch just inside it does.
+KIND I-A0445 | technique
+PROBLEM 1960 | I-A0692 | combo | I-A0039 | high | Manacher gives every odd palindrome's radius; turn them into the best length ending by each place and starting from each place, then try every split
+DECOMPOSE I-A0692 | I-A0716 I-L0042 I-L0045 | inside the rightmost palindrome found so far, a centre's radius starts from its mirror's radius, so no letter is compared twice
+MEANS I-A0692 | Find the longest palindrome around every centre in linear time by starting each centre from its mirror inside the rightmost palindrome seen so far.
+KIND I-A0692 | technique
+PROBLEM 3327 | I-A0692 | combo | I-A0183 | high | one postorder walk writes the whole tree's string, giving each subtree a stretch of it; Manacher then answers whether each stretch is a palindrome
+PROBLEM 3504 | I-A0442 | combo | I-A0716 | medium | a table of common stretches between the first string and the reversed second gives the mirrored middle; extend with the longest palindrome starting or ending next to it
+PROBLEM 3985 | I-A0692 | combo | I-A0021 | low | reasoned from title and tags: find palindromic subarrays around every centre with Manacher and add their sums with prefix sums
+PROBLEM 293 | I-L0033 | anchor | | medium | title only (premium): list every state made by turning one pair of neighbouring plus signs into minus signs
+PROBLEM 382 | I-A0942 | anchor | | high | walk the list once and keep the i-th node with chance one in i, so each node ends up kept with equal chance
+DECOMPOSE I-A0942 | I-L0032 I-L0022 I-L0004 | replacing the kept item by the i-th with chance one in i keeps every item seen so far equally likely
+MEANS I-A0942 | Pick one item uniformly from a stream of unknown length in one pass: the i-th item replaces the kept one with chance one in i.
+KIND I-A0942 | technique

@@ -1,0 +1,13 @@
+MEANS I-A0397 | Split a whole number into parts with the largest product: use as many threes as possible, with a two or two twos for the leftover.
+PROBLEM 1791 | I-L0052 | anchor | I-L0005 | high | the centre is the node shared by the first two edges
+PROBLEM 1792 | I-W0037 | anchor | I-L0004 | high | a heap keyed by how much one more passing student raises each class's ratio; give each extra student to the top
+PROBLEM 1794 | I-L0043 | combo | I-L0042 | medium | title only (premium): the best pairs are single letters; record each letter's first place in one string and last in the other
+PROBLEM 1798 | I-A0639 | anchor | I-W0036 | high | sort coins; while the next coin is at most the reachable total plus one, the reach grows by it
+PROBLEM 1806 | I-L0028 | anchor | I-L0011 | high | follow index one through the step rule until it comes back, counting steps
+PROBLEM 1807 | I-A0654 | anchor | I-L0032 | high | scan the string, replacing each bracketed key by its value from a hash map or a question mark
+PROBLEM 1808 | I-A0397 | anchor | I-A0754 | high | split the primes into as many threes as possible, then multiply with fast powers mod a prime
+PROBLEM 1817 | I-A0654 | combo | I-L0043 | high | a set of distinct minutes per user, then count users by set size
+PROBLEM 1828 | I-W0003 | anchor | I-L0003 | high | for each query check every point's squared distance against the radius squared
+PROBLEM 1834 | I-A0853 | structure | I-W0036 | high | sort tasks by start; push those that have arrived into a heap by length then index, and run the top
+PROBLEM 1836 | I-A0643 | combo | I-L0049 | medium | title only (premium): count values in one pass, then unlink every node whose value appears more than once
+PROBLEM 1846 | I-W0036 | anchor | I-L0042 | high | sort, set the first to one and each next to at most one more than the one before

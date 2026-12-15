@@ -1,0 +1,12 @@
+PROBLEM 3284 | I-L0033 | structure | I-W0015 | medium | title only (premium): in one pass over runs that step by one, add each item's share of every run that holds it
+PROBLEM 3339 | I-L0056 | structure | I-A0761 | medium | title only (premium): a table over (length, count so far, last parity) counts arrays, or binomial coefficients place the pairs
+PROBLEM 3344 | I-A0071 | combo | I-W0030 | medium | title only (premium): binary search on the size and count the total by bits
+PROBLEM 3428 | I-A0761 | combo | I-W0036 | high | sort; each item is the largest in subsequences that pick up to k-1 smaller items and the smallest in those that pick from larger ones, counted by binomial sums
+PROBLEM 3558 | I-A0753 | combo | I-A0263 | high | the deepest node's path decides it: with d edges, half of all 2^d weightings have odd sum, so the answer is 2^(d-1)
+PROBLEM 3559 | I-A0222 | combo | I-A0753 | high | for each query, find the path length from the lowest common ancestor by binary lifting, and the answer is 2 to that length minus one
+PROBLEM 3577 | I-L0033 | structure | I-L0042 | high | every computer must be later and harder than the first, so if the first is the strict smallest the answer is (n-1)!, otherwise 0
+PROBLEM 3623 | I-A0643 | structure | I-L0033 | high | count points on each height, turn each count into its number of pairs, and multiply each by the pairs on all heights before, with a running sum
+PROBLEM 3747 | I-A0522 | structure | | medium | count the numbers up to n whose digits hold no zero, digit by digit, since removing zeros maps each value to one such number
+PROBLEM 3857 | I-L0028 | structure | | low | new problem known only from its title and tags: split step by step into ones, adding the cost of each split
+PROBLEM 3874 | I-A0009 | combo | I-L0033 | low | title only (premium): for each peak, count the stretches around it bounded by the neighbouring peaks
+PROBLEM 3881 | I-A0761 | structure | | low | new problem known only from its title and tags: choose which people face the visible way with one binomial coefficient

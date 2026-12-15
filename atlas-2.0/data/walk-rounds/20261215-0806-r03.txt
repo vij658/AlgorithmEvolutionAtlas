@@ -1,0 +1,12 @@
+PROBLEM 2523 | I-A0744 | structure | I-L0033 | high | sieve up to the right end, then one pass over the primes in range keeps the closest neighbouring pair
+PROBLEM 2761 | I-A0744 | structure | | high | sieve up to n, then for each prime up to half of n check that n minus it is prime too
+PROBLEM 2947 | I-A0021 | structure | I-W0003 | high | running counts of vowels and consonants; check every pair of ends for equal counts whose product divides by k
+PROBLEM 3044 | I-A0643 | combo | I-A0747 | high | from each cell, build the numbers along each of eight directions, count those over 10 that are prime, and pick the most frequent, then the largest
+PROBLEM 3115 | I-A0744 | structure | I-L0033 | high | mark primes up to 100, then the first and last prime positions give the answer
+PROBLEM 3138 | I-A0643 | combo | I-L0004 | high | try each length that divides the string, smallest first, and accept it when every piece has the same letter counts as the first
+PROBLEM 3164 | I-A0643 | combo | I-L0004 | high | count each value of the second array times k, then for each number of the first array add the counts of all its divisors
+PROBLEM 3233 | I-A0744 | constraint | I-L0016 | high | the special numbers are squares of primes, so sieve up to the square root of the right end and count squares in range
+PROBLEM 3377 | I-A0281 | combo | I-A0744 | high | a cheapest path over the numbers of that digit length, stepping one digit up or down and never onto a prime, paying the value of each number visited
+PROBLEM 3404 | I-A0643 | combo | I-A0741 | high | count reduced fractions of pairs with a gap, so a product equality becomes a matching ratio found in the table
+PROBLEM 3447 | I-A0744 | structure | I-L0043 | medium | the same walk over multiples as the sieve: for each element value, mark all its multiples with the smallest index first
+PROBLEM 3556 | I-A0747 | structure | I-A0654, I-W0036 | medium | test every substring's value for primality by trial division, keep the distinct primes and add the three largest

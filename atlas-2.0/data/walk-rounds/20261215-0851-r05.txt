@@ -1,0 +1,17 @@
+DECOMPOSE I-A0926 | I-L0025 I-L0009 I-L0011 | A shared count of free slots: take one before going in, keep waiting while none are free, and give it back when done.
+MEANS I-A0926 | Let only a set number of workers through at once with a shared count of free slots: take one to enter, wait while it is zero, return it on the way out.
+KIND I-A0926 | structure
+MEANS I-A0116 | Sort one row by the order of a second row, with the leftover values after them in increasing order: count each value, then write them out in the second row's order.
+KIND I-A0116 | problem
+PROBLEM 1086 | I-A0103 | structure | I-A0654 | medium | title only (premium): a small heap of the top five scores per student, kept in a hash map, then average each
+PROBLEM 1089 | I-L0045 | constraint | I-L0025 | high | count how far the row shifts, then copy from the back, writing each zero twice
+PROBLEM 1108 | I-L0032 | anchor | I-L0009 | high | copy the address, writing each dot inside brackets
+PROBLEM 1114 | I-A0926 | constraint | I-L0009 | medium | each later step waits on a slot the step before it releases, so the three run in order
+PROBLEM 1118 | I-L0043 | anchor | I-L0004 | medium | title only (premium): a table of month lengths, with February set by the leap year rule
+PROBLEM 1119 | I-L0032 | anchor | I-L0043 | medium | title only (premium): copy the letters that a vowel table does not mark
+PROBLEM 1122 | I-A0116 | anchor | I-L0043 | high | count values, write them out in the second row's order, then the rest in increasing order
+PROBLEM 1154 | I-L0043 | anchor | I-L0025 | high | add the lengths of the earlier months from a table, with February set by the leap year rule, plus the day
+PROBLEM 1165 | I-L0043 | anchor | I-L0025 | medium | title only (premium): look up each letter's place on the keyboard and add the distances moved
+PROBLEM 1180 | I-W0015 | anchor | I-W0005 | medium | title only (premium): each run of one letter of length m holds 1 + 2 + ... + m substrings
+PROBLEM 1184 | I-L0025 | anchor | I-L0042 | high | add the distances one way between the stops; the other way is the total minus that, and take the smaller
+PROBLEM 1185 | I-L0030 | anchor | I-L0043 | high | count days from a known weekday, with leap years, and take the count mod 7

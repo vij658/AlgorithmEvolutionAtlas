@@ -1,0 +1,17 @@
+DECOMPOSE I-A0135 | I-L0016, I-L0011, I-L0005 | walk two pointers down the lists and switch each to the other list's head at its end; after equal total steps they meet at the shared node or both reach the end
+MEANS I-A0135 | Find where two linked lists join: walk both, and send each walker to the other list's head when it runs out, so both cover the same distance and meet at the join.
+KIND I-A0135 | technique
+MEANS I-A0042 | Find the values missing from 1..n by moving each value to the box of its own number, then reading off the boxes that hold the wrong value.
+KIND I-A0042 | technique
+PROBLEM 1681 | I-A0482 | combo | I-L0056, I-A0809 | high | a table over sets of numbers already grouped; each step adds a group of the right size with no repeats, found by trying submasks of the rest
+PROBLEM 2172 | I-A0809 | structure | I-L0056 | high | a table over which slots are full (each slot holds up to two, so a mask of twice the slots); place numbers in order and take the best AND sum
+PROBLEM 3594 | I-A0298 | combo | I-A0482 | medium | shortest time over (people still on the start side, stage, side of the boat), moving every allowed submask of up to k people across
+PROBLEM 160 | I-A0135 | anchor | | high | two walkers that swap to the other list's head meet at the join
+PROBLEM 349 | I-A0654 | structure | | high | put one array in a hash set and keep the values of the other that are in it, once each
+PROBLEM 448 | I-A0042 | anchor | | high | mark each value's box (or move values home) and list the boxes left unmarked
+PROBLEM 599 | I-A0654 | structure | | high | map each string of the first list to its index, then scan the second for the least index sum
+PROBLEM 1922 | I-A0754 | structure | I-L0003 | high | count the even and odd places and multiply 5 to one power by 4 to the other, by fast powers mod 1e9+7
+PROBLEM 1969 | I-A0754 | combo | I-L0003 | high | pairing values to 1 and the largest-but-one leaves the top value times a big power, computed by fast powers mod 1e9+7
+PROBLEM 2507 | I-A0747 | structure | I-L0028 | high | replace the number by the sum of its prime factors until it stops changing, counting steps
+PROBLEM 2513 | I-A0071 | combo | I-A0741 | high | halve on the largest value used; count numbers not divisible by each divisor and by both, using the lcm from the gcd
+PROBLEM 2521 | I-A0747 | structure | I-A0654 | high | factor each number by trial and put its primes in a hash set; the answer is the set's size

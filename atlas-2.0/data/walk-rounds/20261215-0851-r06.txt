@@ -1,0 +1,12 @@
+PROBLEM 1196 | I-W0036 | anchor | I-L0012 | medium | title only (premium): sort the weights and take the lightest while they still fit
+PROBLEM 1200 | I-W0036 | anchor | I-L0042 | high | sort; the smallest gap is between neighbours, so collect neighbour pairs with that gap
+PROBLEM 1213 | I-A0019 | constraint | I-L0005 | medium | title only (premium): a finger in each sorted row, moving the smallest forward until all three agree
+PROBLEM 1221 | I-L0025 | anchor | I-L0009 | high | keep a balance that goes up for one letter and down for the other; count each return to zero
+PROBLEM 1228 | I-L0032 | anchor | I-L0004 | high | the true step is the total change divided by the count of gaps; scan for the place it breaks
+PROBLEM 1232 | I-L0003 | anchor | I-L0033 | high | every point must give a zero cross product with the first two points
+PROBLEM 1243 | I-L0028 | anchor | I-L0005 | high | apply the rule to every inner value from a copy of the row until nothing changes
+PROBLEM 1247 | I-A0643 | combo | I-L0026 | high | count the two kinds of mismatch; pairs of one kind take one swap, a leftover pair of different kinds takes two, odd totals fail
+PROBLEM 1252 | I-L0043 | anchor | I-L0026 | high | count increments per row and per column; a cell is odd when its row and column counts add to an odd number
+PROBLEM 1260 | I-L0045 | anchor | I-L0030 | high | read the grid as one row and move each item k places on, mod the size
+PROBLEM 1266 | I-L0025 | anchor | I-L0005 | high | each leg takes the larger of the x and y distances, since diagonal steps cover both
+PROBLEM 1271 | I-L0018 | anchor | I-L0043 | high | write the number in base 16, map 0 and 1 to letters, and fail on any other digit

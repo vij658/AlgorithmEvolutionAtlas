@@ -1,0 +1,18 @@
+MEANS I-A0177 | List the binary forms of 1 to n in order with a queue: take the front string and put it back with a 0 and with a 1 added.
+KIND I-A0177 | technique
+MEANS I-A0122 | Reverse a linked list by recursion: reverse the rest first, then hook the current node onto the end of the reversed rest.
+KIND I-A0122 | technique
+MEANS I-A0436 | Count all-ones squares in a grid: each one cell is the corner of as many squares as one plus the smallest of its top, left and top-left values.
+KIND I-A0436 | problem
+PROBLEM 1256 | I-A0177 | structure | I-L0018 I-L0001 | high | the code is n plus one written in binary with its leading one dropped
+PROBLEM 1257 | I-A0221 | constraint | I-A0654 | high | store each region's parent; mark the first region's ancestors, then climb from the second until a marked one
+PROBLEM 1262 | I-L0056 | combo | I-L0030 | high | keep the best sum for each remainder mod 3, updating all three with each value
+PROBLEM 1265 | I-A0122 | constraint | I-L0047 | medium | title only (premium): visit the next node first, then print this one, by recursion or a stack
+PROBLEM 1276 | I-A0788 | constraint | I-L0026 | medium | two equations in two unknowns: solve them and check both answers are whole and not negative
+PROBLEM 1277 | I-A0436 | anchor | I-L0056 | high | each one cell's largest square is one plus the smallest of its three neighbours above and left; add them all
+PROBLEM 1291 | I-A0008 | anchor | I-L0005 | high | slide a window over the digits 1 to 9 for each length and keep numbers inside the range
+PROBLEM 1296 | I-A0643 | combo | I-W0036 | high | count values and, from the smallest remaining, take a run of k consecutive values or fail
+PROBLEM 1306 | I-A0271 | structure | I-W0006 | high | BFS from the start over the two jumps from each place, looking for a zero
+PROBLEM 1318 | I-W0030 | anchor | I-L0008 I-L0025 | high | for each bit: if c has it, one flip when neither has it; if not, one flip per input that has it
+PROBLEM 1324 | I-L0044 | anchor | I-L0045 | high | read the k-th letter of each word into the k-th output, trimming trailing spaces
+PROBLEM 1328 | I-L0032 | anchor | I-L0009 | high | change the first non-a letter in the first half to a; if none, change the last letter to b

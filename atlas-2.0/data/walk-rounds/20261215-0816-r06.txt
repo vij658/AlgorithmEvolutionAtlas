@@ -1,0 +1,14 @@
+MEANS I-A0117 | Plan with meetings by sorting them by start time, so overlaps and gaps show up between neighbours in one pass.
+KIND I-A0117 | technique
+PROBLEM 3536 | I-L0027 | structure | I-L0042 | high | peel the digits and keep the two largest, then multiply them
+PROBLEM 3545 | I-A0643 | structure | I-W0036 | high | count letters, sort the counts, and delete the smallest groups until at most k letters remain
+PROBLEM 3633 | I-L0042 | structure | I-L0005 | high | for each order of ride types, find the earliest finish of the first type, then the best start and finish of the second after it
+PROBLEM 3640 | I-L0056 | combo | I-A0040 | high | a table over (place, phase of rising, falling, rising) keeps the best sum ending there, like a best-stretch rule with three phases
+PROBLEM 4000 | I-L0004 | structure | | low | new problem known only from its title and tags: fill digits greedily with as many 9s as the sum allows
+PROBLEM 252 | I-A0117 | anchor | | medium | title only (premium): sort meetings by start and check that each starts after the one before ends
+PROBLEM 758 | I-A0030 | combo | I-A0681 | medium | title only (premium): mark every place covered by a found word, merge the marked stretches, and wrap each in bold tags
+PROBLEM 1854 | I-A0027 | structure | | high | add one at each birth year and take one away at each death year, then the running total's highest point gives the year
+PROBLEM 1893 | I-A0027 | structure | | high | mark coverage with a difference row and check every value in the range has a positive running total
+PROBLEM 2335 | I-W0036 | structure | I-L0004 | high | the answer is the larger of the biggest pile and half the total rounded up
+PROBLEM 2728 | I-L0028 | structure | | medium | title only (premium): walk around the street marking doors until you meet a marked door again
+PROBLEM 2848 | I-A0027 | structure | | high | add each car's range with a difference row and count the points with a positive running total

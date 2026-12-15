@@ -1,0 +1,26 @@
+DECOMPOSE I-A0968 | I-A0581 I-L0025 | run the same column and diagonal checks as placing queens, but add one at each full board instead of keeping the board
+MEANS I-A0968 | Count the ways to place n queens with none attacking another, by the queens backtracking search with a running count in place of a list of boards.
+KIND I-A0968 | technique
+MEANS I-A0453 | Decide whether one string can come from another by splitting into two parts, maybe swapping them, and doing the same inside each part, checking every split with saved answers.
+MEANS I-A0450 | Decide whether a third string is formed by merging two strings while keeping each one's own letter order, with a table over prefixes of the two.
+MEANS I-A0449 | Count the ways a target string appears as a subsequence of a source string, with a table over prefixes where a matching letter may be used or skipped.
+MEANS I-A0212 | Fix a search tree where two values were swapped: an in-order walk finds where the sorted order breaks, which names the two nodes to swap back.
+KIND I-A0212 | technique
+MEANS I-A0505 | Best profit from at most two buy-then-sell trades, keeping four running best values for after the first buy, first sell, second buy and second sell.
+KIND I-A0505 | technique
+MEANS I-A0454 | Fewest cuts so every piece of a string is a palindrome: mark which stretches are palindromes, then each prefix takes the best cut before a palindrome ending there.
+KIND I-A0454 | technique
+PROBLEM 32 | I-L0047 | anchor | I-L0042 | high | keep a stack of open places over a base mark; each match gives a length from the place below the top
+PROBLEM 41 | I-A0041 | anchor | I-L0043 | high | swap each value from one to n into its own box, then the first box holding the wrong value names the answer
+PROBLEM 52 | I-A0968 | anchor | I-A0581 | high | the queens search with sets for columns and both diagonals, counting complete boards
+PROBLEM 65 | I-L0061 | combo | I-L0009 I-L0032 | high | read the characters once, keeping whether digits, a dot and an exponent have been seen, and reject any move the state forbids
+PROBLEM 68 | I-L0028 | combo | I-L0004 I-L0032 | high | fill each line greedily, spread spaces by division with the remainder going to the left gaps, last line left aligned
+PROBLEM 87 | I-A0453 | anchor | I-L0053 | high | for each split try the parts straight and swapped, with saved answers per pair of substrings and a letter count check
+PROBLEM 97 | I-A0450 | anchor | I-L0056 | high | table over how much of each string is used; a cell is true if the next letter of the third comes from either one
+PROBLEM 99 | I-A0212 | anchor | I-A0181 I-A0186 | high | in-order walk, note the first and last place the order drops, swap those two values; Morris keeps space constant
+PROBLEM 115 | I-A0449 | anchor | I-L0056 | high | table over prefixes: matching letters add the count with and without using the letter
+PROBLEM 123 | I-A0505 | anchor | I-L0042 | high | four running best values updated per day, each built from the one before it
+PROBLEM 132 | I-A0454 | anchor | I-L0056 | high | mark palindromes by growing from centres, then the fewest cuts for each prefix from the best earlier cut
+PROBLEM 145 | I-A0183 | anchor | I-L0047 I-A0186 | high | children before the node, by recursion, by a stack that reverses a node-right-left order, or by Morris threads
+MEANS I-A0186 | Walk a binary tree in order with no stack: point the rightmost node of each left part back to its parent for the return trip, then undo the link on the way back.
+KIND I-A0186 | technique

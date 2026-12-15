@@ -1,0 +1,12 @@
+PROBLEM 2311 | I-L0033 | structure | I-W0030 | high | keep every zero, then take ones from the right while the value they add stays within k
+PROBLEM 2317 | I-W0030 | structure | I-L0033 | high | the operation can only clear bits, so the best XOR is the OR of all numbers
+PROBLEM 2323 | I-W0036 | structure | I-L0004 | medium | title only (premium): sort jobs and workers and pair them in order, taking the largest rounded-up ratio
+PROBLEM 2340 | I-L0042 | structure | I-L0033 | medium | title only (premium): find the leftmost smallest and the rightmost largest, add their distances to the ends, minus one if they cross
+PROBLEM 2342 | I-A0654 | structure | I-L0027 | high | map each digit sum to the largest number seen with it, and check each new number against it
+PROBLEM 2384 | I-A0643 | structure | I-W0036 | high | count digits, build the left half from the largest pairs avoiding leading zeros, add the largest leftover as the middle, and mirror
+PROBLEM 2405 | I-L0043 | structure | I-L0033 | high | scan the letters with a seen table and start a new piece whenever a letter repeats
+PROBLEM 2410 | I-W0036 | structure | I-A0001 | high | sort both lists and match each player with the next trainer able to train them
+PROBLEM 2429 | I-A0801 | structure | I-W0030 | high | count num2's set bits, then keep num1's highest set bits first and fill any extra from the lowest unset bits
+PROBLEM 2434 | I-A0643 | combo | I-L0042 | high | keep counts of letters still ahead; pop from the robot's stack while its top is no larger than the smallest letter still ahead
+PROBLEM 2436 | I-A0741 | structure | I-L0033 | medium | title only (premium): extend the current piece's gcd and start a new piece whenever it drops to 1
+PROBLEM 2439 | I-A0021 | structure | I-L0004 | high | the answer is the largest rounded-up average of any prefix, found from running sums

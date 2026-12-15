@@ -1,0 +1,12 @@
+PROBLEM 2911 | I-L0056 | combo | I-A0702 | high | first find each stretch's fewest changes to be a semi-palindrome by trying its divisors as steps; then a table over (end, pieces) cuts the string into k pieces
+PROBLEM 2941 | I-A0886 | combo | I-A0741 | medium | title only (premium): only a few different gcd values end at each place, so track them with running sums and take the best score
+PROBLEM 2949 | I-A0022 | combo | I-A0741 | high | equal vowel and consonant counts plus a square of the length divisible by k turns into a length step; count matching running differences grouped by place mod that step
+PROBLEM 3116 | I-A0071 | combo | I-A0765, I-A0809 | high | binary search on the amount; count its reachable values by inclusion and exclusion over every subset of coins, using their lcm
+PROBLEM 3312 | I-A0643 | structure | I-A0021, I-A0062 | high | count multiples of each g, turn them into pairs with gcd exactly g by subtracting larger multiples, then answer each query by binary search over running counts
+PROBLEM 3336 | I-L0056 | combo | I-A0741 | high | a table over (gcd of the first pick, gcd of the second pick), each number going to the first, the second or neither
+PROBLEM 3378 | I-A0321 | combo | I-L0043 | high | for each value up to the threshold, join it with all its multiples present, then count the groups
+PROBLEM 3444 | I-A0482 | combo | I-L0056, I-A0741 | high | each number may cover a set of targets for the cost of reaching the lcm's next multiple; a table over covered targets tries every submask per number
+PROBLEM 3574 | I-A0741 | structure | I-W0030 | high | with n small, try every stretch, tracking its gcd and how many values hold the fewest factors of two, since one doubling helps only then
+PROBLEM 3671 | I-A0884 | combo | I-A0391 | medium | for each g, count rising subsequences among the multiples of g with a Fenwick tree, then subtract the counts for larger multiples to get gcd exactly g
+PROBLEM 3715 | I-A0261 | combo | I-A0747, I-A0643 | high | reduce each value to its square-free part; walking down the tree, count ancestors with the same part in a table that you undo on the way back
+PROBLEM 3725 | I-L0056 | combo | I-A0741 | high | a table over (row, gcd so far) adds one number from each row; the count with gcd 1 is the answer

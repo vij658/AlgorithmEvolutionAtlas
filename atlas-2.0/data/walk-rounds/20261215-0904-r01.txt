@@ -1,0 +1,17 @@
+MEANS I-A0189 | List a binary tree's outline anticlockwise: the left edge from the top, then all leaves left to right, then the right edge from the bottom.
+KIND I-A0189 | technique
+DECOMPOSE I-A0659 | I-A0021 I-A0643 | Add up brick widths row by row and count each edge position in a table; the line through the most edges crosses the fewest bricks.
+MEANS I-A0659 | Draw a vertical line through a brick wall crossing the fewest bricks: count, over all rows, how many brick edges fall at each running width.
+KIND I-A0659 | problem
+PROBLEM 533 | I-L0044 | combo | I-A0654 | medium | title only (premium): count black cells per row and column and group identical rows in a hash map before checking each column
+PROBLEM 535 | I-A0654 | anchor | I-L0025 | high | hand each long link a running number as its short code and keep the two-way mapping in hash maps
+PROBLEM 536 | I-L0047 | anchor | I-L0032 | medium | title only (premium): read the string, pushing a new node at each number and popping at each closing bracket
+PROBLEM 539 | I-W0036 | anchor | I-L0030 | high | turn times into minutes, sort, and check neighbour gaps including the wrap past midnight
+PROBLEM 544 | I-L0028 | anchor | I-L0045 | high | pair first with last each round, halving the list until one string is left
+PROBLEM 545 | I-A0189 | anchor | I-A0182 | medium | title only (premium): the left edge top down, then the leaves left to right, then the right edge bottom up
+PROBLEM 549 | I-A0183 | constraint | I-L0042 | medium | title only (premium): each node returns its longest rising and falling runs downward; join them through the node
+PROBLEM 553 | I-L0033 | combo | I-L0004 I-L0009 | high | keep the first value on top and divide by everything else together: one pair of brackets after the first division
+PROBLEM 554 | I-A0659 | anchor | I-A0654 | high | count how many rows have an edge at each running width; cross where the most edges line up
+PROBLEM 556 | I-A0045 | structure | I-L0027 | high | the next arrangement of the digits, rejected if it overflows a 32-bit value
+PROBLEM 562 | I-L0056 | combo | I-L0044 | medium | title only (premium): for each cell, run lengths in four directions built from neighbours, keeping the best
+PROBLEM 565 | I-A0041 | structure | I-L0043 | high | each value points to the next index; mark visited cells and keep the longest cycle

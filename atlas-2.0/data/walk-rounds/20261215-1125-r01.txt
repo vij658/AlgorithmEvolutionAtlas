@@ -1,0 +1,12 @@
+PROBLEM 818 | I-A0298 | anchor | I-A0277 | high | breadth-first search over position and speed pairs, cutting off states that run too far past the target
+PROBLEM 827 | I-A0265 | combo | I-A0654 | high | label each island and note its size; each water cell adds one to the sizes of its distinct neighbouring islands
+PROBLEM 828 | I-L0043 | combo | I-L0003 | high | each letter counts in the substrings between its previous and next copy, so add the product of those two gaps
+PROBLEM 829 | I-W0005 | combo | I-L0004 | high | for each run length k, n minus the sum 0 to k-1 must split evenly by k; stop once that sum passes n
+PROBLEM 834 | I-A0231 | anchor | I-A0183 | high | from one root find subtree sizes and the root's total, then moving the root to a child changes it by n minus twice that child's size
+PROBLEM 854 | I-A0277 | combo | I-L0046 | high | breadth-first search where each step fixes the first mismatch by swapping in a letter that belongs there
+PROBLEM 879 | I-A0401 | constraint | I-L0042 | high | knapsack over crimes with members used and profit capped at the minimum, so all larger profits share one box
+PROBLEM 891 | I-W0036 | combo | I-L0030 I-L0038 | high | after sorting, each number is the largest in two to the i subsequences and the smallest in two to the rest
+PROBLEM 899 | I-W0036 | combo | I-A0044 | high | with one movable letter only rotations are reachable, so take the smallest; with two or more any order is, so sort
+PROBLEM 903 | I-L0056 | combo | I-A0021 | high | table over length and the rank of the last number among those used, with running sums to fill each row
+PROBLEM 906 | I-W0035 | combo | I-A0702 | high | build palindromic roots from their halves, square each, and keep squares in range that are palindromes too
+PROBLEM 920 | I-L0056 | combo | I-L0030 | high | table over playlist length and songs heard; a new song or a replay allowed once k others have played

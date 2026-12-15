@@ -1,0 +1,17 @@
+DECOMPOSE I-A0858 | I-W0037 I-L0042 | keep one item from each list in a smallest-first queue and the largest of them; the range is from the queue top to that largest, then step the top's list forward
+MEANS I-A0858 | The narrowest range holding at least one number from each of several sorted lists, found by always moving forward the list whose current number is smallest.
+KIND I-A0858 | technique
+MEANS I-A0105 | The k-th smallest gap among all pairs of numbers: sort, then binary search on the gap, counting pairs within it by a sliding window.
+KIND I-A0105 | technique
+PROBLEM 629 | I-L0056 | combo | I-A0008 I-L0030 | high | table over length and inverse count; each cell is a window sum of the row above, kept by adding and dropping one term
+PROBLEM 630 | I-W0037 | combo | I-W0036 I-A0632 | high | sort by deadline; take each course, and when time runs over drop the longest one taken so far
+PROBLEM 631 | I-L0052 | combo | I-A0261 | medium | title only: each cell keeps the cells it sums; reading a cell adds up its sources by recursion
+PROBLEM 632 | I-A0858 | anchor | I-W0037 | high | one pointer per list in a smallest-first queue, keeping the largest pointed value and the best range seen
+PROBLEM 639 | I-A0386 | constraint | I-L0030 | high | the same two-step table, but a star stands for nine one-digit and a counted number of two-digit readings
+PROBLEM 656 | I-L0056 | combo | I-L0005 | medium | title only: fill best costs from the end so ties keep the path that reads smallest, then follow the choices forward
+PROBLEM 660 | I-L0027 | combo | I-L0018 | medium | title only: numbers without the digit nine count like base nine, so write n in base nine
+PROBLEM 668 | I-A0071 | combo | I-A0075 I-L0004 | high | binary search the value; row i holds the smaller of value over i and n entries at or below it
+PROBLEM 683 | I-A0008 | combo | I-L0045 | high | turn into the day each spot blooms, then slide a window of the right width checking every inside day is later than both ends
+PROBLEM 710 | I-A0654 | combo | I-L0045 | high | pick from the allowed count only, mapping each banned number below it to an allowed number above it
+PROBLEM 719 | I-A0105 | anchor | I-A0071 | high | sort, binary search the distance, count pairs within it with two moving ends
+PROBLEM 726 | I-L0047 | combo | I-A0643 I-A0147 | high | push a fresh count table at each open bracket, and at the close multiply it and merge it into the one below

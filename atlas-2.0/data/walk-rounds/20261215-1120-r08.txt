@@ -1,0 +1,14 @@
+MEANS I-A0456 | Count the different palindromes that appear as subsequences, by a table over stretches that adds inner counts when the ends match and subtracts repeats found inside.
+KIND I-A0456 | technique
+PROBLEM 730 | I-A0456 | anchor | I-L0056 | high | table over stretches and over each of the four letters as the outer pair, removing doubles where the same letter repeats inside
+PROBLEM 736 | I-L0047 | combo | I-A0654 | high | read the expression recursively, pushing a fresh table of names at each let and popping it when the expression closes
+PROBLEM 741 | I-L0056 | combo | I-L0061 I-L0044 | high | move two walkers together from the start; the state is the step and their two rows, counting a shared cell once
+PROBLEM 761 | I-W0036 | combo | I-L0025 | high | split into balanced pieces with a running count, fix each inside by the same rule, then join them largest first
+PROBLEM 770 | I-A0146 | combo | I-A0654 I-L0003 | medium | read the expression into polynomials kept as tables from sorted variable lists to coefficients, multiplying term by term
+PROBLEM 772 | I-A0146 | constraint | I-L0047 | high | with times and divide too, keep pending terms on a stack and recurse at each bracket
+PROBLEM 780 | I-A0741 | combo | I-L0004 | high | work backwards: the larger coordinate came from subtracting the smaller many times, so take the remainder, like Euclid
+PROBLEM 782 | I-L0026 | combo | I-W0030 I-L0032 | medium | rows must be of two opposite kinds in near equal numbers; count places off the pattern and use only even swap counts
+PROBLEM 786 | I-A0071 | combo | I-A0075 I-W0037 | high | binary search the fraction's value and count fractions below it with a moving pointer, keeping the largest one below
+PROBLEM 793 | I-A0071 | combo | I-W0032 | high | the zero count grows with n and jumps by five at a time, so binary search for k and the answer is five or zero
+PROBLEM 805 | I-A0553 | combo | I-A0404 | high | for each subset size the needed sum is fixed; check reachable sums by size, or split the array into two halves
+PROBLEM 810 | I-L0026 | combo | I-L0008 | high | the first player wins when the xor of all is already zero or the count of numbers is even

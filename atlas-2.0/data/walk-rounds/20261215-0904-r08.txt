@@ -1,0 +1,16 @@
+MEANS I-A0430 | The cheapest path down a square grid moving straight or diagonally one column: each cell adds the smallest of the up to three cells above it.
+KIND I-A0430 | problem
+DECOMPOSE I-A0646 | I-L0043 I-L0033 | Keep a letter-to-letter map in each direction during one pass and fail when either map would need a second partner.
+MEANS I-A0646 | Whether two strings share one pattern: map letters both ways in one pass, failing when a letter would need two partners.
+PROBLEM 881 | I-A0001 | combo | I-W0036 | high | sort; pair the heaviest with the lightest when they fit, else send the heaviest alone
+PROBLEM 886 | I-A0268 | structure | I-A0263 | high | dislikes are edges; the split works when the graph can be coloured with two colours
+PROBLEM 890 | I-A0646 | anchor | I-L0043 | high | keep the words that share the pattern's letter mapping both ways
+PROBLEM 894 | I-A0217 | structure | I-L0053 | high | for each odd size, split the rest between left and right odd sizes and pair every built left with every built right, remembering sizes
+PROBLEM 898 | I-A0654 | combo | I-L0008 | high | the ORs of stretches ending at each place are few; carry that set forward, ORing in each new value
+PROBLEM 909 | I-A0277 | structure | I-L0045 | high | BFS over squares with die moves, turning each square number into its row and column on the zigzag board
+PROBLEM 910 | I-W0036 | combo | I-L0042 | high | sort; raise everything up to a split point and lower the rest, trying each split
+PROBLEM 931 | I-A0430 | anchor | I-L0056 | high | each cell adds the smallest of the three cells above it that exist
+PROBLEM 932 | I-L0026 | anchor | I-L0003 | high | odds then evens of a smaller beautiful array, doubled and shifted, keep the rule
+PROBLEM 944 | I-L0044 | anchor | I-L0005 | high | count columns where some letter is smaller than the one above it
+PROBLEM 945 | I-W0036 | anchor | I-L0042 | high | sort and raise each value to one more than the one before when needed
+PROBLEM 946 | I-L0047 | anchor | I-L0028 | high | push in order and pop while the top matches the next popped value; valid when the stack ends empty

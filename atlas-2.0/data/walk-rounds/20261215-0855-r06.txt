@@ -1,0 +1,12 @@
+PROBLEM 1903 | I-L0026 | anchor | I-L0012 | high | scan from the right for the last odd digit and cut the string just after it
+PROBLEM 1909 | I-L0032 | constraint | I-L0005 | high | at the first drop, try removing either of the two values and check the rest stays rising
+PROBLEM 1925 | I-W0003 | anchor | I-L0003 | high | for every pair check whether the sum of their squares is a whole square within the limit
+PROBLEM 1933 | I-W0015 | anchor | I-L0004 | medium | title only (premium): split into runs of one character; each run's length mod 3 must be zero, except exactly one run left with two
+PROBLEM 1935 | I-W0030 | anchor | I-L0033 | high | broken letters as a mask; count words with no letter in it
+PROBLEM 1945 | I-L0027 | anchor | I-L0011 | high | turn letters into numbers, then add up digits k times
+PROBLEM 1952 | I-W0002 | anchor | I-L0004 | high | count divisors by pairs up to the square root and check there are exactly three
+PROBLEM 1961 | I-L0032 | anchor | I-L0012 | high | join the words one by one and stop once the joined length reaches the string's length
+PROBLEM 1974 | I-L0030 | anchor | I-L0025 | high | each letter costs the shorter way round the wheel, plus one to type
+PROBLEM 1995 | I-W0003 | combo | I-A0643 | high | fix the third index and count, for each fourth, earlier pair sums that match the difference
+PROBLEM 2006 | I-A0641 | constraint | I-A0643 | high | count earlier values and add the counts of the value plus k and minus k
+PROBLEM 2011 | I-L0025 | anchor | I-L0009 | high | add one or take one away for each operation by its plus or minus sign

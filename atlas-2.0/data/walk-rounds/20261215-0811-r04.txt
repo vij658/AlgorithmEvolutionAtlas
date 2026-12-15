@@ -1,0 +1,18 @@
+DECOMPOSE I-A0092 | I-L0043, I-L0021, I-L0002 | split the range from smallest to largest into equal buckets and drop each value into its bucket by index arithmetic; with more buckets than values, some gap must cross an empty bucket
+MEANS I-A0092 | Sort or group values by dropping each into one of many equal-width buckets set by its value, so nearby values land together and buckets can be read in order.
+KIND I-A0092 | technique
+DECOMPOSE I-A0751 | I-A0754, I-L0041 | when the modulus is prime, a to the power (p minus 2) times a leaves 1, so fast powers give the inverse
+MEANS I-A0751 | The number that undoes multiplication by a modulo m, so division can be done mod m; for a prime m it is a to the power m minus 2.
+KIND I-A0751 | technique
+PROBLEM 3653 | I-L0028 | structure | I-A0754 | high | with small limits, apply each query's multiplication step by step to its indices mod 1e9+7, then XOR the row
+PROBLEM 3932 | I-A0061 | combo | I-A0753 | medium | known from the title and tags: binary search the largest whole k-th root below each end, testing with fast powers, and subtract
+PROBLEM 3935 | I-A0884 | combo | I-A0754 | low | title only (premium): track the k-th largest with a Fenwick tree over compressed values and raise it with fast powers
+PROBLEM 4039 | I-A0754 | structure | | low | new problem known only from its title and tags: decode each number's value with fast powers mod a prime and add them
+PROBLEM 4126 | I-A0761 | combo | I-A0754 | low | new problem known only from its title and tags: choose places with a binomial coefficient and fill the rest with a fast power
+PROBLEM 164 | I-A0092 | constraint | I-L0021 | high | with n values in n+1 buckets, the widest gap crosses an empty bucket, so keep each bucket's smallest and largest and compare neighbours
+PROBLEM 48 | I-A0048 | anchor | | high | mirror across the main diagonal, then reverse each row
+PROBLEM 1622 | I-A0751 | structure | I-A0754 | high | keep one global multiplier and adder; store each new value with the inverse transform applied, using the modular inverse of the multiplier
+PROBLEM 2543 | I-A0741 | structure | | high | the moves keep the gcd up to a power of two, so the point is reachable exactly when the gcd of its coordinates is a power of two
+PROBLEM 2584 | I-A0747 | structure | I-A0643 | high | factor each number and note the last place each prime appears; the first split is where no prime seen so far appears later
+PROBLEM 2862 | I-A0747 | structure | I-A0643 | high | indices whose product is always a square share the same square-free part, so group by it and take the best group sum
+PROBLEM 2867 | I-A0321 | combo | I-A0744 | high | join neighbouring non-prime nodes into groups; for each prime node, count paths through it from the sizes of the groups next to it

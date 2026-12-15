@@ -1,0 +1,18 @@
+MEANS I-A0187 | Walk a tree without recursion by keeping the path in your own stack: push nodes going left, pop one to visit, then turn to its right child.
+KIND I-A0187 | technique
+MEANS I-A0213 | Hand out a search tree's values in sorted order one at a time, keeping only the left spine of what is still to come on a stack.
+KIND I-A0213 | problem
+MEANS I-A0349 | Pair nodes on two sides as much as possible: for each left node, look by DFS for a path that frees a partner by re-pairing others, and take it when found.
+KIND I-A0349 | technique
+PROBLEM 173 | I-A0213 | anchor | I-A0187 | high | a stack holds the left spine; each next pops a node and pushes the left spine of its right child
+PROBLEM 284 | I-L0032 | structure | I-L0009 | high | keep the next item already read in a box, so peek returns it and next hands it over and reads one more
+PROBLEM 341 | I-A0187 | structure | I-L0047 | medium | title only (premium): a stack of positions in the nested lists, opened as they are met until a plain number is on top
+PROBLEM 900 | I-L0032 | combo | I-L0002 | high | walk the pairs of count and value, taking from the current count and moving on when it runs out
+PROBLEM 1586 | I-A0213 | constraint | I-L0047 | medium | title only (premium): the stack iterator plus a list of values already handed out, so going back reads from the list
+PROBLEM 2737 | I-A0281 | constraint | I-W0037 | medium | title only (premium): shortest distances from the start with a heap, then the smallest among the marked nodes
+PROBLEM 1820 | I-A0349 | anchor | I-A0261 | medium | title only (premium): pair people on two sides with augmenting paths found by DFS
+PROBLEM 2123 | I-A0349 | structure | I-L0044 | medium | title only (premium): neighbouring ones form a two-sided graph by cell colour; the fewest removals equal the largest matching
+PROBLEM 432 | I-L0049 | combo | I-A0654 I-A0643 | high | a doubly linked list of count buckets in order, with a hash from key to its bucket, so each change moves a key one bucket over
+PROBLEM 6 | I-L0045 | anchor | I-L0004 | high | each position's row comes from its index modulo the zigzag cycle length; read the rows in order
+PROBLEM 8 | I-L0028 | anchor | I-L0003 I-L0005 | high | skip spaces, read a sign, then build the number digit by digit, stopping at the first non-digit and clamping on overflow
+PROBLEM 14 | I-L0032 | anchor | I-L0012 | high | compare the strings letter by letter at each position and stop at the first mismatch or end

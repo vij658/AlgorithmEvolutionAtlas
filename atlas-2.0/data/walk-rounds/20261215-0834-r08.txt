@@ -1,0 +1,12 @@
+PROBLEM 2030 | I-A0155 | constraint | I-L0025 | high | build the smallest subsequence with a monotonic stack, popping only while enough letters remain to fill k and enough copies of the letter remain to meet the count
+PROBLEM 2071 | I-A0071 | combo | I-W0039 | high | binary search how many tasks; check by matching the weakest tasks to the strongest workers, giving a pill to the weakest worker who can then do the hardest task left
+PROBLEM 2136 | I-A0111 | structure | I-L0042 | high | plant the seeds whose growing takes longest first; the bloom day is the largest planting finish plus growing time along that order
+PROBLEM 2141 | I-A0071 | constraint | I-L0042 | high | binary search the running time; a time works when the batteries, each capped at that time, add up to n times it
+PROBLEM 2147 | I-L0033 | structure | I-L0003 I-L0030 | high | the seats must come in pairs; between each pair and the next there are plants plus one places for a divider, so multiply those counts modulo the prime
+PROBLEM 2188 | I-A0402 | structure | I-L0056 | high | find the cheapest cost for each run of laps on one tire without changing, then the fewest total time for each lap count uses any run plus a change, like taking items again and again
+PROBLEM 2193 | I-A0001 | structure | I-L0046 | high | take the leftmost letter, find its matching copy nearest the right end, and count the swaps to bring it there; a lone middle letter is moved later
+PROBLEM 2234 | I-A0021 | combo | I-W0036 I-A0062 | high | sort the gardens; for each number of gardens filled from the top, binary search with prefix sums the highest minimum the rest can reach
+PROBLEM 2263 | I-A0546 | structure | I-W0037 | medium | title only (premium): run the slope trick with a priority queue for the non-decreasing case and again on the reversed array, and keep the cheaper
+PROBLEM 2321 | I-A0040 | constraint | I-L0002 | high | the gain of a swap is a stretch of differences between the arrays; Kadane on the differences each way gives the best gain for each side
+PROBLEM 2366 | I-L0033 | structure | I-W0012 | high | from the right, split each value larger than the next one into the fewest parts, a round-up division, and the next bound becomes the value divided by that count
+PROBLEM 2371 | I-W0036 | structure | I-L0042 I-L0044 | medium | title only (premium): visit cells from smallest to largest and give each one more than the largest given so far in its row and column

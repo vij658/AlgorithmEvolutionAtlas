@@ -1,0 +1,20 @@
+MEANS I-A0219 | Turn a binary tree into a chain along right links in preorder, by hooking each left part between a node and its old right part.
+KIND I-A0219 | problem
+MEANS I-A0424 | The cheapest path from the top of a number triangle to its base: work up from the bottom row, each cell adding the smaller of the two below it.
+KIND I-A0424 | problem
+DECOMPOSE I-A0812 | I-L0008 I-L0011 | Shift both ends right until they are equal, then shift the shared part back; only the common leading bits survive the AND.
+MEANS I-A0812 | The AND of every number in a range keeps only the leading bits the two ends share, found by shifting both right until they match.
+KIND I-A0812 | technique
+BLOCK new:longdiv | Long division to decimal digits | technique | I-L0004 I-L0003 I-L0011 | bring the remainder down times ten each step to get the next digit | Write a fraction as decimal digits by dividing, multiplying the remainder by ten and dividing again, one digit per step.
+PROBLEM 114 | I-A0219 | anchor | I-A0182 | high | for each node, splice its left part between it and its right part, then go on down the right links
+PROBLEM 120 | I-A0424 | anchor | I-L0056 | high | from the second-to-last row up, each value adds the smaller of its two children
+PROBLEM 129 | I-A0228 | anchor | I-L0018 | high | carry the number down, times ten plus the node's digit, and add it at each leaf
+PROBLEM 144 | I-A0182 | anchor | I-A0187 | high | node, then left, then right, with recursion or an explicit stack
+PROBLEM 151 | I-A0701 | anchor | I-L0032 | high | split into words ignoring extra spaces and join them in reverse order
+PROBLEM 163 | I-L0032 | anchor | I-L0005 | medium | title only (premium): walk the sorted values with the bounds at both ends and report each gap
+PROBLEM 166 | new:longdiv | combo | I-A0654 | high | long division one digit at a time, remembering where each remainder first appeared to mark the repeating part
+PROBLEM 179 | I-A0112 | anchor | I-A0111 | high | sort by which of two joins is larger and drop leading zeros
+PROBLEM 186 | I-A0701 | constraint | I-A0046 | medium | title only (premium): reverse the whole character row, then each word, in place
+PROBLEM 201 | I-A0812 | anchor | I-L0008 | high | shift both ends right until equal, counting shifts, then shift back
+PROBLEM 216 | I-A0566 | constraint | I-W0027 | high | try digits one to nine in increasing order, at most k of them, adding up to n
+PROBLEM 220 | I-A0092 | combo | I-A0008 | high | buckets of width t plus one over a window of size k; check the same and the two neighbouring buckets

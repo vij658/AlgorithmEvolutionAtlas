@@ -1,0 +1,12 @@
+PROBLEM 2790 | I-W0036 | combo | I-W0005 I-L0025 | high | sort the limits and keep a running total; the next group size k fits once the total reaches 1 + 2 + ... + k
+PROBLEM 3009 | I-A0029 | structure | I-A0027 | low | title only (premium): sweep the chart's level changes in order and count how many segments cross each level
+PROBLEM 3139 | I-L0032 | combo | I-L0004 I-L0042 | medium | try each target from the max up to about twice it; use as many pair moves as the largest gap allows, single moves for the rest
+PROBLEM 3260 | I-A0522 | constraint | I-W0035 I-L0030 | medium | fill the palindrome's digit pairs from the outside in, largest first, carrying the remainder mod k and remembering dead states
+PROBLEM 3279 | I-A0027 | structure | I-L0028 | low | title only (premium): record when each piston turns round as a change in slope, then sweep time keeping the total area
+PROBLEM 3311 | I-A0263 | structure | I-L0044 | medium | find a corner by its small degree, lay out the first row along the edge nodes, then fill each next row by BFS from the row above
+PROBLEM 3347 | I-A0029 | combo | I-A0643 I-W0036 | high | each value can reach a range around it; sweep range starts and ends with counts to find the best value under the operation limit
+PROBLEM 3454 | I-A0252 | combo | I-A0029 | medium | sweep the squares' edges bottom to top with a segment tree of covered width, then find the height where half the area lies below
+PROBLEM 3990 | I-A0421 | constraint | I-L0008 | low | title only (premium): build the grid from the bits of k, each bit adding a branch that doubles or adds route counts
+PROBLEM 4086 | I-A0608 | combo | I-W0036 | low | reasoned from title and tags: sort by start and, at each step, take the interval reaching farthest among those that start in time
+PROBLEM 45 | I-A0388 | anchor | I-A0608 | high | layers of reachable places: each jump's layer ends at the farthest place reached from the one before
+PROBLEM 403 | I-A0387 | constraint | I-A0654 | high | for each stone keep the set of jump sizes that land on it, and from each size try one less, the same and one more

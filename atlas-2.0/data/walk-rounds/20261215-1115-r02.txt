@@ -1,0 +1,15 @@
+DECOMPOSE I-A0645 | I-A0021 I-A0654 | Keep running totals in a hash map as you go; a stretch ending here sums to the target when total minus target was seen before.
+MEANS I-A0645 | Find stretches adding to a target, negatives allowed: look up the current running total minus the target among earlier running totals kept in a hash map.
+KIND I-A0645 | technique
+PROBLEM 1545 | I-L0039 | anchor | I-L0026 | high | the string mirrors around its middle bit; halve the length and fold k into the left half, flipping the bit each time
+PROBLEM 1546 | I-A0645 | constraint | I-A0654 | high | running totals in a hash set; when total minus target is in it, take the piece and clear the set
+PROBLEM 1551 | I-W0005 | anchor | I-L0004 | high | the values are odd numbers around n; the moves add up the gaps of the lower half, about n squared over four
+PROBLEM 1552 | I-A0076 | anchor | I-W0036 | high | binary search the gap, placing balls greedily from the left in sorted order
+PROBLEM 1561 | I-W0036 | anchor | I-L0045 | high | sort; in each trio give Bob the smallest third and take the second largest of each pair from the top
+PROBLEM 1567 | I-A0389 | constraint | I-L0026 | high | lengths of the longest stretch ending here with a positive and with a negative product, swapped at a negative and reset at zero
+PROBLEM 1570 | I-A0654 | anchor | I-L0003 | medium | title only (premium): keep only the nonzero entries by index and multiply where both have one
+PROBLEM 1573 | I-A0643 | combo | I-L0003 | high | count ones; with none, choose two cut points among n minus one; else multiply the zero gaps around the thirds
+PROBLEM 1577 | I-A0641 | constraint | I-L0003 | high | for each square of one row, count pairs in the other row with that product, using a hash map of counts
+PROBLEM 1578 | I-W0015 | combo | I-L0042 | high | in each run of equal letters keep the costliest and pay for the rest
+PROBLEM 1580 | I-A0039 | combo | I-W0036 | medium | title only (premium): the usable height of each room is the lowest ceiling from either side; match sorted boxes to rooms
+PROBLEM 1583 | I-L0043 | combo | I-L0005 | high | rank every friend in each list, then check each person against those they prefer over their partner

@@ -1,0 +1,14 @@
+MEANS I-A0530 | Count orders where no item stays in its own place: with n items, the first goes to one of n-1 places, giving D(n) = (n-1)(D(n-1) + D(n-2)).
+KIND I-A0530 | technique
+PROBLEM 573 | I-W0025 | anchor | I-L0042 | medium | title only (premium): every nut costs twice its distance to the tree, except the first, where you pick the nut saving the most
+PROBLEM 576 | I-L0056 | anchor | I-L0044 | high | a table of ways to stand on each cell after each move; moves off the edge add to the answer
+PROBLEM 592 | I-A0741 | anchor | I-L0032 | high | read the fractions one by one, add them over a common denominator, and reduce by the gcd
+PROBLEM 593 | I-W0036 | anchor | I-L0003 | high | sort the six squared distances: four equal sides and two equal diagonals of twice their size
+PROBLEM 609 | I-A0654 | anchor | I-L0032 | high | group full paths by file content in a hash map and keep groups with two or more
+PROBLEM 625 | I-L0028 | anchor | I-L0004 | medium | title only (premium): divide out digits from 9 down to 2 as long as they divide, then write the digits smallest first
+PROBLEM 634 | I-A0530 | anchor | I-L0030 | medium | title only (premium): the derangement count recurrence, kept mod a large prime
+PROBLEM 635 | I-W0039 | anchor | I-L0032 | medium | title only (premium): keep logs by time, cut each time to the asked unit, and read the range from the sorted store
+PROBLEM 636 | I-L0047 | anchor | I-L0002 | high | a stack of running functions; each log closes the time slice of the function on top
+PROBLEM 638 | I-L0053 | combo | I-W0027 | high | try each offer that fits the remaining needs, else pay item prices, remembering each needs list
+PROBLEM 640 | I-L0032 | anchor | I-L0004 | high | read terms on each side, gathering the x coefficient and the number, then solve or report none or infinite
+PROBLEM 649 | I-W0006 | anchor | I-L0028 | high | one queue of positions per party; the earlier one bans the other and rejoins at the back

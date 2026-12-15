@@ -1,0 +1,12 @@
+PROBLEM 1486 | I-L0008 | anchor | I-L0025 | high | xor together the n terms start plus twice the index
+PROBLEM 1491 | I-L0042 | anchor | I-L0004 | high | track the total, the smallest and the largest, then divide what is left by n minus two
+PROBLEM 1496 | I-A0654 | anchor | I-L0028 | high | walk the path step by step and check each new point against a hash set of visited points
+PROBLEM 1502 | I-W0036 | anchor | I-L0002 | high | sort and check every neighbouring gap is the same
+PROBLEM 1507 | I-L0043 | anchor | I-L0032 | high | split into day, month and year, map the month name by a table and drop the day's suffix
+PROBLEM 1518 | I-L0028 | anchor | I-L0004 | high | drink, trade empties for full ones by division with remainder, and repeat until too few are left
+PROBLEM 1528 | I-L0045 | anchor | I-L0033 | high | put each letter at the place its index says
+PROBLEM 1534 | I-W0003 | anchor | I-L0005 | high | try every triple in order and count those meeting the three gap limits
+PROBLEM 1550 | I-W0015 | anchor | I-L0026 | high | track the run of odd values and stop when it reaches three
+PROBLEM 1556 | I-L0027 | anchor | I-L0004 | high | write the digits from the right, adding a dot after every third
+PROBLEM 1560 | I-L0030 | anchor | I-L0005 | high | only the first and last sectors matter: list the sectors from start to end, going round mod n
+PROBLEM 1566 | I-W0015 | constraint | I-L0005 | high | count a run of places where each item equals the item m before; a run of m times k minus one or more succeeds

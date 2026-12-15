@@ -1,0 +1,14 @@
+MEANS I-A0471 | The cheapest way to cut a convex polygon into triangles: a table over stretches of corners, each trying every third corner for the triangle on its base.
+KIND I-A0471 | problem
+PROBLEM 1007 | I-L0033 | anchor | I-L0042 | high | only the first domino's two values can work; for each, count rotations of top or bottom needed, failing where neither side has it
+PROBLEM 1008 | I-A0210 | anchor | I-L0005 | high | build in one pass with an upper limit passed down to each side
+PROBLEM 1015 | I-L0030 | anchor | I-L0011 | high | grow the remainder of 1, 11, 111 mod k; stop at zero, and after k steps it must repeat
+PROBLEM 1016 | I-L0032 | combo | I-L0018 | high | the string is short, so only small n can pass; check each number's binary form appears in it
+PROBLEM 1017 | I-L0027 | constraint | I-L0018 | high | divide by minus two, fixing a negative remainder by adding two and raising the quotient
+PROBLEM 1020 | I-A0273 | structure | I-A0261 | high | sink land reachable from the border by DFS, then count the land left
+PROBLEM 1023 | I-W0033 | constraint | I-L0005 | high | the pattern must appear in order, and every capital outside it fails the match
+PROBLEM 1034 | I-A0266 | constraint | I-L0044 | high | spread over the component and recolour only cells on its edge or the grid's edge
+PROBLEM 1035 | I-A0441 | anchor | I-L0056 | high | lines that never cross are a common subsequence of the two rows
+PROBLEM 1039 | I-A0471 | anchor | I-A0461 | high | over each stretch of corners, try every third corner and add the two smaller stretches
+PROBLEM 1041 | I-L0028 | anchor | I-L0030 | high | run the moves once; the robot is bounded if it is back at the start or faces a new direction
+PROBLEM 1043 | I-L0056 | anchor | I-L0042 | high | for each prefix, try the last piece of length up to k, its length times its max plus the best before

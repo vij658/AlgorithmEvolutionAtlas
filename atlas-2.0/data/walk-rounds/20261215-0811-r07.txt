@@ -1,0 +1,12 @@
+PROBLEM 2681 | I-L0056 | combo | I-W0036 | high | sort; each value as the group's largest pairs with a running sum of smaller minimums, each doubled as more choices open
+PROBLEM 2719 | I-A0525 | constraint | I-A0522 | high | count numbers in the range whose digit sum is within bounds, digit by digit from the upper end minus the lower
+PROBLEM 2763 | I-W0003 | combo | I-L0043 | high | for each start, extend the end one item at a time and update the imbalance from whether the value's neighbours are already in the seen table
+PROBLEM 2902 | I-A0402 | constraint | I-A0643, I-A0021 | high | count each value; each count is a bounded choice, done for each value class with running sums over steps of that value; zeros multiply at the end
+PROBLEM 2927 | I-A0766 | combo | I-A0765 | medium | title only (premium): stars and bars for all shares, minus those where some child is over the limit, by inclusion and exclusion
+PROBLEM 2954 | I-A0751 | combo | I-A0761 | high | interleave the gaps between sick children as a multinomial; each inner gap of length g also has 2 to the g minus 1 orders
+PROBLEM 2963 | I-A0643 | combo | I-A0754 | high | record each value's last place; stretches that must stay together merge, and with b blocks the answer is 2 to the b minus 1
+PROBLEM 2999 | I-A0522 | structure | | high | count numbers up to a bound that end with the given suffix and keep every digit within the limit, digit by digit
+PROBLEM 3082 | I-A0404 | constraint | I-L0056 | high | a table over (sum reached, items chosen) counts subsets with sum k; each one is inside 2 to the rest supersets
+PROBLEM 3113 | I-A0149 | structure | I-A0643 | high | keep a falling stack of (value, count); a new value pops smaller ones and adds the count of its equal value
+PROBLEM 3154 | I-A0761 | structure | | high | with j up-jumps the height is fixed, and the down steps fill the j+1 gaps with none adjacent, one binomial coefficient per j
+PROBLEM 3193 | I-L0056 | combo | I-A0021 | high | a table over (length, inversions) adds the new item in any place, read with running sums, and keeps only counts that meet each requirement

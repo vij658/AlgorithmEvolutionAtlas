@@ -1,0 +1,17 @@
+MEANS I-A0145 | Turn a formula with brackets into postfix order: pass numbers straight out and hold operators on a stack, popping those of higher or equal precedence first.
+KIND I-A0145 | technique
+DECOMPOSE I-A0859 | I-W0037 I-L0033 | Walk the climbs in order, putting each into a heap of the largest climbs that ladders cover; when the heap is too big, pay the smallest with bricks.
+MEANS I-A0859 | How far you can climb with some bricks and ladders: keep ladders for the biggest climbs so far in a heap and pay the smaller ones with bricks.
+KIND I-A0859 | problem
+PROBLEM 1590 | I-A0024 | constraint | I-A0654 | high | the stretch to remove has sum equal to the total mod p; find the shortest with the latest place of each running remainder
+PROBLEM 1594 | I-A0423 | combo | I-A0389 | high | carry the largest and smallest product to each cell, since a negative can flip them
+PROBLEM 1597 | I-A0145 | structure | I-L0047 | medium | title only (premium): two stacks, operators and nodes; pop operators by precedence and join the top two nodes under each
+PROBLEM 1599 | I-L0028 | anchor | I-L0042 | high | run the wheel turn by turn, boarding up to four, tracking profit and the best turn
+PROBLEM 1600 | I-A0182 | structure | I-A0654 | high | a tree of children in birth order and a set of the dead; the order is a preorder walk skipping the dead
+PROBLEM 1605 | I-L0044 | anchor | I-L0042 | high | fill each cell with the smaller of its row's and column's remaining sums and subtract it from both
+PROBLEM 1620 | I-L0044 | combo | I-L0042 | high | try every grid point within range and add the towers' signals, keeping the best and smallest point on ties
+PROBLEM 1630 | I-W0036 | anchor | I-L0002 | high | sort each queried stretch and check every neighbour gap is equal
+PROBLEM 1637 | I-W0036 | anchor | I-L0042 | high | sort the x values and take the largest gap between neighbours
+PROBLEM 1638 | I-A0442 | structure | I-L0056 | high | for each pair of start places, count matching runs before and after each single difference
+PROBLEM 1642 | I-A0859 | anchor | I-W0037 | high | a heap of the climbs covered by ladders; pay the smallest with bricks when ladders run out
+PROBLEM 1650 | I-A0135 | structure | I-L0049 | medium | title only (premium): with parent links, two fingers climb and switch to the other start at the top, meeting at the ancestor

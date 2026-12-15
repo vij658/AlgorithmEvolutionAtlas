@@ -1,0 +1,12 @@
+PROBLEM 4019 | I-L0033 | structure | I-L0043 | low | title only (premium): scan and remember where each letter was last kept in a table, merging a letter into a close earlier copy
+PROBLEM 4025 | I-W0036 | structure | I-L0042 | low | reasoned from title and tags: sort the lights by their timing and choose the shared offset that keeps the largest wait smallest
+PROBLEM 4026 | I-A0021 | structure | I-L0042 | low | reasoned from title and tags: prefix sums give each station's position, and the answer is the largest difference between neighbours after the allowed change
+PROBLEM 4036 | I-L0033 | structure | I-L0005 | low | reasoned from title and tags: from the left, apply a pair change wherever it makes the letter larger, since earlier places matter most
+PROBLEM 4045 | I-A0149 | structure | I-L0047 | low | reasoned from title and tags: go from the back with a stack of robots, merging any robot that catches the one ahead, and count the groups left
+PROBLEM 4053 | I-A0062 | combo | I-W0035 | medium | reasoned from title and tags: build every palindromic number up to the limit from its first half once, then for each value binary search the nearest one
+PROBLEM 4079 | I-A0744 | combo | I-L0033 | low | reasoned from title and tags: sieve the primes once, then pick values greedily while the chosen set stays allowed
+PROBLEM 4087 | I-A0008 | combo | I-W0036 | low | title only (premium): for each window of the fixed length, swap its k smallest values for the k largest outside it while that gains, found with sorted order and counts
+PROBLEM 4093 | I-W0036 | structure | I-L0018 | low | reasoned from title and tags: sort each number's digits from high to low for the numbers that gain the most, up to k of them
+PROBLEM 4098 | I-A0741 | combo | I-A0744 | low | reasoned from title and tags: neighbours must share a factor, so give each value the smallest number not below it that shares a prime with the one before, using the sieve
+PROBLEM 4103 | I-L0047 | structure | I-L0005 | low | reasoned from title and tags: push elements on a stack and pop the top whenever the new one cancels it by type and colour
+PROBLEM 4121 | I-W0034 | structure | I-W0036 | low | reasoned from title and tags: sort and move every value to the median, which keeps the total distance smallest

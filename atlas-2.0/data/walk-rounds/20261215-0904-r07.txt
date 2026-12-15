@@ -1,0 +1,14 @@
+MEANS I-A0532 | The chance of each total after rolling dice: a table where each total adds up the chances of the totals one roll before it, each times the chance of that face.
+KIND I-A0532 | technique
+PROBLEM 835 | I-A0654 | combo | I-L0044 | high | for each pair of ones, one from each image, count their offset in a hash map; the most common offset wins
+PROBLEM 837 | I-A0532 | structure | I-A0008 | high | the chance of each total is the average of the chances of the w totals before it, kept as a sliding window sum
+PROBLEM 838 | I-A0039 | combo | I-L0005 | high | the distance to the nearest push from each side; the nearer one wins, a tie stays upright
+PROBLEM 842 | I-A0578 | structure | I-L0042 | high | try the first two parts, then each next part is forced; stop on overflow or a bad leading zero
+PROBLEM 845 | I-L0032 | combo | I-W0015 | high | from each place where a climb starts, walk up then down, keeping the longest mountain
+PROBLEM 846 | I-A0643 | combo | I-W0036 | high | count cards and, from the smallest remaining, take a full run of the group size or fail
+PROBLEM 858 | I-A0741 | anchor | I-L0026 | high | unfold the room: the light meets a corner at the lcm of the two lengths, and the parity of the counts picks the corner
+PROBLEM 861 | I-L0044 | anchor | I-L0018 | high | flip rows so each starts with one, then flip any column with more zeros than ones
+PROBLEM 863 | I-A0277 | structure | I-A0261 | high | link each node to its parent, then BFS from the target for k steps
+PROBLEM 866 | I-W0035 | combo | I-W0002 | high | build palindromes in increasing order from their halves, odd length only past one digit, and test each for primality
+PROBLEM 870 | I-W0036 | combo | I-A0001 | high | sort both; beat each rival from the largest down with your largest if it can, else give it your smallest
+PROBLEM 880 | I-A0147 | constraint | I-L0004 | high | find the full decoded length, then walk back through the string, reducing k by the length at each step

@@ -1,0 +1,12 @@
+PROBLEM 2945 | I-A0545 | combo | I-A0021 | high | with prefix sums, each place's best count comes from the latest earlier cut whose last piece fits under the new piece; an ordered deque keeps those cut candidates
+PROBLEM 3003 | I-A0009 | combo | I-W0030 | medium | count greedy partitions from the left and from the right with letter sets as bit flags, then try changing each letter and join the two sides around it
+PROBLEM 3022 | I-W0030 | structure | I-L0008 | high | from the high bit down, try to keep each bit off along with those already off: AND neighbours greedily under that mask and check the merges needed stay within k
+PROBLEM 3049 | I-A0071 | combo | I-W0037 | medium | binary search the second; scan back from it, zeroing each index fast at its first chance and keeping the zeroed values in a priority queue to undo the smallest when time runs short
+PROBLEM 3068 | I-W0036 | structure | I-L0026 I-L0008 | high | any even number of nodes can be xored along tree paths, so sort the gains of xoring each node and take them in pairs while a pair still adds
+PROBLEM 3077 | I-L0056 | structure | I-A0040 | high | a table over the place, the number of subarrays started and whether one is open, with each subarray weighted by its alternating factor
+PROBLEM 3086 | I-W0034 | combo | I-A0021 | medium | made ones cost two each and nearby ones cost their distance; with prefix sums of the positions, slide over groups of ones and gather each to its median
+PROBLEM 3088 | I-A0090 | structure | I-A0001 | medium | title only (premium): sort the letters by counting; if the middle pair clashes, swap the second half's clashing run with the first larger letters after it
+PROBLEM 3219 | I-W0036 | structure | I-L0003 I-L0042 | high | sort all cuts from costly to cheap and take each one, paid once per piece it crosses in the other direction
+PROBLEM 3229 | I-L0033 | structure | I-L0042 | high | turn the gaps into one row; each rise in the size of the gaps, in the same direction, needs new operations, so add the rises
+PROBLEM 3273 | I-A0111 | structure | I-W0012 | high | each enemy needs a round-up division of turns; kill first the one with the higher damage per turn needed, compared by cross multiplication
+PROBLEM 3348 | I-L0027 | structure | I-A0747 | medium | factor t into primes up to 7; keep the longest prefix of the number that can still be raised, then fill the tail with the smallest digits whose product covers what is left

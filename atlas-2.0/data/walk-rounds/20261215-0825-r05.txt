@@ -1,0 +1,12 @@
+PROBLEM 3730 | I-W0036 | combo | I-A0001 I-L0003 | medium | title only (premium): sort the heights and jump back and forth between the lowest and highest left, adding the square of each jump
+PROBLEM 3732 | I-W0036 | structure | I-L0003 I-L0042 | medium | the replaced value takes the largest allowed size with a fitting sign, so keep the two values whose product has the largest size
+PROBLEM 3752 | I-W0005 | combo | I-L0042 I-W0036 | medium | the plain sum of 1 to n minus twice the negated part must hit the target; pick the negated numbers greedily from the largest, then list everything in increasing order
+PROBLEM 3763 | I-W0036 | structure | I-A0090 | low | title only (premium): sort the values by their thresholds, counting where the range is small, and take each value while its threshold still allows it
+PROBLEM 3767 | I-W0036 | structure | I-L0042 | medium | start from the second technique everywhere, sort tasks by the gain of switching, force the k largest gains and take any further gain that is positive
+PROBLEM 3776 | I-L0028 | structure | I-L0003 I-L0030 | medium | the one short spot borrows from its neighbours nearest first, going out one step at a time around the circle and paying distance times amount
+PROBLEM 3796 | I-A0039 | structure | I-L0033 | medium | clamp each value by its limit and by its neighbour plus the allowed step, once from the left and once from the right, then take the largest
+PROBLEM 3828 | I-L0042 | structure | I-L0005 | medium | either end can be kept by its player, so the result is the larger of the first and last values
+PROBLEM 3849 | I-L0033 | structure | I-L0008 I-A0643 | high | count the ones and zeros of the second string; from the highest place give each bit of the first string the opposite bit while one is left
+PROBLEM 3854 | I-L0033 | structure | I-L0026 | medium | try both parity patterns and count the values on the wrong parity, each fixed by one step up or down
+PROBLEM 3858 | I-W0030 | structure | I-L0008 I-L0033 | high | from the highest bit down, try to keep the bit off: it stays off if every row still has a value that fits the bits kept off so far
+PROBLEM 3863 | I-L0042 | structure | I-L0005 | low | already sorted costs nothing; one sort suffices when the first letter is the smallest or the last the largest; otherwise two or three

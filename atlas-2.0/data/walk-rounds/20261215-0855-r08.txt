@@ -1,0 +1,12 @@
+PROBLEM 2129 | I-L0032 | anchor | I-L0009 | high | lowercase each word and capitalise its first letter only when the word is longer than two letters
+PROBLEM 2138 | I-L0045 | anchor | I-W0012 | high | cut every k letters, padding the last group with the fill letter
+PROBLEM 2154 | I-A0654 | anchor | I-L0011 | high | put the values in a hash set and double the start while it is found
+PROBLEM 2185 | I-L0032 | anchor | I-L0012 | high | count words whose first letters match the prefix, stopping each check at the first mismatch
+PROBLEM 2194 | I-L0011 | anchor | I-L0018 | high | loop over the column letters and the row numbers in the range and write each cell name
+PROBLEM 2644 | I-L0004 | anchor | I-L0042 | high | for each divisor count values it divides evenly; keep the highest count, smallest divisor on ties
+PROBLEM 2877 | I-L0044 | anchor | I-L0045 | medium | a table-library exercise: the plain idea under it is a grid with named columns built row by row
+PROBLEM 2878 | I-L0044 | anchor | I-L0025 | medium | a table-library exercise: the size is the count of rows and of columns
+PROBLEM 2879 | I-L0044 | anchor | I-L0045 | medium | a table-library exercise: read the rows with index below three
+PROBLEM 2880 | I-L0044 | constraint | I-L0033 | medium | a table-library exercise: one pass keeping rows whose key matches, and only the asked columns
+PROBLEM 2881 | I-L0044 | constraint | I-L0003 | medium | a table-library exercise: a new column whose value in each row is another column times two
+PROBLEM 2882 | I-A0654 | anchor | I-L0044 | medium | a table-library exercise: keep the first row for each key, checking keys in a hash set

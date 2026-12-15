@@ -1,0 +1,26 @@
+MEANS I-A0422 | Count grid routes moving right or down when some cells are blocked: each open cell sums the routes from above and from the left, and a blocked cell holds zero.
+KIND I-A0422 | problem
+DECOMPOSE I-A0132 | I-L0049 I-L0005 | Walk the sorted list and unlink each next node that equals the current one.
+MEANS I-A0132 | Leave one copy of each value in a sorted linked list by unlinking any next node equal to the current one.
+DECOMPOSE I-A0138 | I-L0049 I-L0009 | Send each node to one of two new chains by its value, then join the chains.
+MEANS I-A0138 | Reorder a linked list so nodes below a value come before the rest, keeping order within each part, by building two chains and joining them.
+KIND I-A0138 | problem
+DECOMPOSE I-A0573 | I-L0008 I-L0011 | The i-th code is i xored with i shifted right by one, so neighbours differ in one bit.
+MEANS I-A0573 | List all n-bit numbers so neighbours differ in exactly one bit, by taking each i xored with i shifted right by one.
+KIND I-A0573 | technique
+MEANS I-A0124 | Reverse only the part of a linked list between two positions: walk to the node before the part, reverse the part, and stitch both ends back.
+KIND I-A0124 | problem
+MEANS I-A0209 | Rebuild a binary tree from its inorder and postorder lists: the last postorder item is the root, and its place in the inorder list splits the two sides.
+KIND I-A0209 | problem
+PROBLEM 63 | I-A0422 | anchor | I-L0056 | high | the unique paths table with blocked cells set to zero
+PROBLEM 71 | I-L0047 | anchor | I-L0032 | high | split on slashes; push names, pop on a parent step, skip empty parts and single dots
+PROBLEM 82 | I-A0132 | constraint | I-L0009 | high | from a dummy front node, skip every node of a value that appears more than once
+PROBLEM 86 | I-A0138 | anchor | I-L0049 | high | two chains for values below and not below, joined at the end
+PROBLEM 89 | I-A0573 | anchor | I-L0008 | high | write i xored with i shifted right by one for every i
+PROBLEM 92 | I-A0124 | anchor | I-A0121 | high | walk to the node before the part, reverse the part link by link, and reconnect both ends
+PROBLEM 93 | I-W0027 | anchor | I-L0018 | high | place three dots by trying each part length of one to three digits, keeping parts up to 255 without leading zeros
+PROBLEM 103 | I-A0185 | anchor | I-A0263 | high | level order that reverses every other level
+PROBLEM 106 | I-A0209 | anchor | I-A0654 | high | take roots from the back of postorder, splitting at their inorder place found in a hash map, right side first
+PROBLEM 108 | I-A0207 | anchor | I-L0045 | high | the middle item is the root and each half builds a side
+PROBLEM 109 | I-A0207 | structure | I-A0127 | high | find the middle node with slow and fast pointers, or build in inorder order while walking the list once
+PROBLEM 113 | I-A0198 | constraint | I-W0027 | high | carry the path and remaining sum down, saving a copy at each matching leaf and undoing on the way back

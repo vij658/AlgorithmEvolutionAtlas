@@ -1,0 +1,12 @@
+PROBLEM 1275 | I-L0044 | anchor | I-L0010 | high | fill the board move by move and check rows, columns and diagonals for three of one mark
+PROBLEM 1279 | I-A0926 | constraint | I-L0009 | medium | title only (premium): one shared lock on the crossing; a car switches the light to its road if needed, then crosses
+PROBLEM 1290 | I-L0018 | anchor | I-L0049 | high | walk the list doubling the value and adding each bit
+PROBLEM 1299 | I-A0039 | constraint | I-L0042 | high | walk from the right keeping the largest seen, writing it before taking in the current value
+PROBLEM 1304 | I-L0026 | anchor | I-L0002 | high | write pairs of a number and its negative, plus zero when n is odd
+PROBLEM 1309 | I-L0032 | anchor | I-L0018 | high | read from the right: a hash mark means two digits form the letter, otherwise one digit
+PROBLEM 1313 | I-L0011 | anchor | I-L0032 | high | for each pair, write the value as many times as its count says
+PROBLEM 1317 | I-L0032 | anchor | I-L0027 | high | try each split a and n minus a until neither has a zero digit
+PROBLEM 1323 | I-L0027 | anchor | I-L0012 | high | turn the first 6 from the left into a 9 and stop
+PROBLEM 1331 | I-W0036 | anchor | I-A0654 | high | sort the distinct values, give each its rank in a hash map, and read the ranks back
+PROBLEM 1346 | I-A0641 | constraint | I-L0003 | high | before storing each value, look up its double and its half in a hash set
+PROBLEM 1360 | I-L0043 | anchor | I-L0025 | high | count days from a fixed start for each date with a month table and the leap year rule, and subtract

@@ -1,0 +1,12 @@
+PROBLEM 927 | I-L0032 | combo | I-L0004 I-L0005 | high | the ones must split into three equal groups; the last group fixes the trailing zeros, then compare the three patterns
+PROBLEM 936 | I-L0028 | combo | I-A0008 | high | work backwards: repeatedly find a window that matches the stamp where uncovered letters agree, and blank it out
+PROBLEM 940 | I-L0056 | combo | I-L0043 I-L0030 | high | each letter doubles the count of distinct subsequences, minus the count before that letter's last appearance
+PROBLEM 972 | I-W0040 | combo | I-A0741 | high | write each number as a fraction, turning the repeating part into digits over nines, and compare reduced fractions
+PROBLEM 980 | I-A0587 | anchor | I-L0044 | high | backtrack from the start over free cells, counting paths that reach the end after visiting every one
+PROBLEM 1012 | I-A0523 | constraint | I-L0002 | high | count numbers up to n with all digits different, then take that from n
+PROBLEM 1088 | I-W0027 | combo | I-L0027 | medium | title only: build numbers from digits that still read as digits upside down, counting those whose turned value differs
+PROBLEM 1096 | I-L0047 | combo | I-W0039 | high | read the expression with a stack of sets: commas join sets, side by side means every joined pair, and keep them sorted
+PROBLEM 1106 | I-L0047 | combo | I-L0010 | high | push operators and values; at each close bracket apply the operator to the values above it
+PROBLEM 1117 | I-A0926 | anchor | I-L0025 | high | two permits for hydrogen and one for oxygen, released together once a molecule's three threads have arrived
+PROBLEM 1121 | I-A0643 | combo | I-L0003 | medium | title only: the most common value needs its own sequence each, so it works when that count times k fits in the length
+PROBLEM 1125 | I-W0030 | combo | I-L0056 | high | skills as bits; table from each skill set to the smallest team reaching it, adding one person at a time

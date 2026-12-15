@@ -1,0 +1,15 @@
+DECOMPOSE I-A0888 | I-A0887, I-A0111 | sort the queries by the block of their left end and then by right end, and move the two ends one step at a time with add and remove updates, so the total moves stay near n times the square root of n
+MEANS I-A0888 | Answer many range queries offline by visiting them in a clever order, so moving the range's two ends from one query to the next costs little in total.
+KIND I-A0888 | technique
+PROBLEM 2751 | I-A0158 | constraint | I-A0111 | high | sort robots by position, keep right-movers on a stack and let each left-mover fight them, losing health on each win; then report survivors in their first order
+PROBLEM 2968 | I-A0009 | combo | I-A0021, I-W0036 | high | sort, then grow a window while the cost of moving everything to its middle value, from running sums, stays within k
+PROBLEM 3027 | I-A0111 | structure | I-L0042 | high | sort by x rising and y falling; for each upper-left point scan on, keeping the highest y seen below it, and count points that beat it
+PROBLEM 3041 | I-L0056 | combo | I-W0036 | high | sort, then a table keyed by value holds the longest run ending there, with each number used as itself or one bigger
+PROBLEM 3181 | I-A0549 | combo | I-W0036 | high | sort the rewards and keep reachable totals as bits; each reward adds the shifted copy of the reachable totals below it
+PROBLEM 3288 | I-A0391 | combo | I-A0111 | high | sort points by x rising and y falling, then the longest rising path through the given point is the LIS before it plus the LIS after it
+PROBLEM 3382 | I-A0884 | combo | I-A0111, I-A0654 | high | sweep points by x; for each pair of neighbouring points in a column, check with a Fenwick tree count that the last rectangle with the same y pair holds no other point
+PROBLEM 3485 | I-A0721 | combo | I-A0643 | medium | count how many strings pass each trie node; removing one string drops counts on its path, so keep the deepest nodes with at least k strings
+PROBLEM 3636 | I-A0888 | combo | I-A0643, I-W0039 | medium | Mo's order over the queries, with counts per value and the values ordered by count, to read the most frequent value that meets the threshold
+PROBLEM 3646 | I-A0809 | combo | I-W0036, I-A0062 | high | try every set of digits that can form a palindrome where each digit d appears d times, build all such numbers, sort them, and binary search the next one
+PROBLEM 3661 | I-L0056 | combo | I-W0036, I-A0062 | high | sort robots and walls; a table over robots and the direction the last one fired counts walls in each reach by binary search, without double counting
+PROBLEM 3691 | I-W0037 | combo | I-A0886 | high | a range max and min table gives each stretch's value; take the k largest from a priority queue over left ends, shrinking the right end each time one is used

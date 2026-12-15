@@ -1,0 +1,12 @@
+PROBLEM 2597 | I-W0027 | constraint | I-A0643 | high | backtrack over the numbers, skipping a number when x minus k or x plus k is already chosen, tracked with counts
+PROBLEM 2638 | I-A0383 | structure | I-W0036 | medium | title only (premium): sort and split values into chains that step by k; on each chain choosing without neighbours is house robber counting, and chains multiply
+PROBLEM 2750 | I-L0033 | structure | | high | in one pass, multiply the gaps between neighbouring ones, since each cut goes somewhere in each gap
+PROBLEM 2929 | I-A0765 | combo | I-A0761 | high | count all ways with stars and bars, then subtract the ways where a child gets more than the limit, with inclusion and exclusion
+PROBLEM 2930 | I-A0765 | structure | I-A0754 | high | count strings missing an l, an e twice or a t by inclusion and exclusion over those three failures, using fast powers
+PROBLEM 3007 | I-A0071 | combo | I-W0030 | high | binary search on the number; count the set bits at every x-th place among 1 up to it, place by place
+PROBLEM 3021 | I-A0817 | structure | | high | Alice wins when the total is odd, so count odd x times even y plus even x times odd y
+PROBLEM 3084 | I-A0643 | structure | | high | count the letter, m times; substrings starting and ending with it number m(m+1)/2
+PROBLEM 3109 | I-A0884 | combo | I-L0056 | medium | title only (premium): a permutation's rank adds, for each place, how many smaller unused values times a factorial; a Fenwick tree counts the unused values
+PROBLEM 3128 | I-A0643 | structure | | high | count ones in each row and column; each one adds (row count minus 1) times (column count minus 1)
+PROBLEM 3179 | I-A0021 | structure | I-L0028 | high | k times replace the row by its running sums mod 1e9+7 and read the last value
+PROBLEM 3265 | I-A0643 | combo | I-W0003 | high | for each number, list every value one digit swap away and count earlier numbers equal to any of them

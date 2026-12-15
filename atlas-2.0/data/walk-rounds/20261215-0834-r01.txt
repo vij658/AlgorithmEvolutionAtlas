@@ -1,0 +1,12 @@
+PROBLEM 2021 | I-A0027 | structure | I-W0036 I-L0042 | medium | title only (premium): each lamp adds one over its lit stretch; sweep the sorted change points and keep the position where the running total is largest
+PROBLEM 2054 | I-A0039 | combo | I-W0036 I-A0062 | high | sort events by start and keep the best value from each place to the end; for each event find the first one starting after it ends and add the two
+PROBLEM 2202 | I-L0042 | structure | I-L0009 | high | the top can be any of the first k minus one values put back, or the value at place k once k pops are made; one element with an odd k leaves nothing
+PROBLEM 2237 | I-A0027 | structure | I-L0005 | medium | title only (premium): add each lamp's light over its stretch with a difference array, then count the positions whose total meets the requirement
+PROBLEM 2358 | I-W0005 | structure | I-L0039 | high | after sorting, groups of size 1, 2, 3 and so on always work, so find the largest k whose sum of 1 to k fits in n
+PROBLEM 2375 | I-L0047 | structure | I-L0033 | high | push the next number at each step and pop everything at each rise and at the end, which reverses each falling run
+PROBLEM 2381 | I-A0027 | structure | I-L0030 I-L0017 | high | add each shift over its stretch with a difference array, then move every letter by its total modulo 26
+PROBLEM 2406 | I-A0853 | anchor | | high | sort by start and keep the group end times in a priority queue; reuse the earliest group if it ended before the new start
+PROBLEM 2417 | I-L0027 | structure | I-L0026 I-L0028 | medium | title only (premium): with an odd number of digits jump to the smallest fair number of the next even length; otherwise count up checking the even and odd digit counts
+PROBLEM 2422 | I-A0001 | structure | I-L0001 | medium | title only (premium): two fingers from the ends; when their sums differ, merge the smaller side with its neighbour and count the merge
+PROBLEM 2536 | I-A0027 | structure | I-L0044 I-A0026 | high | mark each submatrix at its four corners in a two-dimensional difference grid, then rebuild with two-dimensional running sums
+PROBLEM 2546 | I-L0033 | structure | I-L0008 | high | any 1 can make or clear other bits but a string of zeros stays zeros, so the strings match exactly when both or neither contain a 1

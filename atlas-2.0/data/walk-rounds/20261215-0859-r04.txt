@@ -1,0 +1,16 @@
+MEANS I-A0055 | Find every value filling more than a third of a row: keep two candidates with vote counts in one pass, then count again to confirm them.
+KIND I-A0055 | problem
+MEANS I-A0210 | Build a search tree from its preorder list in one pass by passing down the upper limit each subtree's values must stay under.
+KIND I-A0210 | problem
+PROBLEM 227 | I-A0146 | constraint | I-L0047 | high | with only the four operations and no brackets, push terms on a stack, folding times and divide into the top at once
+PROBLEM 228 | I-W0015 | anchor | I-L0005 | high | extend a run while each value is one more than the last, then write the run as one value or a range
+PROBLEM 229 | I-A0055 | anchor | I-A0054 | high | two candidates with vote counts, then a second pass to confirm each passes a third
+PROBLEM 236 | I-A0221 | anchor | I-A0183 | high | each subtree reports whether it holds either target; the first node where both sides report is the answer
+PROBLEM 244 | I-A0654 | combo | I-A0001 | medium | title only (premium): store each word's sorted positions in a hash map, then walk two lists with a finger each
+PROBLEM 245 | I-L0033 | constraint | I-L0042 | medium | title only (premium): one pass keeping the last place of each word, with care when both words are the same
+PROBLEM 247 | I-W0027 | anchor | I-L0043 | medium | title only (premium): build numbers from the outside in with the digit pairs that read the same upside down, no leading zero
+PROBLEM 250 | I-A0183 | constraint | I-L0025 | medium | title only (premium): each subtree reports whether all its values match its root's, counting those that do
+PROBLEM 251 | I-L0045 | anchor | I-L0012 | medium | title only (premium): a row finger and a column finger that skip empty rows before each read
+PROBLEM 254 | I-W0027 | combo | I-W0002 | medium | title only (premium): try each divisor not smaller than the last one used, going on with the quotient
+PROBLEM 255 | I-A0210 | constraint | I-L0047 | medium | title only (premium): a stack of the path with a lower limit that rises when going right; fail on any value below it
+PROBLEM 256 | I-L0056 | anchor | I-L0042 | medium | title only (premium): for each house and colour, its cost plus the cheaper of the other two colours from the house before

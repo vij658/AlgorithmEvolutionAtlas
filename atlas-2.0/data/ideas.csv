@@ -29,7 +29,7 @@ I-A0027,Difference array range update,technique,1,Array Manipulation,Prefix Sums
 I-A0028,Car pooling via difference array,problem,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0028,I-A0027,,,"Can a car with fixed seats carry every trip: add each trip's riders over its stretch with a difference array, and check that the running total never goes past the seats."
 I-A0029,Meeting rooms sweep line,technique,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0029,I-A0027|I-A0111,sort start and end events by time and keep a running count of open meetings,,"The most intervals open at one time: sort the start and end points and sweep them, adding one at a start and taking one away at an end."
 I-A0030,Merge intervals,problem,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0030,I-W0036|I-W0018|I-L0033,"sort by start, then stretch the last kept interval while the next one overlaps it",,"Join overlapping intervals: sort them by start and sweep once, extending the last joined interval whenever the next one overlaps it."
-I-A0031,Insert interval,problem,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0031,I-A0030,,,
+I-A0031,Insert interval,problem,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0031,I-A0030,,,"Put a new interval into a sorted list of separate intervals: copy those ending before it, merge every one that overlaps it, then copy the rest."
 I-A0032,Interval list intersection,technique,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0032,I-A0019,,,"Intersect two sorted lists of separate intervals: keep a finger in each, output the overlap of the two current intervals, and advance the one that ends first."
 I-A0033,Non-overlapping intervals removal,unknown,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0033,I-A0118,,,
 I-A0034,Minimum arrows to burst balloons,unknown,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0034,I-A0118,,,
@@ -251,7 +251,7 @@ I-A0249,Skip list,unknown,5,Trees,Advanced Trees,D03:A1000-0249,I-A0061,,,
 I-A0250,Order statistic tree,unknown,5,Trees,Advanced Trees,D03:A1000-0250,I-A0241|I-A0204,Store subtree sizes in a balanced BST so rank and select take logarithmic time,,
 I-A0251,Interval tree,unknown,5,Trees,Advanced Trees,D03:A1000-0251,I-A0241|I-A0030,each node stores the largest end in its subtree so overlap queries can skip whole branches,,
 I-A0252,Segment tree,structure,5,Trees,Advanced Trees,D03:A1000-0252,I-L0055|I-W0004,"each node keeps the summary of its range, made from its two halves, so a range is covered by about log n nodes",,"A tree over a row in which each node keeps a summary, such as the sum or the minimum, of its range, so a range query or a single change touches about log n nodes."
-I-A0253,Segment tree with lazy propagation,unknown,5,Trees,Advanced Trees,D03:A1000-0253,I-A0252|I-A0027,Hold range updates as pending tags on nodes and push them down only when visited,,
+I-A0253,Segment tree with lazy propagation,technique,5,Trees,Advanced Trees,D03:A1000-0253,I-A0252|I-A0027,Hold range updates as pending tags on nodes and push them down only when visited,,A segment tree that changes a whole range at once by leaving a pending note on the nodes that cover it and passing it down only when a child is needed.
 I-A0254,Merge sort tree,unknown,5,Trees,Advanced Trees,D03:A1000-0254,I-A0252|I-A0084,"Each segment node keeps its range sorted, built by merging its two children",,
 I-A0255,Persistent segment tree,structure,5,Trees,Advanced Trees,D03:A1000-0255,I-A0252,,,"A segment tree that keeps every past version: each change copies only the nodes on one path, so a query can ask any version, such as the items among the first r."
 I-A0256,Fenwick tree,unknown,5,Trees,Advanced Trees,D03:A1000-0256,,,I-A0884,Fenwick tree and Fenwick tree prefix sums are one structure; kept the range-query entry
@@ -321,7 +321,7 @@ I-A0319,Toposort on reversed graph,unknown,6,Graphs,Topological Sort & DAGs,D03:
 I-A0320,Install order resolution,unknown,6,Graphs,Topological Sort & DAGs,D03:A1000-0320,I-A0307,,,
 I-A0321,Union-find with path compression,technique,6,Graphs,Union-Find & Spanning Trees,D03:A1000-0321,I-L0016|I-L0015|I-L0011,"each item holds the number of its parent, following parents ends at a root, and joining two groups points one root at the other",,"Keep items in groups where each item points at a parent and the root names the group: find walks up to the root, and union points one root at the other."
 I-A0322,Union by rank,unknown,6,Graphs,Union-Find & Spanning Trees,D03:A1000-0322,I-A0321,,,
-I-A0323,Kruskal MST,unknown,6,Graphs,Union-Find & Spanning Trees,D03:A1000-0323,I-A0321|I-A0111,scan edges from lightest to heaviest and keep one only if union-find shows its ends apart,,
+I-A0323,Kruskal MST,technique,6,Graphs,Union-Find & Spanning Trees,D03:A1000-0323,I-A0321|I-A0111,scan edges from lightest to heaviest and keep one only if union-find shows its ends apart,,"The cheapest set of edges joining every node: take edges from cheapest up and keep each one that joins two groups not yet joined, checked with union-find."
 I-A0324,Prim MST,unknown,6,Graphs,Union-Find & Spanning Trees,D03:A1000-0324,I-A0861,,,
 I-A0325,Boruvka MST,unknown,6,Graphs,Union-Find & Spanning Trees,D03:A1000-0325,I-A0321,,,
 I-A0326,Redundant connection,problem,6,Graphs,Union-Find & Spanning Trees,D03:A1000-0326,I-A0321,,,
@@ -329,14 +329,14 @@ I-A0327,Accounts merge,problem,6,Graphs,Union-Find & Spanning Trees,D03:A1000-03
 I-A0328,Number of provinces,problem,6,Graphs,Union-Find & Spanning Trees,D03:A1000-0328,I-A0264,,,
 I-A0329,Dynamic connectivity offline,unknown,6,Graphs,Union-Find & Spanning Trees,D03:A1000-0329,I-A0338|I-A0252,"Put each edge's lifetime on a segment tree over time and walk it, undoing unions on return",,
 I-A0330,Satisfiability of equality equations,problem,6,Graphs,Union-Find & Spanning Trees,D03:A1000-0330,I-A0321,,,"Whether a list of equal and not-equal facts about letters can all hold: join the equal letters into groups, then no not-equal pair may share a group."
-I-A0331,Min cost to connect points,unknown,6,Graphs,Union-Find & Spanning Trees,D03:A1000-0331,I-A0324,,,
+I-A0331,Min cost to connect points,problem,6,Graphs,Union-Find & Spanning Trees,D03:A1000-0331,I-A0324,,,"Join all points with the least total distance: a minimum spanning tree on the full graph of points, by Prim or Kruskal."
 I-A0332,Critical and pseudo-critical MST edges,unknown,6,Graphs,Union-Find & Spanning Trees,D03:A1000-0332,I-A0323,,,
 I-A0333,Weighted union-find,structure,6,Graphs,Union-Find & Spanning Trees,D03:A1000-0333,I-A0321,,,"Union-find where each node also keeps a weight relative to its parent, such as a ratio or a difference, so the relation between any two nodes in one group can be read off."
 I-A0334,Offline connectivity queries,unknown,6,Graphs,Union-Find & Spanning Trees,D03:A1000-0334,I-A0321,,,
 I-A0335,Bridges in graph,unknown,6,Graphs,Union-Find & Spanning Trees,D03:A1000-0335,I-A0261,,,
 I-A0336,Articulation points,technique,6,Graphs,Union-Find & Spanning Trees,D03:A1000-0336,I-A0261,,,"The nodes whose removal splits a graph: in one DFS, a node is a cut point when some child's subtree cannot climb above it by a back edge."
 I-A0337,Second best MST,unknown,6,Graphs,Union-Find & Spanning Trees,D03:A1000-0337,I-A0323|I-A0222,"Try each unused edge, dropping the heaviest tree edge on its path found by binary lifting",,
-I-A0338,Union-find with rollback,unknown,6,Graphs,Union-Find & Spanning Trees,D03:A1000-0338,I-A0322,,,
+I-A0338,Union-find with rollback,structure,6,Graphs,Union-Find & Spanning Trees,D03:A1000-0338,I-A0322,,,"Union-find without path compression that records each union on a stack, so the latest unions can be undone in reverse order."
 I-A0339,Largest component by common factor,unknown,6,Graphs,Union-Find & Spanning Trees,D03:A1000-0339,I-A0321|I-A0747,"Union each number with its prime factors, then measure the largest set",,
 I-A0340,Swim via union-find,unknown,6,Graphs,Union-Find & Spanning Trees,D03:A1000-0340,I-A0321,,,
 I-A0341,Kosaraju SCC,unknown,6,Graphs,SCC & Network Flow,D03:A1000-0341,I-A0302,,,
@@ -556,7 +556,7 @@ I-A0554,Matrix exponentiation DP,unknown,7,Dynamic Programming,DP Optimization T
 I-A0555,Linear recurrence (Berlekamp-Massey),unknown,7,Dynamic Programming,DP Optimization Tricks,D03:A1000-0555,,,,
 I-A0556,DP on broken sequences,unknown,7,Dynamic Programming,DP Optimization Tricks,D03:A1000-0556,,,,
 I-A0557,DP with segment tree,unknown,7,Dynamic Programming,DP Optimization Tricks,D03:A1000-0557,,,,
-I-A0558,DP over sorted order,unknown,7,Dynamic Programming,DP Optimization Tricks,D03:A1000-0558,,,,
+I-A0558,DP over sorted order,technique,7,Dynamic Programming,DP Optimization Tricks,D03:A1000-0558,I-W0036|I-L0056,"sort the states by the key the moves follow, then fill the table in that order so every state's answer uses only earlier ones",,"Dynamic programming whose order comes from sorting: when moves only go from smaller to larger keys, sort by key and fill answers in that order."
 I-A0559,Offline DP with CDQ,unknown,7,Dynamic Programming,DP Optimization Tricks,D03:A1000-0559,,,,
 I-A0560,Profile DP compression,unknown,7,Dynamic Programming,DP Optimization Tricks,D03:A1000-0560,,,,
 I-A0561,Subsets,problem,8,Backtracking,Combinatorial Generation,D03:A1000-0561,I-W0017|I-L0009|I-L0038,"one call per item tries both choices, so the number of subsets doubles with each item",,"List every subset of n items: for each item in turn, branch into leaving it out and putting it in, giving 2 to the power n choices."

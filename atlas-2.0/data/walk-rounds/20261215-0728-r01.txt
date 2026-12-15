@@ -1,0 +1,24 @@
+DECOMPOSE I-A0558 | I-W0036 I-L0056 | sort the states by the key the moves follow, then fill the table in that order so every state's answer uses only earlier ones
+MEANS I-A0558 | Dynamic programming whose order comes from sorting: when moves only go from smaller to larger keys, sort by key and fill answers in that order.
+KIND I-A0558 | technique
+PROBLEM 2916 | I-A0253 | combo | I-L0003 | medium | sweep right ends; each new item adds one to the distinct count of starts after its last copy, and a lazy segment tree keeps sums and sums of squares
+PROBLEM 1135 | I-A0323 | anchor | | low | title only (premium): Kruskal with union-find
+PROBLEM 1584 | I-A0331 | anchor | | high | Prim on the full graph of points, or Kruskal on all pairs
+PROBLEM 699 | I-A0253 | constraint | I-W0036 | high | compress the edges, and each square sets a range to the range maximum plus its size
+PROBLEM 715 | I-W0039 | combo | I-A0031 | high | keep disjoint intervals in a sorted map; add merges overlaps, remove splits them, query finds the one covering the start
+PROBLEM 850 | I-A0252 | combo | I-W0036 | high | sweep a line across the rectangles' edges; a segment tree over compressed y keeps the covered length
+PROBLEM 1157 | I-A0054 | combo | I-A0062 I-A0252 | medium | majority candidates per segment by the voting merge, checked with the count from binary search on that value's positions
+PROBLEM 1340 | I-A0558 | combo | I-A0149 | high | visit heights from low to high; each index's best is one more than the best reachable lower index in reach
+PROBLEM 1713 | I-A0391 | structure | I-A0654 | high | map target values to positions, then the longest increasing run of positions in the other row
+PROBLEM 1724 | I-A0338 | structure | | low | title only (premium): union-find that remembers when each union happened, to answer limits later
+PROBLEM 2213 | I-A0252 | structure | | high | each node keeps the longest run inside, its run from the left end and from the right end, joined on merge
+PROBLEM 2286 | I-A0252 | combo | I-A0062 | high | segment tree of free seats per row with max and sum; go down to the first row with room or take from the front rows
+KIND I-A0253 | technique
+KIND I-A0323 | technique
+KIND I-A0331 | problem
+KIND I-A0338 | structure
+MEANS I-A0253 | A segment tree that changes a whole range at once by leaving a pending note on the nodes that cover it and passing it down only when a child is needed.
+MEANS I-A0323 | The cheapest set of edges joining every node: take edges from cheapest up and keep each one that joins two groups not yet joined, checked with union-find.
+MEANS I-A0331 | Join all points with the least total distance: a minimum spanning tree on the full graph of points, by Prim or Kruskal.
+MEANS I-A0338 | Union-find without path compression that records each union on a stack, so the latest unions can be undone in reverse order.
+MEANS I-A0031 | Put a new interval into a sorted list of separate intervals: copy those ending before it, merge every one that overlaps it, then copy the rest.

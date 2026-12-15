@@ -1391,3 +1391,7 @@ date,idea_id,stage,result,pack_hash,tokens_est,session,note
 2026-12-15,I-A0644,skeleton,ok,,0,walk,walk: parents set
 2026-12-15,I-A0030,skeleton,ok,,0,walk,walk: parents set
 2026-12-15,I-A0252,skeleton,ok,,0,walk,walk: revised: a segment tree halves ranges like divide and conquer and is stored as a tree numbered level by level; binary se
+2026-12-15,I-A0723,skeleton,ok,,0,walk,walk: parents set
+2026-12-15,I-A0722,skeleton,ok,,0,walk,walk: parents set
+2026-12-15,I-A0724,skeleton,ok,,0,walk,walk: parents set
+2026-12-15,I-A0725,skeleton,ok,,0,walk,walk: parents set

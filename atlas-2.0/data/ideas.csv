@@ -90,7 +90,7 @@ I-A0088,Three-way quicksort,unknown,2,Searching & Sorting,Sorting Algorithms,D03
 I-A0089,Heap sort,unknown,2,Searching & Sorting,Sorting Algorithms,D03:A1000-0089,I-A0842,,,
 I-A0090,Counting sort,technique,2,Searching & Sorting,Sorting Algorithms,D03:A1000-0090,I-A0643|I-L0032,"after the counts are taken, a scan over the possible values in order writes each value as many times as it was counted",,"Sort small whole numbers without comparing them: count how often each value occurs, then write each value out that many times, smallest first."
 I-A0091,Radix sort (LSD),unknown,2,Searching & Sorting,Sorting Algorithms,D03:A1000-0091,I-A0090,,,
-I-A0092,Bucket sort,unknown,2,Searching & Sorting,Sorting Algorithms,D03:A1000-0092,,,,
+I-A0092,Bucket sort,technique,2,Searching & Sorting,Sorting Algorithms,D03:A1000-0092,I-L0043|I-L0021|I-L0002,"split the range from smallest to largest into equal buckets and drop each value into its bucket by index arithmetic; with more buckets than values, some gap must cross an empty bucket",,"Sort or group values by dropping each into one of many equal-width buckets set by its value, so nearby values land together and buckets can be read in order."
 I-A0093,Shell sort,unknown,2,Searching & Sorting,Sorting Algorithms,D03:A1000-0093,I-A0082,,,
 I-A0094,Tim sort runs,unknown,2,Searching & Sorting,Sorting Algorithms,D03:A1000-0094,I-A0084|I-A0082,Find natural runs and grow short ones by insertion sort before merging runs of similar size,,
 I-A0095,Intro sort,unknown,2,Searching & Sorting,Sorting Algorithms,D03:A1000-0095,I-A0085|I-A0089,Quicksort that switches to heap sort when recursion grows too deep so the worst case stays n log n,,
@@ -749,7 +749,7 @@ I-A0747,Prime factorization by trial,technique,12,Math & Number Theory,Number Th
 I-A0748,Pollard's rho,unknown,12,Math & Number Theory,Number Theory,D03:A1000-0748,,,,
 I-A0749,Miller-Rabin primality,unknown,12,Math & Number Theory,Number Theory,D03:A1000-0749,,,,
 I-A0750,Euler's totient,unknown,12,Math & Number Theory,Number Theory,D03:A1000-0750,,,,
-I-A0751,Modular inverse,unknown,12,Math & Number Theory,Number Theory,D03:A1000-0751,,,,
+I-A0751,Modular inverse,technique,12,Math & Number Theory,Number Theory,D03:A1000-0751,I-A0754|I-L0041,"when the modulus is prime, a to the power (p minus 2) times a leaves 1, so fast powers give the inverse",,"The number that undoes multiplication by a modulo m, so division can be done mod m; for a prime m it is a to the power m minus 2."
 I-A0752,Chinese remainder theorem,unknown,12,Math & Number Theory,Number Theory,D03:A1000-0752,,,,
 I-A0753,Fast exponentiation,technique,12,Math & Number Theory,Number Theory,D03:A1000-0753,I-L0038|I-L0003,square the base each round; the exponent's bits choose which squares to multiply in,,Compute a power with about log n multiplications: square the base each round and multiply it in whenever the matching bit of the exponent is one.
 I-A0754,Modular exponentiation,technique,12,Math & Number Theory,Number Theory,D03:A1000-0754,I-A0753|I-L0004,"square and multiply by the binary digits of the power, taking the remainder after every product",,"Raise a number to a large power modulo m in about log of the power steps, by squaring and taking remainders as you go."

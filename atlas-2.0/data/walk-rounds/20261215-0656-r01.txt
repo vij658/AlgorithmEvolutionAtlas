@@ -1,0 +1,15 @@
+# Round 1: counting stretches by running totals, next smaller element, sliding windows on letters.
+PROBLEM 2488 | I-A0022 | structure | I-A0643 | high | turn each value into +1 above k and -1 below k; a stretch holding k has median k when its total is 0 or 1, so count left balances in a table and look them up from the right side
+PROBLEM 2983 | I-A0021 | combo | I-A0643 I-L0029 | medium | mirror the second half; keep prefix counts of each letter and of mismatched pairs, then check that the parts outside both rearrangeable stretches already match and that the letters inside can be paired
+PROBLEM 3729 | I-A0024 | constraint | I-W0015 | low | reasoned from the title only: count stretches whose total is a multiple of k through remainders of running totals, and in a sorted row equal stretches come only from runs of one value, which are counted once
+PROBLEM 3739 | I-A0022 | structure | I-A0643 | medium | target counts +1 and every other value -1; a stretch has the target as majority when its total is positive, so count earlier running totals below the current one; they move by one each step, so the count below can be kept in step
+PROBLEM 3748 | I-A0021 | combo | I-A0643 | low | reasoned from the title and tag only: running totals let each candidate stretch be checked in one step, and a table of earlier totals counts the matches
+PROBLEM 3998 | I-A0021 | structure | I-L0026 | low | reasoned from the title only: sorting a chosen subsequence of a binary string can only move ones to the right, so compare running counts of ones in the two strings place by place
+PROBLEM 1475 | I-A0150 | constraint | I-L0002 | high | each price is lowered by the first later price that is not larger; a stack in rising order finds it for every item in one pass
+PROBLEM 4111 | I-W0003 | anchor | I-L0042 | low | reasoned from the title and tags only: an Easy brute force that checks every stretch and keeps the needed extremes as it grows
+PROBLEM 395 | I-L0055 | combo | I-A0643 | high | any letter that appears fewer than k times in the whole text cannot be in the answer, so split the text at it and solve each piece the same way; a sliding window per number of distinct letters also works
+PROBLEM 424 | I-A0017 | anchor | | high | the window stays while its length minus the count of its most common letter is at most k
+PROBLEM 567 | I-A0705 | anchor | | high | slide a window as long as the shorter text and compare letter counts
+PROBLEM 904 | I-A0016 | anchor | | high | the longest stretch with at most two kinds of fruit
+MEANS I-A0017 | The longest stretch that can be made all one letter with at most k changes: a window whose length minus the count of its most common letter stays at most k.
+MEANS I-A0016 | The longest stretch of a row that holds at most two different values: a sliding window with a count for each value inside it.

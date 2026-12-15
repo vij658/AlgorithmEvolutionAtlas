@@ -1,0 +1,30 @@
+# Duet walk session 4, round 3: products in a row, windows, diagonals, circular boxes
+MEANS I-A0389 | The largest product of a stretch: carry both the largest and the smallest product ending here, because multiplying by a negative swaps them.
+REVISE I-A0389 | I-A0040 I-L0003 | keep the best and the worst product ending here, since a negative turns the worst into the best | Kadane alone keeps one value; a product needs the smallest one too, which is the point of the problem
+MEANS I-A0037 | Store at every place the product of everything strictly before it, built in one pass by multiplying in each item after it is used.
+KIND I-A0037 | technique
+REVISE I-A0037 | I-L0033 I-L0003 I-L0015 | write the running product into each box before multiplying in that box's own item | a prefix sum answers ranges by subtracting, which has no safe partner for products; this is just a running product kept at every place
+MEANS I-A0056 | Each place gets the product of all other items, without division: a left-to-right pass of products before it times a right-to-left pass of products after it.
+MEANS I-A0009 | Grow a window one item at a time from the right, and pull its left end forward only while it breaks the rule, so each end passes over the row once.
+KIND I-A0009 | technique
+REVISE I-A0009 | I-A0008 I-L0005 | the right end always moves on; the left end moves only while the window breaks the rule | the fixed window gives the add-in and take-out; the test that decides when to shrink was missing
+MEANS I-A0015 | The longest stretch of ones when up to k zeros may be turned into ones: a window that shrinks from the left whenever it holds more than k zeros.
+KIND I-A0015 | technique
+MEANS I-A0050 | Visit a grid one diagonal at a time: every box on a diagonal has the same row plus column, and the direction can flip from one diagonal to the next.
+KIND I-A0050 | technique
+DECOMPOSE I-A0050 | I-L0044 I-L0045 I-L0026 | row plus column names the diagonal; whether that sum is even or odd sets the direction
+MEANS I-A0164 | A queue in a fixed row whose front and back wrap past the end back to box zero, so freed boxes are reused.
+KIND I-A0164 | structure
+DECOMPOSE I-A0164 | I-W0006 I-L0030 | front and back positions are taken modulo the row's length
+PROBLEM 4038 | I-A0643 | constraint | I-L0032 | low | title only: guessed as counting, for each value, how many blocks it appears in
+PROBLEM 4116 | I-L0028 | combo | I-A0643 | low | title only: guessed as walking the days in order and handing out umbrellas while counts allow
+PROBLEM 61 | I-L0049 | constraint | I-L0004 I-L0045 | high | find the length, join the tail to the head, and cut the ring n minus k mod n steps from the head
+PROBLEM 152 | I-A0389 | anchor | | high | carry the largest and smallest product ending at each place
+PROBLEM 238 | I-A0056 | anchor | | high | products before each place from the left, times products after it from the right
+PROBLEM 487 | I-A0015 | constraint | | medium | title only (premium): the window with at most one zero inside
+PROBLEM 498 | I-A0050 | anchor | | high | walk the diagonals by row plus column, reversing every other one
+PROBLEM 548 | I-A0021 | combo | I-A0654 | medium | title only (premium): prefix sums; fix the middle cut, keep in a set the equal sums found on its left, and look for one on its right
+PROBLEM 641 | I-A0164 | structure | | high | the circular row with both ends able to add and remove
+PROBLEM 848 | I-L0033 | constraint | I-L0030 I-L0017 | high | scan from the right keeping the total shift so far, and move each letter by that total mod 26
+PROBLEM 926 | I-L0033 | combo | I-L0042 I-L0029 | high | for each cut, flips are the ones before it plus the zeros after it; keep running counts and the best cut
+PROBLEM 1031 | I-A0021 | combo | I-A0008 I-L0042 | high | with prefix sums, slide one window and pair it with the best window of the other length that ended before it, both orders

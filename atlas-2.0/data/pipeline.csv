@@ -1282,3 +1282,8 @@ date,idea_id,stage,result,pack_hash,tokens_est,session,note
 2026-12-14,I-A0421,skeleton,ok,,0,walk-lead,"walk: revised: a grid has two directions to come from, and the table must be filled in an order that has both ready"
 2026-12-14,I-A0441,skeleton,ok,,0,walk-lead,walk: revised: the cell now depends on a comparison of two letters
 2026-12-15,I-A0648,skeleton,ok,,0,walk,walk: parents set
+2026-12-15,I-A0389,skeleton,ok,,0,walk,"walk: revised: Kadane alone keeps one value; a product needs the smallest one too, which is the point of the problem"
+2026-12-15,I-A0037,skeleton,ok,,0,walk,"walk: revised: a prefix sum answers ranges by subtracting, which has no safe partner for products; this is just a running prod"
+2026-12-15,I-A0009,skeleton,ok,,0,walk,walk: revised: the fixed window gives the add-in and take-out; the test that decides when to shrink was missing
+2026-12-15,I-A0050,skeleton,ok,,0,walk,walk: parents set
+2026-12-15,I-A0164,skeleton,ok,,0,walk,walk: parents set

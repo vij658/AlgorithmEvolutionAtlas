@@ -241,7 +241,7 @@ I-A0239,Tree knapsack DP,unknown,5,Trees,Tree DP & LCA,D03:A1000-0239,I-A0401|I-
 I-A0240,Diameter via DP,unknown,5,Trees,Tree DP & LCA,D03:A1000-0240,I-A0193,,,
 I-A0241,AVL rotations,unknown,5,Trees,Advanced Trees,D03:A1000-0241,I-A0201|I-A0191,track each subtree height and rotate when two siblings differ by more than one,,
 I-A0242,Red-black tree,unknown,5,Trees,Advanced Trees,D03:A1000-0242,I-A0241|I-A0247,Encode 2-3 nodes as colored binary nodes and repair color rules with rotations,,
-I-A0243,Treap,unknown,5,Trees,Advanced Trees,D03:A1000-0243,I-A0201|I-A0861,"Keys keep BST order while random priorities keep heap order, restored by rotations",,
+I-A0243,Treap,structure,5,Trees,Advanced Trees,D03:A1000-0243,I-A0201|I-A0861,"Keys keep BST order while random priorities keep heap order, restored by rotations",,"A binary search tree whose nodes also carry random priorities kept in heap order, so rotations keep it balanced on average."
 I-A0244,Splay tree,unknown,5,Trees,Advanced Trees,D03:A1000-0244,I-A0241,,,
 I-A0245,B-tree,unknown,5,Trees,Advanced Trees,D03:A1000-0245,I-A0247,,,
 I-A0246,B+ tree,unknown,5,Trees,Advanced Trees,D03:A1000-0246,I-A0245,,,
@@ -299,8 +299,8 @@ I-A0297,K shortest paths (Yen),unknown,6,Graphs,Shortest Paths,D03:A1000-0297,I-
 I-A0298,Shortest path with extra state,technique,6,Graphs,Shortest Paths,D03:A1000-0298,I-A0281,,,"A shortest path where the place alone is not enough: search over (place, extra fact) pairs, such as keys held or the last move, so each pair is visited once."
 I-A0299,Minimum cost path with fuel,unknown,6,Graphs,Shortest Paths,D03:A1000-0299,I-A0298,,,
 I-A0300,Reachability by transitive closure,unknown,6,Graphs,Shortest Paths,D03:A1000-0300,I-A0285,,,
-I-A0301,Kahn's algorithm,unknown,6,Graphs,Topological Sort & DAGs,D03:A1000-0301,I-A0161,,,
-I-A0302,DFS topological sort,unknown,6,Graphs,Topological Sort & DAGs,D03:A1000-0302,I-A0261,,,
+I-A0301,Kahn's algorithm,technique,6,Graphs,Topological Sort & DAGs,D03:A1000-0301,I-A0161,,,Order a graph's nodes so every edge points forward: repeatedly take a node with no incoming edge left and remove its edges.
+I-A0302,DFS topological sort,technique,6,Graphs,Topological Sort & DAGs,D03:A1000-0302,I-A0261,,,"Order a graph's nodes so every edge points forward: run DFS and list each node when it finishes, then read the list backward."
 I-A0303,Course schedule II,problem,6,Graphs,Topological Sort & DAGs,D03:A1000-0303,I-A0301,,,"An order to take every course so each comes after its prerequisites: a topological order of the graph, or none if it has a cycle."
 I-A0304,Alien dictionary,problem,6,Graphs,Topological Sort & DAGs,D03:A1000-0304,I-A0301,,,
 I-A0305,Parallel courses,problem,6,Graphs,Topological Sort & DAGs,D03:A1000-0305,I-A0301,,,
@@ -310,7 +310,7 @@ I-A0308,Critical path method,unknown,6,Graphs,Topological Sort & DAGs,D03:A1000-
 I-A0309,Cycle detection via toposort,unknown,6,Graphs,Topological Sort & DAGs,D03:A1000-0309,I-A0301,,,
 I-A0310,Lexicographically smallest topological order,unknown,6,Graphs,Topological Sort & DAGs,D03:A1000-0310,I-A0301|I-A0861,Swap Kahn's queue for a min-heap so the smallest ready node always leaves first,,
 I-A0311,All topological orders,unknown,6,Graphs,Topological Sort & DAGs,D03:A1000-0311,I-A0301|I-A0563,try every node with no remaining inputs in turn and undo the in-degree changes on the way back,,
-I-A0312,Sequence reconstruction,problem,6,Graphs,Topological Sort & DAGs,D03:A1000-0312,I-A0301,,,
+I-A0312,Sequence reconstruction,problem,6,Graphs,Topological Sort & DAGs,D03:A1000-0312,I-A0301,,,Whether one order is the only order that fits a set of short sequences: run Kahn's algorithm and check that the queue never holds more than one node.
 I-A0313,Minimum height trees,problem,6,Graphs,Topological Sort & DAGs,D03:A1000-0313,I-A0301,,,"The roots that give a tree its smallest height: remove the leaves layer by layer, and the one or two nodes left last are the centers."
 I-A0314,Task ordering with dependencies,unknown,6,Graphs,Topological Sort & DAGs,D03:A1000-0314,I-A0301,,,
 I-A0315,Eventual safe states,problem,6,Graphs,Topological Sort & DAGs,D03:A1000-0315,I-A0270,,,"Nodes from which every path ends at a dead end: drop nodes with no way out again and again, or find the nodes that cannot reach a cycle."

@@ -297,3 +297,13 @@ date,idea_id,stage,result,pack_hash,tokens_est,session,note
 2026-12-15,I-A0135,card,ok,1b731a3e2906,941,,
 2026-12-15,I-A0136,card,ok,ec631edc2727,1092,,
 2026-12-15,I-A0136,card,ok,ec631edc2727,1107,,
+2026-12-15,I-A0040,verify,fail,89cd89440b19,1426,,"Dimensions says #3938 and #2272 were set aside, but both are placed under this idea (structure, medium); say they are placed here and left off the table."
+2026-12-15,I-A0050,verify,ok,be5cd6ee6ee8,1057,,
+2026-12-15,I-A0051,verify,ok,3c919fed5304,1224,,
+2026-12-15,I-A0111,verify,ok,eb079e451f1b,1412,,
+2026-12-15,I-A0115,verify,ok,a3cf0135c527,1021,,
+2026-12-15,I-A0129,verify,ok,ef0a38caef01,1320,,
+2026-12-15,I-A0132,verify,ok,d45fcd221f1a,1065,,
+2026-12-15,I-A0133,verify,ok,10a0479dcb51,836,,
+2026-12-15,I-A0135,verify,ok,1b731a3e2906,942,,
+2026-12-15,I-A0136,verify,ok,ec631edc2727,1108,,

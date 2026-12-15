@@ -433,7 +433,7 @@ I-A0431,Out of boundary paths,problem,7,Dynamic Programming,Grid DP,D03:A1000-04
 I-A0432,Knight probability on board,unknown,7,Dynamic Programming,Grid DP,D03:A1000-0432,I-A0431,,,
 I-A0433,Paths count modulo prime,unknown,7,Dynamic Programming,Grid DP,D03:A1000-0433,I-A0421|I-A0762,the count is a binomial coefficient; compute it with factorials and inverses mod p,,
 I-A0434,Gold mine,unknown,7,Dynamic Programming,Grid DP,D03:A1000-0434,I-A0429,,,
-I-A0435,Paint house,problem,7,Dynamic Programming,Grid DP,D03:A1000-0435,I-A0381,,,
+I-A0435,Paint house,problem,7,Dynamic Programming,Grid DP,D03:A1000-0435,I-A0381,,,Paint a row of houses so no two neighbours share a colour at the least cost: each house's best cost per colour adds the cheapest other colour of the house before.
 I-A0436,Count square submatrices,unknown,7,Dynamic Programming,Grid DP,D03:A1000-0436,I-A0427,,,
 I-A0437,Longest increasing path in matrix,unknown,7,Dynamic Programming,Grid DP,D03:A1000-0437,I-A0280|I-A0381,DFS from each cell with memo; strictly rising moves cannot loop so each answer is reused,,
 I-A0438,Largest plus sign,problem,7,Dynamic Programming,Grid DP,D03:A1000-0438,I-A0039,,,
@@ -442,7 +442,7 @@ I-A0440,Number of corner rectangles,problem,7,Dynamic Programming,Grid DP,D03:A1
 I-A0441,Longest common subsequence,problem,7,Dynamic Programming,String DP,D03:A1000-0441,I-A0421|I-L0005,"the same grid fill, but a cell takes the diagonal plus one when the two letters match and otherwise the better of left and above",,"The longest run of letters that appear in both texts in the same order, not necessarily side by side: a grid of prefix pairs filled from the corner."
 I-A0442,Longest common substring,technique,7,Dynamic Programming,String DP,D03:A1000-0442,I-A0441,,,"The longest stretch two rows share: a table where each pair of places holds one more than the pair before when the items match, and zero when they do not."
 I-A0443,Edit distance,problem,7,Dynamic Programming,String DP,D03:A1000-0443,I-A0441,,,"The fewest insertions, deletions and replacements that turn one word into another: each box of the table is the best for two prefixes, built from the box above, to the left, or diagonal."
-I-A0444,Longest palindromic subsequence,problem,7,Dynamic Programming,String DP,D03:A1000-0444,I-A0441,,,
+I-A0444,Longest palindromic subsequence,problem,7,Dynamic Programming,String DP,D03:A1000-0444,I-A0441,,,"The longest subsequence that reads the same both ways: a table over stretches, matching end letters add two and otherwise one end is dropped."
 I-A0445,Longest palindromic substring DP,unknown,7,Dynamic Programming,String DP,D03:A1000-0445,I-A0702|I-A0381,a range is a palindrome when its ends match and the inner range is one; fill by length,,
 I-A0446,Count palindromic substrings,unknown,7,Dynamic Programming,String DP,D03:A1000-0446,I-A0445,,,
 I-A0447,Regex matching,unknown,7,Dynamic Programming,String DP,D03:A1000-0447,I-A0448,,,
@@ -502,7 +502,7 @@ I-A0500,Stickers to spell word,problem,7,Dynamic Programming,Bitmask DP,D03:A100
 I-A0501,Stock buy-sell I,problem,7,Dynamic Programming,State Machine & Game DP,D03:A1000-0501,I-W0029|I-L0002,"each later price is paired with the lowest earlier price, and their difference is the profit",,"One buy then one later sell: keep the lowest price seen so far and, at each day, the best of today's price minus that lowest price."
 I-A0502,Stock with cooldown,unknown,7,Dynamic Programming,State Machine & Game DP,D03:A1000-0502,I-A0506,,,
 I-A0503,Stock with fee,unknown,7,Dynamic Programming,State Machine & Game DP,D03:A1000-0503,I-A0506,,,
-I-A0504,Stock with at most K transactions,unknown,7,Dynamic Programming,State Machine & Game DP,D03:A1000-0504,I-A0505,,,
+I-A0504,Stock with at most K transactions,problem,7,Dynamic Programming,State Machine & Game DP,D03:A1000-0504,I-A0505,,,"Buy and sell with at most k trades: keep the best money for each trade count while holding and while not holding, updated day by day."
 I-A0505,Stock with two transactions,unknown,7,Dynamic Programming,State Machine & Game DP,D03:A1000-0505,I-A0501,,,
 I-A0506,Stock with infinite transactions,unknown,7,Dynamic Programming,State Machine & Game DP,D03:A1000-0506,I-A0501,,,
 I-A0507,Paint house K colors,unknown,7,Dynamic Programming,State Machine & Game DP,D03:A1000-0507,I-A0435|I-A0039,keep the best and second best of the previous row so each new cell takes O(1),,

@@ -186,7 +186,7 @@ I-A0184,Level order traversal,technique,5,Trees,Tree Traversals & Recursion,D03:
 I-A0185,Zigzag level order,unknown,5,Trees,Tree Traversals & Recursion,D03:A1000-0185,I-A0184,,,
 I-A0186,Morris traversal,unknown,5,Trees,Tree Traversals & Recursion,D03:A1000-0186,I-A0181,,,
 I-A0187,Iterative traversal with stack,unknown,5,Trees,Tree Traversals & Recursion,D03:A1000-0187,I-A0181,,,
-I-A0188,Vertical order traversal,unknown,5,Trees,Tree Traversals & Recursion,D03:A1000-0188,I-A0184,,,
+I-A0188,Vertical order traversal,technique,5,Trees,Tree Traversals & Recursion,D03:A1000-0188,I-A0184,,,"List a tree's nodes column by column from left to right, each column from top to bottom, by giving every node a column and a row while walking it."
 I-A0189,Boundary traversal,unknown,5,Trees,Tree Traversals & Recursion,D03:A1000-0189,I-A0182,,,
 I-A0190,Right side view,technique,5,Trees,Tree Traversals & Recursion,D03:A1000-0190,I-A0184,,,The value seen from the right at each level of a binary tree: run level order and keep the last node of every level.
 I-A0191,Maximum depth,technique,5,Trees,Tree Traversals & Recursion,D03:A1000-0191,I-W0017|I-L0050|I-L0042,a node's depth is one more than the deeper of its two children,,"The number of nodes on the longest path from the root down to a leaf, found by recursion as one more than the deeper child."
@@ -196,7 +196,7 @@ I-A0194,Invert tree,unknown,5,Trees,Tree Traversals & Recursion,D03:A1000-0194,,
 I-A0195,Symmetric tree,problem,5,Trees,Tree Traversals & Recursion,D03:A1000-0195,I-A0196,,,"Decide whether a binary tree is its own mirror image: compare its left part with its right part, matching each left child against the opposite right child."
 I-A0196,Same tree,problem,5,Trees,Tree Traversals & Recursion,D03:A1000-0196,I-W0017|I-L0050|I-L0005,"recurse on both trees at once: two empty trees match, otherwise the roots must match and so must both pairs of children",,"Decide whether two binary trees have the same shape and the same values: compare the roots, then the left parts and the right parts the same way."
 I-A0197,Subtree of another tree,problem,5,Trees,Tree Traversals & Recursion,D03:A1000-0197,I-A0196,,,Decide whether one tree appears whole inside another: at every node of the big tree run the same-tree check against the small one.
-I-A0198,Path sum,problem,5,Trees,Tree Traversals & Recursion,D03:A1000-0198,,,,
+I-A0198,Path sum,problem,5,Trees,Tree Traversals & Recursion,D03:A1000-0198,I-A0182|I-L0025,carry the sum of the path so far down the tree and check it at each leaf,,Whether some root-to-leaf path adds up to a target: carry the running sum down and test it at the leaves.
 I-A0199,Path sum III with prefix sums,unknown,5,Trees,Tree Traversals & Recursion,D03:A1000-0199,I-A0198|I-A0022,"Keep prefix-sum counts along the current root path, removing each count when the walk backtracks",,
 I-A0200,Binary tree maximum path sum,problem,5,Trees,Tree Traversals & Recursion,D03:A1000-0200,I-A0193,,,The largest sum of any path in a binary tree: each node returns its best downward path to its parent and tries the path that bends through it.
 I-A0201,BST insert,technique,5,Trees,BST & Construction,D03:A1000-0201,I-A0061|I-L0050,"the tree keeps smaller keys on the left and larger on the right, so one walk down discards a side at every step",,"Find or add a key in a binary search tree: walk down, going left when the key is smaller and right when larger, and hang a new node where the walk falls off."
@@ -218,7 +218,7 @@ I-A0216,Trim BST,unknown,5,Trees,BST & Construction,D03:A1000-0216,I-A0201,,,
 I-A0217,Unique BSTs (Catalan),technique,5,Trees,BST & Construction,D03:A1000-0217,I-A0201|I-A0527,picking each key as the root splits the rest into left and right counts that multiply,,"The number of search trees on n keys: try each key as the root and multiply the counts for the keys left of it and right of it, which gives the Catalan numbers."
 I-A0218,Closest value in BST,unknown,5,Trees,BST & Construction,D03:A1000-0218,I-A0201,,,
 I-A0219,Flatten tree to list,unknown,5,Trees,BST & Construction,D03:A1000-0219,I-A0182,,,
-I-A0220,Convert BST to greater tree,problem,5,Trees,BST & Construction,D03:A1000-0220,I-A0181|I-A0201,"Reverse inorder visits keys from largest down, carrying a running sum",,
+I-A0220,Convert BST to greater tree,problem,5,Trees,BST & Construction,D03:A1000-0220,I-A0181|I-A0201,"Reverse inorder visits keys from largest down, carrying a running sum",,Replace each BST value by the sum of all values not smaller: walk the tree in reverse inorder with a running total.
 I-A0221,LCA by recursion,technique,5,Trees,Tree DP & LCA,D03:A1000-0221,I-A0183,,,"The lowest common ancestor of two nodes: a node whose left and right parts each hold one of them, found by asking both children recursively."
 I-A0222,LCA by binary lifting,unknown,5,Trees,Tree DP & LCA,D03:A1000-0222,I-A0221|I-A0886,precompute ancestors at powers of two then jump both nodes up to their meeting point,,
 I-A0223,LCA by Euler tour and RMQ,unknown,5,Trees,Tree DP & LCA,D03:A1000-0223,I-A0237|I-A0886,in the tour the common ancestor is the shallowest node between the two first visits,,
@@ -228,7 +228,7 @@ I-A0226,Tree diameter by two BFS,unknown,5,Trees,Tree DP & LCA,D03:A1000-0226,I-
 I-A0227,Count good nodes,technique,5,Trees,Tree DP & LCA,D03:A1000-0227,I-A0182,,,Count the nodes that are at least as large as every node on the path above them: carry the largest value so far down the tree.
 I-A0228,Sum root-to-leaf numbers,problem,5,Trees,Tree DP & LCA,D03:A1000-0228,I-A0198,,,
 I-A0229,Binary tree cameras,problem,5,Trees,Tree DP & LCA,D03:A1000-0229,I-A0224,,,
-I-A0230,Distribute coins in tree,unknown,5,Trees,Tree DP & LCA,D03:A1000-0230,I-A0183,,,
+I-A0230,Distribute coins in tree,problem,5,Trees,Tree DP & LCA,D03:A1000-0230,I-A0183,,,"The fewest moves to give every node one coin: each subtree passes up its extra or missing coins, and every coin crossing an edge is one move."
 I-A0231,Subtree sums with rerooting,unknown,5,Trees,Tree DP & LCA,D03:A1000-0231,I-A0183|I-A0182,one bottom-up pass collects subtree totals and one top-down pass shifts the root to each child,,
 I-A0232,Sum of distances in tree,problem,5,Trees,Tree DP & LCA,D03:A1000-0232,I-A0231,,,
 I-A0233,Tree centroid,unknown,5,Trees,Tree DP & LCA,D03:A1000-0233,I-A0183,,,

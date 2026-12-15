@@ -1,0 +1,13 @@
+# Duet walk session 2, round 5: runs, circular indices, neighbour checks
+PROBLEM 3330 | I-W0015 | combo | I-L0033 | high | one long press stretches one run, so the count is 1 plus every place where a letter equals the one before
+PROBLEM 3349 | I-W0015 | constraint | I-L0005 I-L0010 | high | keep the previous and current rising runs; it works when the current run is 2k long or both runs are at least k
+PROBLEM 3353 | I-L0033 | constraint | I-L0005 | low | title only: a guess that each place where a neighbour differs costs one operation
+PROBLEM 3379 | I-L0045 | combo | I-L0004 | high | the item lands at i plus its value, wrapped round the circle by remainder, taking care with negative values
+PROBLEM 3386 | I-L0042 | constraint | I-L0002 | high | a push lasts its time minus the time before it; keep the longest, and on a tie the smaller button
+PROBLEM 3392 | I-L0032 | constraint | I-L0003 I-L0001 | high | for each window of three, the middle must be twice the sum of the two ends; multiply rather than divide
+PROBLEM 3417 | I-L0044 | combo | I-L0026 I-L0045 | high | read even rows left to right and odd rows right to left, keeping every second cell along the whole path
+PROBLEM 3423 | I-L0042 | constraint | I-L0045 I-L0002 | high | keep the largest gap between neighbours, counting the last and first as neighbours too
+PROBLEM 3452 | I-L0033 | constraint | I-L0045 I-L0005 | high | add an item when it beats the items k places to each side that exist
+PROBLEM 3467 | I-L0026 | combo | I-L0033 | high | count the even items; the answer is that many zeros followed by ones, so no sort is needed
+PROBLEM 3550 | I-L0027 | combo | I-L0032 I-L0012 | high | scan from the left and stop at the first place whose item's digit sum equals the place
+PROBLEM 3637 | I-L0032 | constraint | I-L0005 I-L0012 | high | walk up while it rises, then down while it falls, then up again; each part must be non-empty and the walk must end at the last item

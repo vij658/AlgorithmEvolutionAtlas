@@ -1,0 +1,13 @@
+# Duet walk session 2, round 4: short simulations, digit work, runs, and small grid checks
+PROBLEM 3038 | I-L0028 | constraint | I-L0001 I-L0012 | high | take the first two items while their sum matches the first pair's sum; stop at the first mismatch
+PROBLEM 3065 | I-L0033 | anchor | I-L0005 | high | each operation removes one smallest item, so the answer is how many items are below the threshold
+PROBLEM 3069 | I-L0028 | anchor | I-L0005 | high | follow the rule item by item: compare the two lists' last items and append to the one the rule picks
+PROBLEM 3079 | I-L0027 | combo | I-L0042 I-L0034 I-L0033 | high | for each number find its largest digit, rebuild the number with every digit set to that, and add them up
+PROBLEM 3105 | I-W0015 | constraint | I-L0042 I-L0005 | high | keep two current runs, one rising and one falling; keep the longest of either
+PROBLEM 3127 | I-L0044 | constraint | I-L0033 | high | look at each of the four 2 by 2 squares; one with at least three cells of one colour works
+PROBLEM 3131 | I-L0042 | combo | I-L0002 | high | adding x to every item shifts the smallest by x, so x is the smallest of the second minus the smallest of the first
+PROBLEM 3142 | I-L0044 | constraint | I-L0005 I-L0010 | high | every cell must equal the one below and differ from the one to its right
+PROBLEM 3151 | I-L0026 | combo | I-L0032 | high | every pair of neighbours must have one even and one odd item
+PROBLEM 3173 | I-L0008 | anchor | I-L0032 | medium | title only: or each item with its right neighbour
+PROBLEM 3285 | I-L0032 | constraint | I-L0005 | high | keep each place whose left neighbour is above the threshold
+PROBLEM 3300 | I-L0027 | combo | I-L0042 | high | replace each item by its digit sum and keep the smallest

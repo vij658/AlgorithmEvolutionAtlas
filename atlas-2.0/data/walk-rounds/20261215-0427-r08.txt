@@ -1,0 +1,16 @@
+# Duet walk session 2, round 8: palindromes and reversing with a rule, the anagram check grounded, a few string counts
+MEANS I-A0704 | Two rows hold the same items in some order exactly when every item occurs the same number of times in both.
+KIND I-A0704 | technique
+DECOMPOSE I-A0704 | I-A0643 I-L0005 | count each row's items, then compare the two tables box by box
+PROBLEM 4120 | I-A0021 | constraint | I-L0005 | low | title only: a guess that an item is dominant when it beats a total or average of the items after it, kept as a running total from the end
+PROBLEM 4125 | I-A0001 | constraint | I-L0005 | low | title only: a guess that the row should mirror itself and the exception is the first pair from the ends that does not match
+PROBLEM 246 | I-A0001 | constraint | I-L0043 | high | title only: walk in from both ends; each pair of digits must turn into each other when rotated half a turn, looked up in a small table
+PROBLEM 345 | I-A0046 | constraint | I-L0043 | high | the two fingers skip anything that is not a vowel, then swap
+PROBLEM 680 | I-A0702 | constraint | I-L0012 | high | at the first mismatch from the ends, try skipping either the left or the right letter and check the rest once
+PROBLEM 709 | I-L0017 | anchor | I-L0032 I-L0001 | high | a capital letter becomes small by adding the fixed gap between the two alphabets in the character codes
+PROBLEM 1332 | I-A0702 | combo | I-L0009 | high | with only two letters, one removal clears a palindrome, and otherwise two do: all of one letter, then the other
+PROBLEM 1460 | I-A0704 | structure | I-L0005 | high | reversing pairs of length two can make any order, so the rows only need the same items with the same counts
+PROBLEM 2108 | I-A0702 | anchor | I-L0032 I-L0012 | high | check each word in order and return the first that reads the same both ways
+PROBLEM 2255 | I-L0033 | constraint | I-L0005 I-L0012 | high | count the words whose letters match the start of the text one by one
+PROBLEM 2264 | I-W0015 | combo | I-L0042 | high | find runs of at least three equal digits and keep the largest digit seen in such a run
+PROBLEM 2278 | I-L0033 | combo | I-L0004 | high | count the letter, multiply by 100, and divide by the length rounding down

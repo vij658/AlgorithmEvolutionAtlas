@@ -1,0 +1,16 @@
+# Duet walk session 2, round 1: prefix totals, reversing with a rule, runs of equal letters, words split at spaces
+REVISE I-A0046 | I-A0001 I-L0046 | swap the items under the two fingers, then move both fingers one step inward | the old parent gave the fingers but not the exchange; reversing needs the swap at each step
+BLOCK new:current-run | current run | technique | I-L0025 I-L0005 | the count goes up while the item equals the one before and drops back to one when it differs | Count how many equal items in a row end at the current place: add one while the item repeats, start again at one when it changes.
+BLOCK new:split-words | split into words | technique | I-L0032 I-L0017 | a word starts after a space and ends just before the next space or the end | Cut a text into its words by scanning it once: each stretch of letters between spaces is one word.
+PROBLEM 724 | I-L0029 | constraint | I-L0033 I-L0012 | high | with the total known, the sum to the right of i is the total minus the left sum minus the item; stop at the first match
+PROBLEM 832 | I-A0046 | combo | I-L0044 I-L0008 | high | reverse each row of the grid and flip every bit with xor by one
+PROBLEM 917 | I-A0046 | constraint | I-L0017 | high | the two fingers skip anything that is not a letter before swapping
+PROBLEM 1013 | I-A0021 | constraint | I-L0040 I-L0025 | high | the total must divide by three; walk the running total and cut each time it reaches the next third
+PROBLEM 1413 | I-L0042 | combo | I-L0033 | high | keep the running total and its lowest value; the start must lift that lowest value to one
+PROBLEM 1422 | I-L0029 | combo | I-L0042 I-L0033 | high | count all ones first; at each split the score is zeros so far plus ones left, keep the best
+PROBLEM 1427 | I-A0044 | structure | I-L0004 | medium | title only: add up the shifts into one net shift, reduce it by the length, then rotate the string once
+PROBLEM 1592 | I-L0004 | combo | new:split-words I-L0033 | high | count spaces and words; gaps get spaces div (words minus 1) and the remainder goes at the end
+PROBLEM 1694 | I-L0028 | constraint | I-L0004 | high | keep only digits, take blocks of three while more than four remain, then end with one or two blocks of two
+PROBLEM 1957 | new:current-run | anchor | I-L0033 | high | keep a letter only while the current run of that letter is below three
+PROBLEM 2000 | I-A0046 | constraint | I-L0012 | high | find the first place the letter occurs, then reverse only the part up to it
+PROBLEM 2239 | I-L0042 | constraint | I-L0002 | high | compare distances from zero, and on a tie keep the larger number

@@ -1,8 +1,8 @@
 idea_id,name,kind,category_no,category,subcategory,origin,needs,glue,merged_into,note
 I-A0001,Opposite-end two pointers,technique,1,Array Manipulation,Two Pointers & Sliding Window,D03:A1000-0001,I-L0032|I-L0005,"two positions instead of one, one moving in from each end until they meet",,"Hold two fingers on the row, one at each end, and move them toward each other, deciding at each step which finger moves."
-I-A0002,Fast and slow pointers,unknown,1,Array Manipulation,Two Pointers & Sliding Window,D03:A1000-0002,,,,
-I-A0003,Remove duplicates from sorted array,problem,1,Array Manipulation,Two Pointers & Sliding Window,D03:A1000-0003,I-A0002,,,
-I-A0004,Move zeroes to end,unknown,1,Array Manipulation,Two Pointers & Sliding Window,D03:A1000-0004,I-A0002,,,
+I-A0002,Fast and slow pointers,technique,1,Array Manipulation,Two Pointers & Sliding Window,D03:A1000-0002,I-L0032|I-L0045,"two positions move in the same direction, the fast one every step and the slow one only when the rule allows",,"Walk two fingers the same way at different paces: the fast one visits every place and the slow one moves only when a rule says, so the slow one marks where to write or a midpoint."
+I-A0003,Remove duplicates from sorted array,problem,1,Array Manipulation,Two Pointers & Sliding Window,D03:A1000-0003,I-A0002,,,"Keep one copy of each value in a sorted row, in place: the fast finger reads every item and writes it at the slow finger only when it differs from the last kept item."
+I-A0004,Move zeroes to end,technique,1,Array Manipulation,Two Pointers & Sliding Window,D03:A1000-0004,I-A0002,,,"Push all zeros to the end in place: the fast finger reads every item and each non-zero is written at the slow finger, which then steps on; the rest is filled with zeros."
 I-A0005,Container with most water,problem,1,Array Manipulation,Two Pointers & Sliding Window,D03:A1000-0005,I-A0001,,,
 I-A0006,Three-sum sorted scan,unknown,1,Array Manipulation,Two Pointers & Sliding Window,D03:A1000-0006,I-A0001,,,
 I-A0007,Four-sum via two-sum reduction,unknown,1,Array Manipulation,Two Pointers & Sliding Window,D03:A1000-0007,I-A0006,,,
@@ -17,7 +17,7 @@ I-A0015,Max consecutive ones with K flips,unknown,1,Array Manipulation,Two Point
 I-A0016,Fruit into baskets,problem,1,Array Manipulation,Two Pointers & Sliding Window,D03:A1000-0016,I-A0010,,,
 I-A0017,Longest repeating character replacement,problem,1,Array Manipulation,Two Pointers & Sliding Window,D03:A1000-0017,I-A0009|I-A0643,Window stays valid while its length minus the top character count is at most K,,
 I-A0018,Trapping rain water two-pointer,unknown,1,Array Manipulation,Two Pointers & Sliding Window,D03:A1000-0018,I-A0001|I-A0039,Move the side with the smaller running maximum because its water level is already settled,,
-I-A0019,Merge two sorted arrays in place,unknown,1,Array Manipulation,Two Pointers & Sliding Window,D03:A1000-0019,,,,
+I-A0019,Merge two sorted arrays in place,technique,1,Array Manipulation,Two Pointers & Sliding Window,D03:A1000-0019,I-L0032|I-L0005,"one finger walks each row, and the compare decides which finger writes and moves next",,Merge two sorted rows into one sorted row: keep a finger in each and always write out the smaller of the two items they point at; filling from the back lets it run in place.
 I-A0020,Dutch national flag partition,unknown,1,Array Manipulation,Two Pointers & Sliding Window,D03:A1000-0020,,,,
 I-A0021,Prefix sum array,structure,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0021,I-L0033|I-L0029,store the running total at every position so any stretch is one subtraction,,Store the running total at every position so that the sum of any stretch is one subtraction.
 I-A0022,Prefix sum with hash map,unknown,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0022,I-A0021|I-A0641,Keep earlier prefix sums in a map and look up the one that differs from the current sum by the target,,
@@ -44,7 +44,7 @@ I-A0042,Find missing number by index marking,unknown,1,Array Manipulation,In-pla
 I-A0043,Find duplicate via Floyd cycle,unknown,1,Array Manipulation,In-place & Matrix,D03:A1000-0043,I-A0126,,,
 I-A0044,Array rotation by reversal,technique,1,Array Manipulation,In-place & Matrix,D03:A1000-0044,I-A0046,,,"Rotate a row by k places in place: reverse the whole row, then reverse the first k items and the rest separately."
 I-A0045,Next permutation,problem,1,Array Manipulation,In-place & Matrix,D03:A1000-0045,I-A0046,,,
-I-A0046,Reverse in place,technique,1,Array Manipulation,In-place & Matrix,D03:A1000-0046,I-A0001,,,Reverse a row without a second row by swapping the two ends and moving both fingers inward until they meet.
+I-A0046,Reverse in place,technique,1,Array Manipulation,In-place & Matrix,D03:A1000-0046,I-A0001|I-L0046,"swap the items under the two fingers, then move both fingers one step inward",,Reverse a row without a second row by swapping the two ends and moving both fingers inward until they meet.
 I-A0047,Spiral matrix traversal,unknown,1,Array Manipulation,In-place & Matrix,D03:A1000-0047,,,,
 I-A0048,Rotate image in place,unknown,1,Array Manipulation,In-place & Matrix,D03:A1000-0048,I-A0046,,,
 I-A0049,Set matrix zeroes,problem,1,Array Manipulation,In-place & Matrix,D03:A1000-0049,,,,
@@ -82,7 +82,7 @@ I-A0080,Exponential search,unknown,2,Searching & Sorting,Binary Search,D03:A1000
 I-A0081,Bubble sort,unknown,2,Searching & Sorting,Sorting Algorithms,D03:A1000-0081,,,,
 I-A0082,Insertion sort,unknown,2,Searching & Sorting,Sorting Algorithms,D03:A1000-0082,,,,
 I-A0083,Selection sort,unknown,2,Searching & Sorting,Sorting Algorithms,D03:A1000-0083,,,,
-I-A0084,Merge sort,unknown,2,Searching & Sorting,Sorting Algorithms,D03:A1000-0084,I-A0019,,,
+I-A0084,Merge sort,technique,2,Searching & Sorting,Sorting Algorithms,D03:A1000-0084,I-A0019|I-W0017|I-L0045,"the middle box splits the row, each half is sorted by a recursive call, and the two sorted halves are merged",,"Sort a row by cutting it in half, sorting each half the same way, then merging the two sorted halves; it takes about n log n steps."
 I-A0085,Quick sort (Lomuto),unknown,2,Searching & Sorting,Sorting Algorithms,D03:A1000-0085,,,,
 I-A0086,Quick sort (Hoare),unknown,2,Searching & Sorting,Sorting Algorithms,D03:A1000-0086,I-A0085|I-A0001,partition with two pointers moving inward and swapping each misplaced pair,,
 I-A0087,Randomized quicksort,unknown,2,Searching & Sorting,Sorting Algorithms,D03:A1000-0087,I-A0085,,,
@@ -109,8 +109,8 @@ I-A0107,Count inversions with merge sort,unknown,2,Searching & Sorting,Selection
 I-A0108,Reverse pairs,problem,2,Searching & Sorting,Selection & Order Statistics,D03:A1000-0108,I-A0107,,,
 I-A0109,Count smaller numbers after self,unknown,2,Searching & Sorting,Selection & Order Statistics,D03:A1000-0109,I-A0107,,,
 I-A0110,Merge K sorted arrays,unknown,2,Searching & Sorting,Selection & Order Statistics,D03:A1000-0110,I-A0019|I-A0861,hold each array's next item in a min-heap and keep popping the smallest,,
-I-A0111,Sort by custom comparator,unknown,2,Searching & Sorting,Selection & Order Statistics,D03:A1000-0111,,,,
-I-A0112,Largest number by concatenation,unknown,2,Searching & Sorting,Selection & Order Statistics,D03:A1000-0112,I-A0111,,,
+I-A0111,Sort by custom comparator,technique,2,Searching & Sorting,Selection & Order Statistics,D03:A1000-0111,I-A0084|I-L0023,"the sort asks the rule, not the plain compare, which of two items goes first; a transitive rule keeps the result well defined",,"Sort with your own rule for which of two items comes first; the rule must be consistent, so if a beats b and b beats c then a beats c."
+I-A0112,Largest number by concatenation,technique,2,Searching & Sorting,Selection & Order Statistics,D03:A1000-0112,I-A0111,,,Join numbers into the largest number by sorting with the rule: a goes before b when a written before b gives the bigger result.
 I-A0113,Sort characters by frequency,problem,2,Searching & Sorting,Selection & Order Statistics,D03:A1000-0113,I-A0643|I-A0111,count each character then sort the characters by count from high to low,,
 I-A0114,Wiggle sort,problem,2,Searching & Sorting,Selection & Order Statistics,D03:A1000-0114,,,,
 I-A0115,H-index,problem,2,Searching & Sorting,Selection & Order Statistics,D03:A1000-0115,,,,
@@ -702,7 +702,7 @@ I-A0700,Bitap algorithm,unknown,11,Strings,Pattern Matching,D03:A1000-0700,,,,
 I-A0701,Reverse words,unknown,11,Strings,String Manipulation,D03:A1000-0701,,,,
 I-A0702,Valid palindrome,problem,11,Strings,String Manipulation,D03:A1000-0702,I-A0001|I-L0017|I-L0005,"compare the ends moving inward, skipping what is not a letter or digit and ignoring case",,"A text reads the same both ways when its first and last letters match, then the next pair inward, and so on."
 I-A0703,Longest common prefix,problem,11,Strings,String Manipulation,D03:A1000-0703,,,,
-I-A0704,Anagram check,unknown,11,Strings,String Manipulation,D03:A1000-0704,,,,
+I-A0704,Anagram check,technique,11,Strings,String Manipulation,D03:A1000-0704,I-A0643|I-L0005,"count each row's items, then compare the two tables box by box",,Two rows hold the same items in some order exactly when every item occurs the same number of times in both.
 I-A0705,Anagram search with sliding window,unknown,11,Strings,String Manipulation,D03:A1000-0705,,,,
 I-A0706,String compression,problem,11,Strings,String Manipulation,D03:A1000-0706,,,,
 I-A0707,Zigzag conversion,problem,11,Strings,String Manipulation,D03:A1000-0707,,,,
@@ -1059,3 +1059,8 @@ I-W0011,lines through a square,idea,0,Building blocks,Blocks,walk:LC-3001,I-L000
 I-W0012,round-up division,idea,0,Building blocks,Blocks,walk:LC-3648,I-L0004,adding one less than the divisor before dividing pushes any leftover up to a whole extra piece,,"The fewest pieces of size s that cover n is n plus s minus 1, div s: a division that rounds up whenever anything is left over."
 I-W0013,numbers with d digits,idea,0,Building blocks,Blocks,walk:LC-3871,I-L0018|I-L0002,"the smallest d-digit number is 10 to the (d minus 1) and the largest is one less than 10 to the d, so their difference counts the band",,"The whole numbers with exactly d digits run from 10^(d-1) to 10^d minus 1, so a range can be cut into bands of equal length and each band counted at once."
 I-W0014,law of cosines,idea,0,Building blocks,Blocks,walk:LC-3899,I-L0003|I-L0002|I-L0007,the square of one side is the other two squares minus twice their product times the cosine of the angle between them,,"In any triangle the three sides fix every angle: the cosine of an angle is (b^2 plus c^2 minus a^2) over 2bc, found from the sides alone."
+I-W0015,current run,technique,0,Building blocks,Blocks,walk:LC-1957,I-L0025|I-L0005,the count goes up while the item equals the one before and drops back to one when it differs,,"Count how many equal items in a row end at the current place: add one while the item repeats, start again at one when it changes."
+I-W0016,split into words,technique,0,Building blocks,Blocks,walk:LC-1592,I-L0032|I-L0017,a word starts after a space and ends just before the next space or the end,,Cut a text into its words by scanning it once: each stretch of letters between spaces is one word.
+I-W0017,recursion,technique,0,Building blocks,Blocks,walk:LC-2500,I-L0013|I-L0009|I-L0022,"the smallest case is answered directly, any other case calls the same steps on a smaller input, and induction shows every size gets answered",,"A procedure that solves a problem by calling itself on smaller versions of it, until a case small enough to answer at once."
+I-W0018,intervals overlap,idea,0,Building blocks,Blocks,walk:LC-2446,I-L0005|I-L0010,two stretches overlap exactly when each one starts no later than the other ends,,Two stretches on a line share a point exactly when neither ends before the other begins.
+I-W0019,Pythagorean theorem,idea,0,Building blocks,Blocks,walk:LC-3000,I-L0003|I-L0001,the square on the long side of a right triangle equals the squares on the two short sides added,,"In a right triangle the long side squared is the sum of the other two sides squared, so a straight-line length comes from two perpendicular gaps."

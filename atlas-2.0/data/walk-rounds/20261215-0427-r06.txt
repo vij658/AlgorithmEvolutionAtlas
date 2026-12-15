@@ -1,0 +1,13 @@
+# Duet walk session 2, round 6: newer Easy array problems; several walked from the title only and flagged for the lead
+PROBLEM 3643 | I-A0046 | structure | I-L0044 | high | within the k by k square, swap row pieces from the top and bottom moving inward
+PROBLEM 3674 | I-L0008 | constraint | I-L0033 | medium | an and over the whole row makes every item equal in one step, so the answer is 0 when all match and 1 otherwise
+PROBLEM 3683 | I-L0042 | constraint | I-L0001 | high | each task ends at its start plus its length; keep the earliest end
+PROBLEM 3687 | I-L0033 | combo | I-L0009 | low | title only: a guess that each late item adds a fee picked by how many days late it is
+PROBLEM 3688 | I-L0008 | combo | I-L0026 I-L0033 | high | or together only the even items, starting from zero
+PROBLEM 3696 | I-L0042 | constraint | I-L0005 I-L0045 | low | title only: a guess that the farthest unequal pair always uses the first or the last word
+PROBLEM 3701 | I-L0033 | constraint | I-L0026 | high | add the items at even places and subtract those at odd places
+PROBLEM 3736 | I-L0042 | combo | I-L0003 I-L0002 | medium | if each move raises one item by one, every item must reach the largest: largest times n minus the total
+PROBLEM 3833 | I-A0021 | constraint | I-L0004 | low | title only: a guess that an index is dominant by comparing its item with the average of what lies to its right, kept as a running total from the end
+PROBLEM 3861 | I-L0042 | constraint | I-L0005 | low | title only: a guess that the answer is the smallest box that still holds the item
+PROBLEM 3880 | I-L0042 | combo | I-L0002 | low | title only: a guess that one scan remembers the last place of each value and keeps the smallest gap
+PROBLEM 3898 | I-L0043 | combo | I-L0033 | medium | count, for every vertex, how many edges touch it: one box per vertex, plus one for each end of each edge

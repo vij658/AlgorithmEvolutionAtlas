@@ -1217,3 +1217,6 @@ date,idea_id,stage,result,pack_hash,tokens_est,session,note
 2026-12-15,I-W0012,skeleton,ok,,0,walk,walk: new block
 2026-12-15,I-W0013,skeleton,ok,,0,walk,walk: new block
 2026-12-15,I-W0014,skeleton,ok,,0,walk,walk: new block
+2026-12-15,I-A0654,skeleton,ok,,0,walk,walk: parents set
+2026-12-15,I-A0641,skeleton,ok,,0,walk,walk: parents set
+2026-12-15,I-A0040,skeleton,ok,,0,walk,walk: parents set

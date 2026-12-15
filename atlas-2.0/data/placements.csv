@@ -1,5 +1,5 @@
 problem_id,idea_id,delta,also_needs,confidence,by
-1,I-A0641,anchor,,high,duet-job-3
+1,I-A0641,anchor,,high,walk
 2,I-A0136,anchor,,high,duet-job-3
 3,I-A0660,anchor,,high,duet-job-3
 5,I-A0716,anchor,,high,duet-job-3
@@ -23,7 +23,7 @@ problem_id,idea_id,delta,also_needs,confidence,by
 47,I-A0564,anchor,,high,duet-job-3
 48,I-A0048,anchor,,high,duet-job-3
 52,I-A0968,anchor,,high,duet-job-3
-53,I-A0040,anchor,,high,duet-job-3
+53,I-A0040,anchor,,high,walk
 54,I-A0047,anchor,,high,duet-job-3
 55,I-A0608,anchor,,high,duet-job-3
 59,I-A0047,constraint,,high,duet-job-3
@@ -97,7 +97,7 @@ problem_id,idea_id,delta,also_needs,confidence,by
 186,I-A0701,constraint,,high,duet-job-3
 187,I-A0661,anchor,,high,duet-job-3
 188,I-A0504,anchor,,high,duet-job-3
-189,I-A0044,anchor,,high,duet-job-3
+189,I-A0044,anchor,I-L0004,high,walk
 191,I-A0801,anchor,,high,duet-job-3
 199,I-A0190,anchor,,high,duet-job-3
 201,I-A0812,anchor,,high,duet-job-3
@@ -294,7 +294,7 @@ problem_id,idea_id,delta,also_needs,confidence,by
 530,I-A0181,constraint,,high,duet-job-3
 532,I-A0641,constraint,,medium,duet-job-3
 540,I-A0061,constraint,,high,duet-job-3
-541,I-A0046,constraint,,high,duet-job-3
+541,I-A0046,constraint,I-L0045,high,walk
 542,I-A0278,anchor,,high,duet-job-3
 543,I-A0193,anchor,,high,duet-job-3
 545,I-A0189,anchor,,high,duet-job-3
@@ -417,7 +417,7 @@ problem_id,idea_id,delta,also_needs,confidence,by
 796,I-A0718,anchor,,high,duet-job-3
 797,I-A0272,anchor,,high,duet-job-3
 798,I-A0027,structure,,medium,duet-job-3
-799,I-A0053,constraint,,high,fix-verify-labels
+799,I-A0053,constraint,I-L0007|I-L0028,high,walk
 802,I-A0315,anchor,,high,duet-job-3
 803,I-A0321,constraint,,high,duet-job-3
 805,I-A0404,constraint,,medium,duet-job-3
@@ -2630,3 +2630,10 @@ problem_id,idea_id,delta,also_needs,confidence,by
 3958,I-W0005,constraint,I-L0003,medium,walk
 3987,I-L0033,anchor,I-L0042,low,walk
 3993,I-L0042,anchor,I-L0026,low,walk
+4022,I-W0013,combo,I-L0027|I-L0004,medium,walk
+4034,I-W0011,combo,I-L0026,medium,walk
+4117,I-L0042,anchor,I-L0033,low,walk
+217,I-A0654,anchor,I-L0033|I-L0012,high,walk
+396,I-L0033,combo,I-L0045|I-L0003,high,walk
+463,I-L0044,combo,I-L0045|I-L0033,high,walk
+485,I-L0042,constraint,I-L0025,high,walk

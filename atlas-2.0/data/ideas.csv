@@ -38,11 +38,11 @@ I-A0036,Skyline sweep line,unknown,1,Array Manipulation,Prefix Sums & Intervals,
 I-A0037,Prefix product excluding self,unknown,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0037,I-A0021,,,
 I-A0038,Prefix XOR queries,unknown,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0038,I-A0021|I-A0803,XOR undoes itself so two prefix values XORed give the range in between,,
 I-A0039,Running max/min arrays,unknown,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0039,,,,
-I-A0040,Maximum subarray (Kadane),unknown,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0040,,,,
+I-A0040,Maximum subarray (Kadane),technique,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0040,I-L0042|I-L0025,"the running sum is dropped and restarted whenever it falls below zero, and the running best keeps the largest it reached",,Find the largest sum of a stretch in one pass: the best sum ending here is the item alone or the item added to the best ending just before; keep the overall best.
 I-A0041,Cyclic sort,unknown,1,Array Manipulation,In-place & Matrix,D03:A1000-0041,,,,
 I-A0042,Find missing number by index marking,unknown,1,Array Manipulation,In-place & Matrix,D03:A1000-0042,I-A0041,,,
 I-A0043,Find duplicate via Floyd cycle,unknown,1,Array Manipulation,In-place & Matrix,D03:A1000-0043,I-A0126,,,
-I-A0044,Array rotation by reversal,unknown,1,Array Manipulation,In-place & Matrix,D03:A1000-0044,I-A0046,,,
+I-A0044,Array rotation by reversal,technique,1,Array Manipulation,In-place & Matrix,D03:A1000-0044,I-A0046,,,"Rotate a row by k places in place: reverse the whole row, then reverse the first k items and the rest separately."
 I-A0045,Next permutation,problem,1,Array Manipulation,In-place & Matrix,D03:A1000-0045,I-A0046,,,
 I-A0046,Reverse in place,technique,1,Array Manipulation,In-place & Matrix,D03:A1000-0046,I-A0001,,,Reverse a row without a second row by swapping the two ends and moving both fingers inward until they meet.
 I-A0047,Spiral matrix traversal,unknown,1,Array Manipulation,In-place & Matrix,D03:A1000-0047,,,,
@@ -639,7 +639,7 @@ I-A0637,Minimum refueling stops,unknown,9,Greedy,Greedy Structures & Proofs,D03:
 I-A0638,Smallest range covering K lists,unknown,9,Greedy,Greedy Structures & Proofs,D03:A1000-0638,,,,
 I-A0639,Patching array,problem,9,Greedy,Greedy Structures & Proofs,D03:A1000-0639,,,,
 I-A0640,Maximum swap,problem,9,Greedy,Greedy Structures & Proofs,D03:A1000-0640,,,,
-I-A0641,Two sum with hash map,unknown,10,Hashing,Hash Map Patterns,D03:A1000-0641,,,,
+I-A0641,Two sum with hash map,technique,10,Hashing,Hash Map Patterns,D03:A1000-0641,I-A0654|I-L0033|I-L0002,one pass asks the map for target minus the item before adding the item itself,,"Find two items adding to a target in one pass: before storing each item, look up whether its partner (target minus item) is already in the hash map."
 I-A0642,Group anagrams,problem,10,Hashing,Hash Map Patterns,D03:A1000-0642,,,,
 I-A0643,Frequency counting,technique,10,Hashing,Hash Map Patterns,D03:A1000-0643,I-L0043|I-L0033,one pass adds one to the box whose key is the current item,,"Count how often each item occurs by adding one to its box in a table keyed by the item, in a single pass."
 I-A0644,Longest consecutive sequence,problem,10,Hashing,Hash Map Patterns,D03:A1000-0644,,,,
@@ -652,7 +652,7 @@ I-A0650,Happy number cycle detection,unknown,10,Hashing,Hash Map Patterns,D03:A1
 I-A0651,Insert delete getRandom O(1),problem,10,Hashing,Hash Map Patterns,D03:A1000-0651,,,,
 I-A0652,LRU via hash and list,unknown,10,Hashing,Hash Map Patterns,D03:A1000-0652,,,I-A0901,LRU via hash and list and LRU cache are the same design; kept the cache entry
 I-A0653,LFU cache,problem,10,Hashing,Hash Map Patterns,D03:A1000-0653,,,I-A0902,LFU cache listed twice under the same name; kept the cache entry
-I-A0654,Design hash map,unknown,10,Hashing,Hash Map Patterns,D03:A1000-0654,,,,
+I-A0654,Design hash map,structure,10,Hashing,Hash Map Patterns,D03:A1000-0654,I-L0043|I-L0004|I-L0016,"a hash reduces any key to a box number by remainder, and keys that collide are chained by references in that box",,"Store key-value pairs so a lookup takes about one step: a hash turns each key into a box number, and keys that land in the same box share a short list there."
 I-A0655,Design hash set,unknown,10,Hashing,Hash Map Patterns,D03:A1000-0655,,,,
 I-A0656,Time-based key-value store,problem,10,Hashing,Hash Map Patterns,D03:A1000-0656,,,,
 I-A0657,Top K frequent via hash,unknown,10,Hashing,Hash Map Patterns,D03:A1000-0657,,,,

@@ -1,0 +1,12 @@
+PROBLEM 2545 | I-A0111 | anchor | | high | sort the rows of students by their score in column k, from high to low
+PROBLEM 2563 | I-A0001 | constraint | I-W0036 | high | after sorting, count pairs with sum at most the upper limit and subtract pairs with sum below the lower one, each with two ends moving inward
+PROBLEM 2580 | I-A0030 | constraint | I-A0753 | high | merge the overlapping ranges into g groups; each group goes to either side, so the answer is 2 to the power g
+PROBLEM 2593 | I-A0111 | structure | I-L0043 | high | sort the indexes by value and then index, and take each one not yet marked, marking it and its neighbours
+PROBLEM 2602 | I-A0021 | combo | I-A0062, I-W0036 | high | after sorting, each query splits the row where values pass it; the cost on each side comes from running sums
+PROBLEM 2679 | I-W0036 | structure | I-L0042 | high | sort every row, then each round takes the largest of each column
+PROBLEM 2731 | I-W0036 | combo | I-A0021 | high | robots that meet may be thought to pass through each other, so move each one, sort the end places, and add all pair distances with running sums
+PROBLEM 2740 | I-W0036 | structure | I-L0042 | high | after sorting, the best split is between the two neighbours closest in value
+PROBLEM 2766 | I-A0654 | structure | I-W0036 | high | keep the set of filled places, move each group as asked, and list the set in rising order
+PROBLEM 2779 | I-A0009 | combo | I-W0036 | high | after sorting, the longest window whose largest minus smallest is at most 2k
+PROBLEM 2838 | I-A0021 | combo | I-W0036 | medium | title only (premium): sort the monsters by power with running sums of coins, and give each hero the sum of all monsters it can beat
+PROBLEM 2861 | I-A0071 | constraint | | high | for each machine, halve on how many alloys it can make within the budget, and keep the best machine

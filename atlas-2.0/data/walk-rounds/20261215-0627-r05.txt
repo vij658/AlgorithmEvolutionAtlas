@@ -1,0 +1,24 @@
+# Duet walk session 6, round 5: counting missing values, then the enumeration family built on backtracking
+MEANS I-A0569 | List every word a string of phone digits can spell: for each digit in turn try each of its letters, then go on to the next digit.
+KIND I-A0569 | problem
+DECOMPOSE I-A0569 | I-W0027 I-L0043 | a table from digit to its letters gives the choices at each level, and backtracking adds one letter per digit and removes it on the way back
+MEANS I-A0563 | List every ordering of n distinct items: at each place try every item not used yet, go on to the next place, then free the item again.
+DECOMPOSE I-A0563 | I-W0027 I-L0043 | a table of used marks says which items are still free, and backtracking marks an item before going deeper and clears it on return
+MEANS I-A0054 | Find the value that fills more than half a row in one pass: keep one candidate and a vote count, add a vote for a match and take one away otherwise.
+KIND I-A0054 | technique
+DECOMPOSE I-A0054 | I-L0033 I-L0005 | each different item cancels one vote of the candidate, and a value in more than half the places outlasts every cancellation
+MEANS I-A0801 | Count the 1 bits of a number by clearing the lowest one again and again: x and (x minus 1) drops exactly that bit, so the loop runs once per 1 bit.
+KIND I-A0801 | technique
+DECOMPOSE I-A0801 | I-L0008 I-L0025 | x and (x minus 1) clears the lowest 1 bit, so counting the clearings until zero counts the 1 bits
+PROBLEM 1539 | I-A0062 | constraint | I-L0057 I-L0045 | high | before place i, value minus i plus 1 numbers are missing, which never goes down, so search for the first place where it reaches k; a plain scan also works
+PROBLEM 2529 | I-A0062 | constraint | I-L0042 | high | search the sorted row for the first value at least 0 and the first at least 1; the counts on each side follow from these two places
+PROBLEM 17 | I-A0569 | anchor | | high | one level per digit, one branch per letter of that digit
+PROBLEM 46 | I-A0563 | anchor | | high | at each place try every unused number; the cleverer version swaps items in place instead of keeping marks
+PROBLEM 77 | I-A0565 | anchor | | high | choose numbers in increasing order and stop once k are chosen
+PROBLEM 78 | I-A0561 | anchor | | high | each item is left out or put in; counting from 0 to 2 to the n minus 1 and reading the bits gives the same list
+PROBLEM 320 | I-A0561 | structure | I-W0015 I-L0034 | medium | title only (premium): each letter is kept or replaced by a count, and neighbouring replaced letters merge into one number written in their place
+PROBLEM 2232 | I-W0003 | combo | I-L0034 I-L0003 I-L0042 | high | try every left bracket place before the plus and every right bracket place after it, read the four numbers, and keep the smallest product
+PROBLEM 2428 | I-L0042 | structure | I-L0044 I-L0001 | high | try every top-left corner of a 3 by 3 window, add the seven cells of the hourglass, and keep the largest sum
+PROBLEM 2749 | I-A0801 | combo | I-L0038 I-L0028 | high | after k operations what is left must be a sum of exactly k powers of two, which works when its 1 bit count is at most k and k is at most the number; try k from 1 upward
+PROBLEM 2780 | I-A0054 | constraint | I-L0025 I-L0012 | high | find the dominant value by the vote, count it, then scan keeping its count on the left and stop at the first place where it is dominant on both sides
+PROBLEM 2782 | I-W0003 | constraint | I-L0012 | medium | title only (premium): keep one item from each category found so far and compare each new item with them, stopping at the first match

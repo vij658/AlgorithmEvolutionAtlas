@@ -52,7 +52,7 @@ I-A0050,Diagonal traversal,technique,1,Array Manipulation,In-place & Matrix,D03:
 I-A0051,Search sorted 2D matrix staircase,technique,1,Array Manipulation,In-place & Matrix,D03:A1000-0051,I-L0044|I-L0005|I-L0023,"start at the corner where one step makes the value smaller and the other larger, so each comparison drops a whole row or column",,"Search a grid sorted along rows and columns from the top-right corner: a larger value rules out the column and moves left, a smaller one rules out the row and moves down."
 I-A0052,Game of life in place,unknown,1,Array Manipulation,In-place & Matrix,D03:A1000-0052,,,,
 I-A0053,Pascal's triangle rows,technique,1,Array Manipulation,In-place & Matrix,D03:A1000-0053,I-L0001|I-L0032,"each new row adds neighbouring pairs of the row above, with 1 at both ends",,Build each row of Pascal's triangle from the one above: the ends are 1 and every inner entry is the sum of the two entries above it.
-I-A0054,Boyer-Moore majority vote,unknown,1,Array Manipulation,In-place & Matrix,D03:A1000-0054,,,,
+I-A0054,Boyer-Moore majority vote,technique,1,Array Manipulation,In-place & Matrix,D03:A1000-0054,I-L0033|I-L0005,"each different item cancels one vote of the candidate, and a value in more than half the places outlasts every cancellation",,"Find the value that fills more than half a row in one pass: keep one candidate and a vote count, add a vote for a match and take one away otherwise."
 I-A0055,Majority element n/3,unknown,1,Array Manipulation,In-place & Matrix,D03:A1000-0055,I-A0054,,,
 I-A0056,Product of array except self,problem,1,Array Manipulation,In-place & Matrix,D03:A1000-0056,I-A0037,,,"Each place gets the product of all other items, without division: a left-to-right pass of products before it times a right-to-left pass of products after it."
 I-A0057,Fisher-Yates shuffle array,unknown,1,Array Manipulation,In-place & Matrix,D03:A1000-0057,,,,
@@ -561,13 +561,13 @@ I-A0559,Offline DP with CDQ,unknown,7,Dynamic Programming,DP Optimization Tricks
 I-A0560,Profile DP compression,unknown,7,Dynamic Programming,DP Optimization Tricks,D03:A1000-0560,,,,
 I-A0561,Subsets,problem,8,Backtracking,Combinatorial Generation,D03:A1000-0561,I-W0017|I-L0009|I-L0038,"one call per item tries both choices, so the number of subsets doubles with each item",,"List every subset of n items: for each item in turn, branch into leaving it out and putting it in, giving 2 to the power n choices."
 I-A0562,Subsets with duplicates,unknown,8,Backtracking,Combinatorial Generation,D03:A1000-0562,,,,
-I-A0563,Permutations,problem,8,Backtracking,Combinatorial Generation,D03:A1000-0563,,,,
+I-A0563,Permutations,problem,8,Backtracking,Combinatorial Generation,D03:A1000-0563,I-W0027|I-L0043,"a table of used marks says which items are still free, and backtracking marks an item before going deeper and clears it on return",,"List every ordering of n distinct items: at each place try every item not used yet, go on to the next place, then free the item again."
 I-A0564,Permutations with duplicates,unknown,8,Backtracking,Combinatorial Generation,D03:A1000-0564,,,,
 I-A0565,Combinations,problem,8,Backtracking,Combinatorial Generation,D03:A1000-0565,I-W0027|I-L0005,"after choosing an item, choose the next only from the items after it, and stop when k are chosen",,"List every way to choose k items out of n, each set once: choose items in increasing order so the same set is never built twice."
 I-A0566,Combination sum,problem,8,Backtracking,Combinatorial Generation,D03:A1000-0566,,,,
 I-A0567,Combination sum II,problem,8,Backtracking,Combinatorial Generation,D03:A1000-0567,,,,
 I-A0568,Combination sum III,problem,8,Backtracking,Combinatorial Generation,D03:A1000-0568,,,,
-I-A0569,Letter combinations of phone number,unknown,8,Backtracking,Combinatorial Generation,D03:A1000-0569,,,,
+I-A0569,Letter combinations of phone number,problem,8,Backtracking,Combinatorial Generation,D03:A1000-0569,I-W0027|I-L0043,"a table from digit to its letters gives the choices at each level, and backtracking adds one letter per digit and removes it on the way back",,"List every word a string of phone digits can spell: for each digit in turn try each of its letters, then go on to the next digit."
 I-A0570,Generate parentheses,problem,8,Backtracking,Combinatorial Generation,D03:A1000-0570,I-W0027|I-W0022,"add an opener while fewer than n are used and a closer while the depth is above zero, undoing each choice on return",,List every well-formed string of n pairs of brackets by building it one bracket at a time and never letting it go wrong.
 I-A0571,Palindrome partitioning,problem,8,Backtracking,Combinatorial Generation,D03:A1000-0571,,,,
 I-A0572,Restore IP addresses,problem,8,Backtracking,Combinatorial Generation,D03:A1000-0572,,,,
@@ -799,7 +799,7 @@ I-A0797,Pick's theorem,unknown,12,Math & Number Theory,Numerical & Geometry,D03:
 I-A0798,Half-plane intersection,unknown,12,Math & Number Theory,Numerical & Geometry,D03:A1000-0798,,,,
 I-A0799,Voronoi diagram (Fortune),unknown,12,Math & Number Theory,Numerical & Geometry,D03:A1000-0799,,,,
 I-A0800,Delaunay triangulation,unknown,12,Math & Number Theory,Numerical & Geometry,D03:A1000-0800,,,,
-I-A0801,Count set bits (Kernighan),unknown,13,Bit Manipulation,Bit Tricks,D03:A1000-0801,,,,
+I-A0801,Count set bits (Kernighan),technique,13,Bit Manipulation,Bit Tricks,D03:A1000-0801,I-L0008|I-L0025,"x and (x minus 1) clears the lowest 1 bit, so counting the clearings until zero counts the 1 bits",,"Count the 1 bits of a number by clearing the lowest one again and again: x and (x minus 1) drops exactly that bit, so the loop runs once per 1 bit."
 I-A0802,Power of two check,unknown,13,Bit Manipulation,Bit Tricks,D03:A1000-0802,,,,
 I-A0803,Single number via XOR,technique,13,Bit Manipulation,Bit Tricks,D03:A1000-0803,I-L0058|I-L0033,"xor all the values in one pass and the pairs cancel, leaving the single one",,Find the one item without a partner by xoring every item together: equal pairs cancel to zero and only the lone item is left.
 I-A0804,Single number II,problem,13,Bit Manipulation,Bit Tricks,D03:A1000-0804,,,,

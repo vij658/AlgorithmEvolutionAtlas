@@ -194,7 +194,7 @@ I-A0192,Minimum depth,unknown,5,Trees,Tree Traversals & Recursion,D03:A1000-0192
 I-A0193,Diameter of tree,unknown,5,Trees,Tree Traversals & Recursion,D03:A1000-0193,I-A0191,,,
 I-A0194,Invert tree,unknown,5,Trees,Tree Traversals & Recursion,D03:A1000-0194,,,,
 I-A0195,Symmetric tree,problem,5,Trees,Tree Traversals & Recursion,D03:A1000-0195,I-A0196,,,
-I-A0196,Same tree,problem,5,Trees,Tree Traversals & Recursion,D03:A1000-0196,,,,
+I-A0196,Same tree,problem,5,Trees,Tree Traversals & Recursion,D03:A1000-0196,I-W0017|I-L0050|I-L0005,"recurse on both trees at once: two empty trees match, otherwise the roots must match and so must both pairs of children",,"Decide whether two binary trees have the same shape and the same values: compare the roots, then the left parts and the right parts the same way."
 I-A0197,Subtree of another tree,problem,5,Trees,Tree Traversals & Recursion,D03:A1000-0197,I-A0196,,,
 I-A0198,Path sum,problem,5,Trees,Tree Traversals & Recursion,D03:A1000-0198,,,,
 I-A0199,Path sum III with prefix sums,unknown,5,Trees,Tree Traversals & Recursion,D03:A1000-0199,I-A0198|I-A0022,"Keep prefix-sum counts along the current root path, removing each count when the walk backtracks",,
@@ -212,7 +212,7 @@ I-A0210,Build BST from preorder,unknown,5,Trees,BST & Construction,D03:A1000-021
 I-A0211,Serialize and deserialize tree,unknown,5,Trees,BST & Construction,D03:A1000-0211,I-A0182,,,
 I-A0212,Recover BST swapped nodes,unknown,5,Trees,BST & Construction,D03:A1000-0212,I-A0203,,,
 I-A0213,BST iterator,unknown,5,Trees,BST & Construction,D03:A1000-0213,I-A0187|I-A0201,hold the left edge of the tree on a stack so each next call yields the following key in order,,
-I-A0214,Two sum in BST,unknown,5,Trees,BST & Construction,D03:A1000-0214,I-A0213|I-A0001,Forward and reverse BST iterators act as two pointers over the sorted keys,,
+I-A0214,Two sum in BST,technique,5,Trees,BST & Construction,D03:A1000-0214,I-A0213|I-A0001,Forward and reverse BST iterators act as two pointers over the sorted keys,,Find whether two keys in a search tree add up to a target: walk the keys in order from both ends at once and move the end that the sum says to move.
 I-A0215,Range sum of BST,problem,5,Trees,BST & Construction,D03:A1000-0215,I-A0201,,,
 I-A0216,Trim BST,unknown,5,Trees,BST & Construction,D03:A1000-0216,I-A0201,,,
 I-A0217,Unique BSTs (Catalan),unknown,5,Trees,BST & Construction,D03:A1000-0217,I-A0201|I-A0527,picking each key as the root splits the rest into left and right counts that multiply,,
@@ -563,7 +563,7 @@ I-A0561,Subsets,problem,8,Backtracking,Combinatorial Generation,D03:A1000-0561,I
 I-A0562,Subsets with duplicates,unknown,8,Backtracking,Combinatorial Generation,D03:A1000-0562,,,,
 I-A0563,Permutations,problem,8,Backtracking,Combinatorial Generation,D03:A1000-0563,,,,
 I-A0564,Permutations with duplicates,unknown,8,Backtracking,Combinatorial Generation,D03:A1000-0564,,,,
-I-A0565,Combinations,problem,8,Backtracking,Combinatorial Generation,D03:A1000-0565,,,,
+I-A0565,Combinations,problem,8,Backtracking,Combinatorial Generation,D03:A1000-0565,I-W0027|I-L0005,"after choosing an item, choose the next only from the items after it, and stop when k are chosen",,"List every way to choose k items out of n, each set once: choose items in increasing order so the same set is never built twice."
 I-A0566,Combination sum,problem,8,Backtracking,Combinatorial Generation,D03:A1000-0566,,,,
 I-A0567,Combination sum II,problem,8,Backtracking,Combinatorial Generation,D03:A1000-0567,,,,
 I-A0568,Combination sum III,problem,8,Backtracking,Combinatorial Generation,D03:A1000-0568,,,,

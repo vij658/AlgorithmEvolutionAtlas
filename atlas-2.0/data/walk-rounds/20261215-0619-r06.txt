@@ -1,0 +1,19 @@
+# Duet walk session 5, round 6: more brackets, and walks over trees
+MEANS I-A0214 | Find whether two keys in a search tree add up to a target: walk the keys in order from both ends at once and move the end that the sum says to move.
+KIND I-A0214 | technique
+MEANS I-A0565 | List every way to choose k items out of n, each set once: choose items in increasing order so the same set is never built twice.
+DECOMPOSE I-A0565 | I-W0027 I-L0005 | after choosing an item, choose the next only from the items after it, and stop when k are chosen
+MEANS I-A0196 | Decide whether two binary trees have the same shape and the same values: compare the roots, then the left parts and the right parts the same way.
+DECOMPOSE I-A0196 | I-W0017 I-L0050 I-L0005 | recurse on both trees at once: two empty trees match, otherwise the roots must match and so must both pairs of children
+PROBLEM 1111 | I-W0022 | constraint | I-L0026 | high | give each bracket to one of the two strings by whether its depth is odd or even, which halves the deepest nesting
+PROBLEM 1190 | I-A0147 | constraint | I-A0046 | high | the same save-the-outer-text stack as decoding, but a closer reverses the inner text instead of repeating it
+PROBLEM 1214 | I-A0214 | structure | I-A0181 I-A0001 | medium | title only (premium): list each tree in order, then one finger from the start of the first and one from the end of the second move by the sum
+PROBLEM 1249 | I-A0141 | constraint | I-L0043 | high | keep the places of unmatched openers on a stack, drop closers that have no partner, then drop the openers still on the stack
+PROBLEM 1286 | I-A0565 | constraint | I-L0047 | high | produce the combinations in sorted order one at a time, keeping the choice so far and stepping it to the next one
+PROBLEM 1305 | I-A0181 | combo | I-A0019 | high | an in-order walk lists each tree sorted, then merge the two sorted rows
+PROBLEM 1379 | I-A0196 | structure | I-L0016 | high | walk both trees in step and return the clone's node when the original's node is the very same node as the target
+PROBLEM 1628 | I-A0144 | structure | I-L0050 | medium | title only (premium): read the postfix tokens with a stack of tree nodes, an operator taking the two newest as its children, then evaluate by recursion
+PROBLEM 1717 | I-W0023 | constraint | I-L0005 | high | first remove every copy of the pair worth more with a stack, then remove the other pair from what is left
+PROBLEM 1963 | I-W0022 | constraint | I-W0012 | high | the lowest the depth goes below zero counts unmatched closers, and each swap fixes two, so the answer is half of that rounded up
+PROBLEM 2116 | I-W0022 | constraint | I-L0026 | high | the length must be even, then a pass from the left treats every unlocked place as an opener and a pass from the right treats them as closers, and neither may go below zero
+PROBLEM 2390 | I-W0023 | constraint | I-L0047 | high | push each letter and let each star pop the newest letter

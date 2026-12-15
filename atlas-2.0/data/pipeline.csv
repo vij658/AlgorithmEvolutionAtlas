@@ -1315,3 +1315,5 @@ date,idea_id,stage,result,pack_hash,tokens_est,session,note
 2026-12-15,I-A0144,skeleton,ok,,0,walk,walk: parents set
 2026-12-15,I-A0147,skeleton,ok,,0,walk,"walk: revised: matching brackets alone does not expand anything: the stack must also hold the count, built from its digits, an"
 2026-12-15,I-A0158,skeleton,ok,,0,walk,walk: parents set
+2026-12-15,I-A0565,skeleton,ok,,0,walk,walk: parents set
+2026-12-15,I-A0196,skeleton,ok,,0,walk,walk: parents set

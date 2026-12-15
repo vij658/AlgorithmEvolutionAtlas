@@ -1,0 +1,12 @@
+PROBLEM 1344 | I-L0030 | anchor | I-L0003 | high | the hour hand moves half a degree a minute and the minute hand six; take the gap and the smaller of it and 360 minus it
+PROBLEM 1348 | I-A0656 | structure | I-L0004 | high | keep each tweet name's sorted times and count them into buckets of the asked width
+PROBLEM 1357 | I-L0030 | anchor | I-L0043 | high | count customers and apply the discount when the count is a multiple of n, prices from a table
+PROBLEM 1362 | I-W0002 | anchor | I-L0042 | high | for n plus one and n plus two, find the divisor nearest the square root by counting down
+PROBLEM 1372 | I-A0183 | constraint | I-L0042 | high | each node returns the zigzag length going left and going right; a child extends the opposite one
+PROBLEM 1376 | I-A0261 | constraint | I-L0042 | high | DFS down the manager tree adding inform times; the answer is the largest total at any leaf
+PROBLEM 1386 | I-W0030 | combo | I-A0654 | high | per reserved row a mask of taken seats in a hash map; count which of the three four-seat blocks fit; free rows give two
+PROBLEM 1390 | I-W0002 | constraint | I-L0025 | high | find divisors by pairs up to the root and keep the sum only when there are exactly four
+PROBLEM 1395 | I-L0032 | combo | I-L0003 | high | for each middle soldier, count smaller and larger on each side and multiply the matching pairs
+PROBLEM 1396 | I-A0654 | anchor | I-L0004 | high | a hash map of check-ins by id and one of total time and count per route
+PROBLEM 1401 | I-L0042 | combo | I-L0003 | high | clamp the centre into the rectangle to find the nearest point and compare squared distance to the radius squared
+PROBLEM 1404 | I-L0032 | combo | I-L0026 | high | read bits from the right with a carry: an odd value costs two steps, an even one costs one

@@ -27,13 +27,19 @@ def git(cwd, *args):
     return p.stdout.strip()
 
 
-def tool(atlas, name, *args):
-    p = subprocess.run([sys.executable, '-I', str(atlas / 'tools' / name), *args], cwd=atlas, capture_output=True, text=True)
+def tool(atlas, name, *args, env=None):
+    p = subprocess.run([sys.executable, '-I', str(atlas / 'tools' / name), *args], cwd=atlas, capture_output=True, text=True, env=env)
     return p.returncode, (p.stdout + p.stderr).strip()
+
+
+ACT_ONE = {'carry', 'long-multiplication', 'doubling', 'babylon', 'sieve', 'euclid'}
 
 
 def copy_atlas(dest):
     shutil.copytree(REAL, dest, ignore=shutil.ignore_patterns('__pycache__', '.git'))
+    for f in (dest / 'road').glob('*.md'):                    # the tests start from Act I only: the later chapters are the session's to write
+        if f.stem not in ACT_ONE:
+            f.unlink()
     board = dest / 'AGENTS.md'
     board.write_text(re.sub(r'^CHAIN:.*\n', '', board.read_text(encoding='utf8'), flags=re.M), encoding='utf8')
 
@@ -324,6 +330,49 @@ def a_class_name_never_starts_with_a_digit_or_hides_a_library_class():
     assert [mod.camel(x) for x in ('carry', 'long-multiplication', 'binary-search')] == ['Carry', 'LongMultiplication', 'BinarySearch']
     assert mod.camel('priority-queue') == 'StopPriorityQueue' and mod.camel('hash-map') == 'StopHashMap' and mod.camel('stack') == 'StopStack'
     assert mod.camel('2d-prefix-sums') == 'Stop2dPrefixSums' and mod.camel('3-sum') == 'Stop3Sum'
+
+
+@test
+def an_act_with_a_written_stop_is_kept_as_it_is_and_filled_before_a_new_act_begins():
+    atlas = pathlib.Path(tempfile.mkdtemp(prefix='road-acts-')) / 'atlas-2.0'
+    copy_atlas(atlas)
+    shutil.copy(REAL / 'road' / 'accumulator.md', atlas / 'road' / 'accumulator.md')        # a written stop in act 2
+    acts_file = atlas / 'data' / 'road-acts.csv'
+    acts = list(csv.DictReader(open(acts_file, encoding='utf8')))
+    for a in acts:
+        if a['act'] == '2':
+            a['title'], a['overture'] = 'A title the writer chose', 'An overture the writer wrote.'
+    with open(acts_file, 'w', encoding='utf8', newline='') as f:
+        wr = csv.DictWriter(f, fieldnames=list(acts[0].keys()), lineterminator='\n')
+        wr.writeheader()
+        wr.writerows(acts)
+    rc, out = tool(atlas, 'road.py', 'plan')
+    assert rc == 0, out
+    rows = list(csv.DictReader(open(atlas / 'data' / 'road.csv', encoding='utf8')))
+    acts = list(csv.DictReader(open(acts_file, encoding='utf8')))
+    two = [r for r in rows if r['act'] == '2']
+    assert [r['step'] for r in two] == [str(n) for n in range(7, 19)], [r['step'] for r in two]          # 12 stops, the written one first
+    assert next(a for a in acts if a['act'] == '2')['title'] == 'A title the writer chose'
+    assert next(a for a in acts if a['act'] == '2')['overture'] == 'An overture the writer wrote.'
+    assert rows[18]['act'] == '3' and [a['act'] for a in acts] == [str(n) for n in range(1, len(acts) + 1)]
+
+
+@test
+def where_java_is_not_installed_a_chapter_still_passes_the_gate_with_a_note_for_the_lead():
+    import os
+    work, atlas, remote, base = protocol()
+    nojava = pathlib.Path(tempfile.mkdtemp(prefix='nojava-'))
+    (nojava / 'git').symlink_to(shutil.which('git'))
+    env = dict(os.environ, PATH=str(nojava))
+    assert tool(atlas, 'road.py', 'start', env=env)[0] == 0
+    (atlas / 'road' / 'accumulator.md').write_text(chapter(atlas, 'accumulator'), encoding='utf8')
+    rc, out = tool(atlas, 'road.py', 'done', 'accumulator', env=env)
+    assert rc == 0 and 'OK accumulator' in out and 'Java is not installed here' in out, out[:400]
+    (base / 'unsure.txt').write_text('none\n')
+    rc, out = tool(atlas, 'road.py', 'finish', '--unsure', str(base / 'unsure.txt'), env=env)
+    assert rc == 0, out
+    report = next((atlas / 'duet' / 'reports').glob('job-7-*.md')).read_text(encoding='utf8')
+    assert 'Java is not installed here, so the code was not compiled' in report
 
 
 def main():

@@ -274,3 +274,12 @@ date,idea_id,stage,result,pack_hash,tokens_est,session,note
 2026-12-15,I-A0115,card,ok,a3cf0135c527,972,,
 2026-12-15,I-A0118,card,ok,5ccb3d893457,1092,,
 2026-12-15,I-A0121,card,ok,e2be644ff290,1151,,
+2026-12-15,I-A0022,verify,ok,7fd85d5d8d71,1583,,
+2026-12-15,I-A0039,verify,ok,703fba555ad5,1344,,
+2026-12-15,I-A0053,verify,ok,410cc02d1da7,1022,,
+2026-12-15,I-A0096,verify,ok,e839f5b84c7d,852,,
+2026-12-15,I-A0111,verify,fail,eb079e451f1b,1379,,"The D02 bullet says #506 is the only Sort-tagged problem placed here, but #2191 and #2545 in the card's own table, and #2418, #1333 and #2679, carry that tag and are placed here."
+2026-12-15,I-A0114,verify,ok,2b567d5f0787,977,,
+2026-12-15,I-A0115,verify,fail,a3cf0135c527,972,,"The sorted-input binary search compares the score with the count of items to its right, which is off by one: the count must include the item itself (n minus i), and the Fix line likewise names position i where the answer is i plus one."
+2026-12-15,I-A0118,verify,ok,5ccb3d893457,1093,,
+2026-12-15,I-A0121,verify,ok,e2be644ff290,1132,,

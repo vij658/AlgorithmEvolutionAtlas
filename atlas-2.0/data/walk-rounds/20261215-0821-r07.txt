@@ -1,0 +1,14 @@
+DECOMPOSE I-A0639 | I-W0036, I-L0042, I-L0001 | keep the smallest total not yet reachable; a sorted next value no larger than it extends the reach by its size, otherwise add that missing value itself, which doubles the reach
+MEANS I-A0639 | Add the fewest numbers so every total up to a target can be made: track the first total you cannot reach and patch it with that exact value when nothing smaller helps.
+PROBLEM 2871 | I-W0030 | structure | I-L0033 | high | if the AND of all is above zero, one piece; otherwise cut whenever the running AND reaches zero and count the cuts
+PROBLEM 2892 | I-L0033 | structure | I-L0005 | medium | title only (premium): merge each value into the current group while the product stays within k, otherwise start a new group
+PROBLEM 2895 | I-W0036 | structure | I-L0042 | high | sort processors from early to late and tasks from long to short, give each processor the next four tasks, and take the latest finish
+PROBLEM 2900 | I-L0033 | structure | | high | keep a word whenever its group differs from the last word kept
+PROBLEM 2910 | I-A0643 | structure | I-L0004 | high | count each value; try each group size from the smallest count down and check every count splits into groups of that size or one more
+PROBLEM 2914 | I-L0033 | structure | | high | look at each pair of letters and count the pairs whose two letters differ
+PROBLEM 2918 | I-L0033 | structure | I-L0005 | high | each zero must become at least 1, so compare the two lowest possible sums, failing if the side with no zeros is the smaller one
+PROBLEM 2939 | I-W0030 | structure | I-L0033 | high | for each bit below n where a and b agree set it to make both larger; where they differ, give the bit to the smaller side
+PROBLEM 2952 | I-A0639 | anchor | | high | sort the coins and patch the first unreachable total whenever the next coin is too large
+PROBLEM 2957 | I-L0033 | structure | | high | walk the string and change every second letter in each run of neighbours that are equal or next to each other in the alphabet
+PROBLEM 2971 | I-A0021 | combo | I-W0036 | high | sort and keep a running sum; the largest side whose earlier sides add to more than it gives the perimeter
+PROBLEM 3002 | I-A0654 | structure | I-L0005 | high | count values only in one array, only in the other and in both; keep up to half from each side's own values, then fill with shared ones

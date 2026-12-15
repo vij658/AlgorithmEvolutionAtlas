@@ -1,0 +1,18 @@
+DECOMPOSE I-A0582 | I-W0027, I-L0043 | fill empty cells one at a time; tables of used digits per row, column and box say at once which digits fit, and a dead end undoes the last choice
+MEANS I-A0582 | Fill a Sudoku grid by trying each digit that is still free in the cell's row, column and box, going deeper, and undoing the digit when the rest cannot be filled.
+DECOMPOSE I-A0581 | I-W0027, I-L0043 | place one queen per row; tables of taken columns and both diagonals say at once which squares are safe, and each placement is undone on the way back
+MEANS I-A0581 | Place n queens on an n by n board so none attack: one queen per row, trying each safe column and undoing the choice when the rows below cannot be filled.
+MEANS I-A0495 | Fill a grid one cell at a time, keeping as state only the cells along the edge between the filled part and the rest, coded as a mask, so the table stays small.
+KIND I-A0495 | technique
+PROBLEM 4010 | I-A0741 | constraint | I-W0003 | low | new problem known only from its title and tags: try pairs from the largest values down and stop once no better strength is possible
+PROBLEM 4065 | I-A0643 | structure | I-W0036 | low | new problem known only from its title and tags: count each value, then decide the order from the counts
+PROBLEM 37 | I-A0582 | anchor | | high | try each digit that is still free in the cell's row, column and box, undo on a dead end
+PROBLEM 51 | I-A0581 | anchor | | high | one queen per row, with tables of taken columns and diagonals
+PROBLEM 488 | I-W0027 | structure | I-A0654 | medium | try every ball in every spot, clear the runs of three or more, and remember boards already tried in a hash table
+PROBLEM 996 | I-A0564 | constraint | | high | build distinct orderings, but only put a number next to the last one when their sum is a perfect square
+PROBLEM 1601 | I-A0809 | structure | I-L0043 | high | with few requests, try every subset and keep the largest one that leaves every building's in and out counts equal
+PROBLEM 1617 | I-A0809 | combo | I-A0226 | high | with few cities, try every subset; keep it when it is connected and count it under its longest distance
+PROBLEM 1659 | I-A0495 | constraint | | medium | go cell by cell keeping the kind of person in the last n cells as state, with counts of introverts and extroverts left
+PROBLEM 1723 | I-W0027 | constraint | I-A0071 | high | hand jobs to workers one at a time, biggest first, skipping a worker whose load equals one already tried and any branch already worse than the best
+PROBLEM 2065 | I-W0027 | structure | I-A0261 | high | with few edges allowed by the time limit, walk every path from node 0, count a node's value once, and keep the best path that ends back at 0
+PROBLEM 4129 | I-W0027 | structure | | low | title only (premium): build the products by trying factors in turn and cut a branch once it leaves the range

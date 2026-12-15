@@ -493,7 +493,7 @@ I-A0491,Fair distribution of cookies,problem,7,Dynamic Programming,Bitmask DP,D0
 I-A0492,Ways to wear different hats,unknown,7,Dynamic Programming,Bitmask DP,D03:A1000-0492,I-A0809|I-A0381,go hat by hat and keep a mask of people already wearing one,,
 I-A0493,Minimum XOR sum pairing,unknown,7,Dynamic Programming,Bitmask DP,D03:A1000-0493,I-A0483,,,
 I-A0494,Maximum students taking exam,problem,7,Dynamic Programming,Bitmask DP,D03:A1000-0494,I-A0809|I-A0421,row by row DP where a mask is one row's seating checked against the row above,,
-I-A0495,Broken profile tiling,unknown,7,Dynamic Programming,Bitmask DP,D03:A1000-0495,I-A0496,,,
+I-A0495,Broken profile tiling,technique,7,Dynamic Programming,Bitmask DP,D03:A1000-0495,I-A0496,,,"Fill a grid one cell at a time, keeping as state only the cells along the edge between the filled part and the rest, coded as a mask, so the table stays small."
 I-A0496,Domino tiling profile,unknown,7,Dynamic Programming,Bitmask DP,D03:A1000-0496,I-A0526|I-A0809,sweep column by column with a mask of cells the previous column already covered,,
 I-A0497,Hamiltonian cycle count,unknown,7,Dynamic Programming,Bitmask DP,D03:A1000-0497,I-A0361,,,
 I-A0498,Sum over subsets (SOS DP),unknown,7,Dynamic Programming,Bitmask DP,D03:A1000-0498,I-A0482|I-A0026,treat each bit as a dimension and take prefix sums one bit at a time,,
@@ -579,8 +579,8 @@ I-A0577,Binary watch,problem,8,Backtracking,Combinatorial Generation,D03:A1000-0
 I-A0578,Additive number,unknown,8,Backtracking,Combinatorial Generation,D03:A1000-0578,,,,
 I-A0579,Splitting a string into values,unknown,8,Backtracking,Combinatorial Generation,D03:A1000-0579,,,,
 I-A0580,Expression add operators,problem,8,Backtracking,Combinatorial Generation,D03:A1000-0580,,,,
-I-A0581,N-Queens,problem,8,Backtracking,Constraint Search,D03:A1000-0581,,,,
-I-A0582,Sudoku solver,problem,8,Backtracking,Constraint Search,D03:A1000-0582,,,,
+I-A0581,N-Queens,problem,8,Backtracking,Constraint Search,D03:A1000-0581,I-W0027|I-L0043,"place one queen per row; tables of taken columns and both diagonals say at once which squares are safe, and each placement is undone on the way back",,"Place n queens on an n by n board so none attack: one queen per row, trying each safe column and undoing the choice when the rows below cannot be filled."
+I-A0582,Sudoku solver,problem,8,Backtracking,Constraint Search,D03:A1000-0582,I-W0027|I-L0043,"fill empty cells one at a time; tables of used digits per row, column and box say at once which digits fit, and a dead end undoes the last choice",,"Fill a Sudoku grid by trying each digit that is still free in the cell's row, column and box, going deeper, and undoing the digit when the rest cannot be filled."
 I-A0583,Word search,problem,8,Backtracking,Constraint Search,D03:A1000-0583,I-A0280|I-W0027|I-L0012,"step only to a neighbour holding the next letter, mark a cell while it is on the path and unmark it when the walk backs up",,"Decide whether a word can be traced through a grid by steps to side neighbours, using no cell twice: a depth-first walk from every cell that keeps only the current path marked."
 I-A0584,Word search II with trie,technique,8,Backtracking,Constraint Search,D03:A1000-0584,I-A0721|I-A0583,grow the word search from every cell while the letters walked so far stay a path in the trie of wanted words; a trie node that ends a word records it,,"Find every word from a list on a letter grid: one backtracking search per cell guided by a trie of all the words, so dead prefixes stop at once."
 I-A0585,Knight's tour,unknown,8,Backtracking,Constraint Search,D03:A1000-0585,,,,

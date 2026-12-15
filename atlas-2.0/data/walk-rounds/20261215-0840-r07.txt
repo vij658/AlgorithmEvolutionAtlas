@@ -1,0 +1,12 @@
+PROBLEM 757 | I-A0118 | constraint | I-L0042 | high | sort by end (bigger start first on ties) and keep the two largest chosen points; add one or two from each interval's end as needed
+PROBLEM 759 | I-A0030 | constraint | I-W0036 | medium | title only (premium): join everyone's busy intervals into one sorted list and report the gaps between them
+PROBLEM 1453 | I-W0003 | combo | I-L0003 I-L0005 | high | every pair of darts fixes up to two circles of the board's radius through both; count darts inside each and keep the best
+PROBLEM 1956 | I-A0071 | combo | I-W0025 | low | title only (premium): binary search the time and test whether some point is within reach of k sources, using Manhattan distance
+PROBLEM 2251 | I-A0062 | combo | I-W0036 | high | sort starts and ends; flowers in bloom at a time are starts not after it minus ends before it, each found by binary search
+PROBLEM 2350 | I-L0043 | combo | I-L0033 | high | cut the rolls each time every face has appeared; the number of full cuts plus one is the answer
+PROBLEM 2412 | I-A0632 | structure | I-L0042 | medium | add up every loss, then the worst start is that total plus the largest leftover cost among the transactions
+PROBLEM 2573 | I-A0442 | constraint | I-A0321 | medium | give each position a letter from what the table says is equal, then rebuild the table with the common-suffix rule and compare
+PROBLEM 2647 | I-L0045 | anchor | I-L0026 | low | title only (premium): colour cells by a repeating pattern worked out from row and position
+PROBLEM 2732 | I-W0030 | structure | I-A0809 | high | with few columns, a row of zeros works alone, otherwise two rows whose masks share no bit; keep one row per mask
+PROBLEM 2747 | I-A0009 | combo | I-A0643 I-W0036 | high | sort logs and queries by time and slide a window, counting how many servers have a request inside it
+PROBLEM 2753 | I-L0028 | anchor | I-L0011 | low | title only (premium): walk the street and use the doors to mark a start, then count steps until the mark comes round again

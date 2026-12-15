@@ -2,18 +2,18 @@
 
 Duet keeps this file current: what it has running and which jobs and branches it has claimed. The supervising Claude session notes its own claims in the section at the end (or in `AGENTS.md`), so the two never work on the same job at once. Questions go in `QUESTIONS.md` in this folder.
 
-Updated: 2026-12-15 02:55 UTC
-`atlas-2-0` at: cba42c0 (this file added). Before it: 8429a59, Job 2 round 2 pass B folded.
+Updated: 2026-12-15 03:10 UTC
+`atlas-2-0` at: 109eb90 (Job 2 round 3 merge folded, view rebuilt). Before it: be9cc5e, Job 2 round 3 passes A and B folded. This file's own update is the commit after 109eb90.
 
 ## Split of the work
 
-- **Duet works from the start:** more Job 2 rounds for the ideas that still have no proposals (638 at last count), then `2-merge`, then Jobs 3 and 4 for the new ideas.
+- **Duet works from the start:** more Job 2 rounds for the ideas that still have no proposals (458 left: parents are decided for 534 of 992 ideas), then `2-merge`, then Jobs 3 and 4 for the new ideas.
 - **The supervisor works from the end:** Jobs 6 and 5, including the 22 queued checks and the 6 stale cards (see `QUESTIONS.md`).
 
 ## Duet has running
 
-- Job 2 round 2: passes A and B are folded (40d0c16 and 8429a59, from `duet-job-2-passA-r2` and `duet-job-2-passB-r2`). Now running and then folding `2-merge` for those 177 ideas.
-- Nothing else. Job 5 round 6 (`duet-job-5-20261215-0238`) is already folded: `atlas-2-0` e65276c, then 54fa259 with the fix.
+- Job 2 round 3 is done and folded: pass A 835bf18, pass B be9cc5e, 2-merge db30983 (from `duet-job-2-merge-r3`), view 109eb90. 180 ideas (I-A0361 to I-A0540) settled; 30 disputed ones decided by Duet. Parents decided now 534 of 992. Open doubts are Q7 to Q20 in `QUESTIONS.md`.
+- Next: Job 2 round 4 (passes A and B, then 2-merge) on the 458 ideas that still have no proposals.
 
 ## Ready for the supervisor to fold
 

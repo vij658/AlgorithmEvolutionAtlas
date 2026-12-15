@@ -27,7 +27,7 @@ I-A0025,Range sum query immutable,problem,1,Array Manipulation,Prefix Sums & Int
 I-A0026,2D prefix sum,technique,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0026,I-A0021|I-L0044,"the corner total is the cell plus the total above plus the total to the left minus the overlap counted twice, and a rectangle is read back the same way",,"Store at each cell the total of the rectangle from the top-left corner to it, so any rectangle's total comes from four stored corners."
 I-A0027,Difference array range update,technique,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0027,I-A0021,,,Add a value to a whole stretch in one step by adding it at the stretch's start and taking it away just past its end; a running total afterwards rebuilds the row.
 I-A0028,Car pooling via difference array,problem,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0028,I-A0027,,,"Can a car with fixed seats carry every trip: add each trip's riders over its stretch with a difference array, and check that the running total never goes past the seats."
-I-A0029,Meeting rooms sweep line,unknown,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0029,I-A0027|I-A0111,sort start and end events by time and keep a running count of open meetings,,
+I-A0029,Meeting rooms sweep line,technique,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0029,I-A0027|I-A0111,sort start and end events by time and keep a running count of open meetings,,"The most intervals open at one time: sort the start and end points and sweep them, adding one at a start and taking one away at an end."
 I-A0030,Merge intervals,problem,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0030,,,,
 I-A0031,Insert interval,problem,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0031,I-A0030,,,
 I-A0032,Interval list intersection,technique,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0032,I-A0019,,,"Intersect two sorted lists of separate intervals: keep a finger in each, output the overlap of the two current intervals, and advance the one that ends first."
@@ -165,7 +165,7 @@ I-A0163,Stack using two queues,technique,4,Stacks & Queues,Queues & Deques,D03:A
 I-A0164,Circular queue,structure,4,Stacks & Queues,Queues & Deques,D03:A1000-0164,I-W0006|I-L0030,front and back positions are taken modulo the row's length,,"A queue in a fixed row whose front and back wrap past the end back to box zero, so freed boxes are reused."
 I-A0165,Sliding window max with deque,unknown,4,Stacks & Queues,Queues & Deques,D03:A1000-0165,,,I-A0012,same idea listed again under Queues and Deques
 I-A0166,Shortest subarray with sum at least K,problem,4,Stacks & Queues,Queues & Deques,D03:A1000-0166,I-A0021|I-A0012,Keep prefix sums in a monotonic deque and pop from the front while the gap reaches K,,
-I-A0167,Jump game VI with deque,unknown,4,Stacks & Queues,Queues & Deques,D03:A1000-0167,I-A0387|I-A0012,"each score is its value plus the best of the previous K scores, kept in a monotonic deque",,
+I-A0167,Jump game VI with deque,technique,4,Stacks & Queues,Queues & Deques,D03:A1000-0167,I-A0387|I-A0012,"each score is its value plus the best of the previous K scores, kept in a monotonic deque",,"Best score on reaching the end when each jump moves up to k places: each place adds its value to the best of the last k places, kept by a sliding maximum deque."
 I-A0168,Moving average from stream,technique,4,Stacks & Queues,Queues & Deques,D03:A1000-0168,I-A0008|I-W0006,"the last k values wait in a queue, so the value leaving the window is known when a new one arrives",,Report the average of the last k values of a stream: keep them in a queue and a running total that gains the newest value and loses the oldest.
 I-A0169,Hit counter,problem,4,Stacks & Queues,Queues & Deques,D03:A1000-0169,I-W0006|I-L0005,"times arrive in order, so every hit older than the window sits at the front and is dropped there before the queue's length is read",,Count the hits of the last few minutes: keep the hit times in a queue in order and drop old ones from the front before counting.
 I-A0170,Task scheduler with cooldown,unknown,4,Stacks & Queues,Queues & Deques,D03:A1000-0170,I-A0643|I-A0861,A max-heap of counts picks the busiest ready task while a queue holds tasks still cooling down,,
@@ -852,7 +852,7 @@ I-A0850,Task scheduler with heap,unknown,15,Heaps & Priority Queues,Heap Pattern
 I-A0851,Reorganize string with heap,unknown,15,Heaps & Priority Queues,Heap Patterns,D03:A1000-0851,,,,
 I-A0852,IPO capital selection,unknown,15,Heaps & Priority Queues,Heap Patterns,D03:A1000-0852,,,,
 I-A0853,Meeting rooms II with heap,unknown,15,Heaps & Priority Queues,Heap Patterns,D03:A1000-0853,,,,
-I-A0854,Minimum cost to connect ropes,unknown,15,Heaps & Priority Queues,Heap Patterns,D03:A1000-0854,,,,
+I-A0854,Minimum cost to connect ropes,technique,15,Heaps & Priority Queues,Heap Patterns,D03:A1000-0854,I-W0037|I-L0001,"always join the two shortest, because each length is paid again at every join above it",,Join pieces two at a time for the least total cost when each join costs the sum of the two: always take the two smallest from a priority queue.
 I-A0855,Last stone weight,problem,15,Heaps & Priority Queues,Heap Patterns,D03:A1000-0855,,,,
 I-A0856,Ugly number II,problem,15,Heaps & Priority Queues,Heap Patterns,D03:A1000-0856,,,,
 I-A0857,Super ugly number,problem,15,Heaps & Priority Queues,Heap Patterns,D03:A1000-0857,,,,
@@ -871,7 +871,7 @@ I-A0869,Min-max heap,unknown,15,Heaps & Priority Queues,Heap Variants,D03:A1000-
 I-A0870,Double-ended priority queue,unknown,15,Heaps & Priority Queues,Heap Variants,D03:A1000-0870,,,,
 I-A0871,Indexed priority queue,unknown,15,Heaps & Priority Queues,Heap Variants,D03:A1000-0871,,,,
 I-A0872,Lazy deletion heap,technique,15,Heaps & Priority Queues,Heap Variants,D03:A1000-0872,I-W0037|I-A0654,leave stale entries in the queue and skip any whose stored value no longer matches the table when it reaches the top,,Change or remove items of a priority queue without searching it: record the current value in a table and throw away any top entry that no longer matches.
-I-A0873,Two-heap median,unknown,15,Heaps & Priority Queues,Heap Variants,D03:A1000-0873,,,,
+I-A0873,Two-heap median,technique,15,Heaps & Priority Queues,Heap Variants,D03:A1000-0873,I-W0037|I-L0005,"a largest-first queue holds the lower half and a smallest-first queue the upper half, kept within one item of each other",,"Keep the median of a growing collection: the lower half in a largest-first queue and the upper half in a smallest-first queue, so the middle sits at one or both tops."
 I-A0874,Heap with decrease-key for Dijkstra,unknown,15,Heaps & Priority Queues,Heap Variants,D03:A1000-0874,,,,
 I-A0875,Radix heap,unknown,15,Heaps & Priority Queues,Heap Variants,D03:A1000-0875,,,,
 I-A0876,Bucket queue,unknown,15,Heaps & Priority Queues,Heap Variants,D03:A1000-0876,,,,

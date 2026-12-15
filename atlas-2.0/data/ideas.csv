@@ -34,7 +34,7 @@ I-A0032,Interval list intersection,technique,1,Array Manipulation,Prefix Sums & 
 I-A0033,Non-overlapping intervals removal,unknown,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0033,I-A0118,,,
 I-A0034,Minimum arrows to burst balloons,unknown,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0034,I-A0118,,,
 I-A0035,Employee free time,problem,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0035,I-A0030,,,
-I-A0036,Skyline sweep line,unknown,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0036,I-A0029|I-A0872,at each event report the tallest active height from a max-heap with lazy removal,,
+I-A0036,Skyline sweep line,technique,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0036,I-A0029|I-A0872,at each event report the tallest active height from a max-heap with lazy removal,,"Outline of overlapping buildings: sweep their left and right edges in order and, at each edge, report the tallest building still standing from a max-heap that drops finished ones late."
 I-A0037,Prefix product excluding self,technique,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0037,I-L0033|I-L0003|I-L0015,write the running product into each box before multiplying in that box's own item,,"Store at every place the product of everything strictly before it, built in one pass by multiplying in each item after it is used."
 I-A0038,Prefix XOR queries,technique,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0038,I-A0021|I-A0803,XOR undoes itself so two prefix values XORed give the range in between,,Answer xor over any stretch from a table of running xors: xoring the value up to its end with the value just before it leaves only the stretch.
 I-A0039,Running max/min arrays,technique,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0039,I-L0042|I-L0015|I-L0032,"write the running best into a box at every place, in a pass from each end",,"Store at every place the largest (or smallest) item seen so far, once from the left and once from the right, so any place can ask about everything on either side."
@@ -635,7 +635,7 @@ I-A0633,Matroid greedy,unknown,9,Greedy,Greedy Structures & Proofs,D03:A1000-063
 I-A0634,Set cover approximation,unknown,9,Greedy,Greedy Structures & Proofs,D03:A1000-0634,,,,
 I-A0635,Vertex cover 2-approximation,unknown,9,Greedy,Greedy Structures & Proofs,D03:A1000-0635,,,,
 I-A0636,Greedy graph coloring,unknown,9,Greedy,Greedy Structures & Proofs,D03:A1000-0636,,,,
-I-A0637,Minimum refueling stops,unknown,9,Greedy,Greedy Structures & Proofs,D03:A1000-0637,,,,
+I-A0637,Minimum refueling stops,problem,9,Greedy,Greedy Structures & Proofs,D03:A1000-0637,I-W0037|I-L0033,"drive past stations putting each one's fuel in a max priority queue; whenever the tank cannot reach the next point, take the largest fuel passed so far and count a stop",,"Fewest refuelling stops to reach a target: keep the fuel of stations passed in a max-heap and, only when you would run dry, refuel from the biggest one passed."
 I-A0638,Smallest range covering K lists,unknown,9,Greedy,Greedy Structures & Proofs,D03:A1000-0638,,,,
 I-A0639,Patching array,problem,9,Greedy,Greedy Structures & Proofs,D03:A1000-0639,,,,
 I-A0640,Maximum swap,problem,9,Greedy,Greedy Structures & Proofs,D03:A1000-0640,,,,

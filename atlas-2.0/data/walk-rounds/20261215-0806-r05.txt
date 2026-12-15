@@ -1,0 +1,17 @@
+MEANS I-A0036 | Outline of overlapping buildings: sweep their left and right edges in order and, at each edge, report the tallest building still standing from a max-heap that drops finished ones late.
+KIND I-A0036 | technique
+DECOMPOSE I-A0637 | I-W0037, I-L0033 | drive past stations putting each one's fuel in a max priority queue; whenever the tank cannot reach the next point, take the largest fuel passed so far and count a stop
+MEANS I-A0637 | Fewest refuelling stops to reach a target: keep the fuel of stations passed in a max-heap and, only when you would run dry, refuel from the biggest one passed.
+KIND I-A0637 | problem
+PROBLEM 3984 | I-A0040 | combo | I-A0744 | low | new problem known only from its title and tags: sieve to score each value, then a best-stretch pass over running sums
+PROBLEM 4032 | I-A0010 | combo | I-A0744, I-A0643 | medium | known from the title and tags: factor values with a smallest-prime sieve and keep counts of primes in the window, shrinking when more than k distinct
+PROBLEM 4035 | I-A0021 | combo | I-A0744 | low | new problem known only from its title and tags: running sums on both sides checked at each split position
+PROBLEM 218 | I-A0036 | anchor | | high | sweep building edges in order and report each change in the tallest active height
+PROBLEM 871 | I-A0637 | anchor | | high | keep fuel of passed stations in a max-heap and refuel from the largest only when needed
+PROBLEM 1585 | I-A0081 | constraint | I-L0033 | medium | sorting a stretch is a run of adjacent swaps that move smaller digits left, so each needed digit's next position must have no smaller digit before it; queues of positions per digit check this
+PROBLEM 1847 | I-W0039 | combo | I-A0111 | high | answer queries offline by size from largest down, adding rooms big enough to a sorted set and finding the nearest room number in it
+PROBLEM 2421 | I-A0321 | combo | I-A0111 | high | add nodes in order of value and join edges to smaller-valued neighbours; in each group, count nodes with the current value and add pairs
+PROBLEM 2463 | I-L0056 | combo | I-W0036 | high | sort robots and factories; a table over (robots placed, factories used) tries giving each factory the next few robots up to its limit
+PROBLEM 2659 | I-A0884 | combo | I-W0036 | high | take values in sorted order and use a Fenwick tree of removed positions to count how many rotations each step needs
+PROBLEM 2713 | I-L0056 | combo | I-W0036 | high | process cells by value, in groups of equal value, using the best path ending in each row and column so far
+PROBLEM 2736 | I-A0149 | combo | I-A0111, I-A0062 | high | sort pairs and queries by the first value descending, keep a stack of pairs with rising second value and falling sum, and binary search it for each query

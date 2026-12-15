@@ -1046,8 +1046,8 @@ def cmd_start(a):
         if not Walk().queue():
             git('checkout', '-q', BASE)
             git('branch', '-q', '-D', br, ok=True)
-            print('THE WALK IS COMPLETE: every algorithm problem is walked. Do not start another walk. Read the board in AGENTS.md (section 0) for what comes next '
-                  'and do that; if it names nothing, write one line to duet/STATUS.md through the road tool if it exists, and tell the owner "the walk is complete".')
+            print('THE WALK IS COMPLETE: every algorithm problem is walked. Do not start another walk. The next job is the road, the story of the tree told one chapter per stop. '
+                  f'Run exactly this (it refuses by itself if the board says STOP or HOLD for it):\n\n    cd atlas-2.0 && git checkout {BASE} && git pull --ff-only && python3 -I tools/road.py start\n')
             return 0
         print(f'Branch {br}, made from {base_ref}. You may change only data/ideas.csv, data/placements.csv, data/pipeline.csv, data/walk-rounds/ and your report.\n')
     if text:
@@ -1155,7 +1155,10 @@ def cmd_finish(a):
     print(f"WALK {'DONE' if ok else 'NOT PUSHED'} · {len(new_probs)} problems · {len(new_blocks)} new blocks · {br}"
           + ('' if ok else f'\nThe push failed: {msg}. Run exactly: git push origin refs/heads/{br}:refs/heads/{br}   and if that fails, tell Claude.'))
     print(f'CHECKS paths ok · gate: {gate[0]} · {wline[0]}')
-    print('NEXT  the lead reviews and folds the branch in. Then start again if the board says TASK NOW: WALK.')
+    if left:
+        print('NEXT  wait 2 minutes, then start again with python3 -I tools/walk.py start (the board lets you go on without waiting for the lead; if it does not, the tool says so).')
+    else:
+        print(f'NEXT  THE WALK IS COMPLETE. The next job is the road: cd atlas-2.0 && git checkout {BASE} && git pull --ff-only && python3 -I tools/road.py start')
     return 0 if ok else 1
 
 

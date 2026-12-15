@@ -49,6 +49,8 @@ ALLOWED = {
 
 # The walk runs through tools/walk.py, not tools/job.py, so it is kept out of ALLOWED (which job.py reads as its list of jobs).
 OTHER = {'8': ['data/ideas.csv', 'data/placements.csv', 'data/walk-rounds/*.txt', 'duet/STATUS.md', LEDGER]}
+# The road (job 7) writes chapters; a road branch can also carry the walk sessions it was chained after, so it may hold what job 8 may.
+OTHER['7'] = OTHER['8'] + ['road/*.md', 'data/road.csv', 'data/road-acts.csv']
 
 
 def allowed(key, path):
@@ -147,7 +149,7 @@ def main(argv=None):
         if rc:
             print(f'FAIL job {a.key}: the gate found errors; do not merge it.')
             return 1
-        if a.key == '8':
+        if a.key in ('7', '8'):
             rc, last = run_in(td, 'tools/walk.py', 'check')
             print(f'walk    {"ok" if rc == 0 else "FAILED"}: {last}')
             if rc:

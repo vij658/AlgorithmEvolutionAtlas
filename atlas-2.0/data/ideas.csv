@@ -333,7 +333,7 @@ I-A0331,Min cost to connect points,problem,6,Graphs,Union-Find & Spanning Trees,
 I-A0332,Critical and pseudo-critical MST edges,unknown,6,Graphs,Union-Find & Spanning Trees,D03:A1000-0332,I-A0323,,,
 I-A0333,Weighted union-find,structure,6,Graphs,Union-Find & Spanning Trees,D03:A1000-0333,I-A0321,,,"Union-find where each node also keeps a weight relative to its parent, such as a ratio or a difference, so the relation between any two nodes in one group can be read off."
 I-A0334,Offline connectivity queries,technique,6,Graphs,Union-Find & Spanning Trees,D03:A1000-0334,I-A0321,,,"Answer many connectivity questions by reordering them, adding edges by rising weight or in reverse time, so union-find only ever joins groups."
-I-A0335,Bridges in graph,unknown,6,Graphs,Union-Find & Spanning Trees,D03:A1000-0335,I-A0261,,,
+I-A0335,Bridges in graph,technique,6,Graphs,Union-Find & Spanning Trees,D03:A1000-0335,I-A0261,,,"The edges whose removal splits a graph: in one DFS, an edge to a child is a bridge when nothing below the child climbs back above it."
 I-A0336,Articulation points,technique,6,Graphs,Union-Find & Spanning Trees,D03:A1000-0336,I-A0261,,,"The nodes whose removal splits a graph: in one DFS, a node is a cut point when some child's subtree cannot climb above it by a back edge."
 I-A0337,Second best MST,unknown,6,Graphs,Union-Find & Spanning Trees,D03:A1000-0337,I-A0323|I-A0222,"Try each unused edge, dropping the heaviest tree edge on its path found by binary lifting",,
 I-A0338,Union-find with rollback,structure,6,Graphs,Union-Find & Spanning Trees,D03:A1000-0338,I-A0322,,,"Union-find without path compression that records each union on a stack, so the latest unions can be undone in reverse order."

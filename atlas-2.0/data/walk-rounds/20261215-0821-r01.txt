@@ -1,0 +1,12 @@
+PROBLEM 484 | I-L0033 | structure | I-L0046 | medium | title only (premium): start from 1..n in order and reverse each run that must fall, in one pass
+PROBLEM 1432 | I-L0027 | structure | I-L0028 | high | for the largest, turn the first digit that is not 9 into 9; for the smallest, turn the first digit into 1 or a later digit into 0; subtract
+PROBLEM 1558 | I-A0801 | structure | I-L0042 | high | every set bit costs one add, and the doublings are shared, so add all set bits plus the longest bit length minus one
+PROBLEM 1686 | I-A0111 | structure | | high | each stone is worth both players' values to whoever takes it, so sort by the sum and take turns from the top
+PROBLEM 1801 | I-W0037 | structure | | high | keep buy orders in a max priority queue and sell orders in a min one, matching amounts while prices cross
+PROBLEM 1824 | I-L0056 | structure | | high | a table over the three lanes at each point, moving forward free and sideways for one jump where there is no rock
+PROBLEM 1874 | I-W0036 | structure | | medium | title only (premium): sort one array up and the other down and pair them in order
+PROBLEM 1989 | I-A0009 | structure | | medium | title only (premium): move a finger over the catchers and the people within reach, matching each person to the earliest catcher who can reach them
+PROBLEM 2036 | I-A0040 | constraint | | medium | title only (premium): keep the best sum ending here for each sign of the current item, a best-stretch rule with two states
+PROBLEM 2086 | I-L0033 | structure | | high | scan the houses and put a bucket to the right of each unserved house when possible, else to its left; fail if neither is free
+PROBLEM 2087 | I-L0033 | structure | | high | any shortest route crosses the same rows and columns, so add the costs of the rows and columns between start and home
+PROBLEM 2126 | I-W0036 | structure | | high | sort the asteroids and absorb them from small to large, failing at the first one bigger than the mass so far

@@ -1256,3 +1256,7 @@ date,idea_id,stage,result,pack_hash,tokens_est,session,note
 2026-12-15,I-W0021,skeleton,ok,,0,walk,walk: new block
 2026-12-15,I-A0051,skeleton,ok,,0,walk,walk: parents set
 2026-12-15,I-A0048,skeleton,ok,,0,walk,"walk: revised: turning a grid needs the grid and the swap across the diagonal, not only the reversal of a row"
+2026-12-15,I-W0022,skeleton,ok,,0,walk,walk: new block
+2026-12-15,I-W0023,skeleton,ok,,0,walk,walk: new block
+2026-12-15,I-W0024,skeleton,ok,,0,walk,walk: new block
+2026-12-15,I-A0079,skeleton,ok,,0,walk,"walk: revised: a search over real numbers also leans on floating-point numbers, which decide when it can stop"

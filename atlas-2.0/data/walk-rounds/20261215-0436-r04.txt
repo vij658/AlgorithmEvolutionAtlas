@@ -1,0 +1,19 @@
+# Duet walk session 3, round 4: bracket depth by a counter, cancelling neighbours on a stack, the geometric series
+BLOCK new:bracket-depth | bracket depth counter | technique | I-L0025 I-L0001 I-L0002 I-L0005 | an opener adds one and a closer takes one away, so the count is the depth; it must never drop below zero and must end at zero | With one kind of bracket a running count gives the nesting depth at every place and shows whether the brackets match, with no stack needed.
+BLOCK new:stack-cancel | cancel neighbours on a stack | technique | I-L0047 I-L0032 I-L0005 | each new item is compared with the top, and a pair that cancels is removed by a pop, which brings the earlier neighbour back to the top | Remove pairs of neighbours that cancel, again and again, in one scan: push each item unless it cancels the top, in which case pop the top.
+BLOCK new:geometric-series | geometric series | idea | I-L0003 I-L0002 I-L0019 I-L0018 | times k the sum moves every term up one place, so k times the sum minus the sum leaves only the last term times k minus 1 | The sum 1 plus k plus k^2 up to k^m equals k^(m+1) minus 1 over k minus 1; in base k it is written as m plus 1 ones.
+MEANS I-A0079 | Binary search over a range of real numbers: halve the range by testing its middle until it is narrower than the accuracy needed.
+KIND I-A0079 | technique
+REVISE I-A0079 | I-A0071 I-L0007 | the answer is a real number, so the halving stops after a fixed number of rounds or once the range is narrower than the tolerance | a search over real numbers also leans on floating-point numbers, which decide when it can stop
+PROBLEM 3263 | I-L0049 | anchor | I-L0032 | medium | title only: walk the list from the head and write each value into a row
+PROBLEM 1021 | new:bracket-depth | constraint | I-L0032 | high | keep a bracket unless it is the opener that lifts the depth from zero or the closer that brings it back to zero
+PROBLEM 1614 | new:bracket-depth | anchor | I-L0042 | high | keep the largest depth the counter reaches
+PROBLEM 1047 | new:stack-cancel | anchor | I-L0005 | high | a letter equal to the top of the stack cancels it
+PROBLEM 1544 | new:stack-cancel | constraint | I-L0017 | high | a letter cancels the top when they are the same letter in opposite cases, which their codes show
+PROBLEM 2696 | new:stack-cancel | constraint | I-L0005 | high | the pairs that cancel are AB and CD; the stack length at the end is the answer
+PROBLEM 2899 | I-L0028 | constraint | I-L0047 I-W0015 I-L0045 | high | keep the numbers seen so far and how many prev words came in a row; the k-th prev reads k places from the newest number
+PROBLEM 479 | I-W0002 | combo | I-L0035 I-W0013 I-L0030 | high | build palindromes from their upper half, largest first, by mirroring its digits; test each against n-digit divisors from the top down
+PROBLEM 483 | new:geometric-series | combo | I-A0061 I-L0006 | high | n is all ones in base k; for each count of ones from the most down, binary search a base k whose series equals n
+PROBLEM 644 | I-A0079 | combo | I-A0021 I-L0042 | medium | title only: binary search the average; subtract it from every item and ask whether some stretch of at least k has a non-negative sum, using prefix sums and their running minimum
+PROBLEM 843 | I-L0028 | constraint | I-W0003 I-L0042 I-L0043 | medium | count matching letters for every pair of words; guess the word whose worst answer leaves the fewest candidates and keep only those consistent with the reply
+PROBLEM 964 | I-L0027 | combo | I-L0036 I-L0042 I-L0053 | medium | write the target in base x; for each digit choose to build it up or to overshoot and carry one into the next place, keeping the cheaper total of operators

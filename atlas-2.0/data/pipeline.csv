@@ -1389,3 +1389,5 @@ date,idea_id,stage,result,pack_hash,tokens_est,session,note
 2026-12-15,I-A0260,skeleton,ok,,0,walk,walk: revised: a quadtree cuts a square grid into four quarters; binary search on a sorted range is not what it is built from
 2026-12-15,I-A0398,skeleton,ok,,0,walk,walk: revised: the method merges three growing rows of multiples; it shares only table filling with Fibonacci
 2026-12-15,I-A0644,skeleton,ok,,0,walk,walk: parents set
+2026-12-15,I-A0030,skeleton,ok,,0,walk,walk: parents set
+2026-12-15,I-A0252,skeleton,ok,,0,walk,walk: revised: a segment tree halves ranges like divide and conquer and is stored as a tree numbered level by level; binary se

@@ -28,7 +28,7 @@ I-A0026,2D prefix sum,technique,1,Array Manipulation,Prefix Sums & Intervals,D03
 I-A0027,Difference array range update,technique,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0027,I-A0021,,,Add a value to a whole stretch in one step by adding it at the stretch's start and taking it away just past its end; a running total afterwards rebuilds the row.
 I-A0028,Car pooling via difference array,problem,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0028,I-A0027,,,"Can a car with fixed seats carry every trip: add each trip's riders over its stretch with a difference array, and check that the running total never goes past the seats."
 I-A0029,Meeting rooms sweep line,technique,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0029,I-A0027|I-A0111,sort start and end events by time and keep a running count of open meetings,,"The most intervals open at one time: sort the start and end points and sweep them, adding one at a start and taking one away at an end."
-I-A0030,Merge intervals,problem,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0030,,,,
+I-A0030,Merge intervals,problem,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0030,I-W0036|I-W0018|I-L0033,"sort by start, then stretch the last kept interval while the next one overlaps it",,"Join overlapping intervals: sort them by start and sweep once, extending the last joined interval whenever the next one overlaps it."
 I-A0031,Insert interval,problem,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0031,I-A0030,,,
 I-A0032,Interval list intersection,technique,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0032,I-A0019,,,"Intersect two sorted lists of separate intervals: keep a finger in each, output the overlap of the two current intervals, and advance the one that ends first."
 I-A0033,Non-overlapping intervals removal,unknown,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0033,I-A0118,,,
@@ -250,10 +250,10 @@ I-A0248,Scapegoat tree,unknown,5,Trees,Advanced Trees,D03:A1000-0248,I-A0201|I-A
 I-A0249,Skip list,unknown,5,Trees,Advanced Trees,D03:A1000-0249,I-A0061,,,
 I-A0250,Order statistic tree,unknown,5,Trees,Advanced Trees,D03:A1000-0250,I-A0241|I-A0204,Store subtree sizes in a balanced BST so rank and select take logarithmic time,,
 I-A0251,Interval tree,unknown,5,Trees,Advanced Trees,D03:A1000-0251,I-A0241|I-A0030,each node stores the largest end in its subtree so overlap queries can skip whole branches,,
-I-A0252,Segment tree,unknown,5,Trees,Advanced Trees,D03:A1000-0252,I-A0021|I-A0821,split the range in halves recursively and keep each half's total in its own node,,
+I-A0252,Segment tree,structure,5,Trees,Advanced Trees,D03:A1000-0252,I-L0055|I-W0004,"each node keeps the summary of its range, made from its two halves, so a range is covered by about log n nodes",,"A tree over a row in which each node keeps a summary, such as the sum or the minimum, of its range, so a range query or a single change touches about log n nodes."
 I-A0253,Segment tree with lazy propagation,unknown,5,Trees,Advanced Trees,D03:A1000-0253,I-A0252|I-A0027,Hold range updates as pending tags on nodes and push them down only when visited,,
 I-A0254,Merge sort tree,unknown,5,Trees,Advanced Trees,D03:A1000-0254,I-A0252|I-A0084,"Each segment node keeps its range sorted, built by merging its two children",,
-I-A0255,Persistent segment tree,unknown,5,Trees,Advanced Trees,D03:A1000-0255,I-A0252,,,
+I-A0255,Persistent segment tree,structure,5,Trees,Advanced Trees,D03:A1000-0255,I-A0252,,,"A segment tree that keeps every past version: each change copies only the nodes on one path, so a query can ask any version, such as the items among the first r."
 I-A0256,Fenwick tree,unknown,5,Trees,Advanced Trees,D03:A1000-0256,,,I-A0884,Fenwick tree and Fenwick tree prefix sums are one structure; kept the range-query entry
 I-A0257,2D Fenwick tree,unknown,5,Trees,Advanced Trees,D03:A1000-0257,,,I-A0895,2D Fenwick tree and 2D binary indexed tree are the same structure; kept the range-query entry
 I-A0258,Sparse table,unknown,5,Trees,Advanced Trees,D03:A1000-0258,,,I-A0886,Sparse table and sparse table RMQ are one structure; kept the range-query entry
@@ -264,7 +264,7 @@ I-A0262,DFS iterative,unknown,6,Graphs,Graph Traversal,D03:A1000-0262,I-A0261,,,
 I-A0263,BFS by levels,technique,6,Graphs,Graph Traversal,D03:A1000-0263,I-A0161,,,Breadth-first search taken one layer at a time: everything at distance d leaves the queue before anything at distance d plus 1.
 I-A0264,Connected components,technique,6,Graphs,Graph Traversal,D03:A1000-0264,I-A0261,,,Count the separate clusters of a graph: start a search from every unmarked node and count how many searches it takes to mark everything.
 I-A0265,Number of islands,problem,6,Graphs,Graph Traversal,D03:A1000-0265,I-A0280|I-A0264,Each unvisited land cell starts one grid search that marks a whole island,,Count the groups of land cells joined side to side: start a grid search at every unvisited land cell and count the searches.
-I-A0266,Flood fill,problem,6,Graphs,Graph Traversal,D03:A1000-0266,I-A0280,,,
+I-A0266,Flood fill,problem,6,Graphs,Graph Traversal,D03:A1000-0266,I-A0280,,,Change a joined region of same-coloured cells to a new colour: start at one cell and spread to every neighbour of the old colour.
 I-A0267,Clone graph,problem,6,Graphs,Graph Traversal,D03:A1000-0267,I-A0261,,,
 I-A0268,Bipartite check,unknown,6,Graphs,Graph Traversal,D03:A1000-0268,I-A0263,,,
 I-A0269,Cycle detection (undirected),unknown,6,Graphs,Graph Traversal,D03:A1000-0269,I-A0261,,,

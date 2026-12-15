@@ -1,0 +1,19 @@
+DECOMPOSE I-A0791 | I-W0036 I-L0047 I-L0003 I-L0002 | sort the points, then sweep twice with a stack, popping while the last two points and the new one turn the wrong way by the sign of a product difference
+MEANS I-A0791 | The smallest fence around a set of points: sort them, then build the lower and upper edges with a stack that drops any point making a wrong turn.
+KIND I-A0791 | technique
+DECOMPOSE I-A0902 | I-A0901 I-A0654 I-L0042 | keep one recency list per use count and a table from key to node, and track the smallest count so eviction takes the oldest key there
+MEANS I-A0902 | A cache that, when full, drops the key used fewest times, and among those the least recent, with every step taking about one move.
+MEANS I-A0508 | Count attendance records of length n with few absences and no long late streak, by tabulating over length with the absences and current late run as state.
+KIND I-A0508 | technique
+PROBLEM 440 | I-A0739 | constraint | I-L0018 | high | count how many numbers sit under each prefix to skip whole subtrees, stepping down only into the one holding the k-th
+PROBLEM 460 | I-A0902 | anchor | I-A0901 | high | lists per use count with a table of nodes and the smallest count kept up to date
+PROBLEM 465 | I-W0027 | combo | I-W0030 | medium | title only: reduce to each person's net balance, then search settling the first open balance against each opposite one
+PROBLEM 466 | I-L0028 | combo | I-A0654 | medium | walk the copies of the first string matching the second, and remember the state after each copy to jump over the repeat
+PROBLEM 514 | I-L0056 | combo | I-L0045 | high | table over key letters and ring places; the cost to reach a place is the best earlier one plus the shorter way round
+PROBLEM 517 | I-A0021 | combo | I-L0042 | high | the answer is the largest of the running net flow across each cut and the largest single excess
+PROBLEM 527 | I-A0722 | combo | I-A0654 | medium | title only: group words by length, ends and length, then lengthen the kept prefix until each group's abbreviations differ
+PROBLEM 552 | I-A0508 | anchor | I-L0061 | high | tabulate over length with absences so far and the late run at the end as the state
+PROBLEM 564 | I-W0035 | combo | I-L0005 | high | mirror the first half, and the half plus or minus one, plus the all-nines and one-zeros-one cases; pick the nearest other than itself
+PROBLEM 568 | I-L0056 | combo | I-L0052 | medium | title only: table over weeks and cities, each cell from the best city that can fly or stay there
+PROBLEM 587 | I-A0791 | anchor | I-W0036 | high | sort, then build lower and upper chains with a stack, keeping points that lie straight on an edge
+PROBLEM 591 | I-L0047 | combo | I-L0028 | high | read the text left to right, pushing open tag names and matching closes, skipping data sections whole

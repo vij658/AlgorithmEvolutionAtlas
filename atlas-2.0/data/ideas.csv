@@ -41,7 +41,7 @@ I-A0039,Running max/min arrays,technique,1,Array Manipulation,Prefix Sums & Inte
 I-A0040,Maximum subarray (Kadane),technique,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0040,I-L0042|I-L0025,"the running sum is dropped and restarted whenever it falls below zero, and the running best keeps the largest it reached",,Find the largest sum of a stretch in one pass: the best sum ending here is the item alone or the item added to the best ending just before; keep the overall best.
 I-A0041,Cyclic sort,unknown,1,Array Manipulation,In-place & Matrix,D03:A1000-0041,,,,
 I-A0042,Find missing number by index marking,unknown,1,Array Manipulation,In-place & Matrix,D03:A1000-0042,I-A0041,,,
-I-A0043,Find duplicate via Floyd cycle,unknown,1,Array Manipulation,In-place & Matrix,D03:A1000-0043,I-A0126,,,
+I-A0043,Find duplicate via Floyd cycle,technique,1,Array Manipulation,In-place & Matrix,D03:A1000-0043,I-A0126,,,"Find the one repeated value in a row of n plus 1 values from 1 to n: read each value as a pointer to a place, and the repeat is where the chain's loop begins."
 I-A0044,Array rotation by reversal,technique,1,Array Manipulation,In-place & Matrix,D03:A1000-0044,I-A0046,,,"Rotate a row by k places in place: reverse the whole row, then reverse the first k items and the rest separately."
 I-A0045,Next permutation,problem,1,Array Manipulation,In-place & Matrix,D03:A1000-0045,I-A0046,,,
 I-A0046,Reverse in place,technique,1,Array Manipulation,In-place & Matrix,D03:A1000-0046,I-A0001|I-L0046,"swap the items under the two fingers, then move both fingers one step inward",,Reverse a row without a second row by swapping the two ends and moving both fingers inward until they meet.
@@ -225,7 +225,7 @@ I-A0223,LCA by Euler tour and RMQ,unknown,5,Trees,Tree DP & LCA,D03:A1000-0223,I
 I-A0224,House robber III,problem,5,Trees,Tree DP & LCA,D03:A1000-0224,I-A0383|I-A0183,"Each node returns its best total with and without itself robbed, combined bottom-up",,
 I-A0225,Longest univalue path,problem,5,Trees,Tree DP & LCA,D03:A1000-0225,I-A0193,,,
 I-A0226,Tree diameter by two BFS,unknown,5,Trees,Tree DP & LCA,D03:A1000-0226,I-A0193|I-A0277,the farthest node from any start is one end of a longest path so a second search measures it,,
-I-A0227,Count good nodes,unknown,5,Trees,Tree DP & LCA,D03:A1000-0227,I-A0182,,,
+I-A0227,Count good nodes,technique,5,Trees,Tree DP & LCA,D03:A1000-0227,I-A0182,,,Count the nodes that are at least as large as every node on the path above them: carry the largest value so far down the tree.
 I-A0228,Sum root-to-leaf numbers,problem,5,Trees,Tree DP & LCA,D03:A1000-0228,I-A0198,,,
 I-A0229,Binary tree cameras,problem,5,Trees,Tree DP & LCA,D03:A1000-0229,I-A0224,,,
 I-A0230,Distribute coins in tree,unknown,5,Trees,Tree DP & LCA,D03:A1000-0230,I-A0183,,,
@@ -258,7 +258,7 @@ I-A0256,Fenwick tree,unknown,5,Trees,Advanced Trees,D03:A1000-0256,,,I-A0884,Fen
 I-A0257,2D Fenwick tree,unknown,5,Trees,Advanced Trees,D03:A1000-0257,,,I-A0895,2D Fenwick tree and 2D binary indexed tree are the same structure; kept the range-query entry
 I-A0258,Sparse table,unknown,5,Trees,Advanced Trees,D03:A1000-0258,,,I-A0886,Sparse table and sparse table RMQ are one structure; kept the range-query entry
 I-A0259,K-d tree,unknown,5,Trees,Advanced Trees,D03:A1000-0259,I-A0201|I-A0101,choose the median point as the splitter and alternate axes level by level,,
-I-A0260,Quadtree,unknown,5,Trees,Advanced Trees,D03:A1000-0260,I-A0821,,,
+I-A0260,Quadtree,structure,5,Trees,Advanced Trees,D03:A1000-0260,I-L0055|I-L0044|I-L0048,"a square is one leaf when all its cells agree, otherwise a node with four children for its quarters",,"A tree that stores a square grid: a square whose cells all agree is one leaf, otherwise it is split into four quarters, each stored the same way."
 I-A0261,DFS recursive,technique,6,Graphs,Graph Traversal,D03:A1000-0261,I-W0017|I-W0007|I-L0043,"mark the node, then call the same visit on every neighbour that is not marked yet",,"Explore a graph by going as deep as possible along one path before backing up: mark a node, then visit each unmarked neighbour the same way."
 I-A0262,DFS iterative,unknown,6,Graphs,Graph Traversal,D03:A1000-0262,I-A0261,,,
 I-A0263,BFS by levels,technique,6,Graphs,Graph Traversal,D03:A1000-0263,I-A0161,,,Breadth-first search taken one layer at a time: everything at distance d leaves the queue before anything at distance d plus 1.

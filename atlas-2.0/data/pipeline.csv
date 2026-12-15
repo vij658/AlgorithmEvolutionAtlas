@@ -1386,3 +1386,4 @@ date,idea_id,stage,result,pack_hash,tokens_est,session,note
 2026-12-15,I-A0873,skeleton,ok,,0,walk,walk: parents set
 2026-12-15,I-A0854,skeleton,ok,,0,walk,walk: parents set
 2026-12-15,I-A0545,skeleton,ok,,0,walk,walk: parents set
+2026-12-15,I-A0260,skeleton,ok,,0,walk,walk: revised: a quadtree cuts a square grid into four quarters; binary search on a sorted range is not what it is built from

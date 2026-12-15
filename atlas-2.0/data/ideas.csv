@@ -334,7 +334,7 @@ I-A0332,Critical and pseudo-critical MST edges,unknown,6,Graphs,Union-Find & Spa
 I-A0333,Weighted union-find,unknown,6,Graphs,Union-Find & Spanning Trees,D03:A1000-0333,I-A0321,,,
 I-A0334,Offline connectivity queries,unknown,6,Graphs,Union-Find & Spanning Trees,D03:A1000-0334,I-A0321,,,
 I-A0335,Bridges in graph,unknown,6,Graphs,Union-Find & Spanning Trees,D03:A1000-0335,I-A0261,,,
-I-A0336,Articulation points,unknown,6,Graphs,Union-Find & Spanning Trees,D03:A1000-0336,I-A0261,,,
+I-A0336,Articulation points,technique,6,Graphs,Union-Find & Spanning Trees,D03:A1000-0336,I-A0261,,,"The nodes whose removal splits a graph: in one DFS, a node is a cut point when some child's subtree cannot climb above it by a back edge."
 I-A0337,Second best MST,unknown,6,Graphs,Union-Find & Spanning Trees,D03:A1000-0337,I-A0323|I-A0222,"Try each unused edge, dropping the heaviest tree edge on its path found by binary lifting",,
 I-A0338,Union-find with rollback,unknown,6,Graphs,Union-Find & Spanning Trees,D03:A1000-0338,I-A0322,,,
 I-A0339,Largest component by common factor,unknown,6,Graphs,Union-Find & Spanning Trees,D03:A1000-0339,I-A0321|I-A0747,"Union each number with its prime factors, then measure the largest set",,
@@ -725,7 +725,7 @@ I-A0723,Word dictionary with wildcard,problem,11,Strings,Tries & Text Structures
 I-A0724,Autocomplete system,problem,11,Strings,Tries & Text Structures,D03:A1000-0724,I-A0721|I-W0036,"walk the trie along the typed prefix, then read the few best words stored under that node in sorted order",,Suggest the best few words that begin with what has been typed so far: walk the prefix in a trie and list the top words below it.
 I-A0725,Maximum XOR with trie,technique,11,Strings,Tries & Text Structures,D03:A1000-0725,I-A0721|I-L0008|I-L0042,store each number as a path of bits from high to low; for each number walk the trie taking the opposite bit whenever it exists,,"The largest xor of two numbers in a list: put the numbers' bits into a trie, and for each number greedily follow the opposite bit from the top down."
 I-A0726,Replace words,problem,11,Strings,Tries & Text Structures,D03:A1000-0726,,,,
-I-A0727,Longest word in dictionary,problem,11,Strings,Tries & Text Structures,D03:A1000-0727,,,,
+I-A0727,Longest word in dictionary,problem,11,Strings,Tries & Text Structures,D03:A1000-0727,I-A0721|I-A0261,"put every word in a trie, then search it moving only through nodes where a word ends, keeping the longest and smallest",,The longest word that can be built one letter at a time from other words in the list: a trie searched only through nodes that end a word.
 I-A0728,Stream of characters,problem,11,Strings,Tries & Text Structures,D03:A1000-0728,,,,
 I-A0729,Concatenated words,problem,11,Strings,Tries & Text Structures,D03:A1000-0729,,,,
 I-A0730,Palindrome pairs,problem,11,Strings,Tries & Text Structures,D03:A1000-0730,,,,

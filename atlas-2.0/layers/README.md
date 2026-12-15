@@ -15,5 +15,10 @@ Every file ends with `selfCheck()`.
     python3 -I layers/gate.py                 the gate: compile on Java 11, run every selfCheck, no upward calls, ...
     python3 -I layers/gate.py --progress BR   the gate, and rewrite progress.csv (BR names the branch)
     python3 -I layers/build.py --out FILE     the page: one self-contained HTML file (views/ is not committed)
+    python3 -I layers/build.py --split        an index page plus one page per layer, beside FILE
+
+The page needs no network. Past 6 MB (`SPLIT_AT` in build.py) build.py splits it on its own: the index keeps the
+title and the contents, each layer gets FILE's stem plus `-L<n>.html`, and every link between the pages is relative.
+`--single` keeps one page whatever its size.
 
 `progress.csv` says where the work stands, so the next session resumes from it.

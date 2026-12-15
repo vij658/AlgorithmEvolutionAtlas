@@ -1,0 +1,15 @@
+MEANS I-A0507 | Cheapest way to paint a row of houses with k colours, no two neighbours alike: each house adds its cost to the best earlier total of another colour, kept as best and second best.
+KIND I-A0507 | technique
+PROBLEM 158 | I-W0006 | anchor | I-L0028 | medium | title only: keep the leftover characters from the last block in a small queue so the next call uses them first
+PROBLEM 174 | I-A0425 | anchor | I-L0056 | high | fill the table from the bottom right: the health needed at a cell is what the better next cell needs minus this cell, at least one
+PROBLEM 224 | I-A0146 | anchor | I-L0047 | high | keep a running total and sign, push them at an open bracket and fold back at the close
+PROBLEM 248 | I-W0027 | combo | I-W0035 | medium | title only: build numbers from the outside in with pairs that read the same upside down, counting those in range
+PROBLEM 265 | I-A0507 | anchor | I-L0042 | medium | title only: per house keep the best and second best totals so each colour finds the best other colour in one step
+PROBLEM 272 | I-A0181 | combo | I-W0006 I-A0218 | medium | title only: walk in order keeping a window of k values, dropping the far end while a nearer value arrives
+PROBLEM 273 | I-L0027 | combo | I-L0018 | high | cut the number into groups of three digits, name each group, then add thousand, million or billion
+PROBLEM 282 | I-A0579 | combo | I-W0027 | high | try every next number and operator, keeping the total and the last term so a times sign can undo and redo it
+PROBLEM 291 | I-W0027 | combo | I-A0654 | medium | title only: give each pattern letter a piece of the string, keeping both directions of the matching unique
+PROBLEM 296 | I-W0034 | combo | I-W0036 | medium | title only: rows and columns count apart, and the median of each list of coordinates gives the least total distance
+PROBLEM 301 | I-W0027 | combo | I-L0025 | high | count the extra open and close brackets, then remove that many by search, skipping repeats and checking balance
+PROBLEM 330 | I-L0042 | anchor | I-L0001 | high | keep the first sum not yet reachable; a number at most that extends it, otherwise add that sum itself as a patch
+MEANS I-A0425 | Least starting health to cross a grid moving right or down when cells add or take health, filled from the end backwards since the need at each cell depends on what comes after.

@@ -102,7 +102,7 @@ I-A0100,External merge sort,unknown,2,Searching & Sorting,Sorting Algorithms,D03
 I-A0101,Quickselect,unknown,2,Searching & Sorting,Selection & Order Statistics,D03:A1000-0101,I-A0085,,,
 I-A0102,Median of medians,unknown,2,Searching & Sorting,Selection & Order Statistics,D03:A1000-0102,I-A0101,,,
 I-A0103,Kth largest via heap,technique,2,Searching & Sorting,Selection & Order Statistics,D03:A1000-0103,I-A0861,,,Keep a heap of the k largest items seen so far; its smallest member sits on top and is the k-th largest once every item has passed through.
-I-A0104,Top K frequent elements,problem,2,Searching & Sorting,Selection & Order Statistics,D03:A1000-0104,I-A0643|I-A0103,Count each value with a hash map then keep the K most frequent in a heap of size K,,
+I-A0104,Top K frequent elements,problem,2,Searching & Sorting,Selection & Order Statistics,D03:A1000-0104,I-A0643|I-A0103,Count each value with a hash map then keep the K most frequent in a heap of size K,,"Find the k values that occur most often: count each value, then keep the k with the largest counts in a small heap."
 I-A0105,Kth smallest pair distance,unknown,2,Searching & Sorting,Selection & Order Statistics,D03:A1000-0105,I-A0071|I-A0009,Binary search the distance and count pairs within it by a sliding window over the sorted values,,
 I-A0106,Median maintenance with two heaps,unknown,2,Searching & Sorting,Selection & Order Statistics,D03:A1000-0106,,,I-A0873,Median maintenance with two heaps and two-heap median are the same technique; kept the heap entry
 I-A0107,Count inversions with merge sort,unknown,2,Searching & Sorting,Selection & Order Statistics,D03:A1000-0107,I-A0084,,,
@@ -167,7 +167,7 @@ I-A0165,Sliding window max with deque,unknown,4,Stacks & Queues,Queues & Deques,
 I-A0166,Shortest subarray with sum at least K,problem,4,Stacks & Queues,Queues & Deques,D03:A1000-0166,I-A0021|I-A0012,Keep prefix sums in a monotonic deque and pop from the front while the gap reaches K,,
 I-A0167,Jump game VI with deque,unknown,4,Stacks & Queues,Queues & Deques,D03:A1000-0167,I-A0387|I-A0012,"each score is its value plus the best of the previous K scores, kept in a monotonic deque",,
 I-A0168,Moving average from stream,technique,4,Stacks & Queues,Queues & Deques,D03:A1000-0168,I-A0008|I-W0006,"the last k values wait in a queue, so the value leaving the window is known when a new one arrives",,Report the average of the last k values of a stream: keep them in a queue and a running total that gains the newest value and loses the oldest.
-I-A0169,Hit counter,unknown,4,Stacks & Queues,Queues & Deques,D03:A1000-0169,,,,
+I-A0169,Hit counter,problem,4,Stacks & Queues,Queues & Deques,D03:A1000-0169,I-W0006|I-L0005,"times arrive in order, so every hit older than the window sits at the front and is dropped there before the queue's length is read",,Count the hits of the last few minutes: keep the hit times in a queue in order and drop old ones from the front before counting.
 I-A0170,Task scheduler with cooldown,unknown,4,Stacks & Queues,Queues & Deques,D03:A1000-0170,I-A0643|I-A0861,A max-heap of counts picks the busiest ready task while a queue holds tasks still cooling down,,
 I-A0171,Rotting oranges multi-source BFS,unknown,4,Stacks & Queues,Queues & Deques,D03:A1000-0171,I-A0278,,,
 I-A0172,0-1 BFS with deque,unknown,4,Stacks & Queues,Queues & Deques,D03:A1000-0172,,,I-A0288,0-1 BFS with deque and 0-1 BFS are the same algorithm; kept the shortest-paths entry
@@ -604,7 +604,7 @@ I-A0602,Interval partitioning,unknown,9,Greedy,Scheduling & Selection,D03:A1000-
 I-A0603,Minimum meeting rooms,unknown,9,Greedy,Scheduling & Selection,D03:A1000-0603,,,,
 I-A0604,Job sequencing with deadlines,unknown,9,Greedy,Scheduling & Selection,D03:A1000-0604,,,,
 I-A0605,Weighted job scheduling contrast,unknown,9,Greedy,Scheduling & Selection,D03:A1000-0605,,,,
-I-A0606,Task scheduler greedy,unknown,9,Greedy,Scheduling & Selection,D03:A1000-0606,,,,
+I-A0606,Task scheduler greedy,technique,9,Greedy,Scheduling & Selection,D03:A1000-0606,I-A0643|I-L0042|I-L0003,"count each task, then the busiest count less one times n plus one, plus the number of tasks tied for busiest, and never fewer than the number of tasks",,"The fewest time slots to run tasks when equal tasks must be n slots apart: the most frequent task sets a frame of rounds, and the others fill its gaps."
 I-A0607,Gas station,problem,9,Greedy,Scheduling & Selection,D03:A1000-0607,,,,
 I-A0608,Jump game greedy,unknown,9,Greedy,Scheduling & Selection,D03:A1000-0608,,,,
 I-A0609,Candy distribution,unknown,9,Greedy,Scheduling & Selection,D03:A1000-0609,,,,

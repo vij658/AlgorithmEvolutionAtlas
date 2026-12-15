@@ -319,3 +319,13 @@ date,idea_id,stage,result,pack_hash,tokens_est,session,note
 2026-12-15,I-A0144,card,ok,79627d7d0b0c,1200,,
 2026-12-15,I-A0148,card,ok,5bb35bf27dd3,898,,
 2026-12-15,I-A0149,card,ok,5b74df33719b,1574,,
+2026-12-15,I-A0040,verify,ok,89cd89440b19,1426,,
+2026-12-15,I-A0060,verify,fail,91fa091f7742,864,,"Wall figure is double: with all positives before all negatives the rotations move about m squared over 2 items for m = n/2, so about n squared over 8 (1.25 billion at n = 100,000), not n squared over 4 (2.5 billion)"
+2026-12-15,I-A0061,verify,ok,cf2dd31ea214,1552,,
+2026-12-15,I-A0138,verify,ok,7694ac66883e,976,,
+2026-12-15,I-A0139,verify,ok,6e622e52b7fd,1013,,
+2026-12-15,I-A0141,verify,ok,ef8e1971e438,1504,,
+2026-12-15,I-A0142,verify,fail,2820cc78e4bc,1116,,"Wall counts 30,000 queries each scanning 30,000 values, but 30,000 operations cannot both fill the stack and query it; the worst is about half pushes then half queries, (n/2) squared, some 225 million at 30,000 and 2.5 billion at 100,000, not 900 million and 10^10"
+2026-12-15,I-A0144,verify,ok,79627d7d0b0c,1201,,
+2026-12-15,I-A0148,verify,fail,5bb35bf27dd3,898,,"Wall multiplies 1,500 pieces by 3,000 steps, but a pass removes a folder-and-double-dot pair of at least 5 characters, so a 3,000-character path has at most about 600 passes, some 1.8 million steps, not 4.5 million"
+2026-12-15,I-A0149,verify,ok,5b74df33719b,1575,,

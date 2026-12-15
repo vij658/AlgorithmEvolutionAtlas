@@ -1822,6 +1822,206 @@ public class Layer5 {
         }
         return best;
     }
+
+    // ---------------------------------------------------------------- keys, strings, counting and two structures
+
+    // @block I-A0642 Group anagrams
+    // A word's letter counts are a key every anagram shares; the hash table maps each key to its group's number.
+    public static List<List<String>> anagramGroups(String... words) {
+        Layer3.HashTable groupOf = new Layer3.HashTable();
+        List<List<String>> groups = new ArrayList<>();
+        for (String w : words) {
+            String key = Arrays.toString(Layer3.letterFrequencies(w));
+            Integer g = groupOf.get(key);
+            if (g == null) { g = groups.size(); groupOf.put(key, g); groups.add(new ArrayList<>()); }
+            groups.get(g).add(w);
+        }
+        return groups;
+    }
+    public static boolean groupsAgreeWithLayer4(String... words) {
+        List<Set<String>> mine = new ArrayList<>(), theirs = new ArrayList<>();
+        for (List<String> g : Layer5.anagramGroups(words)) mine.add(new HashSet<>(g));
+        for (List<String> g : Layer4.groupAnagrams(words)) theirs.add(new HashSet<>(g));
+        return new HashSet<>(mine).equals(new HashSet<>(theirs));
+    }
+
+    // @block I-A0644 Longest consecutive sequence
+    // Put the values in a set and count upward only from a value whose one-smaller value is missing.
+    public static int longestConsecutive(int[] a) {
+        Layer4.KeySet set = new Layer4.KeySet();
+        for (int x : a) set.add(Integer.toString(x));
+        int best = 0;
+        for (int x : a) {
+            if (set.contains(Integer.toString(x - 1))) continue;
+            int run = 1;
+            while (set.contains(Integer.toString(x + run))) run++;
+            best = Math.max(best, run);
+        }
+        return best;
+    }
+    // The slow way: sort, drop repeats, and find the longest run of steps of one.
+    public static int longestConsecutiveBySort(int[] a) {
+        int[] b = Arrays.stream(a).distinct().toArray();
+        Layer1.sort(b);
+        return Layer2.longestRun(b.length, i -> b[i] == b[i - 1] + 1);
+    }
+
+    // @block I-A0656 Time-based key-value store
+    // Each key keeps its times in rising order with the values set then; a lookup halves for the last time not after t.
+    public static class TimeMap {
+        public final Layer3.HashTable slot = new Layer3.HashTable();
+        public final List<List<Integer>> times = new ArrayList<>();
+        public final List<List<String>> values = new ArrayList<>();
+        public void set(String key, String value, int time) {
+            Integer s = slot.get(key);
+            if (s == null) { s = times.size(); slot.put(key, s); times.add(new ArrayList<>()); values.add(new ArrayList<>()); }
+            times.get(s).add(time);
+            values.get(s).add(value);
+        }
+        public String get(String key, int time) {
+            Integer s = slot.get(key);
+            if (s == null) return "";
+            int[] ts = times.get(s).stream().mapToInt(Integer::intValue).toArray();
+            int at = Layer3.upperBound(ts, time) - 1;
+            return at < 0 ? "" : values.get(s).get(at);
+        }
+    }
+    public static List<String> timeMapRun(String[][] sets, String key, int... askTimes) {
+        TimeMap m = new TimeMap();
+        for (String[] s : sets) m.set(s[0], s[1], Integer.parseInt(s[2]));
+        List<String> out = new ArrayList<>();
+        for (int t : askTimes) out.add(m.get(key, t));
+        return out;
+    }
+
+    // @block I-A0694 Shortest palindrome with KMP
+    // The longest palindromic start of s is the longest border of s, a separator, and s reversed. Mirror the rest in front.
+    public static String shortestPalindrome(String s) {
+        String r = Layer3.reversed(s);
+        int[] b = Layer4.borders(s + "#" + r);
+        int keep = b[b.length - 1];
+        return r.substring(0, s.length() - keep) + s;
+    }
+    public static String shortestPalindromeSlow(String s) {
+        int keep = s.length();
+        while (keep > 0 && !Layer3.plainPalindrome(s, 0, keep - 1)) keep--;
+        return Layer3.reversed(s.substring(keep)) + s;
+    }
+
+    // @block I-A0763 Lucas theorem
+    // Write n and k in base p; n choose k mod p is the product of the small binomials of matching digits.
+    public static long lucas(long n, long k, int p) {
+        long r = 1 % p;
+        while (n > 0 || k > 0) {
+            int ni = (int) Layer0.remainder(n, (long) p), ki = (int) Layer0.remainder(k, (long) p);
+            if (ki > ni) return 0;
+            r = r * (Layer4.choose(ni, ki) % p) % p;
+            n = Layer0.quotient(n, (long) p);
+            k = Layer0.quotient(k, (long) p);
+        }
+        return r;
+    }
+    public static boolean lucasAgrees(int n, int p) {
+        for (int k = 0; k <= n; k++) if (Layer5.lucas(n, k, p) != Layer4.choose(n, k) % p) return false;
+        return true;
+    }
+
+    // @block I-A0766 Stars and bars
+    // n like items and k-1 dividers in a row of n+k-1 places: choose the dividers' places.
+    public static long shareAmong(int items, int boxes) { return boxes == 0 ? (items == 0 ? 1 : 0) : Layer4.choose(items + boxes - 1, boxes - 1); }
+    // Every box gets at least one: hand one to each box first, then share the rest.
+    public static long shareAtLeastOne(int items, int boxes) { return items < boxes ? 0 : Layer5.shareAmong(items - boxes, boxes); }
+    public static long shareSlow(int items, int boxes) {
+        if (boxes == 0) return items == 0 ? 1 : 0;
+        long ways = 0;
+        for (int first = 0; first <= items; first++) ways += Layer5.shareSlow(items - first, boxes - 1);
+        return ways;
+    }
+
+    // @block I-A0895 2D binary indexed tree
+    // A Fenwick tree whose boxes are Fenwick rows over the columns. A rectangle sum is four corner prefix sums.
+    public static class Fenwick2D {
+        public final long[][] box;
+        public Fenwick2D(int rows, int cols) { box = new long[rows + 1][cols + 1]; }
+        public void add(int r, int c, long delta) {
+            for (int i = r + 1; i < box.length; i += Layer1.lowestBit(i))
+                for (int j = c + 1; j < box[0].length; j += Layer1.lowestBit(j)) box[i][j] += delta;
+        }
+        public long prefix(int rows, int cols) {
+            long s = 0;
+            for (int i = rows; i > 0; i -= Layer1.lowestBit(i)) for (int j = cols; j > 0; j -= Layer1.lowestBit(j)) s += box[i][j];
+            return s;
+        }
+        public long rect(int r1, int c1, int r2, int c2) { return prefix(r2 + 1, c2 + 1) - prefix(r1, c2 + 1) - prefix(r2 + 1, c1) + prefix(r1, c1); }
+    }
+    public static boolean fenwick2DAgrees(int[][] g) {
+        int rows = g.length, cols = g[0].length;
+        Fenwick2D f = new Fenwick2D(rows, cols);
+        for (int r = 0; r < rows; r++) for (int c = 0; c < cols; c++) f.add(r, c, g[r][c]);
+        for (int r1 = 0; r1 < rows; r1++) for (int c1 = 0; c1 < cols; c1++) for (int r2 = r1; r2 < rows; r2++) for (int c2 = c1; c2 < cols; c2++)
+            if (f.rect(r1, c1, r2, c2) != Layer4.rectangleSum(g, r1, c1, r2, c2)) return false;
+        return true;
+    }
+    // One row alone is the layer-4 tree.
+    public static boolean oneRowIsFenwick(int[] a) {
+        Fenwick2D f = new Fenwick2D(1, a.length);
+        Layer4.Fenwick g = new Layer4.Fenwick(a.length);
+        for (int i = 0; i < a.length; i++) { f.add(0, i, a[i]); g.add(i, a[i]); }
+        for (int i = 0; i <= a.length; i++) if (f.prefix(1, i) != g.prefix(i)) return false;
+        return true;
+    }
+
+    // @block I-A0902 LFU cache
+    // Each use count has its own recency list; a table finds each key. When full, evict the oldest key of the
+    // smallest count, then a new key starts at count one.
+    public static class LFUCache {
+        public final int capacity;
+        public final Map<Integer, long[]> entry = new HashMap<>();
+        public final Map<Integer, LinkedHashSet<Integer>> byCount = new HashMap<>();
+        public int least;
+        public LFUCache(int capacity) { this.capacity = capacity; }
+        public void touch(int key) {
+            long[] e = entry.get(key);
+            int c = (int) e[1];
+            byCount.get(c).remove(key);
+            if (byCount.get(c).isEmpty() && least == c) least = c + 1;
+            e[1] = c + 1;
+            byCount.computeIfAbsent(c + 1, x -> new LinkedHashSet<>()).add(key);
+        }
+        public int get(int key) {
+            if (!entry.containsKey(key)) return -1;
+            touch(key);
+            return (int) entry.get(key)[0];
+        }
+        public void put(int key, int value) {
+            if (capacity <= 0) return;
+            if (entry.containsKey(key)) { entry.get(key)[0] = value; touch(key); return; }
+            if (entry.size() == capacity) {
+                Iterator<Integer> it = byCount.get(least).iterator();
+                int out = it.next();
+                it.remove();
+                entry.remove(out);
+            }
+            entry.put(key, new long[]{value, 1});
+            byCount.computeIfAbsent(1, x -> new LinkedHashSet<>()).add(key);
+            least = 1;
+        }
+    }
+    // Run a list of steps {0, key} for get or {1, key, value} for put; gets report their answers.
+    public static List<Integer> lfuRun(int capacity, int[][] steps) {
+        LFUCache c = new LFUCache(capacity);
+        List<Integer> out = new ArrayList<>();
+        for (int[] s : steps) if (s[0] == 0) out.add(c.get(s[1])); else c.put(s[1], s[2]);
+        return out;
+    }
+    // With every key used once, it drops the oldest, as the layer-4 recency cache does.
+    public static boolean singleUseIsLRU(int capacity, int... keys) {
+        LFUCache f = new LFUCache(capacity);
+        Layer4.LRUCache r = new Layer4.LRUCache(capacity);
+        for (int k : keys) { f.put(k, k); r.put(k, k); }
+        for (int k : keys) if ((f.entry.containsKey(k) ? k : -1) != r.get(k)) return false;
+        return true;
+    }
     // ---- the checks
     public static void selfCheck() {
         // windows
@@ -2038,5 +2238,25 @@ public class Layer5 {
         int[][] jobs = {{1, 3, 50}, {2, 4, 10}, {3, 5, 40}, {3, 6, 70}};
         assert Layer5.weightedJobs(jobs) == 120;
         assert Layer5.weightedJobsSlow(jobs) == 120;
+        // keys, strings, counting, structures
+        assert Layer5.anagramGroups("eat", "tea", "tan", "ate", "nat", "bat").size() == 3;
+        assert Layer5.groupsAgreeWithLayer4("eat", "tea", "tan", "ate", "nat", "bat");
+        assert Layer5.longestConsecutive(new int[]{100, 4, 200, 1, 3, 2}) == 4;
+        assert Layer5.longestConsecutiveBySort(new int[]{0, 3, 7, 2, 5, 8, 4, 6, 0, 1}) == 9;
+        assert Layer5.timeMapRun(new String[][]{{"foo", "bar", "1"}, {"foo", "bar2", "4"}}, "foo", 1, 3, 4, 5, 0).equals(Arrays.asList("bar", "bar", "bar2", "bar2", ""));
+        assert Layer5.shortestPalindrome("aacecaaa").equals("aaacecaaa") && Layer5.shortestPalindrome("abcd").equals("dcbabcd");
+        assert Layer5.shortestPalindromeSlow("abcd").equals(Layer5.shortestPalindrome("abcd"));
+        assert Layer5.lucas(10, 3, 7) == 120 % 7 && Layer5.lucas(1000, 300, 13) == Layer5.lucas(1000, 300, 13) % 13;
+        assert Layer5.lucasAgrees(40, 5) && Layer5.lucasAgrees(30, 7);
+        assert Layer5.shareAmong(5, 3) == 21;
+        assert Layer5.shareAtLeastOne(5, 3) == 6 && Layer5.shareAtLeastOne(2, 3) == 0;
+        assert Layer5.shareSlow(5, 3) == Layer5.shareAmong(5, 3);
+        Fenwick2D f2 = new Fenwick2D(2, 2);
+        f2.add(0, 0, 1); f2.add(1, 1, 4);
+        assert f2.rect(0, 0, 1, 1) == 5 && f2.rect(1, 0, 1, 1) == 4 && f2.prefix(1, 1) == 1;
+        assert Layer5.fenwick2DAgrees(new int[][]{{3, 0, 1, 4}, {5, 6, 3, 2}, {1, 2, 0, 1}});
+        assert Layer5.oneRowIsFenwick(new int[]{5, -2, 7, 1});
+        assert Layer5.lfuRun(2, new int[][]{{1, 1, 1}, {1, 2, 2}, {0, 1}, {1, 3, 3}, {0, 2}, {0, 3}, {1, 4, 4}, {0, 1}, {0, 3}, {0, 4}}).equals(Arrays.asList(1, -1, 3, -1, 3, 4));
+        assert Layer5.singleUseIsLRU(2, 1, 2, 3);
     }
 }

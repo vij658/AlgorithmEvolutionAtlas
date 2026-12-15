@@ -120,7 +120,7 @@ I-A0118,Interval scheduling sorted by end,technique,2,Searching & Sorting,Select
 I-A0119,Sort a nearly sorted array,unknown,2,Searching & Sorting,Selection & Order Statistics,D03:A1000-0119,I-A0861,,,
 I-A0120,Minimum swaps to sort,technique,2,Searching & Sorting,Selection & Order Statistics,D03:A1000-0120,I-A0096,,,"The fewest swaps that sort a row of distinct items: follow where each item must go, and each cycle of length c takes c minus 1 swaps."
 I-A0121,Reverse list iteratively,technique,3,Linked Lists,Linked List Patterns,D03:A1000-0121,I-L0049|I-L0014,"keep the previous node in a variable; at each node aim its reference back at it, then step forward",,"Walk the list once, aiming each node's reference back at the node before it, so the chain runs the other way."
-I-A0122,Reverse list recursively,unknown,3,Linked Lists,Linked List Patterns,D03:A1000-0122,I-A0121,,,
+I-A0122,Reverse list recursively,technique,3,Linked Lists,Linked List Patterns,D03:A1000-0122,I-A0121,,,"Reverse a linked list by recursion: reverse the rest first, then hook the current node onto the end of the reversed rest."
 I-A0123,Reverse in groups of K,technique,3,Linked Lists,Linked List Patterns,D03:A1000-0123,I-A0121,,,"Walk a linked list in blocks of k nodes, reverse each full block in place and stitch it to the block before; a short last block stays as it is."
 I-A0124,Reverse between positions,problem,3,Linked Lists,Linked List Patterns,D03:A1000-0124,I-A0121,,,"Reverse only the part of a linked list between two positions: walk to the node before the part, reverse the part, and stitch both ends back."
 I-A0125,Detect cycle (Floyd),unknown,3,Linked Lists,Linked List Patterns,D03:A1000-0125,I-A0002,,,
@@ -175,7 +175,7 @@ I-A0173,Number of recent calls,problem,4,Stacks & Queues,Queues & Deques,D03:A10
 I-A0174,Design snake game,problem,4,Stacks & Queues,Queues & Deques,D03:A1000-0174,I-L0060|I-A0654|I-L0028,"the body is a deque with the head at one end, and a table of occupied cells answers in one step whether the new head hits the body",,"Run a snake on a board: the head moves one cell per turn, the tail follows unless food was eaten, and the game ends when the head hits a wall or the body."
 I-A0175,Deque palindrome checker,unknown,4,Stacks & Queues,Queues & Deques,D03:A1000-0175,,,,
 I-A0176,Josephus queue simulation,unknown,4,Stacks & Queues,Queues & Deques,D03:A1000-0176,,,,
-I-A0177,Generate binary numbers with queue,unknown,4,Stacks & Queues,Queues & Deques,D03:A1000-0177,I-A0161,,,
+I-A0177,Generate binary numbers with queue,technique,4,Stacks & Queues,Queues & Deques,D03:A1000-0177,I-A0161,,,List the binary forms of 1 to n in order with a queue: take the front string and put it back with a 0 and with a 1 added.
 I-A0178,Perfect squares BFS,unknown,4,Stacks & Queues,Queues & Deques,D03:A1000-0178,I-A0277,,,
 I-A0179,Word ladder BFS,problem,4,Stacks & Queues,Queues & Deques,D03:A1000-0179,I-A0277,,,The fewest one-letter changes from one word to another through a word list: BFS where each word links to words one letter away.
 I-A0180,Open the lock BFS,problem,4,Stacks & Queues,Queues & Deques,D03:A1000-0180,I-A0277,,,"The fewest wheel turns to open a lock while avoiding dead codes: BFS over codes, each linked to the codes one turn of one wheel away."
@@ -434,7 +434,7 @@ I-A0432,Knight probability on board,problem,7,Dynamic Programming,Grid DP,D03:A1
 I-A0433,Paths count modulo prime,unknown,7,Dynamic Programming,Grid DP,D03:A1000-0433,I-A0421|I-A0762,the count is a binomial coefficient; compute it with factorials and inverses mod p,,
 I-A0434,Gold mine,unknown,7,Dynamic Programming,Grid DP,D03:A1000-0434,I-A0429,,,
 I-A0435,Paint house,problem,7,Dynamic Programming,Grid DP,D03:A1000-0435,I-A0381,,,Paint a row of houses so no two neighbours share a colour at the least cost: each house's best cost per colour adds the cheapest other colour of the house before.
-I-A0436,Count square submatrices,unknown,7,Dynamic Programming,Grid DP,D03:A1000-0436,I-A0427,,,
+I-A0436,Count square submatrices,problem,7,Dynamic Programming,Grid DP,D03:A1000-0436,I-A0427,,,"Count all-ones squares in a grid: each one cell is the corner of as many squares as one plus the smallest of its top, left and top-left values."
 I-A0437,Longest increasing path in matrix,problem,7,Dynamic Programming,Grid DP,D03:A1000-0437,I-A0280|I-A0381,DFS from each cell with memo; strictly rising moves cannot loop so each answer is reused,,"The longest strictly rising path in a grid: a DFS from each cell with its answer remembered, since rising moves can never loop back."
 I-A0438,Largest plus sign,problem,7,Dynamic Programming,Grid DP,D03:A1000-0438,I-A0039,,,"The largest plus of ones in a grid: for each cell, the run of ones in each of the four directions; the plus there is limited by the shortest."
 I-A0439,Bomb enemy,problem,7,Dynamic Programming,Grid DP,D03:A1000-0439,I-A0039,,,

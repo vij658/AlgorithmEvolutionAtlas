@@ -704,7 +704,7 @@ I-A0702,Valid palindrome,problem,11,Strings,String Manipulation,D03:A1000-0702,I
 I-A0703,Longest common prefix,problem,11,Strings,String Manipulation,D03:A1000-0703,I-L0032|I-L0005|I-L0012,"the scan runs over positions, comparing every string there, and stops at the first mismatch or the end of the shortest",,Find the longest start shared by several strings: compare them letter by letter from the front and stop at the first place where any of them differs or ends.
 I-A0704,Anagram check,technique,11,Strings,String Manipulation,D03:A1000-0704,I-A0643|I-L0005,"count each row's items, then compare the two tables box by box",,Two rows hold the same items in some order exactly when every item occurs the same number of times in both.
 I-A0705,Anagram search with sliding window,unknown,11,Strings,String Manipulation,D03:A1000-0705,,,,
-I-A0706,String compression,problem,11,Strings,String Manipulation,D03:A1000-0706,,,,
+I-A0706,String compression,problem,11,Strings,String Manipulation,D03:A1000-0706,I-W0015|I-L0032,scan the text run by run and write each run as its length and its letter,,Shorten a text by writing each run of one repeated letter as the letter and how many times it repeats.
 I-A0707,Zigzag conversion,problem,11,Strings,String Manipulation,D03:A1000-0707,,,,
 I-A0708,Integer to Roman,problem,11,Strings,String Manipulation,D03:A1000-0708,,,,
 I-A0709,Roman to integer,problem,11,Strings,String Manipulation,D03:A1000-0709,I-L0033|I-L0043|I-L0005,"add each symbol's value, but subtract it when the next symbol is larger",,"Read a Roman numeral left to right adding each symbol's value, except that a symbol smaller than the next one is subtracted."

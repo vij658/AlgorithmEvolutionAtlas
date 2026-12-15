@@ -279,6 +279,256 @@ Each block says what it is, what it is built from and the glue that holds the pa
 
 **How people came to need it.** Charles Hamblin proposed the reversed form of Lukasiewicz's operator-first notation as a way for machines to evaluate expressions with a stack. [label: documented] [src: Charles Hamblin, Translation to and from Polish notation, Computer Journal, 1962]
 
+### I-A0149 Next greater element
+
+**What it is.** For every item, the first later item that beats it (bigger, smaller, or any test), and the same looking backwards.
+
+**Built from.** I-L0047 stack, I-L0059 amortized cost, I-L0032 scan the row, I-L0005 compare. A stack holds the places still waiting for an answer. Because a waiting item is popped the moment something beats it, the stack stays in order. Each place is pushed once and popped once, so the whole pass is linear by the amortized-cost argument of layer 2.
+
+### I-A0162 Queue using two stacks
+
+**What it is.** A first-in, first-out queue built from two last-in, first-out stacks.
+
+**Built from.** I-L0047 stack, I-W0006 queue, I-L0059 amortized cost. New items go on the in-stack. The out-stack is refilled, by pouring the whole in-stack across, only when it runs empty. Each item crosses once, so a take costs a constant on average even though one take may move everything.
+
+### I-A0163 Stack using two queues
+
+**What it is.** A stack built from one queue.
+
+**Built from.** I-W0006 queue, I-L0047 stack. After adding an item, move every older item from the front to the back. The newest now stands at the front and leaves first. Each push costs the queue's length; that is the price of the trick.
+
+### I-A0164 Circular queue
+
+**What it is.** A queue in a fixed row whose ends wrap around, so boxes freed at the front are reused at the back.
+
+**Built from.** I-W0006 queue, I-L0030 modular arithmetic. The front position and the size are kept; the back is the front plus the size, taken modulo the row's length.
+
+**How people came to need it.** Ring buffers sat between fast and slow devices in early operating systems and still do in every keyboard driver and network card. [label: folklore]
+
+### I-A0169 Hit counter
+
+**What it is.** Count the hits of the last few minutes as time moves on.
+
+**Built from.** I-W0006 queue, I-L0005 compare. Times arrive in order, so every hit too old for the window sits at the front of a queue. Drop them there, then the queue's length is the answer.
+
+### I-A0181 Inorder traversal
+
+**What it is.** Visit a binary tree's left part, then the node, then the right part.
+
+**Built from.** I-W0017 recursion, I-L0050 binary tree. Recursion on the tree in that order. In a search tree, smaller keys are on the left, so this order lists the keys sorted, which many checks and conversions lean on.
+
+### I-A0182 Preorder traversal
+
+**What it is.** Visit the node first, then its left part, then its right part.
+
+**Built from.** I-W0017 recursion, I-L0050 binary tree. Recursion with the visit before the calls. The order a tree is written down in this way, with empty marks, is enough to rebuild it, which is why it serves for copying and saving trees.
+
+### I-A0183 Postorder traversal
+
+**What it is.** Visit both children before the node, so each node can combine answers that its children have already worked out.
+
+**Built from.** I-W0017 recursion, I-L0050 binary tree. Recursion with the visit after both calls, returning a value. Height, size, sums, balance checks and the best path through a node are all one postorder with a different combine.
+
+### I-A0184 Level order traversal
+
+**What it is.** Visit a tree level by level from the top.
+
+**Built from.** I-W0006 queue, I-L0050 binary tree. A queue holds one level. Take that level's nodes off together, and put their children on for the next. Grouping by level answers questions about rows of the tree: averages, right side views, zigzags.
+
+### I-A0191 Maximum depth
+
+**What it is.** The number of nodes on the longest path from the root down to a leaf.
+
+**Built from.** I-W0017 recursion, I-L0050 binary tree, I-L0042 running best. A postorder: one more than the deeper child, with a running best choosing the deeper. The shallowest leaf needs a little care, since a node with one child is not a leaf.
+
+### I-A0196 Same tree
+
+**What it is.** Whether two trees have the same shape and the same values.
+
+**Built from.** I-W0017 recursion, I-L0050 binary tree, I-L0005 compare. Recursion on both trees at once. Two empty trees match; otherwise the roots must compare equal and both pairs of children must match. Swapping left and right in one of the calls checks for a mirror.
+
+### I-A0201 BST insert
+
+**What it is.** Find or add a key in a binary search tree.
+
+**Built from.** I-A0061 Classic binary search, I-L0050 binary tree. The tree keeps smaller keys on the left and larger on the right, so each step down is a binary search step that throws away one side.
+
+### I-A0249 Skip list
+
+**What it is.** A sorted linked list with express lanes stacked on top, so a search takes about log n steps on average.
+
+**Built from.** I-A0061 Classic binary search. Each node gets a random height. A search runs along the top lane and drops down a lane whenever the next step would pass the key, the way binary search halves a range.
+
+**How people came to need it.** William Pugh introduced skip lists as a simpler, randomized stand-in for balanced trees. [label: documented] [src: William Pugh, Skip lists: a probabilistic alternative to balanced trees, Communications of the ACM, 1990]
+
+### I-A0252 Segment tree
+
+**What it is.** A tree over a row where each node keeps a summary (a sum, a minimum, a maximum) of its stretch, so a range query or a point change costs about log n.
+
+**Built from.** I-L0055 divide and conquer, I-W0004 tree numbered level by level. Divide and conquer cuts the row in halves; the tree numbered level by level stores node k's halves at 2k and 2k + 1. A range is covered by about two nodes per level.
+
+**How people came to need it.** Trees over intervals were developed in computational geometry in the late 1970s; the array form used in contests is folklore. [label: folklore]
+
+### I-A0260 Quadtree
+
+**What it is.** A tree that stores a square grid by splitting it into quarters until each piece is all one value.
+
+**Built from.** I-L0055 divide and conquer, I-L0044 grid of boxes, I-L0048 linked node. Divide and conquer on a grid of boxes. A square whose cells agree becomes one leaf; otherwise it is a node with four linked children.
+
+**How people came to need it.** Raphael Finkel and Jon Bentley described quad trees for searching points by two keys. [label: documented] [src: Finkel and Bentley, Quad trees: a data structure for retrieval on composite keys, Acta Informatica, 1974]
+
+### I-A0283 Bellman-Ford
+
+**What it is.** Shortest distances from one start when some edges may be negative, and a check for a negative loop.
+
+**Built from.** I-L0052 graph, I-L0042 running best, I-L0011 repeat. Repeat n minus 1 rounds: every edge may lower the distance of its end through its start, and a running best keeps the lower. If one more round still lowers something, a negative cycle is reachable. Limiting the rounds limits how many edges a path may use.
+
+**How people came to need it.** Richard Bellman published the method for routing, and Lester Ford described the same relaxation for network flows. [label: documented] [src: Richard Bellman, On a routing problem, Quarterly of Applied Mathematics, 1958]
+
+### I-A0323 Kruskal MST
+
+**What it is.** The cheapest set of edges that joins every node of a weighted graph.
+
+**Built from.** I-A0321 Union-find with path compression, I-A0111 Sort by custom comparator. Sort the edges by weight with a custom comparator and take them from the cheapest up. Union-find with path compression says whether an edge's ends are already joined; if not, keep the edge.
+
+**How people came to need it.** Joseph Kruskal published it as a short note on the shortest spanning subtree and the travelling salesman problem. [label: documented] [src: Joseph Kruskal, Proceedings of the American Mathematical Society, 1956]
+
+### I-A0338 Union-find with rollback
+
+**What it is.** Union-find that can undo its most recent unions.
+
+**Built from.** I-A0322 Union by rank. Union by rank without path compression keeps every change small and local. Each union is recorded on a stack, so popping the stack reverses it exactly. Offline problems that add and remove edges use it.
+
+### I-A0364 Clique finding
+
+**What it is.** Find small groups of nodes where every pair is joined, triangles above all.
+
+**Built from.** I-A0561 Subsets. For triangles, each edge checks whether its two ends share a neighbour. For a given set of nodes, every pair is checked, as in the subsets block.
+
+### I-A0482 Subset enumeration 3^n
+
+**What it is.** Visit every submask of a mask, and over all masks of n bits, every (mask, submask) pair in about 3 to the n steps.
+
+**Built from.** I-A0809 Subsets via bitmask. Built on subsets by bitmask. Step sub to (sub minus 1) AND mask: subtracting one clears the lowest set bit and sets the ones below it, and the AND keeps only bits the mask allows.
+
+### I-A0562 Subsets with duplicates
+
+**What it is.** Every distinct subset of a list that holds repeats.
+
+**Built from.** I-A0561 Subsets, I-W0036 sort the row. Sort the list first, so equal items sit together. Then, at one depth of the subsets recursion, skip an item equal to the one just tried there.
+
+### I-A0563 Permutations
+
+**What it is.** Every ordering of a list of items.
+
+**Built from.** I-W0027 backtracking, I-L0043 direct-address table. Backtracking fills one place at a time. A table of used marks says which items are still free; an item is marked before going deeper and cleared on return. Sorting and skipping equal free items gives the distinct orderings.
+
+### I-A0565 Combinations
+
+**What it is.** Every way to choose k of n items, each set listed once.
+
+**Built from.** I-W0027 backtracking, I-L0005 compare. Backtracking that chooses items in increasing order: after choosing an item, the next comes only from those after it. Compare decides the order, so the same set is never built twice.
+
+### I-A0566 Combination sum
+
+**What it is.** Every way to reach a target sum from a list of candidates, with or without reuse.
+
+**Built from.** I-W0027 backtracking, I-L0025 accumulator. Backtracking where an accumulator holds what is left of the target. Each step chooses a candidate at or after the last one used and subtracts it; a remainder below zero sends the search back.
+
+### I-A0569 Letter combinations of phone number
+
+**What it is.** Every word that a string of phone digits can spell.
+
+**Built from.** I-W0027 backtracking, I-L0043 direct-address table. A direct-address table from digit to letters gives the choices at each depth; backtracking adds one letter per digit and removes it on the way back.
+
+### I-A0570 Generate parentheses
+
+**What it is.** Every well-formed string of n pairs of brackets.
+
+**Built from.** I-W0027 backtracking, I-W0022 bracket depth counter. Backtracking with the bracket depth counter from layer 2: an opener may be added while fewer than n are used, a closer while the depth is above zero. No invalid string is ever started.
+
+### I-A0578 Additive number
+
+**What it is.** Whether a digit string splits into numbers where each is the sum of the two before it.
+
+**Built from.** I-W0027 backtracking, I-L0037 column addition. Backtracking over the first two numbers' lengths; after that the rest is forced. Each next part must equal the column sum of the two before, so long numbers are compared as text.
+
+### I-A0579 Splitting a string into values
+
+**What it is.** Split a digit string into numbers that follow a rule from one to the next, such as falling by one.
+
+**Built from.** I-W0027 backtracking, I-L0018 positional notation. Backtracking over the length of the next number. Positional notation reads its value; the search goes on only when the rule holds with the number before.
+
+### I-A0581 N-Queens
+
+**What it is.** Place n queens on an n by n board so that none attacks another.
+
+**Built from.** I-W0027 backtracking, I-L0043 direct-address table. Backtracking with one queen per row. Three direct-address tables, for columns and the two diagonals (row plus column, row minus column), say at once whether a square is safe.
+
+**How people came to need it.** The eight-queens puzzle was posed by the chess composer Max Bezzel and soon studied by Gauss and others. [label: documented] [src: Max Bezzel, Berliner Schachzeitung, 1848]
+
+### I-A0582 Sudoku solver
+
+**What it is.** Fill a Sudoku grid.
+
+**Built from.** I-W0027 backtracking, I-L0043 direct-address table. Backtracking over the empty cells. Tables of used digits per row, column and box say which digits fit; a dead end undoes the last choice.
+
+**How people came to need it.** Number-placement puzzles of this kind spread through puzzle magazines in the late twentieth century; backtracking is how most programs solve them. [label: folklore]
+
+### I-A0585 Knight's tour
+
+**What it is.** Move a knight so that it visits every square of a board once.
+
+**Built from.** I-W0027 backtracking, I-L0045 index arithmetic. Backtracking over the eight knight moves, found by index arithmetic. Trying first the square with the fewest onward moves almost never needs to back up.
+
+**How people came to need it.** H. C. von Warnsdorf gave the fewest-onward-moves rule for the knight's tour. [label: documented] [src: H. C. von Warnsdorf, Des Rosselsprunges einfachste und allgemeinste Losung, 1823]
+
+### I-A0587 Hamiltonian path backtracking
+
+**What it is.** A path that visits every node of a graph exactly once, if there is one.
+
+**Built from.** I-W0027 backtracking, I-L0052 graph. Backtracking on the graph: extend the path to an unused neighbour, mark it, and back up when stuck. It is exponential, and nothing much faster is known in general.
+
+**How people came to need it.** William Rowan Hamilton sold a puzzle, the Icosian game, that asks for such a round trip on the corners of a dodecahedron. [label: documented] [src: W. R. Hamilton, the Icosian game, 1857]
+
+### I-A0594 Android unlock patterns
+
+**What it is.** Count the unlock patterns of a given length range on a 3 by 3 keypad.
+
+**Built from.** I-W0027 backtracking, I-L0043 direct-address table. Backtracking over keys with a direct-address table of the key that lies between two others. A move may jump over a key only when that middle key is already used. Symmetry lets one corner and one edge stand for four each.
+
+### I-A0608 Jump game greedy
+
+**What it is.** Whether the end of a row can be reached when each place says how far you may jump, and the fewest jumps.
+
+**Built from.** I-L0042 running best, I-L0033 one pass over the row. One pass with a running best of the farthest reachable place. A place beyond it can never be stood on. For the fewest jumps, count a jump each time the walk passes the end of the current reach.
+
+### I-A0609 Candy distribution
+
+**What it is.** Give each child at least one candy and more than any neighbour with a lower rating, with the fewest candies.
+
+**Built from.** I-L0033 one pass over the row, I-L0005 compare, I-L0001 add. Two passes. Left to right, a child rated above the left neighbour gets one more than that neighbour; right to left, the same against the right neighbour. Each child keeps the larger of the two counts and the total adds them.
+
+### I-A0610 Assign cookies
+
+**What it is.** Satisfy as many children as possible, each needing a cookie of at least some size.
+
+**Built from.** I-W0036 sort the row, I-A0001 Opposite-end two pointers. Sort both rows, then walk them with a finger in each: give the smallest cookie that is big enough to the least greedy child still waiting.
+
+### I-A0617 Fractional knapsack
+
+**What it is.** Fill a bag of limited weight with the most value when items may be cut.
+
+**Built from.** I-A0111 Sort by custom comparator, I-L0007 floating-point number. A custom comparator orders items by value per unit of weight. Take whole items from the best down while they fit, then a fraction of the next one, in floating point.
+
+**How people came to need it.** George Dantzig studied the knapsack problem and noted that ordering by value per unit gives the best answer when items can be split. [label: documented] [src: George Dantzig, Discrete-variable extremum problems, Operations Research, 1957]
+
+### I-A0627 Greedy coin change
+
+**What it is.** Pay an amount with the fewest coins by always taking the largest coin that fits.
+
+**Built from.** I-W0036 sort the row, I-L0004 divide with remainder, I-L0042 running best. Sort the coins, then divide with remainder at each one. It is right for coin systems like 1, 5, 10 and 25, and wrong for some others (1, 3 and 4 make 6 with three coins greedily, two by hand), which is why dynamic programming exists.
+
 ## The problems
 
 One thousand one hundred and forty-nine problems stand on this layer: 839 with code, and 310 kept as number and title. Those are premium problems, or recent ones that this book cannot recall reliably enough to state; the recent ones are listed in layers/title-only.csv.

@@ -1,0 +1,13 @@
+# Duet walk session 5, round 8: counting, then answering from the counts
+PROBLEM 954 | I-A0643 | combo | I-A0111 | high | count the values, take them by size of absolute value, and match each one with a copy of its double, using up the counts
+PROBLEM 1072 | I-A0643 | constraint | I-A0654 I-L0008 | high | two rows end up equal when they match or are exact opposites, so flip each row to start with zero and count the most common pattern
+PROBLEM 1198 | I-A0643 | structure | I-L0012 | medium | title only (premium): each row has a value at most once, so count every value and stop at the smallest whose count equals the number of rows
+PROBLEM 1267 | I-A0643 | structure | I-L0044 | high | count the servers in each row and each column; a server talks to another when its row or its column holds more than one
+PROBLEM 1282 | I-A0654 | constraint | I-L0005 | high | put each person in a list keyed by their group size, and close the list as a group whenever it reaches that size
+PROBLEM 1400 | I-W0026 | constraint | I-L0005 | high | each palindrome can hold at most one letter with an odd count, so it works when the odd counts are at most k and k is at most the length
+PROBLEM 1540 | I-A0643 | constraint | I-L0030 | high | count how many places need each shift; the m-th place needing shift d must wait until move d plus 26 times m minus one, which must be at most k
+PROBLEM 1647 | I-A0643 | combo | I-A0111 I-L0042 | high | sort the letter counts from largest down, and cut each one to below the count before it, adding up what was cut
+PROBLEM 1657 | I-A0643 | constraint | I-A0111 | high | the two words need the same set of letters and, once sorted, the same list of counts
+PROBLEM 1781 | I-A0643 | constraint | I-W0003 I-L0042 | high | for each start grow the end one letter at a time, updating the 26 counts, and add the largest count minus the smallest non-zero one
+PROBLEM 1814 | I-A0643 | combo | I-L0035 I-W0005 | high | a pair is nice when each value minus its reversed digits is the same, so count those keys and add the pairs each count makes
+PROBLEM 1833 | I-A0090 | constraint | I-L0012 | high | sort the costs by counting, then buy the cheapest bars until the coins run out

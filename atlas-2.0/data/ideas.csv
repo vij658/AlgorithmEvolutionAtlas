@@ -679,7 +679,7 @@ I-A0677,Zobrist hashing,unknown,10,Hashing,Hash Structures & Techniques,D03:A100
 I-A0678,Merkle tree,unknown,10,Hashing,Hash Structures & Techniques,D03:A1000-0678,,,,
 I-A0679,Fingerprinting,unknown,10,Hashing,Hash Structures & Techniques,D03:A1000-0679,,,,
 I-A0680,Hashing tree structure,unknown,10,Hashing,Hash Structures & Techniques,D03:A1000-0680,,,,
-I-A0681,Naive string match,unknown,11,Strings,Pattern Matching,D03:A1000-0681,,,,
+I-A0681,Naive string match,technique,11,Strings,Pattern Matching,D03:A1000-0681,I-L0032|I-L0005|I-L0012,at every start compare the pattern letter by letter and stop at the first mismatch,,Look for a pattern in a text by trying every starting place and comparing letters one by one until a mismatch or a full match.
 I-A0682,KMP,unknown,11,Strings,Pattern Matching,D03:A1000-0682,,,,
 I-A0683,Z algorithm,unknown,11,Strings,Pattern Matching,D03:A1000-0683,,,,
 I-A0684,Rabin-Karp matching,unknown,11,Strings,Pattern Matching,D03:A1000-0684,,,,
@@ -716,7 +716,7 @@ I-A0714,Implement strStr,problem,11,Strings,String Manipulation,D03:A1000-0714,,
 I-A0715,Count and say,problem,11,Strings,String Manipulation,D03:A1000-0715,,,,
 I-A0716,Longest palindrome by expansion,technique,11,Strings,String Manipulation,D03:A1000-0716,I-L0032|I-L0005|I-L0012,"from every centre, one between letters or on a letter, two fingers step apart until the letters differ",,Find the longest palindrome inside a text by trying each of the 2n minus 1 centres and moving two fingers outward while their letters match.
 I-A0717,String isomorphism mapping,unknown,11,Strings,String Manipulation,D03:A1000-0717,,,,
-I-A0718,Rotate string check,unknown,11,Strings,String Manipulation,D03:A1000-0718,,,,
+I-A0718,Rotate string check,idea,11,Strings,String Manipulation,D03:A1000-0718,I-A0681|I-L0045,every rotation of a string appears inside that string written twice in a row,,One string is a rotation of another of the same length exactly when it appears inside the other written twice.
 I-A0719,Compare version numbers,problem,11,Strings,String Manipulation,D03:A1000-0719,,,,
 I-A0720,Break a palindrome,problem,11,Strings,String Manipulation,D03:A1000-0720,,,,
 I-A0721,Trie insert and search,structure,11,Strings,Tries & Text Structures,D03:A1000-0721,I-L0048|I-L0043,"each node holds a table with one box per letter pointing at the next node, so a word is a path",,"A tree of letters in which every word is a path from the root, so words that share a beginning share the first part of the path and a prefix question is one walk down."
@@ -1095,3 +1095,4 @@ I-W0031,pair largest with largest,idea,0,Building blocks,Blocks,walk:LC-1589,I-L
 I-W0032,trailing zeros of a product,idea,0,Building blocks,Blocks,walk:LC-2245,I-L0040|I-L0018|I-L0003,"a zero at the end is a factor of ten, and ten is two times five, so the zeros are the fewer of the twos and fives",,The number of zeros at the end of a product is the smaller of how many factors of two and how many factors of five its pieces hold together.
 I-W0033,subsequence check,technique,0,Building blocks,Blocks,walk:LC-1898,I-A0002|I-L0005,the slow finger on the short text steps only when its letter equals the fast finger's letter in the long text,,"Decide whether a short text appears inside a long one in order, gaps allowed: walk the long text once and move a finger in the short one at each match."
 I-W0034,median minimizes total distance,idea,0,Building blocks,Blocks,walk:LC-462,I-A0084|I-L0002,moving the meeting point one step changes the total by how many values lie on each side,,"The point with the smallest sum of distances to a set of numbers is their middle value once sorted, because any other point has more values on one side."
+I-W0035,build palindromes from half,technique,0,Building blocks,Blocks,walk:LC-2081,I-L0034|I-L0027,"write the first half, then append its digits in reverse, sharing the middle digit for odd lengths",,Make palindromic numbers in increasing order by counting through first halves and mirroring each one.

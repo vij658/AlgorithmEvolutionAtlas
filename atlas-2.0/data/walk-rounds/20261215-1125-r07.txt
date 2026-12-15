@@ -1,0 +1,16 @@
+DECOMPOSE I-A0770 | I-W0001 I-A0643 I-L0003 | at each place count the arrangements of the rest that start with a smaller letter, using factorials divided by repeat counts, and add them up
+MEANS I-A0770 | The position of an arrangement in dictionary order: for each place, add how many arrangements of the remaining letters start with a smaller one.
+KIND I-A0770 | technique
+BLOCK new:mec | Smallest enclosing circle | technique | I-L0028 I-L0005 I-L0003 | add points in random order; when one falls outside, rebuild the circle through it and the points before | The smallest circle covering a set of points is fixed by two or three of them and is found by adding points in random order and rebuilding when one falls outside.
+PROBLEM 1787 | I-L0056 | combo | I-L0008 I-A0643 | high | places with the same remainder mod k must hold equal values; table over groups and running xor, with each group's value counts
+PROBLEM 1799 | I-W0030 | combo | I-L0056 I-A0741 | high | table over the set of used numbers; the next pair taken scores the operation number times their greatest common divisor
+PROBLEM 1830 | I-A0770 | anchor | I-A0762 | high | the answer is the string's rank among its arrangements, with factorials and inverses mod the prime
+PROBLEM 1835 | I-L0032 | combo | I-L0008 I-L0019 | high | and spreads over xor, so the answer is the xor of the first row and-ed with the xor of the second
+PROBLEM 1842 | I-A0045 | combo | I-W0035 | medium | title only: take the next arrangement of the first half and mirror it; if there is none, no answer
+PROBLEM 1866 | I-L0056 | combo | I-L0003 I-A0528 | high | place the shortest stick last: in front it is seen, anywhere else it is hidden, giving a first-kind Stirling table
+PROBLEM 1872 | I-A0021 | combo | I-L0042 I-A0514 | high | each move leaves a prefix sum as the new stone, so the best lead from the back is a running best over prefix sums
+PROBLEM 1883 | I-L0056 | combo | I-W0012 | high | table over roads and skips used, keeping times scaled to whole numbers so the waits round up exactly
+PROBLEM 1900 | I-L0053 | combo | I-W0027 | medium | try every way the round can go, keeping only the two players' places and the count, with saved answers
+PROBLEM 1912 | I-W0039 | combo | I-A0654 | high | per movie a sorted set of price and shop, and one sorted set of rented copies for the report
+PROBLEM 1924 | new:mec | anchor | I-L0003 | medium | title only: the fence is the smallest circle around all trees, found by adding trees in random order
+PROBLEM 1955 | I-L0056 | combo | I-L0030 | high | keep counts of good prefixes ending in zeros, ones and twos; each digit doubles its own count and adds the one before

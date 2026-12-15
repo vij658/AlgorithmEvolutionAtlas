@@ -706,7 +706,7 @@ problem_id,idea_id,delta,also_needs,confidence,by
 1307,I-A0597,structure,,medium,duet-job-3
 1310,I-A0038,anchor,,high,walk
 1311,I-A0263,combo,I-A0643,high,walk
-1312,I-A0457,anchor,,high,duet-job-3
+1312,I-A0457,anchor,I-L0056,high,walk
 1314,I-A0026,constraint,I-L0045,high,walk
 1315,I-A0261,structure,,medium,duet-job-3
 1316,I-A0661,structure,I-A0654,high,walk
@@ -725,7 +725,7 @@ problem_id,idea_id,delta,also_needs,confidence,by
 1339,I-A0183,combo,I-L0042,high,walk
 1340,I-A0558,combo,I-A0149,high,walk
 1343,I-A0008,constraint,I-L0003,high,walk
-1345,I-A0277,structure,,high,duet-job-3
+1345,I-A0277,combo,I-A0654,high,walk
 1346,I-A0641,constraint,I-L0003,high,walk
 1347,I-A0704,constraint,I-L0002,high,walk
 1348,I-A0656,structure,I-L0004,high,walk
@@ -755,7 +755,7 @@ problem_id,idea_id,delta,also_needs,confidence,by
 1383,I-A0843,combo,I-W0036,high,walk
 1385,I-A0062,constraint,I-A0084,high,walk
 1387,I-A0978,combo,I-A0111,high,duet-job-3
-1388,I-A0384,constraint,,high,duet-job-3
+1388,I-A0384,constraint,I-L0056,high,walk
 1390,I-A0747,structure,,medium,duet-job-3
 1391,I-A0271,structure,,high,duet-job-3
 1392,I-A0693,anchor,,high,duet-job-3
@@ -774,7 +774,7 @@ problem_id,idea_id,delta,also_needs,confidence,by
 1413,I-A0021,constraint,,high,duet-job-3
 1414,I-A0627,anchor,I-L0011,high,walk
 1415,I-A0575,structure,,medium,duet-job-3
-1416,I-A0386,constraint,,high,duet-job-3
+1416,I-A0386,constraint,I-L0030,high,walk
 1419,I-A0029,structure,,medium,duet-job-3
 1422,I-A0021,constraint,,high,duet-job-3
 1423,I-A0008,structure,I-L0002,high,walk
@@ -4642,3 +4642,11 @@ problem_id,idea_id,delta,also_needs,confidence,by
 1269,I-L0056,combo,I-L0030,high,walk
 1284,I-A0277,combo,I-W0030,high,walk
 1301,I-L0056,combo,I-A0423|I-L0030,high,walk
+1307,I-W0027,combo,I-L0037,high,walk
+1320,I-L0056,combo,I-L0061|I-L0045,high,walk
+1330,I-L0042,combo,I-L0005,medium,walk
+1335,I-L0056,combo,I-L0042,high,walk
+1349,I-A0560,anchor,I-W0030,high,walk
+1359,I-W0001,combo,I-L0030,high,walk
+1363,I-L0030,combo,I-A0090,high,walk
+1406,I-A0514,combo,I-A0511,high,walk

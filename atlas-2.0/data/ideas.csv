@@ -143,7 +143,7 @@ I-A0141,Balanced parentheses,technique,4,Stacks & Queues,Stack Patterns,D03:A100
 I-A0142,Min stack,problem,4,Stacks & Queues,Stack Patterns,D03:A1000-0142,I-L0047|I-L0042,each box on the stack also remembers the running best from the bottom up to itself,,"A stack that also reports its smallest item in one step, because each box stores the smallest value at or below it."
 I-A0143,Max stack,problem,4,Stacks & Queues,Stack Patterns,D03:A1000-0143,I-A0142,,,"A stack that can also find and remove its largest item, kept beside a sorted structure so both ends of the job stay fast."
 I-A0144,Evaluate reverse Polish notation,problem,4,Stacks & Queues,Stack Patterns,D03:A1000-0144,I-L0047|I-L0032,"push each number; an operator pops the two newest, applies itself with the older one first, and pushes the result",,Work out an expression written with each operator after its two operands: numbers wait on a stack until an operator combines the newest two.
-I-A0145,Infix to postfix (shunting-yard),unknown,4,Stacks & Queues,Stack Patterns,D03:A1000-0145,I-A0144,,,
+I-A0145,Infix to postfix (shunting-yard),technique,4,Stacks & Queues,Stack Patterns,D03:A1000-0145,I-A0144,,,"Turn a formula with brackets into postfix order: pass numbers straight out and hold operators on a stack, popping those of higher or equal precedence first."
 I-A0146,Basic calculator,problem,4,Stacks & Queues,Stack Patterns,D03:A1000-0146,I-A0145,,,"Work out an expression with plus, minus and brackets: keep the running total and sign, and push them on a stack at an opening bracket to resume at the closing one."
 I-A0147,Decode string,problem,4,Stacks & Queues,Stack Patterns,D03:A1000-0147,I-A0141|I-L0034,"an opener saves the text so far and the count on the stack, a closer repeats the inner text and appends it to what it saved",,"Expand text where a count before brackets means repeat what is inside that many times, with brackets inside brackets."
 I-A0148,Simplify path,problem,4,Stacks & Queues,Stack Patterns,D03:A1000-0148,,,,
@@ -857,7 +857,7 @@ I-A0855,Last stone weight,problem,15,Heaps & Priority Queues,Heap Patterns,D03:A
 I-A0856,Ugly number II,problem,15,Heaps & Priority Queues,Heap Patterns,D03:A1000-0856,,,,
 I-A0857,Super ugly number,problem,15,Heaps & Priority Queues,Heap Patterns,D03:A1000-0857,,,,
 I-A0858,Smallest range from K lists,unknown,15,Heaps & Priority Queues,Heap Patterns,D03:A1000-0858,,,,
-I-A0859,Furthest building reachable,unknown,15,Heaps & Priority Queues,Heap Patterns,D03:A1000-0859,,,,
+I-A0859,Furthest building reachable,problem,15,Heaps & Priority Queues,Heap Patterns,D03:A1000-0859,I-W0037|I-L0033,"Walk the climbs in order, putting each into a heap of the largest climbs that ladders cover; when the heap is too big, pay the smallest with bricks.",,How far you can climb with some bricks and ladders: keep ladders for the biggest climbs so far in a heap and pay the smaller ones with bricks.
 I-A0860,Kth smallest in sorted matrix with heap,unknown,15,Heaps & Priority Queues,Heap Patterns,D03:A1000-0860,,,,
 I-A0861,Binary heap,structure,15,Heaps & Priority Queues,Heap Variants,D03:A1000-0861,I-W0004|I-L0005|I-L0046,"after an add or remove, swap an item with its parent or child until the order holds again, along one path",,"A complete tree kept in a row where every parent is no larger than its children, so the smallest sits on top and a change is repaired along one path."
 I-A0862,d-ary heap,unknown,15,Heaps & Priority Queues,Heap Variants,D03:A1000-0862,,,,

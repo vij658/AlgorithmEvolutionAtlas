@@ -1,0 +1,15 @@
+DECOMPOSE I-A0575 | I-A0563 I-L0004 I-L0003 | With n items left there are (n-1)! orders per first choice, so the first item's index is k divided by that, and the remainder repeats on the rest.
+MEANS I-A0575 | Jump straight to the k-th arrangement in dictionary order by reading k in factorial-sized blocks: each block size picks one item and the remainder picks the rest.
+KIND I-A0575 | technique
+PROBLEM 2883 | I-L0033 | anchor | I-L0044 | medium | a table-library exercise: keep the rows whose chosen column is not empty
+PROBLEM 2884 | I-L0044 | constraint | I-L0003 | medium | a table-library exercise: change every value in one column by a fixed multiple
+PROBLEM 2885 | I-L0043 | anchor | I-L0044 | medium | a table-library exercise: map each old column name to its new one
+PROBLEM 2886 | I-L0044 | anchor | I-L0004 | medium | a table-library exercise: turn one column's values into whole numbers
+PROBLEM 2887 | I-L0044 | anchor | I-L0009 | medium | a table-library exercise: replace each empty value in a column with a set default
+PROBLEM 2888 | I-L0044 | anchor | I-L0045 | medium | a table-library exercise: stack the rows of the second table under the first
+PROBLEM 2889 | I-L0044 | structure | I-L0043 | medium | a table-library exercise: turn one column's values into column names, one row per key
+PROBLEM 2890 | I-L0044 | structure | I-L0045 | medium | a table-library exercise: turn several columns into rows of key, column name and value
+PROBLEM 2891 | I-W0036 | anchor | I-L0033 | medium | a table-library exercise: filter the rows by a limit, then sort them in descending order
+PROBLEM 12 | I-L0043 | anchor | I-L0004 | high | walk a table of values with their symbols from large to small, writing each symbol as many times as it fits
+PROBLEM 31 | I-A0045 | anchor | I-A0046 | high | find the last rise, swap in the smallest larger value after it, and reverse the tail
+PROBLEM 60 | I-A0575 | anchor | I-L0004 | high | divide k by block sizes of (n-1)!, (n-2)! and so on to pick each next digit

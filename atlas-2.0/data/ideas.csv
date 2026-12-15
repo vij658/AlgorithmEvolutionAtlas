@@ -573,7 +573,7 @@ I-A0571,Palindrome partitioning,problem,8,Backtracking,Combinatorial Generation,
 I-A0572,Restore IP addresses,problem,8,Backtracking,Combinatorial Generation,D03:A1000-0572,,,,
 I-A0573,Gray code generation,unknown,8,Backtracking,Combinatorial Generation,D03:A1000-0573,,,,
 I-A0574,Next lexicographic arrangement,unknown,8,Backtracking,Combinatorial Generation,D03:A1000-0574,,,,
-I-A0575,Kth permutation,unknown,8,Backtracking,Combinatorial Generation,D03:A1000-0575,,,,
+I-A0575,Kth permutation,technique,8,Backtracking,Combinatorial Generation,D03:A1000-0575,I-A0563|I-L0004|I-L0003,"With n items left there are (n-1)! orders per first choice, so the first item's index is k divided by that, and the remainder repeats on the rest.",,Jump straight to the k-th arrangement in dictionary order by reading k in factorial-sized blocks: each block size picks one item and the remainder picks the rest.
 I-A0576,Factor combinations,problem,8,Backtracking,Combinatorial Generation,D03:A1000-0576,,,,
 I-A0577,Binary watch,problem,8,Backtracking,Combinatorial Generation,D03:A1000-0577,,,,
 I-A0578,Additive number,unknown,8,Backtracking,Combinatorial Generation,D03:A1000-0578,,,,

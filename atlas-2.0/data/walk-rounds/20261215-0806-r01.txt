@@ -1,0 +1,14 @@
+MEANS I-A0399 | Each term is the sum of the three before it, so keep the last three and roll them forward.
+KIND I-A0399 | problem
+PROBLEM 3910 | I-A0809 | combo | I-A0261 | medium | new problem known from its title and tags: with few nodes, try every subset, keep it when one search reaches all its nodes, and count those with an even sum
+PROBLEM 4009 | I-A0071 | combo | I-A0809, I-L0056 | low | new problem known only from its title and tags: halve on the longest wait allowed and check it with a table over subsets
+PROBLEM 4077 | I-A0722 | combo | I-W0037 | low | new problem known only from its title and tags: count inversions at each trie node from its children's counts and choose the cheaper order with a priority queue
+PROBLEM 4119 | I-L0056 | combo | I-W0030 | low | new problem known only from its title and tags: a table over bit places with running sums finds the valid number with the fewest 1 bits
+PROBLEM 1137 | I-A0399 | anchor | | high | roll the last three terms forward n times
+PROBLEM 3264 | I-W0037 | structure | | high | k times, take the smallest value with the smallest index from a priority queue, multiply it, and put it back
+PROBLEM 3461 | I-L0028 | anchor | I-L0004 | high | replace the digits by the sums of neighbours mod 10 until two remain, then compare them
+PROBLEM 1000 | I-A0461 | constraint | I-A0021 | high | a table over (stretch, number of piles it becomes); k piles merge into one at the cost of the stretch's sum, from running sums
+PROBLEM 1178 | I-A0482 | combo | I-A0643 | high | count words by their letter mask, then for each puzzle add the counts of every submask of its letters that holds its first letter
+PROBLEM 4005 | I-A0643 | structure | I-L0008 | low | title only (premium): count the values and the bits they differ in, and pick the cheapest common target
+PROBLEM 1255 | I-A0809 | constraint | I-A0643 | high | with few words, try every set of words and keep the best score whose letter counts fit the letters given
+PROBLEM 1655 | I-A0482 | combo | I-L0056, I-A0643 | high | count each value; a table over (values used, set of customers served) tries every submask of the customers left that the next count can feed

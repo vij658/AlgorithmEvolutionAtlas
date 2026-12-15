@@ -1,0 +1,14 @@
+MEANS I-A0207 | Build a balanced BST from a sorted row: the middle item is the root, and each half becomes a subtree the same way.
+KIND I-A0207 | technique
+PROBLEM 1315 | I-A0182 | structure | I-L0026 | high | carry the parent and grandparent values down; add a node when its grandparent is even
+PROBLEM 1325 | I-A0183 | anchor | | high | delete in children first, so a parent that becomes a matching leaf is deleted too
+PROBLEM 1339 | I-A0183 | combo | I-L0042 | high | total sum first, then every subtree sum s gives the product s times total minus s
+PROBLEM 1361 | I-A0264 | constraint | I-A0643 | high | exactly one node with no parent, no node with two parents, and one search from the root reaches all nodes
+PROBLEM 1382 | I-A0207 | combo | I-A0181 | high | inorder gives the sorted values, then rebuild from the middle
+PROBLEM 1443 | I-A0183 | structure | | high | a child's edge costs two seconds if its subtree holds an apple
+PROBLEM 1457 | I-A0182 | combo | I-W0030 | high | carry a bit mask of odd digit counts down; at a leaf at most one bit may be set
+PROBLEM 1466 | I-A0261 | structure | I-L0052 | high | store every road both ways marked by direction; DFS from city zero counts roads pointing away
+PROBLEM 1485 | I-A0139 | structure | I-A0182 | low | title only (premium): a map from old nodes to copies, filled while walking the tree
+PROBLEM 1490 | I-A0267 | structure | | low | title only (premium): copy each node and its children recursively
+PROBLEM 1519 | I-A0183 | combo | I-A0643 | high | each subtree returns counts of its 26 labels; a node reads its own label's count
+PROBLEM 1522 | I-A0193 | structure | | low | title only (premium): at each node add its two deepest children's depths

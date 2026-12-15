@@ -205,7 +205,7 @@ I-A0203,Validate BST,technique,5,Trees,BST & Construction,D03:A1000-0203,I-A0201
 I-A0204,Kth smallest in BST,technique,5,Trees,BST & Construction,D03:A1000-0204,I-A0181|I-A0201,"Inorder walk of a BST yields keys in sorted order, so stop at the kth",,The k-th smallest key of a search tree: walk it in order and stop at the k-th node visited.
 I-A0205,LCA in BST,unknown,5,Trees,BST & Construction,D03:A1000-0205,I-A0201,,,
 I-A0206,Inorder successor,unknown,5,Trees,BST & Construction,D03:A1000-0206,I-A0181|I-A0201,"Successor is the next inorder key, found by descending with comparisons",,
-I-A0207,Sorted array to balanced BST,unknown,5,Trees,BST & Construction,D03:A1000-0207,I-A0201,,,
+I-A0207,Sorted array to balanced BST,technique,5,Trees,BST & Construction,D03:A1000-0207,I-A0201,,,"Build a balanced BST from a sorted row: the middle item is the root, and each half becomes a subtree the same way."
 I-A0208,Build from preorder and inorder,technique,5,Trees,BST & Construction,D03:A1000-0208,I-A0181|I-A0182,Preorder names the root; its spot in inorder splits left and right subtrees,,"Rebuild a binary tree from its node-first and left-node-right orders: the first item is the root, and its place in the in-order list splits the rest into the two subtrees."
 I-A0209,Build from inorder and postorder,unknown,5,Trees,BST & Construction,D03:A1000-0209,I-A0181|I-A0183,Postorder names the root last; its spot in inorder splits the subtrees,,
 I-A0210,Build BST from preorder,unknown,5,Trees,BST & Construction,D03:A1000-0210,I-A0182|I-A0201,"Consume preorder keys once, using value bounds to decide where each subtree ends",,

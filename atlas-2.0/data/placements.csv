@@ -1165,7 +1165,7 @@ problem_id,idea_id,delta,also_needs,confidence,by
 2076,I-A0321,constraint,,high,walk
 2077,I-A0364,structure,,medium,duet-job-3
 2080,I-A0061,structure,,high,duet-job-3
-2083,I-A0643,structure,,medium,duet-job-3
+2083,I-A0643,structure,,medium,walk
 2085,I-A0643,constraint,I-A0654,high,walk
 2089,I-A0090,constraint,,high,walk
 2090,I-A0008,constraint,I-L0004,high,walk
@@ -1349,7 +1349,7 @@ problem_id,idea_id,delta,also_needs,confidence,by
 2395,I-A0641,constraint,,high,duet-job-3
 2397,I-A0809,constraint,I-W0030,high,walk
 2398,I-A0012,combo,I-A0009,high,duet-job-3
-2400,I-A0761,structure,,high,duet-job-3
+2400,I-A0761,structure,,high,walk
 2401,I-A0009,structure,I-W0030|I-L0008,high,walk
 2402,I-A0853,combo,I-W0037,high,walk
 2403,I-A0481,constraint,,high,duet-job-3
@@ -1442,7 +1442,7 @@ problem_id,idea_id,delta,also_needs,confidence,by
 2536,I-A0027,structure,,high,duet-job-3
 2537,I-A0009,combo,I-A0643,high,walk
 2538,I-A0240,structure,,medium,duet-job-3
-2539,I-A0761,combo,I-A0643,medium,duet-job-3
+2539,I-A0761,combo,I-A0643,medium,walk
 2540,I-A0001,structure,,medium,duet-job-3
 2542,I-A0861,combo,I-A0111,high,duet-job-3
 2543,I-A0741,structure,,medium,duet-job-3
@@ -1475,7 +1475,7 @@ problem_id,idea_id,delta,also_needs,confidence,by
 2584,I-A0747,structure,,medium,duet-job-3
 2585,I-A0403,constraint,,high,duet-job-3
 2587,I-A0111,structure,,medium,duet-job-3
-2588,I-A0038,combo,I-A0643,high,duet-job-3
+2588,I-A0038,combo,I-A0643,high,walk
 2589,I-A0601,structure,,medium,duet-job-3
 2592,I-A0001,combo,I-A0111,medium,duet-job-3
 2593,I-A0111,structure,I-L0043,high,walk
@@ -3699,3 +3699,11 @@ problem_id,idea_id,delta,also_needs,confidence,by
 4068,I-L0056,combo,I-W0036|I-A0062,low,walk
 1201,I-A0071,combo,I-A0765|I-A0741,high,walk
 1621,I-A0761,structure,I-A0754,high,walk
+1641,I-A0761,structure,,high,walk
+2063,I-L0033,structure,,high,walk
+2110,I-W0015,structure,,high,walk
+2198,I-A0643,combo,I-W0003,medium,walk
+2221,I-L0028,structure,I-A0761,high,walk
+2348,I-W0015,structure,,high,walk
+2450,I-A0754,structure,,medium,walk
+2572,I-L0056,combo,I-A0809|I-A0747,high,walk

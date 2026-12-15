@@ -528,3 +528,181 @@ I-A0537,I-A0381,
 I-A0538,I-A0381|I-A0778,a state's expectation is its cost plus the probability-weighted expectations of next states
 I-A0539,I-A0538|I-A0788,when states loop the expectations form linear equations; solve them by elimination
 I-A0540,I-A0765,
+I-A0541,I-A0551|I-A0791,Each earlier state is a line; keep their lower hull and query it at the current x
+I-A0542,I-A0541|I-A0252,Segment tree over x where each node keeps the line that wins at its midpoint
+I-A0543,I-A0551|I-A0821,"Solve the middle state's best split, then recurse on halves with narrowed split ranges"
+I-A0544,I-A0463,
+I-A0545,I-A0551|I-A0012,"Transition takes the best of a sliding range of earlier states, kept in a monotonic deque"
+I-A0546,I-A0551|I-A0861,Keep a convex piecewise-linear DP function as breakpoints in heaps and shift them each step
+I-A0547,I-A0551|I-A0071,Charge lambda per use and binary search lambda until the free optimum uses exactly K
+I-A0548,I-A0543,
+I-A0549,I-A0551|I-A0820,Pack each boolean DP row into machine words and update it with shifts and ORs
+I-A0550,I-A0551,
+I-A0551,I-A0381,
+I-A0552,I-A0381|I-A0600,Memoized recursion that skips states whose bound cannot beat the best answer so far
+I-A0553,I-A0809|I-A0061,"List subset results of each half, sort one list, binary search it for each item of the other"
+I-A0554,I-A0787|I-A0381,Write the linear DP step as a matrix and raise it to the nth power
+I-A0555,I-A0554|I-A0751,Recover the shortest recurrence from early terms by fixing discrepancies modulo a prime
+I-A0556,I-A0551,
+I-A0557,I-A0551|I-A0882,Keep DP values in a segment tree so each transition is one range minimum query
+I-A0558,I-A0551|I-A0111,"Sort items so every transition goes from earlier to later, then fill the DP in that order"
+I-A0559,I-A0551|I-A0839,"Solve the left half first, then push its contributions into the right half's DP states"
+I-A0560,I-A0551|I-A0809,Encode a row's or a set's state as a bitmask and use it as a DP index
+I-A0561,,
+I-A0562,I-A0561,
+I-A0563,,
+I-A0564,I-A0563,
+I-A0565,I-A0561,
+I-A0566,I-A0565,
+I-A0567,I-A0566|I-A0562,Use each item once and skip equal items at the same depth after sorting
+I-A0568,I-A0565,
+I-A0569,I-A0561,
+I-A0570,I-A0141|I-A0561,"Add characters one at a time, allowing a close only while the prefix stays balanced"
+I-A0571,I-A0561|I-A0702,Cut off a palindromic prefix and recurse on the rest of the string
+I-A0572,I-A0579,
+I-A0573,,
+I-A0574,I-A0045,
+I-A0575,I-A0771,
+I-A0576,I-A0566,
+I-A0577,I-A0801,
+I-A0578,I-A0579,
+I-A0579,I-A0561,
+I-A0580,I-A0579|I-A0146,Split digits into operands and keep the last term so multiplication binds tighter
+I-A0581,I-A0563,
+I-A0582,I-A0581,
+I-A0583,I-A0280,
+I-A0584,I-A0583|I-A0721,Walk the trie together with the grid search so every word is looked for at once
+I-A0585,I-A0587,
+I-A0586,I-A0280,
+I-A0587,I-A0261|I-A0563,"DFS that unmarks on return, extending a simple path until it covers every vertex"
+I-A0588,I-A0363|I-A0581,Colour vertices one at a time and undo as soon as a neighbour clashes
+I-A0589,I-A0561,
+I-A0590,I-A0589,
+I-A0591,I-A0590,
+I-A0592,I-A0141|I-A0561,"Try deleting brackets, keeping the fewest deletions that leave a balanced string"
+I-A0593,I-A0280|I-A0587,Grid search with undo that counts only the walks covering every free cell
+I-A0594,I-A0563,
+I-A0595,I-A0582,
+I-A0596,I-A0563,
+I-A0597,I-A0582,
+I-A0598,I-A0581,
+I-A0599,I-A0598,
+I-A0600,I-A0561,
+I-A0601,I-A0118,
+I-A0602,I-A0853,
+I-A0603,I-A0029,
+I-A0604,I-A0111,
+I-A0605,I-A0601|I-A0062|I-A0551,Sort by end; each job's best is max of skipping it or taking it plus the last compatible job
+I-A0606,I-A0643,
+I-A0607,I-A0021,
+I-A0608,,
+I-A0609,,
+I-A0610,,
+I-A0611,I-A0627,
+I-A0612,I-A0001,
+I-A0613,I-A0111,
+I-A0614,I-A0111,
+I-A0615,I-A0030,
+I-A0616,I-A0111,
+I-A0617,I-A0111,
+I-A0618,I-A0643,
+I-A0619,I-A0617,
+I-A0620,I-A0029,
+I-A0621,I-A0625,
+I-A0622,I-A0323|I-A0632,Swap the cheapest edge crossing a cut into any best tree without raising its cost
+I-A0623,I-A0324|I-A0632,Each step adds the cheapest edge leaving the tree; an exchange shows it fits some best tree
+I-A0624,I-A0281,
+I-A0625,I-A0861,
+I-A0626,I-A0741,
+I-A0627,,
+I-A0628,I-A0627|I-A0392,Call a coin system canonical when greedy matches the DP optimum for every amount up to a bound
+I-A0629,I-A0112,
+I-A0630,I-A0155,
+I-A0631,I-A0149,
+I-A0632,,
+I-A0633,I-A0632|I-A0323,"When sets obey the exchange property, adding items by weight while independent is optimal"
+I-A0634,,
+I-A0635,I-A0366,
+I-A0636,I-A0363,
+I-A0637,I-A0608|I-A0861,"Go as far as fuel allows; when stuck, refuel from the largest station passed, kept in a max-heap"
+I-A0638,I-A0858,
+I-A0639,,
+I-A0640,I-A0039,
+I-A0641,,
+I-A0642,I-A0704|I-A0643,Use each word's sorted letters or letter counts as the key that groups it in a hash map
+I-A0643,,
+I-A0644,,
+I-A0645,I-A0022,
+I-A0646,,
+I-A0647,I-A0646,
+I-A0648,I-A0643,
+I-A0649,I-A0008,
+I-A0650,I-A0002,
+I-A0651,,
+I-A0654,I-A0674,
+I-A0655,I-A0654,
+I-A0656,I-A0063,
+I-A0657,I-A0104,
+I-A0658,I-A0641,
+I-A0659,I-A0643|I-A0021,Count where row prefix sums put edges; draw the line where the most edges line up
+I-A0660,I-A0009,
+I-A0661,I-A0662|I-A0008,"Slide a window and update its polynomial hash in constant time: drop the left character, add the right"
+I-A0662,,
+I-A0663,I-A0675,
+I-A0664,,
+I-A0665,I-A0664,
+I-A0666,I-A0675,
+I-A0667,I-A0063,
+I-A0668,I-A0960|I-A0674,"Two levels: a universal hash picks a bucket, each bucket gets its own collision-free table"
+I-A0669,I-A0670,
+I-A0670,I-A0960,
+I-A0671,I-A0960,
+I-A0672,I-A0960,
+I-A0673,I-A0960|I-A0816,"Keep the longest run of trailing zeros of hashed values per register, then average the registers"
+I-A0674,,
+I-A0675,,
+I-A0676,I-A0675,
+I-A0677,I-A0803,
+I-A0678,I-A0183,
+I-A0679,I-A0662,
+I-A0680,I-A0236,
+I-A0681,,
+I-A0682,I-A0681,
+I-A0683,I-A0681,
+I-A0684,I-A0661,
+I-A0685,I-A0681,
+I-A0686,I-A0685,
+I-A0687,I-A0682|I-A0721,"Put all patterns in a trie and add KMP-style failure links, built breadth first"
+I-A0688,I-A0111,
+I-A0689,I-A0688,
+I-A0690,I-A0734,
+I-A0691,I-A0731|I-A0734,Compress the suffix trie's single-child chains; build it online by extending with suffix links
+I-A0692,I-A0716,
+I-A0693,I-A0682,
+I-A0694,I-A0682,
+I-A0695,I-A0693,
+I-A0696,I-A0682,
+I-A0697,,
+I-A0698,I-A0688,
+I-A0699,I-A0783|I-A0681,"Write the mismatch score as sums of products, so one convolution checks every alignment"
+I-A0700,I-A0681,
+I-A0701,I-A0046,
+I-A0702,I-A0001,
+I-A0703,,
+I-A0704,I-A0643,
+I-A0705,I-A0704|I-A0008,"Slide a window the pattern's length, update letter counts and compare them with the pattern's"
+I-A0706,,
+I-A0707,,
+I-A0708,I-A0627,
+I-A0709,,
+I-A0710,,
+I-A0711,,
+I-A0712,I-A0711,
+I-A0713,,
+I-A0714,I-A0681,
+I-A0715,I-A0706,
+I-A0716,I-A0702,
+I-A0717,I-A0646,
+I-A0718,I-A0714,
+I-A0719,,
+I-A0720,I-A0702,

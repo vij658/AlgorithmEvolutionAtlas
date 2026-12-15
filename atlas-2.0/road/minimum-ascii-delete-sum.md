@@ -149,4 +149,4 @@ The common-subsequence table is the one of Wagner and Fischer for the string-to-
 
 ## The hook
 
-With the names settled, the chess club runs the halftime show. Its board is 8 by 8, and the challenge for the crowd is to stand 8 queens on it so that no two share a row, a column or a diagonal. The club also wants to know how many such boards there are, and for a 12 by 12 board too. Trying every way to place 8 queens on 64 squares means 4,426,165,368 boards. Placing one queen a row and taking a step back when a row has no safe square should need far fewer. How few?
+With the names settled, the halftime show has two puzzles. The chess club wants every way to stand queens on its board so that none attack, written out board by board, where stop 67 only counted the guards. The newspaper's puzzle page wants its Sudoku filled: nine rows, nine columns and nine boxes of three by three, each holding the digits 1 to 9 once. One Sudoku, built to defeat a solver that fills the cells in reading order, takes 69,175,316 digits placed that way. Can the guards' tables of what is taken, and a better choice of which cell to fill next, cut that down?

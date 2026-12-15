@@ -1,0 +1,28 @@
+idea_id,a_needs,a_glue,b_needs,b_glue
+I-A0029,I-A0027,,I-A0027|I-A0111,sort start and end events by time and keep a running count of open meetings
+I-A0032,I-A0030,,I-A0019,
+I-A0036,I-A0029|I-A0861,A max-heap of active heights during the sweep gives the outline height at each event,I-A0029|I-A0872,at each event report the tallest active height from a max-heap with lazy removal
+I-A0038,I-A0021,,I-A0021|I-A0803,XOR undoes itself so two prefix values XORed give the range in between
+I-A0042,,,I-A0041,
+I-A0046,,,I-A0001,
+I-A0063,I-A0062,,I-A0061,
+I-A0071,I-A0061,,I-A0062,
+I-A0078,I-A0062,,I-A0062|I-A0001,find the insertion point then widen a window toward whichever side is closer
+I-A0079,I-A0061,,I-A0071,
+I-A0084,,,I-A0019,
+I-A0086,I-A0085,,I-A0085|I-A0001,partition with two pointers moving inward and swapping each misplaced pair
+I-A0097,,,I-A0084,
+I-A0098,I-A0046,,I-A0046|I-A0083,flip the largest remaining item to the top then flip it down into place
+I-A0110,I-A0861,,I-A0019|I-A0861,hold each array's next item in a min-heap and keep popping the smallest
+I-A0113,I-A0643,,I-A0643|I-A0111,count each character then sort the characters by count from high to low
+I-A0116,I-A0111,,I-A0090,
+I-A0117,,,I-A0032,
+I-A0120,,,I-A0096,
+I-A0122,,,I-A0121,
+I-A0128,,,I-A0002,
+I-A0131,I-A0084|I-A0127|I-A0129,Split at the middle found by slow and fast pointers then sort each half and relink them with a list merge,I-A0084|I-A0127,split at the middle found by slow and fast pointers then merge the sorted halves
+I-A0140,,,I-A0261,
+I-A0167,I-A0387|I-A0012,Each score is its value plus the best of the previous K scores read from a monotonic deque,I-A0012,
+I-A0178,I-A0161,,I-A0277,
+I-A0179,I-A0161,,I-A0277,
+I-A0180,I-A0161,,I-A0277,

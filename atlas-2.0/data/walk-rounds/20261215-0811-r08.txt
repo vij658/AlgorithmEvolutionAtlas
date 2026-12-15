@@ -1,0 +1,14 @@
+MEANS I-A0528 | The number of ways to split n labelled items into k non-empty unlabelled groups, built by placing the last item in an old group or a new one.
+KIND I-A0528 | technique
+PROBLEM 3250 | I-L0056 | combo | I-A0021 | high | a table over (place, value of the rising array) where allowed previous values form a prefix, read from running sums
+PROBLEM 3251 | I-L0056 | combo | I-A0021, I-A0766 | high | the same table with running sums over larger values; the count also has a closed form by stars and bars after removing forced rises
+PROBLEM 3267 | I-A0643 | combo | I-W0003 | high | for each number, list every value up to two digit swaps away, padded to equal length, and count earlier numbers that match
+PROBLEM 3272 | I-W0027 | combo | I-A0643, I-A0761 | high | build every palindrome of n digits divisible by k, keep each digit multiset once, and count its arrangements without a leading zero
+PROBLEM 3299 | I-L0056 | combo | I-A0643 | medium | title only (premium): for each value, count and sum the consecutive chains ending there from the chains ending at the value one away
+PROBLEM 3317 | I-A0528 | combo | I-A0754 | high | count ways to fill exactly j stages with n performers using Stirling-style counts, times the ordering of stages and y to the j for the scores
+PROBLEM 3343 | I-L0056 | combo | I-A0751 | high | a table over digits counts ways to send some of each digit to the even places with half the total sum, times the ways to order each side
+PROBLEM 3352 | I-A0522 | combo | I-A0801 | high | count numbers below n with each possible number of set bits, bit by bit, and keep the counts that reduce to 1 within k steps
+PROBLEM 3395 | I-A0643 | combo | I-A0761 | high | fix the middle; counts of each value on the left and right decide by binomial choices how many picks make the middle the unique mode
+PROBLEM 3416 | I-A0643 | combo | I-A0021 | medium | title only (premium): the same as version I with larger inputs, so the per-value sums are kept as running totals
+PROBLEM 3426 | I-A0761 | structure | I-L0033 | high | each pair of cells appears in the same number of arrangements, a binomial coefficient, so add all pair distances and multiply
+PROBLEM 3470 | I-L0056 | structure | I-L0033 | medium | build the k-th alternating permutation place by place, counting how many completions each choice allows with factorials of the odd and even values left

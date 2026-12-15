@@ -526,7 +526,7 @@ I-A0524,Numbers at most N from digit set,technique,7,Dynamic Programming,Countin
 I-A0525,Count integers by digit sum,technique,7,Dynamic Programming,Counting & Probability DP,D03:A1000-0525,I-A0522,,,"Count the numbers up to a limit whose digits add to a given sum: go digit by digit, carrying the sum so far and whether the prefix still equals the limit's."
 I-A0526,Tiling a 2xn board,problem,7,Dynamic Programming,Counting & Probability DP,D03:A1000-0526,I-A0382,,,"Count the ways to tile a 2 by n board: the last column is one upright tile or the last two hold two flat ones, so the count follows a stairs-like rule."
 I-A0527,Catalan counting,technique,7,Dynamic Programming,Counting & Probability DP,D03:A1000-0527,I-A0381,,,"Count the ways to split a sequence into a first block and the rest, where both sides are counted the same way: the Catalan numbers, each the sum of products of two earlier ones."
-I-A0528,Stirling numbers,unknown,7,Dynamic Programming,Counting & Probability DP,D03:A1000-0528,I-A0761,,,
+I-A0528,Stirling numbers,technique,7,Dynamic Programming,Counting & Probability DP,D03:A1000-0528,I-A0761,,,"The number of ways to split n labelled items into k non-empty unlabelled groups, built by placing the last item in an old group or a new one."
 I-A0529,Partition numbers,unknown,7,Dynamic Programming,Counting & Probability DP,D03:A1000-0529,I-A0393,,,
 I-A0530,Derangements,unknown,7,Dynamic Programming,Counting & Probability DP,D03:A1000-0530,I-A0381,,,
 I-A0531,Bell numbers,unknown,7,Dynamic Programming,Counting & Probability DP,D03:A1000-0531,I-A0528,,,

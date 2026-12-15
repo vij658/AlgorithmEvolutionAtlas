@@ -3,35 +3,23 @@
 Written by the tools at the end of every Duet session, facts only. The lead's own notes are in `duet/LEAD-NOTES.md`.
 If the lead is away, Duet carries on from its own newest branch (a chain) and never pushes `atlas-2-0` or `main`; the lead folds the chain when it is back.
 
-Updated: 2026-12-15 17:51 UTC by `duet-job-7-20261215-1745`.
+Updated: 2026-12-15 18:36 UTC by `duet-job-7-20261215-1827`.
 
 <!-- road -->
 ## The road
 
-- 181 of 407 stops have a chapter; 226 to go. This session: +6 chapters.
-- Next stop: `articulation-points`. Start again with `python3 -I tools/road.py start`; it continues from the newest branch below if the lead has not folded it.
+- 199 of 407 stops have a chapter; 208 to go. This session: +6 chapters.
+- Next stop: `reverse-pairs`. Start again with `python3 -I tools/road.py start`; it continues from the newest branch below if the lead has not folded it.
 
 ### Branches the lead has not folded yet (oldest first; the newest holds all the ones before it)
 
-- `duet-job-7-20261215-1436`
-- `duet-job-7-20261215-1505`
-- `duet-job-7-20261215-1518`
-- `duet-job-7-20261215-1529`
-- `duet-job-7-20261215-1540`
-- `duet-job-7-20261215-1548`
-- `duet-job-7-20261215-1558`
-- `duet-job-7-20261215-1610`
-- `duet-job-7-20261215-1623`
-- `duet-job-7-20261215-1636`
-- `duet-job-7-20261215-1648`
-- `duet-job-7-20261215-1700`
-- `duet-job-7-20261215-1715`
-- `duet-job-7-20261215-1729`
-- `duet-job-7-20261215-1745`
+- `duet-job-7-20261215-1756`
+- `duet-job-7-20261215-1810`
+- `duet-job-7-20261215-1827`
 
 ### For the lead when it is back
 
-1. `python3 -I tools/check_job.py 7 origin/atlas-2-0 origin/duet-job-7-20261215-1745 --fetch`, then fold with `git merge --no-ff`.
+1. `python3 -I tools/check_job.py 7 origin/atlas-2-0 origin/duet-job-7-20261215-1827 --fetch`, then fold with `git merge --no-ff`.
 2. Compile every new chapter: `python3 -I tools/road.py check`. List failures in `data/road-fixes.csv` (slug, errors); Duet fixes them first.
 3. The doubts are in the "Least sure of" tables of `duet/reports/job-7-*.md`.
 <!-- /road -->

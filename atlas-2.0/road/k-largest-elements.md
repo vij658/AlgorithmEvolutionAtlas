@@ -210,4 +210,4 @@ Keeping a heap of k items with the weakest on top, to hold the k best of a long 
 
 ## The hook
 
-At two in the morning the volunteers go home in the charity's minibus. It runs once along the 40-kilometre ring road with twelve seats, and 3,000 volunteers have booked a ride, each from one kilometre mark to another. The driver wants to know before setting off whether there is any stretch of road where more than twelve people would be on board at once. Adding each booking to every kilometre it covers would work, but is there a way to touch only the two ends of each booking?
+At two in the morning the volunteers go home on the charity's coach. It drives once round the ring road, calling at 80 stops after the studio, with fifty seats, and 110 groups of volunteers have booked, each from one stop to a later one. Before setting off the driver wants to know whether, anywhere along the way, more than fifty people would be on board at once. Adding each group to every stop of its ride would work, but does every stop really have to be touched?

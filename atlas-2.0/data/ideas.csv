@@ -786,7 +786,7 @@ I-A0784,Number theoretic transform,technique,12,Math & Number Theory,Numerical &
 I-A0785,Karatsuba multiplication,unknown,12,Math & Number Theory,Numerical & Geometry,D03:A1000-0785,,,,
 I-A0786,Strassen matrix multiply,unknown,12,Math & Number Theory,Numerical & Geometry,D03:A1000-0786,,,,
 I-A0787,Matrix exponentiation,technique,12,Math & Number Theory,Numerical & Geometry,D03:A1000-0787,I-A0753|I-L0003|I-L0001,"treat one step of a linear rule as a square table of numbers; multiplying two such tables (sums of products) chains steps, and squaring and multiplying by the bits of n does n steps in about log n products",,Run a fixed linear step n times in about log n work by writing the step as a matrix and raising it to the n-th power by repeated squaring.
-I-A0788,Gaussian elimination,unknown,12,Math & Number Theory,Numerical & Geometry,D03:A1000-0788,,,,
+I-A0788,Gaussian elimination,technique,12,Math & Number Theory,Numerical & Geometry,D03:A1000-0788,I-L0002|I-L0003|I-L0011|I-L0044,"Clear one column at a time: pick a pivot row, subtract multiples of it from every other row, and repeat on the next column.",,Solve a grid of linear equations by clearing one column at a time with a pivot row until each unknown can be read off; the same steps work with xor in place of subtraction.
 I-A0789,Simpson integration,unknown,12,Math & Number Theory,Numerical & Geometry,D03:A1000-0789,,,,
 I-A0790,Convex hull (Graham scan),unknown,12,Math & Number Theory,Numerical & Geometry,D03:A1000-0790,,,,
 I-A0791,Andrew monotone chain,unknown,12,Math & Number Theory,Numerical & Geometry,D03:A1000-0791,,,,

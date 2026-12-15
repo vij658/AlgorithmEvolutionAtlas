@@ -1,0 +1,15 @@
+DECOMPOSE I-A0788 | I-L0002 I-L0003 I-L0011 I-L0044 | Clear one column at a time: pick a pivot row, subtract multiples of it from every other row, and repeat on the next column.
+MEANS I-A0788 | Solve a grid of linear equations by clearing one column at a time with a pivot row until each unknown can be read off; the same steps work with xor in place of subtraction.
+KIND I-A0788 | technique
+PROBLEM 3534 | I-A0222 | structure | I-W0036 I-A0001 | low | reasoned from title and tags: sort, find each node's farthest reach with two pointers, then jump in powers of two to count steps
+PROBLEM 3547 | I-A0264 | combo | I-W0031 I-W0036 | low | reasoned from title and tags: each component is a path or cycle; give the largest values to the middle of each, greedily
+PROBLEM 3600 | I-A0323 | combo | I-A0071 I-A0321 | low | reasoned from title and tags: binary search the stability and test with Kruskal, spending upgrades on the weakest needed edges
+PROBLEM 3605 | I-A0071 | combo | I-A0886 I-A0741 | low | reasoned from title and tags: binary search the length, find stretches with gcd above 1 from a sparse table of gcds
+PROBLEM 3630 | I-A0788 | combo | I-W0030 I-L0008 | low | reasoned from title and tags: try every set for the AND part, then pick the best xor split of the rest with an xor basis
+PROBLEM 3681 | I-A0788 | structure | I-L0008 I-A0042 | medium | reasoned from title and tags: build an xor basis of the numbers, then greedily take each basis row that raises the total
+PROBLEM 3710 | I-A0071 | combo | I-A0268 I-W0025 | low | reasoned from title and tags: binary search the distance, join pairs closer than it, and check the graph splits into two sides
+PROBLEM 3734 | I-A0045 | combo | I-W0035 I-A0643 | low | reasoned from title and tags: build the half from letter counts and find the next arrangement of the half above the target
+PROBLEM 3785 | I-A0643 | combo | I-A0054 | low | reasoned from title and tags: count values that clash with their forbidden value, then pair clashes using the most common value bound
+PROBLEM 3806 | I-W0030 | combo | I-W0036 I-L0008 | low | reasoned from title and tags: build the answer bit by bit from the top, keeping a bit when raising enough numbers to it fits the budget
+PROBLEM 3812 | I-A0183 | constraint | I-L0026 I-L0008 | low | reasoned from title and tags: work up from the leaves, toggling the edge to a parent when the child's parity is still wrong
+PROBLEM 3816 | I-A0156 | constraint | I-A0643 | low | reasoned from title and tags: a stack of letters popped when a larger one appears again later, with the rule on duplicates changed

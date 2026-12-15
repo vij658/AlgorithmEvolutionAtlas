@@ -500,7 +500,7 @@ I-A0498,Sum over subsets (SOS DP),unknown,7,Dynamic Programming,Bitmask DP,D03:A
 I-A0499,Counting set bit transitions,unknown,7,Dynamic Programming,Bitmask DP,D03:A1000-0499,I-A0809,,,
 I-A0500,Stickers to spell word,problem,7,Dynamic Programming,Bitmask DP,D03:A1000-0500,I-A0809|I-A0381,memo over the mask of target letters still missing and try stickers that cover the first one,,
 I-A0501,Stock buy-sell I,problem,7,Dynamic Programming,State Machine & Game DP,D03:A1000-0501,I-W0029|I-L0002,"each later price is paired with the lowest earlier price, and their difference is the profit",,"One buy then one later sell: keep the lowest price seen so far and, at each day, the best of today's price minus that lowest price."
-I-A0502,Stock with cooldown,unknown,7,Dynamic Programming,State Machine & Game DP,D03:A1000-0502,I-A0506,,,
+I-A0502,Stock with cooldown,problem,7,Dynamic Programming,State Machine & Game DP,D03:A1000-0502,I-A0506,,,"Buy and sell as often as you like but rest one day after each sale: track the best money while holding, just sold, and resting."
 I-A0503,Stock with fee,unknown,7,Dynamic Programming,State Machine & Game DP,D03:A1000-0503,I-A0506,,,
 I-A0504,Stock with at most K transactions,problem,7,Dynamic Programming,State Machine & Game DP,D03:A1000-0504,I-A0505,,,"Buy and sell with at most k trades: keep the best money for each trade count while holding and while not holding, updated day by day."
 I-A0505,Stock with two transactions,unknown,7,Dynamic Programming,State Machine & Game DP,D03:A1000-0505,I-A0501,,,
@@ -544,7 +544,7 @@ I-A0542,Li Chao tree,unknown,7,Dynamic Programming,DP Optimization Tricks,D03:A1
 I-A0543,Divide and conquer optimization,unknown,7,Dynamic Programming,DP Optimization Tricks,D03:A1000-0543,,,,
 I-A0544,Knuth optimization,unknown,7,Dynamic Programming,DP Optimization Tricks,D03:A1000-0544,,,,
 I-A0545,Monotone queue optimization,technique,7,Dynamic Programming,DP Optimization Tricks,D03:A1000-0545,I-L0056|I-A0012,the best earlier entry within a moving range of the table is kept in a deque of falling or rising values,,Speed up a table where each entry takes the best of the entries in a sliding range behind it: keep those candidates in an ordered deque so each step costs about one.
-I-A0546,Slope trick,unknown,7,Dynamic Programming,DP Optimization Tricks,D03:A1000-0546,,,,
+I-A0546,Slope trick,technique,7,Dynamic Programming,DP Optimization Tricks,D03:A1000-0546,I-W0037|I-L0056,"the table over values is a convex broken line, so keep only its bend points in priority queues and shift them as each item arrives",,"Run a DP whose cost over values is a convex broken line by storing only its bend points in heaps, so each item updates the whole line in about log n steps."
 I-A0547,Aliens trick (lambda optimization),unknown,7,Dynamic Programming,DP Optimization Tricks,D03:A1000-0547,,,,
 I-A0548,SMAWK,unknown,7,Dynamic Programming,DP Optimization Tricks,D03:A1000-0548,,,,
 I-A0549,Bitset DP,technique,7,Dynamic Programming,DP Optimization Tricks,D03:A1000-0549,I-W0030|I-L0056,"a table row of yes-or-no answers is packed into bits, so one shift or and updates the whole row at once",,"Store a DP row of yes-or-no answers as bits, so word-wide bit operations update many entries in one step."

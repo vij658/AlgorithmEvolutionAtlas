@@ -317,6 +317,8 @@ public class Layer2 {
             if ((e & 1) == 1) result = Layer2.matMul(result, sq, m);
         return result;
     }
+    // For a real base: a negative exponent is one over the positive power.
+    public static double power(double base, long exp) { return exp < 0 ? 1 / Layer1.pow(base, -exp) : Layer1.pow(base, exp); }
     public static long fibMod(long n, long m) { return Layer2.matPow(new long[][]{{1, 1}, {1, 0}}, n, m)[0][1]; }
 
     // @block I-A0781 Newton's square root
@@ -1248,6 +1250,8 @@ public class Layer2 {
         assert Arrays.equals(chanceAsFraction(6, 8), new long[]{3, 4});
         assert matMul(new long[][]{{1, 2}}, new long[][]{{3}, {4}}, 100)[0][0] == 11;
         assert matPow(new long[][]{{1, 1}, {1, 0}}, 10, 1_000_000_007L)[0][1] == 55;
+        assert power(2.0, -2) == 0.25;
+        assert power(2.0, 10) == 1024.0;
         assert fibMod(90, 1_000_000_007L) == 2880067194370816120L % 1_000_000_007L;
         assert Layer0.close(sqrtNewton(2), Math.sqrt(2), 1e-9);
         assert sqrtNewton(0) == 0;

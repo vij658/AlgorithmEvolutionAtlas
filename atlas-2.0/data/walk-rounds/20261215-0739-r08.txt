@@ -1,0 +1,12 @@
+PROBLEM 882 | I-A0281 | constraint | I-L0002 | high | Dijkstra over the real nodes; each edge adds the new nodes reached from its two ends, capped at how many it holds
+PROBLEM 1263 | I-A0298 | constraint | I-L0044 | high | search over box place and the side the player stands on, checking by a second search that the player can walk there
+PROBLEM 1293 | I-A0298 | constraint | I-L0044 | high | BFS over cell and walls still allowed to break
+PROBLEM 1368 | I-A0288 | anchor | I-L0044 | high | following a cell's arrow costs nothing and turning costs one, so a deque search finds the cheapest route
+PROBLEM 1928 | I-A0298 | constraint | | high | Dijkstra on fees over city and time used, dropping routes past the time limit
+PROBLEM 2045 | I-A0277 | constraint | I-L0004 | high | BFS that keeps the first and second arrival at each node; the time follows the green and red signal cycle
+PROBLEM 2203 | I-A0281 | combo | | high | Dijkstra from each start and backward from the end; the best meeting node adds the three distances
+PROBLEM 2290 | I-A0288 | structure | I-L0044 | high | an empty cell costs nothing and an obstacle costs one, so a deque search gives the fewest removals
+PROBLEM 2577 | I-A0282 | constraint | I-L0026 | high | Dijkstra on arrival times; waiting means stepping back and forth, so a late cell is entered at a time of the right parity
+PROBLEM 2642 | I-A0281 | structure | | high | keep the edge lists and run Dijkstra for each shortest-path query
+PROBLEM 2699 | I-A0281 | constraint | | medium | Dijkstra once with the unknown edges at one, then again raising each unknown edge just enough to make the target distance exact
+PROBLEM 2714 | I-A0298 | constraint | | medium | title only (premium): Dijkstra over node and number of free hops used

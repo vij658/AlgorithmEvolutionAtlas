@@ -1,0 +1,12 @@
+PROBLEM 3569 | I-A0252 | combo | I-A0744, I-W0039 | medium | a segment tree over split points with range add; each prime's first and last positions, kept in a sorted set per prime, decide which split points it counts for twice
+PROBLEM 3589 | I-A0009 | combo | I-A0012, I-A0744 | high | a sliding window that keeps the largest and smallest primes inside with monotonic deques and needs at least two primes
+PROBLEM 3610 | I-A0402 | combo | I-A0744 | medium | title only (premium): the fewest primes summing to the target, as an unbounded knapsack over the sieved primes
+PROBLEM 3618 | I-A0744 | structure | I-L0033 | high | mark the prime indices with a sieve, add the two sides in one pass, and take the absolute gap
+PROBLEM 3629 | I-A0161 | combo | I-A0744 | high | a breadth-first search over indices, where a prime value also lets you jump to every index whose value it divides, used once per prime
+PROBLEM 3669 | I-W0027 | combo | I-L0004 | high | backtrack over divisors in order to pick k factors, keeping the split with the smallest gap between largest and smallest
+PROBLEM 3765 | I-A0747 | structure | I-L0033 | medium | known from the title and tags: test every prefix and suffix of the number's digits for primality by trial
+PROBLEM 3770 | I-A0744 | combo | I-A0021, I-A0062 | medium | sieve primes, build running sums of consecutive primes from the first, and find the largest such sum that is prime and within the limit
+PROBLEM 3896 | I-A0744 | combo | I-A0062 | low | new problem known only from its title and tags: sieved primes with a binary search for the range
+PROBLEM 3901 | I-A0643 | combo | I-A0741 | low | new problem known only from its title and tags: counts of values by divisibility answer each query
+PROBLEM 3918 | I-A0744 | combo | I-A0021 | low | new problem known only from its title and tags: sieve, then running sums of primes give the sum between a number and its reverse
+PROBLEM 3927 | I-A0744 | structure | I-L0043 | low | new problem known only from its title and tags: walk over multiples to find, for each value, the smallest divisor present

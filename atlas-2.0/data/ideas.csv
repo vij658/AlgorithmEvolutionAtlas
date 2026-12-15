@@ -469,7 +469,7 @@ I-A0467,Palindrome removal,problem,7,Dynamic Programming,Interval DP,D03:A1000-0
 I-A0468,Guess number higher or lower II,problem,7,Dynamic Programming,Interval DP,D03:A1000-0468,I-A0461|I-A0514,for each range try every guess and pay for the worse side then keep the cheapest guess,,
 I-A0469,Stone game,problem,7,Dynamic Programming,Interval DP,D03:A1000-0469,I-A0470,,,"Two players take stones from either end of a row of piles; with an even count of piles the first player can always win, and the interval game confirms it."
 I-A0470,Predict the winner,problem,7,Dynamic Programming,Interval DP,D03:A1000-0470,I-A0461|I-A0514,best score lead on a range: take either end minus the opponent's best lead on the rest,,"Two players take numbers from either end of a row; for each stretch keep the best lead the player to move can get, so the first player wins when the whole row gives a lead of zero or more."
-I-A0471,Minimum score triangulation,unknown,7,Dynamic Programming,Interval DP,D03:A1000-0471,I-A0478,,,
+I-A0471,Minimum score triangulation,problem,7,Dynamic Programming,Interval DP,D03:A1000-0471,I-A0478,,,"The cheapest way to cut a convex polygon into triangles: a table over stretches of corners, each trying every third corner for the triangle on its base."
 I-A0472,Boolean parenthesization,unknown,7,Dynamic Programming,Interval DP,D03:A1000-0472,I-A0461,,,
 I-A0473,Cutting sticks,problem,7,Dynamic Programming,Interval DP,D03:A1000-0473,I-A0461,,,"Cut a stick at given marks where each cut costs the current length: a table over pairs of marks, trying each mark between them as the first cut."
 I-A0474,Zuma game,problem,7,Dynamic Programming,Interval DP,D03:A1000-0474,I-A0461,,,

@@ -1,0 +1,13 @@
+# Duet walk session 6, round 2: counting tables kept up to date, and partners found by remainder
+PROBLEM 2598 | I-A0643 | constraint | I-L0030 I-L0042 | high | adding or taking the value never changes a number's remainder, so count each remainder (made non-negative) and the answer is the first x whose remainder class runs out
+PROBLEM 2657 | I-A0643 | constraint | I-L0033 | high | walk both rows together counting values; each time a value's count reaches two it is now in both prefixes, so the running common count goes up by one
+PROBLEM 2671 | I-A0643 | constraint | I-A0654 | high | keep two tables, value to count and count to how many values have it, and update both on every add and delete so the frequency question is one lookup
+PROBLEM 2768 | I-A0643 | structure | I-A0654 I-L0002 | high | each black cell lies in at most four 2 by 2 blocks, so count blocks by their top-left corner in a table, and the blocks with no black cell are the total minus the rest
+PROBLEM 2840 | I-A0704 | constraint | I-L0026 | high | swaps keep a letter on places of the same parity, so the letters on even places must match as counts, and so must those on odd places
+PROBLEM 2857 | I-A0641 | constraint | I-L0008 I-L0001 | high | k is small, so for each point try every split of k into an x part and a y part and look up the partner point built by xor in a table of earlier points
+PROBLEM 2898 | I-A0643 | constraint | I-A0654 I-L0002 I-L0042 | medium | title only (premium): read as picking days where price minus index is the same, so add the prices into a table keyed by that difference and keep the largest total
+PROBLEM 2964 | I-A0641 | combo | I-W0003 I-L0030 | medium | title only (premium): for every pair j before k, look up how many earlier items have the remainder that makes the three sum to a multiple of d
+PROBLEM 3039 | I-A0643 | constraint | I-L0042 I-L0032 | high | the last operation removes exactly the letters with the highest count, and they stand in the order of their last appearance
+PROBLEM 3137 | I-A0643 | structure | I-A0654 I-L0042 I-L0004 | high | cut the word into pieces of length k, count the pieces in a table, and change every piece that is not the most common one
+PROBLEM 3160 | I-A0643 | constraint | I-A0654 | high | keep each ball's colour and each colour's ball count; a colour joins the distinct count when its count rises from zero and leaves when it falls back to zero
+PROBLEM 3185 | I-A0641 | constraint | I-L0030 I-L0043 | high | two hours make whole days when their remainders by 24 add to 0 or 24, so before counting each hour look up how many earlier hours have the partner remainder

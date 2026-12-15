@@ -630,7 +630,7 @@ I-A0628,Canonical coin systems,unknown,9,Greedy,Greedy Structures & Proofs,D03:A
 I-A0629,Largest number greedy,unknown,9,Greedy,Greedy Structures & Proofs,D03:A1000-0629,,,,
 I-A0630,Remove K digits greedy,unknown,9,Greedy,Greedy Structures & Proofs,D03:A1000-0630,,,,
 I-A0631,Monotone stack greedy,unknown,9,Greedy,Greedy Structures & Proofs,D03:A1000-0631,,,,
-I-A0632,Exchange argument,unknown,9,Greedy,Greedy Structures & Proofs,D03:A1000-0632,,,,
+I-A0632,Exchange argument,technique,9,Greedy,Greedy Structures & Proofs,D03:A1000-0632,I-W0036|I-L0046|I-L0005|I-L0022,"Show that swapping two neighbours that break the rule never makes things better, so the order sorted by that rule is best.",,"Prove a greedy order is best by showing that swapping any two neighbours that break the order never helps, then sort by that rule."
 I-A0633,Matroid greedy,unknown,9,Greedy,Greedy Structures & Proofs,D03:A1000-0633,,,,
 I-A0634,Set cover approximation,unknown,9,Greedy,Greedy Structures & Proofs,D03:A1000-0634,,,,
 I-A0635,Vertex cover 2-approximation,unknown,9,Greedy,Greedy Structures & Proofs,D03:A1000-0635,,,,
@@ -951,7 +951,7 @@ I-A0949,Randomized Miller-Rabin,unknown,18,Randomized Algorithms,Randomized Tech
 I-A0950,Freivalds matrix check,unknown,18,Randomized Algorithms,Randomized Techniques,D03:A1000-0950,,,,
 I-A0951,Skip list random levels,unknown,18,Randomized Algorithms,Randomized Techniques,D03:A1000-0951,,,,
 I-A0952,Treap random priorities,unknown,18,Randomized Algorithms,Randomized Techniques,D03:A1000-0952,,,,
-I-A0953,Rejection sampling,unknown,18,Randomized Algorithms,Randomized Techniques,D03:A1000-0953,,,,
+I-A0953,Rejection sampling,technique,18,Randomized Algorithms,Randomized Techniques,D03:A1000-0953,I-L0011|I-L0009|I-L0004,"Draw from a range you can make evenly, and when the draw falls outside the wanted part, throw it away and draw again.",,"Get an even choice over an awkward set by drawing evenly from a bigger, easy set and retrying whenever the draw lands outside the set you want."
 I-A0954,Alias method,unknown,18,Randomized Algorithms,Randomized Techniques,D03:A1000-0954,,,,
 I-A0955,Random walk,unknown,18,Randomized Algorithms,Randomized Techniques,D03:A1000-0955,,,,
 I-A0956,Simulated annealing,unknown,18,Randomized Algorithms,Randomized Techniques,D03:A1000-0956,,,,

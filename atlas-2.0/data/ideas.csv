@@ -36,7 +36,7 @@ I-A0034,Minimum arrows to burst balloons,unknown,1,Array Manipulation,Prefix Sum
 I-A0035,Employee free time,problem,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0035,I-A0030,,,
 I-A0036,Skyline sweep line,unknown,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0036,I-A0029|I-A0872,at each event report the tallest active height from a max-heap with lazy removal,,
 I-A0037,Prefix product excluding self,technique,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0037,I-L0033|I-L0003|I-L0015,write the running product into each box before multiplying in that box's own item,,"Store at every place the product of everything strictly before it, built in one pass by multiplying in each item after it is used."
-I-A0038,Prefix XOR queries,unknown,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0038,I-A0021|I-A0803,XOR undoes itself so two prefix values XORed give the range in between,,
+I-A0038,Prefix XOR queries,technique,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0038,I-A0021|I-A0803,XOR undoes itself so two prefix values XORed give the range in between,,Answer xor over any stretch from a table of running xors: xoring the value up to its end with the value just before it leaves only the stretch.
 I-A0039,Running max/min arrays,unknown,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0039,,,,
 I-A0040,Maximum subarray (Kadane),technique,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0040,I-L0042|I-L0025,"the running sum is dropped and restarted whenever it falls below zero, and the running best keeps the largest it reached",,Find the largest sum of a stretch in one pass: the best sum ending here is the item alone or the item added to the best ending just before; keep the overall best.
 I-A0041,Cyclic sort,unknown,1,Array Manipulation,In-place & Matrix,D03:A1000-0041,,,,
@@ -45,7 +45,7 @@ I-A0043,Find duplicate via Floyd cycle,unknown,1,Array Manipulation,In-place & M
 I-A0044,Array rotation by reversal,technique,1,Array Manipulation,In-place & Matrix,D03:A1000-0044,I-A0046,,,"Rotate a row by k places in place: reverse the whole row, then reverse the first k items and the rest separately."
 I-A0045,Next permutation,problem,1,Array Manipulation,In-place & Matrix,D03:A1000-0045,I-A0046,,,
 I-A0046,Reverse in place,technique,1,Array Manipulation,In-place & Matrix,D03:A1000-0046,I-A0001|I-L0046,"swap the items under the two fingers, then move both fingers one step inward",,Reverse a row without a second row by swapping the two ends and moving both fingers inward until they meet.
-I-A0047,Spiral matrix traversal,unknown,1,Array Manipulation,In-place & Matrix,D03:A1000-0047,,,,
+I-A0047,Spiral matrix traversal,technique,1,Array Manipulation,In-place & Matrix,D03:A1000-0047,I-L0044|I-L0045|I-L0028,"four walks around the edge, then the top, bottom, left and right limits each move one step inward",,"Visit a grid ring by ring from the outside in: walk the top row, the right column, the bottom row and the left column, then step every border in by one."
 I-A0048,Rotate image in place,technique,1,Array Manipulation,In-place & Matrix,D03:A1000-0048,I-A0046|I-L0044|I-L0046,"swap each cell with its mirror across the main diagonal, then reverse every row",,"Turn a square grid a quarter turn in place: swap every cell across the main diagonal, then reverse each row."
 I-A0049,Set matrix zeroes,problem,1,Array Manipulation,In-place & Matrix,D03:A1000-0049,,,,
 I-A0050,Diagonal traversal,technique,1,Array Manipulation,In-place & Matrix,D03:A1000-0050,I-L0044|I-L0045|I-L0026,row plus column names the diagonal; whether that sum is even or odd sets the direction,,"Visit a grid one diagonal at a time: every box on a diagonal has the same row plus column, and the direction can flip from one diagonal to the next."
@@ -801,7 +801,7 @@ I-A0799,Voronoi diagram (Fortune),unknown,12,Math & Number Theory,Numerical & Ge
 I-A0800,Delaunay triangulation,unknown,12,Math & Number Theory,Numerical & Geometry,D03:A1000-0800,,,,
 I-A0801,Count set bits (Kernighan),unknown,13,Bit Manipulation,Bit Tricks,D03:A1000-0801,,,,
 I-A0802,Power of two check,unknown,13,Bit Manipulation,Bit Tricks,D03:A1000-0802,,,,
-I-A0803,Single number via XOR,unknown,13,Bit Manipulation,Bit Tricks,D03:A1000-0803,,,,
+I-A0803,Single number via XOR,technique,13,Bit Manipulation,Bit Tricks,D03:A1000-0803,I-L0008|I-L0020|I-L0033,"a value xored with itself is zero and xor can be regrouped, so in one pass every pair cancels",,Find the one item without a partner by xoring every item together: equal pairs cancel to zero and only the lone item is left.
 I-A0804,Single number II,problem,13,Bit Manipulation,Bit Tricks,D03:A1000-0804,,,,
 I-A0805,Single number III,problem,13,Bit Manipulation,Bit Tricks,D03:A1000-0805,,,,
 I-A0806,Missing number via XOR,unknown,13,Bit Manipulation,Bit Tricks,D03:A1000-0806,,,,

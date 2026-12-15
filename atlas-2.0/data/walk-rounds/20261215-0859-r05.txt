@@ -1,0 +1,17 @@
+MEANS I-A0206 | The next larger value after a node in a search tree: the leftmost node of its right part, or else the last ancestor reached by going left.
+KIND I-A0206 | problem
+DECOMPOSE I-A0578 | I-W0027 I-L0037 | Choose the first two numbers by trying every split, then check that each next part is the sum of the two before it.
+MEANS I-A0578 | Whether a digit string splits into numbers where each is the sum of the two before it: try the first two parts, then the rest is forced.
+KIND I-A0578 | problem
+PROBLEM 260 | I-A0803 | constraint | I-L0008 | high | xor everything to get the two lone values' xor, then split the values by its lowest set bit and xor each group
+PROBLEM 277 | I-L0033 | constraint | I-L0012 | medium | title only (premium): one pass keeps a single candidate, then a second pass checks it against everyone
+PROBLEM 280 | I-L0033 | anchor | I-L0046 I-L0026 | medium | title only (premium): one pass swapping a neighbour pair whenever it breaks the up-down pattern for its place
+PROBLEM 281 | I-W0006 | anchor | I-L0045 | medium | title only (premium): a queue of list fingers; take from the front one and put it back if it has more
+PROBLEM 285 | I-A0206 | anchor | I-L0005 | medium | title only (premium): walk down from the root, remembering the last node where you went left
+PROBLEM 298 | I-A0182 | constraint | I-L0042 | medium | title only (premium): carry the current run length down, growing it when a child is one more than its parent, keeping the best
+PROBLEM 306 | I-A0578 | anchor | I-L0037 | high | try every length for the first two parts and check the rest follows by string addition
+PROBLEM 311 | I-L0044 | combo | I-L0003 I-L0012 | medium | title only (premium): multiply grid by grid but skip every zero entry of the first one
+PROBLEM 319 | I-W0002 | anchor | I-L0026 | high | a bulb ends on when it has an odd count of divisors, which only squares have; count squares up to n
+PROBLEM 325 | I-A0023 | constraint | I-A0654 | medium | title only (premium): store the first place each running total appears and look up total minus k for the longest stretch
+PROBLEM 328 | I-A0138 | structure | I-L0026 | high | two chains by odd or even position, then join them
+PROBLEM 331 | I-L0025 | anchor | I-L0032 | high | count open slots: each node takes one and a non-empty node adds two; it must never go below zero and end at zero

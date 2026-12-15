@@ -418,7 +418,7 @@ I-A0416,Partition into K subsets,problem,7,Dynamic Programming,Knapsack Family,D
 I-A0417,Profitable schemes,problem,7,Dynamic Programming,Knapsack Family,D03:A1000-0417,I-A0408,,,
 I-A0418,Knapsack on tree,unknown,7,Dynamic Programming,Knapsack Family,D03:A1000-0418,I-A0239,,,
 I-A0419,Dependency knapsack,unknown,7,Dynamic Programming,Knapsack Family,D03:A1000-0419,I-A0418,,,
-I-A0420,Bitset knapsack optimization,unknown,7,Dynamic Programming,Knapsack Family,D03:A1000-0420,I-A0404|I-A0549,store reachable sums as bits and add an item by OR with a shifted copy,,
+I-A0420,Bitset knapsack optimization,technique,7,Dynamic Programming,Knapsack Family,D03:A1000-0420,I-A0404|I-A0549,store reachable sums as bits and add an item by OR with a shifted copy,,"Keep the set of reachable sums as the bits of one big number, so adding an item is one shift and one or over the whole set."
 I-A0421,Unique paths,problem,7,Dynamic Programming,Grid DP,D03:A1000-0421,I-A0382|I-L0044|I-L0056,"the stair rule again on a grid: each cell adds the cell above and the cell to its left, filled row by row",,Count the routes from the top-left to the bottom-right of a grid moving only right or down: each cell holds the sum of the cell above it and the cell to its left.
 I-A0422,Unique paths with obstacles,unknown,7,Dynamic Programming,Grid DP,D03:A1000-0422,I-A0421,,,
 I-A0423,Minimum path sum,problem,7,Dynamic Programming,Grid DP,D03:A1000-0423,I-A0421,,,The cheapest path from the top left to the bottom right moving right or down: each box is its own cost plus the cheaper of the box above and the box to the left.
@@ -440,7 +440,7 @@ I-A0438,Largest plus sign,problem,7,Dynamic Programming,Grid DP,D03:A1000-0438,I
 I-A0439,Bomb enemy,problem,7,Dynamic Programming,Grid DP,D03:A1000-0439,I-A0039,,,
 I-A0440,Number of corner rectangles,problem,7,Dynamic Programming,Grid DP,D03:A1000-0440,I-A0643,,,
 I-A0441,Longest common subsequence,problem,7,Dynamic Programming,String DP,D03:A1000-0441,I-A0421|I-L0005,"the same grid fill, but a cell takes the diagonal plus one when the two letters match and otherwise the better of left and above",,"The longest run of letters that appear in both texts in the same order, not necessarily side by side: a grid of prefix pairs filled from the corner."
-I-A0442,Longest common substring,unknown,7,Dynamic Programming,String DP,D03:A1000-0442,I-A0441,,,
+I-A0442,Longest common substring,technique,7,Dynamic Programming,String DP,D03:A1000-0442,I-A0441,,,"The longest stretch two rows share: a table where each pair of places holds one more than the pair before when the items match, and zero when they do not."
 I-A0443,Edit distance,problem,7,Dynamic Programming,String DP,D03:A1000-0443,I-A0441,,,"The fewest insertions, deletions and replacements that turn one word into another: each box of the table is the best for two prefixes, built from the box above, to the left, or diagonal."
 I-A0444,Longest palindromic subsequence,problem,7,Dynamic Programming,String DP,D03:A1000-0444,I-A0441,,,
 I-A0445,Longest palindromic substring DP,unknown,7,Dynamic Programming,String DP,D03:A1000-0445,I-A0702|I-A0381,a range is a palindrome when its ends match and the inner range is one; fill by length,,
@@ -474,7 +474,7 @@ I-A0472,Boolean parenthesization,unknown,7,Dynamic Programming,Interval DP,D03:A
 I-A0473,Cutting sticks,unknown,7,Dynamic Programming,Interval DP,D03:A1000-0473,I-A0461,,,
 I-A0474,Zuma game,problem,7,Dynamic Programming,Interval DP,D03:A1000-0474,I-A0461,,,
 I-A0475,Merge stones with K piles,unknown,7,Dynamic Programming,Interval DP,D03:A1000-0475,I-A0464,,,
-I-A0476,Egg drop,unknown,7,Dynamic Programming,Interval DP,D03:A1000-0476,I-A0381,,,
+I-A0476,Egg drop,problem,7,Dynamic Programming,Interval DP,D03:A1000-0476,I-A0381,,,"With a few eggs and many floors, the fewest drops that always find the breaking floor: try each first drop and take the worse of the two outcomes, remembered per state."
 I-A0477,Unique BST count,unknown,7,Dynamic Programming,Interval DP,D03:A1000-0477,I-A0217,,,
 I-A0478,Polygon triangulation,unknown,7,Dynamic Programming,Interval DP,D03:A1000-0478,I-A0461,,,
 I-A0479,Longest valid parentheses,problem,7,Dynamic Programming,Interval DP,D03:A1000-0479,I-A0141|I-A0381,the valid length ending at each closing bracket extends the match found just before its partner,,
@@ -484,7 +484,7 @@ I-A0482,Subset enumeration 3^n,unknown,7,Dynamic Programming,Bitmask DP,D03:A100
 I-A0483,Assign tasks to workers,unknown,7,Dynamic Programming,Bitmask DP,D03:A1000-0483,I-A0809|I-A0381,place people in order and record which tasks are already taken as a mask,,
 I-A0484,Partition to K equal subsets with mask,unknown,7,Dynamic Programming,Bitmask DP,D03:A1000-0484,I-A0416|I-A0809,mask of used items; the running sum modulo the target says how full the current bucket is,,
 I-A0485,Shortest path visiting all nodes,problem,7,Dynamic Programming,Bitmask DP,D03:A1000-0485,I-A0278|I-A0809,"BFS over states of current node plus visited mask, starting from every node at once",,
-I-A0486,Maximum compatibility score,unknown,7,Dynamic Programming,Bitmask DP,D03:A1000-0486,I-A0483,,,
+I-A0486,Maximum compatibility score,problem,7,Dynamic Programming,Bitmask DP,D03:A1000-0486,I-A0483,,,"Pair each student with one mentor to maximise the total score: DP over the mask of mentors already taken, with students assigned in order."
 I-A0487,Beautiful arrangements,unknown,7,Dynamic Programming,Bitmask DP,D03:A1000-0487,I-A0483,,,
 I-A0488,Smallest sufficient team,problem,7,Dynamic Programming,Bitmask DP,D03:A1000-0488,I-A0809|I-A0392,DP over the covered-skills mask; each person ORs in skills like adding a coin and the smallest team wins,,
 I-A0489,Can I win game,unknown,7,Dynamic Programming,Bitmask DP,D03:A1000-0489,I-A0514|I-A0809,memo whether the player to move wins for each set of used numbers stored as a mask,,
@@ -547,7 +547,7 @@ I-A0545,Monotone queue optimization,technique,7,Dynamic Programming,DP Optimizat
 I-A0546,Slope trick,unknown,7,Dynamic Programming,DP Optimization Tricks,D03:A1000-0546,,,,
 I-A0547,Aliens trick (lambda optimization),unknown,7,Dynamic Programming,DP Optimization Tricks,D03:A1000-0547,,,,
 I-A0548,SMAWK,unknown,7,Dynamic Programming,DP Optimization Tricks,D03:A1000-0548,,,,
-I-A0549,Bitset DP,unknown,7,Dynamic Programming,DP Optimization Tricks,D03:A1000-0549,,,,
+I-A0549,Bitset DP,technique,7,Dynamic Programming,DP Optimization Tricks,D03:A1000-0549,I-W0030|I-L0056,"a table row of yes-or-no answers is packed into bits, so one shift or and updates the whole row at once",,"Store a DP row of yes-or-no answers as bits, so word-wide bit operations update many entries in one step."
 I-A0550,Rolling array space optimization,unknown,7,Dynamic Programming,DP Optimization Tricks,D03:A1000-0550,,,,
 I-A0551,Memoization vs tabulation,idea,7,Dynamic Programming,DP Optimization Tricks,D03:A1000-0551,I-L0053|I-L0056,"the same table of answers, filled on demand from the top or in order from the bottom",,"Two ways to keep answers to smaller questions: look them up as the recursion asks for them, or fill the whole table in order before anyone asks."
 I-A0552,Top-down with pruning,unknown,7,Dynamic Programming,DP Optimization Tricks,D03:A1000-0552,,,,

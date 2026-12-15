@@ -1,0 +1,23 @@
+DECOMPOSE I-A0549 | I-W0030 I-L0056 | a table row of yes-or-no answers is packed into bits, so one shift or and updates the whole row at once
+MEANS I-A0549 | Store a DP row of yes-or-no answers as bits, so word-wide bit operations update many entries in one step.
+KIND I-A0549 | technique
+MEANS I-A0442 | The longest stretch two rows share: a table where each pair of places holds one more than the pair before when the items match, and zero when they do not.
+KIND I-A0442 | technique
+MEANS I-A0476 | With a few eggs and many floors, the fewest drops that always find the breaking floor: try each first drop and take the worse of the two outcomes, remembered per state.
+KIND I-A0476 | problem
+MEANS I-A0486 | Pair each student with one mentor to maximise the total score: DP over the mask of mentors already taken, with students assigned in order.
+KIND I-A0486 | problem
+MEANS I-A0420 | Keep the set of reachable sums as the bits of one big number, so adding an item is one shift and one or over the whole set.
+KIND I-A0420 | technique
+PROBLEM 718 | I-A0442 | anchor | | high | a table over pairs of places holds the matching run that ends there; binary search on length with hashing also works
+PROBLEM 1197 | I-A0277 | constraint | | medium | title only (premium): BFS over squares from the start with the target folded into one quarter by symmetry
+PROBLEM 1273 | I-A0183 | constraint | | high | each subtree returns its sum and its count; a zero sum makes its count zero
+PROBLEM 1671 | I-A0391 | structure | I-A0039 | high | the longest rise ending at each place from the left and from the right; the best peak with both sides longer than one keeps the most
+PROBLEM 1786 | I-A0281 | combo | I-L0056 I-W0036 | high | distances to the last node by Dijkstra, then count paths in order of rising distance so each node adds the counts of closer neighbours
+PROBLEM 1884 | I-A0476 | constraint | | high | with two eggs, the fewest drops is the smallest k with 1 plus 2 plus up to k reaching n
+PROBLEM 1947 | I-A0486 | anchor | | high | DP over the mask of mentors used; brute force over all orders also fits the small size
+PROBLEM 1981 | I-A0420 | structure | I-L0002 | high | keep the reachable sums after each row as bits, one number from each row; the closest reachable sum to the target answers
+PROBLEM 1997 | I-L0056 | constraint | I-A0021 I-L0030 | medium | reaching room i plus 1 needs a second visit to i, which costs the days from the earlier room back to i; the table fills left to right with a remainder
+PROBLEM 2008 | I-A0605 | structure | | high | each ride is a job ending at its drop-off and paying its length plus tip; best earnings up to each point
+PROBLEM 2031 | I-A0109 | structure | I-A0021 | medium | title only (premium): running count of ones minus zeros; for each end, count earlier totals that are smaller
+PROBLEM 2044 | I-A0561 | constraint | I-L0008 | high | the largest or is the or of everything; count the subsets that reach it

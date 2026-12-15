@@ -1,0 +1,21 @@
+# Duet walk session 6, round 6: brute force over shapes and shifts, then simulations on grids and circles
+MEANS I-A0052 | Advance a grid of live and dead cells one step where each cell's next state depends on its eight neighbours, writing the new states into the same grid.
+KIND I-A0052 | problem
+DECOMPOSE I-A0052 | I-L0044 I-L0028 I-L0008 | each cell counts live neighbours from the old state, the next state goes into a spare bit of the same cell, and a last pass shifts it into place
+MEANS I-A0174 | Run a snake on a board: the head moves one cell per turn, the tail follows unless food was eaten, and the game ends when the head hits a wall or the body.
+DECOMPOSE I-A0174 | I-L0060 I-A0654 I-L0028 | the body is a deque with the head at one end, and a table of occupied cells answers in one step whether the new head hits the body
+MEANS I-A0962 | Who is left when n people in a circle remove every k-th one: the survivor's place for n people is the place for n minus 1 people moved on by k, modulo n.
+KIND I-A0962 | technique
+DECOMPOSE I-A0962 | I-L0030 I-L0022 | after one removal the circle is the same game with one fewer person, renumbered from the next one, so the answer for n comes from the answer for n minus 1 plus k, modulo n
+PROBLEM 3047 | I-W0018 | structure | I-W0003 I-L0042 | high | for every pair of rectangles the overlap is an interval in x times an interval in y; the side of the square is the shorter of the two, and keep the largest
+PROBLEM 3400 | I-L0045 | constraint | I-L0004 I-L0042 | medium | title only (premium): try every shift, compare each place with the place shifted along modulo the length, count the matches and keep the largest count
+PROBLEM 3751 | I-L0027 | constraint | I-L0005 I-L0025 | high | for each number in the range peel off its digits and count the inner digits that are strictly above or strictly below both neighbours, adding to a running total
+PROBLEM 4021 | I-A0702 | structure | I-L0045 I-L0042 | low | guessed from the title: try every rotation, count the mismatched pairs from both ends with indices taken around the circle, and keep the smallest count
+PROBLEM 289 | I-A0052 | anchor | | high | count each cell's live neighbours from the old state and keep the new state in a spare bit until a final pass
+PROBLEM 353 | I-A0174 | anchor | | medium | title only (premium): a deque of body cells and a table of occupied cells, with food eaten from a list in order
+PROBLEM 390 | I-L0028 | constraint | I-L0026 I-L0038 | high | track only the first number left, the gap between numbers and how many are left: the first number moves on left-to-right passes and on right-to-left passes when an odd count is left, and the gap doubles
+PROBLEM 1391 | I-A0280 | constraint | I-L0043 I-L0010 | high | a table says which sides each street piece opens; step to a neighbour only when both cells open toward each other, and search from the top-left to the bottom-right
+PROBLEM 1823 | I-A0962 | anchor | | high | the survivor's place grows from 1 person to n by adding k modulo the size; a queue that moves k minus 1 people to the back and removes the next also works
+PROBLEM 2069 | I-L0028 | constraint | I-L0030 I-L0045 | high | the robot only ever walks the border, so its place is the number of steps modulo the perimeter, with a special case for the facing at the start corner
+PROBLEM 2105 | I-A0001 | constraint | I-L0028 I-L0005 | high | the two people start at opposite ends and step toward each other, each refilling when the next plant needs more than is left; at the middle the one with more water waters it
+PROBLEM 2211 | I-L0033 | constraint | I-L0032 | high | cars going left at the start and right at the end escape; every other moving car collides once, so count the non-stopped cars in between

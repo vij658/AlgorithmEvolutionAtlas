@@ -50,7 +50,7 @@ I-A0048,Rotate image in place,technique,1,Array Manipulation,In-place & Matrix,D
 I-A0049,Set matrix zeroes,problem,1,Array Manipulation,In-place & Matrix,D03:A1000-0049,I-L0044|I-L0043|I-L0032,"mark the rows and columns that hold a zero in two tables, then clear every cell whose row or column is marked",,"Set every row and column that holds a zero to zero: one pass records which rows and columns hold a zero, a second pass clears the cells in them."
 I-A0050,Diagonal traversal,technique,1,Array Manipulation,In-place & Matrix,D03:A1000-0050,I-L0044|I-L0045|I-L0026,row plus column names the diagonal; whether that sum is even or odd sets the direction,,"Visit a grid one diagonal at a time: every box on a diagonal has the same row plus column, and the direction can flip from one diagonal to the next."
 I-A0051,Search sorted 2D matrix staircase,technique,1,Array Manipulation,In-place & Matrix,D03:A1000-0051,I-L0044|I-L0005|I-L0023,"start at the corner where one step makes the value smaller and the other larger, so each comparison drops a whole row or column",,"Search a grid sorted along rows and columns from the top-right corner: a larger value rules out the column and moves left, a smaller one rules out the row and moves down."
-I-A0052,Game of life in place,unknown,1,Array Manipulation,In-place & Matrix,D03:A1000-0052,,,,
+I-A0052,Game of life in place,problem,1,Array Manipulation,In-place & Matrix,D03:A1000-0052,I-L0044|I-L0028|I-L0008,"each cell counts live neighbours from the old state, the next state goes into a spare bit of the same cell, and a last pass shifts it into place",,"Advance a grid of live and dead cells one step where each cell's next state depends on its eight neighbours, writing the new states into the same grid."
 I-A0053,Pascal's triangle rows,technique,1,Array Manipulation,In-place & Matrix,D03:A1000-0053,I-L0001|I-L0032,"each new row adds neighbouring pairs of the row above, with 1 at both ends",,Build each row of Pascal's triangle from the one above: the ends are 1 and every inner entry is the sum of the two entries above it.
 I-A0054,Boyer-Moore majority vote,technique,1,Array Manipulation,In-place & Matrix,D03:A1000-0054,I-L0033|I-L0005,"each different item cancels one vote of the candidate, and a value in more than half the places outlasts every cancellation",,"Find the value that fills more than half a row in one pass: keep one candidate and a vote count, add a vote for a match and take one away otherwise."
 I-A0055,Majority element n/3,unknown,1,Array Manipulation,In-place & Matrix,D03:A1000-0055,I-A0054,,,
@@ -172,7 +172,7 @@ I-A0170,Task scheduler with cooldown,unknown,4,Stacks & Queues,Queues & Deques,D
 I-A0171,Rotting oranges multi-source BFS,unknown,4,Stacks & Queues,Queues & Deques,D03:A1000-0171,I-A0278,,,
 I-A0172,0-1 BFS with deque,unknown,4,Stacks & Queues,Queues & Deques,D03:A1000-0172,,,I-A0288,0-1 BFS with deque and 0-1 BFS are the same algorithm; kept the shortest-paths entry
 I-A0173,Number of recent calls,problem,4,Stacks & Queues,Queues & Deques,D03:A1000-0173,,,,
-I-A0174,Design snake game,problem,4,Stacks & Queues,Queues & Deques,D03:A1000-0174,,,,
+I-A0174,Design snake game,problem,4,Stacks & Queues,Queues & Deques,D03:A1000-0174,I-L0060|I-A0654|I-L0028,"the body is a deque with the head at one end, and a table of occupied cells answers in one step whether the new head hits the body",,"Run a snake on a board: the head moves one cell per turn, the tail follows unless food was eaten, and the game ends when the head hits a wall or the body."
 I-A0175,Deque palindrome checker,unknown,4,Stacks & Queues,Queues & Deques,D03:A1000-0175,,,,
 I-A0176,Josephus queue simulation,unknown,4,Stacks & Queues,Queues & Deques,D03:A1000-0176,,,,
 I-A0177,Generate binary numbers with queue,unknown,4,Stacks & Queues,Queues & Deques,D03:A1000-0177,I-A0161,,,
@@ -960,7 +960,7 @@ I-A0958,Hill climbing with restarts,unknown,18,Randomized Algorithms,Randomized 
 I-A0959,Bloom filter false positive analysis,unknown,18,Randomized Algorithms,Randomized Techniques,D03:A1000-0959,,,,
 I-A0960,Universal hashing,unknown,18,Randomized Algorithms,Randomized Techniques,D03:A1000-0960,,,,
 I-A0961,Tower of Hanoi puzzle,unknown,19,Miscellaneous,Classic Puzzles,D03:A1000-0961,,,,
-I-A0962,Josephus problem,unknown,19,Miscellaneous,Classic Puzzles,D03:A1000-0962,,,,
+I-A0962,Josephus problem,technique,19,Miscellaneous,Classic Puzzles,D03:A1000-0962,I-L0030|I-L0022,"after one removal the circle is the same game with one fewer person, renumbered from the next one, so the answer for n comes from the answer for n minus 1 plus k, modulo n",,"Who is left when n people in a circle remove every k-th one: the survivor's place for n people is the place for n minus 1 people moved on by k, modulo n."
 I-A0963,Flood fill paint,unknown,19,Miscellaneous,Classic Puzzles,D03:A1000-0963,,,,
 I-A0964,Conway's game of life,unknown,19,Miscellaneous,Classic Puzzles,D03:A1000-0964,,,,
 I-A0965,Water jug problem,unknown,19,Miscellaneous,Classic Puzzles,D03:A1000-0965,,,,

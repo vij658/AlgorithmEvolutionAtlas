@@ -1,0 +1,12 @@
+PROBLEM 3868 | I-A0643 | combo | I-W0036 | medium | reasoned from title and tags: every value needs an even total; the extra copies of each side are paired cheapest with dearest, each swap paying the smaller value or two of the global smallest
+PROBLEM 3914 | I-L0033 | structure | I-L0042 | low | reasoned from title and tags: scan from the left, keep the running largest, and count an operation each time a value falls below it
+PROBLEM 3919 | I-A0021 | structure | I-L0002 | low | reasoned from title and tags: store the running cost of each step so any move between two indices is one subtraction of prefix sums
+PROBLEM 3922 | I-L0033 | structure | I-A0643 | low | reasoned from title and tags: count the ones and zeros and the places that break the rule, then take the cheapest of a few cases
+PROBLEM 3947 | I-W0036 | combo | I-A0643 | low | reasoned from title and tags: count items by price, sort, and buy the cheapest first while the budget and the per-price limits allow
+PROBLEM 3952 | I-L0056 | structure | I-L0062 | low | reasoned from title and tags: a table of the best value up to each index, where each index is covered by a chosen piece or skipped
+PROBLEM 3961 | I-W0036 | structure | I-L0042 | low | reasoned from title and tags: sort the devices and give the best rating slots to the largest values first
+PROBLEM 3964 | I-A0027 | combo | I-L0042 | medium | reasoned from title and tags: mark what existing lights cover with a difference array, then from the left place each new light as far right as still covers the first dark spot
+PROBLEM 3974 | I-W0036 | structure | I-A0843 | low | reasoned from title and tags: sort and take the k largest values that the selection rule allows
+PROBLEM 3980 | I-L0033 | structure | I-W0015 | low | reasoned from title and tags: scan the string and count runs that differ from the target, each fixed by one operation
+PROBLEM 3994 | I-L0033 | structure | I-L0002 | medium | reasoned from title and tags: the values that go to the front keep their order, so the swaps add up the distances from each one's place to its target place
+PROBLEM 4014 | I-W0036 | structure | I-W0031 | low | reasoned from title and tags: sort prices and discounts and match the largest discount with the largest price

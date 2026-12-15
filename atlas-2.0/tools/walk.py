@@ -37,6 +37,7 @@ import contextlib
 import csv
 import datetime
 import io
+import math
 import pathlib
 import re
 import shutil
@@ -294,8 +295,7 @@ def problem_pack(w, r, rev, tagged):
     old = [p for p in ctx.place if p['problem_id'] == r['id'] and not p['by'].startswith('walk')]
     if old:
         lines.append('  an earlier, rougher pass put it under (may be wrong): ' + '; '.join(f"{w.short(p['idea_id'])} {p['delta']}" for p in old[:3]))
-    q = atlas.words(r['title'] + ' ' + ' '.join(tags))
-    hits = [i for _, i in atlas.score(q, ctx)]
+    hits = [i for _, i in search(w, r['title'] + ' ' + ' '.join(tags), floor=0.25)]
     firm = [i for i in hits if w.ideas[i]['kind'] == 'foundation' or atlas.split(w.ideas[i]['needs'])]
     show = (firm + [i for i in hits if i not in firm])[:6]
     if show:
@@ -335,9 +335,42 @@ def cmd_next(a):
     return 0
 
 
+def search(w, text, floor=0.0):
+    """Blocks that look like the text, best first: words in a block's name count most, words in its meaning less, and a word that
+    appears in many names ("number", "array") counts for little. A block that stands on something comes before one that does not."""
+    q = atlas.words(text)
+    docs = {}
+    for i, r in w.ideas.items():
+        if r['merged_into']:
+            continue
+        docs[i] = (atlas.words(r['name']), atlas.words(r['note'] + ' ' + r['glue']) if r['note'] else set(), atlas.words(r['subcategory'] + ' ' + r['category']))
+    df = collections.Counter()
+    for nw, mw, sw in docs.values():
+        df.update(nw | mw | sw)
+    n = len(docs) or 1
+    idf = {x: math.log((n + 1) / (df[x] + 1)) + 1 for x in q if df[x]}
+    if not idf:
+        return []
+    top = 3 * sum(idf.values())
+    out = []
+    for i, (nw, mw, sw) in docs.items():
+        sc = sum(3 * idf[x] for x in idf if x in nw) + sum(idf[x] for x in idf if x in mw and x not in nw) + sum(0.5 * idf[x] for x in idf if x in sw and x not in nw and x not in mw)
+        if not sc:
+            continue
+        sc /= top
+        if nw and set(idf) >= nw:
+            sc += 0.1
+        if w.ideas[i]['kind'] == 'foundation' or atlas.split(w.ideas[i]['needs']):
+            sc += 0.03
+        if sc >= floor:
+            out.append((sc, i))
+    out.sort(key=lambda x: (-x[0], x[1]))
+    return out
+
+
 def cmd_find(a):
     w = Walk()
-    hits = [i for _, i in atlas.score(atlas.words(' '.join(a.words)), w.ctx)]
+    hits = [i for _, i in search(w, ' '.join(a.words))]
     firm = [i for i in hits if w.ideas[i]['kind'] == 'foundation' or atlas.split(w.ideas[i]['needs'])]
     show = (firm + [i for i in hits if i not in firm])[:a.top]
     for i in show:

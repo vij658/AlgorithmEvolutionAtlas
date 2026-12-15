@@ -279,6 +279,8 @@ def find_show_axioms_and_tree_report_what_a_walk_built():
     assert rc == 0 and 'all the way down' in out and 'zeta one' in out and f"LC {easy[0]['id']}" in out, out
     rc, out = walk(d, 'find', 'zeta', 'peel')
     assert rc == 0 and 'Take one piece off' in out, out
+    rc, out = walk(d, 'find', 'piece', 'keep', 'rest')        # words that are only in the meaning
+    assert rc == 0 and 'zeta peel' in out.splitlines()[0], out
     rc, out = walk(d, 'axioms')
     assert rc == 0 and 'zeta three' in out, out
     rc, out = walk(d, 'tree')

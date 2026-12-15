@@ -16,7 +16,7 @@ python3 -I tools/atlas.py gate --all    # every row and every card passes the ch
 python3 -I tools/test_atlas.py          # the test suite
 ```
 
-To see the result, open `views/atlas.html` in a browser (one file, no server, no internet). GitHub shows an HTML file as source, so download it first. It is generated: rebuild it with `python3 -I tools/build_atlas_view.py` and never edit it by hand.
+To see the tree of building blocks the Walk is building, open `views/tree.html` (rebuild it with `python3 -I tools/build_tree_view.py`). To see the result for the cards, open `views/atlas.html` in a browser (one file, no server, no internet). GitHub shows an HTML file as source, so download it first. It is generated: rebuild it with `python3 -I tools/build_atlas_view.py` and never edit it by hand.
 
 ## Where things are
 
@@ -27,7 +27,7 @@ To see the result, open `views/atlas.html` in a browser (one file, no server, no
 | `PIPELINE.md` | The stages from seed to publish, who does each one, and how the checks work. |
 | `data/` | The facts, as plain files: the registry, the problem list, the ideas, links, placements, cards and the ledger. |
 | `templates/card.md` | The template for a card. |
-| `tools/` | `atlas.py` (the one command), `job.py` (runs a Duet job), `walk.py` (the Walk), `check_job.py` (checks a job's branch before it is merged), the build scripts and the tests. |
+| `tools/` | `atlas.py` (the one command), `job.py` (runs a Duet job), `walk.py` (the Walk), `build_tree_view.py` (the tree page), `check_job.py` (checks a job's branch before it is merged), the build scripts and the tests. |
 | `duet/` | The Duet kit: one prompt, one card per job, the report templates, the reports and the cost log. |
 | `views/` | Generated pages. |
 

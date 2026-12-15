@@ -9,6 +9,7 @@ local bare repository standing in for GitHub.
 import csv
 import hashlib
 import importlib.util
+import json
 import pathlib
 import re
 import shutil
@@ -285,6 +286,30 @@ def find_show_axioms_and_tree_report_what_a_walk_built():
     assert rc == 0 and 'zeta three' in out, out
     rc, out = walk(d, 'tree')
     assert rc == 0 and '## Layer 0' in out and '## Layer 1' in out and 'zeta peel' in out, out
+
+
+@test
+def the_tree_page_lists_the_axioms_and_the_blocks_and_never_links_a_premium_problem():
+    d, (z1, z2, z3) = seeded()
+    prem = [r for r in queue(d) if r['premium'] == 'yes'][0]
+    easy = queue(d, 'Easy')[0]
+    text = (f"BLOCK new:p | zeta peel | technique | {z1} {z2} | one feeds the other | Take one piece off and keep the rest.\n"
+            f"PROBLEM {easy['id']} | new:p | anchor | {z3} | high | x\n"
+            f"PROBLEM {prem['id']} | new:p | constraint | | medium | y\n")
+    rc, out = walk(d, 'apply', put(d, 'a.txt', text), '--lead', '--no-git')
+    assert rc == 0, out
+    page = d / 'tree-test.html'
+    p = subprocess.run([sys.executable, '-I', str(d / 'tools' / 'build_tree_view.py'), '--out', str(page)], capture_output=True, text=True, cwd=str(d))
+    assert p.returncode == 0, p.stdout + p.stderr
+    html = page.read_text(encoding='utf8')
+    assert '{{' not in html and html.count('<script') == 2
+    data = json.loads(re.search(r'<script id="data" type="application/json">(.*?)</script>', html, re.S).group(1).replace('<\\/', '</'))
+    names = {b['name']: b for b in data['blocks']}
+    assert names['zeta one']['layer'] == 0 and names['zeta one']['kind'] == 'foundation' and names['zeta peel']['layer'] == 1
+    assert names['zeta peel']['parents'] == [z1, z2] and names['zeta peel']['n'] == 2
+    uses = {u['lc']: u for u in names['zeta peel']['uses']}
+    assert uses[easy['id']]['slug'] and uses[prem['id']]['slug'] == '' and uses[prem['id']]['title'], uses
+    assert data['walked'] == 2 and data['axioms'] >= 3
 
 
 # ---------------------------------------------------------------- the whole protocol against a local bare repository

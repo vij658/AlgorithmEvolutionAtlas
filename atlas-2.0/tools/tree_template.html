@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The tree: Atlas 2.0</title>
+<meta name="claude:search" content="A reference page on the tree of building blocks behind Atlas 2.0: a few axioms that depend on nothing, then every block built from earlier blocks, layer by layer. It is a phone-friendly list of cards on a warm paper background: search by word, tap a block's parents to jump to them, and open the list of programming problems each block carries. Also known as a dependency tree or prerequisite map.">
+<style>
+:root{--bg:#fbf8f1;--ink:#26231f;--muted:#7a7266;--accent:#9a3b1f;--panel:#f2ede1;--line:#e3dccd;--axiom:#2f6f4f;--hit:#fff1b8}
+@media (prefers-color-scheme:dark){:root{--bg:#17150f;--ink:#e9e3d6;--muted:#a39a88;--accent:#e08a5f;--panel:#221f17;--line:#3a352a;--axiom:#8fd1ae;--hit:#4a3f12}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,system-ui,"Segoe UI",Roboto,sans-serif}
+main{max-width:44rem;margin:0 auto;padding:0 1rem 5rem}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:.6rem 1rem}
+.bar input{width:100%;max-width:44rem;display:block;margin:0 auto;font:inherit;padding:.55rem .8rem;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink)}
+h1{font-size:1.9rem;line-height:1.15;margin:1.6rem 0 .3rem;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0 0 1rem}
+.stats{font:700 .72rem/1.4 -apple-system,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:.2rem 0 1rem}
+.how{background:var(--panel);border-radius:12px;padding:.8rem 1rem;font-size:.92rem}
+details.layer{margin:1.1rem 0;border-top:2px solid var(--line)}
+details.layer>summary{cursor:pointer;list-style:none;padding:.7rem 0;font-weight:700;font-size:1.05rem}
+details.layer>summary::-webkit-details-marker{display:none}
+details.layer>summary:before{content:"▸ ";color:var(--accent)}details.layer[open]>summary:before{content:"▾ "}
+details.layer>summary small{color:var(--muted);font-weight:500;margin-left:.4rem}
+.blk{border:1px solid var(--line);border-left:4px solid var(--muted);border-radius:8px;padding:.6rem .8rem;margin:.6rem 0;background:var(--bg)}
+.blk.foundation{border-left-color:var(--axiom)}
+.blk.hit{background:var(--hit)}
+.blk h4{margin:0 0 .2rem;font-size:1.02rem}
+.kind{font:700 .6rem/1 -apple-system,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:.2rem .4rem;border-radius:4px;background:var(--panel);color:var(--muted);margin-left:.4rem;vertical-align:middle}
+.blk.foundation .kind{color:var(--axiom)}
+.id{font:.7rem/1 ui-monospace,Menlo,Consolas,monospace;color:var(--muted);margin-left:.4rem}
+.blk p{margin:.25rem 0;font-size:.92rem}
+.from,.glue{color:var(--muted)}
+a.ref{color:var(--accent);text-decoration:none;border-bottom:1px dotted var(--accent)}
+.blk details{margin:.3rem 0 0}.blk summary{cursor:pointer;color:var(--muted);font-size:.85rem}
+.blk ul{margin:.3rem 0 0;padding-left:1.1rem;font-size:.88rem}
+.blk li{margin:.1rem 0}.role{color:var(--muted);font-size:.75rem;margin-left:.3rem}
+.empty{color:var(--muted);text-align:center;margin:2rem 0}
+footer{max-width:44rem;margin:0 auto;padding:1rem 1rem 4rem;color:var(--muted);font-size:.8rem}
+</style>
+</head>
+<body>
+<nav class="bar"><input id="q" type="search" placeholder="Search the blocks: carry, remainder, loop…" autocomplete="off"></nav>
+<main>
+<h1>The tree</h1>
+<p class="sub">Atlas 2.0: a few axioms, and everything else built on them.</p>
+<p class="stats">{{STATS}}</p>
+<div class="how"><b>How to read it.</b> Layer 0 holds the axioms: things that depend on nothing, like add, compare, a loop or a numbered box. Every other block is built from blocks in the layers below it, and a block sits one layer above its tallest parent, so the layers are also the order of learning. Tap a name in “built from” to jump to it. Open “problems” on a block to see which problems it carries: <i>main</i> means the problem is the plain case or a variation of that block; <i>also</i> means the solution needs it as well.</div>
+<div id="out"></div>
+<p class="empty" id="none" hidden>No block matches.</p>
+</main>
+<footer>Generated {{DATE}} from the registry by tools/build_tree_view.py. Never edit it by hand.</footer>
+<script id="data" type="application/json">{{DATA}}</script>
+<script>
+(function(){
+var D=JSON.parse(document.getElementById('data').textContent);
+var byId={},layers={};
+D.blocks.forEach(function(b){byId[b.id]=b;(layers[b.layer]=layers[b.layer]||[]).push(b)});
+var out=document.getElementById('out');
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function card(b){
+  var a=el('article','blk'+(b.kind==='foundation'?' foundation':''));a.id='b-'+b.id;
+  a.dataset.q=(b.name+' '+b.means+' '+b.glue).toLowerCase();
+  var h=el('h4',null,b.name);h.appendChild(el('span','kind',b.kind==='foundation'?'axiom':b.kind));h.appendChild(el('span','id',b.id));a.appendChild(h);
+  if(b.means)a.appendChild(el('p','means',b.means));
+  if(b.parents.length){
+    var p=el('p','from','built from: ');
+    b.parents.forEach(function(id,k){
+      if(k)p.appendChild(document.createTextNode(' · '));
+      var r=byId[id],l=el('a','ref',r?r.name:id);l.href='#b-'+id;
+      l.addEventListener('click',function(e){e.preventDefault();go(id)});p.appendChild(l)});
+    a.appendChild(p);
+    if(b.glue)a.appendChild(el('p','glue','what joins them: '+b.glue));
+  }
+  if(b.n){
+    var d=el('details'),s=el('summary',null,b.n+(b.n===1?' problem':' problems'));d.appendChild(s);
+    var u=el('ul');
+    b.uses.forEach(function(x){
+      var li=el('li');
+      if(x.slug){var l=el('a','ref',x.lc+' '+x.title);l.href='https://leetcode.com/problems/'+x.slug+'/';l.target='_blank';l.rel='noopener';li.appendChild(l)}
+      else li.appendChild(document.createTextNode(x.lc+' '+x.title));
+      li.appendChild(el('span','role',(x.role==='main'?'main · '+x.delta:'also')+' · '+x.diff));
+      u.appendChild(li)});
+    if(b.n>b.uses.length)u.appendChild(el('li','role','and '+(b.n-b.uses.length)+' more'));
+    d.appendChild(u);a.appendChild(d);
+  }
+  return a}
+Object.keys(layers).map(Number).sort(function(a,b){return a-b}).forEach(function(n){
+  var d=el('details','layer');d.id='L'+n;if(n===0)d.open=true;
+  var s=el('summary',null,n===0?'Layer 0: the axioms':'Layer '+n);s.appendChild(el('small',null,layers[n].length+(layers[n].length===1?' block':' blocks')));d.appendChild(s);
+  layers[n].forEach(function(b){d.appendChild(card(b))});out.appendChild(d)});
+function go(id){
+  var c=document.getElementById('b-'+id);if(!c)return;
+  var l=c.closest('details.layer');if(l)l.open=true;
+  c.scrollIntoView({block:'center'});c.classList.add('hit');setTimeout(function(){c.classList.remove('hit')},1600)}
+var q=document.getElementById('q'),none=document.getElementById('none');
+q.addEventListener('input',function(){
+  var w=q.value.toLowerCase().split(/\s+/).filter(Boolean),any=false;
+  document.querySelectorAll('details.layer').forEach(function(l){
+    var n=0;
+    l.querySelectorAll('.blk').forEach(function(c){
+      var ok=w.every(function(x){return c.dataset.q.indexOf(x)>=0});
+      c.hidden=!ok;if(ok)n++});
+    l.hidden=!n;if(w.length&&n)l.open=true;any=any||n>0});
+  none.hidden=any||!w.length});
+if(location.hash.indexOf('#b-')===0)go(location.hash.slice(3));
+})();
+</script>
+</body>
+</html>

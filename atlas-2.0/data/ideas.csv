@@ -764,7 +764,7 @@ I-A0762,nCr modulo prime with factorials,technique,12,Math & Number Theory,Combi
 I-A0763,Lucas theorem,unknown,12,Math & Number Theory,Combinatorics & Counting,D03:A1000-0763,,,,
 I-A0764,Catalan numbers,unknown,12,Math & Number Theory,Combinatorics & Counting,D03:A1000-0764,,,,
 I-A0765,Inclusion-exclusion,idea,12,Math & Number Theory,Combinatorics & Counting,D03:A1000-0765,I-L0001|I-L0002|I-L0010,"an item in both sets is counted twice by the sum, so the overlap is taken off once",,"The size of a union is the sum of the sizes minus the overlaps of each pair, plus the overlaps of each three, and so on with alternating signs."
-I-A0766,Stars and bars,unknown,12,Math & Number Theory,Combinatorics & Counting,D03:A1000-0766,,,,
+I-A0766,Stars and bars,technique,12,Math & Number Theory,Combinatorics & Counting,D03:A1000-0766,I-A0761,"lay the n like items in a row and choose where the k-1 dividers go among the n+k-1 places, one binomial coefficient",,Count the ways to share n like items among k boxes: line up the items with k-1 dividers and choose the dividers' places.
 I-A0767,Derangement formula,unknown,12,Math & Number Theory,Combinatorics & Counting,D03:A1000-0767,,,,
 I-A0768,Burnside's lemma,unknown,12,Math & Number Theory,Combinatorics & Counting,D03:A1000-0768,,,,
 I-A0769,Polya counting,unknown,12,Math & Number Theory,Combinatorics & Counting,D03:A1000-0769,,,,

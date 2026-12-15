@@ -1,0 +1,13 @@
+# Round 4: windows that keep counts, bits or totals.
+PROBLEM 2090 | I-A0008 | constraint | I-L0004 | high | slide a window of width 2k plus 1 and divide its total by the width, rounding down; places too near an end get minus one
+PROBLEM 2107 | I-A0008 | structure | I-A0643 | medium | premium, title only: the shared candies are one window of length k, so count flavours over the whole row and slide the window, removing what it covers
+PROBLEM 2134 | I-A0008 | structure | I-L0030 I-L0042 | high | the same as grouping the ones in a row, but the row wraps, so let the window run past the end by taking places modulo n
+PROBLEM 2271 | I-A0009 | combo | I-W0036 I-A0021 | high | sort the tile stretches and start the carpet at each stretch's left end; a window over stretches with running totals gives the tiles covered, counting the last stretch only in part
+PROBLEM 2401 | I-A0009 | structure | I-W0030 I-L0008 | high | numbers whose pairwise and is zero share no bit, so keep the or of the window as a set of bits; a new number fits when it shares no bit, and the left one leaves by xor
+PROBLEM 2516 | I-A0009 | structure | I-A0643 | high | what is left in the middle is one stretch, so find the longest middle window that still leaves at least k of each letter outside
+PROBLEM 2537 | I-A0009 | combo | I-A0643 | high | a new copy of a value adds as many pairs as copies already in the window; once a window has k pairs every longer one does too, so count left ends for each right end
+PROBLEM 2743 | I-A0660 | structure | I-L0001 | medium | premium, title only: for each right end, every stretch ending there that is no longer than the longest window without a repeat counts, so add the window's length
+PROBLEM 2799 | I-A0009 | combo | I-A0643 | high | a stretch is complete when it holds every different value of the whole row; once it does, extending it keeps it complete, so count left ends per right end
+PROBLEM 2831 | I-A0009 | structure | I-A0654 | high | list the places of each value; a window over those places is fine when the items between them that must be deleted number at most k
+PROBLEM 2841 | I-A0008 | combo | I-A0643 I-L0042 | high | slide a window of length k with counts of each value and its total, keeping the best total among windows with at least m different values
+PROBLEM 2904 | I-A0009 | constraint | I-L0005 | high | find the shortest windows holding exactly k ones and keep the smallest of them in dictionary order

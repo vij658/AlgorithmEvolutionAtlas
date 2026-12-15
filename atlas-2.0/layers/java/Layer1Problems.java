@@ -923,6 +923,227 @@ public class Layer1Problems {
         return Math.min(d, 360 - d);
     }
 
+    // @problem 1357 Apply Discount Every n Orders
+    // asks: a till that takes a percentage off every n-th customer's bill.
+    public static double[] lc1357ApplyDiscountEveryNOrders(int n, int discount, int[] products, int[] prices, int[][][] orders) {
+        int[] price = new int[201];
+        for (int i = 0; i < products.length; i++) price[products[i]] = prices[i];   // the product id is the box number
+        double[] out = new double[orders.length];
+        for (int k = 0; k < orders.length; k++) {
+            double bill = 0;
+            for (int[] line : orders[k]) bill += (double) Layer1.at(price, line[0]) * line[1];
+            if (Layer1.mod(k + 1, n) == 0) bill = bill * (100 - discount) / 100;
+            out[k] = bill;
+        }
+        return out;
+    }
+
+    // @problem 1360 Number of Days Between Two Dates
+    // asks: how many days lie between two YYYY-MM-DD dates.
+    public static int lc1360NumberOfDaysBetweenTwoDates(String a, String b) {
+        return (int) Math.abs(lc1360DaysSince1971(a) - lc1360DaysSince1971(b));
+    }
+    private static long lc1360DaysSince1971(String date) {
+        int y = Integer.parseInt(date.substring(0, 4)), m = Integer.parseInt(date.substring(5, 7)), d = Integer.parseInt(date.substring(8));
+        int[] len = {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
+        int[] years = new int[y - 1971];
+        for (int i = 0; i < years.length; i++) years[i] = 1971 + i;
+        long days = Layer1.fold(years, 0, (acc, yy) -> acc + (((yy % 4 == 0 && yy % 100 != 0) || yy % 400 == 0) ? 366 : 365));
+        boolean leap = (y % 4 == 0 && y % 100 != 0) || y % 400 == 0;
+        for (int k = 1; k < m; k++) days += Layer1.at(len, k - 1) + (k == 2 && leap ? 1 : 0);
+        return days + d;
+    }
+
+    // @problem 1374 Generate a String With Characters That Have Odd Count
+    // asks: any string of length n in which every letter used appears an odd number of times.
+    public static String lc1374GenerateAStringWithCharactersThatHaveOddCount(int n) {
+        return Layer0.choose(Layer1.isOdd(n), "a".repeat(n), "a".repeat(n - 1) + "b");
+    }
+
+    // @problem 1389 Create Target Array in the Given Order
+    // asks: build a list by inserting each value at its given place, shifting the rest right.
+    // doubt: the index arithmetic is the shift of later boxes one place right; no named index-arithmetic method fits, so none is called.
+    public static int[] lc1389CreateTargetArrayInTheGivenOrder(int[] nums, int[] index) {
+        int[] out = new int[nums.length];
+        int[] len = {0};
+        Layer0.repeat(nums.length, i -> {
+            for (int j = len[0]; j > index[i]; j--) out[j] = out[j - 1];
+            out[index[i]] = nums[i];
+            len[0]++;
+        });
+        return out;
+    }
+
+    // @problem 1403 Minimum Subsequence in Non-Increasing Order
+    // asks: the fewest largest numbers whose sum beats the rest, listed largest first.
+    public static List<Integer> lc1403MinimumSubsequenceInNonIncreasingOrder(int[] nums) {
+        int[] a = Layer1.sort(nums.clone());
+        long total = Layer1.sum(a), taken = 0;
+        List<Integer> out = new ArrayList<>();
+        for (int i = a.length - 1; i >= 0 && taken <= total - taken; i--) { taken += a[i]; out.add(a[i]); }
+        return out;
+    }
+
+    // @problem 1486 XOR Operation in an Array
+    // asks: the xor of start, start + 2, start + 4, ... with n terms.
+    public static int lc1486XorOperationInAnArray(int n, int start) {
+        int[] terms = new int[n];
+        for (int i = 0; i < n; i++) terms[i] = start + 2 * i;
+        return (int) Layer1.fold(terms, 0, (acc, x) -> Layer0.flipBits((int) acc, (int) x));
+    }
+
+    // @problem 1502 Can Make Arithmetic Progression From Sequence
+    // asks: can a list be reordered so the gaps between neighbours are all equal.
+    public static boolean lc1502CanMakeArithmeticProgressionFromSequence(int[] arr) {
+        int[] a = Layer1.sort(arr.clone());
+        for (int i = 2; i < a.length; i++) if (Layer0.subtract(a[i], a[i - 1]) != Layer0.subtract(a[1], a[0])) return false;
+        return true;
+    }
+
+    // @problem 1507 Reformat Date
+    // asks: turn a date like "20th Oct 2052" into 2052-10-20.
+    private static final String[] LC1507_NAMES = {"Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"};
+    private static final String[] LC1507_NUMBERS = {"01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12"};
+    public static String lc1507ReformatDate(String date) {
+        String[] p = date.split(" ");
+        int[] month = {-1};
+        Layer1.scan(12, k -> { if (LC1507_NAMES[k].equals(p[1])) month[0] = k; });
+        String day = p[0].substring(0, p[0].length() - 2);
+        return p[2] + "-" + Layer1.at(LC1507_NUMBERS, month[0]) + "-" + (day.length() == 1 ? "0" + day : day);
+    }
+
+    // @problem 1545 Find Kth Bit in Nth Binary String
+    // asks: the k-th bit of a string built by S, then 1, then S inverted and reversed, n times over.
+    // doubt: placed on guess and refine, but the walk halves a range toward k; it calls no guess-and-refine method.
+    public static char lc1545FindKthBitInNthBinaryString(int n, int k) {
+        int flips = 0;
+        while (n > 1) {
+            int mid = 1 << (n - 1);
+            if (k == mid) return Layer1.isEven(flips) ? '1' : '0';
+            if (k > mid) { k = 2 * mid - k; flips++; }                   // the right half mirrors the left, inverted
+            n--;
+        }
+        return Layer1.isEven(flips) ? '0' : '1';
+    }
+
+    // @problem 1551 Minimum Operations to Make Array Equal
+    // asks: moves of one unit between items to make 1, 3, 5, ... all equal.
+    public static int lc1551MinimumOperationsToMakeArrayEqual(int n) {
+        long half = Layer0.quotient((long) n, 2L);                         // each low item i climbs n - 1 - 2i
+        return (int) (half * (n - 1) - 2 * Layer1.sumTo(half - 1));
+    }
+
+    // @problem 1556 Thousand Separator
+    // asks: write a number with a dot between each group of three digits.
+    public static String lc1556ThousandSeparator(int n) {
+        int[] groups = Layer1.digitsLowFirst(n, 1000);                     // base 1000: one digit per group
+        StringBuilder out = new StringBuilder(String.valueOf(groups[groups.length - 1]));
+        for (int g = groups.length - 2; g >= 0; g--) out.append('.').append(String.format("%03d", groups[g]));
+        return out.toString();
+    }
+
+    // @problem 1560 Most Visited Sector in a Circular Track
+    // asks: which sectors of a circular track a marathon passes most, in order.
+    public static List<Integer> lc1560MostVisitedSectorInACircularTrack(int n, int[] rounds) {
+        int start = rounds[0], end = rounds[rounds.length - 1];
+        List<Integer> out = new ArrayList<>();
+        int steps = (int) Layer1.mod(end - start, n);                       // only the stretch from start to end is run once more
+        for (int k = 0; k <= steps; k++) out.add((int) Layer1.mod(start - 1 + k, n) + 1);
+        if (Layer0.compare(start, end) > 0) Collections.sort(out);
+        return out;
+    }
+
+    // @problem 1561 Maximum Number of Coins You Can Get
+    // asks: take piles in threes where you get the middle one; the most coins you can end with.
+    public static int lc1561MaximumNumberOfCoinsYouCanGet(int[] piles) {
+        int[] a = Layer1.sort(piles.clone());
+        int n = a.length, total = 0;
+        for (int k = 0; k < n / 3; k++) total += a[Layer1.mirror(n, 2 * k + 1)];   // second largest, fourth largest, ...
+        return total;
+    }
+
+    // @problem 1572 Matrix Diagonal Sum
+    // asks: the sum of both diagonals of a square matrix, the centre counted once.
+    public static int lc1572MatrixDiagonalSum(int[][] m) {
+        int n = m.length, sum = 0;
+        for (int i = 0; Layer1.inside(i, n - 1 - i, n, n); i++) sum += m[i][i] + m[i][n - 1 - i];
+        if (Layer1.isOdd(n)) sum -= m[n / 2][n / 2];
+        return sum;
+    }
+
+    // @problem 1576 Replace All ?'s to Avoid Consecutive Repeating Characters
+    // asks: fill each ? with a letter so no two neighbours are equal.
+    public static String lc1576ReplaceAllSToAvoidConsecutiveRepeatingCharacters(String s) {
+        char[] a = s.toCharArray();
+        Layer1.scan(a.length, i -> {
+            if (a[i] != '?') return;
+            char left = i > 0 ? a[i - 1] : ' ', right = i + 1 < a.length ? a[i + 1] : ' ';
+            a[i] = (char) Layer0.choose(left != 'a' && right != 'a', 'a', Layer0.choose(left != 'b' && right != 'b', 'b', 'c'));
+        });
+        return new String(a);
+    }
+
+    // @problem 1598 Crawler Log Folder
+    // asks: after a log of folder moves, how many steps back to the main folder.
+    public static int lc1598CrawlerLogFolder(String[] logs) {
+        int[] idx = new int[logs.length];
+        for (int i = 0; i < idx.length; i++) idx[i] = i;
+        return (int) Layer1.fold(idx, 0, (depth, i) -> Layer0.choose(logs[(int) i].equals("../"), (int) Layer0.max(depth - 1, 0),
+                                                             Layer0.choose(logs[(int) i].equals("./"), (int) depth, (int) depth + 1)));
+    }
+
+    // @problem 1603 Design Parking System
+    // asks: a car park with fixed spaces for big, medium and small cars that accepts or turns cars away.
+    // doubt: the accumulator is each type's free count, kept in the table itself; no accumulator method is called.
+    public static boolean[] lc1603DesignParkingSystem(int big, int medium, int small, int[] cars) {
+        int[] free = {0, big, medium, small};                                // the car type is the box number
+        boolean[] out = new boolean[cars.length];
+        for (int i = 0; i < cars.length; i++) {
+            out[i] = Layer1.at(free, cars[i]) > 0;
+            if (out[i]) free[cars[i]]--;                                     // each type's free count runs down
+        }
+        return out;
+    }
+
+    // @problem 1611 Minimum One Bit Operations to Make Integers Zero
+    // asks: the fewest moves to clear n, flipping bit 0, or bit i when bit i-1 is 1 and all lower bits are 0.
+    public static int lc1611MinimumOneBitOperationsToMakeIntegersZero(int n) {
+        return Layer1.fromGray(n);                                        // the moves walk the Gray code: n sits at place fromGray(n)
+    }
+
+    // @problem 1630 Arithmetic Subarrays
+    // asks: for each query range, can its items be reordered into an arithmetic progression.
+    public static List<Boolean> lc1630ArithmeticSubarrays(int[] nums, int[] l, int[] r) {
+        List<Boolean> out = new ArrayList<>();
+        for (int q = 0; q < l.length; q++) {
+            int[] part = Layer1.sort(Arrays.copyOfRange(nums, l[q], r[q] + 1));
+            boolean ok = true;
+            for (int i = 2; i < part.length; i++) ok &= Layer0.subtract(part[i], part[i - 1]) == Layer0.subtract(part[1], part[0]);
+            out.add(ok);
+        }
+        return out;
+    }
+
+    // @problem 1656 Design an Ordered Stream
+    // asks: values arrive with ids in any order; each insert returns the next run that can now be shown in id order.
+    public static List<List<String>> lc1656DesignAnOrderedStream(int n, int[] ids, String[] values) {
+        String[] slot = new String[n + 2];                                   // the id is the box number
+        int[] ptr = {1};
+        List<List<String>> out = new ArrayList<>();
+        for (int k = 0; k < ids.length; k++) {
+            slot[ids[k]] = values[k];
+            List<String> chunk = new ArrayList<>();
+            boolean[] open = {true};
+            int from = ptr[0];
+            Layer1.scan(n + 1 - from, j -> {                                 // walk on while the boxes are filled
+                if (open[0] && Layer1.at(slot, from + j) != null) { chunk.add(slot[from + j]); ptr[0]++; }
+                else open[0] = false;
+            });
+            out.add(chunk);
+        }
+        return out;
+    }
+
     // ==== constraint
 
     // @problem 305 Number of Islands II (premium: number and title only)
@@ -1190,6 +1411,51 @@ public class Layer1Problems {
             }
         }
         return uf.groups;
+    }
+
+    // @problem 1354 Construct Target Array With Multiple Sums
+    // asks: starting from all 1s and repeatedly replacing one item by the total, can you reach a target list.
+    public static boolean lc1354ConstructTargetArrayWithMultipleSums(int[] target) {
+        PriorityQueue<Integer> pq = Layer1.maxHeap();
+        long total = 0;
+        for (int t : target) { pq.add(t); total += t; }
+        while (pq.peek() > 1) {
+            long big = pq.poll(), rest = total - big;                     // the largest was the last one written; undo it
+            if (rest == 1) return true;
+            if (rest == 0 || big <= rest) return false;
+            long before = big % rest;                                     // undo many steps at once
+            if (before == 0) return false;
+            pq.add((int) before);
+            total = rest + before;
+        }
+        return true;
+    }
+
+    // @problem 1402 Reducing Dishes
+    // asks: pick and order dishes so the sum of time-weighted satisfaction is largest.
+    public static int lc1402ReducingDishes(int[] satisfaction) {
+        int[] a = Layer1.sort(satisfaction.clone());
+        long[] best = {0}, tail = {0};
+        int[] rev = new int[a.length];
+        for (int i = 0; i < a.length; i++) rev[i] = a[a.length - 1 - i];
+        Layer1.fold(rev, 0, (unused, x) -> {                                 // add dishes from the best down while the suffix helps
+            if (tail[0] + x > 0) { tail[0] += x; best[0] += tail[0]; }
+            return 0;
+        });
+        return (int) best[0];
+    }
+
+    // @problem 1515 Best Position for a Service Centre
+    // asks: the smallest total straight-line distance from one point to all customers.
+    public static double lc1515BestPositionForAServiceCentre(int[][] positions) {
+        ToDoubleFunction<double[]> cost = p -> {
+            double sum = 0;
+            for (int[] q : positions) sum += Math.hypot(p[0] - q[0], p[1] - q[1]);
+            return sum;
+        };
+        double[] start = {0, 0};
+        for (int[] q : positions) { start[0] += (double) q[0] / positions.length; start[1] += (double) q[1] / positions.length; }   // begin at the centre of mass
+        return cost.applyAsDouble(Layer1.descend(start, cost, 50, 1e-7));
     }
 
     // ==== combo
@@ -1564,6 +1830,174 @@ public class Layer1Problems {
         return count;
     }
 
+    // @problem 1395 Count Number of Teams
+    // asks: how many rising or falling triples of soldiers' ratings, in line order.
+    public static int lc1395CountNumberOfTeams(int[] r) {
+        int n = r.length;
+        long[] teams = {0};
+        Layer1.scan(n, j -> {                                               // fix the middle soldier
+            int lessLeft = 0, moreLeft = 0, lessRight = 0, moreRight = 0;
+            for (int i = 0; i < j; i++) if (r[i] < r[j]) lessLeft++; else if (r[i] > r[j]) moreLeft++;
+            for (int k = j + 1; k < n; k++) if (r[k] < r[j]) lessRight++; else if (r[k] > r[j]) moreRight++;
+            teams[0] += Layer0.multiply((long) lessLeft, moreRight) + Layer0.multiply((long) moreLeft, lessRight);
+        });
+        return (int) teams[0];
+    }
+
+    // @problem 1404 Number of Steps to Reduce a Number in Binary Representation to One
+    // asks: steps to reach 1 from a binary number when you halve evens and add one to odds.
+    public static int lc1404NumberOfStepsToReduceANumberInBinaryRepresentationToOne(String s) {
+        int[] steps = {0}, carry = {0};
+        Layer1.scanBack(s.length(), i -> {
+            if (i == 0) return;
+            int bit = Layer0.digitValue(s.charAt(i)) + carry[0];
+            if (Layer1.isOdd(bit)) { steps[0] += 2; carry[0] = 1; }       // odd: add one, then halve
+            else steps[0] += 1;                                           // even: halve
+        });
+        return steps[0] + carry[0];
+    }
+
+    // @problem 1405 Longest Happy String
+    // asks: the longest string of at most a a's, b b's and c c's with no three equal letters in a row.
+    public static String lc1405LongestHappyString(int a, int b, int c) {
+        PriorityQueue<int[]> pq = Layer1.heap((x, y) -> y[0] - x[0]);       // count, letter
+        if (a > 0) pq.add(new int[]{a, 'a'});
+        if (b > 0) pq.add(new int[]{b, 'b'});
+        if (c > 0) pq.add(new int[]{c, 'c'});
+        StringBuilder out = new StringBuilder();
+        while (!pq.isEmpty()) {
+            int[] top = pq.poll();
+            int len = out.length();
+            boolean blocked = len >= 2 && out.charAt(len - 1) == top[1] && out.charAt(len - 2) == top[1];
+            int[] use = Layer0.choose(blocked, pq.peek(), top);           // if the most plentiful would make three, use the next
+            if (use == null) break;
+            if (blocked) pq.poll();
+            out.append((char) use[1]);
+            if (--use[0] > 0) pq.add(use);
+            if (blocked) pq.add(top);
+        }
+        return out.toString();
+    }
+
+    // @problem 1465 Maximum Area of a Piece of Cake After Horizontal and Vertical Cuts
+    // asks: the largest piece of a cake cut along given lines, modulo 1e9+7.
+    public static int lc1465MaximumAreaOfAPieceOfCakeAfterHorizontalAndVerticalCuts(int h, int w, int[] hc, int[] vc) {
+        return (int) (Layer0.multiply(lc1465Widest(h, hc), lc1465Widest(w, vc)) % 1_000_000_007L);   // the widest strips cross in the biggest piece
+    }
+    private static long lc1465Widest(int size, int[] cuts) {
+        int[] c = Layer1.sort(cuts.clone());
+        long best = Layer0.max(c[0], size - c[c.length - 1]);
+        for (int i = 1; i < c.length; i++) best = Layer0.max(best, c[i] - c[i - 1]);
+        return best;
+    }
+
+    // @problem 1470 Shuffle the Array
+    // asks: interleave the first half of a list with its second half.
+    public static int[] lc1470ShuffleTheArray(int[] nums, int n) {
+        int[] out = new int[2 * n];
+        Layer1.scan(n, i -> {
+            out[Layer1.cell(i, 0, 2)] = nums[i];                          // a 2-wide grid laid out in one row
+            out[Layer1.cell(i, 1, 2)] = nums[n + i];
+        });
+        return out;
+    }
+
+    // @problem 1582 Special Positions in a Binary Matrix
+    // asks: how many 1s are the only 1 in their row and their column.
+    // doubt: the grid of boxes is the input matrix itself; nothing from that block needs calling, only the two count tables.
+    public static int lc1582SpecialPositionsInABinaryMatrix(int[][] mat) {
+        int rows = mat.length, cols = mat[0].length;
+        int[] rowCount = new int[rows], colCount = new int[cols];
+        for (int r = 0; r < rows; r++) for (int c = 0; c < cols; c++) if (mat[r][c] == 1) { Layer1.mark(rowCount, r); Layer1.mark(colCount, c); }
+        int count = 0;
+        for (int r = 0; r < rows; r++) for (int c = 0; c < cols; c++) if (mat[r][c] == 1 && rowCount[r] == 1 && colCount[c] == 1) count++;
+        return count;
+    }
+
+    // @problem 1583 Count Unhappy Friends
+    // asks: in a pairing, how many people prefer someone who also prefers them over their own partner.
+    public static int lc1583CountUnhappyFriends(int n, int[][] preferences, int[][] pairs) {
+        int[][] rank = new int[n][n];
+        for (int x = 0; x < n; x++) for (int i = 0; i < n - 1; i++) rank[x][preferences[x][i]] = i;   // how much x likes each friend
+        int[] partner = new int[n];
+        for (int[] p : pairs) { partner[p[0]] = p[1]; partner[p[1]] = p[0]; }
+        int unhappy = 0;
+        for (int x = 0; x < n; x++) {
+            int y = partner[x];
+            for (int u = 0; u < n; u++) {
+                if (u == x || u == y) continue;
+                if (Layer0.compare(Layer1.at(rank[x], u), rank[x][y]) < 0 && Layer0.compare(rank[u][x], rank[u][partner[u]]) < 0) { unhappy++; break; }
+            }
+        }
+        return unhappy;
+    }
+
+    // @problem 1588 Sum of All Odd Length Subarrays
+    // asks: the sum of all runs of odd length in a list.
+    public static int lc1588SumOfAllOddLengthSubarrays(int[] arr) {
+        int n = arr.length;
+        long total = 0;
+        for (int i = 0; i < n; i++) {
+            long runs = Layer0.multiply((long) (i + 1), (long) (n - i));    // runs that contain place i
+            long odd = Layer0.quotient(runs + (Layer1.isOdd(runs) ? 1 : 0), 2L);   // just over half of them are odd
+            total += odd * arr[i];
+        }
+        return (int) total;
+    }
+
+    // @problem 1606 Find Servers That Handled Most Number of Requests
+    // asks: with k servers taking requests round-robin from i mod k when busy, which served the most.
+    public static List<Integer> lc1606FindServersThatHandledMostNumberOfRequests(int k, int[] arrival, int[] load) {
+        TreeSet<Integer> free = Layer1.sortedSet();
+        for (int i = 0; i < k; i++) free.add(i);
+        PriorityQueue<long[]> busy = Layer1.heap(Comparator.comparingLong(x -> x[0]));   // end time, server
+        int[] served = new int[k];
+        for (int i = 0; i < arrival.length; i++) {
+            while (!busy.isEmpty() && busy.peek()[0] <= arrival[i]) free.add((int) busy.poll()[1]);
+            if (free.isEmpty()) continue;
+            Integer s = free.ceiling((int) Layer1.mod(i, k));                // the first free server from i mod k, wrapping round
+            if (s == null) s = free.first();
+            free.remove(s);
+            served[s]++;
+            busy.add(new long[]{(long) arrival[i] + load[i], s});
+        }
+        int most = Arrays.stream(served).max().getAsInt();
+        List<Integer> out = new ArrayList<>();
+        for (int i = 0; i < k; i++) if (served[i] == most) out.add(i);
+        return out;
+    }
+
+    // @problem 1632 Rank Transform of a Matrix
+    // asks: give each cell the smallest rank that respects the order within its row and its column.
+    public static int[][] lc1632RankTransformOfAMatrix(int[][] matrix) {
+        int m = matrix.length, n = matrix[0].length;
+        List<int[]> cells = new ArrayList<>();
+        for (int r = 0; r < m; r++) for (int c = 0; c < n; c++) cells.add(new int[]{matrix[r][c], r, c});
+        Layer1.sort(cells, Comparator.comparingInt(x -> x[0]));
+        int[] rowRank = new int[m], colRank = new int[n];
+        int[][] out = Layer1.grid(m, n, 0);
+        for (int i = 0; i < cells.size(); ) {
+            int j = i;
+            while (j < cells.size() && cells.get(j)[0] == cells.get(i)[0]) j++;
+            Layer1.UnionFind uf = new Layer1.UnionFind(m + n);             // equal values sharing a row or column must share a rank
+            for (int k = i; k < j; k++) uf.union(cells.get(k)[1], m + cells.get(k)[2]);
+            Map<Integer, Integer> rank = new HashMap<>();
+            for (int k = i; k < j; k++) {
+                int[] x = cells.get(k);
+                rank.merge(uf.find(x[1]), Layer0.max(rowRank[x[1]], colRank[x[2]]) + 1, Math::max);
+            }
+            for (int k = i; k < j; k++) {
+                int[] x = cells.get(k);
+                int v = rank.get(uf.find(x[1]));
+                out[x[1]][x[2]] = v;
+                rowRank[x[1]] = v;
+                colRank[x[2]] = v;
+            }
+            i = j;
+        }
+        return out;
+    }
+
     // ---- the checks
     public static void selfCheck() {
         assert lc6ZigzagConversion("PAYPALISHIRING", 3).equals("PAHNAPLSIIGYIR") && lc6ZigzagConversion("AB", 1).equals("AB");
@@ -1659,6 +2093,31 @@ public class Layer1Problems {
         assert lc1324PrintWordsVertically("TO BE OR NOT TO BE").equals(Arrays.asList("TBONTB", "OEROOE", "   T"));
         assert lc1328BreakAPalindrome("abccba").equals("aaccba") && lc1328BreakAPalindrome("a").isEmpty() && lc1328BreakAPalindrome("aa").equals("ab");
         assert lc1344AngleBetweenHandsOfAClock(12, 30) == 165 && lc1344AngleBetweenHandsOfAClock(3, 15) == 7.5 && lc1344AngleBetweenHandsOfAClock(3, 30) == 75;
+        double[] bills1357 = lc1357ApplyDiscountEveryNOrders(3, 50, new int[]{1, 2}, new int[]{100, 200}, new int[][][]{{{1, 1}}, {{2, 1}}, {{1, 2}, {2, 1}}});
+        assert bills1357[0] == 100 && bills1357[1] == 200 && bills1357[2] == 200;   // lc1357
+        assert lc1360NumberOfDaysBetweenTwoDates("2019-06-29", "2019-06-30") == 1 && lc1360NumberOfDaysBetweenTwoDates("2020-01-15", "2019-12-31") == 15;
+        assert lc1374GenerateAStringWithCharactersThatHaveOddCount(4).equals("aaab") && lc1374GenerateAStringWithCharactersThatHaveOddCount(7).equals("aaaaaaa");
+        assert Arrays.equals(lc1389CreateTargetArrayInTheGivenOrder(new int[]{0, 1, 2, 3, 4}, new int[]{0, 1, 2, 2, 1}), new int[]{0, 4, 1, 3, 2});
+        assert lc1403MinimumSubsequenceInNonIncreasingOrder(new int[]{4, 3, 10, 9, 8}).equals(Arrays.asList(10, 9)) && lc1403MinimumSubsequenceInNonIncreasingOrder(new int[]{4, 4, 7, 6, 7}).equals(Arrays.asList(7, 7, 6));
+        assert lc1486XorOperationInAnArray(5, 0) == 8 && lc1486XorOperationInAnArray(4, 3) == 8;
+        assert lc1502CanMakeArithmeticProgressionFromSequence(new int[]{3, 5, 1}) && !lc1502CanMakeArithmeticProgressionFromSequence(new int[]{1, 2, 4});
+        assert lc1507ReformatDate("20th Oct 2052").equals("2052-10-20") && lc1507ReformatDate("6th Jun 1933").equals("1933-06-06");
+        assert lc1545FindKthBitInNthBinaryString(3, 1) == '0' && lc1545FindKthBitInNthBinaryString(4, 11) == '1' && lc1545FindKthBitInNthBinaryString(3, 5) == '0' && lc1545FindKthBitInNthBinaryString(3, 7) == '1';
+        assert lc1551MinimumOperationsToMakeArrayEqual(3) == 2 && lc1551MinimumOperationsToMakeArrayEqual(6) == 9;
+        assert lc1556ThousandSeparator(987).equals("987") && lc1556ThousandSeparator(1234).equals("1.234") && lc1556ThousandSeparator(1000005).equals("1.000.005");
+        assert lc1560MostVisitedSectorInACircularTrack(4, new int[]{1, 3, 1, 2}).equals(Arrays.asList(1, 2)) && lc1560MostVisitedSectorInACircularTrack(7, new int[]{1, 3, 5, 7}).equals(Arrays.asList(1, 2, 3, 4, 5, 6, 7))
+            && lc1560MostVisitedSectorInACircularTrack(4, new int[]{3, 1}).equals(Arrays.asList(1, 3, 4));
+        assert lc1561MaximumNumberOfCoinsYouCanGet(new int[]{2, 4, 1, 2, 7, 8}) == 9 && lc1561MaximumNumberOfCoinsYouCanGet(new int[]{9, 8, 7, 6, 5, 1, 2, 3, 4}) == 18;
+        assert lc1572MatrixDiagonalSum(new int[][]{{1, 2, 3}, {4, 5, 6}, {7, 8, 9}}) == 25 && lc1572MatrixDiagonalSum(new int[][]{{1, 1}, {1, 1}}) == 4;
+        String fill1576 = lc1576ReplaceAllSToAvoidConsecutiveRepeatingCharacters("?zs?a?");
+        boolean ok1576 = !fill1576.contains("?");
+        for (int i = 1; i < fill1576.length(); i++) ok1576 &= fill1576.charAt(i) != fill1576.charAt(i - 1);
+        assert ok1576;   // lc1576
+        assert lc1598CrawlerLogFolder(new String[]{"d1/", "d2/", "../", "d21/", "./"}) == 2 && lc1598CrawlerLogFolder(new String[]{"d1/", "../", "../", "../"}) == 0;
+        assert Arrays.equals(lc1603DesignParkingSystem(1, 1, 0, new int[]{1, 2, 3, 1}), new boolean[]{true, true, false, false});
+        assert lc1611MinimumOneBitOperationsToMakeIntegersZero(3) == 2 && lc1611MinimumOneBitOperationsToMakeIntegersZero(6) == 4 && lc1611MinimumOneBitOperationsToMakeIntegersZero(0) == 0;
+        assert lc1630ArithmeticSubarrays(new int[]{4, 6, 5, 9, 3, 7}, new int[]{0, 0, 2}, new int[]{2, 3, 5}).equals(Arrays.asList(true, false, true));
+        assert lc1656DesignAnOrderedStream(5, new int[]{3, 1, 2, 5, 4}, new String[]{"c", "a", "b", "e", "d"}).equals(Arrays.asList(Arrays.asList(), Arrays.asList("a"), Arrays.asList("b", "c"), Arrays.asList(), Arrays.asList("d", "e")));
         assert lc342PowerOfFour(16) && lc342PowerOfFour(1) && !lc342PowerOfFour(8) && !lc342PowerOfFour(0);
         Random rnd478 = new Random(3);
         double[] pt478 = lc478GenerateRandomPointInACircle(2, 5, -1, rnd478::nextDouble);
@@ -1685,6 +2144,9 @@ public class Layer1Problems {
         assert lc839SimilarStringGroups(new String[]{"tars", "rats", "arts", "star"}) == 2 && lc839SimilarStringGroups(new String[]{"omv", "ovm"}) == 1;
         assert lc947MostStonesRemovedWithSameRowOrColumn(new int[][]{{0, 0}, {0, 1}, {1, 0}, {1, 2}, {2, 1}, {2, 2}}) == 5 && lc947MostStonesRemovedWithSameRowOrColumn(new int[][]{{0, 0}}) == 0;
         assert lc959RegionsCutBySlashes(new String[]{" /", "/ "}) == 2 && lc959RegionsCutBySlashes(new String[]{" /", "  "}) == 1 && lc959RegionsCutBySlashes(new String[]{"/\\", "\\/"}) == 5;
+        assert lc1354ConstructTargetArrayWithMultipleSums(new int[]{9, 3, 5}) && !lc1354ConstructTargetArrayWithMultipleSums(new int[]{1, 1, 1, 2}) && lc1354ConstructTargetArrayWithMultipleSums(new int[]{8, 5});
+        assert lc1402ReducingDishes(new int[]{-1, -8, 0, 5, -9}) == 14 && lc1402ReducingDishes(new int[]{4, 3, 2}) == 20 && lc1402ReducingDishes(new int[]{-1, -4, -5}) == 0;
+        assert Math.abs(lc1515BestPositionForAServiceCentre(new int[][]{{0, 1}, {1, 0}, {1, 2}, {2, 1}}) - 4.0) < 1e-5 && Math.abs(lc1515BestPositionForAServiceCentre(new int[][]{{1, 1}, {3, 3}}) - 2.82843) < 1e-5;
         assert lc273IntegerToEnglishWords(123).equals("One Hundred Twenty Three") && lc273IntegerToEnglishWords(1234567).equals("One Million Two Hundred Thirty Four Thousand Five Hundred Sixty Seven")
             && lc273IntegerToEnglishWords(1000010).equals("One Million Ten") && lc273IntegerToEnglishWords(0).equals("Zero");
         List<int[]> pairs373 = lc373FindKPairsWithSmallestSums(new int[]{1, 7, 11}, new int[]{2, 4, 6}, 3);
@@ -1719,5 +2181,18 @@ public class Layer1Problems {
         assert lc1202SmallestStringWithSwaps("dcab", Arrays.asList(Arrays.asList(0, 3), Arrays.asList(1, 2))).equals("bacd")
             && lc1202SmallestStringWithSwaps("dcab", Arrays.asList(Arrays.asList(0, 3), Arrays.asList(1, 2), Arrays.asList(0, 2))).equals("abcd");
         assert lc1353MaximumNumberOfEventsThatCanBeAttended(new int[][]{{1, 2}, {2, 3}, {3, 4}}) == 3 && lc1353MaximumNumberOfEventsThatCanBeAttended(new int[][]{{1, 2}, {2, 3}, {3, 4}, {1, 2}}) == 4;
+        assert lc1395CountNumberOfTeams(new int[]{2, 5, 3, 4, 1}) == 3 && lc1395CountNumberOfTeams(new int[]{2, 1, 3}) == 0 && lc1395CountNumberOfTeams(new int[]{1, 2, 3, 4}) == 4;
+        assert lc1404NumberOfStepsToReduceANumberInBinaryRepresentationToOne("1101") == 6 && lc1404NumberOfStepsToReduceANumberInBinaryRepresentationToOne("10") == 1 && lc1404NumberOfStepsToReduceANumberInBinaryRepresentationToOne("1") == 0;
+        String happy1405 = lc1405LongestHappyString(1, 1, 7);
+        assert happy1405.length() == 8 && !happy1405.contains("ccc") && lc1405LongestHappyString(7, 1, 0).length() == 5;   // lc1405
+        assert lc1465MaximumAreaOfAPieceOfCakeAfterHorizontalAndVerticalCuts(5, 4, new int[]{1, 2, 4}, new int[]{1, 3}) == 4 && lc1465MaximumAreaOfAPieceOfCakeAfterHorizontalAndVerticalCuts(5, 4, new int[]{3}, new int[]{3}) == 9;
+        assert Arrays.equals(lc1470ShuffleTheArray(new int[]{2, 5, 1, 3, 4, 7}, 3), new int[]{2, 3, 5, 4, 1, 7});
+        assert lc1582SpecialPositionsInABinaryMatrix(new int[][]{{1, 0, 0}, {0, 0, 1}, {1, 0, 0}}) == 1 && lc1582SpecialPositionsInABinaryMatrix(new int[][]{{1, 0, 0}, {0, 1, 0}, {0, 0, 1}}) == 3;
+        assert lc1583CountUnhappyFriends(4, new int[][]{{1, 2, 3}, {3, 2, 0}, {3, 1, 0}, {1, 2, 0}}, new int[][]{{0, 1}, {2, 3}}) == 2 && lc1583CountUnhappyFriends(2, new int[][]{{1}, {0}}, new int[][]{{1, 0}}) == 0;
+        assert lc1588SumOfAllOddLengthSubarrays(new int[]{1, 4, 2, 5, 3}) == 58 && lc1588SumOfAllOddLengthSubarrays(new int[]{1, 2}) == 3;
+        assert lc1606FindServersThatHandledMostNumberOfRequests(3, new int[]{1, 2, 3, 4, 5}, new int[]{5, 2, 3, 3, 3}).equals(Arrays.asList(1))
+            && lc1606FindServersThatHandledMostNumberOfRequests(3, new int[]{1, 2, 3, 4}, new int[]{1, 2, 1, 2}).equals(Arrays.asList(0));
+        assert Arrays.deepEquals(lc1632RankTransformOfAMatrix(new int[][]{{1, 2}, {3, 4}}), new int[][]{{1, 2}, {2, 3}}) && Arrays.deepEquals(lc1632RankTransformOfAMatrix(new int[][]{{7, 7}, {7, 7}}), new int[][]{{1, 1}, {1, 1}})
+            && Arrays.deepEquals(lc1632RankTransformOfAMatrix(new int[][]{{20, -21, 14}, {-19, 4, 19}, {22, -47, 24}, {-19, 4, 19}}), new int[][]{{4, 2, 3}, {1, 3, 4}, {5, 1, 6}, {1, 3, 4}});
     }
 }

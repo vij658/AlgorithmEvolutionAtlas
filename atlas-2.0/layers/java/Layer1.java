@@ -229,10 +229,10 @@ public class Layer1 {
     }
 
     // @block I-A0772 Gray code math
-    public static int toGray(int x) { return x ^ (x >>> 1); }
+    public static int toGray(int x) { return Layer0.flipBits(x, x >>> 1); }
     public static int fromGray(int g) {
         int x = 0;
-        for (; g != 0; g >>>= 1) x ^= g;
+        for (; g != 0; g >>>= 1) x = Layer0.flipBits(x, g);   // bit i of x is the xor of bits i and up of g
         return x;
     }
 

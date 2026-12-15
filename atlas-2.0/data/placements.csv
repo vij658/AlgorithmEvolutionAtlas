@@ -1159,7 +1159,7 @@ problem_id,idea_id,delta,also_needs,confidence,by
 2064,I-A0071,constraint,I-W0012,high,walk
 2065,I-A0552,structure,,medium,duet-job-3
 2067,I-A0008,combo,I-A0643,medium,walk
-2070,I-A0063,combo,I-A0039,high,duet-job-3
+2070,I-A0063,combo,I-W0036|I-L0042,high,walk
 2071,I-A0071,combo,I-A0610,high,duet-job-3
 2074,I-A0123,constraint,,high,duet-job-3
 2076,I-A0321,constraint,,high,walk
@@ -1223,7 +1223,7 @@ problem_id,idea_id,delta,also_needs,confidence,by
 2187,I-A0071,constraint,I-L0004,high,walk
 2188,I-A0402,structure,,medium,duet-job-3
 2190,I-A0643,constraint,I-L0045|I-L0042,high,walk
-2191,I-A0111,constraint,,high,duet-job-3
+2191,I-A0111,constraint,I-L0027,high,walk
 2192,I-A0261,structure,,high,duet-job-3
 2197,I-A0141,combo,I-A0741,high,duet-job-3
 2203,I-A0281,combo,,high,walk
@@ -1240,7 +1240,7 @@ problem_id,idea_id,delta,also_needs,confidence,by
 2220,I-A0801,combo,I-L0008,high,walk
 2221,I-A0761,structure,,medium,duet-job-3
 2223,I-A0683,constraint,,high,duet-job-3
-2225,I-A0643,structure,,high,duet-job-3
+2225,I-A0643,structure,I-W0036,high,walk
 2226,I-A0071,constraint,I-L0004,high,walk
 2227,I-A0643,structure,,medium,duet-job-3
 2233,I-A0861,constraint,,high,duet-job-3
@@ -1313,7 +1313,7 @@ problem_id,idea_id,delta,also_needs,confidence,by
 2342,I-A0641,structure,,medium,duet-job-3
 2343,I-A0091,structure,,medium,duet-job-3
 2344,I-A0741,combo,I-L0042|I-L0040|I-L0033,high,walk
-2345,I-A0111,structure,,medium,duet-job-3
+2345,I-A0111,combo,I-L0042,medium,walk
 2347,I-A0643,constraint,I-L0005|I-L0009,high,walk
 2349,I-A0861,structure,,medium,duet-job-3
 2351,I-A0643,constraint,,high,duet-job-3
@@ -3595,3 +3595,11 @@ problem_id,idea_id,delta,also_needs,confidence,by
 1353,I-W0037,combo,I-W0036,high,walk
 1727,I-W0036,combo,I-L0042,high,walk
 1887,I-W0036,structure,I-L0033,high,walk
+2146,I-A0161,combo,I-A0111,high,walk
+2171,I-W0036,structure,I-L0042,high,walk
+2233,I-W0037,structure,,high,walk
+2274,I-W0036,structure,I-L0042,high,walk
+2280,I-W0036,structure,I-L0003,high,walk
+2343,I-A0111,constraint,,high,walk
+2471,I-A0263,combo,I-A0120,high,walk
+2497,I-W0036,structure,I-L0043,high,walk

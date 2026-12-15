@@ -94,7 +94,7 @@ I-A0092,Bucket sort,unknown,2,Searching & Sorting,Sorting Algorithms,D03:A1000-0
 I-A0093,Shell sort,unknown,2,Searching & Sorting,Sorting Algorithms,D03:A1000-0093,I-A0082,,,
 I-A0094,Tim sort runs,unknown,2,Searching & Sorting,Sorting Algorithms,D03:A1000-0094,I-A0084|I-A0082,Find natural runs and grow short ones by insertion sort before merging runs of similar size,,
 I-A0095,Intro sort,unknown,2,Searching & Sorting,Sorting Algorithms,D03:A1000-0095,I-A0085|I-A0089,Quicksort that switches to heap sort when recursion grows too deep so the worst case stays n log n,,
-I-A0096,Cycle sort,unknown,2,Searching & Sorting,Sorting Algorithms,D03:A1000-0096,,,,
+I-A0096,Cycle sort,technique,2,Searching & Sorting,Sorting Algorithms,D03:A1000-0096,I-W0036|I-L0046|I-L0015,"when each item knows the box it belongs in, swap it straight there and keep swapping the item that comes out until the cycle closes",,"Sort by sending each item straight to the box where it belongs, swapping out whatever is there, so every item moves along its cycle at most once."
 I-A0097,Bitonic sort,unknown,2,Searching & Sorting,Sorting Algorithms,D03:A1000-0097,I-A0084,,,
 I-A0098,Pancake sort,problem,2,Searching & Sorting,Sorting Algorithms,D03:A1000-0098,I-A0046|I-A0083,flip the largest remaining item to the top then flip it down into place,,"Sort a row using only flips of a prefix: bring the largest unplaced item to the front with one flip, then to its place with a second."
 I-A0099,Odd-even sort,unknown,2,Searching & Sorting,Sorting Algorithms,D03:A1000-0099,I-A0081,,,
@@ -118,7 +118,7 @@ I-A0116,Relative sort order,unknown,2,Searching & Sorting,Selection & Order Stat
 I-A0117,Meeting scheduling by sorting,unknown,2,Searching & Sorting,Selection & Order Statistics,D03:A1000-0117,I-A0032,,,
 I-A0118,Interval scheduling sorted by end,unknown,2,Searching & Sorting,Selection & Order Statistics,D03:A1000-0118,,,,
 I-A0119,Sort a nearly sorted array,unknown,2,Searching & Sorting,Selection & Order Statistics,D03:A1000-0119,I-A0861,,,
-I-A0120,Minimum swaps to sort,unknown,2,Searching & Sorting,Selection & Order Statistics,D03:A1000-0120,I-A0096,,,
+I-A0120,Minimum swaps to sort,technique,2,Searching & Sorting,Selection & Order Statistics,D03:A1000-0120,I-A0096,,,"The fewest swaps that sort a row of distinct items: follow where each item must go, and each cycle of length c takes c minus 1 swaps."
 I-A0121,Reverse list iteratively,technique,3,Linked Lists,Linked List Patterns,D03:A1000-0121,I-L0049|I-L0014,"keep the previous node in a variable; at each node aim its reference back at it, then step forward",,"Walk the list once, aiming each node's reference back at the node before it, so the chain runs the other way."
 I-A0122,Reverse list recursively,unknown,3,Linked Lists,Linked List Patterns,D03:A1000-0122,I-A0121,,,
 I-A0123,Reverse in groups of K,technique,3,Linked Lists,Linked List Patterns,D03:A1000-0123,I-A0121,,,"Walk a linked list in blocks of k nodes, reverse each full block in place and stitch it to the block before; a short last block stays as it is."

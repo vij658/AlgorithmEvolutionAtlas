@@ -1,0 +1,17 @@
+DECOMPOSE I-A0096 | I-W0036, I-L0046, I-L0015 | when each item knows the box it belongs in, swap it straight there and keep swapping the item that comes out until the cycle closes
+MEANS I-A0096 | Sort by sending each item straight to the box where it belongs, swapping out whatever is there, so every item moves along its cycle at most once.
+KIND I-A0096 | technique
+MEANS I-A0120 | The fewest swaps that sort a row of distinct items: follow where each item must go, and each cycle of length c takes c minus 1 swaps.
+KIND I-A0120 | technique
+PROBLEM 2070 | I-A0063 | combo | I-W0036, I-L0042 | high | sort items by price with a running best beauty; each query takes the best up to the last price not above it
+PROBLEM 2146 | I-A0161 | combo | I-A0111 | high | spread from the start recording each cell's distance, keep cells whose price is in range, and sort by distance, price, row, column
+PROBLEM 2171 | I-W0036 | structure | I-L0042 | high | after sorting, keeping the i-th size means all larger bags drop to it and smaller ones empty, so the kept total is that size times the count from i on
+PROBLEM 2191 | I-A0111 | constraint | I-L0027 | high | sort by each number's mapped value, built digit by digit, keeping equal keys in their old order
+PROBLEM 2225 | I-A0643 | structure | I-W0036 | high | count each player's losses; list those with none and those with one, in rising order
+PROBLEM 2233 | I-W0037 | structure | | high | add one k times to the smallest number, taken from a priority queue each time, then multiply
+PROBLEM 2274 | I-W0036 | structure | I-L0042 | high | sort the special floors and keep the largest gap between neighbours and at both ends
+PROBLEM 2280 | I-W0036 | structure | I-L0003 | high | sort points by day and count where the slope changes, comparing slopes by cross multiplication so no fractions are needed
+PROBLEM 2343 | I-A0111 | constraint | | high | for each query, sort the indexes by the trimmed strings, ties kept by index, and pick the k-th
+PROBLEM 2345 | I-A0111 | combo | I-L0042 | medium | title only (premium): each peak covers a stretch of the ground; sort stretches by left end and then right end falling, and count those not inside an earlier one, minding exact repeats
+PROBLEM 2471 | I-A0263 | combo | I-A0120 | high | take the tree level by level and add the fewest swaps that sort each level, counted by cycles
+PROBLEM 2497 | I-W0036 | structure | I-L0043 | high | for each node, sort its neighbours' values from large to small and add the positive ones among the first k

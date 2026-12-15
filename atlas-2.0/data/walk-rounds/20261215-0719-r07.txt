@@ -1,0 +1,12 @@
+PROBLEM 542 | I-A0278 | anchor | | high | BFS from every 0 at once gives each cell its distance
+PROBLEM 582 | I-A0161 | structure | I-A0654 | low | title only (premium): map each parent to its children, then BFS from the killed process
+PROBLEM 934 | I-A0278 | combo | I-A0266 | high | flood one island to mark it, then BFS outward from all its cells until the other island is reached
+PROBLEM 958 | I-A0184 | constraint | | high | level order including empty children; after the first empty one no real node may appear
+PROBLEM 1091 | I-A0277 | constraint | | high | BFS over cells with eight neighbours
+PROBLEM 1162 | I-A0278 | anchor | I-L0042 | high | BFS from all land at once; the last water cell reached is farthest
+PROBLEM 1236 | I-A0161 | structure | I-A0655 | low | title only (premium): BFS over pages on the same host with a visited set
+PROBLEM 1242 | I-A0161 | combo | I-A0655 | low | title only (premium): the same crawl with many workers sharing a locked visited set
+PROBLEM 1302 | I-A0184 | constraint | | high | level order; sum of the last level
+PROBLEM 1311 | I-A0263 | combo | I-A0643 | high | BFS to the friends at exactly level k, count their videos, sort by count then name
+PROBLEM 1430 | I-A0198 | constraint | | low | title only (premium): walk down matching the sequence position by position, ending at a leaf
+PROBLEM 1625 | I-A0161 | structure | I-A0655 | medium | BFS over every string reachable by the two operations, with a visited set, keeping the smallest

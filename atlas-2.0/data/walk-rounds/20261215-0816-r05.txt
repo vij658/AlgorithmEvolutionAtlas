@@ -1,0 +1,12 @@
+PROBLEM 2591 | I-L0004 | structure | I-L0005 | high | give everyone 1 first, then hand out 7 more to as many as possible, fixing the edge cases where 4 would be left or money is over
+PROBLEM 2600 | I-L0005 | structure | | high | take ones first, then zeros, then minus ones, as k allows
+PROBLEM 2697 | I-A0001 | constraint | I-L0005 | high | move two pointers in from both ends and set each pair to the smaller letter
+PROBLEM 2706 | I-L0042 | structure | | high | keep the two smallest prices in one pass and buy them if the money is enough
+PROBLEM 2769 | I-L0001 | structure | | high | each step can close the gap by two, so the answer is num plus twice t
+PROBLEM 2864 | I-L0033 | structure | | high | count the ones; put all but one at the front and the last one at the end
+PROBLEM 2932 | I-W0003 | structure | I-L0005 | high | with small input, try every pair, keep the strong ones, and take the largest XOR
+PROBLEM 3014 | I-A0643 | structure | I-W0036 | high | count the letters, sort the counts from high to low, and give each group of eight one more push
+PROBLEM 3074 | I-W0036 | structure | I-L0042 | high | sort boxes from large to small and take them until their total holds all the apples
+PROBLEM 3114 | I-L0028 | structure | | high | fill each unknown place with the largest digit the hours and minutes rules allow, looking at its neighbour
+PROBLEM 3216 | I-L0033 | structure | I-L0046 | high | swap the first neighbouring pair with the same parity whose left digit is larger
+PROBLEM 3402 | I-L0033 | structure | I-L0042 | high | go down each column, raising each value to one more than the one above when needed and adding the raise

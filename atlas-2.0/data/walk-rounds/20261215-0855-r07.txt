@@ -1,0 +1,12 @@
+PROBLEM 2016 | I-A0501 | structure | I-L0005 | high | keep the smallest value so far and the best strictly positive gap to it
+PROBLEM 2022 | I-L0045 | anchor | I-L0004 | high | check the size fits, then place each item at row index divided by width and column by remainder
+PROBLEM 2027 | I-L0032 | anchor | I-L0009 | high | at each X take a move covering three places and jump past them
+PROBLEM 2042 | I-L0032 | anchor | I-L0005 | high | read the number tokens in order and check each is larger than the last
+PROBLEM 2047 | I-L0032 | anchor | I-L0010 | high | check each token by its rules on hyphens, punctuation and digits
+PROBLEM 2053 | I-A0648 | structure | I-L0012 | high | count the strings, then walk in order and stop at the k-th with a count of one
+PROBLEM 2057 | I-L0030 | anchor | I-L0012 | high | the first index whose remainder mod 10 equals its value
+PROBLEM 2068 | I-A0643 | anchor | I-L0005 | high | count letters in both strings and check no letter's counts differ by more than three
+PROBLEM 2078 | I-L0042 | anchor | I-L0012 | high | the best pair uses the first or the last house: from each, find the farthest house of a different colour
+PROBLEM 2103 | I-W0030 | anchor | I-L0043 | high | a mask of colours per rod; count rods with all three bits set
+PROBLEM 2114 | I-L0042 | anchor | I-L0025 | high | count words per sentence by its spaces and keep the most
+PROBLEM 2124 | I-L0032 | anchor | I-L0005 | high | fail if an a ever follows a b

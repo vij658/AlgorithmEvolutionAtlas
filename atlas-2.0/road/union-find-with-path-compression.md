@@ -231,6 +231,8 @@ The nearly constant cost per operation with path compression and union by rank w
 - LC 1722 Minimize Hamming Distance After Swap Operations · combo
 - LC 2157 Groups of Strings · combo
 - LC 2421 Number of Good Paths · combo
+- LC 2709 Greatest Common Divisor Traversal · combo
+- LC 2867 Count Valid Paths in a Tree · combo
 - LC 3108 Minimum Cost Walk in Weighted Graph · combo
 - LC 3378 Count Connected Components in LCM Graph · combo
 

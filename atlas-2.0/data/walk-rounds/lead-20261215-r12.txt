@@ -1,0 +1,39 @@
+# Each item enters once and leaves once: the cost idea behind stacks, queues and windows, and the monotonic stack built on it.
+BLOCK new:amortized-cost | amortized cost | idea | I-L0024 I-L0020 | add the cost up item by item instead of step by step: each item is charged for its own entry and exit, however long one step takes | Some steps are slow, but if each item can only be handled a fixed number of times, the slow steps are rare enough that the total stays small and the average step is cheap.
+BLOCK new:deque | deque | structure | I-W0006 I-L0047 | both ends are open: items leave the front when they expire and the back when they stop mattering | A row that can be added to and taken from at both ends, so it works as a queue, a stack, or both at once.
+REMEAN I-A0149 | A stack kept in order: before pushing a new item, pop every item it beats, so each popped item learns which later item beat it first and every item is pushed and popped once. | the cost argument is the point of the tool, and the old line only told the story of the first question
+REVISE I-A0149 | I-L0047 new:amortized-cost I-L0032 I-L0005 | the stack holds items still waiting for something bigger, so it stays in order, and an arrival pops every waiting item it beats | each item is pushed once and popped once, which is why one pass is enough
+KIND I-A0150 | problem
+MEANS I-A0150 | For each item, the first later item that is smaller: the same stack kept in the other order.
+MEANS I-A0152 | The largest rectangle under a bar chart: for each bar, the nearest smaller bar on each side gives the widest rectangle at that height.
+KIND I-A0154 | problem
+MEANS I-A0154 | For each price in a stream, how many days back the price stayed at or below today's: pop the smaller prices and measure the distance to what remains.
+MEANS I-A0155 | Delete k digits to leave the smallest number: whenever a digit is followed by a smaller one, drop it, which is a monotonic stack of digits.
+MEANS I-A0156 | Keep each letter once, in the smallest possible order: pop a larger letter off the stack when it appears again later and a smaller letter arrives.
+MEANS I-A0157 | A 132 pattern is three values where the last lies between the first two: scan from the right with a monotonic stack and remember the largest value popped.
+MEANS I-A0160 | The sum of the minimum of every subarray: each item is the minimum of its reach to the left times its reach to the right subarrays, found with the next smaller item on each side.
+REVISE I-A0162 | I-L0047 I-W0006 new:amortized-cost | each item crosses from the in-stack to the out-stack once, so a pop costs a constant on average even though one pop may move them all | the cost argument is the point of the construction, and it was missing
+REVISE I-A0009 | I-A0008 I-L0057 new:amortized-cost | shrinking from the left can only turn an invalid window valid, so the left end only moves right and each end passes the row once | a variable window is a fixed window whose width is chosen by a test that flips once, and its cost argument is that each end moves forward only
+KIND I-A0011 | problem
+MEANS I-A0011 | The shortest stretch of a row that holds every needed letter with its count: grow the right end until it does, then pull the left end in as far as it still does.
+KIND I-A0014 | problem
+MEANS I-A0014 | Count the stretches whose product stays under k: grow the right end, and while the product is too big pull the left end in, since shrinking only lowers it.
+KIND I-A0660 | problem
+MEANS I-A0660 | The longest stretch of a string with no letter twice: grow the right end, and when a letter repeats move the left end past its earlier copy.
+DECOMPOSE I-A0660 | I-A0009 I-A0643 | the window is valid while every letter in it is counted once, and a repeat is fixed by moving the left end
+KIND I-A0012 | technique
+MEANS I-A0012 | The maximum of every window of fixed width in one pass: keep a deque of positions whose values fall, dropping the front when it leaves the window and the back when a bigger value arrives.
+REVISE I-A0012 | I-A0008 I-A0149 new:deque | the monotonic stack popped from the back, plus a pop from the front when the oldest item slides out of the window | the old parent Next greater element named the question, but the tool is a monotonic stack open at both ends
+PROBLEM 496 | I-A0149 | anchor | I-A0654 | high | a stack over the second row answers every item as a bigger one arrives, and a table from value to answer serves the first row
+PROBLEM 503 | I-A0149 | constraint | I-L0030 | high | the row is circular, so walk it twice with indices taken modulo its length
+PROBLEM 901 | I-A0154 | anchor | | high | the prices arrive one at a time, so each call pops the smaller prices and measures back to the bigger one
+PROBLEM 84 | I-A0152 | anchor | | high | the nearest smaller bar on each side bounds the widest rectangle at each bar's height
+PROBLEM 907 | I-A0160 | anchor | | high | each value is the minimum of as many subarrays as its reach to the left times its reach to the right
+PROBLEM 402 | I-A0155 | anchor | | high | a digit followed by a smaller digit is dropped, so the stack of digits is kept rising
+PROBLEM 316 | I-A0156 | anchor | I-A0643 | high | the last position of each letter says whether a larger letter on the stack can be dropped, since it will come again
+PROBLEM 456 | I-A0157 | anchor | | high | scanning from the right, a stack of candidates for the 3 and the largest value popped as the 2
+PROBLEM 3 | I-A0660 | anchor | | high | grow the right end and move the left end past the earlier copy of the repeated letter
+PROBLEM 209 | I-A0009 | constraint | | high | all values are positive, so growing the window only raises the sum and shrinking only lowers it
+PROBLEM 76 | I-A0011 | anchor | I-A0643 | high | grow until every needed letter is covered, then shrink while it still is, keeping the shortest
+PROBLEM 713 | I-A0014 | anchor | I-L0025 I-L0003 | high | the product of positive values only rises as the window grows, so each right end counts the lefts that still fit
+PROBLEM 239 | I-A0012 | anchor | new:deque | high | positions in a deque with falling values; the front is the maximum and leaves when it slides out

@@ -1,0 +1,16 @@
+DECOMPOSE I-A0730 | I-A0654 I-A0702 | store each word reversed in a table; split each word in two, and when one side is a palindrome look up the reverse of the other side
+MEANS I-A0730 | Find pairs of words whose joining reads the same both ways, by splitting each word at every place and looking up the reversed other part.
+DECOMPOSE I-A0651 | I-A0654 I-L0046 I-L0045 | keep items in an array with a table from item to its place; to delete, swap the item with the last one and shrink
+MEANS I-A0651 | A set that adds, removes and returns a random member each in about one step, by keeping members packed in an array and a table of where each one sits.
+PROBLEM 335 | I-L0032 | combo | I-L0005 I-L0028 | high | each new move can only cross one of the three moves before it, so compare against those few lengths as you go
+PROBLEM 336 | I-A0730 | anchor | I-A0702 | high | table of reversed words; split each word and pair it when one half is a palindrome and the other half's reverse is a word
+PROBLEM 352 | I-W0039 | combo | I-A0031 | high | keep interval starts in key order; a new value joins the neighbour below, the one above, both, or starts its own
+PROBLEM 380 | I-A0651 | anchor | I-L0046 | high | packed array plus a place table; remove by swapping with the last item
+PROBLEM 381 | I-A0651 | constraint | I-A0654 | high | the place table holds a set of places per value, so removing one copy still swaps with the last item
+PROBLEM 391 | I-A0654 | combo | I-L0003 I-L0026 | high | the areas must add to the outer box and every corner must cancel in pairs except the four outer ones
+PROBLEM 407 | I-W0037 | combo | I-A0018 I-L0044 | high | start from the border in a smallest-first queue; each inner cell fills up to the lowest wall that reached it
+PROBLEM 411 | I-W0030 | combo | I-W0027 | medium | title only: a bit per kept letter; try the shortest abbreviations first, against masks of where each same-length word differs
+PROBLEM 420 | I-W0015 | combo | I-L0030 I-L0009 | medium | count missing kinds and runs of three or more; when too long, spend deletions on runs by their length mod three first
+PROBLEM 425 | I-W0027 | combo | I-A0722 | medium | title only: add one word per row, using a prefix tree to list words that fit the column letters so far
+PROBLEM 428 | I-A0211 | constraint | I-A0182 | medium | title only: write each node with its child count in preorder, and read the same order back
+PROBLEM 431 | I-L0050 | combo | I-A0182 | medium | title only: the first child becomes the left link and the next sibling the right link, reversed to decode

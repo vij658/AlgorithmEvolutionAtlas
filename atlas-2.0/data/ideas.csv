@@ -144,7 +144,7 @@ I-A0142,Min stack,problem,4,Stacks & Queues,Stack Patterns,D03:A1000-0142,I-L004
 I-A0143,Max stack,problem,4,Stacks & Queues,Stack Patterns,D03:A1000-0143,I-A0142,,,
 I-A0144,Evaluate reverse Polish notation,problem,4,Stacks & Queues,Stack Patterns,D03:A1000-0144,I-L0047|I-L0032,"push each number; an operator pops the two newest, applies itself with the older one first, and pushes the result",,Work out an expression written with each operator after its two operands: numbers wait on a stack until an operator combines the newest two.
 I-A0145,Infix to postfix (shunting-yard),unknown,4,Stacks & Queues,Stack Patterns,D03:A1000-0145,I-A0144,,,
-I-A0146,Basic calculator,problem,4,Stacks & Queues,Stack Patterns,D03:A1000-0146,I-A0145,,,
+I-A0146,Basic calculator,problem,4,Stacks & Queues,Stack Patterns,D03:A1000-0146,I-A0145,,,"Work out an expression with plus, minus and brackets: keep the running total and sign, and push them on a stack at an opening bracket to resume at the closing one."
 I-A0147,Decode string,problem,4,Stacks & Queues,Stack Patterns,D03:A1000-0147,I-A0141|I-L0034,"an opener saves the text so far and the count on the stack, a closer repeats the inner text and appends it to what it saved",,"Expand text where a count before brackets means repeat what is inside that many times, with brackets inside brackets."
 I-A0148,Simplify path,problem,4,Stacks & Queues,Stack Patterns,D03:A1000-0148,,,,
 I-A0149,Next greater element,technique,4,Stacks & Queues,Stack Patterns,D03:A1000-0149,I-L0047|I-L0059|I-L0032|I-L0005,"the stack holds items still waiting for something bigger, so it stays in order, and an arrival pops every waiting item it beats",,"A stack kept in order: before pushing a new item, pop every item it beats, so each popped item learns which later item beat it first and every item is pushed and popped once."
@@ -491,7 +491,7 @@ I-A0489,Can I win game,unknown,7,Dynamic Programming,Bitmask DP,D03:A1000-0489,I
 I-A0490,Matchsticks to square,problem,7,Dynamic Programming,Bitmask DP,D03:A1000-0490,I-A0484,,,
 I-A0491,Fair distribution of cookies,problem,7,Dynamic Programming,Bitmask DP,D03:A1000-0491,I-A0482,,,
 I-A0492,Ways to wear different hats,unknown,7,Dynamic Programming,Bitmask DP,D03:A1000-0492,I-A0809|I-A0381,go hat by hat and keep a mask of people already wearing one,,
-I-A0493,Minimum XOR sum pairing,unknown,7,Dynamic Programming,Bitmask DP,D03:A1000-0493,I-A0483,,,
+I-A0493,Minimum XOR sum pairing,problem,7,Dynamic Programming,Bitmask DP,D03:A1000-0493,I-A0483,,,"Pair each item of one row with one item of another so the sum of XORs is least: with few items, a table over the set of second-row items already used."
 I-A0494,Maximum students taking exam,problem,7,Dynamic Programming,Bitmask DP,D03:A1000-0494,I-A0809|I-A0421,row by row DP where a mask is one row's seating checked against the row above,,
 I-A0495,Broken profile tiling,technique,7,Dynamic Programming,Bitmask DP,D03:A1000-0495,I-A0496,,,"Fill a grid one cell at a time, keeping as state only the cells along the edge between the filled part and the rest, coded as a mask, so the table stays small."
 I-A0496,Domino tiling profile,unknown,7,Dynamic Programming,Bitmask DP,D03:A1000-0496,I-A0526|I-A0809,sweep column by column with a mask of cells the previous column already covered,,

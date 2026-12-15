@@ -1045,7 +1045,7 @@ problem_id,idea_id,delta,also_needs,confidence,by
 1874,I-A0632,structure,,medium,duet-job-3
 1876,I-A0008,constraint,I-L0005|I-L0010,high,walk
 1877,I-A0001,constraint,I-A0084|I-L0042,high,walk
-1879,I-A0493,anchor,,high,duet-job-3
+1879,I-A0493,anchor,,high,walk
 1882,I-A0853,structure,,medium,duet-job-3
 1884,I-A0476,constraint,,high,walk
 1885,I-A0001,combo,I-A0084|I-L0002,medium,walk
@@ -1056,7 +1056,7 @@ problem_id,idea_id,delta,also_needs,confidence,by
 1893,I-A0027,constraint,,high,duet-job-3
 1894,I-A0021,structure,,medium,duet-job-3
 1895,I-A0021,structure,I-L0044|I-W0003,high,walk
-1896,I-A0146,structure,,medium,duet-job-3
+1896,I-A0146,structure,I-L0056,high,walk
 1897,I-A0643,combo,I-L0040,high,walk
 1898,I-A0071,combo,I-W0033,high,walk
 1901,I-A0067,structure,I-L0042,high,walk
@@ -1092,7 +1092,7 @@ problem_id,idea_id,delta,also_needs,confidence,by
 1960,I-A0692,combo,I-A0039,high,duet-job-3
 1962,I-A0855,structure,,high,duet-job-3
 1963,I-A0141,structure,,medium,duet-job-3
-1964,I-A0391,constraint,,high,duet-job-3
+1964,I-A0391,constraint,,high,walk
 1966,I-A0039,constraint,I-A0061,medium,walk
 1967,I-A0681,constraint,,high,duet-job-3
 1968,I-A0114,constraint,I-L0001,high,walk
@@ -1208,7 +1208,7 @@ problem_id,idea_id,delta,also_needs,confidence,by
 2158,I-A0252,structure,,medium,duet-job-3
 2163,I-A0861,combo,I-A0021,high,duet-job-3
 2165,I-A0090,structure,,medium,duet-job-3
-2167,I-A0040,constraint,,medium,fix-verify-labels
+2167,I-A0040,constraint,,high,walk
 2168,I-A0661,combo,I-A0643,medium,duet-job-3
 2169,I-A0741,constraint,I-L0028,high,walk
 2170,I-A0643,constraint,I-L0026|I-L0042,high,walk
@@ -3520,3 +3520,11 @@ problem_id,idea_id,delta,also_needs,confidence,by
 3513,I-L0058,constraint,I-W0030,high,walk
 1478,I-L0056,combo,I-W0034,high,walk
 1521,I-L0056,structure,I-L0008|I-L0042,high,walk
+1803,I-A0722,combo,I-A0725,high,walk
+1977,I-L0056,combo,I-A0442|I-A0021,high,walk
+1982,I-W0036,combo,I-A0654,medium,walk
+1987,I-L0056,constraint,I-L0026,high,walk
+1994,I-A0809,combo,I-A0643|I-A0744,high,walk
+2060,I-L0056,structure,I-A0654,medium,walk
+2088,I-A0427,structure,,high,walk
+2143,I-L0056,constraint,,medium,walk

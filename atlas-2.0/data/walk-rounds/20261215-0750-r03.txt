@@ -1,0 +1,15 @@
+MEANS I-A0493 | Pair each item of one row with one item of another so the sum of XORs is least: with few items, a table over the set of second-row items already used.
+KIND I-A0493 | problem
+MEANS I-A0146 | Work out an expression with plus, minus and brackets: keep the running total and sign, and push them on a stack at an opening bracket to resume at the closing one.
+PROBLEM 1803 | I-A0722 | combo | I-A0725 | high | walk each number down a trie of earlier numbers along the limit's bits, adding the counts of branches that stay below it; answer for high plus 1 minus for low
+PROBLEM 1879 | I-A0493 | anchor | | high | a table over the set of second-row items used, filling first-row items in order
+PROBLEM 1896 | I-A0146 | structure | I-L0056 | high | each value on the stack carries its result and the least cost to flip it, combined at each operator
+PROBLEM 1964 | I-A0391 | constraint | | high | the rising subsequence may repeat values, so place each item after the last tail not larger than it, and its length is the answer for that place
+PROBLEM 1977 | I-L0056 | combo | I-A0442, I-A0021 | high | a table over (end, length of the last number) with running sums; a table of common prefix lengths compares two numbers of equal length in one step
+PROBLEM 1982 | I-W0036 | combo | I-A0654 | medium | sort the sums; the gap between the two smallest is the size of one number, so split the sums into those with and without it and repeat
+PROBLEM 1987 | I-L0056 | constraint | I-L0026 | high | count distinct subsequences ending in 0 and in 1 as you scan, never starting with 0, and add one if a 0 appears
+PROBLEM 1994 | I-A0809 | combo | I-A0643, I-A0744 | high | numbers up to 30 use few primes, so a table over prime masks takes each value once with its count; ones double every answer
+PROBLEM 2060 | I-L0056 | structure | I-A0654 | medium | remember states (place in the first, place in the second, letters owed by one side), reading digit runs as every number they could stand for
+PROBLEM 2088 | I-A0427 | structure | | high | a cell tops a pyramid one row taller than the smallest of the three pyramids below it; count both upward and downward
+PROBLEM 2143 | I-L0056 | constraint | | medium | title only (premium): a table over (place, difference of the two sums so far), counting balanced stretches that end at each place
+PROBLEM 2167 | I-A0040 | constraint | | high | the cost for the left part is the best of removing all or keeping a best stretch, like the best sum ending here; combine with the right part

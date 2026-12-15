@@ -56,6 +56,13 @@ public class Layer0 {
     public static int withBit(int x, int i) { return x | (1 << i); }
     public static int withoutBit(int x, int i) { return x & ~(1 << i); }
     public static int flipBits(int x, int mask) { return x ^ mask; }
+    // The bits both numbers share, and the same four moves on 64-bit numbers for answers past 31 bits.
+    public static int both(int x, int y) { return x & y; }
+    public static long both(long x, long y) { return x & y; }
+    public static int bit(long x, int i) { return (int) ((x >>> i) & 1L); }
+    public static long withBit(long x, int i) { return x | (1L << i); }
+    public static long withoutBit(long x, int i) { return x & ~(1L << i); }
+    public static long flipBits(long x, long mask) { return x ^ mask; }
 
     // @block I-L0009 branch
     public static int choose(boolean test, int yes, int no) { if (test) return yes; else return no; }
@@ -181,6 +188,10 @@ public class Layer0 {
         assert 0.1 + 0.2 != 0.3 && close(0.1 + 0.2, 0.3, 1e-9) && close(add(0.1, 0.2), 0.3, 1e-12);
         assert roundTo(2.71828, 2) == 2.72;
         assert bit(6, 1) == 1 && bit(6, 0) == 0;
+        assert both(12, 10) == 8 && both(12L, 10L) == 8L;
+        assert bit(1L << 40, 40) == 1 && bit(1L << 40, 39) == 0;
+        assert withBit(0L, 40) == 1L << 40 && withoutBit(3L << 40, 40) == 1L << 41;
+        assert flipBits(5L << 33, 3L << 33) == 6L << 33;
         assert withBit(6, 0) == 7;
         assert withoutBit(6, 2) == 2;
         assert flipBits(5, 7) == 2;

@@ -152,4 +152,4 @@ The difference array that does the adding is the stop before this one, and its o
 
 ## The hook
 
-The coach pulls away with every seat taken. On a screen in the studio the night's figures are still scrolling: for every hour of the telethon the total pledged, a row of hourly numbers that rose and fell. The producer wants, for each hour, the next later hour that brought in less, to see where the evening sagged. Finding the next larger number has its own trick already; does the same trick, turned round, find the next smaller one?
+The coach pulls away with every seat taken. On a screen in the studio the night's figures are still scrolling: for every minute of the telethon the total pledged, 480 numbers that rose and fell. The producer wants, for each minute, the next later minute that brought in less, to see where the evening sagged. Finding the next larger number already has its own trick; does the same trick, turned round, find the next smaller one?

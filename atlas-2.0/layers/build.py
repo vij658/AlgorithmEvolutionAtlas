@@ -7,6 +7,11 @@ Standard library only; no CDN, no scripts from outside the page.
 
   python3 -I layers/build.py                 write views/axioms-and-layers.html
   python3 -I layers/build.py --out FILE      write FILE instead
+  python3 -I layers/build.py --split         write an index page plus one page per layer beside it
+
+When the single page would pass 6 MB (SPLIT_AT), it is split the same way without being asked: the index keeps the
+title and the contents, each layer gets its own page (FILE stem + "-L<n>.html"), and every link between pages is
+relative, so the folder still opens with no server and no network. --single keeps one page whatever its size.
 
 layers/gate.py imports this file for the tree and the Java parser, so both see the same book.
 """
@@ -21,6 +26,7 @@ import re
 
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent
+SPLIT_AT = 6_000_000          # bytes; above this the book is written as an index and one page per layer
 DELTA_ORDER = {'anchor': 0, 'constraint': 1, 'structure': 2, 'combo': 3}
 LAYER_NAMES = {0: 'Axioms'}
 
@@ -284,7 +290,7 @@ def code_html(lines, defs, here):
     return '<pre class="code"><code>' + '\n'.join(out) + '</code></pre>'
 
 
-def build(root=ROOT):
+def build_parts(root=ROOT):
     blocks, problems = load_tree(root)
     tonly = title_only(root)
     files = java_files(root)
@@ -420,9 +426,50 @@ def build(root=ROOT):
     done = sum(1 for n in written)
     stats = (f'{len(blocks)} blocks in {nlayers} layers · {len(problems)} problems · '
              f'{done} of {nlayers} layers written · built {datetime.date.today().isoformat()}')
-    page = TEMPLATE.replace('%NAV%', ''.join(nav)).replace('%TOC%', '\n'.join(toc)).replace('%BODY%', '\n'.join(body))
-    page = page.replace('%STATS%', html.escape(stats)).replace('%INDEX%', json.dumps(index, separators=(',', ':')))
-    return page
+    return {'nav': nav, 'toc': toc, 'body': body, 'stats': stats, 'index': index}
+
+
+def page_html(nav, head, body, index, files=None):
+    page = TEMPLATE.replace('%NAV%', ''.join(nav)).replace('%HEAD%', head).replace('%BODY%', body)
+    page = page.replace('%INDEX%', json.dumps(index, separators=(',', ':')))
+    return page.replace('%FILES%', json.dumps(files or {}, separators=(',', ':')))
+
+
+def one_page(parts):
+    head = HEAD.replace('%STATS%', html.escape(parts['stats'])).replace('%TOC%', '\n'.join(parts['toc']))
+    return page_html(parts['nav'], head, '\n'.join(parts['body']), parts['index'])
+
+
+def split_pages(parts, index_name):
+    """{file name: html}: the index page with the contents, then one page per layer, links rewritten between them."""
+    stem = index_name[:-5] if index_name.endswith('.html') else index_name
+    names = {n: f'{stem}-L{n}.html' for n in range(len(parts['body']))}
+    pages = {index_name: HEAD.replace('%STATS%', html.escape(parts['stats'])).replace('%TOC%', '\n'.join(parts['toc']))}
+    for n, b in enumerate(parts['body']):
+        pages[names[n]] = b
+    home = {}                                           # anchor id -> the page that holds it
+    for name, text in pages.items():
+        for i in re.findall(r'\bid="([^"]+)"', text):
+            home.setdefault(i, name)
+    nav = ''.join(parts['nav'])
+
+    def relink(text, here):
+        def fix(m):
+            where = home.get(m.group(1))
+            return m.group(0) if where in (None, here) else f'href="{where}#{m.group(1)}"'
+        return re.sub(r'href="#([^"]+)"', fix, text)
+
+    back = f'<p class="meta"><a href="{index_name}">The Axioms and the Layers</a> · {html.escape(parts["stats"])}</p>'
+    out = {}
+    for name, text in pages.items():
+        head, body = (text, '') if name == index_name else (back, text)
+        out[name] = relink(page_html([nav], head, body, parts['index'], {str(n): f for n, f in names.items()}), name)
+    return out
+
+
+def build(root=ROOT):
+    """The whole book as one page (the form gate.py and older callers expect)."""
+    return one_page(build_parts(root))
 
 
 def order_key(b, t):
@@ -430,6 +477,12 @@ def order_key(b, t):
         return (0, t['order'].index(b['id']), '')
     return (1, 0, b['name'].lower())
 
+
+HEAD = '''<h1>The Axioms and the Layers</h1>
+<p class="meta">%STATS%</p>
+<p>Twenty-four axioms, and every other block built one layer above the highest block it needs. Read from the first axiom to the top layer, or jump: every call in the code links back to where it is defined.</p>
+%TOC%
+'''
 
 TEMPLATE = r'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
@@ -466,31 +519,43 @@ nav.pn{display:flex;justify-content:space-between;margin:2rem 0;font:15px system
 </style></head><body id="top">
 <header><div class="bar">%NAV%</div><input id="q" type="search" placeholder="Search a problem number or a title" autocomplete="off"><div id="hits"></div></header>
 <main>
-<h1>The Axioms and the Layers</h1>
-<p class="meta">%STATS%</p>
-<p>Twenty-four axioms, and every other block built one layer above the highest block it needs. Read from the first axiom to the top layer, or jump: every call in the code links back to where it is defined.</p>
-%TOC%
+%HEAD%
 %BODY%
 </main>
 <script>
-var IDX=%INDEX%;var q=document.getElementById('q'),hits=document.getElementById('hits');
+var IDX=%INDEX%,FILES=%FILES%;var q=document.getElementById('q'),hits=document.getElementById('hits');
 q.addEventListener('input',function(){var s=q.value.trim().toLowerCase();hits.innerHTML='';if(!s)return;var n=0;
 for(var i=0;i<IDX.length&&n<30;i++){var e=IDX[i];var hay=(e.k=='p'?String(e.id)+' ':'')+e.t.toLowerCase();
-if(e.k=='p'&&String(e.id)===s||hay.indexOf(s)>=0){var a=document.createElement('a');a.href=(e.k=='p'?'#p-':'#b-')+e.id;
+if(e.k=='p'&&String(e.id)===s||hay.indexOf(s)>=0){var a=document.createElement('a');a.href=(FILES[e.l]&&location.pathname.split('/').pop()!==FILES[e.l]?FILES[e.l]:'')+(e.k=='p'?'#p-':'#b-')+e.id;
 a.textContent=(e.k=='p'?e.id+'. ':'')+e.t+' (layer '+e.l+')';a.onclick=function(){hits.innerHTML='';q.value='';
 var t=document.querySelector(this.getAttribute('href'));if(t){var d=t.closest('details');if(d)d.open=true;}};hits.appendChild(a);n++;}}});
+function openHash(){var h=location.hash.slice(1);if(!h)return;var t=document.getElementById(h);if(t){var d=t.closest('details');if(d)d.open=true;t.scrollIntoView();}}
+window.addEventListener('hashchange',openHash);openHash();
 </script></body></html>'''
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument('--out', default=str(ROOT / 'views' / 'axioms-and-layers.html'))
+    g = ap.add_mutually_exclusive_group()
+    g.add_argument('--split', action='store_true', help='an index page plus one page per layer')
+    g.add_argument('--single', action='store_true', help='one page, whatever its size')
     a = ap.parse_args()
-    page = build()
+    parts = build_parts()
     out = pathlib.Path(a.out)
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(page, encoding='utf-8')
-    print(f'wrote {out} ({len(page) // 1024} KB)')
+    page = one_page(parts)
+    size = len(page.encode('utf-8'))
+    if a.single or (not a.split and size <= SPLIT_AT):
+        out.write_text(page, encoding='utf-8')
+        print(f'wrote {out} ({size // 1024} KB)')
+        return
+    pages = split_pages(parts, out.name)
+    for name, text in pages.items():
+        (out.parent / name).write_text(text, encoding='utf-8')
+    big = max(len(t.encode('utf-8')) for t in pages.values())
+    why = 'asked' if a.split else f'one page would be {size // 1024} KB'
+    print(f'wrote {out} and {len(pages) - 1} layer pages beside it ({why}; largest page {big // 1024} KB)')
 
 
 if __name__ == '__main__':

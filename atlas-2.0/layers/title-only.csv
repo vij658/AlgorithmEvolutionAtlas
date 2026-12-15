@@ -239,3 +239,6 @@ problem_id,title,why
 4120,Count Dominant Elements,newer than what I can recall reliably; no code rather than a guessed statement
 4123,Minimum Cost to Delete Array,newer than what I can recall reliably; no code rather than a guessed statement
 4127,Maximum Billboard Revenue,newer than what I can recall reliably; no code rather than a guessed statement
+3049,Earliest Second to Mark Indices II,the reset-and-mark rule is not recalled reliably enough to check; no code rather than a guess
+3086,Minimum Moves to Pick K Ones,the move rules are not recalled reliably enough to check; no code rather than a guess
+3145,Find Products of Elements of Big Array,the powerful-array counting is not recalled reliably enough to check; no code rather than a guess

@@ -520,10 +520,10 @@ I-A0518,Predict winner on intervals,unknown,7,Dynamic Programming,State Machine 
 I-A0519,Coins in a line,unknown,7,Dynamic Programming,State Machine & Game DP,D03:A1000-0519,I-A0470,,,
 I-A0520,Divisor game,problem,7,Dynamic Programming,State Machine & Game DP,D03:A1000-0520,I-A0514,,,"Two players take turns subtracting a proper divisor of n; the first player wins exactly when n is even, since an odd n has only odd divisors and leaves an even n."
 I-A0521,Count paths modulo prime,unknown,7,Dynamic Programming,Counting & Probability DP,D03:A1000-0521,I-A0433,,,
-I-A0522,Digit DP,unknown,7,Dynamic Programming,Counting & Probability DP,D03:A1000-0522,I-A0381,,,
+I-A0522,Digit DP,technique,7,Dynamic Programming,Counting & Probability DP,D03:A1000-0522,I-A0381,,,"Count the numbers up to a limit that meet a rule on their digits: fill digits from the left, carrying only what the rule needs and whether the prefix still equals the limit, and remember each state."
 I-A0523,Numbers without repeated digits,technique,7,Dynamic Programming,Counting & Probability DP,D03:A1000-0523,I-A0522|I-A0809,digit DP that also carries a mask of the digits already used,,"Count numbers up to some bound whose digits are all different, by choosing digits place by place from the ones not yet used."
 I-A0524,Numbers at most N from digit set,unknown,7,Dynamic Programming,Counting & Probability DP,D03:A1000-0524,I-A0522,,,
-I-A0525,Count integers by digit sum,unknown,7,Dynamic Programming,Counting & Probability DP,D03:A1000-0525,I-A0522,,,
+I-A0525,Count integers by digit sum,technique,7,Dynamic Programming,Counting & Probability DP,D03:A1000-0525,I-A0522,,,"Count the numbers up to a limit whose digits add to a given sum: go digit by digit, carrying the sum so far and whether the prefix still equals the limit's."
 I-A0526,Tiling a 2xn board,unknown,7,Dynamic Programming,Counting & Probability DP,D03:A1000-0526,I-A0382,,,
 I-A0527,Catalan counting,technique,7,Dynamic Programming,Counting & Probability DP,D03:A1000-0527,I-A0381,,,"Count the ways to split a sequence into a first block and the rest, where both sides are counted the same way: the Catalan numbers, each the sum of products of two earlier ones."
 I-A0528,Stirling numbers,unknown,7,Dynamic Programming,Counting & Probability DP,D03:A1000-0528,I-A0761,,,

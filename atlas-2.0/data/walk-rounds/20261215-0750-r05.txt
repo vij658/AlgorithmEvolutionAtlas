@@ -1,0 +1,16 @@
+MEANS I-A0522 | Count the numbers up to a limit that meet a rule on their digits: fill digits from the left, carrying only what the rule needs and whether the prefix still equals the limit, and remember each state.
+KIND I-A0522 | technique
+MEANS I-A0525 | Count the numbers up to a limit whose digits add to a given sum: go digit by digit, carrying the sum so far and whether the prefix still equals the limit's.
+KIND I-A0525 | technique
+PROBLEM 2552 | I-A0021 | structure | I-L0056 | high | for each middle pair j and k with a fall between them, multiply how many smaller items lie before j by how many larger lie after k, from running count tables
+PROBLEM 2565 | I-A0002 | constraint | I-A0001 | high | match t greedily as a subsequence from the front and from the back, keep how far each side reaches, and close the gap between them
+PROBLEM 2801 | I-A0522 | constraint | | high | go digit by digit carrying the last digit; the next digit must differ from it by one
+PROBLEM 2827 | I-A0522 | constraint | | high | go digit by digit carrying the even minus odd digit count and the remainder mod k
+PROBLEM 2969 | I-A0012 | combo | I-L0056 | medium | title only (premium): the best cost at each place is its price plus the least over a window of earlier states, kept in a deque of rising costs
+PROBLEM 2977 | I-A0285 | combo | I-L0056, I-A0721 | high | number the distinct strings, find all conversion costs with Floyd-Warshall, then a table over the place in the source tries each matching piece length
+PROBLEM 3018 | I-L0056 | structure | | medium | title only (premium): a table over the part of the row still left, from either end, keeps the most queries handled so far
+PROBLEM 3098 | I-L0056 | combo | I-W0036 | high | after sorting, a table over (last chosen, how many chosen, least gap so far) counts subsequences per least gap
+PROBLEM 3117 | I-L0056 | constraint | I-L0008 | high | remember states (place, pieces made, AND of the current piece); the AND takes few values, so the states stay few
+PROBLEM 3130 | I-L0056 | constraint | I-A0021 | high | a table over (zeros used, ones used, last digit) that subtracts the ways whose last run would grow past the limit
+PROBLEM 3149 | I-A0481 | structure | | high | the cost is a cycle, so fix 0 first and run the table over (set used, last), then rebuild the smallest order
+PROBLEM 3171 | I-L0056 | structure | I-L0008, I-L0042 | high | the ORs of stretches ending at one place take few distinct values, so carry that small set forward and keep the one closest to k

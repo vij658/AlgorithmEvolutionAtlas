@@ -1,0 +1,16 @@
+# Duet walk session 1, round 7: newer Medium problems. Several are newer than my knowledge and are walked from the title only, with low confidence.
+BLOCK new:round-up-division | round-up division | idea | I-L0004 | adding one less than the divisor before dividing pushes any leftover up to a whole extra piece | The fewest pieces of size s that cover n is n plus s minus 1, div s: a division that rounds up whenever anything is left over.
+BLOCK new:numbers-with-d-digits | numbers with d digits | idea | I-L0018 I-L0002 | the smallest d-digit number is 10 to the (d minus 1) and the largest is one less than 10 to the d, so their difference counts the band | The whole numbers with exactly d digits run from 10^(d-1) to 10^d minus 1, so a range can be cut into bands of equal length and each band counted at once.
+BLOCK new:law-of-cosines | law of cosines | idea | I-L0003 I-L0002 I-L0007 | the square of one side is the other two squares minus twice their product times the cosine of the angle between them | In any triangle the three sides fix every angle: the cosine of an angle is (b^2 plus c^2 minus a^2) over 2bc, found from the sides alone.
+PROBLEM 3227 | I-L0033 | constraint | I-L0017 | high | the first player removes a stretch with an odd number of vowels and can always win when any vowel exists, so one pass looks for a vowel
+PROBLEM 3596 | I-L0028 | anchor | I-L0026 | low | premium, title only: with the direction forced to alternate, play the moves and see whether the corner is reached; the exact rule is a guess
+PROBLEM 3648 | new:round-up-division | anchor | I-L0003 | medium | one sensor covers a square of side 2k plus 1, so rows and columns each need a round-up division, and the counts multiply
+PROBLEM 3789 | I-L0042 | combo | I-W0009 | low | title only: a guess that one item type counts for both needs; try buying none, the smaller need or the larger need of it and keep the cheapest
+PROBLEM 3790 | I-L0030 | combo | I-L0021 I-L0034 | medium | build 1, 11, 111 by remainders only (times ten plus one, mod k); by pigeonhole a remainder repeats within k steps, so stop there if zero never came
+PROBLEM 3800 | I-L0033 | anchor | I-L0042 | low | title only: a guess that one pass counts the places where the two strings differ and prices each fix the cheaper way
+PROBLEM 3871 | new:numbers-with-d-digits | combo | I-L0004 | medium | title only: cut the range into bands of equal digit count; every number in a band of d digits carries (d minus 1) div 3 commas
+PROBLEM 3895 | I-L0027 | constraint | I-A0643 | low | title only: a guess that the digits of each number are peeled and counted
+PROBLEM 3899 | new:law-of-cosines | anchor | I-L0005 | medium | check the triangle inequality, then each angle is the inverse cosine of what the sides give
+PROBLEM 3958 | I-W0005 | constraint | I-L0003 | medium | premium, title only: if splitting a into b and c costs b times c, the total is the same whatever the order (an invariant), and equals the sum of 1 to n minus 1
+PROBLEM 3987 | I-L0033 | anchor | I-L0042 | low | title only: a guess of one pass that adds each element's cheapest cost
+PROBLEM 3993 | I-L0042 | anchor | I-L0026 | low | title only: a guess that the best alternating sequence is kept as a running best while signs alternate

@@ -690,4 +690,4 @@ The code for the problems sits in Layer5Problems.java, written by the problems l
 
 ## Where it leads
 
-Layer 6 stacks once more. The tables over subsets meet shortest paths, the digit table meets counting by parts, the lazy segment tree carries whole intervals, and the bridges and cut points grow into strongly connected pieces and flows. The blocks there are fewer and longer, and each one calls a layer-5 block as its inner step.
+Layer 6 stacks once more, and its blocks read as named problems built on layer-5 tools. Islands, flood fill, surrounded regions and the bipartite check reuse the grid search with a visited set. Course schedules, the alien dictionary and parallel courses reuse the two topological orders, and Tarjan's strongly connected pieces grow out of the low links behind bridges and cut points. The tables multiply too: the rising subsequence gets its halving search, the interval tables reach burst balloons and the strange printer, the subset table becomes the travelling salesman, the stock trades gain a cooldown and a limit of k, and the digit table learns to count numbers without repeated digits.

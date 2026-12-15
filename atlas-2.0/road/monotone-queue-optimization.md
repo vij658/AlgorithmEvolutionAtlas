@@ -199,4 +199,4 @@ The delivery version here, with trips carrying boxes in order under count and we
 
 ## The hook
 
-Back at the hall, the treasurer keeps a log of the club's daily ticket sales as growth factors, each a whole number of at least 1. For a grant form, she wants to know how many runs of consecutive days multiplied the takings by less than a given amount. Widening a run can only raise its product, and narrowing it can only lower it. Is that enough for a window that grows on the right and shrinks on the left to count them all in one pass?
+Back at the hall, the children are packing up the club's fundraising card game. It deals one long row of cards for the whole season, each showing a multiplier from 1 to 5, and a player may claim any run of cards in a row. A run wins a small prize when its cards multiply to less than a million. Widening a run can only raise its product, and narrowing it can only lower it. Is that enough for a window that grows on the right and shrinks on the left to count every winning run in one pass?

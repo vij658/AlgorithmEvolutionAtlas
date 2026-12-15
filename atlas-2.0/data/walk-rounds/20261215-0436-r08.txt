@@ -1,0 +1,13 @@
+# Duet walk session 3, round 8: frequency tables
+PROBLEM 1426 | I-A0654 | constraint | I-L0001 | medium | title only: put the values in a hash set and count the items whose value plus one is in it
+PROBLEM 1512 | I-A0643 | combo | I-W0005 | high | count each value; a value seen c times gives 1 plus 2 up to c minus 1 good pairs
+PROBLEM 1748 | I-A0643 | constraint | I-L0001 | high | count each value and add up the values counted exactly once
+PROBLEM 1897 | I-A0643 | combo | I-L0040 | high | count every letter over all the strings; each count must divide by the number of strings
+PROBLEM 1941 | I-A0643 | constraint | I-L0005 | high | count the letters and check every count that is not zero equals the first one
+PROBLEM 2032 | I-A0643 | combo | I-L0043 | high | mark each value once per array in a small table, so each value's count is how many arrays hold it; keep counts of two or more
+PROBLEM 2085 | I-A0643 | constraint | I-A0654 | high | count the words of each list in its own hash map; keep the words counted once in both
+PROBLEM 2094 | I-A0643 | combo | I-L0027 I-L0026 | high | count the given digits; try every even number from 100 to 998 and keep it when its digit counts fit inside the given counts
+PROBLEM 2190 | I-A0643 | constraint | I-L0045 I-L0042 | high | count the item just after each place that holds the key, and keep the item counted most
+PROBLEM 2283 | I-A0643 | constraint | I-L0017 I-L0005 | high | count the digits; the digit at place i must equal how many times i occurs
+PROBLEM 2287 | I-A0643 | combo | I-W0009 I-L0042 | high | count letters in both strings; each target letter allows its count in s div its count in target copies, and the smallest of these is the answer
+PROBLEM 2341 | I-A0643 | combo | I-L0004 | high | count each value; a count c gives c div 2 pairs and leaves c mod 2 over

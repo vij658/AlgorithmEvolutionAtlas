@@ -385,8 +385,8 @@ I-A0383,House robber,problem,7,Dynamic Programming,1D Dynamic Programming,D03:A1
 I-A0384,House robber circular,problem,7,Dynamic Programming,1D Dynamic Programming,D03:A1000-0384,I-A0383,,,"Rob houses along a circle: the first and last are neighbours, so solve the straight row twice, once without the first house and once without the last, and keep the better."
 I-A0385,Min cost climbing stairs,problem,7,Dynamic Programming,1D Dynamic Programming,D03:A1000-0385,I-A0382,,,The cheapest way up a staircase taking one or two steps at a time: each step's best cost is its own cost plus the cheaper of the two steps below.
 I-A0386,Decode ways,problem,7,Dynamic Programming,1D Dynamic Programming,D03:A1000-0386,I-A0382,,,"Count the ways to read a digit string as letters: like climbing stairs, a place can be reached by one digit if it is valid or by two digits if they form 10 to 26."
-I-A0387,Jump game DP,unknown,7,Dynamic Programming,1D Dynamic Programming,D03:A1000-0387,I-A0381,,,
-I-A0388,Jump game II,problem,7,Dynamic Programming,1D Dynamic Programming,D03:A1000-0388,I-A0387,,,
+I-A0387,Jump game DP,technique,7,Dynamic Programming,1D Dynamic Programming,D03:A1000-0387,I-A0381,,,"Mark each place reachable when some earlier reachable place can jump to it, filling the table from the left."
+I-A0388,Jump game II,problem,7,Dynamic Programming,1D Dynamic Programming,D03:A1000-0388,I-A0608|I-L0028,"count the jumps as layers, each layer reaching as far as the places before it allow",,"The fewest jumps to the end: treat each jump as a layer of places, and the next layer ends at the farthest place reachable from the current one."
 I-A0389,Maximum product subarray,problem,7,Dynamic Programming,1D Dynamic Programming,D03:A1000-0389,I-A0040|I-L0003,"keep the best and the worst product ending here, since a negative turns the worst into the best",,"The largest product of a stretch: carry both the largest and the smallest product ending here, because multiplying by a negative swaps them."
 I-A0390,Longest increasing subsequence O(n^2),problem,7,Dynamic Programming,1D Dynamic Programming,D03:A1000-0390,I-A0381,,,"The longest rising subsequence: the best length ending at each item is one more than the best among earlier smaller items, and the answer is the largest of them."
 I-A0391,LIS with binary search,technique,7,Dynamic Programming,1D Dynamic Programming,D03:A1000-0391,I-A0390|I-A0062,keep the smallest tail for each length and place each value with a lower-bound search,,Find the longest rising subsequence in n log n: keep the smallest possible last item for each length and place each new item by binary search.
@@ -606,7 +606,7 @@ I-A0604,Job sequencing with deadlines,unknown,9,Greedy,Scheduling & Selection,D0
 I-A0605,Weighted job scheduling contrast,technique,9,Greedy,Scheduling & Selection,D03:A1000-0605,I-L0062|I-A0063|I-W0036,"sort the jobs by end, and for each job jump straight to the last job that ends before it starts",,"Pick jobs that do not overlap to earn the most: sort by end, and each job either is skipped or is taken on top of the best answer for the jobs that end before it starts."
 I-A0606,Task scheduler greedy,technique,9,Greedy,Scheduling & Selection,D03:A1000-0606,I-A0643|I-L0042|I-L0003,"count each task, then the busiest count less one times n plus one, plus the number of tasks tied for busiest, and never fewer than the number of tasks",,"The fewest time slots to run tasks when equal tasks must be n slots apart: the most frequent task sets a frame of rounds, and the others fill its gaps."
 I-A0607,Gas station,problem,9,Greedy,Scheduling & Selection,D03:A1000-0607,,,,
-I-A0608,Jump game greedy,unknown,9,Greedy,Scheduling & Selection,D03:A1000-0608,,,,
+I-A0608,Jump game greedy,technique,9,Greedy,Scheduling & Selection,D03:A1000-0608,I-L0042|I-L0033,the farthest reach so far decides whether the next place can be stood on at all,,Decide if the end can be reached by keeping the farthest place reachable so far while walking left to right.
 I-A0609,Candy distribution,unknown,9,Greedy,Scheduling & Selection,D03:A1000-0609,,,,
 I-A0610,Assign cookies,problem,9,Greedy,Scheduling & Selection,D03:A1000-0610,,,,
 I-A0611,Lemonade change,problem,9,Greedy,Scheduling & Selection,D03:A1000-0611,,,,
@@ -616,7 +616,7 @@ I-A0614,Queue reconstruction by height,problem,9,Greedy,Scheduling & Selection,D
 I-A0615,Partition labels,problem,9,Greedy,Scheduling & Selection,D03:A1000-0615,,,,
 I-A0616,Minimize maximum lateness,unknown,9,Greedy,Scheduling & Selection,D03:A1000-0616,,,,
 I-A0617,Fractional knapsack,technique,9,Greedy,Scheduling & Selection,D03:A1000-0617,I-A0111|I-L0007,"sort items by value per unit of weight, take whole items from the best down while they fit, then a fraction of the next one",,"Fill a bag when items may be cut: take items in order of value per unit weight, whole while they fit, then part of the next."
-I-A0618,Reorganize string greedy,unknown,9,Greedy,Scheduling & Selection,D03:A1000-0618,,,,
+I-A0618,Reorganize string greedy,technique,9,Greedy,Scheduling & Selection,D03:A1000-0618,I-A0643|I-L0026,putting the commonest letter on every second place first leaves no two equal neighbours,,"Rearrange letters so no two neighbours match: it works when no letter fills more than half, by laying the commonest on alternate places first."
 I-A0619,Maximum units on a truck,problem,9,Greedy,Scheduling & Selection,D03:A1000-0619,,,,
 I-A0620,Minimum platforms,unknown,9,Greedy,Scheduling & Selection,D03:A1000-0620,,,,
 I-A0621,Huffman coding,unknown,9,Greedy,Greedy Structures & Proofs,D03:A1000-0621,,,,

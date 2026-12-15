@@ -1,0 +1,22 @@
+PROBLEM 3453 | I-A0079 | structure | I-W0036 | high | binary search the height of the line; the area below grows with it, so halve until the areas below and above match
+PROBLEM 3644 | I-L0033 | structure | I-L0008 | high | every value out of place must be swapped, and swaps need the shared bits, so the answer is the AND of all misplaced values, or 0 if none is
+PROBLEM 3680 | I-L0028 | structure | I-W0003 | low | reasoned from title and tags: list the needed pairings and place them one at a time so no rule is broken by the last placement
+PROBLEM 3876 | I-L0028 | structure | I-L0026 | low | reasoned from title and tags: decide the target parity from the counts, then build each value by the allowed operation, checking the smallest value can serve
+PROBLEM 3951 | I-A0029 | structure | I-W0036 | low | reasoned from title and tags: sort the start and end points and sweep them, keeping the current demand and paying for the time it must be met
+PROBLEM 3988 | I-A0421 | structure | I-L0044 | low | reasoned from title and tags: path counts in a grid add from above and left, so block cells to shape the count into exactly k
+PROBLEM 4008 | I-A0027 | structure | I-L0042 | low | reasoned from title and tags: work backward from the end, adding each monster's damage over its range with a difference array and keeping the largest need
+PROBLEM 4057 | I-W0036 | combo | I-A0062 | medium | reasoned from title and tags: sort by start and, for each interval, count earlier ones still open by binary search on their ends, adding as you go
+PROBLEM 55 | I-A0608 | anchor | | high | walk left to right keeping the farthest reachable place, failing if you ever stand beyond it
+DECOMPOSE I-A0608 | I-L0042 I-L0033 | the farthest reach so far decides whether the next place can be stood on at all
+MEANS I-A0608 | Decide if the end can be reached by keeping the farthest place reachable so far while walking left to right.
+KIND I-A0608 | technique
+PROBLEM 1024 | I-A0388 | structure | I-W0036 | high | sort clips by start and take jumps like the fewest-jumps game: among clips that start within reach, the one reaching farthest is next
+REVISE I-A0388 | I-A0608 I-L0028 | count the jumps as layers, each layer reaching as far as the places before it allow | the fewest jumps is solved by greedy layers of reach, not by the reachability table
+MEANS I-A0388 | The fewest jumps to the end: treat each jump as a layer of places, and the next layer ends at the farthest place reachable from the current one.
+PROBLEM 1871 | I-A0387 | constraint | I-A0021 | high | a place is reachable if some reachable place lies within the jump window before it; a running count of reachable places answers that in one subtraction
+MEANS I-A0387 | Mark each place reachable when some earlier reachable place can jump to it, filling the table from the left.
+KIND I-A0387 | technique
+PROBLEM 767 | I-A0618 | anchor | | high | count letters; fail if one exceeds half rounded up; otherwise place the commonest letter on every second spot first and fill the rest in order
+DECOMPOSE I-A0618 | I-A0643 I-L0026 | putting the commonest letter on every second place first leaves no two equal neighbours
+MEANS I-A0618 | Rearrange letters so no two neighbours match: it works when no letter fills more than half, by laying the commonest on alternate places first.
+KIND I-A0618 | technique

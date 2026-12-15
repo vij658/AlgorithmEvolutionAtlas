@@ -1,0 +1,19 @@
+PROBLEM 4055 | I-A0149 | combo | I-A0107 | low | new problem known only from its title and tags: count pairs where one item covers another, with a stack kept in order and merge-sort counting
+PROBLEM 4114 | I-A0149 | structure | | low | new problem known only from its title and tags: count subarrays using reach found with a stack kept in order
+PROBLEM 690 | I-A0261 | anchor | I-A0654 | high | look up each employee by id in a hash table and add the importance of everyone below them
+PROBLEM 994 | I-A0171 | anchor | | high | all rotten oranges start the queue together, minutes are BFS levels
+PROBLEM 1971 | I-A0271 | anchor | | high | DFS or BFS from the start, or union-find
+PROBLEM 862 | I-A0166 | anchor | | high | prefix sums with a deque of increasing prefix values
+PROBLEM 1425 | I-A0167 | anchor | I-A0012 | high | best sum ending at each item reads the window maximum of the last k best sums
+PROBLEM 1438 | I-A0009 | constraint | I-A0012 | high | window grows while max minus min stays within the limit; two deques track max and min
+PROBLEM 1499 | I-A0012 | structure | I-A0009 | high | for each point keep the best y minus x among earlier points within reach in a deque
+PROBLEM 2398 | I-A0009 | combo | I-A0012 | high | window of robots, with a deque for the largest charge time and a running sum of costs
+PROBLEM 3420 | I-A0009 | combo | I-A0012 | medium | window on the cost to raise items to their running maximum, kept with a deque; count windows ending at each item
+PROBLEM 3430 | I-A0160 | constraint | I-A0150 | medium | each item as minimum or maximum, counting only subarrays of length at most k inside its reach
+MEANS I-A0166 | The shortest subarray whose sum is at least K when items can be negative: keep a deque of prefix sums in increasing order and pop from the front while the current prefix beats it by K.
+KIND I-A0107 | technique
+KIND I-A0171 | problem
+KIND I-A0271 | problem
+MEANS I-A0107 | Count the pairs that are out of order by merge sort: while merging, each item taken from the right half jumps over every item still waiting in the left half.
+MEANS I-A0171 | How long until every fresh orange rots: start BFS from all rotten oranges at once, and each BFS level is one minute.
+MEANS I-A0271 | Whether two nodes of a graph are joined by some path: explore from one and see if the other is reached.

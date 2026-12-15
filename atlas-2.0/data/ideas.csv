@@ -105,7 +105,7 @@ I-A0103,Kth largest via heap,technique,2,Searching & Sorting,Selection & Order S
 I-A0104,Top K frequent elements,problem,2,Searching & Sorting,Selection & Order Statistics,D03:A1000-0104,I-A0643|I-A0103,Count each value with a hash map then keep the K most frequent in a heap of size K,,"Find the k values that occur most often: count each value, then keep the k with the largest counts in a small heap."
 I-A0105,Kth smallest pair distance,unknown,2,Searching & Sorting,Selection & Order Statistics,D03:A1000-0105,I-A0071|I-A0009,Binary search the distance and count pairs within it by a sliding window over the sorted values,,
 I-A0106,Median maintenance with two heaps,unknown,2,Searching & Sorting,Selection & Order Statistics,D03:A1000-0106,,,I-A0873,Median maintenance with two heaps and two-heap median are the same technique; kept the heap entry
-I-A0107,Count inversions with merge sort,unknown,2,Searching & Sorting,Selection & Order Statistics,D03:A1000-0107,I-A0084,,,
+I-A0107,Count inversions with merge sort,technique,2,Searching & Sorting,Selection & Order Statistics,D03:A1000-0107,I-A0084,,,"Count the pairs that are out of order by merge sort: while merging, each item taken from the right half jumps over every item still waiting in the left half."
 I-A0108,Reverse pairs,problem,2,Searching & Sorting,Selection & Order Statistics,D03:A1000-0108,I-A0107,,,
 I-A0109,Count smaller numbers after self,unknown,2,Searching & Sorting,Selection & Order Statistics,D03:A1000-0109,I-A0107,,,
 I-A0110,Merge K sorted arrays,unknown,2,Searching & Sorting,Selection & Order Statistics,D03:A1000-0110,I-A0019|I-A0861,hold each array's next item in a min-heap and keep popping the smallest,,
@@ -164,12 +164,12 @@ I-A0162,Queue using two stacks,technique,4,Stacks & Queues,Queues & Deques,D03:A
 I-A0163,Stack using two queues,technique,4,Stacks & Queues,Queues & Deques,D03:A1000-0163,I-W0006|I-L0047,"each push turns the queue round so the newest item comes out first, giving last in, first out",,"Make a stack out of one queue: after adding a new item, move every older item from the front to the back, so the newest item is at the front."
 I-A0164,Circular queue,structure,4,Stacks & Queues,Queues & Deques,D03:A1000-0164,I-W0006|I-L0030,front and back positions are taken modulo the row's length,,"A queue in a fixed row whose front and back wrap past the end back to box zero, so freed boxes are reused."
 I-A0165,Sliding window max with deque,unknown,4,Stacks & Queues,Queues & Deques,D03:A1000-0165,,,I-A0012,same idea listed again under Queues and Deques
-I-A0166,Shortest subarray with sum at least K,problem,4,Stacks & Queues,Queues & Deques,D03:A1000-0166,I-A0021|I-A0012,Keep prefix sums in a monotonic deque and pop from the front while the gap reaches K,,
+I-A0166,Shortest subarray with sum at least K,problem,4,Stacks & Queues,Queues & Deques,D03:A1000-0166,I-A0021|I-A0012,Keep prefix sums in a monotonic deque and pop from the front while the gap reaches K,,The shortest subarray whose sum is at least K when items can be negative: keep a deque of prefix sums in increasing order and pop from the front while the current prefix beats it by K.
 I-A0167,Jump game VI with deque,technique,4,Stacks & Queues,Queues & Deques,D03:A1000-0167,I-A0387|I-A0012,"each score is its value plus the best of the previous K scores, kept in a monotonic deque",,"Best score on reaching the end when each jump moves up to k places: each place adds its value to the best of the last k places, kept by a sliding maximum deque."
 I-A0168,Moving average from stream,technique,4,Stacks & Queues,Queues & Deques,D03:A1000-0168,I-A0008|I-W0006,"the last k values wait in a queue, so the value leaving the window is known when a new one arrives",,Report the average of the last k values of a stream: keep them in a queue and a running total that gains the newest value and loses the oldest.
 I-A0169,Hit counter,problem,4,Stacks & Queues,Queues & Deques,D03:A1000-0169,I-W0006|I-L0005,"times arrive in order, so every hit older than the window sits at the front and is dropped there before the queue's length is read",,Count the hits of the last few minutes: keep the hit times in a queue in order and drop old ones from the front before counting.
 I-A0170,Task scheduler with cooldown,unknown,4,Stacks & Queues,Queues & Deques,D03:A1000-0170,I-A0643|I-A0861,A max-heap of counts picks the busiest ready task while a queue holds tasks still cooling down,,
-I-A0171,Rotting oranges multi-source BFS,unknown,4,Stacks & Queues,Queues & Deques,D03:A1000-0171,I-A0278,,,
+I-A0171,Rotting oranges multi-source BFS,problem,4,Stacks & Queues,Queues & Deques,D03:A1000-0171,I-A0278,,,"How long until every fresh orange rots: start BFS from all rotten oranges at once, and each BFS level is one minute."
 I-A0172,0-1 BFS with deque,unknown,4,Stacks & Queues,Queues & Deques,D03:A1000-0172,,,I-A0288,0-1 BFS with deque and 0-1 BFS are the same algorithm; kept the shortest-paths entry
 I-A0173,Number of recent calls,problem,4,Stacks & Queues,Queues & Deques,D03:A1000-0173,,,,
 I-A0174,Design snake game,problem,4,Stacks & Queues,Queues & Deques,D03:A1000-0174,I-L0060|I-A0654|I-L0028,"the body is a deque with the head at one end, and a table of occupied cells answers in one step whether the new head hits the body",,"Run a snake on a board: the head moves one cell per turn, the tail follows unless food was eaten, and the game ends when the head hits a wall or the body."
@@ -269,7 +269,7 @@ I-A0267,Clone graph,problem,6,Graphs,Graph Traversal,D03:A1000-0267,I-A0261,,,
 I-A0268,Bipartite check,unknown,6,Graphs,Graph Traversal,D03:A1000-0268,I-A0263,,,
 I-A0269,Cycle detection (undirected),unknown,6,Graphs,Graph Traversal,D03:A1000-0269,I-A0261,,,
 I-A0270,"Cycle detection (directed, colors)",unknown,6,Graphs,Graph Traversal,D03:A1000-0270,I-A0261,,,
-I-A0271,Path existence,unknown,6,Graphs,Graph Traversal,D03:A1000-0271,I-A0261,,,
+I-A0271,Path existence,problem,6,Graphs,Graph Traversal,D03:A1000-0271,I-A0261,,,Whether two nodes of a graph are joined by some path: explore from one and see if the other is reached.
 I-A0272,All paths source to target,unknown,6,Graphs,Graph Traversal,D03:A1000-0272,I-A0261,,,
 I-A0273,Surrounded regions,problem,6,Graphs,Graph Traversal,D03:A1000-0273,I-A0280,,,
 I-A0274,Pacific Atlantic water flow,problem,6,Graphs,Graph Traversal,D03:A1000-0274,I-A0280,,,

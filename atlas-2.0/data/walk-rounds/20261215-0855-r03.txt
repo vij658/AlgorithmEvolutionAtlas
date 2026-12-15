@@ -1,0 +1,12 @@
+PROBLEM 1662 | I-A0001 | constraint | I-L0005 | high | walk both lists of pieces with a word finger and a letter finger each, comparing letter by letter
+PROBLEM 1678 | I-L0032 | anchor | I-L0009 | high | read the command left to right and write the letter or letters each token stands for
+PROBLEM 1684 | I-W0030 | anchor | I-L0033 | high | the allowed letters as a bitmask; a word counts when its mask adds nothing outside it
+PROBLEM 1688 | I-L0028 | anchor | I-L0004 | high | each round plays half the teams rounded down; or note every match knocks out one team, so n minus one
+PROBLEM 1700 | I-A0643 | anchor | I-L0012 | high | count students by preference and serve sandwiches in order, stopping when nobody wants the top one
+PROBLEM 1704 | I-L0043 | anchor | I-L0025 | high | count vowels in each half with a vowel table and compare
+PROBLEM 1708 | I-L0042 | anchor | I-L0005 | medium | title only (premium): with distinct values, the best window starts at the largest value among the valid starts
+PROBLEM 1710 | I-W0036 | anchor | I-L0012 | high | sort box types by units per box from high and load greedily until the truck is full
+PROBLEM 1716 | I-W0005 | anchor | I-L0004 | high | full weeks add a growing weekly sum, and the leftover days follow the same pattern
+PROBLEM 1720 | I-L0008 | anchor | I-L0033 | high | each value is the encoded value xored with the value before it
+PROBLEM 1725 | I-L0042 | anchor | I-L0025 | high | each rectangle gives a square of its shorter side; count how many reach the largest
+PROBLEM 1736 | I-L0009 | anchor | I-L0042 | high | fill each hidden digit with the largest that keeps a valid time, checking the hour digits against each other

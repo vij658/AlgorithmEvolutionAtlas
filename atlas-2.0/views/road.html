@@ -276,12 +276,12 @@ footer{max-width:41rem;margin:0 auto;padding:1rem 1.15rem 4rem;color:var(--muted
 <li><a href="#path-with-minimum-effort">198. Path with minimum effort</a></li>
 <li class="act">Act 18: Graphs (2)</li>
 <li><a href="#dijkstra-on-implicit-graph">199. Dijkstra on implicit graph</a></li>
-<li class="planned">200. Reverse pairs</li>
-<li class="planned">201. Divisor game</li>
-<li class="planned">202. Segment tree with lazy propagation</li>
-<li class="planned">203. Kruskal MST</li>
-<li class="planned">204. Insert interval</li>
-<li class="planned">205. DP over sorted order</li>
+<li><a href="#reverse-pairs">200. Reverse pairs</a></li>
+<li><a href="#divisor-game">201. Divisor game</a></li>
+<li><a href="#segment-tree-with-lazy-propagation">202. Segment tree with lazy propagation</a></li>
+<li><a href="#kruskal-mst">203. Kruskal MST</a></li>
+<li><a href="#insert-interval">204. Insert interval</a></li>
+<li><a href="#dp-over-sorted-order">205. DP over sorted order</a></li>
 <li class="planned">206. Union by rank</li>
 <li class="planned">207. Closest pair of points</li>
 <li class="planned">208. Min cost climbing stairs</li>
@@ -315,15 +315,15 @@ footer{max-width:41rem;margin:0 auto;padding:1rem 1.15rem 4rem;color:var(--muted
 <li class="planned">234. Bitset DP</li>
 <li class="act">Act 21: Dynamic Programming (2)</li>
 <li class="planned">235. Multi-dimensional knapsack</li>
-<li class="planned">236. Coin change (ways)</li>
+<li><a href="#coin-change-ways">236. Coin change (ways)</a></li>
 <li class="planned">237. Paint house</li>
 <li class="planned">238. Longest palindromic subsequence</li>
-<li class="planned">239. Stock with two transactions</li>
-<li class="planned">240. Maximal square</li>
+<li><a href="#stock-with-two-transactions">239. Stock with two transactions</a></li>
+<li><a href="#maximal-square">240. Maximal square</a></li>
 <li class="planned">241. Stock with infinite transactions</li>
 <li class="planned">242. Slope trick</li>
 <li class="planned">243. House robber circular</li>
-<li class="planned">244. Alien dictionary</li>
+<li><a href="#alien-dictionary">244. Alien dictionary</a></li>
 <li class="planned">245. Longest increasing path in matrix</li>
 <li class="planned">246. Cat and mouse</li>
 <li class="act">Act 22: Dynamic Programming (3)</li>
@@ -506,7 +506,7 @@ footer{max-width:41rem;margin:0 auto;padding:1rem 1.15rem 4rem;color:var(--muted
 <h1>The Road</h1>
 <p class="sub">Atlas 2.0: algorithms told as one story, every step built from the steps before it.</p>
 <div class="how"><b>How to read it.</b> Each stop begins with a problem you cannot yet solve cleanly. You try it with only the tools you already hold, hit a wall, and meet the invention that gets past it. The code is Java, one small class per stop, and a class may call only classes from earlier stops. The output under each class is a real run.</div>
-<p class="count">199 of 407 stops written so far</p>
+<p class="count">209 of 407 stops written so far</p>
 </section>
 <header class="act" id="act1"><p class="kicker">Act 1</p><h2>The pencil</h2><p class="question">How did people calculate before there were machines, and what does a loop have to remember?</p><p>Before there were machines there were people with pens, and they had already solved problems this Road keeps coming back to. Six short stops: a digit and the carry that links it to the next; a row of products; a guess that mends itself; doubling and halving; crossing out; and the oldest loop still running. They use almost nothing, which is the point. Each new thing is small enough to see whole, and every later stop will lean on one of them.</p></header>
 <article class="stop" id="carry"><p class="kicker">Stop 1 · book chapter 0.5</p><h3>Carry the one</h3>
@@ -30184,11 +30184,1396 @@ city of 100000 x 100000 corners, 200 shuttles: 67475 coins (170 stops taken, wal
 <div class="label">Where it came from</div><p>Searching a graph that is never stored, by making each state's neighbours only when the state is reached, is how planning and game search have worked since the A* search of Peter Hart, Nils Nilsson and Bertram Raphael <span class="tag documented">documented</span> <span class="src">source: Peter Hart, Nils Nilsson and Bertram Raphael, A formal basis for the heuristic determination of minimum cost paths, IEEE Transactions on Systems Science and Cybernetics, 1968</span>. Keeping only the important points of an open plane as stops is a common contest trick <span class="tag folklore">folklore</span>.</p>
 <div class="label">Problems this unlocks</div><ul class="chips"><li class="anchor"><b>LC 2662</b> Minimum Cost of a Path With Special Roads<span>anchor</span></li></ul>
 <blockquote class="hook"><p>Back at the office, the fair's accountant is checking the ticket sales for a sign of trouble: days whose sales were more than twice those of some later day, each such pair a drop worth asking about. The sales sheet has 50,000 days. Counting every pair of days is far too slow, and merge sort already counts pairs out of order while it sorts. Can it count this lopsided kind of pair too?</p></blockquote>
-<p class="next soon">Next: Reverse pairs. Still being written.</p>
+<p class="next"><a href="#reverse-pairs">Next: Reverse pairs →</a></p>
+</article>
+<article class="stop" id="reverse-pairs"><p class="kicker">Stop 200 · book chapter </p><h3>Reverse pairs</h3>
+<p>The fair's accountant has the ticket sheet for 50,000 days: tickets sold each day, swelling with the seasons, with a busy holiday or a quiet wet week now and then. She is looking for lopsided drops: pairs of days where the earlier day sold more than twice what a later day sold. Their number, she says, is a rough measure of how often the fair lost its crowd. The state's board wants the same count for 5,000,000 days of sheets from every fair in the state.</p>
+<div class="label">In hand</div><div class="chips"><a class="chip" href="#count-inversions-with-merge-sort">Count inversions with merge sort</a></div><ul><li><strong>Count inversions with merge sort</strong> (<code>CountInversionsWithMergeSort</code>): <code>count</code> counts the pairs out of order, an earlier item larger than a later one, while merge sorting, in a few looks per item.</li><li>Its merge: when the item taken next comes from the right half, every item still waiting in the left half is larger than it.</li><li>From the stops before, <code>countByPairs</code>, which checks every pair.</li></ul>
+<div class="label">First try</div><p>Check every pair of days: for each day, look at every later day, and count it when the earlier sales are more than twice the later ones. Use whole numbers wide enough that doubling never overflows. On the 50,000-day sheet this finds 335,273,261 lopsided pairs.</p>
+<div class="label">The wall</div><p>It took 1,249,975,000 looks, one per pair, and the state's 5,000,000 days would take twelve and a half million million. The counting merge cannot simply be reused either. When it takes an item from the right half, it counts every left item still waiting, because each of those is larger. But larger is not more than twice as large, so it counts 627,048,107 pairs on the 50,000 days, nearly twice the right answer. The merge's own comparison is the wrong test.</p>
+<div class="label">The turn</div><p>Keep the merge sort, and do the counting as a separate pass just before each merge, with its own test. Both halves are sorted. Go through the left half in rising order with a second pointer on the right half, moving the pointer forward while the left item is more than twice the item under it. Everything the pointer has passed counts for this left item. A larger left item can only push the pointer further, so it never moves back, and each half is counted in one pass. Then merge as usual.</p>
+<div class="label">The tool</div><pre class="code"><code><span class="k">public</span> <span class="k">class</span> ReversePairs {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">long</span> looks;                            <span class="c">// pairs or items compared</span>
+    <span class="k">static</span> <span class="k">long</span> seed;
+
+    <span class="k">static</span> <span class="k">int</span> next(<span class="k">int</span> bound) {
+        seed = seed * 6364136223846793005L + 1442695040888963407L;
+        <span class="k">return</span> (<span class="k">int</span>) ((seed &gt;&gt;&gt; 33) % bound);
+    }
+
+    <span class="c">// The ticket sheet: tickets sold on each of days days, a slow seasonal swell with busy and quiet days mixed in.</span>
+    <span class="k">public</span> <span class="k">static</span> <span class="k">int</span>[] sales(<span class="k">int</span> days, <span class="k">long</span> start) {
+        seed = start;
+        <span class="k">int</span>[] s = <span class="k">new</span> <span class="k">int</span>[days];
+        <span class="k">for</span> (<span class="k">int</span> d = 0; d &lt; days; d++) {
+            <span class="k">int</span> season = 400 + (<span class="k">int</span>) (300 * Math.sin(d * 2 * Math.PI / 365));
+            s[d] = season / 2 + next(season + 1) + (next(30) == 0 ? 800 + next(1500) : 0);
+        }
+        <span class="k">return</span> s;
+    }
+
+    <span class="c">// The first try: every pair of days, earlier more than twice later.</span>
+    <span class="k">public</span> <span class="k">static</span> <span class="k">long</span> byPairs(<span class="k">int</span>[] s) {
+        <span class="k">long</span> out = 0;
+        <span class="k">for</span> (<span class="k">int</span> i = 0; i &lt; s.length; i++)
+            <span class="k">for</span> (<span class="k">int</span> j = i + 1; j &lt; s.length; j++) { looks++; <span class="k">if</span> (s[i] &gt; 2L * s[j]) out++; }
+        <span class="k">return</span> out;
+    }
+
+    <span class="c">// The tool: merge sort, but before merging two sorted halves, count across them with a second pointer.</span>
+    <span class="c">// For each left item in rising order, move the pointer along the right half while the left item is</span>
+    <span class="c">// more than twice the right one. The pointer only ever moves forward, so a whole half is counted in one pass.</span>
+    <span class="k">public</span> <span class="k">static</span> <span class="k">long</span> count(<span class="k">int</span>[] s) {
+        <span class="k">int</span>[] a = s.clone(), spare = <span class="k">new</span> <span class="k">int</span>[s.length];
+        <span class="k">return</span> sortAndCount(a, spare, 0, s.length);
+    }
+
+    <span class="k">static</span> <span class="k">long</span> sortAndCount(<span class="k">int</span>[] a, <span class="k">int</span>[] spare, <span class="k">int</span> lo, <span class="k">int</span> hi) {
+        <span class="k">if</span> (hi - lo &lt; 2) <span class="k">return</span> 0;
+        <span class="k">int</span> mid = (lo + hi) &gt;&gt;&gt; 1;
+        <span class="k">long</span> out = sortAndCount(a, spare, lo, mid) + sortAndCount(a, spare, mid, hi);
+        <span class="k">int</span> j = mid;
+        <span class="k">for</span> (<span class="k">int</span> i = lo; i &lt; mid; i++) {
+            <span class="k">while</span> (j &lt; hi &amp;&amp; a[i] &gt; 2L * a[j]) { looks++; j++; }
+            looks++;
+            out += j - mid;
+        }
+        <span class="k">int</span> i = lo, k = lo;
+        j = mid;
+        <span class="k">while</span> (i &lt; mid &amp;&amp; j &lt; hi) spare[k++] = a[i] &lt;= a[j] ? a[i++] : a[j++];
+        <span class="k">while</span> (i &lt; mid) spare[k++] = a[i++];
+        <span class="k">while</span> (j &lt; hi) spare[k++] = a[j++];
+        System.arraycopy(spare, lo, a, lo, hi - lo);
+        <span class="k">return</span> out;
+    }</code></pre><details><summary>The checks that keep the story honest</summary><pre class="code"><code>    <span class="c">// ---- the checks (not part of the tool)</span>
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> selfCheck() {
+        <span class="k">assert</span> count(<span class="k">new</span> <span class="k">int</span>[] {1, 3, 2, 3, 1}) == 2;
+        <span class="k">assert</span> count(<span class="k">new</span> <span class="k">int</span>[] {2, 4, 3, 5, 1}) == 3;
+        <span class="k">assert</span> count(<span class="k">new</span> <span class="k">int</span>[] {-5, -5}) == 1 &amp;&amp; count(<span class="k">new</span> <span class="k">int</span>[] {Integer.MAX_VALUE, Integer.MAX_VALUE}) == 0;
+        <span class="k">assert</span> count(<span class="k">new</span> <span class="k">int</span>[] {Integer.MIN_VALUE, Integer.MIN_VALUE}) == 1;
+        <span class="k">int</span>[] s = sales(3000, 13);
+        <span class="k">assert</span> count(s) == byPairs(s);
+        <span class="k">assert</span> CountInversionsWithMergeSort.count(s) == CountInversionsWithMergeSort.countByPairs(s);
+    }
+
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(<span class="k">String</span>[] args) {
+        selfCheck();
+        System.out.println(<span class="s">&quot;checks pass&quot;</span>);
+        <span class="k">int</span>[] s = sales(50_000, 2056);
+        looks = 0;
+        <span class="k">long</span> slow = byPairs(s);
+        <span class="k">long</span> slowLooks = looks;
+        <span class="k">long</span> inv = CountInversionsWithMergeSort.count(s);
+        looks = 0;
+        <span class="k">long</span> fast = count(s);
+        System.out.println(<span class="s">&quot;50000 days: &quot;</span> + slow + <span class="s">&quot; lopsided pairs by pairs (&quot;</span> + slowLooks + <span class="s">&quot; looks), &quot;</span> + fast + <span class="s">&quot; by merging (&quot;</span>
+            + looks + <span class="s">&quot; looks); plain out-of-order pairs &quot;</span> + inv);
+        <span class="k">int</span>[] state = sales(5_000_000, 2057);
+        looks = 0;
+        <span class="k">long</span> big = count(state);
+        System.out.println(<span class="s">&quot;5000000 days: &quot;</span> + big + <span class="s">&quot; lopsided pairs (&quot;</span> + looks + <span class="s">&quot; looks)&quot;</span>);
+    }
+}</code></pre></details><div class="label out">Run it</div><pre class="run"><code>checks pass
+50000 days: 335273261 lopsided pairs by pairs (1249975000 looks), 335273261 by merging (668037 looks); plain out-of-order pairs 627048107
+5000000 days: 3337282256761 lopsided pairs (99571051 looks)</code></pre>
+<div class="label">In pieces</div><ul class="pieces"><li><p>Plain out-of-order pairs by merging</p><div class="via"><a class="chip" href="#count-inversions-with-merge-sort">from: Count inversions with merge sort</a> <code>CountInversionsWithMergeSort.count</code></div></li><li><p>The same by checking every pair</p><div class="via"><a class="chip" href="#count-inversions-with-merge-sort">from: Count inversions with merge sort</a> <code>CountInversionsWithMergeSort.countByPairs</code></div></li><li><p>The ticket sheet</p><div class="via"><span class="tag newtag">new here</span> <code>ReversePairs.sales</code></div></li><li><p>First try: every pair of days</p><div class="via"><span class="tag newtag">new here</span> <code>ReversePairs.byPairs</code></div></li><li><p>Count across the halves with a second pointer, then merge</p><div class="via"><span class="tag newtag">new here</span> <code>ReversePairs.count</code></div></li></ul>
+<div class="label">What it costs</div><p>Merge sort's halving gives about 16 levels for 50,000 days, and at each level the counting pass and the merge each go once through every day. The 50,000-day sheet took 668,037 looks against 1,249,975,000, for the same 335,273,261 pairs. The state's 5,000,000 days took 99,571,051 looks and found 3,337,282,256,761 lopsided pairs, a count that needs a long to hold it.</p>
+<div class="label">Where it came from</div><p>Counting pairs out of order while merge sorting is a classic exercise in the textbook of Jon Kleinberg and Éva Tardos <span class="tag documented">documented</span> <span class="src">source: Jon Kleinberg and Éva Tardos, Algorithm Design, 2005, section 5.3</span>. Counting a different condition with a separate pointer pass before each merge is a common contest variant with no recorded first author <span class="tag folklore">folklore</span>.</p>
+<div class="label">Problems this unlocks</div><ul class="chips"><li class="anchor"><b>LC 493</b> Reverse Pairs<span>anchor</span></li></ul>
+<blockquote class="hook"><p>Closing time, and two stall keepers play a game with the day's leftover sweets: on each turn a player takes away a number of sweets that divides the pile, but not the whole pile. Whoever cannot move loses. One of them always seems to win when going first. Is there a rule that says who wins from the size of the pile alone?</p></blockquote>
+<p class="next"><a href="#divisor-game">Next: Divisor game →</a></p>
+</article>
+<article class="stop" id="divisor-game"><p class="kicker">Stop 201 · book chapter </p><h3>Divisor game</h3>
+<p>At closing time two stall keepers play a game with the leftover sweets. On each turn a player takes away a number of sweets that divides the size of the pile exactly but is not the whole pile: from 12 they may take 1, 2, 3, 4 or 6. A player who cannot move, facing a pile of 1, loses. Tonight's pile is 1,000 sweets, but the stalls want a rule for any pile, up to the wholesaler's sack of a million, so that whoever goes first knows at once whether to bother.</p>
+<div class="label">In hand</div><div class="chips"><a class="chip" href="#state">State</a></div><ul><li><strong>State</strong> (<code>State</code>): a game position is worth knowing once. A pile wins for the player to move if some move leaves a pile that loses for the other player, and a table remembers the answer for every smaller pile.</li><li>From the café's sugar cubes, the habit of filling that table from the smallest pile up and then looking for a pattern in it.</li><li>The divisors of a number come in pairs, d and n over d, so trying up to the square root finds them all.</li></ul>
+<div class="label">First try</div><p>Fill the table from the smallest pile up. A pile of 1 loses. For each bigger pile n, try every d from 1 to n minus 1; if d divides n and the pile n minus d loses, then n wins. Stop trying as soon as a winning move turns up. The table says the pile of 1,000 wins for whoever moves first.</p>
+<div class="label">The wall</div><p>Filling the table to 1,000 took 250,000 tries, and to 10,000 took 25,000,000: every odd pile tries every smaller number, because no winning move exists to stop the search early. Trying divisors only up to the square root, with their partners, brings 10,000 down to 335,849 tries, but a table up to a million still takes 333,583,499. The table answers every pile up to its end and nothing beyond it, while a wholesaler's sack can be any size.</p>
+<div class="label">The turn</div><p>Read the table instead of filling more of it: every even pile wins and every odd pile loses. Then see why. An odd pile has only odd divisors, and odd minus odd is even, so any move from an odd pile hands the other player an even one. From an even pile, taking 1 always works and hands over an odd one. So the player facing odd piles faces them for the rest of the game, until the pile of 1, which has no move. The first player wins exactly when the pile is even: one look, for a pile of any size.</p>
+<div class="label">The tool</div><pre class="code"><code><span class="k">public</span> <span class="k">class</span> DivisorGame {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">long</span> tries;                            <span class="c">// divisors tried</span>
+
+    <span class="c">// The first try: a table of who wins from each pile size, filled from small piles up. A pile wins for the</span>
+    <span class="c">// player to move if some divisor d (not the whole pile) leaves a pile n - d that loses for the other player.</span>
+    <span class="k">public</span> <span class="k">static</span> <span class="k">boolean</span>[] tableByTrying(<span class="k">int</span> most) {
+        <span class="k">boolean</span>[] wins = <span class="k">new</span> <span class="k">boolean</span>[most + 1];
+        <span class="k">for</span> (<span class="k">int</span> n = 2; n &lt;= most; n++)
+            <span class="k">for</span> (<span class="k">int</span> d = 1; d &lt; n &amp;&amp; !wins[n]; d++) {
+                tries++;
+                <span class="k">if</span> (n % d == 0 &amp;&amp; !wins[n - d]) wins[n] = <span class="k">true</span>;
+            }
+        <span class="k">return</span> wins;
+    }
+
+    <span class="c">// The same table trying divisors only up to the square root, each small divisor bringing its partner n / d.</span>
+    <span class="k">public</span> <span class="k">static</span> <span class="k">boolean</span>[] tableByRoots(<span class="k">int</span> most) {
+        <span class="k">boolean</span>[] wins = <span class="k">new</span> <span class="k">boolean</span>[most + 1];
+        <span class="k">for</span> (<span class="k">int</span> n = 2; n &lt;= most; n++)
+            <span class="k">for</span> (<span class="k">int</span> d = 1; (<span class="k">long</span>) d * d &lt;= n &amp;&amp; !wins[n]; d++) {
+                tries++;
+                <span class="k">if</span> (n % d != 0) <span class="k">continue</span>;
+                <span class="k">if</span> (!wins[n - d]) wins[n] = <span class="k">true</span>;
+                <span class="k">int</span> other = n / d;
+                <span class="k">if</span> (other &lt; n &amp;&amp; !wins[n - other]) wins[n] = <span class="k">true</span>;
+            }
+        <span class="k">return</span> wins;
+    }
+
+    <span class="c">// The tool: the player to move wins exactly when the pile is even. An odd pile has only odd divisors, so</span>
+    <span class="c">// any move leaves an even pile. From an even pile, taking 1 leaves an odd one. A pile of 1 has no move</span>
+    <span class="c">// and loses, so the player facing odd piles is the one who ends up stuck.</span>
+    <span class="k">public</span> <span class="k">static</span> <span class="k">boolean</span> firstWins(<span class="k">long</span> n) {
+        tries++;
+        <span class="k">return</span> n % 2 == 0;
+    }</code></pre><details><summary>The checks that keep the story honest</summary><pre class="code"><code>    <span class="c">// ---- the checks (not part of the tool)</span>
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> selfCheck() {
+        <span class="k">assert</span> !firstWins(1) &amp;&amp; firstWins(2) &amp;&amp; !firstWins(3) &amp;&amp; firstWins(4);
+        <span class="k">boolean</span>[] t = tableByTrying(1500), r = tableByRoots(1500);
+        <span class="k">for</span> (<span class="k">int</span> n = 1; n &lt;= 1500; n++) <span class="k">assert</span> t[n] == firstWins(n) &amp;&amp; r[n] == t[n];
+    }
+
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(<span class="k">String</span>[] args) {
+        selfCheck();
+        System.out.println(<span class="s">&quot;checks pass&quot;</span>);
+        <span class="k">for</span> (<span class="k">int</span> most : <span class="k">new</span> <span class="k">int</span>[] {1000, 10000}) {
+            tries = 0;
+            <span class="k">boolean</span>[] t = tableByTrying(most);
+            <span class="k">long</span> a = tries;
+            tries = 0;
+            <span class="k">boolean</span>[] r = tableByRoots(most);
+            System.out.println(<span class="s">&quot;piles up to &quot;</span> + most + <span class="s">&quot;: table by trying every divisor &quot;</span> + a + <span class="s">&quot; tries, by roots &quot;</span> + tries
+                + <span class="s">&quot;; pile &quot;</span> + most + <span class="s">&quot; wins &quot;</span> + t[most]);
+        }
+        tries = 0;
+        <span class="k">boolean</span>[] r = tableByRoots(1_000_000);
+        System.out.println(<span class="s">&quot;piles up to 1000000: table by roots &quot;</span> + tries + <span class="s">&quot; tries&quot;</span>);
+        tries = 0;
+        <span class="k">int</span> evens = 0;
+        <span class="k">for</span> (<span class="k">int</span> n = 1; n &lt;= 1_000_000; n++) <span class="k">if</span> (firstWins(n)) evens++;
+        System.out.println(<span class="s">&quot;the even rule: &quot;</span> + evens + <span class="s">&quot; winning piles of 1000000 in &quot;</span> + tries + <span class="s">&quot; looks, agrees &quot;</span> + (r[999_999] == firstWins(999_999)));
+    }
+}</code></pre></details><div class="label out">Run it</div><pre class="run"><code>checks pass
+piles up to 1000: table by trying every divisor 250000 tries, by roots 10799; pile 1000 wins true
+piles up to 10000: table by trying every divisor 25000000 tries, by roots 335849; pile 10000 wins true
+piles up to 1000000: table by roots 333583499 tries
+the even rule: 500000 winning piles of 1000000 in 1000000 looks, agrees true</code></pre>
+<div class="label">In pieces</div><ul class="pieces"><li><p>First try: the table, trying every number below the pile</p><div class="via"><span class="tag newtag">new here</span> <code>DivisorGame.tableByTrying</code></div></li><li><p>The table, trying divisors up to the square root</p><div class="via"><span class="tag newtag">new here</span> <code>DivisorGame.tableByRoots</code></div></li><li><p>The even rule</p><div class="via"><span class="tag newtag">new here</span> <code>DivisorGame.firstWins</code></div></li></ul>
+<div class="label">What it costs</div><p>One look at the last digit of the pile, whatever its size. Deciding all million piles took 1,000,000 looks, one each, against 333,583,499 tries for the table by square roots, and the two agree on every pile the table holds. A sack of a million million sweets takes the same one look, where no table could reach. The table is still worth building once: the rule was found by reading it.</p>
+<div class="label">Where it came from</div><p>Finding who wins a game by working back from positions with no move is the idea of Ernst Zermelo's 1913 paper on chess <span class="tag documented">documented</span> <span class="src">source: Ernst Zermelo, Über eine Anwendung der Mengenlehre auf die Theorie des Schachspiels, 1913</span>. This particular subtraction game and its even rule are a common puzzle with no recorded first author <span class="tag folklore">folklore</span>.</p>
+<div class="label">Problems this unlocks</div><ul class="chips"><li class="anchor"><b>LC 1025</b> Divisor Game<span>anchor</span></li></ul>
+<blockquote class="hook"><p>Back at the ticket office, the sheet of daily sales is now a living thing: the manager raises the price for a whole run of days at once, then asks for the total over another run. A segment tree answers a total over any run quickly, but changing a whole run means changing every leaf in it. A run of 100,000 days is 100,000 changes. Can a change to a whole run wait until someone actually needs it?</p></blockquote>
+<p class="next"><a href="#segment-tree-with-lazy-propagation">Next: Segment tree with lazy propagation →</a></p>
+</article>
+<article class="stop" id="segment-tree-with-lazy-propagation"><p class="kicker">Stop 202 · book chapter </p><h3>Segment tree with lazy propagation</h3>
+<p>The ticket office keeps one number per day: tickets sold, for 20,000 days of records. The manager sends a stream of 4,000 requests, and they come in two kinds. Some ask a total, the tickets sold from one day to another. The others change a whole run of days at once: a price rise over a season loses up to 20 tickets on every day in it, a promotion gains up to 20. The runs are long, often thousands of days, and a total may cover days that an earlier change touched. The state office has a million days and 200,000 requests.</p>
+<div class="label">In hand</div><div class="chips"><a class="chip" href="#segment-tree">Segment tree</a><a class="chip" href="#difference-array-range-update">Difference array range update</a></div><ul><li><strong>Segment tree</strong> (<code>SegmentTree</code>): <code>build</code> keeps a total for every run of days that halves down to single days, <code>set</code> changes one day and fixes the totals above it, <code>sum</code> answers a total from the few runs that cover it, and <code>sales</code> makes the rows of days.</li><li><strong>Difference array range update</strong> (<code>DifferenceArrayRangeUpdate</code>): <code>apply</code> takes changes to whole runs in two steps each and rebuilds the row with one running total.</li><li>Through those, the <strong>prefix sum array</strong> (<code>PrefixSumArray</code>) and the <strong>tree numbered level by level</strong> (<code>TreeNumberedLevelByLevel</code>).</li></ul>
+<div class="label">First try</div><p>Use the segment tree as it is. A total is a <code>sum</code>, as fast as ever. A change to a run becomes one <code>set</code> per day in the run, each walking up to the top to fix the totals. All 4,000 requests come out right, and the sums agree with a plain row checked day by day.</p>
+<div class="label">The wall</div><p>A change to a run of 10,000 days is 10,000 calls to <code>set</code>, each climbing 16 levels. Over 4,000 requests that came to 213,140,178 nodes. The difference array does the opposite: a change costs two steps, but it keeps no totals, so every question has to rebuild the whole row from all the changes so far, 43,848,366 steps here. One tool is quick to ask and slow to change, the other quick to change and slow to ask.</p>
+<div class="label">The turn</div><p>A change to a run does not have to reach the days yet. Walk down the tree as <code>sum</code> does and stop at the nodes whose run lies wholly inside the change. Add the change times the node's length to its total, and leave a pending note on the node saying that every day under it moved by that much. The children are left alone. When a later request has to go below that node, pass the note down first: each child adds it to its total and its own note, and the parent's note is cleared. A change and a total each visit only the nodes along two edges of the run.</p>
+<div class="label">The tool</div><p class="borrow">Borrowed from Java's library: ArrayList</p><pre class="code"><code><span class="k">public</span> <span class="k">class</span> SegmentTreeWithLazyPropagation {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">long</span> touched;                          <span class="c">// nodes visited, or days changed</span>
+    <span class="k">static</span> <span class="k">long</span> seed;
+
+    <span class="k">static</span> <span class="k">int</span> next(<span class="k">int</span> bound) {
+        seed = seed * 6364136223846793005L + 1442695040888963407L;
+        <span class="k">return</span> (<span class="k">int</span>) ((seed &gt;&gt;&gt; 33) % bound);
+    }
+
+    <span class="c">// The manager&#x27;s requests: {0, from, to} asks the total sold over days from..to, {1, from, to, change}</span>
+    <span class="c">// moves every day in from..to by change tickets (a price rise loses some, a promotion gains some).</span>
+    <span class="k">public</span> <span class="k">static</span> <span class="k">int</span>[][] requests(<span class="k">int</span> days, <span class="k">int</span> count, <span class="k">long</span> start) {
+        seed = start;
+        <span class="k">int</span>[][] r = <span class="k">new</span> <span class="k">int</span>[count][];
+        <span class="k">for</span> (<span class="k">int</span> i = 0; i &lt; count; i++) {
+            <span class="k">int</span> a = next(days), b = next(days);
+            r[i] = next(2) == 0 ? <span class="k">new</span> <span class="k">int</span>[] {0, Math.min(a, b), Math.max(a, b)}
+                                : <span class="k">new</span> <span class="k">int</span>[] {1, Math.min(a, b), Math.max(a, b), next(41) - 20};
+        }
+        <span class="k">return</span> r;
+    }
+
+    <span class="c">// The first try: the plain segment tree, changing a run day by day with set.</span>
+    <span class="k">public</span> <span class="k">static</span> <span class="k">long</span> bySetting(<span class="k">int</span>[] row, <span class="k">int</span>[][] req) {
+        <span class="k">long</span>[] t = SegmentTree.build(row);
+        <span class="k">int</span> size = t.length / 2;
+        <span class="k">long</span> check = 0, before = SegmentTree.steps;
+        <span class="k">for</span> (<span class="k">int</span>[] q : req) {
+            <span class="k">if</span> (q[0] == 0) check += SegmentTree.sum(t, q[1], q[2]);
+            <span class="k">else</span> <span class="k">for</span> (<span class="k">int</span> d = q[1]; d &lt;= q[2]; d++) SegmentTree.set(t, d, t[size + d] + q[3]);
+        }
+        touched += SegmentTree.steps - before;
+        <span class="k">return</span> check;
+    }
+
+    <span class="c">// The other first try: a difference array takes each change in two steps, but every total</span>
+    <span class="c">// has to rebuild the days from all the changes so far.</span>
+    <span class="k">public</span> <span class="k">static</span> <span class="k">long</span> byDifferences(<span class="k">int</span>[] row, <span class="k">int</span>[][] req) {
+        java.util.ArrayList&lt;<span class="k">int</span>[]&gt; changes = <span class="k">new</span> java.util.ArrayList&lt;&gt;();
+        <span class="k">long</span> check = 0;
+        <span class="k">for</span> (<span class="k">int</span>[] q : req) {
+            <span class="k">if</span> (q[0] == 1) { changes.add(<span class="k">new</span> <span class="k">int</span>[] {q[1], q[2], q[3]}); <span class="k">continue</span>; }
+            <span class="k">int</span>[] moved = DifferenceArrayRangeUpdate.apply(row.length, changes.toArray(<span class="k">new</span> <span class="k">int</span>[0][]));
+            touched += row.length + 2L * changes.size();
+            <span class="k">for</span> (<span class="k">int</span> d = q[1]; d &lt;= q[2]; d++) check += row[d] + moved[d];
+        }
+        <span class="k">return</span> check;
+    }
+
+    <span class="c">// The tool: each node keeps the total of its run of days and a pending change that applies to every</span>
+    <span class="c">// day under it but has not been passed to its children yet. A change to a run stops at the nodes that</span>
+    <span class="c">// cover the run exactly, adding to their total and their note. A node&#x27;s note goes down to its</span>
+    <span class="c">// children only when a later request needs to go below it.</span>
+    <span class="k">public</span> <span class="k">static</span> <span class="k">long</span>[] total, pending;
+    <span class="k">public</span> <span class="k">static</span> <span class="k">int</span> days;
+
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> build(<span class="k">int</span>[] row) {
+        days = row.length;
+        total = <span class="k">new</span> <span class="k">long</span>[4 * days];
+        pending = <span class="k">new</span> <span class="k">long</span>[4 * days];
+        build(1, 0, days - 1, row);
+    }
+
+    <span class="k">static</span> <span class="k">void</span> build(<span class="k">int</span> k, <span class="k">int</span> lo, <span class="k">int</span> hi, <span class="k">int</span>[] row) {
+        <span class="k">if</span> (lo == hi) { total[k] = row[lo]; <span class="k">return</span>; }
+        <span class="k">int</span> mid = (lo + hi) &gt;&gt;&gt; 1;
+        build(2 * k, lo, mid, row);
+        build(2 * k + 1, mid + 1, hi, row);
+        total[k] = total[2 * k] + total[2 * k + 1];
+    }
+
+    <span class="k">static</span> <span class="k">void</span> passDown(<span class="k">int</span> k, <span class="k">int</span> lo, <span class="k">int</span> hi) {
+        <span class="k">if</span> (pending[k] == 0) <span class="k">return</span>;
+        <span class="k">int</span> mid = (lo + hi) &gt;&gt;&gt; 1;
+        <span class="k">for</span> (<span class="k">int</span> c = 2 * k; c &lt;= 2 * k + 1; c++) {
+            <span class="k">int</span> clo = c == 2 * k ? lo : mid + 1, chi = c == 2 * k ? mid : hi;
+            total[c] += pending[k] * (chi - clo + 1);
+            pending[c] += pending[k];
+        }
+        pending[k] = 0;
+    }
+
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> add(<span class="k">int</span> from, <span class="k">int</span> to, <span class="k">long</span> change) { add(1, 0, days - 1, from, to, change); }
+
+    <span class="k">static</span> <span class="k">void</span> add(<span class="k">int</span> k, <span class="k">int</span> lo, <span class="k">int</span> hi, <span class="k">int</span> from, <span class="k">int</span> to, <span class="k">long</span> change) {
+        touched++;
+        <span class="k">if</span> (to &lt; lo || hi &lt; from) <span class="k">return</span>;
+        <span class="k">if</span> (from &lt;= lo &amp;&amp; hi &lt;= to) { total[k] += change * (hi - lo + 1); pending[k] += change; <span class="k">return</span>; }
+        passDown(k, lo, hi);
+        <span class="k">int</span> mid = (lo + hi) &gt;&gt;&gt; 1;
+        add(2 * k, lo, mid, from, to, change);
+        add(2 * k + 1, mid + 1, hi, from, to, change);
+        total[k] = total[2 * k] + total[2 * k + 1];
+    }
+
+    <span class="k">public</span> <span class="k">static</span> <span class="k">long</span> sum(<span class="k">int</span> from, <span class="k">int</span> to) { <span class="k">return</span> sum(1, 0, days - 1, from, to); }
+
+    <span class="k">static</span> <span class="k">long</span> sum(<span class="k">int</span> k, <span class="k">int</span> lo, <span class="k">int</span> hi, <span class="k">int</span> from, <span class="k">int</span> to) {
+        touched++;
+        <span class="k">if</span> (to &lt; lo || hi &lt; from) <span class="k">return</span> 0;
+        <span class="k">if</span> (from &lt;= lo &amp;&amp; hi &lt;= to) <span class="k">return</span> total[k];
+        passDown(k, lo, hi);
+        <span class="k">int</span> mid = (lo + hi) &gt;&gt;&gt; 1;
+        <span class="k">return</span> sum(2 * k, lo, mid, from, to) + sum(2 * k + 1, mid + 1, hi, from, to);
+    }
+
+    <span class="k">public</span> <span class="k">static</span> <span class="k">long</span> answer(<span class="k">int</span>[] row, <span class="k">int</span>[][] req) {
+        build(row);
+        <span class="k">long</span> check = 0;
+        <span class="k">for</span> (<span class="k">int</span>[] q : req) {
+            <span class="k">if</span> (q[0] == 0) check += sum(q[1], q[2]);
+            <span class="k">else</span> add(q[1], q[2], q[3]);
+        }
+        <span class="k">return</span> check;
+    }</code></pre><details><summary>The checks that keep the story honest</summary><pre class="code"><code>    <span class="c">// ---- the checks (not part of the tool)</span>
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> selfCheck() {
+        build(<span class="k">new</span> <span class="k">int</span>[] {1, 2, 3, 4, 5});
+        add(1, 3, 10);
+        <span class="k">assert</span> sum(0, 4) == 45 &amp;&amp; sum(2, 2) == 13 &amp;&amp; sum(3, 4) == 19;
+        add(0, 1, -1);
+        <span class="k">assert</span> sum(0, 1) == 11 &amp;&amp; sum(0, 4) == 43;
+        <span class="k">int</span>[] row = SegmentTree.sales(700, 21);
+        <span class="k">int</span>[][] req = requests(700, 400, 21);
+        <span class="k">long</span> a = answer(row, req);
+        <span class="k">long</span> s1 = bySetting(row, req), s2 = byDifferences(row, req);
+        <span class="k">assert</span> a == s1 &amp;&amp; a == s2;
+    }
+
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(<span class="k">String</span>[] args) {
+        selfCheck();
+        System.out.println(<span class="s">&quot;checks pass&quot;</span>);
+        <span class="k">int</span> n = 20_000;
+        <span class="k">int</span>[] row = SegmentTree.sales(n, 2058);
+        <span class="k">int</span>[][] req = requests(n, 4_000, 2059);
+        touched = 0;
+        <span class="k">long</span> a = bySetting(row, req);
+        <span class="k">long</span> ta = touched;
+        touched = 0;
+        <span class="k">long</span> b = byDifferences(row, req);
+        <span class="k">long</span> tb = touched;
+        touched = 0;
+        <span class="k">long</span> c = answer(row, req);
+        System.out.println(n + <span class="s">&quot; days, 4000 requests: totals add up to &quot;</span> + c + <span class="s">&quot;; setting day by day &quot;</span> + ta
+            + <span class="s">&quot; nodes, difference array &quot;</span> + tb + <span class="s">&quot; steps, pending notes &quot;</span> + touched + <span class="s">&quot; nodes (agree &quot;</span> + (a == c &amp;&amp; b == c) + <span class="s">&quot;)&quot;</span>);
+        <span class="k">int</span> big = 1_000_000;
+        <span class="k">int</span>[] all = SegmentTree.sales(big, 2060);
+        <span class="k">int</span>[][] many = requests(big, 200_000, 2061);
+        touched = 0;
+        <span class="k">long</span> d = answer(all, many);
+        System.out.println(big + <span class="s">&quot; days, 200000 requests: pending notes &quot;</span> + touched + <span class="s">&quot; nodes, check &quot;</span> + d);
+    }
+}</code></pre></details><div class="label out">Run it</div><pre class="run"><code>checks pass
+20000 days, 4000 requests: totals add up to 30563149384; setting day by day 213140178 nodes, difference array 43848366 steps, pending notes 201216 nodes (agree true)
+1000000 days, 200000 requests: pending notes 14566356 nodes, check 55064530855098</code></pre>
+<div class="label">In pieces</div><ul class="pieces"><li><p>The rows of days</p><div class="via"><a class="chip" href="#segment-tree">from: Segment tree</a> <code>SegmentTree.sales</code></div></li><li><p>Totals for every halving run</p><div class="via"><a class="chip" href="#segment-tree">from: Segment tree</a> <code>SegmentTree.build</code></div></li><li><p>Change one day and fix the totals above</p><div class="via"><a class="chip" href="#segment-tree">from: Segment tree</a> <code>SegmentTree.set</code></div></li><li><p>A total from the covering runs</p><div class="via"><a class="chip" href="#segment-tree">from: Segment tree</a> <code>SegmentTree.sum</code></div></li><li><p>Changes to runs in two steps each</p><div class="via"><a class="chip" href="#difference-array-range-update">from: Difference array range update</a> <code>DifferenceArrayRangeUpdate.apply</code></div></li><li><p>The manager's requests</p><div class="via"><span class="tag newtag">new here</span> <code>SegmentTreeWithLazyPropagation.requests</code></div></li><li><p>First try: set each day of a run</p><div class="via"><span class="tag newtag">new here</span> <code>SegmentTreeWithLazyPropagation.bySetting</code></div></li><li><p>First try: rebuild the row for every total</p><div class="via"><span class="tag newtag">new here</span> <code>SegmentTreeWithLazyPropagation.byDifferences</code></div></li><li><p>Build the tree with pending notes</p><div class="via"><span class="tag newtag">new here</span> <code>SegmentTreeWithLazyPropagation.build</code></div></li><li><p>Change a run, leaving notes</p><div class="via"><span class="tag newtag">new here</span> <code>SegmentTreeWithLazyPropagation.add</code></div></li><li><p>A total, passing notes down on the way</p><div class="via"><span class="tag newtag">new here</span> <code>SegmentTreeWithLazyPropagation.sum</code></div></li><li><p>Answer the stream</p><div class="via"><span class="tag newtag">new here</span> <code>SegmentTreeWithLazyPropagation.answer</code></div></li></ul>
+<div class="label">What it costs</div><p>With pending notes, the 4,000 requests over 20,000 days visited 201,216 nodes, against 213,140,178 for setting day by day and 43,848,366 steps for the difference array, with all three giving the same totals. Each request visits about four nodes per level, so a change and a total both cost a number of steps that grows with the logarithm of the days. The state's million days and 200,000 requests took 14,566,356 nodes. The notes cost one more long per node.</p>
+<div class="label">Where it came from</div><p>The segment tree comes from Jon Bentley's work on Klee's problem of the area covered by rectangles, where each node kept a count for the whole interval it covers <span class="tag documented">documented</span> <span class="src">source: Jon Bentley, Solutions to Klee's rectangle problems, unpublished notes, Carnegie Mellon University, 1977</span>.</p>
+<p>Leaving a pending change on a node and pushing it to the children only when they are visited is standard in programming contests and textbooks of contest practice, under the name lazy propagation, with no first author on record <span class="tag folklore">folklore</span>.</p>
+<div class="label">Problems this unlocks</div><ul class="chips"><li class="anchor"><b>LC 2569</b> Handling Sum Queries After Update<span>anchor</span></li><li class="constraint"><b>LC 699</b> Falling Squares<span>constraint</span></li><li class="combo"><b>LC 2916</b> Subarrays Distinct Element Sum of Squares II<span>combo</span></li><li class="combo"><b>LC 3721</b> Longest Balanced Subarray II<span>combo</span></li></ul>
+<blockquote class="hook"><p>The ticket office now opens branches in 300 towns and has to lay phone lines so every branch can reach every other, directly or through others. The phone company quotes a price for each possible line between two towns. Which lines give every branch a way through to every other for the least money, and how can that be found without trying every set of lines?</p></blockquote>
+<p class="next"><a href="#kruskal-mst">Next: Kruskal MST →</a></p>
+</article>
+<article class="stop" id="kruskal-mst"><p class="kicker">Stop 203 · book chapter </p><h3>Kruskal MST</h3>
+<p>The ticket office is opening branches in 300 towns and wants phone lines so that every branch can reach every other, directly or through other branches. The phone company will lay a line between any two towns, priced by the walk along the streets from one to the other: so far east or west, plus so far north or south. That is 44,850 possible lines. Any set that joins everyone works, and more lines than needed only cost more. The office wants the set with the smallest total price. The state office asks the same for 2,000 towns and almost two million possible lines.</p>
+<div class="label">In hand</div><div class="chips"><a class="chip" href="#union-find-with-path-compression">Union-find with path compression</a><a class="chip" href="#sort-the-row">Sort the row</a><a class="chip" href="#binary-heap">Binary heap</a></div><ul><li><strong>Union-find with path compression</strong> (<code>UnionFindWithPathCompression</code>): <code>newParents</code>, <code>union</code> and <code>circles</code> keep track of which towns are already joined, and <code>union</code> says false when two towns are joined already.</li><li><strong>Sort the row</strong> (<code>SortTheRow</code>): <code>sortedCounting</code> sorts with a comparator that counts its calls, and <code>placesByValueDescending</code> sorts the places of a row by their values, largest first.</li><li><strong>Binary heap</strong> (<code>BinaryHeap</code>): <code>newHeap</code>, <code>add</code>, <code>takeTop</code> and <code>size</code> give the smallest item first, counting comparisons in <code>steps</code>.</li></ul>
+<div class="label">First try</div><p>Start with every line laid, which certainly joins everyone. Then go from the dearest line down. Take each one out, and ask union-find whether the lines still kept join every town; if they do not, put it back. A line survives only if it is the one thing holding two parts together, so what is left joins everyone with no line to spare.</p>
+<div class="label">The wall</div><p>Every test rebuilds the circles from all the lines still kept, and there is a test for every line. For 80 towns and 3,160 lines that took 9,816,435 union-find steps. The work grows with the square of the number of lines, and the number of lines grows with the square of the towns: 300 towns would need about two billion steps, and 2,000 towns far too many to wait for.</p>
+<div class="label">The turn</div><p>Go the other way. Sort the lines from the cheapest up and start with nothing laid. Take each line in turn and ask union-find one question: are its two towns already joined? If not, lay it and join their circles; if so, skip it, because it would only close a loop. Stop when 299 lines are laid. The cheapest line out of any group of towns is always safe to take, so no choice ever has to be undone. A heap can stand in for the sort and hand out lines only until the network is done.</p>
+<div class="label">The tool</div><p class="borrow">Borrowed from Java's library: Arrays</p><pre class="code"><code><span class="k">public</span> <span class="k">class</span> KruskalMst {
+    <span class="k">static</span> <span class="k">long</span> seed;
+
+    <span class="k">static</span> <span class="k">int</span> next(<span class="k">int</span> bound) {
+        seed = seed * 6364136223846793005L + 1442695040888963407L;
+        <span class="k">return</span> (<span class="k">int</span>) ((seed &gt;&gt;&gt; 33) % bound);
+    }
+
+    <span class="c">// Towns on a map, each {x, y}, with x and y below span.</span>
+    <span class="k">public</span> <span class="k">static</span> <span class="k">int</span>[][] towns(<span class="k">int</span> n, <span class="k">int</span> span, <span class="k">long</span> start) {
+        seed = start;
+        <span class="k">int</span>[][] t = <span class="k">new</span> <span class="k">int</span>[n][];
+        <span class="k">for</span> (<span class="k">int</span> i = 0; i &lt; n; i++) t[i] = <span class="k">new</span> <span class="k">int</span>[] {next(span), next(span)};
+        <span class="k">return</span> t;
+    }
+
+    <span class="c">// Every possible line between two towns, {a, b, price}; the price is the walk along the streets</span>
+    <span class="c">// (how far east or west, plus how far north or south).</span>
+    <span class="k">public</span> <span class="k">static</span> <span class="k">int</span>[][] lines(<span class="k">int</span>[][] towns) {
+        <span class="k">int</span> n = towns.length, k = 0;
+        <span class="k">int</span>[][] all = <span class="k">new</span> <span class="k">int</span>[n * (n - 1) / 2][];
+        <span class="k">for</span> (<span class="k">int</span> a = 0; a &lt; n; a++)
+            <span class="k">for</span> (<span class="k">int</span> b = a + 1; b &lt; n; b++)
+                all[k++] = <span class="k">new</span> <span class="k">int</span>[] {a, b, Math.abs(towns[a][0] - towns[b][0]) + Math.abs(towns[a][1] - towns[b][1])};
+        <span class="k">return</span> all;
+    }
+
+    <span class="c">// Do the kept lines join every town to every other?</span>
+    <span class="k">public</span> <span class="k">static</span> <span class="k">boolean</span> allJoined(<span class="k">int</span> n, <span class="k">int</span>[][] lines, <span class="k">boolean</span>[] kept) {
+        <span class="k">int</span>[] parent = UnionFindWithPathCompression.newParents(n);
+        <span class="k">for</span> (<span class="k">int</span> i = 0; i &lt; lines.length; i++)
+            <span class="k">if</span> (kept[i]) UnionFindWithPathCompression.union(parent, lines[i][0], lines[i][1]);
+        <span class="k">return</span> UnionFindWithPathCompression.circles(parent) == 1;
+    }
+
+    <span class="c">// The first try: start with every line, and from the dearest down take out each line whose loss</span>
+    <span class="c">// still leaves every town joined. Each test rebuilds the circles from all the lines still kept.</span>
+    <span class="k">public</span> <span class="k">static</span> <span class="k">long</span> byTakingOut(<span class="k">int</span> n, <span class="k">int</span>[][] lines) {
+        <span class="k">int</span>[] price = <span class="k">new</span> <span class="k">int</span>[lines.length];
+        <span class="k">for</span> (<span class="k">int</span> i = 0; i &lt; lines.length; i++) price[i] = lines[i][2];
+        <span class="k">boolean</span>[] kept = <span class="k">new</span> <span class="k">boolean</span>[lines.length];
+        java.util.Arrays.fill(kept, <span class="k">true</span>);
+        <span class="k">for</span> (<span class="k">int</span> i : SortTheRow.placesByValueDescending(price)) {
+            kept[i] = <span class="k">false</span>;
+            <span class="k">if</span> (!allJoined(n, lines, kept)) kept[i] = <span class="k">true</span>;
+        }
+        <span class="k">long</span> total = 0;
+        <span class="k">for</span> (<span class="k">int</span> i = 0; i &lt; lines.length; i++) <span class="k">if</span> (kept[i]) total += lines[i][2];
+        <span class="k">return</span> total;
+    }
+
+    <span class="c">// A line&#x27;s price and its place packed in one int, so the cheapest sorts first: prices below 1024</span>
+    <span class="c">// and up to 2,097,152 lines.</span>
+    <span class="k">static</span> <span class="k">int</span> key(<span class="k">int</span>[][] lines, <span class="k">int</span> i) { <span class="k">return</span> (lines[i][2] &lt;&lt; 21) | i; }
+
+    <span class="c">// The turn: go from the cheapest line up and keep each one that joins two circles not yet joined.</span>
+    <span class="k">public</span> <span class="k">static</span> <span class="k">long</span> cheapestJoining(<span class="k">int</span> n, <span class="k">int</span>[][] lines) {
+        <span class="k">int</span>[] keys = <span class="k">new</span> <span class="k">int</span>[lines.length];
+        <span class="k">for</span> (<span class="k">int</span> i = 0; i &lt; lines.length; i++) keys[i] = key(lines, i);
+        <span class="k">int</span>[] parent = UnionFindWithPathCompression.newParents(n);
+        <span class="k">long</span> total = 0;
+        <span class="k">int</span> joined = 0;
+        <span class="k">for</span> (Integer k : SortTheRow.sortedCounting(keys)) {
+            <span class="k">int</span>[] l = lines[k &amp; ((1 &lt;&lt; 21) - 1)];
+            <span class="k">if</span> (UnionFindWithPathCompression.union(parent, l[0], l[1])) { total += l[2]; <span class="k">if</span> (++joined == n - 1) <span class="k">break</span>; }
+        }
+        <span class="k">return</span> total;
+    }
+
+    <span class="c">// The same walk with the lines in a heap, taken out cheapest first only until every town is joined.</span>
+    <span class="k">public</span> <span class="k">static</span> <span class="k">long</span> cheapestByHeap(<span class="k">int</span> n, <span class="k">int</span>[][] lines) {
+        <span class="k">int</span>[] h = BinaryHeap.newHeap(lines.length);
+        <span class="k">for</span> (<span class="k">int</span> i = 0; i &lt; lines.length; i++) BinaryHeap.add(h, key(lines, i));
+        <span class="k">int</span>[] parent = UnionFindWithPathCompression.newParents(n);
+        <span class="k">long</span> total = 0;
+        <span class="k">int</span> joined = 0;
+        <span class="k">while</span> (joined &lt; n - 1 &amp;&amp; BinaryHeap.size(h) &gt; 0) {
+            <span class="k">int</span>[] l = lines[BinaryHeap.takeTop(h) &amp; ((1 &lt;&lt; 21) - 1)];
+            <span class="k">if</span> (UnionFindWithPathCompression.union(parent, l[0], l[1])) { total += l[2]; joined++; }
+        }
+        <span class="k">return</span> total;
+    }
+
+    <span class="c">// Join cheapest first only until at most k circles are left; the dearest line kept is the answer</span>
+    <span class="c">// (0 when no line is needed).</span>
+    <span class="k">public</span> <span class="k">static</span> <span class="k">int</span> dearestLineForGroups(<span class="k">int</span> n, <span class="k">int</span>[][] lines, <span class="k">int</span> k) {
+        Integer[] order = <span class="k">new</span> Integer[lines.length];
+        <span class="k">for</span> (<span class="k">int</span> i = 0; i &lt; order.length; i++) order[i] = i;
+        java.util.Arrays.sort(order, (p, q) -&gt; Integer.compare(lines[p][2], lines[q][2]));
+        <span class="k">int</span>[] parent = UnionFindWithPathCompression.newParents(n);
+        <span class="k">int</span> circles = n, dearest = 0;
+        <span class="k">for</span> (<span class="k">int</span> i : order) {
+            <span class="k">if</span> (circles &lt;= k) <span class="k">break</span>;
+            <span class="k">if</span> (UnionFindWithPathCompression.union(parent, lines[i][0], lines[i][1])) { circles--; dearest = lines[i][2]; }
+        }
+        <span class="k">return</span> dearest;
+    }
+
+    <span class="c">// Min Cost to Connect All Points: points {x, y}, cost of a link is the street walk between them.</span>
+    <span class="k">public</span> <span class="k">static</span> <span class="k">long</span> minCostConnectPoints(<span class="k">int</span>[][] points) {
+        <span class="k">return</span> cheapestJoining(points.length, lines(points));
+    }</code></pre><details><summary>The checks that keep the story honest</summary><pre class="code"><code>    <span class="c">// ---- the checks (not part of the tool)</span>
+    <span class="k">static</span> <span class="k">long</span> bestByTryingEverySet(<span class="k">int</span> n, <span class="k">int</span>[][] lines) {
+        <span class="k">long</span> best = Long.MAX_VALUE;
+        <span class="k">for</span> (<span class="k">int</span> mask = 0; mask &lt; 1 &lt;&lt; lines.length; mask++) {
+            <span class="k">boolean</span>[] kept = <span class="k">new</span> <span class="k">boolean</span>[lines.length];
+            <span class="k">long</span> total = 0;
+            <span class="k">for</span> (<span class="k">int</span> i = 0; i &lt; lines.length; i++) <span class="k">if</span> ((mask &gt;&gt; i &amp; 1) == 1) { kept[i] = <span class="k">true</span>; total += lines[i][2]; }
+            <span class="k">if</span> (total &lt; best &amp;&amp; allJoined(n, lines, kept)) best = total;
+        }
+        <span class="k">return</span> best;
+    }
+
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> selfCheck() {
+        <span class="k">assert</span> minCostConnectPoints(<span class="k">new</span> <span class="k">int</span>[][] {{0, 0}, {2, 2}, {3, 10}, {5, 2}, {7, 0}}) == 20;
+        <span class="k">assert</span> minCostConnectPoints(<span class="k">new</span> <span class="k">int</span>[][] {{3, 12}, {-2, 5}, {-4, 1}}) == 18;
+        <span class="k">for</span> (<span class="k">long</span> s = 1; s &lt;= 30; s++) {
+            <span class="k">int</span>[][] l = lines(towns(5 + (<span class="k">int</span>) (s % 2), 40, s));
+            <span class="k">int</span> n = 5 + (<span class="k">int</span>) (s % 2);
+            <span class="k">long</span> want = bestByTryingEverySet(n, l);
+            <span class="k">assert</span> cheapestJoining(n, l) == want &amp;&amp; cheapestByHeap(n, l) == want &amp;&amp; byTakingOut(n, l) == want;
+        }
+        <span class="k">int</span>[][] two = {{0, 1, 4}, {1, 2, 9}, {2, 3, 1}, {3, 0, 7}};
+        <span class="k">assert</span> dearestLineForGroups(4, two, 1) == 7 &amp;&amp; dearestLineForGroups(4, two, 2) == 4;
+        <span class="k">assert</span> dearestLineForGroups(4, two, 3) == 1 &amp;&amp; dearestLineForGroups(4, two, 4) == 0;
+    }
+
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(<span class="k">String</span>[] args) {
+        selfCheck();
+        System.out.println(<span class="s">&quot;checks pass&quot;</span>);
+        <span class="k">int</span>[][] few = towns(80, 500, 2031);
+        <span class="k">int</span>[][] fewLines = lines(few);
+        UnionFindWithPathCompression.steps = 0;
+        <span class="k">long</span> slow = byTakingOut(80, fewLines);
+        <span class="k">long</span> slowSteps = UnionFindWithPathCompression.steps;
+        UnionFindWithPathCompression.steps = 0;
+        SortTheRow.compares = 0;
+        <span class="k">long</span> fast = cheapestJoining(80, fewLines);
+        System.out.println(<span class="s">&quot;80 towns, &quot;</span> + fewLines.length + <span class="s">&quot; lines: taking out &quot;</span> + slow + <span class="s">&quot; after &quot;</span> + slowSteps
+            + <span class="s">&quot; union-find steps; cheapest first &quot;</span> + fast + <span class="s">&quot; after &quot;</span> + SortTheRow.compares + <span class="s">&quot; compares and &quot;</span>
+            + UnionFindWithPathCompression.steps + <span class="s">&quot; union-find steps&quot;</span>);
+        <span class="k">int</span>[][] many = towns(300, 500, 2032);
+        <span class="k">int</span>[][] manyLines = lines(many);
+        SortTheRow.compares = 0;
+        <span class="k">long</span> a = cheapestJoining(300, manyLines);
+        <span class="k">long</span> sortCompares = SortTheRow.compares;
+        BinaryHeap.steps = 0;
+        <span class="k">long</span> b = cheapestByHeap(300, manyLines);
+        System.out.println(<span class="s">&quot;300 towns, &quot;</span> + manyLines.length + <span class="s">&quot; lines: cheapest network &quot;</span> + a + <span class="s">&quot; (sorted, &quot;</span>
+            + sortCompares + <span class="s">&quot; compares) and &quot;</span> + b + <span class="s">&quot; (heap, &quot;</span> + BinaryHeap.steps + <span class="s">&quot; compares)&quot;</span>);
+        System.out.println(<span class="s">&quot;300 towns in 5 groups: dearest line &quot;</span> + dearestLineForGroups(300, manyLines, 5)
+            + <span class="s">&quot;; in 1 group: &quot;</span> + dearestLineForGroups(300, manyLines, 1));
+        <span class="k">int</span>[][] state = towns(2000, 500, 2033);
+        <span class="k">int</span>[][] stateLines = lines(state);
+        SortTheRow.compares = 0;
+        UnionFindWithPathCompression.steps = 0;
+        <span class="k">long</span> c = cheapestJoining(2000, stateLines);
+        System.out.println(<span class="s">&quot;2000 towns, &quot;</span> + stateLines.length + <span class="s">&quot; lines: cheapest network &quot;</span> + c + <span class="s">&quot; after &quot;</span>
+            + SortTheRow.compares + <span class="s">&quot; compares and &quot;</span> + UnionFindWithPathCompression.steps + <span class="s">&quot; union-find steps&quot;</span>);
+    }
+}</code></pre></details><div class="label out">Run it</div><pre class="run"><code>checks pass
+80 towns, 3160 lines: taking out 3654 after 9816435 union-find steps; cheapest first 3654 after 32740 compares and 953 union-find steps
+300 towns, 44850 lines: cheapest network 7168 (sorted, 575985 compares) and 7168 (heap, 133842 compares)
+300 towns in 5 groups: dearest line 50; in 1 group: 60
+2000 towns, 1999000 lines: cheapest network 18185 after 26675257 compares and 36158 union-find steps</code></pre>
+<div class="label">In pieces</div><ul class="pieces"><li><p>Fresh circles, one per town</p><div class="via"><a class="chip" href="#union-find-with-path-compression">from: Union-find with path compression</a> <code>UnionFindWithPathCompression.newParents</code></div></li><li><p>Join two circles, or say they are one</p><div class="via"><a class="chip" href="#union-find-with-path-compression">from: Union-find with path compression</a> <code>UnionFindWithPathCompression.union</code></div></li><li><p>Count the circles</p><div class="via"><a class="chip" href="#union-find-with-path-compression">from: Union-find with path compression</a> <code>UnionFindWithPathCompression.circles</code></div></li><li><p>Sort and count the compares</p><div class="via"><a class="chip" href="#sort-the-row">from: Sort the row</a> <code>SortTheRow.sortedCounting</code></div></li><li><p>Places by value, largest first</p><div class="via"><a class="chip" href="#sort-the-row">from: Sort the row</a> <code>SortTheRow.placesByValueDescending</code></div></li><li><p>A heap of lines</p><div class="via"><a class="chip" href="#binary-heap">from: Binary heap</a> <code>BinaryHeap.newHeap</code></div></li><li><p>Put a line in the heap</p><div class="via"><a class="chip" href="#binary-heap">from: Binary heap</a> <code>BinaryHeap.add</code></div></li><li><p>Take the cheapest line out</p><div class="via"><a class="chip" href="#binary-heap">from: Binary heap</a> <code>BinaryHeap.takeTop</code></div></li><li><p>How many lines are left</p><div class="via"><a class="chip" href="#binary-heap">from: Binary heap</a> <code>BinaryHeap.size</code></div></li><li><p>Towns on the map</p><div class="via"><span class="tag newtag">new here</span> <code>KruskalMst.towns</code></div></li><li><p>Every possible line with its price</p><div class="via"><span class="tag newtag">new here</span> <code>KruskalMst.lines</code></div></li><li><p>Do the kept lines join everyone</p><div class="via"><span class="tag newtag">new here</span> <code>KruskalMst.allJoined</code></div></li><li><p>First try: take out the dearest lines</p><div class="via"><span class="tag newtag">new here</span> <code>KruskalMst.byTakingOut</code></div></li><li><p>Cheapest first, skipping loops</p><div class="via"><span class="tag newtag">new here</span> <code>KruskalMst.cheapestJoining</code></div></li><li><p>Cheapest first from a heap</p><div class="via"><span class="tag newtag">new here</span> <code>KruskalMst.cheapestByHeap</code></div></li><li><p>The dearest line for k groups</p><div class="via"><span class="tag newtag">new here</span> <code>KruskalMst.dearestLineForGroups</code></div></li><li><p>Min Cost to Connect All Points</p><div class="via"><span class="tag newtag">new here</span> <code>KruskalMst.minCostConnectPoints</code></div></li></ul>
+<div class="label">What it costs</div><p>For 80 towns both ways found a network costing 3,654, but cheapest first needed 32,740 compares to sort and 953 union-find steps, against 9,816,435 steps for taking lines out. For 300 towns the network costs 7,168: 575,985 compares with the sort, 133,842 with the heap. The 2,000 towns cost 18,185 after 26,675,257 compares and 36,158 union-find steps. The sort is most of the work, about m log m for m lines; union-find adds almost nothing.</p>
+<div class="label">Where it came from</div><p>Joseph Kruskal published the method of taking the shortest edge that closes no loop in 1956, in a short note that also gives the version that removes the longest edges that leave the graph connected <span class="tag documented">documented</span> <span class="src">source: Joseph Kruskal, On the shortest spanning subtree of a graph and the traveling salesman problem, Proceedings of the American Mathematical Society, 1956</span>.</p>
+<p>Otakar Borůvka had already solved the cheapest network problem in 1926 for an electricity grid in Moravia, with a method that joins every group to its cheapest neighbour at once <span class="tag documented">documented</span> <span class="src">source: Otakar Borůvka, O jistém problému minimálním, Práce Moravské přírodovědecké společnosti, 1926</span>.</p>
+<p>Pairing the method with union-find, so the loop test is nearly free, became the usual way to run it once union-find was known <span class="tag folklore">folklore</span>.</p>
+<div class="label">Problems this unlocks</div><ul class="chips"><li class="anchor"><b>LC 1584</b> Min Cost to Connect All Points<span>anchor</span></li><li class="anchor"><b>LC 1135</b> Connecting Cities With Minimum Cost<span>anchor</span></li><li class="structure"><b>LC 1168</b> Optimize Water Distribution in a Village<span>structure</span></li><li class="constraint"><b>LC 3613</b> Minimize Maximum Component Cost<span>constraint</span></li><li class="combo"><b>LC 3600</b> Maximize Spanning Tree Stability with Upgrades<span>combo</span></li></ul>
+<blockquote class="hook"><p>With the lines laid, the phone company books its repair crews by the day. The calendar is a sorted list of booked periods that never overlap, and a new job arrives with its own first and last day. It may sit in a gap, touch one booking or swallow several. How does the new job go into the list so it stays sorted and separate, without sorting everything again?</p></blockquote>
+<p class="next"><a href="#insert-interval">Next: Insert interval →</a></p>
+</article>
+<article class="stop" id="insert-interval"><p class="kicker">Stop 204 · book chapter </p><h3>Insert interval</h3>
+<p>The phone company's repair crews keep one calendar for the next twenty years, 7,300 days, as a list of booked periods: sorted by first day, none overlapping. Jobs arrive one at a time, 1,500 of them, each from a first day to a last day. A new job may fall in a gap, overlap one period, or swallow several at once, and the calendar has to stay sorted and separate after every job. The office that answers the phones also keeps a list of every number heard so far as runs, and the planning desk adds, cuts and asks about whole ranges of days.</p>
+<div class="label">In hand</div><div class="chips"><a class="chip" href="#merge-intervals">Merge intervals</a></div><ul><li><strong>Merge intervals</strong> (<code>MergeIntervals</code>): sort by first day and walk once, stretching the last block or starting a new one; its <code>insert</code> puts one more offer into blocks already merged.</li><li><strong>Sort the row</strong> (<code>SortTheRow</code>): <code>sortedCounting</code> sorts a row of ints and counts its comparisons.</li><li>Through those, <strong>intervals overlap</strong> (<code>IntervalsOverlap</code>) and the <strong>one pass over the row</strong> (<code>OnePassOverTheRow</code>).</li></ul>
+<div class="label">First try</div><p>The calendar was made by merging, so merge again. Put the new job at the end of the list, sort everything by first day and walk once, stretching or starting periods as before. After all 1,500 jobs the calendar holds 882 periods, and every step agrees with what the merge would give from scratch.</p>
+<div class="label">The wall</div><p>Every job sorts the whole calendar again and walks every period in it, although all but one entry were already in order and already separate. Over 1,500 jobs that was 1,631,862 comparisons and looks. Nearly all of it confirms what the list already said. Even the walk in <code>MergeIntervals.insert</code> reads every period, before and after the new job, to decide that it has nothing to do with them.</p>
+<div class="label">The turn</div><p>Use what the list promises. Because the periods are sorted and separate, their last days are sorted too, so halving the list finds the first period that reaches the new job. From there, swallow periods while they start no later than the job ends, stretching the job each time. Everything before and after is moved across as it stands, without being read. Cutting days out is the same walk: halve to the first period that reaches the cut, keep the parts that stick out, move the rest across.</p>
+<div class="label">The tool</div><p class="borrow">Borrowed from Java's library: Arrays</p><pre class="code"><code><span class="k">public</span> <span class="k">class</span> InsertInterval {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">long</span> looks;                            <span class="c">// blocks looked at</span>
+    <span class="k">public</span> <span class="k">static</span> <span class="k">long</span> moved;                            <span class="c">// blocks moved across unread</span>
+    <span class="k">static</span> <span class="k">long</span> seed;
+
+    <span class="k">static</span> <span class="k">int</span> next(<span class="k">int</span> bound) {
+        seed = seed * 6364136223846793005L + 1442695040888963407L;
+        <span class="k">return</span> (<span class="k">int</span>) ((seed &gt;&gt;&gt; 33) % bound);
+    }
+
+    <span class="c">// Repair jobs as they arrive: each {first day, last day}, 1 to 5 days long, within the calendar.</span>
+    <span class="k">public</span> <span class="k">static</span> <span class="k">int</span>[][] jobs(<span class="k">int</span> n, <span class="k">int</span> days, <span class="k">long</span> start) {
+        seed = start;
+        <span class="k">int</span>[][] j = <span class="k">new</span> <span class="k">int</span>[n][];
+        <span class="k">for</span> (<span class="k">int</span> i = 0; i &lt; n; i++) {
+            <span class="k">int</span> first = next(days), length = 1 + next(5);
+            j[i] = <span class="k">new</span> <span class="k">int</span>[] {first, Math.min(days - 1, first + length - 1)};
+        }
+        <span class="k">return</span> j;
+    }
+
+    <span class="c">// The first try: add the new job to the list and merge everything again. The sort is counted by</span>
+    <span class="c">// packing each first day with its place into one int (days below 8,192, places below 262,144).</span>
+    <span class="k">public</span> <span class="k">static</span> <span class="k">int</span>[][] byMergingAgain(<span class="k">int</span>[][] blocks, <span class="k">int</span>[] extra) {
+        <span class="k">int</span> n = blocks.length + 1;
+        <span class="k">int</span>[][] all = java.util.Arrays.copyOf(blocks, n);
+        all[n - 1] = extra;
+        <span class="k">int</span>[] keys = <span class="k">new</span> <span class="k">int</span>[n];
+        <span class="k">for</span> (<span class="k">int</span> i = 0; i &lt; n; i++) keys[i] = all[i][0] &lt;&lt; 18 | i;
+        <span class="k">int</span>[][] out = <span class="k">new</span> <span class="k">int</span>[n][];
+        <span class="k">int</span> count = 0;
+        <span class="k">for</span> (Integer k : SortTheRow.sortedCounting(keys)) {
+            <span class="k">int</span>[] o = all[k &amp; ((1 &lt;&lt; 18) - 1)];
+            looks++;
+            moved++;
+            <span class="k">if</span> (count &gt; 0 &amp;&amp; o[0] &lt;= out[count - 1][1]) out[count - 1][1] = Math.max(out[count - 1][1], o[1]);
+            <span class="k">else</span> out[count++] = <span class="k">new</span> <span class="k">int</span>[] {o[0], o[1]};
+        }
+        <span class="k">return</span> java.util.Arrays.copyOf(out, count);
+    }
+
+    <span class="c">// The turn: the list is already sorted and separate. Halve the list to find the first block that</span>
+    <span class="c">// reaches the new one, swallow every block it reaches, and move the blocks before and after across</span>
+    <span class="c">// as they stand, without looking at them. With gap 1, blocks that only touch (one ends the day</span>
+    <span class="c">// before the next starts) are swallowed as well.</span>
+    <span class="k">public</span> <span class="k">static</span> <span class="k">int</span>[][] insert(<span class="k">int</span>[][] blocks, <span class="k">int</span>[] extra, <span class="k">int</span> gap) {
+        <span class="k">int</span> s = extra[0], e = extra[1];
+        <span class="k">int</span> first = firstReaching(blocks, s - gap), i = first;
+        <span class="k">while</span> (i &lt; blocks.length &amp;&amp; blocks[i][0] &lt;= e + gap) {
+            looks++;
+            s = Math.min(s, blocks[i][0]);
+            e = Math.max(e, blocks[i][1]);
+            i++;
+        }
+        <span class="k">int</span>[][] out = <span class="k">new</span> <span class="k">int</span>[first + 1 + blocks.length - i][];
+        System.arraycopy(blocks, 0, out, 0, first);
+        out[first] = <span class="k">new</span> <span class="k">int</span>[] {s, e};
+        System.arraycopy(blocks, i, out, first + 1, blocks.length - i);
+        moved += out.length - 1;
+        <span class="k">return</span> out;
+    }
+
+    <span class="c">// The first block whose last day is on or after day d, by halving.</span>
+    <span class="k">public</span> <span class="k">static</span> <span class="k">int</span> firstReaching(<span class="k">int</span>[][] blocks, <span class="k">int</span> d) {
+        <span class="k">int</span> lo = 0, hi = blocks.length;
+        <span class="k">while</span> (lo &lt; hi) {
+            <span class="k">int</span> mid = (lo + hi) &gt;&gt;&gt; 1;
+            looks++;
+            <span class="k">if</span> (blocks[mid][1] &lt; d) lo = mid + 1; <span class="k">else</span> hi = mid;
+        }
+        <span class="k">return</span> lo;
+    }
+
+    <span class="c">// The same walk run backwards: cut days from..to out of the list. A block that sticks out on either</span>
+    <span class="c">// side keeps the part outside the cut.</span>
+    <span class="k">public</span> <span class="k">static</span> <span class="k">int</span>[][] remove(<span class="k">int</span>[][] blocks, <span class="k">int</span> from, <span class="k">int</span> to) {
+        <span class="k">int</span> first = firstReaching(blocks, from), i = first;
+        <span class="k">int</span>[][] middle = <span class="k">new</span> <span class="k">int</span>[2][];
+        <span class="k">int</span> kept = 0;
+        <span class="k">while</span> (i &lt; blocks.length &amp;&amp; blocks[i][0] &lt;= to) {
+            looks++;
+            <span class="k">if</span> (blocks[i][0] &lt; from) middle[kept++] = <span class="k">new</span> <span class="k">int</span>[] {blocks[i][0], from - 1};
+            <span class="k">if</span> (blocks[i][1] &gt; to) middle[kept++] = <span class="k">new</span> <span class="k">int</span>[] {to + 1, blocks[i][1]};
+            i++;
+        }
+        <span class="k">int</span>[][] out = <span class="k">new</span> <span class="k">int</span>[first + kept + blocks.length - i][];
+        System.arraycopy(blocks, 0, out, 0, first);
+        System.arraycopy(middle, 0, out, first, kept);
+        System.arraycopy(blocks, i, out, first + kept, blocks.length - i);
+        moved += out.length - kept;
+        <span class="k">return</span> out;
+    }
+
+    <span class="c">// Is every day from..to inside one block? Halve the list to find the last block starting by &#x27;from&#x27;.</span>
+    <span class="k">public</span> <span class="k">static</span> <span class="k">boolean</span> covers(<span class="k">int</span>[][] blocks, <span class="k">int</span> from, <span class="k">int</span> to) {
+        <span class="k">int</span> lo = 0, hi = blocks.length - 1, at = -1;
+        <span class="k">while</span> (lo &lt;= hi) {
+            <span class="k">int</span> mid = (lo + hi) &gt;&gt;&gt; 1;
+            looks++;
+            <span class="k">if</span> (blocks[mid][0] &lt;= from) { at = mid; lo = mid + 1; } <span class="k">else</span> hi = mid - 1;
+        }
+        <span class="k">return</span> at &gt;= 0 &amp;&amp; blocks[at][1] &gt;= to;
+    }
+
+    <span class="c">// Data Stream as Disjoint Intervals: numbers arrive one at a time; keep the runs of numbers seen.</span>
+    <span class="k">public</span> <span class="k">static</span> <span class="k">int</span>[][] addNumber(<span class="k">int</span>[][] runs, <span class="k">int</span> value) {
+        <span class="k">return</span> insert(runs, <span class="k">new</span> <span class="k">int</span>[] {value, value}, 1);
+    }
+
+    <span class="c">// Range Module: ranges are half open, [left, right), kept here as days left..right-1.</span>
+    <span class="k">public</span> <span class="k">static</span> <span class="k">int</span>[][] addRange(<span class="k">int</span>[][] blocks, <span class="k">int</span> left, <span class="k">int</span> right) { <span class="k">return</span> insert(blocks, <span class="k">new</span> <span class="k">int</span>[] {left, right - 1}, 1); }
+
+    <span class="k">public</span> <span class="k">static</span> <span class="k">int</span>[][] removeRange(<span class="k">int</span>[][] blocks, <span class="k">int</span> left, <span class="k">int</span> right) { <span class="k">return</span> remove(blocks, left, right - 1); }
+
+    <span class="k">public</span> <span class="k">static</span> <span class="k">boolean</span> queryRange(<span class="k">int</span>[][] blocks, <span class="k">int</span> left, <span class="k">int</span> right) { <span class="k">return</span> covers(blocks, left, right - 1); }</code></pre><details><summary>The checks that keep the story honest</summary><pre class="code"><code>    <span class="c">// ---- the checks (not part of the tool)</span>
+    <span class="k">static</span> <span class="k">boolean</span>[] byDays(<span class="k">int</span>[][] blocks, <span class="k">int</span> days) {
+        <span class="k">boolean</span>[] on = <span class="k">new</span> <span class="k">boolean</span>[days];
+        <span class="k">for</span> (<span class="k">int</span>[] b : blocks) <span class="k">for</span> (<span class="k">int</span> d = b[0]; d &lt;= b[1]; d++) on[d] = <span class="k">true</span>;
+        <span class="k">return</span> on;
+    }
+
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> selfCheck() {
+        <span class="k">assert</span> java.util.Arrays.deepEquals(insert(<span class="k">new</span> <span class="k">int</span>[][] {{1, 3}, {6, 9}}, <span class="k">new</span> <span class="k">int</span>[] {2, 5}, 0), <span class="k">new</span> <span class="k">int</span>[][] {{1, 5}, {6, 9}});
+        <span class="k">assert</span> java.util.Arrays.deepEquals(insert(<span class="k">new</span> <span class="k">int</span>[][] {{1, 2}, {3, 5}, {6, 7}, {8, 10}, {12, 16}}, <span class="k">new</span> <span class="k">int</span>[] {4, 8}, 0),
+            <span class="k">new</span> <span class="k">int</span>[][] {{1, 2}, {3, 10}, {12, 16}});
+        <span class="k">int</span>[][] runs = {};
+        <span class="k">for</span> (<span class="k">int</span> v : <span class="k">new</span> <span class="k">int</span>[] {1, 3, 7, 2, 6}) runs = addNumber(runs, v);
+        <span class="k">assert</span> java.util.Arrays.deepEquals(runs, <span class="k">new</span> <span class="k">int</span>[][] {{1, 3}, {6, 7}});
+        <span class="k">int</span>[][] m = addRange(<span class="k">new</span> <span class="k">int</span>[][] {}, 10, 20);
+        m = removeRange(m, 14, 16);
+        <span class="k">assert</span> queryRange(m, 10, 14) &amp;&amp; !queryRange(m, 13, 15) &amp;&amp; queryRange(m, 16, 17);
+        <span class="k">int</span>[][] blocks = {};
+        <span class="k">boolean</span>[] want = <span class="k">new</span> <span class="k">boolean</span>[300];
+        seed = 77;
+        <span class="k">for</span> (<span class="k">int</span> step = 0; step &lt; 2000; step++) {
+            <span class="k">int</span> a = next(300), b = Math.min(299, a + next(20));
+            <span class="k">int</span> kind = next(3);
+            <span class="k">if</span> (kind == 0) { blocks = insert(blocks, <span class="k">new</span> <span class="k">int</span>[] {a, b}, 1); <span class="k">for</span> (<span class="k">int</span> d = a; d &lt;= b; d++) want[d] = <span class="k">true</span>; }
+            <span class="k">else</span> <span class="k">if</span> (kind == 1) { blocks = remove(blocks, a, b); <span class="k">for</span> (<span class="k">int</span> d = a; d &lt;= b; d++) want[d] = <span class="k">false</span>; }
+            <span class="k">else</span> {
+                <span class="k">boolean</span> all = <span class="k">true</span>;
+                <span class="k">for</span> (<span class="k">int</span> d = a; d &lt;= b; d++) all &amp;= want[d];
+                <span class="k">assert</span> covers(blocks, a, b) == all;
+            }
+            <span class="k">assert</span> java.util.Arrays.equals(byDays(blocks, 300), want);
+            <span class="k">for</span> (<span class="k">int</span> i = 1; i &lt; blocks.length; i++) <span class="k">assert</span> blocks[i][0] &gt; blocks[i - 1][1] + 1;
+        }
+    }
+
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(<span class="k">String</span>[] args) {
+        selfCheck();
+        System.out.println(<span class="s">&quot;checks pass&quot;</span>);
+        <span class="k">int</span> days = 7300, n = 1500;
+        <span class="k">int</span>[][] arriving = jobs(n, days, 2044);
+        <span class="k">int</span>[][] slow = {}, fast = {};
+        <span class="k">boolean</span> agree = <span class="k">true</span>;
+        SortTheRow.compares = 0;
+        looks = 0;
+        <span class="k">for</span> (<span class="k">int</span>[] j : arriving) slow = byMergingAgain(slow, j);
+        <span class="k">long</span> slowWork = SortTheRow.compares + looks;
+        looks = 0;
+        moved = 0;
+        <span class="k">for</span> (<span class="k">int</span>[] j : arriving) {
+            <span class="k">int</span>[][] theirs = MergeIntervals.insert(fast, j);
+            fast = insert(fast, j, 0);
+            agree &amp;= java.util.Arrays.deepEquals(theirs, fast);
+        }
+        System.out.println(n + <span class="s">&quot; jobs over &quot;</span> + days + <span class="s">&quot; days: &quot;</span> + fast.length + <span class="s">&quot; booked periods; merging again &quot;</span>
+            + slowWork + <span class="s">&quot; compares and looks, one walk &quot;</span> + looks + <span class="s">&quot; looks and &quot;</span> + moved + <span class="s">&quot; blocks moved (agree &quot;</span> + (agree &amp;&amp; java.util.Arrays.deepEquals(slow, fast)) + <span class="s">&quot;)&quot;</span>);
+        seed = 2045;
+        <span class="k">int</span>[][] runs = {};
+        looks = 0;
+        moved = 0;
+        <span class="k">for</span> (<span class="k">int</span> i = 0; i &lt; 50_000; i++) runs = addNumber(runs, next(200_000));
+        System.out.println(<span class="s">&quot;50000 numbers from a stream: &quot;</span> + runs.length + <span class="s">&quot; runs, &quot;</span> + looks + <span class="s">&quot; looks, &quot;</span> + moved + <span class="s">&quot; blocks moved&quot;</span>);
+        seed = 2046;
+        <span class="k">int</span>[][] module = {};
+        <span class="k">int</span> yes = 0;
+        looks = 0;
+        moved = 0;
+        <span class="k">for</span> (<span class="k">int</span> i = 0; i &lt; 20_000; i++) {
+            <span class="k">int</span> left = next(1_000_000), right = left + 1 + next(5_000);
+            <span class="k">int</span> kind = next(3);
+            <span class="k">if</span> (kind == 0) module = addRange(module, left, right);
+            <span class="k">else</span> <span class="k">if</span> (kind == 1) module = removeRange(module, left, right);
+            <span class="k">else</span> <span class="k">if</span> (queryRange(module, left, right)) yes++;
+        }
+        System.out.println(<span class="s">&quot;20000 range requests: &quot;</span> + module.length + <span class="s">&quot; ranges kept, &quot;</span> + yes + <span class="s">&quot; queries covered, &quot;</span> + looks + <span class="s">&quot; looks, &quot;</span> + moved + <span class="s">&quot; blocks moved&quot;</span>);
+    }
+}</code></pre></details><div class="label out">Run it</div><pre class="run"><code>checks pass
+1500 jobs over 7300 days: 882 booked periods; merging again 1631862 compares and looks, one walk 13798 looks and 802552 blocks moved (agree true)
+50000 numbers from a stream: 34458 runs, 713202 looks, 978519235 blocks moved
+20000 range requests: 201 ranges kept, 1367 queries covered, 166766 looks, 2634538 blocks moved</code></pre>
+<div class="label">In pieces</div><ul class="pieces"><li><p>One more offer into merged blocks</p><div class="via"><a class="chip" href="#merge-intervals">from: Merge intervals</a> <code>MergeIntervals.insert</code></div></li><li><p>Sort and count the compares</p><div class="via"><a class="chip" href="#sort-the-row">from: Sort the row</a> <code>SortTheRow.sortedCounting</code></div></li><li><p>Jobs as they arrive</p><div class="via"><span class="tag newtag">new here</span> <code>InsertInterval.jobs</code></div></li><li><p>First try: merge everything again</p><div class="via"><span class="tag newtag">new here</span> <code>InsertInterval.byMergingAgain</code></div></li><li><p>Halve to the first period that reaches a day</p><div class="via"><span class="tag newtag">new here</span> <code>InsertInterval.firstReaching</code></div></li><li><p>Put a job in: swallow, move the rest across</p><div class="via"><span class="tag newtag">new here</span> <code>InsertInterval.insert</code></div></li><li><p>Cut days out of the calendar</p><div class="via"><span class="tag newtag">new here</span> <code>InsertInterval.remove</code></div></li><li><p>Is a range inside one period</p><div class="via"><span class="tag newtag">new here</span> <code>InsertInterval.covers</code></div></li><li><p>Data Stream as Disjoint Intervals</p><div class="via"><span class="tag newtag">new here</span> <code>InsertInterval.addNumber</code></div></li><li><p>Range Module: add a range</p><div class="via"><span class="tag newtag">new here</span> <code>InsertInterval.addRange</code></div></li><li><p>Range Module: remove a range</p><div class="via"><span class="tag newtag">new here</span> <code>InsertInterval.removeRange</code></div></li><li><p>Range Module: ask about a range</p><div class="via"><span class="tag newtag">new here</span> <code>InsertInterval.queryRange</code></div></li></ul>
+<div class="label">What it costs</div><p>For the 1,500 jobs the walk looked at 13,798 periods, against 1,631,862 comparisons and looks for merging again, and agreed with <code>MergeIntervals.insert</code> at every step. A job costs about log n looks plus the periods it swallows. But the list is a row, so each job still moves the other periods across into a new row: 802,552 moves here. For 50,000 numbers from the stream the looks were 713,202 and the moves 978,519,235.</p>
+<div class="label">Where it came from</div><p>Putting one interval into a sorted list of separate intervals by copying those before it, merging those it overlaps and copying the rest is a standard exercise that follows from merging intervals; I know of no first source <span class="tag unknown">unknown</span>.</p>
+<p>Keeping a set of numbers or ranges as separate runs, and answering whether a range is covered, appears as interview questions in the form of a data stream of numbers and a module that tracks ranges <span class="tag folklore">folklore</span>.</p>
+<div class="label">Problems this unlocks</div><ul class="chips"><li class="anchor"><b>LC 352</b> Data Stream as Disjoint Intervals<span>anchor</span></li><li class="combo"><b>LC 715</b> Range Module<span>combo</span></li></ul>
+<blockquote class="hook"><p>The crews train with word puzzles. Every word on the list may grow into another by adding one letter anywhere, so "ab" can become "bad" and then "bard". The trainer wants the longest chain of words, each built from the one before, using a list of thousands of words. Trying every chain from every word repeats the same work, so in what order should the words be taken so each answer needs only answers already found?</p></blockquote>
+<p class="next"><a href="#dp-over-sorted-order">Next: DP over sorted order →</a></p>
+</article>
+<article class="stop" id="dp-over-sorted-order"><p class="kicker">Stop 205 · book chapter </p><h3>DP over sorted order</h3>
+<p>The repair crews train with word puzzles. The trainer has a list of 400 words made of the letters a and b, up to eight letters long, and any word may grow into another by adding one letter anywhere: "ab" becomes "bab", then "babb". The trainer wants the longest chain of words on the list, each built from the one before. The national list has 50,000 words over four letters. The same trainer also builds number trees, where each value is the product of its two children, and runs a jumping game along a row of 1,000 boxes of different heights.</p>
+<div class="label">In hand</div><div class="chips"><a class="chip" href="#sort-the-row">Sort the row</a><a class="chip" href="#tabulation">Tabulation</a></div><ul><li><strong>Sort the row</strong> (<code>SortTheRow</code>): <code>sorted</code> returns a row in rising order, and <code>sortedCounting</code> does the same and counts its comparisons.</li><li><strong>Tabulation</strong> (<code>Tabulation</code>): fill a table of answers in an order where each box needs only boxes already filled, as with piles of cubes filled from the smallest pile up.</li><li>Through those, <strong>running best</strong> (<code>RunningBest</code>), <strong>recursion</strong> (<code>Recursion</code>) and <strong>state</strong> (<code>State</code>).</li></ul>
+<div class="label">First try</div><p>Say it as it is. The longest chain ending at a word is one more than the longest chain ending at any word one letter shorter that grows into it, or just 1 if there is none. Take out each letter in turn, look the shorter word up in the list, and ask the same question of it. Do this for every word and keep the best. On the 400 words it finds a chain of 8.</p>
+<div class="label">The wall</div><p>The same shorter words are asked about again and again. A word of eight letters has up to eight shorter words, each of those up to seven, and every path down is walked anew: 10,797,897 calls for 400 words. Tabulation would store each answer, but it needs an order in which every box comes after the boxes it uses, and here the boxes are words, with no pile size to count up through.</p>
+<div class="label">The turn</div><p>Look at which way the moves go. A chain only ever grows from a shorter word to a longer one, so length is the order. Sort the words by length and fill the table in that order: when a word comes up, every shorter word is already filled, and its answer is one lookup for each letter taken out. The same idea works whenever every move climbs some key: products are larger than their factors, and every jump in the game goes down to a lower box.</p>
+<div class="label">The tool</div><p class="borrow">Borrowed from Java's library: Arrays, HashMap, HashSet</p><pre class="code"><code><span class="k">public</span> <span class="k">class</span> DpOverSortedOrder {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">long</span> steps;                            <span class="c">// answers looked up or calls made</span>
+    <span class="k">static</span> <span class="k">long</span> seed;
+
+    <span class="k">static</span> <span class="k">int</span> next(<span class="k">int</span> bound) {
+        seed = seed * 6364136223846793005L + 1442695040888963407L;
+        <span class="k">return</span> (<span class="k">int</span>) ((seed &gt;&gt;&gt; 33) % bound);
+    }
+
+    <span class="c">// The trainer&#x27;s list: distinct words of 1 to maxLength letters from the first &#x27;letters&#x27; of the alphabet.</span>
+    <span class="k">public</span> <span class="k">static</span> <span class="k">String</span>[] words(<span class="k">int</span> n, <span class="k">int</span> letters, <span class="k">int</span> maxLength, <span class="k">long</span> start) {
+        seed = start;
+        java.util.HashSet&lt;<span class="k">String</span>&gt; seen = <span class="k">new</span> java.util.HashSet&lt;&gt;();
+        <span class="k">String</span>[] w = <span class="k">new</span> <span class="k">String</span>[n];
+        <span class="k">int</span> k = 0;
+        <span class="k">while</span> (k &lt; n) {
+            <span class="k">int</span> len = 1 + next(maxLength);
+            StringBuilder b = <span class="k">new</span> StringBuilder();
+            <span class="k">for</span> (<span class="k">int</span> i = 0; i &lt; len; i++) b.append((<span class="k">char</span>) (&#x27;a&#x27; + next(letters)));
+            <span class="k">if</span> (seen.add(b.toString())) w[k++] = b.toString();
+        }
+        <span class="k">return</span> w;
+    }
+
+    <span class="c">// The word with the letter at place i taken out.</span>
+    <span class="k">static</span> <span class="k">String</span> without(<span class="k">String</span> w, <span class="k">int</span> i) { <span class="k">return</span> w.substring(0, i) + w.substring(i + 1); }
+
+    <span class="c">// The first try: the longest chain ending at a word is one more than the longest chain ending at any</span>
+    <span class="c">// word one letter shorter that grows into it. Ask that again for every shorter word, every time.</span>
+    <span class="k">public</span> <span class="k">static</span> <span class="k">int</span> chainByAsking(java.util.HashSet&lt;<span class="k">String</span>&gt; list, <span class="k">String</span> w) {
+        steps++;
+        <span class="k">int</span> best = 1;
+        <span class="k">for</span> (<span class="k">int</span> i = 0; i &lt; w.length(); i++) {
+            <span class="k">String</span> shorter = without(w, i);
+            <span class="k">if</span> (list.contains(shorter)) best = Math.max(best, 1 + chainByAsking(list, shorter));
+        }
+        <span class="k">return</span> best;
+    }
+
+    <span class="k">public</span> <span class="k">static</span> <span class="k">int</span> longestByAsking(<span class="k">String</span>[] words) {
+        java.util.HashSet&lt;<span class="k">String</span>&gt; list = <span class="k">new</span> java.util.HashSet&lt;&gt;(java.util.Arrays.asList(words));
+        <span class="k">int</span> best = 0;
+        <span class="k">for</span> (<span class="k">String</span> w : words) best = Math.max(best, chainByAsking(list, w));
+        <span class="k">return</span> best;
+    }
+
+    <span class="c">// Sort places by a key that every move climbs: key and place packed in one int (key below 2^k_bits).</span>
+    <span class="k">public</span> <span class="k">static</span> Integer[] placesByKey(<span class="k">int</span>[] key, <span class="k">int</span> placeBits) {
+        <span class="k">int</span>[] packed = <span class="k">new</span> <span class="k">int</span>[key.length];
+        <span class="k">for</span> (<span class="k">int</span> i = 0; i &lt; key.length; i++) packed[i] = key[i] &lt;&lt; placeBits | i;
+        Integer[] order = SortTheRow.sortedCounting(packed);
+        <span class="k">for</span> (<span class="k">int</span> i = 0; i &lt; order.length; i++) order[i] = order[i] &amp; ((1 &lt;&lt; placeBits) - 1);
+        <span class="k">return</span> order;
+    }
+
+    <span class="c">// The turn: a chain only ever grows from a shorter word, so sort the words by length and fill the</span>
+    <span class="c">// answers in that order. Every shorter word&#x27;s answer is already in the table when it is needed.</span>
+    <span class="k">public</span> <span class="k">static</span> <span class="k">int</span> longestChain(<span class="k">String</span>[] words) {
+        <span class="k">int</span>[] length = <span class="k">new</span> <span class="k">int</span>[words.length];
+        <span class="k">for</span> (<span class="k">int</span> i = 0; i &lt; words.length; i++) length[i] = words[i].length();
+        java.util.HashMap&lt;<span class="k">String</span>, Integer&gt; chain = <span class="k">new</span> java.util.HashMap&lt;&gt;();
+        <span class="k">int</span> best = 0;
+        <span class="k">for</span> (<span class="k">int</span> p : placesByKey(length, 20)) {
+            <span class="k">String</span> w = words[p];
+            <span class="k">int</span> here = 1;
+            <span class="k">for</span> (<span class="k">int</span> i = 0; i &lt; w.length(); i++) {
+                steps++;
+                Integer shorter = chain.get(without(w, i));
+                <span class="k">if</span> (shorter != <span class="k">null</span>) here = Math.max(here, shorter + 1);
+            }
+            chain.put(w, here);
+            best = Math.max(best, here);
+        }
+        <span class="k">return</span> best;
+    }
+
+    <span class="c">// Binary Trees With Factors: each value is a leaf or the product of its two children, both in the list.</span>
+    <span class="c">// A product is larger than either factor, so sort by value and fill from the smallest up.</span>
+    <span class="k">public</span> <span class="k">static</span> <span class="k">long</span> treesWithFactors(<span class="k">int</span>[] arr) {
+        <span class="k">long</span> mod = 1_000_000_007L;
+        <span class="k">int</span>[] a = SortTheRow.sorted(arr);
+        java.util.HashMap&lt;Integer, Long&gt; ways = <span class="k">new</span> java.util.HashMap&lt;&gt;();
+        <span class="k">long</span> total = 0;
+        <span class="k">for</span> (<span class="k">int</span> i = 0; i &lt; a.length; i++) {
+            <span class="k">long</span> w = 1;
+            <span class="k">for</span> (<span class="k">int</span> j = 0; j &lt; i; j++) {
+                steps++;
+                <span class="k">if</span> (a[i] % a[j] == 0 &amp;&amp; ways.containsKey(a[i] / a[j]))
+                    w = (w + ways.get(a[j]) * ways.get(a[i] / a[j])) % mod;
+            }
+            ways.put(a[i], w);
+            total = (total + w) % mod;
+        }
+        <span class="k">return</span> total;
+    }
+
+    <span class="c">// Jump Game V: from a box you may jump up to d places left or right, only to a lower box and only over</span>
+    <span class="c">// boxes lower than where you stand. Every jump goes down, so fill the boxes from the lowest up.</span>
+    <span class="k">public</span> <span class="k">static</span> <span class="k">int</span> mostBoxesVisited(<span class="k">int</span>[] arr, <span class="k">int</span> d) {
+        <span class="k">int</span> n = arr.length;
+        <span class="k">int</span>[] most = <span class="k">new</span> <span class="k">int</span>[n];
+        <span class="k">int</span> best = 0;
+        <span class="k">for</span> (<span class="k">int</span> i : placesByKey(arr, 14)) {
+            most[i] = 1;
+            <span class="k">for</span> (<span class="k">int</span> step = -1; step &lt;= 1; step += 2)
+                <span class="k">for</span> (<span class="k">int</span> j = i + step; j &gt;= 0 &amp;&amp; j &lt; n &amp;&amp; Math.abs(j - i) &lt;= d &amp;&amp; arr[j] &lt; arr[i]; j += step) {
+                    steps++;
+                    most[i] = Math.max(most[i], 1 + most[j]);
+                }
+            best = Math.max(best, most[i]);
+        }
+        <span class="k">return</span> best;
+    }</code></pre><details><summary>The checks that keep the story honest</summary><pre class="code"><code>    <span class="c">// ---- the checks (not part of the tool)</span>
+    <span class="k">static</span> <span class="k">long</span> treesByAsking(<span class="k">int</span>[] arr, <span class="k">int</span> root) {
+        <span class="k">long</span> w = 1;
+        <span class="k">for</span> (<span class="k">int</span> x : arr) <span class="k">if</span> (root % x == 0 &amp;&amp; root / x != root) {
+            <span class="k">boolean</span> other = <span class="k">false</span>;
+            <span class="k">for</span> (<span class="k">int</span> y : arr) other |= y == root / x;
+            <span class="k">if</span> (other) w += treesByAsking(arr, x) * treesByAsking(arr, root / x);
+        }
+        <span class="k">return</span> w;
+    }
+
+    <span class="k">static</span> <span class="k">int</span> jumpsByAsking(<span class="k">int</span>[] arr, <span class="k">int</span> d, <span class="k">int</span> i) {
+        <span class="k">int</span> best = 1;
+        <span class="k">for</span> (<span class="k">int</span> step = -1; step &lt;= 1; step += 2)
+            <span class="k">for</span> (<span class="k">int</span> j = i + step; j &gt;= 0 &amp;&amp; j &lt; arr.length &amp;&amp; Math.abs(j - i) &lt;= d &amp;&amp; arr[j] &lt; arr[i]; j += step)
+                best = Math.max(best, 1 + jumpsByAsking(arr, d, j));
+        <span class="k">return</span> best;
+    }
+
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> selfCheck() {
+        <span class="k">assert</span> longestChain(<span class="k">new</span> <span class="k">String</span>[] {<span class="s">&quot;a&quot;</span>, <span class="s">&quot;b&quot;</span>, <span class="s">&quot;ba&quot;</span>, <span class="s">&quot;bca&quot;</span>, <span class="s">&quot;bda&quot;</span>, <span class="s">&quot;bdca&quot;</span>}) == 4;
+        <span class="k">assert</span> longestChain(<span class="k">new</span> <span class="k">String</span>[] {<span class="s">&quot;xbc&quot;</span>, <span class="s">&quot;pcxbcf&quot;</span>, <span class="s">&quot;xb&quot;</span>, <span class="s">&quot;cxbc&quot;</span>, <span class="s">&quot;pcxbc&quot;</span>}) == 5;
+        <span class="k">assert</span> longestChain(<span class="k">new</span> <span class="k">String</span>[] {<span class="s">&quot;abcd&quot;</span>, <span class="s">&quot;dbqca&quot;</span>}) == 1;
+        <span class="k">assert</span> treesWithFactors(<span class="k">new</span> <span class="k">int</span>[] {2, 4}) == 3 &amp;&amp; treesWithFactors(<span class="k">new</span> <span class="k">int</span>[] {2, 4, 5, 10}) == 7;
+        <span class="k">assert</span> mostBoxesVisited(<span class="k">new</span> <span class="k">int</span>[] {6, 4, 14, 6, 8, 13, 9, 7, 10, 6, 12}, 2) == 4;
+        <span class="k">assert</span> mostBoxesVisited(<span class="k">new</span> <span class="k">int</span>[] {3, 3, 3, 3, 3}, 3) == 1;
+        <span class="k">assert</span> mostBoxesVisited(<span class="k">new</span> <span class="k">int</span>[] {7, 6, 5, 4, 3, 2, 1}, 1) == 7;
+        <span class="k">for</span> (<span class="k">long</span> s = 1; s &lt;= 40; s++) {
+            <span class="k">String</span>[] w = words(30, 2, 6, s);
+            <span class="k">assert</span> longestChain(w) == longestByAsking(w);
+            seed = s;
+            <span class="k">int</span> n = 4 + next(10);
+            <span class="k">int</span>[] arr = <span class="k">new</span> <span class="k">int</span>[n];
+            <span class="k">for</span> (<span class="k">int</span> i = 0; i &lt; n; i++) arr[i] = 1 + next(30);
+            <span class="k">int</span> d = 1 + next(4), want = 0;
+            <span class="k">for</span> (<span class="k">int</span> i = 0; i &lt; n; i++) want = Math.max(want, jumpsByAsking(arr, d, i));
+            <span class="k">assert</span> mostBoxesVisited(arr, d) == want;
+            <span class="k">int</span>[] f = <span class="k">new</span> <span class="k">int</span>[n];
+            java.util.HashSet&lt;Integer&gt; used = <span class="k">new</span> java.util.HashSet&lt;&gt;();
+            <span class="k">int</span> k = 0;
+            <span class="k">while</span> (k &lt; n) { <span class="k">int</span> v = 2 + next(60); <span class="k">if</span> (used.add(v)) f[k++] = v; }
+            <span class="k">long</span> all = 0;
+            <span class="k">for</span> (<span class="k">int</span> x : f) all += treesByAsking(f, x);
+            <span class="k">assert</span> treesWithFactors(f) == all;
+        }
+    }
+
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(<span class="k">String</span>[] args) {
+        selfCheck();
+        System.out.println(<span class="s">&quot;checks pass&quot;</span>);
+        <span class="k">String</span>[] list = words(400, 2, 8, 2051);
+        steps = 0;
+        <span class="k">int</span> a = longestByAsking(list);
+        <span class="k">long</span> asked = steps;
+        steps = 0;
+        SortTheRow.compares = 0;
+        <span class="k">int</span> b = longestChain(list);
+        System.out.println(<span class="s">&quot;400 words: longest chain &quot;</span> + a + <span class="s">&quot; by asking again, &quot;</span> + asked + <span class="s">&quot; calls; &quot;</span>
+            + b + <span class="s">&quot; in length order, &quot;</span> + steps + <span class="s">&quot; lookups and &quot;</span> + SortTheRow.compares + <span class="s">&quot; compares&quot;</span>);
+        <span class="k">String</span>[] big = words(50_000, 4, 10, 2052);
+        steps = 0;
+        System.out.println(<span class="s">&quot;50000 words: longest chain &quot;</span> + longestChain(big) + <span class="s">&quot;, &quot;</span> + steps + <span class="s">&quot; lookups&quot;</span>);
+        <span class="k">int</span>[] factors = <span class="k">new</span> <span class="k">int</span>[1000];
+        seed = 2053;
+        java.util.HashSet&lt;Integer&gt; used = <span class="k">new</span> java.util.HashSet&lt;&gt;();
+        <span class="k">for</span> (<span class="k">int</span> k = 0; k &lt; 1000; ) { <span class="k">int</span> v = 2 + next(5000); <span class="k">if</span> (used.add(v)) factors[k++] = v; }
+        steps = 0;
+        System.out.println(<span class="s">&quot;1000 values: &quot;</span> + treesWithFactors(factors) + <span class="s">&quot; trees (mod 1000000007), &quot;</span> + steps + <span class="s">&quot; steps&quot;</span>);
+        <span class="k">int</span>[] boxes = <span class="k">new</span> <span class="k">int</span>[1000];
+        <span class="k">for</span> (<span class="k">int</span> i = 0; i &lt; 1000; i++) boxes[i] = 1 + next(100_000);
+        steps = 0;
+        System.out.println(<span class="s">&quot;1000 boxes, jumps up to 50: &quot;</span> + mostBoxesVisited(boxes, 50) + <span class="s">&quot; boxes at most, &quot;</span> + steps + <span class="s">&quot; steps&quot;</span>);
+    }
+}</code></pre></details><div class="label out">Run it</div><pre class="run"><code>checks pass
+400 words: longest chain 8 by asking again, 10797897 calls; 8 in length order, 2725 lookups and 2052 compares
+50000 words: longest chain 10, 415726 lookups
+1000 values: 1808 trees (mod 1000000007), 499500 steps
+1000 boxes, jumps up to 50: 17 boxes at most, 7088 steps</code></pre>
+<div class="label">In pieces</div><ul class="pieces"><li><p>A row in rising order</p><div class="via"><a class="chip" href="#sort-the-row">from: Sort the row</a> <code>SortTheRow.sorted</code></div></li><li><p>Sort and count the compares</p><div class="via"><a class="chip" href="#sort-the-row">from: Sort the row</a> <code>SortTheRow.sortedCounting</code></div></li><li><p>The trainer's words</p><div class="via"><span class="tag newtag">new here</span> <code>DpOverSortedOrder.words</code></div></li><li><p>First try: ask again for each shorter word</p><div class="via"><span class="tag newtag">new here</span> <code>DpOverSortedOrder.chainByAsking</code></div></li><li><p>First try over the whole list</p><div class="via"><span class="tag newtag">new here</span> <code>DpOverSortedOrder.longestByAsking</code></div></li><li><p>Places sorted by the key every move climbs</p><div class="via"><span class="tag newtag">new here</span> <code>DpOverSortedOrder.placesByKey</code></div></li><li><p>Longest String Chain, filled by length</p><div class="via"><span class="tag newtag">new here</span> <code>DpOverSortedOrder.longestChain</code></div></li><li><p>Binary Trees With Factors, filled by value</p><div class="via"><span class="tag newtag">new here</span> <code>DpOverSortedOrder.treesWithFactors</code></div></li><li><p>Jump Game V, filled from the lowest box</p><div class="via"><span class="tag newtag">new here</span> <code>DpOverSortedOrder.mostBoxesVisited</code></div></li></ul>
+<div class="label">What it costs</div><p>Filling by length found the same chain of 8 with 2,725 lookups and 2,052 comparisons to sort, against 10,797,897 calls for asking again. The 50,000 words gave a chain of 10 after 415,726 lookups: one sort, then one lookup per letter of every word. For 1,000 values the number trees took 499,500 steps, a pair of values at a time, and for 1,000 boxes with jumps up to 50 places the game took 7,088 steps and reached 17 boxes.</p>
+<div class="label">Where it came from</div><p>Richard Bellman named dynamic programming and set out storing answers to smaller problems in a book of 1957 <span class="tag documented">documented</span> <span class="src">source: Richard Bellman, Dynamic Programming, Princeton University Press, 1957</span>.</p>
+<p>Filling the table in an order taken from sorting, because every move climbs a key such as length or value, is a common pattern in contest practice and interview questions with no first author on record <span class="tag folklore">folklore</span>.</p>
+<div class="label">Problems this unlocks</div><ul class="chips"><li class="anchor"><b>LC 1048</b> Longest String Chain<span>anchor</span></li><li class="anchor"><b>LC 823</b> Binary Trees With Factors<span>anchor</span></li><li class="combo"><b>LC 1340</b> Jump Game V<span>combo</span></li></ul>
+<blockquote class="hook"><p>Back at the volunteer circles, union-find hangs the second root under the first whatever their sizes. A bad order of joins can build a long path, one volunteer under another, before any find comes along to shorten it. Is there a simple rule for which root goes under which that keeps every circle's tree short from the start?</p></blockquote>
+<p class="next soon">Next: Union by rank. Still being written.</p>
 </article>
 <header class="act" id="act19"><p class="kicker">Act 19</p><h2>Trees</h2><p class="question">What does trees add to what we already know?</p></header>
 <header class="act" id="act20"><p class="kicker">Act 20</p><h2>Dynamic Programming</h2><p class="question">What does dynamic programming add to what we already know?</p></header>
 <header class="act" id="act21"><p class="kicker">Act 21</p><h2>Dynamic Programming (2)</h2><p class="question">What does dynamic programming add to what we already know?</p></header>
+<article class="stop" id="coin-change-ways"><p class="kicker">Stop 236 · book chapter </p><h3>Coin change (ways)</h3>
+<p>The raffle stall at the charity fair takes only the charity's own paper tokens, worth 1, 2 and 5. The price board runs from 1 token up to 20, and the stall holder, who hates arguments at the counter, wants a number written beside every price: in how many different handfuls of tokens can a customer pay it exactly? A handful is what is in the hand, not the order it came out of the pocket, so a 1 and a 2 is one handful however they are laid on the counter. The numbers go up in marker pen before the gates open, so they have to be right the first time, and the one the stall holder is most curious about is the top price, 20 tokens.</p>
+<div class="label">In hand</div><div class="chips"><a class="chip" href="#word-break">Word break</a></div><p>From Word break you have a row of boxes, one for each amount from 0 upward, filled in order, and two ways of filling them. One counts, as in the digit readings, where each box adds the boxes behind it. The other keeps the best, as in the fewest-tokens table, which also says plainly when an amount cannot be paid at all. This chapter starts from the counting table, and calls the fewest-tokens table to tell whether a price can be paid.</p>
+<div class="label">First try</div><p>The counting table of Word break is already written, so use it. Box 0 holds 1, because paying nothing takes an empty hand. For each price from 1 upward, ask which token came out of the pocket last: a 1, a 2 or a 5, whichever is no bigger than the price. Each choice leaves a smaller price whose box is already filled, so box a adds up the boxes one, two and five places behind it, those that exist. Fill the boxes up to 20 and read the last one. It is quick, it never looks at anything twice, and the first two prices agree with common sense: price 1 comes out as 1 and price 2 as 2, two 1s or one 2.</p>
+<div class="label">The wall</div><p>Price 3 comes out as 3, and the real handfuls are two: three 1s, or a 1 and a 2. The table counted the 1 and the 2 twice, once as a 1 coming out last and once as a 2 coming out last, because what it counts is the orders in which a handful can come out of the pocket. Price 5 comes out as 9 where there are 4 handfuls: a 5, which has 1 order; a 1 and two 2s, which have 3 orders; three 1s and a 2, which have 4; and five 1s, which have 1. And 1 + 3 + 4 + 1 is 9. For the top price the table writes 26,547 on the board, while the stall holder, counting by hand with none to four 5s and the rest made of 1s and 2s, finds 29. The marker pen would have printed a number more than nine hundred times too big.</p>
+<div class="label">The turn</div><p>What had to be noticed is that the two loops were nested the wrong way round. The first try had prices on the outside and tokens on the inside, so every price was free to end with any token, and the same handful was reached once for every order of its tokens. Turn it inside out and let the tokens take turns. Start with box 0 holding 1 and the rest empty. Give the 1s their sweep: walk up the boxes and add into each one the box a single place behind it, so every price now counts one handful, made only of 1s. Give the 2s their sweep: walk up from price 2 and add into each box the box two places behind it. That box has already been changed in this same sweep, so it already includes handfuls with some 2s in them, and any number of 2s is allowed. Give the 5s theirs.</p>
+<p>A handful is fixed by how many of each token it holds, and the sweeps build it in one way only: its 1s, then its 2s, then its 5s. So it is counted once, whatever order it would have come out of the pocket. The boxes, the starting 1 in box 0 and the step of adding the box behind are those of Word break. The only new thing is which loop is on the outside. The price 20 comes out as 29, and because every box up to 20 is filled on the way, the whole board comes out of one pass: price 4 has 3 handfuls, price 10 has 10. A price that cannot be paid, such as 3 with tokens worth 5 and 7, comes out as 0, and Word break's fewest-tokens table says the same thing with its -1, so the stall can print "cannot be paid" without counting anything.</p>
+<div class="label">The tool</div><pre class="code"><code><span class="k">public</span> <span class="k">class</span> CoinChangeWays {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">long</span> additions;                        <span class="c">// times one box was added into another</span>
+
+    <span class="c">// The first try, Word break&#x27;s counting table with tokens in place of digit pairs: box a adds the box one</span>
+    <span class="c">// token earlier, for every token that could have been the last one out of the pocket. It counts the</span>
+    <span class="c">// orders in which a handful can come out, not the handfuls.</span>
+    <span class="k">public</span> <span class="k">static</span> <span class="k">long</span> waysCountingOrders(<span class="k">int</span>[] tokens, <span class="k">int</span> price) {
+        <span class="k">long</span>[] box = <span class="k">new</span> <span class="k">long</span>[price + 1];
+        box[0] = 1;
+        <span class="k">for</span> (<span class="k">int</span> a = 1; a &lt;= price; a++)
+            <span class="k">for</span> (<span class="k">int</span> t : tokens)
+                <span class="k">if</span> (t &lt;= a) { box[a] += box[a - t]; additions++; }
+        <span class="k">return</span> box[price];
+    }
+
+    <span class="c">// The turn: the tokens take turns. One sweep up the boxes for each token. Once a token has had its sweep,</span>
+    <span class="c">// box a counts the handfuls that make a from the tokens so far, each built in one fixed order.</span>
+    <span class="k">public</span> <span class="k">static</span> <span class="k">long</span>[] table(<span class="k">int</span>[] tokens, <span class="k">int</span> top) {
+        <span class="k">long</span>[] box = <span class="k">new</span> <span class="k">long</span>[top + 1];
+        box[0] = 1;
+        <span class="k">for</span> (<span class="k">int</span> t : tokens)
+            <span class="k">for</span> (<span class="k">int</span> a = t; a &lt;= top; a++) { box[a] += box[a - t]; additions++; }
+        <span class="k">return</span> box;
+    }
+
+    <span class="k">public</span> <span class="k">static</span> <span class="k">long</span> ways(<span class="k">int</span>[] tokens, <span class="k">int</span> price) {
+        <span class="k">return</span> table(tokens, price)[price];
+    }
+
+    <span class="c">// Is there any handful at all? Word break&#x27;s fewest-tokens table already says: -1 means none.</span>
+    <span class="k">public</span> <span class="k">static</span> <span class="k">boolean</span> canMake(<span class="k">int</span>[] tokens, <span class="k">int</span> price) {
+        <span class="k">return</span> WordBreak.fewestCoins(tokens, price) &gt;= 0;
+    }</code></pre><details><summary>The checks that keep the story honest</summary><pre class="code"><code>    <span class="c">// ---- the checks (not part of the tool)</span>
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> selfCheck() {
+        <span class="k">int</span>[] tokens = {1, 2, 5};
+        <span class="k">assert</span> waysCountingOrders(<span class="k">new</span> <span class="k">int</span>[]{1, 2}, 3) == 3 &amp;&amp; ways(<span class="k">new</span> <span class="k">int</span>[]{1, 2}, 3) == 2;
+        <span class="k">assert</span> waysCountingOrders(tokens, 5) == 9 &amp;&amp; ways(tokens, 5) == 4;
+        <span class="k">assert</span> waysCountingOrders(tokens, 20) == 26_547 &amp;&amp; ways(tokens, 20) == 29;
+        additions = 0; waysCountingOrders(tokens, 20);
+        <span class="k">assert</span> additions == 55;
+        additions = 0; ways(tokens, 20);
+        <span class="k">assert</span> additions == 55;
+        <span class="k">assert</span> ways(<span class="k">new</span> <span class="k">int</span>[]{5, 2, 1}, 20) == 29;
+        <span class="k">long</span>[] board = table(tokens, 20);
+        <span class="k">assert</span> board[4] == 3 &amp;&amp; board[10] == 10 &amp;&amp; board[20] == 29;
+        <span class="k">int</span>[] fiveSeven = {5, 7};
+        <span class="k">assert</span> ways(fiveSeven, 35) == 2 &amp;&amp; ways(fiveSeven, 3) == 0;
+        <span class="k">assert</span> canMake(fiveSeven, 12) &amp;&amp; !canMake(fiveSeven, 3);
+        <span class="k">for</span> (<span class="k">int</span> p = 0; p &lt;= 20; p++) <span class="k">assert</span> canMake(fiveSeven, p) == (ways(fiveSeven, p) &gt; 0);
+    }
+
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(<span class="k">String</span>[] args) {
+        <span class="k">int</span>[] tokens = {1, 2, 5};
+        additions = 0; <span class="k">long</span> wrong = waysCountingOrders(tokens, 20); <span class="k">long</span> a = additions;
+        additions = 0; <span class="k">long</span> right = ways(tokens, 20); <span class="k">long</span> b = additions;
+        System.out.println(<span class="s">&quot;price 20 from 1, 2, 5: first try &quot;</span> + wrong + <span class="s">&quot; (&quot;</span> + a + <span class="s">&quot; additions), sweeps &quot;</span> + right + <span class="s">&quot; (&quot;</span> + b + <span class="s">&quot; additions)&quot;</span>);
+        System.out.println(<span class="s">&quot;price 5: first try &quot;</span> + waysCountingOrders(tokens, 5) + <span class="s">&quot;, sweeps &quot;</span> + ways(tokens, 5));
+        System.out.println(<span class="s">&quot;tokens 5 and 7: price 35 has &quot;</span> + ways(<span class="k">new</span> <span class="k">int</span>[]{5, 7}, 35) + <span class="s">&quot;, price 3 has &quot;</span> + ways(<span class="k">new</span> <span class="k">int</span>[]{5, 7}, 3));
+        selfCheck(); System.out.println(<span class="s">&quot;checks pass&quot;</span>);
+    }
+}</code></pre></details><div class="label out">Run it</div><pre class="run"><code>price 20 from 1, 2, 5: first try 26547 (55 additions), sweeps 29 (55 additions)
+price 5: first try 9, sweeps 4
+tokens 5 and 7: price 35 has 2, price 3 has 0
+checks pass</code></pre>
+<div class="label">In pieces</div><ul class="pieces"><li><p>The first try: the last token out of the pocket, for every price</p><div class="via"><span class="tag newtag">new here</span> <code>CoinChangeWays.waysCountingOrders</code></div></li><li><p>The tokens take turns, one sweep up the boxes each</p><div class="via"><span class="tag newtag">new here</span> <code>CoinChangeWays.table</code></div></li><li><p>One price read from the table</p><div class="via"><span class="tag newtag">new here</span> <code>CoinChangeWays.ways</code></div></li><li><p>Can the price be paid at all?</p><div class="via"><a class="chip" href="#word-break">from: Word break</a> <code>WordBreak.fewestCoins</code></div></li><li><p>Yes or no for a price</p><div class="via"><span class="tag newtag">new here</span> <code>CoinChangeWays.canMake</code></div></li></ul>
+<div class="label">What it costs</div><p>Both versions add together the same pairs of a price and a token that fits it, so both make 55 additions for price 20 with tokens 1, 2 and 5: 20 for the 1s, 19 for the 2s and 16 for the 5s. In general that is at most the number of tokens times the price, with price + 1 boxes of memory. Turning the loops inside out costs nothing; it only changes which handful each addition belongs to, so that every handful is counted once.</p>
+<div class="label">Where it came from</div><p>Filling a table of answers to smaller questions in order, here counts of handfuls for smaller prices, is dynamic programming, the name Richard Bellman gave the method in the 1950s. <span class="tag documented">documented</span> <span class="src">source: R. Bellman, Dynamic Programming, Princeton University Press, 1957</span></p>
+<p>Counting the ways to make change is an old textbook exercise, and I do not know who first posed it, nor who first saw that putting the coins on the outer loop counts each handful once. <span class="tag unknown">unknown</span></p>
+<div class="label">Problems this unlocks</div><ul class="chips"><li class="anchor"><b>LC 518</b> Coin Change II<span>anchor</span></li><li class="structure"><b>LC 3592</b> Inverse Coin Change<span>structure</span></li><li class="constraint"><b>LC 3183</b> The Number of Ways to Make the Sum<span>constraint</span></li></ul>
+<blockquote class="hook"><p>The fair's last job is the fence. A row of 20 stalls runs along it, each to be painted red, green or blue, with no two neighbouring stalls the same colour, and the paint merchant charges a different price for each colour on each stall. The colourings that obey the rule number 3 times 2 to the power of 19, which is 1,572,864, far too many to price one by one. Can the cheapest plan for the first stalls be built from the cheapest plans for one stall fewer, one plan for each colour the last stall could wear?</p></blockquote>
+<p class="next soon">Next: Paint house. Still being written.</p>
+</article>
+<article class="stop" id="stock-with-two-transactions"><p class="kicker">Stop 239 · book chapter </p><h3>Stock with two transactions</h3>
+<p>The charity's treasurer is back with the same 252 days of closing prices and a new letter from the broker. The account allows at most two trades in a year, a trade being a purchase followed, later, by the sale of that same share, and the second purchase may not happen until the first share has been sold. The board has already seen what one trade would have earned: 124, buying on day 39 at 372 and selling on day 91 at 496. Now it asks the bigger question for next year's plan: with two trades allowed, what is the most this same year could have paid? The board wants one number for the plan, and it wants to be able to ask again about any other year, or about the last ten years together, without anyone waiting for the answer.</p>
+<div class="label">In hand</div><div class="chips"><a class="chip" href="#stock-buy-sell-i">Stock buy-sell I</a></div><p>From Stock buy-sell I we have <code>StockBuySellI.bestTrade</code>, which walks the prices once and returns the best single trade with its days, and <code>StockBuySellI.prices</code>, the made-up price file. We also have the habit it taught: carry the cheapest price so far and the best gain so far, and let every day update both. The first try below will call <code>bestTrade</code>; the turn will take the habit one step further.</p>
+<div class="label">First try</div><p>Two trades means the first one is over before the second begins, so some day lies between them. Pick that day. Cut the year there, ask <code>StockBuySellI.bestTrade</code> for the best trade on the left of the cut and again for the best trade on the right, and add the two gains. The cut day may belong to both sides, which is only a sale and a purchase at the same price. Try every day as the cut and keep the largest total. It is correct, because whatever the best pair of trades is, a day separates them, and it is built from a tool the reader already trusts, so for a year it will do for a while.</p>
+<div class="label">The wall</div><p>Every cut costs a full pass over the year, one look at each price, on one side or the other. For the 252 days that is 252 cuts of 251 looks, 63,252 looks, and the answer comes out as 222, against 124 for a single trade. That is fine for one year. For the last ten years, 2,520 days, it is 2,520 cuts of 2,519 looks, 6,347,880 looks to learn one number, and each cut also copies the prices into two fresh rows. Ten times the days made about a hundred times the work, because the work grows with the square of the days. And most of it is repeated: moving the cut by one day changes the two sides by a single price, yet both sides are walked again from their first day.</p>
+<div class="label">The turn</div><p>The cut was a way of saying: forget everything about the first trade once it is over. But the last stop already showed how to carry a whole story in a few running numbers, with no cut at all. There the story was two numbers: the cheapest price so far, which is the best you can do while holding a share, and the best gain so far, which is the best you can do once you have sold. Say the first one as a balance in the charity's account: after buying at some price the balance is minus that price, so the best balance while holding is minus the cheapest price.</p>
+<p>Now there are four such balances, one for each place the charity can be at the end of a day: holding the first share, finished with the first trade, holding the second share, finished with both. Each day every balance either stays as it was or is reached from the one before it, by buying or selling at today's price. Holding the first share: the better of what we had and minus today's price. Finished with the first trade: the better of what we had and the first balance plus today's price. Holding the second share: the better of what we had and the first trade's finished balance minus today's price. Finished with both: the better of what we had and the second holding balance plus today's price.</p>
+<p>That is the whole new idea, and it joins straight onto the last stop: the second pair of numbers is the first pair again, only it starts from what the first trade already earned instead of from zero, so the second share is cheaper by exactly that profit. Do the four updates in that order each day, so a day may be a sale followed by a purchase but never the reverse. The last number is the answer. For the year it comes out as 222 after 252 looks, and for ten years as 497 after 2,520 looks, where cutting needed 6,347,880. Nothing says the limit has to be two: a row of such pairs, one pair per trade allowed, gives 273 for three trades in the same year and 314 for four.</p>
+<div class="label">The tool</div><pre class="code"><code><span class="k">public</span> <span class="k">class</span> StockWithTwoTransactions {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">long</span> rounds;                           <span class="c">// days looked at by the one-pass walks</span>
+
+    <span class="c">// The first try: cut the year at every day; the best single trade before the cut plus the best one after it.</span>
+    <span class="k">public</span> <span class="k">static</span> <span class="k">int</span> bestBySplit(<span class="k">int</span>[] p) {
+        <span class="k">int</span> n = p.length, best = 0;
+        <span class="k">for</span> (<span class="k">int</span> cut = 0; cut &lt; n; cut++) {
+            <span class="k">int</span>[] before = <span class="k">new</span> <span class="k">int</span>[cut + 1];
+            <span class="k">int</span>[] after = <span class="k">new</span> <span class="k">int</span>[n - cut];
+            <span class="k">for</span> (<span class="k">int</span> i = 0; i &lt;= cut; i++) before[i] = p[i];
+            <span class="k">for</span> (<span class="k">int</span> i = cut; i &lt; n; i++) after[i - cut] = p[i];
+            best = Math.max(best, StockBuySellI.bestTrade(before)[2] + StockBuySellI.bestTrade(after)[2]);
+        }
+        <span class="k">return</span> best;
+    }
+
+    <span class="c">// The turn: four running best balances, one pass. Each day every balance may stay as it was</span>
+    <span class="c">// or be entered from the stage before it, at today&#x27;s price.</span>
+    <span class="k">public</span> <span class="k">static</span> <span class="k">int</span> bestTwo(<span class="k">int</span>[] p) {
+        <span class="k">if</span> (p.length == 0) <span class="k">return</span> 0;
+        <span class="k">int</span> holdFirst = -p[0], doneFirst = 0, holdSecond = -p[0], doneSecond = 0;
+        <span class="k">for</span> (<span class="k">int</span> d = 0; d &lt; p.length; d++) {
+            rounds++;
+            holdFirst = Math.max(holdFirst, -p[d]);
+            doneFirst = Math.max(doneFirst, holdFirst + p[d]);
+            holdSecond = Math.max(holdSecond, doneFirst - p[d]);
+            doneSecond = Math.max(doneSecond, holdSecond + p[d]);
+        }
+        <span class="k">return</span> doneSecond;
+    }
+
+    <span class="c">// The same walk for any number of trades: a row of balances instead of four named ones.</span>
+    <span class="k">public</span> <span class="k">static</span> <span class="k">int</span> bestAtMost(<span class="k">int</span> k, <span class="k">int</span>[] p) {
+        <span class="k">if</span> (p.length == 0 || k == 0) <span class="k">return</span> 0;
+        <span class="k">int</span>[] hold = <span class="k">new</span> <span class="k">int</span>[k + 1];                     <span class="c">// best balance while holding the j-th share</span>
+        <span class="k">int</span>[] done = <span class="k">new</span> <span class="k">int</span>[k + 1];                     <span class="c">// best balance with j trades finished; done[0] stays 0</span>
+        <span class="k">for</span> (<span class="k">int</span> j = 1; j &lt;= k; j++) hold[j] = -p[0];
+        <span class="k">for</span> (<span class="k">int</span> d = 0; d &lt; p.length; d++) {
+            rounds++;
+            <span class="k">for</span> (<span class="k">int</span> j = 1; j &lt;= k; j++) {
+                hold[j] = Math.max(hold[j], done[j - 1] - p[d]);
+                done[j] = Math.max(done[j], hold[j] + p[d]);
+            }
+        }
+        <span class="k">return</span> done[k];
+    }</code></pre><details><summary>The checks that keep the story honest</summary><pre class="code"><code>    <span class="c">// ---- the checks (not part of the tool)</span>
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> selfCheck() {
+        <span class="k">int</span>[] year = StockBuySellI.prices(252);
+        <span class="k">assert</span> StockBuySellI.bestTrade(year)[2] == 124;
+        StockBuySellI.rounds = 0;
+        <span class="k">assert</span> bestBySplit(year) == 222 &amp;&amp; StockBuySellI.rounds == 63_252L;
+        rounds = 0;
+        <span class="k">assert</span> bestTwo(year) == 222 &amp;&amp; rounds == 252;
+        <span class="k">int</span>[] ten = StockBuySellI.prices(2_520);
+        StockBuySellI.rounds = 0;
+        <span class="k">assert</span> bestBySplit(ten) == 497 &amp;&amp; StockBuySellI.rounds == 6_347_880L;
+        rounds = 0;
+        <span class="k">assert</span> bestTwo(ten) == 497 &amp;&amp; rounds == 2_520;
+        <span class="k">assert</span> bestAtMost(1, year) == 124 &amp;&amp; bestAtMost(2, year) == 222;
+        <span class="k">assert</span> bestAtMost(3, year) == 273 &amp;&amp; bestAtMost(4, year) == 314;
+        <span class="k">int</span>[] small = {3, 3, 5, 0, 0, 3, 1, 4};
+        <span class="k">assert</span> bestTwo(small) == 6 &amp;&amp; bestBySplit(small) == 6 &amp;&amp; bestAtMost(1, small) == 4;
+        <span class="k">assert</span> bestTwo(<span class="k">new</span> <span class="k">int</span>[]{7, 6, 4, 3, 1}) == 0 &amp;&amp; bestTwo(<span class="k">new</span> <span class="k">int</span>[]{1, 2, 3, 4, 5}) == 4;
+        <span class="k">assert</span> bestAtMost(2, <span class="k">new</span> <span class="k">int</span>[]{3, 2, 6, 5, 0, 3}) == 7 &amp;&amp; bestAtMost(0, small) == 0;
+    }
+
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(<span class="k">String</span>[] args) {
+        selfCheck();
+        <span class="k">int</span>[] year = StockBuySellI.prices(252);
+        System.out.println(<span class="s">&quot;one trade &quot;</span> + StockBuySellI.bestTrade(year)[2] + <span class="s">&quot;, two &quot;</span> + bestTwo(year)
+            + <span class="s">&quot;, three &quot;</span> + bestAtMost(3, year) + <span class="s">&quot;, four &quot;</span> + bestAtMost(4, year));
+        System.out.println(<span class="s">&quot;checks pass&quot;</span>);
+    }
+}</code></pre></details><div class="label out">Run it</div><pre class="run"><code>one trade 124, two 222, three 273, four 314
+checks pass</code></pre>
+<div class="label">In pieces</div><ul class="pieces"><li><p>A year or a decade of closing prices</p><div class="via"><a class="chip" href="#stock-buy-sell-i">from: Stock buy-sell I</a> <code>StockBuySellI.prices</code></div></li><li><p>The best single trade on each side of a cut</p><div class="via"><a class="chip" href="#stock-buy-sell-i">from: Stock buy-sell I</a> <code>StockBuySellI.bestTrade</code></div></li><li><p>The first try: cut at every day and add the two sides</p><div class="via"><span class="tag newtag">new here</span> <code>StockWithTwoTransactions.bestBySplit</code></div></li><li><p>Four running balances, one pass</p><div class="via"><span class="tag newtag">new here</span> <code>StockWithTwoTransactions.bestTwo</code></div></li><li><p>A row of balances for any number of trades</p><div class="via"><span class="tag newtag">new here</span> <code>StockWithTwoTransactions.bestAtMost</code></div></li></ul>
+<div class="label">What it costs</div><p>One look per day: 252 for the year against 63,252 for cutting at every day, and 2,520 for the ten years against 6,347,880. Each look is four short updates, so the work grows in step with the days and not with their square. The memory is the four balances, whatever the length of the year. For a limit of k trades the row holds 2k balances and every day touches all of them: with four trades the year costs 252 looks of 8 updates each, 2,016 updates, still a small fraction of what the cuts needed for two.</p>
+<div class="label">Where it came from</div><p>The two-trade version of the stock question is a well-known exercise, and the walk with four running balances is how it is usually solved today, but I do not know who first posed it or who first wrote the four-balance walk. <span class="tag unknown">unknown</span></p>
+<p>Cutting a sequence at every position and combining a best-before value with a best-after value is a habit many programmers reach on their own, with no known first user. <span class="tag folklore">folklore</span></p>
+<div class="label">Problems this unlocks</div><ul class="chips"><li class="anchor"><b>LC 123</b> Best Time to Buy and Sell Stock III<span>anchor</span></li><li class="structure"><b>LC 188</b> Best Time to Buy and Sell Stock IV<span>structure</span></li><li class="combo"><b>LC 3573</b> Best Time to Buy and Sell Stock V<span>combo</span></li></ul>
+<blockquote class="hook"><p>Another desk in the same office has a different puzzle. The facilities team has a scan of the main hall's floor, a grid of 1,000 rows and 1,000 columns, each cell either clear or blocked by a pillar or a stack of chairs. They want the side of the largest square of clear cells, to book a stage. Treating every cell as a possible corner and growing a square from it would look at the same cells over and over. Could each cell learn the biggest square that ends at it from the three cells beside it, the one above, the one to the left and the one diagonally above, the way each day here learned from the day before?</p></blockquote>
+<p class="next"><a href="#maximal-square">Next: Maximal square →</a></p>
+</article>
+<article class="stop" id="maximal-square"><p class="kicker">Stop 240 · book chapter </p><h3>Maximal square</h3>
+<p>The town hall has been re-tiled: a floor of 1,000 rows by 1,000 columns, a million tiles, and in the first month 83,705 of them cracked and were taken out. The caretaker has one good rug, a perfect square, and wants to lay it where it covers sound tiles only, as large as the floor allows. The clerk has the floor plan as a grid of ones for sound tiles and zeros for the gaps, and the choir is already waiting to know how wide the rug may be.</p>
+<p>Meanwhile the cleaning robot that will roll over the same floor, only ever right or down, asks a different question about the same grid, and the clerk is happy to answer both from one plan.</p>
+<div class="label">In hand</div><div class="chips"><a class="chip" href="#unique-paths">Unique paths</a></div><p>From Unique paths you have a grid told as a table of boxes, one box per crossing, filled row by row, left to right, so that everything a box needs is already filled when you reach it. You have the cheapest-route rule from the same chapter, where each box was its own cost plus the smaller of two earlier boxes. This chapter calls <code>UniquePaths.routes</code> once, for the robot, to show the same table order serves both questions.</p>
+<div class="label">First try</div><p>Say it the plain way. Take every tile as the top-left corner of a rug and try rugs of side 1, 2, 3 and on, each one a little bigger than the last. A bigger rug needs only its new bottom row and new right column checked, since the rest was already sound for the smaller rug. The first crack, or the edge of the hall, ends the corner, and the biggest side seen anywhere is the answer. On the real floor it works: the biggest rug is 11 tiles wide, and it takes 11,864,344 looks at tiles, because cracks end most corners within a few steps.</p>
+<div class="label">The wall</div><p>The cracks are what make it cheap, and a floor can be without them. A corner whose biggest rug is m tiles wide costs m times m looks, since the rug of side s adds 2s minus 1 new tiles to check, and the odd numbers 1, 3, 5 and on up to 2m minus 1 add up to m squared. On a perfect hall of 1,000 by 1,000 the top-left corner alone costs 1,000,000 looks, the corner in the middle 250,000, and the whole floor needs 167,000,333,500. A perfect hall of 100 by 100 needs 17,003,350 and one of 10 by 10 needs 2,035, so every tenfold in width costs roughly ten thousand times the looks. The first try forgets what it learned: the corner next door re-checks almost the same tiles again, because a rug that starts one tile to the right shares nearly all its tiles with this one.</p>
+<div class="label">The turn</div><p>Turn the question round. Do not ask, for each top-left corner, how big a rug can start there. Ask, for each tile, how big a rug can end there, with this tile as its bottom-right corner. Call that number the box of the tile. A cracked tile has box 0. A sound tile has box at least 1, and the question is how much more: a rug of side s ending here is made of this tile together with three rugs of side s minus 1, ending at the tile above, the tile to the left and the tile diagonally above and to the left. So the box can be no bigger than one more than the smallest of those three boxes, and it really is that big, because if all three boxes reach s minus 1, those three rugs together with this tile cover the whole rug of side s. One more than the smallest of the three: that is the rule.</p>
+<p>It is the Unique paths table with a new rule. The boxes are filled row by row, left to right, so the three sources are always done before the box that needs them: the one above is in the row before, the one on the left was filled a moment ago, and the diagonal one is in the row before as well. The smaller-of-choices from the cheapest route is here the smallest of three, and the answer is the biggest box anywhere. The whole floor is one box per tile, a million boxes, and the biggest is 11 again.</p>
+<div class="label">The tool</div><p class="borrow">Borrowed from Java's library: Arrays</p><pre class="code"><code><span class="k">public</span> <span class="k">class</span> MaximalSquare {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">long</span> checks;                          <span class="c">// tiles looked at, or boxes filled</span>
+
+    <span class="c">// The hall: h rows by w columns of tiles, 1 = sound, 0 = cracked, from a fixed rule (about one in twelve cracked).</span>
+    <span class="k">public</span> <span class="k">static</span> <span class="k">int</span>[][] hall(<span class="k">int</span> h, <span class="k">int</span> w) {
+        <span class="k">int</span>[][] t = <span class="k">new</span> <span class="k">int</span>[h][w];
+        <span class="k">long</span> x = 7;
+        <span class="k">for</span> (<span class="k">int</span> r = 0; r &lt; h; r++) {
+            <span class="k">for</span> (<span class="k">int</span> c = 0; c &lt; w; c++) { x = (x * 48_271) % 2_147_483_647; t[r][c] = x % 12 == 0 ? 0 : 1; }
+        }
+        <span class="k">return</span> t;
+    }
+
+    <span class="c">// A hall with no cracks at all.</span>
+    <span class="k">public</span> <span class="k">static</span> <span class="k">int</span>[][] freshHall(<span class="k">int</span> n) {
+        <span class="k">int</span>[][] t = <span class="k">new</span> <span class="k">int</span>[n][n];
+        <span class="k">for</span> (<span class="k">int</span>[] row : t) java.util.Arrays.fill(row, 1);
+        <span class="k">return</span> t;
+    }
+
+    <span class="c">// The new bottom row and new right column of the square of side s whose top-left corner is (r, c).</span>
+    <span class="k">public</span> <span class="k">static</span> <span class="k">boolean</span> newEdgeSound(<span class="k">int</span>[][] t, <span class="k">int</span> r, <span class="k">int</span> c, <span class="k">int</span> s) {
+        <span class="k">for</span> (<span class="k">int</span> j = 0; j &lt; s; j++) { checks++; <span class="k">if</span> (t[r + s - 1][c + j] == 0) <span class="k">return</span> <span class="k">false</span>; }
+        <span class="k">for</span> (<span class="k">int</span> i = 0; i &lt; s - 1; i++) { checks++; <span class="k">if</span> (t[r + i][c + s - 1] == 0) <span class="k">return</span> <span class="k">false</span>; }
+        <span class="k">return</span> <span class="k">true</span>;
+    }
+
+    <span class="c">// The first try: from every tile as a top-left corner, grow the rug one size at a time.</span>
+    <span class="k">public</span> <span class="k">static</span> <span class="k">int</span> sideByGrowing(<span class="k">int</span>[][] t) {
+        <span class="k">int</span> h = t.length, w = t[0].length, best = 0;
+        <span class="k">for</span> (<span class="k">int</span> r = 0; r &lt; h; r++) {
+            <span class="k">for</span> (<span class="k">int</span> c = 0; c &lt; w; c++) {
+                <span class="k">int</span> s = 1;
+                <span class="k">while</span> (r + s &lt;= h &amp;&amp; c + s &lt;= w &amp;&amp; newEdgeSound(t, r, c, s)) s++;
+                best = Math.max(best, s - 1);
+            }
+        }
+        <span class="k">return</span> best;
+    }
+
+    <span class="c">// What the first try costs on a hall with no cracks: a corner whose biggest rug has side k costs k * k looks,</span>
+    <span class="c">// and 2 * (n - k) + 1 corners have exactly that biggest side.</span>
+    <span class="k">public</span> <span class="k">static</span> <span class="k">long</span> looksOnFreshHall(<span class="k">int</span> n) {
+        <span class="k">long</span> total = 0;
+        <span class="k">for</span> (<span class="k">long</span> k = 1; k &lt;= n; k++) total += (2 * (n - k) + 1) * k * k;
+        <span class="k">return</span> total;
+    }
+
+    <span class="c">// The turn: a box holds the side of the biggest sound rug that ends at this tile as its bottom-right corner.</span>
+    <span class="c">// A cracked tile holds 0; a sound one holds one more than the smallest of the boxes above, to the left and</span>
+    <span class="c">// diagonally above. Row 0 and column 0 of the table are the hall&#x27;s edge: all zeros.</span>
+    <span class="k">public</span> <span class="k">static</span> <span class="k">int</span> side(<span class="k">int</span>[][] t) {
+        <span class="k">int</span> h = t.length, w = t[0].length, best = 0;
+        <span class="k">int</span>[][] box = <span class="k">new</span> <span class="k">int</span>[h + 1][w + 1];
+        <span class="k">for</span> (<span class="k">int</span> r = 1; r &lt;= h; r++) {
+            <span class="k">for</span> (<span class="k">int</span> c = 1; c &lt;= w; c++) {
+                checks++;
+                <span class="k">if</span> (t[r - 1][c - 1] == 1) {
+                    box[r][c] = 1 + Math.min(box[r - 1][c], Math.min(box[r][c - 1], box[r - 1][c - 1]));
+                    best = Math.max(best, box[r][c]);
+                }
+            }
+        }
+        <span class="k">return</span> best;
+    }
+
+    <span class="c">// The rug&#x27;s area, which is what the caretaker asks for.</span>
+    <span class="k">public</span> <span class="k">static</span> <span class="k">int</span> area(<span class="k">int</span>[][] t) {
+        <span class="k">int</span> s = side(t);
+        <span class="k">return</span> s * s;
+    }
+
+    <span class="c">// The cleaning robot crosses the hall corner to corner, only right or down. The table that counts its routes</span>
+    <span class="c">// is filled in the same order as ours: row by row, left to right.</span>
+    <span class="k">public</span> <span class="k">static</span> <span class="k">long</span> robotRoutes(<span class="k">int</span> h, <span class="k">int</span> w) {
+        <span class="k">return</span> UniquePaths.routes(h, w);
+    }</code></pre><details><summary>The checks that keep the story honest</summary><pre class="code"><code>    <span class="c">// ---- the checks (not part of the tool)</span>
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> selfCheck() {
+        checks = 0;
+        <span class="k">assert</span> sideByGrowing(freshHall(10)) == 10 &amp;&amp; checks == 2_035;
+        <span class="k">assert</span> looksOnFreshHall(10) == 2_035 &amp;&amp; looksOnFreshHall(100) == 17_003_350L;
+        <span class="k">assert</span> looksOnFreshHall(1000) == 167_000_333_500L;
+        checks = 0;
+        <span class="k">assert</span> sideByGrowing(hall(40, 60)) == 7 &amp;&amp; checks == 23_464;
+        checks = 0;
+        <span class="k">assert</span> side(hall(40, 60)) == 7 &amp;&amp; checks == 2_400;
+        checks = 0;
+        <span class="k">assert</span> side(hall(1000, 1000)) == 11 &amp;&amp; checks == 1_000_000;
+        checks = 0;
+        <span class="k">assert</span> sideByGrowing(hall(1000, 1000)) == 11 &amp;&amp; checks == 11_864_344L;
+        <span class="k">assert</span> area(<span class="k">new</span> <span class="k">int</span>[][]{{1, 0, 1, 0, 0}, {1, 0, 1, 1, 1}, {1, 1, 1, 1, 1}, {1, 0, 0, 1, 0}}) == 4;
+        <span class="k">assert</span> area(<span class="k">new</span> <span class="k">int</span>[][]{{0, 1}, {1, 0}}) == 1 &amp;&amp; area(<span class="k">new</span> <span class="k">int</span>[][]{{0}}) == 0;
+        <span class="k">assert</span> robotRoutes(3, 7) == 28;
+    }
+
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(<span class="k">String</span>[] args) {
+        <span class="k">int</span>[][] floor = hall(1000, 1000);
+        checks = 0;
+        <span class="k">int</span> a = sideByGrowing(floor);
+        System.out.println(<span class="s">&quot;by growing rugs: side &quot;</span> + a + <span class="s">&quot;, &quot;</span> + checks + <span class="s">&quot; looks&quot;</span>);
+        checks = 0;
+        <span class="k">int</span> b = side(floor);
+        System.out.println(<span class="s">&quot;by filling boxes: side &quot;</span> + b + <span class="s">&quot;, &quot;</span> + checks + <span class="s">&quot; boxes&quot;</span>);
+        System.out.println(<span class="s">&quot;a perfect 1,000 by 1,000 hall would cost the first try &quot;</span> + looksOnFreshHall(1000) + <span class="s">&quot; looks&quot;</span>);
+        selfCheck();
+    }
+}</code></pre></details><div class="label out">Run it</div><pre class="run"><code>by growing rugs: side 11, 11864344 looks
+by filling boxes: side 11, 1000000 boxes
+a perfect 1,000 by 1,000 hall would cost the first try 167000333500 looks</code></pre>
+<div class="label">In pieces</div><ul class="pieces"><li><p>The floor plan, cracked and perfect</p><div class="via"><span class="tag newtag">new here</span> <code>MaximalSquare.hall</code></div></li><li><p>Grow a rug from a corner, checking only the new edge</p><div class="via"><span class="tag newtag">new here</span> <code>MaximalSquare.sideByGrowing</code></div></li><li><p>One more than the smallest of above, left and diagonal</p><div class="via"><span class="tag newtag">new here</span> <code>MaximalSquare.side</code></div></li><li><p>The rug's area</p><div class="via"><span class="tag newtag">new here</span> <code>MaximalSquare.area</code></div></li><li><p>Fill the table row by row, left to right</p><div class="via"><a class="chip" href="#unique-paths">from: Unique paths</a> <code>UniquePaths.routes</code></div></li></ul>
+<div class="label">What it costs</div><p>One box per tile, each filled with one comparison of three numbers: 1,000,000 boxes for the town hall, against 11,864,344 looks for the first try, and 167,000,333,500 looks on a hall with no cracks while the table is still a million boxes. Memory is one table with an extra row and column for the edge, about a million numbers, and since a box needs only the row above and the box on its left, two rows of the table would be enough.</p>
+<div class="label">Where it came from</div><p>The rule of one more than the smallest of the three neighbours is the stage-by-stage filling of a table of best answers that Bellman called dynamic programming <span class="tag documented">documented</span> <span class="src">source: R. Bellman, Dynamic Programming, Princeton University Press, 1957</span>.</p>
+<p>Who first used it for the largest square of ones in a grid is not recorded here, so this stop does not guess a name or a year <span class="tag unknown">unknown</span>.</p>
+<div class="label">Problems this unlocks</div><ul class="chips"><li class="anchor"><b>LC 221</b> Maximal Square<span>anchor</span></li><li class="structure"><b>LC 2088</b> Count Fertile Pyramids in a Land<span>structure</span></li><li class="combo"><b>LC 4016</b> Maximum Area of Two Non-Overlapping Square Submatrices<span>combo</span></li></ul>
+<blockquote class="hook"><p>The floor boxes asked one question of every tile, and each box leaned on the ones before it. A trader has a different row of numbers, the price of one share on each day, and one rule changed: she may buy and sell as often as she likes, though she holds at most one share at a time. She could look for the best day to buy and the best day to sell, then do it again, and try every way to split the year. Or is there a way to read the row where each small rise simply counts, and the best profit is just what the rises add up to?</p></blockquote>
+<p class="next soon">Next: Stock with infinite transactions. Still being written.</p>
+</article>
+<article class="stop" id="alien-dictionary"><p class="kicker">Stop 244 · book chapter </p><h3>Alien dictionary</h3>
+<p>Deep under the quarry the diggers have lifted out a clay glossary: 2,000 words in a script of 26 signs, which we write as the letters a to z. The linguist who has been called in cannot read a single word, but she can see how the tablets are laid out. They are in dictionary order: of two neighbouring words, the one whose first differing sign comes earlier in the aliens' own order of signs stands first, and a word that is only the start of another stands before it. The aliens' order of signs is the one thing nobody knows, and it is the thing she wants: the signs in the order the aliens recited them. The state vault has a glossary of 100,000 words and the same question.</p>
+<div class="label">In hand</div><div class="chips"><a class="chip" href="#kahn-s-algorithm">Kahn&#x27;s algorithm</a></div><p>Kahn's algorithm orders a graph so that every item stands after everything it needs. <code>KahnSAlgorithm.order(n, pairs)</code> takes pairs <code>[item, needs]</code> and keeps, for each item, a count of what it still waits on, and a queue of the items that wait on nothing. It hands back an order, or an empty array when some items wait on each other in a loop.</p>
+<div class="label">First try</div><p>Every pair of words tells the linguist something. So compare every pair: for words i and j, look along both until the first sign where they differ, and write down that the sign in the earlier word comes before the sign in the later one. When one word is the start of the other and the longer one stands first, the tablet breaks its own rule: no order of signs can be right. Collect the facts "x before y", and let Kahn's algorithm put the 26 signs in an order that obeys all of them.</p>
+<div class="label">The wall</div><p>The facts come out right, and the cost does not. Two thousand words have 1,999,000 pairs, and comparing them all looks at 2,053,086 signs. The vault's 100,000 words have 4,999,950,000 pairs, and the count grows with the square of the number of words, so ten times the words costs a hundred times the work. Meanwhile there are only 26 signs, so at most 650 different facts are possible. Almost every pair repeats a fact the linguist already has.</p>
+<div class="label">The turn</div><p>The tablets are already in order, and order is passed along a chain. If word 5 stands before word 6, and word 6 before word 7, then word 5 stands before word 7 without anyone looking: any order of signs that fits each neighbouring pair fits the whole list. So a pair of words that are far apart can say nothing that the neighbours between them have not already said. Compare only neighbours: 1,999 comparisons for the tablet, one fact at most from each.</p>
+<p>Each neighbouring pair gives one of three results. Their first differing signs give the fact "x before y". Or one word is the start of the other, and it stands first, so there is nothing to learn. Or the longer word stands before its own start, and the glossary cannot be in anyone's order: the answer is none. The facts are a graph on the signs, and a topological order of that graph is an alphabet that fits. Two cautions. The answer need not be unique: when the facts do not decide between two signs, either may come first, and Kahn's algorithm gives one fit. And a sign that no word uses is not part of the answer, so the Java drops it. If Kahn's algorithm cannot finish because the signs wait on each other, the tablet contradicts itself and again the answer is none.</p>
+<p>Measured, the neighbours-only walk compares 4,421 signs for the tablet, against 2,053,086 for every pair, and 284,194 signs for the vault's 100,000 words. All three runs return the very alphabet the glossary was built from.</p>
+<div class="label">The tool</div><p class="borrow">Borrowed from Java's library: Arrays</p><pre class="code"><code><span class="k">public</span> <span class="k">class</span> AlienDictionary {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">long</span> looks;                            <span class="c">// signs compared</span>
+
+    <span class="k">static</span> <span class="k">long</span> next(<span class="k">long</span> x) { <span class="k">return</span> x * 6364136223846793005L + 1442695040888963407L; }
+
+    <span class="c">// The aliens&#x27; order of the 26 letters, kept hidden from the reader: a shuffle from a fixed seed.</span>
+    <span class="k">public</span> <span class="k">static</span> <span class="k">String</span> hiddenAlphabet(<span class="k">long</span> seed) {
+        <span class="k">char</span>[] a = <span class="s">&quot;abcdefghijklmnopqrstuvwxyz&quot;</span>.toCharArray();
+        <span class="k">long</span> x = seed;
+        <span class="k">for</span> (<span class="k">int</span> i = a.length - 1; i &gt; 0; i--) {
+            x = next(x);
+            <span class="k">int</span> j = (<span class="k">int</span>) ((x &gt;&gt;&gt; 33) % (i + 1));
+            <span class="k">char</span> t = a[i]; a[i] = a[j]; a[j] = t;
+        }
+        <span class="k">return</span> <span class="k">new</span> <span class="k">String</span>(a);
+    }
+
+    <span class="c">// Which of two words stands first in the given alphabet: negative, zero or positive. A word that is only</span>
+    <span class="c">// the start of another stands first.</span>
+    <span class="k">public</span> <span class="k">static</span> <span class="k">int</span> compareIn(<span class="k">String</span> alphabet, <span class="k">String</span> p, <span class="k">String</span> q) {
+        <span class="k">int</span> n = Math.min(p.length(), q.length());
+        <span class="k">for</span> (<span class="k">int</span> k = 0; k &lt; n; k++) {
+            <span class="k">int</span> d = alphabet.indexOf(p.charAt(k)) - alphabet.indexOf(q.charAt(k));
+            <span class="k">if</span> (d != 0) <span class="k">return</span> d;
+        }
+        <span class="k">return</span> p.length() - q.length();
+    }
+
+    <span class="c">// The glossary: n words of one to six letters from a fixed rule, then sorted by the hidden alphabet.</span>
+    <span class="k">public</span> <span class="k">static</span> <span class="k">String</span>[] glossary(<span class="k">int</span> n, <span class="k">String</span> alphabet, <span class="k">long</span> seed) {
+        <span class="k">String</span>[] w = <span class="k">new</span> <span class="k">String</span>[n];
+        <span class="k">long</span> x = seed;
+        <span class="k">for</span> (<span class="k">int</span> i = 0; i &lt; n; i++) {
+            x = next(x);
+            <span class="k">char</span>[] c = <span class="k">new</span> <span class="k">char</span>[1 + (<span class="k">int</span>) ((x &gt;&gt;&gt; 33) % 6)];
+            <span class="k">for</span> (<span class="k">int</span> k = 0; k &lt; c.length; k++) { x = next(x); c[k] = (<span class="k">char</span>) (&#x27;a&#x27; + (x &gt;&gt;&gt; 33) % 26); }
+            w[i] = <span class="k">new</span> <span class="k">String</span>(c);
+        }
+        java.util.Arrays.sort(w, (p, q) -&gt; compareIn(alphabet, p, q));
+        <span class="k">return</span> w;
+    }
+
+    <span class="c">// Whether the words stand in order under the alphabet.</span>
+    <span class="k">public</span> <span class="k">static</span> <span class="k">boolean</span> sortedIn(<span class="k">String</span> alphabet, <span class="k">String</span>[] words) {
+        <span class="k">for</span> (<span class="k">int</span> i = 1; i &lt; words.length; i++) <span class="k">if</span> (compareIn(alphabet, words[i - 1], words[i]) &gt; 0) <span class="k">return</span> <span class="k">false</span>;
+        <span class="k">return</span> <span class="k">true</span>;
+    }
+
+    <span class="c">// The signs where two words first differ, as [sign in a, sign in b]; null if one is the start of the other.</span>
+    <span class="k">public</span> <span class="k">static</span> <span class="k">int</span>[] firstDifference(<span class="k">String</span> a, <span class="k">String</span> b) {
+        <span class="k">int</span> n = Math.min(a.length(), b.length());
+        <span class="k">for</span> (<span class="k">int</span> k = 0; k &lt; n; k++) {
+            looks++;
+            <span class="k">if</span> (a.charAt(k) != b.charAt(k)) <span class="k">return</span> <span class="k">new</span> <span class="k">int</span>[] {a.charAt(k) - &#x27;a&#x27;, b.charAt(k) - &#x27;a&#x27;};
+        }
+        <span class="k">return</span> <span class="k">null</span>;
+    }
+
+    <span class="c">// The first try: every pair of words gives a fact, so compare every pair.</span>
+    <span class="k">public</span> <span class="k">static</span> <span class="k">String</span> orderByEveryPair(<span class="k">String</span>[] words) {
+        <span class="k">boolean</span>[][] before = <span class="k">new</span> <span class="k">boolean</span>[26][26];
+        <span class="k">for</span> (<span class="k">int</span> i = 0; i &lt; words.length; i++)
+            <span class="k">for</span> (<span class="k">int</span> j = i + 1; j &lt; words.length; j++) {
+                <span class="k">int</span>[] d = firstDifference(words[i], words[j]);
+                <span class="k">if</span> (d != <span class="k">null</span>) before[d[0]][d[1]] = <span class="k">true</span>;
+                <span class="k">else</span> <span class="k">if</span> (words[i].length() &gt; words[j].length()) <span class="k">return</span> <span class="s">&quot;&quot;</span>;
+            }
+        <span class="k">return</span> alphabetFrom(words, before);
+    }
+
+    <span class="c">// The turn: the list is in order, so each neighbouring pair says all that a pair can say.</span>
+    <span class="k">public</span> <span class="k">static</span> <span class="k">String</span> order(<span class="k">String</span>[] words) {
+        <span class="k">boolean</span>[][] before = <span class="k">new</span> <span class="k">boolean</span>[26][26];
+        <span class="k">for</span> (<span class="k">int</span> i = 1; i &lt; words.length; i++) {
+            <span class="k">int</span>[] d = firstDifference(words[i - 1], words[i]);
+            <span class="k">if</span> (d != <span class="k">null</span>) before[d[0]][d[1]] = <span class="k">true</span>;
+            <span class="k">else</span> <span class="k">if</span> (words[i - 1].length() &gt; words[i].length()) <span class="k">return</span> <span class="s">&quot;&quot;</span>;
+        }
+        <span class="k">return</span> alphabetFrom(words, before);
+    }
+
+    <span class="c">// From the facts &quot;x before y&quot; to an alphabet: Kahn&#x27;s algorithm on the 26 signs, where y needs x, then drop</span>
+    <span class="c">// the signs that no word uses. Empty when the facts contradict each other.</span>
+    <span class="k">public</span> <span class="k">static</span> <span class="k">String</span> alphabetFrom(<span class="k">String</span>[] words, <span class="k">boolean</span>[][] before) {
+        <span class="k">boolean</span>[] used = <span class="k">new</span> <span class="k">boolean</span>[26];
+        <span class="k">for</span> (<span class="k">String</span> w : words) <span class="k">for</span> (<span class="k">int</span> k = 0; k &lt; w.length(); k++) used[w.charAt(k) - &#x27;a&#x27;] = <span class="k">true</span>;
+        <span class="k">int</span> count = 0;
+        <span class="k">for</span> (<span class="k">int</span> x = 0; x &lt; 26; x++) <span class="k">for</span> (<span class="k">int</span> y = 0; y &lt; 26; y++) <span class="k">if</span> (before[x][y]) count++;
+        <span class="k">int</span>[][] pairs = <span class="k">new</span> <span class="k">int</span>[count][];
+        <span class="k">int</span> at = 0;
+        <span class="k">for</span> (<span class="k">int</span> x = 0; x &lt; 26; x++) <span class="k">for</span> (<span class="k">int</span> y = 0; y &lt; 26; y++) <span class="k">if</span> (before[x][y]) pairs[at++] = <span class="k">new</span> <span class="k">int</span>[] {y, x};
+        <span class="k">int</span>[] signs = KahnSAlgorithm.order(26, pairs);
+        <span class="k">if</span> (signs.length == 0) <span class="k">return</span> <span class="s">&quot;&quot;</span>;
+        StringBuilder s = <span class="k">new</span> StringBuilder();
+        <span class="k">for</span> (<span class="k">int</span> v : signs) <span class="k">if</span> (used[v]) s.append((<span class="k">char</span>) (&#x27;a&#x27; + v));
+        <span class="k">return</span> s.toString();
+    }</code></pre><details><summary>The checks that keep the story honest</summary><pre class="code"><code>    <span class="c">// ---- the checks (not part of the tool)</span>
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> selfCheck() {
+        <span class="k">String</span> alphabet = hiddenAlphabet(51L);
+        <span class="k">String</span>[] tablet = glossary(2_000, alphabet, 52L);
+        <span class="k">assert</span> sortedIn(alphabet, tablet);
+        looks = 0;
+        <span class="k">assert</span> orderByEveryPair(tablet).equals(alphabet) &amp;&amp; looks == SLOW;
+        looks = 0;
+        <span class="k">assert</span> order(tablet).equals(alphabet) &amp;&amp; looks == FAST;
+        <span class="k">String</span> vaultAlphabet = hiddenAlphabet(61L);
+        <span class="k">String</span>[] vault = glossary(100_000, vaultAlphabet, 62L);
+        looks = 0;
+        <span class="k">assert</span> order(vault).equals(vaultAlphabet) &amp;&amp; looks == VAULT;
+        <span class="k">String</span>[] small = {<span class="s">&quot;lam&quot;</span>, <span class="s">&quot;lap&quot;</span>, <span class="s">&quot;al&quot;</span>, <span class="s">&quot;am&quot;</span>, <span class="s">&quot;pl&quot;</span>};      <span class="c">// the order is l, a, m, p; a and m could swap</span>
+        <span class="k">String</span> fit = order(small);
+        <span class="k">assert</span> fit.equals(<span class="s">&quot;lamp&quot;</span>) &amp;&amp; sortedIn(fit, small);
+        <span class="k">assert</span> order(<span class="k">new</span> <span class="k">String</span>[] {<span class="s">&quot;ab&quot;</span>, <span class="s">&quot;ba&quot;</span>, <span class="s">&quot;ab&quot;</span>}).isEmpty();                 <span class="c">// a before b, and b before a</span>
+        <span class="k">assert</span> order(<span class="k">new</span> <span class="k">String</span>[] {<span class="s">&quot;abc&quot;</span>, <span class="s">&quot;ab&quot;</span>}).isEmpty();                      <span class="c">// a word before its own start</span>
+        <span class="k">assert</span> order(<span class="k">new</span> <span class="k">String</span>[] {<span class="s">&quot;ab&quot;</span>, <span class="s">&quot;abc&quot;</span>, <span class="s">&quot;abc&quot;</span>}).equals(<span class="s">&quot;abc&quot;</span>);           <span class="c">// starts and repeats are fine</span>
+        <span class="k">assert</span> orderByEveryPair(small).equals(fit);
+    }
+    <span class="k">static</span> <span class="k">final</span> <span class="k">long</span> SLOW = 2_053_086, FAST = 4_421, VAULT = 284_194;
+
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(<span class="k">String</span>[] args) {
+        <span class="k">String</span> alphabet = hiddenAlphabet(51L);
+        <span class="k">String</span>[] tablet = glossary(2_000, alphabet, 52L);
+        looks = 0; <span class="k">String</span> a = orderByEveryPair(tablet);
+        System.out.println(<span class="s">&quot;every pair: &quot;</span> + looks + <span class="s">&quot; signs compared; alphabet found: &quot;</span> + a + <span class="s">&quot;; the hidden one: &quot;</span> + alphabet);
+        looks = 0; <span class="k">String</span> b = order(tablet);
+        System.out.println(<span class="s">&quot;neighbours only: &quot;</span> + looks + <span class="s">&quot; signs compared; same alphabet: &quot;</span> + b.equals(alphabet));
+        <span class="k">String</span> vaultAlphabet = hiddenAlphabet(61L);
+        <span class="k">String</span>[] vault = glossary(100_000, vaultAlphabet, 62L);
+        looks = 0; <span class="k">String</span> c = order(vault);
+        System.out.println(<span class="s">&quot;vault of 100000 words, neighbours only: &quot;</span> + looks + <span class="s">&quot; signs compared; same alphabet: &quot;</span> + c.equals(vaultAlphabet));
+        selfCheck();
+        System.out.println(<span class="s">&quot;checks pass&quot;</span>);
+    }
+}</code></pre></details><div class="label out">Run it</div><pre class="run"><code>every pair: 2053086 signs compared; alphabet found: gbxcphdnvamjltfrweqokziysu; the hidden one: gbxcphdnvamjltfrweqokziysu
+neighbours only: 4421 signs compared; same alphabet: true
+vault of 100000 words, neighbours only: 284194 signs compared; same alphabet: true
+checks pass</code></pre>
+<div class="label">In pieces</div><ul class="pieces"><li><p>The aliens' hidden order and the glossary sorted by it</p><div class="via"><span class="tag newtag">new here</span> <code>AlienDictionary.hiddenAlphabet</code>, <code>AlienDictionary.glossary</code></div></li><li><p>Which of two words stands first in an alphabet</p><div class="via"><span class="tag newtag">new here</span> <code>AlienDictionary.compareIn</code></div></li><li><p>Whether a list is in order under an alphabet</p><div class="via"><span class="tag newtag">new here</span> <code>AlienDictionary.sortedIn</code></div></li><li><p>The signs where two words first differ</p><div class="via"><span class="tag newtag">new here</span> <code>AlienDictionary.firstDifference</code></div></li><li><p>The first try: every pair of words</p><div class="via"><span class="tag newtag">new here</span> <code>AlienDictionary.orderByEveryPair</code></div></li><li><p>The turn: neighbouring words only</p><div class="via"><span class="tag newtag">new here</span> <code>AlienDictionary.order</code></div></li><li><p>From facts to an alphabet</p><div class="via"><span class="tag newtag">new here</span> <code>AlienDictionary.alphabetFrom</code></div></li><li><p>Put the signs in an order that obeys the facts</p><div class="via"><a class="chip" href="#kahn-s-algorithm">from: Kahn&#x27;s algorithm</a> <code>KahnSAlgorithm.order</code></div></li></ul>
+<div class="label">What it costs</div><p>Comparing every pair costs about n² / 2 pair comparisons for n words, each looking at up to the length of the shorter word: 2,053,086 signs for the 2,000 tablet words, and billions for the vault. Comparing neighbours costs n − 1 comparisons, each looking at no more signs than the shorter word has, so at most the total length of the words: 4,421 signs for the tablet and 284,194 for the vault. The facts are at most 26 × 26 distinct pairs however long the list is, so Kahn's algorithm on the 26 signs is a matter of a few hundred looks. The memory is the 26 × 26 table of facts and Kahn's counts and queue for 26 signs.</p>
+<div class="label">Where it came from</div><p>Reading an alphabet's order off the first sign where two sorted words differ rests on lexicographic order, the rule dictionaries use to sort words, which is transitive: if each word is no later than its neighbour, each is no later than every word after it. <span class="tag unknown">unknown</span></p>
+<p>The final step, putting the signs in an order that obeys all the facts, is the topological sorting of Kahn's algorithm, published by Kahn for ordering the activities of project networks. <span class="tag documented">documented</span> <span class="src">source: A. B. Kahn, Topological sorting of large networks, Communications of the ACM 5(11) (1962) 558-562</span></p>
+<p>Recovering an alphabet from a list sorted in an unknown alphabet is a well-known programming puzzle; I do not know who first posed it. <span class="tag unknown">unknown</span></p>
+<div class="label">Problems this unlocks</div><ul class="chips"><li class="anchor"><b>LC 269</b> Alien Dictionary<span>anchor</span></li></ul>
+<blockquote class="hook"><p>The diggers' site map is a grid of squares, each with a height, and they want the longest walk that climbs on every step: from a square to a neighbour that is strictly higher, with no limit on where it starts. Starting a search from every square and trying every route works, but the same rising stretch is walked again and again from different starts. Which of the earlier stops remembered an answer so that it would never be found twice, and could that memory be given to the climbing walk?</p></blockquote>
+<p class="next soon">Next: Longest increasing path in matrix. Still being written.</p>
+</article>
 <header class="act" id="act22"><p class="kicker">Act 22</p><h2>Dynamic Programming (3)</h2><p class="question">What does dynamic programming add to what we already know?</p></header>
 <header class="act" id="act23"><p class="kicker">Act 23</p><h2>Dynamic Programming (4)</h2><p class="question">What does dynamic programming add to what we already know?</p></header>
 <header class="act" id="act24"><p class="kicker">Act 24</p><h2>Math &amp; Number Theory</h2><p class="question">What does math &amp; number theory add to what we already know?</p></header>

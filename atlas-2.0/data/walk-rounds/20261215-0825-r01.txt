@@ -1,0 +1,14 @@
+PROBLEM 3191 | I-L0033 | structure | I-L0028 | high | from the left, whenever the current value is 0 flip it and the next two, counting flips; fail if a 0 is left in the last two places
+PROBLEM 3192 | I-L0033 | structure | I-L0026 | high | each flip turns the whole rest over, so track how many flips so far and flip again when the value seen under that parity is 0
+PROBLEM 3205 | I-A0039 | combo | I-L0056 | medium | title only (premium): a table of the best score from each index, or more simply add the largest value to the right at every step
+PROBLEM 3207 | I-L0042 | structure | I-L0004 I-L0001 | high | if the weakest enemy beats the start energy nothing is possible; otherwise gain all other energies and divide the total by the weakest enemy
+PROBLEM 3218 | I-W0036 | structure | I-L0003 I-L0042 | high | sort all cuts from costly to cheap and take each one, paid once per piece it crosses in the other direction
+PROBLEM 3221 | I-A0039 | anchor | I-L0033 | medium | title only (premium): from each spot the best hop is to the largest value ahead, so add the running maximum from the right
+PROBLEM 3228 | I-L0033 | structure | I-W0015 I-L0025 | high | count the ones seen so far and add that count each time a run of zeros begins after a one
+PROBLEM 3239 | I-A0001 | structure | I-L0044 | high | count mismatched mirror pairs over all rows and over all columns, and take the smaller count
+PROBLEM 3240 | I-A0001 | combo | I-L0044 I-L0030 | high | each group of four mirror cells costs the smaller of its ones and zeros; the middle row and column must leave the total ones a multiple of four
+PROBLEM 3281 | I-A0076 | structure | I-W0036 | high | sort the range starts and binary search the smallest gap, placing each pick as early as its range allows
+PROBLEM 3282 | I-L0042 | structure | I-L0033 | high | always hop to the next larger value, so the score adds the running maximum at every index before the last
+PROBLEM 3301 | I-W0036 | structure | I-L0005 | high | sort the caps from high to low and give each tower the smaller of its cap and one below the last height, failing at zero
+MEANS I-A0076 | Place items as far apart as possible: binary search the smallest allowed gap and check each guess by placing greedily from the left.
+KIND I-A0076 | problem

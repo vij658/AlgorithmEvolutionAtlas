@@ -680,7 +680,7 @@ I-A0678,Merkle tree,unknown,10,Hashing,Hash Structures & Techniques,D03:A1000-06
 I-A0679,Fingerprinting,unknown,10,Hashing,Hash Structures & Techniques,D03:A1000-0679,,,,
 I-A0680,Hashing tree structure,unknown,10,Hashing,Hash Structures & Techniques,D03:A1000-0680,,,,
 I-A0681,Naive string match,technique,11,Strings,Pattern Matching,D03:A1000-0681,I-L0032|I-L0005|I-L0012,at every start compare the pattern letter by letter and stop at the first mismatch,,Look for a pattern in a text by trying every starting place and comparing letters one by one until a mismatch or a full match.
-I-A0682,KMP,unknown,11,Strings,Pattern Matching,D03:A1000-0682,,,,
+I-A0682,KMP,technique,11,Strings,Pattern Matching,D03:A1000-0682,I-A0681|I-L0056,"first build a table of the longest border (prefix that is also a suffix) of each prefix of the pattern; on a mismatch, fall back to that border instead of restarting, so the text pointer never moves back",,Find a pattern in a text in linear time: a table of each prefix's longest border tells how far the match can fall back after a mismatch.
 I-A0683,Z algorithm,unknown,11,Strings,Pattern Matching,D03:A1000-0683,,,,
 I-A0684,Rabin-Karp matching,unknown,11,Strings,Pattern Matching,D03:A1000-0684,,,,
 I-A0685,Boyer-Moore,unknown,11,Strings,Pattern Matching,D03:A1000-0685,,,,

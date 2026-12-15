@@ -1,0 +1,15 @@
+DECOMPOSE I-A0682 | I-A0681, I-L0056 | first build a table of the longest border (prefix that is also a suffix) of each prefix of the pattern; on a mismatch, fall back to that border instead of restarting, so the text pointer never moves back
+MEANS I-A0682 | Find a pattern in a text in linear time: a table of each prefix's longest border tells how far the match can fall back after a mismatch.
+KIND I-A0682 | technique
+PROBLEM 1754 | I-A0019 | constraint | I-L0005 | high | merge by always taking from the string whose remaining part is larger, comparing the whole rests when the first letters tie
+PROBLEM 149 | I-A0643 | combo | I-A0741 | high | for each point, count the other points by slope reduced with the gcd, and keep the largest count
+PROBLEM 28 | I-A0681 | anchor | | high | try each start and compare letters, or use a border table for linear time
+PROBLEM 459 | I-A0718 | constraint | | high | a string is made of a repeated piece exactly when it appears inside itself written twice with the first and last letters dropped
+PROBLEM 1455 | I-A0681 | structure | | high | split the sentence and check each word for the search word as its prefix, returning the first
+PROBLEM 1668 | I-A0681 | structure | | high | keep adding one more copy of the word while the longer repeat still occurs in the sequence
+PROBLEM 3407 | I-A0681 | constraint | | high | split the pattern at the star and find the first part, then the second part after it
+PROBLEM 3571 | I-A0682 | structure | | medium | title only (premium): join the two strings with the largest overlap, found with a border table
+PROBLEM 528 | I-A0021 | combo | I-A0062 | high | build running sums of the weights and pick by binary search for a random number below the total
+PROBLEM 1065 | I-A0721 | structure | | medium | title only (premium): put the words in a trie and walk it from each start of the text, reporting every word end
+PROBLEM 1408 | I-A0681 | structure | I-W0003 | high | for each pair of words, check whether one occurs inside the other
+PROBLEM 1967 | I-A0681 | structure | | high | count the patterns that occur in the word by direct search

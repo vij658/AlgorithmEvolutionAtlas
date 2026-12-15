@@ -1,0 +1,13 @@
+# Session 11 round 2: tables keyed by letters and values, and a few designs.
+PROBLEM 3121 | I-L0043 | combo | I-L0017 I-L0005 | high | for each letter keep the last place it is lower case and the first place it is upper case; it counts when the first comes before the second
+PROBLEM 3143 | I-L0043 | combo | I-L0042 I-L0005 | high | a point's square size is the larger of its two coordinates in size; for each tag keep its two smallest sizes, the limit is the smallest second size, and count the points under it
+PROBLEM 3217 | I-L0049 | combo | I-A0655 | high | put the banned values in a set and walk the list from a spare head, unlinking every node whose value is in the set
+PROBLEM 3237 | I-W0038 | structure | I-A0655 | medium | premium, title only: read the switches from last to first, list each window the first time it is met, then add the untouched windows in their old order
+PROBLEM 3295 | I-A0655 | anchor | I-L0025 | high | put the banned words in a set and count how many words of the message are in it; two or more is spam
+PROBLEM 3412 | I-L0047 | combo | I-L0043 I-L0017 | high | keep one stack of unused places per letter; at each place pop the newest place of its mirror letter if there is one and add the distance
+PROBLEM 3484 | I-A0654 | structure | I-L0034 I-L0001 | high | keep a table from cell name to value; a formula is split at the plus and each side is read as a number or looked up as a cell
+PROBLEM 3488 | I-A0654 | combo | I-L0030 I-L0042 | high | list the places of each value; a place's nearest twin is its neighbour in that list, wrapping round the circle, and the gap is the shorter way round
+PROBLEM 3514 | I-L0043 | combo | I-W0003 I-L0008 | high | values are below 2048, so mark every xor of a pair in a table, then mark that xor with each value and count the marks; a fast xor transform also works
+PROBLEM 3527 | I-A0643 | combo | I-A0655 I-L0042 | high | drop repeats within each day with a set, count each response over all days, and keep the most common, the smaller text winning ties
+PROBLEM 3572 | I-A0654 | combo | I-L0042 | high | keep the largest y for each x in a table, then add the three largest of those values, or report minus one when fewer than three x values exist
+PROBLEM 3588 | I-A0654 | combo | I-L0042 I-L0003 | high | for each x keep the lowest and highest y; that gap as a base times the farthest x from it gives twice the area; do the same with the roles of x and y swapped

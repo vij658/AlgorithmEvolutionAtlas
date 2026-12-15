@@ -196,4 +196,4 @@ Reading "next smaller" as "next greater" with the order turned round is the kind
 
 ## The hook
 
-The sponsor signs. Before leaving, the producer types a last request into the charity's website: a box where a donor can write a message, and a check that the message can be split into words from the charity's approved list of 20,000 words, with no spaces typed. "givegenerously" splits; "givegenerouslyx" does not. Trying every way to cut a long message explodes, yet the same short pieces keep being asked about again and again. Can each answer be remembered and built from the answers before it?
+The sponsor signs. Before leaving, the producer types a last request into the charity's website: a box where a donor can write a message, and a check that the message, typed with no spaces, can be cut into words from the charity's approved list. "givegenerously" splits; "givegenerouslyx" does not. Trying every way to cut a long message explodes, yet the same short pieces keep being asked about again and again. Can each answer be remembered and built from the answers before it?

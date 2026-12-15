@@ -2161,10 +2161,10 @@ problem_id,idea_id,delta,also_needs,confidence,by
 3628,I-A0021,combo,I-L0003,medium,walk
 3629,I-A0161,combo,I-A0744,high,duet-job-3
 3630,I-A0809,combo,I-A0813,medium,duet-job-3
-3631,I-A0111,constraint,,medium,duet-job-3
+3631,I-A0111,anchor,,medium,walk
 3632,I-A0725,combo,I-A0038,high,duet-job-3
 3633,I-A0632,structure,,medium,duet-job-3
-3634,I-A0009,combo,I-A0111,high,duet-job-3
+3634,I-A0009,combo,I-W0036,high,walk
 3635,I-A0632,structure,,medium,duet-job-3
 3636,I-A0887,combo,I-A0643,medium,duet-job-3
 3638,I-A0632,structure,,medium,duet-job-3
@@ -2204,7 +2204,7 @@ problem_id,idea_id,delta,also_needs,confidence,by
 3681,I-A0788,structure,,medium,duet-job-3
 3682,I-A0641,structure,,high,duet-job-3
 3684,I-A0843,constraint,,medium,duet-job-3
-3685,I-A0404,combo,I-A0111,medium,duet-job-3
+3685,I-A0404,combo,I-W0036,medium,walk
 3686,I-A0551,structure,,low,duet-job-3
 3690,I-A0161,structure,I-A0655,medium,walk
 3691,I-A0886,combo,I-A0861,high,duet-job-3
@@ -2321,7 +2321,7 @@ problem_id,idea_id,delta,also_needs,confidence,by
 3848,I-A0643,structure,,medium,duet-job-3
 3849,I-A0632,structure,,medium,duet-job-3
 3850,I-A0553,combo,I-L0056,low,walk
-3851,I-A0009,combo,I-A0111,medium,duet-job-3
+3851,I-A0009,combo,I-A0654,medium,walk
 3852,I-A0643,constraint,I-L0005|I-L0042,low,walk
 3858,I-A0632,structure,,medium,duet-job-3
 3859,I-A0010,combo,I-A0643,low,walk
@@ -2346,7 +2346,7 @@ problem_id,idea_id,delta,also_needs,confidence,by
 3887,I-A0333,constraint,I-L0008,low,walk
 3888,I-A0027,combo,I-A0008,medium,duet-job-3
 3889,I-A0643,constraint,I-L0017|I-L0002,low,walk
-3890,I-A0643,structure,,medium,duet-job-3
+3890,I-A0643,structure,I-W0036,medium,walk
 3891,I-A0551,structure,,medium,duet-job-3
 3892,I-A0861,combo,I-A0632,medium,duet-job-3
 3893,I-A0111,combo,I-A0061,medium,duet-job-3
@@ -3623,3 +3623,10 @@ problem_id,idea_id,delta,also_needs,confidence,by
 3567,I-W0036,structure,I-L0042,high,walk
 3607,I-A0321,combo,I-W0039,high,walk
 3613,I-A0323,constraint,,high,walk
+3649,I-A0009,combo,I-W0036,medium,walk
+3656,I-A0021,combo,I-W0036,medium,walk
+3759,I-W0036,structure,,high,walk
+3780,I-W0036,structure,I-L0004,high,walk
+3799,I-W0027,structure,I-A0654,medium,walk
+3814,I-A0021,combo,I-A0062,low,walk
+3867,I-A0741,combo,I-W0036,low,walk

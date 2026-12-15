@@ -1,0 +1,12 @@
+PROBLEM 3631 | I-A0111 | anchor | | medium | title only (premium): sort the threats by a key made from their two scores, with ties broken as asked
+PROBLEM 3634 | I-A0009 | combo | I-W0036 | high | after sorting, the longest window whose largest is at most k times its smallest is kept; the rest are removed
+PROBLEM 3649 | I-A0009 | combo | I-W0036 | medium | the pair rule comes down to the larger size being at most twice the smaller, so sort sizes and count pairs with a moving left end
+PROBLEM 3656 | I-A0021 | combo | I-W0036 | medium | title only (premium): sort the degrees from high to low and check the Erdős–Gallai bound at every prefix with running sums
+PROBLEM 3685 | I-A0404 | combo | I-W0036 | medium | sort the items; for each cap, the items below it feed a subset-sum table built as the cap grows, and the capped items add multiples of the cap
+PROBLEM 3759 | I-W0036 | structure | | high | after sorting, an item counts when at least k items are strictly larger than it
+PROBLEM 3780 | I-W0036 | structure | I-L0004 | high | group the numbers by remainder mod 3, keep the three largest of each, and try the remainder mixes that sum to a multiple of 3
+PROBLEM 3799 | I-W0027 | structure | I-A0654 | medium | new problem known from its title and tags: try the few words in each place of the square and check the shared corner letters
+PROBLEM 3814 | I-A0021 | combo | I-A0062 | low | new problem known only from its title and tags: sort by cost with running best capacities and search the budget limit
+PROBLEM 3851 | I-A0009 | combo | I-A0654 | medium | title only (premium): per key, keep a window of recent request times and drop requests that would break the limit
+PROBLEM 3867 | I-A0741 | combo | I-W0036 | low | new problem known only from its title and tags: form the pairs as described, after sorting, and add their gcds
+PROBLEM 3890 | I-A0643 | structure | I-W0036 | medium | list every sum of two cubes up to the limit, count how often each appears, and return those with two or more ways in order

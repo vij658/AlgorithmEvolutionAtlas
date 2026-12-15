@@ -235,7 +235,7 @@ I-A0233,Tree centroid,unknown,5,Trees,Tree DP & LCA,D03:A1000-0233,I-A0183,,,
 I-A0234,Centroid decomposition,unknown,5,Trees,Tree DP & LCA,D03:A1000-0234,I-A0233,,,
 I-A0235,Heavy-light decomposition,unknown,5,Trees,Tree DP & LCA,D03:A1000-0235,I-A0183,,,
 I-A0236,Tree isomorphism hashing,technique,5,Trees,Tree DP & LCA,D03:A1000-0236,I-A0183|I-A0662,"Hash each subtree from the sorted hashes of its children, working bottom-up",,"Decide whether two trees have the same shape by giving every subtree a code built from its children's codes, kept in a hash table."
-I-A0237,Euler tour flattening,unknown,5,Trees,Tree DP & LCA,D03:A1000-0237,I-A0182,,,
+I-A0237,Euler tour flattening,technique,5,Trees,Tree DP & LCA,D03:A1000-0237,I-A0182,,,"Lay a tree out in one row by the order a DFS enters each node, so every subtree becomes one unbroken stretch of the row."
 I-A0238,Path queries with HLD,unknown,5,Trees,Tree DP & LCA,D03:A1000-0238,I-A0235|I-A0252,"Each heavy chain is a contiguous range in a segment tree, so a path is a few range queries",,
 I-A0239,Tree knapsack DP,unknown,5,Trees,Tree DP & LCA,D03:A1000-0239,I-A0401|I-A0183,"Merge the children's knapsack tables at each node, bounded by subtree sizes",,
 I-A0240,Diameter via DP,unknown,5,Trees,Tree DP & LCA,D03:A1000-0240,I-A0193,,,
@@ -414,7 +414,7 @@ I-A0412,Meet-in-the-middle knapsack,unknown,7,Dynamic Programming,Knapsack Famil
 I-A0413,Combination sum IV,problem,7,Dynamic Programming,Knapsack Family,D03:A1000-0413,I-A0393,,,
 I-A0414,Rod cutting,unknown,7,Dynamic Programming,Knapsack Family,D03:A1000-0414,I-A0402,,,
 I-A0415,Coin change II,problem,7,Dynamic Programming,Knapsack Family,D03:A1000-0415,I-A0393,,,"Count the ways to make an amount from coins that may repeat: loop over the coins first and the amounts second, so each set of coins is counted once whatever the order."
-I-A0416,Partition into K subsets,unknown,7,Dynamic Programming,Knapsack Family,D03:A1000-0416,I-A0396|I-A0809,mark used items in a mask and fill one bucket of the target sum at a time,,
+I-A0416,Partition into K subsets,problem,7,Dynamic Programming,Knapsack Family,D03:A1000-0416,I-A0396|I-A0809,mark used items in a mask and fill one bucket of the target sum at a time,,"Split numbers into k groups of equal sum: each group must reach the total divided by k, so fill groups one at a time and undo choices that overflow."
 I-A0417,Profitable schemes,problem,7,Dynamic Programming,Knapsack Family,D03:A1000-0417,I-A0408,,,
 I-A0418,Knapsack on tree,unknown,7,Dynamic Programming,Knapsack Family,D03:A1000-0418,I-A0239,,,
 I-A0419,Dependency knapsack,unknown,7,Dynamic Programming,Knapsack Family,D03:A1000-0419,I-A0418,,,
@@ -508,7 +508,7 @@ I-A0506,Stock with infinite transactions,unknown,7,Dynamic Programming,State Mac
 I-A0507,Paint house K colors,unknown,7,Dynamic Programming,State Machine & Game DP,D03:A1000-0507,I-A0435|I-A0039,keep the best and second best of the previous row so each new cell takes O(1),,
 I-A0508,Student attendance record,unknown,7,Dynamic Programming,State Machine & Game DP,D03:A1000-0508,I-A0381,,,
 I-A0509,Dice roll with constraints,unknown,7,Dynamic Programming,State Machine & Game DP,D03:A1000-0509,I-A0381,,,
-I-A0510,Flip game,problem,7,Dynamic Programming,State Machine & Game DP,D03:A1000-0510,I-A0514,,,
+I-A0510,Flip game,problem,7,Dynamic Programming,State Machine & Game DP,D03:A1000-0510,I-A0514,,,"A two-player flipping game on a string of plus and minus signs: a position is won when some flip leaves the other player a lost position, remembered per string."
 I-A0511,Stone game II,problem,7,Dynamic Programming,State Machine & Game DP,D03:A1000-0511,I-A0514|I-A0021,memo on (start index; M); suffix sums give what the mover can still collect,,
 I-A0512,Nim game theory,idea,7,Dynamic Programming,State Machine & Game DP,D03:A1000-0512,I-L0008|I-L0020|I-L0022,"from xor zero every move makes it non-zero and from non-zero some move makes it zero, so by induction xor zero is the losing state",,"In Nim the player to move loses exactly when the xor of all pile sizes is zero, otherwise some move makes it zero."
 I-A0513,Sprague-Grundy,idea,7,Dynamic Programming,State Machine & Game DP,D03:A1000-0513,I-A0512|I-A0514,a position's value is the smallest number no move reaches; separate games combine by XOR,,"Give each game position a number, the smallest one that no move reaches; a sum of separate games is lost exactly when the xor of these numbers is zero."

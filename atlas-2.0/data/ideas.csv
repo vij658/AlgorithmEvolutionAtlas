@@ -518,7 +518,7 @@ I-A0516,Can I win,problem,7,Dynamic Programming,State Machine & Game DP,D03:A100
 I-A0517,Cat and mouse,problem,7,Dynamic Programming,State Machine & Game DP,D03:A1000-0517,I-A0514|I-A0278,label known end states then spread wins and losses backward with BFS counting each state's open moves,,
 I-A0518,Predict winner on intervals,unknown,7,Dynamic Programming,State Machine & Game DP,D03:A1000-0518,I-A0470,,,
 I-A0519,Coins in a line,unknown,7,Dynamic Programming,State Machine & Game DP,D03:A1000-0519,I-A0470,,,
-I-A0520,Divisor game,problem,7,Dynamic Programming,State Machine & Game DP,D03:A1000-0520,I-A0514,,,
+I-A0520,Divisor game,problem,7,Dynamic Programming,State Machine & Game DP,D03:A1000-0520,I-A0514,,,"Two players take turns subtracting a proper divisor of n; the first player wins exactly when n is even, since an odd n has only odd divisors and leaves an even n."
 I-A0521,Count paths modulo prime,unknown,7,Dynamic Programming,Counting & Probability DP,D03:A1000-0521,I-A0433,,,
 I-A0522,Digit DP,unknown,7,Dynamic Programming,Counting & Probability DP,D03:A1000-0522,I-A0381,,,
 I-A0523,Numbers without repeated digits,unknown,7,Dynamic Programming,Counting & Probability DP,D03:A1000-0523,I-A0522|I-A0809,digit DP that also carries a mask of the digits already used,,

@@ -224,7 +224,7 @@ I-A0222,LCA by binary lifting,unknown,5,Trees,Tree DP & LCA,D03:A1000-0222,I-A02
 I-A0223,LCA by Euler tour and RMQ,unknown,5,Trees,Tree DP & LCA,D03:A1000-0223,I-A0237|I-A0886,in the tour the common ancestor is the shallowest node between the two first visits,,
 I-A0224,House robber III,problem,5,Trees,Tree DP & LCA,D03:A1000-0224,I-A0383|I-A0183,"Each node returns its best total with and without itself robbed, combined bottom-up",,
 I-A0225,Longest univalue path,problem,5,Trees,Tree DP & LCA,D03:A1000-0225,I-A0193,,,
-I-A0226,Tree diameter by two BFS,unknown,5,Trees,Tree DP & LCA,D03:A1000-0226,I-A0193|I-A0277,the farthest node from any start is one end of a longest path so a second search measures it,,
+I-A0226,Tree diameter by two BFS,technique,5,Trees,Tree DP & LCA,D03:A1000-0226,I-A0193|I-A0277,the farthest node from any start is one end of a longest path so a second search measures it,,"The longest path in a tree: BFS from any node to the farthest node, then BFS from there; the second distance is the diameter."
 I-A0227,Count good nodes,technique,5,Trees,Tree DP & LCA,D03:A1000-0227,I-A0182,,,Count the nodes that are at least as large as every node on the path above them: carry the largest value so far down the tree.
 I-A0228,Sum root-to-leaf numbers,problem,5,Trees,Tree DP & LCA,D03:A1000-0228,I-A0198,,,
 I-A0229,Binary tree cameras,problem,5,Trees,Tree DP & LCA,D03:A1000-0229,I-A0224,,,
@@ -277,11 +277,11 @@ I-A0275,Course schedule detection,problem,6,Graphs,Graph Traversal,D03:A1000-027
 I-A0276,Word ladder graph,unknown,6,Graphs,Graph Traversal,D03:A1000-0276,I-A0277,,,
 I-A0277,Shortest path in unweighted graph,technique,6,Graphs,Graph Traversal,D03:A1000-0277,I-A0263,,,"When every edge costs the same, breadth-first search reaches each node first by a shortest path, so its layer number is its distance."
 I-A0278,Multi-source BFS,technique,6,Graphs,Graph Traversal,D03:A1000-0278,I-A0263,,,"BFS that starts from many sources at once by putting them all in the queue first, so each cell learns its distance to the nearest source."
-I-A0279,Bidirectional BFS,unknown,6,Graphs,Graph Traversal,D03:A1000-0279,I-A0277,,,
+I-A0279,Bidirectional BFS,technique,6,Graphs,Graph Traversal,D03:A1000-0279,I-A0277,,,"Shortest path between two known ends: grow a BFS from each end, the smaller side first, and stop when they meet."
 I-A0280,Grid DFS with visited set,technique,6,Graphs,Graph Traversal,D03:A1000-0280,I-A0261|I-L0044|I-L0045,"the neighbours of a cell are the cells beside it, found by index arithmetic on its row and column",,"Depth-first search on a grid: the neighbours of a cell are the cells beside it, and a table of marks stops any cell being entered twice."
 I-A0281,Dijkstra with heap,technique,6,Graphs,Shortest Paths,D03:A1000-0281,I-A0277|I-A0861,"Settle nodes in order of distance, using a min-heap to pick the closest unsettled node",,"Shortest distances when edges have costs: always settle the unsettled node with the smallest distance so far, taken from a heap, then improve its neighbours."
 I-A0282,Dijkstra on grid,unknown,6,Graphs,Shortest Paths,D03:A1000-0282,I-A0281,,,
-I-A0283,Bellman-Ford,unknown,6,Graphs,Shortest Paths,D03:A1000-0283,,,,
+I-A0283,Bellman-Ford,technique,6,Graphs,Shortest Paths,D03:A1000-0283,I-L0052|I-L0042|I-L0011,"repeat n minus 1 times: for every edge, lower the distance of its end if going through its start is shorter; a further drop means a negative cycle",,"Shortest paths from one start when edges may be negative: relax every edge again and again, n minus 1 rounds, and one more round that still improves shows a negative cycle."
 I-A0284,SPFA,unknown,6,Graphs,Shortest Paths,D03:A1000-0284,I-A0283|I-A0161,"Relax edges only out of nodes whose distance just dropped, kept in a queue",,
 I-A0285,Floyd-Warshall,unknown,6,Graphs,Shortest Paths,D03:A1000-0285,,,,
 I-A0286,Johnson's algorithm,unknown,6,Graphs,Shortest Paths,D03:A1000-0286,I-A0283|I-A0281,Bellman-Ford potentials reweight every edge to nonnegative so Dijkstra can run from each source,,

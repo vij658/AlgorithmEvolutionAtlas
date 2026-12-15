@@ -1,0 +1,19 @@
+DECOMPOSE I-A0283 | I-L0052 I-L0042 I-L0011 | repeat n minus 1 times: for every edge, lower the distance of its end if going through its start is shorter; a further drop means a negative cycle
+MEANS I-A0283 | Shortest paths from one start when edges may be negative: relax every edge again and again, n minus 1 rounds, and one more round that still improves shows a negative cycle.
+KIND I-A0283 | technique
+MEANS I-A0226 | The longest path in a tree: BFS from any node to the farthest node, then BFS from there; the second distance is the diameter.
+KIND I-A0226 | technique
+MEANS I-A0279 | Shortest path between two known ends: grow a BFS from each end, the smaller side first, and stop when they meet.
+KIND I-A0279 | technique
+PROBLEM 3387 | I-A0261 | combo | I-L0003 | medium | from the start currency, search the day-one graph multiplying rates to get the best amount of each currency, then search day two back to the start
+PROBLEM 3528 | I-A0161 | structure | I-L0003 I-L0004 | high | BFS from unit 0, each unit's factor is its parent's factor times the edge, kept modulo the prime
+PROBLEM 3552 | I-A0288 | constraint | | high | teleports cost 0 and steps cost 1; each letter's portals are used once
+PROBLEM 3619 | I-A0266 | combo | I-L0004 | high | flood each island adding its values, and count islands whose sum leaves no remainder by k
+PROBLEM 3690 | I-A0161 | structure | I-A0655 | medium | BFS over arrangements of the row reachable by one split and merge, with a visited set
+PROBLEM 3787 | I-A0226 | structure | | low | title only (premium): two BFS passes find the diameter and its endpoints
+PROBLEM 3807 | I-A0071 | combo | I-A0161 | low | title only (premium): binary search the cost limit and check reachability by BFS
+PROBLEM 3820 | I-A0161 | combo | I-L0003 | medium | BFS from each of the three given nodes, then test each node's three distances for a right triangle
+PROBLEM 3831 | I-A0263 | constraint | | low | title only (premium): BFS by levels; a BST level is not sorted, so collect and take the middle
+PROBLEM 3879 | I-A0182 | combo | I-A0655 | low | new problem known only from its title and tags: carry the set of values seen on the path down and keep the best sum
+PROBLEM 3923 | I-A0161 | structure | I-A0655 | low | new problem known only from its title and tags: BFS over generated points until the target appears
+PROBLEM 3991 | I-A0279 | structure | I-A0098 | low | title only (premium): BFS from both the start order and the sorted order over prefix reversals

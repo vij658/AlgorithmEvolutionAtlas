@@ -69,7 +69,7 @@ Each block says what it is, what it is built from and the glue that joins the pa
 
 **Built from.** Shortest path in unweighted graph (layer 6), Binary heap (layer 3). The glue: settle nodes in order of distance, using a min-heap to pick the closest unsettled node.
 
-**How people came to need it.** Edsger Dijkstra published the method in 1959, after working it out in about twenty minutes at a cafe in Amsterdam. [label: documented] [src: Dijkstra, Numerische Mathematik, 1959]
+**How people came to need it.** Edsger Dijkstra published the method in 1959 in a three-page note that also gave a method for the cheapest tree. [label: documented] [src: Dijkstra, Numerische Mathematik, 1959]
 
 ### I-A0288 0-1 BFS
 

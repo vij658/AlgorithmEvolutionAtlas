@@ -1,0 +1,17 @@
+DECOMPOSE I-A0627 | I-W0036 I-L0004 I-L0042 | Take as many of the largest coin as fit, then move to the next smaller one, which is right when the coin system allows it.
+MEANS I-A0627 | Pay an amount with coins by always taking the largest coin that still fits; it gives the fewest coins only for some coin systems.
+KIND I-A0627 | technique
+DECOMPOSE I-A0610 | I-W0036 I-A0001 | Sort both rows and match the smallest item that satisfies each need, moving a finger in each row.
+MEANS I-A0610 | Satisfy as many needs as possible with sizes by sorting both and giving each need the smallest size that is big enough.
+PROBLEM 1405 | I-W0037 | combo | I-L0009 | high | take the letter with most left unless it would make three in a row, then the next most
+PROBLEM 1414 | I-A0627 | anchor | I-L0011 | high | list Fibonacci numbers up to k and keep taking the largest that fits
+PROBLEM 1415 | I-W0027 | constraint | I-L0004 | high | 3 times 2 to the n minus 1 strings exist; pick each letter by dividing k by the count each choice covers
+PROBLEM 1418 | I-A0654 | combo | I-W0036 | high | count orders per table and food in a hash map, then write a header of sorted foods and rows of sorted tables
+PROBLEM 1424 | I-A0050 | constraint | I-A0654 | high | group cells by row plus column, reading rows bottom up so each group is in order
+PROBLEM 1429 | I-W0006 | combo | I-A0643 | medium | title only (premium): a queue in arrival order and counts; drop front items whose count is above one
+PROBLEM 1433 | I-A0610 | structure | I-L0005 | high | sort both strings; one breaks the other when every place is at least the other's, in either direction
+PROBLEM 1437 | I-L0033 | anchor | I-L0005 | high | keep the place of the last one and check each gap to the next one
+PROBLEM 1452 | I-W0030 | combo | I-A0654 | high | turn each company into a number and each list into a set; keep lists not contained in any other
+PROBLEM 1465 | I-W0036 | combo | I-L0003 | high | sort each list of cuts, find the largest gap in each direction including the edges, and multiply
+PROBLEM 1472 | I-L0047 | anchor | I-L0045 | high | a row of pages with a current place and a last valid place, so visit cuts the forward history
+PROBLEM 1476 | I-L0044 | anchor | I-L0028 | high | update every cell in the rectangle, or store the updates and read the newest one covering the cell

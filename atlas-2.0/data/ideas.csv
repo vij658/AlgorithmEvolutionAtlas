@@ -608,7 +608,7 @@ I-A0606,Task scheduler greedy,technique,9,Greedy,Scheduling & Selection,D03:A100
 I-A0607,Gas station,problem,9,Greedy,Scheduling & Selection,D03:A1000-0607,,,,
 I-A0608,Jump game greedy,technique,9,Greedy,Scheduling & Selection,D03:A1000-0608,I-L0042|I-L0033,the farthest reach so far decides whether the next place can be stood on at all,,Decide if the end can be reached by keeping the farthest place reachable so far while walking left to right.
 I-A0609,Candy distribution,problem,9,Greedy,Scheduling & Selection,D03:A1000-0609,I-L0033|I-L0005|I-L0001,"Walk once left to right and once right to left, giving each child one more than a lower-rated neighbour, and keep the larger of the two counts.",,"Give each child at least one candy and more than any lower-rated neighbour, with the least total: two sweeps, one from each side, and keep the larger count."
-I-A0610,Assign cookies,problem,9,Greedy,Scheduling & Selection,D03:A1000-0610,,,,
+I-A0610,Assign cookies,problem,9,Greedy,Scheduling & Selection,D03:A1000-0610,I-W0036|I-A0001,"Sort both rows and match the smallest item that satisfies each need, moving a finger in each row.",,Satisfy as many needs as possible with sizes by sorting both and giving each need the smallest size that is big enough.
 I-A0611,Lemonade change,problem,9,Greedy,Scheduling & Selection,D03:A1000-0611,,,,
 I-A0612,Boats to save people,problem,9,Greedy,Scheduling & Selection,D03:A1000-0612,,,,
 I-A0613,Two city scheduling,problem,9,Greedy,Scheduling & Selection,D03:A1000-0613,,,,
@@ -625,7 +625,7 @@ I-A0623,Prim greedy proof,unknown,9,Greedy,Greedy Structures & Proofs,D03:A1000-
 I-A0624,Dijkstra greedy proof,unknown,9,Greedy,Greedy Structures & Proofs,D03:A1000-0624,,,,
 I-A0625,Optimal merge pattern,unknown,9,Greedy,Greedy Structures & Proofs,D03:A1000-0625,,,,
 I-A0626,Egyptian fractions,unknown,9,Greedy,Greedy Structures & Proofs,D03:A1000-0626,,,,
-I-A0627,Greedy coin change,unknown,9,Greedy,Greedy Structures & Proofs,D03:A1000-0627,,,,
+I-A0627,Greedy coin change,technique,9,Greedy,Greedy Structures & Proofs,D03:A1000-0627,I-W0036|I-L0004|I-L0042,"Take as many of the largest coin as fit, then move to the next smaller one, which is right when the coin system allows it.",,Pay an amount with coins by always taking the largest coin that still fits; it gives the fewest coins only for some coin systems.
 I-A0628,Canonical coin systems,unknown,9,Greedy,Greedy Structures & Proofs,D03:A1000-0628,,,,
 I-A0629,Largest number greedy,unknown,9,Greedy,Greedy Structures & Proofs,D03:A1000-0629,,,,
 I-A0630,Remove K digits greedy,unknown,9,Greedy,Greedy Structures & Proofs,D03:A1000-0630,,,,

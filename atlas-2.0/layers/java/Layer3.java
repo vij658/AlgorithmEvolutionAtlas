@@ -58,7 +58,7 @@ public class Layer3 {
     public static long mostWater(int[] h) {
         long[] best = {0};
         Layer2.inward(h.length, (lo, hi) -> {
-            best[0] = Layer2.keepMax(best[0], (long) Math.min(h[lo], h[hi]) * (hi - lo));
+            best[0] = Layer2.keepMax(best[0], Layer0.multiply((long) Math.min(h[lo], h[hi]), (long) (hi - lo)));
             return Layer0.compare(h[lo], h[hi]) < 0 ? 1 : -1;               // move the shorter wall
         });
         return best[0];
@@ -1407,7 +1407,7 @@ public class Layer3 {
     public static String multiplyStrings(String a, String b) {
         int[] place = new int[a.length() + b.length()];
         for (int i = a.length() - 1; i >= 0; i--)
-            for (int j = b.length() - 1; j >= 0; j--) place[i + j + 1] += Layer0.multiply(a.charAt(i) - '0', b.charAt(j) - '0');
+            for (int j = b.length() - 1; j >= 0; j--) place[i + j + 1] += Layer0.multiply(Layer0.digitValue(a.charAt(i)), Layer0.digitValue(b.charAt(j)));
         for (int k = place.length - 1; k > 0; k--) { place[k - 1] += place[k] / 10; place[k] %= 10; }
         StringBuilder out = new StringBuilder();
         for (int d : place) if (out.length() > 0 || d != 0) out.append(d);

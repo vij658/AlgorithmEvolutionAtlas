@@ -436,7 +436,7 @@ I-A0434,Gold mine,unknown,7,Dynamic Programming,Grid DP,D03:A1000-0434,I-A0429,,
 I-A0435,Paint house,problem,7,Dynamic Programming,Grid DP,D03:A1000-0435,I-A0381,,,Paint a row of houses so no two neighbours share a colour at the least cost: each house's best cost per colour adds the cheapest other colour of the house before.
 I-A0436,Count square submatrices,unknown,7,Dynamic Programming,Grid DP,D03:A1000-0436,I-A0427,,,
 I-A0437,Longest increasing path in matrix,problem,7,Dynamic Programming,Grid DP,D03:A1000-0437,I-A0280|I-A0381,DFS from each cell with memo; strictly rising moves cannot loop so each answer is reused,,"The longest strictly rising path in a grid: a DFS from each cell with its answer remembered, since rising moves can never loop back."
-I-A0438,Largest plus sign,problem,7,Dynamic Programming,Grid DP,D03:A1000-0438,I-A0039,,,
+I-A0438,Largest plus sign,problem,7,Dynamic Programming,Grid DP,D03:A1000-0438,I-A0039,,,"The largest plus of ones in a grid: for each cell, the run of ones in each of the four directions; the plus there is limited by the shortest."
 I-A0439,Bomb enemy,problem,7,Dynamic Programming,Grid DP,D03:A1000-0439,I-A0039,,,
 I-A0440,Number of corner rectangles,problem,7,Dynamic Programming,Grid DP,D03:A1000-0440,I-A0643,,,
 I-A0441,Longest common subsequence,problem,7,Dynamic Programming,String DP,D03:A1000-0441,I-A0421|I-L0005,"the same grid fill, but a cell takes the diagonal plus one when the two letters match and otherwise the better of left and above",,"The longest run of letters that appear in both texts in the same order, not necessarily side by side: a grid of prefix pairs filled from the corner."
@@ -507,9 +507,9 @@ I-A0505,Stock with two transactions,unknown,7,Dynamic Programming,State Machine 
 I-A0506,Stock with infinite transactions,problem,7,Dynamic Programming,State Machine & Game DP,D03:A1000-0506,I-A0501,,,Most profit when you may buy and sell as often as you like: add up every rise from one day to the next.
 I-A0507,Paint house K colors,unknown,7,Dynamic Programming,State Machine & Game DP,D03:A1000-0507,I-A0435|I-A0039,keep the best and second best of the previous row so each new cell takes O(1),,
 I-A0508,Student attendance record,unknown,7,Dynamic Programming,State Machine & Game DP,D03:A1000-0508,I-A0381,,,
-I-A0509,Dice roll with constraints,unknown,7,Dynamic Programming,State Machine & Game DP,D03:A1000-0509,I-A0381,,,
+I-A0509,Dice roll with constraints,technique,7,Dynamic Programming,State Machine & Game DP,D03:A1000-0509,I-A0381,,,"Count dice sequences that meet a rule, such as reaching a target sum: a table over rolls made and the running state, adding the ways for each face."
 I-A0510,Flip game,problem,7,Dynamic Programming,State Machine & Game DP,D03:A1000-0510,I-A0514,,,"A two-player flipping game on a string of plus and minus signs: a position is won when some flip leaves the other player a lost position, remembered per string."
-I-A0511,Stone game II,problem,7,Dynamic Programming,State Machine & Game DP,D03:A1000-0511,I-A0514|I-A0021,memo on (start index; M); suffix sums give what the mover can still collect,,
+I-A0511,Stone game II,problem,7,Dynamic Programming,State Machine & Game DP,D03:A1000-0511,I-A0514|I-A0021,memo on (start index; M); suffix sums give what the mover can still collect,,"Two players take piles from the front, up to twice the most taken so far: the best haul from each place and limit, saved, using running totals of what is left."
 I-A0512,Nim game theory,idea,7,Dynamic Programming,State Machine & Game DP,D03:A1000-0512,I-L0008|I-L0020|I-L0022,"from xor zero every move makes it non-zero and from non-zero some move makes it zero, so by induction xor zero is the losing state",,"In Nim the player to move loses exactly when the xor of all pile sizes is zero, otherwise some move makes it zero."
 I-A0513,Sprague-Grundy,idea,7,Dynamic Programming,State Machine & Game DP,D03:A1000-0513,I-A0512|I-A0514,a position's value is the smallest number no move reaches; separate games combine by XOR,,"Give each game position a number, the smallest one that no move reaches; a sum of separate games is lost exactly when the xor of these numbers is zero."
 I-A0514,Minimax with memo,technique,7,Dynamic Programming,State Machine & Game DP,D03:A1000-0514,I-L0053|I-L0042|I-L0010,a position is won when some move leaves the opponent a lost position; each position is solved once and saved,,"Solve a two-player game by trying every move from a position, assuming the opponent also plays best, and saving each position's result so it is worked out once."
@@ -904,7 +904,7 @@ I-A0902,LFU cache,problem,16,Advanced Data Structures,Cache & Storage Structures
 I-A0903,Skip list ordered map,unknown,16,Advanced Data Structures,Cache & Storage Structures,D03:A1000-0903,,,,
 I-A0904,Ring buffer log,unknown,16,Advanced Data Structures,Cache & Storage Structures,D03:A1000-0904,,,,
 I-A0905,Randomized set O(1),unknown,16,Advanced Data Structures,Cache & Storage Structures,D03:A1000-0905,,,,
-I-A0906,Snapshot array versions,unknown,16,Advanced Data Structures,Cache & Storage Structures,D03:A1000-0906,,,,
+I-A0906,Snapshot array versions,structure,16,Advanced Data Structures,Cache & Storage Structures,D03:A1000-0906,I-A0654|I-A0062,"Each index keeps a list of (snapshot id, value) pairs written in order; a read binary searches its list for the last id not after the one asked.",,"An array you can snapshot cheaply: each index stores only its changes with the snapshot id, and a past read finds the last change by binary search."
 I-A0907,Token bucket limiter,unknown,16,Advanced Data Structures,Cache & Storage Structures,D03:A1000-0907,,,,
 I-A0908,Sliding window log limiter,unknown,16,Advanced Data Structures,Cache & Storage Structures,D03:A1000-0908,,,,
 I-A0909,Leaky bucket queue,unknown,16,Advanced Data Structures,Cache & Storage Structures,D03:A1000-0909,,,,
@@ -922,7 +922,7 @@ I-A0920,Geohash grid,unknown,16,Advanced Data Structures,Cache & Storage Structu
 I-A0921,Producer-consumer queue,unknown,17,Concurrency & System Design,Concurrency & Distributed Patterns,D03:A1000-0921,,,,
 I-A0922,Reader-writer lock,unknown,17,Concurrency & System Design,Concurrency & Distributed Patterns,D03:A1000-0922,,,,
 I-A0923,Dining philosophers,unknown,17,Concurrency & System Design,Concurrency & Distributed Patterns,D03:A1000-0923,,,,
-I-A0924,Bounded blocking queue,unknown,17,Concurrency & System Design,Concurrency & Distributed Patterns,D03:A1000-0924,,,,
+I-A0924,Bounded blocking queue,structure,17,Concurrency & System Design,Concurrency & Distributed Patterns,D03:A1000-0924,I-W0006|I-A0926,"A fixed-size queue guarded by two slot counts, one for free places and one for filled places, so takers and putters wait when needed.",,"A queue of fixed size shared by threads: putting waits while it is full and taking waits while it is empty, using two slot counts."
 I-A0925,Thread pool,unknown,17,Concurrency & System Design,Concurrency & Distributed Patterns,D03:A1000-0925,,,,
 I-A0926,Semaphore rate control,structure,17,Concurrency & System Design,Concurrency & Distributed Patterns,D03:A1000-0926,I-L0025|I-L0009|I-L0011,"A shared count of free slots: take one before going in, keep waiting while none are free, and give it back when done.",,"Let only a set number of workers through at once with a shared count of free slots: take one to enter, wait while it is zero, return it on the way out."
 I-A0927,Barrier synchronization,unknown,17,Concurrency & System Design,Concurrency & Distributed Patterns,D03:A1000-0927,,,,

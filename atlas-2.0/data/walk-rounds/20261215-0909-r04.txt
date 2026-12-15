@@ -1,0 +1,22 @@
+MEANS I-A0511 | Two players take piles from the front, up to twice the most taken so far: the best haul from each place and limit, saved, using running totals of what is left.
+MEANS I-A0509 | Count dice sequences that meet a rule, such as reaching a target sum: a table over rolls made and the running state, adding the ways for each face.
+KIND I-A0509 | technique
+MEANS I-A0438 | The largest plus of ones in a grid: for each cell, the run of ones in each of the four directions; the plus there is limited by the shortest.
+DECOMPOSE I-A0906 | I-A0654 I-A0062 | Each index keeps a list of (snapshot id, value) pairs written in order; a read binary searches its list for the last id not after the one asked.
+MEANS I-A0906 | An array you can snapshot cheaply: each index stores only its changes with the snapshot id, and a past read finds the last change by binary search.
+KIND I-A0906 | structure
+DECOMPOSE I-A0924 | I-W0006 I-A0926 | A fixed-size queue guarded by two slot counts, one for free places and one for filled places, so takers and putters wait when needed.
+MEANS I-A0924 | A queue of fixed size shared by threads: putting waits while it is full and taking waits while it is empty, using two slot counts.
+KIND I-A0924 | structure
+PROBLEM 1116 | I-A0926 | constraint | I-L0026 | medium | three slot counts hand the turn between the zero printer and the odd and even printers
+PROBLEM 1131 | I-L0042 | combo | I-L0002 | high | the four sign choices turn the absolute values into plain sums; for each, the gap between the max and min over the row
+PROBLEM 1138 | I-L0045 | anchor | I-L0004 | high | each letter's row and column come from its code divided by five; move up and left before down and right to avoid the short last row
+PROBLEM 1139 | I-A0438 | structure | I-A0039 | high | run lengths of ones to the left and upward per cell; try each size down from the largest, checking all four edges
+PROBLEM 1140 | I-A0511 | anchor | I-A0514 | high | the best a player can take from each place with each limit, using running totals of what remains
+PROBLEM 1144 | I-L0026 | anchor | I-L0042 | high | try lowering the even places or the odd places below their neighbours, and keep the cheaper
+PROBLEM 1146 | I-A0906 | anchor | I-A0062 | high | each index keeps its changes with snapshot ids; a read finds the last change by binary search
+PROBLEM 1155 | I-A0509 | constraint | I-L0056 | high | a table of ways to reach each sum with each number of dice, adding the ways for every face
+PROBLEM 1186 | I-A0040 | constraint | I-L0042 | high | two running bests: ending here with no deletion, and with one deletion used
+PROBLEM 1188 | I-A0924 | anchor | I-W0006 | medium | title only (premium): a queue with a free-slot count and a filled-slot count
+PROBLEM 1191 | I-A0040 | constraint | I-L0001 | high | run Kadane on two copies; if the row's total is positive, add it k minus two more times
+PROBLEM 1195 | I-A0926 | constraint | I-L0004 | medium | the four printers check the next number and hand the turn on with shared slot counts

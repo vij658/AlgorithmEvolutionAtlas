@@ -1,0 +1,14 @@
+# Session 11 round 1: tables keyed by value, runs of one letter, and updates read backward.
+BLOCK new:last-write-wins | last write wins, go backward | technique | I-L0032 I-L0043 | walk the updates from last to first and mark what is already claimed | When later updates overwrite earlier ones, walk the updates from last to first so each one fills only the places no later update has claimed.
+PROBLEM 2456 | I-A0654 | combo | I-L0042 I-L0005 | high | add each creator's views in a table and keep, per creator, the most viewed video, the smaller id winning ties; report every creator with the top total
+PROBLEM 2564 | I-A0654 | combo | I-L0034 I-L0058 | high | the wanted value is first xor second; read every substring of up to 30 bits as a number and keep its first and shortest place in a table
+PROBLEM 2568 | I-L0038 | constraint | I-A0655 I-L0008 | high | an or can only make a power of two if that power is in the row, and every other number is an or of present powers, so the answer is the smallest missing power of two
+PROBLEM 2596 | I-L0028 | structure | I-L0043 I-L0044 I-L0002 | high | record the cell of each move number, then check the start is the corner and each next cell differs by one and two in the two directions
+PROBLEM 2661 | I-L0043 | combo | I-L0044 I-L0025 I-L0012 | high | keep where each value sits, count painted cells per row and per column, and stop at the first row or column that fills
+PROBLEM 2718 | new:last-write-wins | anchor | I-L0003 I-L0043 | high | go through the queries from last to first; a row not yet claimed adds its value times the columns not yet claimed, and the same for columns
+PROBLEM 2808 | I-A0654 | combo | I-L0042 I-L0030 I-L0004 | high | list the places of each value; the time is half the largest circular gap between neighbours of that value; take the smallest over all values
+PROBLEM 2875 | I-A0009 | combo | I-L0004 I-L0030 | high | whole copies cover target div total; the remainder is found by a window over two copies of the row joined end to end
+PROBLEM 2975 | I-A0655 | combo | I-W0003 I-L0042 I-L0030 | high | put every gap between two horizontal fences, borders included, in a set; check each vertical gap against it and keep the largest common one
+PROBLEM 2981 | I-A0643 | combo | I-W0015 I-L0042 | high | count every substring made of one repeated letter by letter and length, and keep the longest that occurs at least three times
+PROBLEM 2982 | I-W0015 | combo | I-L0042 I-L0043 | high | for each letter keep its three longest runs; the answer comes from the largest run minus two, the first two runs, or the third run
+PROBLEM 3078 | I-L0044 | combo | I-L0043 I-L0012 | medium | premium, title only: try every place the pattern can sit, check digits match and letters map to digits one to one, stop at the first fit

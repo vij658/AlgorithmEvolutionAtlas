@@ -11,7 +11,7 @@ date: 2026-12-15
 
 ## The scene
 
-Next year the fair will have a lost-property desk. Its 2,000 stalls are joined by 1,999 footpaths that form a tree: from any stall to any other there is exactly one way to walk. The desk should go at the stall where the total walk is shortest, adding up the paths from every stall to the desk. The regional office wants the same answer for its 200,000 stalls, and its planners ask some cousins of the question too: which way should one-way paths point, and how long does news take to spread from each stall?
+Next year the lost-property tent becomes a desk at one of the stalls. Its 2,000 stalls are joined by 1,999 footpaths that form a tree: from any stall to any other there is exactly one way to walk. The desk should go at the stall where the total walk is shortest, adding up the paths from every stall to the desk. The regional office wants the same answer for its 200,000 stalls, and its planners ask some cousins of the question too: which way should one-way paths point, and how long does news take to spread from each stall?
 
 
 ## In hand

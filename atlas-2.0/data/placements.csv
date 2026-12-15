@@ -167,7 +167,7 @@ problem_id,idea_id,delta,also_needs,confidence,by
 305,I-A0321,constraint,,high,duet-job-3
 306,I-A0578,anchor,,high,duet-job-3
 307,I-A0884,anchor,,high,walk
-308,I-A0895,anchor,,high,duet-job-3
+308,I-A0895,anchor,,low,walk
 309,I-A0502,anchor,,high,duet-job-3
 314,I-A0188,anchor,I-A0184,low,walk
 315,I-A0109,anchor,,high,walk
@@ -546,7 +546,7 @@ problem_id,idea_id,delta,also_needs,confidence,by
 1024,I-A0388,structure,,medium,duet-job-3
 1026,I-A0261,structure,,medium,duet-job-3
 1027,I-A0390,structure,,medium,duet-job-3
-1028,I-A0182,constraint,,medium,duet-job-3
+1028,I-A0182,constraint,I-L0047,high,walk
 1031,I-A0021,combo,I-A0008|I-L0042,high,walk
 1034,I-A0266,constraint,,medium,duet-job-3
 1036,I-A0263,constraint,,medium,duet-job-3
@@ -745,7 +745,7 @@ problem_id,idea_id,delta,also_needs,confidence,by
 1368,I-A0288,structure,,high,duet-job-3
 1371,I-A0022,structure,,high,duet-job-3
 1372,I-A0225,structure,,medium,duet-job-3
-1373,I-A0203,combo,I-A0183,high,duet-job-3
+1373,I-A0203,combo,I-A0183,high,walk
 1375,I-A0039,constraint,,high,duet-job-3
 1376,I-A0292,structure,,high,duet-job-3
 1377,I-A0534,structure,,high,duet-job-3
@@ -1583,7 +1583,7 @@ problem_id,idea_id,delta,also_needs,confidence,by
 2830,I-A0605,constraint,,high,duet-job-3
 2831,I-A0009,structure,I-A0654,high,walk
 2832,I-A0149,anchor,I-A0150,medium,walk
-2836,I-A0222,structure,,medium,duet-job-3
+2836,I-A0222,structure,I-L0038,high,walk
 2838,I-A0111,combo,I-A0021,medium,duet-job-3
 2840,I-A0643,structure,,medium,duet-job-3
 2841,I-A0008,combo,I-A0643|I-L0042,high,walk
@@ -1958,7 +1958,7 @@ problem_id,idea_id,delta,also_needs,confidence,by
 3380,I-A0641,structure,,medium,duet-job-3
 3381,I-A0021,combo,I-A0024,high,duet-job-3
 3382,I-A0884,combo,I-A0111,high,duet-job-3
-3383,I-A0342,constraint,,high,duet-job-3
+3383,I-A0342,constraint,,low,walk
 3385,I-A0551,structure,,medium,duet-job-3
 3387,I-A0283,combo,I-A0161,medium,duet-job-3
 3388,I-A0683,combo,I-A0551,medium,duet-job-3
@@ -3346,3 +3346,10 @@ problem_id,idea_id,delta,also_needs,confidence,by
 3721,I-A0253,combo,I-A0021,medium,walk
 746,I-A0385,anchor,,high,walk
 2242,I-L0052,combo,I-W0036,medium,walk
+2508,I-L0052,constraint,I-A0643|I-A0655,high,walk
+2876,I-A0261,combo,I-L0053,high,walk
+3244,I-W0039,structure,,high,walk
+3385,I-A0809,combo,I-L0056,low,walk
+489,I-W0027,structure,I-A0655,low,walk
+679,I-W0027,structure,,high,walk
+968,I-A0229,anchor,,high,walk

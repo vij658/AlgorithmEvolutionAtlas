@@ -1,0 +1,23 @@
+MEANS I-A0222 | Jump up a tree in powers of two: store each node's 2^k-th ancestor, lift the deeper node to the same depth, then lift both while their ancestors differ.
+KIND I-A0222 | technique
+MEANS I-A0342 | Find the strongly connected groups of a directed graph in one DFS: track each node's lowest reachable discovery time and pop a group from the stack when a node is its own lowest.
+KIND I-A0342 | technique
+MEANS I-A0229 | The fewest cameras to watch every node of a tree: post-order, place a camera at a parent of any unwatched leaf, giving each node one of three states.
+DECOMPOSE I-A0809 | I-W0030 I-L0011 | count from 0 to 2^n minus 1; each number's set bits name the chosen items
+MEANS I-A0809 | List every subset of n items by counting from 0 to 2^n minus 1 and reading each number's bits as choices.
+KIND I-A0809 | technique
+DECOMPOSE I-A0895 | I-A0884 I-A0026 | a Fenwick tree whose boxes are themselves Fenwick trees over the columns, so a rectangle sum is four prefix sums
+MEANS I-A0895 | A two-level Fenwick tree for a grid, so a single cell change and a rectangle sum both take about log squared steps.
+KIND I-A0895 | structure
+PROBLEM 2508 | I-L0052 | constraint | I-A0643 I-A0655 | high | only 0, 2 or 4 odd-degree nodes can be fixed; try pairing them with edges not already present
+PROBLEM 2836 | I-A0222 | structure | I-L0038 | high | store each player's 2^k-th pass and the sum along it, then add up k passes by its binary digits from each start
+PROBLEM 2876 | I-A0261 | combo | I-L0053 | high | each node has one way out; find each cycle and give its nodes its length, then others get one more than their next node
+PROBLEM 3244 | I-W0039 | structure | | high | shortcuts never cross, so keep the cities still on the path in a sorted set and remove those a new road skips
+PROBLEM 3383 | I-A0342 | constraint | | low | title only (premium): group strongly connected crystals; count groups with no incoming edge and no crystal
+PROBLEM 3385 | I-A0809 | combo | I-L0056 | low | title only (premium): DP over subsets of broken locks, the strength factor set by how many are broken
+PROBLEM 308 | I-A0895 | anchor | | low | title only (premium): 2D Fenwick tree with point updates
+PROBLEM 489 | I-W0027 | structure | I-A0655 | low | title only (premium): backtracking with a fixed turn order and a set of visited cells in the robot's own coordinates
+PROBLEM 679 | I-W0027 | structure | | high | pick two numbers, combine them with each operation, recurse on the shorter list
+PROBLEM 968 | I-A0229 | anchor | | high | three states per node in post-order
+PROBLEM 1028 | I-A0182 | constraint | I-L0047 | high | read depth then value; a stack holds the current path and the new node hangs under the node at depth minus one
+PROBLEM 1373 | I-A0203 | combo | I-A0183 | high | post-order returns whether a subtree is a BST, its min, max and sum

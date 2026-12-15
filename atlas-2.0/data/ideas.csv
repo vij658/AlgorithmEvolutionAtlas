@@ -220,14 +220,14 @@ I-A0218,Closest value in BST,unknown,5,Trees,BST & Construction,D03:A1000-0218,I
 I-A0219,Flatten tree to list,unknown,5,Trees,BST & Construction,D03:A1000-0219,I-A0182,,,
 I-A0220,Convert BST to greater tree,problem,5,Trees,BST & Construction,D03:A1000-0220,I-A0181|I-A0201,"Reverse inorder visits keys from largest down, carrying a running sum",,Replace each BST value by the sum of all values not smaller: walk the tree in reverse inorder with a running total.
 I-A0221,LCA by recursion,technique,5,Trees,Tree DP & LCA,D03:A1000-0221,I-A0183,,,"The lowest common ancestor of two nodes: a node whose left and right parts each hold one of them, found by asking both children recursively."
-I-A0222,LCA by binary lifting,unknown,5,Trees,Tree DP & LCA,D03:A1000-0222,I-A0221|I-A0886,precompute ancestors at powers of two then jump both nodes up to their meeting point,,
+I-A0222,LCA by binary lifting,technique,5,Trees,Tree DP & LCA,D03:A1000-0222,I-A0221|I-A0886,precompute ancestors at powers of two then jump both nodes up to their meeting point,,"Jump up a tree in powers of two: store each node's 2^k-th ancestor, lift the deeper node to the same depth, then lift both while their ancestors differ."
 I-A0223,LCA by Euler tour and RMQ,unknown,5,Trees,Tree DP & LCA,D03:A1000-0223,I-A0237|I-A0886,in the tour the common ancestor is the shallowest node between the two first visits,,
 I-A0224,House robber III,problem,5,Trees,Tree DP & LCA,D03:A1000-0224,I-A0383|I-A0183,"Each node returns its best total with and without itself robbed, combined bottom-up",,
 I-A0225,Longest univalue path,problem,5,Trees,Tree DP & LCA,D03:A1000-0225,I-A0193,,,
 I-A0226,Tree diameter by two BFS,technique,5,Trees,Tree DP & LCA,D03:A1000-0226,I-A0193|I-A0277,the farthest node from any start is one end of a longest path so a second search measures it,,"The longest path in a tree: BFS from any node to the farthest node, then BFS from there; the second distance is the diameter."
 I-A0227,Count good nodes,technique,5,Trees,Tree DP & LCA,D03:A1000-0227,I-A0182,,,Count the nodes that are at least as large as every node on the path above them: carry the largest value so far down the tree.
 I-A0228,Sum root-to-leaf numbers,problem,5,Trees,Tree DP & LCA,D03:A1000-0228,I-A0198,,,
-I-A0229,Binary tree cameras,problem,5,Trees,Tree DP & LCA,D03:A1000-0229,I-A0224,,,
+I-A0229,Binary tree cameras,problem,5,Trees,Tree DP & LCA,D03:A1000-0229,I-A0224,,,"The fewest cameras to watch every node of a tree: post-order, place a camera at a parent of any unwatched leaf, giving each node one of three states."
 I-A0230,Distribute coins in tree,problem,5,Trees,Tree DP & LCA,D03:A1000-0230,I-A0183,,,"The fewest moves to give every node one coin: each subtree passes up its extra or missing coins, and every coin crossing an edge is one move."
 I-A0231,Subtree sums with rerooting,unknown,5,Trees,Tree DP & LCA,D03:A1000-0231,I-A0183|I-A0182,one bottom-up pass collects subtree totals and one top-down pass shifts the root to each child,,
 I-A0232,Sum of distances in tree,problem,5,Trees,Tree DP & LCA,D03:A1000-0232,I-A0231,,,
@@ -340,7 +340,7 @@ I-A0338,Union-find with rollback,structure,6,Graphs,Union-Find & Spanning Trees,
 I-A0339,Largest component by common factor,unknown,6,Graphs,Union-Find & Spanning Trees,D03:A1000-0339,I-A0321|I-A0747,"Union each number with its prime factors, then measure the largest set",,
 I-A0340,Swim via union-find,unknown,6,Graphs,Union-Find & Spanning Trees,D03:A1000-0340,I-A0321,,,
 I-A0341,Kosaraju SCC,unknown,6,Graphs,SCC & Network Flow,D03:A1000-0341,I-A0302,,,
-I-A0342,Tarjan SCC,unknown,6,Graphs,SCC & Network Flow,D03:A1000-0342,I-A0335,,,
+I-A0342,Tarjan SCC,technique,6,Graphs,SCC & Network Flow,D03:A1000-0342,I-A0335,,,Find the strongly connected groups of a directed graph in one DFS: track each node's lowest reachable discovery time and pop a group from the stack when a node is its own lowest.
 I-A0343,2-SAT,unknown,6,Graphs,SCC & Network Flow,D03:A1000-0343,I-A0341|I-A0318,each clause becomes two implications; a variable and its negation in one component means no answer and otherwise components are assigned in reverse topological order,,
 I-A0344,Ford-Fulkerson,unknown,6,Graphs,SCC & Network Flow,D03:A1000-0344,I-A0271,,,
 I-A0345,Edmonds-Karp,unknown,6,Graphs,SCC & Network Flow,D03:A1000-0345,I-A0344|I-A0277,"Always augment along a shortest residual path found by BFS, which bounds the rounds",,
@@ -807,7 +807,7 @@ I-A0805,Single number III,problem,13,Bit Manipulation,Bit Tricks,D03:A1000-0805,
 I-A0806,Missing number via XOR,unknown,13,Bit Manipulation,Bit Tricks,D03:A1000-0806,,,,
 I-A0807,Reverse bits,problem,13,Bit Manipulation,Bit Tricks,D03:A1000-0807,,,,
 I-A0808,Hamming distance,problem,13,Bit Manipulation,Bit Tricks,D03:A1000-0808,,,,
-I-A0809,Subsets via bitmask,unknown,13,Bit Manipulation,Bit Tricks,D03:A1000-0809,,,,
+I-A0809,Subsets via bitmask,technique,13,Bit Manipulation,Bit Tricks,D03:A1000-0809,I-W0030|I-L0011,count from 0 to 2^n minus 1; each number's set bits name the chosen items,,List every subset of n items by counting from 0 to 2^n minus 1 and reading each number's bits as choices.
 I-A0810,Gray code via bits,unknown,13,Bit Manipulation,Bit Tricks,D03:A1000-0810,,,,
 I-A0811,Swap without temp,unknown,13,Bit Manipulation,Bit Tricks,D03:A1000-0811,,,,
 I-A0812,Bitwise AND of range,unknown,13,Bit Manipulation,Bit Tricks,D03:A1000-0812,,,,
@@ -893,7 +893,7 @@ I-A0891,Persistent segment tree versions,unknown,16,Advanced Data Structures,Ran
 I-A0892,Segment tree beats,unknown,16,Advanced Data Structures,Range Query Structures,D03:A1000-0892,,,,
 I-A0893,Dynamic segment tree,unknown,16,Advanced Data Structures,Range Query Structures,D03:A1000-0893,,,,
 I-A0894,Disjoint sparse table,unknown,16,Advanced Data Structures,Range Query Structures,D03:A1000-0894,,,,
-I-A0895,2D binary indexed tree,unknown,16,Advanced Data Structures,Range Query Structures,D03:A1000-0895,,,,
+I-A0895,2D binary indexed tree,structure,16,Advanced Data Structures,Range Query Structures,D03:A1000-0895,I-A0884|I-A0026,"a Fenwick tree whose boxes are themselves Fenwick trees over the columns, so a rectangle sum is four prefix sums",,"A two-level Fenwick tree for a grid, so a single cell change and a rectangle sum both take about log squared steps."
 I-A0896,Interval tree stabbing query,unknown,16,Advanced Data Structures,Range Query Structures,D03:A1000-0896,,,,
 I-A0897,Range tree,unknown,16,Advanced Data Structures,Range Query Structures,D03:A1000-0897,,,,
 I-A0898,Offline queries with BIT,unknown,16,Advanced Data Structures,Range Query Structures,D03:A1000-0898,,,,

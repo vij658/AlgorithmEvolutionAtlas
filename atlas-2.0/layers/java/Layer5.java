@@ -1144,6 +1144,684 @@ public class Layer5 {
         }
         return best;
     }
+
+    // ---------------------------------------------------------------- tables that remember
+
+    // @block I-A0361 Hamiltonian path DP
+    // can[mask][v] says some path visits exactly the nodes in mask and stops at v. Grow every such path by one
+    // edge to a node not yet in its mask; a path exists when the full mask is reached at any node.
+    public static boolean hamiltonianPath(int n, int[][] edges) {
+        if (n == 0) return true;
+        boolean[][] adj = new boolean[n][n];
+        for (int[] e : edges) { adj[e[0]][e[1]] = true; adj[e[1]][e[0]] = true; }
+        boolean[][] can = new boolean[1 << n][n];
+        for (int v = 0; v < n; v++) can[1 << v][v] = true;
+        Layer2.eachSubset(n, mask -> {
+            for (int v = 0; v < n; v++) if (can[mask][v])
+                for (int w = 0; w < n; w++) if (adj[v][w] && (mask >> w & 1) == 0) can[mask | 1 << w][w] = true;
+        });
+        for (int v = 0; v < n; v++) if (can[(1 << n) - 1][v]) return true;
+        return false;
+    }
+    // The same question asked top down: from (mask, v), can the rest be visited? Remembered per state.
+    public static boolean hamiltonianByMemo(int n, int[][] edges) {
+        if (n == 0) return true;
+        boolean[][] adj = new boolean[n][n];
+        for (int[] e : edges) { adj[e[0]][e[1]] = true; adj[e[1]][e[0]] = true; }
+        int full = (1 << n) - 1;
+        for (int s = 0; s < n; s++) {
+            long ok = Layer3.memoized((long) (1 << s) * n + s, (st, self) -> {
+                int mask = (int) (st / n), v = (int) (st % n);
+                if (mask == full) return 1L;
+                for (int w = 0; w < n; w++) if (adj[v][w] && (mask >> w & 1) == 0 && self.applyAsLong((long) (mask | 1 << w) * n + w) == 1) return 1L;
+                return 0L;
+            });
+            if (ok == 1) return true;
+        }
+        return false;
+    }
+
+    // @block I-A0382 Climbing stairs
+    // Steps of one or two: the ways to reach stair n are the ways to reach n-1 and n-2, which is Fibonacci shifted by one.
+    public static long climbWays(int n) { return Layer4.fibMemo(n + 1); }
+    // With steps of 1 up to maxStep, the same table sums the last maxStep boxes.
+    public static long climbWaysUpTo(int n, int maxStep) {
+        return Layer3.tabulate(n, (box, i) -> { if (i == 0) return 1L; long s = 0; for (int t = 1; t <= maxStep && t <= i; t++) s += box[i - t]; return s; })[n];
+    }
+
+    // @block I-A0387 Jump game DP
+    // A place is reachable when some reachable place to its left can jump at least that far.
+    public static boolean[] reachablePlaces(int[] jump) {
+        int n = jump.length;
+        boolean[] r = new boolean[n];
+        if (n > 0) r[0] = true;
+        for (int i = 1; i < n; i++) for (int j = 0; j < i && !r[i]; j++) if (r[j] && j + jump[j] >= i) r[i] = true;
+        return r;
+    }
+    public static boolean canReachEnd(int[] jump) { return jump.length == 0 || Layer5.reachablePlaces(jump)[jump.length - 1]; }
+
+    // @block I-A0390 Longest increasing subsequence O(n^2)
+    // best[i] is the longest rising run of picks that ends with a[i]: one more than the best earlier smaller end.
+    public static int[] risingEndingAt(int[] a) {
+        int[] best = new int[a.length];
+        for (int i = 0; i < a.length; i++) { best[i] = 1; for (int j = 0; j < i; j++) if (a[j] < a[i]) best[i] = Math.max(best[i], best[j] + 1); }
+        return best;
+    }
+    public static int longestRising(int[] a) { int[] b = Layer5.risingEndingAt(a); return a.length == 0 ? 0 : (int) Layer2.maxOf(a.length, i -> b[i]); }
+
+    // @block I-A0395 Word break
+    // ok[i] says the first i letters can be cut into words: some cut j before i has ok[j] and s[j..i) in the set.
+    public static boolean wordBreak(String s, String... words) {
+        Layer4.KeySet set = new Layer4.KeySet();
+        for (String w : words) set.add(w);
+        long[] ok = Layer3.tabulate(s.length(), (box, i) -> {
+            if (i == 0) return 1L;
+            for (int j = 0; j < i; j++) if (box[j] == 1 && set.contains(s.substring(j, i))) return 1L;
+            return 0L;
+        });
+        return ok[s.length()] == 1;
+    }
+    // Counting the cuts instead of asking whether one exists: add where the boolean table said or.
+    public static long wordBreakCount(String s, String... words) {
+        Layer4.KeySet set = new Layer4.KeySet();
+        for (String w : words) set.add(w);
+        return Layer3.tabulate(s.length(), (box, i) -> {
+            if (i == 0) return 1L;
+            long ways = 0;
+            for (int j = 0; j < i; j++) if (set.contains(s.substring(j, i))) ways += box[j];
+            return ways;
+        })[s.length()];
+    }
+
+    // @block I-A0397 Integer break
+    // The table tries every first part j and keeps either j or its own best split for each side.
+    public static long integerBreak(int n) {
+        return Layer3.tabulate(n, (box, i) -> {
+            long best = 0;
+            for (int j = 1; j < i; j++) best = Layer2.keepMax(best, Math.max(j, box[j]) * Math.max(i - j, box[i - j]));
+            return best;
+        })[n];
+    }
+    // The table's answer has a shape: threes, with a four or a two at the end.
+    public static long integerBreakByThrees(int n) {
+        if (n <= 3) return n - 1;
+        long p = 1;
+        while (n > 4) { p *= 3; n -= 3; }
+        return p * n;
+    }
+
+    // @block I-A0399 Tribonacci
+    // Keep the last three and roll them forward, as Fibonacci kept two.
+    public static long tribonacci(int n) {
+        long a = 0, b = 1, c = 1;
+        if (n == 0) return 0;
+        for (int i = 3; i <= n; i++) { long d = a + b + c; a = b; b = c; c = d; }
+        return n < 3 ? 1 : c;
+    }
+    public static long tribonacciMemo(int n) {
+        return Layer3.memoized(n, (k, self) -> k == 0 ? 0L : k <= 2 ? 1L : self.applyAsLong(k - 1) + self.applyAsLong(k - 2) + self.applyAsLong(k - 3));
+    }
+
+    // @block I-A0402 Unbounded knapsack
+    // Fill capacities from small to large; a box may add an item on top of a box that already holds that item.
+    public static long unboundedKnapsack(int[] weight, int[] value, int room) {
+        long[] best = new long[room + 1];
+        for (int c = 1; c <= room; c++) for (int i = 0; i < weight.length; i++) if (weight[i] <= c) best[c] = Layer2.keepMax(best[c], best[c - weight[i]] + value[i]);
+        return best[room];
+    }
+    // Ways to make an amount from coins when order does not matter: coins outside, amounts inside.
+    public static long coinWays(int[] coins, int amount) {
+        long[] ways = new long[amount + 1];
+        ways[0] = 1;
+        for (int c : coins) for (int x = c; x <= amount; x++) ways[x] += ways[x - c];
+        return ways[amount];
+    }
+    // Fewest coins for an amount, or -1: the unbounded table with minimum in place of maximum.
+    public static int fewestCoins(int[] coins, int amount) {
+        int[] best = new int[amount + 1];
+        Arrays.fill(best, Integer.MAX_VALUE);
+        best[0] = 0;
+        for (int x = 1; x <= amount; x++) for (int c : coins) if (c <= x && best[x - c] != Integer.MAX_VALUE) best[x] = Math.min(best[x], best[x - c] + 1);
+        return best[amount] == Integer.MAX_VALUE ? -1 : best[amount];
+    }
+
+    // @block I-A0404 Subset sum
+    // The 0/1 knapsack table with yes-or-no boxes answers whether some numbers make the target exactly.
+    public static boolean subsetSum(int[] a, int target) { return target >= 0 && Layer4.subsetSumReachable(a, target)[target]; }
+    public static boolean canSplitEqually(int[] a) { long s = 0; for (int x : a) s += x; return s % 2 == 0 && Layer5.subsetSum(a, (int) (s / 2)); }
+    // Signs on every number to reach a target: the plus group must sum to (total + target) / 2. Count those groups.
+    public static long signWays(int[] a, int target) {
+        long s = 0;
+        for (int x : a) s += x;
+        if (Math.abs(target) > s || (s + target) % 2 != 0) return 0;
+        int want = (int) ((s + target) / 2);
+        long[] ways = new long[want + 1];
+        ways[0] = 1;
+        for (int x : a) for (int t = want; t >= x; t--) ways[t] += ways[t - x];
+        return ways[want];
+    }
+
+    // @block I-A0408 Multi-dimensional knapsack
+    // Two limits at once: the table has an axis for each, walked downward on both so each item is used once.
+    public static long knapsack2D(int[] w1, int[] w2, int[] value, int room1, int room2) {
+        long[][] best = new long[room1 + 1][room2 + 1];
+        for (int i = 0; i < value.length; i++)
+            for (int a = room1; a >= w1[i]; a--) for (int b = room2; b >= w2[i]; b--)
+                best[a][b] = Layer2.keepMax(best[a][b], best[a - w1[i]][b - w2[i]] + value[i]);
+        return best[room1][room2];
+    }
+    // Most strings that fit in a budget of zeros and ones: each string costs its zeros and its ones and is worth one.
+    public static long mostStrings(int zeros, int ones, String... strs) {
+        int[] z = new int[strs.length], o = new int[strs.length], v = new int[strs.length];
+        for (int i = 0; i < strs.length; i++) { for (char ch : strs[i].toCharArray()) if (ch == '0') z[i]++; else o[i]++; v[i] = 1; }
+        return Layer5.knapsack2D(z, o, v, zeros, ones);
+    }
+    public static boolean flatSecondLimitIsKnapsack(int[] w, int[] v, int room) { return Layer5.knapsack2D(w, new int[w.length], v, room, 0) == Layer4.knapsackTable(w, v, room); }
+
+    // @block I-A0409 Group knapsack
+    // groups[g] lists choices {weight, value}; for each group, every capacity tries each choice against the table
+    // of the groups before it, so at most one choice per group is taken.
+    public static long groupKnapsack(int[][][] groups, int room) {
+        long[] best = new long[room + 1];
+        for (int[][] g : groups) {
+            long[] next = best.clone();
+            for (int c = 0; c <= room; c++) for (int[] ch : g) if (ch[0] <= c) next[c] = Layer2.keepMax(next[c], best[c - ch[0]] + ch[1]);
+            best = next;
+        }
+        return best[room];
+    }
+    public static boolean singleChoiceGroupsAreKnapsack(int[] w, int[] v, int room) {
+        int[][][] groups = new int[w.length][][];
+        for (int i = 0; i < w.length; i++) groups[i] = new int[][]{{w[i], v[i]}};
+        return Layer5.groupKnapsack(groups, room) == Layer4.knapsackTable(w, v, room);
+    }
+
+    // @block I-A0435 Paint house
+    // Each house's cost for a colour adds the cheapest other colour of the house before.
+    public static long paintHouses(int[][] cost) {
+        if (cost.length == 0) return 0;
+        int k = cost[0].length;
+        long[] prev = new long[k];
+        for (int[] house : cost) {
+            long[] cur = new long[k];
+            for (int c = 0; c < k; c++) { long best = Long.MAX_VALUE; for (int d = 0; d < k; d++) if (d != c || k == 1) best = Layer2.keepMin(best, prev[d]); cur[c] = house[c] + best; }
+            prev = cur;
+        }
+        long[] last = prev;
+        return Layer2.minOf(k, i -> last[i]);
+    }
+
+    // @block I-A0445 Longest palindromic substring DP
+    // pal[i][j] is true when s[i..j] reads the same both ways: its ends match and the inside does. Fill by length.
+    public static boolean[][] palindromeTable(String s) {
+        int n = s.length();
+        boolean[][] pal = new boolean[n][n];
+        for (int len = 1; len <= n; len++) for (int i = 0; i + len - 1 < n; i++) {
+            int j = i + len - 1;
+            pal[i][j] = s.charAt(i) == s.charAt(j) && (len <= 2 || pal[i + 1][j - 1]);
+        }
+        return pal;
+    }
+    public static String longestPalindromeByTable(String s) {
+        boolean[][] pal = Layer5.palindromeTable(s);
+        int bi = 0, bj = -1;
+        for (int i = 0; i < s.length(); i++) for (int j = i; j < s.length(); j++) if (pal[i][j] && j - i > bj - bi) { bi = i; bj = j; }
+        return s.substring(bi, bj + 1);
+    }
+    public static boolean tableAgreesWithPlain(String s) {
+        boolean[][] pal = Layer5.palindromeTable(s);
+        for (int i = 0; i < s.length(); i++) for (int j = i; j < s.length(); j++) if (pal[i][j] != Layer3.plainPalindrome(s, i, j)) return false;
+        return true;
+    }
+
+    // @block I-A0461 Matrix chain multiplication
+    // dims has one more entry than there are matrices. cost[i][j] tries every last split k between them.
+    public static long matrixChain(int[] dims) {
+        int m = dims.length - 1;
+        if (m <= 1) return 0;
+        long[][] cost = new long[m][m];
+        for (int len = 2; len <= m; len++) for (int i = 0; i + len - 1 < m; i++) {
+            int j = i + len - 1;
+            cost[i][j] = Long.MAX_VALUE;
+            for (int k = i; k < j; k++) cost[i][j] = Layer2.keepMin(cost[i][j], cost[i][k] + cost[k + 1][j] + (long) dims[i] * dims[k + 1] * dims[j + 1]);
+        }
+        return cost[0][m - 1];
+    }
+    public static long matrixChainByMemo(int[] dims) {
+        int m = dims.length - 1;
+        if (m <= 1) return 0;
+        return Layer3.memoized((long) m - 1, (st, self) -> {
+            int i = (int) (st / m), j = (int) (st % m);
+            if (i == j) return 0L;
+            long best = Long.MAX_VALUE;
+            for (int k = i; k < j; k++) best = Layer2.keepMin(best, self.applyAsLong((long) i * m + k) + self.applyAsLong((long) (k + 1) * m + j) + (long) dims[i] * dims[k + 1] * dims[j + 1]);
+            return best;
+        });
+    }
+
+    // @block I-A0476 Egg drop
+    // From (eggs, floors), try each first floor: the egg breaks (fewer eggs, floors below) or not (floors above).
+    // Take the worse outcome, then the best first floor.
+    public static long eggDrop(int eggs, int floors) {
+        int f1 = floors + 1;
+        return Layer3.memoized((long) eggs * f1 + floors, (st, self) -> {
+            int e = (int) (st / f1), f = (int) (st % f1);
+            if (f == 0) return 0L;
+            if (e == 1) return (long) f;
+            long best = Long.MAX_VALUE;
+            for (int x = 1; x <= f; x++) best = Layer2.keepMin(best, 1 + Math.max(self.applyAsLong((long) (e - 1) * f1 + x - 1), self.applyAsLong((long) e * f1 + f - x)));
+            return best;
+        });
+    }
+    // Turned around: with m drops and e eggs, the most floors one can settle is reach(m-1, e-1) + reach(m-1, e) + 1.
+    public static long eggDropByMoves(int eggs, int floors) {
+        long[] reach = new long[eggs + 1];
+        long m = 0;
+        while (reach[eggs] < floors) { m++; for (int e = eggs; e >= 1; e--) reach[e] = reach[e] + reach[e - 1] + 1; }
+        return m;
+    }
+
+    // @block I-A0483 Assign tasks to workers
+    // Workers are placed in order; the mask of tasks already taken says which worker is next (its bit count).
+    public static long assignTasks(int[][] cost) {
+        int n = cost.length;
+        if (n == 0) return 0;
+        int full = (1 << n) - 1;
+        return Layer3.memoized(0, (mask, self) -> {
+            int m = (int) (long) mask;
+            if (m == full) return 0L;
+            int worker = Integer.bitCount(m);
+            long best = Long.MAX_VALUE;
+            for (int t = 0; t < n; t++) if ((m >> t & 1) == 0) best = Layer2.keepMin(best, cost[worker][t] + self.applyAsLong(m | 1 << t));
+            return best;
+        });
+    }
+
+    // @block I-A0492 Ways to wear different hats
+    // Go hat by hat; ways[mask] counts the ways the people in mask already wear different hats they like.
+    public static long hatWays(int[][] likes) {
+        int n = likes.length, hats = 0;
+        for (int[] l : likes) for (int h : l) hats = Math.max(hats, h);
+        List<List<Integer>> wearers = new ArrayList<>();
+        for (int h = 0; h <= hats; h++) wearers.add(new ArrayList<>());
+        for (int p = 0; p < n; p++) for (int h : likes[p]) wearers.get(h).add(p);
+        long[] ways = new long[1 << n];
+        ways[0] = 1;
+        for (int h = 0; h <= hats; h++) {
+            long[] next = ways.clone();
+            for (int mask = 0; mask < (1 << n); mask++) if (ways[mask] != 0)
+                for (int p : wearers.get(h)) if ((mask >> p & 1) == 0) next[mask | 1 << p] = Layer1.addMod(next[mask | 1 << p], ways[mask], Layer1.MOD);
+            ways = next;
+        }
+        return ways[(1 << n) - 1];
+    }
+
+    // @block I-A0498 Sum over subsets (SOS DP)
+    // Fold in one bit at a time: after bit b, g[mask] sums f over submasks that differ from mask only in bits up to b.
+    public static long[] subsetTotals(long[] f, int bits) {
+        long[] g = f.clone();
+        for (int b = 0; b < bits; b++) for (int mask = 0; mask < (1 << bits); mask++) if ((mask >> b & 1) == 1) g[mask] += g[mask ^ 1 << b];
+        return g;
+    }
+    public static long[] subsetTotalsSlow(long[] f, int bits) {
+        long[] g = new long[1 << bits];
+        for (int mask = 0; mask < (1 << bits); mask++) { int m = mask; Layer3.eachSubmask(m, sub -> g[m] += f[sub]); }
+        return g;
+    }
+
+    // @block I-A0505 Stock with two transactions
+    // Four running bests: after the first buy, first sell, second buy and second sell.
+    public static long bestTwoTrades(int[] price) {
+        long buy1 = Long.MIN_VALUE / 4, sell1 = 0, buy2 = Long.MIN_VALUE / 4, sell2 = 0;
+        for (int p : price) { buy1 = Math.max(buy1, -p); sell1 = Math.max(sell1, buy1 + p); buy2 = Math.max(buy2, sell1 - p); sell2 = Math.max(sell2, buy2 + p); }
+        return sell2;
+    }
+    // The slow check: split the days at every point and take the best single trade on each side.
+    public static long bestTwoTradesBySplit(int[] price) {
+        long best = 0;
+        for (int k = 0; k <= price.length; k++) best = Layer2.keepMax(best, Layer4.bestSingleTrade(Arrays.copyOfRange(price, 0, k)) + Layer4.bestSingleTrade(Arrays.copyOfRange(price, k, price.length)));
+        return best;
+    }
+
+    // @block I-A0506 Stock with infinite transactions
+    // Every rise from one day to the next is a trade worth taking.
+    public static long bestManyTrades(int[] price) { long s = 0; for (int i = 1; i < price.length; i++) s += Math.max(0, price[i] - price[i - 1]); return s; }
+    // With a fee per trade the rises no longer add; keep the best cash and the best holding instead.
+    public static long bestManyTradesWithFee(int[] price, int fee) {
+        long cash = 0, hold = Long.MIN_VALUE / 4;
+        for (int p : price) { long c = Math.max(cash, hold + p - fee); hold = Math.max(hold, cash - p); cash = c; }
+        return cash;
+    }
+
+    // @block I-A0508 Student attendance record
+    // State: absences so far (0 or 1) and the current late run (0 to 2). Each day adds P, A or L.
+    public static long attendanceRecords(int n) {
+        long[][] ways = new long[2][3];
+        ways[0][0] = 1;
+        for (int day = 0; day < n; day++) {
+            long[][] next = new long[2][3];
+            for (int a = 0; a < 2; a++) for (int l = 0; l < 3; l++) {
+                long w = ways[a][l];
+                if (w == 0) continue;
+                next[a][0] = Layer1.addMod(next[a][0], w, Layer1.MOD);
+                if (a == 0) next[1][0] = Layer1.addMod(next[1][0], w, Layer1.MOD);
+                if (l < 2) next[a][l + 1] = Layer1.addMod(next[a][l + 1], w, Layer1.MOD);
+            }
+            ways = next;
+        }
+        long total = 0;
+        for (long[] row : ways) for (long w : row) total = Layer1.addMod(total, w, Layer1.MOD);
+        return total;
+    }
+    public static long attendanceSlow(int n) {
+        long count = 0;
+        int all = 1;
+        for (int i = 0; i < n; i++) all *= 3;
+        for (int code = 0; code < all; code++) {
+            String rec = "";
+            for (int i = 0, c = code; i < n; i++, c /= 3) rec += "PAL".charAt(c % 3);
+            if (rec.indexOf('A') == rec.lastIndexOf('A') && !rec.contains("LLL")) count++;
+        }
+        return count;
+    }
+
+    // @block I-A0509 Dice roll with constraints
+    // ways[s] after r rolls counts the sequences that total s; each roll adds the ways for each face.
+    public static long diceWays(int dice, int faces, int target) {
+        long[] ways = new long[target + 1];
+        ways[0] = 1;
+        for (int r = 0; r < dice; r++) {
+            long[] next = new long[target + 1];
+            for (int s = 0; s <= target; s++) if (ways[s] != 0) for (int f = 1; f <= faces && s + f <= target; f++) next[s + f] = Layer1.addMod(next[s + f], ways[s], Layer1.MOD);
+            ways = next;
+        }
+        return ways[target];
+    }
+
+    // @block I-A0510 Flip game
+    // A move turns two neighbouring plus signs into minus signs. A position is won when some move leaves a lost one.
+    public static List<String> flipMoves(String s) {
+        List<String> out = new ArrayList<>();
+        for (int i = 0; i + 1 < s.length(); i++) if (s.charAt(i) == '+' && s.charAt(i + 1) == '+') out.add(s.substring(0, i) + "--" + s.substring(i + 2));
+        return out;
+    }
+    public static boolean canWinFlip(String s) { return Layer5.flipWins(s, new HashMap<>()); }
+    public static boolean flipWins(String s, Map<String, Boolean> seen) {
+        Boolean known = seen.get(s);
+        if (known != null) return known;
+        boolean win = false;
+        for (String next : Layer5.flipMoves(s)) if (!Layer5.flipWins(next, seen)) { win = true; break; }
+        seen.put(s, win);
+        return win;
+    }
+
+    // @block I-A0511 Stone game II
+    // From place i with limit m the mover takes x piles (1 to 2m); what the mover collects is what is left minus
+    // the best the other player then collects. The running totals of what is left come from the prefix sums.
+    public static long stoneGameII(int[] piles) {
+        int n = piles.length;
+        if (n == 0) return 0;
+        long[] pre = Layer3.prefix(piles);
+        long total = pre[n];
+        int w = n + 1;
+        return Layer3.memoized(1, (st, self) -> {
+            int i = (int) (st / w), m = (int) (st % w);
+            long left = total - pre[i];
+            if (i + 2 * m >= n) return left;
+            long best = 0;
+            for (int x = 1; x <= 2 * m; x++) best = Layer2.keepMax(best, left - self.applyAsLong((long) (i + x) * w + Math.min(n, Math.max(m, x))));
+            return best;
+        });
+    }
+
+    // @block I-A0513 Sprague-Grundy
+    // A position's value is the smallest number no move reaches (the mex). For a heap where any of the given
+    // amounts may be taken, fill the values upward.
+    public static int[] grundyTable(int max, int... moves) {
+        int[] g = new int[max + 1];
+        for (int x = 1; x <= max; x++) {
+            boolean[] seen = new boolean[moves.length + 2];
+            for (int m : moves) if (m <= x && g[x - m] < seen.length) seen[g[x - m]] = true;
+            int v = 0;
+            while (seen[v]) v++;
+            g[x] = v;
+        }
+        return g;
+    }
+    // A sum of separate heaps is lost for the mover exactly when the values xor to zero.
+    public static boolean sumOfGamesWins(int[] heaps, int... moves) {
+        int max = 0;
+        for (int h : heaps) max = Math.max(max, h);
+        int[] g = Layer5.grundyTable(max, moves);
+        int x = 0;
+        for (int h : heaps) x ^= g[h];
+        return x != 0;
+    }
+    // When any amount may be taken, each heap's value is its size, and the rule is plain Nim.
+    public static boolean anyAmountIsNim(int[] heaps) {
+        int max = 0;
+        for (int h : heaps) max = Math.max(max, h);
+        int[] all = new int[max];
+        for (int i = 0; i < max; i++) all[i] = i + 1;
+        return Layer5.sumOfGamesWins(heaps, all) == Layer1.nimMoverWins(heaps);
+    }
+    // Taking one to three stones, the values cycle 0,1,2,3, which agrees with the layer-4 memo.
+    public static boolean oneToThreeAgrees(int max) {
+        int[] g = Layer5.grundyTable(max, 1, 2, 3);
+        for (int x = 0; x <= max; x++) if ((g[x] != 0) != Layer4.wins(x)) return false;
+        return true;
+    }
+
+    // @block I-A0520 Divisor game
+    // The mover takes away a proper divisor x of n (0 < x < n). Remember who wins from each n.
+    public static boolean divisorGameWins(int n) {
+        return Layer3.memoized(n, (k, self) -> {
+            for (int x = 1; x < k; x++) if (k % x == 0 && self.applyAsLong(k - x) == 0) return 1L;
+            return 0L;
+        }) == 1;
+    }
+    public static boolean evenWins(int upTo) {
+        for (int n = 1; n <= upTo; n++) if (Layer5.divisorGameWins(n) != (n % 2 == 0)) return false;
+        return true;
+    }
+
+    // @block I-A0522 Digit DP
+    // Count numbers 0..limit whose digits drive a small machine to an accepted state. Fill digits from the left,
+    // remembering (place, state, still equal to the limit). step returns the next state or -1 to reject.
+    public static long countUpTo(long limit, int states, int start, IntBinaryOperator step, IntPredicate accept) {
+        if (limit < 0) return 0;
+        String s = Long.toString(limit);
+        int len = s.length();
+        return Layer3.memoized(((long) start) * 2 + 1, (st, self) -> {
+            int tight = (int) (st % 2);
+            long rest = st / 2;
+            int state = (int) (rest % states), pos = (int) (rest / states);
+            if (pos == len) return accept.test(state) ? 1L : 0L;
+            int top = tight == 1 ? s.charAt(pos) - '0' : 9;
+            long total = 0;
+            for (int d = 0; d <= top; d++) {
+                int nx = step.applyAsInt(state, d);
+                if (nx < 0) continue;
+                total += self.applyAsLong(((long) (pos + 1) * states + nx) * 2 + (tight == 1 && d == top ? 1 : 0));
+            }
+            return total;
+        });
+    }
+    public static long countWithDigitSum(long limit, int sum) { return Layer5.countUpTo(limit, sum + 2, 0, (st, d) -> Math.min(st + d, sum + 1), st -> st == sum); }
+    public static long countWithDigitSumSlow(long limit, int sum) {
+        long c = 0;
+        for (long x = 0; x <= limit; x++) { long s = 0; for (long y = x; y > 0; y /= 10) s += y % 10; if (s == sum) c++; }
+        return c;
+    }
+    // Numbers up to limit with no digit 4: the machine has one state and rejects the digit.
+    public static long countWithoutFour(long limit) { return Layer5.countUpTo(limit, 1, 0, (st, d) -> d == 4 ? -1 : 0, st -> true); }
+
+    // @block I-A0527 Catalan counting
+    // c[n] adds, for each size k of the first block, c[k] ways inside it times c[n-1-k] ways for the rest.
+    public static long[] catalan(int n) {
+        long[] c = new long[n + 1];
+        c[0] = 1;
+        for (int m = 1; m <= n; m++) for (int k = 0; k < m; k++) c[m] += c[k] * c[m - 1 - k];
+        return c;
+    }
+    public static boolean catalanAgreesWithChoose(int n) {
+        long[] c = Layer5.catalan(n);
+        for (int k = 0; k <= n; k++) if (c[k] != Layer4.choose(2 * k, k) / (k + 1)) return false;
+        return true;
+    }
+
+    // @block I-A0528 Stirling numbers
+    // s[n][k]: the last item joins one of the k groups already made, or starts a group of its own.
+    public static long[][] stirlingSecond(int n) {
+        long[][] s = new long[n + 1][n + 1];
+        s[0][0] = 1;
+        for (int i = 1; i <= n; i++) for (int k = 1; k <= i; k++) s[i][k] = k * s[i - 1][k] + s[i - 1][k - 1];
+        return s;
+    }
+    // Every map from n items onto k labels is counted once by which labels it hits and how it splits the items.
+    public static boolean surjectionsAgree(int n, int k) {
+        long[][] s = Layer5.stirlingSecond(n);
+        long sum = 0;
+        for (int j = 0; j <= Math.min(n, k); j++) sum += Layer4.choose(k, j) * Layer2.factorial(j) * s[n][j];
+        long power = 1;
+        for (int i = 0; i < n; i++) power *= k;
+        return sum == power;
+    }
+
+    // @block I-A0530 Derangements
+    // The first item goes to one of n-1 places; that item either swaps back or does not.
+    public static long derangements(int n) {
+        long a = 1, b = 0;
+        if (n == 0) return 1;
+        for (int i = 2; i <= n; i++) { long c = (i - 1) * (a + b); a = b; b = c; }
+        return b;
+    }
+    // The same count by inclusion and exclusion over the items forced to stay home.
+    public static boolean derangementsAgree(int n) {
+        long sum = 0;
+        for (int k = 0; k <= n; k++) sum += (k % 2 == 0 ? 1 : -1) * Layer4.choose(n, k) * Layer2.factorial(n - k);
+        return sum == Layer5.derangements(n);
+    }
+
+    // @block I-A0532 Dice probability
+    // p[s] after r dice is the chance of total s; each die spreads each total over the faces equally.
+    public static double[] diceTotals(int dice, int faces) {
+        double[] p = {1};
+        for (int r = 0; r < dice; r++) {
+            double[] next = new double[p.length + faces];
+            for (int s = 0; s < p.length; s++) for (int f = 1; f <= faces; f++) next[s + f] += p[s] / faces;
+            p = next;
+        }
+        return p;
+    }
+
+    // @block I-A0536 Count vowel permutations
+    // a may be followed by e; e by a or i; i by any but i; o by i or u; u by a. Step the counts per last vowel.
+    public static long vowelStrings(int n) {
+        long[] c = {1, 1, 1, 1, 1};
+        int[][] after = {{1}, {0, 2}, {0, 1, 3, 4}, {2, 4}, {0}};
+        for (int len = 1; len < n; len++) {
+            long[] next = new long[5];
+            for (int v = 0; v < 5; v++) for (int w : after[v]) next[w] = Layer1.addMod(next[w], c[v], Layer1.MOD);
+            c = next;
+        }
+        long t = 0;
+        for (long x : c) t = Layer1.addMod(t, x, Layer1.MOD);
+        return n == 0 ? 0 : t;
+    }
+
+    // @block I-A0545 Monotone queue optimization
+    // best[i] = a[i] + the best of best[i-k..i-1]. A deque keeps those candidates with falling values, so the front
+    // is the best and each index enters and leaves once.
+    public static long bestJumpScore(int[] a, int k) {
+        int n = a.length;
+        long[] best = new long[n];
+        Layer3.Deque dq = new Layer3.Deque();
+        for (int i = 0; i < n; i++) {
+            while (!dq.isEmpty() && dq.peekFront() < i - k) dq.pollFront();
+            best[i] = a[i] + (dq.isEmpty() ? 0 : best[dq.peekFront()]);
+            while (!dq.isEmpty() && best[dq.peekBack()] <= best[i]) dq.pollBack();
+            dq.addBack(i);
+        }
+        return n == 0 ? 0 : best[n - 1];
+    }
+    public static long bestJumpScoreSlow(int[] a, int k) {
+        int n = a.length;
+        long[] best = new long[n];
+        for (int i = 0; i < n; i++) { long b = Long.MIN_VALUE; for (int j = Math.max(0, i - k); j < i; j++) b = Math.max(b, best[j]); best[i] = a[i] + (i == 0 ? 0 : b); }
+        return n == 0 ? 0 : best[n - 1];
+    }
+    // The window maxima of a plain row are the same deque with no table behind it.
+    public static boolean dequeIsWindowMax(int[] a, int k) {
+        int[] fromLayer4 = Layer4.windowMax(a, k);
+        Layer3.Deque dq = new Layer3.Deque();
+        for (int i = 0; i < a.length; i++) {
+            while (!dq.isEmpty() && dq.peekFront() <= i - k) dq.pollFront();
+            while (!dq.isEmpty() && a[dq.peekBack()] <= a[i]) dq.pollBack();
+            dq.addBack(i);
+            if (i >= k - 1 && a[dq.peekFront()] != fromLayer4[i - k + 1]) return false;
+        }
+        return true;
+    }
+
+    // @block I-A0547 Aliens trick (lambda optimization)
+    // With a fee charged per trade, unlimited trading has an easy table. Ties go to fewer trades. Returns
+    // {profit after fees, trades}.
+    public static long[] tradesWithPenalty(int[] price, long fee) {
+        long cash = 0, cashN = 0, hold = Long.MIN_VALUE / 4, holdN = 0;
+        for (int p : price) {
+            long sellV = hold + p - fee, sellN = holdN + 1;
+            long buyV = cash - p, buyN = cashN;
+            if (buyV > hold || (buyV == hold && buyN < holdN)) { hold = buyV; holdN = buyN; }
+            if (sellV > cash || (sellV == cash && sellN < cashN)) { cash = sellV; cashN = sellN; }
+        }
+        return new long[]{cash, cashN};
+    }
+    // At most k trades: halve on the fee for the smallest one at which the best plan uses k or fewer trades,
+    // then give back the fee on k trades.
+    public static long bestKTrades(int[] price, int k) {
+        long top = 1;
+        for (int p : price) top += p;
+        long fee = Layer4.smallestEnough(0, top, f -> Layer5.tradesWithPenalty(price, f)[1] <= k);
+        return Layer5.tradesWithPenalty(price, fee)[0] + fee * k;
+    }
+    public static long bestKTradesSlow(int[] price, int k) {
+        long[] buy = new long[k + 1], sell = new long[k + 1];
+        Arrays.fill(buy, Long.MIN_VALUE / 4);
+        for (int p : price) for (int t = 1; t <= k; t++) { buy[t] = Math.max(buy[t], sell[t - 1] - p); sell[t] = Math.max(sell[t], buy[t] + p); }
+        return sell[k];
+    }
+
+    // @block I-A0605 Weighted job scheduling contrast
+    // Jobs {start, end, profit} sorted by end. best[i] for the first i jobs: skip job i-1, or take it on top of the
+    // best for the jobs that end by its start, found by halving over the ends.
+    public static long weightedJobs(int[][] jobs) {
+        int[][] js = jobs.clone();
+        Layer1.sort(js, Layer2.byColumns(1));
+        int n = js.length;
+        int[] ends = new int[n];
+        for (int i = 0; i < n; i++) ends[i] = js[i][1];
+        long[] best = new long[n + 1];
+        for (int i = 1; i <= n; i++) {
+            int before = Layer3.upperBound(ends, js[i - 1][0]);
+            best[i] = Math.max(best[i - 1], best[Math.min(before, i - 1)] + js[i - 1][2]);
+        }
+        return best[n];
+    }
+    public static long weightedJobsSlow(int[][] jobs) {
+        int n = jobs.length;
+        long best = 0;
+        for (int mask = 0; mask < (1 << n); mask++) {
+            boolean ok = true;
+            long sum = 0;
+            for (int i = 0; i < n && ok; i++) if ((mask >> i & 1) == 1) {
+                sum += jobs[i][2];
+                for (int j = i + 1; j < n; j++) if ((mask >> j & 1) == 1 && jobs[i][0] < jobs[j][1] && jobs[j][0] < jobs[i][1]) ok = false;
+            }
+            if (ok) best = Math.max(best, sum);
+        }
+        return best;
+    }
     // ---- the checks
     public static void selfCheck() {
         // windows
@@ -1282,5 +1960,83 @@ public class Layer5 {
         assert Layer5.itinerary("JFK", new String[][]{{"JFK", "SFO"}, {"JFK", "ATL"}, {"SFO", "ATL"}, {"ATL", "JFK"}, {"ATL", "SFO"}}).equals(Arrays.asList("JFK", "ATL", "JFK", "SFO", "ATL", "SFO"));
         assert Layer5.everyNodeOnRouteIsReached(3, new int[][]{{0, 1}, {1, 2}, {2, 0}}, 0);
         assert Layer5.longestBuildableWord("w", "wo", "wor", "worl", "world").equals("world") && Layer5.longestBuildableWord("a", "banana", "app", "appl", "ap", "apply", "apple").equals("apple");
+        // tables that remember
+        int[][] sq = {{0, 1}, {1, 2}, {2, 3}};
+        assert Layer5.hamiltonianPath(4, sq) && !Layer5.hamiltonianPath(4, new int[][]{{0, 1}, {0, 2}, {0, 3}});
+        assert Layer5.hamiltonianByMemo(4, sq) && !Layer5.hamiltonianByMemo(4, new int[][]{{0, 1}, {0, 2}, {0, 3}});
+        assert Layer5.climbWays(2) == 2 && Layer5.climbWays(5) == 8;
+        assert Layer5.climbWaysUpTo(5, 2) == Layer5.climbWays(5) && Layer5.climbWaysUpTo(4, 3) == 7;
+        assert Layer5.reachablePlaces(new int[]{2, 0, 0})[2] && !Layer5.reachablePlaces(new int[]{1, 0, 1})[2];
+        assert Layer5.canReachEnd(new int[]{2, 3, 1, 1, 4}) && !Layer5.canReachEnd(new int[]{3, 2, 1, 0, 4});
+        assert Arrays.equals(Layer5.risingEndingAt(new int[]{3, 1, 2, 4}), new int[]{1, 1, 2, 3});
+        assert Layer5.longestRising(new int[]{10, 9, 2, 5, 3, 7, 101, 18}) == 4;
+        assert Layer5.wordBreak("leetcode", "leet", "code") && !Layer5.wordBreak("catsandog", "cats", "dog", "sand", "and", "cat");
+        assert Layer5.wordBreakCount("catsanddog", "cat", "cats", "and", "sand", "dog") == 2;
+        assert Layer5.integerBreak(10) == 36 && Layer5.integerBreak(2) == 1;
+        assert Layer5.integerBreakByThrees(10) == Layer5.integerBreak(10) && Layer5.integerBreakByThrees(8) == Layer5.integerBreak(8);
+        assert Layer5.tribonacci(4) == 4 && Layer5.tribonacci(25) == 1389537;
+        assert Layer5.tribonacciMemo(25) == Layer5.tribonacci(25);
+        assert Layer5.unboundedKnapsack(new int[]{1, 3, 4}, new int[]{15, 50, 60}, 8) == 130;
+        assert Layer5.coinWays(new int[]{1, 2, 5}, 5) == 4;
+        assert Layer5.fewestCoins(new int[]{1, 2, 5}, 11) == 3 && Layer5.fewestCoins(new int[]{2}, 3) == -1;
+        assert Layer5.subsetSum(new int[]{3, 34, 4, 12, 5, 2}, 9) && !Layer5.subsetSum(new int[]{3, 34, 4, 12, 5, 2}, 30);
+        assert Layer5.canSplitEqually(new int[]{1, 5, 11, 5}) && !Layer5.canSplitEqually(new int[]{1, 2, 3, 5});
+        assert Layer5.signWays(new int[]{1, 1, 1, 1, 1}, 3) == 5;
+        assert Layer5.knapsack2D(new int[]{1, 2}, new int[]{2, 1}, new int[]{3, 4}, 3, 3) == 7;
+        assert Layer5.mostStrings(5, 3, "10", "0001", "111001", "1", "0") == 4;
+        assert Layer5.flatSecondLimitIsKnapsack(new int[]{1, 3, 4, 5}, new int[]{1, 4, 5, 7}, 7);
+        assert Layer5.groupKnapsack(new int[][][]{{{1, 2}, {2, 5}}, {{2, 3}, {3, 4}}}, 4) == 8;
+        assert Layer5.singleChoiceGroupsAreKnapsack(new int[]{1, 3, 4, 5}, new int[]{1, 4, 5, 7}, 7);
+        assert Layer5.paintHouses(new int[][]{{17, 2, 17}, {16, 16, 5}, {14, 3, 19}}) == 10;
+        assert Layer5.palindromeTable("abba")[0][3] && !Layer5.palindromeTable("abca")[0][3];
+        assert Layer5.longestPalindromeByTable("forgeeksskeegfor").equals("geeksskeeg");
+        assert Layer5.tableAgreesWithPlain("abacabadd");
+        assert Layer5.matrixChain(new int[]{10, 30, 5, 60}) == 4500 && Layer5.matrixChain(new int[]{40, 20, 30, 10, 30}) == 26000;
+        assert Layer5.matrixChainByMemo(new int[]{40, 20, 30, 10, 30}) == 26000;
+        assert Layer5.eggDrop(2, 10) == 4 && Layer5.eggDrop(1, 5) == 5;
+        assert Layer5.eggDropByMoves(2, 100) == 14 && Layer5.eggDropByMoves(3, 14) == Layer5.eggDrop(3, 14);
+        assert Layer5.assignTasks(new int[][]{{9, 2, 7}, {6, 4, 3}, {5, 8, 1}}) == 9;
+        assert Layer5.hatWays(new int[][]{{3, 4}, {4, 5}, {5}}) == 1 && Layer5.hatWays(new int[][]{{3, 5, 1}, {3, 5}}) == 4;
+        long[] fz = {1, 2, 3, 4, 5, 6, 7, 8};
+        assert Layer5.subsetTotals(fz, 3)[7] == 36 && Layer5.subsetTotals(fz, 3)[5] == 1 + 2 + 5 + 6;
+        assert Arrays.equals(Layer5.subsetTotalsSlow(fz, 3), Layer5.subsetTotals(fz, 3));
+        assert Layer5.bestTwoTrades(new int[]{3, 3, 5, 0, 0, 3, 1, 4}) == 6;
+        assert Layer5.bestTwoTradesBySplit(new int[]{3, 3, 5, 0, 0, 3, 1, 4}) == 6 && Layer5.bestTwoTradesBySplit(new int[]{1, 2, 3, 4, 5}) == Layer5.bestTwoTrades(new int[]{1, 2, 3, 4, 5});
+        assert Layer5.bestManyTrades(new int[]{7, 1, 5, 3, 6, 4}) == 7;
+        assert Layer5.bestManyTradesWithFee(new int[]{1, 3, 2, 8, 4, 9}, 2) == 8;
+        assert Layer5.attendanceRecords(2) == 8 && Layer5.attendanceRecords(1) == 3;
+        assert Layer5.attendanceSlow(5) == Layer5.attendanceRecords(5);
+        assert Layer5.diceWays(2, 6, 7) == 6 && Layer5.diceWays(1, 6, 3) == 1;
+        assert Layer5.flipMoves("++++").size() == 3;
+        assert Layer5.canWinFlip("++++") && !Layer5.canWinFlip("+++-++");
+        assert Layer5.flipWins("+", new HashMap<>()) == false;
+        assert Layer5.stoneGameII(new int[]{2, 7, 9, 4, 4}) == 10 && Layer5.stoneGameII(new int[]{1, 2, 3, 4, 5, 100}) == 104;
+        assert Arrays.equals(Layer5.grundyTable(5, 1, 2), new int[]{0, 1, 2, 0, 1, 2});
+        assert Layer5.sumOfGamesWins(new int[]{3, 3}, 1, 2) == false && Layer5.sumOfGamesWins(new int[]{1, 3}, 1, 2);
+        assert Layer5.anyAmountIsNim(new int[]{3, 4, 5}) && Layer5.anyAmountIsNim(new int[]{1, 2, 3});
+        assert Layer5.oneToThreeAgrees(20);
+        assert Layer5.divisorGameWins(2) && !Layer5.divisorGameWins(3);
+        assert Layer5.evenWins(30);
+        assert Layer5.countUpTo(99, 1, 0, (st, d) -> 0, st -> true) == 100;
+        assert Layer5.countWithDigitSum(100, 5) == 6;
+        assert Layer5.countWithDigitSumSlow(1234, 7) == Layer5.countWithDigitSum(1234, 7);
+        assert Layer5.countWithoutFour(20) == 19;
+        assert Layer5.catalan(5)[5] == 42;
+        assert Layer5.catalanAgreesWithChoose(15);
+        assert Layer5.stirlingSecond(4)[4][2] == 7 && Layer5.stirlingSecond(5)[5][3] == 25;
+        assert Layer5.surjectionsAgree(5, 3) && Layer5.surjectionsAgree(4, 6);
+        assert Layer5.derangements(4) == 9 && Layer5.derangements(1) == 0 && Layer5.derangements(0) == 1;
+        assert Layer5.derangementsAgree(10);
+        assert Layer0.close(Layer5.diceTotals(2, 6)[7], 6.0 / 36, 1e-12);
+        assert Layer5.vowelStrings(1) == 5 && Layer5.vowelStrings(2) == 10 && Layer5.vowelStrings(5) == 68;
+        assert Layer5.bestJumpScore(new int[]{1, -1, -2, 4, -7, 3}, 2) == 7;
+        assert Layer5.bestJumpScoreSlow(new int[]{10, -5, -2, 4, 0, 3}, 3) == Layer5.bestJumpScore(new int[]{10, -5, -2, 4, 0, 3}, 3);
+        assert Layer5.dequeIsWindowMax(new int[]{1, 3, -1, -3, 5, 3, 6, 7}, 3);
+        assert Arrays.equals(Layer5.tradesWithPenalty(new int[]{1, 3, 2, 8, 4, 9}, 2), new long[]{8, 2});
+        assert Layer5.bestKTrades(new int[]{3, 2, 6, 5, 0, 3}, 2) == 7 && Layer5.bestKTrades(new int[]{2, 4, 1}, 2) == 2;
+        assert Layer5.bestKTradesSlow(new int[]{3, 2, 6, 5, 0, 3, 1, 9, 2, 7}, 3) == Layer5.bestKTrades(new int[]{3, 2, 6, 5, 0, 3, 1, 9, 2, 7}, 3);
+        int[][] jobs = {{1, 3, 50}, {2, 4, 10}, {3, 5, 40}, {3, 6, 70}};
+        assert Layer5.weightedJobs(jobs) == 120;
+        assert Layer5.weightedJobsSlow(jobs) == 120;
     }
 }

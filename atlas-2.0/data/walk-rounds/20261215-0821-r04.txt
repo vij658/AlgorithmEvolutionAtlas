@@ -1,0 +1,15 @@
+DECOMPOSE I-A0617 | I-A0111, I-L0007 | sort items by value per unit of weight, take whole items from the best down while they fit, then a fraction of the next one
+MEANS I-A0617 | Fill a bag when items may be cut: take items in order of value per unit weight, whole while they fit, then part of the next.
+KIND I-A0617 | technique
+PROBLEM 2457 | I-L0027 | structure | I-L0028 | high | while the digit sum is too large, round the number up at the lowest non-zero digit and count the added amount
+PROBLEM 2483 | I-A0021 | structure | I-L0033 | high | running counts of open-hour no-shows on the left and customers on the right give the penalty at each closing hour; take the smallest
+PROBLEM 2486 | I-A0002 | structure | | high | match t's letters in order inside s with two fingers; the unmatched rest of t must be appended
+PROBLEM 2498 | I-W0036 | structure | I-L0042 | high | jumping to every other stone each way is best, so the answer is the largest gap two stones apart
+PROBLEM 2517 | I-A0071 | constraint | I-W0036 | high | sort prices and binary search the smallest gap; greedily pick candies at least that far apart and check there are k
+PROBLEM 2522 | I-L0033 | structure | I-L0027 | high | extend the current piece digit by digit and start a new one when its value would pass k; fail on a single digit above k
+PROBLEM 2541 | I-L0033 | structure | I-L0004 | high | each gap must divide by k; the positive and negative sums of steps must match, and the answer is the positive sum
+PROBLEM 2542 | I-W0037 | combo | I-A0111 | high | sort pairs by the second value from high to low, keep the k largest first values in a priority queue, and score each step
+PROBLEM 2548 | I-A0617 | anchor | | medium | title only (premium): take items by price per weight, whole while they fit, then part of the next
+PROBLEM 2554 | I-L0043 | structure | I-L0033 | high | mark the banned numbers in a table and take numbers from 1 upward while the sum allows
+PROBLEM 2560 | I-A0071 | combo | I-L0033 | high | binary search the robber's capability; greedily take each allowed house that is not next to the last one taken and check for k
+PROBLEM 2567 | I-W0036 | structure | I-L0042 | high | sort; changing two values can drop the two smallest, the two largest, or one of each, so take the smallest of three spans

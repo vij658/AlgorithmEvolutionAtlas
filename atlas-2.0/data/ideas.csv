@@ -615,7 +615,7 @@ I-A0613,Two city scheduling,problem,9,Greedy,Scheduling & Selection,D03:A1000-06
 I-A0614,Queue reconstruction by height,problem,9,Greedy,Scheduling & Selection,D03:A1000-0614,,,,
 I-A0615,Partition labels,problem,9,Greedy,Scheduling & Selection,D03:A1000-0615,,,,
 I-A0616,Minimize maximum lateness,unknown,9,Greedy,Scheduling & Selection,D03:A1000-0616,,,,
-I-A0617,Fractional knapsack,unknown,9,Greedy,Scheduling & Selection,D03:A1000-0617,,,,
+I-A0617,Fractional knapsack,technique,9,Greedy,Scheduling & Selection,D03:A1000-0617,I-A0111|I-L0007,"sort items by value per unit of weight, take whole items from the best down while they fit, then a fraction of the next one",,"Fill a bag when items may be cut: take items in order of value per unit weight, whole while they fit, then part of the next."
 I-A0618,Reorganize string greedy,unknown,9,Greedy,Scheduling & Selection,D03:A1000-0618,,,,
 I-A0619,Maximum units on a truck,problem,9,Greedy,Scheduling & Selection,D03:A1000-0619,,,,
 I-A0620,Minimum platforms,unknown,9,Greedy,Scheduling & Selection,D03:A1000-0620,,,,

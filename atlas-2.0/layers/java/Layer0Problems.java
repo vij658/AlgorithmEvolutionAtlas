@@ -2,11 +2,10 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.ToLongFunction;
 
-// The problems of layer 0: each one stands on axioms alone.
-// Every method calls the axiom it is placed under and the axioms it also needs, by name.
+// The problems of layer 0: each calls the block it stands on and the blocks it also needs, by name.
 public class Layer0Problems {
 
-    // ==== anchors
+    // ==== anchor
 
     // @problem 171 Excel Sheet Column Number
     // asks: read a spreadsheet column name such as "AB" as the number of that column.
@@ -228,7 +227,9 @@ public class Layer0Problems {
     }
 
     // @problem 3827 Count Monobit Integers (title only)
+
     // @problem 3894 Traffic Signal Color (title only)
+
     // @problem 4061 Minimum Queen Moves to Reach Target (title only)
 
     // ==== constraint

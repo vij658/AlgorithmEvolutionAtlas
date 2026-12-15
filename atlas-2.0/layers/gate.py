@@ -9,7 +9,8 @@ It checks that:
   2. no call goes upward: a file of layer N calls only LayerK with K <= N, never a Problems file, and a block calls
      only blocks defined above it in its own file (by qualified name, LayerN.method);
   3. every @block tag names a block of that layer, and every @problem tag a problem of that layer;
-  4. every problem with code calls a method of its main block and of each also-block, unless a `// doubt:` line says why not;
+  4. every problem with code calls a method of its main block and of each also-block, directly or through a block it calls,
+     unless a `// doubt:` line says why not;
      a problem with no code is premium, or listed in layers/title-only.csv;
   5. every public method is used in its file's selfCheck(), which has at least one assert per method;
   6. a layer marked done in progress.csv has every block, every problem and every block's story in text/layer-N.md;
@@ -93,6 +94,15 @@ def main():
             for m in s['methods']:
                 owner[(n, m)] = s['key']
 
+    block_calls = collections.defaultdict(set)
+    for (n, isp), pj in parsed.items():
+        if not isp:
+            for s in pj['sections']:
+                for _, k, kp, name in s['calls']:
+                    o = owner.get((k, name))
+                    if o and o != s['key']:
+                        block_calls[s['key']].add(o)
+
     stats = {}
     for (n, isp), pj in sorted(parsed.items()):
         fname = files[(n, isp)].name
@@ -163,7 +173,13 @@ def main():
                     errs.append(f'{where}: problem {pid} has no `// asks:` line')
                 elif re.search(r'\b(Example|Input:|Output:|Constraints)\b', s['ask']):
                     errs.append(f'{where}: problem {pid} ask line looks copied from a statement')
-                called = {owner.get((k, name)) for _, k, kp, name in s['calls'] if not kp}
+                called = set()
+                todo = [owner.get((k, name)) for _, k, kp, name in s['calls'] if not kp]
+                while todo:                      # a block counts when the problem calls it, or calls a block that does
+                    x = todo.pop()
+                    if x and x not in called:
+                        called.add(x)
+                        todo.extend(block_calls.get(x, ()))
                 missing = [x for x in [p['main']] + p['also'] if x not in called]
                 if missing and not s['doubts']:
                     errs.append(f"{where}: problem {pid} does not call " + ', '.join(f"{x} {blocks[x]['name']}" for x in missing))
@@ -176,11 +192,11 @@ def main():
             body = checks
             for s in pj['sections']:
                 for m in s['methods']:
-                    if s['kind'] == 'block' and m[:1].isupper():
+                    if m[:1].isupper():
                         continue                         # a nested class is checked through its methods
                     if not re.search(r'\b' + re.escape(m) + r'\b', body):
                         errs.append(f"{fname}: {m} is never checked in selfCheck()")
-            nmeth = sum(1 for s in pj['sections'] for m in s['methods'] if not (s['kind'] == 'block' and m[:1].isupper()))
+            nmeth = sum(1 for s in pj['sections'] for m in s['methods'] if not m[:1].isupper())
             nassert = len(re.findall(r'\bassert\b', body))
             if nassert < nmeth:
                 errs.append(f'{fname}: {nassert} asserts for {nmeth} methods; selfCheck() needs at least one per method')

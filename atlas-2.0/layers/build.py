@@ -104,6 +104,7 @@ def title_only(root=ROOT):
 
 TAG = re.compile(r'^\s*// @(block|problem) (\S+) (.*)$')
 METHOD = re.compile(r'^\s*public static (?:<[^>]+>\s+)?(?:final\s+)?(?:class\s+(\w+)|[\w\[\]<>,.? ]+?\s+(\w+)\s*\()')
+FIELD = re.compile(r'^\s*public static final [\w\[\]<>]+ (\w+ = [^;]*)')
 CALL = re.compile(r'\bLayer(\d+)(Problems)?\.(\w+)')
 
 
@@ -156,8 +157,14 @@ def parse_java(path):
             cur['ask'] = s[len('// asks:'):].strip()
         elif s.startswith('// doubt:'):
             cur['doubts'].append(s[len('// doubt:'):].strip())
+        fm = FIELD.match(line)
+        if fm:
+            for name in re.findall(r'(?:^|,\s*)(\w+) =', fm.group(1)):
+                if name not in cur['methods']:
+                    cur['methods'].append(name)
+                    cur['defs'][name] = no
         mm = METHOD.match(line)
-        if mm:
+        if mm and not fm:
             name = mm.group(1) or mm.group(2)
             if name not in cur['methods']:
                 cur['methods'].append(name)

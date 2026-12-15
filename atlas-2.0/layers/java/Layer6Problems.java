@@ -842,9 +842,425 @@ public class Layer6Problems {
 
     // @problem 4069 Best Time to Buy and Sell Stock with Cooldown II (premium: number and title only)
 
+    // ==== structure
+
+    // @problem 95 Unique Binary Search Trees II
+    // asks: every differently shaped search tree that holds the keys 1 to n.
+    // doubt: the trees are built by a plain recursive method over key ranges, so the layer-1 lambda recursion helper is not called.
+    public static List<Layer2.TreeNode> lc95UniqueBinarySearchTreesII(int n) { return lc95Build(1, n); }
+    static List<Layer2.TreeNode> lc95Build(int lo, int hi) {
+        List<Layer2.TreeNode> out = new ArrayList<>((int) Layer6.uniqueBSTs(Math.max(0, hi - lo + 1)));   // the block's count sizes the list
+        if (lo > hi) { out.add(null); return out; }
+        for (int root = lo; root <= hi; root++)
+            for (Layer2.TreeNode left : lc95Build(lo, root - 1)) for (Layer2.TreeNode right : lc95Build(root + 1, hi)) {
+                Layer2.TreeNode t = new Layer2.TreeNode(root);
+                t.left = left; t.right = right;
+                out.add(t);
+            }
+        return out;
+    }
+
+    // @problem 279 Perfect Squares
+    // asks: the fewest perfect squares that add to n.
+    public static int lc279PerfectSquares(int n) {
+        List<Integer> squares = new ArrayList<>();
+        for (int i = 1; Layer0.multiply(i, i) <= n; i++) squares.add(Layer0.multiply(i, i));
+        int[] coins = new int[squares.size()];
+        for (int i = 0; i < coins.length; i++) coins[i] = squares.get(i);
+        return Layer6.coinChange(coins, n);
+    }
+
+    // @problem 740 Delete and Earn
+    // asks: the most points from taking values, where taking a value earns it but removes every value one above or below.
+    public static int lc740DeleteAndEarn(int[] nums) {
+        Map<Integer, Integer> count = Layer3.frequencies(nums);
+        int top = 0;
+        for (int v : nums) top = Math.max(top, v);
+        int[] earn = new int[top + 1];                          // all copies of a value, as one house
+        for (Map.Entry<Integer, Integer> e : count.entrySet()) earn[e.getKey()] = e.getKey() * e.getValue();
+        return (int) Layer6.houseRobber(earn);
+    }
+
+    // @problem 742 Closest Leaf in a Binary Tree
+    // asks: the value of the leaf nearest, by edges, to the node holding k.
+    // doubt: the tree becomes a graph through a pre-order walk, so the graph's recursive depth-first helper is not called.
+    public static int lc742ClosestLeafInABinaryTree(Layer2.TreeNode root, int k) {
+        List<Layer2.TreeNode> nodes = new ArrayList<>();
+        Map<Layer2.TreeNode, Integer> id = new HashMap<>();
+        Layer3.preorderVisit(root, t -> { id.put(t, nodes.size()); nodes.add(t); });
+        List<List<Integer>> adj = new ArrayList<>();
+        for (int i = 0; i < nodes.size(); i++) adj.add(new ArrayList<>());
+        int start = 0;
+        for (Layer2.TreeNode t : nodes) {
+            if (t.val == k) start = id.get(t);
+            for (Layer2.TreeNode child : new Layer2.TreeNode[]{t.left, t.right}) if (child != null) { adj.get(id.get(t)).add(id.get(child)); adj.get(id.get(child)).add(id.get(t)); }
+        }
+        int[] dist = Layer6.unweightedDistances(adj, start);
+        int best = -1;
+        for (int i = 0; i < nodes.size(); i++) if (nodes.get(i).left == null && nodes.get(i).right == null && (best < 0 || dist[i] < dist[best])) best = i;
+        return nodes.get(best).val;
+    }
+
+    // @problem 773 Sliding Puzzle
+    // asks: the fewest slides of the blank to turn a 2 by 3 board into 1 2 3 / 4 5 0, or -1.
+    public static int lc773SlidingPuzzle(int[][] board) {
+        StringBuilder sb = new StringBuilder();
+        for (int[] row : board) for (int v : row) sb.append(v);
+        int[][] moves = {{1, 3}, {0, 2, 4}, {1, 5}, {0, 4}, {1, 3, 5}, {2, 4}};   // neighbours of each place
+        Map<String, Integer> id = new HashMap<>();
+        List<String> states = new ArrayList<>();
+        List<List<Integer>> adj = new ArrayList<>();
+        Deque<String> todo = new ArrayDeque<>();
+        id.put(sb.toString(), 0); states.add(sb.toString()); adj.add(new ArrayList<>()); todo.add(sb.toString());
+        while (!todo.isEmpty()) {                               // list every board the slides can reach
+            String s = todo.poll();
+            int z = s.indexOf('0');
+            for (int to : moves[z]) {
+                char[] c = s.toCharArray();
+                c[z] = c[to]; c[to] = '0';
+                String t = new String(c);
+                if (!id.containsKey(t)) { id.put(t, states.size()); states.add(t); adj.add(new ArrayList<>()); todo.add(t); }
+                adj.get(id.get(s)).add(id.get(t));
+            }
+        }
+        Integer goal = id.get("123450");
+        return goal == null ? -1 : Layer6.unweightedDistances(adj, 0)[goal];
+    }
+
+    // @problem 815 Bus Routes
+    // asks: the fewest buses to ride from a source stop to a target stop, or -1.
+    public static int lc815BusRoutes(int[][] routes, int source, int target) {
+        if (source == target) return 0;
+        int m = routes.length;
+        Layer3.HashTable stopId = new Layer3.HashTable();      // each stop gets a number for the list of its buses
+        List<List<Integer>> busesAt = new ArrayList<>();
+        for (int b = 0; b < m; b++) for (int s : routes[b]) {
+            Integer k = stopId.get(String.valueOf(s));
+            if (k == null) { k = busesAt.size(); stopId.put(String.valueOf(s), k); busesAt.add(new ArrayList<>()); }
+            busesAt.get(k).add(b);
+        }
+        List<List<Integer>> adj = new ArrayList<>();            // buses 0..m-1, and node m stands at the source
+        for (int b = 0; b <= m; b++) adj.add(new ArrayList<>());
+        for (List<Integer> at : busesAt) for (int a : at) for (int b : at) if (a != b) adj.get(a).add(b);
+        Integer from = stopId.get(String.valueOf(source)), to = stopId.get(String.valueOf(target));
+        if (from == null || to == null) return -1;
+        adj.get(m).addAll(busesAt.get(from));
+        int[] dist = Layer6.unweightedDistances(adj, m);
+        int best = -1;
+        for (int b : busesAt.get(to)) if (dist[b] > 0 && (best < 0 || dist[b] < best)) best = dist[b];
+        return best;
+    }
+
+    // @problem 863 All Nodes Distance K in Binary Tree
+    // asks: the values of every node exactly k edges from a target node.
+    // doubt: the tree becomes a graph through a pre-order walk, so the graph's recursive depth-first helper is not called.
+    public static List<Integer> lc863AllNodesDistanceKInBinaryTree(Layer2.TreeNode root, Layer2.TreeNode target, int k) {
+        List<Layer2.TreeNode> nodes = new ArrayList<>();
+        Map<Layer2.TreeNode, Integer> id = new HashMap<>();
+        Layer3.preorderVisit(root, t -> { id.put(t, nodes.size()); nodes.add(t); });
+        List<List<Integer>> adj = new ArrayList<>();
+        for (int i = 0; i < nodes.size(); i++) adj.add(new ArrayList<>());
+        for (Layer2.TreeNode t : nodes) for (Layer2.TreeNode child : new Layer2.TreeNode[]{t.left, t.right}) if (child != null) { adj.get(id.get(t)).add(id.get(child)); adj.get(id.get(child)).add(id.get(t)); }
+        int[] dist = Layer6.unweightedDistances(adj, id.get(target));
+        List<Integer> out = new ArrayList<>();
+        for (int i = 0; i < nodes.size(); i++) if (dist[i] == k) out.add(nodes.get(i).val);
+        return out;
+    }
+
+    // @problem 886 Possible Bipartition
+    // asks: whether people 1 to n split into two groups with no dislike pair inside a group.
+    public static boolean lc886PossibleBipartition(int n, int[][] dislikes) { return Layer6.isBipartite(n + 1, dislikes); }
+
+    // @problem 894 All Possible Full Binary Trees
+    // asks: every full binary tree with n nodes, each node holding 0.
+    // doubt: the memo holds lists of trees rather than numbers, so a map keeps them here instead of the layer-3 memo helper.
+    public static List<Layer2.TreeNode> lc894AllPossibleFullBinaryTrees(int n) { return lc894Build(n, new HashMap<>()); }
+    static List<Layer2.TreeNode> lc894Build(int n, Map<Integer, List<Layer2.TreeNode>> memo) {
+        if (memo.containsKey(n)) return memo.get(n);
+        List<Layer2.TreeNode> out = new ArrayList<>(n % 2 == 1 ? (int) Layer6.uniqueBSTs(n / 2) : 0);   // full trees with n nodes are counted by Catalan(n / 2)
+        if (n == 1) out.add(new Layer2.TreeNode(0));
+        else for (int left = 1; left < n - 1; left += 2)
+            for (Layer2.TreeNode l : lc894Build(left, memo)) for (Layer2.TreeNode r : lc894Build(n - 1 - left, memo)) {
+                Layer2.TreeNode t = new Layer2.TreeNode(0);
+                t.left = l; t.right = r;
+                out.add(t);
+            }
+        memo.put(n, out);
+        return out;
+    }
+
+    // @problem 909 Snakes and Ladders
+    // asks: the fewest die rolls to reach the last square of a winding board of snakes and ladders, or -1.
+    public static int lc909SnakesAndLadders(int[][] board) {
+        int n = board.length, last = n * n;
+        List<List<Integer>> adj = new ArrayList<>();            // square s is node s - 1
+        for (int s = 0; s < last; s++) adj.add(new ArrayList<>());
+        for (int s = 1; s < last; s++) for (int roll = 1; roll <= 6 && s + roll <= last; roll++) {
+            int to = s + roll, row = Layer1.mirror(n, (to - 1) / n), col = (to - 1) % n;
+            if (((to - 1) / n) % 2 == 1) col = Layer1.mirror(n, col);   // every second row runs right to left
+            if (board[row][col] != -1) to = board[row][col];
+            adj.get(s - 1).add(to - 1);
+        }
+        return Layer6.unweightedDistances(adj, 0)[last - 1];
+    }
+
+    // @problem 943 Find the Shortest Superstring
+    // asks: a shortest string that contains every given word.
+    // doubt: the block returns only the length of a closed tour; here the order of the words must come back and the path is open, so the table with back-pointers is written here.
+    public static String lc943FindTheShortestSuperstring(String[] words) {
+        int n = words.length;
+        int[][] gain = new int[n][n];                           // overlap of word i's end with word j's start
+        for (int i = 0; i < n; i++) for (int j = 0; j < n; j++) if (i != j)
+            for (int k = Math.min(words[i].length(), words[j].length()); k > 0; k--) if (words[i].endsWith(words[j].substring(0, k))) { gain[i][j] = k; break; }
+        int[][] best = new int[1 << n][n], back = new int[1 << n][n];
+        for (int[] row : best) Arrays.fill(row, -1);
+        for (int i = 0; i < n; i++) best[1 << i][i] = 0;
+        for (int mask = 1; mask < (1 << n); mask++) for (int v = 0; v < n; v++) if (best[mask][v] >= 0)
+            for (int w = 0; w < n; w++) if ((mask >> w & 1) == 0 && best[mask][v] + gain[v][w] > best[mask | 1 << w][w]) { best[mask | 1 << w][w] = best[mask][v] + gain[v][w]; back[mask | 1 << w][w] = v; }
+        int full = (1 << n) - 1, end = 0;
+        for (int v = 1; v < n; v++) if (best[full][v] > best[full][end]) end = v;
+        Deque<Integer> order = new ArrayDeque<>();
+        for (int mask = full, v = end; ; ) { order.addFirst(v); int prev = back[mask][v]; if (mask == (1 << v)) break; mask ^= 1 << v; v = prev; }
+        StringBuilder sb = new StringBuilder();
+        Integer prev = null;
+        for (int v : order) { sb.append(prev == null ? words[v] : words[v].substring(gain[prev][v])); prev = v; }
+        return sb.toString();
+    }
+
+    // @problem 1020 Number of Enclaves
+    // asks: how many land cells cannot reach the grid's edge by side steps over land.
+    // doubt: the capture block marks the land joined to the edge with its own stack, so the recursive depth-first walk is not called.
+    public static int lc1020NumberOfEnclaves(int[][] grid) {
+        String[] board = new String[grid.length];
+        for (int i = 0; i < grid.length; i++) { StringBuilder sb = new StringBuilder(); for (int v : grid[i]) sb.append(v == 1 ? 'O' : 'X'); board[i] = sb.toString(); }
+        String[] kept = Layer6.captureRegions(board);
+        int count = 0;
+        for (int i = 0; i < board.length; i++) for (int j = 0; j < board[i].length(); j++) if (board[i].charAt(j) == 'O' && kept[i].charAt(j) == 'X') count++;
+        return count;
+    }
+
+    // @problem 1214 Two Sum BSTs (premium: number and title only)
+
+    // @problem 1219 Path with Maximum Gold
+    // asks: the most gold collected on a path of side steps through non-zero cells, no cell visited twice.
+    // doubt: the word-search walk matches letters along a path; here the path sums gold and may stop anywhere, so the backtracking walk is written here.
+    public static int lc1219PathWithMaximumGold(int[][] grid) {
+        long best = 0;
+        for (int i = 0; i < grid.length; i++) for (int j = 0; j < grid[0].length; j++) if (grid[i][j] > 0) best = Layer2.keepMax(best, lc1219Walk(grid, i, j));
+        return (int) best;
+    }
+    static long lc1219Walk(int[][] g, int i, int j) {
+        int gold = g[i][j];
+        g[i][j] = 0;                                            // mark while on the path
+        long more = 0;
+        for (int[] d : Layer1.steps4()) { int ni = i + d[0], nj = j + d[1]; if (Layer1.inside(ni, nj, g.length, g[0].length) && g[ni][nj] > 0) more = Layer2.keepMax(more, lc1219Walk(g, ni, nj)); }
+        g[i][j] = gold;
+        return gold + more;
+    }
+
+    // @problem 1248 Count Number of Nice Subarrays
+    // asks: how many stretches hold exactly k odd numbers.
+    public static int lc1248CountNumberOfNiceSubarrays(int[] nums, int k) {
+        int[] odd = new int[nums.length];
+        for (int i = 0; i < nums.length; i++) odd[i] = Layer1.isOdd(nums[i]) ? 1 : 0;
+        return (int) Layer6.subarraysSumToK(odd, k);
+    }
+
+    // @problem 1671 Minimum Number of Removals to Make Mountain Array
+    // asks: the fewest removals that leave a strictly rising then strictly falling array with both sides non-empty.
+    // doubt: the block gives only one total length; a mountain needs the rising length ending at every place from both sides, so the tails search runs here per place.
+    public static int lc1671MinimumNumberOfRemovalsToMakeMountainArray(int[] nums) {
+        int n = nums.length;
+        int[] up = lc1671Rising(nums), rev = nums.clone();
+        for (int i = 0; i < n; i++) rev[i] = nums[n - 1 - i];
+        int[] downRev = lc1671Rising(rev);
+        int best = 0;
+        for (int i = 1; i < n - 1; i++) { int down = downRev[n - 1 - i]; if (up[i] > 1 && down > 1) best = Math.max(best, up[i] + down - 1); }
+        return n - best;
+    }
+    static int[] lc1671Rising(int[] a) {                        // strictly rising length ending at each place
+        int[] tails = new int[a.length], out = new int[a.length];
+        int len = 0;
+        for (int i = 0; i < a.length; i++) { int at = Layer2.lowerBound(Arrays.copyOf(tails, len), a[i]); tails[at] = a[i]; if (at == len) len++; out[i] = at + 1; }
+        return out;
+    }
+
+    // @problem 1713 Minimum Operations to Make a Subsequence
+    // asks: the fewest inserts into arr so that target, whose values are all different, becomes a subsequence.
+    public static int lc1713MinimumOperationsToMakeASubsequence(int[] target, int[] arr) {
+        Layer3.HashTable place = new Layer3.HashTable();
+        for (int i = 0; i < target.length; i++) place.put(String.valueOf(target[i]), i);
+        List<Integer> seq = new ArrayList<>();                  // arr read as places in target
+        for (int v : arr) { Integer p = place.get(String.valueOf(v)); if (p != null) seq.add(p); }
+        int[] a = new int[seq.size()];
+        for (int i = 0; i < a.length; i++) a[i] = seq.get(i);
+        return target.length - Layer6.longestRisingFast(a);
+    }
+
+    // @problem 1981 Minimize the Difference Between Target and Chosen Elements
+    // asks: the smallest gap between a target and a total made by choosing one value from every row.
+    // doubt: the block keeps the reachable totals in one 64-bit number; these totals run to thousands, so a BitSet carries the same shift-and-or here.
+    public static int lc1981MinimizeTheDifferenceBetweenTargetAndChosenElements(int[][] mat, int target) {
+        BitSet reach = new BitSet();
+        reach.set(0);
+        for (int[] row : mat) {
+            BitSet next = new BitSet();
+            for (int v : row) for (int s = reach.nextSetBit(0); s >= 0; s = reach.nextSetBit(s + 1)) next.set(s + v);
+            reach = next;
+        }
+        int best = Integer.MAX_VALUE;
+        for (int s = reach.nextSetBit(0); s >= 0; s = reach.nextSetBit(s + 1)) best = Math.min(best, Math.abs(Layer0.subtract(s, target)));
+        return best;
+    }
+
+    // @problem 1992 Find All Groups of Farmland
+    // asks: the top-left and bottom-right corners of every rectangle of farmland in a grid whose rectangles never touch.
+    // doubt: the rectangles never touch, so each is read from its top-left corner by walking right and down; the island count block is not called.
+    public static int[][] lc1992FindAllGroupsOfFarmland(int[][] land) {
+        int r = land.length, c = land[0].length;
+        List<int[]> out = new ArrayList<>();
+        for (int i = 0; i < r; i++) for (int j = 0; j < c; j++) {
+            if (land[i][j] != 1 || (Layer1.inside(i - 1, j, r, c) && land[i - 1][j] == 1) || (Layer1.inside(i, j - 1, r, c) && land[i][j - 1] == 1)) continue;
+            int bi = i, bj = j;
+            while (bi + 1 < r && land[bi + 1][j] == 1) bi++;
+            while (bj + 1 < c && land[i][bj + 1] == 1) bj++;
+            out.add(new int[]{i, j, bi, bj});
+        }
+        return out.toArray(new int[0][]);
+    }
+
+    // @problem 2312 Selling Pieces of Wood
+    // asks: the most money from cutting an m by n board along full rows or columns and selling pieces at given prices.
+    // doubt: the block cuts a rod along one side; a board cuts along either side, so the two-dimensional table is written here.
+    public static long lc2312SellingPiecesOfWood(int m, int n, int[][] prices) {
+        long[][] best = new long[m + 1][n + 1];
+        for (int[] p : prices) best[p[0]][p[1]] = Math.max(best[p[0]][p[1]], p[2]);
+        for (int h = 1; h <= m; h++) for (int w = 1; w <= n; w++) {
+            for (int cut = 1; cut <= h / 2; cut++) best[h][w] = Math.max(best[h][w], best[cut][w] + best[h - cut][w]);
+            for (int cut = 1; cut <= w / 2; cut++) best[h][w] = Math.max(best[h][w], best[h][cut] + best[h][w - cut]);
+        }
+        return best[m][n];
+    }
+
+    // @problem 2603 Collect Coins in a Tree
+    // asks: the fewest edge walks to collect every coin, picking up coins within two edges, and return to the start.
+    // doubt: the block peels every leaf to find centres; here only coinless leaves are peeled first, then exactly two rounds, so the peeling is written here.
+    public static int lc2603CollectCoinsInATree(int[] coins, int[][] edges) {
+        int n = coins.length;
+        List<List<Integer>> adj = Layer2.adjacency(n, edges, false);
+        int[] deg = new int[n];
+        boolean[] gone = new boolean[n];
+        for (int v = 0; v < n; v++) deg[v] = adj.get(v).size();
+        Deque<Integer> q = new ArrayDeque<>();
+        for (int v = 0; v < n; v++) if (deg[v] == 1 && coins[v] == 0) q.add(v);
+        while (!q.isEmpty()) { int v = q.poll(); gone[v] = true; for (int w : adj.get(v)) if (!gone[w] && --deg[w] == 1 && coins[w] == 0) q.add(w); }
+        for (int round = 0; round < 2; round++) {
+            List<Integer> leaves = new ArrayList<>();
+            for (int v = 0; v < n; v++) if (!gone[v] && deg[v] == 1) leaves.add(v);
+            for (int v : leaves) { gone[v] = true; for (int w : adj.get(v)) if (!gone[w]) deg[w]--; }
+        }
+        int left = 0;
+        for (int[] e : edges) if (!gone[e[0]] && !gone[e[1]]) left++;
+        return 2 * left;
+    }
+
+    // @problem 2617 Minimum Number of Visited Cells in a Grid
+    // asks: the fewest cells visited going from the top-left to the bottom-right, each cell letting you jump right or down up to its value.
+    // doubt: a cell may have thousands of jumps, so the levels are walked with a sorted set per row and column that drops each cell once, instead of building the list for the block.
+    public static int lc2617MinimumNumberOfVisitedCellsInAGrid(int[][] grid) {
+        int r = grid.length, c = grid[0].length;
+        List<TreeSet<Integer>> rows = new ArrayList<>(), cols = new ArrayList<>();
+        for (int i = 0; i < r; i++) { rows.add(Layer1.sortedSet()); for (int j = 0; j < c; j++) rows.get(i).add(j); }
+        for (int j = 0; j < c; j++) { cols.add(Layer1.sortedSet()); for (int i = 0; i < r; i++) cols.get(j).add(i); }
+        int[][] dist = Layer1.grid(r, c, -1);
+        dist[0][0] = 1; rows.get(0).remove(0); cols.get(0).remove(0);
+        Deque<int[]> q = new ArrayDeque<>();
+        q.add(new int[]{0, 0});
+        while (!q.isEmpty()) {
+            int[] p = q.poll();
+            int i = p[0], j = p[1], g = grid[i][j];
+            for (Integer nj = rows.get(i).ceiling(j + 1); nj != null && nj <= j + g; nj = rows.get(i).ceiling(j + 1)) { rows.get(i).remove(nj); cols.get(nj).remove(i); dist[i][nj] = dist[i][j] + 1; q.add(new int[]{i, nj}); }
+            for (Integer ni = cols.get(j).ceiling(i + 1); ni != null && ni <= i + g; ni = cols.get(j).ceiling(i + 1)) { cols.get(j).remove(ni); rows.get(ni).remove(j); dist[ni][j] = dist[i][j] + 1; q.add(new int[]{ni, j}); }
+        }
+        return dist[r - 1][c - 1];
+    }
+
+    // @problem 2638 Count the Number of K-Free Subsets (premium: number and title only)
+
+    // @problem 2658 Maximum Number of Fish in a Grid
+    // asks: the most fish caught by starting on one water cell and moving through water cells side by side.
+    // doubt: the island block counts groups; here each group's total fish is wanted, so the walk that sums a group is written here.
+    public static int lc2658MaximumNumberOfFishInAGrid(int[][] grid) {
+        int r = grid.length, c = grid[0].length;
+        boolean[][] seen = new boolean[r][c];
+        long best = 0;
+        for (int i = 0; i < r; i++) for (int j = 0; j < c; j++) {
+            if (grid[i][j] == 0 || seen[i][j]) continue;
+            long fish = 0;
+            Deque<int[]> st = new ArrayDeque<>();
+            st.push(new int[]{i, j}); seen[i][j] = true;
+            while (!st.isEmpty()) {
+                int[] p = st.pop();
+                fish += grid[p[0]][p[1]];
+                for (int[] d : Layer1.steps4()) { int ni = p[0] + d[0], nj = p[1] + d[1]; if (Layer1.inside(ni, nj, r, c) && grid[ni][nj] > 0 && !seen[ni][nj]) { seen[ni][nj] = true; st.push(new int[]{ni, nj}); } }
+            }
+            best = Layer2.keepMax(best, fish);
+        }
+        return (int) best;
+    }
+
+    // @problem 2741 Special Permutations
+    // asks: how many orders of distinct numbers have each neighbouring pair with one dividing the other, modulo 1e9+7.
+    // doubt: the block finds the shortest closed tour; here the count of open paths is wanted, so the subset table counts with the layer-3 memo here.
+    public static int lc2741SpecialPermutations(int[] nums) {
+        int n = nums.length, full = (1 << n) - 1;
+        long p = Layer1.MOD;
+        long ways = 0;
+        for (int first = 0; first < n; first++) {
+            ways = Layer1.addMod(ways, Layer3.memoized((long) (1 << first) * n + first, (st, self) -> {   // state: used set and last place
+                int mask = (int) (st / n), last = (int) (st % n);
+                if (mask == full) return 1L;
+                long w = 0;
+                for (int nx = 0; nx < n; nx++) if ((mask >> nx & 1) == 0 && (nums[nx] % nums[last] == 0 || nums[last] % nums[nx] == 0)) w = Layer1.addMod(w, self.applyAsLong((long) (mask | 1 << nx) * n + nx), p);
+                return w;
+            }), p);
+        }
+        return (int) ways;
+    }
+
+    // @problem 2979 Most Expensive Item That Can Not Be Bought (premium: number and title only)
+
+    // @problem 3149 Find the Minimum Cost Array Permutation
+    // asks: the alphabetically first order of 0 to n-1 that makes the smallest cyclic total of |order[i] - nums[order[i+1]]|.
+    // doubt: the block returns only the length of the best tour; here the order itself and the first one alphabetically are wanted, so the subset table is filled from the end and read forward here.
+    public static int[] lc3149FindTheMinimumCostArrayPermutation(int[] nums) {
+        int n = nums.length, full = (1 << n) - 1, inf = Integer.MAX_VALUE / 2;
+        int[][] rest = new int[1 << n][n];                      // least cost to finish from (used set, last), closing back to 0
+        for (int mask = full; mask >= 1; mask--) for (int last = 0; last < n; last++) {
+            if ((mask & 1) == 0 || (mask >> last & 1) == 0) { rest[mask][last] = inf; continue; }
+            if (mask == full) { rest[mask][last] = Math.abs(last - nums[0]); continue; }
+            int b = inf;
+            for (int nx = 0; nx < n; nx++) if ((mask >> nx & 1) == 0) b = Math.min(b, Math.abs(last - nums[nx]) + rest[mask | 1 << nx][nx]);
+            rest[mask][last] = b;
+        }
+        int[] out = new int[n];
+        int mask = 1, last = 0;
+        for (int i = 1; i < n; i++) {
+            for (int nx = 0; nx < n; nx++) if ((mask >> nx & 1) == 0 && Math.abs(last - nums[nx]) + rest[mask | 1 << nx][nx] == rest[mask][last]) { out[i] = nx; mask |= 1 << nx; last = nx; break; }
+        }
+        return out;
+    }
+
+    // @problem 3231 Minimum Number of Increasing Subsequence to Be Removed (premium: number and title only)
+
+    // @problem 3988 Create Grid With Exactly K Paths I (title only)
+
+    // @problem 4050 Minimum Days to Score Exactly N Points (title only)
+
     // ---- the checks
     public static void selfCheck() {
         checksPart1();
+        checksPart2();
     }
 
     private static void checksPart1() {
@@ -943,5 +1359,42 @@ public class Layer6Problems {
         assert lc3729CountDistinctSubarraysDivisibleByKInSortedArray(new int[]{1, 2, 3}, 3) == 3 && lc3729CountDistinctSubarraysDivisibleByKInSortedArray(new int[]{2, 2, 2, 2, 2, 2}, 6) == 2;
         assert lc3729CountDistinctSubarraysDivisibleByKInSortedArray(new int[]{1, 1, 2, 2, 2, 4}, 2) == 12;
         assert lc3825LongestStrictlyIncreasingSubsequenceWithNonZeroBitwiseAND(new int[]{5, 4, 7}) == 2 && lc3825LongestStrictlyIncreasingSubsequenceWithNonZeroBitwiseAND(new int[]{1, 2, 4}) == 1 && lc3825LongestStrictlyIncreasingSubsequenceWithNonZeroBitwiseAND(new int[]{3, 1, 2, 3}) == 2;
+        List<Layer2.TreeNode> bst3 = lc95UniqueBinarySearchTreesII(3);
+        Set<String> bst3Shapes = new HashSet<>(); for (Layer2.TreeNode t : lc95UniqueBinarySearchTreesII(3)) bst3Shapes.add(Layer6.shape(t));
+        assert bst3.size() == 5 && bst3Shapes.size() == 5 && lc95UniqueBinarySearchTreesII(1).size() == 1 && Layer3.inorderValues(bst3.get(0)).equals(Arrays.asList(1, 2, 3));
+        assert lc279PerfectSquares(12) == 3 && lc279PerfectSquares(13) == 2 && lc279PerfectSquares(1) == 1;
+        assert lc740DeleteAndEarn(new int[]{3, 4, 2}) == 6 && lc740DeleteAndEarn(new int[]{2, 2, 3, 3, 3, 4}) == 9;
+        assert lc742ClosestLeafInABinaryTree(Layer2.tree(1), 1) == 1 && lc742ClosestLeafInABinaryTree(Layer2.tree(1, 2, 3, 4, null, null, null, 5, null, 6), 2) == 3;
+        int leafOf3 = lc742ClosestLeafInABinaryTree(Layer2.tree(1, 3, 2), 1);
+        assert leafOf3 == 2 || leafOf3 == 3;
+        assert lc773SlidingPuzzle(new int[][]{{1, 2, 3}, {4, 0, 5}}) == 1 && lc773SlidingPuzzle(new int[][]{{1, 2, 3}, {5, 4, 0}}) == -1 && lc773SlidingPuzzle(new int[][]{{4, 1, 2}, {5, 0, 3}}) == 5;
+        assert lc815BusRoutes(new int[][]{{1, 2, 7}, {3, 6, 7}}, 1, 6) == 2 && lc815BusRoutes(new int[][]{{7, 12}, {4, 5, 15}, {6}, {15, 19}, {9, 12, 13}}, 15, 12) == -1 && lc815BusRoutes(new int[][]{{1, 2}}, 1, 1) == 0;
+        Layer2.TreeNode distTree = Layer2.tree(3, 5, 1, 6, 2, 0, 8, null, null, 7, 4);
+        List<Integer> atTwo = lc863AllNodesDistanceKInBinaryTree(distTree, distTree.left, 2);
+        Collections.sort(atTwo);
+        assert atTwo.equals(Arrays.asList(1, 4, 7));
+        Layer2.TreeNode lone = Layer2.tree(1); assert lc863AllNodesDistanceKInBinaryTree(lone, lone, 3).isEmpty() && lc863AllNodesDistanceKInBinaryTree(lone, lone, 0).equals(Arrays.asList(1));
+        assert lc886PossibleBipartition(4, new int[][]{{1, 2}, {1, 3}, {2, 4}}) && !lc886PossibleBipartition(3, new int[][]{{1, 2}, {1, 3}, {2, 3}});
+        assert lc894AllPossibleFullBinaryTrees(7).size() == 5 && lc894AllPossibleFullBinaryTrees(3).size() == 1 && lc894AllPossibleFullBinaryTrees(4).isEmpty();
+        assert lc909SnakesAndLadders(new int[][]{{-1, -1, -1, -1, -1, -1}, {-1, -1, -1, -1, -1, -1}, {-1, -1, -1, -1, -1, -1}, {-1, 35, -1, -1, 13, -1}, {-1, -1, -1, -1, -1, -1}, {-1, 15, -1, -1, -1, -1}}) == 4 && lc909SnakesAndLadders(new int[][]{{-1, -1}, {-1, 3}}) == 1;
+        String superA = lc943FindTheShortestSuperstring(new String[]{"alex", "loves", "leetcode"});
+        String superB = lc943FindTheShortestSuperstring(new String[]{"catg", "ctaagt", "gcta", "ttca", "atgcatc"});
+        assert superA.length() == 17 && superA.contains("alex") && superA.contains("loves") && superA.contains("leetcode") && superB.length() == 16 && superB.contains("ctaagt") && superB.contains("atgcatc");
+        assert lc1020NumberOfEnclaves(new int[][]{{0, 0, 0, 0}, {1, 0, 1, 0}, {0, 1, 1, 0}, {0, 0, 0, 0}}) == 3 && lc1020NumberOfEnclaves(new int[][]{{0, 1, 1, 0}, {0, 0, 1, 0}, {0, 0, 1, 0}, {0, 0, 0, 0}}) == 0;
+        assert lc1219PathWithMaximumGold(new int[][]{{0, 6, 0}, {5, 8, 7}, {0, 9, 0}}) == 24 && lc1219PathWithMaximumGold(new int[][]{{1, 0, 7}, {2, 0, 6}, {3, 4, 5}, {0, 3, 0}, {9, 0, 20}}) == 28;
+        assert lc1248CountNumberOfNiceSubarrays(new int[]{1, 1, 2, 1, 1}, 3) == 2 && lc1248CountNumberOfNiceSubarrays(new int[]{2, 4, 6}, 1) == 0 && lc1248CountNumberOfNiceSubarrays(new int[]{2, 2, 2, 1, 2, 2, 1, 2, 2, 2}, 2) == 16;
+        assert lc1671MinimumNumberOfRemovalsToMakeMountainArray(new int[]{1, 3, 1}) == 0 && lc1671MinimumNumberOfRemovalsToMakeMountainArray(new int[]{2, 1, 1, 5, 6, 2, 3, 1}) == 3;
+        assert lc1713MinimumOperationsToMakeASubsequence(new int[]{5, 1, 3}, new int[]{9, 4, 2, 3, 4}) == 2 && lc1713MinimumOperationsToMakeASubsequence(new int[]{6, 4, 8, 1, 3, 2}, new int[]{4, 7, 6, 2, 3, 8, 6, 1}) == 3;
+    }
+
+    private static void checksPart2() {
+        assert lc1981MinimizeTheDifferenceBetweenTargetAndChosenElements(new int[][]{{1, 2, 3}, {4, 5, 6}, {7, 8, 9}}, 13) == 0 && lc1981MinimizeTheDifferenceBetweenTargetAndChosenElements(new int[][]{{1}, {2}, {3}}, 100) == 94 && lc1981MinimizeTheDifferenceBetweenTargetAndChosenElements(new int[][]{{1, 2, 9, 8, 7}}, 6) == 1;
+        assert Arrays.deepEquals(lc1992FindAllGroupsOfFarmland(new int[][]{{1, 0, 0}, {0, 1, 1}, {0, 1, 1}}), new int[][]{{0, 0, 0, 0}, {1, 1, 2, 2}}) && Arrays.deepEquals(lc1992FindAllGroupsOfFarmland(new int[][]{{1, 1}, {1, 1}}), new int[][]{{0, 0, 1, 1}}) && lc1992FindAllGroupsOfFarmland(new int[][]{{0}}).length == 0;
+        assert lc2312SellingPiecesOfWood(3, 5, new int[][]{{1, 4, 2}, {2, 2, 7}, {2, 1, 3}}) == 19 && lc2312SellingPiecesOfWood(4, 6, new int[][]{{3, 2, 10}, {1, 4, 2}, {4, 1, 3}}) == 32;
+        assert lc2603CollectCoinsInATree(new int[]{1, 0, 0, 0, 0, 1}, new int[][]{{0, 1}, {1, 2}, {2, 3}, {3, 4}, {4, 5}}) == 2 && lc2603CollectCoinsInATree(new int[]{0, 0, 0, 1, 1, 0, 0, 1}, new int[][]{{0, 1}, {0, 2}, {1, 3}, {1, 4}, {2, 5}, {5, 6}, {5, 7}}) == 2;
+        assert lc2617MinimumNumberOfVisitedCellsInAGrid(new int[][]{{3, 4, 2, 1}, {4, 2, 3, 1}, {2, 1, 0, 0}, {2, 4, 0, 0}}) == 4 && lc2617MinimumNumberOfVisitedCellsInAGrid(new int[][]{{3, 4, 2, 1}, {4, 2, 1, 1}, {2, 1, 1, 0}, {3, 4, 1, 0}}) == 3 && lc2617MinimumNumberOfVisitedCellsInAGrid(new int[][]{{2, 1, 0}, {1, 0, 0}}) == -1;
+        assert lc2658MaximumNumberOfFishInAGrid(new int[][]{{0, 2, 1, 0}, {4, 0, 0, 3}, {1, 0, 0, 4}, {0, 3, 2, 0}}) == 7 && lc2658MaximumNumberOfFishInAGrid(new int[][]{{1, 0, 0, 0}, {0, 0, 0, 0}, {0, 0, 0, 0}, {0, 0, 0, 1}}) == 1;
+        assert lc2741SpecialPermutations(new int[]{2, 3, 6}) == 2 && lc2741SpecialPermutations(new int[]{1, 4, 3}) == 2;
+        assert Arrays.equals(lc3149FindTheMinimumCostArrayPermutation(new int[]{1, 0, 2}), new int[]{0, 1, 2}) && Arrays.equals(lc3149FindTheMinimumCostArrayPermutation(new int[]{0, 2, 1}), new int[]{0, 2, 1});
     }
 }

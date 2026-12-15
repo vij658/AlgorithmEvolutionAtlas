@@ -217,3 +217,12 @@ date,idea_id,stage,result,pack_hash,tokens_est,session,note
 2026-12-15,I-A0040,card,ok,74169368bca5,1233,,
 2026-12-15,I-A0041,card,ok,c0cf20c32f46,928,,
 2026-12-15,I-A0047,card,ok,e3ef22ba4761,1036,,
+2026-12-15,I-A0008,verify,ok,23e14d445dd4,1551,,
+2026-12-15,I-A0009,verify,ok,0ace387aaf4d,1651,,
+2026-12-15,I-A0020,verify,ok,1746155d6759,1218,,
+2026-12-15,I-A0021,verify,ok,b04b927aed4c,1659,,
+2026-12-15,I-A0030,verify,ok,e05d38969d0d,1271,,
+2026-12-15,I-A0039,verify,fail,f7dced2bdc15,1327,,"Every Problems row is marked structure, but none runs on a different structure: #915 is called the plainest use (an anchor), and #769, #581 read as anchors, #821 and #849 as constraints (the running value is a last-seen position), so the deltas here and in the placements need a second look."
+2026-12-15,I-A0040,verify,fail,74169368bca5,1233,,"Problems row #978 is marked structure (the same idea on a different structure), but it runs on the same array and only changes what is kept, a length under a flip-direction rule, so it reads as a constraint; the rest of the card holds."
+2026-12-15,I-A0041,verify,ok,c0cf20c32f46,929,,
+2026-12-15,I-A0047,verify,ok,e3ef22ba4761,1037,,

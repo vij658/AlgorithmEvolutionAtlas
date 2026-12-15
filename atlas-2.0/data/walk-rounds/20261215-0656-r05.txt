@@ -1,0 +1,13 @@
+# Round 5: counting windows, circular runs and windows over gaps.
+PROBLEM 2953 | I-A0008 | combo | I-A0643 | high | cut the text wherever neighbours are more than two letters apart; in each piece, for each number of different letters the window length is fixed at that number times k, so slide it and check every count
+PROBLEM 2958 | I-A0009 | constraint | I-A0643 | high | grow the window and pull the left end in while the newest value appears more than k times
+PROBLEM 2962 | I-A0009 | combo | I-L0042 | high | find the largest value, then for each right end count left ends whose window holds it at least k times; once it does, every earlier left end does too
+PROBLEM 3208 | I-W0015 | structure | I-L0030 | high | carry the length of the current run of alternating colours, going round the circle by taking places modulo n, and count every place where the run is at least k long
+PROBLEM 3234 | I-A0021 | combo | I-L0024 | high | a dominant stretch holds at most about the square root of n zeros, so for each left end try each number of zeros up to that bound, jumping between zeros and counting the right ends that fit
+PROBLEM 3254 | I-W0015 | constraint | I-L0042 | high | carry the length of the current run that rises by exactly one each step; a window of k ending inside such a run has its last value as power, otherwise minus one
+PROBLEM 3255 | I-W0015 | constraint | I-L0042 | high | the same run length as the smaller version, which already runs in one pass, so the larger input changes nothing
+PROBLEM 3297 | I-A0011 | constraint | I-A0009 | high | a stretch can be rearranged to start with word2 when it holds at least word2's letter counts; once a window does, every longer one does too, so count left ends per right end
+PROBLEM 3305 | I-A0009 | combo | I-A0643 | high | count stretches with every vowel and at least k consonants, then subtract those with at least k plus one
+PROBLEM 3306 | I-A0009 | combo | I-A0643 | high | the same difference of two at-least counts, which runs in one pass for the larger input
+PROBLEM 3325 | I-A0009 | combo | I-A0643 | high | once some letter in the window reaches k copies every longer window keeps it, so for each right end count the left ends that still have one
+PROBLEM 3439 | I-A0008 | structure | I-L0002 | high | moving k meetings joins k plus 1 neighbouring free gaps into one, so slide a window of k plus 1 gaps and keep the largest total

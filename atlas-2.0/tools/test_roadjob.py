@@ -27,8 +27,8 @@ def git(cwd, *args):
     return p.stdout.strip()
 
 
-def tool(atlas, name, *args):
-    p = subprocess.run([sys.executable, '-I', str(atlas / 'tools' / name), *args], cwd=atlas, capture_output=True, text=True)
+def tool(atlas, name, *args, env=None):
+    p = subprocess.run([sys.executable, '-I', str(atlas / 'tools' / name), *args], cwd=atlas, capture_output=True, text=True, env=env)
     return p.returncode, (p.stdout + p.stderr).strip()
 
 
@@ -355,6 +355,24 @@ def an_act_with_a_written_stop_is_kept_as_it_is_and_filled_before_a_new_act_begi
     assert next(a for a in acts if a['act'] == '2')['title'] == 'A title the writer chose'
     assert next(a for a in acts if a['act'] == '2')['overture'] == 'An overture the writer wrote.'
     assert rows[18]['act'] == '3' and [a['act'] for a in acts] == [str(n) for n in range(1, len(acts) + 1)]
+
+
+@test
+def where_java_is_not_installed_a_chapter_still_passes_the_gate_with_a_note_for_the_lead():
+    import os
+    work, atlas, remote, base = protocol()
+    nojava = pathlib.Path(tempfile.mkdtemp(prefix='nojava-'))
+    (nojava / 'git').symlink_to(shutil.which('git'))
+    env = dict(os.environ, PATH=str(nojava))
+    assert tool(atlas, 'road.py', 'start', env=env)[0] == 0
+    (atlas / 'road' / 'accumulator.md').write_text(chapter(atlas, 'accumulator'), encoding='utf8')
+    rc, out = tool(atlas, 'road.py', 'done', 'accumulator', env=env)
+    assert rc == 0 and 'OK accumulator' in out and 'Java is not installed here' in out, out[:400]
+    (base / 'unsure.txt').write_text('none\n')
+    rc, out = tool(atlas, 'road.py', 'finish', '--unsure', str(base / 'unsure.txt'), env=env)
+    assert rc == 0, out
+    report = next((atlas / 'duet' / 'reports').glob('job-7-*.md')).read_text(encoding='utf8')
+    assert 'Java is not installed here, so the code was not compiled' in report
 
 
 def main():

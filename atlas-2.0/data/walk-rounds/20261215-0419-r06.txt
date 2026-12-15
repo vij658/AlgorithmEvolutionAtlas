@@ -1,0 +1,16 @@
+# Duet walk session 1, round 6: Medium number problems that reduce to one formula or one pass
+BLOCK new:how-many-fit | how many fit | idea | I-L0004 I-L0005 | every unit costs the same, so the count that fits is one division, then capped by what is available | When each unit costs the same amount, the most units a budget buys is the budget div the unit cost, taken no higher than the supply.
+BLOCK new:loop-one-divide-other | loop one, divide for the other | technique | new:how-many-fit I-L0011 I-L0025 | the loop fixes how many of the first kind, and the leftover budget gives the count of the second kind by division | Count the ways to share a budget between two kinds: loop over the amount of one kind and add how many of the other kind fit in what is left.
+BLOCK new:board-lines | lines through a square | idea | I-L0002 I-L0005 I-L0010 | take the row difference and the column difference: zero means same column or row, equal sizes mean same diagonal | Two squares of a board share a row, a column or a diagonal exactly when one coordinate difference is zero or the two differences are equal in size.
+PROBLEM 2125 | I-L0033 | combo | I-L0003 I-L0044 | high | count the devices in each row, skip empty rows, and add the product of each pair of neighbouring non-empty rows
+PROBLEM 2145 | I-A0021 | combo | I-L0042 | high | the running totals of the differences fix the shape; its spread (max minus min) must fit in the bounds, leaving (upper minus lower) minus spread plus one starts
+PROBLEM 2177 | I-L0040 | anchor | I-L0004 | high | three consecutive numbers sum to three times the middle one, so num must be divisible by three and the middle is num over 3
+PROBLEM 2217 | I-L0035 | combo | I-L0018 I-L0003 | high | the q-th palindrome's first half is 10 to the (h minus 1) plus q minus 1; mirror that half (skipping the middle digit for odd length), and check it still has h digits
+PROBLEM 2240 | new:loop-one-divide-other | anchor | | high | for each count of pens that fits, the pencils that fit are the leftover money div the pencil price, plus one for zero pencils
+PROBLEM 2310 | I-L0030 | anchor | I-L0003 I-L0012 | high | only units digits matter, so try 1 to 10 numbers: c works when c times k ends in the units digit of num and is at most num
+PROBLEM 2396 | I-L0027 | constraint | I-L0018 | high | in base n minus 2 the number is written 12, which is not a palindrome, so the answer is always no
+PROBLEM 2579 | I-W0005 | combo | I-L0003 | high | each minute adds a ring of 4 times (minute minus 1) cells: 1 plus 4 times the sum of 1 to n minus 1
+PROBLEM 2582 | I-L0028 | anchor | I-L0004 | high | pass one step at a time and turn at the ends; the remainder by 2(n minus 1) gives the holder at once
+PROBLEM 3001 | new:board-lines | combo | I-L0005 | high | the answer is 1 or 2: 1 when the rook shares a row or column with the queen, or the bishop shares a diagonal, and the other piece is not standing between
+PROBLEM 3091 | I-L0042 | combo | I-L0004 | high | adding first and copying after is never worse; raise the one item to x, then copy: (x minus 1) plus the ceiling of k over x minus 1, best x near the square root of k
+PROBLEM 3155 | new:how-many-fit | constraint | I-L0003 | medium | premium, title only: per data centre, servers sold pay for upgrades, so the most upgraded comes from one division, capped by the server count

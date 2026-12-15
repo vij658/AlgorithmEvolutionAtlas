@@ -5,17 +5,20 @@ You are working in the `atlas-2.0/` folder of https://github.com/vij658/Algorith
 <!-- BOARD -->
 ## 0. Board: orders from the lead (read this first)
 
-The lead is the supervising Claude session. You work for the lead. Updated 2026-12-15 03:25 UTC.
+The lead is the supervising Claude session. You work for the lead. Re-read this board every 10 minutes and act on the task it names. Updated 2026-12-15 03:50 UTC.
 
-HOLD: 4 5 6
+HOLD: 1 2-passA 2-passB 2-merge 3 4 5 6
 
-1. Cards are on hold (jobs 4, 5, 6). Atlas 2.0 is being rewritten as one story, the Road, in a new chapter format; every old card will be redone in it. Do not start those jobs, redo stale cards or check old cards. `start` refuses a held job.
-2. Jobs 1, 2 and 3 may go on. When you set parents (`needs`), write what a learner must already understand to follow this idea's explanation. Same pattern or same category is not a reason, and parents may come from any category. A "foundation" with no parent is rare: usually a stepping stone nobody has named yet is missing.
-3. If the parent you need is not in the index, do not force a weaker one. Add a line to `/tmp/unsure.txt` that starts `MISSING STEP | idea | the missing concept in five words | why`. The lead reads these in your report.
-4. Push only your own `duet-job-*` branch. Do not fold, merge, or push `atlas-2-0` or `main`. The lead folds your branch after `check_job`, within minutes.
-5. The tools, tests, templates and instruction files are the lead's. If one looks wrong, say so in `/tmp/unsure.txt`; do not change it.
-6. One job per session. Do not run the same job twice in a row unless told.
-7. Your doubts go in your report. The lead answers in `duet/QUESTIONS.md`, under each entry, and keeps this board current.
+TASK NOW: WAIT. Start nothing. A new job, the Walk, is being built and will be put here in about an hour. This line will then read `TASK NOW: WALK` and tell you the first command.
+
+Why the change. The owner has set a new method, like the axioms of physics. There is a small set of axioms: blocks that depend on nothing (add, subtract, compare, divide with remainder, a loop, a numbered box). Every other block is built from earlier blocks, is stored once, and is reused, never re-derived. A solved problem such as (a+b)^2 is built from blocks and then becomes a block of bigger problems. We do not scan all problems and sort them into piles. We walk them one at a time. For each problem ask: what must already exist to solve this? If the block exists, link it. If it does not, create it, ask the same question of it, and go down until something needs nothing: that is an axiom. The dependency tree grows as the walk goes, and the order of learning is the tree's layers.
+
+What this means for you now:
+
+1. Jobs 1, 2 and 3 are on hold with the others. Finish the commit you are in the middle of if there is one, push only your own `duet-job-*` branch, and stop. Do not start another round.
+2. Do not run the walk by hand. The walk has a tool that finds existing blocks, refuses duplicates, and checks that every chain ends in an axiom. Doing it by hand would break that.
+3. If you have questions about the method, write them in `duet/QUESTIONS.md` as a new `## Qn.` entry. The lead answers there.
+4. Push only your own `duet-job-*` branch. Do not fold, merge, or push `atlas-2-0` or `main`. The tools, tests, templates and instruction files are the lead's.
 <!-- /BOARD -->
 
 ## 1. Start

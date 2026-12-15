@@ -357,7 +357,7 @@ I-A0355,Vertex-disjoint paths,unknown,6,Graphs,SCC & Network Flow,D03:A1000-0355
 I-A0356,Project selection (closure),unknown,6,Graphs,SCC & Network Flow,D03:A1000-0356,I-A0348,,,
 I-A0357,Gomory-Hu tree,unknown,6,Graphs,SCC & Network Flow,D03:A1000-0357,I-A0348,,,
 I-A0358,Stoer-Wagner min cut,unknown,6,Graphs,SCC & Network Flow,D03:A1000-0358,I-A0324,,,
-I-A0359,Eulerian path (Hierholzer),unknown,6,Graphs,SCC & Network Flow,D03:A1000-0359,I-A0261,,,
+I-A0359,Eulerian path (Hierholzer),technique,6,Graphs,SCC & Network Flow,D03:A1000-0359,I-A0261,,,"A path that uses every edge once: walk unused edges until stuck, add the stuck node to the path, and back up, which gives the path in reverse."
 I-A0360,Chinese postman,unknown,6,Graphs,SCC & Network Flow,D03:A1000-0360,I-A0359|I-A0285,"Duplicate shortest paths between paired odd-degree nodes, then walk an Euler tour",,
 I-A0361,Hamiltonian path DP,unknown,6,Graphs,Special Graph Problems,D03:A1000-0361,I-A0809|I-A0381,DP over the visited-set mask and the last vertex; extend the path one edge at a time,,
 I-A0362,Travelling salesman bitmask,unknown,6,Graphs,Special Graph Problems,D03:A1000-0362,I-A0361,,,
@@ -383,7 +383,7 @@ I-A0381,Fibonacci with memo,technique,7,Dynamic Programming,1D Dynamic Programmi
 I-A0382,Climbing stairs,problem,7,Dynamic Programming,1D Dynamic Programming,D03:A1000-0382,I-A0381,,,"Count the ways to climb n stairs taking one or two at a time: ways(n) = ways(n-1) + ways(n-2), the Fibonacci rule again."
 I-A0383,House robber,problem,7,Dynamic Programming,1D Dynamic Programming,D03:A1000-0383,I-A0382|I-L0062,"look back one or two places as climbing stairs does, and at each house take the better of robbing it or skipping it",,The most money from a row of houses when no two neighbours may be robbed: each entry is the better of skipping this house or taking it plus the entry two back.
 I-A0384,House robber circular,problem,7,Dynamic Programming,1D Dynamic Programming,D03:A1000-0384,I-A0383,,,"Rob houses along a circle: the first and last are neighbours, so solve the straight row twice, once without the first house and once without the last, and keep the better."
-I-A0385,Min cost climbing stairs,problem,7,Dynamic Programming,1D Dynamic Programming,D03:A1000-0385,I-A0382,,,
+I-A0385,Min cost climbing stairs,problem,7,Dynamic Programming,1D Dynamic Programming,D03:A1000-0385,I-A0382,,,The cheapest way up a staircase taking one or two steps at a time: each step's best cost is its own cost plus the cheaper of the two steps below.
 I-A0386,Decode ways,problem,7,Dynamic Programming,1D Dynamic Programming,D03:A1000-0386,I-A0382,,,"Count the ways to read a digit string as letters: like climbing stairs, a place can be reached by one digit if it is valid or by two digits if they form 10 to 26."
 I-A0387,Jump game DP,unknown,7,Dynamic Programming,1D Dynamic Programming,D03:A1000-0387,I-A0381,,,
 I-A0388,Jump game II,problem,7,Dynamic Programming,1D Dynamic Programming,D03:A1000-0388,I-A0387,,,
@@ -792,7 +792,7 @@ I-A0790,Convex hull (Graham scan),unknown,12,Math & Number Theory,Numerical & Ge
 I-A0791,Andrew monotone chain,unknown,12,Math & Number Theory,Numerical & Geometry,D03:A1000-0791,,,,
 I-A0792,Rotating calipers,unknown,12,Math & Number Theory,Numerical & Geometry,D03:A1000-0792,,,,
 I-A0793,Segment intersection sweep,unknown,12,Math & Number Theory,Numerical & Geometry,D03:A1000-0793,,,,
-I-A0794,Closest pair of points,unknown,12,Math & Number Theory,Numerical & Geometry,D03:A1000-0794,,,,
+I-A0794,Closest pair of points,technique,12,Math & Number Theory,Numerical & Geometry,D03:A1000-0794,I-L0055|I-W0036,"sort by x, solve each half, then check only points in the middle strip sorted by y, each against a few neighbours",,"The two closest points in the plane in n log n: split by x, solve each half, and check the narrow strip between them."
 I-A0795,Point in polygon,unknown,12,Math & Number Theory,Numerical & Geometry,D03:A1000-0795,,,,
 I-A0796,Polygon area (shoelace),unknown,12,Math & Number Theory,Numerical & Geometry,D03:A1000-0796,,,,
 I-A0797,Pick's theorem,unknown,12,Math & Number Theory,Numerical & Geometry,D03:A1000-0797,,,,

@@ -1,0 +1,18 @@
+DECOMPOSE I-A0794 | I-L0055 I-W0036 | sort by x, solve each half, then check only points in the middle strip sorted by y, each against a few neighbours
+MEANS I-A0794 | The two closest points in the plane in n log n: split by x, solve each half, and check the narrow strip between them.
+KIND I-A0794 | technique
+PROBLEM 2569 | I-A0253 | structure | | high | lazy segment tree counting ones with a flip flag; the second row's sum grows by p times the count of ones
+PROBLEM 2613 | I-A0794 | constraint | | low | title only (premium): closest pair under the sum of coordinate differences, ties by smallest index
+PROBLEM 2921 | I-A0884 | combo | I-A0039 | low | title only (premium): best profit with a smaller price before and a larger price after, from Fenwick maxima over prices
+PROBLEM 2926 | I-A0884 | structure | I-L0056 | high | the rule becomes value minus index rising; best sum ending at each item is a prefix maximum over smaller keys
+PROBLEM 2940 | I-A0149 | combo | I-A0062 | medium | answer offline from the right with a stack of taller buildings, binary searching the first one taller than both
+PROBLEM 3161 | I-A0252 | combo | I-W0039 | high | obstacles in a sorted set; a segment tree over positions keeps the largest gap ending at each obstacle
+PROBLEM 3165 | I-A0252 | structure | | high | each node keeps four best sums for whether its two ends are taken; point updates join them
+PROBLEM 3721 | I-A0253 | combo | I-A0021 | medium | sweep right ends; a lazy segment tree of distinct-even minus distinct-odd balances over starts, then find the leftmost zero
+PROBLEM 509 | I-A0381 | anchor | | high | memo or two running values
+PROBLEM 746 | I-A0385 | anchor | | high | each step's cost is its own plus the cheaper of the two before
+PROBLEM 332 | I-A0359 | anchor | I-W0036 | high | Hierholzer with each airport's tickets sorted, reading the path backward
+PROBLEM 2242 | I-L0052 | combo | I-W0036 | medium | keep the top three neighbours of each node by score; for every edge as the middle, try those neighbours on both sides
+MEANS I-A0385 | The cheapest way up a staircase taking one or two steps at a time: each step's best cost is its own cost plus the cheaper of the two steps below.
+MEANS I-A0359 | A path that uses every edge once: walk unused edges until stuck, add the stuck node to the path, and back up, which gives the path in reverse.
+KIND I-A0359 | technique

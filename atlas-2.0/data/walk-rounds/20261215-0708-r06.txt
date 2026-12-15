@@ -1,0 +1,20 @@
+# Session 12 round 6: more tree walks, a quadtree, and the duplicate number.
+REVISE I-A0260 | I-L0055 I-L0044 I-L0048 | a square is one leaf when all its cells agree, otherwise a node with four children for its quarters | a quadtree cuts a square grid into four quarters; binary search on a sorted range is not what it is built from
+MEANS I-A0260 | A tree that stores a square grid: a square whose cells all agree is one leaf, otherwise it is split into four quarters, each stored the same way.
+KIND I-A0260 | structure
+MEANS I-A0227 | Count the nodes that are at least as large as every node on the path above them: carry the largest value so far down the tree.
+KIND I-A0227 | technique
+MEANS I-A0043 | Find the one repeated value in a row of n plus 1 values from 1 to n: read each value as a pointer to a place, and the repeat is where the chain's loop begins.
+KIND I-A0043 | technique
+PROBLEM 366 | I-A0191 | constraint | I-A0654 | medium | premium, title only: group each node by its height from the bottom, leaves being zero, so each group is one round of leaves removed
+PROBLEM 429 | I-A0184 | structure | | high | the same level order, putting every child on the queue rather than two
+PROBLEM 515 | I-A0184 | constraint | I-L0042 | high | level order, keeping the largest value of each level
+PROBLEM 558 | I-A0260 | combo | I-L0010 | high | if either square is a leaf of ones the answer is that leaf, if one is a leaf of zeros the answer is the other; otherwise join the four quarters and merge them when all four come back as equal leaves
+PROBLEM 590 | I-A0183 | structure | | high | the same children-first visit, over a list of children
+PROBLEM 623 | I-A0184 | constraint | | high | walk level order to the level above the new row and put a new node between each node there and each of its children
+PROBLEM 701 | I-A0201 | anchor | | high | walk down by comparing and hang the new node where the walk falls off
+PROBLEM 919 | I-W0004 | structure | I-A0184 | high | a complete tree numbered level by level puts node k's parent at k div 2, so keep the nodes in a row in level order and attach each new node to that parent
+PROBLEM 1448 | I-A0227 | anchor | | high | carry the largest value on the path down and count each node at least as large
+PROBLEM 1602 | I-A0184 | constraint | I-L0012 | medium | premium, title only: run level order and return the node after the target on its level, or nothing if it is last
+PROBLEM 1609 | I-A0184 | constraint | I-L0026 I-L0005 | high | run level order and check each level's values have the right parity and rise or fall strictly as the rule for that level says
+PROBLEM 287 | I-A0043 | anchor | | high | read each value as a link to a place; the repeat is where the loop starts, found by the two-speed walk; binary search on value counts also works

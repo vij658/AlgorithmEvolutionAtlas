@@ -1,0 +1,13 @@
+# Session 12 round 1: ordered stacks that find each item's reach.
+PROBLEM 1130 | I-A0149 | constraint | I-L0003 I-L0042 | high | remove the smallest leaf first, paying it times the smaller of its neighbours; a falling stack finds that neighbour as items arrive
+PROBLEM 1673 | I-A0155 | structure | I-L0045 | high | the same ordered stack as removing k digits: pop a larger item while enough items remain to still fill k places
+PROBLEM 1856 | I-A0152 | structure | I-A0021 I-L0030 | high | treat each item as the minimum of the widest stretch where it is smallest, found by next smaller on both sides, and multiply it by that stretch's sum from running totals
+PROBLEM 1950 | I-A0150 | combo | I-A0039 | medium | premium, title only: each item is the minimum of windows up to the width between its nearer smaller items; record it for that width, then carry the best from longer widths down to shorter ones
+PROBLEM 2104 | I-A0160 | combo | I-A0149 | high | the sum of ranges is the sum of the maximums of all stretches minus the sum of their minimums, each found by counting how many stretches an item rules
+PROBLEM 2282 | I-A0149 | structure | I-L0044 | medium | premium, title only: along each row and each column, an ordered stack counts the people a person can see before someone at least as tall blocks the view
+PROBLEM 2487 | I-A0149 | structure | I-L0049 | high | keep a stack of nodes with falling values; a larger node pops every smaller one before it, and the stack left over is the new list
+PROBLEM 2832 | I-A0149 | anchor | I-A0150 | medium | premium, title only: each item's range runs between its nearest larger items on the left and on the right, both found with the ordered stack
+PROBLEM 2865 | I-L0042 | combo | I-W0003 I-L0001 | high | try every place as the peak and walk outward, capping each height at the smallest seen so far, and keep the largest total
+PROBLEM 2866 | I-A0150 | combo | I-A0021 I-L0042 | high | for each place, the best total of a rising left side ending there comes from the nearest smaller item on the left plus a block of equal heights; do the same from the right and join them
+PROBLEM 3555 | I-A0039 | combo | I-A0008 | medium | premium, title only: for each window, the part to sort runs from the last place below the running maximum from the left to the first place above the running minimum from the right
+PROBLEM 3676 | I-A0149 | constraint | I-L0001 | medium | a stretch is a bowl when both ends are larger than everything between, so each pair of ends meets on the ordered stack; count a pair when the stretch has length three or more

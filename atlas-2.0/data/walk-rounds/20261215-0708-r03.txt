@@ -1,0 +1,15 @@
+# Session 12 round 3: greedy picks from a priority queue, binary search on time, and rain water.
+MEANS I-A0018 | Water trapped above each bar is the smaller of the tallest bars to its left and right minus its own height; two fingers from the ends find it without the extra rows.
+KIND I-A0018 | technique
+PROBLEM 2208 | I-W0037 | constraint | I-L0007 | high | always halve the largest number, taken from a largest-first queue, until the removed amount reaches half the total
+PROBLEM 2462 | I-W0037 | combo | I-A0001 | high | keep two smallest-first queues of candidates, one fed from the front and one from the back; hire the cheaper top and refill that side while the fingers have not met
+PROBLEM 2530 | I-W0037 | anchor | I-W0012 | high | k times take the largest number from the queue, add it to the score and put back a third of it rounded up
+PROBLEM 2594 | I-A0071 | combo | I-A0781 I-L0003 | high | guess the time; a mechanic of rank r repairs the square root of time over r cars; find the smallest time whose total reaches the car count
+PROBLEM 3066 | I-W0037 | constraint | I-L0006 | high | while the smallest is under the threshold, take the two smallest, put back twice the smaller plus the larger, and count; the values can pass the 32-bit limit
+PROBLEM 3080 | I-A0872 | structure | I-A0655 | high | keep a queue of value and place and a set of marked places; each query marks its place, then takes the smallest unmarked items from the top, skipping marked ones
+PROBLEM 3275 | I-A0103 | structure | I-L0002 I-L0001 | high | keep the k smallest grid distances in a largest-first queue of size k; after each new obstacle its top is the answer
+PROBLEM 3296 | I-A0071 | combo | I-W0005 I-L0007 | high | guess the time; a worker with speed w lowers the height by the largest x with w times x(x plus 1) over 2 within it, found from the quadratic formula
+PROBLEM 3391 | I-W0039 | combo | I-A0654 | medium | premium, title only: keep the count of ones in each layer in a table and the pairs of count and layer in a sorted set, updating both when a cell changes
+PROBLEM 3781 | I-W0037 | combo | I-L0008 | low | known by title and tags only: take the best swaps greedily from a priority queue while each one still raises the score
+PROBLEM 42 | I-A0018 | anchor | | high | move the finger at the lower side inward; the water above it is the tallest bar seen on that side minus its own height
+PROBLEM 1782 | I-A0001 | combo | I-W0036 I-A0654 | high | sort the degrees and count pairs whose degrees add past the query with two fingers, then take away pairs that only pass because their shared edges were counted twice

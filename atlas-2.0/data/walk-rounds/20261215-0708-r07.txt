@@ -1,0 +1,26 @@
+# Session 12 round 7: search trees, Catalan counts, and ugly numbers.
+MEANS I-A0217 | The number of search trees on n keys: try each key as the root and multiply the counts for the keys left of it and right of it, which gives the Catalan numbers.
+KIND I-A0217 | technique
+MEANS I-A0203 | Check that a binary tree is a search tree: every node must lie inside the range its ancestors allow, or equally the in-order visit must rise strictly.
+KIND I-A0203 | technique
+MEANS I-A0208 | Rebuild a binary tree from its node-first and left-node-right orders: the first item is the root, and its place in the in-order list splits the rest into the two subtrees.
+KIND I-A0208 | technique
+MEANS I-A0204 | The k-th smallest key of a search tree: walk it in order and stop at the k-th node visited.
+KIND I-A0204 | technique
+MEANS I-A0202 | Remove a key from a search tree: a node with at most one child is replaced by that child, and one with two takes the next larger key and that key's node is removed instead.
+KIND I-A0202 | technique
+REVISE I-A0398 | I-L0056 I-A0019 I-L0003 | each row of multiples is built from the table so far, and the three rows are merged with one finger each | the method merges three growing rows of multiples; it shares only table filling with Fibonacci
+MEANS I-A0398 | List in order the numbers whose only prime factors are 2, 3 and 5: each next one is the smallest of 2, 3 and 5 times an earlier one, with one finger per factor.
+KIND I-A0398 | technique
+PROBLEM 720 | I-A0721 | combo | I-L0042 | high | put every word in a trie and walk only down nodes that end a word; the deepest such node, the smaller word winning ties, is the answer
+PROBLEM 3042 | I-W0003 | combo | I-L0005 I-L0012 | high | try every pair i before j and check that the first word starts and ends the second
+PROBLEM 95 | I-A0217 | structure | I-W0017 | high | for each root in a range, build every left tree from the keys below it and every right tree from those above, and join each pair
+PROBLEM 96 | I-A0217 | anchor | | high | add over each root the count for its left keys times the count for its right keys
+PROBLEM 98 | I-A0203 | anchor | | high | pass down the allowed range and check each node lies strictly inside it
+PROBLEM 105 | I-A0208 | anchor | I-A0654 | high | take the next node-first item as the root and split at its place in the in-order list, kept in a table for one-step lookups
+PROBLEM 230 | I-A0204 | anchor | | high | walk in order and stop at the k-th node
+PROBLEM 264 | I-A0398 | anchor | | high | three fingers point at the earlier numbers to be multiplied by 2, 3 and 5; take the smallest product and move every finger that gave it
+PROBLEM 313 | I-A0398 | constraint | I-W0037 | high | the same merge with one finger per given prime; a priority queue of candidates also works
+PROBLEM 333 | I-A0183 | combo | I-A0203 | medium | premium, title only: each node returns from its children whether they are search trees with their smallest, largest and size, and keeps the largest valid size
+PROBLEM 450 | I-A0202 | anchor | | high | find the key by walking down; a node with two children takes its next larger key, and that key is removed from the right side
+PROBLEM 855 | I-W0039 | combo | I-L0004 I-L0042 | high | keep taken seats in a sorted set; a new student sits at the middle of the widest gap, the ends counting fully, and leaving removes the seat

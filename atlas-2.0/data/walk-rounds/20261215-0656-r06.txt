@@ -1,0 +1,13 @@
+# Round 6: recent problems, mostly from the title and tags; one painting problem.
+PROBLEM 3584 | I-A0039 | constraint | I-L0003 | medium | for each last element, the first element must sit at least m minus 1 places earlier, so keep the largest and smallest value seen up to that place and try both products, since a negative times a negative is large
+PROBLEM 3641 | I-A0009 | combo | I-A0643 | low | premium, title only: a window that allows at most a limited number of repeated values, with counts of each value inside it
+PROBLEM 3652 | I-A0021 | combo | I-A0008 | medium | the profit is the sum of each choice times its price; changing one window of k changes a known part of that sum, so running totals price every window in one step
+PROBLEM 3679 | I-A0008 | combo | I-A0643 | low | reasoned from the title only: slide a window over arrivals with a count of each item type, and discard an arrival whenever its type is already held too often in the window
+PROBLEM 3795 | I-A0009 | combo | I-A0643 | medium | keep counts in the window and a total that adds a value only on its first copy; pull the left end in while the distinct total stays at least k
+PROBLEM 3817 | I-L0033 | anchor | I-L0027 | low | premium, title only: decide for each place in one pass whether it is good, from the digits around it
+PROBLEM 3853 | I-L0028 | anchor | I-L0017 | low | reasoned from the title only: carry out the merging of nearby letters as the rules say, one step at a time
+PROBLEM 3937 | I-A0643 | structure | I-L0030 I-L0026 | low | reasoned from the title only: count the remainders at even places and at odd places, and keep the most common one on each side unless both sides want the same one
+PROBLEM 3969 | I-A0021 | structure | I-L0027 | low | reasoned from the title only: running totals give each stretch's sum, and its digit sum is compared with the condition
+PROBLEM 4044 | I-A0008 | structure | I-L0030 | low | reasoned from the title only: a rotation is a window of length n in the row joined to itself, so slide it and test each one
+PROBLEM 4067 | I-A0009 | combo | I-L0042 | low | reasoned from the title only: grow the window while every neighbouring pair keeps its sum within the limit and restart it past a pair that breaks it
+PROBLEM 2158 | I-A0321 | structure | I-L0028 | medium | premium, title only: each cell points at the next unpainted cell; painting a stretch jumps along those pointers and repoints them past it, so every cell is painted once

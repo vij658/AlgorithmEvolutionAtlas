@@ -1,0 +1,13 @@
+# Session 12 round 8: designs and windows that lean on a sorted set.
+PROBLEM 1902 | I-W0039 | combo | I-A0201 I-L0042 | medium | premium, title only: a new key hangs under its nearest smaller or nearest larger key already present, whichever is deeper, so keep keys with their depths in a sorted map
+PROBLEM 2336 | I-W0037 | combo | I-A0655 | high | keep a counter for the untouched numbers above it and a smallest-first queue with a set for numbers put back below it; pop takes the smaller source
+PROBLEM 2349 | I-W0039 | combo | I-A0654 | high | keep a table from place to number and, for each number, a sorted set of its places; a change moves the place between sets and a query reads the smallest
+PROBLEM 2353 | I-W0039 | combo | I-A0654 | high | keep a table from food to its cuisine and rating and, per cuisine, a sorted set of rating and name; a change removes the old pair and adds the new
+PROBLEM 2590 | I-W0039 | combo | I-A0654 | medium | premium, title only: keep for each user a sorted set of tasks by due date with their tags, so listing pending tasks in order with a tag filter is one walk
+PROBLEM 2689 | I-W0017 | combo | I-L0050 I-L0002 | medium | premium, title only: each inner node knows its length, so go left when k fits in the left part, otherwise go right with k reduced by that length, until a leaf
+PROBLEM 2762 | I-A0012 | combo | I-A0009 | high | keep the window's maximum and minimum in two deques; shrink from the left while they differ by more than two and count the windows ending at each place
+PROBLEM 2817 | I-W0039 | combo | I-L0042 I-L0002 | high | walk right; add the item x places back to a sorted set, then compare the current item with its nearest values in the set
+PROBLEM 3073 | I-W0039 | combo | I-A0039 | medium | premium, title only: for each middle item take the largest smaller item to its left from a sorted set and the largest item to its right from running maximums
+PROBLEM 3092 | I-A0872 | structure | I-A0654 | high | keep each id's count in a table and push count and id into a largest-first queue; drop tops whose count is out of date before reading the top
+PROBLEM 3422 | I-W0034 | combo | I-A0008 I-W0039 | medium | premium, title only: the cheapest common value for a window is its median, so slide a window of length k keeping its lower and upper halves in sorted sets with their sums
+PROBLEM 3672 | I-A0008 | combo | I-A0643 I-W0039 | medium | premium, title only: slide a window of length k, keep the count of each value and a sorted set of count and value, and read the mode from its end

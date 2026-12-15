@@ -8,15 +8,15 @@ I-A0006,Three-sum sorted scan,technique,1,Array Manipulation,Two Pointers & Slid
 I-A0007,Four-sum via two-sum reduction,technique,1,Array Manipulation,Two Pointers & Sliding Window,D03:A1000-0007,I-A0006,,,"Find quadruples with a given sum: sort, fix the first value, and solve three-sum on the rest, skipping repeated values at every level."
 I-A0008,Fixed-size sliding window,technique,1,Array Manipulation,Two Pointers & Sliding Window,D03:A1000-0008,I-L0025|I-L0045|I-L0033|I-L0002,the window keeps one running total; each step adds the item that enters and subtracts the item k places back,,"Slide a window of fixed length k along a row, updating its total in one step by adding the item that enters and subtracting the one that leaves."
 I-A0009,Variable-size sliding window,technique,1,Array Manipulation,Two Pointers & Sliding Window,D03:A1000-0009,I-A0008|I-L0057|I-L0059,"shrinking from the left can only turn an invalid window valid, so the left end only moves right and each end passes the row once",,"Grow a window one item at a time from the right, and pull its left end forward only while it breaks the rule, so each end passes over the row once."
-I-A0010,Longest subarray with at most K distinct,unknown,1,Array Manipulation,Two Pointers & Sliding Window,D03:A1000-0010,I-A0009|I-A0643,Hash counts of values in the window tell when there are too many distinct ones and the left end must move,,
+I-A0010,Longest subarray with at most K distinct,technique,1,Array Manipulation,Two Pointers & Sliding Window,D03:A1000-0010,I-A0009|I-A0643,Hash counts of values in the window tell when there are too many distinct ones and the left end must move,,The longest stretch with at most k different values: grow the window on the right with a count table and shrink it on the left whenever a (k plus 1)-th value appears.
 I-A0011,Minimum window containing target,problem,1,Array Manipulation,Two Pointers & Sliding Window,D03:A1000-0011,I-A0009|I-A0643,Count how many required characters are covered; shrink from the left while all stay covered,,"The shortest stretch of a row that holds every needed letter with its count: grow the right end until it does, then pull the left end in as far as it still does."
 I-A0012,Sliding window maximum (monotonic deque),technique,1,Array Manipulation,Two Pointers & Sliding Window,D03:A1000-0012,I-A0008|I-A0149|I-L0060,"the monotonic stack popped from the back, plus a pop from the front when the oldest item slides out of the window",,"The maximum of every window of fixed width in one pass: keep a deque of positions whose values fall, dropping the front when it leaves the window and the back when a bigger value arrives."
 I-A0013,Sliding window median,problem,1,Array Manipulation,Two Pointers & Sliding Window,D03:A1000-0013,I-A0008|I-A0873,Two heaps hold the window halves; the leaving element is removed lazily as the window slides,,
 I-A0014,Subarrays with product less than K,problem,1,Array Manipulation,Two Pointers & Sliding Window,D03:A1000-0014,I-A0009,,,"Count the stretches whose product stays under k: grow the right end, and while the product is too big pull the left end in, since shrinking only lowers it."
 I-A0015,Max consecutive ones with K flips,technique,1,Array Manipulation,Two Pointers & Sliding Window,D03:A1000-0015,I-A0009,,,The longest stretch of ones when up to k zeros may be turned into ones: a window that shrinks from the left whenever it holds more than k zeros.
-I-A0016,Fruit into baskets,problem,1,Array Manipulation,Two Pointers & Sliding Window,D03:A1000-0016,I-A0010,,,
-I-A0017,Longest repeating character replacement,problem,1,Array Manipulation,Two Pointers & Sliding Window,D03:A1000-0017,I-A0009|I-A0643,Window stays valid while its length minus the top character count is at most K,,
-I-A0018,Trapping rain water two-pointer,unknown,1,Array Manipulation,Two Pointers & Sliding Window,D03:A1000-0018,I-A0001|I-A0039,Move the side with the smaller running maximum because its water level is already settled,,
+I-A0016,Fruit into baskets,problem,1,Array Manipulation,Two Pointers & Sliding Window,D03:A1000-0016,I-A0010,,,The longest stretch of a row that holds at most two different values: a sliding window with a count for each value inside it.
+I-A0017,Longest repeating character replacement,problem,1,Array Manipulation,Two Pointers & Sliding Window,D03:A1000-0017,I-A0009|I-A0643,Window stays valid while its length minus the top character count is at most K,,The longest stretch that can be made all one letter with at most k changes: a window whose length minus the count of its most common letter stays at most k.
+I-A0018,Trapping rain water two-pointer,technique,1,Array Manipulation,Two Pointers & Sliding Window,D03:A1000-0018,I-A0001|I-A0039,Move the side with the smaller running maximum because its water level is already settled,,Water trapped above each bar is the smaller of the tallest bars to its left and right minus its own height; two fingers from the ends find it without the extra rows.
 I-A0019,Merge two sorted arrays in place,technique,1,Array Manipulation,Two Pointers & Sliding Window,D03:A1000-0019,I-L0032|I-L0005,"one finger walks each row, and the compare decides which finger writes and moves next",,Merge two sorted rows into one sorted row: keep a finger in each and always write out the smaller of the two items they point at; filling from the back lets it run in place.
 I-A0020,Dutch national flag partition,technique,1,Array Manipulation,Two Pointers & Sliding Window,D03:A1000-0020,I-L0046|I-L0032|I-L0005,"three fingers split the row into small, middle, unread and large zones, and each step swaps one unread item into its zone",,Sort a row of three kinds of values in one pass: swap small values to the front and large ones to the back while a middle finger reads.
 I-A0021,Prefix sum array,structure,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0021,I-L0033|I-L0029,store the running total at every position so any stretch is one subtraction,,Store the running total at every position so that the sum of any stretch is one subtraction.
@@ -27,7 +27,7 @@ I-A0025,Range sum query immutable,problem,1,Array Manipulation,Prefix Sums & Int
 I-A0026,2D prefix sum,technique,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0026,I-A0021|I-L0044,"the corner total is the cell plus the total above plus the total to the left minus the overlap counted twice, and a rectangle is read back the same way",,"Store at each cell the total of the rectangle from the top-left corner to it, so any rectangle's total comes from four stored corners."
 I-A0027,Difference array range update,technique,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0027,I-A0021,,,Add a value to a whole stretch in one step by adding it at the stretch's start and taking it away just past its end; a running total afterwards rebuilds the row.
 I-A0028,Car pooling via difference array,problem,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0028,I-A0027,,,"Can a car with fixed seats carry every trip: add each trip's riders over its stretch with a difference array, and check that the running total never goes past the seats."
-I-A0029,Meeting rooms sweep line,unknown,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0029,I-A0027|I-A0111,sort start and end events by time and keep a running count of open meetings,,
+I-A0029,Meeting rooms sweep line,technique,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0029,I-A0027|I-A0111,sort start and end events by time and keep a running count of open meetings,,"The most intervals open at one time: sort the start and end points and sweep them, adding one at a start and taking one away at an end."
 I-A0030,Merge intervals,problem,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0030,,,,
 I-A0031,Insert interval,problem,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0031,I-A0030,,,
 I-A0032,Interval list intersection,technique,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0032,I-A0019,,,"Intersect two sorted lists of separate intervals: keep a finger in each, output the overlap of the two current intervals, and advance the one that ends first."
@@ -41,7 +41,7 @@ I-A0039,Running max/min arrays,technique,1,Array Manipulation,Prefix Sums & Inte
 I-A0040,Maximum subarray (Kadane),technique,1,Array Manipulation,Prefix Sums & Intervals,D03:A1000-0040,I-L0042|I-L0025,"the running sum is dropped and restarted whenever it falls below zero, and the running best keeps the largest it reached",,Find the largest sum of a stretch in one pass: the best sum ending here is the item alone or the item added to the best ending just before; keep the overall best.
 I-A0041,Cyclic sort,unknown,1,Array Manipulation,In-place & Matrix,D03:A1000-0041,,,,
 I-A0042,Find missing number by index marking,unknown,1,Array Manipulation,In-place & Matrix,D03:A1000-0042,I-A0041,,,
-I-A0043,Find duplicate via Floyd cycle,unknown,1,Array Manipulation,In-place & Matrix,D03:A1000-0043,I-A0126,,,
+I-A0043,Find duplicate via Floyd cycle,technique,1,Array Manipulation,In-place & Matrix,D03:A1000-0043,I-A0126,,,"Find the one repeated value in a row of n plus 1 values from 1 to n: read each value as a pointer to a place, and the repeat is where the chain's loop begins."
 I-A0044,Array rotation by reversal,technique,1,Array Manipulation,In-place & Matrix,D03:A1000-0044,I-A0046,,,"Rotate a row by k places in place: reverse the whole row, then reverse the first k items and the rest separately."
 I-A0045,Next permutation,problem,1,Array Manipulation,In-place & Matrix,D03:A1000-0045,I-A0046,,,
 I-A0046,Reverse in place,technique,1,Array Manipulation,In-place & Matrix,D03:A1000-0046,I-A0001|I-L0046,"swap the items under the two fingers, then move both fingers one step inward",,Reverse a row without a second row by swapping the two ends and moving both fingers inward until they meet.
@@ -72,11 +72,11 @@ I-A0070,Square root by binary search,technique,2,Searching & Sorting,Binary Sear
 I-A0071,Binary search on answer (capacity),technique,2,Searching & Sorting,Binary Search,D03:A1000-0071,I-A0062|I-L0057,"the yes-or-no test is a whole check of whether a candidate is enough, and more budget never hurts, so the test flips once",,"Search over the possible answers instead of over a row: halve the range of candidates by asking whether the middle one is enough, and keep the smallest that is."
 I-A0072,Koko eating bananas,problem,2,Searching & Sorting,Binary Search,D03:A1000-0072,I-A0071,,,"The slowest eating speed that finishes every pile within the hours allowed: halve on the speed, and a speed works if the hours its piles need add up to no more than the limit."
 I-A0073,Split array largest sum,problem,2,Searching & Sorting,Binary Search,D03:A1000-0073,I-A0071,,,"Cut a row into at most m pieces so that the largest piece sum is as small as possible: halve on that largest sum, and a value works if a left-to-right greedy cut needs at most m pieces."
-I-A0074,Median of two sorted arrays,problem,2,Searching & Sorting,Binary Search,D03:A1000-0074,I-A0061,,,
+I-A0074,Median of two sorted arrays,problem,2,Searching & Sorting,Binary Search,D03:A1000-0074,I-A0061,,,Find the median of two sorted rows without merging them: binary search for the cut in the shorter row that leaves exactly half of all items on the left.
 I-A0075,Kth smallest in sorted matrix,unknown,2,Searching & Sorting,Binary Search,D03:A1000-0075,I-A0071|I-A0051,Binary search the value and count entries not above it with a staircase walk,,
 I-A0076,Aggressive cows placement,unknown,2,Searching & Sorting,Binary Search,D03:A1000-0076,I-A0071,,,
 I-A0077,Allocate books,unknown,2,Searching & Sorting,Binary Search,D03:A1000-0077,I-A0071,,,
-I-A0078,Find K closest elements,problem,2,Searching & Sorting,Binary Search,D03:A1000-0078,I-A0062|I-A0001,find the insertion point then widen a window toward whichever side is closer,,
+I-A0078,Find K closest elements,problem,2,Searching & Sorting,Binary Search,D03:A1000-0078,I-A0062|I-A0001,find the insertion point then widen a window toward whichever side is closer,,"Find the k items of a sorted row nearest a target: find where the target would go, then widen a window on both sides toward whichever end is closer."
 I-A0079,Binary search on real numbers,technique,2,Searching & Sorting,Binary Search,D03:A1000-0079,I-A0071|I-L0007,"the answer is a real number, so the halving stops after a fixed number of rounds or once the range is narrower than the tolerance",,Binary search over a range of real numbers: halve the range by testing its middle until it is narrower than the accuracy needed.
 I-A0080,Exponential search,technique,2,Searching & Sorting,Binary Search,D03:A1000-0080,I-A0061|I-L0038,"double the right end until it passes the target, then run the ordinary halving inside the last doubling",,"Search a sorted row whose length is unknown: double the reach until it passes the target, then search inside the last stretch by halving, in about log of the position steps."
 I-A0081,Bubble sort,unknown,2,Searching & Sorting,Sorting Algorithms,D03:A1000-0081,,,,
@@ -124,7 +124,7 @@ I-A0122,Reverse list recursively,unknown,3,Linked Lists,Linked List Patterns,D03
 I-A0123,Reverse in groups of K,technique,3,Linked Lists,Linked List Patterns,D03:A1000-0123,I-A0121,,,"Walk a linked list in blocks of k nodes, reverse each full block in place and stitch it to the block before; a short last block stays as it is."
 I-A0124,Reverse between positions,unknown,3,Linked Lists,Linked List Patterns,D03:A1000-0124,I-A0121,,,
 I-A0125,Detect cycle (Floyd),unknown,3,Linked Lists,Linked List Patterns,D03:A1000-0125,I-A0002,,,
-I-A0126,Find cycle start,unknown,3,Linked Lists,Linked List Patterns,D03:A1000-0126,I-A0125,,,
+I-A0126,Find cycle start,technique,3,Linked Lists,Linked List Patterns,D03:A1000-0126,I-A0125,,,"Find where a chain's loop begins: after the fast and slow walkers meet, walk one from the head and one from the meeting point at the same pace; they meet at the start."
 I-A0127,Middle node slow-fast,technique,3,Linked Lists,Linked List Patterns,D03:A1000-0127,I-A0002|I-L0049,"on a chain the fast walker takes two links each step, so when it runs out the slow one stands at the middle",,Find the middle node of a linked list in one pass: move one walker one link and another two links each step; when the fast one reaches the end the slow one is at the middle.
 I-A0128,Nth node from end,technique,3,Linked Lists,Linked List Patterns,D03:A1000-0128,I-A0002|I-L0049,"send one finger n nodes ahead, then move both together; when the front one runs off the end the back one is n from the end",,"Reach the node n places from the end of a linked list in one pass: a front finger starts n nodes ahead, then both move one step at a time."
 I-A0129,Merge two sorted lists,problem,3,Linked Lists,Linked List Patterns,D03:A1000-0129,I-L0049|I-L0005|I-L0023,"compare the two fronts, hook the smaller onto the result and repeat; transitivity keeps the result in order",,Join two sorted chains into one sorted chain by repeatedly taking the smaller of the two front nodes.
@@ -165,7 +165,7 @@ I-A0163,Stack using two queues,technique,4,Stacks & Queues,Queues & Deques,D03:A
 I-A0164,Circular queue,structure,4,Stacks & Queues,Queues & Deques,D03:A1000-0164,I-W0006|I-L0030,front and back positions are taken modulo the row's length,,"A queue in a fixed row whose front and back wrap past the end back to box zero, so freed boxes are reused."
 I-A0165,Sliding window max with deque,unknown,4,Stacks & Queues,Queues & Deques,D03:A1000-0165,,,I-A0012,same idea listed again under Queues and Deques
 I-A0166,Shortest subarray with sum at least K,problem,4,Stacks & Queues,Queues & Deques,D03:A1000-0166,I-A0021|I-A0012,Keep prefix sums in a monotonic deque and pop from the front while the gap reaches K,,
-I-A0167,Jump game VI with deque,unknown,4,Stacks & Queues,Queues & Deques,D03:A1000-0167,I-A0387|I-A0012,"each score is its value plus the best of the previous K scores, kept in a monotonic deque",,
+I-A0167,Jump game VI with deque,technique,4,Stacks & Queues,Queues & Deques,D03:A1000-0167,I-A0387|I-A0012,"each score is its value plus the best of the previous K scores, kept in a monotonic deque",,"Best score on reaching the end when each jump moves up to k places: each place adds its value to the best of the last k places, kept by a sliding maximum deque."
 I-A0168,Moving average from stream,technique,4,Stacks & Queues,Queues & Deques,D03:A1000-0168,I-A0008|I-W0006,"the last k values wait in a queue, so the value leaving the window is known when a new one arrives",,Report the average of the last k values of a stream: keep them in a queue and a running total that gains the newest value and loses the oldest.
 I-A0169,Hit counter,problem,4,Stacks & Queues,Queues & Deques,D03:A1000-0169,I-W0006|I-L0005,"times arrive in order, so every hit older than the window sits at the front and is dropped there before the queue's length is read",,Count the hits of the last few minutes: keep the hit times in a queue in order and drop old ones from the front before counting.
 I-A0170,Task scheduler with cooldown,unknown,4,Stacks & Queues,Queues & Deques,D03:A1000-0170,I-A0643|I-A0861,A max-heap of counts picks the busiest ready task while a queue holds tasks still cooling down,,
@@ -180,33 +180,33 @@ I-A0178,Perfect squares BFS,unknown,4,Stacks & Queues,Queues & Deques,D03:A1000-
 I-A0179,Word ladder BFS,unknown,4,Stacks & Queues,Queues & Deques,D03:A1000-0179,I-A0277,,,
 I-A0180,Open the lock BFS,unknown,4,Stacks & Queues,Queues & Deques,D03:A1000-0180,I-A0277,,,
 I-A0181,Inorder traversal,technique,5,Trees,Tree Traversals & Recursion,D03:A1000-0181,I-W0017|I-L0050,"recurse into the left child, visit the node, then recurse into the right child",,"Visit a tree's left part, then the node itself, then the right part; in a search tree this lists the items in sorted order."
-I-A0182,Preorder traversal,unknown,5,Trees,Tree Traversals & Recursion,D03:A1000-0182,,,,
-I-A0183,Postorder traversal,unknown,5,Trees,Tree Traversals & Recursion,D03:A1000-0183,,,,
-I-A0184,Level order traversal,unknown,5,Trees,Tree Traversals & Recursion,D03:A1000-0184,I-A0161,,,
+I-A0182,Preorder traversal,technique,5,Trees,Tree Traversals & Recursion,D03:A1000-0182,I-W0017|I-L0050,"visit the node first, then its left part, then its right part",,"Visit a tree node by node: first the node itself, then its left part, then its right part, each the same way."
+I-A0183,Postorder traversal,technique,5,Trees,Tree Traversals & Recursion,D03:A1000-0183,I-W0017|I-L0050,"visit both children before the node itself, so the node can use its children's answers",,"Visit a tree's left part, then its right part, then the node itself, so each node is handled after everything below it."
+I-A0184,Level order traversal,technique,5,Trees,Tree Traversals & Recursion,D03:A1000-0184,I-W0006|I-L0050,take one level's nodes off the queue together and put their children on for the next level,,"Visit a tree one level at a time from the top: a queue holds the current level, and its nodes' children form the next one."
 I-A0185,Zigzag level order,unknown,5,Trees,Tree Traversals & Recursion,D03:A1000-0185,I-A0184,,,
 I-A0186,Morris traversal,unknown,5,Trees,Tree Traversals & Recursion,D03:A1000-0186,I-A0181,,,
 I-A0187,Iterative traversal with stack,unknown,5,Trees,Tree Traversals & Recursion,D03:A1000-0187,I-A0181,,,
 I-A0188,Vertical order traversal,unknown,5,Trees,Tree Traversals & Recursion,D03:A1000-0188,I-A0184,,,
 I-A0189,Boundary traversal,unknown,5,Trees,Tree Traversals & Recursion,D03:A1000-0189,I-A0182,,,
-I-A0190,Right side view,unknown,5,Trees,Tree Traversals & Recursion,D03:A1000-0190,I-A0184,,,
-I-A0191,Maximum depth,unknown,5,Trees,Tree Traversals & Recursion,D03:A1000-0191,,,,
+I-A0190,Right side view,technique,5,Trees,Tree Traversals & Recursion,D03:A1000-0190,I-A0184,,,The value seen from the right at each level of a binary tree: run level order and keep the last node of every level.
+I-A0191,Maximum depth,technique,5,Trees,Tree Traversals & Recursion,D03:A1000-0191,I-W0017|I-L0050|I-L0042,a node's depth is one more than the deeper of its two children,,"The number of nodes on the longest path from the root down to a leaf, found by recursion as one more than the deeper child."
 I-A0192,Minimum depth,unknown,5,Trees,Tree Traversals & Recursion,D03:A1000-0192,I-A0191,,,
-I-A0193,Diameter of tree,unknown,5,Trees,Tree Traversals & Recursion,D03:A1000-0193,I-A0191,,,
+I-A0193,Diameter of tree,technique,5,Trees,Tree Traversals & Recursion,D03:A1000-0193,I-A0191,,,The longest path between any two nodes of a tree: at each node add the depths of its two children and keep the largest sum.
 I-A0194,Invert tree,unknown,5,Trees,Tree Traversals & Recursion,D03:A1000-0194,,,,
-I-A0195,Symmetric tree,problem,5,Trees,Tree Traversals & Recursion,D03:A1000-0195,I-A0196,,,
+I-A0195,Symmetric tree,problem,5,Trees,Tree Traversals & Recursion,D03:A1000-0195,I-A0196,,,"Decide whether a binary tree is its own mirror image: compare its left part with its right part, matching each left child against the opposite right child."
 I-A0196,Same tree,problem,5,Trees,Tree Traversals & Recursion,D03:A1000-0196,I-W0017|I-L0050|I-L0005,"recurse on both trees at once: two empty trees match, otherwise the roots must match and so must both pairs of children",,"Decide whether two binary trees have the same shape and the same values: compare the roots, then the left parts and the right parts the same way."
-I-A0197,Subtree of another tree,problem,5,Trees,Tree Traversals & Recursion,D03:A1000-0197,I-A0196,,,
+I-A0197,Subtree of another tree,problem,5,Trees,Tree Traversals & Recursion,D03:A1000-0197,I-A0196,,,Decide whether one tree appears whole inside another: at every node of the big tree run the same-tree check against the small one.
 I-A0198,Path sum,problem,5,Trees,Tree Traversals & Recursion,D03:A1000-0198,,,,
 I-A0199,Path sum III with prefix sums,unknown,5,Trees,Tree Traversals & Recursion,D03:A1000-0199,I-A0198|I-A0022,"Keep prefix-sum counts along the current root path, removing each count when the walk backtracks",,
 I-A0200,Binary tree maximum path sum,problem,5,Trees,Tree Traversals & Recursion,D03:A1000-0200,I-A0193,,,
-I-A0201,BST insert,unknown,5,Trees,BST & Construction,D03:A1000-0201,I-A0061,,,
-I-A0202,BST delete,unknown,5,Trees,BST & Construction,D03:A1000-0202,I-A0201|I-A0206,"A node with two children is replaced by its inorder successor, which is then removed",,
-I-A0203,Validate BST,unknown,5,Trees,BST & Construction,D03:A1000-0203,I-A0201|I-A0181,a binary search tree reads in strictly rising order when walked inorder,,
-I-A0204,Kth smallest in BST,unknown,5,Trees,BST & Construction,D03:A1000-0204,I-A0181|I-A0201,"Inorder walk of a BST yields keys in sorted order, so stop at the kth",,
+I-A0201,BST insert,technique,5,Trees,BST & Construction,D03:A1000-0201,I-A0061|I-L0050,"the tree keeps smaller keys on the left and larger on the right, so one walk down discards a side at every step",,"Find or add a key in a binary search tree: walk down, going left when the key is smaller and right when larger, and hang a new node where the walk falls off."
+I-A0202,BST delete,technique,5,Trees,BST & Construction,D03:A1000-0202,I-A0201|I-A0206,"A node with two children is replaced by its inorder successor, which is then removed",,"Remove a key from a search tree: a node with at most one child is replaced by that child, and one with two takes the next larger key and that key's node is removed instead."
+I-A0203,Validate BST,technique,5,Trees,BST & Construction,D03:A1000-0203,I-A0201|I-A0181,a binary search tree reads in strictly rising order when walked inorder,,"Check that a binary tree is a search tree: every node must lie inside the range its ancestors allow, or equally the in-order visit must rise strictly."
+I-A0204,Kth smallest in BST,technique,5,Trees,BST & Construction,D03:A1000-0204,I-A0181|I-A0201,"Inorder walk of a BST yields keys in sorted order, so stop at the kth",,The k-th smallest key of a search tree: walk it in order and stop at the k-th node visited.
 I-A0205,LCA in BST,unknown,5,Trees,BST & Construction,D03:A1000-0205,I-A0201,,,
 I-A0206,Inorder successor,unknown,5,Trees,BST & Construction,D03:A1000-0206,I-A0181|I-A0201,"Successor is the next inorder key, found by descending with comparisons",,
 I-A0207,Sorted array to balanced BST,unknown,5,Trees,BST & Construction,D03:A1000-0207,I-A0201,,,
-I-A0208,Build from preorder and inorder,unknown,5,Trees,BST & Construction,D03:A1000-0208,I-A0181|I-A0182,Preorder names the root; its spot in inorder splits left and right subtrees,,
+I-A0208,Build from preorder and inorder,technique,5,Trees,BST & Construction,D03:A1000-0208,I-A0181|I-A0182,Preorder names the root; its spot in inorder splits left and right subtrees,,"Rebuild a binary tree from its node-first and left-node-right orders: the first item is the root, and its place in the in-order list splits the rest into the two subtrees."
 I-A0209,Build from inorder and postorder,unknown,5,Trees,BST & Construction,D03:A1000-0209,I-A0181|I-A0183,Postorder names the root last; its spot in inorder splits the subtrees,,
 I-A0210,Build BST from preorder,unknown,5,Trees,BST & Construction,D03:A1000-0210,I-A0182|I-A0201,"Consume preorder keys once, using value bounds to decide where each subtree ends",,
 I-A0211,Serialize and deserialize tree,unknown,5,Trees,BST & Construction,D03:A1000-0211,I-A0182,,,
@@ -215,7 +215,7 @@ I-A0213,BST iterator,unknown,5,Trees,BST & Construction,D03:A1000-0213,I-A0187|I
 I-A0214,Two sum in BST,technique,5,Trees,BST & Construction,D03:A1000-0214,I-A0213|I-A0001,Forward and reverse BST iterators act as two pointers over the sorted keys,,Find whether two keys in a search tree add up to a target: walk the keys in order from both ends at once and move the end that the sum says to move.
 I-A0215,Range sum of BST,problem,5,Trees,BST & Construction,D03:A1000-0215,I-A0201,,,
 I-A0216,Trim BST,unknown,5,Trees,BST & Construction,D03:A1000-0216,I-A0201,,,
-I-A0217,Unique BSTs (Catalan),unknown,5,Trees,BST & Construction,D03:A1000-0217,I-A0201|I-A0527,picking each key as the root splits the rest into left and right counts that multiply,,
+I-A0217,Unique BSTs (Catalan),technique,5,Trees,BST & Construction,D03:A1000-0217,I-A0201|I-A0527,picking each key as the root splits the rest into left and right counts that multiply,,"The number of search trees on n keys: try each key as the root and multiply the counts for the keys left of it and right of it, which gives the Catalan numbers."
 I-A0218,Closest value in BST,unknown,5,Trees,BST & Construction,D03:A1000-0218,I-A0201,,,
 I-A0219,Flatten tree to list,unknown,5,Trees,BST & Construction,D03:A1000-0219,I-A0182,,,
 I-A0220,Convert BST to greater tree,problem,5,Trees,BST & Construction,D03:A1000-0220,I-A0181|I-A0201,"Reverse inorder visits keys from largest down, carrying a running sum",,
@@ -225,7 +225,7 @@ I-A0223,LCA by Euler tour and RMQ,unknown,5,Trees,Tree DP & LCA,D03:A1000-0223,I
 I-A0224,House robber III,problem,5,Trees,Tree DP & LCA,D03:A1000-0224,I-A0383|I-A0183,"Each node returns its best total with and without itself robbed, combined bottom-up",,
 I-A0225,Longest univalue path,problem,5,Trees,Tree DP & LCA,D03:A1000-0225,I-A0193,,,
 I-A0226,Tree diameter by two BFS,unknown,5,Trees,Tree DP & LCA,D03:A1000-0226,I-A0193|I-A0277,the farthest node from any start is one end of a longest path so a second search measures it,,
-I-A0227,Count good nodes,unknown,5,Trees,Tree DP & LCA,D03:A1000-0227,I-A0182,,,
+I-A0227,Count good nodes,technique,5,Trees,Tree DP & LCA,D03:A1000-0227,I-A0182,,,Count the nodes that are at least as large as every node on the path above them: carry the largest value so far down the tree.
 I-A0228,Sum root-to-leaf numbers,problem,5,Trees,Tree DP & LCA,D03:A1000-0228,I-A0198,,,
 I-A0229,Binary tree cameras,problem,5,Trees,Tree DP & LCA,D03:A1000-0229,I-A0224,,,
 I-A0230,Distribute coins in tree,unknown,5,Trees,Tree DP & LCA,D03:A1000-0230,I-A0183,,,
@@ -258,7 +258,7 @@ I-A0256,Fenwick tree,unknown,5,Trees,Advanced Trees,D03:A1000-0256,,,I-A0884,Fen
 I-A0257,2D Fenwick tree,unknown,5,Trees,Advanced Trees,D03:A1000-0257,,,I-A0895,2D Fenwick tree and 2D binary indexed tree are the same structure; kept the range-query entry
 I-A0258,Sparse table,unknown,5,Trees,Advanced Trees,D03:A1000-0258,,,I-A0886,Sparse table and sparse table RMQ are one structure; kept the range-query entry
 I-A0259,K-d tree,unknown,5,Trees,Advanced Trees,D03:A1000-0259,I-A0201|I-A0101,choose the median point as the splitter and alternate axes level by level,,
-I-A0260,Quadtree,unknown,5,Trees,Advanced Trees,D03:A1000-0260,I-A0821,,,
+I-A0260,Quadtree,structure,5,Trees,Advanced Trees,D03:A1000-0260,I-L0055|I-L0044|I-L0048,"a square is one leaf when all its cells agree, otherwise a node with four children for its quarters",,"A tree that stores a square grid: a square whose cells all agree is one leaf, otherwise it is split into four quarters, each stored the same way."
 I-A0261,DFS recursive,technique,6,Graphs,Graph Traversal,D03:A1000-0261,I-W0017|I-W0007|I-L0043,"mark the node, then call the same visit on every neighbour that is not marked yet",,"Explore a graph by going as deep as possible along one path before backing up: mark a node, then visit each unmarked neighbour the same way."
 I-A0262,DFS iterative,unknown,6,Graphs,Graph Traversal,D03:A1000-0262,I-A0261,,,
 I-A0263,BFS by levels,technique,6,Graphs,Graph Traversal,D03:A1000-0263,I-A0161,,,Breadth-first search taken one layer at a time: everything at distance d leaves the queue before anything at distance d plus 1.
@@ -389,14 +389,14 @@ I-A0387,Jump game DP,unknown,7,Dynamic Programming,1D Dynamic Programming,D03:A1
 I-A0388,Jump game II,problem,7,Dynamic Programming,1D Dynamic Programming,D03:A1000-0388,I-A0387,,,
 I-A0389,Maximum product subarray,problem,7,Dynamic Programming,1D Dynamic Programming,D03:A1000-0389,I-A0040|I-L0003,"keep the best and the worst product ending here, since a negative turns the worst into the best",,"The largest product of a stretch: carry both the largest and the smallest product ending here, because multiplying by a negative swaps them."
 I-A0390,Longest increasing subsequence O(n^2),problem,7,Dynamic Programming,1D Dynamic Programming,D03:A1000-0390,I-A0381,,,"The longest rising subsequence: the best length ending at each item is one more than the best among earlier smaller items, and the answer is the largest of them."
-I-A0391,LIS with binary search,unknown,7,Dynamic Programming,1D Dynamic Programming,D03:A1000-0391,I-A0390|I-A0062,keep the smallest tail for each length and place each value with a lower-bound search,,
+I-A0391,LIS with binary search,technique,7,Dynamic Programming,1D Dynamic Programming,D03:A1000-0391,I-A0390|I-A0062,keep the smallest tail for each length and place each value with a lower-bound search,,Find the longest rising subsequence in n log n: keep the smallest possible last item for each length and place each new item by binary search.
 I-A0392,Coin change (min coins),technique,7,Dynamic Programming,1D Dynamic Programming,D03:A1000-0392,I-A0382|I-L0042,"each table entry takes the best over every coin that could be the last one, so the running best joins the stair rule",,"The fewest coins that make an amount: one plus the fewest coins for what is left, taking the best over every coin that could come last."
 I-A0393,Coin change (ways),unknown,7,Dynamic Programming,1D Dynamic Programming,D03:A1000-0393,I-A0392,,,
 I-A0394,Perfect squares,problem,7,Dynamic Programming,1D Dynamic Programming,D03:A1000-0394,I-A0392,,,
 I-A0395,Word break,problem,7,Dynamic Programming,1D Dynamic Programming,D03:A1000-0395,I-L0056|I-A0655,a prefix can be split if some shorter split prefix is followed by a word that is in the set,,Can a string be cut into words from a list: a prefix can be cut if a shorter prefix that can be cut is followed by a piece that is in the word set.
 I-A0396,Partition equal subset sum,problem,7,Dynamic Programming,1D Dynamic Programming,D03:A1000-0396,I-A0404,,,"Split a row of numbers into two groups with equal sums: that needs a subset adding up to half the total, so it is subset sum on the half."
 I-A0397,Integer break,problem,7,Dynamic Programming,1D Dynamic Programming,D03:A1000-0397,I-A0381,,,
-I-A0398,Ugly numbers,unknown,7,Dynamic Programming,1D Dynamic Programming,D03:A1000-0398,I-A0381|I-A0129,build the sequence in order by merging multiples of 2 3 and 5 with one pointer each,,
+I-A0398,Ugly numbers,technique,7,Dynamic Programming,1D Dynamic Programming,D03:A1000-0398,I-L0056|I-A0019|I-L0003,"each row of multiples is built from the table so far, and the three rows are merged with one finger each",,"List in order the numbers whose only prime factors are 2, 3 and 5: each next one is the smallest of 2, 3 and 5 times an earlier one, with one finger per factor."
 I-A0399,Tribonacci,unknown,7,Dynamic Programming,1D Dynamic Programming,D03:A1000-0399,I-A0381,,,
 I-A0400,Paint fence,problem,7,Dynamic Programming,1D Dynamic Programming,D03:A1000-0400,I-A0382,,,
 I-A0401,0/1 knapsack,technique,7,Dynamic Programming,Knapsack Family,D03:A1000-0401,I-L0062|I-L0056,"the capacity joins the item as a second part of the state, so the table has a row of boxes for each item",,"Pick items with a weight and a value to fill a capacity for the largest total value: for each item and each capacity, take the better of leaving it or taking it and using the capacity left."
@@ -543,7 +543,7 @@ I-A0541,Convex hull trick,unknown,7,Dynamic Programming,DP Optimization Tricks,D
 I-A0542,Li Chao tree,unknown,7,Dynamic Programming,DP Optimization Tricks,D03:A1000-0542,,,,
 I-A0543,Divide and conquer optimization,unknown,7,Dynamic Programming,DP Optimization Tricks,D03:A1000-0543,,,,
 I-A0544,Knuth optimization,unknown,7,Dynamic Programming,DP Optimization Tricks,D03:A1000-0544,,,,
-I-A0545,Monotone queue optimization,unknown,7,Dynamic Programming,DP Optimization Tricks,D03:A1000-0545,,,,
+I-A0545,Monotone queue optimization,technique,7,Dynamic Programming,DP Optimization Tricks,D03:A1000-0545,I-L0056|I-A0012,the best earlier entry within a moving range of the table is kept in a deque of falling or rising values,,Speed up a table where each entry takes the best of the entries in a sliding range behind it: keep those candidates in an ordered deque so each step costs about one.
 I-A0546,Slope trick,unknown,7,Dynamic Programming,DP Optimization Tricks,D03:A1000-0546,,,,
 I-A0547,Aliens trick (lambda optimization),unknown,7,Dynamic Programming,DP Optimization Tricks,D03:A1000-0547,,,,
 I-A0548,SMAWK,unknown,7,Dynamic Programming,DP Optimization Tricks,D03:A1000-0548,,,,
@@ -603,7 +603,7 @@ I-A0601,Activity selection,unknown,9,Greedy,Scheduling & Selection,D03:A1000-060
 I-A0602,Interval partitioning,unknown,9,Greedy,Scheduling & Selection,D03:A1000-0602,,,,
 I-A0603,Minimum meeting rooms,unknown,9,Greedy,Scheduling & Selection,D03:A1000-0603,,,,
 I-A0604,Job sequencing with deadlines,unknown,9,Greedy,Scheduling & Selection,D03:A1000-0604,,,,
-I-A0605,Weighted job scheduling contrast,unknown,9,Greedy,Scheduling & Selection,D03:A1000-0605,,,,
+I-A0605,Weighted job scheduling contrast,technique,9,Greedy,Scheduling & Selection,D03:A1000-0605,I-L0062|I-A0063|I-W0036,"sort the jobs by end, and for each job jump straight to the last job that ends before it starts",,"Pick jobs that do not overlap to earn the most: sort by end, and each job either is skipped or is taken on top of the best answer for the jobs that end before it starts."
 I-A0606,Task scheduler greedy,technique,9,Greedy,Scheduling & Selection,D03:A1000-0606,I-A0643|I-L0042|I-L0003,"count each task, then the busiest count less one times n plus one, plus the number of tasks tied for busiest, and never fewer than the number of tasks",,"The fewest time slots to run tasks when equal tasks must be n slots apart: the most frequent task sets a frame of rounds, and the others fill its gaps."
 I-A0607,Gas station,problem,9,Greedy,Scheduling & Selection,D03:A1000-0607,,,,
 I-A0608,Jump game greedy,unknown,9,Greedy,Scheduling & Selection,D03:A1000-0608,,,,
@@ -659,7 +659,7 @@ I-A0657,Top K frequent via hash,unknown,10,Hashing,Hash Map Patterns,D03:A1000-0
 I-A0658,4Sum II,problem,10,Hashing,Hash Map Patterns,D03:A1000-0658,,,,
 I-A0659,Brick wall counting,unknown,10,Hashing,Hash Map Patterns,D03:A1000-0659,,,,
 I-A0660,Longest substring without repeats,problem,10,Hashing,Hash Map Patterns,D03:A1000-0660,I-A0009|I-A0643,"the window is valid while every letter in it is counted once, and a repeat is fixed by moving the left end",,"The longest stretch of a string with no letter twice: grow the right end, and when a letter repeats move the left end past its earlier copy."
-I-A0661,Rolling hash (Rabin-Karp),unknown,10,Hashing,Hash Structures & Techniques,D03:A1000-0661,,,,
+I-A0661,Rolling hash (Rabin-Karp),technique,10,Hashing,Hash Structures & Techniques,D03:A1000-0661,I-L0054|I-A0008|I-L0030,update the window's hash in one step by removing the leaving letter's share and adding the new letter,,"Keep a number for each window of a text that changes in one step as the window slides, so equal windows can be found by comparing numbers first."
 I-A0662,Polynomial hashing,unknown,10,Hashing,Hash Structures & Techniques,D03:A1000-0662,,,,
 I-A0663,Double hashing,unknown,10,Hashing,Hash Structures & Techniques,D03:A1000-0663,,,,
 I-A0664,Bloom filter,unknown,10,Hashing,Hash Structures & Techniques,D03:A1000-0664,,,,
@@ -852,7 +852,7 @@ I-A0850,Task scheduler with heap,unknown,15,Heaps & Priority Queues,Heap Pattern
 I-A0851,Reorganize string with heap,unknown,15,Heaps & Priority Queues,Heap Patterns,D03:A1000-0851,,,,
 I-A0852,IPO capital selection,unknown,15,Heaps & Priority Queues,Heap Patterns,D03:A1000-0852,,,,
 I-A0853,Meeting rooms II with heap,unknown,15,Heaps & Priority Queues,Heap Patterns,D03:A1000-0853,,,,
-I-A0854,Minimum cost to connect ropes,unknown,15,Heaps & Priority Queues,Heap Patterns,D03:A1000-0854,,,,
+I-A0854,Minimum cost to connect ropes,technique,15,Heaps & Priority Queues,Heap Patterns,D03:A1000-0854,I-W0037|I-L0001,"always join the two shortest, because each length is paid again at every join above it",,Join pieces two at a time for the least total cost when each join costs the sum of the two: always take the two smallest from a priority queue.
 I-A0855,Last stone weight,problem,15,Heaps & Priority Queues,Heap Patterns,D03:A1000-0855,,,,
 I-A0856,Ugly number II,problem,15,Heaps & Priority Queues,Heap Patterns,D03:A1000-0856,,,,
 I-A0857,Super ugly number,problem,15,Heaps & Priority Queues,Heap Patterns,D03:A1000-0857,,,,
@@ -870,8 +870,8 @@ I-A0868,Soft heap,unknown,15,Heaps & Priority Queues,Heap Variants,D03:A1000-086
 I-A0869,Min-max heap,unknown,15,Heaps & Priority Queues,Heap Variants,D03:A1000-0869,,,,
 I-A0870,Double-ended priority queue,unknown,15,Heaps & Priority Queues,Heap Variants,D03:A1000-0870,,,,
 I-A0871,Indexed priority queue,unknown,15,Heaps & Priority Queues,Heap Variants,D03:A1000-0871,,,,
-I-A0872,Lazy deletion heap,unknown,15,Heaps & Priority Queues,Heap Variants,D03:A1000-0872,,,,
-I-A0873,Two-heap median,unknown,15,Heaps & Priority Queues,Heap Variants,D03:A1000-0873,,,,
+I-A0872,Lazy deletion heap,technique,15,Heaps & Priority Queues,Heap Variants,D03:A1000-0872,I-W0037|I-A0654,leave stale entries in the queue and skip any whose stored value no longer matches the table when it reaches the top,,Change or remove items of a priority queue without searching it: record the current value in a table and throw away any top entry that no longer matches.
+I-A0873,Two-heap median,technique,15,Heaps & Priority Queues,Heap Variants,D03:A1000-0873,I-W0037|I-L0005,"a largest-first queue holds the lower half and a smallest-first queue the upper half, kept within one item of each other",,"Keep the median of a growing collection: the lower half in a largest-first queue and the upper half in a smallest-first queue, so the middle sits at one or both tops."
 I-A0874,Heap with decrease-key for Dijkstra,unknown,15,Heaps & Priority Queues,Heap Variants,D03:A1000-0874,,,,
 I-A0875,Radix heap,unknown,15,Heaps & Priority Queues,Heap Variants,D03:A1000-0875,,,,
 I-A0876,Bucket queue,unknown,15,Heaps & Priority Queues,Heap Variants,D03:A1000-0876,,,,
@@ -898,7 +898,7 @@ I-A0896,Interval tree stabbing query,unknown,16,Advanced Data Structures,Range Q
 I-A0897,Range tree,unknown,16,Advanced Data Structures,Range Query Structures,D03:A1000-0897,,,,
 I-A0898,Offline queries with BIT,unknown,16,Advanced Data Structures,Range Query Structures,D03:A1000-0898,,,,
 I-A0899,Square root tree,unknown,16,Advanced Data Structures,Range Query Structures,D03:A1000-0899,,,,
-I-A0900,Cartesian tree,unknown,16,Advanced Data Structures,Range Query Structures,D03:A1000-0900,,,,
+I-A0900,Cartesian tree,structure,16,Advanced Data Structures,Range Query Structures,D03:A1000-0900,I-L0050|I-A0149,"each item's parent is the smaller of its nearest larger items on the two sides, which the ordered stack finds in one pass",,A binary tree made from a row in which every node is larger than everything below it and an in-order visit gives back the row; an ordered stack builds it in one pass.
 I-A0901,LRU cache,problem,16,Advanced Data Structures,Cache & Storage Structures,D03:A1000-0901,I-A0654|I-L0049,"the table finds the node at once, and the list keeps nodes in order of use so the oldest sits at one end",,A store of limited size that throws out the item unused for longest: a table finds an item in one step and a list keeps the items in order of use.
 I-A0902,LFU cache,problem,16,Advanced Data Structures,Cache & Storage Structures,D03:A1000-0902,,,,
 I-A0903,Skip list ordered map,unknown,16,Advanced Data Structures,Cache & Storage Structures,D03:A1000-0903,,,,
@@ -1096,3 +1096,7 @@ I-W0032,trailing zeros of a product,idea,0,Building blocks,Blocks,walk:LC-2245,I
 I-W0033,subsequence check,technique,0,Building blocks,Blocks,walk:LC-1898,I-A0002|I-L0005,the slow finger on the short text steps only when its letter equals the fast finger's letter in the long text,,"Decide whether a short text appears inside a long one in order, gaps allowed: walk the long text once and move a finger in the short one at each match."
 I-W0034,median minimizes total distance,idea,0,Building blocks,Blocks,walk:LC-462,I-A0084|I-L0002,moving the meeting point one step changes the total by how many values lie on each side,,"The point with the smallest sum of distances to a set of numbers is their middle value once sorted, because any other point has more values on one side."
 I-W0035,build palindromes from half,technique,0,Building blocks,Blocks,walk:LC-2081,I-L0034|I-L0027,"write the first half, then append its digits in reverse, sharing the middle digit for odd lengths",,Make palindromic numbers in increasing order by counting through first halves and mirroring each one.
+I-W0036,sort the row,technique,0,Building blocks,Blocks,walk:LC-1040,I-L0005|I-L0023|I-L0024,"a library sort puts each item no larger than the next, and transitivity makes every pair then in order",,"Put a row in rising order with the library sort (Arrays.sort, sorted), used as a black box that takes about n log n compares."
+I-W0037,priority queue,structure,0,Building blocks,Blocks,walk:LC-1046,I-L0005|I-L0023|I-L0024,"the bag promises that the item it gives up next is never beaten by one still inside, at about log n steps per add or remove",,"A bag that always gives up its largest (or smallest) item first, used as a black box: PriorityQueue in Java, heapq in Python."
+I-W0038,"last write wins, go backward",technique,0,Building blocks,Blocks,walk:LC-2718,I-L0032|I-L0043,walk the updates from last to first and mark what is already claimed,,"When later updates overwrite earlier ones, walk the updates from last to first so each one fills only the places no later update has claimed."
+I-W0039,sorted set,structure,0,Building blocks,Blocks,walk:LC-2034,I-L0005|I-L0023|I-L0024,keys stay in order under adds and removes,,"A set or map kept in key order, used as a black box: add, remove, smallest, largest and the nearest key above or below each take about log n steps (TreeMap, SortedList)."

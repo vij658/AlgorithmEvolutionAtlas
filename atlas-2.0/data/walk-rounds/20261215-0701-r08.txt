@@ -1,0 +1,20 @@
+# Session 11 round 8: designs on a sorted set or a lazy queue, and ordered stacks.
+BLOCK new:sorted-set | sorted set | structure | I-L0005 I-L0023 I-L0024 | keys stay in order under adds and removes | A set or map kept in key order, used as a black box: add, remove, smallest, largest and the nearest key above or below each take about log n steps (TreeMap, SortedList).
+DECOMPOSE I-A0872 | I-W0037 I-A0654 | leave stale entries in the queue and skip any whose stored value no longer matches the table when it reaches the top
+MEANS I-A0872 | Change or remove items of a priority queue without searching it: record the current value in a table and throw away any top entry that no longer matches.
+KIND I-A0872 | technique
+DECOMPOSE I-A0900 | I-L0050 I-A0149 | each item's parent is the smaller of its nearest larger items on the two sides, which the ordered stack finds in one pass
+MEANS I-A0900 | A binary tree made from a row in which every node is larger than everything below it and an in-order visit gives back the row; an ordered stack builds it in one pass.
+KIND I-A0900 | structure
+PROBLEM 1797 | I-A0654 | structure | I-L0005 | high | keep a table from token to its expiry time; renew only tokens not yet expired, and count the live ones by comparing each expiry with the current time
+PROBLEM 2034 | new:sorted-set | combo | I-A0654 | high | keep a table from time to price and a sorted count of prices; a correction takes the old price out and puts the new one in, and the ends give the maximum and minimum; two lazy queues also work
+PROBLEM 2502 | I-L0028 | combo | I-W0015 | high | keep the owner of each memory unit in a row; allocate finds the first free run long enough by counting runs, and free clears every unit of that owner
+PROBLEM 2653 | I-A0008 | combo | I-L0043 | high | values are small, so keep a count per value for the window; slide it and walk the negative counts from the smallest to find the x-th one
+PROBLEM 3408 | I-A0872 | anchor | | high | keep a table from task to its user and priority and a queue by priority then task id; edits and removals only change the table, and stale tops are thrown away
+PROBLEM 3508 | I-W0006 | combo | I-A0655 I-A0062 | high | packets wait in a queue with a set to refuse repeats; each destination keeps its rising times in a list with a start pointer, so a count over a time range is two binary searches
+PROBLEM 3520 | I-A0071 | combo | new:sorted-set | medium | premium, title only: guess the threshold and count the qualifying inversion pairs with a sorted set of earlier items; the smallest guess that reaches k is the answer
+PROBLEM 2792 | I-A0183 | combo | I-A0019 | medium | premium, title only: after visiting the children, merge their lists of k smallest values with the node's own and keep only k; the node counts when its value beats the k-th smallest
+PROBLEM 654 | I-A0900 | anchor | I-L0055 | high | the tree asked for is the Cartesian tree of the row; splitting at the largest item and recursing also works in n squared steps
+PROBLEM 962 | I-L0047 | combo | I-L0042 I-L0059 I-L0005 | high | push places whose values form a falling run from the left, then scan from the right and pop every place whose value is not larger, measuring each ramp
+PROBLEM 1019 | I-A0149 | structure | I-L0049 | high | copy the list values into a row, then the same ordered stack gives each item the first later larger value
+PROBLEM 1081 | I-A0156 | anchor | | high | the same problem as removing duplicate letters: pop a larger letter that appears again later when a smaller one arrives, keeping each letter once

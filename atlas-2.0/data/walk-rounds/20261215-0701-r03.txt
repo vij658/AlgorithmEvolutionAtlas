@@ -1,0 +1,13 @@
+# Session 11 round 3: recent table problems, several known by title and tags only.
+PROBLEM 3682 | I-A0654 | combo | I-L0042 I-L0001 | medium | premium, title only: keep the first place of each value of one row in a table, scan the other row, and keep the smallest sum of the two places for a common value
+PROBLEM 3694 | I-A0008 | combo | I-A0655 I-L0002 | medium | the end point is the full walk minus the moves inside the removed stretch; slide a window of that length over the moves and put each end point in a set
+PROBLEM 3714 | I-A0022 | combo | I-W0015 I-L0002 | medium | handle one letter by its longest run, two letters by the first place each count difference was seen while the third is absent, and three letters by a key of both differences
+PROBLEM 3741 | I-A0654 | combo | I-A0008 I-L0042 | high | list the places of each value; three equal items cost twice the span from first to third, so slide a window of three over each list and keep the smallest
+PROBLEM 3755 | I-A0022 | combo | I-A0038 I-L0026 | medium | key each prefix by its running xor and its count of even minus odd items; a repeated key closes a stretch with xor zero and equal counts, so keep each key's first place
+PROBLEM 3760 | I-L0043 | combo | I-L0025 | medium | each piece must start with a new letter, so the most pieces is the number of different letters; mark letters in a table and count them
+PROBLEM 3761 | I-A0641 | structure | I-L0035 I-L0042 | medium | remember the latest place of the digit reversal of each item seen; when an item equals a remembered reversal, the gap is a candidate for the smallest
+PROBLEM 3779 | I-A0655 | combo | I-W0012 I-L0032 | medium | scan from the right with a set until a value repeats; everything before that place must go, three at a time, so round the count up by three
+PROBLEM 3804 | I-A0655 | combo | I-W0003 I-A0021 | low | known by title and tags only: try every stretch, keep its items in a set and its running total, and count it when the total is one of its own items
+PROBLEM 3810 | I-A0655 | anchor | I-L0005 | low | known by title and tags only: count the different values that sit where the row and the target disagree, taking each such value as one operation
+PROBLEM 3822 | I-A0654 | structure | I-A0655 | medium | premium, title only: keep a table from order id to its record and a set of ids for each kind or state, updating both on every change
+PROBLEM 3846 | I-L0043 | combo | I-L0044 I-L0002 I-L0001 | medium | premium, title only: keep each key's row and column in a table and add the grid distance from one letter's key to the next

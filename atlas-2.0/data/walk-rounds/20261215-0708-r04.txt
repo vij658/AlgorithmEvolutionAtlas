@@ -1,0 +1,15 @@
+# Session 12 round 4: counting stretches with two fingers, distinct-count windows, and a complete tree.
+MEANS I-A0010 | The longest stretch with at most k different values: grow the window on the right with a count table and shrink it on the left whenever a (k plus 1)-th value appears.
+KIND I-A0010 | technique
+PROBLEM 2040 | I-A0071 | combo | I-A0062 | high | guess a product value and count the pairs at or below it, with binary search in the sorted second row for each item, treating negative items by flipping the direction
+PROBLEM 2444 | I-L0033 | combo | I-L0005 | high | remember the last place of an item out of range, the last minimum and the last maximum; each place adds how far the earlier of the last minimum and maximum lies past the last bad place
+PROBLEM 2972 | I-A0062 | combo | I-W0015 | high | find the longest rising start and the longest rising end; for each start of the kept end, count the start pieces whose last item is below it with a binary search
+PROBLEM 3802 | I-A0021 | combo | I-A0001 | low | premium, title only: with running totals of the sheets, two fingers count the ways to split the work so each painter's share fits
+PROBLEM 222 | I-W0004 | combo | I-L0055 I-L0038 | high | if the leftmost and rightmost depths match the tree is full with 2 to the h minus 1 nodes; otherwise count both halves the same way, which takes about log n squared steps
+PROBLEM 30 | I-A0705 | structure | I-A0654 | high | words have one length, so for each starting offset slide a window word by word, keeping counts of the words inside in a table, and report windows whose counts match
+PROBLEM 159 | I-A0010 | constraint | | medium | premium, title only: the at-most-k-distinct window with k equal to two
+PROBLEM 340 | I-A0010 | anchor | | medium | premium, title only: grow the window and shrink it whenever more than k different letters are inside
+PROBLEM 689 | I-A0008 | combo | I-A0039 | high | sum each window of length k, keep the best window to the left and to the right of every place, and try each middle window between them
+PROBLEM 727 | I-W0033 | combo | I-L0042 | medium | premium, title only: from each place match the short text forward as a subsequence, then walk back from the match end to the latest start, and keep the shortest window
+PROBLEM 992 | I-A0010 | combo | I-L0002 | high | windows with exactly k values are those with at most k minus those with at most k minus 1, each counted by the window method
+PROBLEM 1610 | I-A0009 | structure | I-W0036 I-L0007 | high | turn each point into its angle from the viewer, sort the angles, append each plus 360, and slide a window no wider than the view; points on the viewer always count

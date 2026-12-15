@@ -1,0 +1,19 @@
+# Round 7: a priority queue taken as a black box, cycle start, postorder sums, hashing groups.
+BLOCK new:prio-queue | priority queue | structure | I-L0005 I-L0023 I-L0024 | the bag promises that the item it gives up next is never beaten by one still inside, at about log n steps per add or remove | A bag that always gives up its largest (or smallest) item first, used as a black box: PriorityQueue in Java, heapq in Python. | I-A0089 I-A0281 I-A0861 I-A0863 I-A0864 I-A0865 I-A0866 I-A0867 I-A0868 I-A0870 I-A0871 I-A0875 I-A0878
+PROBLEM 1046 | new:prio-queue | anchor | I-L0002 | high | take the two heaviest stones out, put back the difference if it is not zero, until at most one is left
+PROBLEM 2558 | new:prio-queue | constraint | I-L0007 | high | k times take the largest pile out and put back the floor of its square root, then add up what is left
+PROBLEM 3017 | I-A0027 | combo | I-L0002 | medium | with the extra road the distance between two houses is the shorter of the direct way and the way through the road; each house adds one to a stretch of distances, so add those stretches in a difference array
+MEANS I-A0126 | Find where a chain's loop begins: after the fast and slow walkers meet, walk one from the head and one from the meeting point at the same pace; they meet at the start.
+KIND I-A0126 | technique
+PROBLEM 142 | I-A0126 | anchor | | high | the plain case: return the node where the loop begins, or nothing when there is no loop
+PROBLEM 279 | I-A0392 | structure | I-L0003 | high | the coins are the perfect squares up to n, and the fewest of them that add to n is the same table as fewest coins
+PROBLEM 356 | I-A0654 | structure | I-L0042 | medium | premium, title only: the only possible mirror line is halfway between the smallest and largest x, so put every point in a set and check each one's mirror image is there
+DECOMPOSE I-A0183 | I-W0017 I-L0050 | visit both children before the node itself, so the node can use its children's answers
+MEANS I-A0183 | Visit a tree's left part, then its right part, then the node itself, so each node is handled after everything below it.
+KIND I-A0183 | technique
+PROBLEM 663 | I-A0183 | combo | I-A0654 | medium | premium, title only: work out every subtree's total from the bottom up and look for a subtree, other than the whole tree, whose total is half the whole
+PROBLEM 1152 | I-A0654 | combo | I-W0036 I-A0565 | medium | premium, title only: sort each user's visits by time, list every ordered choice of three sites, count users per pattern in a table, and keep the most common, breaking ties by dictionary order
+PROBLEM 1181 | I-A0654 | combo | I-W0016 I-W0036 | medium | premium, title only: index phrases by their first word, then join each phrase with every other phrase whose first word is its last word, and sort the distinct results
+PROBLEM 2452 | I-L0033 | combo | I-L0005 I-L0012 | high | for each query compare it letter by letter with each dictionary word, counting differences and stopping once there are more than two
+PROBLEM 525 | I-A0022 | structure | I-L0002 | high | count a zero as minus one; a stretch has equal zeros and ones when two running totals are equal, so keep the first place of each total and measure the gap
+PROBLEM 1612 | I-A0643 | structure | I-W0017 | medium | premium, title only: with only plus signs, two trees are equal when every variable appears the same number of times, so count the leaves of each tree

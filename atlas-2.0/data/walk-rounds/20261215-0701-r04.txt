@@ -1,0 +1,14 @@
+# Session 11 round 4: the newest table problems (title and tags only), then the first Hard binary searches.
+PROBLEM 3860 | I-A0654 | combo | I-L0017 I-L0032 | low | premium, title only: bring each address to one normal form by a scan of its letters, then group the addresses by that form in a table
+PROBLEM 3900 | I-A0022 | combo | I-L0002 I-L0042 | low | known by title and tags only: key each prefix by the difference of the two counts, keep each key's first place, and allow the swap by also looking up keys one step away when a spare letter exists outside
+PROBLEM 3941 | I-L0028 | combo | I-L0017 I-L0010 I-L0043 | low | known by title and tags only: scan the password once, mark which kinds of letter appear in a table, and score it by the rules
+PROBLEM 4049 | I-A0654 | combo | I-L0002 I-L0005 | medium | list the places of each value; it counts when every gap between neighbouring places is the same
+PROBLEM 4058 | I-A0021 | combo | I-L0042 | low | known by title and tags only: with running totals the value of each rotated stretch is a few subtractions, so try each stretch and keep the best
+PROBLEM 4063 | I-A0024 | constraint | I-W0003 | low | known by title and tags only: for each choice of item to negate or none, run the remainder-key scan and keep the longest stretch whose total divides by k
+PROBLEM 4080 | I-A0654 | structure | I-A0655 | low | premium, title only: keep a table from bus to its free seats and from booking to its seat, changing both on each book and cancel
+PROBLEM 4094 | I-A0643 | combo | I-W0003 | low | known by title and tags only: grow each stretch from every start, keep the counts of its values, and test the staircase rule as it grows
+MEANS I-A0074 | Find the median of two sorted rows without merging them: binary search for the cut in the shorter row that leaves exactly half of all items on the left.
+PROBLEM 4 | I-A0074 | anchor | I-L0057 | high | search the cut in the shorter row; the cut is right when both left ends are no larger than both right ends
+PROBLEM 154 | I-A0068 | constraint | I-L0024 | high | the same halving, but when the middle equals the right end drop the right end, so repeats can make it linear in the worst case
+PROBLEM 302 | I-A0062 | structure | I-L0044 I-L0057 | medium | premium, title only: the black cells are connected, so whether a column holds black is a yes-no test that flips once on each side of a known black cell; four binary searches find the edges
+PROBLEM 774 | I-A0079 | anchor | I-W0012 | high | guess the largest gap; each existing gap needs gap div guess, rounded up, minus one new stations; halve the guess range until it is fine enough

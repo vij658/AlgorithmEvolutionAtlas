@@ -1,0 +1,14 @@
+# Round 2: windows of fixed and changing size, counting stretches with an exact total.
+BLOCK new:sort-row | sort the row | technique | I-L0005 I-L0023 I-L0024 | a library sort puts each item no larger than the next, and transitivity makes every pair then in order | Put a row in rising order with the library sort (Arrays.sort, sorted), used as a black box that takes about n log n compares.
+PROBLEM 930 | I-A0023 | constraint | | high | values are only 0 and 1, so the count of stretches with total goal also equals at most goal minus at most goal minus one, each a sliding window
+PROBLEM 1040 | I-A0009 | structure | new:sort-row I-L0042 | high | sort the stones; the most moves is the span minus the smaller end gap, and the fewest comes from the window of positions of width n holding the most stones, with one awkward case
+PROBLEM 1052 | I-A0008 | constraint | I-L0042 | high | count the satisfied customers anyway, then slide a window of the owner's calm minutes to add the most unhappy ones it can win
+PROBLEM 1100 | I-A0008 | constraint | I-A0643 | medium | premium, title only: slide a window of length k with letter counts and count windows where no letter is held twice
+PROBLEM 1151 | I-A0008 | structure | I-A0643 I-L0042 | medium | premium, title only: the ones must end up in a window as long as their count, so find the window of that length that already holds the most ones; the swaps are the zeros inside it
+PROBLEM 1156 | I-W0015 | combo | I-A0643 I-L0042 | high | cut the text into runs of one letter; a run can grow by one if another copy of the letter exists, and two runs split by one other letter join if a spare copy exists elsewhere
+PROBLEM 1208 | I-A0009 | constraint | I-L0002 | high | the cost of each place is the distance between the two letters; find the longest stretch whose total cost fits the budget
+PROBLEM 1234 | I-A0009 | constraint | I-A0643 | high | find the shortest window to replace so that every letter's count outside it is at most a quarter of the length
+PROBLEM 1248 | I-A0023 | structure | I-L0026 | high | odd numbers count one and even ones zero, so count stretches whose total is exactly k with a table of running totals
+PROBLEM 1343 | I-A0008 | constraint | I-L0003 | high | compare each window's total with k times the threshold, so no division is needed
+PROBLEM 1358 | I-A0009 | combo | I-A0643 | high | for each left end, the shortest right end holding all three letters means every longer stretch counts too, so add n minus that end
+PROBLEM 1423 | I-A0008 | structure | I-L0002 | high | taking k cards from the two ends leaves one middle stretch of n minus k, so find that stretch with the smallest total and subtract it from the whole

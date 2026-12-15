@@ -1370,3 +1370,21 @@ date,idea_id,stage,result,pack_hash,tokens_est,session,note
 2026-12-15,I-A0006,skeleton,ok,,0,walk,"walk: revised: the pair search with two fingers only works on a sorted row, so sorting is a parent too"
 2026-12-15,I-A0020,skeleton,ok,,0,walk,walk: parents set
 2026-12-15,I-A0060,skeleton,ok,,0,walk,walk: parents set
+2026-12-15,I-W0036,skeleton,ok,,0,walk,walk: new block
+2026-12-15,I-W0037,skeleton,ok,,0,walk,walk: new block
+2026-12-15,I-A0183,skeleton,ok,,0,walk,walk: parents set
+2026-12-15,I-W0038,skeleton,ok,,0,walk,walk: new block
+2026-12-15,I-A0605,skeleton,ok,,0,walk,walk: parents set
+2026-12-15,I-A0184,skeleton,ok,,0,walk,"walk: revised: a tree has no cycles, so level order needs only a queue and the child links, not a graph's adjacency list and s"
+2026-12-15,I-A0191,skeleton,ok,,0,walk,walk: parents set
+2026-12-15,I-A0182,skeleton,ok,,0,walk,walk: parents set
+2026-12-15,I-A0201,skeleton,ok,,0,walk,"walk: revised: a search tree is a binary tree, which binary search alone does not provide"
+2026-12-15,I-A0661,skeleton,ok,,0,walk,walk: parents set
+2026-12-15,I-W0039,skeleton,ok,,0,walk,walk: new block
+2026-12-15,I-A0872,skeleton,ok,,0,walk,walk: parents set
+2026-12-15,I-A0900,skeleton,ok,,0,walk,walk: parents set
+2026-12-15,I-A0873,skeleton,ok,,0,walk,walk: parents set
+2026-12-15,I-A0854,skeleton,ok,,0,walk,walk: parents set
+2026-12-15,I-A0545,skeleton,ok,,0,walk,walk: parents set
+2026-12-15,I-A0260,skeleton,ok,,0,walk,walk: revised: a quadtree cuts a square grid into four quarters; binary search on a sorted range is not what it is built from
+2026-12-15,I-A0398,skeleton,ok,,0,walk,walk: revised: the method merges three growing rows of multiples; it shares only table filling with Fibonacci

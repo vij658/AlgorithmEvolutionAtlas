@@ -1,0 +1,13 @@
+# Round 8: tables keyed by value, a set of seen numbers, and design with maps.
+PROBLEM 1865 | I-A0641 | constraint | I-A0643 | high | keep counts of the second row's values and change them on each add; a count query looks up total minus x for every x in the short first row
+PROBLEM 2201 | I-L0044 | anchor | I-L0010 | high | mark every dug cell in a grid, then an artifact can be taken when every cell it covers is marked
+PROBLEM 2249 | I-W0019 | structure | I-L0012 | high | try every lattice point in the box around the circles, and count it when its squared distance to some centre is at most the squared radius
+PROBLEM 2260 | I-L0043 | combo | I-L0042 | high | keep the last place each card value was seen; a repeat gives a pick of the gap plus one, and the smallest such gap is the answer
+PROBLEM 2295 | I-A0654 | anchor | | high | keep where each value sits; a replacement looks up the old value's place, writes the new value there and moves the entry
+PROBLEM 2352 | I-A0643 | structure | I-A0654 I-L0044 | high | count each row as one key in a table, then look up each column read as the same kind of key
+PROBLEM 2364 | I-A0643 | structure | I-W0005 | high | a pair is good when the value minus the place is the same for both, so count those keys; the bad pairs are all pairs minus the good ones
+PROBLEM 2365 | I-A0654 | combo | I-L0028 | high | keep for each task type the first day it may run again; walk the tasks in order and jump the day forward when needed
+PROBLEM 2374 | I-L0043 | combo | I-L0042 | high | each node adds its own number to the score of the node it points at; keep the best score, the smaller node winning ties
+PROBLEM 2408 | I-A0654 | structure | I-L0044 | medium | premium, title only: keep each table as a map from row id to its row, with a counter for the next id, so inserts, deletes and cell reads are single lookups
+PROBLEM 2424 | I-L0043 | combo | I-L0059 | high | mark each uploaded video and move the end of the longest prefix forward while the next one is marked; it only moves forward, so the total work is linear
+PROBLEM 2442 | I-A0655 | combo | I-L0035 | high | put every number and its digit reversal into a set and report the set's size

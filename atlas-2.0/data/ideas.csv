@@ -104,7 +104,7 @@ I-A0102,Median of medians,unknown,2,Searching & Sorting,Selection & Order Statis
 I-A0103,Kth largest via heap,unknown,2,Searching & Sorting,Selection & Order Statistics,D03:A1000-0103,,,,
 I-A0104,Top K frequent elements,problem,2,Searching & Sorting,Selection & Order Statistics,D03:A1000-0104,,,,
 I-A0105,Kth smallest pair distance,unknown,2,Searching & Sorting,Selection & Order Statistics,D03:A1000-0105,,,,
-I-A0106,Median maintenance with two heaps,unknown,2,Searching & Sorting,Selection & Order Statistics,D03:A1000-0106,,,,
+I-A0106,Median maintenance with two heaps,unknown,2,Searching & Sorting,Selection & Order Statistics,D03:A1000-0106,,,I-A0873,Median maintenance with two heaps and two-heap median are the same technique; kept the heap entry
 I-A0107,Count inversions with merge sort,unknown,2,Searching & Sorting,Selection & Order Statistics,D03:A1000-0107,,,,
 I-A0108,Reverse pairs,problem,2,Searching & Sorting,Selection & Order Statistics,D03:A1000-0108,,,,
 I-A0109,Count smaller numbers after self,unknown,2,Searching & Sorting,Selection & Order Statistics,D03:A1000-0109,,,,
@@ -170,7 +170,7 @@ I-A0168,Moving average from stream,unknown,4,Stacks & Queues,Queues & Deques,D03
 I-A0169,Hit counter,unknown,4,Stacks & Queues,Queues & Deques,D03:A1000-0169,,,,
 I-A0170,Task scheduler with cooldown,unknown,4,Stacks & Queues,Queues & Deques,D03:A1000-0170,,,,
 I-A0171,Rotting oranges multi-source BFS,unknown,4,Stacks & Queues,Queues & Deques,D03:A1000-0171,,,,
-I-A0172,0-1 BFS with deque,unknown,4,Stacks & Queues,Queues & Deques,D03:A1000-0172,,,,
+I-A0172,0-1 BFS with deque,unknown,4,Stacks & Queues,Queues & Deques,D03:A1000-0172,,,I-A0288,0-1 BFS with deque and 0-1 BFS are the same algorithm; kept the shortest-paths entry
 I-A0173,Number of recent calls,problem,4,Stacks & Queues,Queues & Deques,D03:A1000-0173,,,,
 I-A0174,Design snake game,problem,4,Stacks & Queues,Queues & Deques,D03:A1000-0174,,,,
 I-A0175,Deque palindrome checker,unknown,4,Stacks & Queues,Queues & Deques,D03:A1000-0175,,,,
@@ -254,9 +254,9 @@ I-A0252,Segment tree,unknown,5,Trees,Advanced Trees,D03:A1000-0252,,,,
 I-A0253,Segment tree with lazy propagation,unknown,5,Trees,Advanced Trees,D03:A1000-0253,,,,
 I-A0254,Merge sort tree,unknown,5,Trees,Advanced Trees,D03:A1000-0254,,,,
 I-A0255,Persistent segment tree,unknown,5,Trees,Advanced Trees,D03:A1000-0255,,,,
-I-A0256,Fenwick tree,unknown,5,Trees,Advanced Trees,D03:A1000-0256,,,,
-I-A0257,2D Fenwick tree,unknown,5,Trees,Advanced Trees,D03:A1000-0257,,,,
-I-A0258,Sparse table,unknown,5,Trees,Advanced Trees,D03:A1000-0258,,,,
+I-A0256,Fenwick tree,unknown,5,Trees,Advanced Trees,D03:A1000-0256,,,I-A0884,Fenwick tree and Fenwick tree prefix sums are one structure; kept the range-query entry
+I-A0257,2D Fenwick tree,unknown,5,Trees,Advanced Trees,D03:A1000-0257,,,I-A0895,2D Fenwick tree and 2D binary indexed tree are the same structure; kept the range-query entry
+I-A0258,Sparse table,unknown,5,Trees,Advanced Trees,D03:A1000-0258,,,I-A0886,Sparse table and sparse table RMQ are one structure; kept the range-query entry
 I-A0259,K-d tree,unknown,5,Trees,Advanced Trees,D03:A1000-0259,,,,
 I-A0260,Quadtree,unknown,5,Trees,Advanced Trees,D03:A1000-0260,,,,
 I-A0261,DFS recursive,unknown,6,Graphs,Graph Traversal,D03:A1000-0261,,,,
@@ -650,8 +650,8 @@ I-A0648,First unique character,unknown,10,Hashing,Hash Map Patterns,D03:A1000-06
 I-A0649,Contains duplicate II,problem,10,Hashing,Hash Map Patterns,D03:A1000-0649,,,,
 I-A0650,Happy number cycle detection,unknown,10,Hashing,Hash Map Patterns,D03:A1000-0650,,,,
 I-A0651,Insert delete getRandom O(1),problem,10,Hashing,Hash Map Patterns,D03:A1000-0651,,,,
-I-A0652,LRU via hash and list,unknown,10,Hashing,Hash Map Patterns,D03:A1000-0652,,,,
-I-A0653,LFU cache,problem,10,Hashing,Hash Map Patterns,D03:A1000-0653,,,,
+I-A0652,LRU via hash and list,unknown,10,Hashing,Hash Map Patterns,D03:A1000-0652,,,I-A0901,LRU via hash and list and LRU cache are the same design; kept the cache entry
+I-A0653,LFU cache,problem,10,Hashing,Hash Map Patterns,D03:A1000-0653,,,I-A0902,LFU cache listed twice under the same name; kept the cache entry
 I-A0654,Design hash map,unknown,10,Hashing,Hash Map Patterns,D03:A1000-0654,,,,
 I-A0655,Design hash set,unknown,10,Hashing,Hash Map Patterns,D03:A1000-0655,,,,
 I-A0656,Time-based key-value store,problem,10,Hashing,Hash Map Patterns,D03:A1000-0656,,,,

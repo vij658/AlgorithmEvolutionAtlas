@@ -7,3 +7,10 @@ date,idea_id,stage,result,pack_hash,tokens_est,session,note
 2026-12-13,I-A0012,skeleton,ok,a0861b06885b,537,,needs set
 2026-12-13,I-A0008,card,ok,b753fd082794,1305,pilot,first pilot card
 2026-12-13,I-A0009,card,ok,59707f74cda8,1365,pilot,second pilot card
+2026-12-15,I-A0257,resolve,ok,,0,,merged into I-A0895. 2D Fenwick tree and 2D binary indexed tree are the same structure; kept the range-query entry
+2026-12-15,I-A0258,resolve,ok,,0,,merged into I-A0886. Sparse table and sparse table RMQ are one structure; kept the range-query entry
+2026-12-15,I-A0256,resolve,ok,,0,,merged into I-A0884. Fenwick tree and Fenwick tree prefix sums are one structure; kept the range-query entry
+2026-12-15,I-A0172,resolve,ok,,0,,merged into I-A0288. 0-1 BFS with deque and 0-1 BFS are the same algorithm; kept the shortest-paths entry
+2026-12-15,I-A0652,resolve,ok,,0,,merged into I-A0901. LRU via hash and list and LRU cache are the same design; kept the cache entry
+2026-12-15,I-A0653,resolve,ok,,0,,merged into I-A0902. LFU cache listed twice under the same name; kept the cache entry
+2026-12-15,I-A0106,resolve,ok,,0,,merged into I-A0873. Median maintenance with two heaps and two-heap median are the same technique; kept the heap entry

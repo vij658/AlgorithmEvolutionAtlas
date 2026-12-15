@@ -239,3 +239,113 @@ problem_id,title,why
 4120,Count Dominant Elements,newer than what I can recall reliably; no code rather than a guessed statement
 4123,Minimum Cost to Delete Array,newer than what I can recall reliably; no code rather than a guessed statement
 4127,Maximum Billboard Revenue,newer than what I can recall reliably; no code rather than a guessed statement
+3049,Earliest Second to Mark Indices II,the reset-and-mark rule is not recalled reliably enough to check; no code rather than a guess
+3086,Minimum Moves to Pick K Ones,the move rules are not recalled reliably enough to check; no code rather than a guess
+3145,Find Products of Elements of Big Array,the powerful-array counting is not recalled reliably enough to check; no code rather than a guess
+3245,Alternating Groups III,the circular group counting with updates is not recalled reliably enough to check; no code rather than a guess
+3357,Minimize the Maximum Adjacent Element Difference,the two-value fill rule is not recalled reliably enough to check; no code rather than a guess
+3382,Maximum Area Rectangle With Point Constraints II,the empty-rectangle test is not recalled reliably enough to check; no code rather than a guess
+3395,Subsequences with a Unique Middle Mode I,the mode counting cases are not recalled reliably enough to check; no code rather than a guess
+3420,Count Non-Decreasing Subarrays After K Operations,the cost bookkeeping is not recalled reliably enough to check; no code rather than a guess
+3474,Lexicographically Smallest Generated String,the greedy fix for the false windows is not recalled reliably enough to check; no code rather than a guess
+3486,Longest Special Path II,the one-repeat window rule is not recalled reliably enough to check; no code rather than a guess
+3501,Maximize Active Section with Trade II,the trade rule over query ranges is not recalled reliably enough to check; no code rather than a guess
+3539,Find Sum of Array Product of Magical Sequences,the carry counting is not recalled reliably enough to check; no code rather than a guess
+3605,Minimum Stability Factor of Array,the stability rule is not recalled reliably enough to check; no code rather than a guess
+3691,Maximum Total Subarray Value II,the distinct-subarray rule is not recalled reliably enough to check; no code rather than a guess
+3734,Lexicographically Smallest Palindromic Permutation Greater Than Target,the half-and-middle cases are not recalled reliably enough to check; no code rather than a guess
+3762,Minimum Operations to Equalize Subarrays,newer than what I can recall reliably; no code rather than a guessed statement
+3768,Minimum Inversion Count in Subarrays of Fixed Length,newer than what I can recall reliably; no code rather than a guessed statement
+3772,Maximum Subgraph Score in a Tree,newer than what I can recall reliably; no code rather than a guessed statement
+3777,Minimum Deletions to Make Alternating Substring,newer than what I can recall reliably; no code rather than a guessed statement
+3779,Minimum Number of Operations to Have Distinct Elements,newer than what I can recall reliably; no code rather than a guessed statement
+3795,Minimum Subarray Length With Distinct Sum At Least K,newer than what I can recall reliably; no code rather than a guessed statement
+3804,Number of Centered Subarrays,newer than what I can recall reliably; no code rather than a guessed statement
+3810,Minimum Operations to Reach Target Array,newer than what I can recall reliably; no code rather than a guessed statement
+3819,Rotate Non Negative Elements,newer than what I can recall reliably; no code rather than a guessed statement
+3820,Pythagorean Distance Nodes in a Tree,newer than what I can recall reliably; no code rather than a guessed statement
+3821,Find Nth Smallest Integer With K One Bits,newer than what I can recall reliably; no code rather than a guessed statement
+3824,Minimum K to Reduce Array Within Limit,newer than what I can recall reliably; no code rather than a guessed statement
+3835,Count Subarrays With Cost Less Than or Equal to K,newer than what I can recall reliably; no code rather than a guessed statement
+3845,Maximum Subarray XOR with Bounded Range,newer than what I can recall reliably; no code rather than a guessed statement
+3848,Check Digitorial Permutation,newer than what I can recall reliably; no code rather than a guessed statement
+3850,Count Sequences to K,newer than what I can recall reliably; no code rather than a guessed statement
+3866,First Unique Even Element,newer than what I can recall reliably; no code rather than a guessed statement
+3879,Maximum Distinct Path Sum in a Binary Tree,newer than what I can recall reliably; no code rather than a guessed statement
+3881,Direction Assignments with Exactly K Visible People,newer than what I can recall reliably; no code rather than a guessed statement
+3910,Count Connected Subgraphs with Even Node Sum,newer than what I can recall reliably; no code rather than a guessed statement
+3911,K-th Smallest Remaining Even Integer in Subarray Queries,newer than what I can recall reliably; no code rather than a guessed statement
+3913,Sort Vowels by Frequency,newer than what I can recall reliably; no code rather than a guessed statement
+3915,Maximum Sum of Alternating Subsequence With Distance at Least K,newer than what I can recall reliably; no code rather than a guessed statement
+3923,Minimum Generations to Target Point,newer than what I can recall reliably; no code rather than a guessed statement
+3933,Largest Local Values in a Matrix II,newer than what I can recall reliably; no code rather than a guessed statement
+3934,Smallest Unique Subarray,newer than what I can recall reliably; no code rather than a guessed statement
+3946,Maximum Number of Items From Sale I,newer than what I can recall reliably; no code rather than a guessed statement
+3964,Minimum Lights to Illuminate a Road,newer than what I can recall reliably; no code rather than a guessed statement
+3965,Finish Time of Tasks I,newer than what I can recall reliably; no code rather than a guessed statement
+3971,Maximum Total Value,newer than what I can recall reliably; no code rather than a guessed statement
+3997,Count Dominant Nodes in a Binary Tree,newer than what I can recall reliably; no code rather than a guessed statement
+4002,Count Valid Sequences,newer than what I can recall reliably; no code rather than a guessed statement
+4008,Minimum Initial Strength to Defeat All Monsters,newer than what I can recall reliably; no code rather than a guessed statement
+4009,Minimum Possible Maximum Waiting Time,newer than what I can recall reliably; no code rather than a guessed statement
+4011,Count Subarrays With Even Odd Ratio I,newer than what I can recall reliably; no code rather than a guessed statement
+4013,Count Subarrays With Even Odd Ratio II,newer than what I can recall reliably; no code rather than a guessed statement
+4015,Weighted Sum of a Tree,newer than what I can recall reliably; no code rather than a guessed statement
+4017,Peaks in Array II,newer than what I can recall reliably; no code rather than a guessed statement
+4033,Valid K-Unique Subarrays I,newer than what I can recall reliably; no code rather than a guessed statement
+4051,Count Subarrays with Distant Sums,newer than what I can recall reliably; no code rather than a guessed statement
+4055,Count Shadow Pairs II,newer than what I can recall reliably; no code rather than a guessed statement
+4067,Longest Subarray With Restricted Pair Sums,newer than what I can recall reliably; no code rather than a guessed statement
+4073,Count Good Strings,newer than what I can recall reliably; no code rather than a guessed statement
+4074,Maximum Product Pair With Target Sum,newer than what I can recall reliably; no code rather than a guessed statement
+4075,Longest Resilient Subarray I,newer than what I can recall reliably; no code rather than a guessed statement
+4076,Longest Resilient Subarray II,newer than what I can recall reliably; no code rather than a guessed statement
+4080,Design Bus Seat Booking System,newer than what I can recall reliably; no code rather than a guessed statement
+4081,Prime Subset Selection II,newer than what I can recall reliably; no code rather than a guessed statement
+4089,Count Subarrays With Loose Bounds,newer than what I can recall reliably; no code rather than a guessed statement
+4099,Minimum Operations to Sort With Locked Indices,newer than what I can recall reliably; no code rather than a guessed statement
+4100,Minimum Cost Path With Even XOR Parity,newer than what I can recall reliably; no code rather than a guessed statement
+4105,Repeated String Match II,newer than what I can recall reliably; no code rather than a guessed statement
+4109,Count Valid Suffix Sorts II,newer than what I can recall reliably; no code rather than a guessed statement
+4113,Game of Divisible Sums,newer than what I can recall reliably; no code rather than a guessed statement
+4118,Minimum Operations to Make Mountain Array I,newer than what I can recall reliably; no code rather than a guessed statement
+4121,Minimum Cost to Make All Array Elements Equal,newer than what I can recall reliably; no code rather than a guessed statement
+4126,Count Valid K-Distance Strings,newer than what I can recall reliably; no code rather than a guessed statement
+4128,Weighted Range Sum Queries,newer than what I can recall reliably; no code rather than a guessed statement
+3816,Lexicographically Smallest String After Deleting Duplicate Characters,not recalled reliably enough to check; no code rather than a guess
+3840,House Robber V,not recalled reliably enough to check; no code rather than a guess
+3905,Multi Source Flood Fill,not recalled reliably enough to check; no code rather than a guess
+4063,Longest Subarray Divisible by K with At Most One Negation I,not recalled reliably enough to check; no code rather than a guess
+4064,Longest Subarray Divisible by K with At Most One Negation II,not recalled reliably enough to check; no code rather than a guess
+3988,Create Grid With Exactly K Paths I,not recalled reliably enough to check; no code rather than a guess
+4050,Minimum Days to Score Exactly N Points,not recalled reliably enough to check; no code rather than a guess
+3671,Sum of Beautiful Subsequences,not recalled reliably enough to check; no code rather than a guess
+3710,Maximum Partition Factor,not recalled reliably enough to check; no code rather than a guess
+3920,Maximize Fixed Points After Deletions,not recalled reliably enough to check; no code rather than a guess
+4040,Minimum Operations to Form Subset Sum I,not recalled reliably enough to check; no code rather than a guess
+4041,Minimum Operations to Form Subset Sum II,not recalled reliably enough to check; no code rather than a guess
+3951,Minimum Energy to Maintain Brightness,not recalled reliably enough to check; no code rather than a guess
+3974,Maximum Total Sum of K Selected Elements,not recalled reliably enough to check; no code rather than a guess
+3547,Maximum Sum of Edge Values in a Graph,not recalled reliably enough to check; no code rather than a guess
+3841,Palindromic Path Queries in a Tree,not recalled reliably enough to check; no code rather than a guess
+3859,Count Subarrays With K Distinct Integers,not recalled reliably enough to check; no code rather than a guess
+3869,Count Fancy Numbers in a Range,not recalled reliably enough to check; no code rather than a guess
+3873,Maximum Points Activated with One Addition,not recalled reliably enough to check; no code rather than a guess
+3900,Longest Balanced Substring After One Swap,not recalled reliably enough to check; no code rather than a guess
+3956,Maximum Sum of M Non-Overlapping Subarrays I,not recalled reliably enough to check; no code rather than a guess
+3957,Maximum Sum of M Non-Overlapping Subarrays II,not recalled reliably enough to check; no code rather than a guess
+3966,Count Good Integers in a Range,not recalled reliably enough to check; no code rather than a guess
+4032,Longest Subarray With at Most K Distinct Prime Factors,not recalled reliably enough to check; no code rather than a guess
+4091,Count Magical Substring Pairs II,not recalled reliably enough to check; no code rather than a guess
+3882,Minimum XOR Path in a Grid,not recalled reliably enough to check; no code rather than a guess
+3983,Subsequence After One Replacement,not recalled reliably enough to check; no code rather than a guess
+4112,Maximize Score After Zeroing Subtrees,not recalled reliably enough to check; no code rather than a guess
+3906,Count Good Integers on a Grid Path,not recalled reliably enough to check; no code rather than a guess
+3928,Minimum Cost to Buy Apples II,not recalled reliably enough to check; no code rather than a guess
+4122,Earliest Signal Activation Times,not recalled reliably enough to check; no code rather than a guess
+3924,Minimum Threshold Path With Limited Heavy Edges,not recalled reliably enough to check; no code rather than a guess
+4016,Maximum Area of Two Non-Overlapping Square Submatrices,not recalled reliably enough to check; no code rather than a guess
+3970,Shortest Path With At Most K Consecutive Identical Characters,not recalled reliably enough to check; no code rather than a guess
+4003,Minimum Cost Path with Alternating Directions III,not recalled reliably enough to check; no code rather than a guess
+4046,Minimum Cost Path With At Most K Turns,not recalled reliably enough to check; no code rather than a guess
+3977,Minimum Time to Reach Target With Limited Power,not recalled reliably enough to check; no code rather than a guess

@@ -1,0 +1,15 @@
+MEANS I-A0406 | Smash stones until at most one is left, with the smallest leftover: split the stones into two piles as equal as possible by subset sums.
+MEANS I-A0483 | Give each worker one task at least total cost when there are few tasks: decide workers in order, with the set of tasks already taken kept as a bitmask.
+KIND I-A0483 | technique
+PROBLEM 1048 | I-A0558 | anchor | I-A0654 | high | sort words by length; each word's chain is one more than the best chain of a word made by deleting one letter
+PROBLEM 1049 | I-A0406 | anchor | I-L0062 | high | split the stones into two piles as equal as possible; the leftover is the gap between the piles
+PROBLEM 1053 | I-A0045 | constraint | I-L0046 | high | find the last place that can shrink, swap it with the largest smaller value after it, taking that value's leftmost copy
+PROBLEM 1055 | I-W0033 | combo | I-L0025 | medium | title only (premium): read the source in order again and again, matching as much of the target each time, counting passes
+PROBLEM 1059 | I-A0272 | constraint | I-A0261 | medium | title only (premium): DFS with three marks per node; a cycle or a dead end other than the target fails
+PROBLEM 1066 | I-A0483 | anchor | I-W0025 | medium | title only (premium): assign bikes to workers one by one, with the used bikes as a bitmask and Manhattan costs
+PROBLEM 1073 | I-A0711 | constraint | I-L0004 | high | add column by column with a carry that can be minus one, fixing each digit to zero or one
+PROBLEM 1087 | I-A0569 | constraint | I-W0036 | medium | title only (premium): each brace is a set of choices; build every word and sort them
+PROBLEM 1090 | I-W0036 | combo | I-A0643 | high | sort by value from high and take items while the label's count stays under its limit
+PROBLEM 1093 | I-L0033 | combo | I-L0042 | high | from the count table read min, max, mean, the mode, and the middle value by walking running counts
+PROBLEM 1105 | I-L0056 | anchor | I-L0042 | high | for each prefix of books, try every last shelf that fits the width and add its tallest book
+PROBLEM 1115 | I-A0926 | constraint | I-L0009 | medium | two slot counts handed back and forth so the two printers take turns

@@ -3,12 +3,12 @@
 Written by the tools at the end of every Duet session, facts only. The lead's own notes are in `duet/LEAD-NOTES.md`.
 If the lead is away, Duet carries on from its own newest branch (a chain) and never pushes `atlas-2-0` or `main`; the lead folds the chain when it is back.
 
-Updated: 2026-12-16 06:12 UTC by `duet-job-7-20261216-0609`.
+Updated: 2026-12-16 06:13 UTC by `duet-job-7-20261216-0612`.
 
 <!-- road -->
 ## The road
 
-- 407 of 407 stops have a chapter; 0 to go. This session: +4 chapters.
+- 407 of 407 stops have a chapter; 0 to go. This session: +0 chapters.
 - The Road is COMPLETE.
 
 ### Branches the lead has not folded yet (oldest first; the newest holds all the ones before it)
@@ -48,10 +48,11 @@ Updated: 2026-12-16 06:12 UTC by `duet-job-7-20261216-0609`.
 - `duet-job-7-20261216-0534`
 - `duet-job-7-20261216-0553`
 - `duet-job-7-20261216-0609`
+- `duet-job-7-20261216-0612`
 
 ### For the lead when it is back
 
-1. `python3 -I tools/check_job.py 7 origin/atlas-2-0 origin/duet-job-7-20261216-0609 --fetch`, then fold with `git merge --no-ff`.
+1. `python3 -I tools/check_job.py 7 origin/atlas-2-0 origin/duet-job-7-20261216-0612 --fetch`, then fold with `git merge --no-ff`.
 2. Compile every new chapter: `python3 -I tools/road.py check`. List failures in `data/road-fixes.csv` (slug, errors); Duet fixes them first.
 3. The doubts are in the "Least sure of" tables of `duet/reports/job-7-*.md`.
 <!-- /road -->

@@ -136,7 +136,7 @@ public class MeetingSchedulingBySorting {
 |---|---|---|
 | First try: every pair | new | `MeetingSchedulingBySorting.canAttendByPairs` |
 | Sorting the bookings by start | interval-list-intersection | `IntervalListIntersection.sortByStart` |
-| Meeting Rooms: neighbours only | new | `MeetingSchedulingBySorting.canAttendAll` |
+| Neighbours only, after the sort | new | `MeetingSchedulingBySorting.canAttendAll` |
 | Every booking that starts too early | new | `MeetingSchedulingBySorting.clashes` |
 | The free stretches of the week | new | `MeetingSchedulingBySorting.freeGaps` |
 

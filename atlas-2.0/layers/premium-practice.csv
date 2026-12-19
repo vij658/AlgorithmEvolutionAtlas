@@ -399,3 +399,28 @@ problem_id,practice,why,recall
 3263,1290;876,Walk the next pointers and copy each value.,well
 3269,,,no
 3279,,,no
+3284,413;1588,Each run of steady steps adds weighted sums by position.,partly
+3294,1290;206,Walk back to the head then copy values forward.,well
+3299,1218;446,Tabulation by value of counts and sums of chains ending here.,partly
+3313,543;3203,Two BFS runs find diameter ends and the farther end wins.,partly
+3323,56;57,Merge intervals then slide a window over gaps that one insert can bridge.,partly
+3329,1358;2962,A sliding window counts every start whose window reached the threshold.,partly
+3339,,,no
+3344,,,no
+3353,1446,Count positions where the value differs from its neighbour.,partly
+3359,,,no
+3369,295;480,Sorted sets and counts beside a queue track mean and median and mode.,partly
+3383,1557;207,Condense strongly connected parts and count sources lacking a start.,partly
+3385,,,no
+3391,2353;1845,Counts per layer kept in a sorted set for the fullest layer.,partly
+3400,796;189,Try every shift and count matching positions with index arithmetic.,well
+3406,3403;1163,The last substring in order is found by a two pointer comparison.,partly
+3416,,,no
+3422,462;480;2448,Slide a window and keep its median with sorted halves.,well
+3437,46;47,Backtracking places numbers while the parity alternates.,partly
+3450,49;1748,A set of people per group and take the largest set.,well
+3460,14;680,Two pointers compare prefixes and allow one skip.,partly
+3466,714;123,Tabulation with states for the lane and the switches used.,partly
+3476,2410;455,Match each task to a worker of its skill by profit then add one extra.,partly
+3481,394;2115,Resolve each placeholder recursively with memoized results.,partly
+3491,1233;14;208,Sort the strings and check each against the next or use a trie.,well

@@ -249,3 +249,28 @@ problem_id,practice,why,recall
 1999,967;1291,Generate numbers from two digits by increasing length and test divisibility.,partly
 2005,292;1025;877,Game values on recursive trees settle into a short repeating pattern.,partly
 2015,1094;2406,Sweep start and end events to track height totals and counts.,well
+2021,1094;2406;732,Sweep light start and end events and keep the brightest spot.,well
+2031,315;493;525,Prefix balances counted with a tree of earlier values.,well
+2036,53;918;1911,Kadane with two states for the sign of the next term.,well
+2046,206;21;86,Move each negative node to the head in one pass.,well
+2052,68;1105,Tabulation over where each row ends with a squared slack cost.,well
+2061,874;2069;657,Simulate moves and turns with a visited set of position and direction.,well
+2067,1297;2953;438,Try each distinct letter count and slide a fixed window with counts.,well
+2077,1761,Count triangles by checking common neighbours of each edge.,well
+2083,1513;1759,Each letter count c adds c times c plus one over two.,well
+2093,787;1293;743,Dijkstra over city and discounts used as a joint state.,well
+2098,2099;1262,Take the largest values then fix parity with one best swap.,well
+2107,2461;3,Slide a fixed window out of the counts and track the distinct values left.,well
+2113,1823;189,Period arithmetic finds the array state at any moment.,partly
+2123,785;1947,Bipartite matching on a checkerboard grid gives the cover size.,partly
+2128,861;49,Every row must equal the first row or its complement.,well
+2137,875;1011,Binary search on the level with a transfer balance test.,well
+2143,494;560,Tabulation of running differences at each index like target sum.,partly
+2152,149;698,Bitmask DP over covered points using lines through pairs.,well
+2158,1562;56,Union find jumps over painted cells so each cell is painted once.,well
+2168,1297;187;1316,Check digit counts for each substring and keep hashes in a set.,well
+2174,464;1986,Bitmask search over the grid state with memoized results.,partly
+2184,1411;1931,Enumerate row masks then tabulate compatible rows by shared seams.,well
+2189,322;518;416,Knapsack over triangle sizes counting distinct sets of rows.,well
+2198,1577;15,Count values then loop over value triples and test divisibility.,well
+2204,2608;542;310,Peel leaves to find the cycle then BFS outward from it.,well

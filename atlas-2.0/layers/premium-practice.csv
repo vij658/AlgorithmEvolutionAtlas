@@ -299,3 +299,28 @@ problem_id,practice,why,recall
 2387,378;668,Binary search on value counting smaller entries per row.,well
 2393,674;413,Each increasing run of length n adds n times n plus one over two.,well
 2403,1986;1723,Bitmask DP over killed monsters with gain set by the count.,well
+2408,1396;706,Maps from table name to rows with auto ids and direct cell lookup.,well
+2417,1291;556,Count even and odd digits and jump to the next length when needed.,partly
+2422,2697;125,Two pointers merge the smaller side into its neighbour until the ends match.,well
+2431,474;416,Knapsack with a second dimension for coupons used.,well
+2436,1979;914,Greedy keeps a running gcd and starts a new piece when it hits one.,well
+2445,1315;589,Count flips per node and push parity down the implicit heap tree.,partly
+2450,50;372,The count is a power of two computed with fast exponentiation.,partly
+2459,2471;765,Count cycles of the permutation and adjust for the empty slot.,partly
+2464,1979;139,Tabulation over split points checking the gcd at the ends of each piece.,well
+2473,743;1514;1976,Dijkstra from each start or one run seeded with the local prices.,well
+2479,421;1707,Subtree sums go into a binary trie for maximum XOR queries.,partly
+2489,525;560;1124,A prefix of weighted counts in a hash map counts equal pairs.,well
+2495,1513;795,Track the last even index and count subarrays that include it.,well
+2505,303;1310,OR together every prefix sum and every value.,partly
+2510,64;62,Grid tabulation of the fewest and most ones to each cell.,well
+2519,315;493,Count smaller values before and after each index with heaps or a tree.,well
+2524,2461;239,Slide a fixed window and update a running score with fast powers.,partly
+2533,70;2466,Climbing stairs tabulation with two step sizes.,well
+2534,2532;933,Simulate time with two queues and a priority rule.,partly
+2539,62;1922,For each target count multiply binomial choices across letters.,partly
+2548,1710,Sort by price per unit and fill greedily with a fraction at the end.,well
+2557,2554;1011,Binary search on the count using sums of one to n minus banned values.,partly
+2590,2353;355,Maps of users to tasks kept sorted by due date with tags.,well
+2599,871;1642,A min heap of past negatives moves the worst one when the sum dips.,well
+2604,2594;875,Binary search on time with a greedy sweep that assigns targets in order.,partly

@@ -449,3 +449,28 @@ problem_id,practice,why,recall
 3667,977;1636,Sort with a comparator on the absolute value.,well
 3672,,,no
 3682,599;1,A hash map of first positions then a scan for the smallest index sum.,partly
+3687,,,no
+3696,2078,Compare against the first and last items to find the farthest unequal pair.,partly
+3706,2078,Compare against the first and last items to find the farthest unequal pair.,partly
+3711,1642;871,A min heap of taken negatives drops the worst when the balance dips.,partly
+3717,,,no
+3730,1968;2149,Sort heights and alternate between the ends with two pointers.,partly
+3735,,,no
+3744,,,no
+3749,,,no
+3758,273,Split into words and map each word to its digit with a table.,partly
+3763,,,no
+3773,1446;1869,Split into runs then count how many runs share each length.,partly
+3778,743;787,Dijkstra over node and whether the one skip was used.,partly
+3787,543;3203;1245,Two BFS runs find the ends of a longest path.,partly
+3792,,,no
+3802,,,no
+3807,,,no
+3817,,,no
+3822,,,no
+3831,102;1161;515,Level order collects each level in sorted order to read its middle.,partly
+3837,,,no
+3846,1138,A position table per letter and Manhattan moves between them.,partly
+3851,,,no
+3860,929;721,Normalize each address by fixed rules and group them in a hash map.,partly
+3865,541;25,Reverse fixed blocks in place with index arithmetic.,partly

@@ -9,7 +9,7 @@ Standard library only; no CDN, no scripts from outside the page.
   python3 -I layers/build.py --out FILE      write FILE instead
   python3 -I layers/build.py --split         write an index page plus one page per layer beside it
 
-When the single page would pass 6 MB (SPLIT_AT), it is split the same way without being asked: the index keeps the
+When the single page would pass 12 MB (SPLIT_AT), it is split the same way without being asked: the index keeps the
 title and the contents, each layer gets its own page (FILE stem + "-L<n>.html"), and every link between pages is
 relative, so the folder still opens with no server and no network. --single keeps one page whatever its size.
 
@@ -26,7 +26,7 @@ import re
 
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent
-SPLIT_AT = 6_000_000          # bytes; above this the book is written as an index and one page per layer
+SPLIT_AT = 12_000_000         # bytes; above this the book is written as an index and one page per layer
 DELTA_ORDER = {'anchor': 0, 'constraint': 1, 'structure': 2, 'combo': 3}
 LAYER_NAMES = {0: 'Axioms'}
 
@@ -316,6 +316,14 @@ def layer_label(n):
     return LAYER_NAMES.get(n, f'Layer {n}')
 
 
+def layer_head(n, title):
+    """'Layer 3: Title'; for the axioms the title already says it, so it stands alone."""
+    lab = layer_label(n)
+    if not title:
+        return lab
+    return title if title.lower().removeprefix('the ') == lab.lower() else f'{lab}: {title}'
+
+
 def code_html(lines, defs, here):
     """Escape the code and turn every LayerN.name into a link to where it is defined."""
     out = []
@@ -331,6 +339,21 @@ def code_html(lines, defs, here):
         esc = re.sub(r'(//[^\n]*)$', r'<span class="cm">\1</span>', esc) if '"' not in esc.split('//')[0] else esc
         out.append(esc)
     return '<pre class="code"><code>' + '\n'.join(out) + '</code></pre>'
+
+
+HUES = [40, 210, 135, 270, 335, 175, 20, 240, 300, 95]       # one colour per layer: axioms gold, then blue, green, purple...
+CTL = ('<span class="ctl"><button type="button" data-act="open">Expand all</button>'
+       '<button type="button" data-act="close">Collapse all</button></span>')
+
+
+def hue(n):
+    return HUES[n] if n < len(HUES) else (n * 47) % 360
+
+
+def code_box(lines, defs, here, open_=False):
+    """The code in a box that folds. Its Copy button sits on the title strip, so it works while the box is folded."""
+    return (f'<details class="cd"{" open" if open_ else ""}><summary>The code <small>{len(lines)} lines</small>'
+            '<button class="cp" type="button">Copy</button></summary>' + code_html(lines, defs, here) + '</details>')
 
 
 def build_parts(root=ROOT):
@@ -405,13 +428,13 @@ def build_parts(root=ROOT):
     nav, body, index = [], [], []
     for n in range(nlayers):
         cls = '' if n in written else ' class="dim"'
-        nav.append(f'<a href="#layer-{n}"{cls}>{"Axioms" if n == 0 else "L" + str(n)}</a>')
+        nav.append(f'<a href="#layer-{n}"{cls} style="--h:{hue(n)}">{"Axioms" if n == 0 else "L" + str(n)}</a>')
     toc = ['<details class="toc"><summary>Contents</summary><ol start="0">']
     for n in range(nlayers):
         t = texts.get(n)
         title = t['meta'].get('title', '') if t else ''
         state = '' if n in written else ' <i>(not written yet)</i>'
-        toc.append(f'<li><a href="#layer-{n}">{layer_label(n)}{": " + html.escape(title) if title else ""}</a>{state}'
+        toc.append(f'<li><a href="#layer-{n}">{html.escape(layer_head(n, title))}</a>{state}'
                    f' <small>{len(by_layer[n])} blocks · {len(plist[n])} problems</small>')
         if n in written:
             toc.append('<ul>' + ''.join(f'<li><a href="#b-{b["id"]}">{html.escape(b["name"])}</a></li>'
@@ -419,29 +442,43 @@ def build_parts(root=ROOT):
         toc.append('</li>')
     toc.append('</ol></details>')
 
+    def note(heading, inner):
+        return f'<section class="box note"><h3 class="nt">{heading}</h3><div class="bb">{inner}</div></section>'
+
     for n in range(nlayers):
         t = texts.get(n)
         bl = sorted(by_layer[n], key=lambda b: order_key(b, t))
         ps = sorted(plist[n], key=lambda p: (DELTA_ORDER.get(p['delta'], 9), p['id']))
         title = t['meta'].get('title', '') if t else ''
-        h = [f'<section class="layer" id="layer-{n}"><h2>{layer_label(n)}{": " + html.escape(title) if title else ""}</h2>']
-        h.append(f'<p class="meta">{len(bl)} blocks · {len(ps)} problems</p>')
-        if n not in written:
-            h.append('<p class="todo">This layer is not written yet. Its blocks are listed with their meaning from the tree.</p>')
         secs = t['sections'] if t else {}
-        card = secs.get('Model card', '')
-        if card:
-            h.append('<div class="card"><h3>Model card</h3>' + md_html(card) + '</div>')
+        h = [f'<details class="lay" id="layer-{n}" data-scope open style="--h:{hue(n)}"><summary class="lh">'
+             f'<h2>{html.escape(layer_head(n, title))}</h2>'
+             f'<span class="meta">{len(bl)} blocks · {len(ps)} problems</span>{CTL}</summary>']
+        if n not in written:
+            h.append('<p class="todo pad">This layer is not written yet. Its blocks are listed with their meaning from the tree.</p>')
+
+        # the layer's own words, as boxes side by side
         lower = sorted({q for b in bl for q in b['needs']}, key=lambda q: (blocks[q]['layer'], blocks[q]['name'].lower()))
-        if secs.get('In hand') or n:
-            h.append('<h3>In hand from below</h3>' + md_html(secs.get('In hand', '')))
-            if lower:
-                h.append('<p class="links">' + ' · '.join(blink(q) for q in lower) + '</p>')
+        intro = []
+        if secs.get('Model card'):
+            intro.append(note('Model card', md_html(secs['Model card'])))
+        inhand = md_html(secs.get('In hand', '')) + ('<p class="links">' + ' · '.join(blink(q) for q in lower) + '</p>' if lower else '')
+        if inhand.strip():
+            intro.append(note('In hand from below', inhand))
         if secs.get('The new move'):
-            h.append('<h3>The new move, and the wall below</h3>' + md_html(secs['The new move']))
-        h.append('<h3>The blocks</h3>' + md_html(secs.get('The blocks', '')))
+            intro.append(note('The new move, and the wall below', md_html(secs['The new move'])))
+        if intro:
+            h.append('<div class="grid intro">' + ''.join(intro) + '</div>')
+
+        # the blocks (for layer 0, the axioms): one box each; an axiom's code is open, every other block's code folds
+        h.append(f'<details class="sec" id="layer-{n}-blocks" data-scope open><summary class="sh">'
+                 f'<h3>{"The axioms" if n == 0 else "The blocks"}</h3><span class="meta">{len(bl)} in this layer</span>{CTL}</summary>')
+        if secs.get('The blocks'):
+            h.append('<div class="prose">' + md_html(secs['The blocks']) + '</div>')
+        h.append('<div class="grid blocks">')
         for b in bl:
-            h.append(f'<article class="block" id="b-{b["id"]}"><h4>{html.escape(b["name"])} <small>{b["id"]} · {b["kind"]}</small></h4>')
+            h.append(f'<article class="box blk" id="b-{b["id"]}"><h4 class="bt"><span>{html.escape(b["name"])}</span>'
+                     f'<small>{b["id"]} · {b["kind"]}</small></h4><div class="bb">')
             if b['needs']:
                 h.append('<p class="built">Built from: ' + ' · '.join(blink(q) for q in b['needs']) + '</p>')
                 if b['glue']:
@@ -450,43 +487,64 @@ def build_parts(root=ROOT):
             h.append(md_html(prose) if prose else f'<p>{inline(b["means"])}</p>')
             s = block_methods.get(b['id'])
             if s:
-                h.append('<details class="src" open><summary>The code</summary>' + code_html(s['lines'], defs, 'b-' + b['id']) + '</details>')
+                h.append(code_box(s['lines'], defs, 'b-' + b['id'], open_=(n == 0)))
             ub = used_by.get(b['id'], [])
             pr = probs_of.get(b['id'], [])
-            if ub or pr:
-                h.append('<p class="used">Used by: ' + ' · '.join(blink(q) for q in sorted(ub, key=lambda q: (blocks[q]['layer'], q)))
-                         + (('<br>Problems: ' + ' '.join(plink(x) for x in sorted(pr)[:60]) + (f' and {len(pr) - 60} more' if len(pr) > 60 else '')) if pr else '')
-                         + '</p>')
-            h.append('</article>')
+            seg = []
+            if ub:
+                seg.append('Used by: ' + ' · '.join(blink(q) for q in sorted(ub, key=lambda q: (blocks[q]['layer'], q))))
+            if pr:
+                seg.append('Problems: ' + ' '.join(plink(x) for x in sorted(pr)[:60]) + (f' and {len(pr) - 60} more' if len(pr) > 60 else ''))
+            if seg:
+                h.append('<p class="used">' + '<br>'.join(seg) + '</p>')
+            h.append('</div></article>')
             index.append({'k': 'b', 'id': b['id'], 't': b['name'], 'l': n})
-        h.append(f'<h3 id="layer-{n}-problems">The problems that stand on it</h3>' + md_html(secs.get('The problems', '')))
+        h.append('</div></details>')
+
+        # the problems, in groups by what they add on top of their block
+        h.append(f'<details class="sec" id="layer-{n}-problems" data-scope open><summary class="sh">'
+                 f'<h3>The problems that stand on it</h3><span class="meta">{len(ps)} in this layer</span>{CTL}</summary>')
+        if secs.get('The problems'):
+            h.append('<div class="prose">' + md_html(secs['The problems']) + '</div>')
         psec = {s['key']: s for s in parsed.get((n, True), {'sections': []})['sections'] if s['kind'] == 'problem'}
+        per = collections.Counter(p['delta'] for p in ps)
         cur = None
         for p in ps:
             if p['delta'] != cur:
+                if cur is not None:
+                    h.append('</div></details>')
                 cur = p['delta']
-                h.append(f'<h4 class="delta">{html.escape(cur)}</h4>')
+                h.append(f'<details class="grp" data-scope open><summary class="dl"><h4>{html.escape(cur)}</h4>'
+                         f'<span class="meta">{per[cur]} problems</span>{CTL}</summary><div class="grid probs">')
             s = psec.get(str(p['id']))
             tag = 'premium' if p['premium'] else ('title only' if p['id'] in tonly else '')
-            h.append(f'<article class="prob" id="p-{p["id"]}"><h5>{p["id"]}. {html.escape(p["title"])} <small>{p["diff"]}{" · " + tag if tag else ""}</small></h5>')
+            chips = f'<span class="chip d-{html.escape(p["diff"]).lower()}">{html.escape(p["diff"])}</span>'
+            if tag:
+                chips += f'<span class="chip {"tg-premium" if p["premium"] else "tg-title"}">{tag}</span>'
+            h.append(f'<article class="box prob" id="p-{p["id"]}"><h5 class="pt"><span>{p["id"]}. {html.escape(p["title"])}</span>'
+                     f'<span class="chips">{chips}</span></h5><div class="bb">')
             h.append('<p class="built">Stands on: ' + blink(p['main']) + (' · also ' + ' · '.join(blink(a) for a in p['also']) if p['also'] else '') + '</p>')
             if p['premium']:
                 h.append(practice_line(p))
             if s and s['ask']:
                 h.append(f'<p class="ask">{inline(s["ask"])}</p>')
             if s and s['methods']:
-                h.append('<details class="src"><summary>The code</summary>' + code_html(s['lines'], defs, 'p-' + str(p['id'])) + '</details>')
+                h.append(code_box(s['lines'], defs, 'p-' + str(p['id'])))
             elif n in written and not tag:
                 h.append('<p class="todo">Not written yet.</p>')
             for d in (s['doubts'] if s else []):
                 h.append(f'<p class="doubt">Doubt: {inline(d)}</p>')
-            h.append('</article>')
+            h.append('</div></article>')
             index.append({'k': 'p', 'id': p['id'], 't': p['title'], 'l': n})
+        if cur is not None:
+            h.append('</div></details>')
+        h.append('</details>')
+
         if secs.get('Where it leads'):
-            h.append('<h3>Where it leads</h3>' + md_html(secs['Where it leads']))
+            h.append('<div class="grid intro">' + note('Where it leads', md_html(secs['Where it leads'])) + '</div>')
         prev = f'<a href="#layer-{n - 1}">&larr; {layer_label(n - 1)}</a>' if n > 0 else '<span></span>'
         nxt = f'<a href="#layer-{n + 1}">{layer_label(n + 1)} &rarr;</a>' if n + 1 < nlayers else '<span></span>'
-        h.append(f'<nav class="pn">{prev}<a href="#top">top</a>{nxt}</nav></section>')
+        h.append(f'<nav class="pn">{prev}<a href="#top">top</a>{nxt}</nav></details>')
         body.append('\n'.join(h))
 
     done = sum(1 for n in written)
@@ -544,60 +602,201 @@ def order_key(b, t):
     return (1, 0, b['name'].lower())
 
 
-HEAD = '''<h1>The Axioms and the Layers</h1>
+HEAD = '''<section class="hero"><div class="rb"></div><h1>The Axioms and the Layers</h1>
 <p class="meta">%STATS%</p>
 <p>Twenty-four axioms, and every other block built one layer above the highest block it needs. Read from the first axiom to the top layer, or jump: every call in the code links back to where it is defined.</p>
 <p>Premium problems, the ones LeetCode locks, have a number and a title here and no statement and no code. Under each one the book names free problems with code to practice instead. Many premium problems can also be found by title on LintCode, free to read there without an account; its version can differ a little.</p>
+<p>Click or tap a heading to fold it. Expand all opens everything under that heading, and Collapse all closes its code boxes. Every code box has a Copy button.</p></section>
 %TOC%
 '''
 
 TEMPLATE = r'''<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
+<html lang="en" data-theme="light"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Axioms and the Layers</title>
 <style>
-:root{--bg:#fbfaf7;--fg:#1d1d1b;--mut:#6b6a66;--line:#e3e0d8;--acc:#2f5d8a;--card:#f1eee6;--code:#f5f3ee}
-@media (prefers-color-scheme:dark){:root{--bg:#161615;--fg:#e9e7e1;--mut:#a09d95;--line:#33322f;--acc:#8fb7e0;--card:#22211f;--code:#1e1e1c}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 Georgia,serif}
-header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:.4rem .6rem}
-header .bar{display:flex;gap:.35rem;overflow-x:auto;white-space:nowrap;font:14px system-ui,sans-serif}
-header .bar a{padding:.2rem .5rem;border:1px solid var(--line);border-radius:1rem;text-decoration:none;color:var(--acc)}
-header .bar a.dim{color:var(--mut)}
-header input{width:100%;margin-top:.35rem;padding:.4rem .6rem;font:15px system-ui,sans-serif;border:1px solid var(--line);border-radius:.4rem;background:var(--bg);color:var(--fg)}
-#hits{font:14px system-ui,sans-serif;max-height:40vh;overflow:auto}#hits a{display:block;padding:.15rem 0}
-main{max-width:46rem;margin:0 auto;padding:0 1rem 4rem}
-h1{font-size:1.7rem;margin:1.2rem 0 .2rem}h2{font-size:1.45rem;margin-top:2.5rem;border-top:3px double var(--line);padding-top:1rem}
-h3{font-size:1.15rem;margin-top:1.8rem}h4{font-size:1.05rem;margin:.2rem 0}h5{font-size:1rem;margin:.1rem 0}
-small,.meta,.built,.glue,.used,.links,.twin{font:14px/1.5 system-ui,sans-serif;color:var(--mut)}
-a{color:var(--acc)}sup{font-size:.65em;color:var(--mut)}
-.card{background:var(--card);border-radius:.6rem;padding:.4rem 1rem;margin:1rem 0}.card ul{padding-left:1.1rem}
-.block{border-left:3px solid var(--line);padding:.2rem 0 .2rem .8rem;margin:1.4rem 0}
-.prob{border-bottom:1px solid var(--line);padding:.5rem 0}.prob .ask,.prob .twin{margin:.2rem 0}
-.delta{text-transform:capitalize;font:600 14px system-ui,sans-serif;color:var(--mut);margin-top:1.2rem}
-pre.code{background:var(--code);border:1px solid var(--line);border-radius:.4rem;padding:.6rem;overflow-x:auto;font:13px/1.45 ui-monospace,Menlo,Consolas,monospace}
-pre.code .cm{color:var(--mut)}a.call{text-decoration:none;border-bottom:1px dotted var(--acc)}
-code{font:.9em ui-monospace,Menlo,Consolas,monospace}
-details summary{cursor:pointer;font:14px system-ui,sans-serif;color:var(--acc)}
-.lab{font:12px system-ui,sans-serif;padding:0 .35rem;border-radius:.6rem;background:var(--card);color:var(--mut)}
+:root{--h:210;--bg:#eef2f8;--fg:#18202c;--mut:#566173;--line:#d5dce8;--acc:#1c5fb0;--card:#fff;--code:#fffdf7;--hd:rgba(255,255,255,.95);--gbg:#fff4d1;--gbd:#e8b923;--gfg:#5c4300;color-scheme:light}
+html[data-theme=dark]{--bg:#10141b;--fg:#e7eaf0;--mut:#9ba6b8;--line:#2a3342;--acc:#8cb9f2;--card:#171d27;--code:#0f131a;--hd:rgba(16,20,27,.95);--gbg:#3a2f0c;--gbd:#8a6d12;--gfg:#f3dc9a;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 Georgia,'Times New Roman',serif;-webkit-text-size-adjust:100%}
+[hidden]{display:none!important}
+[id]{scroll-margin-top:6.3rem}
+a{color:var(--acc)}
+summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:none}
+summary::before{content:'\25B8';display:inline-block;width:1.05em;flex:none}
+details[open]>summary::before{content:'\25BE'}
+small{font:12px system-ui,sans-serif}
+header{position:sticky;top:0;z-index:30;background:var(--hd);border-bottom:1px solid var(--line);padding:.35rem .5rem .3rem;font:13px system-ui,sans-serif;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.r1{display:flex;gap:.3rem;align-items:center}
+.r1 input{flex:1 1 6rem;min-width:0;padding:.4rem .6rem;font:14px system-ui,sans-serif;border:1px solid var(--line);border-radius:.4rem;background:var(--card);color:var(--fg)}
+.gb{flex:none;padding:.4rem .6rem;border-radius:.4rem;border:1.5px solid var(--acc);background:var(--card);color:var(--acc);font:700 12.5px system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.gb:hover{background:var(--acc);color:#fff}
+.r2{display:flex;gap:.3rem;align-items:center;overflow-x:auto;white-space:nowrap;margin-top:.3rem;padding-bottom:2px;-webkit-overflow-scrolling:touch}
+.gbs{position:sticky;left:0;z-index:2;display:flex;gap:.3rem;flex:none;padding-right:.35rem;background:var(--hd)}
+.bar{display:flex;gap:.3rem}
+.bar a{flex:none;padding:.2rem .7rem;border-radius:1rem;text-decoration:none;font:700 13px system-ui,sans-serif;background:hsl(var(--h) 90% 91%);border:1.5px solid hsl(var(--h) 60% 60%);color:hsl(var(--h) 75% 20%)}
+.bar a.dim{opacity:.5}
+html[data-theme=dark] .bar a{background:hsl(var(--h) 30% 20%);border-color:hsl(var(--h) 40% 42%);color:hsl(var(--h) 85% 86%)}
+#hits{max-height:40vh;overflow:auto}#hits a{display:block;padding:.25rem .2rem;text-decoration:none}
+main{width:100%;max-width:none;margin:0;padding:.5rem .6rem 3rem}
+.hero{background:var(--card);border:1px solid var(--line);border-radius:.7rem;overflow:hidden;padding:0 .9rem .5rem}
+.rb{height:8px;margin:0 -.9rem .5rem;background:linear-gradient(90deg,hsl(40 85% 58%),hsl(210 80% 58%),hsl(135 60% 46%),hsl(270 70% 62%),hsl(335 78% 62%),hsl(175 65% 44%),hsl(20 85% 58%),hsl(240 70% 62%),hsl(300 65% 60%),hsl(95 60% 48%))}
+.hero h1{margin:.2rem 0;font:800 1.55rem/1.2 system-ui,sans-serif}
+.hero p{margin:.3rem 0;max-width:90rem}
+.meta{font:13px system-ui,sans-serif;color:var(--mut)}
+.toc{margin:.5rem 0;background:var(--card);border:1px solid var(--line);border-radius:.55rem;padding:.4rem .7rem}
+.toc>summary{font:700 14px system-ui,sans-serif;color:var(--acc)}
+.toc ol{margin:.4rem 0;padding-left:1.4rem;columns:17rem;column-gap:1.4rem;font:14px/1.4 system-ui,sans-serif}
+.toc li{margin-bottom:.25rem}.toc ul{padding-left:1rem;font-size:13px}
+.lay{--c1:hsl(var(--h) 92% 96%);--c2:hsl(var(--h) 85% 90%);--c3:hsl(var(--h) 65% 78%);--c4:hsl(var(--h) 70% 22%);--c5:hsl(var(--h) 62% 38%);margin:.8rem 0 1.4rem;border:2px solid var(--c5);border-radius:.75rem;background:var(--c1);padding-bottom:.5rem}
+html[data-theme=dark] .lay{--c1:hsl(var(--h) 30% 13%);--c2:hsl(var(--h) 32% 20%);--c3:hsl(var(--h) 30% 31%);--c4:hsl(var(--h) 85% 85%);--c5:hsl(var(--h) 50% 36%)}
+.lay a{color:var(--c4)}.lay a.call{text-decoration:none;border-bottom:1px dotted var(--c5)}
+.lay>.grid,.lay>.sec,.lay>.pn,.lay>.pad{margin-left:.6rem;margin-right:.6rem}
+.lh{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .7rem;padding:.55rem .75rem;background:var(--c5);color:#fff;border-radius:.55rem .55rem 0 0}
+.lay:not([open]){padding-bottom:0}.lay:not([open])>.lh{border-radius:.55rem}
+.lh h2{margin:0;font:800 1.3rem/1.2 system-ui,sans-serif}
+.lh .meta{color:rgba(255,255,255,.88)}
+.ctl{display:flex;gap:.3rem;margin-left:auto}
+.ctl button{font:700 12px system-ui,sans-serif;padding:.24rem .55rem;border-radius:.3rem;cursor:pointer;border:1px solid var(--c5);background:var(--card);color:var(--c4);white-space:nowrap}
+.lh .ctl button{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.65);color:#fff}
+.ctl button:hover{filter:brightness(.93)}
+.sec{margin-top:.4rem;margin-bottom:.2rem}
+.sh{display:flex;flex-wrap:wrap;align-items:center;gap:.2rem .6rem;margin:.3rem 0;padding:.4rem .7rem;background:var(--c2);border-left:8px solid var(--c5);border-radius:.4rem;color:var(--c4)}
+.sh h3{margin:0;font:800 1.1rem/1.25 system-ui,sans-serif}
+.sh .meta{color:var(--c4);opacity:.75}
+.dl{display:flex;flex-wrap:wrap;align-items:center;gap:.2rem .6rem;margin:.5rem 0 .1rem;padding:.2rem .1rem;border-bottom:2.5px solid var(--c3);color:var(--c4)}
+.dl h4{margin:0;font:800 .98rem system-ui,sans-serif;text-transform:capitalize}
+.dl .meta{color:var(--c4);opacity:.75}
+.prose{margin:.2rem .3rem}.prose p{margin:.3rem 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,var(--min,27rem)),1fr));gap:.55rem;align-items:start;margin:.45rem 0}
+.blocks{--min:30rem}.probs{--min:26rem}.intro{--min:22rem}
+.box{background:var(--card);border:1px solid var(--c3);border-radius:.55rem;overflow:hidden;min-width:0}
+.blk{border-left:5px solid var(--c5)}
+.prob{content-visibility:auto;contain-intrinsic-size:auto 120px}
+.bt,.pt,.nt{margin:0;padding:.32rem .6rem;font:700 .98rem/1.3 system-ui,sans-serif;color:var(--c4);display:flex;gap:.5rem;align-items:baseline;justify-content:space-between}
+.bt{background:var(--c3)}.pt,.nt{background:var(--c2)}
+.bt small,.pt small{font-weight:600;opacity:.8;white-space:nowrap}
+.bb{padding:.35rem .6rem .5rem}.bb p{margin:.3rem 0}.bb ul{margin:.3rem 0;padding-left:1.15rem}.bb li{margin:.12rem 0}
+.built,.glue,.used,.links,.twin{font:13px/1.45 system-ui,sans-serif;color:var(--mut)}
+.links{max-height:9rem;overflow:auto}
+.twin{background:var(--gbg);border-left:4px solid var(--gbd);color:var(--gfg);padding:.3rem .5rem;border-radius:.3rem}.twin a{color:inherit;font-weight:700}
+.ask{font:15px/1.45 Georgia,serif}
+.todo,.doubt{font:13px system-ui,sans-serif;color:#a24b1a}html[data-theme=dark] .todo,html[data-theme=dark] .doubt{color:#f0a070}
+.chips{display:flex;gap:.25rem;flex:none}
+.chip{font:700 11px/1 system-ui,sans-serif;padding:.2rem .45rem;border-radius:1rem;white-space:nowrap}
+.d-easy{background:#d6f3dc;color:#17582a}.d-medium{background:#ffefc2;color:#6f4b00}.d-hard{background:#fcd9d9;color:#86191b}
+.tg-premium{background:#ffe08a;color:#5c4000;border:1px solid #e0b436}.tg-title{background:#e4e8ef;color:#434d5c}
+html[data-theme=dark] .d-easy{background:#1d4a2a;color:#bfeacb}html[data-theme=dark] .d-medium{background:#4a3a0c;color:#f6dc94}html[data-theme=dark] .d-hard{background:#561f22;color:#f6c3c3}
+html[data-theme=dark] .tg-premium{background:#5a4510;color:#ffe08a;border-color:#8a6d12}html[data-theme=dark] .tg-title{background:#2c3442;color:#c4cbd8}
+.cd{margin:.4rem 0}
+.cd>summary{display:flex;align-items:center;gap:.4rem;padding:.25rem .5rem;background:var(--c2);border:1px solid var(--c3);border-radius:.35rem;font:700 12.5px system-ui,sans-serif;color:var(--c4)}
+.cd[open]>summary{border-radius:.35rem .35rem 0 0}
+.cd>summary small{font-weight:600;opacity:.75}
+.cp{margin-left:auto;font:700 11.5px system-ui,sans-serif;padding:.2rem .6rem;border-radius:.3rem;border:1px solid var(--c5);background:var(--card);color:var(--c4);cursor:pointer}
+.cp.ok{background:var(--c5);color:#fff}
+pre.code{margin:0;padding:.5rem .6rem;background:var(--code);border:1px solid var(--c3);border-top:0;border-radius:0 0 .35rem .35rem;white-space:pre-wrap;overflow-wrap:anywhere;font:12.5px/1.42 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;tab-size:4;color:var(--fg)}
+pre.code .cm{color:var(--mut)}
+code{font:.92em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+sup{font-size:.65em;color:var(--mut)}
+.lab{font:700 11px system-ui,sans-serif;padding:.05rem .4rem;border-radius:1rem;background:#e4e8ef;color:#434d5c}
+.lab-documented{background:#d6f3dc;color:#17582a}.lab-independent{background:#d9e8ff;color:#1b4a8a}.lab-folklore{background:#ffe6c4;color:#78410a}
 .src{font:13px system-ui,sans-serif;color:var(--mut)}
-.todo,.doubt{font:14px system-ui,sans-serif;color:#a0522d}
-nav.pn{display:flex;justify-content:space-between;margin:2rem 0;font:15px system-ui,sans-serif}
-.toc ol,.toc ul{padding-left:1.2rem}.toc ul{font-size:.92em}
-</style></head><body id="top">
-<header><div class="bar">%NAV%</div><input id="q" type="search" placeholder="Search a problem number or a title" autocomplete="off"><div id="hits"></div></header>
+.pn{display:flex;justify-content:space-between;gap:.5rem;margin-top:.9rem;margin-bottom:.2rem;font:700 14px system-ui,sans-serif}
+.pn a{padding:.3rem .85rem;border-radius:1rem;background:var(--c2);border:1.5px solid var(--c3);text-decoration:none;color:var(--c4)}
+@media (max-width:600px){main{padding:.35rem .35rem 3rem}.lh h2{font-size:1.15rem}.lay>.grid,.lay>.sec,.lay>.pn,.lay>.pad{margin-left:.35rem;margin-right:.35rem}.hero{padding:0 .6rem .4rem}.rb{margin:0 -.6rem .4rem}}
+</style></head><body id="top" data-scope>
+<header>
+<div class="r1"><input id="q" type="search" placeholder="Search a problem number or title" autocomplete="off">
+<button class="gb" type="button" id="fs" hidden>Full screen</button><button class="gb" type="button" id="th">Dark</button></div>
+<div class="r2"><span class="gbs"><button class="gb" type="button" data-act="open">Expand all</button><button class="gb" type="button" data-act="close">Collapse all</button></span><span class="bar">%NAV%</span></div>
+<div id="hits"></div>
+</header>
 <main>
 %HEAD%
 %BODY%
 </main>
 <script>
-var IDX=%INDEX%,FILES=%FILES%;var q=document.getElementById('q'),hits=document.getElementById('hits');
-q.addEventListener('input',function(){var s=q.value.trim().toLowerCase();hits.innerHTML='';if(!s)return;var n=0;
-for(var i=0;i<IDX.length&&n<30;i++){var e=IDX[i];var hay=(e.k=='p'?String(e.id)+' ':'')+e.t.toLowerCase();
-if(e.k=='p'&&String(e.id)===s||hay.indexOf(s)>=0){var a=document.createElement('a');a.href=(FILES[e.l]&&location.pathname.split('/').pop()!==FILES[e.l]?FILES[e.l]:'')+(e.k=='p'?'#p-':'#b-')+e.id;
-a.textContent=(e.k=='p'?e.id+'. ':'')+e.t+' (layer '+e.l+')';a.onclick=function(){hits.innerHTML='';q.value='';
-var t=document.querySelector(this.getAttribute('href'));if(t){var d=t.closest('details');if(d)d.open=true;}};hits.appendChild(a);n++;}}});
-function openHash(){var h=location.hash.slice(1);if(!h)return;var t=document.getElementById(h);if(t){var d=t.closest('details');if(d)d.open=true;t.scrollIntoView();}}
+(function(){
+var IDX=%INDEX%,FILES=%FILES%;
+var q=document.getElementById('q'),hits=document.getElementById('hits'),root=document.documentElement;
+function reveal(t){
+  var d=t.closest('details');
+  while(d){d.open=true;d=d.parentElement?d.parentElement.closest('details'):null;}
+  if(t.classList&&t.classList.contains('box')){var c=t.querySelector('details.cd');if(c)c.open=true;}
+}
+function setAll(sc,open){
+  if(open&&sc.tagName==='DETAILS')sc.open=true;
+  var ds=sc.querySelectorAll('details');
+  for(var i=0;i<ds.length;i++){var d=ds[i];if(open)d.open=true;else if(d.classList.contains('cd'))d.open=false;}
+}
+function copy(text,btn){
+  function done(ok){
+    var o=btn.getAttribute('data-l');if(!o){o=btn.textContent;btn.setAttribute('data-l',o);}
+    btn.textContent=ok?'Copied':'Copy failed';btn.classList.toggle('ok',ok);
+    setTimeout(function(){btn.textContent=o;btn.classList.remove('ok');},1300);
+  }
+  function legacy(){
+    try{
+      var ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');
+      ta.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(ta);
+      ta.select();ta.setSelectionRange(0,text.length);var ok=document.execCommand('copy');
+      document.body.removeChild(ta);done(ok);
+    }catch(e){done(false);}
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    try{navigator.clipboard.writeText(text).then(function(){done(true);},legacy);}catch(e){legacy();}
+  }else legacy();
+}
+document.addEventListener('click',function(e){
+  var t=e.target;if(!t||!t.closest)return;
+  var b=t.closest('button');
+  if(b){
+    if(b.classList.contains('cp')){
+      e.preventDefault();var d=b.closest('details'),pre=d&&d.querySelector('pre');
+      if(pre)copy(pre.textContent,b);return;
+    }
+    var act=b.getAttribute('data-act');
+    if(act){e.preventDefault();setAll(b.closest('[data-scope]')||document.body,act==='open');return;}
+  }
+  var a=t.closest('a[href^="#"]');
+  if(a){var el=document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1)));if(el)reveal(el);}
+});
+q.addEventListener('input',function(){
+  var s=q.value.trim().toLowerCase();hits.innerHTML='';if(!s)return;var n=0;
+  for(var i=0;i<IDX.length&&n<30;i++){
+    var e=IDX[i];var hay=(e.k==='p'?String(e.id)+' ':'')+e.t.toLowerCase();
+    if((e.k==='p'&&String(e.id)===s)||hay.indexOf(s)>=0){
+      var a=document.createElement('a');
+      a.href=(FILES[e.l]&&location.pathname.split('/').pop()!==FILES[e.l]?FILES[e.l]:'')+(e.k==='p'?'#p-':'#b-')+e.id;
+      a.textContent=(e.k==='p'?e.id+'. ':'')+e.t+' (layer '+e.l+')';
+      a.onclick=function(){
+        var id=this.getAttribute('href').split('#')[1];hits.innerHTML='';q.value='';
+        var t=document.getElementById(id);if(t)reveal(t);
+      };
+      hits.appendChild(a);n++;
+    }
+  }
+});
+function openHash(){var h=location.hash.slice(1);if(!h)return;var t=document.getElementById(decodeURIComponent(h));if(t){reveal(t);t.scrollIntoView();}}
 window.addEventListener('hashchange',openHash);openHash();
+var fs=document.getElementById('fs'),de=document.documentElement;
+if(document.fullscreenEnabled||document.webkitFullscreenEnabled){
+  fs.hidden=false;
+  fs.onclick=function(){
+    try{
+      var on=document.fullscreenElement||document.webkitFullscreenElement,p;
+      if(on)p=(document.exitFullscreen||document.webkitExitFullscreen).call(document);
+      else p=(de.requestFullscreen||de.webkitRequestFullscreen).call(de);
+      if(p&&p.catch)p.catch(function(){});
+    }catch(err){}
+  };
+}
+var th=document.getElementById('th');
+function setTheme(m){root.setAttribute('data-theme',m);th.textContent=m==='dark'?'Light':'Dark';try{localStorage.setItem('atlas-theme',m);}catch(err){}}
+var saved='light';try{saved=localStorage.getItem('atlas-theme')||'light';}catch(err){}
+setTheme(saved==='dark'?'dark':'light');
+th.onclick=function(){setTheme(root.getAttribute('data-theme')==='dark'?'light':'dark');};
+})();
 </script></body></html>'''
 
 

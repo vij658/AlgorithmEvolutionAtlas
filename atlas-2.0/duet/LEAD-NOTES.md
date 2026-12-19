@@ -66,3 +66,11 @@ Nine helper agents worked for six minutes in their own worktrees. Kept: four Roa
 - Job 12 rerun folded (f984de1): 548 rows, every locked problem has a practice row. Layers page updated.
 - Problems 2877-2891 (the Pandas exercises) are coded in Layer 1 as table exercises over a grid and placed on the tree. They read fine as table practice, so they stay. The owner can move them out later; nothing depends on them.
 - Still open: locks above number 1300 (flag means at least these), jobs 10 and 11 (not started), Duet's six block proposals, the release PR (owner opens it).
+
+## 2026-12-19: the layers page redesigned (build.py only)
+
+- Full-width page. Every axiom, block and problem is a box in columns that fill the screen; one light hue per layer, strong heading bars, a Dark button.
+- An axiom's code is open. Every other code box folds. All code boxes have Copy (it works while folded).
+- Expand all and Collapse all: page, each layer, each section (axioms or blocks, and the problems that stand on it), each group of problems. Expand all opens everything under it; Collapse all closes the code boxes. A heading folds on click.
+- One page up to 12 MB (SPLIT_AT), so the default build is the single page. Tested in headless Chrome at phone and desktop widths: no script errors, no sideways scroll, copy gives the exact code.
+- No ideas, data or Java changed. The gate was not rerun (nothing it reads changed); premium and lock checks pass.

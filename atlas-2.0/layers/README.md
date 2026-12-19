@@ -17,8 +17,13 @@ Every file ends with `selfCheck()`.
     python3 -I layers/build.py --out FILE     the page: one self-contained HTML file (views/ is not committed)
     python3 -I layers/build.py --split        an index page plus one page per layer, beside FILE
 
-The page needs no network. Past 6 MB (`SPLIT_AT` in build.py) build.py splits it on its own: the index keeps the
+The page needs no network. Past 12 MB (`SPLIT_AT` in build.py) build.py splits it on its own: the index keeps the
 title and the contents, each layer gets FILE's stem plus `-L<n>.html`, and every link between the pages is relative.
 `--single` keeps one page whatever its size.
+
+The page uses the full screen width. Every axiom and block is a box and every problem is a box, in columns that
+fill the width. An axiom's code is open; every other code box folds. Each code box has a Copy button, and Expand all
+and Collapse all sit on the page, on every layer, on every section and on every group of problems. Click a heading to
+fold it. Light colours by default, one hue per layer, and a Dark button.
 
 `progress.csv` says where the work stands, so the next session resumes from it.

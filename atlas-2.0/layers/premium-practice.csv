@@ -424,3 +424,28 @@ problem_id,practice,why,recall
 3476,2410;455,Match each task to a worker of its skill by profit then add one extra.,partly
 3481,394;2115,Resolve each placeholder recursively with memoized results.,partly
 3491,1233;14;208,Sort the strings and check each against the next or use a trie.,well
+3496,1423;1658,Total minus the smallest part that must be left behind.,partly
+3506,1046;1834,A min heap merges the two smallest times plus the split cost like Huffman.,partly
+3511,,,no
+3520,315;493,Binary search on the threshold with a sorted structure counting pairs.,partly
+3526,1310,An implicit treap supports reversals and range XOR aggregates.,partly
+3535,399;3528,BFS from the base unit stores each factor then queries use modular inverses.,partly
+3540,,,no
+3549,43;415,Convolution of coefficient lists as in long multiplication.,well
+3555,581;239,Running max from the left and min from the right inside each window.,partly
+3565,980;79,Backtracking over a Hamiltonian path that visits marked cells in order.,partly
+3571,28;1392;943,A prefix function finds the largest overlap of one string onto the other.,partly
+3581,1748;2068,Spell out each digit then count letters with odd frequency.,partly
+3595,137;260,Bit counts modulo three separate the single and double values.,partly
+3596,,,no
+3610,279;322;204,Sieve primes then unbounded knapsack for the fewest pieces.,partly
+3616,,,no
+3631,1636;937,Sort with a custom comparator on a computed score then by id.,partly
+3632,1803;421,Prefix XOR values in a binary trie count pairs at or above a bound.,partly
+3641,3;1004,A sliding window that shrinks when too many values repeat.,partly
+3647,474;416,Knapsack over both capacities at once with a two dimensional table.,partly
+3656,1615;1791,Sort degrees and test the prefix inequality with prefix sums.,partly
+3662,1636;387,Count letters then keep those whose count passes the test.,partly
+3667,977;1636,Sort with a comparator on the absolute value.,well
+3672,,,no
+3682,599;1,A hash map of first positions then a scan for the smallest index sum.,partly

@@ -124,3 +124,28 @@ problem_id,practice,why,recall
 800,405;12,Round each hex pair to the nearest repeated digit by arithmetic.,well
 1055,392;792;686,Greedy subsequence passes over the source until the target is used up.,well
 1056,7;9,Rotate digits one by one through a mapping and compare the result.,well
+1057,973;1029;2410,Sort all worker and item pairs by distance and assign greedily.,well
+1058,1029;2279,Sort by the cost of rounding up and pick the cheapest ones.,well
+1059,797;802;207,DFS with three colors finds cycles and dead ends.,well
+1060,1539;35;278,Binary search on how many values are missing before each index.,well
+1061,990;721;684,Union find keeps the smallest letter as each group root.,well
+1062,1044;718,Binary search on length with a rolling hash set of substrings.,well
+1063,496;503;907,A monotonic stack finds the next smaller value for each start.,well
+1064,35;704;278,Binary search on value minus index which never decreases.,well
+1065,208;1032;28,A trie walk from each start reports every word that ends there.,well
+1066,1947;1723;698,Bitmask DP assigns people one at a time to unused items.,well
+1067,233;902;357,Digit DP counts occurrences by place value up to each bound.,well
+1085,1295;258,Find the minimum then sum its digits and test parity.,well
+1086,703;215;692,A small heap per person keeps only the top scores.,well
+1087,17;22;1096,Backtracking picks one option per group like letter combinations.,well
+1088,17;902;9,Generate numbers from rotatable digits by recursion and count valid ones.,well
+1099,167;2824;16,Sort then move two pointers inward keeping the best sum below the cap.,well
+1100,3;1876;643,A fixed sliding window with letter counts checks each substring.,well
+1101,1319;547;684,Sort events by time and union until one component remains.,well
+1102,1631;778,A Dijkstra style heap keeps the best bottleneck to each cell.,well
+1118,1154;1185;1360,Look up month lengths and apply the leap year rule.,well
+1119,345;1108;709,One pass copies the characters that are not vowels.,well
+1120,508;2265;1339,Postorder returns sum and count to score every subtree.,well
+1121,659;846;1296,The largest count of one value decides how many groups are needed.,well
+1133,387;1748;136,Count values then take the largest with a count of one.,well
+1134,9;202;1281,Extract digits and add their powers like other digit checks.,well

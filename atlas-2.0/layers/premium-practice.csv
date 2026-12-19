@@ -49,3 +49,28 @@ problem_id,practice,why,recall
 314,987;102;199,BFS records each node column and groups nodes by column.,well
 317,542;1162;994,BFS from every source adds distances into a shared grid.,well
 320,78;784;17,Each letter is kept or folded into a count by backtracking.,well
+323,547;1319;200,Union find or DFS counts the separate components.,well
+325,560;523;525,Prefix sums in a hash map keep the first index of each sum.,well
+333,1373;98;508,Postorder returns bounds and size so each subtree is judged once.,well
+339,104;690;559,Recursion carries the current depth and weights each value by it.,well
+340,904;992;3,Sliding window that shrinks when the distinct count grows too big.,well
+341,173;284;385,A stack of iterators unwinds the nesting lazily as in the BST iterator.,well
+346,933;643;1352,A queue holds the latest items while a running sum updates.,well
+348,1275;794;36,Counters per row and column and diagonal decide a winner at once.,well
+351,46;79;526,Backtracking over a small grid with a skip rule between keys.,well
+353,641;874;705,A deque holds the body and a set holds occupied cells while stepping.,well
+356,1;217;149,Put points in a hash set and test each mirrored partner.,well
+358,621;767;1054,Greedy takes the most frequent letter from a heap with a cooldown queue.,well
+359,933;219,A hash map of last times decides whether to allow each event.,well
+360,977;88,Opposite end pointers fill from the larger end like squaring a sorted array.,well
+361,2257;1380,Sweep rows and columns carrying counts that reset at walls.,well
+362,933;981,A queue of timestamps drops old entries before counting.,well
+364,102;104,Level order sums where each level total is added again for every later level.,well
+366,104;110;1123,Group nodes by height measured from the bottom in a postorder.,well
+369,66;2;445,Carry moves back from the last digit like adding one to an array.,well
+370,1109;1094;2381,A difference array marks each range end and a prefix sum spreads it.,well
+379,1845;705,A pool of free slots with a set that checks availability.,well
+408,392;443,Two pointers walk word and code while reading numbers digit by digit.,well
+411,78;1125,Enumerate masks of kept letters and test them against conflicting words.,partly
+418,68;1592,Simulate fitting words per row and memoize the start word of each row.,well
+422,867;766;36,Compare each cell with its transposed cell in a ragged grid.,well

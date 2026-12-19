@@ -99,3 +99,28 @@ problem_id,practice,why,recall
 573,1779;1266,Manhattan trips add up so only the first choice changes the total.,well
 582,690;1376;559,Build a child map then walk the subtree with BFS.,well
 588,208;1233;71,A trie of path parts with a map at each node.,well
+604,900;443;38,Parse a letter and its count lazily as in the run length iterator.,well
+616,56;57;28,Mark matched spans then merge overlapping intervals before wrapping.,well
+624,121;1014;2016,Keep the running min and max of earlier rows only.,well
+625,263;2165,Divide by the largest digits first and build the number from the back.,well
+631,2115;207;690,Cells depend on other cells so changes follow a dependency graph.,partly
+634,509;70,A two term recurrence tabulated with modular arithmetic.,well
+635,981;729;1146,Store timestamps in sorted order and cut them to a granularity before range lookups.,well
+642,1268;208;692,A trie with counts returns the top matches for each typed prefix.,well
+644,643;774;1011,Binary search on the average with a prefix sum feasibility check.,well
+651,650;343;279,Tabulation where each step may end in a copy and repeated pastes.,well
+656,1696;45;55,Tabulation backward over jumps keeping the cheapest path and its order.,well
+660,504;168;405,Write the index in base nine as in other base conversions.,well
+663,1339;508;2049,Postorder subtree sums in a set and a search for half the total.,well
+666,112;113;129,Rebuild positions with a hash map and sum root to leaf paths.,well
+694,200;695;1905,DFS records a shape signature per island and a set keeps unique ones.,well
+702,704;35;278,Double the bound until it passes the target then binary search.,well
+708,21;61;147,Walk the ring to the spot between neighbours or at the wrap point.,well
+711,200;695;48,A canonical form of each island under rotations and reflections in a set.,well
+727,76;392;792,Scan forward to match the subsequence then back to shrink the window.,well
+758,56;57;28,Mark matched spans then merge overlapping intervals before wrapping.,well
+759,56;986;57,Merge all intervals in sorted order and report the gaps.,well
+776,669;450;701,Recursion splits at each node by comparing with the cut value.,well
+800,405;12,Round each hex pair to the nearest repeated digit by arithmetic.,well
+1055,392;792;686,Greedy subsequence passes over the source until the target is used up.,well
+1056,7;9,Rotate digits one by one through a mapping and compare the result.,well

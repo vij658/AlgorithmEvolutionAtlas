@@ -199,3 +199,28 @@ problem_id,practice,why,recall
 1597,224;227;150,Two stacks of operands and operators build nodes by precedence.,well
 1602,102;199;116,Level order finds the node that follows the target in its level.,well
 1612,242;100;383,Count variables in each tree with a recursive walk and compare counts.,well
+1618,875;1011;1283,Binary search on the size with a monotone fit test.,well
+1628,150;105,Build nodes from postfix with a stack and evaluate them recursively.,well
+1634,21;2;445,Merge two sorted lists by power and add matching terms.,well
+1644,236;235;1123,A recursive LCA that also confirms both nodes were found.,well
+1650,160;236;142,Walk parent pointers like finding where two lists meet.,well
+1660,102;199;450,Right to left BFS spots a node pointing to one already seen.,well
+1666,206;92,Walk up from the new root reversing parent links like a list.,partly
+1676,236;1123;865,A recursive LCA with a set of target nodes.,well
+1682,516;1312,Interval DP over both ends that also tracks the last outer letter.,partly
+1692,1866;62;70,A two index recurrence like Stirling numbers with modular arithmetic.,well
+1698,1316;208,Insert every suffix into a trie and count the new nodes.,well
+1708,414;1464,Pick the start with the largest first value among valid starts.,well
+1714,3655;303,Precompute suffix sums for small steps and loop directly for large ones.,partly
+1724,1697;1584,Union find snapshots by edge weight answer queries online.,partly
+1730,1091;994;542,Plain BFS on a grid from the start cell.,well
+1740,236;863;104,Find the LCA then add the depths of both nodes below it.,well
+1746,53;1186,Kadane with two states before and after the single change.,well
+1756,1670;3655,Square root blocks let one item move to the end quickly.,well
+1762,1299;739,Scan from the right keeping the tallest seen so far.,well
+1772,692;451;1636,Count words once per response then sort by count and first position.,well
+1778,1091;200,DFS maps the hidden grid first then BFS finds the shortest path.,well
+1788,525;560,Prefix sums of positive values with the first index of each value.,well
+1794,1;387,Track the first position per letter in one string and the last in the other.,partly
+1804,208;677;1268,A trie with pass and end counts at each node.,well
+1810,743;1631;1514,DFS maps the hidden grid and Dijkstra finds the cheapest path.,well

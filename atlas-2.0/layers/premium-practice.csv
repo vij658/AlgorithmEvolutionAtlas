@@ -374,3 +374,28 @@ problem_id,practice,why,recall
 3063,387;2,Count values in a map then build a new list of counts.,well
 3064,191;338,Ask one question per bit and set each bit from the answer.,well
 3073,334;1395;2874,A prefix sorted set gives the best smaller left and a suffix max the right.,well
+3088,2697;1328,Sort then move equal values out of mirrored spots by swaps.,partly
+3094,191;338,Ask about one bit at a time and infer its value from count changes.,partly
+3104,763,Use first and last positions of letters as window bounds.,partly
+3109,60;315,A Fenwick tree counts smaller unused values for each factorial digit.,well
+3119,1833;2279,Count runs by length then fix the longest first within the budget.,partly
+3125,201;338,Bit reasoning finds the power of two just below the number.,partly
+3135,718;1143,The longest common substring by tabulation over both strings.,well
+3141,542;1162,Multi source BFS over bit masks where each step flips one bit.,partly
+3155,2287;1833,Count how many upgrades the budget covers with simple division.,partly
+3157,1161;102,Level order sums and keep the level with the smallest total.,well
+3167,443;38,Parse letter and count pairs then add counts per letter in order.,well
+3173,1720;1486,One pass combines each neighbour pair with a bit operation.,well
+3183,518;322,Coin change counting then add cases for the limited coin.,partly
+3189,2037;462,Sort rows and columns separately and match them to targets in order.,well
+3199,191;461,The parity of set bits in a XOR is the sum of the parities.,well
+3205,55;45;1696,Tabulation of the best score per stop or a suffix maximum shortcut.,partly
+3215,191;461,The parity of set bits in a XOR is the sum of the parities.,well
+3221,1696;45,Tabulation of the best score per stop or a suffix maximum shortcut.,partly
+3231,300;354;1964,Patience sorting on the reversed order counts the piles needed.,partly
+3237,2718;1,Walk the operations from the end and keep first sightings.,partly
+3247,50;1524,Count by parity with powers of two under a modulus.,partly
+3253,139;140,Word break tabulation that adds the cost of each piece.,well
+3263,1290;876,Walk the next pointers and copy each value.,well
+3269,,,no
+3279,,,no

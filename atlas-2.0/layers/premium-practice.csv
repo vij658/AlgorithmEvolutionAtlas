@@ -149,3 +149,28 @@ problem_id,practice,why,recall
 1121,659;846;1296,The largest count of one value decides how many groups are needed.,well
 1133,387;1748;136,Count values then take the largest with a count of one.,well
 1134,9;202;1281,Extract digits and add their powers like other digit checks.,well
+1135,1584;1489;684,Kruskal sorts edges and unions until one tree spans everything.,well
+1136,207;210;2050,Kahn topological sort by levels counts the rounds needed.,well
+1150,34;35;169,Two binary searches find the first and last copy of the value.,well
+1151,2134;1004;643,A window of fixed size counts the zeros it must swap out.,well
+1152,692;1169,Sort visits per user then count each ordered triple across users.,well
+1153,205;890;290,A one way letter map must stay consistent and leave a spare letter.,well
+1165,771;387,A position table per letter and a sum of moves between positions.,well
+1166,208;71;1233,A map from each path to its value with a parent check before insert.,well
+1167,1046;2558;215,A min heap joins the two smallest pieces again and again like Huffman.,well
+1168,1584;684,Add a virtual source node then build a minimum spanning tree.,well
+1180,1513;1759;413,Each run of length n adds n times n plus one over two.,well
+1181,49;1169,Map first words to phrases and join each phrase on its last word.,well
+1182,821;35,Precompute the nearest index per color from both sides or binary search lists.,well
+1183,1338;347,Count how often each cell of the pattern repeats then take the largest counts.,partly
+1188,1114;1115;622,Locks and conditions guard a fixed size queue as in the thread designs.,well
+1196,2279;1833;561,Sort weights and take the lightest until the capacity runs out.,well
+1197,1091;752;909,Plain BFS over an unweighted grid of moves.,well
+1198,349;350;2248,Count each value across rows and take the first one seen in all rows.,well
+1199,1046;1834,A min heap merges the two smallest times plus the split cost like Huffman.,well
+1213,349;350;88,Three pointers advance the smallest value until all three match.,well
+1214,653;1;167,Inorder lists or a hash set find a complement across two trees.,well
+1215,967;1291,BFS grows numbers one digit at a time with neighbours differing by one.,well
+1216,516;1312;680,The longest palindromic subsequence tells how many removals are needed.,well
+1236,133;797;841,BFS over links with a visited set limited to one host.,well
+1242,841;133;1114,BFS over links with a shared visited set and concurrent workers.,well

@@ -74,3 +74,28 @@ problem_id,practice,why,recall
 411,78;1125,Enumerate masks of kept letters and test them against conflicting words.,partly
 418,68;1592,Simulate fitting words per row and memoize the start word of each row.,well
 422,867;766;36,Compare each cell with its transposed cell in a ragged grid.,well
+425,212;79;208,Backtracking with a prefix trie picks rows that match the fixed columns.,well
+426,94;114;897,An inorder walk links each node to the previous one in place.,well
+428,297;449;589,Preorder with child counts writes and rebuilds the tree.,well
+431,297;589;429,Left child right sibling links store any tree in a binary one.,well
+439,224;150;227,Scan from the right with a stack to resolve nested choices.,well
+444,210;207,Topological sort with a queue that must never hold two items.,well
+465,698;473;1723,Backtracking over net balances settles debts one account at a time.,well
+469,587;1232;812,Cross products of each consecutive edge pair must keep one sign.,well
+471,459;312;1039,Interval DP over substrings with a repeat check for each piece.,well
+484,2375;942,Greedy reverses each run of decreases inside the ascending order.,well
+487,1004;1493;485,A sliding window that allows at most one zero inside.,well
+489,200;79;695,DFS with backtracking moves and a visited set of relative cells.,well
+510,173;94,Go to the leftmost of the right child or climb through parents.,well
+527,820;208;14,Group clashing words and lengthen their prefixes until each is unique.,well
+531,1582;2482;73,Count marks per row and column first then scan the grid again.,well
+533,1582;2482;49,Row and column counts plus row signatures kept in a hash map.,well
+536,606;1028;224,A stack parses nested parentheses and attaches children.,well
+545,199;872;144,Left edge then leaves then right edge in reverse by separate walks.,well
+548,1013;724;560,Prefix sums with a set of equal parts around a middle cut.,well
+549,687;1372;124,Postorder returns rising and falling runs and joins them at each node.,well
+562,221;1277;485,Tabulation per direction counts the run ending at each cell.,well
+568,935;787,Week by week tabulation over places reachable along graph edges.,well
+573,1779;1266,Manhattan trips add up so only the first choice changes the total.,well
+582,690;1376;559,Build a child map then walk the subtree with BFS.,well
+588,208;1233;71,A trie of path parts with a map at each node.,well

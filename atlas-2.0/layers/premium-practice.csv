@@ -24,3 +24,28 @@ problem_id,practice,why,recall
 259,15;16;2824,Sort then fix one value and count pairs with two pointers.,well
 261,684;547;1319,Union find detects a cycle and checks that one component remains.,well
 265,1289;931;198,Keep the smallest and second smallest cost from the previous row.,well
+266,409;1400;242,Count letters and allow at most one odd count.,well
+267,47;46;409,Build half of a palindrome and permute it without repeats.,well
+269,207;210;953,Derive order edges between letters and run a topological sort.,well
+270,700;35;530,Walk down the search tree keeping the nearest value seen.,well
+271,297;535;443,A length prefix lets the decoder split the joined text back.,well
+272,658;94;230,An inorder walk with a sliding window keeps the k nearest values.,well
+276,70;509;1137,Tabulation over the last two steps like counting stair climbs.,well
+277,997;169,Eliminate candidates in one pass then verify the survivor.,well
+280,324;1968,One pass swaps neighbours so the order alternates up and down.,well
+281,1768;284;173,Take items in turn from each list using a queue of iterators.,well
+285,230;98;173,Walk down the search tree remembering the last larger node.,well
+286,542;994;1162,Multi source BFS from every gate fills the distances.,well
+288,290;205;49,A hash map from each key to the set of words that make it.,well
+291,290;205;131,Backtracking assigns substrings to letters with a two way map.,well
+293,1446;1869,One pass finds every adjacent equal pair in the string.,well
+294,464;292;877,Memoized game search where a move into a losing state means a win.,well
+296,462;2448;1703,The median of each axis minimizes total Manhattan distance.,well
+298,687;1372;543,Pass the current run length down the tree and keep the best.,well
+302,34;278;35,Binary search for boundaries on each axis using a monotone test.,well
+305,200;684;947,Union find merges cells as they arrive and tracks the component count.,well
+308,307;304;315,A binary indexed tree extended to two dimensions for updates and sums.,well
+311,867;566;1380,Nested loops over the grid that skip zero entries.,well
+314,987;102;199,BFS records each node column and groups nodes by column.,well
+317,542;1162;994,BFS from every source adds distances into a shared grid.,well
+320,78;784;17,Each letter is kept or folded into a count by backtracking.,well

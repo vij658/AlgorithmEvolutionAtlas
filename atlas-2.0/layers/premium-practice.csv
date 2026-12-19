@@ -174,3 +174,28 @@ problem_id,practice,why,recall
 1216,516;1312;680,The longest palindromic subsequence tells how many removals are needed.,well
 1236,133;797;841,BFS over links with a visited set limited to one host.,well
 1242,841;133;1114,BFS over links with a shared visited set and concurrent workers.,well
+1265,206;234;445,Recursion or a stack visits the list and acts on the way back.,well
+1279,1114;1115;1226,A lock serializes access so only one side holds the turn.,partly
+1426,1;217;128,A hash set checks whether each value plus one is present.,well
+1427,189;796;61,Find the net shift then do one rotation by slicing or reversal.,well
+1428,240;1351;74,A staircase walk from the top right moves left on ones and down on zeros.,well
+1429,387;933,A queue with counts drops repeated values from the front lazily.,well
+1430,112;113;129,DFS matches one array index per depth and checks it ends at a leaf.,well
+1469,104;993;257,A preorder walk checks whether each parent has exactly one child.,well
+1474,19;203;83,Walk the list skipping blocks by relinking pointers.,well
+1485,138;133;297,A map from old nodes to copies fixes the random links after copying.,well
+1490,133;138;589,A recursive copy of each node and its list of children.,well
+1500,1845;1146;855,A min heap reuses freed ids while maps track who holds each piece.,partly
+1506,268;136;1720,Sum or XOR of all values cancels the children and leaves the root.,well
+1516,236;1110,Find parents by DFS and relink carefully when one node is inside the other.,partly
+1522,543;124;687,Postorder keeps the two deepest child heights at each node.,well
+1533,278;374;1095,Compare halves through the interface and binary search the heavier side.,well
+1538,169;374,Compare query results against a base group to sort indexes into two classes.,partly
+1548,787;935;72,Tabulation over steps and nodes keeps the cheapest edit cost per position.,well
+1564,455;2410,Clip heights by a running minimum then match sorted boxes greedily.,well
+1570,2570;350,Store nonzero entries by index and multiply where indexes match.,well
+1580,455;2410,Usable heights from both ends then sorted boxes placed greedily.,partly
+1586,173;94;284,A stack iterator plus a stored list lets the walk step back.,well
+1597,224;227;150,Two stacks of operands and operators build nodes by precedence.,well
+1602,102;199;116,Level order finds the node that follows the target in its level.,well
+1612,242;100;383,Count variables in each tree with a recursive walk and compare counts.,well

@@ -228,16 +228,7 @@ public class Layer5Problems {
         return out;
     }
 
-    // @problem 774 Minimize Max Distance to Gas Station
-    // asks: the smallest possible largest gap between neighbouring stations after adding k more anywhere.
-    // doubt: the gaps are real numbers, so Math.ceil stands in for the whole-number Layer1.ceilDiv.
-    public static double lc774MinimizeMaxDistanceToGasStation(int[] stations, int k) {
-        return Layer5.solveRising(d -> {
-            long extra = 0;
-            for (int i = 1; i < stations.length; i++) extra += (long) Math.ceil((stations[i] - stations[i - 1]) / d) - 1;
-            return -extra;                              // fewer stations needed as d grows, so minus the count rises
-        }, -k, 0, 1e8);
-    }
+    // @problem 774 Minimize Max Distance to Gas Station (premium: number and title only)
 
     // @problem 797 All Paths From Source to Target
     // asks: every path from the first node to the last in a graph with no cycles.
@@ -337,16 +328,7 @@ public class Layer5Problems {
         return (int) Layer5.weightedJobs(jobs);
     }
 
-    // @problem 1259 Handshakes That Don't Cross
-    // asks: in how many ways an even number of people round a table can shake hands in pairs without crossing arms.
-    // doubt: the count is the Catalan number of half the people, taken modulo a large prime, which the block's plain long table cannot hold for large n; Layer5.catalan is not called.
-    public static int lc1259HandshakesThatDontCross(int numPeople) {
-        int m = numPeople / 2;
-        long[] c = new long[m + 1];
-        c[0] = 1;
-        for (int i = 1; i <= m; i++) for (int k = 0; k < i; k++) c[i] = (c[i] + c[k] * c[i - 1 - k]) % Layer1.MOD;
-        return (int) c[m];
-    }
+    // @problem 1259 Handshakes That Don't Cross (premium: number and title only)
 
     // @problem 1434 Number of Ways to Wear Different Hats to Each Other
     // asks: in how many ways n people can each wear a different hat from the hats they like.
@@ -603,9 +585,7 @@ public class Layer5Problems {
         return out;
     }
 
-    // @problem 772 Basic Calculator III
-    // asks: the value of an expression with the four operations and brackets, dividing toward zero.
-    public static int lc772BasicCalculatorIII(String s) { return (int) Layer5.calculate(s); }
+    // @problem 772 Basic Calculator III (premium: number and title only)
 
     // @problem 893 Groups of Special-Equivalent Strings
     // asks: how many groups the words fall into when letters may be swapped only among even places or among odd places.
@@ -754,15 +734,7 @@ public class Layer5Problems {
         return best;
     }
 
-    // @problem 1230 Toss Strange Coins
-    // asks: the chance that exactly target coins land heads when each coin has its own chance.
-    // doubt: the coins differ, so the table spreads each total by that coin's own chance rather than evenly over faces; Layer5.diceTotals and Layer0.multiply are not called.
-    public static double lc1230TossStrangeCoins(double[] prob, int target) {
-        double[] p = new double[target + 2];
-        p[0] = 1;
-        for (double q : prob) for (int h = target; h >= 0; h--) p[h] = p[h] * (1 - q) + (h > 0 ? p[h - 1] * q : 0);
-        return p[target];
-    }
+    // @problem 1230 Toss Strange Coins (premium: number and title only)
 
     // @problem 1361 Validate Binary Tree Nodes
     // asks: whether n nodes with given left and right children form exactly one binary tree.
@@ -1760,10 +1732,7 @@ public class Layer5Problems {
         return front.next;
     }
 
-    // @problem 1256 Encode Number
-    // asks: a hidden code for whole numbers, found from examples to be the number plus one in binary without its first 1.
-    // doubt: the queue block lists the codes in order, too slowly for large numbers; the code of num is read straight from num + 1 in binary, so Layer5.binaryNumbers and Layer0.placeWeight stand in the checks.
-    public static String lc1256EncodeNumber(int num) { return Integer.toBinaryString(Layer0.add(num, 1)).substring(1); }
+    // @problem 1256 Encode Number (premium: number and title only)
 
     // @problem 1306 Jump Game III
     // asks: whether, jumping left or right by the value under you, you can reach a place holding 0.
@@ -3034,21 +3003,7 @@ public class Layer5Problems {
         return (int) total;
     }
 
-    // @problem 1246 Palindrome Removal
-    // asks: the fewest moves to empty a row when each move removes one palindromic stretch.
-    // doubt: the table over ranges pairs the first value with a later equal value instead of trying products at a split, so Layer5.matrixChain is not called.
-    public static int lc1246PalindromeRemoval(int[] arr) {
-        int n = arr.length;
-        int[][] moves = new int[n + 1][n + 1];          // moves[i][j] for arr[i..j-1]
-        for (int len = 1; len <= n; len++) for (int i = 0; i + len <= n; i++) {
-            int j = i + len;
-            int best = 1 + moves[i + 1][j];
-            if (len >= 2 && arr[i] == arr[i + 1]) best = Math.min(best, 1 + moves[i + 2][j]);
-            for (int k = i + 2; k < j; k++) if (arr[i] == arr[k]) best = Math.min(best, moves[i + 1][k] + moves[k + 1][j]);
-            moves[i][j] = best;
-        }
-        return moves[0][n];
-    }
+    // @problem 1246 Palindrome Removal (premium: number and title only)
 
     // @problem 1311 Get Watched Videos by Your Friends
     // asks: the videos watched by friends exactly k steps away, by how often they were watched, ties by name.
@@ -4391,10 +4346,6 @@ public class Layer5Problems {
         assert lc770BasicCalculatorIV("e - 8 + temperature - pressure", new String[]{"e", "temperature"}, new int[]{1, 12}).equals(Arrays.asList("-1*pressure", "5"));
         assert lc770BasicCalculatorIV("(e + 8) * (e - 8)", new String[]{}, new int[]{}).equals(Arrays.asList("1*e*e", "-64"));
         assert lc770BasicCalculatorIV("a * b * c + b * a * c * 4", new String[]{}, new int[]{}).equals(Arrays.asList("5*a*b*c"));
-        assert lc772BasicCalculatorIII("2*(5+5*2)/3+(6/2+8)") == 21;
-        assert lc772BasicCalculatorIII("6-4/2") == 4;
-        assert Math.abs(lc774MinimizeMaxDistanceToGasStation(new int[]{1, 2, 3, 4, 5, 6, 7, 8, 9, 10}, 9) - 0.5) < 1e-6;
-        assert Math.abs(lc774MinimizeMaxDistanceToGasStation(new int[]{23, 24, 36, 39, 46, 56, 57, 65, 84, 98}, 1) - 14.0) < 1e-6;
         assert Arrays.equals(lc786KthSmallestPrimeFraction(new int[]{1, 2, 3, 5}, 3), new int[]{2, 5});
         assert Arrays.equals(lc786KthSmallestPrimeFraction(new int[]{1, 7}, 1), new int[]{1, 7});
         assert lc797AllPathsFromSourceToTarget(new int[][]{{1, 2}, {3}, {3}, {}}).equals(Arrays.asList(Arrays.asList(0, 1, 3), Arrays.asList(0, 2, 3)));
@@ -4475,18 +4426,9 @@ public class Layer5Problems {
         assert lc1223DiceRollSimulation(2, new int[]{1, 1, 2, 2, 2, 3}) == 34;
         assert lc1223DiceRollSimulation(2, new int[]{1, 1, 1, 1, 1, 1}) == 30;
         assert lc1223DiceRollSimulation(3, new int[]{1, 1, 1, 2, 2, 3}) == 181;
-        assert Math.abs(lc1230TossStrangeCoins(new double[]{0.4}, 1) - 0.4) < 1e-9;
-        assert Math.abs(lc1230TossStrangeCoins(new double[]{0.5, 0.5, 0.5, 0.5, 0.5}, 0) - 0.03125) < 1e-9;
         assert lc1235MaximumProfitInJobScheduling(new int[]{1, 2, 3, 3}, new int[]{3, 4, 5, 6}, new int[]{50, 10, 40, 70}) == 120;
         assert lc1235MaximumProfitInJobScheduling(new int[]{1, 2, 3, 4, 6}, new int[]{3, 5, 10, 6, 9}, new int[]{20, 20, 100, 70, 60}) == 150;
         assert lc1235MaximumProfitInJobScheduling(new int[]{1, 1, 1}, new int[]{2, 3, 4}, new int[]{5, 6, 4}) == 6;
-        assert lc1246PalindromeRemoval(new int[]{1, 2}) == 2;
-        assert lc1246PalindromeRemoval(new int[]{1, 3, 4, 1, 5}) == 3;
-        assert lc1246PalindromeRemoval(new int[]{1, 2, 1}) == 1;
-        assert lc1256EncodeNumber(23).equals("1000") && lc1256EncodeNumber(107).equals("101100") && lc1256EncodeNumber(0).equals("");
-        assert lc1256EncodeNumber(9).equals(Layer5.binaryNumbers(10).get(9).substring(1)) && Layer0.placeWeight(2, 3) == 8;
-        assert lc1259HandshakesThatDontCross(4) == 2 && lc1259HandshakesThatDontCross(6) == 5;
-        assert lc1259HandshakesThatDontCross(20) == Layer5.catalan(10)[10];
         assert lc1306JumpGameIII(new int[]{4, 2, 3, 0, 3, 1, 2}, 5);
         assert !lc1306JumpGameIII(new int[]{3, 0, 2, 1, 2}, 2);
         List<List<String>> w1311 = Arrays.asList(Arrays.asList("A", "B"), Arrays.asList("C"), Arrays.asList("B", "C"), Arrays.asList("D"));

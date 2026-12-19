@@ -881,25 +881,7 @@ public class Layer6Problems {
         return (int) Layer6.houseRobber(earn);
     }
 
-    // @problem 742 Closest Leaf in a Binary Tree
-    // asks: the value of the leaf nearest, by edges, to the node holding k.
-    // doubt: the tree becomes a graph through a pre-order walk, so the graph's recursive depth-first helper is not called.
-    public static int lc742ClosestLeafInABinaryTree(Layer2.TreeNode root, int k) {
-        List<Layer2.TreeNode> nodes = new ArrayList<>();
-        Map<Layer2.TreeNode, Integer> id = new HashMap<>();
-        Layer3.preorderVisit(root, t -> { id.put(t, nodes.size()); nodes.add(t); });
-        List<List<Integer>> adj = new ArrayList<>();
-        for (int i = 0; i < nodes.size(); i++) adj.add(new ArrayList<>());
-        int start = 0;
-        for (Layer2.TreeNode t : nodes) {
-            if (t.val == k) start = id.get(t);
-            for (Layer2.TreeNode child : new Layer2.TreeNode[]{t.left, t.right}) if (child != null) { adj.get(id.get(t)).add(id.get(child)); adj.get(id.get(child)).add(id.get(t)); }
-        }
-        int[] dist = Layer6.unweightedDistances(adj, start);
-        int best = -1;
-        for (int i = 0; i < nodes.size(); i++) if (nodes.get(i).left == null && nodes.get(i).right == null && (best < 0 || dist[i] < dist[best])) best = i;
-        return nodes.get(best).val;
-    }
+    // @problem 742 Closest Leaf in a Binary Tree (premium: number and title only)
 
     // @problem 773 Sliding Puzzle
     // asks: the fewest slides of the blank to turn a 2 by 3 board into 1 2 3 / 4 5 0, or -1.
@@ -1756,9 +1738,6 @@ public class Layer6Problems {
         assert bst3.size() == 5 && bst3Shapes.size() == 5 && lc95UniqueBinarySearchTreesII(1).size() == 1 && Layer3.inorderValues(bst3.get(0)).equals(Arrays.asList(1, 2, 3));
         assert lc279PerfectSquares(12) == 3 && lc279PerfectSquares(13) == 2 && lc279PerfectSquares(1) == 1;
         assert lc740DeleteAndEarn(new int[]{3, 4, 2}) == 6 && lc740DeleteAndEarn(new int[]{2, 2, 3, 3, 3, 4}) == 9;
-        assert lc742ClosestLeafInABinaryTree(Layer2.tree(1), 1) == 1 && lc742ClosestLeafInABinaryTree(Layer2.tree(1, 2, 3, 4, null, null, null, 5, null, 6), 2) == 3;
-        int leafOf3 = lc742ClosestLeafInABinaryTree(Layer2.tree(1, 3, 2), 1);
-        assert leafOf3 == 2 || leafOf3 == 3;
         assert lc773SlidingPuzzle(new int[][]{{1, 2, 3}, {4, 0, 5}}) == 1 && lc773SlidingPuzzle(new int[][]{{1, 2, 3}, {5, 4, 0}}) == -1 && lc773SlidingPuzzle(new int[][]{{4, 1, 2}, {5, 0, 3}}) == 5;
         assert lc815BusRoutes(new int[][]{{1, 2, 7}, {3, 6, 7}}, 1, 6) == 2 && lc815BusRoutes(new int[][]{{7, 12}, {4, 5, 15}, {6}, {15, 19}, {9, 12, 13}}, 15, 12) == -1 && lc815BusRoutes(new int[][]{{1, 2}}, 1, 1) == 0;
         Layer2.TreeNode distTree = Layer2.tree(3, 5, 1, 6, 2, 0, 8, null, null, 7, 4);

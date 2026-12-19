@@ -41,13 +41,16 @@ MAX_WORDS = 10
 
 
 def audited():
-    """(blocks, {number: problem}) for the coded problems: on the tree, free in the list, with code in the book."""
-    blocks, problems, coded, _ = premium.world()
-    return blocks, {i: p for i, p in sorted(problems.items()) if not p['premium'] and i in coded}
+    """(blocks, coded, known). coded: {number: problem} for the problems on the tree that are free in the list and have
+    code in the book; the audit needs a row for each. known: every number a row may name, the coded ones and the premium
+    ones, because a suspect that the lead has since made title-only keeps its row."""
+    blocks, problems, coded, locked = premium.world()
+    cov = {i: p for i, p in sorted(problems.items()) if not p['premium'] and i in coded}
+    return blocks, cov, set(cov) | set(locked)
 
 
 def cmd_status(a):
-    blocks, cov = audited()
+    blocks, cov, known = audited()
     _, rows = premium.read(a.file)
     left = sorted(set(cov) - premium.done_ids(rows))
     c = collections.Counter((r.get('belief') or '').strip() for r in rows)
@@ -59,7 +62,7 @@ def cmd_status(a):
 
 
 def cmd_list(a):
-    blocks, cov = audited()
+    blocks, cov, known = audited()
     _, rows = premium.read(a.file)
     done = premium.done_ids(rows)
     todo = [i for i in cov if i not in done and i >= a.start]
@@ -76,7 +79,7 @@ def cmd_list(a):
 
 
 def cmd_check(a):
-    blocks, cov = audited()
+    blocks, cov, known = audited()
     header, rows = premium.read(a.file)
     if header is None:
         print('no lock-suspects.csv yet: nothing to check')
@@ -92,8 +95,8 @@ def cmd_check(a):
             errs.append(f'{w}: {r["_n"]} fields instead of {len(FIELDS)} (no commas in note)')
             continue
         pid = (r.get('problem_id') or '').strip()
-        if not pid.isdigit() or int(pid) not in cov:
-            errs.append(f'{w}: {pid!r} is not a coded problem of the book')
+        if not pid.isdigit() or int(pid) not in known:
+            errs.append(f'{w}: {pid!r} is not a problem of the book')
             continue
         pid = int(pid)
         if pid in seen:
@@ -119,7 +122,7 @@ def cmd_check(a):
         print('ERROR: ' + m)
     if len(errs) > 40:
         print(f'... and {len(errs) - 40} more errors')
-    print(f'{len(rows)} rows; {len(cov) - len(seen)} coded problems without a row')
+    print(f'{len(rows)} rows; {len(set(cov) - seen)} coded problems without a row')
     print('CHECK PASSED' if not errs else f'CHECK FAILED ({len(errs)} errors)')
     return 1 if errs else 0
 

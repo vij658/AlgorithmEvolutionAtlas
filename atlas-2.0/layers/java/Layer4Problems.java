@@ -405,10 +405,7 @@ public class Layer4Problems {
         public boolean contains(int key) { return keys.contains(Integer.toString(key)); }
     }
 
-    // @problem 716 Max Stack
-    // asks: a stack that can also show and remove its largest value.
-    // doubt: the max-stack block holds its own sorted map by value; that map is the sorted-set move, not called again.
-    public static Layer4.MaxStack lc716MaxStack() { return new Layer4.MaxStack(); }
+    // @problem 716 Max Stack (premium: number and title only)
 
     // @problem 735 Asteroid Collision
     // asks: which asteroids are left after all the crashes.
@@ -1001,15 +998,7 @@ public class Layer4Problems {
                 () -> cost[0] <= maxCost);
     }
 
-    // @problem 1231 Divide Chocolate
-    // asks: the best smallest piece when a bar is cut k times into runs of chunks.
-    public static long lc1231DivideChocolate(int[] sweetness, int k) {
-        return Layer4.largestStillOk(1, Layer1.sum(sweetness) / (k + 1), least -> {
-            long run = 0, pieces = 0;
-            for (int x : sweetness) { run += x; if (run >= least) { pieces++; run = 0; } }
-            return pieces >= k + 1;
-        });
-    }
+    // @problem 1231 Divide Chocolate (premium: number and title only)
 
     // @problem 1234 Replace the Substring for Balanced String
     // asks: the shortest piece to replace so each of Q, W, E, R appears a quarter of the time.
@@ -1023,17 +1012,7 @@ public class Layer4Problems {
         return Layer4.shortestValid(n, r -> outside[low.charAt(r) - 'a']--, l -> outside[low.charAt(l) - 'a']++, fits);
     }
 
-    // @problem 1257 Smallest Common Region
-    // asks: the smallest region that holds both given regions.
-    // doubt: the recursive ancestor block works on a binary tree of numbers; regions are named and have many children, so parent links are followed up instead.
-    public static String lc1257SmallestCommonRegion(List<List<String>> regions, String a, String b) {
-        Map<String, String> parent = new HashMap<>();
-        for (List<String> r : regions) for (int i = 1; i < r.size(); i++) parent.put(r.get(i), r.get(0));
-        Layer4.KeySet above = new Layer4.KeySet();
-        for (String x = a; x != null; x = parent.get(x)) above.add(x);
-        for (String y = b; y != null; y = parent.get(y)) if (above.contains(y)) return y;
-        return null;
-    }
+    // @problem 1257 Smallest Common Region (premium: number and title only)
 
     // @problem 1265 Print Immutable Linked List in Reverse (premium: number and title only)
 
@@ -2511,25 +2490,7 @@ public class Layer4Problems {
         return ops;
     }
 
-    // @problem 1554 Strings Differ by One Character
-    // asks: whether two words of equal length in the list differ in exactly one place.
-    // doubt: the rolling-hash block hashes every window of one text; here each word is hashed with one letter left out, built from the same prefix hashes and powers.
-    public static boolean lc1554StringsDifferByOneCharacter(String[] dict) {
-        int m = dict[0].length();
-        long[] pow = Layer1.hashPowers(m);
-        long[][] h = new long[dict.length][];
-        for (int i = 0; i < dict.length; i++) h[i] = Layer1.prefixHashes(dict[i]);
-        for (int j = 0; j < m; j++) {
-            Layer4.KeySet seen = new Layer4.KeySet();
-            for (int i = 0; i < dict.length; i++) {
-                long whole = h[i][m];
-                long gap = Layer1.mod(whole - Layer1.mulMod(dict[i].charAt(j), pow[m - 1 - j], Layer1.HASH_MOD), Layer1.HASH_MOD);  // the word with place j blanked
-                String key = gap + ":" + (dict[i].substring(0, j) + "_" + dict[i].substring(j + 1));
-                if (!seen.add(key)) return true;
-            }
-        }
-        return false;
-    }
+    // @problem 1554 Strings Differ by One Character (premium: number and title only)
 
     // @problem 1597 Build Binary Expression Tree From Infix Expression (premium: number and title only)
 
@@ -6602,9 +6563,6 @@ public class Layer4Problems {
         assert hs.contains(1) && !hs.contains(3);
         hs.add(2); hs.remove(2);
         assert !hs.contains(2);
-        Layer4.MaxStack ms = lc716MaxStack();
-        ms.push(5); ms.push(1); ms.push(5);
-        assert ms.top() == 5 && ms.popMax() == 5 && ms.top() == 1 && ms.peekMax() == 5 && ms.pop() == 1 && ms.top() == 5;
         assert Arrays.equals(lc735AsteroidCollision(new int[]{5, 10, -5}), new int[]{5, 10}) && lc735AsteroidCollision(new int[]{8, -8}).length == 0 && Arrays.equals(lc735AsteroidCollision(new int[]{10, 2, -5}), new int[]{10});
         assert Arrays.equals(lc739DailyTemperatures(new int[]{73, 74, 75, 71, 69, 72, 76, 73}), new int[]{1, 1, 4, 2, 1, 1, 0, 0});
         assert lc744FindSmallestLetterGreaterThanTarget("cfj".toCharArray(), 'a') == 'c' && lc744FindSmallestLetterGreaterThanTarget("cfj".toCharArray(), 'c') == 'f' && lc744FindSmallestLetterGreaterThanTarget("xxyy".toCharArray(), 'z') == 'x';
@@ -6679,10 +6637,8 @@ public class Layer4Problems {
         assert lc1110DeleteNodesAndReturnForest(Layer2.tree(1, 2, 3, 4, 5, 6, 7), 3, 5).equals(Arrays.asList(1, 6, 7));
         assert lc1190ReverseSubstringsBetweenEachPairOfParentheses("(u(love)i)").equals("iloveu") && lc1190ReverseSubstringsBetweenEachPairOfParentheses("(ed(et(oc))el)").equals("leetcode");
         assert lc1208GetEqualSubstringsWithinBudget("abcd", "bcdf", 3) == 3 && lc1208GetEqualSubstringsWithinBudget("abcd", "cdef", 3) == 1 && lc1208GetEqualSubstringsWithinBudget("abcd", "acde", 0) == 1;
-        assert lc1231DivideChocolate(new int[]{1, 2, 3, 4, 5, 6, 7, 8, 9}, 5) == 6 && lc1231DivideChocolate(new int[]{5, 6, 7, 8, 9, 1, 2, 3, 4}, 8) == 1 && lc1231DivideChocolate(new int[]{1, 2, 2, 1, 2, 2, 1, 2, 2}, 2) == 5;
         assert lc1234ReplaceTheSubstringForBalancedString("QWER") == 0 && lc1234ReplaceTheSubstringForBalancedString("QQWE") == 1 && lc1234ReplaceTheSubstringForBalancedString("QQQW") == 2;
         List<List<String>> regions = Arrays.asList(Arrays.asList("Earth", "North America", "South America"), Arrays.asList("North America", "United States", "Canada"), Arrays.asList("United States", "New York", "Boston"), Arrays.asList("Canada", "Ontario", "Quebec"), Arrays.asList("South America", "Brazil"));
-        assert lc1257SmallestCommonRegion(regions, "Quebec", "New York").equals("North America") && lc1257SmallestCommonRegion(regions, "Canada", "South America").equals("Earth");
         assert lc1283FindTheSmallestDivisorGivenAThreshold(new int[]{1, 2, 5, 9}, 6) == 5 && lc1283FindTheSmallestDivisorGivenAThreshold(new int[]{44, 22, 33, 11, 1}, 5) == 44;
         assert lc1300SumOfMutatedArrayClosestToTarget(new int[]{4, 9, 3}, 10) == 3 && lc1300SumOfMutatedArrayClosestToTarget(new int[]{2, 3, 5}, 10) == 5 && lc1300SumOfMutatedArrayClosestToTarget(new int[]{60864, 25176, 27249, 21296, 20204}, 56803) == 11361;
         assert Arrays.deepEquals(lc1314MatrixBlockSum(new int[][]{{1, 2, 3}, {4, 5, 6}, {7, 8, 9}}, 1), new long[][]{{12, 21, 16}, {27, 45, 33}, {24, 39, 28}});
@@ -6808,7 +6764,6 @@ public class Layer4Problems {
         assert lc1466ReorderRoutesToMakeAllPathsLeadToTheCityZero(6, new int[][]{{0, 1}, {1, 3}, {2, 3}, {4, 0}, {4, 5}}) == 3 && lc1466ReorderRoutesToMakeAllPathsLeadToTheCityZero(5, new int[][]{{1, 0}, {1, 2}, {3, 2}, {3, 4}}) == 2;
         assert lc1499MaxValueOfEquation(new int[][]{{1, 3}, {2, 0}, {5, 10}, {6, -10}}, 1) == 4 && lc1499MaxValueOfEquation(new int[][]{{0, 0}, {3, 0}, {9, 2}}, 3) == 3;
         assert lc1526MinimumNumberOfIncrementsOnSubarraysToFormATargetArray(new int[]{1, 2, 3, 2, 1}) == 3 && lc1526MinimumNumberOfIncrementsOnSubarraysToFormATargetArray(new int[]{3, 1, 1, 2}) == 4 && lc1526MinimumNumberOfIncrementsOnSubarraysToFormATargetArray(new int[]{3, 1, 5, 4, 2}) == 7;
-        assert lc1554StringsDifferByOneCharacter(new String[]{"abcd", "acbd", "aacd"}) && !lc1554StringsDifferByOneCharacter(new String[]{"ab", "cd", "yz"}) && lc1554StringsDifferByOneCharacter(new String[]{"abcd", "cccc", "abyd", "abab"});
         assert lc1610MaximumNumberOfVisiblePoints(Arrays.asList(Arrays.asList(2, 1), Arrays.asList(2, 2), Arrays.asList(3, 3)), 90, Arrays.asList(1, 1)) == 3;
         assert lc1610MaximumNumberOfVisiblePoints(Arrays.asList(Arrays.asList(2, 1), Arrays.asList(2, 2), Arrays.asList(3, 4), Arrays.asList(1, 1)), 90, Arrays.asList(1, 1)) == 4;
         assert lc1610MaximumNumberOfVisiblePoints(Arrays.asList(Arrays.asList(1, 0), Arrays.asList(2, 1)), 13, Arrays.asList(1, 1)) == 1;

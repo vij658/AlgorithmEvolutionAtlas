@@ -386,20 +386,7 @@ public class Layer2Problems {
 
     // @problem 536 Construct Binary Tree from String (premium: number and title only)
 
-    // @problem 544 Output Contest Matches
-    // asks: the bracket of a knockout contest where the strongest meets the weakest in every round.
-    public static String lc544OutputContestMatches(int n) {
-        String[] teams = new String[n];
-        for (int i = 0; i < n; i++) teams[i] = String.valueOf(i + 1);
-        int[] m = {n};
-        Layer2.simulate(() -> {
-            if (m[0] == 1) return false;
-            for (int i = 0; i < m[0] / 2; i++) teams[i] = "(" + teams[i] + "," + teams[Layer1.mirror(m[0], i)] + ")";   // first meets last
-            m[0] /= 2;
-            return true;
-        });
-        return teams[0];
-    }
+    // @problem 544 Output Contest Matches (premium: number and title only)
 
     // @problem 573 Squirrel Simulation (premium: number and title only)
 
@@ -492,22 +479,7 @@ public class Layer2Problems {
         return Layer2.longestRun(nums.length, i -> nums[i] > nums[i - 1]);
     }
 
-    // @problem 681 Next Closest Time
-    // asks: the next clock time, wrapping past midnight, that uses only the digits of the given time.
-    public static String lc681NextClosestTime(String time) {
-        boolean[] allowed = Layer1.membership(time);
-        int start = Integer.parseInt(time.substring(0, 2)) * 60 + Integer.parseInt(time.substring(3));
-        int[] t = {start};
-        String[] out = {time};
-        Layer2.simulate(() -> {                                            // tick a minute at a time; at most a day
-            t[0] = (int) Layer1.mod(t[0] + 1, 1440);
-            String s = String.format("%02d:%02d", t[0] / 60, t[0] % 60);
-            for (char c : s.toCharArray()) if (!allowed[c]) return true;
-            out[0] = s;
-            return false;
-        });
-        return out[0];
-    }
+    // @problem 681 Next Closest Time (premium: number and title only)
 
     // @problem 682 Baseball Game
     // asks: the total score after a log of scores, doubles, sums of the last two and cancels.
@@ -549,30 +521,7 @@ public class Layer2Problems {
         return gets;
     }
 
-    // @problem 723 Candy Crush
-    // asks: the board after crushing every line of three or more equal candies and letting the rest fall, until stable.
-    public static int[][] lc723CandyCrush(int[][] board) {
-        int rows = board.length, cols = board[0].length;
-        Layer2.simulate(() -> {
-            boolean[][] crush = new boolean[rows][cols];
-            boolean any = false;
-            for (int r = 0; r < rows; r++)
-                for (int c = 0; c < cols; c++) {
-                    int v = board[r][c];
-                    if (v == 0) continue;
-                    if (Layer1.inside(r, c + 2, rows, cols) && board[r][c + 1] == v && board[r][c + 2] == v) { crush[r][c] = crush[r][c + 1] = crush[r][c + 2] = true; any = true; }
-                    if (Layer1.inside(r + 2, c, rows, cols) && board[r + 1][c] == v && board[r + 2][c] == v) { crush[r][c] = crush[r + 1][c] = crush[r + 2][c] = true; any = true; }
-                }
-            if (!any) return false;
-            for (int c = 0; c < cols; c++) {                               // fall: keep the survivors, bottom up
-                int w = rows - 1;
-                for (int r = rows - 1; r >= 0; r--) if (!crush[r][c]) board[w--][c] = board[r][c];
-                while (w >= 0) board[w--][c] = 0;
-            }
-            return true;
-        });
-        return board;
-    }
+    // @problem 723 Candy Crush (premium: number and title only)
 
     // @problem 725 Split Linked List in Parts
     // asks: cut a linked list into k parts as equal as possible, longer parts first.
@@ -599,45 +548,9 @@ public class Layer2Problems {
         return top;
     }
 
-    // @problem 751 IP to CIDR
-    // asks: the fewest address blocks, written as address/prefix, that cover exactly n addresses from a start.
-    public static List<String> lc751IpToCidr(String ip, int n) {
-        long x = 0;
-        for (String part : ip.split("\\.")) x = x * 256 + Integer.parseInt(part);
-        List<String> out = new ArrayList<>();
-        while (n > 0) {
-            int low = 0;                                                   // how many low bits are free in x
-            while (low < 32 && !Layer1.has((int) x, low)) low++;
-            int fit = 0;
-            while ((1L << (fit + 1)) <= n) fit++;
-            int size = (int) Layer2.keepMin(low, fit);                     // the block may not pass a set bit or the count
-            out.add(((x >> 24) & 255) + "." + ((x >> 16) & 255) + "." + ((x >> 8) & 255) + "." + (x & 255) + "/" + (32 - size));
-            x += 1L << size;
-            n -= 1 << size;
-        }
-        return out;
-    }
+    // @problem 751 IP to CIDR (premium: number and title only)
 
-    // @problem 755 Pour Water
-    // asks: the terrain after dropping water units one at a time at a spot, each flowing left, then right, if it can go lower.
-    public static int[] lc755PourWater(int[] heights, int volume, int k) {
-        int[] h = heights.clone();
-        int[] left = {volume};
-        Layer2.simulate(() -> {
-            if (left[0] == 0) return false;
-            int spot = k;
-            for (int step : new int[]{-1, 1}) {
-                int best = k;
-                for (int i = k + step; i >= 0 && i < h.length && Layer0.compare(h[i], h[i - step]) <= 0; i += step)
-                    if (Layer0.compare(h[i], h[best]) < 0) best = i;       // the nearest lowest point on this side
-                if (best != k) { spot = best; break; }
-            }
-            h[spot]++;
-            left[0]--;
-            return true;
-        });
-        return h;
-    }
+    // @problem 755 Pour Water (premium: number and title only)
 
     // @problem 763 Partition Labels
     // asks: cut a string into as many parts as possible so each letter lives in one part; give the part sizes.
@@ -1045,25 +958,7 @@ public class Layer2Problems {
         return Layer2.grayCycleFrom(n, start);
     }
 
-    // @problem 1243 Array Transformation
-    // asks: the final list after repeatedly raising every valley and lowering every peak by one at the same time.
-    public static List<Integer> lc1243ArrayTransformation(int[] arr) {
-        int[] a = arr.clone();
-        Layer2.simulate(() -> {
-            int[] next = a.clone();
-            boolean changed = false;
-            for (int i = 1; i + 1 < a.length; i++) {
-                int left = Layer0.compare(a[i], a[i - 1]), right = Layer0.compare(a[i], a[i + 1]);
-                if (left < 0 && right < 0) { next[i]++; changed = true; }
-                else if (left > 0 && right > 0) { next[i]--; changed = true; }
-            }
-            System.arraycopy(next, 0, a, 0, a.length);
-            return changed;
-        });
-        List<Integer> out = new ArrayList<>();
-        for (int x : a) out.add(x);
-        return out;
-    }
+    // @problem 1243 Array Transformation (premium: number and title only)
 
     // @problem 1290 Convert Binary Number in a Linked List to Integer
     // asks: the number whose binary digits a linked list holds, high bit first.
@@ -4878,37 +4773,9 @@ public class Layer2Problems {
         return out;
     }
 
-    // @problem 1272 Remove Interval
-    // asks: what is left of a sorted set of intervals after cutting one interval out of it.
-    public static List<List<Integer>> lc1272RemoveInterval(int[][] intervals, int[] cut) {
-        List<List<Integer>> out = new ArrayList<>();
-        Layer2.onePass(intervals.length, 0, (acc, i) -> {
-            int[] iv = intervals[(int) i];
-            if (!Layer1.overlap(iv[0], iv[1] - 1, cut[0], cut[1] - 1)) { out.add(Arrays.asList(iv[0], iv[1])); return acc; }
-            if (iv[0] < cut[0]) out.add(Arrays.asList(iv[0], cut[0]));     // the piece left of the cut
-            if (iv[1] > cut[1]) out.add(Arrays.asList(cut[1], iv[1]));     // the piece right of it
-            return acc + 1;
-        });
-        return out;
-    }
+    // @problem 1272 Remove Interval (premium: number and title only)
 
-    // @problem 1274 Number of Ships in a Rectangle
-    // asks: count ships in a sea rectangle using only a question that says whether a sub-rectangle holds any ship.
-    // doubt: Layer2.divideAndConquer splits a line in two; the sea is cut in four with a stop as soon as a part is empty, so the split is written out.
-    // doubt: the stop is the empty-part test itself; no search for a first index is involved.
-    public static int lc1274NumberOfShipsInARectangle(int[][] ships, int[] topRight, int[] bottomLeft) {
-        return lc1274Count(ships, topRight[0], topRight[1], bottomLeft[0], bottomLeft[1]);
-    }
-    private static int lc1274Count(int[][] ships, int x2, int y2, int x1, int y1) {
-        if (x1 > x2 || y1 > y2) return 0;
-        boolean any = false;
-        for (int[] s : ships) if (x1 <= s[0] && s[0] <= x2 && y1 <= s[1] && s[1] <= y2) any = true;   // the one question the sea answers
-        if (!any) return 0;
-        if (x1 == x2 && y1 == y2) return 1;
-        int mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
-        return lc1274Count(ships, mx, my, x1, y1) + lc1274Count(ships, x2, my, mx + 1, y1)
-             + lc1274Count(ships, mx, y2, x1, my + 1) + lc1274Count(ships, x2, y2, mx + 1, my + 1);
-    }
+    // @problem 1274 Number of Ships in a Rectangle (premium: number and title only)
 
     // @problem 1288 Remove Covered Intervals
     // asks: how many intervals remain after dropping those that lie inside another.
@@ -7364,19 +7231,7 @@ public class Layer2Problems {
         return best;
     }
 
-    // @problem 750 Number Of Corner Rectangles
-    // asks: how many axis-aligned rectangles in a 0/1 grid have 1s at all four corners.
-    // doubt: the grid is given; no grid is made and no neighbours are walked, so no grid-of-boxes call stands here.
-    public static int lc750NumberOfCornerRectangles(int[][] grid) {
-        int cols = grid[0].length;
-        long[] count = {0};
-        Layer2.eachPair(grid.length, (a, b) -> {                           // two rows: columns where both have 1 pair up
-            long both = 0;
-            for (int c = 0; c < cols; c++) if (grid[a][c] == 1 && grid[b][c] == 1) both++;
-            count[0] += both * (both - 1) / 2;
-        });
-        return (int) count[0];
-    }
+    // @problem 750 Number Of Corner Rectangles (premium: number and title only)
 
     // @problem 780 Reaching Points
     // asks: whether a point can be reached from another by repeatedly adding one coordinate to the other.
@@ -7762,33 +7617,7 @@ public class Layer2Problems {
         }
     }
 
-    // @problem 1258 Synonymous Sentences
-    // asks: every sentence made by swapping words for synonyms, where synonyms of synonyms count, sorted.
-    public static List<String> lc1258SynonymousSentences(List<List<String>> synonyms, String text) {
-        Map<String, Integer> id = new HashMap<>();
-        for (List<String> p : synonyms) for (String w : p) id.putIfAbsent(w, id.size());
-        Layer1.UnionFind uf = new Layer1.UnionFind(id.size());
-        for (List<String> p : synonyms) uf.union(id.get(p.get(0)), id.get(p.get(1)));
-        String[] words = text.split(" ");
-        List<List<String>> options = new ArrayList<>();
-        int widest = 1;
-        for (String w : words) {
-            List<String> opts = new ArrayList<>();
-            if (!id.containsKey(w)) opts.add(w);
-            else for (String v : id.keySet()) if (uf.together(id.get(v), id.get(w))) opts.add(v);
-            Collections.sort(opts);
-            options.add(opts);
-            widest = Math.max(widest, opts.size());
-        }
-        List<String> out = new ArrayList<>();
-        Layer2.backtrack(words.length, widest, (path, depth, c) -> c < options.get(depth).size(), path -> {
-            StringBuilder s = new StringBuilder();
-            for (int i = 0; i < path.length; i++) s.append(i == 0 ? "" : " ").append(options.get(i).get(path[i]));
-            out.add(s.toString());
-        });
-        Collections.sort(out);
-        return out;
-    }
+    // @problem 1258 Synonymous Sentences (premium: number and title only)
 
     // @problem 1307 Verbal Arithmetic Puzzle
     // asks: whether letters can stand for distinct digits, no leading zeros, so that the word sum is right.
@@ -9574,7 +9403,6 @@ public class Layer2Problems {
         assert lc502Ipo(2, 0, new int[]{1, 2, 3}, new int[]{0, 1, 1}) == 4;
         assert lc507PerfectNumber(28);
         assert !lc507PerfectNumber(1);
-        assert lc544OutputContestMatches(4).equals("((1,4),(2,3))");
         assert lc592FractionAdditionAndSubtraction("-1/2+1/2").equals("0/1");
         assert lc592FractionAdditionAndSubtraction("1/3-1/2").equals("-1/6");
         assert lc598RangeAdditionIi(3, 3, new int[][]{{2, 2}, {3, 3}}) == 4;
@@ -9586,20 +9414,14 @@ public class Layer2Problems {
         assert lc649Dota2Senate("RDD").equals("Dire");
         assert lc674LongestContinuousIncreasingSubsequence(new int[]{1, 3, 5, 4, 7}) == 3;
         assert lc674LongestContinuousIncreasingSubsequence(new int[]{2, 2, 2}) == 1;
-        assert lc681NextClosestTime("19:34").equals("19:39");
-        assert lc681NextClosestTime("23:59").equals("22:22");
         assert lc682BaseballGame(new String[]{"5", "2", "C", "D", "+"}) == 30;
         assert lc704BinarySearch(new int[]{-1, 0, 3, 5, 9, 12}, 9) == 4;
         assert lc704BinarySearch(new int[]{-1, 0, 3, 5, 9, 12}, 2) == -1;
         assert lc707DesignLinkedList(new String[]{"addAtHead", "addAtTail", "addAtIndex", "get", "deleteAtIndex", "get"}, new int[][]{{1}, {3}, {1, 2}, {1}, {1}, {1}}).equals(Arrays.asList(2, 3));
-        assert Arrays.deepEquals(lc723CandyCrush(new int[][]{{1, 3, 5, 5, 2}, {3, 4, 3, 3, 1}, {3, 2, 4, 5, 2}, {2, 4, 4, 5, 5}, {1, 4, 4, 1, 1}}), new int[][]{{1, 3, 0, 0, 0}, {3, 4, 0, 5, 2}, {3, 2, 0, 3, 1}, {2, 4, 0, 5, 2}, {1, 4, 3, 1, 1}});
         assert Arrays.toString(Arrays.stream(lc725SplitLinkedListInParts(Layer1.list(1, 2, 3, 4, 5, 6, 7, 8, 9, 10), 3)).map(h -> Arrays.toString(Layer1.toArray(h))).toArray()).equals("[[1, 2, 3, 4], [5, 6, 7], [8, 9, 10]]");
         assert lc725SplitLinkedListInParts(Layer1.list(1, 2, 3), 5)[4] == null;
         assert lc747LargestNumberAtLeastTwiceOfOthers(new int[]{3, 6, 1, 0}) == 1;
         assert lc747LargestNumberAtLeastTwiceOfOthers(new int[]{1, 2, 3, 4}) == -1;
-        assert lc751IpToCidr("255.0.0.7", 10).equals(Arrays.asList("255.0.0.7/32", "255.0.0.8/29", "255.0.0.16/32"));
-        assert Arrays.equals(lc755PourWater(new int[]{2, 1, 1, 2, 1, 2, 2}, 4, 3), new int[]{2, 2, 2, 3, 2, 2, 2});
-        assert Arrays.equals(lc755PourWater(new int[]{1, 2, 3, 4}, 2, 2), new int[]{2, 3, 3, 4});
         assert lc763PartitionLabels("ababcbacadefegdehijhklij").equals(Arrays.asList(9, 7, 8));
         assert lc771JewelsAndStones("aA", "aAAbbbb") == 3;
         assert lc775GlobalAndLocalInversions(new int[]{1, 0, 2});
@@ -9663,8 +9485,6 @@ public class Layer2Problems {
         assert !lc1232CheckIfItIsAStraightLine(new int[][]{{1, 1}, {2, 2}, {3, 4}});
         assert lc1238CircularPermutationInBinaryRepresentation(2, 3).get(0) == 3 && lc1238CircularPermutationInBinaryRepresentation(2, 3).size() == 4;
         assert Layer2.popCount(lc1238CircularPermutationInBinaryRepresentation(3, 2).get(7) ^ 2) == 1;
-        assert lc1243ArrayTransformation(new int[]{6, 2, 3, 4}).equals(Arrays.asList(6, 3, 3, 4));
-        assert lc1243ArrayTransformation(new int[]{1, 6, 3, 4, 3, 5}).equals(Arrays.asList(1, 4, 4, 4, 4, 5));
         assert lc1290ConvertBinaryNumberInALinkedListToInteger(Layer1.list(1, 0, 1)) == 5;
         assert lc1295FindNumbersWithEvenNumberOfDigits(new int[]{12, 345, 2, 6, 7896}) == 2;
         assert lc1342NumberOfStepsToReduceANumberToZero(14) == 6;
@@ -10077,9 +9897,6 @@ public class Layer2Problems {
         assert lc1163LastSubstringInLexicographicalOrder("leetcode").equals("tcode");
         assert lc1237FindPositiveIntegerSolutionForAGivenEquation((x, y) -> x + y, 5).toString().equals("[[1, 4], [2, 3], [3, 2], [4, 1]]");
         assert lc1237FindPositiveIntegerSolutionForAGivenEquation((x, y) -> x * y, 5).toString().equals("[[1, 5], [5, 1]]");
-        assert lc1272RemoveInterval(new int[][]{{0, 2}, {3, 4}, {5, 7}}, new int[]{1, 6}).toString().equals("[[0, 1], [6, 7]]");
-        assert lc1272RemoveInterval(new int[][]{{0, 5}}, new int[]{2, 3}).toString().equals("[[0, 2], [3, 5]]");
-        assert lc1274NumberOfShipsInARectangle(new int[][]{{1, 1}, {2, 2}, {3, 3}, {5, 5}}, new int[]{4, 4}, new int[]{0, 0}) == 3;
         assert lc1288RemoveCoveredIntervals(new int[][]{{1, 4}, {3, 6}, {2, 8}}) == 2;
         assert lc1288RemoveCoveredIntervals(new int[][]{{1, 4}, {1, 2}}) == 1;
     }
@@ -10313,8 +10130,6 @@ public class Layer2Problems {
         assert lc696CountBinarySubstrings("10101") == 4;
         assert lc720LongestWordInDictionary(new String[]{"w", "wo", "wor", "worl", "world"}).equals("world");
         assert lc720LongestWordInDictionary(new String[]{"a", "banana", "app", "appl", "ap", "apply", "apple"}).equals("apple");
-        assert lc750NumberOfCornerRectangles(new int[][]{{1, 0, 0, 1, 0}, {0, 0, 1, 0, 1}, {0, 0, 0, 1, 0}, {1, 0, 1, 0, 1}}) == 1;
-        assert lc750NumberOfCornerRectangles(new int[][]{{1, 1, 1}, {1, 1, 1}, {1, 1, 1}}) == 9;
         assert lc780ReachingPoints(1, 1, 3, 5);
         assert !lc780ReachingPoints(1, 1, 2, 2);
         assert lc780ReachingPoints(1, 1, 1, 1);
@@ -10366,8 +10181,6 @@ public class Layer2Problems {
         assert lc1240TilingARectangleWithTheFewestSquares(2, 3) == 3;
         assert lc1240TilingARectangleWithTheFewestSquares(5, 8) == 5;
         assert lc1240TilingARectangleWithTheFewestSquares(11, 13) == 6;
-        assert lc1258SynonymousSentences(Arrays.asList(Arrays.asList("happy", "joy"), Arrays.asList("sad", "sorrow"), Arrays.asList("joy", "cheerful")), "I am happy today but was sad yesterday").size() == 6;
-        assert lc1258SynonymousSentences(Arrays.asList(Arrays.asList("happy", "joy"), Arrays.asList("sad", "sorrow"), Arrays.asList("joy", "cheerful")), "I am happy today but was sad yesterday").get(0).equals("I am cheerful today but was sad yesterday");
         assert lc1307VerbalArithmeticPuzzle(new String[]{"SEND", "MORE"}, "MONEY");
         assert !lc1307VerbalArithmeticPuzzle(new String[]{"LEET", "CODE"}, "POINT");
         assert lc1330ReverseSubarrayToMaximizeArrayValue(new int[]{2, 3, 1, 5, 4}) == 10;

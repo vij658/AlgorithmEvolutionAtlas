@@ -107,7 +107,7 @@ problem_id,practice,why,recall
 634,509;70,A two term recurrence tabulated with modular arithmetic.,well
 635,981;729;1146,Store timestamps in sorted order and cut them to a granularity before range lookups.,well
 642,1268;208;692,A trie with counts returns the top matches for each typed prefix.,well
-644,643;774;1011,Binary search on the average with a prefix sum feasibility check.,well
+644,643;1011,Binary search on the average with a prefix sum feasibility check.,well
 651,650;343;279,Tabulation where each step may end in a copy and repeated pastes.,well
 656,1696;45;55,Tabulation backward over jumps keeping the cheapest path and its order.,well
 660,504;168;405,Write the index in base nine as in other base conversions.,well

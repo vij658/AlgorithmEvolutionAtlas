@@ -717,15 +717,7 @@ public class Layer1Problems {
         return out;
     }
 
-    // @problem 1228 Missing Number In Arithmetic Progression
-    // asks: one inner term was removed from an arithmetic progression; which value.
-    public static int lc1228MissingNumberInArithmeticProgression(int[] a) {
-        int n = a.length;
-        int step = Layer0.quotient(a[n - 1] - a[0], n);                      // n gaps were there before the removal
-        int[] missing = {a[0]};
-        Layer1.scan(n, i -> { if (missing[0] == a[0] && a[i] != a[0] + i * step) missing[0] = a[0] + i * step; });
-        return missing[0];
-    }
+    // @problem 1228 Missing Number In Arithmetic Progression (premium: number and title only)
 
     // @problem 1252 Cells with Odd Values in a Matrix
     // asks: after adding one to a whole row and a whole column for each pair given, how many cells are odd.
@@ -775,19 +767,7 @@ public class Layer1Problems {
         return (int) Layer1.fold(idx, 0, (t, i) -> t + Layer0.max(Math.abs(points[(int) i + 1][0] - points[(int) i][0]), Math.abs(points[(int) i + 1][1] - points[(int) i][1])));   // diagonal steps cover both
     }
 
-    // @problem 1271 Hexspeak
-    // asks: write a number in hex with 0 as O and 1 as I, and say ERROR if any other digit is not a letter.
-    public static String lc1271Hexspeak(String num) {
-        long n = Long.parseLong(num);
-        String[] show = {"O", "I", null, null, null, null, null, null, null, null, "A", "B", "C", "D", "E", "F"};
-        StringBuilder out = new StringBuilder();
-        for (int p = (63 - Long.numberOfLeadingZeros(n)) / 4; p >= 0; p--) {
-            String d = Layer1.at(show, Layer0.digitAt(n, 16, p));
-            if (d == null) return "ERROR";
-            out.append(d);
-        }
-        return out.toString();
-    }
+    // @problem 1271 Hexspeak (premium: number and title only)
 
     // @problem 1275 Find Winner on a Tic Tac Toe Game
     // asks: from a list of moves on 3 by 3, who won, a draw, or still pending.
@@ -4285,13 +4265,11 @@ public class Layer1Problems {
         assert lc1185DayOfTheWeek(31, 8, 2019).equals("Saturday") && lc1185DayOfTheWeek(18, 7, 1999).equals("Sunday") && lc1185DayOfTheWeek(15, 8, 1993).equals("Sunday");
         assert lc1221SplitAStringInBalancedStrings("RLRRLLRLRL") == 4 && lc1221SplitAStringInBalancedStrings("LLLLRRRR") == 1;
         assert lc1222QueensThatCanAttackTheKing(new int[][]{{0, 1}, {1, 0}, {4, 0}, {0, 4}, {3, 3}, {2, 4}}, new int[]{0, 0}).size() == 3;
-        assert lc1228MissingNumberInArithmeticProgression(new int[]{5, 7, 11, 13}) == 9 && lc1228MissingNumberInArithmeticProgression(new int[]{15, 13, 12}) == 14;
         assert lc1252CellsWithOddValuesInAMatrix(2, 3, new int[][]{{0, 1}, {1, 1}}) == 6 && lc1252CellsWithOddValuesInAMatrix(2, 2, new int[][]{{1, 1}, {0, 0}}) == 0;
         assert lc1253ReconstructA2RowBinaryMatrix(2, 1, new int[]{1, 1, 1}).equals(Arrays.asList(Arrays.asList(1, 1, 0), Arrays.asList(0, 0, 1)))
             && lc1253ReconstructA2RowBinaryMatrix(2, 3, new int[]{2, 2, 1, 1}).isEmpty();
         assert Arrays.deepEquals(lc1260Shift2dGrid(new int[][]{{1, 2, 3}, {4, 5, 6}, {7, 8, 9}}, 1), new int[][]{{9, 1, 2}, {3, 4, 5}, {6, 7, 8}});
         assert lc1266MinimumTimeVisitingAllPoints(new int[][]{{1, 1}, {3, 4}, {-1, 0}}) == 7;
-        assert lc1271Hexspeak("257").equals("IOI") && lc1271Hexspeak("3").equals("ERROR");
         assert lc1275FindWinnerOnATicTacToeGame(new int[][]{{0, 0}, {2, 0}, {1, 1}, {2, 1}, {2, 2}}).equals("A") && lc1275FindWinnerOnATicTacToeGame(new int[][]{{0, 0}, {1, 1}}).equals("Pending")
             && lc1275FindWinnerOnATicTacToeGame(new int[][]{{0, 0}, {1, 1}, {0, 1}, {0, 2}, {1, 0}, {2, 0}}).equals("B");
         assert lc1281SubtractTheProductAndSumOfDigitsOfAnInteger(234) == 15 && lc1281SubtractTheProductAndSumOfDigitsOfAnInteger(4421) == 21;

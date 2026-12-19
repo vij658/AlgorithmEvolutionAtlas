@@ -33,7 +33,11 @@ SLUG_FIX = {
 }
 # Problems the upstream table leaves without a lock although LeetCode shows them locked (looked at one page each,
 # 2026-12-19). The upstream table may miss others: treat the premium flag as "at least these".
-LOCK_FIX = (490, 499, 505, 1245)
+LOCK_FIX = (
+    490, 499, 505, 544, 555, 681, 683, 716, 723, 734, 737, 742,
+    750, 751, 755, 760, 772, 774, 1176, 1228, 1229, 1230, 1231, 1243,
+    1244, 1245, 1246, 1256, 1257, 1258, 1259, 1271, 1272, 1273, 1274, 1554,
+)
 # Rows where title and link still disagree and could not be settled: 3896, 3915.
 # Older titles updated to today's LeetCode names (the link names already reach the right problem).
 RENAMED = {
@@ -43,6 +47,8 @@ RENAMED = {
     211: 'Design Add and Search Words Data Structure',
     518: 'Coin Change II',
     547: 'Number of Provinces',
+    306: 'Additive Number',                                                  # upstream typo
+    1888: 'Minimum Number of Flips to Make the Binary String Alternating',   # upstream typo
 }
 
 def clean(cell):

@@ -349,3 +349,28 @@ problem_id,practice,why,recall
 2847,263;2165,Divide by digits nine down to two and sort the digits found.,well
 2852,200;547,Find components with sums then each cell adds the other components total.,well
 2863,962;739,A monotonic stack or sorted indexes find the widest valid pair.,well
+2868,,,no
+2892,2789,Greedy merges neighbours while the product stays within the cap.,partly
+2898,1814;2364,Group indexes by value minus index and sum each group.,well
+2907,1395;334;2874,For each middle find the best smaller left and larger right.,well
+2912,62;576;935,Tabulation over moves with a few states by row and column match.,partly
+2921,1395;315;2179,Fenwick trees give the best profit among smaller prices on each side.,well
+2927,2929;2928,Stars and bars with inclusion exclusion for the upper limit.,well
+2936,34;704,Binary search jumps to the end of each run of equal values.,well
+2941,1979;2447,For each right end keep the few distinct gcd values of subarrays.,partly
+2950,560;525,Try each average value and count prefix sums with a hash map.,well
+2955,303;1177,Prefix counts per letter answer each range query.,well
+2964,1010;15,Fix two values and count the needed remainder with a hash map.,well
+2969,2944;239;1696,Tabulation with a monotonic deque over the reachable window.,well
+2979,322;279,Coin change reachability or the two prime formula.,well
+2992,526,Bitmask DP places numbers by position with a gcd test.,well
+3004,965;508,Postorder returns whether a subtree has one color and its size.,well
+3009,732;1094,Sweep segment endpoints as events and track the deepest overlap.,partly
+3018,,,no
+3023,28;1392;459,A KMP failure table matches the pattern one streamed bit at a time.,well
+3032,357;1748,Loop over the range and check digits with a seen set.,well
+3037,28;1392;459,A KMP failure table matches the pattern one streamed bit at a time.,well
+3062,2130;1290,Walk the list two nodes at a time and tally each pair winner.,well
+3063,387;2,Count values in a map then build a new list of counts.,well
+3064,191;338,Ask one question per bit and set each bit from the answer.,well
+3073,334;1395;2874,A prefix sorted set gives the best smaller left and a suffix max the right.,well

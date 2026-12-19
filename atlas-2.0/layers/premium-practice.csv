@@ -374,6 +374,7 @@ problem_id,practice,why,recall
 3063,387;2,Count values in a map then build a new list of counts.,well
 3064,191;338,Ask one question per bit and set each bit from the answer.,well
 3073,334;1395;2874,A prefix sorted set gives the best smaller left and a suffix max the right.,well
+3078,205;290,Try each placement and keep a two way map between symbols and digits.,partly
 3088,2697;1328,Sort then move equal values out of mirrored spots by swaps.,partly
 3094,191;338,Ask about one bit at a time and infer its value from count changes.,partly
 3104,763,Use first and last positions of letters as window bounds.,partly
@@ -474,3 +475,39 @@ problem_id,practice,why,recall
 3851,,,no
 3860,929;721,Normalize each address by fixed rules and group them in a hash map.,partly
 3865,541;25,Reverse fixed blocks in place with index arithmetic.,partly
+3874,,,no
+3888,,,no
+3893,,,no
+3902,103;102,Level order with alternating direction and a running sum per level.,partly
+3907,315;493,A Fenwick tree per parity counts smaller values seen so far.,partly
+3916,,,no
+3929,,,no
+3930,,,no
+3935,,,no
+3939,337;2646,Tree DP with taken and free states that counts choices.,partly
+3944,,,no
+3949,,,no
+3958,,,no
+3967,,,no
+3972,,,no
+3973,,,no
+3990,,,no
+3991,,,no
+4004,,,no
+4005,,,no
+4018,,,no
+4019,,,no
+4028,,,no
+4029,,,no
+4042,,,no
+4047,,,no
+4060,,,no
+4069,309;714,State machine tabulation of holding and resting days.,partly
+4082,,,no
+4087,,,no
+4096,,,no
+4101,,,no
+4110,,,no
+4115,,,no
+4124,,,no
+4129,,,no

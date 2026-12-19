@@ -106,6 +106,49 @@ def title_only(root=ROOT):
     return {int(r['problem_id']): r['why'] for r in rows(path)} if path.exists() else {}
 
 
+# ---------------------------------------------------------------- premium problems: what to practise instead
+# A premium problem has a number and a title in the book, and no statement and no code (CLAUDE.md rule 6, and the gate).
+# Under each one the book names free problems with code that use the same blocks. layers/premium.py helps a session
+# choose them by idea and checks what it wrote into layers/premium-practice.csv.
+
+def coded_problems(parsed):
+    """Numbers of the problems that have at least one method in the Java files."""
+    return {int(s['key']) for pj in parsed.values() for s in pj['sections']
+            if s['kind'] == 'problem' and s['methods'] and s['key'].isdigit()}
+
+
+def free_by_block(problems, coded):
+    """block -> [(0 if it is the problem's main block, 1 if an also block, problem)] for free problems with code."""
+    out = collections.defaultdict(list)
+    for p in problems.values():
+        if not p['premium'] and p['id'] in coded:
+            out[p['main']].append((0, p))
+            for a in p['also']:
+                out[a].append((1, p))
+    return out
+
+
+def nearest_free(free_on, p, k=3):
+    """Up to k free problems with code on p's main block: main block before also block, the same step first,
+    nearest difficulty, lowest number."""
+    rank = {'easy': 0, 'medium': 1, 'hard': 2}
+    key = lambda t: (t[0], t[1]['delta'] != p['delta'],
+                     abs(rank.get(t[1]['diff'].lower(), 1) - rank.get(p['diff'].lower(), 1)), t[1]['id'])
+    return [q for _, q in sorted(free_on.get(p['main'], []), key=key)[:k]]
+
+
+def premium_practice(root=ROOT):
+    """{premium problem number: ([practice problem numbers], why)} from layers/premium-practice.csv, only the rows that have practice."""
+    path = root / 'layers' / 'premium-practice.csv'
+    out = {}
+    if path.exists():
+        for r in rows(path):
+            ids = [int(x) for x in re.split(r'[;\s]+', (r.get('practice') or '').strip()) if x.isdigit()]
+            if (r.get('problem_id') or '').strip().isdigit() and ids:
+                out[int(r['problem_id'])] = (ids, (r.get('why') or '').strip())
+    return out
+
+
 # ---------------------------------------------------------------- the Java
 
 TAG = re.compile(r'^\s*// @(block|problem) (\S+) (.*)$')
@@ -305,6 +348,7 @@ def build_parts(root=ROOT):
 
     # where every method is defined: (layer, problems?, name) -> anchor
     defs, block_methods = {}, {}
+    coded = coded_problems(parsed)
     for (n, isp), pj in parsed.items():
         for s in pj['sections']:
             anchor = ('b-' if s['kind'] == 'block' else 'p-') + s['key']
@@ -327,6 +371,25 @@ def build_parts(root=ROOT):
     plist = collections.defaultdict(list)
     for p in problems.values():
         plist[p['layer']].append(p)
+
+    # A premium problem has a title and a place on the tree, and no statement and no code here.
+    # What to practise instead: the rows a session curated in layers/premium-practice.csv, else the nearest free
+    # problems with code on the same main block, then ones that also use it.
+    free_on = free_by_block(problems, coded)
+    curated = premium_practice(root)
+
+    def practice_line(p, k=3):
+        c = curated.get(p['id'])
+        ids = [i for i in (c[0] if c else []) if i in problems][:k]
+        if ids:
+            return ('<p class="twin">Practice instead: '
+                    + ' &middot; '.join(f'<a href="#p-{i}">{i} {html.escape(problems[i]["title"])}</a>' for i in ids)
+                    + '. ' + html.escape(c[1]) + '</p>')
+        near = nearest_free(free_on, p, k)
+        if not near:
+            return '<p class="twin">No free problem with code uses this block. Practice the block itself, through the link above.</p>'
+        return ('<p class="twin">Free problems with code that use the same block: '
+                + ' &middot; '.join(f'<a href="#p-{q["id"]}">{q["id"]} {html.escape(q["title"])}</a>' for q in near) + '</p>')
 
     def blink(i):
         b = blocks.get(i)
@@ -406,6 +469,8 @@ def build_parts(root=ROOT):
             tag = 'premium' if p['premium'] else ('title only' if p['id'] in tonly else '')
             h.append(f'<article class="prob" id="p-{p["id"]}"><h5>{p["id"]}. {html.escape(p["title"])} <small>{p["diff"]}{" · " + tag if tag else ""}</small></h5>')
             h.append('<p class="built">Stands on: ' + blink(p['main']) + (' · also ' + ' · '.join(blink(a) for a in p['also']) if p['also'] else '') + '</p>')
+            if p['premium']:
+                h.append(practice_line(p))
             if s and s['ask']:
                 h.append(f'<p class="ask">{inline(s["ask"])}</p>')
             if s and s['methods']:
@@ -501,11 +566,11 @@ header input{width:100%;margin-top:.35rem;padding:.4rem .6rem;font:15px system-u
 main{max-width:46rem;margin:0 auto;padding:0 1rem 4rem}
 h1{font-size:1.7rem;margin:1.2rem 0 .2rem}h2{font-size:1.45rem;margin-top:2.5rem;border-top:3px double var(--line);padding-top:1rem}
 h3{font-size:1.15rem;margin-top:1.8rem}h4{font-size:1.05rem;margin:.2rem 0}h5{font-size:1rem;margin:.1rem 0}
-small,.meta,.built,.glue,.used,.links{font:14px/1.5 system-ui,sans-serif;color:var(--mut)}
+small,.meta,.built,.glue,.used,.links,.twin{font:14px/1.5 system-ui,sans-serif;color:var(--mut)}
 a{color:var(--acc)}sup{font-size:.65em;color:var(--mut)}
 .card{background:var(--card);border-radius:.6rem;padding:.4rem 1rem;margin:1rem 0}.card ul{padding-left:1.1rem}
 .block{border-left:3px solid var(--line);padding:.2rem 0 .2rem .8rem;margin:1.4rem 0}
-.prob{border-bottom:1px solid var(--line);padding:.5rem 0}.prob .ask{margin:.2rem 0}
+.prob{border-bottom:1px solid var(--line);padding:.5rem 0}.prob .ask,.prob .twin{margin:.2rem 0}
 .delta{text-transform:capitalize;font:600 14px system-ui,sans-serif;color:var(--mut);margin-top:1.2rem}
 pre.code{background:var(--code);border:1px solid var(--line);border-radius:.4rem;padding:.6rem;overflow-x:auto;font:13px/1.45 ui-monospace,Menlo,Consolas,monospace}
 pre.code .cm{color:var(--mut)}a.call{text-decoration:none;border-bottom:1px dotted var(--acc)}

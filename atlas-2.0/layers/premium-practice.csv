@@ -274,3 +274,28 @@ problem_id,practice,why,recall
 2189,322;518;416,Knapsack over triangle sizes counting distinct sets of rows.,well
 2198,1577;15,Count values then loop over value triples and test divisibility.,well
 2204,2608;542;310,Peel leaves to find the cycle then BFS outward from it.,well
+2214,1464,Total damage minus the best single block plus one.,well
+2219,724;1991;2270,Prefix and suffix sums compared at each split point.,well
+2229,268;217;1502,Check the range size and that no value repeats with a set.,well
+2237,1109;2381;1094,A difference array spreads each range then compare per spot.,well
+2247,943;847,Bitmask DP over visited cities and the current city.,well
+2254,1845;355;2034,A min heap reuses freed ids and maps store counts per item.,partly
+2263,300;2111,A max heap of past values pays the cost to lower each peak.,well
+2268,451;347,Sort letters by count and give the most common the cheapest slots.,well
+2277,236;2246,BFS distances from each node then walk the path to find the nearest.,partly
+2282,1944;496;739,A monotonic stack per row and column counts who is visible.,well
+2291,416;1049;474,Knapsack with buy price as weight and gain as value.,well
+2297,975;1696;496,Monotonic stacks find next jumps and tabulation keeps the cheapest cost.,partly
+2307,399;990,Weighted union find stores ratios and flags a conflict.,well
+2313,337;968,Postorder returns the cheapest cost for each boolean result.,partly
+2323,2037;455,Sort both rows then pair them in order and take a ceiling division.,well
+2330,125;680;1328,Opposite end pointers count mismatched pairs against a small budget.,well
+2340,2091,Locate the first minimum and last maximum then count their moves to the ends.,well
+2345,56;452;435,Turn peaks into intervals and sort to drop covered ones.,well
+2355,84;907,A monotonic stack with arithmetic series sums per segment.,partly
+2361,746;714,Tabulation with two states for which line you are on.,well
+2371,1632;1331,Process values in sorted order and assign one more than row and column maxima.,well
+2378,337;2646,Tree DP with taken and free states for each node.,well
+2387,378;668,Binary search on value counting smaller entries per row.,well
+2393,674;413,Each increasing run of length n adds n times n plus one over two.,well
+2403,1986;1723,Bitmask DP over killed monsters with gain set by the count.,well

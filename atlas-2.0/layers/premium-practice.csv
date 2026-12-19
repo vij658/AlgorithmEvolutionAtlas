@@ -224,3 +224,28 @@ problem_id,practice,why,recall
 1794,1;387,Track the first position per letter in one string and the last in the other.,partly
 1804,208;677;1268,A trie with pass and end counts at each node.,well
 1810,743;1631;1514,DFS maps the hidden grid and Dijkstra finds the cheapest path.,well
+1820,1947;785,Augmenting paths match each row to at most one column.,well
+1826,1790;14,Scan both rows to the first mismatch then compare the shifted tails.,partly
+1836,82;83;203,Count values in a first pass then unlink nodes seen more than once.,well
+1842,31;556;1850,Next permutation of the first half then mirror it.,well
+1852,3;2461;643,A fixed window with a count map tracks how many values are distinct.,well
+1858,720;208;1268,A trie checks that every prefix of a word is itself a word.,well
+1868,986;88,Two pointers walk both run lists and emit the overlapping runs.,well
+1874,561;455,Sort one row ascending and the other descending then pair them.,well
+1885,2824;167;611,Subtract the rows then sort and count pairs with two pointers.,well
+1891,875;1011;1482,Binary search on the length with a count of pieces as the test.,well
+1902,701;729,A sorted map finds the two neighbours and the deeper one sets the depth.,partly
+1908,292;877;1025,XOR of pile sizes decides the winner under optimal play.,well
+1918,378;719;209,Binary search on the sum with a sliding window count.,well
+1924,587;1453,Geometry on points with an enclosing shape found by incremental tests.,partly
+1933,1446;1869;443,Split into runs and check each run length by remainder.,well
+1940,349;350;2248,Count each value across rows and keep those in every row.,well
+1950,84;907;1856,Previous and next smaller elements give the widest window per value.,well
+1956,1453;875,Binary search on time and test points by Manhattan distance overlap.,partly
+1966,769;915,Prefix max and suffix min show which values already sit in order.,well
+1973,508;1339;2265,Postorder returns subtree sums and compares them at each node.,well
+1983,525;560;1124,Prefix differences in a hash map keep the first index of each value.,well
+1989,455;2410;826,Two pointers match each catcher to the nearest free target in range.,well
+1999,967;1291,Generate numbers from two digits by increasing length and test divisibility.,partly
+2005,292;1025;877,Game values on recursive trees settle into a short repeating pattern.,partly
+2015,1094;2406,Sweep start and end events to track height totals and counts.,well

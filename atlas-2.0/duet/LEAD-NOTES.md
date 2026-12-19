@@ -60,3 +60,9 @@ Nine helper agents worked for six minutes in their own worktrees. Kept: four Roa
 - Done by the lead in the same step: `layers/locks.py` accepts a row for a problem that has since become title-only; row 644 of `layers/premium-practice.csv` lost practice problem 774 (locked); two title typos in the list fixed (306, 1888); the card row of 1176 got the Premium prefix; the asks, methods and checks of the 32 left `layers/java/Layer*Problems.java` (gate passes, 0 errors).
 - Open: 36 locked problems have no row in `layers/premium-practice.csv` (`premium.py status` lists them): run job 12 again with the same prompt. The idea cards are stale against the registry (47 of 49 fail the pack check, at the pushed commit before this change as well as after): old, not caused by the lock fix.
 - Duet's job 13 report also asks whether 2877 to 2891 belong on the tree: it says they are Pandas exercises (a data frame study plan) that sit there as coded algorithm problems. Not looked at yet. Its other data proposals (old titles, some levels) are cosmetic.
+
+## 2026-12-19: job 12 rerun folded, Pandas question closed
+
+- Job 12 rerun folded (f984de1): 548 rows, every locked problem has a practice row. Layers page updated.
+- Problems 2877-2891 (the Pandas exercises) are coded in Layer 1 as table exercises over a grid and placed on the tree. They read fine as table practice, so they stay. The owner can move them out later; nothing depends on them.
+- Still open: locks above number 1300 (flag means at least these), jobs 10 and 11 (not started), Duet's six block proposals, the release PR (owner opens it).

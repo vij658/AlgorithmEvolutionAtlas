@@ -31,6 +31,9 @@ SLUG_FIX = {
     2837: 'total-traveled-distance',
     3112: 'minimum-time-to-visit-disappearing-nodes',
 }
+# Problems the upstream table leaves without a lock although LeetCode shows them locked (looked at one page each,
+# 2026-12-19). The upstream table may miss others: treat the premium flag as "at least these".
+LOCK_FIX = (490, 499, 505, 1245)
 # Rows where title and link still disagree and could not be settled: 3896, 3915.
 # Older titles updated to today's LeetCode names (the link names already reach the right problem).
 RENAMED = {
@@ -91,6 +94,8 @@ def main():
         rows[pid]['title'] = title
     for pid, slug in SLUG_FIX.items():
         rows[pid]['slug'] = slug
+    for pid in LOCK_FIX:
+        rows[pid]['premium'] = 'yes'
     out.parent.mkdir(parents=True, exist_ok=True)
     with open(out, 'w', newline='', encoding='utf8') as f:
         w = csv.DictWriter(f, fieldnames=list(next(iter(rows.values())).keys()))

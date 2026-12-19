@@ -9,10 +9,11 @@ LeetCode and the problem titles belong to LeetCode. This project is not affiliat
 
 **Rebuild:** `python3 -I tools/extract_leetcode_index.py <clone of the upstream repo> data/leetcode-problems.csv`. The script corrects one upstream quirk (a misspelled level on five rows).
 
-**Counts at this snapshot:** 4,129 problems: 3,735 algorithm, 323 SQL, 67 JavaScript/TypeScript, 4 shell; 810 are premium.
+**Counts at this snapshot:** 4,129 problems: 3,735 algorithm, 323 SQL, 67 JavaScript/TypeScript, 4 shell; 814 are premium here (810 carry the upstream lock; four more were set by hand, see below).
 
 ## Known upstream quirks
 
+- **Locks missing.** The upstream table leaves the lock off some problems that LeetCode shows as locked. Four were found on 2026-12-19, by looking at one page each, and are set to premium in `LOCK_FIX` of the extractor: 490, 499, 505, 1245. There may be more, so read the premium flag as "at least these". A premium problem gets its number and title only in this project.
 - **Levels can lag.** The level column is the upstream author's. LeetCode has re-rated some older problems since (for example, Merge Intervals is Hard in the table). Treat levels as rough; the study order does not depend on them.
 - **Older titles.** Some rows keep a problem's earlier name. A handful of the most common were updated to today's names (15, 18, 167, 211, 518, 547); others remain. The link name still reaches the right problem.
 - **Corrected rows.** Eleven rows where the title and the link disagreed were fixed by number in `tools/extract_leetcode_index.py`: titles for 559, 733, 2093 and 2931, and link names for 572, 663, 1569, 1833, 2522, 2837 and 3112.

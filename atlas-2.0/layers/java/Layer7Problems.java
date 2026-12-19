@@ -83,9 +83,7 @@ public class Layer7Problems {
     // asks: the length of the longest subsequence two strings share.
     public static int lc1143LongestCommonSubsequence(String text1, String text2) { return Layer7.longestCommonSubsequence(text1, text2); }
 
-    // @problem 1245 Tree Diameter
-    // asks: the number of edges on the longest path of an undirected tree.
-    public static int lc1245TreeDiameter(int[][] edges) { return Layer7.diameterByTwoSearches(edges.length + 1, edges); }
+    // @problem 1245 Tree Diameter (premium: number and title only)
 
     // @problem 1368 Minimum Cost to Make at Least One Valid Path in a Grid
     // asks: the least number of arrow changes so a walk following the arrows goes from the top-left to the bottom-right cell.
@@ -481,22 +479,7 @@ public class Layer7Problems {
         return words == 0 ? -1 : words - 1;
     }
 
-    // @problem 505 The Maze II
-    // asks: the shortest rolling distance for a ball in a maze that only stops at walls, or -1.
-    public static long lc505TheMazeII(int[][] maze, int[] start, int[] destination) {
-        int r = maze.length, c = maze[0].length;
-        List<int[]> edges = new ArrayList<>();
-        for (int i = 0; i < r; i++) for (int j = 0; j < c; j++) {
-            if (maze[i][j] == 1) continue;
-            for (int[] d : Layer1.steps4()) {
-                int ni = i, nj = j, dist = 0;
-                while (Layer1.inside(ni + d[0], nj + d[1], r, c) && maze[ni + d[0]][nj + d[1]] == 0) { ni += d[0]; nj += d[1]; dist++; }
-                if (dist > 0) edges.add(new int[]{Layer1.cell(i, j, c), Layer1.cell(ni, nj, c), dist});
-            }
-        }
-        long d = Layer7.dijkstra(r * c, edges.toArray(new int[0][]), Layer1.cell(start[0], start[1], c), true)[Layer1.cell(destination[0], destination[1], c)];
-        return d >= Long.MAX_VALUE / 4 ? -1 : d;
-    }
+    // @problem 505 The Maze II (premium: number and title only)
 
     // @problem 1458 Max Dot Product of Two Subsequences
     // asks: the largest dot product of two non-empty subsequences of equal length taken from two rows.
@@ -949,8 +932,6 @@ public class Layer7Problems {
         assert lc433MinimumGeneticMutation("AACCGGTT", "AACCGGTA", new String[]{}) == -1;
         assert lc473MatchsticksToSquare(new int[]{1, 1, 2, 2, 2});
         assert !lc473MatchsticksToSquare(new int[]{3, 3, 3, 3, 4});
-        assert lc505TheMazeII(new int[][]{{0, 0, 1, 0, 0}, {0, 0, 0, 0, 0}, {0, 0, 0, 1, 0}, {1, 1, 0, 1, 1}, {0, 0, 0, 0, 0}}, new int[]{0, 4}, new int[]{4, 4}) == 12;
-        assert lc505TheMazeII(new int[][]{{0, 0, 1, 0, 0}, {0, 0, 0, 0, 0}, {0, 0, 0, 1, 0}, {1, 1, 0, 1, 1}, {0, 0, 0, 0, 0}}, new int[]{0, 4}, new int[]{3, 2}) == -1;
         assert lc583DeleteOperationForTwoStrings("sea", "eat") == 2;
         assert lc583DeleteOperationForTwoStrings("leetcode", "etco") == 4;
         assert lc698PartitionToKEqualSumSubsets(new int[]{4, 3, 2, 3, 5, 2, 1}, 4);
@@ -976,8 +957,6 @@ public class Layer7Problems {
         assert lc1039MinimumScoreTriangulationOfPolygon(new int[]{1, 3, 1, 4, 1, 5}) == 13;
         assert lc1143LongestCommonSubsequence("abcde", "ace") == 3;
         assert lc1143LongestCommonSubsequence("abc", "def") == 0;
-        assert lc1245TreeDiameter(new int[][]{{0, 1}, {0, 2}}) == 2;
-        assert lc1245TreeDiameter(new int[][]{{0, 1}, {1, 2}, {2, 3}, {1, 4}, {4, 5}}) == 4;
         assert Arrays.equals(lc1301NumberOfPathsWithMaxScore(Arrays.asList("E23", "2X2", "12S")), new int[]{7, 1});
         assert Arrays.equals(lc1301NumberOfPathsWithMaxScore(Arrays.asList("E12", "1X1", "21S")), new int[]{4, 2});
         assert Arrays.equals(lc1301NumberOfPathsWithMaxScore(Arrays.asList("E11", "XXX", "11S")), new int[]{0, 0});

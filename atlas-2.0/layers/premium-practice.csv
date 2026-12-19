@@ -463,7 +463,7 @@ problem_id,practice,why,recall
 3763,,,no
 3773,1446;1869,Split into runs then count how many runs share each length.,partly
 3778,743;787,Dijkstra over node and whether the one skip was used.,partly
-3787,543;3203;1245,Two BFS runs find the ends of a longest path.,partly
+3787,543;3203,Two BFS runs find the ends of a longest path.,partly
 3792,,,no
 3802,,,no
 3807,,,no

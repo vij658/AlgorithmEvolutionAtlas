@@ -138,14 +138,14 @@ def nearest_free(free_on, p, k=3):
 
 
 def premium_practice(root=ROOT):
-    """{premium problem number: ([practice problem numbers], why)} from layers/premium-practice.csv, only the rows that have practice."""
+    """{premium problem number: ([practice problem numbers], why, recall)} from layers/premium-practice.csv, only the rows that have practice."""
     path = root / 'layers' / 'premium-practice.csv'
     out = {}
     if path.exists():
         for r in rows(path):
             ids = [int(x) for x in re.split(r'[;\s]+', (r.get('practice') or '').strip()) if x.isdigit()]
             if (r.get('problem_id') or '').strip().isdigit() and ids:
-                out[int(r['problem_id'])] = (ids, (r.get('why') or '').strip())
+                out[int(r['problem_id'])] = (ids, (r.get('why') or '').strip(), (r.get('recall') or '').strip())
     return out
 
 
@@ -382,9 +382,10 @@ def build_parts(root=ROOT):
         c = curated.get(p['id'])
         ids = [i for i in (c[0] if c else []) if i in problems][:k]
         if ids:
-            return ('<p class="twin">Practice instead: '
-                    + ' &middot; '.join(f'<a href="#p-{i}">{i} {html.escape(problems[i]["title"])}</a>' for i in ids)
-                    + '. ' + html.escape(c[1]) + '</p>')
+            links = ' &middot; '.join(f'<a href="#p-{i}">{i} {html.escape(problems[i]["title"])}</a>' for i in ids)
+            if c[2] == 'well':       # the session could state the problem from its title: its sentence is shown
+                return f'<p class="twin">Practice instead: {links}. {html.escape(c[1])}</p>'
+            return f'<p class="twin">Practice instead (a looser match): {links}.</p>'
         near = nearest_free(free_on, p, k)
         if not near:
             return '<p class="twin">No free problem with code uses this block. Practice the block itself, through the link above.</p>'
@@ -546,6 +547,7 @@ def order_key(b, t):
 HEAD = '''<h1>The Axioms and the Layers</h1>
 <p class="meta">%STATS%</p>
 <p>Twenty-four axioms, and every other block built one layer above the highest block it needs. Read from the first axiom to the top layer, or jump: every call in the code links back to where it is defined.</p>
+<p>Premium problems, the ones LeetCode locks, have a number and a title here and no statement and no code. Under each one the book names free problems with code to practice instead. Many premium problems can also be found by title on LintCode, free to read there without an account; its version can differ a little.</p>
 %TOC%
 '''
 

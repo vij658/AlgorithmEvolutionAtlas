@@ -192,43 +192,7 @@ public class Layer8Problems {
 
     // @problem 161 One Edit Distance (premium: number and title only)
 
-    // @problem 499 The Maze III
-    // asks: the shortest rolling route, as a string of directions, that drops a ball into a hole in a maze, smallest string among ties, or impossible.
-    // doubt: the ball rolls to a wall before it stops and ties are broken by the direction string, so the grid Dijkstra is written out; Layer8.gridCheapest is not called.
-    public static String lc499TheMazeIII(int[][] maze, int[] ball, int[] hole) {
-        int rows = maze.length, cols = maze[0].length;
-        int[][] dist = new int[rows][cols];
-        String[] path = new String[rows * cols];
-        for (int[] row : dist) Arrays.fill(row, Integer.MAX_VALUE);
-        int[][] moves = {{1, 0}, {0, -1}, {0, 1}, {-1, 0}};
-        char[] names = {'d', 'l', 'r', 'u'};
-        PriorityQueue<Object[]> queue = Layer1.heap((x, y) -> (int) x[0] != (int) y[0] ? Integer.compare((int) x[0], (int) y[0]) : ((String) x[1]).compareTo((String) y[1]));
-        dist[ball[0]][ball[1]] = 0;
-        path[ball[0] * cols + ball[1]] = "";
-        queue.add(new Object[]{0, "", ball[0], ball[1]});
-        while (!queue.isEmpty()) {
-            Object[] top = queue.poll();
-            int d = (int) top[0], r = (int) top[2], c = (int) top[3];
-            String p = (String) top[1];
-            if (d > dist[r][c] || (d == dist[r][c] && p.compareTo(path[r * cols + c]) > 0)) continue;
-            if (r == hole[0] && c == hole[1]) return p;
-            for (int m = 0; m < 4; m++) {
-                int nr = r, nc = c, steps = 0;
-                while (nr + moves[m][0] >= 0 && nr + moves[m][0] < rows && nc + moves[m][1] >= 0 && nc + moves[m][1] < cols && maze[nr + moves[m][0]][nc + moves[m][1]] == 0) {
-                    nr += moves[m][0]; nc += moves[m][1]; steps++;
-                    if (nr == hole[0] && nc == hole[1]) break;
-                }
-                if (steps == 0) continue;
-                int nd = d + steps;
-                String np = p + names[m];
-                if (nd < dist[nr][nc] || (nd == dist[nr][nc] && np.compareTo(path[nr * cols + nc]) < 0)) {
-                    dist[nr][nc] = nd; path[nr * cols + nc] = np;
-                    queue.add(new Object[]{nd, np, nr, nc});
-                }
-            }
-        }
-        return "impossible";
-    }
+    // @problem 499 The Maze III (premium: number and title only)
 
     // @problem 1102 Path With Maximum Minimum Value (premium: number and title only)
 
@@ -786,9 +750,6 @@ public class Layer8Problems {
         assert lc174DungeonGame(new int[][]{{0}}) == 1;
         assert lc377CombinationSumIV(new int[]{1, 2, 3}, 4) == 7;
         assert lc377CombinationSumIV(new int[]{9}, 3) == 0;
-        assert lc499TheMazeIII(new int[][]{{0, 0, 0, 0, 0}, {1, 1, 0, 0, 1}, {0, 0, 0, 0, 0}, {0, 1, 0, 0, 1}, {0, 1, 0, 0, 0}}, new int[]{4, 3}, new int[]{0, 1}).equals("lul");
-        assert lc499TheMazeIII(new int[][]{{0, 0, 0, 0, 0}, {1, 1, 0, 0, 1}, {0, 0, 0, 0, 0}, {0, 1, 0, 0, 1}, {0, 1, 0, 0, 0}}, new int[]{4, 3}, new int[]{3, 0}).equals("impossible");
-        assert lc499TheMazeIII(new int[][]{{0, 0, 0, 0, 0, 0, 0}, {0, 0, 1, 0, 0, 1, 0}, {0, 0, 0, 0, 1, 0, 0}, {0, 0, 0, 0, 0, 0, 1}}, new int[]{0, 4}, new int[]{3, 5}).equals("dldr");
         assert lc516LongestPalindromicSubsequence("bbbab") == 4;
         assert lc516LongestPalindromicSubsequence("cbbd") == 2;
         assert lc518CoinChangeII(5, new int[]{1, 2, 5}) == 4;

@@ -488,7 +488,7 @@ id,title,slug,difficulty,premium,kind,time,space,tags
 487,Max Consecutive Ones II,max-consecutive-ones-ii,Medium,yes,algo,O(n),O(1),Array
 488,Zuma Game,zuma-game,Hard,no,algo,O((b+h) * h!*(b+h-1)!/(b-1)!),O((b+h) * h!*(b+h-1)!/(b-1)!),Backtracking
 489,Robot Room Cleaner,robot-room-cleaner,Hard,yes,algo,O(n),O(n),
-490,The Maze,the-maze,Medium,no,algo,"O(max(r, c) * w)",O(w),
+490,The Maze,the-maze,Medium,yes,algo,"O(max(r, c) * w)",O(w),
 491,Increasing Subsequences,increasing-subsequences,Medium,no,algo,O(n * 2^n),O(n),Backtracking
 492,Construct the Rectangle,construct-the-rectangle,Easy,no,algo,O(1),O(1),Math
 493,Reverse Pairs,reverse-pairs,Hard,no,algo,O(nlogn),O(n),Sort
@@ -497,13 +497,13 @@ id,title,slug,difficulty,premium,kind,time,space,tags
 496,Next Greater Element I,next-greater-element-i,Easy,no,algo,O(m + n),O(m + n),Mono Stack
 497,Random Point in Non-overlapping Rectangles,random-point-in-non-overlapping-rectangles,Medium,no,algo,ctor: _O(n)_ <br> pick: _O(logn),O(n),
 498,Diagonal Traverse,diagonal-traverse,Medium,no,algo,O(m * n),O(1),Array
-499,The Maze III,the-maze-iii,Hard,no,algo,"O(max(r, c) * wlogw)",O(w^2),
+499,The Maze III,the-maze-iii,Hard,yes,algo,"O(max(r, c) * wlogw)",O(w^2),
 500,Keyboard Row,keyboard-row,Easy,no,algo,O(n),O(1),String; Hash
 501,Find Mode in Binary Search Tree,find-mode-in-binary-search-tree,Easy,no,algo,O(n),O(1),Tree; Inorder Traversal
 502,IPO,ipo,Hard,no,algo,O(nlogn),O(n),Heap
 503,Next Greater Element II,next-greater-element-ii,Medium,no,algo,O(n),O(n),Mono Stack
 504,Base 7,base-7,Easy,no,algo,O(n1),O(1),Math
-505,The Maze II,the-maze-ii,Medium,no,algo,"O(max(r, c) * wlogw)",O(w),
+505,The Maze II,the-maze-ii,Medium,yes,algo,"O(max(r, c) * wlogw)",O(w),
 506,Relative Ranks,relative-ranks,Easy,no,algo,O(nlogn),O(n),Array; Sort
 507,Perfect Number,perfect-number,Easy,no,algo,O(sqrt(n)),O(1),Math
 508,Most Frequent Subtree Sum,most-frequent-subtree-sum,Medium,no,algo,O(n),O(n),Tree; DFS; Hash
@@ -1243,7 +1243,7 @@ id,title,slug,difficulty,premium,kind,time,space,tags
 1242,Web Crawler Multithreaded,web-crawler-multithreaded,Medium,yes,algo,O(|V| + |E|),O(|V|),BFS; DFS
 1243,Array Transformation,array-transformation,Easy,no,algo,O(n^2),O(n),
 1244,Design A Leaderboard,design-a-leaderboard,Medium,no,algo,ctor: _O(1)_<br> add: _O(1)_<br> top: _O(n)_<br> reset: _O(1),O(n),
-1245,Tree Diameter,tree-diameter,Medium,no,algo,O(|V| + |E|),O(|E|),
+1245,Tree Diameter,tree-diameter,Medium,yes,algo,O(|V| + |E|),O(|E|),
 1246,Palindrome Removal,palindrome-removal,Hard,no,algo,O(n^3),O(n^2),
 1247,Minimum Swaps to Make Strings Equal,minimum-swaps-to-make-strings-equal,Easy,no,algo,O(n),O(1),
 1248,Count Number of Nice Subarrays,count-number-of-nice-subarrays,Medium,no,algo,O(n),O(k),Two Pointers; Sliding Window

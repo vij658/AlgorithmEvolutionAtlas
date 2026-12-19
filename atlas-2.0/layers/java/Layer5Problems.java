@@ -1666,28 +1666,7 @@ public class Layer5Problems {
         return (int) total;
     }
 
-    // @problem 490 The Maze
-    // asks: whether a ball that rolls until it meets a wall can come to rest on the destination.
-    // doubt: a roll goes one way only, so the stops are joined by a directed adjacency and walked with Layer4.dfsOrder; Layer5.pathExists joins both ways and is not called.
-    public static boolean lc490TheMaze(int[][] maze, int[] start, int[] destination) {
-        int rows = maze.length, cols = maze[0].length;
-        List<int[]> edges = new ArrayList<>();
-        for (int r = 0; r < rows; r++) for (int c = 0; c < cols; c++) {
-            if (maze[r][c] != 0) continue;
-            for (int[] d : Layer1.steps4()) {
-                int[] at = {r, c};
-                Layer2.simulate(() -> {
-                    int nr = at[0] + d[0], nc = at[1] + d[1];
-                    if (!Layer1.inside(nr, nc, rows, cols) || maze[nr][nc] == 1) return false;
-                    at[0] = nr; at[1] = nc;
-                    return true;
-                });
-                edges.add(new int[]{r * cols + c, at[0] * cols + at[1]});
-            }
-        }
-        List<List<Integer>> adj = Layer2.adjacency(rows * cols, edges.toArray(new int[0][]), true);
-        return Layer4.dfsOrder(adj, start[0] * cols + start[1]).contains(destination[0] * cols + destination[1]);
-    }
+    // @problem 490 The Maze (premium: number and title only)
 
     // @problem 525 Contiguous Array
     // asks: the longest stretch of a 0/1 row with as many zeros as ones.
@@ -4365,9 +4344,6 @@ public class Layer5Problems {
         assert lc472ConcatenatedWords(new String[]{"cat", "dog", "catdog"}).equals(Arrays.asList("catdog"));
         assert lc474OnesAndZeroes(new String[]{"10", "0001", "111001", "1", "0"}, 5, 3) == 4;
         assert lc474OnesAndZeroes(new String[]{"10", "0", "1"}, 1, 1) == 2;
-        int[][] m490 = {{0, 0, 1, 0, 0}, {0, 0, 0, 0, 0}, {0, 0, 0, 1, 0}, {1, 1, 0, 1, 1}, {0, 0, 0, 0, 0}};
-        assert lc490TheMaze(m490, new int[]{0, 4}, new int[]{4, 4});
-        assert !lc490TheMaze(m490, new int[]{0, 4}, new int[]{3, 2});
         assert lc493ReversePairs(new int[]{1, 3, 2, 3, 1}) == 2;
         assert lc493ReversePairs(new int[]{2, 4, 3, 5, 1}) == 3;
         assert lc525ContiguousArray(new int[]{0, 1, 0}) == 2;

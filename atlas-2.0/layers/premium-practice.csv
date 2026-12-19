@@ -1,1 +1,26 @@
 problem_id,practice,why,recall
+156,206;92;25,Same pointer rewiring along a chain as reversing a linked list.,well
+157,443;27;26,A write index fills a buffer in bounded steps.,well
+158,232;933;622,Leftover items wait in a queue between calls as in the queue designs.,well
+159,904;992;3,Sliding window that shrinks when the distinct count grows too big.,well
+161,72;680;1790,Compare two strings while allowing exactly one slip.,well
+163,228;268;448,Walk the sorted values and report the gaps between neighbours.,well
+170,1;1010;2006,A hash map of counts finds the complement of each value.,well
+186,151;557;189,Reverse the whole row then reverse each word in place.,well
+243,1848;2515;821,One pass tracks the last seen index of each target word.,well
+244,1855;88;350,Two pointers merge sorted index lists to find the closest pair.,well
+245,2515;1848;821,One pass with last seen indexes that treats equal words carefully.,well
+246,125;9;2697,Opposite end pointers check each mirrored digit pair.,well
+247,22;17;93,Recursion builds outward from the middle over allowed digit pairs.,well
+248,22;17;902,Generate mirrored numbers by recursion and count those inside the bounds.,well
+249,49;893;242,Key each string by a normal form and group in a hash map.,well
+250,965;687;508,Postorder returns whether each subtree is uniform and counts them.,well
+251,173;284,An iterator keeps row and column pointers and skips empty rows.,well
+252,56;435;452,Sort intervals by start and check each neighbour for overlap.,well
+253,2406;1094;732,Sweep start and end events to find the deepest overlap.,well
+254,39;40;216,Backtracking builds nondecreasing factor lists as in combination sum.,well
+255,1008;449;98,A monotonic stack tracks the lower bound while walking a preorder.,well
+256,198;931;1289,Row by row tabulation keeps the best cost for each last choice.,well
+259,15;16;2824,Sort then fix one value and count pairs with two pointers.,well
+261,684;547;1319,Union find detects a cycle and checks that one component remains.,well
+265,1289;931;198,Keep the smallest and second smallest cost from the previous row.,well

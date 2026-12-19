@@ -324,3 +324,28 @@ problem_id,practice,why,recall
 2590,2353;355,Maps of users to tasks kept sorted by due date with tags.,well
 2599,871;1642,A min heap of past negatives moves the worst one when the sum dips.,well
 2604,2594;875,Binary search on time with a greedy sweep that assigns targets in order.,partly
+2613,1131;973,Divide and conquer closest pair on points with a Manhattan measure.,partly
+2638,740;198;2597,Group values into chains by step k and count house robber choices.,well
+2647,,,no
+2655,56;57;228,Sort and merge intervals then report the gaps inside the range.,well
+2664,79;37;52,Backtracking over knight moves that marks and unmarks cells.,well
+2674,876;234;61,Slow and fast pointers find the middle of the ring to cut it.,well
+2689,230;1545,Recurse left or right by comparing k with the left length.,well
+2702,1011;2187,Binary search on the count with a round up division check.,partly
+2714,787;1293;743,Dijkstra over node and hops used as a joint state.,well
+2728,141,Mark one spot then walk around until the mark comes back.,partly
+2737,743;1514,Dijkstra from the start then take the nearest marked node.,well
+2743,3;1695,A sliding window without repeats adds its length at each step.,well
+2753,141;142,Walk the ring with marks to detect where it repeats.,partly
+2764,331;1008,A stack holds the open path and each parent must be on it.,partly
+2773,104;559,DFS for depth that stops at leaves joined in a ring.,partly
+2782,547,Compare each element with earlier ones and count new groups.,partly
+2792,1339;315,Postorder merges the k smallest values of each subtree.,partly
+2802,168;67,Write the index in binary and map bits to the two allowed digits.,well
+2814,994;1162;2258,BFS spreads the flood first then BFS moves only to cells reached before it.,well
+2819,,,no
+2832,496;503;84,Previous and next greater elements bound each value range.,well
+2838,2300;35,Sort with prefix sums then binary search each query power.,well
+2847,263;2165,Divide by digits nine down to two and sort the digits found.,well
+2852,200;547,Find components with sums then each cell adds the other components total.,well
+2863,962;739,A monotonic stack or sorted indexes find the widest valid pair.,well

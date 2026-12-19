@@ -86,14 +86,19 @@ problem_id,practice,why,recall
 484,2375;942,Greedy reverses each run of decreases inside the ascending order.,well
 487,1004;1493;485,A sliding window that allows at most one zero inside.,well
 489,200;79;695,DFS with backtracking moves and a visited set of relative cells.,well
+490,1971;200;1306,BFS over stopping points where each move rolls until a wall.,well
+499,743;1631;1514,Dijkstra over stopping points with ties broken by the move string.,well
+505,743;1631;1514,Dijkstra over stopping points where each roll costs its length.,well
 510,173;94,Go to the leftmost of the right child or climb through parents.,well
 527,820;208;14,Group clashing words and lengthen their prefixes until each is unique.,well
 531,1582;2482;73,Count marks per row and column first then scan the grid again.,well
 533,1582;2482;49,Row and column counts plus row signatures kept in a hash map.,well
 536,606;1028;224,A stack parses nested parentheses and attaches children.,well
+544,1688;6,Pair the ends inward each round and build nested strings.,well
 545,199;872;144,Left edge then leaves then right edge in reverse by separate walks.,well
 548,1013;724;560,Prefix sums with a set of equal parts around a middle cut.,well
 549,687;1372;124,Postorder returns rising and falling runs and joins them at each node.,well
+555,1163;796,Try each cut point after orienting every piece to its best form.,partly
 562,221;1277;485,Tabulation per direction counts the run ending at each cell.,well
 568,935;787,Week by week tabulation over places reachable along graph edges.,well
 573,1779;1266,Manhattan trips add up so only the first choice changes the total.,well
@@ -113,13 +118,26 @@ problem_id,practice,why,recall
 660,504;168;405,Write the index in base nine as in other base conversions.,well
 663,1339;508;2049,Postorder subtree sums in a set and a search for half the total.,well
 666,112;113;129,Rebuild positions with a hash map and sum root to leaf paths.,well
+681,539;401,Step the clock forward one minute at a time and test the digits.,well
+683,1094;2406,Track the window between neighbours that must stay empty.,partly
 694,200;695;1905,DFS records a shape signature per island and a set keeps unique ones.,well
 702,704;35;278,Double the bound until it passes the target then binary search.,well
 708,21;61;147,Walk the ring to the spot between neighbours or at the wrap point.,well
 711,200;695;48,A canonical form of each island under rotations and reflections in a set.,well
+716,155;895;1845,A stack beside a sorted set lets the top and the max be removed.,well
+723,289;1275,Mark runs in rows and columns then let cells fall and repeat.,well
 727,76;392;792,Scan forward to match the subsequence then back to shrink the window.,well
+734,205;290;953,A set of word pairs checks each position for a match.,well
+737,990;721;684,Union find groups similar words then compare each position.,well
+742,863;1091;236,Turn the tree into a graph and BFS from the target node.,well
+750,1508;2232,Count column pairs that share ones row by row.,well
+751,191;338;201,Take the largest aligned block that fits each step using low bits.,partly
+755,1041;874,Simulate each drop by scanning left then right for a lower spot.,partly
 758,56;57;28,Mark matched spans then merge overlapping intervals before wrapping.,well
 759,56;986;57,Merge all intervals in sorted order and report the gaps.,well
+760,1;205,A hash map from value to index answers each lookup.,well
+772,224;227;150,A stack of numbers and signs with recursion for brackets.,well
+774,1011;875;1482,Binary search on distance with a round up count per gap.,well
 776,669;450;701,Recursion splits at each node by comparing with the cut value.,well
 800,405;12,Round each hex pair to the nearest repeated digit by arithmetic.,well
 1055,392;792;686,Greedy subsequence passes over the source until the target is used up.,well
@@ -159,6 +177,7 @@ problem_id,practice,why,recall
 1166,208;71;1233,A map from each path to its value with a parent check before insert.,well
 1167,1046;2558;215,A min heap joins the two smallest pieces again and again like Huffman.,well
 1168,1584;684,Add a virtual source node then build a minimum spanning tree.,well
+1176,643;1456;2090,A fixed sliding window sum compared with two limits.,well
 1180,1513;1759;413,Each run of length n adds n times n plus one over two.,well
 1181,49;1169,Map first words to phrases and join each phrase on its last word.,well
 1182,821;35,Precompute the nearest index per color from both sides or binary search lists.,well
@@ -172,9 +191,25 @@ problem_id,practice,why,recall
 1214,653;1;167,Inorder lists or a hash set find a complement across two trees.,well
 1215,967;1291,BFS grows numbers one digit at a time with neighbours differing by one.,well
 1216,516;1312;680,The longest palindromic subsequence tells how many removals are needed.,well
+1228,1502;268,The expected step comes from the ends and the gap shows the missing value.,well
+1229,986;56,Sort both lists and walk two pointers over overlapping intervals.,well
+1230,837;1155;494,Tabulation over coins and heads counts with probabilities.,well
+1231,410;1011;875,Binary search on the answer with a greedy piece count.,well
 1236,133;797;841,BFS over links with a visited set limited to one host.,well
 1242,841;133;1114,BFS over links with a shared visited set and concurrent workers.,well
+1243,289;1342,Simulate rounds on a copy until nothing changes.,well
+1244,355;1845;1606,A map of scores with sorting or a heap for the top sum.,well
+1245,543;1617;3203,Two BFS runs find the ends of a longest path.,well
+1246,312;516;1000,Interval DP where matching ends can be removed together.,partly
+1256,168;67;405,Add one then drop the leading bit of the binary form.,partly
+1257,236;1123;865,Build parent links and find the lowest common ancestor.,well
+1258,721;990;17,Union find groups synonyms then backtracking builds every sentence.,well
+1259,96;22,Catalan numbers by splitting at the partner of the first person.,well
 1265,206;234;445,Recursion or a stack visits the list and acts on the way back.,well
+1271,405;168,Convert to hex and map digits to letters through a table.,well
+1272,57;56;228,Walk the sorted intervals and keep the parts outside the cut.,well
+1273,508;2049;1339,Postorder sums each subtree and drops those that total zero.,well
+1274,240;4;395,Divide the area into quadrants and skip empty ones early.,well
 1279,1114;1115;1226,A lock serializes access so only one side holds the turn.,partly
 1426,1;217;128,A hash set checks whether each value plus one is present.,well
 1427,189;796;61,Find the net shift then do one rotation by slicing or reversal.,well
@@ -192,6 +227,7 @@ problem_id,practice,why,recall
 1533,278;374;1095,Compare halves through the interface and binary search the heavier side.,well
 1538,169;374,Compare query results against a base group to sort indexes into two classes.,partly
 1548,787;935;72,Tabulation over steps and nodes keeps the cheapest edit cost per position.,well
+1554,1316;187;49,Hash each word with one position masked and look for collisions.,well
 1564,455;2410,Clip heights by a running minimum then match sorted boxes greedily.,well
 1570,2570;350,Store nonzero entries by index and multiply where indexes match.,well
 1580,455;2410,Usable heights from both ends then sorted boxes placed greedily.,partly

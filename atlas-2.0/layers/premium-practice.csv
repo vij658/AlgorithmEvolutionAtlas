@@ -1,1 +1,513 @@
 problem_id,practice,why,recall
+156,206;92;25,Same pointer rewiring along a chain as reversing a linked list.,well
+157,443;27;26,A write index fills a buffer in bounded steps.,well
+158,232;933;622,Leftover items wait in a queue between calls as in the queue designs.,well
+159,904;992;3,Sliding window that shrinks when the distinct count grows too big.,well
+161,72;680;1790,Compare two strings while allowing exactly one slip.,well
+163,228;268;448,Walk the sorted values and report the gaps between neighbours.,well
+170,1;1010;2006,A hash map of counts finds the complement of each value.,well
+186,151;557;189,Reverse the whole row then reverse each word in place.,well
+243,1848;2515;821,One pass tracks the last seen index of each target word.,well
+244,1855;88;350,Two pointers merge sorted index lists to find the closest pair.,well
+245,2515;1848;821,One pass with last seen indexes that treats equal words carefully.,well
+246,125;9;2697,Opposite end pointers check each mirrored digit pair.,well
+247,22;17;93,Recursion builds outward from the middle over allowed digit pairs.,well
+248,22;17;902,Generate mirrored numbers by recursion and count those inside the bounds.,well
+249,49;893;242,Key each string by a normal form and group in a hash map.,well
+250,965;687;508,Postorder returns whether each subtree is uniform and counts them.,well
+251,173;284,An iterator keeps row and column pointers and skips empty rows.,well
+252,56;435;452,Sort intervals by start and check each neighbour for overlap.,well
+253,2406;1094;732,Sweep start and end events to find the deepest overlap.,well
+254,39;40;216,Backtracking builds nondecreasing factor lists as in combination sum.,well
+255,1008;449;98,A monotonic stack tracks the lower bound while walking a preorder.,well
+256,198;931;1289,Row by row tabulation keeps the best cost for each last choice.,well
+259,15;16;2824,Sort then fix one value and count pairs with two pointers.,well
+261,684;547;1319,Union find detects a cycle and checks that one component remains.,well
+265,1289;931;198,Keep the smallest and second smallest cost from the previous row.,well
+266,409;1400;242,Count letters and allow at most one odd count.,well
+267,47;46;409,Build half of a palindrome and permute it without repeats.,well
+269,207;210;953,Derive order edges between letters and run a topological sort.,well
+270,700;35;530,Walk down the search tree keeping the nearest value seen.,well
+271,297;535;443,A length prefix lets the decoder split the joined text back.,well
+272,658;94;230,An inorder walk with a sliding window keeps the k nearest values.,well
+276,70;509;1137,Tabulation over the last two steps like counting stair climbs.,well
+277,997;169,Eliminate candidates in one pass then verify the survivor.,well
+280,324;1968,One pass swaps neighbours so the order alternates up and down.,well
+281,1768;284;173,Take items in turn from each list using a queue of iterators.,well
+285,230;98;173,Walk down the search tree remembering the last larger node.,well
+286,542;994;1162,Multi source BFS from every gate fills the distances.,well
+288,290;205;49,A hash map from each key to the set of words that make it.,well
+291,290;205;131,Backtracking assigns substrings to letters with a two way map.,well
+293,1446;1869,One pass finds every adjacent equal pair in the string.,well
+294,464;292;877,Memoized game search where a move into a losing state means a win.,well
+296,462;2448;1703,The median of each axis minimizes total Manhattan distance.,well
+298,687;1372;543,Pass the current run length down the tree and keep the best.,well
+302,34;278;35,Binary search for boundaries on each axis using a monotone test.,well
+305,200;684;947,Union find merges cells as they arrive and tracks the component count.,well
+308,307;304;315,A binary indexed tree extended to two dimensions for updates and sums.,well
+311,867;566;1380,Nested loops over the grid that skip zero entries.,well
+314,987;102;199,BFS records each node column and groups nodes by column.,well
+317,542;1162;994,BFS from every source adds distances into a shared grid.,well
+320,78;784;17,Each letter is kept or folded into a count by backtracking.,well
+323,547;1319;200,Union find or DFS counts the separate components.,well
+325,560;523;525,Prefix sums in a hash map keep the first index of each sum.,well
+333,1373;98;508,Postorder returns bounds and size so each subtree is judged once.,well
+339,104;690;559,Recursion carries the current depth and weights each value by it.,well
+340,904;992;3,Sliding window that shrinks when the distinct count grows too big.,well
+341,173;284;385,A stack of iterators unwinds the nesting lazily as in the BST iterator.,well
+346,933;643;1352,A queue holds the latest items while a running sum updates.,well
+348,1275;794;36,Counters per row and column and diagonal decide a winner at once.,well
+351,46;79;526,Backtracking over a small grid with a skip rule between keys.,well
+353,641;874;705,A deque holds the body and a set holds occupied cells while stepping.,well
+356,1;217;149,Put points in a hash set and test each mirrored partner.,well
+358,621;767;1054,Greedy takes the most frequent letter from a heap with a cooldown queue.,well
+359,933;219,A hash map of last times decides whether to allow each event.,well
+360,977;88,Opposite end pointers fill from the larger end like squaring a sorted array.,well
+361,2257;1380,Sweep rows and columns carrying counts that reset at walls.,well
+362,933;981,A queue of timestamps drops old entries before counting.,well
+364,102;104,Level order sums where each level total is added again for every later level.,well
+366,104;110;1123,Group nodes by height measured from the bottom in a postorder.,well
+369,66;2;445,Carry moves back from the last digit like adding one to an array.,well
+370,1109;1094;2381,A difference array marks each range end and a prefix sum spreads it.,well
+379,1845;705,A pool of free slots with a set that checks availability.,well
+408,392;443,Two pointers walk word and code while reading numbers digit by digit.,well
+411,78;1125,Enumerate masks of kept letters and test them against conflicting words.,partly
+418,68;1592,Simulate fitting words per row and memoize the start word of each row.,well
+422,867;766;36,Compare each cell with its transposed cell in a ragged grid.,well
+425,212;79;208,Backtracking with a prefix trie picks rows that match the fixed columns.,well
+426,94;114;897,An inorder walk links each node to the previous one in place.,well
+428,297;449;589,Preorder with child counts writes and rebuilds the tree.,well
+431,297;589;429,Left child right sibling links store any tree in a binary one.,well
+439,224;150;227,Scan from the right with a stack to resolve nested choices.,well
+444,210;207,Topological sort with a queue that must never hold two items.,well
+465,698;473;1723,Backtracking over net balances settles debts one account at a time.,well
+469,587;1232;812,Cross products of each consecutive edge pair must keep one sign.,well
+471,459;312;1039,Interval DP over substrings with a repeat check for each piece.,well
+484,2375;942,Greedy reverses each run of decreases inside the ascending order.,well
+487,1004;1493;485,A sliding window that allows at most one zero inside.,well
+489,200;79;695,DFS with backtracking moves and a visited set of relative cells.,well
+510,173;94,Go to the leftmost of the right child or climb through parents.,well
+527,820;208;14,Group clashing words and lengthen their prefixes until each is unique.,well
+531,1582;2482;73,Count marks per row and column first then scan the grid again.,well
+533,1582;2482;49,Row and column counts plus row signatures kept in a hash map.,well
+536,606;1028;224,A stack parses nested parentheses and attaches children.,well
+545,199;872;144,Left edge then leaves then right edge in reverse by separate walks.,well
+548,1013;724;560,Prefix sums with a set of equal parts around a middle cut.,well
+549,687;1372;124,Postorder returns rising and falling runs and joins them at each node.,well
+562,221;1277;485,Tabulation per direction counts the run ending at each cell.,well
+568,935;787,Week by week tabulation over places reachable along graph edges.,well
+573,1779;1266,Manhattan trips add up so only the first choice changes the total.,well
+582,690;1376;559,Build a child map then walk the subtree with BFS.,well
+588,208;1233;71,A trie of path parts with a map at each node.,well
+604,900;443;38,Parse a letter and its count lazily as in the run length iterator.,well
+616,56;57;28,Mark matched spans then merge overlapping intervals before wrapping.,well
+624,121;1014;2016,Keep the running min and max of earlier rows only.,well
+625,263;2165,Divide by the largest digits first and build the number from the back.,well
+631,2115;207;690,Cells depend on other cells so changes follow a dependency graph.,partly
+634,509;70,A two term recurrence tabulated with modular arithmetic.,well
+635,981;729;1146,Store timestamps in sorted order and cut them to a granularity before range lookups.,well
+642,1268;208;692,A trie with counts returns the top matches for each typed prefix.,well
+644,643;774;1011,Binary search on the average with a prefix sum feasibility check.,well
+651,650;343;279,Tabulation where each step may end in a copy and repeated pastes.,well
+656,1696;45;55,Tabulation backward over jumps keeping the cheapest path and its order.,well
+660,504;168;405,Write the index in base nine as in other base conversions.,well
+663,1339;508;2049,Postorder subtree sums in a set and a search for half the total.,well
+666,112;113;129,Rebuild positions with a hash map and sum root to leaf paths.,well
+694,200;695;1905,DFS records a shape signature per island and a set keeps unique ones.,well
+702,704;35;278,Double the bound until it passes the target then binary search.,well
+708,21;61;147,Walk the ring to the spot between neighbours or at the wrap point.,well
+711,200;695;48,A canonical form of each island under rotations and reflections in a set.,well
+727,76;392;792,Scan forward to match the subsequence then back to shrink the window.,well
+758,56;57;28,Mark matched spans then merge overlapping intervals before wrapping.,well
+759,56;986;57,Merge all intervals in sorted order and report the gaps.,well
+776,669;450;701,Recursion splits at each node by comparing with the cut value.,well
+800,405;12,Round each hex pair to the nearest repeated digit by arithmetic.,well
+1055,392;792;686,Greedy subsequence passes over the source until the target is used up.,well
+1056,7;9,Rotate digits one by one through a mapping and compare the result.,well
+1057,973;1029;2410,Sort all worker and item pairs by distance and assign greedily.,well
+1058,1029;2279,Sort by the cost of rounding up and pick the cheapest ones.,well
+1059,797;802;207,DFS with three colors finds cycles and dead ends.,well
+1060,1539;35;278,Binary search on how many values are missing before each index.,well
+1061,990;721;684,Union find keeps the smallest letter as each group root.,well
+1062,1044;718,Binary search on length with a rolling hash set of substrings.,well
+1063,496;503;907,A monotonic stack finds the next smaller value for each start.,well
+1064,35;704;278,Binary search on value minus index which never decreases.,well
+1065,208;1032;28,A trie walk from each start reports every word that ends there.,well
+1066,1947;1723;698,Bitmask DP assigns people one at a time to unused items.,well
+1067,233;902;357,Digit DP counts occurrences by place value up to each bound.,well
+1085,1295;258,Find the minimum then sum its digits and test parity.,well
+1086,703;215;692,A small heap per person keeps only the top scores.,well
+1087,17;22;1096,Backtracking picks one option per group like letter combinations.,well
+1088,17;902;9,Generate numbers from rotatable digits by recursion and count valid ones.,well
+1099,167;2824;16,Sort then move two pointers inward keeping the best sum below the cap.,well
+1100,3;1876;643,A fixed sliding window with letter counts checks each substring.,well
+1101,1319;547;684,Sort events by time and union until one component remains.,well
+1102,1631;778,A Dijkstra style heap keeps the best bottleneck to each cell.,well
+1118,1154;1185;1360,Look up month lengths and apply the leap year rule.,well
+1119,345;1108;709,One pass copies the characters that are not vowels.,well
+1120,508;2265;1339,Postorder returns sum and count to score every subtree.,well
+1121,659;846;1296,The largest count of one value decides how many groups are needed.,well
+1133,387;1748;136,Count values then take the largest with a count of one.,well
+1134,9;202;1281,Extract digits and add their powers like other digit checks.,well
+1135,1584;1489;684,Kruskal sorts edges and unions until one tree spans everything.,well
+1136,207;210;2050,Kahn topological sort by levels counts the rounds needed.,well
+1150,34;35;169,Two binary searches find the first and last copy of the value.,well
+1151,2134;1004;643,A window of fixed size counts the zeros it must swap out.,well
+1152,692;1169,Sort visits per user then count each ordered triple across users.,well
+1153,205;890;290,A one way letter map must stay consistent and leave a spare letter.,well
+1165,771;387,A position table per letter and a sum of moves between positions.,well
+1166,208;71;1233,A map from each path to its value with a parent check before insert.,well
+1167,1046;2558;215,A min heap joins the two smallest pieces again and again like Huffman.,well
+1168,1584;684,Add a virtual source node then build a minimum spanning tree.,well
+1180,1513;1759;413,Each run of length n adds n times n plus one over two.,well
+1181,49;1169,Map first words to phrases and join each phrase on its last word.,well
+1182,821;35,Precompute the nearest index per color from both sides or binary search lists.,well
+1183,1338;347,Count how often each cell of the pattern repeats then take the largest counts.,partly
+1188,1114;1115;622,Locks and conditions guard a fixed size queue as in the thread designs.,well
+1196,2279;1833;561,Sort weights and take the lightest until the capacity runs out.,well
+1197,1091;752;909,Plain BFS over an unweighted grid of moves.,well
+1198,349;350;2248,Count each value across rows and take the first one seen in all rows.,well
+1199,1046;1834,A min heap merges the two smallest times plus the split cost like Huffman.,well
+1213,349;350;88,Three pointers advance the smallest value until all three match.,well
+1214,653;1;167,Inorder lists or a hash set find a complement across two trees.,well
+1215,967;1291,BFS grows numbers one digit at a time with neighbours differing by one.,well
+1216,516;1312;680,The longest palindromic subsequence tells how many removals are needed.,well
+1236,133;797;841,BFS over links with a visited set limited to one host.,well
+1242,841;133;1114,BFS over links with a shared visited set and concurrent workers.,well
+1265,206;234;445,Recursion or a stack visits the list and acts on the way back.,well
+1279,1114;1115;1226,A lock serializes access so only one side holds the turn.,partly
+1426,1;217;128,A hash set checks whether each value plus one is present.,well
+1427,189;796;61,Find the net shift then do one rotation by slicing or reversal.,well
+1428,240;1351;74,A staircase walk from the top right moves left on ones and down on zeros.,well
+1429,387;933,A queue with counts drops repeated values from the front lazily.,well
+1430,112;113;129,DFS matches one array index per depth and checks it ends at a leaf.,well
+1469,104;993;257,A preorder walk checks whether each parent has exactly one child.,well
+1474,19;203;83,Walk the list skipping blocks by relinking pointers.,well
+1485,138;133;297,A map from old nodes to copies fixes the random links after copying.,well
+1490,133;138;589,A recursive copy of each node and its list of children.,well
+1500,1845;1146;855,A min heap reuses freed ids while maps track who holds each piece.,partly
+1506,268;136;1720,Sum or XOR of all values cancels the children and leaves the root.,well
+1516,236;1110,Find parents by DFS and relink carefully when one node is inside the other.,partly
+1522,543;124;687,Postorder keeps the two deepest child heights at each node.,well
+1533,278;374;1095,Compare halves through the interface and binary search the heavier side.,well
+1538,169;374,Compare query results against a base group to sort indexes into two classes.,partly
+1548,787;935;72,Tabulation over steps and nodes keeps the cheapest edit cost per position.,well
+1564,455;2410,Clip heights by a running minimum then match sorted boxes greedily.,well
+1570,2570;350,Store nonzero entries by index and multiply where indexes match.,well
+1580,455;2410,Usable heights from both ends then sorted boxes placed greedily.,partly
+1586,173;94;284,A stack iterator plus a stored list lets the walk step back.,well
+1597,224;227;150,Two stacks of operands and operators build nodes by precedence.,well
+1602,102;199;116,Level order finds the node that follows the target in its level.,well
+1612,242;100;383,Count variables in each tree with a recursive walk and compare counts.,well
+1618,875;1011;1283,Binary search on the size with a monotone fit test.,well
+1628,150;105,Build nodes from postfix with a stack and evaluate them recursively.,well
+1634,21;2;445,Merge two sorted lists by power and add matching terms.,well
+1644,236;235;1123,A recursive LCA that also confirms both nodes were found.,well
+1650,160;236;142,Walk parent pointers like finding where two lists meet.,well
+1660,102;199;450,Right to left BFS spots a node pointing to one already seen.,well
+1666,206;92,Walk up from the new root reversing parent links like a list.,partly
+1676,236;1123;865,A recursive LCA with a set of target nodes.,well
+1682,516;1312,Interval DP over both ends that also tracks the last outer letter.,partly
+1692,1866;62;70,A two index recurrence like Stirling numbers with modular arithmetic.,well
+1698,1316;208,Insert every suffix into a trie and count the new nodes.,well
+1708,414;1464,Pick the start with the largest first value among valid starts.,well
+1714,3655;303,Precompute suffix sums for small steps and loop directly for large ones.,partly
+1724,1697;1584,Union find snapshots by edge weight answer queries online.,partly
+1730,1091;994;542,Plain BFS on a grid from the start cell.,well
+1740,236;863;104,Find the LCA then add the depths of both nodes below it.,well
+1746,53;1186,Kadane with two states before and after the single change.,well
+1756,1670;3655,Square root blocks let one item move to the end quickly.,well
+1762,1299;739,Scan from the right keeping the tallest seen so far.,well
+1772,692;451;1636,Count words once per response then sort by count and first position.,well
+1778,1091;200,DFS maps the hidden grid first then BFS finds the shortest path.,well
+1788,525;560,Prefix sums of positive values with the first index of each value.,well
+1794,1;387,Track the first position per letter in one string and the last in the other.,partly
+1804,208;677;1268,A trie with pass and end counts at each node.,well
+1810,743;1631;1514,DFS maps the hidden grid and Dijkstra finds the cheapest path.,well
+1820,1947;785,Augmenting paths match each row to at most one column.,well
+1826,1790;14,Scan both rows to the first mismatch then compare the shifted tails.,partly
+1836,82;83;203,Count values in a first pass then unlink nodes seen more than once.,well
+1842,31;556;1850,Next permutation of the first half then mirror it.,well
+1852,3;2461;643,A fixed window with a count map tracks how many values are distinct.,well
+1858,720;208;1268,A trie checks that every prefix of a word is itself a word.,well
+1868,986;88,Two pointers walk both run lists and emit the overlapping runs.,well
+1874,561;455,Sort one row ascending and the other descending then pair them.,well
+1885,2824;167;611,Subtract the rows then sort and count pairs with two pointers.,well
+1891,875;1011;1482,Binary search on the length with a count of pieces as the test.,well
+1902,701;729,A sorted map finds the two neighbours and the deeper one sets the depth.,partly
+1908,292;877;1025,XOR of pile sizes decides the winner under optimal play.,well
+1918,378;719;209,Binary search on the sum with a sliding window count.,well
+1924,587;1453,Geometry on points with an enclosing shape found by incremental tests.,partly
+1933,1446;1869;443,Split into runs and check each run length by remainder.,well
+1940,349;350;2248,Count each value across rows and keep those in every row.,well
+1950,84;907;1856,Previous and next smaller elements give the widest window per value.,well
+1956,1453;875,Binary search on time and test points by Manhattan distance overlap.,partly
+1966,769;915,Prefix max and suffix min show which values already sit in order.,well
+1973,508;1339;2265,Postorder returns subtree sums and compares them at each node.,well
+1983,525;560;1124,Prefix differences in a hash map keep the first index of each value.,well
+1989,455;2410;826,Two pointers match each catcher to the nearest free target in range.,well
+1999,967;1291,Generate numbers from two digits by increasing length and test divisibility.,partly
+2005,292;1025;877,Game values on recursive trees settle into a short repeating pattern.,partly
+2015,1094;2406,Sweep start and end events to track height totals and counts.,well
+2021,1094;2406;732,Sweep light start and end events and keep the brightest spot.,well
+2031,315;493;525,Prefix balances counted with a tree of earlier values.,well
+2036,53;918;1911,Kadane with two states for the sign of the next term.,well
+2046,206;21;86,Move each negative node to the head in one pass.,well
+2052,68;1105,Tabulation over where each row ends with a squared slack cost.,well
+2061,874;2069;657,Simulate moves and turns with a visited set of position and direction.,well
+2067,1297;2953;438,Try each distinct letter count and slide a fixed window with counts.,well
+2077,1761,Count triangles by checking common neighbours of each edge.,well
+2083,1513;1759,Each letter count c adds c times c plus one over two.,well
+2093,787;1293;743,Dijkstra over city and discounts used as a joint state.,well
+2098,2099;1262,Take the largest values then fix parity with one best swap.,well
+2107,2461;3,Slide a fixed window out of the counts and track the distinct values left.,well
+2113,1823;189,Period arithmetic finds the array state at any moment.,partly
+2123,785;1947,Bipartite matching on a checkerboard grid gives the cover size.,partly
+2128,861;49,Every row must equal the first row or its complement.,well
+2137,875;1011,Binary search on the level with a transfer balance test.,well
+2143,494;560,Tabulation of running differences at each index like target sum.,partly
+2152,149;698,Bitmask DP over covered points using lines through pairs.,well
+2158,1562;56,Union find jumps over painted cells so each cell is painted once.,well
+2168,1297;187;1316,Check digit counts for each substring and keep hashes in a set.,well
+2174,464;1986,Bitmask search over the grid state with memoized results.,partly
+2184,1411;1931,Enumerate row masks then tabulate compatible rows by shared seams.,well
+2189,322;518;416,Knapsack over triangle sizes counting distinct sets of rows.,well
+2198,1577;15,Count values then loop over value triples and test divisibility.,well
+2204,2608;542;310,Peel leaves to find the cycle then BFS outward from it.,well
+2214,1464,Total damage minus the best single block plus one.,well
+2219,724;1991;2270,Prefix and suffix sums compared at each split point.,well
+2229,268;217;1502,Check the range size and that no value repeats with a set.,well
+2237,1109;2381;1094,A difference array spreads each range then compare per spot.,well
+2247,943;847,Bitmask DP over visited cities and the current city.,well
+2254,1845;355;2034,A min heap reuses freed ids and maps store counts per item.,partly
+2263,300;2111,A max heap of past values pays the cost to lower each peak.,well
+2268,451;347,Sort letters by count and give the most common the cheapest slots.,well
+2277,236;2246,BFS distances from each node then walk the path to find the nearest.,partly
+2282,1944;496;739,A monotonic stack per row and column counts who is visible.,well
+2291,416;1049;474,Knapsack with buy price as weight and gain as value.,well
+2297,975;1696;496,Monotonic stacks find next jumps and tabulation keeps the cheapest cost.,partly
+2307,399;990,Weighted union find stores ratios and flags a conflict.,well
+2313,337;968,Postorder returns the cheapest cost for each boolean result.,partly
+2323,2037;455,Sort both rows then pair them in order and take a ceiling division.,well
+2330,125;680;1328,Opposite end pointers count mismatched pairs against a small budget.,well
+2340,2091,Locate the first minimum and last maximum then count their moves to the ends.,well
+2345,56;452;435,Turn peaks into intervals and sort to drop covered ones.,well
+2355,84;907,A monotonic stack with arithmetic series sums per segment.,partly
+2361,746;714,Tabulation with two states for which line you are on.,well
+2371,1632;1331,Process values in sorted order and assign one more than row and column maxima.,well
+2378,337;2646,Tree DP with taken and free states for each node.,well
+2387,378;668,Binary search on value counting smaller entries per row.,well
+2393,674;413,Each increasing run of length n adds n times n plus one over two.,well
+2403,1986;1723,Bitmask DP over killed monsters with gain set by the count.,well
+2408,1396;706,Maps from table name to rows with auto ids and direct cell lookup.,well
+2417,1291;556,Count even and odd digits and jump to the next length when needed.,partly
+2422,2697;125,Two pointers merge the smaller side into its neighbour until the ends match.,well
+2431,474;416,Knapsack with a second dimension for coupons used.,well
+2436,1979;914,Greedy keeps a running gcd and starts a new piece when it hits one.,well
+2445,1315;589,Count flips per node and push parity down the implicit heap tree.,partly
+2450,50;372,The count is a power of two computed with fast exponentiation.,partly
+2459,2471;765,Count cycles of the permutation and adjust for the empty slot.,partly
+2464,1979;139,Tabulation over split points checking the gcd at the ends of each piece.,well
+2473,743;1514;1976,Dijkstra from each start or one run seeded with the local prices.,well
+2479,421;1707,Subtree sums go into a binary trie for maximum XOR queries.,partly
+2489,525;560;1124,A prefix of weighted counts in a hash map counts equal pairs.,well
+2495,1513;795,Track the last even index and count subarrays that include it.,well
+2505,303;1310,OR together every prefix sum and every value.,partly
+2510,64;62,Grid tabulation of the fewest and most ones to each cell.,well
+2519,315;493,Count smaller values before and after each index with heaps or a tree.,well
+2524,2461;239,Slide a fixed window and update a running score with fast powers.,partly
+2533,70;2466,Climbing stairs tabulation with two step sizes.,well
+2534,2532;933,Simulate time with two queues and a priority rule.,partly
+2539,62;1922,For each target count multiply binomial choices across letters.,partly
+2548,1710,Sort by price per unit and fill greedily with a fraction at the end.,well
+2557,2554;1011,Binary search on the count using sums of one to n minus banned values.,partly
+2590,2353;355,Maps of users to tasks kept sorted by due date with tags.,well
+2599,871;1642,A min heap of past negatives moves the worst one when the sum dips.,well
+2604,2594;875,Binary search on time with a greedy sweep that assigns targets in order.,partly
+2613,1131;973,Divide and conquer closest pair on points with a Manhattan measure.,partly
+2638,740;198;2597,Group values into chains by step k and count house robber choices.,well
+2647,,,no
+2655,56;57;228,Sort and merge intervals then report the gaps inside the range.,well
+2664,79;37;52,Backtracking over knight moves that marks and unmarks cells.,well
+2674,876;234;61,Slow and fast pointers find the middle of the ring to cut it.,well
+2689,230;1545,Recurse left or right by comparing k with the left length.,well
+2702,1011;2187,Binary search on the count with a round up division check.,partly
+2714,787;1293;743,Dijkstra over node and hops used as a joint state.,well
+2728,141,Mark one spot then walk around until the mark comes back.,partly
+2737,743;1514,Dijkstra from the start then take the nearest marked node.,well
+2743,3;1695,A sliding window without repeats adds its length at each step.,well
+2753,141;142,Walk the ring with marks to detect where it repeats.,partly
+2764,331;1008,A stack holds the open path and each parent must be on it.,partly
+2773,104;559,DFS for depth that stops at leaves joined in a ring.,partly
+2782,547,Compare each element with earlier ones and count new groups.,partly
+2792,1339;315,Postorder merges the k smallest values of each subtree.,partly
+2802,168;67,Write the index in binary and map bits to the two allowed digits.,well
+2814,994;1162;2258,BFS spreads the flood first then BFS moves only to cells reached before it.,well
+2819,,,no
+2832,496;503;84,Previous and next greater elements bound each value range.,well
+2838,2300;35,Sort with prefix sums then binary search each query power.,well
+2847,263;2165,Divide by digits nine down to two and sort the digits found.,well
+2852,200;547,Find components with sums then each cell adds the other components total.,well
+2863,962;739,A monotonic stack or sorted indexes find the widest valid pair.,well
+2868,,,no
+2892,2789,Greedy merges neighbours while the product stays within the cap.,partly
+2898,1814;2364,Group indexes by value minus index and sum each group.,well
+2907,1395;334;2874,For each middle find the best smaller left and larger right.,well
+2912,62;576;935,Tabulation over moves with a few states by row and column match.,partly
+2921,1395;315;2179,Fenwick trees give the best profit among smaller prices on each side.,well
+2927,2929;2928,Stars and bars with inclusion exclusion for the upper limit.,well
+2936,34;704,Binary search jumps to the end of each run of equal values.,well
+2941,1979;2447,For each right end keep the few distinct gcd values of subarrays.,partly
+2950,560;525,Try each average value and count prefix sums with a hash map.,well
+2955,303;1177,Prefix counts per letter answer each range query.,well
+2964,1010;15,Fix two values and count the needed remainder with a hash map.,well
+2969,2944;239;1696,Tabulation with a monotonic deque over the reachable window.,well
+2979,322;279,Coin change reachability or the two prime formula.,well
+2992,526,Bitmask DP places numbers by position with a gcd test.,well
+3004,965;508,Postorder returns whether a subtree has one color and its size.,well
+3009,732;1094,Sweep segment endpoints as events and track the deepest overlap.,partly
+3018,,,no
+3023,28;1392;459,A KMP failure table matches the pattern one streamed bit at a time.,well
+3032,357;1748,Loop over the range and check digits with a seen set.,well
+3037,28;1392;459,A KMP failure table matches the pattern one streamed bit at a time.,well
+3062,2130;1290,Walk the list two nodes at a time and tally each pair winner.,well
+3063,387;2,Count values in a map then build a new list of counts.,well
+3064,191;338,Ask one question per bit and set each bit from the answer.,well
+3073,334;1395;2874,A prefix sorted set gives the best smaller left and a suffix max the right.,well
+3078,205;290,Try each placement and keep a two way map between symbols and digits.,partly
+3088,2697;1328,Sort then move equal values out of mirrored spots by swaps.,partly
+3094,191;338,Ask about one bit at a time and infer its value from count changes.,partly
+3104,763,Use first and last positions of letters as window bounds.,partly
+3109,60;315,A Fenwick tree counts smaller unused values for each factorial digit.,well
+3119,1833;2279,Count runs by length then fix the longest first within the budget.,partly
+3125,201;338,Bit reasoning finds the power of two just below the number.,partly
+3135,718;1143,The longest common substring by tabulation over both strings.,well
+3141,542;1162,Multi source BFS over bit masks where each step flips one bit.,partly
+3155,2287;1833,Count how many upgrades the budget covers with simple division.,partly
+3157,1161;102,Level order sums and keep the level with the smallest total.,well
+3167,443;38,Parse letter and count pairs then add counts per letter in order.,well
+3173,1720;1486,One pass combines each neighbour pair with a bit operation.,well
+3183,518;322,Coin change counting then add cases for the limited coin.,partly
+3189,2037;462,Sort rows and columns separately and match them to targets in order.,well
+3199,191;461,The parity of set bits in a XOR is the sum of the parities.,well
+3205,55;45;1696,Tabulation of the best score per stop or a suffix maximum shortcut.,partly
+3215,191;461,The parity of set bits in a XOR is the sum of the parities.,well
+3221,1696;45,Tabulation of the best score per stop or a suffix maximum shortcut.,partly
+3231,300;354;1964,Patience sorting on the reversed order counts the piles needed.,partly
+3237,2718;1,Walk the operations from the end and keep first sightings.,partly
+3247,50;1524,Count by parity with powers of two under a modulus.,partly
+3253,139;140,Word break tabulation that adds the cost of each piece.,well
+3263,1290;876,Walk the next pointers and copy each value.,well
+3269,,,no
+3279,,,no
+3284,413;1588,Each run of steady steps adds weighted sums by position.,partly
+3294,1290;206,Walk back to the head then copy values forward.,well
+3299,1218;446,Tabulation by value of counts and sums of chains ending here.,partly
+3313,543;3203,Two BFS runs find diameter ends and the farther end wins.,partly
+3323,56;57,Merge intervals then slide a window over gaps that one insert can bridge.,partly
+3329,1358;2962,A sliding window counts every start whose window reached the threshold.,partly
+3339,,,no
+3344,,,no
+3353,1446,Count positions where the value differs from its neighbour.,partly
+3359,,,no
+3369,295;480,Sorted sets and counts beside a queue track mean and median and mode.,partly
+3383,1557;207,Condense strongly connected parts and count sources lacking a start.,partly
+3385,,,no
+3391,2353;1845,Counts per layer kept in a sorted set for the fullest layer.,partly
+3400,796;189,Try every shift and count matching positions with index arithmetic.,well
+3406,3403;1163,The last substring in order is found by a two pointer comparison.,partly
+3416,,,no
+3422,462;480;2448,Slide a window and keep its median with sorted halves.,well
+3437,46;47,Backtracking places numbers while the parity alternates.,partly
+3450,49;1748,A set of people per group and take the largest set.,well
+3460,14;680,Two pointers compare prefixes and allow one skip.,partly
+3466,714;123,Tabulation with states for the lane and the switches used.,partly
+3476,2410;455,Match each task to a worker of its skill by profit then add one extra.,partly
+3481,394;2115,Resolve each placeholder recursively with memoized results.,partly
+3491,1233;14;208,Sort the strings and check each against the next or use a trie.,well
+3496,1423;1658,Total minus the smallest part that must be left behind.,partly
+3506,1046;1834,A min heap merges the two smallest times plus the split cost like Huffman.,partly
+3511,,,no
+3520,315;493,Binary search on the threshold with a sorted structure counting pairs.,partly
+3526,1310,An implicit treap supports reversals and range XOR aggregates.,partly
+3535,399;3528,BFS from the base unit stores each factor then queries use modular inverses.,partly
+3540,,,no
+3549,43;415,Convolution of coefficient lists as in long multiplication.,well
+3555,581;239,Running max from the left and min from the right inside each window.,partly
+3565,980;79,Backtracking over a Hamiltonian path that visits marked cells in order.,partly
+3571,28;1392;943,A prefix function finds the largest overlap of one string onto the other.,partly
+3581,1748;2068,Spell out each digit then count letters with odd frequency.,partly
+3595,137;260,Bit counts modulo three separate the single and double values.,partly
+3596,,,no
+3610,279;322;204,Sieve primes then unbounded knapsack for the fewest pieces.,partly
+3616,,,no
+3631,1636;937,Sort with a custom comparator on a computed score then by id.,partly
+3632,1803;421,Prefix XOR values in a binary trie count pairs at or above a bound.,partly
+3641,3;1004,A sliding window that shrinks when too many values repeat.,partly
+3647,474;416,Knapsack over both capacities at once with a two dimensional table.,partly
+3656,1615;1791,Sort degrees and test the prefix inequality with prefix sums.,partly
+3662,1636;387,Count letters then keep those whose count passes the test.,partly
+3667,977;1636,Sort with a comparator on the absolute value.,well
+3672,,,no
+3682,599;1,A hash map of first positions then a scan for the smallest index sum.,partly
+3687,,,no
+3696,2078,Compare against the first and last items to find the farthest unequal pair.,partly
+3706,2078,Compare against the first and last items to find the farthest unequal pair.,partly
+3711,1642;871,A min heap of taken negatives drops the worst when the balance dips.,partly
+3717,,,no
+3730,1968;2149,Sort heights and alternate between the ends with two pointers.,partly
+3735,,,no
+3744,,,no
+3749,,,no
+3758,273,Split into words and map each word to its digit with a table.,partly
+3763,,,no
+3773,1446;1869,Split into runs then count how many runs share each length.,partly
+3778,743;787,Dijkstra over node and whether the one skip was used.,partly
+3787,543;3203;1245,Two BFS runs find the ends of a longest path.,partly
+3792,,,no
+3802,,,no
+3807,,,no
+3817,,,no
+3822,,,no
+3831,102;1161;515,Level order collects each level in sorted order to read its middle.,partly
+3837,,,no
+3846,1138,A position table per letter and Manhattan moves between them.,partly
+3851,,,no
+3860,929;721,Normalize each address by fixed rules and group them in a hash map.,partly
+3865,541;25,Reverse fixed blocks in place with index arithmetic.,partly
+3874,,,no
+3888,,,no
+3893,,,no
+3902,103;102,Level order with alternating direction and a running sum per level.,partly
+3907,315;493,A Fenwick tree per parity counts smaller values seen so far.,partly
+3916,,,no
+3929,,,no
+3930,,,no
+3935,,,no
+3939,337;2646,Tree DP with taken and free states that counts choices.,partly
+3944,,,no
+3949,,,no
+3958,,,no
+3967,,,no
+3972,,,no
+3973,,,no
+3990,,,no
+3991,,,no
+4004,,,no
+4005,,,no
+4018,,,no
+4019,,,no
+4028,,,no
+4029,,,no
+4042,,,no
+4047,,,no
+4060,,,no
+4069,309;714,State machine tabulation of holding and resting days.,partly
+4082,,,no
+4087,,,no
+4096,,,no
+4101,,,no
+4110,,,no
+4115,,,no
+4124,,,no
+4129,,,no

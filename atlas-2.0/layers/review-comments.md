@@ -1,4 +1,4 @@
-V4 · 2026-12-20 16:53 CST
+V5 · 2026-12-20 16:56 CST
 
 # Review comments on the layers book
 
@@ -50,3 +50,10 @@ Each entry says where the sentence is, what the owner said (close to their words
 - Owner: "Used by" needs a collapse and expand.
 - Owner, clarified: the line that reads "Problems: 15 167 317 330 ... 3846 and 4 more" needs a collapse and expand (fold the long list of problem numbers; show the rest on expand).
 - Status: open, a page change (the long lists fold; Expand all / Collapse all cover them). Do after all comments are in.
+
+## 7. Compare (I-L0005): talk about a simple if / else
+
+- Where: `layers/text/layer-0.md` line 64, "What it is": decide whether one value is smaller than, equal to, or larger than another; from it the larger of two and the smaller of two.
+- Owner: Needs to talk about a simple if else here.
+- Shown to the owner (not yet in the text): the same decision as if (a < b) ... else if (a == b) ... else ..., and max / min as one if / else each.
+- Status: open, edit after all comments are in.

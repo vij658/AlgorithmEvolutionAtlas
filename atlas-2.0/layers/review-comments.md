@@ -1,4 +1,4 @@
-V9 · 2026-12-20 17:10 CST
+V10 · 2026-12-20 17:16 CST
 
 # Review comments on the layers book
 
@@ -86,3 +86,39 @@ Each entry says where the sentence is, what the owner said (close to their words
 - Owner: highlight facts, and highlight logic. Facts change with the language (a Java int is 32 bits; another language differs), the logic stays the same. He will think on it, but wants it for now.
 - Shown to the owner (not yet in the text): a Fact tag (language-bound, names the language) and a Logic tag (holds in any language) on the lines of each axiom, in the text and on the page.
 - Status: open, design to settle with the owner after all comments are in; do not build before that.
+
+## 11. Ariane 5 story: show it with math, show a little more of the story
+
+- Where: `layers/text/layer-0.md` I-L0006 fixed-width integer, "How people came to need it" (the Ariane 5 paragraph), and its "What it is".
+- Owner: the reader should not have to dig up and understand; show it with math. Too vague; show the story a little.
+- Shown to the owner (not yet in the text): a signed 16-bit number holds -2^15 to 2^15 - 1, that is -32,768 to 32,767; the guidance software had to turn a 64-bit decimal measurement (sideways speed) into that 16-bit whole number; the code was reused from the older Ariane 4, whose values stayed in range; Ariane 5 flew a faster early path, so v > 32,767; the conversion error was not protected, the computer stopped, about forty seconds after the flight sequence began the rocket broke up. For "What it is": n bits hold 2^n values, from -2^(n-1) to 2^(n-1) - 1; one past the top is 2^31, which reads as 2^31 - 2^32 = -2^31, the smallest.
+- Checked against the Inquiry Board report text (64-bit floating point to 16-bit signed integer, code reused from Ariane 4, unprotected conversion, about 40 seconds).
+- Status: open, edit after all comments are in.
+
+## 12. Each axiom gets a small story, and the stories fold
+
+- Owner: the axioms are crucial and need a small story so the reader remembers them; that is why the collapses are needed.
+- Plan to discuss: story open by default in the axioms with a fold to hide it; where the origin is unknown the box says so (no invented stories).
+- Status: open.
+
+## 13. Boxes each a different colour, kept simple
+
+- Owner: the boxes should each be a different colour, but keep it simple.
+- Plan to discuss: axiom and block boxes each get their own soft tint, spaced round the colour wheel so neighbours never match; the layer colour stays on the layer heading; problem boxes keep their layer colour (thousands of different tints would be noise).
+- Status: open, page change (build.py).
+
+## 14. Do not generate until told
+
+- Owner: "I will let you know when you need to generate again."
+- Rule: no page rebuild, no artifact update, no EPUB and no PDF until the owner says so.
+
+## 15. Atlas 2.0 is also a framework for further learning
+
+- Owner: Atlas 2.0 is also the framework for his further learning: AI study starting Jan 8, and system design.
+- Consequence: the box format (what it is, fact, logic, story, code) must not be Java-only; Layer 0 is the template for any later domain. No AI or system design content is started until the owner says so.
+
+## 16. Keep in memory versus derive; the three
+
+- Owner: learn the basic blocks, which show what to keep in memory and what can be derived. As he practises he will get familiar with "these three".
+- Lead's reading (to confirm): Fact = keep in memory (it cannot be derived: a Java int is 32 bits); Logic = derive (n bits hold 2^n values, so one past the top wraps); Story = the hook that makes it stay. On blocks above the axioms a tag, Keep or Derive, with a two-line derivation from the parents for the Derive ones.
+- Open question to the owner: are "these three" Fact, Logic and Story?

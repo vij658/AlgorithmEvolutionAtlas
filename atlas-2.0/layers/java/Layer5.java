@@ -1,3 +1,4 @@
+// V2 · 2026-12-20 17:28 CST
 import java.util.*;
 import java.util.function.*;
 
@@ -382,7 +383,7 @@ public class Layer5 {
     public static int hIndex(int[] citations) {
         int n = citations.length;
         int[] capped = new int[n];
-        for (int i = 0; i < n; i++) capped[i] = (int) Layer0.min((long) citations[i], (long) n);
+        for (int i = 0; i < n; i++) capped[i] = (int) Layer1.min((long) citations[i], (long) n);
         int[] sorted = Layer4.countingSort(capped, 0, n);
         int h = 0;
         for (int i = n - 1; i >= 0; i--) if (sorted[i] >= n - i) h = n - i;

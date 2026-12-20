@@ -1,3 +1,4 @@
+// V2 · 2026-12-20 17:34 CST
 import java.util.function.IntBinaryOperator;
 import java.util.function.IntConsumer;
 import java.util.function.IntPredicate;
@@ -32,11 +33,14 @@ public class Layer0 {
     public static long remainder(long a, long b) { return a % b; }
 
     // @block I-L0005 compare
+    // The plain decision: if a is smaller say so, else it is b, or the two are equal.
+    public static String smaller(long a, long b) {
+        if (a < b) { return "a is smaller"; }
+        else { return "b is smaller, or equal"; }
+    }
     public static int compare(long a, long b) { return a < b ? -1 : (a == b ? 0 : 1); }
     public static int max(int a, int b) { return a >= b ? a : b; }
-    public static long max(long a, long b) { return a >= b ? a : b; }
     public static int min(int a, int b) { return a <= b ? a : b; }
-    public static long min(long a, long b) { return a <= b ? a : b; }
 
     // @block I-L0006 fixed-width integer
     // An int has 32 bits: it holds -2,147,483,648 to 2,147,483,647 and wraps round past either end.
@@ -181,8 +185,9 @@ public class Layer0 {
         assert quotient(17, 5) == 3 && quotient(-7, 2) == -3;              // Java's / drops the fraction toward zero
         assert remainder(17, 5) == 2 && quotient(17L, 5L) * 5 + remainder(17L, 5L) == 17;
         assert compare(3, 9) == -1 && compare(9, 9) == 0 && compare(10, 9) == 1;
-        assert max(3, 8) == 8 && max(-2L, -5L) == -2L;
-        assert min(3, 8) == 3 && min(7L, 4L) == 4L;
+        assert smaller(3, 9).equals("a is smaller") && smaller(9, 3).equals("b is smaller, or equal") && smaller(4, 4).equals("b is smaller, or equal");
+        assert max(3, 8) == 8 && max(-2, -5) == -2;
+        assert min(3, 8) == 3 && min(7, 4) == 4;
         assert fitsInInt(2_147_483_647L) && !fitsInInt(2_147_483_648L);
         assert wrapToInt(2_147_483_648L) == -2_147_483_648;               // one past the top is the bottom
         assert 0.1 + 0.2 != 0.3 && close(0.1 + 0.2, 0.3, 1e-9) && close(add(0.1, 0.2), 0.3, 1e-12);

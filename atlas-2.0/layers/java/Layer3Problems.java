@@ -1,3 +1,4 @@
+// V2 · 2026-12-20 17:28 CST
 import java.util.*;
 import java.util.function.*;
 
@@ -1385,7 +1386,7 @@ public class Layer3Problems {
     public static int lc575DistributeCandies(int[] candyType) {
         Layer3.HashTable kinds = new Layer3.HashTable();
         for (int c : candyType) kinds.put(String.valueOf(c), 1);
-        return (int) Layer0.min((long) kinds.size, Layer0.quotient((long) candyType.length, 2L));
+        return (int) Layer1.min((long) kinds.size, Layer0.quotient((long) candyType.length, 2L));
     }
 
     // @problem 623 Add One Row to Tree
@@ -6294,7 +6295,7 @@ public class Layer3Problems {
             int a = s.charAt(i) - 'a', b = t.charAt(i) - 'a';
             int up = (int) Layer1.mod(b - a, 26), down = (int) Layer1.mod(a - b, 26);
             int from = (int) Layer1.mod(b + 1, 26);                          // stepping back pays at b+1 .. a
-            total += Layer0.min(Layer3.stretch(pf, a, a + up - 1), Layer3.stretch(pb, from, from + down - 1));
+            total += Layer1.min(Layer3.stretch(pf, a, a + up - 1), Layer3.stretch(pb, from, from + down - 1));
         }
         return total;
     }

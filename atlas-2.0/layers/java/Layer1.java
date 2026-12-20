@@ -1,3 +1,4 @@
+// V2 · 2026-12-20 17:28 CST
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Comparator;
@@ -31,6 +32,9 @@ public class Layer1 {
         for (int i = 0; i < n; i++) if (test.test(i)) count++;
         return count;
     }
+    // A running best is an accumulator too. Past 32 bits it needs larger and smaller for long values, built on compare.
+    public static long max(long a, long b) { return Layer0.compare(a, b) >= 0 ? a : b; }
+    public static long min(long a, long b) { return Layer0.compare(a, b) <= 0 ? a : b; }
 
     // @block I-L0032 scan the row
     // The loop counter is the box number: visit 0, 1, ..., n - 1, or the other way round.
@@ -62,7 +66,7 @@ public class Layer1 {
 
     // @block I-W0009 how many fit
     public static long howManyFit(long budget, long unitCost, long available) {
-        return Layer0.min(Layer0.quotient(budget, unitCost), available);
+        return Layer1.min(Layer0.quotient(budget, unitCost), available);
     }
 
     // @block I-L0027 digit extraction
@@ -394,7 +398,7 @@ public class Layer1 {
     // @block I-W0018 intervals overlap
     // Two closed stretches share a point exactly when each starts no later than the other ends.
     public static boolean overlap(long s1, long e1, long s2, long e2) { return Layer0.all(s1 <= e2, s2 <= e1); }
-    public static long overlapLength(long s1, long e1, long s2, long e2) { return Layer0.max(0L, Layer0.min(e1, e2) - Layer0.max(s1, s2)); }
+    public static long overlapLength(long s1, long e1, long s2, long e2) { return Layer1.max(0L, Layer1.min(e1, e2) - Layer1.max(s1, s2)); }
 
     // @block I-W0011 lines through a square
     public static boolean sameLine(int r1, int c1, int r2, int c2) {
@@ -406,7 +410,7 @@ public class Layer1 {
     public static long manhattan(long x1, long y1, long x2, long y2) { return Math.abs(x1 - x2) + Math.abs(y1 - y2); }
     // |dx| + |dy| = max(|d(x+y)|, |d(x-y)|): turn the diamond into a square.
     public static long manhattanByRotation(long x1, long y1, long x2, long y2) {
-        return Layer0.max(Math.abs((x1 + y1) - (x2 + y2)), Math.abs((x1 - y1) - (x2 - y2)));
+        return Layer1.max(Math.abs((x1 + y1) - (x2 + y2)), Math.abs((x1 - y1) - (x2 - y2)));
     }
 
     // @block I-W0019 Pythagorean theorem
@@ -509,6 +513,8 @@ public class Layer1 {
         assert fold(new int[]{3, 1, 4}, 1, (acc, x) -> acc * x) == 12;
         assert sum(new int[]{1, 2, 3, 4}) == 10 && sum(new int[]{2_000_000_000, 2_000_000_000}) == 4_000_000_000L;
         assert countWhere(10, i -> i % 3 == 0) == 4;
+        assert max(5_000_000_000L, 3L) == 5_000_000_000L && max(-2L, -5L) == -2L;
+        assert min(5_000_000_000L, 3L) == 3L && min(7L, 4L) == 4L;
         int[] seen = new int[3];
         scan(3, i -> seen[i] = i * i);
         assert seen[2] == 4;

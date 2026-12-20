@@ -1,3 +1,4 @@
+// V2 · 2026-12-20 17:28 CST
 import java.util.*;
 import java.util.function.*;
 
@@ -140,7 +141,7 @@ public class Layer4 {
     // The same answer from the two running-max rows of layer 3, at the cost of two extra rows.
     public static long trappedByRows(int[] h) {
         long[] left = Layer3.maxLeft(h.length, i -> h[i]), right = Layer3.maxRight(h.length, i -> h[i]);
-        return Layer2.total(h.length, i -> Layer0.min(left[i], right[i]) - h[i]);
+        return Layer2.total(h.length, i -> Layer1.min(left[i], right[i]) - h[i]);
     }
 
     // ---------------------------------------------------------------- tables of running totals
@@ -233,12 +234,12 @@ public class Layer4 {
         for (int r = 0; r < n; r++) {
             int[] row = g[r];
             long[] runL = Layer4.onesRun(n, i -> row[i]), runR = Layer4.onesRun(n, i -> row[n - 1 - i]);
-            for (int c = 0; c < n; c++) arm[r][c] = (int) Layer0.min(arm[r][c], Layer0.min(runL[c], runR[n - 1 - c]));
+            for (int c = 0; c < n; c++) arm[r][c] = (int) Layer1.min(arm[r][c], Layer1.min(runL[c], runR[n - 1 - c]));
         }
         for (int c = 0; c < n; c++) {
             final int col = c;
             long[] runU = Layer4.onesRun(n, i -> g[i][col]), runD = Layer4.onesRun(n, i -> g[n - 1 - i][col]);
-            for (int r = 0; r < n; r++) arm[r][c] = (int) Layer0.min(arm[r][c], Layer0.min(runU[r], runD[n - 1 - r]));
+            for (int r = 0; r < n; r++) arm[r][c] = (int) Layer1.min(arm[r][c], Layer1.min(runU[r], runD[n - 1 - r]));
         }
         long best = Layer2.maxOf(n * n, k -> arm[Layer1.rowOf(k, n)][Layer1.colOf(k, n)]);
         return (int) best;

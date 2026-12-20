@@ -1,3 +1,4 @@
+// V2 · 2026-12-20 17:28 CST
 import java.util.*;
 import java.util.function.*;
 
@@ -30,8 +31,8 @@ public class Layer2Problems {
             i[0]++;
             return Layer0.compare(value[0], 1L << 31) < 0;               // past 2^31 the clamp decides
         });
-        long v = Layer0.min(sign[0] * value[0], (long) Integer.MAX_VALUE);
-        return (int) Layer0.max(v, (long) Integer.MIN_VALUE);
+        long v = Layer1.min(sign[0] * value[0], (long) Integer.MAX_VALUE);
+        return (int) Layer1.max(v, (long) Integer.MIN_VALUE);
     }
 
     // @problem 9 Palindrome Number
@@ -674,7 +675,7 @@ public class Layer2Problems {
     // asks: the smallest possible gap between the largest and smallest after moving each value by at most k.
     public static int lc908SmallestRangeI(int[] nums, int k) {
         long gap = Layer0.subtract(Layer2.maxOf(nums.length, i -> nums[i]), Layer2.minOf(nums.length, i -> nums[i]));
-        return (int) Layer0.max(0L, gap - 2L * k);
+        return (int) Layer1.max(0L, gap - 2L * k);
     }
 
     // @problem 933 Number of Recent Calls
@@ -1209,7 +1210,7 @@ public class Layer2Problems {
         Layer2.simulate(() -> {
             if (turn[0] >= customers.length && waiting[0] == 0) return false;
             if (turn[0] < customers.length) waiting[0] += customers[turn[0]];
-            long board = Layer0.min(4L, waiting[0]);
+            long board = Layer1.min(4L, waiting[0]);
             waiting[0] -= board;
             boarded[0] += board;
             turn[0]++;
@@ -2029,7 +2030,7 @@ public class Layer2Problems {
         long lo = Layer2.minOf(n, i -> nums[i]), hi = Layer2.maxOf(n, i -> nums[i]);
         if (lo == hi) return 0;
         long atLeast = Layer0.fullestAtLeast(hi - lo, n - 1);           // n - 1 gaps share hi - lo, so one is at least this
-        long width = Layer0.max(1L, atLeast - 1);                       // inside one bucket two values differ by less
+        long width = Layer1.max(1L, atLeast - 1);                       // inside one bucket two values differ by less
         int count = (int) ((hi - lo) / width) + 1;
         long[] low = new long[count], high = new long[count];
         Arrays.fill(low, Long.MAX_VALUE);
@@ -2443,7 +2444,7 @@ public class Layer2Problems {
                 row[i] = 6;
                 int[] count = Layer1.countValues(row, 6);
                 long worst = 0;
-                for (int m = 0; m < 6; m++) worst = Layer0.max(worst, (long) Layer1.at(count, m));
+                for (int m = 0; m < 6; m++) worst = Layer1.max(worst, (long) Layer1.at(count, m));
                 return worst;
             });
             String w = left.get(pick);
@@ -3358,7 +3359,7 @@ public class Layer2Problems {
     public static double lc2303CalculateAmountPaidInTaxes(int[][] brackets, int income) {
         long[] prevUpper = {0};
         long hundredths = Layer2.onePass(brackets.length, 0, (acc, i) -> {
-            long upper = Layer0.min((long) brackets[(int) i][0], income);
+            long upper = Layer1.min((long) brackets[(int) i][0], income);
             long taxed = Math.max(0, upper - prevUpper[0]);
             prevUpper[0] = brackets[(int) i][0];
             return acc + Layer0.multiply(taxed, brackets[(int) i][1]);      // percent times dollars, in hundredths
@@ -4667,7 +4668,7 @@ public class Layer2Problems {
         for (int r = 0; r < n; r++)
             for (int c = 0; c < n; c++) {
                 int row = r, col = c;
-                long cap = Layer0.min(Layer2.maxOf(n, j -> grid[row][j]), Layer2.maxOf(n, i -> grid[i][col]));
+                long cap = Layer1.min(Layer2.maxOf(n, j -> grid[row][j]), Layer2.maxOf(n, i -> grid[i][col]));
                 added += Layer0.subtract(cap, (long) grid[r][c]);          // raise to the lower of the two skylines
             }
         return (int) added;
@@ -7099,7 +7100,7 @@ public class Layer2Problems {
         long n = Long.parseLong(number);
         for (int m = 63; m >= 3; m--) {                                  // m ones; more ones mean a smaller base
             long k = (long) Math.pow(n, 1.0 / (m - 1));
-            for (long cand = Layer0.max(2L, k - 1); cand <= k + 1; cand++) {
+            for (long cand = Layer1.max(2L, k - 1); cand <= k + 1; cand++) {
                 long sum = 1, term = 1;
                 for (int t = 1; t < m && sum < n; t++) {
                     if (term > (n - sum) / cand) { sum = n + 1; break; }  // would pass n: stop before overflow

@@ -1,0 +1,3 @@
+# V1 · 2026-12-20 17:24 CST
+# The accumulator now holds larger and smaller for long values, built on compare, so compare is one of its parents.
+REVISE I-L0025 | I-L0014 I-L0011 I-L0005 | one variable lives outside the loop and is updated once per round | the long larger and smaller added to the accumulator call compare

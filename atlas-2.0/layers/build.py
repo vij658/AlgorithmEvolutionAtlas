@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# V2 · 2026-12-20 17:28 CST
 """layers/build.py: the book "The Axioms and the Layers" as one self-contained HTML page.
 
 It reads the tree from data/ideas.csv and data/placements.csv (blocks, their parents, the problems placed on them),
@@ -242,6 +243,8 @@ def java_files(root=ROOT):
 def parse_md(path):
     """Front matter, then ## sections, with ### block sections kept apart under their id."""
     text = path.read_text(encoding='utf-8')
+    while text.startswith('<!--'):                       # a version and timestamp line may come first
+        text = text.split('-->', 1)[1].lstrip('\n')
     meta = {}
     if text.startswith('---'):
         head, text = text[3:].split('\n---', 1)
@@ -279,7 +282,7 @@ def inline(s):
     return s
 
 
-def md_html(text):
+def md_chunk(chunk):
     out, para, items = [], [], []
 
     def flush():
@@ -290,7 +293,7 @@ def md_html(text):
             out.append('<ul>' + ''.join('<li>' + inline(x) + '</li>' for x in items) + '</ul>')
             items.clear()
 
-    for line in text.splitlines():
+    for line in chunk.splitlines():
         s = line.strip()
         if not s:
             flush()
@@ -303,6 +306,31 @@ def md_html(text):
                 flush()
             para.append(s)
     flush()
+    return '\n'.join(out)
+
+
+LABEL = re.compile(r'^\*\*([^*]+?)\.\*\*\s*')
+
+
+def md_html(text, story_open=False):
+    """Paragraphs and bullets. A paragraph that starts **Fact ...**, **Logic ...** or **How people came to need it.**
+    becomes a box of its own: facts depend on the language, logic holds in any language, the story folds."""
+    out = []
+    for chunk in re.split(r'\n[ \t]*\n', text.strip('\n')):
+        c = chunk.strip()
+        if not c:
+            continue
+        kind = 'fact' if c.startswith('**Fact') else 'logic' if c.startswith('**Logic') else 'story' if c.startswith('**How people came') else ''
+        m = LABEL.match(c) if kind else None
+        if not m:
+            out.append(md_chunk(c))
+            continue
+        label, body = m.group(1), md_chunk(c[m.end():])
+        if kind == 'story':
+            out.append(f'<details class="story"{" open" if story_open else ""}><summary>{inline(label)}</summary>{body}</details>')
+        else:
+            body = body.replace('<p>', f'<p><b class="tag">{inline(label)}</b> ', 1)
+            out.append(f'<div class="{kind}">{body}</div>')
     return '\n'.join(out)
 
 
@@ -476,27 +504,28 @@ def build_parts(root=ROOT):
         if secs.get('The blocks'):
             h.append('<div class="prose">' + md_html(secs['The blocks']) + '</div>')
         h.append('<div class="grid blocks">')
-        for b in bl:
-            h.append(f'<article class="box blk" id="b-{b["id"]}"><h4 class="bt"><span>{html.escape(b["name"])}</span>'
+        for bi, b in enumerate(bl):
+            h.append(f'<article class="box blk" id="b-{b["id"]}" style="--t:{round((bi * 137.508) % 360)}"><h4 class="bt"><span>{html.escape(b["name"])}</span>'
                      f'<small>{b["id"]} · {b["kind"]}</small></h4><div class="bb">')
             if b['needs']:
                 h.append('<p class="built">Built from: ' + ' · '.join(blink(q) for q in b['needs']) + '</p>')
                 if b['glue']:
                     h.append(f'<p class="glue">The glue: {inline(b["glue"])}</p>')
             prose = t['blocks'].get(b['id']) if t else None
-            h.append(md_html(prose) if prose else f'<p>{inline(b["means"])}</p>')
+            h.append(md_html(prose, story_open=(n == 0)) if prose else f'<p>{inline(b["means"])}</p>')
             s = block_methods.get(b['id'])
             if s:
                 h.append(code_box(s['lines'], defs, 'b-' + b['id'], open_=(n == 0)))
             ub = used_by.get(b['id'], [])
             pr = probs_of.get(b['id'], [])
-            seg = []
-            if ub:
-                seg.append('Used by: ' + ' · '.join(blink(q) for q in sorted(ub, key=lambda q: (blocks[q]['layer'], q))))
-            if pr:
-                seg.append('Problems: ' + ' '.join(plink(x) for x in sorted(pr)[:60]) + (f' and {len(pr) - 60} more' if len(pr) > 60 else ''))
-            if seg:
-                h.append('<p class="used">' + '<br>'.join(seg) + '</p>')
+            if ub or pr:
+                seg = []
+                if ub:
+                    seg.append('Blocks: ' + ' · '.join(blink(q) for q in sorted(ub, key=lambda q: (blocks[q]['layer'], q))))
+                if pr:
+                    seg.append('Problems: ' + ' '.join(plink(x) for x in sorted(pr)[:60]) + (f' and {len(pr) - 60} more' if len(pr) > 60 else ''))
+                counts = ' · '.join(x for x in (f'{len(ub)} blocks' if ub else '', f'{len(pr)} problems' if pr else '') if x)
+                h.append(f'<details class="more"><summary>Used by <small>{counts}</small></summary><p class="used">' + '<br>'.join(seg) + '</p></details>')
             h.append('</div></article>')
             index.append({'k': 'b', 'id': b['id'], 't': b['name'], 'l': n})
         h.append('</div></details>')
@@ -680,6 +709,14 @@ html[data-theme=dark] .lay{--c1:hsl(var(--h) 30% 13%);--c2:hsl(var(--h) 32% 20%)
 .built,.glue,.used,.links,.twin{font:13px/1.45 system-ui,sans-serif;color:var(--mut)}
 .links{max-height:9rem;overflow:auto}
 .twin{background:var(--gbg);border-left:4px solid var(--gbd);color:var(--gfg);padding:.3rem .5rem;border-radius:.3rem}.twin a{color:inherit;font-weight:700}
+.blk{background:hsl(var(--t,var(--h)) 85% 96%)}html[data-theme=dark] .blk{background:hsl(var(--t,var(--h)) 22% 15%)}
+.fact,.logic{margin:.4rem 0;padding:.3rem .55rem;border-radius:.4rem;border:1px solid var(--fb);background:var(--fbg);color:var(--fc)}
+.fact{--fb:#e0b020;--fbg:#fff4d1;--fc:#4a3600}.logic{--fb:#6f9fdc;--fbg:#e4effc;--fc:#163050}
+html[data-theme=dark] .fact{--fbg:#3a2f0c;--fc:#f3dc9a}html[data-theme=dark] .logic{--fbg:#14263d;--fc:#cfe0f7}
+.fact p,.logic p{margin:.15rem 0}
+.tag{font:700 10.5px/1 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;margin-right:.4rem;padding:.14rem .45rem;border-radius:1em;background:var(--card);color:var(--fc);border:1px solid var(--fb)}
+details.story{margin:.4rem 0}details.story>summary{cursor:pointer;font-weight:700}
+details.more{margin:.35rem 0}details.more>summary{cursor:pointer;font:600 13px system-ui,sans-serif;color:var(--mut)}
 .ask{font:15px/1.45 Georgia,serif}
 .todo,.doubt{font:13px system-ui,sans-serif;color:#a24b1a}html[data-theme=dark] .todo,html[data-theme=dark] .doubt{color:#f0a070}
 .chips{display:flex;gap:.25rem;flex:none}

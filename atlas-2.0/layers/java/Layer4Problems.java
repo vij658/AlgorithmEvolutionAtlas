@@ -1,3 +1,4 @@
+// V2 · 2026-12-20 17:28 CST
 import java.math.BigInteger;
 import java.util.*;
 import java.util.function.*;
@@ -1530,7 +1531,7 @@ public class Layer4Problems {
     // doubt: no running best is kept; each battery gives at most the target time, which is a plain minimum.
     public static long lc2141MaximumRunningTimeOfNComputers(int n, int[] batteries) {
         long total = Layer1.sum(batteries);
-        return Layer4.largestStillOk(0, total / n, t -> { long power = 0; for (int b : batteries) power += Layer0.min((long) b, t); return power >= (long) n * t; });
+        return Layer4.largestStillOk(0, total / n, t -> { long power = 0; for (int b : batteries) power += Layer1.min((long) b, t); return power >= (long) n * t; });
     }
 
     // @problem 2156 Find Substring With Given Hash Value

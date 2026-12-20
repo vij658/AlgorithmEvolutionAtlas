@@ -1,3 +1,4 @@
+// V2 · 2026-12-20 17:28 CST
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -165,7 +166,7 @@ public class Layer3 {
         long[] endingHere = {Long.MIN_VALUE / 4};
         return Layer2.onePass(n, Long.MIN_VALUE, (best, i) -> {
             long x = v.applyAsLong((int) i);
-            endingHere[0] = Layer0.max(x, endingHere[0] + x);
+            endingHere[0] = Layer1.max(x, endingHere[0] + x);
             return Layer2.keepMax(best, endingHere[0]);
         });
     }
@@ -1199,7 +1200,7 @@ public class Layer3 {
         long[] left = new long[n], right = new long[n];
         Layer1.scan(n, i -> left[i] = i > 0 && Layer0.compare(rating[i], rating[i - 1]) > 0 ? left[i - 1] + 1 : 1);
         Layer1.scanBack(n, i -> right[i] = i < n - 1 && Layer0.compare(rating[i], rating[i + 1]) > 0 ? right[i + 1] + 1 : 1);
-        return Layer2.total(n, i -> Layer0.max(left[i], right[i]));
+        return Layer2.total(n, i -> Layer1.max(left[i], right[i]));
     }
 
     // @block I-A0610 Assign cookies
@@ -1684,7 +1685,7 @@ public class Layer3 {
     // Sort queries by the block of their left end, then right end; slide both ends with add and remove.
     // Here each query {l, r} asks how many distinct values lie in a[l..r].
     public static int[] distinctInRanges(int[] a, int[][] queries, int maxValue) {
-        int block = (int) Layer0.max(1L, Layer1.isqrt(a.length));
+        int block = (int) Layer1.max(1L, Layer1.isqrt(a.length));
         Integer[] order = new Integer[queries.length];
         for (int i = 0; i < order.length; i++) order[i] = i;
         Layer1.sort(order, (x, y) -> queries[x][0] / block != queries[y][0] / block ? Integer.compare(queries[x][0] / block, queries[y][0] / block) : Integer.compare(queries[x][1], queries[y][1]));

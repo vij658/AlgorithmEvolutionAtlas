@@ -1,3 +1,4 @@
+// V2 · 2026-12-20 17:28 CST
 import java.util.*;
 import java.util.function.*;
 
@@ -219,7 +220,7 @@ public class Layer1Problems {
         for (int i = 0; i < m.length; i++) m[i] = Integer.parseInt(times.get(i).substring(0, 2)) * 60 + Integer.parseInt(times.get(i).substring(3));
         Layer1.sort(m);
         long best = Long.MAX_VALUE;
-        for (int i = 0; i < m.length; i++) best = Layer0.min(best, Layer1.mod(m[(i + 1) % m.length] - m[i], 1440));  // the last wraps to the first
+        for (int i = 0; i < m.length; i++) best = Layer1.min(best, Layer1.mod(m[(i + 1) % m.length] - m[i], 1440));  // the last wraps to the first
         return (int) best;
     }
 
@@ -1068,7 +1069,7 @@ public class Layer1Problems {
     public static int lc1598CrawlerLogFolder(String[] logs) {
         int[] idx = new int[logs.length];
         for (int i = 0; i < idx.length; i++) idx[i] = i;
-        return (int) Layer1.fold(idx, 0, (depth, i) -> Layer0.choose(logs[(int) i].equals("../"), (int) Layer0.max(depth - 1, 0),
+        return (int) Layer1.fold(idx, 0, (depth, i) -> Layer0.choose(logs[(int) i].equals("../"), (int) Layer1.max(depth - 1, 0),
                                                              Layer0.choose(logs[(int) i].equals("./"), (int) depth, (int) depth + 1)));
     }
 
@@ -1350,7 +1351,7 @@ public class Layer1Problems {
         return (int) Layer1.fold(codes, 0, (t, c) -> {
             long d = Layer1.mod(c - at[0], 26);                                  // clockwise distance
             at[0] = (int) c;
-            return t + Layer0.min(d, 26 - d) + 1;                                // or the other way round
+            return t + Layer1.min(d, 26 - d) + 1;                                // or the other way round
         });
     }
 
@@ -2381,7 +2382,7 @@ public class Layer1Problems {
         boolean[] in = new boolean[202];
         for (int x : nums) if (x > 0 && x < in.length) Layer1.mark(in, x);
         long sum = Layer1.sum(nums), n = nums.length;
-        long above = Layer0.max(1L, Layer0.quotient(sum, n) + 1);                          // first whole number strictly above the average
+        long above = Layer1.max(1L, Layer0.quotient(sum, n) + 1);                          // first whole number strictly above the average
         while (above < in.length && in[(int) above]) above++;
         return (int) above;
     }
@@ -2662,7 +2663,7 @@ public class Layer1Problems {
         long sum = 0, next = 1, left = k;
         for (int x : Layer1.sort(nums.clone())) {
             if (x < next) continue;
-            long gap = Layer0.min(left, x - next);                                // the free numbers below x
+            long gap = Layer1.min(left, x - next);                                // the free numbers below x
             sum += Layer0.multiply(gap, next + next + gap - 1) / 2;
             left -= gap;
             next = x + 1L;
@@ -2890,7 +2891,7 @@ public class Layer1Problems {
     // @problem 2834 Find the Minimum Possible Sum of a Beautiful Array
     // asks: the k-avoiding sum again, for target, with n up to a billion, modulo 1e9+7.
     public static int lc2834FindTheMinimumPossibleSumOfABeautifulArray(int n, int target) {
-        long low = Layer0.min((long) n, Layer0.quotient((long) target, 2L)), high = n - low;
+        long low = Layer1.min((long) n, Layer0.quotient((long) target, 2L)), high = n - low;
         long sum = Layer1.sumTo(low) + Layer0.multiply(high, 2L * target + high - 1) / 2;
         return (int) Layer1.mod(sum, Layer1.MOD);
     }
@@ -3076,7 +3077,7 @@ public class Layer1Problems {
         int[] h = Layer1.sort(maximumHeight.clone());
         long total = 0, cap = Long.MAX_VALUE;
         for (int i = h.length - 1; i >= 0; i--) {                                      // tallest limits first
-            cap = Layer0.min((long) h[i], cap - 1);
+            cap = Layer1.min((long) h[i], cap - 1);
             if (Layer0.compare(cap, 0) <= 0) return -1;
             total += cap;
         }
@@ -3101,7 +3102,7 @@ public class Layer1Problems {
         for (int i = 0; i < arr.length; i++) plain += Math.abs(Layer0.subtract((long) arr[i], (long) brr[i]));
         int[] a = Layer1.sort(arr.clone()), b = Layer1.sort(brr.clone());
         for (int i = 0; i < a.length; i++) sorted += Math.abs(Layer0.subtract((long) a[i], (long) b[i]));   // matched in order
-        return Layer0.min(plain, sorted);
+        return Layer1.min(plain, sorted);
     }
 
     // @problem 3457 Eat Pizzas!
@@ -3571,7 +3572,7 @@ public class Layer1Problems {
     private static long lc1465Widest(int size, int[] cuts) {
         int[] c = Layer1.sort(cuts.clone());
         long best = Layer0.max(c[0], size - c[c.length - 1]);
-        for (int i = 1; i < c.length; i++) best = Layer0.max(best, c[i] - c[i - 1]);
+        for (int i = 1; i < c.length; i++) best = Layer1.max(best, c[i] - c[i - 1]);
         return best;
     }
 
@@ -3739,7 +3740,7 @@ public class Layer1Problems {
         int out = Integer.parseInt(logout.substring(0, 2)) * 60 + Integer.parseInt(logout.substring(3));
         if (out < in) out += 1440;
         long first = Layer1.ceilDiv(in, 15), last = Layer0.quotient(out, 15);   // the first round after login, the last before logout
-        return (int) Layer0.max(0L, last - first);
+        return (int) Layer1.max(0L, last - first);
     }
 
     // @problem 1921 Eliminate Maximum Number of Monsters
@@ -3834,7 +3835,7 @@ public class Layer1Problems {
             for (int x = i; Layer1.divides(5, x); x /= 5) fives++;
             logSum += Math.log10(i);
         }
-        long zeros = Layer0.min(twos, fives), dropTwos = zeros, dropFives = zeros;
+        long zeros = Layer1.min(twos, fives), dropTwos = zeros, dropFives = zeros;
         long tenDigits = Layer0.placeWeight(10, 10), suffix = 1;
         for (int i = left; i <= right; i++) {
             long x = i;

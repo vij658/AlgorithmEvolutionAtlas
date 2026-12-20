@@ -1,3 +1,4 @@
+// V2 · 2026-12-20 17:28 CST
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Comparator;
@@ -39,8 +40,8 @@ public class Layer2 {
 
     // @block I-L0042 running best
     // The accumulator is replaced only when the new item beats it.
-    public static long keepMax(long best, long x) { return Layer0.max(best, x); }
-    public static long keepMin(long best, long x) { return Layer0.min(best, x); }
+    public static long keepMax(long best, long x) { return Layer1.max(best, x); }
+    public static long keepMin(long best, long x) { return Layer1.min(best, x); }
     public static long maxOf(int n, IntToLongFunction value) {
         return Layer2.onePass(n, Long.MIN_VALUE, (best, i) -> Layer2.keepMax(best, value.applyAsLong((int) i)));
     }
@@ -282,7 +283,7 @@ public class Layer2 {
     }
     public static long trailingZerosOfProduct(int[] a) {
         long twos = Layer2.total(a.length, i -> Layer2.factorsOf(a[i], 2)), fives = Layer2.total(a.length, i -> Layer2.factorsOf(a[i], 5));
-        return Layer0.min(twos, fives);
+        return Layer1.min(twos, fives);
     }
     // n! has more twos than fives, so its zeros are its fives: n/5 + n/25 + ...
     public static long factorialTrailingZeros(long n) {
@@ -765,7 +766,7 @@ public class Layer2 {
         public final int size;
         public PieceSums(long[] values) {
             items = values.clone();
-            size = (int) Layer0.max(1L, Layer1.isqrt(values.length));
+            size = (int) Layer1.max(1L, Layer1.isqrt(values.length));
             pieces = new long[(int) Layer1.ceilDiv(values.length, size) + 1];
             for (int i = 0; i < items.length; i++) pieces[i / size] += items[i];
         }

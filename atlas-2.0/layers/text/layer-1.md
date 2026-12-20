@@ -1,3 +1,4 @@
+<!-- V2 · 2026-12-20 17:34 CST -->
 ---
 layer: 1
 title: The first tools
@@ -31,9 +32,9 @@ Each block below says what it is, what it is built from and the glue that holds 
 
 ### I-L0025 accumulator
 
-**What it is.** One variable that lives outside a loop and is updated once each round: a running total, a count, the best so far. When the loop ends, the variable holds the answer.
+**What it is.** One variable that lives outside a loop and is updated once each round: a running total, a count, the best so far. When the loop ends, the variable holds the answer. A running best past 32 bits uses the long versions of larger and smaller defined in this block, built on compare.
 
-**Built from.** A variable and repeat. The glue is the rule that the variable is touched exactly once per round, so after k rounds it describes the first k items.
+**Built from.** A variable and repeat, and compare for the long versions of larger and smaller. The glue is the rule that the variable is touched exactly once per round, so after k rounds it describes the first k items.
 
 **How people came to need it.** Every adding machine has one: the register that keeps the total while the next number is keyed in. The word accumulator was used for exactly that register in the early electronic computers. [label: documented] [src: Burks, Goldstine and von Neumann, Preliminary Discussion of the Logical Design of an Electronic Computing Instrument, 1946]
 

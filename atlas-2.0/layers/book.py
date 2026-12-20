@@ -1,4 +1,4 @@
-# V2 · 2026-12-20 17:31 CST
+# V2 · 2026-12-20 17:35 CST
 """layers/book.py: the book "The Axioms and the Layers" as an EPUB and a PDF.
 
   python3 -I layers/book.py --out-dir DIR              both files, named with the date and the version
@@ -276,6 +276,7 @@ ul,ol{margin:.4em 0;padding-left:1.3em}
 li{margin:.12em 0}
 small,.meta{font-size:.78em;color:#555;font-weight:normal}
 section.blk,section.prob{margin:0 0 1em;padding:0 0 .6em;border-bottom:1px solid #d8d8d8}
+section.blk{padding:.3em .65em .55em;border-bottom:0;border-radius:.4em}
 section.note{margin:.7em 0 1em;padding:0 .8em .4em;border:1px solid #d8d8d8}
 section.note h2{margin:0 -.8em .5em}
 .built,.glue,.used,.links{font-size:.8em;color:#444}
@@ -428,13 +429,13 @@ def cover_png(path, ctx):
         y += 150
     w = d.textlength(SUB, font=mid)
     d.text(((W - w) / 2, y + 20), SUB, font=mid, fill=(80, 90, 105))
-    base, bh = 1330, 62                                       # the layers stacked on the axioms: widest at the bottom
+    base, bh = 1400, 58                                       # the layers stacked on the axioms: widest at the bottom
     for n in range(10):
         wd = 900 - n * 62
-        top = base - n * (bh + 8)
+        top = base - n * (bh + 7)
         col = tuple(round(v * 255) for v in colorsys.hls_to_rgb(build.hue(n) / 360, .38, .62))
         d.rounded_rectangle([(W - wd) // 2, top, (W + wd) // 2, top + bh], radius=14, fill=col)
-    for text, yy, f in ((f'V{ctx["version"]}', 1420, big), (ctx['stamp'], 1580, small)):
+    for text, yy, f in ((f'V{ctx["version"]}', 1470, big), (ctx['stamp'], 1625, small)):
         w = d.textlength(text, font=f)
         d.text(((W - w) / 2, yy), text, font=f, fill=(28, 36, 48))
     im.save(path)

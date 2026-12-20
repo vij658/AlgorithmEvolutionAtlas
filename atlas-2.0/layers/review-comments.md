@@ -1,4 +1,4 @@
-V3 · 2026-12-20 16:52 CST
+V4 · 2026-12-20 16:53 CST
 
 # Review comments on the layers book
 
@@ -48,4 +48,5 @@ Each entry says where the sentence is, what the owner said (close to their words
 
 - Where: the page, the "Used by" line at the foot of each block (build.py, not the text).
 - Owner: "Used by" needs a collapse and expand.
+- Owner, clarified: the line that reads "Problems: 15 167 317 330 ... 3846 and 4 more" needs a collapse and expand (fold the long list of problem numbers; show the rest on expand).
 - Status: open, a page change (the long lists fold; Expand all / Collapse all cover them). Do after all comments are in.

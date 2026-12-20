@@ -1,4 +1,4 @@
-V6 · 2026-12-20 17:00 CST
+V7 · 2026-12-20 17:05 CST
 
 # Review comments on the layers book
 
@@ -65,3 +65,10 @@ Each entry says where the sentence is, what the owner said (close to their words
 - Found: Layer0.max is called 54 times, Layer0.min 59 times and Layer0.compare 247 times from Layers 0-5 and later (Layer0Problems, Layer1..5 and their Problems files). Deleting max or min breaks the gate's compile, and the tests on lines 183-185 use them.
 - Options for the owner: (A) keep max and min in the code file but leave them out of the compare box, so later code still works; the page would need them to appear somewhere (their own small block, a tree change to decide) or the call links to them would have nowhere to land. (B) rewrite all the call sites to use compare or an if / else: large, risky. 
 - Status: open. Discuss with the owner before any edit.
+
+## 8b. Compare code, clarified: take out only the long max and min
+
+- Owner: keep max and min for int (like add, subtract and multiply, int is fine at Layer 0). Take out the long ones only. "Now we evolve": long arrives later.
+- Found (scratch compile, nothing in the repo changed): removing the long max and min from Layer0.java breaks 40 places: Layer0 2 (its own test line), Layer1 4, Layer1Problems 11, Layer2 4, Layer2Problems 9, Layer3 3, Layer3Problems 2, Layer4 3, Layer4Problems 1, Layer5 1. Layers 6-9 are fine.
+- Plan to discuss: the long max and min move to Layer 1, where the fixed-width story first needs a wider number (one small block, or inside an existing Layer 1 block), and the 40 call sites that pass a long are pointed at the Layer 1 version. Layer 0 keeps compare (long, so it takes int and long), int max and int min, and its own test changes to int values.
+- Status: open, edit after all comments are in; the gate must pass after.

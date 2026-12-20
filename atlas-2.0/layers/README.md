@@ -1,3 +1,4 @@
+<!-- V2 · 2026-12-20 17:37 CST -->
 # The Axioms and the Layers
 
 One book, built from the tree (`data/ideas.csv`, `data/placements.csv`): the 24 axioms first, then every block one layer above
@@ -16,6 +17,7 @@ Every file ends with `selfCheck()`.
     python3 -I layers/gate.py --progress BR   the gate, and rewrite progress.csv (BR names the branch)
     python3 -I layers/build.py --out FILE     the page: one self-contained HTML file (views/ is not committed)
     python3 -I layers/build.py --split        an index page plus one page per layer, beside FILE
+    python3 -I layers/book.py --out-dir DIR [--layers 0,1] [--record]   the book: an EPUB and a PDF, all layers or a part
 
 The page needs no network. Past 12 MB (`SPLIT_AT` in build.py) build.py splits it on its own: the index keeps the
 title and the contents, each layer gets FILE's stem plus `-L<n>.html`, and every link between the pages is relative.
@@ -25,5 +27,16 @@ The page uses the full screen width. Every axiom and block is a box and every pr
 fill the width. An axiom's code is open; every other code box folds. Each code box has a Copy button, and Expand all
 and Collapse all sit on the page, on every layer, on every section and on every group of problems. Click a heading to
 fold it. Light colours by default, one hue per layer, and a Dark button.
+
+Each axiom and block carries a **Fact** box (gold: depends on the language or the machine, keep it in memory), a **Logic** box
+(blue: holds in any language, so it can be derived) and a **Story** (how people came to need it; it folds on the page). Each
+axiom and block box has its own soft tint. In `text/layer-N.md` they are paragraphs that start `**Fact (Java).**`,
+`**Logic: ...**` and `**How people came to need it.**`.
+
+`book.py` builds the same layers as an EPUB 3 (own packager, checked with epubcheck) and a PDF (Chrome, 6 by 9 inches, with
+bookmarks), from the same fragments as the page. Folds become plain sections and the long Used-by lists keep their first
+links and then say how many more. Every file starts with its version and a timestamp, and the name carries the date and the
+version (`Atlas-2.0_Axioms-and-Layers_L0-L1_2026-12-20_V1.epub`). `--record` adds a row to `book-versions.csv`.
+`review-comments.md` keeps the owner's comments on the text and what was done for each.
 
 `progress.csv` says where the work stands, so the next session resumes from it.

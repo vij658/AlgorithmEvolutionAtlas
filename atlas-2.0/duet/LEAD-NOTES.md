@@ -1,3 +1,4 @@
+<!-- V2 · 2026-12-20 17:37 CST -->
 # Notes from the lead
 
 The lead (the supervising Claude session) writes here. Duet reads it; Duet never edits it.
@@ -74,3 +75,10 @@ Nine helper agents worked for six minutes in their own worktrees. Kept: four Roa
 - Expand all and Collapse all: page, each layer, each section (axioms or blocks, and the problems that stand on it), each group of problems. Expand all opens everything under it; Collapse all closes the code boxes. A heading folds on click.
 - One page up to 12 MB (SPLIT_AT), so the default build is the single page. Tested in headless Chrome at phone and desktop widths: no script errors, no sideways scroll, copy gives the exact code.
 - No ideas, data or Java changed. The gate was not rerun (nothing it reads changed); premium and lock checks pass.
+
+## 2026-12-20: the axioms and Layer 1 reworded; the first EPUB and PDF (book V1)
+
+- The owner's review comments (`layers/review-comments.md`, V11) are applied to Layer 0 and Layer 1 only: the model card, the compare axiom as a plain if and else, the Rhind doubling and the Ariane 5 story in numbers, Fact and Logic boxes, a story on every axiom, a tint per box.
+- One tree change, through `walk.py apply --lead`: the long larger and smaller moved from Layer 0 to the accumulator block in Layer 1, so I-L0025 now needs compare. 41 call sites in Layers 1 to 5 follow. The gate passes with 0 errors.
+- Do not edit `layers/text/layer-0.md`, `layers/text/layer-1.md` or the Layer 0 and Layer 1 Java; the owner is still reviewing them. Do not rebuild the page or the book; the owner says when.
+- `layers/book.py` is the book builder. Duet jobs do not run it and do not touch `layers/book-versions.csv`.

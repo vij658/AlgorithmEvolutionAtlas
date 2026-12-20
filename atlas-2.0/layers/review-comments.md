@@ -1,4 +1,4 @@
-V8 · 2026-12-20 17:08 CST
+V9 · 2026-12-20 17:10 CST
 
 # Review comments on the layers book
 
@@ -79,3 +79,10 @@ Each entry says where the sentence is, what the owner said (close to their words
 - Owner: too vague; one more than the largest becomes the smallest (make that concrete).
 - Shown to the owner (not yet in the text): a tiny worked example, Integer.MAX_VALUE + 1 gives Integer.MIN_VALUE, as the first sentence of the wrap-round limit.
 - Status: open, edit after all comments are in.
+
+## 10. Mark facts and logic apart
+
+- Where: `layers/text/layer-0.md` I-L0006 "Why it cannot be taken apart" ("a fact about the box the number lives in"), and the idea in general.
+- Owner: highlight facts, and highlight logic. Facts change with the language (a Java int is 32 bits; another language differs), the logic stays the same. He will think on it, but wants it for now.
+- Shown to the owner (not yet in the text): a Fact tag (language-bound, names the language) and a Logic tag (holds in any language) on the lines of each axiom, in the text and on the page.
+- Status: open, design to settle with the owner after all comments are in; do not build before that.

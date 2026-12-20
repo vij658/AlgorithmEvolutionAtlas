@@ -1,4 +1,4 @@
-V1 · 2026-12-20 16:21 CST
+V2 · 2026-12-20 16:50 CST
 
 # Review comments on the layers book
 
@@ -27,3 +27,12 @@ Each entry says where the sentence is, what the owner said (close to their words
   - Say once, at the top of Layer 0, what level an axiom lives at: a coding axiom is an operation the code can use without opening it up. How many moves the hardware makes inside may be several, and does not matter for the book.
   - Then the cost line says "counted as one step in the code", and every "single step" sentence on the lines above is reworded to match, with "fundamental" where the owner asked.
   - The "Breaks when" line (comment 2) then names the real limits with one small example each: a number that wraps round at a fixed width, a fraction that is only close (0.1 plus 0.2), and a number wider than a word that needs several steps.
+
+## 4. Multiply: show the six sevens as different groups
+
+- Where: `layers/text/layer-0.md` line 48, the axiom "multiply": "six groups of seven are forty-two".
+- Owner: Show it as 7 plus 7 plus 7 and so on, with an index i so it is clear the sevens are different groups. Numbering from 0 to 5.
+- Shown to the owner (not yet in the text): 7 with subscripts 0 to 5 added together makes 42, each subscripted 7 a different group of the same size; `6 * 7` asks for the same sum in one expression, counted as one step.
+- Owner so far: fine. Reviewing as he goes.
+- Open: whether add gets the same different-groups picture (3 apples and 4 apples).
+- Status: open, edit after all comments are in.

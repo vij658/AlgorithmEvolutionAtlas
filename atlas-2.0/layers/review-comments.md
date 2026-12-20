@@ -1,4 +1,4 @@
-V2 · 2026-12-20 16:50 CST
+V3 · 2026-12-20 16:52 CST
 
 # Review comments on the layers book
 
@@ -36,3 +36,16 @@ Each entry says where the sentence is, what the owner said (close to their words
 - Owner so far: fine. Reviewing as he goes.
 - Open: whether add gets the same different-groups picture (3 apples and 4 apples).
 - Status: open, edit after all comments are in.
+
+## 5. Rhind doubling: too vague, say it in math
+
+- Where: `layers/text/layer-0.md` line 52, multiply, "How people came to need it": the Rhind papyrus multiplies by doubling.
+- Owner: Too vague. Explain with math or in simple English. Then: show it in math instead of words (6 times 7: doublings 7, 14, 28; six is 2 plus 4; add 14 and 28 to get 42; the scribe doubled, picked the doublings that make the multiplier, added them; comes back on layer 1 as binary doubling).
+- Shown to the owner (not yet in the text): 7x1=7, 7x2=14, 7x4=28; 6 = 2 + 4 so 6x7 = 14 + 28 = 42; in general the multiplier written as a sum of powers of 2, product = sum of the matching doublings.
+- Status: open, edit after all comments are in.
+
+## 6. "Used by" lines need collapse and expand
+
+- Where: the page, the "Used by" line at the foot of each block (build.py, not the text).
+- Owner: "Used by" needs a collapse and expand.
+- Status: open, a page change (the long lists fold; Expand all / Collapse all cover them). Do after all comments are in.

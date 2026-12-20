@@ -1,4 +1,4 @@
-V5 · 2026-12-20 16:56 CST
+V6 · 2026-12-20 17:00 CST
 
 # Review comments on the layers book
 
@@ -57,3 +57,11 @@ Each entry says where the sentence is, what the owner said (close to their words
 - Owner: Needs to talk about a simple if else here.
 - Shown to the owner (not yet in the text): the same decision as if (a < b) ... else if (a == b) ... else ..., and max / min as one if / else each.
 - Status: open, edit after all comments are in.
+
+## 8. Compare code: show a plain if / else, drop max and min from the box
+
+- Where: `layers/java/Layer0.java` lines 34-39, block I-L0005 compare (shown as the block's code).
+- Owner: Show if (a < b) print a is smaller, else print b is smaller; keep the rest as is; remove the long max and min (and, in the pasted code, the int ones); focus on compare, the base of much Java coding (compare returns -1, 0, 1).
+- Found: Layer0.max is called 54 times, Layer0.min 59 times and Layer0.compare 247 times from Layers 0-5 and later (Layer0Problems, Layer1..5 and their Problems files). Deleting max or min breaks the gate's compile, and the tests on lines 183-185 use them.
+- Options for the owner: (A) keep max and min in the code file but leave them out of the compare box, so later code still works; the page would need them to appear somewhere (their own small block, a tree change to decide) or the call links to them would have nowhere to land. (B) rewrite all the call sites to use compare or an if / else: large, risky. 
+- Status: open. Discuss with the owner before any edit.

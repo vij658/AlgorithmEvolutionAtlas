@@ -1,4 +1,4 @@
-<!-- V7 · 2026-12-22 10:24 CST -->
+<!-- V8 · 2026-12-22 15:11 CST -->
 # Lead notes
 
 Written by the lead (Claude in chat) for the lead's next session and for the owner. Duet does not edit this file.
@@ -7,7 +7,7 @@ Written by the lead (Claude in chat) for the lead's next session and for the own
 
 1. `git fetch origin`, read the report in `duet/reports/` on the branch (Doubts first).
 2. `git merge --no-ff origin/duet-aws-KEY-...` onto `atlas-2-0`. `.gitattributes` merges the append-only data files without conflict.
-3. `python3 -I tools/awsatlas.py check` must print `CHECK PASSED`; a duplicate id after a merge shows up there.
+3. `python3 -I tools/awsatlas.py check` must print `CHECK PASSED`; a duplicate id after a merge shows up there. Then `python3 -I duet/lead-tools/overlap.py` (from inside this folder; it finds the repository itself, so any folder works with the full path) must print `OVERLAP PASSED`: no run of eight words shared with the owner's course material in `aws/keep-local/` (rule 2). A listed run is a place to read, not proof of copying: a law or a definition has one wording. It first ran at 15:11 on 2026-12-22 over 203 pages and the data files and passed.
 4. Act on the Doubts: attach `link` lines from S1 to axioms, flip an axiom from `draft` to `ok` only when its Facts are `ok` (or its referee passes) and its statement is right, review each new block from W1 (`status` `draft` until reviewed), and answer each question.
 5. Update the board in `AGENTS.md` (status column) and push `atlas-2-0`.
 
@@ -49,8 +49,8 @@ Fifteen jobs are on the board. They own separate rows, files or ids, so branches
 
 The owner asked at 08:52 for a second chapter: the major architecture types, from a plain client and server to millions of users, with the layers and axioms that each step needs. It lives in this folder under the same rules.
 
-- **The plan** is `DESIGN-CH2.md` (V3). One invented product, Notes, is pushed up twelve rungs (`AR-00` to `AR-11`) by seven forces: load, data, availability, failure, distance, change and cost. Every figure is an assumption of that model, never an AWS fact. A second table maps 24 architecture types (`AF-01` to `AF-24`). Eighty of the 90 blocks stand on a rung; ten stand beside it.
-- **The pieces.** Data: `data/rungs.csv`, `data/families.csv`, drills `DR-300` to `DR-327` (`DR-328` to `DR-349` are reserved for C5). Pages: `text/rung-AR-NN.md`, with `AR-00` and `AR-01` as the model pages. Referee: `ArLadder`, 165 checks; the hand-derived figures in its header win over any page. The checker V9 enforces the rung and type rules and the page rules. `python3 -I tools/awsatlas.py show AR-02` prints a rung with its blocks.
+- **The plan** is `DESIGN-CH2.md` (V4). One invented product, Notes, is pushed up twelve rungs (`AR-00` to `AR-11`) by seven forces: load, data, availability, failure, distance, change and cost. Every figure is an assumption of that model, never an AWS fact. A second table maps 24 architecture types (`AF-01` to `AF-24`). Eighty of the 90 blocks stand on a rung; ten stand beside it.
+- **The pieces.** Data: `data/rungs.csv`, `data/families.csv`, drills `DR-300` to `DR-327` (`DR-328` to `DR-349` are reserved for C5). Pages: `text/rung-AR-NN.md`, with `AR-00` and `AR-01` as the model pages. Referee: `ArLadder`, 229 checks for rungs 00 to 11; the hand-derived figures in its header win over any page. The checker V9 enforces the rung and type rules and the page rules. `python3 -I tools/awsatlas.py show AR-02` prints a rung with its blocks.
 - **The seats.** C1 (`AR-02` to `AR-04`), C2 (`AR-05` to `AR-07`) and C3 (`AR-08` to `AR-11`) write pages by `duet/RUNG-PAGES_2026-12-22_V1.md`. C4 is a blind second reader and writes `duet/verify/C4-ladder-read.md`. C5 (after C1 to C3) writes the drills for the `proposed:` lines and `duet/verify/C5-numbers.md`. All five are on the board and first in item 6 of `LEAD-ORDERS.md`.
 
 - **The pictures.** `tools/awspics.py` draws a small picture for each of the 12 rungs and each of the 24 types; the reading edition shows them at the top of the boxes. The checker fails a picture that tags a block its rung does not add, or a type does not list. Details: hand-off V3, section 5.7.
@@ -61,4 +61,4 @@ The owner asked at 08:52 for a second chapter: the major architecture types, fro
 2. Read each new page whole and compare it with the picture of its rung in `tools/awspics.py`. Check every figure against the header of `referee/ArLadder.java`. Smooth the first sentence of each section. The Referee line names `ArLadder` or says `none: cited`. A figure the header does not hold is derived by hand first, added to the referee, and only then kept.
 3. `python3 -I duet/lead-tools/ch2-status.py AR-NN=drafted` for each page folded. Never re-run the data generator to flip a status; it would overwrite hand edits.
 4. C4: act on every "differs" finding that is big. C5: fold the drills like data, replace each `proposed:` line in a page with its drill id, and read the number audit.
-5. `check`, leak scan, web-address count, commit exact paths, push `atlas-2-0`, mark the board row `done`, rebuild the reading edition.
+5. `check`, `overlap.py`, leak scan, web-address count, commit exact paths, push `atlas-2-0`, mark the board row `done`, rebuild the reading edition.

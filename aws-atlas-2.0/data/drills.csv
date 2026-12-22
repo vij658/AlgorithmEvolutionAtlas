@@ -1,4 +1,4 @@
-# V3 · 2026-12-21 21:15 CST
+# V4 · 2026-12-21 21:16 CST
 # V2 · 2026-12-21 18:42 CST
 drill_id,title,givens,expr,answer,unit,tolerance,axiom,note
 DR-001,Average requests per second,users=10000000;actions=20,users*actions/86400,2314.814815,req/s,0.0001,Q01,Twenty actions per user per day.
@@ -130,3 +130,13 @@ DR-057,Chance a read-then-conditional-write on a hot item succeeds first time,ra
 DR-058,Write attempts per success on that hot item,rate=50;window=0.04,exp(rate*window),7.389056099,attempts,0.0001,D07,"Each failed condition means read again and retry; it is safe because the write is conditional, but the hot key becomes the limit."
 DR-059,Matches left after typing three letters among two million terms,terms=2000000;letters=26;typed=3,terms/letters**typed,113.7915339,terms,0.0001,D08,"Assumes letters spread evenly, which real words do not: common starts hold far more, so a prefix index meets hot prefixes."
 DR-060,Time to list a folder of 25000 keys one page at a time,keys=25000;page=1000;ms=20,ceil(keys/page)*ms,500,ms,0.0001,Q01,"Each page names where the next one starts, so pages come one after another; listing time grows with the folder."
+DR-061,Comparisons to place one new score among ten million sorted scores,n=10000000,ceil(ln(n)/ln(2)),24,comparisons,0.0001,Q01,Halving the range each step finds the place in about 24 steps; a list that is not sorted would need a look at all ten million.
+DR-062,Memory for a leaderboard of ten million members,members=10000000;bytes=64,members*bytes/1000000000,0.64,GB,0.0001,Q01,"Sixty-four bytes per entry, links included, is invented; check that one machine holds it before you split the board."
+DR-063,Storage held by full copies of every version for 90 days,size=10;changes=30;days=90,size*changes*days/1000,27,GB,0.0001,Q01,"A 10 MB object changed 30 times a day; with full copies and no expiry for old versions, this grows without end."
+DR-064,Window in which two writes on different machines may be misordered,skew=250,2*skew,500,ms,0.0001,D03,"Each clock may be up to 250 ms off in either direction, so writes closer than this can carry timestamps in the wrong order."
+DR-065,Finish time of a setup plan with two parallel chains,net=3;db=12;app=8;deploy=4,"max(net+db,app)+deploy",19,minutes,0.0001,Q08,"Network then database runs beside the app servers; the deploy waits for both. The longest chain, not the total, sets the time."
+DR-066,Largest speed-up parallel steps can give that setup plan,net=3;db=12;app=8;deploy=4,"(net+db+app+deploy)/(max(net+db,app)+deploy)",1.421052632,times,0.0001,Q08,Total work is 27 minutes but the longest chain is 19; no number of workers finishes faster than that chain.
+DR-067,How far over its limit the newest range is when keys are dates,writes=52000;limit=5000,writes/limit,10.4,times,0.0001,D08,"All new writes carry today's date, so one range takes them all; hashing over 52 stores would give each 1000. Limit invented."
+DR-068,Weekly ranges an unaligned one-week query touches,days=7;range=7,ceil(days/range)+1,2,ranges,0.0001,D08,"A week that starts mid-range spans two weekly ranges, not one; hashing over 52 stores would make the same query ask all 52."
+DR-069,"Commit time when four followers answer in 2, 3, 4 and 40 ms",a=2;b=3;c=4;d=40,"min(max(a,b),max(a,c),max(a,d),max(b,c),max(b,d),max(c,d))",3,ms,0.0001,D05,"With five copies the leader needs two followers, so the second-fastest reply decides; the 40 ms copy does not slow the commit."
+DR-070,"Failures a six-copy log can survive, against five",n=6,n-(floor(n/2)+1),2,copies,0.0001,D05,"Six copies need four to agree, so they survive two failures, the same as five. An even count adds work, not tolerance."

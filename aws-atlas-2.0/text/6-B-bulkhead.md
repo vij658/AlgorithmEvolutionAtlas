@@ -1,11 +1,11 @@
-<!-- V5 · 2026-12-21 21:58 CST -->
+<!-- V6 · 2026-12-22 03:30 CST -->
 # B-bulkhead · Bulkhead
 
 Layer 6 · level 3 · lenses: rel · keep or derive: DERIVE
 
 ## The pressure
 
-One service has 100 workers and calls three dependencies, A, B and C, at 700 calls a second each. All is well while each call takes 50 ms: 700 × 0.05 = 35 workers per dependency, 105 in all. Then B slows to 5 s a call. Calls to B each hold a worker 100 times longer, the shared pool fills with them within a moment, and calls to A and C wait for a free worker too. One slow dependency has taken everything down.
+One service has 120 workers and calls three dependencies, A, B and C, at 700 calls a second each. All is well while each call takes 50 ms: 700 × 0.05 = 35 workers per dependency, 105 in all. Then B slows to 5 s a call. Calls to B each hold a worker 100 times longer, the shared pool fills with them within a moment, and calls to A and C wait for a free worker too. One slow dependency has taken everything down.
 
 ## The block
 

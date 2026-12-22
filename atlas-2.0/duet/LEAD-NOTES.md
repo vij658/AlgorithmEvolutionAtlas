@@ -1,4 +1,4 @@
-<!-- V19 · 2026-12-22 03:19 CST -->
+<!-- V20 · 2026-12-22 03:31 CST -->
 # Notes from the lead
 
 The lead (the supervising Claude session) writes here. Duet reads it; Duet never edits it.
@@ -142,3 +142,9 @@ Nine helper agents worked for six minutes in their own worktrees. Kept: four Roa
 - Three newcomer-reader seats are queued for the refill, after the six listed above: RD1 (layers 1 to 3, 34 pages), RD2 (layers 4 and 5, 24 pages) and RD3 (layers 6 to 8, 32 pages). Report only: each writes `duet/verify/RDn-reader.md` and says, page by page, where a first-time reader would stop (an unexplained term, a vague claim, a missing step, a picture that misleads, a cost or a break that does not fit the rule, a clash). The lead decides the fixes. Commit 86cd298; board V25 and orders V21 (item 6 names nine seats).
 - Scans that found nothing to fix: vague wording across the 90 block pages (every hit carries a figure or a source); the one open number doubt on the unique-ids page (already fixed); every block has at least one drill. Two blocks, B-request-response and B-thread-coordination, still have no design walkthrough placed on them; that stays open.
 - Duet check at 03:17: the same 205 branch names. The next full check is due 03:21.
+
+## 2026-12-22 03:31: technical read of the block pages, reading edition V22
+
+- I read the rule, cost, breaks-when and logic parts of all 90 block pages as a technical reviewer and recomputed every number in them. Most pages hold. Seven small corrections went in. B-hot-key-split now opens on a write-heavy counter (its rule is the write split, and the three designs that use it are counters). B-fan-out-read sends hot reads to a cache or copies, not to the split. B-append-only-log says to save the position after handling and cope with repeats. B-eviction-ttl says the refresh bound holds when one caller at a time rebuilds an entry. B-write-policy says write-back risks up to rate times interval, just before a flush. B-bulkhead has 120 workers so that the 105 needed fit. B-network-boundary no longer applies the IAM deny rule to network rule lists. DR-120's note says "at most".
+- Left as they are: DR-154 counts the chance that a write is followed within the lag by a write from the other Region (one side of each conflicting pair); the key-wrapping drill uses the 32-byte plain key, and a wrapped key is somewhat larger, but the ratio to the data still holds.
+- Reading edition V22 is built (90 blocks, 90 pages). The nine seats queued for the refill are unchanged; the three newcomer readers will read the corrected pages. Phone-width test of V21 at 390 px: no sideways overflow, nothing to fix.

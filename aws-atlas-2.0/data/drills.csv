@@ -1,4 +1,4 @@
-# V11 · 2026-12-22 00:27 CST
+# V12 · 2026-12-22 03:30 CST
 drill_id,title,givens,expr,answer,unit,tolerance,axiom,note
 DR-001,Average requests per second,users=10000000;actions=20,users*actions/86400,2314.814815,req/s,0.0001,Q01,Twenty actions per user per day.
 DR-002,Peak requests per second,users=10000000;actions=20;peak=3,users*actions/86400*peak,6944.444444,req/s,0.0001,Q01,Peak is three times the average.
@@ -43,7 +43,7 @@ DR-116,Writes lost when a replica half a second behind is promoted,rate=500;lag=
 DR-117,Availability of a service in series with a session store,a=99.9;b=99.99,a*b/100,99.89001,percent,0.0001,Q05,"Series parts multiply, so the pair is worse than either part alone."
 DR-118,Memory for two million sessions of 2 KB each,sessions=2000000;kb=2,sessions*kb/1000000,4,GB,0.0001,Q01,Decimal units; the sum is small enough that memory is not the constraint.
 DR-119,Callers that miss while one entry is rebuilt,rate=5000;rebuild=0.2,rate*rebuild,1000,callers,0.0001,Q03,Little's law counts everyone who asks during the rebuild. A guard lets one caller rebuild while the rest wait for it.
-DR-120,Writes at risk with write-back flushing every 5 seconds,rate=500;flush=5,rate*flush,2500,writes,0.0001,D04,A crash loses what the cache holds but has not yet flushed: the write rate times the flush interval.
+DR-120,Writes at risk with write-back flushing every 5 seconds,rate=500;flush=5,rate*flush,2500,writes,0.0001,D04,A crash loses what the cache holds but has not yet flushed: at most the write rate times the flush interval.
 DR-121,Share of keys that move when a tenth store joins a ring,stores=10,100/stores,10,percent,0.0001,D08,Only the slice the new store takes over moves. Hash-mod moves ninety percent in the same case (DR-022).
 DR-122,Lookups a second when each view reads 200 followed accounts,views=100000;follows=200,views*follows,20000000,lookups/s,0.0001,Q07,"Every view fans out to every account followed, so the read rate is the view rate times the fan-out."
 DR-123,Chance a view meets a slow call among 200,p=0.99;n=200,100*(1-p**n),86.60203251,percent,0.0001,Q07,"Each call is fast 99 times in 100, yet all 200 are fast together less than 14 times in 100."

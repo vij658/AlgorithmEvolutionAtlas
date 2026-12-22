@@ -1,4 +1,4 @@
-<!-- V6 · 2026-12-22 00:12 CST -->
+<!-- V7 · 2026-12-22 03:30 CST -->
 # B-network-boundary · Network boundary
 
 Layer 2 · level 1 · lenses: sec · keep or derive: KEEP
@@ -15,7 +15,7 @@ A database must be reachable by the application and by nobody else. On a network
 - a private address range of your own, cut into subnets: some with a route to the internet, some without
 - a rule set on each part, allow-only: traffic is refused unless a rule permits it, and rules name groups, not addresses, because addresses change
 - with three tiers, web, application and data, there are 6 ordered pairs, and only 2 should be allowed: web to application, and application to data
-- an explicit deny beats every allow (M04), so one rule can fence off what no other rule may open
+- a rule list that can deny as well as allow must say which wins; in IAM policies the deny wins (M04)
 - the data tier has no route to or from the internet at all
 
 **Cost.** Failures look like silence: a missing rule shows as a timeout, which is not told apart from a dead machine (D02). Reaching other services from a private subnet needs a gateway or an endpoint, and these are billed (M06).

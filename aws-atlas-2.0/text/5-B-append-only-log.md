@@ -1,4 +1,4 @@
-<!-- V5 · 2026-12-21 22:09 CST -->
+<!-- V6 · 2026-12-22 03:30 CST -->
 # B-append-only-log · Append-only log
 
 Layer 5 · level 1 · lenses: rel, perf · keep or derive: KEEP
@@ -20,7 +20,7 @@ A queue forgets a message once it is taken. That is a problem when billing and s
 
 **Cost.** Storage for the whole retention, where a queue frees space as it is read. A single log is one serial lane (Q08), so its throughput has a ceiling and big streams are split into several.
 
-**Breaks when.** A reader saves its position before it handles the record, and a crash loses it, or after, and a crash repeats it; either way the consumer must cope with repeats (D07). Order holds inside one lane only, never across lanes.
+**Breaks when.** A reader saves its position before it handles the record, and a crash loses the record; or after, and a crash repeats it. Saving after is the safe order, so the consumer must cope with repeats (D07). Order holds inside one lane only, never across lanes.
 
 **Unlocks.** B-ordering-keys, B-time-window and B-replicated-log.
 

@@ -1,11 +1,11 @@
-<!-- V5 · 2026-12-22 00:07 CST -->
+<!-- V6 · 2026-12-22 03:30 CST -->
 # B-hot-key-split · Splitting a hot key
 
 Layer 4 · level 4 · lenses: perf · keep or derive: DERIVE
 
 ## The pressure
 
-One account draws half of all the reads: 10,000 of 20,000 a second, and a store takes 1,000. Hash partitioning cannot help, since that key lives in one bucket however many buckets exist (D08). The half that is serial caps the whole at 1 ÷ 0.5 = 2 times what one store does (Q08), whether there are 10 stores or 100.
+One counter, a like count or a seats-left count, draws half of all the writes: 10,000 of 20,000 a second, and a store takes 1,000. Hash partitioning cannot help, since that key lives in one bucket however many buckets exist (D08). The half that is serial caps the whole at 1 ÷ 0.5 = 2 times what one store does (Q08), whether there are 10 stores or 100.
 
 ## The block
 

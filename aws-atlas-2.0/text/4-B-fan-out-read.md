@@ -1,4 +1,4 @@
-<!-- V5 · 2026-12-21 23:20 CST -->
+<!-- V6 · 2026-12-22 03:30 CST -->
 # B-fan-out-read · Fan-out on read
 
 Layer 4 · level 4 · lenses: perf · keep or derive: DERIVE
@@ -19,7 +19,7 @@ The opposite choice: store each post once under its author, and build a reader's
 
 **Cost.** Read latency is that of the slowest of 200 calls, and read load is 200 times the views. In return writes are cheap, there is no storm when a huge account posts, and the view is always fresh.
 
-**Breaks when.** The user follows thousands of accounts, so each view makes thousands of calls. Or most reads land on a few big accounts: these are hot keys (D08) and need B-hot-key-split or a cache in front.
+**Breaks when.** The user follows thousands of accounts, so each view makes thousands of calls. Or most reads land on a few big accounts: these are hot keys (D08), and a cache in front (B-cache-aside) or more copies of them (B-read-replica) takes the load.
 
 **Unlocks.** Nothing stands on it in the tree yet.
 

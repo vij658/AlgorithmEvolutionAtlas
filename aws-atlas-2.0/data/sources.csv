@@ -1,4 +1,4 @@
-# V15 · 2026-12-21 22:26 CST
+# V16 · 2026-12-21 22:29 CST
 source_id,kind,title,by,year,url,checked,as_of
 src-az-whitepaper,aws-official,AWS Fault Isolation Boundaries whitepaper: Availability Zones,AWS,,https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/availability-zones.html,yes,2026-12-15
 src-fault-iso-cp,aws-official,AWS Fault Isolation Boundaries whitepaper: Control planes and data planes,AWS,,https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/control-planes-and-data-planes.html,yes,2026-12-17
@@ -138,3 +138,7 @@ src-ddb-ttl,aws-official,DynamoDB Developer Guide: Time to Live (TTL),AWS,,https
 src-cloudfront-expiration,aws-official,CloudFront Developer Guide: managing how long content stays in the cache (expiration),AWS,,https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Expiration.html,yes,2026-12-21
 src-dax-concepts,aws-official,DynamoDB Developer Guide: DAX concepts,AWS,,https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.concepts.html,yes,2026-12-21
 src-elasticache-params,aws-official,ElastiCache User Guide: engine specific parameters,AWS,,https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/ParameterGroups.Engine.html,yes,2026-12-21
+src-aws-dr-options,aws-official,AWS whitepaper: Disaster recovery options in the cloud,AWS,,https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html,yes,2026-12-21
+src-ddb-transactions,aws-official,"DynamoDB Developer Guide: transactions, how it works",AWS,,https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/transaction-apis.html,yes,2026-12-21
+src-ddb-global-tables,aws-official,DynamoDB Developer Guide: how global tables work,AWS,,https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/V2globaltables_HowItWorks.html,yes,2026-12-21
+src-outbox-pg,aws-official,AWS Prescriptive Guidance: transactional outbox pattern,AWS,,https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html,yes,2026-12-21

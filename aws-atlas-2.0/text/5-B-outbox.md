@@ -1,4 +1,4 @@
-<!-- V3 · 2026-12-21 21:12 CST -->
+<!-- V4 · 2026-12-21 22:29 CST -->
 # B-outbox · Outbox
 
 Layer 5 · level 3 · lenses: rel · keep or derive: KEEP
@@ -27,7 +27,7 @@ An order service must save the order in its database and send an "order placed" 
 
 **Logic** (holds on any cloud, whatever the vendor). Replace an atomic step across two systems, which cannot be had cheaply, with an atomic step in one system and a delivery step that can be repeated. The outbox row is the promise that the message will be sent.
 
-**Fact** (AWS, dated). none yet.
+**Fact** (AWS, dated). F442: AWS Prescriptive Guidance presents the transactional outbox as the fix for dual writes, where a service updates its database and also sends a message, and the two can disagree. The event is written to an outbox table in the same database transaction; a separate process reads committed rows, sends them to a queue and deletes them once accepted. Standard SQS delivers at least once, so consumers should be idempotent. Change data capture, such as DynamoDB Streams, can replace the outbox table.
 
 **Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
 

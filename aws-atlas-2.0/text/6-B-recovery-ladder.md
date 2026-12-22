@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-21 20:46 CST -->
+<!-- V3 · 2026-12-21 22:29 CST -->
 # B-recovery-ladder · The recovery ladder
 
 Layer 6 · level 6 · lenses: rel, cost · keep or derive: KEEP
@@ -28,7 +28,7 @@ With the objectives written down, the question is how much to spend. There is no
 
 **Logic** (holds on any cloud, whatever the vendor). Recovery time falls as spending rises, in steps rather than smoothly, and the two objectives say where to stop climbing. Money buys time on the first rung and readiness on the last.
 
-**Fact** (AWS, dated). none yet.
+**Fact** (AWS, dated). F438: AWS's disaster recovery paper describes four strategies. Backup and restore holds backups and rebuilds infrastructure after the event. Pilot light replicates data continuously and has core infrastructure in place, but application servers are off until failover. Warm standby runs a scaled-down working copy that takes reduced traffic at once and is then scaled up. Multi-site active/active serves traffic from several Regions, so there is no failover step. For the loss of one data center, backup and restore may be enough; for a Region, consider the other three. F439: The same paper says that for the strongest resilience a failover should use only data plane operations, because data planes usually carry higher availability goals than control planes. It counts Route 53 health checks and Application Recovery Controller routing controls as data plane, and changing weighted routing, Global Accelerator traffic dials, Auto Scaling or restoring from AWS Backup as control plane. It stresses regular tests of the recovery plan, backups included.
 
 **Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
 

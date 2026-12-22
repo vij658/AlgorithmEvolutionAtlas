@@ -1,4 +1,4 @@
-<!-- V3 · 2026-12-21 21:12 CST -->
+<!-- V4 · 2026-12-21 22:29 CST -->
 # B-atomic-commit · Atomic commit across stores
 
 Layer 7 · level 4 · lenses: rel · keep or derive: KEEP
@@ -27,7 +27,7 @@ Move 100 from an account in one store to an account in another. Either both chan
 
 **Logic** (holds on any cloud, whatever the vendor). Because silence cannot say what the others did (D02), a store that has said yes can no longer decide alone. The prepared state is that promise, and it is why commit across machines costs locks and a coordinator that must itself survive.
 
-**Fact** (AWS, dated). none yet.
+**Fact** (AWS, dated). F440: DynamoDB's TransactWriteItems groups up to 100 write actions on up to 100 distinct items, in one or more tables of one account and Region, into a single all-or-nothing request of at most 4 MB. No two actions may target the same item. A client token makes a repeat idempotent for 10 minutes after the request finishes. Each item costs two underlying writes, prepare and commit, even if the transaction is cancelled. The page rates single-item operations and transactions as serializable against each other.
 
 **Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
 

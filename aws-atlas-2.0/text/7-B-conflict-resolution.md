@@ -1,4 +1,4 @@
-<!-- V5 · 2026-12-21 22:09 CST -->
+<!-- V7 · 2026-12-21 22:29 CST -->
 # B-conflict-resolution · Conflict resolution
 
 Layer 7 · level 1 · lenses: rel · keep or derive: DERIVE
@@ -27,13 +27,13 @@ Two Regions both accept writes to one item, a profile's display name or a counte
 
 **Logic** (holds on any cloud, whatever the vendor). If the operations commute, the order does not matter and no conflict exists. If they do not, some information is dropped by any rule, and the design chooses which.
 
-**Fact** (AWS, dated). none yet. Look up the rule the service uses; do not assume it.
+**Fact** (AWS, dated). F441: DynamoDB global tables in the default multi-Region eventual-consistency mode replicate writes between Regions asynchronously and settle concurrent updates to an item by last writer wins. The strong-consistency mode copies each item change to at least one other Region before it answers a write as successful, and offers strongly consistent reads across Regions, at the price of cross-Region latency.
 
 **Story** `[label: documented]` `[src: src-dynamo-2007, src-crdt-shapiro]`. The Dynamo paper reasoned that a shopping cart must accept updates even while servers fail, so it let writes succeed anywhere and merged divergent versions when they were read, using vector clocks to see which versions descend from which (F302, F422). Shapiro, Preguica, Baquero and Zawirski later argued that settling concurrent updates by ad hoc rules is fragile, citing anomalies in the Amazon shopping cart, and aimed for strong eventual consistency: replicas that have received the same updates end in equal state, with no rollback and no consensus (F534). Their convergence test is that states only move upward and a merge takes the least upper bound, or that concurrent operations commute (F535).
 
 ## On AWS
 
-Pointers only: Amazon DynamoDB global tables accept writes in several Regions; the documentation names how they settle two writes to one item. Read it before you rely on writes in two Regions to the same item.
+Pointers only: Amazon DynamoDB global tables accept writes in several Regions, and F441 names how they settle two writes to one item; read it before you rely on that.
 
 ## In numbers
 

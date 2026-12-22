@@ -1,4 +1,4 @@
-<!-- V5 · 2026-12-22 00:14 CST -->
+<!-- V6 · 2026-12-22 12:05 CST -->
 # B-delayed-work · Delayed and scheduled work
 
 Layer 5 · level 2 · lenses: ops · keep or derive: DERIVE
@@ -17,7 +17,7 @@ Close an unpaid order after 30 minutes. Send a reminder in a day. Run the report
 - the consumer must cope with doing it twice and with doing it late, because two schedulers can both think it is due (D03)
 - spread the load: 1,000,000 timers all due at 02:00:00 against workers that take 2,000 a second would need 500 s; spread over 10 minutes they come at 1,667 a second, and fit
 
-**Cost.** Precision. A timer fires about on time, after the scheduler's scan interval plus the wait in the queue. And durable storage for everything pending.
+**Cost.** Precision. A timer fires late: the scheduler's scan interval plus the wait in the queue, and the wait grows with the interval, because each scan hands over a whole interval's timers at once. And durable storage for everything pending.
 
 **Breaks when.** Everything is due at the same instant, as at midnight. Or the clock is the local one: on the night the clocks go forward 02:30 never happens, and on the night they go back 01:30 happens twice. Store due times in a universal time and convert only to show them.
 
@@ -41,4 +41,4 @@ Drain time at once = 1,000,000 ÷ 2,000 = 500 s. DR-139: spread over 10 minutes 
 
 ## Referee
 
-D03Clocks runs four processes with drifting clocks and checks that logical and vector clocks respect cause and effect, found from messages and not from clocks, while raw timestamps misorder events (D03).
+BkDelayedWork confirms the drain: all due at once, 500 s; spread over w seconds with w under 500, the last timer is 500 - w late; over 600 seconds nothing waits, even with random due times (the busiest second carries 1,774). It adds what the scan costs: a scheduler waking every 60 s at this load hands over 100,000 timers at once, so every timer is 50 to 60 s late, 55 on average, and half that if it wakes every 30 s; handing the newest first keeps the mean and stretches the worst to 110 s. It checks the clock nights with Chicago's 2026 rules: 02:30 on 8 March does not exist, 01:30 on 1 November happens twice, and a daily 02:30 job fixed in universal time reads 03:30 for 238 days. D03Clocks runs four processes with drifting clocks and checks that logical and vector clocks respect cause and effect, found from messages and not from clocks, while raw timestamps misorder events (D03).

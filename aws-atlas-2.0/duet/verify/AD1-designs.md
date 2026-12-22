@@ -1,9 +1,9 @@
-<!-- V1 · 2026-12-22 00:01 CST -->
+<!-- V2 · 2026-12-22 00:02 CST -->
 # AD1: second reader for the design walkthroughs DS-001 to DS-034
 
 Each page was read in text/; every worked number was recomputed with python3 and every block in a Block line was held against the Rule on its block page. No page was changed. Fact lines were not checked here (other seats do that).
 
-Pages with a verdict so far: 7 of 34.
+Pages with a verdict so far: 15 of 34.
 
 | page | numbers checked | verdict | what differs | the python line or one line on why |
 |---|---|---|---|---|
@@ -14,5 +14,13 @@ Pages with a verdict so far: 7 of 34.
 | DS-005 | 13 | ok | none | `python3 -c "print(2e7*40/86400*3*1.5, 8e8*200/1e9*365/1000, 5e6/(5e4*.7), 16*8e8/1e9, 5e6/143, 5e6/5)"` |
 | DS-006 | 11 | ok | none | `python3 -c "print(3e7/3600, .05*3e7/3600, 417*600/100/60, 3e6/3600*86400*16/1e9)"` |
 | DS-007 | 10 | ok | none; the 8-byte hash collision chance among a billion addresses is about 3 percent for at least one pair, so "tiny" holds per page, not per pass | `python3 -c "print(1e9/864000*2, 1e9*1e5/1e12, 2e9/(365*86400), 1e10/864000, 1e6/86400, 1e18/2**65)"` |
+| DS-008 | 11 | fix | Step 4 counts 37 one-character prefixes but 1,296 two-character ones; 1,296 is 36 x 36, so one alphabet gives either 36 and 1,296 or 37 and 1,369 | `python3 -c "import math; print(math.ceil(math.log(3e8)/math.log(100)), 20000/3500, 36**2, 37**2, 20000*.05)"` |
+| DS-009 | 15 | ok | none | `python3 -c "print(2e6*5e6/1e12, 3600*12/8/1000*1e5/1000, 5e6*3600/8/1e9*2e7/1e6, 1000*5*2/24, 540e3*.02, 45e6*.02)"` |
+| DS-010 | 9 | ok | none | `python3 -c "print(5e6*10/1e6, 5e6*5000*500/1e12, 5e6*50/86400*3, 10e9/4e6, 15e6/60)"` |
+| DS-011 | 13 | ok | none | `python3 -c "print(5e6/86400*3, 5e6*3*365/1e6, 5e8/86400*3*.05, 5e6/86400*150*3, 5475e3*.02, 5475e3*.004)"` |
+| DS-012 | 8 | ok | none | `python3 -c "print(3e5/4, 3e5*50/1e6, 1e6/86400*5, 3e5*58, 75000/7000)"` |
+| DS-013 | 7 | ok | none | `python3 -c "print(700*86400, 60.48e6*1000/1e9, 2000*.3, 2000*3, 60.5e6*100/1e9)"` |
+| DS-014 | 7 | ok | none | `python3 -c "print(2**41/1000/86400/365.25, 2**10, 2**12*1000, 1e6/1000/10/4096, 1e6/100)"` |
+| DS-015 | 10 | ok | none | `python3 -c "print(5e4*200/10, 16e6*86400/1e12*15, 1e6/7e4, 1e7*8640*365*16/1e12, 1e7*1440*365*16/1e12, 30*.001/.01)"` |
 
-counts: ok 6, fix 0, misuse 1, weak 0, unread 0
+counts: ok 13, fix 1, misuse 1, weak 0, unread 0

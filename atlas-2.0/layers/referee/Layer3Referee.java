@@ -512,5 +512,306 @@ public class Layer3Referee {
         }
     }
 
+    // ---- chunk 2: 25 problems, Layer3Problems.java from line 121 (problem 125) to problem 404
+    // 125 Valid Palindrome: keep letters and digits in lower case, compare with the reverse
+    static void p125() {
+        for (int t = 0; t < 500; t++) {
+            String s;
+            if (t % 3 == 0) { String h = rs(ri(0, 8), "abAB0 1,.:"); s = h + rs(0, 1, "xX ") + new StringBuilder(h).reverse(); }
+            else s = rs(ri(1, 20), t % 2 == 0 ? "aA b,0" : " ,.:;!?");
+            StringBuilder c = new StringBuilder(); for (char ch : s.toCharArray()) if (Character.isLetterOrDigit(ch)) c.append(Character.toLowerCase(ch));
+            same(c.toString().equals(c.reverse().toString()), Layer3Problems.lc125ValidPalindrome(s), s);
+        }
+    }
+
+    // 135 Candy: start everyone at one and raise any child who outranks a neighbour without more sweets, until nothing changes
+    static void p135() {
+        for (int t = 0; t < 500; t++) {
+            int[] r = ia(ri(1, 25), 0, t % 3 == 0 ? 2 : 20);
+            int[] c = new int[r.length]; Arrays.fill(c, 1);
+            boolean changed = true;
+            while (changed) { changed = false; for (int i = 0; i < r.length; i++) { if (i > 0 && r[i] > r[i - 1] && c[i] <= c[i - 1]) { c[i] = c[i - 1] + 1; changed = true; } if (i + 1 < r.length && r[i] > r[i + 1] && c[i] <= c[i + 1]) { c[i] = c[i + 1] + 1; changed = true; } } }
+            long e = 0; for (int v : c) e += v;
+            same(e, Layer3Problems.lc135Candy(copy(r)), r);
+        }
+    }
+
+    // 136 Single Number: count each value
+    static void p136() {
+        for (int t = 0; t < 500; t++) {
+            int[] d = distinct(ri(1, 15), -1000, 1000); int[] a = new int[2 * d.length - 1];
+            for (int i = 0; i < d.length; i++) { a[2 * i] = d[i]; if (i > 0) a[2 * i - 1] = d[i]; }
+            shuffle(a);
+            Map<Integer, Integer> cnt = new HashMap<>(); for (int v : a) cnt.merge(v, 1, Integer::sum);
+            int e = 0; for (Map.Entry<Integer, Integer> x : cnt.entrySet()) if (x.getValue() == 1) e = x.getKey();
+            same(e, Layer3Problems.lc136SingleNumber(copy(a)), a);
+        }
+    }
+
+    // 141 Linked List Cycle: a list built with or without a back link; the answer is known from how it was built
+    static void p141() {
+        for (int t = 0; t < 500; t++) {
+            int n = ri(0, 20); int pos = n == 0 || rb() ? -1 : ri(0, n - 1);
+            Layer1.ListNode[] ns = new Layer1.ListNode[n];
+            for (int i = 0; i < n; i++) ns[i] = new Layer1.ListNode(ri(-5, 5));
+            for (int i = 0; i + 1 < n; i++) ns[i].next = ns[i + 1];
+            if (pos >= 0) ns[n - 1].next = ns[pos];
+            same(pos >= 0, Layer3Problems.lc141LinkedListCycle(n == 0 ? null : ns[0]), n, pos);
+        }
+    }
+
+    // 150 Evaluate Reverse Polish Notation: a random expression tree written in postfix, evaluated by recursion on the tree
+    static long tree150(List<String> out, int depth) {
+        if (depth == 0 || rnd.nextInt(3) == 0) { int v = ri(-20, 20); out.add(String.valueOf(v)); return v; }
+        List<String> l = new ArrayList<>(), r = new ArrayList<>();
+        long a = tree150(l, depth - 1), b = tree150(r, depth - 1);
+        String op = "+-*/".charAt(ri(0, 3)) + "";
+        if (op.equals("/") && b == 0) op = "+";
+        if (op.equals("*") && Math.abs(a * b) > 100000) op = "-";
+        out.addAll(l); out.addAll(r); out.add(op);
+        switch (op) { case "+": return a + b; case "-": return a - b; case "*": return a * b; default: return a / b; }
+    }
+    static void p150() {
+        for (int t = 0; t < 500; t++) {
+            List<String> tok = new ArrayList<>(); long e = tree150(tok, ri(0, 5));
+            String[] a = tok.toArray(new String[0]);
+            same(e, Layer3Problems.lc150EvaluateReversePolishNotation(a.clone()), (Object) a);
+        }
+    }
+
+    // 155 Min Stack: random pushes and pops against a plain list and a scan for the smallest
+    static void p155() {
+        for (int t = 0; t < 200; t++) {
+            Layer3.MinStack s = Layer3Problems.lc155MinStack(); List<Integer> ref = new ArrayList<>(); List<String> log = new ArrayList<>();
+            for (int k = 0; k < 60; k++) {
+                int op = ref.isEmpty() ? 0 : ri(0, 3);
+                if (op == 0) { int x = t % 4 == 0 ? rnd.nextInt() : ri(-10, 10); s.push(x); ref.add(x); log.add("push " + x); }
+                else if (op == 1) { int e = ref.remove(ref.size() - 1); log.add("pop"); same(e, s.pop(), log); }
+                else if (op == 2) { log.add("top"); same(ref.get(ref.size() - 1), s.top(), log); }
+                else { log.add("min"); same(Collections.min(ref), s.min(), log); }
+            }
+        }
+    }
+
+    // 162 Find Peak Element: the place returned must beat both neighbours (outside the row counts as minus infinity)
+    static void p162() {
+        for (int t = 0; t < 500; t++) {
+            int n = ri(1, 30); int[] a = new int[n]; a[0] = ri(-20, 20);
+            for (int i = 1; i < n; i++) { int v; do v = ri(-20, 20); while (v == a[i - 1]); a[i] = v; }
+            int p = Layer3Problems.lc162FindPeakElement(copy(a));
+            check(p >= 0 && p < n && (p == 0 || a[p] > a[p - 1]) && (p == n - 1 || a[p] > a[p + 1]), "input", a, "got", p);
+        }
+    }
+
+    // 169 Majority Element: count each value
+    static void p169() {
+        for (int t = 0; t < 500; t++) {
+            int n = ri(1, 30), m = ri(-50, 50), k = ri(n / 2 + 1, n);
+            int[] a = new int[n]; for (int i = 0; i < n; i++) a[i] = i < k ? m : ri(-50, 50); shuffle(a);
+            Map<Integer, Integer> cnt = new HashMap<>(); for (int v : a) cnt.merge(v, 1, Integer::sum);
+            int e = 0; for (Map.Entry<Integer, Integer> x : cnt.entrySet()) if (x.getValue() * 2 > n) e = x.getKey();
+            same(e, Layer3Problems.lc169MajorityElement(copy(a)), a);
+        }
+    }
+
+    // 179 Largest Number: every ordering, joined; the largest string wins; a string of zeros is "0"
+    static String best179;
+    static void perm179(String[] s, int k) {
+        if (k == s.length) { String j = String.join("", s); if (best179 == null || j.compareTo(best179) > 0) best179 = j; return; }
+        for (int i = k; i < s.length; i++) { String x = s[k]; s[k] = s[i]; s[i] = x; perm179(s, k + 1); x = s[k]; s[k] = s[i]; s[i] = x; }
+    }
+    static void p179() {
+        for (int t = 0; t < 400; t++) {
+            int[] a = t % 6 == 0 ? ia(ri(1, 5), 0, 0) : ia(ri(1, 6), 0, t % 2 == 0 ? 1000 : 99);
+            if (t % 5 == 1) a[0] = 1000000000;
+            String[] s = new String[a.length]; for (int i = 0; i < a.length; i++) s[i] = String.valueOf(a[i]);
+            best179 = null; perm179(s, 0);
+            String e = best179.charAt(0) == '0' ? "0" : best179;
+            same(e, Layer3Problems.lc179LargestNumber(copy(a)), a);
+        }
+    }
+
+    // 204 Count Primes: trial division for every number below n
+    static void p204() {
+        int count = 0;
+        for (int n = 0; n <= 4000; n++) {
+            same(count, Layer3Problems.lc204CountPrimes(n), n);
+            boolean pr = n >= 2; for (int d = 2; d * d <= n && pr; d++) if (n % d == 0) pr = false;
+            if (pr) count++;
+        }
+        same(348513, Layer3Problems.lc204CountPrimes(5000000), 5000000);   // the known count of primes below five million
+        same(78498, Layer3Problems.lc204CountPrimes(1000000), 1000000);
+    }
+
+    // 206 Reverse Linked List: the values read backwards
+    static void p206() {
+        for (int t = 0; t < 400; t++) {
+            int[] a = ia(ri(0, 25), -100, 100); int[] e = new int[a.length]; for (int i = 0; i < a.length; i++) e[i] = a[a.length - 1 - i];
+            same(e, vals(Layer3Problems.lc206ReverseLinkedList(node(a))), a);
+        }
+    }
+
+    // 211 Design Add and Search Words Data Structure: compare the pattern with every stored word, letter by letter
+    static void p211() {
+        for (int t = 0; t < 300; t++) {
+            String[] ws = rsa(ri(0, 10), 1, 5, "abc"); Layer2.Trie tr = new Layer2.Trie(); for (String w : ws) tr.insert(w);
+            for (int q = 0; q < 10; q++) {
+                String p = rs(ri(1, 5), q % 2 == 0 ? "ab." : "abc..");
+                boolean e = false;
+                for (String w : ws) { if (w.length() != p.length()) continue; boolean ok = true; for (int i = 0; i < w.length(); i++) if (p.charAt(i) != '.' && p.charAt(i) != w.charAt(i)) ok = false; if (ok) e = true; }
+                same(e, Layer3Problems.lc211DesignAddAndSearchWordsDataStructure(tr, p), ws, p);
+            }
+        }
+    }
+
+    // 217 Contains Duplicate: compare every pair
+    static void p217() {
+        for (int t = 0; t < 500; t++) {
+            int[] a = t % 2 == 0 ? distinct(ri(1, 20), -1000000000, 1000000000) : ia(ri(1, 20), -30, 30);
+            boolean e = false; for (int i = 0; i < a.length; i++) for (int j = i + 1; j < a.length; j++) if (a[i] == a[j]) e = true;
+            same(e, Layer3Problems.lc217ContainsDuplicate(copy(a)), a);
+        }
+    }
+
+    // 225 Implement Stack using Queues: random operations against a plain list
+    static void p225() {
+        for (int t = 0; t < 200; t++) {
+            Layer3.QueueStack s = Layer3Problems.lc225ImplementStackUsingQueues(); List<Integer> ref = new ArrayList<>(); List<String> log = new ArrayList<>();
+            for (int k = 0; k < 60; k++) {
+                int op = ref.isEmpty() ? ri(0, 1) * 3 : ri(0, 3);
+                if (op == 0) { int x = ri(-9, 9); s.push(x); ref.add(x); log.add("push " + x); }
+                else if (op == 1) { log.add("pop"); same(ref.remove(ref.size() - 1), s.pop(), log); }
+                else if (op == 2) { log.add("top"); same(ref.get(ref.size() - 1), s.top(), log); }
+                else { log.add("empty"); same(ref.isEmpty(), s.isEmpty(), log); }
+            }
+        }
+    }
+
+    // 232 Implement Queue using Stacks: random operations against a plain list
+    static void p232() {
+        for (int t = 0; t < 200; t++) {
+            Layer3.TwoStackQueue q = Layer3Problems.lc232ImplementQueueUsingStacks(); List<Integer> ref = new ArrayList<>(); List<String> log = new ArrayList<>();
+            for (int k = 0; k < 60; k++) {
+                int op = ref.isEmpty() ? ri(0, 1) * 3 : ri(0, 3);
+                if (op == 0) { int x = ri(-9, 9); q.offer(x); ref.add(x); log.add("push " + x); }
+                else if (op == 1) { log.add("pop"); same(ref.remove(0), q.poll(), log); }
+                else if (op == 2) { log.add("peek"); same(ref.get(0), q.peek(), log); }
+                else { log.add("empty"); same(ref.isEmpty(), q.isEmpty(), log); }
+            }
+        }
+    }
+
+    // 237 Delete Node in a Linked List: the list read again must be the old values without the chosen one
+    static void p237() {
+        for (int t = 0; t < 500; t++) {
+            int[] a = distinct(ri(2, 15), -100, 100); int k = ri(0, a.length - 2);
+            Layer1.ListNode h = node(a), p = h; for (int i = 0; i < k; i++) p = p.next;
+            Layer3Problems.lc237DeleteNodeInALinkedList(p);
+            List<Integer> e = list(a); e.remove(k);
+            same(e, vals(h), a, k);
+        }
+    }
+
+    // 268 Missing Number: the first of 0..n not present
+    static void p268() {
+        for (int t = 0; t < 500; t++) {
+            int n = ri(1, 40), miss = ri(0, n); int[] a = new int[n]; int j = 0; for (int v = 0; v <= n; v++) if (v != miss) a[j++] = v; shuffle(a);
+            Set<Integer> s = new HashSet<>(list(a)); int e = 0; while (s.contains(e)) e++;
+            same(e, Layer3Problems.lc268MissingNumber(copy(a)), a);
+        }
+    }
+
+    // 278 First Bad Version: the bad version is chosen, so the answer is known; large n checked too
+    static void p278() {
+        for (int t = 0; t < 600; t++) {
+            int n = t < 300 ? ri(1, 100) : t < 500 ? ri(1, Integer.MAX_VALUE) : Integer.MAX_VALUE; int bad = t % 7 == 0 ? n : t % 11 == 0 ? 1 : (int) rl(1, n);
+            final int b = bad;
+            same(bad, Layer3Problems.lc278FirstBadVersion(n, v -> v >= b), n, bad);
+        }
+    }
+
+    // 283 Move Zeroes: the non-zero values in order, then the zeros
+    static void p283() {
+        for (int t = 0; t < 500; t++) {
+            int[] a = ia(ri(1, 25), -3, 3), in = copy(a);
+            List<Integer> e = new ArrayList<>(); for (int v : a) if (v != 0) e.add(v); while (e.size() < a.length) e.add(0);
+            Layer3Problems.lc283MoveZeroes(in);
+            same(e, in, a);
+        }
+    }
+
+    // 289 Game of Life: a second grid filled from the old one by counting the eight neighbours
+    static void p289() {
+        for (int t = 0; t < 400; t++) {
+            int r = ri(1, 12), c = ri(1, 12); int[][] g = grid(r, c, 0, 1), e = new int[r][c];
+            for (int i = 0; i < r; i++) for (int j = 0; j < c; j++) {
+                int live = 0; for (int di = -1; di <= 1; di++) for (int dj = -1; dj <= 1; dj++) { if (di == 0 && dj == 0) continue; int y = i + di, x = j + dj; if (y >= 0 && y < r && x >= 0 && x < c) live += g[y][x]; }
+                e[i][j] = live == 3 || (g[i][j] == 1 && live == 2) ? 1 : 0;
+            }
+            int[][] in = copy(g); Layer3Problems.lc289GameOfLife(in);
+            same(e, in, g);
+        }
+    }
+
+    // 290 Word Pattern: two maps checked both ways
+    static void p290() {
+        for (int t = 0; t < 600; t++) {
+            String p = rs(ri(1, 8), "abc"); int nw = t % 5 == 0 ? ri(1, 9) : p.length();
+            String[] w = new String[nw]; Map<Character, String> pick = new HashMap<>();
+            for (int i = 0; i < nw; i++) { if (t % 2 == 0 && i < p.length()) w[i] = pick.computeIfAbsent(p.charAt(i), k -> rs(ri(1, 2), "xy")); else w[i] = rs(ri(1, 2), "xy"); }
+            String s = String.join(" ", w);
+            boolean e = w.length == p.length();
+            if (e) { Map<Character, String> f = new HashMap<>(); Map<String, Character> g = new HashMap<>();
+                for (int i = 0; i < w.length; i++) { char ch = p.charAt(i); if (f.containsKey(ch) && !f.get(ch).equals(w[i])) e = false; if (g.containsKey(w[i]) && g.get(w[i]) != ch) e = false; f.put(ch, w[i]); g.put(w[i], ch); } }
+            same(e, Layer3Problems.lc290WordPattern(p, s), p, s);
+        }
+    }
+
+    // 303 Range Sum Query - Immutable: the book's prefix row, then each query summed directly
+    static void p303() {
+        for (int t = 0; t < 200; t++) {
+            int[] a = ia(ri(1, 30), -100000, 100000); long[] pre = Layer3.prefix(a);
+            for (int q = 0; q < 10; q++) { int l = ri(0, a.length - 1), r = ri(l, a.length - 1); long e = 0; for (int i = l; i <= r; i++) e += a[i]; same(e, Layer3Problems.lc303RangeSumQueryImmutable(pre, l, r), a, l, r); }
+        }
+    }
+
+    // 306 Additive Number: try every first two numbers with BigInteger, no leading zeros, and follow the sums
+    static boolean ref306(String s) {
+        int n = s.length();
+        for (int i = 1; i < n; i++) for (int j = i + 1; j < n; j++) {
+            String a = s.substring(0, i), b = s.substring(i, j);
+            if ((a.length() > 1 && a.charAt(0) == '0') || (b.length() > 1 && b.charAt(0) == '0')) continue;
+            java.math.BigInteger x = new java.math.BigInteger(a), y = new java.math.BigInteger(b); int k = j; boolean ok = true, any = false;
+            while (k < n) { java.math.BigInteger z = x.add(y); String zs = z.toString(); if (!s.startsWith(zs, k)) { ok = false; break; } k += zs.length(); x = y; y = z; any = true; }
+            if (ok && any) return true;
+        }
+        return false;
+    }
+    static void p306() {
+        String[] fixed = {"112358", "199100199", "1023", "101", "000", "0235813", "123", "1", "12", "11235813213455890144", "121474836472147483648", "19910011992"};
+        for (String s : fixed) same(ref306(s), Layer3Problems.lc306AdditiveNumber(s), s);
+        for (int t = 0; t < 500; t++) {
+            String s;
+            if (t % 2 == 0) { long a = rl(0, t % 4 == 0 ? 9 : 100000), b = rl(0, t % 4 == 0 ? 9 : 100000); StringBuilder sb = new StringBuilder().append(a).append(b); for (int k = ri(1, 4); k > 0; k--) { long c = a + b; sb.append(c); a = b; b = c; } s = sb.toString(); if (t % 6 == 0) { char[] ch = s.toCharArray(); ch[ri(0, ch.length - 1)] = (char) ('0' + ri(0, 9)); s = new String(ch); } }
+            else s = rs(ri(1, 12), "0112");
+            if (s.length() > 35) s = s.substring(0, 35);
+            same(ref306(s), Layer3Problems.lc306AdditiveNumber(s), s);
+        }
+    }
+
+    // 344 Reverse String: a new row filled from the back
+    static void p344() {
+        for (int t = 0; t < 400; t++) {
+            char[] s = rs(ri(1, 25), "abcXYZ!").toCharArray(), e = new char[s.length]; for (int i = 0; i < s.length; i++) e[i] = s[s.length - 1 - i];
+            char[] in = copy(s); Layer3Problems.lc344ReverseString(in); same(e, in, new String(s));
+        }
+    }
+
+    // 404 Sum of Left Leaves: recursion that knows whether each node is a left child
+    static long ref404(Layer2.TreeNode t, boolean left) { if (t == null) return 0; if (t.left == null && t.right == null) return left ? t.val : 0; return ref404(t.left, true) + ref404(t.right, false); }
+    static void p404() {
+        for (int t = 0; t < 500; t++) { Layer2.TreeNode r = rtree(ri(1, 25), -1000, 1000); same(ref404(r, false), Layer3Problems.lc404SumOfLeftLeaves(copyTree(r)), levels(r)); }
+    }
+
     // ==== END PROBLEMS
 }

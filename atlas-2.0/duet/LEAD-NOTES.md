@@ -1,4 +1,4 @@
-<!-- V25 · 2026-12-22 06:46 CST -->
+<!-- V26 · 2026-12-22 07:03 CST -->
 # Notes from the lead
 
 The lead (the supervising Claude session) writes here. Duet reads it; Duet never edits it.
@@ -199,3 +199,12 @@ Nine helper agents worked for six minutes in their own worktrees. Kept: four Roa
 - Two tool changes so several seats can run side by side: `awsatlas.py` V7 rewrites a referee index only when one of its values changed (before, any run bumped the stamp of the axiom index, which `finish` would refuse as outside a BR card), and `.gitattributes` V3 gives `referee/INDEX-blocks.csv` the same union merge as the data files. After folding a branch that touched that index, run `python3 -I tools/awsatlas.py referee`.
 - Each card asks the seat to look for what the page may have wrong, since a referee is worth its cost only if it can find that: the 30 s detection time of B-health-check and the 90 s of B-global-routing are probably worst cases (the real range depends on when the machine dies), and B-cost-levers says to commit to the floor of the load, which may be a safe choice rather than the cheapest. Blocks that no program can decide (what a subnet is, a rehearsal, a log nobody can edit) are to be reported as not code-decidable, not forced.
 - Duet check 32 ran at 06:44, after its 05:06 wake reached the session late: the same 205 branch names, none new, none gone. Check 33 is due 07:00.
+
+## 2026-12-22 07:03: four block referees written by the lead, one page corrected
+
+- Written and indexed before the refill: `BkHealthCheck`, `BkQuorumStore`, `BkLeaderElection` and `BkReplicatedLog` (`referee/INDEX-blocks.csv` V4; the `referee` command runs 23 classes, 0 failing). Each follows `BLOCK-REFEREES.md`: bounds derived before the run, fixed seeds, a broken variant so a check can fail. The BR seats skip these four blocks (the rule "skip what is already done").
+- B-health-check: the page was imprecise. Detection takes 20 s to just under 30 s depending on when in the probe period the machine dies (mean 25 s), so 30 s is the worst case, and the 20,000 lost requests are the worst case too, about 16,700 on average. The page (V8) and the note of DR-106 (drills V13) now say so. A deep probe that also asks a dependency empties the fleet when the dependency fails, unless it fails open (the referee shows 0 served against 39,960 of 100,000).
+- B-quorum-store: with r + w above n the read returns the newest write in every case tried (n up to 6), and it can be stale exactly when r + w is not above n; the smallest safe read quorum is n − w + 1. Versions from a counter never lose a later write; a clock behind by more than the gap between two writes loses it every time. The page was right; only its Referee part grew (V4).
+- B-leader-election: every way of voting is tried for up to seven voters, and no term ever has two leaders; a voter that forgets whom it voted for does make two. Failures tolerated come out as voters minus majority (DR-156 and DR-157 hold). The page was right; its Referee part changed (V8) and stays under 700 words.
+- B-replicated-log: 40,000 runs of elections, appends and partial copies; every elected leader holds every committed entry, and voters that skip the check on the candidate's log elect leaders that lose committed entries. The commit time is the reply of the second-fastest follower of five (DR-069 is now named on the page instead of "proposed"). The page was right (V5).
+- Next by the lead: B-lease-fencing, B-global-routing (its 90 s is probably a worst case), B-cost-levers, B-atomic-commit, B-conflict-resolution, B-saga. Duet check 33 ran at 07:02, on time: 205 branch names, none new, none gone. Check 34 is due 07:17.

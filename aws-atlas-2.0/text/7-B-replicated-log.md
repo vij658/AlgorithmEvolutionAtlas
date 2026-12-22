@@ -1,4 +1,4 @@
-<!-- V4 · 2026-12-21 23:00 CST -->
+<!-- V5 · 2026-12-22 06:58 CST -->
 # B-replicated-log · Replicated log by consensus
 
 Layer 7 · level 2 · lenses: rel · keep or derive: KEEP
@@ -37,10 +37,10 @@ Pointers only: managed databases keep their copies in step for you. Read how the
 
 ## In numbers
 
-proposed: with 5 copies the commit time is the reply of the second-fastest follower; followers answering in 2, 3, 4 and 40 ms commit at 3 ms, and the 40 ms copy does not slow it.
+DR-069: with 5 copies the commit time is the reply of the second-fastest follower; followers answering in 2, 3, 4 and 40 ms commit at 3 ms, and the 40 ms copy does not slow it.
 
-More drills: DR-069, DR-070.
+More drills: DR-070.
 
 ## Referee
 
-D05Quorum checks the overlap that keeps committed entries alive across a change of leader. D04SameOrder replays one command log into three replicas built differently, one of them crashing and replaying from a snapshot, and checks that they end in the same state (D04).
+BkReplicatedLog runs five copies through 40,000 seeded runs of elections, appends and partial copies: every elected leader holds every committed entry, and voters that skip the check on the candidate's log elect leaders that lose committed entries. The commit time is the reply of the second-fastest follower. D05Quorum checks the overlap that keeps committed entries alive across a change of leader. D04SameOrder replays one command log into three replicas built differently, one of them crashing and replaying from a snapshot, and checks that they end in the same state (D04).

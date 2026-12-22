@@ -1,4 +1,4 @@
-# V12 · 2026-12-22 03:30 CST
+# V13 · 2026-12-22 06:50 CST
 drill_id,title,givens,expr,answer,unit,tolerance,axiom,note
 DR-001,Average requests per second,users=10000000;actions=20,users*actions/86400,2314.814815,req/s,0.0001,Q01,Twenty actions per user per day.
 DR-002,Peak requests per second,users=10000000;actions=20;peak=3,users*actions/86400*peak,6944.444444,req/s,0.0001,Q01,Peak is three times the average.
@@ -29,7 +29,7 @@ DR-102,Page reads to find one record among a hundred million,n=100000000;f=100,l
 DR-103,Machines wanted to bring 80 percent load down to 50 percent,machines=10;now=80;goal=50,machines*now/goal,16,machines,0.0001,Q03,"The work is the same, so machines times utilisation stays constant; solve for the machine count at the target utilisation."
 DR-104,Load growth over six steps at ten percent a step,growth=1.1;steps=6,growth**steps,1.771561,times,0.0001,Q04,Compounding: this is how many times today's demand the fleet must cover by the time the new machines arrive.
 DR-105,Queries a second reaching the owner of a name,resolvers=1000000;ttl=60,resolvers/ttl,16666.66667,queries/s,0.0001,Q01,"Each resolver asks again once per TTL, so a longer TTL cuts the load and lengthens how long a stale answer can live."
-DR-106,Requests sent to a dead machine before it is dropped,rate=6000;machines=9;checks=3;interval=10,rate/machines*checks*interval,20000,requests,0.0001,D02,"A ninth of the traffic keeps arriving for three missed checks, ten seconds apart, before the balancer believes the silence."
+DR-106,Requests sent to a dead machine before it is dropped,rate=6000;machines=9;checks=3;interval=10,rate/machines*checks*interval,20000,requests,0.0001,D02,"A ninth of the traffic keeps arriving for up to three check periods of ten seconds, before the balancer believes the silence; on average about 25 seconds, 16,700 requests."
 DR-107,Machines behind a balancer at seventy percent of capacity,rate=6000;per_machine=1000;target=0.7,ceil(rate/(per_machine*target)),9,machines,0.0001,D08,"Keep thirty percent head-room on every machine, then round up. The same sum sizes shards."
 DR-108,Ordered pairs of tiers that could talk to each other,tiers=3,tiers*(tiers-1),6,pairs,0.0001,M04,Three tiers make six directed pairs; the boundary allows two of them and denies the rest by default.
 DR-109,"Seconds to push 1,000 items through a bucket with a burst of 200",items=1000;rate=100;burst=200,(items-burst)/rate,8,seconds,0.0001,M05,The burst goes through at once; the remaining items leave at the steady refill rate.

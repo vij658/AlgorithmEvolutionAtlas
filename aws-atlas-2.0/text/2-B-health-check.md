@@ -1,4 +1,4 @@
-<!-- V7 · 2026-12-21 22:13 CST -->
+<!-- V8 · 2026-12-22 06:50 CST -->
 # B-health-check · Health check
 
 Layer 2 · level 3 · lenses: rel, ops · keep or derive: DERIVE
@@ -13,7 +13,7 @@ The balancer must stop sending requests to a machine that is dead, and it cannot
 
 **Rule.**
 - probe every 10 s; mark a machine out after 3 misses in a row, back in after 2 passes
-- detection time = 3 × 10 = 30 s; in that time a machine with 1 ninth of the traffic of a 6,000 a second service takes 667 × 30 ≈ 20,000 requests it cannot serve
+- detection time is at most 3 × 10 = 30 s (20 s to just under 30 s, by when in the probe period the machine dies); at worst a machine with 1 ninth of the traffic of a 6,000 a second service takes 667 × 30 ≈ 20,000 requests it cannot serve
 - a shallow probe asks only whether the process answers; a deep probe also tests what it depends on
 - if every target looks unhealthy, send to all of them anyway; some chance beats certain failure
 
@@ -37,8 +37,8 @@ Pointers only: Elastic Load Balancing health checks (for machines behind a balan
 
 ## In numbers
 
-DR-106: requests lost before a dead machine is dropped = (6,000 ÷ 9) × (3 × 10 s) = 667 × 30 ≈ 20,000.
+DR-106: requests lost before a dead machine is dropped, at worst = (6,000 ÷ 9) × (3 × 10 s) = 667 × 30 ≈ 20,000.
 
 ## Referee
 
-D02Silence lists every world of a lossy call (request lost or slow, callee crashing, reply lost) and checks that a caller who hears nothing cannot tell them apart (D02).
+BkHealthCheck plays the rule at every offset of a death inside the probe period: detection takes 20 s to just under 30 s, so 20,000 lost requests is the worst case (16,700 on average); a deep probe without the fail-open rule empties the fleet when a dependency fails. D02Silence checks that a caller who hears nothing cannot tell the worlds of a lossy call apart (D02).

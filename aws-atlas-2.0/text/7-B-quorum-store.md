@@ -1,4 +1,4 @@
-<!-- V3 · 2026-12-21 22:09 CST -->
+<!-- V4 · 2026-12-22 06:54 CST -->
 # B-quorum-store · Quorum reads and writes
 
 Layer 7 · level 4 · lenses: rel · keep or derive: DERIVE
@@ -41,4 +41,4 @@ DR-012: with 5 copies and a write quorum of 3, the smallest read quorum is n −
 
 ## Referee
 
-D05Quorum checks that a read set and a write set with r + w above n always meet.
+BkQuorumStore keeps a version on every copy and tries every choice of copies: the read returns the newest write exactly when r + w > n, and versions from a counter never lose a later write, but versions from a clock that is behind by more than the gap between two writes do. D05Quorum checks that a read set and a write set with r + w above n always meet.

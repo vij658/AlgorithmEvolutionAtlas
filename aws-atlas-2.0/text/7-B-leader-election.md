@@ -1,4 +1,4 @@
-<!-- V7 · 2026-12-21 21:14 CST -->
+<!-- V8 · 2026-12-22 06:58 CST -->
 # B-leader-election · Leader election
 
 Layer 7 · level 1 · lenses: rel · keep or derive: KEEP
@@ -41,4 +41,4 @@ DR-156: failures tolerated = voters − majority: 5 − 3 = 2 for five voters, 4
 
 ## Referee
 
-D05Quorum checks that two majorities of one group share a member, which is the fact this page rests on. D02Silence checks that a caller who hears nothing cannot tell a lost request from a slow reply (D02). D06Partition checks that no policy of a two-copy register is both consistent and available during a split (D06).
+BkLeaderElection tries every vote of up to seven voters: never two leaders in a term, often none, two if a voter forgets its vote; failures tolerated: voters minus majority. D05Quorum checks that two majorities share a member, D02Silence that a lost request and a slow reply look alike, D06Partition that a split forces a choice between consistency and availability.

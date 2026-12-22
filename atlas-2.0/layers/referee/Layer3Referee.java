@@ -1926,5 +1926,262 @@ public class Layer3Referee {
         }
     }
 
+    // ---- chunk 7: 25 problems, Layer3Problems.java from line 1376 (problem 563) to problem 993
+    // 563 Binary Tree Tilt: each node's subtree sums by separate walks
+    static void p563() {
+        for (int t = 0; t < 500; t++) {
+            Layer2.TreeNode r = rtree(ri(0, 25), -1000, 1000); long[] e = {0};
+            preorder(r, n -> e[0] += Math.abs(sum2265(n.left) - sum2265(n.right)));
+            same(e[0], Layer3Problems.lc563BinaryTreeTilt(copyTree(r)), levels(r));
+        }
+    }
+    static void preorder(Layer2.TreeNode t, Consumer<Layer2.TreeNode> f) { if (t == null) return; f.accept(t); preorder(t.left, f); preorder(t.right, f); }
+
+    // 575 Distribute Candies: the smaller of the kinds and half the count
+    static void p575() { for (int t = 0; t < 500; t++) { int[] a = ia(2 * ri(1, 15), -5, t % 2 == 0 ? 5 : 100); same(Math.min(new HashSet<>(list(a)).size(), a.length / 2), Layer3Problems.lc575DistributeCandies(copy(a)), a); } }
+
+    // 623 Add One Row to Tree: rebuild the tree by recursion with the depth counted down
+    static Layer2.TreeNode add623(Layer2.TreeNode t, int v, int d, boolean left) {
+        if (d == 1) return left ? new Layer2.TreeNode(v, t, null) : new Layer2.TreeNode(v, null, t);
+        if (t == null) return null;
+        return new Layer2.TreeNode(t.val, add623(t.left, v, d - 1, true), add623(t.right, v, d - 1, false));
+    }
+    static void p623() {
+        for (int t = 0; t < 500; t++) {
+            Layer2.TreeNode r = rtree(ri(1, 20), -50, 50); int v = ri(-100, 100), d = ri(1, h110(r) + 1);
+            same(levels(add623(r, v, d, true)), levels(Layer3Problems.lc623AddOneRowToTree(copyTree(r), v, d)), levels(r), v, d);
+        }
+    }
+
+    // 637 Average of Levels in Binary Tree: levels by depth recursion, averaged in double
+    static void p637() {
+        for (int t = 0; t < 400; t++) {
+            Layer2.TreeNode r = rtree(ri(1, 30), -1000, 1000); List<List<Integer>> lv = new ArrayList<>(); lv102(r, 0, lv);
+            List<Double> e = new ArrayList<>(); for (List<Integer> l : lv) { double s = 0; for (int x : l) s += x; e.add(s / l.size()); }
+            same(e, Layer3Problems.lc637AverageOfLevelsInBinaryTree(copyTree(r)), levels(r));
+        }
+    }
+
+    // 645 Set Mismatch: count each value of 1..n
+    static void p645() {
+        for (int t = 0; t < 500; t++) {
+            int n = ri(2, 30); int[] a = new int[n]; for (int i = 0; i < n; i++) a[i] = i + 1; int m = ri(1, n), d; do d = ri(1, n); while (d == m); a[m - 1] = d; shuffle(a);
+            int[] c = new int[n + 1]; for (int x : a) c[x]++; int tw = 0, mi = 0; for (int x = 1; x <= n; x++) { if (c[x] == 2) tw = x; if (c[x] == 0) mi = x; }
+            same(new int[]{tw, mi}, Layer3Problems.lc645SetMismatch(copy(a)), a);
+        }
+    }
+
+    // 655 Print Binary Tree: place each node by recursion on its column range
+    static void put655(Layer2.TreeNode t, int r, int lo, int hi, String[][] g) { if (t == null) return; int m = (lo + hi) / 2; g[r][m] = String.valueOf(t.val); put655(t.left, r + 1, lo, m - 1, g); put655(t.right, r + 1, m + 1, hi, g); }
+    static void p655() {
+        for (int t = 0; t < 400; t++) {
+            Layer2.TreeNode r = rtree(ri(1, 15), -9, 99); int h = h110(r), w = (1 << h) - 1; String[][] g = new String[h][w]; for (String[] row : g) Arrays.fill(row, "");
+            put655(r, 0, 0, w - 1, g); List<List<String>> e = new ArrayList<>(); for (String[] row : g) e.add(Arrays.asList(row));
+            same(e, Layer3Problems.lc655PrintBinaryTree(copyTree(r)), levels(r));
+        }
+    }
+
+    // 671 Second Minimum Node In a Binary Tree: every value collected, the second smallest distinct one
+    static Layer2.TreeNode tree671(int depth) { if (depth == 0 || rnd.nextInt(3) == 0) return new Layer2.TreeNode(ri(1, 6)); Layer2.TreeNode l = tree671(depth - 1), r = tree671(depth - 1); return new Layer2.TreeNode(Math.min(l.val, r.val), l, r); }
+    static void p671() {
+        for (int t = 0; t < 500; t++) {
+            Layer2.TreeNode r = tree671(ri(0, 4)); if (t % 9 == 0) { r = new Layer2.TreeNode(Integer.MAX_VALUE - 1, new Layer2.TreeNode(Integer.MAX_VALUE), new Layer2.TreeNode(Integer.MAX_VALUE - 1)); }
+            TreeSet<Integer> s = new TreeSet<>(); preorder(r, n -> s.add(n.val));
+            same(s.size() < 2 ? -1L : (long) s.higher(s.first()), Layer3Problems.lc671SecondMinimumNodeInABinaryTree(copyTree(r)), levels(r));
+        }
+    }
+
+    // 680 Valid Palindrome II: try deleting each letter (and none)
+    static boolean pal680(String s) { return new StringBuilder(s).reverse().toString().equals(s); }
+    static void p680() {
+        for (int t = 0; t < 500; t++) {
+            String s = rs(ri(1, 14), t % 2 == 0 ? "ab" : "abc"); if (t % 3 == 0) { String h = rs(ri(1, 6), "abc"); s = h + rs(ri(0, 1), "abc") + new StringBuilder(h).reverse(); int k = ri(0, s.length()); s = s.substring(0, k) + rs(1, "abc") + s.substring(k); }
+            boolean e = pal680(s); for (int i = 0; i < s.length() && !e; i++) if (pal680(s.substring(0, i) + s.substring(i + 1))) e = true;
+            same(e, Layer3Problems.lc680ValidPalindromeII(s), s);
+        }
+    }
+
+    // 748 Shortest Completing Word: check each word by removing plate letters one by one; first shortest wins
+    static void p748() {
+        for (int t = 0; t < 400; t++) {
+            String plate = rs(ri(1, 7), "aB1 2sS"); String[] w = rsa(ri(1, 8), 1, 8, "absxy");
+            List<Character> need = new ArrayList<>(); for (char c : plate.toCharArray()) if (Character.isLetter(c)) need.add(Character.toLowerCase(c));
+            String e = null;
+            for (String x : w) { List<Character> have = new ArrayList<>(); for (char c : x.toCharArray()) have.add(c); boolean ok = true; for (char c : need) if (!have.remove((Character) c)) ok = false; if (ok && (e == null || x.length() < e.length())) e = x; }
+            if (e == null) { StringBuilder sb = new StringBuilder(); for (char c : need) sb.append(c); w[ri(0, w.length - 1)] = sb + "x"; t--; continue; }
+            same(e, Layer3Problems.lc748ShortestCompletingWord(plate, copy(w)), plate, w);
+        }
+    }
+
+    // 757 Set Intersection Size At Least Two: every set of points 0..11, the smallest that hits each interval twice
+    static void p757() {
+        for (int t = 0; t < 300; t++) {
+            int[][] iv = new int[ri(1, 6)][]; for (int i = 0; i < iv.length; i++) { int a = ri(0, 10); iv[i] = new int[]{a, ri(a + 1, 11)}; }
+            int e = Integer.MAX_VALUE;
+            for (int m = 0; m < (1 << 12); m++) { if (Integer.bitCount(m) >= e) continue; boolean ok = true; for (int[] x : iv) { int c = 0; for (int p = x[0]; p <= x[1]; p++) if ((m >> p & 1) == 1) c++; if (c < 2) { ok = false; break; } } if (ok) e = Integer.bitCount(m); }
+            same(e, Layer3Problems.lc757SetIntersectionSizeAtLeastTwo(copy(iv)), iv);
+        }
+    }
+
+    // 783 Minimum Distance Between BST Nodes: every pair of values
+    static void p783() {
+        for (int t = 0; t < 500; t++) {
+            int[] v = sorted(distinct(ri(2, 25), 0, t % 2 == 0 ? 60 : 100000)); Layer2.TreeNode r = rbst(v, 0, v.length - 1); long e = Long.MAX_VALUE;
+            for (int i = 0; i < v.length; i++) for (int j = i + 1; j < v.length; j++) e = Math.min(e, Math.abs(v[i] - v[j]));
+            same(e, Layer3Problems.lc783MinimumDistanceBetweenBstNodes(r), levels(r));
+        }
+    }
+
+    // 821 Shortest Distance to a Character: for each place, look at every copy
+    static void p821() {
+        for (int t = 0; t < 500; t++) {
+            String s = rs(ri(1, 25), "abe"); char c = 'e'; if (s.indexOf('e') < 0) s = s + "e";
+            int[] e = new int[s.length()]; for (int i = 0; i < s.length(); i++) { e[i] = Integer.MAX_VALUE; for (int j = 0; j < s.length(); j++) if (s.charAt(j) == c) e[i] = Math.min(e[i], Math.abs(i - j)); }
+            same(e, Layer3Problems.lc821ShortestDistanceToACharacter(s, c), s);
+        }
+    }
+
+    // 852 Peak Index in a Mountain Array: the place of the largest value
+    static void p852() {
+        for (int t = 0; t < 500; t++) {
+            int n = ri(3, 30), p = ri(1, n - 2); int[] a = new int[n]; a[p] = 1000000; for (int i = p - 1; i >= 0; i--) a[i] = a[i + 1] - ri(1, 50); for (int i = p + 1; i < n; i++) a[i] = a[i - 1] - ri(1, 50);
+            same(p, Layer3Problems.lc852PeakIndexInAMountainArray(copy(a)), a);
+        }
+    }
+
+    // 869 Reordered Power of 2: every reordering of the digits without a leading zero, tested for one set bit
+    static boolean any869(char[] d, int k, boolean[] used, long cur) {
+        if (k == d.length) return cur > 0 && (cur & (cur - 1)) == 0;
+        for (int i = 0; i < d.length; i++) if (!used[i] && !(k == 0 && d[i] == '0')) { used[i] = true; boolean ok = any869(d, k + 1, used, cur * 10 + (d[i] - '0')); used[i] = false; if (ok) return true; }
+        return false;
+    }
+    static void p869() {
+        for (int n = 1; n <= 3000; n++) same(any869(String.valueOf(n).toCharArray(), 0, new boolean[String.valueOf(n).length()], 0), Layer3Problems.lc869ReorderedPowerOf2(n), n);
+        for (int t = 0; t < 300; t++) {
+            int n = t % 2 == 0 ? ri(1, 9999999) : (int) Math.min(1000000000, 1L << ri(10, 29)); if (t % 2 == 1) { char[] c = String.valueOf(n).toCharArray(); for (int i = c.length - 1; i > 0; i--) { int j = rnd.nextInt(i + 1); char x = c[i]; c[i] = c[j]; c[j] = x; } if (c[0] != '0') n = Integer.parseInt(new String(c)); }
+            if (String.valueOf(n).length() > 8) continue;
+            same(any869(String.valueOf(n).toCharArray(), 0, new boolean[String.valueOf(n).length()], 0), Layer3Problems.lc869ReorderedPowerOf2(n), n);
+        }
+        same(true, Layer3Problems.lc869ReorderedPowerOf2(285163970), "a reordering of 536870912");
+    }
+
+    // 884 Uncommon Words from Two Sentences: count each word across both
+    static void p884() {
+        for (int t = 0; t < 400; t++) {
+            String a = String.join(" ", rsa(ri(1, 6), 1, 2, "ab")), b = String.join(" ", rsa(ri(1, 6), 1, 2, "abc"));
+            Map<String, Integer> c = new HashMap<>(); for (String w : (a + " " + b).split(" ")) c.merge(w, 1, Integer::sum);
+            List<String> e = new ArrayList<>(); for (Map.Entry<String, Integer> x : c.entrySet()) if (x.getValue() == 1) e.add(x.getKey());
+            same(sorted(e), sorted(Layer3Problems.lc884UncommonWordsFromTwoSentences(a, b)), a, b);
+        }
+    }
+
+    // 885 Spiral Matrix III: walk legs of 1, 1, 2, 2, ... turning right, keeping cells inside the grid
+    static void p885() {
+        for (int t = 0; t < 300; t++) {
+            int R = ri(1, 8), C = ri(1, 8), r = ri(0, R - 1), c = ri(0, C - 1); List<int[]> e = new ArrayList<>(); e.add(new int[]{r, c});
+            int[] dr = {0, 1, 0, -1}, dc = {1, 0, -1, 0}; int d = 0, len = 1, y = r, x = c;
+            while (e.size() < R * C) { for (int k = 0; k < 2; k++) { for (int s = 0; s < len; s++) { y += dr[d]; x += dc[d]; if (y >= 0 && y < R && x >= 0 && x < C) e.add(new int[]{y, x}); } d = (d + 1) % 4; } len++; }
+            List<int[]> got = Layer3Problems.lc885SpiralMatrixIII(R, C, r, c);
+            same(e.subList(0, R * C), got, R, C, r, c);
+        }
+    }
+
+    // 916 Word Subsets: check each word against each word of the second list by counting letters
+    static void p916() {
+        for (int t = 0; t < 400; t++) {
+            String[] A = new LinkedHashSet<>(Arrays.asList(rsa(ri(1, 8), 1, 6, "abc"))).toArray(new String[0]), B = rsa(ri(1, 4), 1, 3, "abc"); List<String> e = new ArrayList<>();
+            for (String a : A) { boolean ok = true; for (String b : B) for (char ch = 'a'; ch <= 'c'; ch++) { final char cc = ch; if (b.chars().filter(x -> x == cc).count() > a.chars().filter(x -> x == cc).count()) ok = false; } if (ok) e.add(a); }
+            same(e, Layer3Problems.lc916WordSubsets(copy(A), copy(B)), A, B);
+        }
+    }
+
+    // 917 Reverse Only Letters: two fingers from the ends, swapping letters
+    static void p917() {
+        for (int t = 0; t < 500; t++) {
+            char[] s = rs(ri(1, 20), "aB-=c7Z!").toCharArray(); String in = new String(s);
+            for (int i = 0, j = s.length - 1; i < j; ) { if (!Character.isLetter(s[i])) i++; else if (!Character.isLetter(s[j])) j--; else { char c = s[i]; s[i] = s[j]; s[j] = c; i++; j--; } }
+            same(new String(s), Layer3Problems.lc917ReverseOnlyLetters(in), in);
+        }
+    }
+
+    // 918 Maximum Sum Circular Subarray: every start and every length up to n
+    static void p918() {
+        for (int t = 0; t < 500; t++) {
+            int[] a = ia(ri(1, 25), t % 4 == 0 ? -30 : -30, t % 4 == 0 ? -1 : 30); long e = Long.MIN_VALUE; int n = a.length;
+            for (int i = 0; i < n; i++) { long s = 0; for (int L = 1; L <= n; L++) { s += a[(i + L - 1) % n]; e = Math.max(e, s); } }
+            same(e, Layer3Problems.lc918MaximumSumCircularSubarray(copy(a)), a);
+        }
+    }
+
+    // 948 Bag of Tokens: search every order of plays (face up or face down) over the unused tokens
+    static int best948(int[] tk, int mask, long power, int score, Map<String, Integer> memo) {
+        String key = mask + "," + power + "," + score; Integer m = memo.get(key); if (m != null) return m;
+        int best = score;
+        for (int i = 0; i < tk.length; i++) if ((mask >> i & 1) == 0) {
+            if (power >= tk[i]) best = Math.max(best, best948(tk, mask | 1 << i, power - tk[i], score + 1, memo));
+            if (score >= 1) best = Math.max(best, best948(tk, mask | 1 << i, power + tk[i], score - 1, memo));
+        }
+        memo.put(key, best); return best;
+    }
+    static void p948() {
+        for (int t = 0; t < 300; t++) { int[] tk = ia(ri(0, 7), 1, 20); int p = ri(0, 30); same(best948(tk, 0, p, 0, new HashMap<>()), Layer3Problems.lc948BagOfTokens(copy(tk), p), tk, p); }
+    }
+
+    // 951 Flip Equivalent Binary Trees: each tree written with its children's texts in sorted order
+    static String canon951(Layer2.TreeNode t) { if (t == null) return "#"; String a = canon951(t.left), b = canon951(t.right); return "(" + t.val + " " + (a.compareTo(b) < 0 ? a + b : b + a) + ")"; }
+    static Layer2.TreeNode flip951(Layer2.TreeNode t) { if (t == null) return null; Layer2.TreeNode l = flip951(t.left), r = flip951(t.right); return rb() ? new Layer2.TreeNode(t.val, r, l) : new Layer2.TreeNode(t.val, l, r); }
+    static void p951() {
+        for (int t = 0; t < 500; t++) {
+            int[] vals = distinct(20, 0, 99); Layer2.TreeNode a = rtree(ri(0, 12), 0, 0); int[] k = {0}; preorder(a, n -> n.val = vals[k[0]++]);
+            Layer2.TreeNode b = t % 2 == 0 ? flip951(a) : rtree(ri(0, 4), 0, 3); if (t % 6 == 0 && b != null) b.val = (b.val + 1) % 100;
+            same(canon951(a).equals(canon951(b)), Layer3Problems.lc951FlipEquivalentBinaryTrees(copyTree(a), copyTree(b)), levels(a), levels(b));
+        }
+    }
+
+    // 958 Check Completeness of a Binary Tree: number the nodes as in a heap; complete when the largest number equals the count
+    static long maxIdx958(Layer2.TreeNode t, long i) { return t == null ? 0 : Math.max(i, Math.max(maxIdx958(t.left, 2 * i), maxIdx958(t.right, 2 * i + 1))); }
+    static void p958() {
+        for (int t = 0; t < 500; t++) {
+            Layer2.TreeNode r;
+            if (t % 2 == 0) { int n = ri(1, 20); Integer[] lv = new Integer[n]; for (int i = 0; i < n; i++) lv[i] = i; if (t % 4 == 0 && n > 2) lv[ri(1, n - 1)] = null; r = Layer2.tree(lv); }
+            else r = rtree(ri(1, 12), 0, 9);
+            same(maxIdx958(r, 1) == cnt2265(r), Layer3Problems.lc958CheckCompletenessOfABinaryTree(copyTree(r)), levels(r));
+        }
+    }
+
+    // 961 N-Repeated Element in Size 2N Array: count each value
+    static void p961() {
+        for (int t = 0; t < 500; t++) {
+            int n = ri(2, 15); int[] d = distinct(n + 1, 0, 10000); int[] a = new int[2 * n]; for (int i = 0; i < n; i++) { a[i] = d[0]; a[n + i] = d[i + 1]; } shuffle(a);
+            same(d[0], Layer3Problems.lc961NRepeatedElementInSize2NArray(copy(a)), a);
+        }
+    }
+
+    // 971 Flip Binary Tree To Match Preorder Traversal: try every set of nodes to flip; the answer must be a smallest set that works, or [-1]
+    static void pre971(Layer2.TreeNode t, Set<Integer> flip, List<Integer> out) { if (t == null) return; out.add(t.val); if (flip.contains(t.val)) { pre971(t.right, flip, out); pre971(t.left, flip, out); } else { pre971(t.left, flip, out); pre971(t.right, flip, out); } }
+    static void p971() {
+        for (int t = 0; t < 300; t++) {
+            int n = ri(1, 10); Layer2.TreeNode r = rtree(n, 0, 0); int[] k = {0}; preorder(r, x -> x.val = ++k[0]);
+            List<Integer> nodes = new ArrayList<>(); preorder(r, x -> nodes.add(x.val));
+            Set<Integer> fl = new HashSet<>(); for (int x : nodes) if (rb()) fl.add(x); List<Integer> vl = new ArrayList<>(); pre971(r, fl, vl);
+            int[] voyage = arr(vl); if (t % 4 == 0) shuffle(voyage);
+            int best = -1;
+            for (int m = 0; m < (1 << n); m++) { Set<Integer> f = new HashSet<>(); for (int i = 0; i < n; i++) if ((m >> i & 1) == 1) f.add(nodes.get(i)); List<Integer> o = new ArrayList<>(); pre971(r, f, o); if (o.equals(list(voyage)) && (best < 0 || f.size() < best)) best = f.size(); }
+            List<Integer> got = Layer3Problems.lc971FlipBinaryTreeToMatchPreorderTraversal(copyTree(r), copy(voyage));
+            if (best < 0) same(Collections.singletonList(-1), got, levels(r), voyage);
+            else { List<Integer> o = new ArrayList<>(); pre971(r, new HashSet<>(got), o); check(got.size() == best && o.equals(list(voyage)), "tree", levels(r), "voyage", voyage, "fewest", best, "got", got); }
+        }
+    }
+
+    // 993 Cousins in Binary Tree: depth and parent of each value by recursion
+    static void dp993(Layer2.TreeNode t, int d, int parent, Map<Integer, int[]> m) { if (t == null) return; m.put(t.val, new int[]{d, parent}); dp993(t.left, d + 1, t.val, m); dp993(t.right, d + 1, t.val, m); }
+    static void p993() {
+        for (int t = 0; t < 500; t++) {
+            Layer2.TreeNode r = rtree(ri(2, 20), 0, 0); int[] k = {0}; preorder(r, x -> x.val = ++k[0]); int x = ri(1, k[0]), y; do y = ri(1, k[0]); while (y == x);
+            Map<Integer, int[]> m = new HashMap<>(); dp993(r, 0, -1, m);
+            same(m.get(x)[0] == m.get(y)[0] && m.get(x)[1] != m.get(y)[1], Layer3Problems.lc993CousinsInBinaryTree(copyTree(r), x, y), levels(r), x, y);
+        }
+    }
+
     // ==== END PROBLEMS
 }

@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 20:16 CST -->
+<!-- V2 · 2026-12-21 21:59 CST -->
 # B-slo-error-budget · Objectives and error budget
 
 Layer 8 · level 2 · lenses: ops, rel · keep or derive: KEEP
@@ -29,7 +29,7 @@ With the three signals in hand there is now a number for how the service is doin
 
 **Fact** (AWS, dated). none yet.
 
-**Story** `[label: folklore]`. The habit of writing a reliability target and spending the gap as an error budget is usually credited to Google's site reliability engineers, who described it publicly in their 2016 book. We have not read it here.
+**Story** `[label: documented]` `[src: src-sre-embracing-risk]`. The Google SRE book argues that full reliability is the wrong target, since past some point it slows features and raises cost (F537). Product sets an objective, a neutral monitor measures it, and the gap is the quarter's error budget; releases pause once failures spend it (F538).
 
 ## On AWS
 

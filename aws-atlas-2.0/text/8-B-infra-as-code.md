@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-21 20:46 CST -->
+<!-- V3 · 2026-12-21 21:59 CST -->
 # B-infra-as-code · Infrastructure as code
 
 Layer 8 · level 1 · lenses: ops · keep or derive: KEEP
@@ -29,7 +29,7 @@ A real system has ten environments and about 200 settings in each: 2,000 setting
 
 **Fact** (AWS, dated). none yet.
 
-**Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
+**Story** `[label: documented]` `[src: src-cloudformation-2011]`. AWS announced CloudFormation on 25 February 2011: a team describes the resources it needs in a plain-text template, and the service creates them in the right order, respecting their dependencies. The service had no charge of its own; users paid for what it created (F539).
 
 ## On AWS
 

@@ -1,4 +1,4 @@
-# V37 · 2026-12-22 02:03 CST
+# V38 · 2026-12-22 02:10 CST
 source_id,kind,title,by,year,url,checked,as_of
 src-az-whitepaper,aws-official,AWS Fault Isolation Boundaries whitepaper: Availability Zones,AWS,,https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/availability-zones.html,yes,2026-12-15
 src-fault-iso-cp,aws-official,AWS Fault Isolation Boundaries whitepaper: Control planes and data planes,AWS,,https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/control-planes-and-data-planes.html,yes,2026-12-17
@@ -200,3 +200,4 @@ src-ddb-global-tables-2017,case-study,New for Amazon DynamoDB - Global Tables an
 src-sre-workbook-alerting-2018,paper,Alerting on SLOs (chapter 5 of The Site Reliability Workbook),"Steven Thurgood and others, Google",2018,https://sre.google/workbook/alerting-on-slos/,yes,2026-12-22
 src-service-quotas-blog-2019,case-study,Introducing Service Quotas: View and manage your quotas for AWS services from one central location (AWS Cloud Operations Blog),AWS,2019,https://aws.amazon.com/blogs/mt/introducing-service-quotas-view-and-manage-your-quotas-for-aws-services-from-one-central-location,yes,2026-12-22
 src-saas-isolation-apn-2020,case-study,Explore SaaS Tenant Isolation Strategies in New SaaS Whitepaper (AWS Partner Network Blog),Tod Golding,2020,https://aws.amazon.com/blogs/apn/explore-saas-tenant-isolation-strategies-in-new-saas-whitepaper,yes,2026-12-22
+src-telegeography-latency-2025,case-study,It's Time to Learn About Latency (TeleGeography blog),"Paul Brodsky, TeleGeography",2025,https://resources.telegeography.com/its-time-to-learn-about-latency,yes,2026-12-22

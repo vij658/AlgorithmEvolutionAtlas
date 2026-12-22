@@ -1,4 +1,4 @@
-<!-- V3 · 2026-12-21 22:00 CST -->
+<!-- V4 · 2026-12-21 22:46 CST -->
 # B-inverted-index · Inverted index
 
 Layer 3 · level 4 · lenses: perf · keep or derive: KEEP
@@ -27,13 +27,13 @@ A search engine (DS-049) holds a billion documents of about 10 KB each: 10 TB of
 
 **Logic** (holds on any cloud, whatever the vendor). Turn the question around: instead of asking each document "do you hold this word?", ask each word once, when the document is written, and keep the answer. The cost moves from every read to every write.
 
-**Fact** (AWS, dated). none yet.
+**Fact** (AWS, dated). F462: Amazon OpenSearch Service advises keeping each shard between 10 and 30 GiB where search latency matters, and between 30 and 50 GiB for write-heavy workloads such as log analytics. Too many small shards can cause performance problems and out-of-memory errors, because every shard uses some CPU and memory. The guide's aim is to spread an index evenly across all the data nodes.
 
 **Story** `[label: documented]` `[src: src-brin-page-1998]`. In 1998 Brin and Page described the Google prototype at Stanford: the indexer turned pages into word hits held in barrels, and a sorter regrouped each barrel by word id, turning the forward index into an inverted one (F606). A query fetched each word's list of documents and scanned for the documents holding them all (F607). It is one documented use, not the first inverted index.
 
 ## On AWS
 
-Pointers only: Amazon OpenSearch Service (an inverted index split into shards; look up its refresh and merge settings).
+Pointers only: Amazon OpenSearch Service (an inverted index split into shards; F462 gives its advice on shard size; look up its refresh and merge settings).
 
 ## In numbers
 

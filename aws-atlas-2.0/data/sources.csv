@@ -1,4 +1,4 @@
-# V22 · 2026-12-21 22:46 CST
+# V23 · 2026-12-21 22:54 CST
 source_id,kind,title,by,year,url,checked,as_of
 src-az-whitepaper,aws-official,AWS Fault Isolation Boundaries whitepaper: Availability Zones,AWS,,https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/availability-zones.html,yes,2026-12-15
 src-fault-iso-cp,aws-official,AWS Fault Isolation Boundaries whitepaper: Control planes and data planes,AWS,,https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/control-planes-and-data-planes.html,yes,2026-12-17
@@ -162,3 +162,5 @@ src-fsx-dedup,aws-official,FSx for Windows File Server User Guide: data deduplic
 src-s3-versioning,aws-official,S3 User Guide: retaining multiple versions of objects with S3 Versioning,AWS,,https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html,yes,2026-12-21
 src-ddb-pitr,aws-official,DynamoDB Developer Guide: point-in-time recovery,AWS,,https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Point-in-time-recovery.html,yes,2026-12-21
 src-opensearch-sharding,aws-official,OpenSearch Service Developer Guide: choosing the number of shards,AWS,,https://docs.aws.amazon.com/opensearch-service/latest/developerguide/bp-sharding.html,yes,2026-12-21
+src-abku-1999,paper,Balanced Allocations,"Azar, Broder, Karlin and Upfal",1999,https://homes.cs.washington.edu/~karlin/papers/AzarBKU99.pdf,yes,2026-12-21
+src-alb-routing,aws-official,Elastic Load Balancing: target group attributes of an Application Load Balancer (routing algorithm),AWS,,https://docs.aws.amazon.com/elasticloadbalancing/latest/application/edit-target-group-attributes.html,yes,2026-12-21

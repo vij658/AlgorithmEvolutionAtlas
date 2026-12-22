@@ -1,4 +1,4 @@
-# V18 · 2026-12-21 22:50 CST
+# V19 · 2026-12-21 22:55 CST
 problem_id,block_id
 LC-0146,B-eviction-ttl
 LC-0146,B-cache-aside
@@ -969,3 +969,11 @@ LC-3391,B-ranked-index
 LC-3822,B-record-store
 LC-3822,B-secondary-index
 LC-4080,B-running-aggregate
+LC-0380,B-random-choice
+LC-0381,B-random-choice
+LC-0382,B-random-choice
+LC-0528,B-random-choice
+LC-0710,B-random-choice
+DS-004,B-random-choice
+DR-170,B-random-choice
+DR-171,B-random-choice

@@ -1,5 +1,4 @@
-# V7 · 2026-12-21 21:38 CST
-# V2 · 2026-12-21 18:42 CST
+# V10 · 2026-12-21 22:56 CST
 drill_id,title,givens,expr,answer,unit,tolerance,axiom,note
 DR-001,Average requests per second,users=10000000;actions=20,users*actions/86400,2314.814815,req/s,0.0001,Q01,Twenty actions per user per day.
 DR-002,Peak requests per second,users=10000000;actions=20;peak=3,users*actions/86400*peak,6944.444444,req/s,0.0001,Q01,Peak is three times the average.
@@ -169,3 +168,5 @@ DR-096,Minutes for a small standby to grow from 2 to 20 hosts,start=2;target=20;
 DR-097,Share of keys that move when hash modulo n goes from 10 to 11,n=10,n/(n+1)*100,90.90909091,percent,0.0001,D08,"Approximate. With plain modulo almost every key moves; a ring of hash ranges moves only about one key in eleven, which is why shard maps exist."
 DR-098,Database load after the cache hit rate falls from 95 to 90 percent,rate=10000;hit_old=0.95;hit_new=0.90,rate*(1-hit_new)/(rate*(1-hit_old)),2,times,0.0001,Q01,"A five-point drop in hits doubles the reads that reach the store. Size the store for the miss rate after a cold start, not the good days."
 DR-099,Minutes a store is unreachable in 30 days at 99.9 percent availability,avail=0.999;days=30,(1-avail)*days*24*60,43.2,minutes,0.0001,M02,The availability is invented. Data can be fully durable and still out of reach for this long; the two numbers answer different questions.
+DR-170,"Idle targets when 1,000 requests are spread at random over 1,000 targets",requests=1000;targets=1000,100*exp(-requests/targets),36.78794412,percent,0.0001,D08,A close approximation for many targets: each request misses a given target with chance 1 - 1/targets. About 37 in 100 sit idle though every pick is fair.
+DR-171,"Steps to find a weighted pick among 1,000 targets by binary search",targets=1000,ln(targets)/ln(2),9.965784285,steps,0.0001,Q01,"Each step halves the range of running totals still to search. Round up: 10 steps, against 1,000 for a scan."

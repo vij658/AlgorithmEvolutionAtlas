@@ -1,4 +1,4 @@
-# V16 · 2026-12-21 22:50 CST
+# V17 · 2026-12-21 22:55 CST
 block_id,name,layer,needs,aws,lens,status,note
 B-sizing,Back-of-envelope sizing,1,Q01|Q02|Q03,,cost|perf,draft,"The first step of every design: turn users and actions into rates, sizes and a bill before choosing anything."
 B-request-response,Request and response,1,Q01|Q02|D02,EC2,perf,draft,"One caller asks and one callee answers; the answer can be late, wrong or missing."
@@ -89,3 +89,4 @@ B-change-stream,Change stream,5,B-append-only-log|B-record-store,DynamoDB Stream
 B-running-aggregate,Running aggregate,5,B-time-window|B-record-store,Kinesis|Managed Service for Apache Flink,perf,draft,"Keep a small state for each key and update it as each event arrives, so a count, mean or median is read without rescanning the events. Anchors: LC-0295, LC-0346, LC-1396, DS-035, DS-036."
 B-cell,Cell,6,D01|B-bulkhead|B-shard-map,,rel|ops,draft,"Split a service into complete, independent copies of a bounded size and send each customer to one, so a failure or a bad change reaches one cell only. Anchors: OU-002, OU-003, OU-006."
 B-capacity-floor,Capacity floor,6,D01|B-autoscaling|B-health-check,Auto Scaling,rel|ops,draft,"A tool that removes capacity must stop at a floor and move no faster than a set rate, so one wrong command or setting cannot remove too much at once. Anchors: OU-008, OU-009."
+B-random-choice,Random choice,3,D08|B-record-store|B-ranked-index,ALB|Route 53,perf|rel,draft,"Pick one item from a set that changes, evenly or by weight, in constant or logarithmic time, and sample one item from a stream of unknown length."

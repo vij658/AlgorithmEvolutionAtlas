@@ -1,0 +1,11 @@
+# V1 · 2026-12-21 22:55 CST
+# Lead round 6: the random-choice block from the gap list, with five LeetCode anchors, one design and two drills.
+NEW B-random-choice | Random choice | 3 | D08,B-record-store,B-ranked-index | ALB,Route 53 | perf,rel | Pick one item from a set that changes, evenly or by weight, in constant or logarithmic time, and sample one item from a stream of unknown length.
+PLACE LC-0380 | B-random-choice
+PLACE LC-0381 | B-random-choice
+PLACE LC-0382 | B-random-choice
+PLACE LC-0528 | B-random-choice
+PLACE LC-0710 | B-random-choice
+PLACE DS-004 | B-random-choice
+PLACE DR-170 | B-random-choice
+PLACE DR-171 | B-random-choice

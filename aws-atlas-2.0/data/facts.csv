@@ -1,4 +1,4 @@
-# V1 · 2026-12-21 18:11 CST
+# V2 · 2026-12-21 20:02 CST
 fact_id,claim,source_id,as_of,recheck,status,axiom,note
 F001,"An Availability Zone is one or more discrete data centres with independent power, networking and connectivity inside a Region. Zones are placed up to about 100 km apart to avoid shared-fate failures such as utility power loss or floods, share no generators or cooling, are fed from different substations, and receive updates at separate times.",src-az-whitepaper,2026-12-15,2027-06-30,ok,M01,
 F002,S3 Standard is designed for 99.999999999 percent durability and 99.99 percent availability of objects over a year. Most storage classes keep data across at least three Availability Zones in a Region; the One Zone-IA class keeps it in a single zone.,src-s3-durability,2026-12-16,2027-06-30,ok,M02,Design targets as the page states them.
@@ -13,3 +13,9 @@ F010,"The associate exam guide has four content domains weighted 30, 26, 24 and 
 F011,"AWS lists 18 post-event summaries on one page, from April 2011 to October 2025.",src-aws-pes,2026-12-21,2027-03-31,ok,,A count: recheck sooner.
 F012,The Builders Library list page shows 30 articles and does not say whether the list is complete.,src-builders-library,2026-12-11,2027-03-31,ok,,A count: recheck sooner.
 F013,AWS says it operates over 100 Availability Zones within multiple Regions worldwide.,src-az-whitepaper,2026-12-15,2027-03-31,ok,M01,A count: recheck sooner.
+F100,Amazon sets the timeout on a call to another service from the downstream latency percentile that matches the false-timeout rate it will accept; the article's in-Region example takes the 99.9th percentile to accept 0.1 percent false timeouts.,bl-12,2026-12-21,2027-03-21,ok,,Author opinion piece; numbers are an example.
+F101,"Amazon prefers to retry at a single point in a call stack, because retries at every layer multiply: the article's five-layer stack with three tries per layer puts 243 times the load on the database.",bl-12,2026-12-21,2027-03-21,ok,,
+F102,Amazon caps retries locally with a token bucket: a client retries freely while tokens last and then only at a fixed rate. The article says this behaviour was added to the AWS SDK in 2016.,bl-12,2026-12-21,2027-03-21,ok,,
+F103,"Amazon adds jitter to backoff and to periodic timers and delayed work, and prefers a fixed per-host jitter value to a fresh random one so that overload repeats in a pattern that can be diagnosed.",bl-12,2026-12-21,2027-06-21,ok,,
+F104,"AWS mutating APIs accept a caller-supplied request identifier (ClientToken in EC2). A repeat with the same identifier gets a reply equivalent to the first success, and the AWS SDK and CLI create one and reuse it on retries when the caller gives none.",bl-13,2026-12-21,2027-06-21,ok,,
+F105,"When a known request identifier arrives with different parameters, the service returns a validation error. It stores the original parameters with the identifier, records the identifier and the change atomically, and keeps the record only for a limited time.",bl-13,2026-12-21,2027-06-21,ok,,

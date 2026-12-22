@@ -1,4 +1,4 @@
-# V1 · 2026-12-21 18:11 CST
+# V2 · 2026-12-21 20:02 CST
 source_id,kind,title,by,year,url,checked,as_of
 src-az-whitepaper,aws-official,AWS Fault Isolation Boundaries whitepaper: Availability Zones,AWS,,https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/availability-zones.html,yes,2026-12-15
 src-fault-iso-cp,aws-official,AWS Fault Isolation Boundaries whitepaper: Control planes and data planes,AWS,,https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/control-planes-and-data-planes.html,yes,2026-12-17
@@ -37,8 +37,8 @@ bl-08,aws-official,Amazon's approach to building resilient services,AWS,,https:/
 bl-09,aws-official,Workload isolation using shuffle-sharding,AWS,,https://builder.aws.com/content/3F06NpJ8YeoIGP8VHTw4n81pFn8/workload-isolation-using-shuffle-sharding,listed,2026-12-11
 bl-10,aws-official,Minimizing correlated failures in distributed systems,AWS,,https://builder.aws.com/content/3Ev2H7t3l2eZa9xBXiZcAjz12JK/minimizing-correlated-failures-in-distributed-systems,listed,2026-12-11
 bl-11,aws-official,Beyond five 9s: Lessons from our highest available data planes,AWS,,https://builder.aws.com/content/3F073j4jJOsSRTDlQM3eiZxkFLm/beyond-five-9s-lessons-from-our-highest-available-data-planes,listed,2026-12-11
-bl-12,aws-official,"Timeouts, retries, and backoff with jitter",AWS,,https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter,listed,2026-12-11
-bl-13,aws-official,Making retries safe with idempotent APIs,AWS,,https://builder.aws.com/content/3Ev0BENTyBr0XxzRk5FDZzgNYos/making-retries-safe-with-idempotent-apis,listed,2026-12-11
+bl-12,aws-official,"Timeouts, retries, and backoff with jitter",AWS,,https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter,yes,2026-12-21
+bl-13,aws-official,Making retries safe with idempotent APIs,AWS,,https://builder.aws.com/content/3Ev0BENTyBr0XxzRk5FDZzgNYos/making-retries-safe-with-idempotent-apis,yes,2026-12-21
 bl-14,aws-official,Avoiding fallback in distributed systems,AWS,,https://builder.aws.com/content/3EuS9Sakq7L3VLQIF3qzfMfke1Y/avoiding-fallback-in-distributed-systems,listed,2026-12-11
 bl-15,aws-official,Architecting and operating resilient serverless systems at scale,AWS,,https://builder.aws.com/content/3Ev4bbEHBC5KvyYC6IcNazUXJmk/architecting-and-operating-resilient-serverless-systems-at-scale,listed,2026-12-11
 bl-16,aws-official,Using load shedding to avoid overload,AWS,,https://builder.aws.com/content/3Eun1EEyX6p2e3VYNyRLSJzLuMV/using-load-shedding-to-avoid-overload,listed,2026-12-11

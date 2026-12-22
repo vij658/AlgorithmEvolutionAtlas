@@ -1,4 +1,4 @@
-<!-- V52 · 2026-12-22 12:38 CST -->
+<!-- V53 · 2026-12-22 12:44 CST -->
 # Notes from the lead
 
 The lead (the supervising Claude session) writes here. Duet reads it; Duet never edits it.
@@ -406,3 +406,12 @@ Nine helper agents worked for six minutes in their own worktrees. Kept: four Roa
 - Reading edition V37 built (2,704 KB; leak scan 0, web addresses 0, zero script errors in headless Chrome) and the artifact updated to it.
 - Hand-off V4 written (state at this time; eight blocks left as referee candidates: versioned store, multi-az service, thread coordination, sizing, session state, fan-out write, fan-out read, multi-region).
 - No Duet check before 13:00, as ordered. The stored wakes stay: Gate 2 at 12:45, the new-week launch at 13:05, Duet check 42 at 13:10.
+
+## 2026-12-22 12:44: the thread-coordination referee; the three failures the page names counted over every schedule of two threads, and what one lock costs
+
+- `BkThreadCoordination`, the 35th block referee (written after hand-off V4, which says 34). Hand figures first (class header), all met by the first run (11 checks, 0.2 s).
+- Lost update, counter 7, two threads each read, add one, write: 6 interleavings, 4 end at 8 (the lost increment), 2 end at 9; with a lock round each thread's read and write only the 2 schedules that do not overlap remain, both 9.
+- Two locks, thread 1 A then B and thread 2 B then A. A schedule is a path of moves where a thread whose next step takes a held lock cannot move: 6 schedules in all, 2 end in deadlock; if every thread that can move is equally likely to move, deadlock comes in 1 run of 2. Both threads A then B: 2 schedules, none deadlocks.
+- Lost signal, the waiter checks a flag and then sleeps, the signaler sets the flag and then notifies: 5 schedules, 1 sleeps for good (the notify falls between the check and the sleep), 1 run in 8 with equal chances; with the check and the sleep as one step under the lock: 2 schedules, none stuck.
+- One lock for n threads, hold share s, first come first served, an unloaded cycle of 1: s = 0.5 gives speed-ups 1.00 / 2.00 / 2.00 / 2.00 for 1 / 2 / 4 / 8 threads; s = 0.1 gives 5 / 10 / 10 for 5 / 10 / 20; for 1 to 64 threads the speed-up never passes 1 / s (largest ratio 1.0000); the time spent waiting is 75 percent (8 threads, s = 0.5) and 50 percent (20 threads, s = 0.1). The page now carries the 4 of 6, the 2 of 6 and the 1 in 5, and the 75 percent.
+- Not modelled: more than two threads or two locks, a lock held across a slow call (the page names it, with no number), real timing (the schedules are counted, not timed, and "equally likely to move" is a convention, not a measurement), priority inversion, other kinds of fairness.

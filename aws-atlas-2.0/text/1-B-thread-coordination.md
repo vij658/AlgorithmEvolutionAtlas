@@ -1,11 +1,11 @@
-<!-- V5 · 2026-12-21 23:00 CST -->
+<!-- V6 · 2026-12-22 12:42 CST -->
 # B-thread-coordination · Locks and turn-taking between threads
 
 Layer 1 · level 3 · lenses: rel, perf · keep or derive: KEEP
 
 ## The pressure
 
-A worker pool (B-worker-pool) runs many threads on one machine, and they share memory. Two threads that each read a counter at 7, add one and write 8 have lost an increment: the same operations in a different order gave a different state (D04). Some steps must also run in a set order, such as first, then second, then third (LC-1114).
+A worker pool (B-worker-pool) runs many threads on one machine, and they share memory. Two threads that each read a counter at 7, add one and write 8 have lost an increment: of the 6 orders of their four steps, 4 end at 8 and 2 at 9: the same operations in a different order gave a different state (D04). Some steps must also run in a set order, such as first, then second, then third (LC-1114).
 
 ## The block
 
@@ -17,9 +17,9 @@ A worker pool (B-worker-pool) runs many threads on one machine, and they share m
 - when a thread needs two locks, every thread takes them in the same fixed order (LC-1226)
 - the locked part is serial work: with a share s held under the lock, n threads are at most 1 ÷ s times faster (Q08); with s = 0.5 that is 2 times, however many threads you add
 
-**Cost.** Waiting. Every lock is a small serial queue, and a lock taken often becomes the speed limit of the whole program.
+**Cost.** Waiting. Every lock is a small serial queue, and a lock taken often becomes the speed limit of the whole program. At s = 0.5, 8 threads spend 75 percent waiting.
 
-**Breaks when.** Two threads take two locks in opposite orders and each waits for the other forever. Or a thread holds a lock across a slow call: every other thread queues behind it. Or a thread waits for a signal that was sent before it began to wait, and sleeps for good.
+**Breaks when.** Two threads take two locks in opposite orders and each waits for the other forever: 2 of their 6 possible schedules, half of all runs if each runnable thread is equally likely to move; one fixed order has none. Or a thread holds a lock across a slow call: every other thread queues behind it. Or a thread waits for a signal that was sent before it began to wait, and sleeps for good: 1 schedule in 5 when checking and sleeping are separate steps.
 
 **Unlocks.** Nothing stands on it in the tree yet; LC-1114, LC-1115, LC-1116, LC-1117, LC-1195, LC-1226 and LC-1279 stand on it.
 
@@ -43,4 +43,4 @@ More drills: DR-055, DR-056.
 
 ## Referee
 
-Q08SpeedUp runs dependent tasks on n workers with a greedy scheduler and checks that no number of workers beats the serial chain; the locked part above is such a chain.
+BkThreadCoordination plays out every schedule of two threads (lost update, two locks, lost signal) and times n threads on one lock. Q08SpeedUp checks that no number of workers beats a serial chain (Q08).

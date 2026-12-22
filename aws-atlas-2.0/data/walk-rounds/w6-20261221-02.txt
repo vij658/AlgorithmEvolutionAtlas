@@ -1,0 +1,14 @@
+# V1 · 2026-12-21 21:18 CST
+# W6 round 2: designs DS-068 to DS-079.
+PLACE DS-068 | B-secondary-index,B-hash-partition,B-scatter-gather,B-outbox,B-pub-sub,B-idempotent-consumer,B-versioned-store
+PLACE DS-069 | B-outbox,B-append-only-log,B-ordering-keys,B-idempotent-consumer,B-retry-jitter,B-backpressure
+PLACE DS-070 | B-sizing,B-append-only-log,B-hash-partition,B-time-window,B-alarm,B-object-storage,B-cost-levers
+PLACE DS-071 | B-append-only-log,B-idempotent-consumer,B-unique-ids,B-time-window,B-hash-partition,B-metered-bill
+PLACE DS-072 | B-safe-deploy,B-three-signals,B-alarm,B-slo-error-budget,B-health-check,B-load-balancer
+PLACE DS-073 | B-zone-spread,B-multi-az-service,B-static-stability,B-health-check,B-load-balancer,B-dns,B-recovery-objectives
+PLACE DS-074 | B-recovery-objectives,B-recovery-ladder,B-multi-region,B-global-routing,B-append-only-log,B-backup-restore,B-game-day
+PLACE DS-075 | B-queue,B-dead-letter,B-retry-jitter,B-idempotent-consumer,B-serialization-framing,B-alarm
+PLACE DS-076 | B-identity-permission,B-encryption-keys,B-delayed-work,B-alarm,B-infra-as-code,B-safe-deploy
+PLACE DS-077 | B-block-storage,B-sizing,B-three-signals,B-alarm,B-capacity-planning,B-delayed-work,B-object-storage
+PLACE DS-078 | B-leader-election,B-lease-fencing,B-replicated-log,B-quorum-store,B-timeout,B-health-check
+PLACE DS-079 | B-backup-restore,B-recovery-objectives,B-versioned-store,B-append-only-log,B-least-privilege,B-infra-as-code

@@ -1,0 +1,14 @@
+# V1 · 2026-12-21 21:18 CST
+# W6 round 3: designs DS-080 to DS-091.
+PLACE DS-080 | B-tenant-isolation,B-identity-permission,B-least-privilege,B-hash-partition,B-shard-map,B-encryption-keys
+PLACE DS-081 | B-encryption-keys,B-identity-permission,B-least-privilege,B-delayed-work,B-safe-deploy,B-infra-as-code
+PLACE DS-082 | B-least-privilege,B-identity-permission,B-append-only-log,B-object-storage,B-encryption-keys
+PLACE DS-083 | B-metered-bill,B-cost-levers,B-three-signals,B-alarm,B-infra-as-code
+PLACE DS-084 | B-pub-sub,B-idempotent-consumer,B-secondary-index,B-delayed-work,B-backup-restore,B-encryption-keys,B-least-privilege
+PLACE DS-085 | B-identity-permission,B-least-privilege,B-infra-as-code,B-delayed-work
+PLACE DS-086 | B-object-storage,B-sizing,B-metered-bill,B-cost-levers,B-delayed-work
+PLACE DS-087 | B-sizing,B-worker-pool,B-load-balancer,B-autoscaling,B-queue,B-load-shedding,B-timeout
+PLACE DS-088 | B-record-store,B-hash-partition,B-append-only-log,B-time-window,B-versioned-store,B-cache-aside
+PLACE DS-089 | B-secondary-index,B-ranked-index,B-scatter-gather,B-queue,B-worker-pool,B-identity-permission
+PLACE DS-090 | B-sizing,B-hash-partition,B-scatter-gather,B-ranked-index,B-read-replica,B-shard-map
+PLACE DS-091 | B-delayed-work,B-dependency-order,B-object-storage,B-worker-pool,B-versioned-store,B-safe-deploy

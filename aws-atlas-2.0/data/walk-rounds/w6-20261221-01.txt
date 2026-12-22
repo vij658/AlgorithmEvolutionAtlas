@@ -1,0 +1,14 @@
+# V1 · 2026-12-21 21:17 CST
+# W6 round 1: designs DS-056 to DS-067.
+PLACE DS-056 | B-sizing,B-stateless-fleet,B-load-balancer,B-conditional-write,B-resource-pool,B-queue,B-hash-partition
+PLACE DS-057 | B-sizing,B-stateless-fleet,B-hash-partition,B-ordering-keys,B-append-only-log,B-pub-sub,B-unique-ids
+PLACE DS-058 | B-sizing,B-object-storage,B-record-store,B-read-replica,B-hash-partition,B-shard-map,B-versioned-store
+PLACE DS-059 | B-record-store,B-stateless-fleet,B-autoscaling,B-conditional-write,B-resource-pool,B-hash-partition
+PLACE DS-060 | B-ranked-index,B-hash-partition,B-scatter-gather,B-fan-out-read,B-queue,B-cache-aside,B-delayed-work
+PLACE DS-061 | B-pub-sub,B-queue,B-worker-pool,B-idempotent-consumer,B-quota-throttle,B-delayed-work,B-retry-jitter
+PLACE DS-062 | B-sizing,B-read-replica,B-cache-aside,B-hash-partition,B-shard-map,B-stateless-fleet
+PLACE DS-063 | B-object-storage,B-pub-sub,B-queue,B-worker-pool,B-autoscaling,B-edge-cache,B-idempotent-consumer
+PLACE DS-064 | B-sizing,B-stateless-fleet,B-append-only-log,B-hash-partition,B-time-window,B-object-storage
+PLACE DS-065 | B-append-only-log,B-ordering-keys,B-time-window,B-hash-partition,B-eviction-ttl,B-timeout
+PLACE DS-066 | B-append-only-log,B-time-window,B-idempotent-consumer,B-unique-ids,B-object-storage,B-delayed-work
+PLACE DS-067 | B-append-only-log,B-object-storage,B-worker-pool,B-bulkhead,B-dependency-order,B-idempotent-consumer,B-cost-levers

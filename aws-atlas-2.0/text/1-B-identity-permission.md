@@ -1,4 +1,4 @@
-<!-- V6 · 2026-12-21 22:09 CST -->
+<!-- V7 · 2026-12-21 22:26 CST -->
 # B-identity-permission · Identity and permission
 
 Layer 1 · level 1 · lenses: sec · keep or derive: KEEP
@@ -27,9 +27,9 @@ Many people and many programs touch one account. One program may read a bucket a
 
 **Logic** (holds on any cloud, whatever the vendor). A rule set where a deny always wins is easy to audit: to prove an action is impossible you need one deny that applies, not a search through every allow. That is why the strongest "never" statements are written as denies.
 
-**Fact** (AWS, dated). F004: in IAM policy evaluation an explicit deny overrides any allow. F003: AWS is responsible for the security of the cloud, and the customer for security in the cloud, which depends on the services chosen. F005: A request is denied unless a policy allows it (implicit deny). F430: The IAM guide says a new AWS account begins with one sign-in identity, the root user, which has complete access to all AWS services and resources in the account. AWS advises using it only for the few tasks that need root-level permissions. F723: The IAM guide lists jobs that only the root user of an account can do, among them changing the account email, root password or root access keys, closing or reopening a standalone account, turning on IAM access to the billing console, registering as a seller in the Reserved Instance Marketplace, turning on MFA Delete for an S3 bucket, and fixing an S3 bucket or SQS queue policy that denies every principal.
+**Fact** (AWS, dated). F004: in IAM policy evaluation an explicit deny overrides any allow. F003: AWS is responsible for the security of the cloud, and the customer for security in the cloud, which depends on the services chosen. F005: A request is denied unless a policy allows it (implicit deny). F430: The IAM guide says a new AWS account begins with one sign-in identity, the root user, which has complete access to all AWS services and resources in the account. AWS advises using it only for the few tasks that need root-level permissions. F723: The IAM guide lists jobs that need the root user. For a standalone account they include changing the root email, root password or root access keys, and closing the account. The list also includes turning on IAM access to the billing console, registering as a Reserved Instance seller, turning on MFA Delete for an S3 bucket, and fixing an S3 or SQS policy that denies every principal. In an organization, the management account or a delegated administrator can close member accounts and unlock such a policy.
 
-**Story** `[label: documented]` `[src: src-saltzer-1975]`. In 1975 Saltzer and Schroeder set out eight design principles for protecting stored information. Fail-safe defaults refuse access unless a stated condition grants it, and complete mediation checks authority on every access (F502); least privilege gives each program and user only what the job needs (F503).
+**Story** `[label: documented]` `[src: src-saltzer-1975]`. Saltzer and Schroeder set out eight design principles for protecting stored information. Fail-safe defaults refuse access unless a stated condition grants it, and complete mediation checks authority on every access (F502); least privilege gives each program and user only what the job needs (F503).
 
 ## On AWS
 

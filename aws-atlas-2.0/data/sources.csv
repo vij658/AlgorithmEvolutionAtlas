@@ -1,4 +1,4 @@
-# V14 · 2026-12-21 22:24 CST
+# V15 · 2026-12-21 22:26 CST
 source_id,kind,title,by,year,url,checked,as_of
 src-az-whitepaper,aws-official,AWS Fault Isolation Boundaries whitepaper: Availability Zones,AWS,,https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/availability-zones.html,yes,2026-12-15
 src-fault-iso-cp,aws-official,AWS Fault Isolation Boundaries whitepaper: Control planes and data planes,AWS,,https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/control-planes-and-data-planes.html,yes,2026-12-17
@@ -92,7 +92,7 @@ src-fowler-breaker-2014,case-study,CircuitBreaker (bliki),Fowler,2014,https://ma
 src-venti-2002,paper,Venti: a new approach to archival storage,Quinlan and Dorward,2002,https://www.usenix.org/legacy/events/fast02/quinlan/quinlan_html/index.html,yes,2026-12-21
 src-lbfs-2001,paper,A Low-bandwidth Network File System,"Muthitacharoen, Chen and Mazieres",2001,https://www.andrew.cmu.edu/course/15-749/READINGS/required/cas/muthitacharoen01.pdf,yes,2026-12-21
 src-progit-objects,paper,"Pro Git, section 10.2: Git Internals - Git Objects",Chacon and Straub,,https://git-scm.com/book/en/v2/Git-Internals-Git-Objects,yes,2026-12-21
-src-brin-page-1998,paper,The Anatomy of a Large-Scale Hypertextual Web Search Engine,Brin and Page,1998,https://research.google/pubs/the-anatomy-of-a-large-scale-hypertextual-web-search-engine/,yes,2026-12-21
+src-brin-page-1998,paper,The Anatomy of a Large-Scale Hypertextual Web Search Engine,Brin and Page,1998,https://www2.cs.uh.edu/~ceick/7363/Papers/Google%20---%20The%20Anatomy%20of%20a%20Search%20Engine.htm,yes,2026-12-21
 src-ri-tree-2000,paper,Managing Intervals Efficiently in Object-Relational Databases,"Kriegel, Poetke and Seidl",2000,https://www.vldb.org/conf/2000/P407.pdf,yes,2026-12-21
 src-uber-h3-2018,case-study,H3: Uber's Hexagonal Hierarchical Spatial Index,Brodsky (Uber Engineering),2018,https://www.uber.com/us/en/blog/h3/,yes,2026-12-21
 src-databus-2013,case-study,Open sourcing Databus: LinkedIn's low latency change data capture system,"Botev, Nagaraj, Das and Surlaker (LinkedIn Engineering)",2013,https://engineering.linkedin.com/data-replication/open-sourcing-databus-linkedins-low-latency-change-data-capture-system,yes,2026-12-21

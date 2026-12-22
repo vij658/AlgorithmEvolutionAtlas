@@ -1,4 +1,4 @@
-# V18 · 2026-12-21 22:31 CST
+# V19 · 2026-12-21 22:33 CST
 source_id,kind,title,by,year,url,checked,as_of
 src-az-whitepaper,aws-official,AWS Fault Isolation Boundaries whitepaper: Availability Zones,AWS,,https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/availability-zones.html,yes,2026-12-15
 src-fault-iso-cp,aws-official,AWS Fault Isolation Boundaries whitepaper: Control planes and data planes,AWS,,https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/control-planes-and-data-planes.html,yes,2026-12-17
@@ -150,3 +150,6 @@ src-sqs-message-quotas,aws-official,SQS Developer Guide: quotas related to messa
 src-cfn-dependson,aws-official,CloudFormation User Guide: DependsOn attribute,AWS,,https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-attribute-dependson.html,yes,2026-12-21
 src-circuit-breaker-pg,aws-official,AWS Prescriptive Guidance: circuit breaker pattern,AWS,,https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/circuit-breaker.html,yes,2026-12-21
 src-scatter-gather-pg,aws-official,AWS Prescriptive Guidance: scatter-gather pattern,AWS,,https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/scatter-gather.html,yes,2026-12-21
+src-fis-what-is,aws-official,AWS Fault Injection Service User Guide: what is AWS FIS,AWS,,https://docs.aws.amazon.com/fis/latest/userguide/what-is.html,yes,2026-12-21
+src-s3-prefixes,aws-official,S3 User Guide: organizing objects using prefixes,AWS,,https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-prefixes.html,yes,2026-12-21
+src-cfn-drift,aws-official,CloudFormation User Guide: detect unmanaged configuration changes (drift),AWS,,https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-stack-drift.html,yes,2026-12-21

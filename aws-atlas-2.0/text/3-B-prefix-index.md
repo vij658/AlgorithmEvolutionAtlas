@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 21:16 CST -->
+<!-- V2 · 2026-12-21 22:33 CST -->
 # B-prefix-index · Prefix index
 
 Layer 3 · level 3 · lenses: perf · keep or derive: KEEP
@@ -27,7 +27,7 @@ A search box offers names as the user types. With 10,000,000 names in a record s
 
 **Logic** (holds on any cloud, whatever the vendor). A hash spreads similar keys apart on purpose; sorted order keeps them together. A prefix query needs the second.
 
-**Fact** (AWS, dated). none yet.
+**Fact** (AWS, dated). F452: In S3 a prefix is a string at the start of an object key, of any length up to the 1,024-byte key limit. Prefixes organise keys the way directories do, but the guide says they are not directories. A listing by prefix returns only the keys that begin with it, and a delimiter such as a slash rolls up keys that share a further common prefix into one summary entry.
 
 **Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
 

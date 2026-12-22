@@ -1,4 +1,4 @@
-<!-- V3 · 2026-12-21 21:59 CST -->
+<!-- V4 · 2026-12-21 22:33 CST -->
 # B-infra-as-code · Infrastructure as code
 
 Layer 8 · level 1 · lenses: ops · keep or derive: KEEP
@@ -27,7 +27,7 @@ A real system has ten environments and about 200 settings in each: 2,000 setting
 
 **Logic** (holds on any cloud, whatever the vendor). Describing the wanted state, and letting a tool compare it with the actual state, replaces a sequence of manual steps whose order and number nobody remembers. It also makes the state diffable: you can ask what changed since last week.
 
-**Fact** (AWS, dated). none yet.
+**Fact** (AWS, dated). F453: CloudFormation drift detection reports whether a stack's actual configuration differs from its template and parameters. A resource has drifted if any actual property value differs, including a deleted property or resource, and a stack has drifted if one resource has. Only properties set in the template are compared, resources that do not support drift show as not checked, and nested stacks need their own check. The guide says to correct drifted resources so they match the template again. F448: CloudFormation creates, updates and deletes resources in parallel where it can, working out which resources depend on others. A reference through Ref, GetAtt or Sub makes an implicit dependency: the resource referred to is created before the one that uses it, and deleted after it. The DependsOn attribute adds an explicit order that overrides the default parallelism.
 
 **Story** `[label: documented]` `[src: src-cloudformation-2011]`. AWS announced CloudFormation on 25 February 2011: a team describes the resources it needs in a plain-text template, and the service creates them in the right order, respecting their dependencies. The service had no charge of its own; users paid for what it created (F539).
 

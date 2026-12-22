@@ -1,4 +1,4 @@
-# V7 · 2026-12-21 21:19 CST
+# V8 · 2026-12-21 21:21 CST
 source_id,kind,title,by,year,url,checked,as_of
 src-az-whitepaper,aws-official,AWS Fault Isolation Boundaries whitepaper: Availability Zones,AWS,,https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/availability-zones.html,yes,2026-12-15
 src-fault-iso-cp,aws-official,AWS Fault Isolation Boundaries whitepaper: Control planes and data planes,AWS,,https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/control-planes-and-data-planes.html,yes,2026-12-17
@@ -80,3 +80,12 @@ src-jacobson-1988,paper,Congestion Avoidance and Control,Jacobson and Karels,198
 src-rfc9562-2024,paper,RFC 9562: Universally Unique IDentifiers (UUIDs),"Davis, Peabody and Leach",2024,https://www.rfc-editor.org/rfc/rfc9562.html,yes,2026-12-21
 src-infobus-1993,paper,The Information Bus: An Architecture for Extensible Distributed Systems,"Oki, Pflugl, Siegel and Skeen",1993,https://www.dpss.inesc-id.pt/~ler/docencia/tm0405/papers/InformationBus.pdf,yes,2026-12-21
 src-sqs-history,case-study,Amazon SQS: 15 Years and Still Queueing (AWS News Blog),AWS,,https://aws.amazon.com/blogs/aws/amazon-sqs-15-years-and-still-queueing,yes,2026-12-21
+src-garcia-molina-1982,paper,Elections in a Distributed Computing System,Garcia-Molina,1982,https://homepage.divms.uiowa.edu/~ghosh/Bully.pdf,yes,2026-12-21
+src-leases-1989,paper,Leases: An Efficient Fault-Tolerant Mechanism for Distributed File Cache Consistency,Gray and Cheriton,1989,https://www.andrew.cmu.edu/course/15-440/assets/READINGS/gray1989.pdf,yes,2026-12-21
+src-chubby-burrows,paper,The Chubby lock service for loosely-coupled distributed systems,Burrows,,https://www.usenix.org/legacy/events/osdi06/tech/full_papers/burrows/burrows_html/index.html,yes,2026-12-21
+src-gifford-1979,paper,Weighted Voting for Replicated Data (Xerox PARC report CSL-79-14),Gifford,1979,https://ftp.mirrorservice.org/sites/www.bitsavers.org/pdf/xerox/parc/techReports/CSL-79-14_Weighted_Voting_for_Replicated_Data.pdf,yes,2026-12-21
+src-crdt-shapiro,paper,Conflict-free Replicated Data Types,"Shapiro, Preguica, Baquero and Zawirski",,https://www.cs.tufts.edu/~nr/cs257/archive/marc-shapiro/CRDTs_SSS-2011.pdf,yes,2026-12-21
+src-dapper-2010,paper,"Dapper, a Large-Scale Distributed Systems Tracing Infrastructure",Sigelman et al.,2010,https://research.google/pubs/pub36356/,yes,2026-12-21
+src-sre-embracing-risk,paper,"Site Reliability Engineering, chapter 3: Embracing Risk","Alvidrez (error budget section by Roth), Google",,https://sre.google/sre-book/embracing-risk/,yes,2026-12-21
+src-cloudformation-2011,case-study,Introducing AWS CloudFormation,AWS,2011,https://aws.amazon.com/about-aws/whats-new/2011/02/25/introducing-aws-cloudformation,yes,2026-12-21
+src-fowler-breaker-2014,case-study,CircuitBreaker (bliki),Fowler,2014,https://martinfowler.com/bliki/CircuitBreaker.html,yes,2026-12-21

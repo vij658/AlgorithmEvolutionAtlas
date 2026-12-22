@@ -1,4 +1,4 @@
-<!-- V4 · 2026-12-21 22:33 CST -->
+<!-- V5 · 2026-12-21 23:20 CST -->
 # B-game-day · Game day
 
 Layer 8 · level 7 · lenses: ops, rel · keep or derive: KEEP
@@ -29,7 +29,7 @@ Layer 6 ended on a recovery ladder with a target: back in 30 minutes. A plan lik
 
 **Fact** (AWS, dated). F451: AWS Fault Injection Service runs fault injection experiments on AWS workloads, on the principles of chaos engineering, to show how an application responds. An experiment template is the blueprint and holds actions, targets and stop conditions. A stop condition is a CloudWatch alarm threshold: if it triggers during a run, the service stops the experiment. The service acts on real resources, so the guide strongly recommends planning and trying in pre-production before production.
 
-**Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
+**Story** `[label: documented]` `[src: src-robbins-2012]`. In the early 2000s, around 2003 to 2004 by his own account, Jesse Robbins began GameDay at Amazon, shaped by firefighter training: power a facility off without warning, let the systems fail, and drill again and again (F471). The first exercises showed monitoring that failed together with the facility and recovery systems that had been switched off. By 2012 Google had run its own version for about six years (F472).
 
 ## On AWS
 

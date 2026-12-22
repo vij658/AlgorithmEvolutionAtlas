@@ -1,4 +1,4 @@
-<!-- V3 · 2026-12-21 23:00 CST -->
+<!-- V4 · 2026-12-21 23:20 CST -->
 # B-backup-restore · Backup and restore
 
 Layer 6 · level 2 · lenses: rel, cost · keep or derive: KEEP
@@ -29,7 +29,7 @@ Durability is the chance data is not lost to a failure of the hardware under it,
 
 **Fact** (AWS, dated). F002: S3 Standard is designed for 99.999999999 percent durability and 99.99 percent availability of objects over a year, and most storage classes keep data across at least three zones. That describes loss of hardware, and says nothing about an object that a command removed or overwrote.
 
-**Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
+**Story** `[label: documented]` `[src: src-gitlab-pm-2017]`. On 31 January 2017 GitLab lost data from its main database while repairing a broken standby, and found that none of its protections could bring it back: the daily dump had been storing nothing, snapshots were not made for recovery, and replication had already broken (F469). It restored from a six-hour-old snapshot over about 18 hours, lost what was written in between, and wrote that nobody had owned the testing of restores (F470).
 
 ## On AWS
 

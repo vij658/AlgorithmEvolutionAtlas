@@ -1,4 +1,4 @@
-<!-- V4 · 2026-12-21 22:30 CST -->
+<!-- V5 · 2026-12-21 23:20 CST -->
 # B-fan-out-write · Fan-out on write
 
 Layer 4 · level 4 · lenses: perf · keep or derive: KEEP
@@ -29,7 +29,7 @@ A timeline shows the latest posts of the 200 accounts a user follows. Built at r
 
 **Fact** (AWS, dated). F444: When an Amazon SQS queue is subscribed to an Amazon SNS topic, each message published to the topic makes SNS send a message to the queue, as a JSON document holding the published subject and message plus metadata. The guide says SNS pushes time-critical events to applications so they need not poll, and SQS decouples sender and receiver so they need not be available at the same time, with messages kept in the queue for later processing.
 
-**Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
+**Story** `[label: documented]` `[src: src-feeding-frenzy-2010]`. In 2010 Yahoo researchers asked how to build a page of the recent events from everyone a user follows. The plain answer, push, writes each event into every reader's stored feed as it happens, so reads are fast; it wastes work when readers never look, and one user already had over 4.6 million followers (F473).
 
 ## On AWS
 

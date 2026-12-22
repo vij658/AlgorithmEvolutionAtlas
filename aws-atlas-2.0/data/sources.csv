@@ -1,4 +1,4 @@
-# V27 · 2026-12-21 23:12 CST
+# V28 · 2026-12-21 23:20 CST
 source_id,kind,title,by,year,url,checked,as_of
 src-az-whitepaper,aws-official,AWS Fault Isolation Boundaries whitepaper: Availability Zones,AWS,,https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/availability-zones.html,yes,2026-12-15
 src-fault-iso-cp,aws-official,AWS Fault Isolation Boundaries whitepaper: Control planes and data planes,AWS,,https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/control-planes-and-data-planes.html,yes,2026-12-17
@@ -168,3 +168,6 @@ src-xray-trace-id,aws-official,AWS X-Ray Developer Guide: sending trace data (tr
 src-aws-geohash-blog,aws-official,Implementing geohashing at scale in serverless web applications,AWS Compute Blog,,https://aws.amazon.com/blogs/compute/implementing-geohashing-at-scale-in-serverless-web-applications/,yes,2026-12-21
 src-ddb-batchgetitem,aws-official,BatchGetItem (Amazon DynamoDB API Reference),AWS,,https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_BatchGetItem.html,yes,2026-12-21
 src-ddb-query,aws-official,Query (Amazon DynamoDB API Reference),AWS,,https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_Query.html,yes,2026-12-21
+src-gitlab-pm-2017,case-study,Postmortem of database outage of January 31,GitLab,2017,https://about.gitlab.com/blog/postmortem-of-database-outage-of-january-31/,yes,2026-12-21
+src-robbins-2012,case-study,Resilience Engineering: Learning to Embrace Failure,"Robbins, Krishnan, Allspaw and Limoncelli",2012,https://cacm.acm.org/?p=47388,yes,2026-12-21
+src-feeding-frenzy-2010,paper,Feeding Frenzy: Selectively Materializing Users' Event Feeds,"Silberstein, Terrace, Cooper and Ramakrishnan",2010,https://sns.cs.princeton.edu/assets/papers/2010-sigmod-silberstein.pdf,yes,2026-12-21

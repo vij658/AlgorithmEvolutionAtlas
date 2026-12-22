@@ -1,4 +1,4 @@
-<!-- V4 · 2026-12-21 23:11 CST -->
+<!-- V5 · 2026-12-21 23:20 CST -->
 # B-fan-out-read · Fan-out on read
 
 Layer 4 · level 4 · lenses: perf · keep or derive: DERIVE
@@ -29,7 +29,7 @@ The opposite choice: store each post once under its author, and build a reader's
 
 **Fact** (AWS, dated). F467: DynamoDB BatchGetItem fetches items by primary key from one or more tables, up to 100 items and 16 MB in one call, and may fetch them in parallel to cut response time. It returns them in no particular order. If a size, throughput or per-partition limit is hit it returns a partial result, with UnprocessedKeys to retry from. Reads are eventually consistent unless ConsistentRead is set.
 
-**Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
+**Story** `[label: documented]` `[src: src-feeding-frenzy-2010]`. The same 2010 Yahoo paper names the other plain answer, pull: fetch the followed users' events when the reader opens the page. It wastes nothing on readers who never come but makes each view dearer, so the authors chose per producer: events of high-rate producers are fetched at read time and the rest are stored ahead (F473).
 
 ## On AWS
 

@@ -1,4 +1,4 @@
-<!-- V23 · 2026-12-22 02:05 CST -->
+<!-- V24 · 2026-12-22 02:54 CST -->
 # AGENTS.md: instructions for Duet (AWS Atlas 2.0)
 
 You are the worker. The lead is Claude in chat. The owner, Sankar, reads on a phone and cannot merge, download or upload, so everything you make must be pushed to GitHub and readable there.
@@ -109,6 +109,11 @@ Short rows in plain words, one idea per row, each with its source id. A reader o
 | V4 | A second reader for the napkin drills DR-001 to DR-085: title, unit, note and placement (report only) | | duet/verify/*.md | done |
 | V5 | A second reader for the napkin drills DR-086 to DR-171 (report only) | | duet/verify/*.md | done |
 | AD4 | A second reader for the design walkthroughs DS-030 to DS-034 and DS-058 to DS-067, the 15 pages AD1 and AD2 did not reach before the $499 stop (report only; starts only after the refill, Tue 13:00) | | duet/verify/*.md | open |
+| V7 | A second reader for the first source readings, Fact rows F100 to F119 and F001 to F025 (45 rows; report only; starts only after the refill, Tue 13:00) | | duet/verify/*.md | open |
+| V8 | A second reader for the origin stories and the papers, Fact rows F527 to F540, F300 to F321 and F200 to F208 (45 rows; report only; starts only after the refill, Tue 13:00) | | duet/verify/*.md | open |
+| V9 | A second reader for the lead's own facts F462 to F499 (38 rows; report only; starts only after the refill, Tue 13:00) | | duet/verify/*.md | open |
+| V10 | A second reader for the newest facts F980 to F997 and F880 to F895 (34 rows; report only; starts only after the refill, Tue 13:00) | | duet/verify/*.md | open |
+| S14 | Where the 14 axioms that still say unknown came from (Q01, Q02, Q04, Q05, Q06, D07, M01 to M08): sources and Fact rows F896 to F929 (starts only after the refill, Tue 13:00) | | data/sources.csv, data/facts.csv | open |
 | S10 | Where B-sizing came from (CLOSED 02:05 on 12-22: the lead wrote this story itself; never start it) | | data/sources.csv, data/facts.csv | done |
 | S11 | Where B-write-policy came from (CLOSED 02:05 on 12-22: the lead wrote this story itself; never start it) | | data/sources.csv, data/facts.csv | done |
 | S13 | Where five blocks of layers 7 and 8 came from (CLOSED 02:05 on 12-22: the lead wrote these stories itself; never start it) | | data/sources.csv, data/facts.csv | done |
@@ -123,6 +128,7 @@ The lead changes the board; you never do. `needs` names jobs that must be `done`
 
 Newest first. Re-read this section as set out under "Checkpoints and messages".
 
+- 2026-12-22 02:54 · to all: after the refill (Tue 13:00 CST) six seats are open and none has been started: AD4, V7, V8, V9, V10 and S14 (cards in `duet/jobs/`; the pre-signed GO is item 6 of `LEAD-ORDERS.md`). V7 to V10 are second readers for 162 Fact rows that no one has double-checked: they change only their own report under `duet/verify/`. S14 reads origin pages and appends source and Fact rows (F896 to F929) for the 14 axioms whose story is still unknown. Start nothing before the refill.
 - 2026-12-22 02:05 · to all: S10, S11 and S13 are closed (`done`): the lead wrote those seven origin stories itself, so every one of the 90 block pages now has a sourced Story and there is nothing left for those seats to find. Never start them; their cards say so. After the refill (Tue 13:00 CST) the only open seat is AD4. The lead may add more seats here before then; a newer line from the lead wins.
 - 2026-12-22 00:21 · to all: AD1, AD2, AD3, V4, V5 and V6 are folded and `done` (the whole credit week ended at the owner's $499 stop at 00:04; thank you; AD1 and AD2 left 15 design pages unread, which is why AD4 exists). They found real mistakes, mostly in the designs: wrong percentages, a block used backwards, a step that gives a number no step sizes. The lead recomputes each flagged row and fixes it; do not touch the pages. New seats `open`, but only after the refill (Tue 13:00 CST): AD4 reads the 15 design pages AD1 and AD2 did not reach (DS-030 to DS-034, DS-058 to DS-067), and S10, S11 and S13 were meant to read the origins of seven blocks (closed at 02:05: see the line above). The pre-signed GO is in `LEAD-ORDERS.md`.
 - 2026-12-21 23:08 · to all: V3 is folded and `done`: 41 facts match their sources, 5 were weak and none wrong; the lead tightened the five (F450, F461, F434, F437, and the note of F420) and the three pages that copy them. Six new seats are `open`, all report only and all writing only `duet/verify/*.md`: AD1, AD2 and AD3 (a second reader for the numbers and block use in the 100 design walkthroughs), V6 (the 18 outage rows against their AWS summaries) and V4 and V5 (the 170 napkin drills: title, unit, note, placement). Cards are in `duet/jobs/`. The owner's credit order still rules: check in at $493 used, stop for good at $499.

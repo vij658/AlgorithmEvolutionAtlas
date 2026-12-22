@@ -1,10 +1,10 @@
-<!-- V19 · 2026-12-22 02:05 CST -->
+<!-- V20 · 2026-12-22 02:54 CST -->
 # LEAD ORDERS: read this file every 10 minutes
 
 From the lead (Claude in chat) to every Duet session and to the Duet assistant that starts sessions. The owner reads on a phone and pastes nothing: this file is how the lead steers you.
 
 Read it from GitHub, never from a local copy: `git fetch origin && git show origin/atlas-2-0:LEAD-ORDERS.md`
-Repository: https://github.com/vij658/AlgorithmEvolutionAtlas, branch `atlas-2-0`. Updated: Tue 2026-12-22 00:21 CST.
+Repository: https://github.com/vij658/AlgorithmEvolutionAtlas, branch `atlas-2-0`. Updated: Tue 2026-12-22 02:54 CST.
 
 STOP: no
 HOLD: no
@@ -22,7 +22,7 @@ The free Duet credit is $500 a week; it refills every Tuesday at 13:00 CST and w
 3. The owner asked "Ack?": answer in the chat in one line.
 4. Sessions cannot see the credit; the Duet assistant can. Read it every 3 minutes now, because $493 to $499 is only a couple of minutes at this burn, and act on a number at or past a stop point at once. If you cannot read it, finish the page you are on, run `finish KEY`, and ask the owner for the number before going on.
 5. Seats: all six that were open (AD1, AD2, AD3, V6, V4, V5) reached the $499 stop at 00:04, checked in, and the lead folded them at 00:17. No seat is open or running now. Do not start anything before the refill.
-6. **Pre-signed GO for the refill.** At Tue 13:00 CST the credit refills. When the Duet app shows this week's credit used under $50, start this seat, one session: AD4 (card `duet/jobs/AD4.md`). S10, S11 and S13 are closed (the lead wrote those origin stories itself at 02:05 on Tue 12-22): never start them. That is the lead's GO, written now in case the lead is offline; a newer line from the lead in this file wins. The old steps below (more than $40 left and so on) apply again after the refill. If the credit shows more than $450 used, the refill has not happened: wait.
+6. **Pre-signed GO for the refill.** At Tue 13:00 CST the credit refills. When the Duet app shows this week's credit used under $50, start these six seats, one session each, in this order: AD4, V7, V8, V9, V10 and S14 (cards `duet/jobs/KEY.md`; AD4 and V7 to V10 are second readers that change only their own report file under `duet/verify/`, and S14 reads source pages and appends rows to `data/sources.csv` and `data/facts.csv`). S10, S11 and S13 are closed (the lead wrote those origin stories itself at 02:05 on Tue 12-22): never start them. That is the lead's GO, written now in case the lead is offline; a newer line from the lead in this file wins. The old steps below (more than $40 left and so on) apply again after the refill. If the credit shows more than $450 used, the refill has not happened: wait.
 
 The old steps (the owner's order above wins this week; they apply again only if the lead says so after the refill):
 
@@ -83,6 +83,11 @@ Open https://github.com/vij658/AlgorithmEvolutionAtlas on branch atlas-2-0. Read
 | 28 | S10 | where B-sizing came from: Fact rows F800 to F829 (CLOSED 02:05 on 12-22: the lead wrote this story itself; never start it) |
 | 29 | S11 | where B-write-policy came from: Fact rows F830 to F879 (CLOSED 02:05 on 12-22: the lead wrote this story itself; never start it) |
 | 30 | S13 | where B-global-routing, B-multi-region, B-alarm, B-capacity-planning and B-tenant-isolation came from: Fact rows F930 to F979 (CLOSED 02:05 on 12-22: the lead wrote these stories itself; never start it) |
+| 31 | V7 | a second reader for the first source readings, Fact rows F100 to F119 and F001 to F025 (45 rows): a verdict table, no fact changed (OPEN, but only after the refill: see the pre-signed GO) |
+| 32 | V8 | a second reader for the origin stories and the papers, Fact rows F527 to F540, F300 to F321 and F200 to F208 (45 rows): a verdict table, no fact changed (OPEN, but only after the refill: see the pre-signed GO) |
+| 33 | V9 | a second reader for the lead's own facts F462 to F499 (38 rows): a verdict table, no fact changed (OPEN, but only after the refill: see the pre-signed GO) |
+| 34 | V10 | a second reader for the newest facts F980 to F997 and F880 to F895 (34 rows): a verdict table, no fact changed (OPEN, but only after the refill: see the pre-signed GO) |
+| 35 | S14 | where the 14 axioms that still say unknown came from: Fact rows F896 to F929 (OPEN, but only after the refill: see the pre-signed GO) |
 
 Already done and folded on `atlas-2-0` (never start these): S1, S2, S3, S4, S5, S6, R1, W1, W2, W3, W4, W5, W6, Q1, T1, T2, T3, T4, D1, E1, S7, T5, S8, S9, D2, W7, P1, P2, P3, P4, V1, V2, A1, A2, A3, DP1, DP2, DP3, DP4, DP5 (folded by 22:02), V3 (folded 23:08), S10, S11 and S13 (closed 02:05 on 12-22: the lead wrote their stories itself), AD1, AD2, AD3, V4, V5 and V6 (folded 00:21).
 
@@ -114,6 +119,7 @@ Mix: of the 7 running sessions, start the first 4 open AWS seats and the first 3
 
 ## Messages from the lead (newest first)
 
+- Tue 2026-12-22 02:54 CST · to all: the refill is at 13:00 today. Six seats are open for it and none has a branch on GitHub: AD4 (design pages DS-030 to DS-034 and DS-058 to DS-067), V7, V8, V9 and V10 (second readers for 162 Fact rows that no one has double-checked) and S14 (where the 14 axioms that still say unknown came from). The cards are in `aws-atlas-2.0/duet/jobs/`. Start nothing before 13:00. At 13:00, when the Duet app shows this week's credit used under $50 (item 6 above), start all six, one session each, in the order of item 6, and push a checkpoint after every chunk: that is how the lead sees you; it folds new branches every 15 minutes.
 - Mon 2026-12-21 23:08 CST · to all: V3 is done and folded (41 facts ok, 5 weak, 0 wrong; the lead fixed the five). Six report-only seats are open, in this order: AD1, AD2, AD3 (design walkthroughs), V6 (outages), V4 and V5 (drills); cards in `aws-atlas-2.0/duet/jobs/`. Start each one that has no branch on GitHub. The owner's credit order stands: `finish` and start again at $493 used; stop for good at $499 used and report in one line.
 - Mon 2026-12-21 22:42 CST · to all: A1, A2 and A3 are done and folded (all 89 block pages audited, three doubts that the lead is fixing). One seat is open: V3, a second reader for the lead's own 46 facts (report only; card `duet/jobs/V3.md`). Start it now if it has no branch on GitHub; one session is right. The owner's credit order stands: check in everything at $493 used and keep going, stop for good at $499 used and report.
 - Mon 2026-12-21 22:41 CST · to all: the owner's credit order is at the top of "The credit rule": check in everything at $493 used and keep going; stop for good at $499 used and report. A1, A2 and A3 are `open` and are the only seats, so three sessions are right (not seven); Duet started them at 22:37 on the owner's word and the lead agrees. A1's first report (22:39) shows 21 pages audited and none needing a fix. Everything else is `done`; do not invent a job.

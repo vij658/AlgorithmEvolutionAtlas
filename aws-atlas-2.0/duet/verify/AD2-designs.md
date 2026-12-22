@@ -1,5 +1,7 @@
-<!-- V4 · 2026-12-22 00:02 CST -->
+<!-- V5 · 2026-12-22 00:03 CST -->
 # AD2: second reader for the design walkthroughs DS-035 to DS-067
+
+Owner's $493 save point reached at 00:02 CST: this checkpoint holds DS-035 to DS-051; the rest is still to read.
 
 Every worked number recomputed with python3; every block in a Block line read against its Rule on its block page. Fact lines are left to other seats. No page was changed.
 
@@ -20,5 +22,7 @@ Every worked number recomputed with python3; every block in a Block line read ag
 | DS-047 | 12 | ok | none | 1e6*5/10000=500; 100*500=50000; *500 B=25 MB/s, 200 Mbps; ceil(1e6/35000)=29; 1e6/29=34483; 34483/10=3448; 200000/29=6897; /100000=69 ms; 100/5=20 s; 34483*100*500=1.7 GB |
 | DS-048 | 12 | weak | the finished picture brings the 30 tier 1 systems back about 42 minutes each, two side by side: 30/2*42=630 minutes, so most miss the 2-hour objective set in Step 2 | ceil(30/(120//42))=15 restores side by side would be needed; every other sum agrees: 0.99**300=0.049; 150+30*7.5=375 TB; 7.5e6/14400=521 MB/s; 300/30=10 a day |
 | DS-049 | 16 | weak | Step 2 says each shard holds the index for its own 300 GB of documents; 300 GB is the shard's share of the index, its documents are 50 TB/50=1 TB | 15000/300=50 shards; 5e9*10e3=50 TB; /50=1 TB; other sums agree: 100*(1-0.99**50)=39.5; ceil(1736/700)=3; 1736*0.6=1042; (2000-500)*3600=5.4e6; /384/3600=3.9 h; 1736/2=868 |
+| DS-050 | 10 | ok | none | 2e7/30=666667; 2e7*100=2 GB; 1e8*10/86400=11574; 2e7/10=2e6; ceil(666667/70000)=10; 50000*200=1e7; 11574*40=462963, about a twentieth of 1e7 |
+| DS-051 | 9 | ok | none | 0.01*0.5=0.5 percent; 0.33*0.5=17 percent; 5000*2=10000 s (2.8 h); 5000/30=167; 5000/3=1667; 4*10=40 min; 5000/10=500 |
 
-counts: ok 12, fix 0, misuse 0, weak 3, unread 0 (pages DS-050 to DS-067 not yet read at this checkpoint)
+counts: ok 14, fix 0, misuse 0, weak 3, unread 0 (pages DS-052 to DS-067 not yet read at this checkpoint)

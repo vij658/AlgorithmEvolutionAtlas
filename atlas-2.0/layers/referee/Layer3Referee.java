@@ -2183,5 +2183,229 @@ public class Layer3Referee {
         }
     }
 
+    // ---- chunk 8: 25 problems, Layer3Problems.java from line 1666 (problem 1005) to problem 1424
+    // 1005 Maximize Sum Of Array After K Negations: every sequence of k flips
+    static long best1005(int[] a, int k) { if (k == 0) { long s = 0; for (int v : a) s += v; return s; } long b = Long.MIN_VALUE; for (int i = 0; i < a.length; i++) { a[i] = -a[i]; b = Math.max(b, best1005(a, k - 1)); a[i] = -a[i]; } return b; }
+    static void p1005() { for (int t = 0; t < 300; t++) { int[] a = ia(ri(1, 6), -10, 10); int k = ri(1, 6); same(best1005(copy(a), k), Layer3Problems.lc1005MaximizeSumOfArrayAfterKNegations(copy(a), k), a, k); } }
+
+    // 1013 Partition Array Into Three Parts With Equal Sum: every pair of cuts
+    static void p1013() {
+        for (int t = 0; t < 500; t++) {
+            int[] a = ia(ri(3, 15), -3, 3); boolean e = false;
+            for (int i = 1; i < a.length; i++) for (int j = i + 1; j < a.length; j++) { long x = 0, y = 0, z = 0; for (int q = 0; q < a.length; q++) if (q < i) x += a[q]; else if (q < j) y += a[q]; else z += a[q]; if (x == y && y == z) e = true; }
+            same(e, Layer3Problems.lc1013PartitionArrayIntoThreePartsWithEqualSum(copy(a)), a);
+        }
+    }
+
+    // 1023 Camelcase Matching: recursion that may skip a lowercase query letter or match the next pattern letter
+    static boolean cm1023(String q, int i, String p, int j) { if (i == q.length()) return j == p.length(); boolean ok = false; if (j < p.length() && q.charAt(i) == p.charAt(j)) ok = cm1023(q, i + 1, p, j + 1); if (!ok && Character.isLowerCase(q.charAt(i))) ok = cm1023(q, i + 1, p, j); return ok; }
+    static void p1023() {
+        for (int t = 0; t < 300; t++) {
+            String p = rs(ri(1, 4), "FBab"); String[] q = rsa(ri(1, 6), 1, 8, "FBabc");
+            List<Boolean> e = new ArrayList<>(); for (String x : q) e.add(cm1023(x, 0, p, 0));
+            same(e, Layer3Problems.lc1023CamelcaseMatching(copy(q), p), q, p);
+        }
+    }
+
+    // 1028 Recover a Tree From Preorder Traversal: a random tree (a lone child on the left) written with dashes; the same tree must come back
+    static Layer2.TreeNode leftTree1028(int n) { if (n == 0) return null; int l = ri(0, n - 1); Layer2.TreeNode a = leftTree1028(l), b = leftTree1028(n - 1 - l); if (a == null) { a = b; b = null; } return new Layer2.TreeNode(ri(1, 1000000000), a, b); }
+    static void dash1028(Layer2.TreeNode t, int d, StringBuilder sb) { if (t == null) return; for (int i = 0; i < d; i++) sb.append('-'); sb.append(t.val); dash1028(t.left, d + 1, sb); dash1028(t.right, d + 1, sb); }
+    static void p1028() { for (int t = 0; t < 500; t++) { Layer2.TreeNode r = leftTree1028(ri(1, 25)); StringBuilder sb = new StringBuilder(); dash1028(r, 0, sb); same(levels(r), levels(Layer3Problems.lc1028RecoverATreeFromPreorderTraversal(sb.toString())), sb.toString()); } }
+
+    // 1052 Grumpy Bookstore Owner: every calm stretch, totals counted directly
+    static void p1052() {
+        for (int t = 0; t < 500; t++) {
+            int n = ri(1, 20); int[] c = ia(n, 0, 1000), g = ia(n, 0, 1); int m = ri(1, n); long e = 0;
+            for (int s = 0; s + m <= n; s++) { long tot = 0; for (int i = 0; i < n; i++) if (g[i] == 0 || (i >= s && i < s + m)) tot += c[i]; e = Math.max(e, tot); }
+            same(e, Layer3Problems.lc1052GrumpyBookstoreOwner(copy(c), copy(g), m), c, g, m);
+        }
+    }
+
+    // 1072 Flip Columns For Maximum Number of Equal Rows: every set of columns to flip
+    static void p1072() {
+        for (int t = 0; t < 300; t++) {
+            int r = ri(1, 8), c = ri(1, 8); int[][] g = grid(r, c, 0, 1); if (t % 2 == 0) for (int i = 1; i < r; i++) if (rb()) { g[i] = g[0].clone(); if (rb()) for (int j = 0; j < c; j++) g[i][j] ^= 1; }
+            int e = 0; for (int m = 0; m < (1 << c); m++) { int cnt = 0; for (int[] row : g) { boolean allSame = true; for (int j = 1; j < c; j++) if ((row[j] ^ (m >> j & 1)) != (row[0] ^ (m & 1))) allSame = false; if (allSame) cnt++; } e = Math.max(e, cnt); }
+            same(e, Layer3Problems.lc1072FlipColumnsForMaximumNumberOfEqualRows(copy(g)), g);
+        }
+    }
+
+    // 1073 Adding Two Negabinary Numbers: read both as ordinary numbers, add, write back in base minus two
+    static long from1073(int[] d) { long v = 0; for (int x : d) v = v * -2 + x; return v; }
+    static int[] to1073(long v) { if (v == 0) return new int[]{0}; List<Integer> l = new ArrayList<>(); while (v != 0) { long r = Math.floorMod(v, 2); l.add((int) r); v = (v - r) / -2; } Collections.reverse(l); return arr(l); }
+    static void p1073() {
+        for (int t = 0; t < 500; t++) {
+            long x = rl(t % 3 == 0 ? 0 : -100000, t % 3 == 0 ? 20 : 100000), y = rl(t % 3 == 0 ? 0 : -100000, t % 3 == 0 ? 20 : 100000); int[] a = to1073(x), b = to1073(y);
+            same(to1073(from1073(a) + from1073(b)), Layer3Problems.lc1073AddingTwoNegabinaryNumbers(copy(a), copy(b)), a, b);
+        }
+    }
+
+    // 1130 Minimum Cost Tree From Leaf Values: the cubic table over every range and every split
+    static void p1130() {
+        for (int t = 0; t < 400; t++) {
+            int[] a = ia(ri(2, 12), 1, 15); int n = a.length; long[][] c = new long[n][n]; int[][] mx = new int[n][n];
+            for (int i = 0; i < n; i++) { mx[i][i] = a[i]; for (int j = i + 1; j < n; j++) mx[i][j] = Math.max(mx[i][j - 1], a[j]); }
+            for (int len = 2; len <= n; len++) for (int i = 0; i + len - 1 < n; i++) { int j = i + len - 1; c[i][j] = Long.MAX_VALUE; for (int k = i; k < j; k++) c[i][j] = Math.min(c[i][j], c[i][k] + c[k + 1][j] + (long) mx[i][k] * mx[k + 1][j]); }
+            same(c[0][n - 1], Layer3Problems.lc1130MinimumCostTreeFromLeafValues(copy(a)), a);
+        }
+    }
+
+    // 1160 Find Words That Can Be Formed by Characters: take letters out of a list for each word
+    static void p1160() {
+        for (int t = 0; t < 400; t++) {
+            String[] w = rsa(ri(1, 8), 1, 5, "abc"); String ch = rs(ri(1, 10), "abcd"); long e = 0;
+            for (String x : w) { List<Character> l = new ArrayList<>(); for (char c : ch.toCharArray()) l.add(c); boolean ok = true; for (char c : x.toCharArray()) if (!l.remove((Character) c)) ok = false; if (ok) e += x.length(); }
+            same(e, Layer3Problems.lc1160FindWordsThatCanBeFormedByCharacters(copy(w), ch), w, ch);
+        }
+    }
+
+    // 1161 Maximum Level Sum of a Binary Tree: level sums by depth recursion, the first largest
+    static void p1161() {
+        for (int t = 0; t < 500; t++) {
+            Layer2.TreeNode r = rtree(ri(1, 25), -5, 5); List<List<Integer>> lv = new ArrayList<>(); lv102(r, 0, lv); int e = 0; long bs = Long.MIN_VALUE;
+            for (int d = 0; d < lv.size(); d++) { long s = 0; for (int x : lv.get(d)) s += x; if (s > bs) { bs = s; e = d + 1; } }
+            same(e, Layer3Problems.lc1161MaximumLevelSumOfABinaryTree(copyTree(r)), levels(r));
+        }
+    }
+
+    // 1186 Maximum Subarray Sum with One Deletion: every stretch, with no deletion or with each value deleted (never leaving it empty)
+    static void p1186() {
+        for (int t = 0; t < 400; t++) {
+            int[] a = ia(ri(1, 15), -10, t % 3 == 0 ? -1 : 10); long e = Long.MIN_VALUE;
+            for (int i = 0; i < a.length; i++) for (int j = i; j < a.length; j++) { long s = 0; for (int q = i; q <= j; q++) s += a[q]; e = Math.max(e, s); if (j > i) for (int q = i; q <= j; q++) e = Math.max(e, s - a[q]); }
+            same(e, Layer3Problems.lc1186MaximumSubarraySumWithOneDeletion(copy(a)), a);
+        }
+    }
+
+    // 1189 Maximum Number of Balloons: spell the word again and again from a list of the letters
+    static void p1189() {
+        for (int t = 0; t < 400; t++) {
+            String s = rs(ri(1, 40), "balonx"); List<Character> l = new ArrayList<>(); for (char c : s.toCharArray()) l.add(c); long e = 0;
+            outer: while (true) { for (char c : "balloon".toCharArray()) if (!l.remove((Character) c)) break outer; e++; }
+            same(e, Layer3Problems.lc1189MaximumNumberOfBalloons(s), s);
+        }
+    }
+
+    // 1191 K-Concatenation Maximum Sum: write the row out k times and try every stretch (empty allowed)
+    static void p1191() {
+        for (int t = 0; t < 300; t++) {
+            int[] a = ia(ri(1, 12), -10, 10); int k = t % 3 == 0 ? ri(1, 30) : ri(1, 4); int n = a.length; long e = 0;
+            for (int i = 0; i < n * k; i++) { long s = 0; for (int j = i; j < n * k; j++) { s += a[j % n]; e = Math.max(e, s); } }
+            same(e % 1000000007L, Layer3Problems.lc1191KConcatenationMaximumSum(copy(a), k), a, k);
+        }
+        same(1000000000L, Layer3Problems.lc1191KConcatenationMaximumSum(new int[]{10000}, 100000), "[10000] x 100000");
+        same(999999993L, Layer3Problems.lc1191KConcatenationMaximumSum(new int[]{10000, 10000}, 100000), "[10000,10000] x 100000");
+    }
+
+    // 1224 Maximum Equal Frequency: for each prefix try removing each value and check the counts
+    static void p1224() {
+        for (int t = 0; t < 300; t++) {
+            int[] a = ia(ri(2, 18), 1, t % 2 == 0 ? 3 : 6); int e = 0;
+            for (int len = 2; len <= a.length; len++) for (int rm = 0; rm < len; rm++) {
+                Map<Integer, Integer> c = new HashMap<>(); for (int i = 0; i < len; i++) if (i != rm) c.merge(a[i], 1, Integer::sum);
+                if (new HashSet<>(c.values()).size() <= 1) { e = len; break; }
+            }
+            same(e, Layer3Problems.lc1224MaximumEqualFrequency(copy(a)), a);
+        }
+    }
+
+    // 1249 Minimum Remove to Make Valid Parentheses: every set of brackets to keep; the answer must be balanced, a subsequence, and as long as the best
+    static boolean bal1249(String s) { int d = 0; for (char c : s.toCharArray()) { if (c == '(') d++; else if (c == ')') { d--; if (d < 0) return false; } } return d == 0; }
+    static void p1249() {
+        for (int t = 0; t < 300; t++) {
+            String s = rs(ri(1, 13), "(()a)"); List<Integer> br = new ArrayList<>(); for (int i = 0; i < s.length(); i++) if (s.charAt(i) != 'a') br.add(i);
+            int best = -1;
+            for (int m = 0; m < (1 << br.size()); m++) { StringBuilder sb = new StringBuilder(); int k = 0; for (int i = 0; i < s.length(); i++) { if (s.charAt(i) == 'a') sb.append('a'); else { if ((m >> k & 1) == 1) sb.append(s.charAt(i)); k++; } } if (bal1249(sb.toString())) best = Math.max(best, sb.length()); }
+            String got = Layer3Problems.lc1249MinimumRemoveToMakeValidParentheses(s);
+            int j = 0; for (int i = 0; i < s.length() && j < got.length(); i++) if (s.charAt(i) == got.charAt(j)) j++;
+            check(bal1249(got) && j == got.length() && got.length() == best, "input", s, "best length", best, "got", got);
+        }
+    }
+
+    // 1255 Maximum Score Words Formed by Letters: every subset of words, letters counted by hand
+    static void p1255() {
+        for (int t = 0; t < 300; t++) {
+            String[] w = rsa(ri(1, 8), 1, 4, "abcd"); char[] L = rs(ri(1, 12), "abcd").toCharArray(); int[] sc = ia(26, 0, 10); long e = 0;
+            for (int m = 0; m < (1 << w.length); m++) {
+                int[] cnt = new int[26]; for (char c : L) cnt[c - 'a']++; long s = 0; boolean ok = true;
+                for (int i = 0; i < w.length; i++) if ((m >> i & 1) == 1) for (char c : w[i].toCharArray()) { if (--cnt[c - 'a'] < 0) ok = false; s += sc[c - 'a']; }
+                if (ok) e = Math.max(e, s);
+            }
+            same(e, Layer3Problems.lc1255MaximumScoreWordsFormedByLetters(copy(w), copy(L), copy(sc)), w, new String(L), sc);
+        }
+    }
+
+    // 1282 Group the People Given the Group Size They Belong To: the groups must cover each person once, with sizes as stated
+    static void p1282() {
+        for (int t = 0; t < 400; t++) {
+            List<Integer> v = new ArrayList<>(); while (v.size() < 20) { int s = ri(1, 5); for (int i = 0; i < s; i++) v.add(s); } int[] g = arr(v); shuffle(g);
+            List<List<Integer>> got = Layer3Problems.lc1282GroupThePeopleGivenTheGroupSizeTheyBelongTo(copy(g)); boolean ok = true; boolean[] seen = new boolean[g.length]; int tot = 0;
+            for (List<Integer> grp : got) for (int p : grp) { if (p < 0 || p >= g.length || seen[p] || g[p] != grp.size()) ok = false; else seen[p] = true; tot++; }
+            check(ok && tot == g.length, "input", g, "got", got);
+        }
+    }
+
+    // 1286 Iterator for Combination: the combinations listed by bit masks, sorted as text
+    static void p1286() {
+        for (int t = 0; t < 200; t++) {
+            String ch; int[] cs = sorted(distinct(ri(1, 8), 'a', 'o')); StringBuilder sb = new StringBuilder(); for (int c : cs) sb.append((char) c); ch = sb.toString();
+            int len = ri(1, ch.length()); List<String> e = new ArrayList<>();
+            for (int m = 0; m < (1 << ch.length()); m++) if (Integer.bitCount(m) == len) { StringBuilder x = new StringBuilder(); for (int i = 0; i < ch.length(); i++) if ((m >> i & 1) == 1) x.append(ch.charAt(i)); e.add(x.toString()); }
+            Collections.sort(e); Layer3Problems.lc1286CombinationIterator it = new Layer3Problems.lc1286CombinationIterator(ch, len); List<String> got = new ArrayList<>();
+            while (it.hasNext() && got.size() <= e.size()) got.add(it.next());
+            same(e, got, ch, len);
+        }
+    }
+
+    // 1299 Replace Elements with Greatest Element on Right Side: scan to the right of each place
+    static void p1299() { for (int t = 0; t < 400; t++) { int[] a = ia(ri(1, 25), 1, 100); int[] e = new int[a.length]; for (int i = 0; i < a.length; i++) { e[i] = -1; for (int j = i + 1; j < a.length; j++) e[i] = Math.max(e[i], a[j]); } same(e, Layer3Problems.lc1299ReplaceElementsWithGreatestElementOnRightSide(copy(a)), a); } }
+
+    // 1302 Deepest Leaves Sum: the depth recursion, summing the deepest level
+    static void p1302() { for (int t = 0; t < 500; t++) { Layer2.TreeNode r = rtree(ri(1, 30), 1, 100); List<List<Integer>> lv = new ArrayList<>(); lv102(r, 0, lv); long e = 0; for (int x : lv.get(lv.size() - 1)) e += x; same(e, Layer3Problems.lc1302DeepestLeavesSum(copyTree(r)), levels(r)); } }
+
+    // 1343 Number of Sub-arrays of Size K and Average Greater than or Equal to Threshold: every window, average in double
+    static void p1343() {
+        for (int t = 0; t < 500; t++) {
+            int[] a = ia(ri(1, 25), 1, 10000); int k = ri(1, a.length), th = ri(0, 10000); int e = 0;
+            for (int i = 0; i + k <= a.length; i++) { long s = 0; for (int j = i; j < i + k; j++) s += a[j]; if (s >= (long) k * th) e++; }
+            same(e, Layer3Problems.lc1343NumberOfSubArraysOfSizeKAndAverageGreaterThanOrEqualToThreshold(copy(a), k, th), a, k, th);
+        }
+    }
+
+    // 1366 Rank Teams by Votes: count each team's places, then sort with the rule written out
+    static void p1366() {
+        for (int t = 0; t < 400; t++) {
+            int m = ri(1, 6); List<Character> teams = new ArrayList<>(); for (int i = 0; i < m; i++) teams.add((char) ('A' + i)); Collections.shuffle(teams, rnd);
+            String[] votes = new String[ri(1, 8)]; for (int v = 0; v < votes.length; v++) { List<Character> c = new ArrayList<>(teams); Collections.shuffle(c, rnd); StringBuilder sb = new StringBuilder(); for (char x : c) sb.append(x); votes[v] = sb.toString(); }
+            int[][] cnt = new int[26][m]; for (String v : votes) for (int p = 0; p < m; p++) cnt[v.charAt(p) - 'A'][p]++;
+            List<Character> e = new ArrayList<>(teams); e.sort((x, y) -> { for (int p = 0; p < m; p++) if (cnt[x - 'A'][p] != cnt[y - 'A'][p]) return cnt[y - 'A'][p] - cnt[x - 'A'][p]; return x - y; });
+            StringBuilder sb = new StringBuilder(); for (char x : e) sb.append(x);
+            same(sb.toString(), Layer3Problems.lc1366RankTeamsByVotes(copy(votes)), (Object) votes);
+        }
+    }
+
+    // 1372 Longest ZigZag Path in a Binary Tree: from every node walk both ways, alternating, and count steps
+    static long zig1372(Layer2.TreeNode t, boolean left) { long n = 0; while (true) { Layer2.TreeNode nx = left ? t.left : t.right; if (nx == null) return n; n++; t = nx; left = !left; } }
+    static void p1372() { for (int t = 0; t < 500; t++) { Layer2.TreeNode r = rtree(ri(1, 30), 0, 0); long[] e = {0}; preorder(r, n -> e[0] = Math.max(e[0], Math.max(zig1372(n, true), zig1372(n, false)))); same(e[0], Layer3Problems.lc1372LongestZigzagPathInABinaryTree(copyTree(r)), levels(r)); } }
+
+    // 1385 Find the Distance Value Between Two Arrays: every pair
+    static void p1385() {
+        for (int t = 0; t < 500; t++) {
+            int[] a = ia(ri(1, 15), -30, 30), b = ia(ri(1, 15), -30, 30); int d = ri(0, 10), e = 0;
+            for (int x : a) { boolean ok = true; for (int y : b) if (Math.abs(x - y) <= d) ok = false; if (ok) e++; }
+            same(e, Layer3Problems.lc1385FindTheDistanceValueBetweenTwoArrays(copy(a), copy(b), d), a, b, d);
+        }
+    }
+
+    // 1424 Diagonal Traverse II: every cell with its key (row + column, then larger row first), sorted
+    static void p1424() {
+        for (int t = 0; t < 400; t++) {
+            List<List<Integer>> g = new ArrayList<>(); List<int[]> cells = new ArrayList<>();
+            for (int r = ri(1, 8), i = 0; i < r; i++) { List<Integer> row = new ArrayList<>(); for (int c = ri(1, 8), j = 0; j < c; j++) { int v = ri(1, 100); row.add(v); cells.add(new int[]{i + j, -i, v}); } g.add(row); }
+            cells.sort((x, y) -> x[0] != y[0] ? x[0] - y[0] : x[1] - y[1]); int[] e = new int[cells.size()]; for (int i = 0; i < e.length; i++) e[i] = cells.get(i)[2];
+            same(e, Layer3Problems.lc1424DiagonalTraverseII(g), g);
+        }
+    }
+
     // ==== END PROBLEMS
 }

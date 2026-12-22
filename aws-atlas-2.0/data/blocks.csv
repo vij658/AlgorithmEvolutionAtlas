@@ -1,4 +1,4 @@
-# V3 · 2026-12-21 18:19 CST
+# V8 · 2026-12-21 18:42 CST
 block_id,name,layer,needs,aws,lens,status,note
 B-sizing,Back-of-envelope sizing,1,Q01|Q02|Q03,,cost|perf,draft,"The first step of every design: turn users and actions into rates, sizes and a bill before choosing anything."
 B-request-response,Request and response,1,Q01|Q02|D02,EC2,perf,draft,"One caller asks and one callee answers; the answer can be late, wrong or missing."
@@ -73,3 +73,11 @@ B-cost-levers,Cost levers,8,M06|B-metered-bill|B-sizing,Cost Explorer|Savings Pl
 B-capacity-planning,Quotas and capacity planning,8,M05|B-quota-throttle|B-sizing,Service Quotas,ops,draft,Know the limits you will meet at ten times today's load and ask for changes before you need them.
 B-game-day,Game day,8,B-recovery-ladder|B-three-signals,AWS Fault Injection Service,ops|rel,draft,"Break something on purpose, on a plan, to find out whether the recovery works."
 B-tenant-isolation,Tenant isolation,8,B-bulkhead|B-hash-partition|B-least-privilege,,sec|rel,draft,"Keep one customer's load or breach from reaching another's, by limits and by where each customer lives."
+B-serialization-framing,Serialization and framing,1,D02|B-request-response,,perf|rel,draft,"Turn a value into bytes and back, and mark where each message ends, so a reader that gets bytes in arbitrary chunks can rebuild every message."
+B-prefix-index,Prefix index,3,B-record-store,S3,perf,draft,"Keys kept in order of their leading characters, so every key under a folder path or starting with a typed word is found together."
+B-ranked-index,Ranked index,3,B-record-store,ElastiCache,perf,draft,"Items kept sorted by a score, so the top, the bottom or the k-th item is read without scanning everything."
+B-resource-pool,Pool of reusable resources,1,Q03|B-record-store,,cost|perf,draft,"A fixed set of numbers, seats or slots handed out and taken back; Little's law sets how many are needed for a given rate and holding time."
+B-dependency-order,Work in dependency order,5,D04|B-queue,Step Functions|CloudFormation,ops|rel,draft,"Start each step only after the steps it needs have finished, and refuse a plan whose dependencies form a cycle."
+B-conditional-write,Conditional write,2,D04|B-record-store|B-stateless-fleet,DynamoDB,rel,draft,"Change a record only if it still holds what you last read, so two callers racing for the same seat or time slot cannot both win."
+B-versioned-store,Versions read at a point in time,3,D03|D04|B-record-store,S3,rel,draft,"Keep every version of a value with its time or snapshot number, and answer a read as of any earlier point."
+B-thread-coordination,Locks and turn-taking between threads,1,Q08|D04|B-worker-pool,,rel|perf,draft,"Workers on one machine that share state take a lock or wait for a signal, so steps run in a safe order and no worker waits forever."

@@ -1,0 +1,24 @@
+# V1 · 2026-12-21 18:42 CST
+# W1 round 1: LC-0157 to LC-0449. Five new blocks that several problems need.
+NEW B-serialization-framing | Serialization and framing | 1 | D02,B-request-response | | perf,rel | Turn a value into bytes and back, and mark where each message ends, so a reader that gets bytes in arbitrary chunks can rebuild every message.
+NEW B-prefix-index | Prefix index | 3 | B-record-store | S3 | perf | Keys kept in order of their leading characters, so every key under a folder path or starting with a typed word is found together.
+NEW B-ranked-index | Ranked index | 3 | B-record-store | ElastiCache | perf | Items kept sorted by a score, so the top, the bottom or the k-th item is read without scanning everything.
+NEW B-resource-pool | Pool of reusable resources | 1 | Q03,B-record-store | | cost,perf | A fixed set of numbers, seats or slots handed out and taken back; Little's law sets how many are needed for a given rate and holding time.
+NEW B-dependency-order | Work in dependency order | 5 | D04,B-queue | Step Functions,CloudFormation | ops,rel | Start each step only after the steps it needs have finished, and refuse a plan whose dependencies form a cycle.
+PLACE LC-0157 | B-serialization-framing
+PLACE LC-0158 | B-serialization-framing
+PLACE LC-0207 | B-dependency-order
+PLACE LC-0208 | B-prefix-index
+PLACE LC-0210 | B-dependency-order
+PLACE LC-0211 | B-prefix-index
+PLACE LC-0239 | B-time-window
+PLACE LC-0253 | B-resource-pool,B-sizing
+PLACE LC-0271 | B-serialization-framing
+PLACE LC-0295 | B-ranked-index
+PLACE LC-0297 | B-serialization-framing
+PLACE LC-0346 | B-time-window
+PLACE LC-0347 | B-ranked-index
+PLACE LC-0379 | B-resource-pool
+PLACE LC-0432 | B-ranked-index
+PLACE LC-0449 | B-serialization-framing
+# Left unplaced in this round (reasons in the report): LC-0348, LC-0353, LC-0380, LC-0381.

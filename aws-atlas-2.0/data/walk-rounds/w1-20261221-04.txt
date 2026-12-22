@@ -1,0 +1,14 @@
+# V1 · 2026-12-21 18:42 CST
+# W1 round 4: LC-1797 to LC-3484. No new blocks.
+PLACE LC-1797 | B-eviction-ttl,B-identity-permission
+PLACE LC-1834 | B-worker-pool,B-ranked-index
+PLACE LC-1845 | B-resource-pool
+PLACE LC-1912 | B-ranked-index,B-secondary-index
+PLACE LC-2241 | B-conditional-write
+PLACE LC-2349 | B-ranked-index,B-secondary-index
+PLACE LC-2353 | B-ranked-index,B-secondary-index
+PLACE LC-2408 | B-record-store
+PLACE LC-2502 | B-resource-pool
+PLACE LC-3408 | B-ranked-index
+PLACE LC-3484 | B-record-store
+# Left unplaced in this round (reasons in the report): LC-2166, LC-2254, LC-2296, LC-2590, LC-2642, LC-2650, LC-3242, LC-3369, LC-3391.

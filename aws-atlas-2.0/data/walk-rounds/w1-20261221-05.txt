@@ -1,0 +1,8 @@
+# V1 · 2026-12-21 18:42 CST
+# W1 round 5: LC-3508 to LC-4080, the last rows. No new blocks.
+PLACE LC-3508 | B-queue,B-idempotent-consumer,B-load-shedding
+PLACE LC-3709 | B-time-window
+PLACE LC-3815 | B-ranked-index
+PLACE LC-3829 | B-queue
+PLACE LC-3885 | B-ranked-index
+# Left unplaced in this round (reasons in the report): LC-3822, LC-4080.

@@ -1,4 +1,4 @@
-<!-- V5 · 2026-12-21 23:00 CST -->
+<!-- V6 · 2026-12-22 00:12 CST -->
 # B-network-boundary · Network boundary
 
 Layer 2 · level 1 · lenses: sec · keep or derive: KEEP
@@ -30,7 +30,7 @@ A database must be reachable by the application and by nobody else. On a network
 
 **Fact** (AWS, dated). F003: the customer is responsible for security in the cloud, which depends on the services chosen, for example guest systems, applications, firewalls and their own data. The network rules on this page are on the customer's side of that line. F735: A VPC is a logically isolated virtual network that the owner defines. A subnet is a range of IP addresses in the VPC and must sit in a single Availability Zone. An internet gateway connects the VPC to the internet, and a VPC endpoint reaches AWS services privately, with no internet gateway or NAT device in the path. F736: A NAT gateway lets instances in a private subnet open connections to services outside the VPC while outside services cannot open connections to them. The public type sits in a public subnet with an Elastic IP address and reaches the internet through the internet gateway; the private type reaches other VPCs or an on-premises network and takes no Elastic IP. Connections always start from inside the VPC.
 
-**Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
+**Story** `[label: documented]` `[src: src-rfc1918-1996]`. RFC 1918, in 1996, split an enterprise's hosts into those needing no outside access, those needing a few outside services through a gateway, and those to be reached from outside; only the last need addresses unique worldwide, and the first two get private blocks (F988). The fear was running out of addresses and, more pressingly, routing growth (F988); private hosts still reach outside services through gateways (F989).
 
 ## On AWS
 

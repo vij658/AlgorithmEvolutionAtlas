@@ -1,4 +1,4 @@
-<!-- V3 · 2026-12-21 23:00 CST -->
+<!-- V4 · 2026-12-22 00:12 CST -->
 # B-resource-pool · Pool of reusable resources
 
 Layer 1 · level 3 · lenses: cost, perf · keep or derive: DERIVE
@@ -29,7 +29,7 @@ A service makes 3,000 database queries a second. If each query opens a fresh con
 
 **Fact** (AWS, dated). F446: RDS Proxy keeps a pool of database connections that applications share, which avoids the memory and CPU cost of opening a new connection each time. The owner can cap the connections it opens; it queues or throttles requests it cannot serve at once, and rejects those beyond the limits. A statement with text longer than 16 KB pins the session to one connection.
 
-**Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
+**Story** `[label: documented]` `[src: src-rds-proxy-ga-2020]`. When AWS made RDS Proxy generally available in 2020, it named this block's pressure itself: applications, serverless ones above all, hold many database connections or open and close them at a high rate, and the connections eat the database's memory and compute (F990). Its answer is a shared pool: when a client goes idle, the real database connection goes back to the pool for someone else (F990).
 
 ## On AWS
 

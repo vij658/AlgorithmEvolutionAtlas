@@ -1,4 +1,4 @@
-<!-- V4 · 2026-12-21 23:00 CST -->
+<!-- V5 · 2026-12-22 00:12 CST -->
 # B-block-storage · Block storage on a disk
 
 Layer 1 · level 1 · lenses: perf, rel · keep or derive: KEEP
@@ -29,7 +29,7 @@ A program needs somewhere to keep data that outlives the process and that it can
 
 **Fact** (AWS, dated). F445: An Amazon EBS snapshot saves only the blocks that changed since the most recent snapshot. Deleting a snapshot removes only the data that no other snapshot references, so it may not lower the storage bill. Snapshots live in S3 buckets that the customer cannot reach directly and are managed through the EC2 console or API; a volume made from a snapshot starts as an exact replica of the source volume at snapshot time.
 
-**Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
+**Story** `[label: documented]` `[src: src-ebs-preview-2008, src-vogels-ebs-2008]`. In April 2008, before the service existed, AWS described the gap: an instance's own disk, 160 GB to 1.7 TB, vanished when the instance stopped, and S3 and SimpleDB could not be used like a file system (F986). When EBS launched that August, Vogels said Amazon had studied how its own services use storage and found three patterns: key-value for S3, simple structured data for SimpleDB, and blocks for EBS, whose volume lives apart from the instance, in one zone, mounted by one instance at a time (F987).
 
 ## On AWS
 

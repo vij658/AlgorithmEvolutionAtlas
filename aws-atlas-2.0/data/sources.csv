@@ -1,4 +1,4 @@
-# V34 · 2026-12-22 00:10 CST
+# V35 · 2026-12-22 00:12 CST
 source_id,kind,title,by,year,url,checked,as_of
 src-az-whitepaper,aws-official,AWS Fault Isolation Boundaries whitepaper: Availability Zones,AWS,,https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/availability-zones.html,yes,2026-12-15
 src-fault-iso-cp,aws-official,AWS Fault Isolation Boundaries whitepaper: Control planes and data planes,AWS,,https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/control-planes-and-data-planes.html,yes,2026-12-17
@@ -182,3 +182,7 @@ src-ddb-version-control,aws-official,DynamoDB Developer Guide: best practices fo
 src-s3-cond-write-2024,aws-official,"Amazon S3 now supports conditional writes (What's New, 20 August 2024)",AWS,2024,https://aws.amazon.com/about-aws/whats-new/2024/08/amazon-s3-conditional-writes,yes,2026-12-21
 src-rds-readrep-2010,case-study,Amazon RDS: announcing Read Replicas (AWS News Blog),AWS,2010,https://aws.amazon.com/blogs/aws/amazon-rds-announcing-read-replicas/,yes,2026-12-21
 src-aws-dr-bcp,aws-official,"AWS whitepaper: Disaster recovery of workloads on AWS, business continuity plan and recovery objectives",AWS,,https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/business-continuity-plan-bcp.html,yes,2026-12-21
+src-ebs-preview-2008,case-study,"Block to the Future: persistent storage for EC2 (AWS News Blog, April 2008)",Jeff Barr,2008,https://aws.amazon.com/blogs/aws/block-to-the-fu,yes,2026-12-22
+src-vogels-ebs-2008,case-study,Amazon EBS - Elastic Block Store has launched (All Things Distributed),Werner Vogels,2008,https://allthingsdistributed.com/2008/08/amazon_ebs_elastic_block_store.html,yes,2026-12-22
+src-rfc1918-1996,paper,RFC 1918: Address Allocation for Private Internets,"Rekhter, Moskowitz, Karrenberg, de Groot and Lear",1996,https://www.rfc-editor.org/rfc/rfc1918,yes,2026-12-22
+src-rds-proxy-ga-2020,case-study,"Amazon RDS Proxy for scalable serverless applications, now generally available (AWS News Blog)",AWS,2020,https://aws.amazon.com/blogs/aws/amazon-rds-proxy-now-generally-available,yes,2026-12-22

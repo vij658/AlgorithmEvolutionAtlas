@@ -1,4 +1,4 @@
-<!-- V7 · 2026-12-22 00:03 CST -->
+<!-- V8 · 2026-12-22 00:04 CST -->
 # AD2: second reader for the design walkthroughs DS-035 to DS-067
 
 Owner's $493 save point reached at 00:02 CST: this checkpoint holds DS-035 to DS-051; the rest is still to read.
@@ -28,5 +28,7 @@ Every worked number recomputed with python3; every block in a Block line read ag
 | DS-053 | 8 | ok | none | ceil(12000/700)=18; 12000/18=667; ceil(10000/700)=15; 10000/15=667; 18*(1-(17/18)**15)=10.4; 2*667=1333; (0.3+0.7/10)*10=3.7 |
 | DS-054 | 11 | ok | none | 2000*0.05=100; 2000*2=4000; 2000*0.3=600; 2000*0.05*1.4=140; 2000*3=6000, /2500=2.4; 3**3=27; 3**5=243; 2000*0.1=200; 2000+200=2200; 2500*0.05=125 |
 | DS-055 | 8 | ok | none | 500*1=500; 40*0.25=10; 5+10+25+7=47, 17 over 30; 3*10=30 s; 30+60=90 s (1.5 min); 5+1.5+2+7=15.5; 5e6/200/3600=6.9 h |
+| DS-056 | 17 | weak | Step 6 adds 600 writes a second for this concert (4,000 + 600 = 4,600), a figure no earlier step gives: the waiting room admits 100 buyers, 200 holds, a second | the rest agrees: 100000/60=1667; *10=16670; ceil(16667/700)=24; 3000*0.02=60; 3000*0.5=1500; 1-exp(-10*0.05)=0.39; 200*120=24000; 200*300=60000; 40000/200=200 s; ceil(4600/700)=7 |
+| DS-057 | 12 | weak | Step 3 has the client make the id, but the B-unique-ids rule needs each maker to own one of 2**10=1024 machine numbers, which 500,000 clients cannot | either the server makes the id and drops repeats by a client request key, or the client uses the rule's 128 random bits; sums agree: 2e7/86400*4=926; 926*20=18520; ceil(2e5/14000)=15; 2**41 ms=69.7 years; 926*4/700=5.3, so 6 lanes |
 
-counts: ok 18, fix 0, misuse 0, weak 3, unread 0 (pages DS-056 to DS-067 not yet read at this checkpoint)
+counts: ok 18, fix 0, misuse 0, weak 5, unread 0 (pages DS-058 to DS-067 not yet read at this checkpoint)

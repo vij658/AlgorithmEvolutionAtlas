@@ -1,4 +1,4 @@
-<!-- V3 · 2026-12-21 21:12 CST -->
+<!-- V4 · 2026-12-22 00:10 CST -->
 # B-saga · Saga
 
 Layer 7 · level 3 · lenses: rel · keep or derive: DERIVE
@@ -29,7 +29,7 @@ Book a trip: reserve a seat, reserve a room, take the payment. Three services, t
 
 **Fact** (AWS, dated). F007: standard SQS queues guarantee at-least-once delivery and best-effort ordering, so consumers must handle duplicate and out-of-order messages.
 
-**Story** `[label: folklore]`. The name and the idea are usually traced to a 1987 database paper on long-running transactions by Garcia-Molina and Salem. We have not read it here.
+**Story** `[label: documented]` `[src: src-sagas-1987]`. The name comes from a 1987 report by Garcia-Molina and Salem. Its trouble was the long transaction, such as a monthly bank statement or an airline booking of several seats: locked until the end, it makes everyone else wait, yet the customer still wants all of it or none (F984). Their answer splits it into small steps that others may interleave with, each with a compensation, so a failure runs the compensations backwards. A compensation undoes the meaning, not the old state: cancel the seat, do not restore the count (F985).
 
 ## On AWS
 

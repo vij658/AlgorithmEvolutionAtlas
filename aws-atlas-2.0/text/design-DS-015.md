@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-21 21:58 CST -->
+<!-- V3 · 2026-12-22 03:51 CST -->
 # DS-015 · Metrics and alerting
 
 ## The ask
@@ -36,8 +36,8 @@ Every machine sends its numbers to one server, which appends them to a file per 
 ### Step 3 · Roll up in windows
 
 **Pressure.** One year at 10 s is 10,000,000 series × 8,640 points a day × 365 × 16 bytes = 504 TB, and a graph of a year would read 8,640 × 365 = 3.15 million points per series.
-**Block.** B-time-window: as points arrive, a job adds them into tumbling windows of one minute per series, keeping minimum, maximum, sum and count. A window closes when the stream's watermark passes its end plus 30 s of lateness. A year of 1-minute rollups is 10,000,000 × 1,440 × 365 × 16 bytes = 84 TB.
-**Cost.** A point later than 30 s misses its window and must correct it separately. An average of averages is wrong, which is why sum and count are kept, not the mean.
+**Block.** B-time-window: as points arrive, a job adds them into tumbling windows of one minute per series, keeping minimum, maximum, sum and count. A window closes when the stream's watermark passes its end plus 30 s of lateness. A year of 1-minute rollups is 10,000,000 × 1,440 × 365 × 16 bytes = 84 TB for one value a window, and 4 × 84 = 336 TB for the four kept.
+**Cost.** A point later than 30 s misses its window and must correct it separately. An average of averages is wrong, which is why sum and count are kept, not the mean. The saving is mostly in what a graph reads, 1,440 × 365 = 525,600 points a series for a year instead of 3.15 million, and less in bytes.
 **Next.** Storage is now sized; the danger is the series count itself.
 
 ### Step 4 · Keep metrics as metrics

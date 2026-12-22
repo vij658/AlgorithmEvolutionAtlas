@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-21 21:58 CST -->
+<!-- V3 · 2026-12-22 03:51 CST -->
 # DS-030 · Time-series database
 
 ## The ask
@@ -10,7 +10,7 @@ Store billions of timestamped measurements, such as the CPU of every server ever
 - The usual query is one series over the last hour, 360 points; a dashboard asks for 100 series over a day.
 - A query answers in under a second; a year chart must not read 3,153,600 raw points.
 
-DR-135: bytes a day = rate × bytes × 86,400 ÷ 10⁹ = 100,000 × 16 × 86,400 ÷ 10⁹ = 138 GB.
+DR-135 is the same sum: bytes a day = rate × bytes × 86,400 ÷ 10⁹ = 100,000 × 16 × 86,400 ÷ 10⁹ = 138 GB.
 
 ## Version 1: one machine
 

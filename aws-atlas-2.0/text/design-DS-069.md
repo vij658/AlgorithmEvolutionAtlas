@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 21:47 CST -->
+<!-- V2 · 2026-12-22 03:54 CST -->
 # DS-069 · Order changes copied into a warehouse
 
 ## The ask
@@ -21,7 +21,7 @@ A script runs every few minutes, asks the orders database for rows changed since
 ### Step 1 · Take changes from the database's own record
 
 **Pressure.** Polling by a timestamp loses deletes and second changes, and the application writing twice, once to the database and once to a message, loses changes when it crashes between them.
-**Block.** B-outbox: the relay reads the database's change feed, the record the database itself keeps of every committed change, so a change exists in the feed exactly when it exists in the table.
+**Block.** B-outbox and B-change-stream: the relay reads the database's change feed, the record the database itself keeps of every committed change, so a change exists in the feed exactly when it exists in the table.
 **Cost.** The feed must be kept long enough for the relay to read it; a relay down for longer than that leaves a gap that only a full reload fills.
 **Next.** The changes need a place to wait, with positions, between the database and the warehouse.
 

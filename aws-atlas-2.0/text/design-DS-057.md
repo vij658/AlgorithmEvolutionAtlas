@@ -1,4 +1,4 @@
-<!-- V3 · 2026-12-22 00:27 CST -->
+<!-- V4 · 2026-12-22 03:51 CST -->
 # DS-057 · Team chat outgrows one server
 
 ## The ask
@@ -42,7 +42,7 @@ One server holds every connection and one database table of messages with a coun
 ### Step 4 · One lane per channel
 
 **Pressure.** Two members of a channel post within a few milliseconds through different servers; ordered by id or arrival, readers could see them in different orders.
-**Block.** B-ordering-keys on B-append-only-log: every message of a channel goes to the same lane, lane = hash(channel) mod lanes, and its position in that lane is its place in the channel. One reader per lane hands messages on in that order. if one lane carries 700 messages a second, ceil(926 / 700) = 2 lanes would do today; plan 6, enough for four times the peak, because changing the count moves most channels.
+**Block.** B-ordering-keys on B-append-only-log: every message of a channel goes to the same lane, lane = hash(channel) mod lanes, and its position in that lane is its place in the channel. One reader per lane hands messages on in that order. If one lane carries 700 messages a second, ceil(926 / 700) = 2 lanes would do today; plan 6, enough for four times the peak, because changing the count moves most channels.
 **Cost.** A very busy channel is one lane however many exist, and a message that fails must hold its lane until it succeeds or is set aside, or later ones overtake it.
 **Next.** The order is decided; 7.3 TB a year of history must be kept and read.
 

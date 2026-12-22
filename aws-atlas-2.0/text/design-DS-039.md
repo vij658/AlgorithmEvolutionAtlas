@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 21:54 CST -->
+<!-- V2 · 2026-12-22 03:54 CST -->
 # DS-039 · Multi-tenant platform
 
 ## The ask
@@ -35,7 +35,7 @@ One fleet and one database serve every tenant; tenant id is a column. It works f
 ### Step 3 · Tenants placed in cells
 
 **Pressure.** One tenant's poison request crashes each server it reaches; as clients retry, it spreads through the whole fleet.
-**Block.** B-tenant-isolation with B-hash-partition: the service is built as 10 identical cells, each with its own servers and database, and a tenant lives in the cell given by a hash of its id (D08). A poison request takes down one cell: 10 percent of tenants. F025 goes further: give each tenant its own pair of workers out of a cell's ten, 45 pairs in all, so another tenant shares the exact pair with odds of 1 in 45.
+**Block.** B-tenant-isolation with B-hash-partition and B-cell: the service is built as 10 identical cells, each with its own servers and database, and a tenant lives in the cell given by a hash of its id (D08). A poison request takes down one cell: 10 percent of tenants. F025 goes further: give each tenant its own pair of workers out of a cell's ten, 45 pairs in all, so another tenant shares the exact pair with odds of 1 in 45.
 **Cost.** Ten of everything to deploy and watch, and a router in front that knows each tenant's cell; one huge tenant may need a cell of its own.
 **Next.** A breach is a different kind of spread.
 

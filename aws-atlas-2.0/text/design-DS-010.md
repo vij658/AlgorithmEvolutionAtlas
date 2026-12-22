@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 21:50 CST -->
+<!-- V3 · 2026-12-22 03:54 CST -->
 # DS-010 · File sync and sharing
 
 ## The ask
@@ -21,7 +21,7 @@ One server keeps every folder on its own disk. Each device uploads a whole file 
 ### Step 1 · Bytes as named chunks
 
 **Pressure.** 50 PB of content, and a small edit to a big file resends all of it.
-**Block.** B-object-storage and B-content-dedup: cut each file into 4 MB chunks and name each chunk by a hash of its bytes. A chunk is put once under its name; a 10 GB folder is 10 GB ÷ 4 MB = 2,500 chunks. An edit uploads only the chunks whose names changed, usually one.
+**Block.** B-object-storage and B-content-dedup: cut each file into 4 MB chunks and name each chunk by a hash of its bytes. A chunk is put once under its name; a 10 GB folder of 5,000 files, 2 MB each on average, is mostly one chunk per file: at least 5,000, and at most 5,000 + 10 GB ÷ 4 MB = 7,500. An edit uploads only the chunks whose names changed, usually one.
 **Cost.** The device must hash every chunk it writes. A file is now a list of chunk names, which must live somewhere.
 **Next.** The lists of chunks are the real folder.
 
@@ -35,7 +35,7 @@ One server keeps every folder on its own disk. Each device uploads a whole file 
 ### Step 3 · A log of changes per folder
 
 **Pressure.** A laptop comes back after three days. Listing all 5,000 files to compare them is slow and misses deletions.
-**Block.** B-append-only-log: every change to a folder is appended to that folder's log with the next position. Each device stores the last position it has applied and asks for everything after it.
+**Block.** B-append-only-log and B-change-stream: every change to a folder is appended to that folder's log with the next position. Each device stores the last position it has applied and asks for everything after it.
 **Cost.** The log grows forever unless it is cut; a device further behind than the cut must fall back to a full listing.
 **Next.** Online devices should not have to ask at all.
 

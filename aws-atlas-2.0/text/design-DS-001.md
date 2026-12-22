@@ -1,4 +1,4 @@
-<!-- V4 · 2026-12-21 21:35 CST -->
+<!-- V5 · 2026-12-22 03:51 CST -->
 # DS-001 · URL shortener
 
 ## The ask
@@ -44,7 +44,7 @@ One server holds a program and a two-column table, code and address. A request f
 
 **Pressure.** A redirect across 8,000 km pays about 80 ms there and back (Q02).
 **Block.** B-edge-cache: keep a popular redirect near the visitor for a short lifetime, 60 seconds. At 90 percent hits, 1,157 a second pass on and 58 reach the table.
-**Cost.** A link removed for abuse lives on for the lifetime; answers that depend on the visitor must not be stored there.
+**Cost.** A link removed for abuse lives on for the lifetime; answers that depend on the visitor must not be stored there. At 90 percent hits the other 10 percent still pay about 80 ms, so for a far visitor the 99th percentile stays near 80 ms until fewer than 1 percent of redirects miss.
 **Next.** The table must outgrow one machine.
 
 ### Step 5 · Split the table

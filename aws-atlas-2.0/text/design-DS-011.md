@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 21:50 CST -->
+<!-- V2 · 2026-12-22 03:54 CST -->
 # DS-011 · Photo sharing
 
 ## The ask
@@ -72,6 +72,7 @@ When the resize workers stop, uploads still succeed and appear in feeds once the
 - Make every size at upload time while the person waits: simpler, but the upload takes seconds longer. It wins at a few uploads a minute.
 - Make sizes on the first request: no unused thumbnails, but the first viewer waits. It wins when most photos are never seen.
 - Keep everything in the standard class: no lifecycle rules, but the bill grows with every year kept. It wins below a few terabytes.
+- Name each original by a hash of its bytes (B-content-dedup): the same photo sent twice is stored once, but every upload must be hashed first and one object then belongs to many rows. It wins when many people upload the same files.
 
 ## The six lenses, one line each
 

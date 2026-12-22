@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-22 00:27 CST -->
+<!-- V3 · 2026-12-22 03:54 CST -->
 # DS-095 · Scaling a web tier with least effort
 
 ## The ask
@@ -50,7 +50,7 @@ The app runs on one server, which keeps sessions in its own memory; a second ser
 ### Step 5 · Let the count follow the load
 
 **Pressure.** The load grows from 400 to 2,000 in an hour, about 2.7 percent a minute; a new server takes 4 minutes to start, by which time the load is 1.027⁴ = 1.11 times larger.
-**Block.** B-autoscaling: keep each server near 60 percent busy (machines wanted = machines now × measure ÷ target), scale out quickly and in slowly, a floor of one per zone, 3 in all (the load needs 2, but a group over three zones cannot hold fewer than 3), and a ceiling of 12; and because Monday is known, schedule six servers from 7:45.
+**Block.** B-autoscaling and B-capacity-floor: keep each server near 60 percent busy (machines wanted = machines now × measure ÷ target), scale out quickly and in slowly, a floor of one per zone, 3 in all (the load needs 2, but a group over three zones cannot hold fewer than 3), and a ceiling of 12; and because Monday is known, schedule six servers from 7:45.
 **Cost.** The ceiling must fit the account's quotas; a slow dependency makes servers look idle, and adding servers then adds load to it.
 **Next.** Nothing more: the ask is the web tier, so the database, caches and other Regions stay outside this design.
 

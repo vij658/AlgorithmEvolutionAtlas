@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 21:53 CST -->
+<!-- V2 · 2026-12-22 03:51 CST -->
 # DS-080 · Keeping tenants apart in shared databases
 
 ## The ask
@@ -60,7 +60,7 @@ One database, every table with a tenant column, and the application adding "wher
 | a trusted tenant on every request | B-identity-permission | Amazon Cognito tokens |
 | rows filtered by the database | B-tenant-isolation | PostgreSQL row-level security on Aurora |
 | no role bypasses the rule | B-least-privilege | IAM database authentication |
-| tenants placed and moved | B-hash-partition, B-shard-map | 20 Aurora clusters and a DynamoDB map table |
+| tenants placed and moved | B-hash-partition, B-shard-map | 20 shared Aurora clusters, a database of its own for each of the 100 largest, and a DynamoDB map table |
 | a key per tenant | B-encryption-keys | AWS KMS |
 
 If a new query ships without its filter, the database still returns only the caller's rows; if a backup leaks, each tenant's fields need that tenant's key.

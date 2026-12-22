@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 21:45 CST -->
+<!-- V2 · 2026-12-22 03:54 CST -->
 # DS-064 · Clickstream collection
 
 ## The ask
@@ -35,7 +35,7 @@ One web server receives the clicks and adds one to a counter per page in its mem
 ### Step 3 · Split the log
 
 **Pressure.** 40 MB a second on one log; if one partition takes 5,000 events a second, the log needs 16, and the home page alone, with a fifth of all clicks, is 16,000 a second.
-**Block.** B-hash-partition: spread events by a hash of the browser id, not the page, so the home page spreads over every partition. Each partition's counter keeps partial counts per page, and a last small step adds the 16 partials together.
+**Block.** B-hash-partition: spread events by a hash of the browser id, not the page, so the home page spreads over every partition. Each partition's counter keeps a running partial count per page (B-running-aggregate), and a last small step adds the 16 partials together.
 **Cost.** A count per page now has 16 parts to add. Changing the number of partitions moves browsers between them mid-hour.
 **Next.** The counts are per hour, and an event can reach the log after its hour ends.
 

@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-22 00:27 CST -->
+<!-- V3 · 2026-12-22 03:54 CST -->
 # DS-004 · News feed
 
 ## The ask
@@ -50,7 +50,7 @@ One database holds posts and a table of who follows whom. A feed is a query: the
 ### Step 5 · Spread the giants' reads
 
 **Pressure.** If half of all viewers follow the same giant, its recent posts are read 10,417 × 0.5 = 5,208 times a second: one key on one node.
-**Block.** B-read-replica with B-cache-aside: keep the giant's recent posts in k copies, say 10, each on its own node, and have each viewer read one copy at random; the cache holds them in memory with a lifetime of a few seconds. These are copies of one value, not the sub-keys of a split key, which spreads a key that is written hot; this key is read hot and changes only when the giant posts.
+**Block.** B-read-replica with B-cache-aside: keep the giant's recent posts in k copies, say 10, each on its own node, and have each viewer read one copy at random (B-random-choice); the cache holds them in memory with a lifetime of a few seconds. These are copies of one value, not the sub-keys of a split key, which spreads a key that is written hot; this key is read hot and changes only when the giant posts.
 **Cost.** A new post must reach all 10 copies, and a viewer may miss it for one lifetime.
 **Next.** Nothing more of our own: the ask has no ranking, no ads and one Region, so no time windows, no scoring and no copies across Regions.
 

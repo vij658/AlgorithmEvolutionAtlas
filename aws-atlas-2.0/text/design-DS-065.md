@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 21:45 CST -->
+<!-- V2 · 2026-12-22 03:54 CST -->
 # DS-065 · Sliding-window fraud score
 
 ## The ask
@@ -42,7 +42,7 @@ One server receives each payment, adds it to a table of payments, and scores it 
 ### Step 4 · Buckets, not rows
 
 **Pressure.** A sum over the last 24 hours of rows costs one read per payment the card made.
-**Block.** B-time-window: keep sliding windows as buckets, ten one-minute and twenty-four one-hour; a payment adds to the current buckets, and a score adds 10 plus 24 numbers.
+**Block.** B-time-window and B-running-aggregate: keep sliding windows as buckets, ten one-minute and twenty-four one-hour; a payment adds to the current buckets, and a score adds 10 plus 24 numbers.
 **Cost.** The window edge is as coarse as a bucket: the 24-hour total may include up to an hour extra.
 **Next.** Most cards pay once and are never seen again that day.
 

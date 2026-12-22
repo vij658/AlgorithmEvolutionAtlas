@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 21:54 CST -->
+<!-- V3 · 2026-12-22 03:54 CST -->
 # DS-041 · Data lake
 
 ## The ask
@@ -10,7 +10,7 @@ Land raw data from every system as it comes, clean it into tables people can tru
 - A year adds 57,870 × 1,000 × 86,400 × 365 ÷ 10⁹ = 1,825,000 GB, about 1.8 PB.
 - Analysts ask mostly about recent weeks, a few columns at a time; personal data must reach only those allowed to see it.
 
-DR-134: stored in a year = rate × bytes × 86,400 × days ÷ 10⁹ = 57,870 × 1,000 × 86,400 × 365 ÷ 10⁹ = 1,825,000 GB.
+DR-134 is the same sum: stored in a year = rate × bytes × 86,400 × days ÷ 10⁹ = 57,870 × 1,000 × 86,400 × 365 ÷ 10⁹ = 1,825,000 GB.
 
 ## Version 1: one machine
 
@@ -28,7 +28,7 @@ One large database loads every source each night and answers every question. It 
 ### Step 2 · Collect events in a log, write them in batches
 
 **Pressure.** 57,870 events a second written as one object each would be 5 billion tiny objects a day, slow to list and slow to read.
-**Block.** B-append-only-log: events are appended to a log and written out every few minutes as files of about 128 MB: 5,000,000,000,000 ÷ 128,000,000 = 39,063 files a day.
+**Block.** B-append-only-log: events are appended to a log and written out every few minutes as files of about 128 MB: 5,000,000,000,000 ÷ 128,000,000 = 39,063 files a day. Databases join the same log through their change streams (B-change-stream), so no source needs a nightly dump.
 **Cost.** Events reach the lake minutes late, and the writer must not lose or double a batch when it restarts from its saved position.
 **Next.** A question about yesterday must not read 2 PB.
 

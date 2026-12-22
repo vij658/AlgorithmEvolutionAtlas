@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 21:49 CST -->
+<!-- V3 · 2026-12-22 03:54 CST -->
 # DS-071 · Daily usage roll-up for invoices
 
 ## The ask
@@ -35,7 +35,7 @@ One service receives each event and adds its quantity to the customer's running 
 ### Step 3 · Count each name once
 
 **Pressure.** 50,000,000 duplicates a day would overcharge by half a percent.
-**Block.** B-idempotent-consumer: the summer records each event name in the same write as the quantity it adds, and skips a name it has seen.
+**Block.** B-idempotent-consumer and B-running-aggregate: the summer keeps a running total per customer, records each event name in the same write as the quantity it adds, and skips a name it has seen.
 **Cost.** The set of names seen must cover the late window, two days of 10 billion names, which is why it lives with the partitions in Step 4.
 **Next.** One summer for 115,741 events a second is too few.
 
@@ -50,7 +50,7 @@ One service receives each event and adds its quantity to the customer's running 
 
 **Pressure.** An event from 23:59 on the last day of the month arrives on the 1st and is billed in the wrong month.
 **Block.** B-time-window: daily windows by the time in the event, kept open for 1 day and 6 hours after the day ends; only then is the day's total final.
-**Cost.** Invoices go out a day and a half after the month ends. An event later than the window goes to a written adjustment on the next invoice, never silently.
+**Cost.** Invoices go out 30 hours after the month ends, when the last day closes. An event later than the window goes to a written adjustment on the next invoice, never silently.
 **Next.** Final daily quantities become money.
 
 ### Step 6 · Quantities into an invoice

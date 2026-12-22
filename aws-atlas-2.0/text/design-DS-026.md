@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-22 00:27 CST -->
+<!-- V3 · 2026-12-22 03:51 CST -->
 # DS-026 · Distributed lock service
 
 ## The ask
@@ -35,7 +35,7 @@ One server keeps a table in memory: lock name, holder. A worker asks for a lock,
 ### Step 3 · Copies of the lock table that agree
 
 **Pressure.** One server's crash loses all 5,000 locks; worse, a server restored from a stale copy could grant token 41 a second time.
-**Block.** B-replicated-log: five servers, each grant and each release a command in one log; a command counts only once three of five have stored it (DR-045: floor(5 ÷ 2) + 1 = 3). Losing any two leaves three, which is still a majority, so the service goes on and no grant is forgotten.
+**Block.** B-replicated-log: five servers, each grant and each release a command in one log; a command counts only once three of five have stored it (DR-045 is the same sum: floor(5 ÷ 2) + 1 = 3). Losing any two leaves three, which is still a majority, so the service goes on and no grant is forgotten.
 **Cost.** Every grant now waits for the two fastest of four followers, about a millisecond inside a Region, and five machines run where one did.
 **Next.** Someone must decide the order of the log.
 

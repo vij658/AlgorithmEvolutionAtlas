@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 21:50 CST -->
+<!-- V2 · 2026-12-22 03:51 CST -->
 # DS-031 · Recommendation serving
 
 ## The ask
@@ -10,7 +10,7 @@ Show each user a list of suggested items in under 50 milliseconds, while the mod
 - Scoring one user with the model takes about 200 ms on a large machine.
 - Under 50 ms at the 99th percentile; a missing list must never become an error page.
 
-DR-006: in flight = rate × ms ÷ 1000 = 100,000 × 200 ÷ 1,000 = 20,000 requests at once if each one scored live.
+DR-006 is the same sum: in flight = rate × ms ÷ 1000 = 100,000 × 200 ÷ 1,000 = 20,000 requests at once if each one scored live.
 
 ## Version 1: one machine
 

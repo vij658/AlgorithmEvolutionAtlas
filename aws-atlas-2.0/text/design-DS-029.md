@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-21 22:24 CST -->
+<!-- V3 · 2026-12-22 03:51 CST -->
 # DS-029 · Global content delivery
 
 ## The ask
@@ -10,7 +10,7 @@ Serve the images and pages of a site from near each user, anywhere in the world,
 - 2,000 pages change often; images change by being replaced, never edited.
 - A changed page should show within a minute; a deleted image within an hour.
 
-DR-018: requests that reach the origin = 50,000 × (1 − 0.95) = 2,500 a second at a 95 percent hit rate.
+DR-018 is the same sum: requests that reach the origin = 50,000 × (1 − 0.95) = 2,500 a second at a 95 percent hit rate.
 
 ## Version 1: one machine
 

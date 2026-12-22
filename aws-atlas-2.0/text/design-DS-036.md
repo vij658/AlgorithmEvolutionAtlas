@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 21:52 CST -->
+<!-- V3 · 2026-12-22 03:54 CST -->
 # DS-036 · Web analytics
 
 ## The ask
@@ -10,7 +10,7 @@ From a firehose of click events, count the page views of every page for every mi
 - About 200,000 pages are viewed in a typical minute: 200,000 × 1,440 = 288 million counts a day, about 20 bytes each, 5.8 GB.
 - A minute's counts should be ready within five minutes; browsers send events late and with their own clocks.
 
-DR-146: memory for open windows = keys × windows × bytes ÷ 10⁶ = 200,000 × 6 × 50 ÷ 10⁶ = 60 MB.
+DR-146 is the same sum: memory for open windows = keys × windows × bytes ÷ 10⁶ = 200,000 × 6 × 50 ÷ 10⁶ = 60 MB.
 
 ## Version 1: one machine
 
@@ -42,7 +42,7 @@ One database takes each event as a row, and a report runs "count by page and min
 ### Step 4 · Count by minute, close each minute late
 
 **Pressure.** Events for 12:00 keep arriving at 12:03 from slow phones, and some carry a browser clock an hour out.
-**Block.** B-time-window: one-minute windows per page, by the event's own time, closed when the watermark passes the minute's end plus a five-minute allowance. At about six windows open per page, the open counts take 200,000 × 6 × 50 bytes = 60 MB of memory per full set. Events later than the allowance go to a nightly correction.
+**Block.** B-time-window and B-running-aggregate: one-minute windows per page, each holding a running count, by the event's own time, closed when the watermark passes the minute's end plus a five-minute allowance. At about six windows open per page, the open counts take 200,000 × 6 × 50 bytes = 60 MB of memory per full set. Events later than the allowance go to a nightly correction.
 **Cost.** A minute's count is final only after five minutes, and an event with a wild clock lands in the wrong minute (D03); the collector stamps its own receive time beside it, so the worst can be caught.
 **Next.** Someone will ask a question the counts cannot answer.
 

@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 21:54 CST -->
+<!-- V2 · 2026-12-22 03:51 CST -->
 # DS-098 · Meeting recovery targets at least cost
 
 ## The ask
@@ -14,7 +14,7 @@ DR-159 does the loss sum: rate × copy lag = 500 × 1 s = 500 writes at risk wit
 
 ## Version 1: one machine
 
-Everything runs in one Region with nightly backups copied to a second. That is the right start for most apps. Against this ask it fails both numbers: a nightly copy risks 500 × 86,400 = 43,200,000 writes, not 30,000, and a 6.9-hour restore is 27 times the 15 minutes allowed.
+Everything runs in one Region with nightly backups copied to a second. That is the right start for most apps. Against this ask it fails both numbers: a nightly copy risks 500 × 86,400 = 43,200,000 writes, not 30,000, and a 6.9-hour restore is 28 times the 15 minutes allowed.
 
 ## Then, one pressure at a time
 

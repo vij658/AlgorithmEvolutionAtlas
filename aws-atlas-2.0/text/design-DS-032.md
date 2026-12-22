@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 21:50 CST -->
+<!-- V3 · 2026-12-22 03:54 CST -->
 # DS-032 · Email service
 
 ## The ask
@@ -10,7 +10,7 @@ Receive, store and search the mail of ten million mailboxes, and never lose a me
 - Its headers (sender, subject, date, folder) are about 1 KB: 400 GB a day.
 - The inbox list appears in under 200 ms; search within a mailbox answers in about a second.
 
-DR-136: backlog = (arrivals − service) × seconds = (13,889 − 8,000) × 1,800 = 10.6 million messages after a 30-minute peak.
+DR-136 is the same sum: backlog = (arrivals − service) × seconds = (13,889 − 8,000) × 1,800 = 10.6 million messages after a 30-minute peak.
 
 ## Version 1: one machine
 
@@ -56,7 +56,7 @@ One mail server writes each message as a file in a folder per mailbox and keeps 
 ### Step 6 · Search inside a mailbox
 
 **Pressure.** Finding "invoice March" by scanning a mailbox of 50,000 headers and bodies takes far longer than a second.
-**Block.** B-secondary-index: a second arrangement of the same messages by word, kept per mailbox on the same partition and built from the stream of new messages after they are stored.
+**Block.** B-secondary-index and B-inverted-index: a second arrangement of the same messages by word, each word listing the messages that hold it, kept per mailbox on the same partition and built from the stream of new messages after they are stored.
 **Cost.** Every message now costs extra writes, one per index, and a message just received may not be found for a few seconds.
 **Next.** Nothing more of our own: one mailbox lives in one place, so no agreement across stores is needed, and the ask names no second Region.
 

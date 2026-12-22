@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 21:44 CST -->
+<!-- V2 · 2026-12-22 03:51 CST -->
 # DS-082 · Tamper-proof audit trail
 
 ## The ask
@@ -48,8 +48,8 @@ Each account writes its trail into its own bucket, and its admins can read it. T
 
 ### Step 5 · A narrow door for the auditor
 
-**Pressure.** The archive's admin role would hand the auditor 200,000 permissions where two would do.
-**Block.** B-least-privilege: an auditor role with list and read on one bucket, plus key use for reading, about 2 permissions against 200,000; every use of it is written to the trail too.
+**Pressure.** The archive's admin role would hand the auditor 200,000 permissions where three would do.
+**Block.** B-least-privilege: an auditor role with list and read on one bucket, plus key use for reading, 3 permissions against 200,000; every use of it is written to the trail too.
 **Cost.** Each new audit question that needs more is a reviewed change, and the role drifts wider unless compared with what was used.
 **Next.** Nothing more: the ask has no search over records, no second Region and no live alerts, so no index, copy or alarm steps.
 

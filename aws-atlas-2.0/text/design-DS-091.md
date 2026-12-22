@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 21:50 CST -->
+<!-- V2 · 2026-12-22 03:51 CST -->
 # DS-091 · Nightly retraining with a safety gate
 
 ## The ask
@@ -22,7 +22,7 @@ A script on one machine runs at midnight: read the data, train, copy the model o
 
 **Pressure.** A clock start at midnight runs on yesterday's half-landed data, and on the night the clocks change, 02:30 either never happens or happens twice.
 **Block.** B-delayed-work: the run is stored as data with a due time in universal time, and it starts only when the marker for yesterday's complete data exists; the scheduler hands it to a queue and the run is safe to start twice.
-**Cost.** A late data marker eats into the window; at 03:00 with no data, the run is skipped and yesterday's model stays.
+**Cost.** A late data marker eats into the window; the last start that still finishes by 06:00 is 01:45, the 75 minutes of spare after 00:30, so with no data by then the run is skipped and yesterday's model stays.
 **Next.** A run is many steps, each needing others.
 
 ### Step 2 · Steps in the order of their needs
@@ -81,7 +81,7 @@ If a step fails at 04:00, the pointer still names yesterday's model, users see n
 
 ## The six lenses, one line each
 
-- Operational excellence: one dashboard per night; alarm at 03:00 with no data and at 05:30 with no model.
+- Operational excellence: one dashboard per night; alarm at 01:45 with no data and at 05:30 with no model.
 - Security: the training role reads the data and writes models, nothing else.
 - Reliability: yesterday's model keeps serving whenever any step fails.
 - Performance efficiency: 16 workers is where extra workers stop paying.

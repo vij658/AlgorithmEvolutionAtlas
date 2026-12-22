@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-21 22:14 CST -->
+<!-- V3 · 2026-12-22 03:51 CST -->
 # DS-087 · Serving a model under load
 
 ## The ask
@@ -28,8 +28,8 @@ One machine with one accelerator runs the model behind a small web server. It se
 ### Step 2 · Follow the day's curve
 
 **Pressure.** Paying for 215 accelerators at 3 a.m. wastes most of them, but a new accelerator machine takes about 5 minutes to start; load rising 10 percent a minute is 1.1⁵ = 1.61 times larger by the time it is ready.
-**Block.** B-autoscaling: keep busy share near 50 to 60 percent rather than 70, so the room covers the five minutes of growth; scale out quickly and in slowly; a floor of two per zone.
-**Cost.** The lower target costs more machines at the peak. A sudden jump faster than start-up still outruns it, and a quota on accelerators can cap the fleet.
+**Block.** B-autoscaling: keep busy share near 50 to 60 percent rather than 70, so the room covers two to three of the five minutes of growth (0.5 × 1.1³ = 0.67); scale out quickly and in slowly; a floor of two per zone.
+**Cost.** The lower target costs more machines at the peak, and covering all five minutes would need a target of 70 ÷ 1.61 = 43 percent, about 350 machines, so Steps 3 and 4 meet the rest. A sudden jump faster than start-up still outruns it, and a quota on accelerators can cap the fleet.
 **Next.** A burst arrives faster than any machine can start.
 
 ### Step 3 · A short line, watched by age

@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 21:51 CST -->
+<!-- V2 · 2026-12-22 03:51 CST -->
 # DS-074 · Losing a whole Region for a ledger
 
 ## The ask
@@ -78,7 +78,7 @@ The ledger runs on a database in one Region with nightly backups in the same Reg
 | users follow the switch | B-global-routing | Route 53 |
 | the plan proven | B-game-day | AWS Fault Injection Service |
 
-When the home Region is lost, the team decides within 15 minutes, promotes the copy and grows the application, and the ledger is back within the hour with at most a minute or two of entries to reconcile.
+When the home Region is lost, the team decides within 15 minutes, promotes the copy and grows the application, and the ledger is back within the hour, with about a minute of entries to reconcile if the lag alarm has been heeded (500 × 60 = 30,000), and never more than the 150,000 of the 5-minute target.
 
 ## Alternatives not taken
 

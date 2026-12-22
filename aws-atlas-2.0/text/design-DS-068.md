@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-22 00:27 CST -->
+<!-- V3 · 2026-12-22 03:54 CST -->
 # DS-068 · Product search index kept fresh
 
 ## The ask
@@ -21,14 +21,14 @@ One database holds the products and answers searches with a text match on the na
 ### Step 1 · A second shape for search
 
 **Pressure.** 2,000 searches a second by words cannot be answered from a table organised by product id.
-**Block.** B-secondary-index: the search index is a second organisation of the same products, by words and filters, kept in its own store and updated after the product store.
+**Block.** B-secondary-index and B-inverted-index: the search index is a second organisation of the same products, by words (each word lists its products) and filters, kept in its own store and updated after the product store.
 **Cost.** The index lags the product store, so a search can show the old price for a moment; the product page reads the store itself.
 **Next.** The update must reach the index, and a crash between the two writes loses it.
 
 ### Step 2 · Never lose a change
 
 **Pressure.** The product service writes the database and then tells the index; if it crashes between the two, the index keeps a wrong price until the weekly rebuild.
-**Block.** B-outbox: in one local transaction the service writes the change and an outbox row; a relay reads the outbox and publishes it, so the change and its message succeed or fail together.
+**Block.** B-outbox: in one local transaction the service writes the change and an outbox row; a relay reads the outbox, or the database's own change stream (B-change-stream), and publishes it, so the change and its message succeed or fail together.
 **Cost.** A relay to run; the message may be published twice when the relay crashes after publishing.
 **Next.** The index is not the only reader of these changes.
 

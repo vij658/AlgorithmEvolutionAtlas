@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 21:54 CST -->
+<!-- V2 · 2026-12-22 03:54 CST -->
 # DS-018 · Live leaderboard
 
 ## The ask
@@ -7,7 +7,7 @@ Rank millions of players as their scores change, show the top of the board, and 
 
 - 10 million players, each with one score.
 - 50,000 score changes a second at the peak of an evening.
-- 20,000 requests a second for "my rank" and 20,000 for the top 100.
+- 20,000 requests a second for "my rank" and 20,000 for the top 100: with the 50,000 score changes, 90,000 operations a second at the peak (B-sizing).
 - A score is never lost; a rank may be a second behind; an answer comes in under 50 ms.
 
 proposed: steps a second on one ranked structure = 50000 × ⌈log2 10000000⌉ = 50000 × 24 = 1200000.

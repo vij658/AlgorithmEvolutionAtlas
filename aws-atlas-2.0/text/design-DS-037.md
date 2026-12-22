@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 21:52 CST -->
+<!-- V2 · 2026-12-22 03:51 CST -->
 # DS-037 · Object storage
 
 ## The ask
@@ -10,7 +10,7 @@ Build a store that keeps billions of objects, each fetched whole by its name, an
 - Three copies on disks of 20 TB: 30 PB ÷ 20 TB = 1,500 disks; at an invented 2 percent failing a year, 1,500 × 0.02 = 30 disks a year.
 - A written object must survive the loss of a whole zone; a write, once confirmed, is read back by the next request.
 
-DR-044: disk failures a week = disks × yearly failure rate ÷ 52 = 1,500 × 0.02 ÷ 52 = 0.58.
+DR-044 is the same sum: disk failures a week = disks × yearly failure rate ÷ 52 = 1,500 × 0.02 ÷ 52 = 0.58.
 
 ## Version 1: one machine
 

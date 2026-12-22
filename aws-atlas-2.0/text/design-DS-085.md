@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 21:46 CST -->
+<!-- V2 · 2026-12-22 03:51 CST -->
 # DS-085 · Least privilege for a data team
 
 ## The ask
@@ -29,7 +29,7 @@ One role with every right, and a shared login in a password manager. It works fo
 
 **Pressure.** 200,000 permissions per person; one leaked laptop exposes them all.
 **Block.** B-least-privilege: four roles by kind of work. Analysts get read and query on their 10 datasets: about 3 × 10 = 30 permissions, a blast radius 200,000 ÷ 30 = 6,667 times smaller. Engineers get write on the pipelines they own; a small admin group keeps the rest. Start from nothing and add only what a failing request proves is needed.
-**Cost.** The first weeks bring "access denied" tickets, and the roles drift wider each time an exception is added.
+**Cost.** The first weeks bring "access denied" tickets, each answered within the hour the ask allows by one person on call for them, and the roles drift wider each time an exception is added.
 **Next.** The roles must stay narrow, and by hand they will not.
 
 ### Step 3 · Permissions written as code

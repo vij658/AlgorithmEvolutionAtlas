@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 21:54 CST -->
+<!-- V2 · 2026-12-22 03:51 CST -->
 # DS-038 · Secrets and key management
 
 ## The ask
@@ -10,7 +10,7 @@ Keep database passwords, partner tokens and encryption keys so that only the cod
 - A fleet restart brings 20,000 servers up in 10 minutes: 200,000 ÷ 600 = 333 reads a second.
 - Every secret changes every 90 days: 5,000 ÷ 90 = 56 changes a day, with no failed request.
 
-DR-115: reads a second = cached items ÷ lifetime = 200,000 ÷ 3,600 = 56 (hot keys ÷ TTL).
+DR-115 is the same sum: reads a second = cached items ÷ lifetime = 200,000 ÷ 3,600 = 56 (hot keys ÷ TTL).
 
 ## Version 1: one machine
 

@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 21:54 CST -->
+<!-- V2 · 2026-12-22 03:51 CST -->
 # DS-040 · Event-driven backend
 
 ## The ask
@@ -10,7 +10,7 @@ When a user uploads a photo, make thumbnails, tag it and notify followers; run c
 - At the burst, 5,000 × 2 = 10,000 handlers would be busy at once; F016 gives a default of 1,000 concurrent Lambda executions per Region, as read on 2026-12-21.
 - Every upload is handled once in effect, and no upload is silently dropped.
 
-DR-020: minutes to drain = backlog ÷ (drain − arrive) ÷ 60 = 540,000 ÷ (500 − 50) ÷ 60 = 20.
+DR-020 is the same sum: minutes to drain = backlog ÷ (drain − arrive) ÷ 60 = 540,000 ÷ (500 − 50) ÷ 60 = 20.
 
 ## Version 1: one machine
 

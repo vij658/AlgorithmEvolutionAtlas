@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 21:57 CST -->
+<!-- V2 · 2026-12-22 03:54 CST -->
 # DS-058 · File sync from a thousand users to millions
 
 ## The ask
@@ -77,6 +77,7 @@ When a record store fails, a copy takes over and only that store's fifth of user
 - Keep everything on bigger machines with bigger disks: no redesign, but one copy and a ceiling. It wins up to a few hundred terabytes.
 - Last writer wins instead of versions: simpler, but a user loses work silently. It wins for files only one device ever edits.
 - Devices are told of changes instead of asking: fewer checks, but 4,000,000 open connections. It wins when changes must appear within a second.
+- Name each chunk of a file by a hash of its bytes (B-content-dedup): a file copied or edited a little uploads only the new chunks, but every device must cut and hash its files. It wins when users keep many large files that change a little.
 
 ## The six lenses, one line each
 

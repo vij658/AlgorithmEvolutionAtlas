@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 21:52 CST -->
+<!-- V3 · 2026-12-22 03:54 CST -->
 # DS-034 · Hotel reservations
 
 ## The ask
@@ -10,7 +10,7 @@ Let guests book hotel rooms for ranges of nights and never sell the same room fo
 - On the night a popular hotel opens its New Year dates, 10 guests a second try for the same room type.
 - A guest takes up to 10 minutes to pay; no room may be double sold, and a guest charged must have a room.
 
-DR-154: chance another booking lands inside a 0.05-second window = 100 × (1 − e^(−10 × 0.05)) = 39 percent.
+DR-154 is the same sum: chance another booking lands inside a 0.05-second window = 100 × (1 − e^(−10 × 0.05)) = 39 percent.
 
 ## Version 1: one machine
 
@@ -77,7 +77,7 @@ When the store's node for a hotel fails, bookings for that hotel wait until its 
 
 - Overbook a little and settle at the desk, as airlines do: more sales, angry guests. It wins where walk-outs are cheap to compensate.
 - Lock the whole hotel during a booking: simple, but 10 guests a second queue in line. It wins for small hotels.
-- Store bookings as date ranges and check overlap with an interval search: fewer records, but the check and the insert must still be one step. It wins for rooms booked by the hour.
+- Store bookings as date ranges and check overlap with an interval search (B-interval-index): fewer records, but the check and the insert must still be one step. It wins for rooms booked by the hour.
 
 ## The six lenses, one line each
 

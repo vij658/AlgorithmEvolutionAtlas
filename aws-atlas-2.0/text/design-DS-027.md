@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-22 00:27 CST -->
+<!-- V3 · 2026-12-22 03:51 CST -->
 # DS-027 · Cluster leader election
 
 ## The ask
@@ -43,7 +43,7 @@ One fixed machine is named coordinator in a settings file. It works until that m
 
 **Pressure.** The old coordinator froze for 8 seconds, was replaced, and wakes still handing out jobs: two coordinators, which no election can prevent (F401).
 **Block.** B-lease-fencing: leadership is a lease of 5 seconds that the leader must renew, and it stops acting as soon as its own clock says the lease may have passed (F402). The term number is a fencing token: every job assignment carries it, and the job table refuses an assignment with a term lower than one it has seen.
-**Cost.** The new leader must wait out the old lease before acting. The lease ends 5 seconds after the last renewal the followers heard, which is also where their 3 to 6 seconds of detection start, so the two waits run side by side: the new leader acts after the longer of them, 5 to 6 seconds, plus the vote, taken here as 1 second: 6 to 7 seconds. Counted from the moment of detection the waits would add up to 8 to 11 seconds and miss the 10-second target.
+**Cost.** The new leader must wait out the old lease before acting. The lease ends 5 seconds after the last renewal the followers heard, which is also where their 3 to 6 seconds of detection start, so the two waits run side by side: the new leader acts after the longer of them, 5 to 6 seconds, plus the vote, taken here as 1 second: 6 to 7 seconds. Counted from the moment of detection the waits would add up to 8 to 11 seconds, and the upper end would miss the 10-second target.
 **Next.** The new coordinator must know what the old one already handed out.
 
 ### Step 5 · The decisions survive the leader

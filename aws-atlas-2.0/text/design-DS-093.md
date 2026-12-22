@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-21 21:53 CST -->
+<!-- V3 · 2026-12-22 03:51 CST -->
 # DS-093 · Bursty image generation on accelerators
 
 ## The ask
@@ -34,7 +34,7 @@ One accelerator machine takes requests one at a time and makes users wait in lin
 
 ### Step 3 · Bound the line by age
 
-**Pressure.** A line of 5,100 looks healthy by length and is 28 minutes old by age.
+**Pressure.** A line of 5,100 says little by its length and is 28 minutes old by age.
 **Block.** B-backpressure: bound the line at 30 seconds of work, 30 × 3 = 90 messages with 18 machines (it rises as machines join); when it is full the front door answers "busy" with a retry time instead of accepting a request it cannot finish in time.
 **Cost.** Users are told no during the first minutes of a burst; the bound must be recomputed as the fleet grows, or it refuses work the new machines could do.
 **Next.** Who should be told no first?

@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 21:48 CST -->
+<!-- V2 · 2026-12-22 03:54 CST -->
 # DS-089 · Retrieval step before a language model
 
 ## The ask
@@ -22,7 +22,7 @@ One machine holds every passage in memory and compares the question with each of
 ### Step 1 · Index instead of scan
 
 **Pressure.** 40,000,000 passages compared for every question.
-**Block.** B-secondary-index: build a second arrangement of the same passages by what they contain, words and vector neighbourhoods, so a question looks up a few thousand candidates instead of reading all 40 million.
+**Block.** B-secondary-index and B-inverted-index: build a second arrangement of the same passages by what they contain, a list of passages for each word and vector neighbourhoods, so a question looks up a few thousand candidates instead of reading all 40 million.
 **Cost.** Every new passage is now a write to the store and to the index, and the index lags the store, so a document added a minute ago may not be found yet.
 **Next.** The index returns thousands of candidates; the model wants ten.
 

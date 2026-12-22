@@ -1,4 +1,4 @@
-<!-- V3 · 2026-12-21 21:46 CST -->
+<!-- V4 · 2026-12-22 03:51 CST -->
 # DS-002 · API rate limiter
 
 ## The ask
@@ -21,7 +21,7 @@ One server keeps a table in memory: caller, tokens, time of the last refill. A r
 
 ### Step 1 · Twenty servers, twenty tables
 
-**Pressure.** A caller's requests spread over 20 servers, about one in twenty to each. Give every server the whole limit and the caller can send 20 × 600 = 12,000 a minute, twenty times the agreement. Give each its fair share, 30 a minute, and a caller who sends exactly 600 finds a server over its share in about 45 of every 100 minutes (the sum in The ask), and is refused though it kept its word.
+**Pressure.** A caller's requests spread over 20 servers, about one in twenty to each. Give every server the whole limit and the caller can send 20 × 600 = 12,000 a minute, twenty times the agreement. Give each its fair share, 30 a minute, and a caller who sends exactly 600 meets a server over its share almost every minute: any one server is over in about 45 of every 100 minutes (the sum in The ask), and with 20 servers one nearly always is. The caller is refused though it kept its word.
 **Block.** B-stateless-fleet: any server answers any request, so no server knows a caller's total.
 **Cost.** Both settings are wrong, in opposite directions.
 **Next.** The count must live where every server can see it.

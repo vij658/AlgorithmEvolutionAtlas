@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 21:58 CST -->
+<!-- V2 · 2026-12-22 03:51 CST -->
 # DS-059 · Clinic appointment booking
 
 ## The ask
@@ -48,7 +48,7 @@ One server runs the program and a table of slots. A patient asks for Dr Rao at 8
 
 ### Step 5 · Share a few connections
 
-**Pressure.** Each booking makes 2 queries: 4,800 a second; if each server opens 200 connections, the database faces 1,400 and slows for all.
+**Pressure.** Each request makes 2 queries: 2,400 × 2 = 4,800 a second; if each server opens 200 connections, the database faces 1,400 and slows for all.
 **Block.** B-resource-pool: connections held = 4,800 × 0.01 = 48, so a pool of 8 per server, 56 in all, carries the peak with room.
 **Cost.** If queries slow from 10 ms to 100 ms, the same rate needs 480 connections and patients wait for the pool; keep queries short.
 **Next.** One database holds; the network of clinics is growing.

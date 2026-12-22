@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 21:45 CST -->
+<!-- V2 · 2026-12-22 03:51 CST -->
 # DS-025 · Database disaster recovery
 
 ## The ask
@@ -10,7 +10,7 @@ A company's main database must come back after its Region is lost, within a loss
 - It accepts at most 1 hour without the database.
 - A restore reads at about 200 MB a second: 8,000,000 MB ÷ 200 = 40,000 s, 11.1 hours.
 
-DR-130: restore time = size in MB ÷ speed = 8,000,000 ÷ 200 = 40,000 seconds.
+DR-130 is the same sum: restore time = size in MB ÷ speed = 8,000,000 ÷ 200 = 40,000 seconds.
 
 ## Version 1: one machine
 

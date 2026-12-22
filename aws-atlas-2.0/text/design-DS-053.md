@@ -1,11 +1,11 @@
-<!-- V1 · 2026-12-21 21:53 CST -->
+<!-- V2 · 2026-12-22 03:51 CST -->
 # DS-053 · Hot partition
 
 ## The ask
 
 A social app stores posts and their like counts in a table split over shards. A celebrity posts, and that one post draws most of the traffic: everyone reads it and thousands like it each second. Keep its shard alive without slowing everyone else. The figures are invented and each is worked out.
 
-- The app takes 12,000 writes a second at the peak; a shard takes 1,000, planned at 70 percent.
+- The app takes 12,000 writes a second at the peak, the celebrity's likes included; a shard takes 1,000, planned at 70 percent.
 - The celebrity's post draws 30,000 reads a second and 10,000 likes a second, all on one key.
 - Ordinary posts must not slow down, and a like may show in the count a second or two late.
 
@@ -21,7 +21,7 @@ One database holds every post and its count; a like adds one to the post's row. 
 
 **Pressure.** 12,000 writes a second against 1,000 per machine.
 **Block.** B-hash-partition: hash each post's id to one of ceil(12,000 / 700) = 18 shards, about 667 writes a second each when the load spreads.
-**Cost.** A single key cannot be spread by any hash: the celebrity's post lives on one shard, which now faces 10,000 likes plus its ordinary 667, more than ten times its limit (D08). A key with 30 percent of the traffic over 10 shards already makes the hottest one 3.7 times the average (DR-050).
+**Cost.** A single key cannot be spread by any hash: the celebrity's post lives on one shard, which now faces 10,000 likes plus its ordinary (12,000 − 10,000) ÷ 18 = 111, more than ten times its limit (D08). A key with 30 percent of the traffic over 10 shards already makes the hottest one 3.7 times the average (DR-050).
 **Next.** The reads are the larger flood, and the easier one.
 
 ### Step 2 · Serve the reads from a cache
@@ -42,7 +42,7 @@ One database holds every post and its count; a like adds one to the post's row. 
 
 **Pressure.** Hashing 15 sub-keys over 18 shards puts them on only about 18 × (1 − (17/18)^15) = 10.4 shards on average, so some shards get two pieces, 1,333 a second, over their limit.
 **Block.** B-shard-map: for the keys on the hot list, a small versioned map places each sub-key on a named shard, 15 pieces on 15 different shards; clients cache the map and refresh it when a shard answers "not mine".
-**Cost.** The map is one more store that every move depends on, and it must be updated within seconds of a new celebrity being found.
+**Cost.** The map is one more store that every move depends on, and it must be updated within seconds of a new celebrity being found. Each of the 15 shards also carries its own ordinary 111 a second, so a piece sees 667 + 111 = 778, above the 700 planned and inside the 1,000 limit; 17 pieces of 588 would keep it at 699.
 **Next.** Detection takes a minute or two; the next celebrity's first minute is unprotected.
 
 ### Step 5 · A ceiling on any single key

@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-22 00:27 CST -->
+<!-- V4 · 2026-12-22 03:54 CST -->
 # DS-035 · Distributed counter
 
 ## The ask
@@ -10,7 +10,7 @@ Count events, such as plays of a song, that arrive at a hundred thousand a secon
 - An event is about 100 bytes: 100,000 × 100 = 10 MB a second.
 - The shown total may lag by a second; no event may be counted twice or lost after it is accepted.
 
-DR-126: sub-counters = ceil(rate ÷ (per key × target)) = ceil(100,000 ÷ (1,000 × 0.7)) = 143.
+DR-126 is the same sum: sub-counters = ceil(rate ÷ (per key × target)) = ceil(100,000 ÷ (1,000 × 0.7)) = 143.
 
 ## Version 1: one machine
 
@@ -35,7 +35,7 @@ One record holds the total, and each event adds one to it. It works at a few hun
 ### Step 3 · Add up before writing
 
 **Pressure.** 100,000 tiny writes a second when the total changes only once a second for the reader.
-**Block.** B-write-policy, write-behind: each of 20 ingest servers adds its own events in memory and writes its sum once a second, 20 writes a second instead of 100,000, and the split is no longer needed for load.
+**Block.** B-write-policy, write-behind, with B-running-aggregate: each of 20 ingest servers keeps a running sum of its own events in memory and writes it once a second, 20 writes a second instead of 100,000, and the split is no longer needed for load.
 **Cost.** Anything not yet written is lost with its server: up to 100,000 ÷ 20 = 5,000 events per crash, which breaks "no event lost".
 **Next.** Keep the events safe without writing each one to the counter.
 

@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-21 22:13 CST -->
+<!-- V4 · 2026-12-22 03:54 CST -->
 # DS-088 · Feature store kept fresh
 
 ## The ask
@@ -28,7 +28,7 @@ One database holds a row per user with the features, and a nightly job recompute
 ### Step 2 · Windows that cost one update
 
 **Pressure.** A sliding hour moved every minute puts each event in 60 windows: 6,944 × 60 ≈ 416,667 updates a second.
-**Block.** B-time-window: keep one-minute tumbling buckets per user, one update per event, 6,944 a second; "last hour" is the sum of the latest 60 buckets, added up at read time. A watermark closes a bucket, and an event later than the allowance is corrected in a separate step.
+**Block.** B-time-window and B-running-aggregate: keep one-minute tumbling buckets per user, each a small running state, one update per event, 6,944 a second; "last hour" is the sum of the latest 60 buckets, added up at read time. A watermark closes a bucket, and an event later than the allowance is corrected in a separate step.
 **Cost.** Each read adds 60 small numbers, and a phone with a wrong clock files its event in the wrong minute (D03); use the time the event reached the log where the two disagree.
 **Next.** The buckets for 100 million users must be stored and read fast.
 
@@ -49,7 +49,7 @@ One database holds a row per user with the features, and a nightly job recompute
 ### Step 5 · Every value as of any moment
 
 **Pressure.** Training joins 1 billion past rows with the feature values as they stood at each row's moment; an overwritten store cannot answer, and a join that peeks forward leaks the future into the model.
-**Block.** B-versioned-store: every change is appended as (user, feature, version, value) with versions taken from log positions, not machine clocks; an "as of" read finds the largest version not after the moment by binary search, ⌈log₂ 525,600⌉ = 20 steps for a year of minute values.
+**Block.** B-versioned-store: every change is appended as (user, feature, version, value) with versions taken from log positions, not machine clocks; the log keeps the arrival time of each position, so a moment maps to a position, and an "as of" read finds the largest version not after that position by binary search, ⌈log₂ 525,600⌉ = 20 steps for a year of minute values.
 **Cost.** 36.5 TB a year of history to keep and scan; retention must not drop the versions a retraining needs.
 **Next.** Nothing more for this ask: one Region, no cross-user agreement and no money, so no copies across Regions or consensus steps.
 

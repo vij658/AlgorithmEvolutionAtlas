@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 21:49 CST -->
+<!-- V3 · 2026-12-22 03:54 CST -->
 # DS-090 · Embedding index outgrows one machine
 
 ## The ask
@@ -49,7 +49,7 @@ One large machine keeps every vector in memory with a search graph over them, an
 ### Step 5 · Grow by moving slices, not everything
 
 **Pressure.** Going from 12 to 16 shards by plain mod moves 75 percent of the vectors, about 1,728 GB, while searches continue.
-**Block.** B-shard-map: the ids hash into 1,024 slices, and a small strongly consistent map says which shard holds each slice, with a version. Adding 4 shards moves a quarter of the slices: 2,304 × 4 ÷ 16 = 576 GB, about 144 GB to each new shard, 720 s each at 200 MB a second; copy, catch up, switch the map, then delete.
+**Block.** B-shard-map: the ids hash into 1,024 slices, and a small strongly consistent map says which shard holds each slice, with a version. Adding 4 shards moves a quarter of the slices: 2,304 × 4 ÷ 16 = 576 GB, about 144 GB to each new shard, 720 s each at 200 MB a second for the first copy of each shard, and 3 × 576 = 1,728 GB written in all once the two copies of Step 4 are filled; copy, catch up, switch the map, then delete.
 **Cost.** The map is one more thing that must be right; a client with an old map asks the wrong shard and must refresh when told "not mine".
 **Next.** Nothing more: no second Region is asked for, and search needs no agreement between shards.
 
@@ -67,7 +67,7 @@ When one machine fails, its shard is still served by two other copies, and searc
 ## Alternatives not taken
 
 - Compress each number to one byte: a quarter of the memory, 4 shards instead of 12, a little less accurate. It wins when recall can drop slightly; it can also be added to this design.
-- Place vectors by topic so a query asks a few shards: less fan-out, but busy topics make hot shards. It wins when queries carry a clear topic filter.
+- Place vectors by topic, in cells as B-location-index cuts a map, so a query asks a few shards: less fan-out, but busy topics make hot shards. It wins when queries carry a clear topic filter.
 - Keep the graph on fast disks: far less memory, slower walks. It wins with a budget of hundreds of milliseconds.
 
 ## The six lenses, one line each

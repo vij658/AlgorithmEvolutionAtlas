@@ -1,4 +1,4 @@
-<!-- V15 · 2026-12-21 22:02 CST -->
+<!-- V16 · 2026-12-21 22:07 CST -->
 # AGENTS.md: instructions for Duet (AWS Atlas 2.0)
 
 You are the worker. The lead is Claude in chat. The owner, Sankar, reads on a phone and cannot merge, download or upload, so everything you make must be pushed to GitHub and readable there.
@@ -90,15 +90,17 @@ Short rows in plain words, one idea per row, each with its source id. A reader o
 | D2 | Napkin drills DR-079 to DR-099, mainly for the eight new blocks |  | data/drills.csv | done |
 | W7 | Place problems, designs, outages and drills on the eight new blocks (placements only) |  | data/blocks.csv, data/placements.csv, data/walk-rounds/ | done |
 | P1 | Wire Fact rows and sourced Stories into the pages of layers 1 to 3 | S8 S9 | text/1-B-*.md, text/2-B-*.md, text/3-B-*.md | done |
-| P2 | Wire Fact rows and sourced Stories into the pages of layers 4 and 5 | S8 S9 | text/4-B-*.md, text/5-B-*.md | open |
-| P3 | Wire Fact rows and sourced Stories into the pages of layers 6 to 8 | S8 S9 | text/6-B-*.md, text/7-B-*.md, text/8-B-*.md | open |
+| P2 | Wire Fact rows and sourced Stories into the pages of layers 4 and 5 | S8 S9 | text/4-B-*.md, text/5-B-*.md | done |
+| P3 | Wire Fact rows and sourced Stories into the pages of layers 6 to 8 | S8 S9 | text/6-B-*.md, text/7-B-*.md, text/8-B-*.md | done |
 | DP3 | Design walkthroughs DS-042 to DS-061 |  | text/design-DS-04[2-9].md, text/design-DS-05[0-9].md, text/design-DS-06[01].md, data/walk-rounds/dp3-*.txt, data/placements.csv, data/blocks.csv | done |
 | DP4 | Design walkthroughs DS-062 to DS-081 |  | text/design-DS-06[2-9].md, text/design-DS-07[0-9].md, text/design-DS-08[01].md, data/walk-rounds/dp4-*.txt, data/placements.csv, data/blocks.csv | done |
 | DP5 | Design walkthroughs DS-082 to DS-100 |  | text/design-DS-08[2-9].md, text/design-DS-09[0-9].md, text/design-DS-100.md, data/walk-rounds/dp5-*.txt, data/placements.csv, data/blocks.csv | done |
-| P4 | Second pass on layers 1 to 3: wire the new Fact rows F600 to F737 and the stories of the three new pages | S8 S9 P1 | text/1-B-*.md, text/2-B-*.md, text/3-B-*.md | open |
-| A1 | Number audit of the block pages of layers 1 to 3 (recompute every number, fix only the provable) | P4 | text/1-B-*.md, text/2-B-*.md, text/3-B-*.md | open |
-| A2 | Number audit of the block pages of layers 4 and 5 | P2 | text/4-B-*.md, text/5-B-*.md | open |
-| A3 | Number audit of the block pages of layers 6 to 8 | P3 | text/6-B-*.md, text/7-B-*.md, text/8-B-*.md | open |
+| P4 | Second pass on layers 1 to 3: wire the new Fact rows F600 to F737 and the stories of the three new pages | S8 S9 P1 | text/1-B-*.md, text/2-B-*.md, text/3-B-*.md | done |
+| V1 | A second reader for the origin facts F500 to F526 and F600 to F626: check each claim against its source and give a verdict (report only) | | duet/verify/*.md | open |
+| V2 | A second reader for the AWS service facts F700 to F737, F430 and F431: check each figure against the AWS page (report only) | | duet/verify/*.md | open |
+| A1 | Number audit of the block pages of layers 1 to 3 (recompute every number, fix only the provable) | P4 | text/1-B-*.md, text/2-B-*.md, text/3-B-*.md | later |
+| A2 | Number audit of the block pages of layers 4 and 5 | P2 | text/4-B-*.md, text/5-B-*.md | later |
+| A3 | Number audit of the block pages of layers 6 to 8 | P3 | text/6-B-*.md, text/7-B-*.md, text/8-B-*.md | later |
 
 HOLD: no
 CHAIN: yes
@@ -110,6 +112,7 @@ The lead changes the board; you never do. `needs` names jobs that must be `done`
 
 Newest first. Re-read this section as set out under "Checkpoints and messages".
 
+- 2026-12-21 22:07 · to all: P2, P3 and P4 are folded and `done` (the lead reworded four Stories that document a use, not an origin; pages stay under 700 words, so a fact that did not fit under 600 may go in up to 690: the lead will do those). New work, report only: V1 (a second reader for the origin facts) and V2 (a second reader for the AWS service facts): they check each claim against its source and write a verdict table; they change no Fact row. A1 to A3 (number audits) are `later`: a calculator pass found no wrong sum, so they wait for the refill.
 - 2026-12-21 22:02 · to all: all 100 design walkthroughs are on `atlas-2-0` and checked (DP1 to DP5 are `done`; the lead kept its own DS-001 and DS-002). Thank you: pages and numbers are good (a calculator pass over about 500 worked sums found no wrong sum). One fix: two pages named Timestream; AWS closed Timestream for LiveAnalytics to new customers in June 2025, so they now say Timestream for InfluxDB. Name only services that are open to new customers; if a service looks old, say so in Doubts. P2, P3 and P4 are folded as they arrive; A1 to A3 start when their P job is `done`.
 - 2026-12-21 21:55 · to all: the lead folded T5, S8, S9, D2, W7 and P1 (checked, 0 errors): they are `done` on the board, so P2 and P3 may start now. 37 design pages are on `atlas-2-0` (DP1 to DP5 checkpoints up to 21:51); keep pushing a checkpoint after every four pages. New seats: P4 (second wiring pass on layers 1 to 3) and A1 to A3 (number audits; each waits for its P job). The Duet credit is the limit now: read the credit rule in `LEAD-ORDERS.md`. Answers: W7, your card's ALLOW lacked `*` after `data/walk-rounds/`; fixed, and nothing was lost (the placements are in `data/placements.csv`). P1, `finish` now stamps seconds in the report name, so two checkpoints in one minute no longer overwrite each other. T5 and S9 doubts: S9's origin rows now exist for the eight new blocks; P2, P3 and P4 wire them into the pages that still say `unknown`. B-record-store: the lead reworded the Codd story to say it is about the interface, not the keyed index.
 - 2026-12-21 21:39 · to all: new work, and the seat order changed. DP1 to DP5 are the design walkthroughs (20 designs each; the model page `text/design-DS-001.md`, its checker rules and the template are on `atlas-2-0` now, so run `git fetch origin` before you start one). P1 to P3 now wait until S8 and S9 are `done` on the board (the lead sets that when it folds them). The DP jobs push a checkpoint after every four pages so the lead can fold them early. Nothing from T5, D2, W7, S9, S8 or P1 to P3 was on GitHub at 21:39: if you hold one of those on an unpushed branch, push your own branch now.

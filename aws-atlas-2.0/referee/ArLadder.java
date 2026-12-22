@@ -1,8 +1,8 @@
-// V2 · 2026-12-22 09:42 CST
+// V3 · 2026-12-22 15:00 CST
 import java.util.*;
 
 /**
- * Referee for chapter 2, the architecture ladder, rungs AR-00 to AR-10 (DESIGN-CH2.md). The model is the invented product Notes; every
+ * Referee for chapter 2, the architecture ladder, rungs AR-00 to AR-11 (DESIGN-CH2.md). The model is the invented product Notes; every
  * figure below is an assumption of the walk and none is a fact about AWS. This class checks the arithmetic and the order that the walk
  * draws from it, each limit by a second route: the disk by filling it day by day, the load by searching for the largest crowd that fits,
  * availability by listing every up and down state of the parts, the slow tail by listing every pattern of slow calls.
@@ -45,6 +45,24 @@ import java.util.*;
  *  - Order. The limits, in users: disk 3,645; target 99.9 percent from 10,000; database processor 183,829; target 99.99 percent from
  *    500,000; rows disk 1,685,985; tail and two shards 3,371,970. If the 99.99 percent target comes at 150,000 instead, it lands before
  *    the processor limit (150,000 < 183,829), so the third and fourth swap: the ladder follows the numbers.
+ *  - Rungs 07 to 11 (added at V3; the page lines they check are the ones that start with "proposed:"). Retry storm: 10,000,000 x 24 x 3
+ *    / 86,400 = 8,333.33 feed loads a second; one layer of 3 tries sends a failing store 3 calls for every original, two layers 3 x 3 = 9,
+ *    and a retry budget of 10 percent (one retry token for every 10 original calls) 1.1 for every original, 9,166.67 a second. One retry
+ *    for a call that is slow 1 time in 100: both tries slow 0.0001, a load of 8 calls left with a part missing 1 - 0.9999^8 = 0.00079972.
+ *    Majorities: floor(n / 2) + 1, so 2 of 3 and 3 of 5; any two groups of that size from the same voters share one; one fewer does not
+ *    (2 + 2 - 3 = 1, 3 + 3 - 5 = 1). A write to 2 and a read from 2 of 3 copies meet; 2 and 1 do not. 145 + 33 x 3 = 244 machines,
+ *    1,000 / 244 = 4.10 days between failures. A 10 s lease is 10 / 3,153.6 = 0.317 percent of the 3,153.6 s a year that 99.99 percent
+ *    allows. Cells: 1,000,000 users a cell need ceil(1,000,000 / 311,913) = 4 shards of 3 copies and ceil(1,000,000 / 69,120) = 15
+ *    program servers, 12 + 15 = 27 machines, 270 for ten cells, 26 more than 244 (10.66 percent). A bug that fails 10 percent of requests
+ *    in one cell of ten fails 1 percent of all; burn rate 0.01 / 0.0001 = 100 empties a 30-day budget (259.2 s of full outage) in 25,920 s,
+ *    7.2 hours, and in all cells (burn 1,000) in 2,592 s, 43.2 minutes. A cell as up as the zone design (0.9999947152) behind a router
+ *    up 0.99999: 0.9999847152, down 8.03 minutes a year; the router alone is down 5.26. Distance: 2 x 1,000 / 200 = 10 ms, 40 ms for four
+ *    trips. 10,000,000 x 4 x 3 / 86,400 = 1,388.9 writes a second, so a lag of 1 s puts up to 1,389 at risk. Two Regions fit one failure
+ *    only while each runs at 50 percent or less. Machines: 2 x 270 = 540 live in both, 1.5 x 270 = 405 warm. Money (all invented): 10
+ *    cents a machine-hour x 730 hours = 73 dollars; 540 x 73 = 39,420 and 244 x 73 = 17,812 a month; 30 percent off the 240 data
+ *    machines saves 5,256. A quota of 300 against 270 is headroom 1.11; at 5 percent growth a month it is passed in month 3 (270 x 1.05^2
+ *    = 297.7, 270 x 1.05^3 = 312.6) and reached at 2.16 months. A recovery of 30 minutes is 30 / 52.56 = 57.1 percent of a 99.99 percent
+ *    year's budget, 5 + 10 + 25 + 7 = 47 minutes is 89.4 percent, 17 minutes over.
  */
 public class ArLadder {
     static long checks = 0;
@@ -147,6 +165,47 @@ public class ArLadder {
 
     static int smallest(long need, long each) { long k = 0; while (k * each < need) k++; return (int) k; }
 
+    // ---- rungs 07 to 11: replays and listings, not formulas ----
+
+    /** True if every group of a voters and every group of b voters, from the same n, share at least one voter (every pair listed). */
+    static boolean allMeet(int n, int a, int b) {
+        for (int x = 0; x < (1 << n); x++) {
+            if (Integer.bitCount(x) != a) continue;
+            for (int y = 0; y < (1 << n); y++) {
+                if (Integer.bitCount(y) == b && (x & y) == 0) return false;
+            }
+        }
+        return true;
+    }
+
+    /** Calls that reach a store which always fails, for one original call, when layer i makes tries[i] tries and each try calls the next layer. */
+    static long storm(int[] tries, int layer) {
+        if (layer == tries.length) return 1;
+        long calls = 0;
+        for (int k = 0; k < tries[layer]; k++) calls += storm(tries, layer + 1);
+        return calls;
+    }
+
+    /** Calls sent to a store that always fails: each original call tries once, and may try again up to maxTries in all, but a retry
+     *  costs one token and each original call earns budgetPct hundredths of a token. */
+    static long sentWithBudget(long originals, int maxTries, int budgetPct) {
+        long tokens = 0, sent = 0;
+        for (long i = 0; i < originals; i++) {
+            sent++;
+            tokens += budgetPct;
+            for (int t = 1; t < maxTries && tokens >= 100; t++) { tokens -= 100; sent++; }
+        }
+        return sent;
+    }
+
+    /** Seconds until a budget (in milliseconds of full outage) is used up when every second of the burn uses drain milliseconds of it. */
+    static int secondsToEmpty(long budgetMillis, long drainMillisPerSecond) {
+        long used = 0;
+        int s = 0;
+        while (used < budgetMillis) { used += drainMillisPerSecond; s++; }
+        return s;
+    }
+
     public static void main(String[] args) {
         // ---------- AR-00: one box ----------
         long app = appCost(), db = dbCost();
@@ -237,10 +296,102 @@ public class ArLadder {
         need(machines == 211 && Math.abs(1000.0 / machines - 4.74) < 0.01, "211 machines fail every 4.74 days, but " + machines + ", " + 1000.0 / machines);
         need(perShard > diskUsers && perShard < rowsUsers, "the write side limits a shard before its disk does");
 
-        // ---------- AR-07 to AR-10 ----------
+        // ---------- AR-07: guarded calls; a retry storm replayed, the one retry listed ----------
+        long loadsDay = 10_000_000L * 24 * PEAK;                          // feed loads a day at the busiest rate; a second is 1 / 86,400 of it
+        double loadsSec = loadsDay / 86_400.0;
+        need(loadsDay % 86_400 == 28_800 && Math.abs(loadsSec - 8_333.3333) < 0.0001, "8,333.3 feed loads a second at the peak, but " + loadsSec);
+        need(storm(new int[]{3}, 0) == 3 && storm(new int[]{3, 3}, 0) == 9, "three tries in one layer send a failing store 3 calls, in two layers 9");
+        long originals = 100_000;
+        long sentFree = sentWithBudget(originals, 3, 1_000), sentBudget = sentWithBudget(originals, 3, 10);
+        need(sentFree == 3 * originals, "with no limit on retries each original sends 3 calls, but " + sentFree + " for " + originals);
+        need(sentBudget * 100 == 110 * originals, "a retry budget of 10 percent holds the calls to 1.1 for each original, but " + sentBudget + " for " + originals);
+        need(Math.round(3 * loadsSec) == 25_000 && Math.round(9 * loadsSec) == 75_000 && Math.round(1.1 * loadsSec) == 9_167,
+                "25,000, 75,000 and 9,167 calls a second at the worst moment");
+        near("one retry: both tries slow", 0.01 * 0.01, 0.0001, 1e-15);
+        near("one retry: a load of 8 calls left with a part missing", slow(8, 0.0001), 1 - Math.pow(0.9999, 8), 1e-12);
+        need(Math.abs(slow(8, 0.0001) - 0.0008) < 0.00001, "left with a part missing 0.08 percent of the time, but " + slow(8, 0.0001));
+        need(1 / slow(8, 0.01) > 12.9 && 1 / slow(8, 0.01) < 13.0, "nearly one load in thirteen is slow with 8 stores");
+        notes.append(String.format("retry storm: %.1f loads a second; calls per original, one layer %d, two layers %d, with a 10%% budget %.2f%n",
+                loadsSec, storm(new int[]{3}, 0), storm(new int[]{3, 3}, 0), (double) sentBudget / originals));
+
+        // ---------- AR-08: agree; majorities and quorums by listing every pair of groups ----------
         need(Math.abs(365.0 / 33 - 11.06) < 0.01, "33 shards, one failover a year each: one every 11.06 days");
+        int[] voters = {2, 3, 4, 5, 6, 7}, survive = {0, 1, 1, 2, 2, 3};
+        for (int i = 0; i < voters.length; i++) {
+            int n = voters[i], maj = n / 2 + 1;
+            need(allMeet(n, maj, maj), "two majorities of " + n + " voters always share a voter");
+            need(!allMeet(n, maj - 1, maj - 1), "two groups one short of a majority of " + n + " voters can miss each other");
+            need(n - maj == survive[i], n + " voters survive " + survive[i] + " failures, but " + (n - maj));
+        }
+        need(2 * 2 - 3 == 1 && 2 * 3 - 5 == 1 && 2 < 4 / 2 + 1, "2 + 2 - 3 = 1 and 3 + 3 - 5 = 1; four voters split 2 and 2 leave no majority on either side");
+        need(allMeet(3, 2, 2) && !allMeet(3, 2, 1) && !allMeet(3, 1, 1), "a write to 2 and a read from 2 of 3 copies meet; 2 and 1, or 1 and 1, can miss");
+        int oneFleet = servers + 3 * shards;
+        need(oneFleet == 244, "145 program servers and 33 shards of 3 copies are 244 machines, but " + oneFleet);
+        near("days between failures with 244 machines", 1000.0 / oneFleet, 4.10, 0.005);
+        need(1000.0 / oneFleet < 1000.0 / machines, "more machines, so failures come sooner than the 4.74 days of 211");
+        double yearSeconds = 365 * 86_400 / 10_000.0;                      // seconds a year that 99.99 percent allows
+        near("seconds a year that 99.99 percent allows", yearSeconds, 3_153.6, 1e-9);
+        near("a lease of 10 s as a share of it, percent", 100.0 * 10 / yearSeconds, 0.317, 0.001);
+
+        // ---------- AR-09: cells; the machines counted, the blast counted, the burn replayed ----------
         need(100.0 / 10 == 10.0 && 100.0 / 1 == 100.0, "ten cells cap a bad release at 10 percent, one big pool at 100");
+        int cellShards = smallest(1_000_000, perShard), cellServers = smallest(1_000_000, appUsers);
+        need(cellShards == 4 && cellServers == 15, "a cell of 1,000,000 users needs 4 shards and 15 program servers, but " + cellShards + " and " + cellServers);
+        int cellMachines = 3 * cellShards + cellServers, tenCells = 10 * cellMachines;
+        need(cellMachines == 27 && tenCells == 270 && tenCells - oneFleet == 26, "27 machines a cell, 270 for ten, 26 more than one fleet, but " + cellMachines + ", " + tenCells + ", " + (tenCells - oneFleet));
+        near("extra machines for cells, percent", 100.0 * (tenCells - oneFleet) / oneFleet, 10.7, 0.05);
+        long everyone = 1_000_000, inBadCell = 0;
+        for (long id = 0; id < everyone; id++) if (id % 10 == 0) inBadCell++;      // users sit in cells by id; the bad release is in cell 0
+        need(inBadCell * 100 / everyone == 10, "a release in one cell of ten reaches 10 percent of the users, but " + inBadCell);
+        double failShare = (double) inBadCell / everyone * 0.10;                   // that cell's requests fail 10 percent of the time
+        near("share of all requests that fail, one cell of ten", failShare, 0.01, 1e-12);
+        near("burn rate, one cell", failShare / 0.0001, 100, 1e-9);
+        near("burn rate, all cells", 0.10 / 0.0001, 1_000, 1e-9);
+        long budgetMs = 30L * 86_400 * 1000 / 10_000;                              // 30 days at 99.99 percent: 259,200 ms of full outage
+        need(budgetMs == 259_200, "a 30-day budget is 259.2 s of full outage, but " + budgetMs + " ms");
+        int oneCellSeconds = secondsToEmpty(budgetMs, 10), allCellSeconds = secondsToEmpty(budgetMs, 100);   // 1 and 10 percent failing use 10 and 100 ms a second
+        near("hours to empty the budget, one cell", oneCellSeconds / 3_600.0, 7.2, 1e-9);
+        near("minutes to empty the budget, all cells", allCellSeconds / 60.0, 43.2, 1e-9);
+        double cellUp = 1 - product, routerUp = 0.99999, withRouter = cellUp * routerUp;      // DR-314 is the product formula; the listing agrees to 1e-9
+        near("a cell behind the router, up", withRouter, 0.9999847152, 1e-10);
+        near("a cell behind the router, minutes a year down", (1 - withRouter) * 525_600, 8.03, 0.01);
+        need((1 - routerUp) * 525_600 > product * 525_600, "the router alone is down more than the cell, so it is the weakest part");
+        notes.append(String.format("cells: %d machines a cell, %d for ten (%d more); bad release in one cell fails %.2f%% of requests, budget empty in %.1f h (all cells %.1f min); router behind: %.2f minutes a year%n",
+                cellMachines, tenCells, tenCells - oneFleet, 100 * failShare, oneCellSeconds / 3_600.0, allCellSeconds / 60.0, (1 - withRouter) * 525_600));
+
+        // ---------- AR-10: a second Region ----------
         need(2 * 8_000 / 200 == 80 && 4 * 2 * 8_000 / 200 == 320 && 320 > 200, "8,000 km: 80 ms there and back, 320 ms for four trips, over a 200 ms target");
+        need(2 * 1_000 / 200 == 10 && 4 * (2 * 1_000 / 200) == 40 && 40 < 200, "a Region 1,000 km away: 10 ms a round trip, 40 ms for four, inside the target");
+        need(3 * 10 + 60 == 90, "three checks 10 s apart and a lifetime of 60 s move users within 90 s");
+        double writesSec = 10_000_000L * 4 * PEAK / 86_400.0;
+        need(Math.abs(writesSec - 1_388.89) < 0.01 && Math.ceil(writesSec * 1) == 1_389, "a lag of 1 s puts up to 1,389 writes at risk, but " + writesSec);
+        int fitsOne = 0;
+        for (int load = 0; load <= 100; load++) if (2 * load <= 100) fitsOne = load;   // when one Region fails the other carries both loads
+        need(fitsOne == 50 && 2 * 60 > 100, "two Regions survive the loss of one only at 50 percent or less each; at 60 the survivor faces 120");
+        need(2 * tenCells == 540 && tenCells * 3 / 2 == 405, "both live is 2 x 270 = 540 machines, a warm standby 1.5 x 270 = 405");
+
+        // ---------- AR-11: run it; money, quota and game day (every price and quota here is invented) ----------
+        need(8_760 % 12 == 0 && 8_760 / 12 == 730, "a month is 730 hours");
+        long machineMonth = 10 * 730;                                              // cents: 10 cents an hour
+        need(machineMonth == 7_300, "a machine costs 73 dollars a month at 10 cents an hour");
+        need(540 * machineMonth == 3_942_000 && 244 * machineMonth == 1_781_200, "540 machines cost 39,420 dollars a month, 244 cost 17,812");
+        int dataMachines = 2 * 10 * 3 * cellShards, programMachines = 2 * 10 * cellServers;
+        need(dataMachines == 240 && programMachines == 300 && dataMachines + programMachines == 540, "240 data machines and 300 program machines make 540");
+        need(30 * dataMachines * machineMonth / 100 == 525_600, "30 percent off the 240 data machines saves 5,256 dollars a month");
+        need(300.0 / 270 > 1.11 && 300.0 / 270 < 1.12, "a quota of 300 against 270 is headroom 1.11");
+        int monthPassed = 0;
+        double demand = 270;
+        while (demand <= 300) { demand *= 1.05; monthPassed++; }
+        need(monthPassed == 3 && 270 * Math.pow(1.05, 2) < 300 && 270 * Math.pow(1.05, 3) > 300, "the quota is passed in month 3 (297.7 after two, 312.6 after three)");
+        near("months until the quota, continuous", Math.log(300.0 / 270) / Math.log(1.05), 2.159, 0.001);
+        double yearBudget = 525_600 / 10_000.0;                                    // minutes a year that 99.99 percent allows
+        near("a 99.99 percent year's budget, minutes", yearBudget, 52.56, 1e-9);
+        near("a recovery of 30 minutes as a share of it, percent", 100.0 * 30 / yearBudget, 57.08, 0.01);
+        need(5 + 10 + 25 + 7 == 47 && 47 - 30 == 17, "the measured steps add to 47 minutes, 17 over the plan");
+        near("the measured recovery as a share of it, percent", 100.0 * 47 / yearBudget, 89.42, 0.01);
+        notes.append(String.format("run it: a machine %d dollars a month; 540 machines %d dollars, 244 machines %d; lever %d dollars; quota passed in month %d (%.2f months); recovery %.1f%% then %.1f%% of the year's budget%n",
+                machineMonth / 100, 540 * machineMonth / 100, 244 * machineMonth / 100, 30 * dataMachines * machineMonth / 10_000, monthPassed,
+                Math.log(300.0 / 270) / Math.log(1.05), 100.0 * 30 / yearBudget, 100.0 * 47 / yearBudget));
 
         // ---------- the order follows from the numbers ----------
         String base = order(diskUsers, dbUsers, rowsUsers, twoShards, 500_000);
@@ -249,7 +400,7 @@ public class ArLadder {
         need(swapped.equals("AR-00 AR-01 AR-03 AR-02 AR-04 AR-05"), "with the 99.99 percent target at 150,000 the third and fourth swap, but " + swapped);
         notes.append("order of the limits: " + base + "; with the 99.99 percent target at 150,000: " + swapped + "\n");
 
-        System.out.println("OK AR-00,AR-01,AR-02,AR-03,AR-04,AR-05,AR-06,AR-07,AR-08,AR-09,AR-10 checks=" + checks);
+        System.out.println("OK AR-00,AR-01,AR-02,AR-03,AR-04,AR-05,AR-06,AR-07,AR-08,AR-09,AR-10,AR-11 checks=" + checks);
         if (args.length > 0) System.out.print(notes);
     }
 

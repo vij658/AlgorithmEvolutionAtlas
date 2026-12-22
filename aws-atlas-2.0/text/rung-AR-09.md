@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-22 14:56 CST -->
+<!-- V3 · 2026-12-22 15:03 CST -->
 # AR-09 · Services and cells
 
 ## How we got here
@@ -38,4 +38,4 @@ Q05 says a request that needs every part is up only when all of them are, so the
 
 ## Referee
 
-ArLadder checks that ten cells cap a bad release at 10 percent and that one pool leaves it at 100. The proposed: sums are not run, and none of the seven blocks has a block referee yet.
+ArLadder checks that ten cells cap a bad release at 10 percent and that one pool leaves it at 100. It counts the users of the bad cell and the requests that fail (1 percent), replays the budget second by second (7.2 hours, 43.2 minutes), and re-adds 27 and 270 machines and the router sum of 8.03 minutes. The proposed: sums are run there, not yet as drills; none of the seven blocks has a block referee yet.

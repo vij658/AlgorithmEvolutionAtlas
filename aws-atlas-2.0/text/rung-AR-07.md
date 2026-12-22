@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-22 14:51 CST -->
+<!-- V3 · 2026-12-22 15:03 CST -->
 # AR-07 · Survive partial failure
 
 ## How we got here
@@ -33,4 +33,4 @@ D02 says silence is ambiguous. A deadline that passes does not say whether the p
 
 ## Referee
 
-ArLadder lists every pattern of slow and quick calls for 1 to 16 stores and matches 1 − 0.99^S, with 0.0772553 at 8. The proposed: sums are not in it.
+ArLadder lists every pattern of slow and quick calls for 1 to 16 stores and matches 1 − 0.99^S, with 0.0772553 at 8. It replays the retry storm, counting 3 calls for each original in one layer, 9 in two and 1.1 with a budget of 10 percent, and lists the one-retry chance of 0.0008. The proposed: sums are run there, not yet as drills.

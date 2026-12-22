@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-22 14:33 CST -->
+<!-- V2 · 2026-12-22 15:03 CST -->
 # AR-08 · Agree
 
 ## How we got here
@@ -37,4 +37,4 @@ D06 says that when two parts cannot talk, one side must refuse or answer stale. 
 
 ## Referee
 
-ArLadder checks the failover figure, 365 / 33 = 11.06 days, and nothing else on this page. Six of the seven blocks, all but the outbox, have a block referee of their own; the proposed: sums are not run.
+ArLadder checks the failover figure, 365 / 33 = 11.06 days. It lists every pair of groups to show that two majorities of 2 of 3 or 3 of 5 voters share a voter and one voter fewer does not, and that a write to 2 and a read from 2 of 3 copies meet; it re-adds 244 machines, 4.10 days and the lease share of 0.317 percent. Six of the seven blocks, all but the outbox, have a block referee of their own; the proposed: sums are run in ArLadder, not yet as drills.

@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-22 14:48 CST -->
+<!-- V3 · 2026-12-22 15:03 CST -->
 # AR-11 · Run it
 
 ## How we got here
@@ -39,4 +39,4 @@ M06 says a bill is a function of the shape of the design, so each added feature 
 
 ## Referee
 
-none: cited. The row has no drill and no referee class. One of its three blocks, the one on cost levers, has a block referee of its own; the proposed: sums are not run, and every price and quota is invented.
+ArLadder re-adds the bill, the lever, the quota month and the game day; every price and quota is invented. The row has no drill yet, so it stays drafted. One of its three blocks, the one on cost levers, has a block referee of its own.

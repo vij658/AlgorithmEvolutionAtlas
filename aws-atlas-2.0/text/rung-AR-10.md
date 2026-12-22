@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-22 14:56 CST -->
+<!-- V3 · 2026-12-22 15:03 CST -->
 # AR-10 · A second Region
 
 ## How we got here
@@ -38,4 +38,4 @@ M01 puts zones inside a Region, so a fault that takes the whole Region takes eve
 
 ## Referee
 
-ArLadder checks 80 ms, 320 ms and that 320 is over the 200 ms target. Two of the four blocks, routing and conflict resolution, have a block referee of their own; the proposed: sums are not run.
+ArLadder checks 80 ms, 320 ms and that 320 is over the 200 ms target, then 10 and 40 ms at 1,000 km, 1,389 writes at risk, the 50 percent ceiling for two Regions and the counts 540 and 405. Two of the four blocks, routing and conflict resolution, have a block referee of their own; the proposed: sums are run in ArLadder, not yet as drills.

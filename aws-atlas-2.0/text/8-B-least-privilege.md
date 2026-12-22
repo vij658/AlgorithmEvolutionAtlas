@@ -1,4 +1,4 @@
-<!-- V3 · 2026-12-21 21:14 CST -->
+<!-- V4 · 2026-12-21 21:59 CST -->
 # B-least-privilege · Least privilege and audit
 
 Layer 8 · level 2 · lenses: sec · keep or derive: KEEP
@@ -30,7 +30,7 @@ On layer 1 the question was who may do what, and the answer was a list of statem
 
 **Fact** (AWS, dated). F004: in IAM policy evaluation an explicit deny overrides any allow. F003: security of the cloud is AWS's side, and security in the cloud, which depends on the services chosen, is the customer's. F005: A request is denied unless a policy allows it (implicit deny).
 
-**Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
+**Story** `[label: documented]` `[src: src-saltzer-1975]`. Saltzer and Schroeder's 1975 paper on protecting information named the principle of least privilege: every program and user runs with only the privileges the job needs, which limits the harm of an accident or error (F503).
 
 ## On AWS
 

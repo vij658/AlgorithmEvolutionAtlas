@@ -1,4 +1,4 @@
-<!-- V4 · 2026-12-21 21:14 CST -->
+<!-- V5 · 2026-12-21 21:58 CST -->
 # B-bulkhead · Bulkhead
 
 Layer 6 · level 3 · lenses: rel · keep or derive: DERIVE
@@ -29,7 +29,7 @@ One service has 100 workers and calls three dependencies, A, B and C, at 700 cal
 
 **Fact** (AWS, dated). F022: A slow dependency raises the number of requests in flight, so shared threads, memory or connections can run out and break calls that never touch it. Separate limits per dependency (bulkheads) keep the rest working; timeouts and retries alone do not.
 
-**Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
+**Story** `[label: documented]` `[src: src-cell-what]`. AWS's whitepaper on cell-based architecture borrows the image of a ship's bulkheads: walls that split the hull into watertight compartments, so a single breach floods only one section (F621).
 
 ## On AWS
 

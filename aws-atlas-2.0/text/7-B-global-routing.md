@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-21 20:46 CST -->
+<!-- V3 · 2026-12-21 21:58 CST -->
 # B-global-routing · Routing users to a Region
 
 Layer 7 · level 4 · lenses: perf, rel · keep or derive: DERIVE
@@ -27,7 +27,7 @@ A user 16,000 km from the only Region pays for the distance on every round trip:
 
 **Logic** (holds on any cloud, whatever the vendor). Distance sets a floor on latency (Q02), and failover is a race between how fast you notice and how long old answers live in caches.
 
-**Fact** (AWS, dated). none yet.
+**Fact** (AWS, dated). F716: Route 53 offers these routing policies: simple for one resource, failover for active-passive, geolocation by where users are, geoproximity by where resources are with optional shifting, latency to the Region with the best latency, IP-based by the source address range, multivalue answer returning up to eight healthy records at random, weighted in set proportions, and AZ-affinity favouring the caller's own zone or Region.
 
 **Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
 

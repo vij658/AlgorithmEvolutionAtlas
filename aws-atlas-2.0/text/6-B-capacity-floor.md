@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 21:40 CST -->
+<!-- V2 · 2026-12-21 21:58 CST -->
 # B-capacity-floor · Capacity floor
 
 Layer 6 · level 5 · lenses: rel, ops · keep or derive: KEEP
@@ -28,9 +28,9 @@ An operator runs a command to remove a few servers and mistypes one input; the t
 
 **Logic** (holds on any cloud, whatever the vendor). A tool fast enough to remove capacity in one step is fast enough to remove all of it by mistake. Speed limits and floors turn one wrong command into a slow, visible problem that a person can stop.
 
-**Fact** (AWS, dated). A Builders' Library article on correlated failures recommends velocity controls and feedback loops on operational tools, F412, as of 2026-12-21.
+**Fact** (AWS, dated). A Builders' Library article on correlated failures recommends velocity controls and feedback loops on operational tools, F412, as of 2026-12-21. F625: AWS wrote that the tool had let too much capacity be removed too quickly. It changed the tool to remove capacity more slowly, added a safeguard that refuses any removal that would take a subsystem below its minimum required capacity, and began auditing its other operational tools for similar checks. A full restart had not been done in the larger Regions for many years, and growth had made it slower than expected.
 
-**Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
+**Story** `[label: documented]` `[src: src-s3-pes-2017]`. On 28 February 2017 an S3 engineer mistyped one input to a playbook command and removed far more servers than meant, among them the index and placement subsystems, which then had to restart fully (F624). AWS then added a minimum-capacity safeguard to the tool (F625).
 
 ## On AWS
 

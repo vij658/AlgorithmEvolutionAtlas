@@ -1,4 +1,4 @@
-# V8 · 2026-12-21 21:37 CST
+# V9 · 2026-12-21 22:03 CST
 """awsbuild.py: the reading edition of AWS Atlas 2.0 as one full-width page, axioms first and then every layer.
 
   python3 -I tools/awsbuild.py                 write build/aws-atlas-reading-edition_<date>_V<n>.html (n counts up)
@@ -62,6 +62,14 @@ def load():
     for r in t('outages.csv'):
         titles[r['outage_id']] = r['title']
     c.titles = titles
+    c.algo = {r['problem_id']: r['algo_block'].strip() for r in t('problems-leetcode.csv') if r.get('algo_block', '').strip()}
+    c.ideas = {}
+    ip = ROOT.parent / 'atlas-2.0' / 'data' / 'ideas.csv'
+    if ip.exists():
+        import csv as _csv
+        with open(ip, encoding='utf-8', newline='') as _f:
+            for r in _csv.DictReader(_f):
+                c.ideas[r['idea_id']] = r['name']
     c.designs = t('designs.csv')
     c.dsmap = {r['design_id']: r for r in c.designs}
     c.placed = {}
@@ -241,6 +249,18 @@ def used_by(c, ids, label_extra=''):
             % (len(ids), label_extra, ' · '.join(segs)))
 
 
+def algo_ideas(c, ids):
+    """Names of the ideas, in the algorithm Atlas, that the problems on a block rest on."""
+    ideas = sorted(set(c.algo[p] for p in ids if p in c.algo and c.algo[p] in c.ideas))
+    if not ideas:
+        return ''
+    shown = ideas[:14]
+    segs = ['<span class="pu">%s <small>%s</small></span>' % (esc(c.ideas[i]), esc(i)) for i in shown]
+    more = ' · and %d more' % (len(ideas) - len(shown)) if len(ideas) > len(shown) else ''
+    return ('<details class="more"><summary>The same ideas in the algorithm Atlas <small>%d</small></summary><p class="used">%s%s</p></details>'
+            % (len(ideas), ' · '.join(segs), more))
+
+
 def axiom_box(c, a, i):
     k = a['axiom_id']
     pg = c.apage.get(k, {})
@@ -360,7 +380,7 @@ def block_box(c, b):
         meta.append('<p class="built">AWS pointers: %s</p>' % esc(b['aws'].replace('|', ', ')))
     meta.append('<p class="built">Built from: %s%s</p>' % (needs, (' · lenses: ' + esc(', '.join(lens))) if lens else ''))
     placed = c.placed.get(bid, [])
-    ub = used_by(c, placed)
+    ub = used_by(c, placed) + algo_ideas(c, placed)
     return ('<details class="box blk" id="b-%s" open><summary class="bt"><span class="tt">%s · %s</span><span class="chips">%s</span></summary><div class="bb">%s%s%s</div></details>'
             % (bid, esc(bid), esc(b['name']), ''.join(chips), ''.join(body), ''.join(meta), ub))
 

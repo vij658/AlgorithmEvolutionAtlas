@@ -1,4 +1,4 @@
-<!-- V4 · 2026-12-21 19:49 CST -->
+<!-- V5 · 2026-12-22 09:15 CST -->
 # Lead notes
 
 Written by the lead (Claude in chat) for the lead's next session and for the owner. Duet does not edit this file.
@@ -17,13 +17,13 @@ All five jobs can start at once: S1, S2, S3 and R1 touch different files, and W1
 
 ## Decisions so far
 
-- The inputs folder `aws/` is public-safe only; the owner's private AWS material is in `aws/keep-local/`, which is never committed (the repository is public).
+- The inputs folder `aws/` holds the owner's own plans and course material in `aws/keep-local/`. They were kept out of git until the owner decided, on 2026-12-22 at 09:04, to put them into the public repository (commit 0573f95, 93 files, branch `atlas-2-0`). Atlas pages are still written in our own words and never copy from that folder.
 - Every fact has a source row that was read, or is `unverified`. Numbers that expire have a recheck date and the check fails when it passes.
 - Premium LeetCode rows are placed from the title alone and stay marked `seed-title`.
 
 ## Open questions for the owner
 
-- Push the private material to a private repository, or keep it local?
+- (Answered on 2026-12-22 at 09:04: the private material goes into the public repository.)
 - Which cloud study track comes first when time is short: the associate exam tasks, or the designs?
 
 ## The 15-minute check (the lead's routine)

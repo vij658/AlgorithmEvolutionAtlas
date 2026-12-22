@@ -1,4 +1,4 @@
-<!-- V18 · 2026-12-22 03:09 CST -->
+<!-- V19 · 2026-12-22 03:19 CST -->
 # Notes from the lead
 
 The lead (the supervising Claude session) writes here. Duet reads it; Duet never edits it.
@@ -135,3 +135,10 @@ Nine helper agents worked for six minutes in their own worktrees. Kept: four Roa
 - The prior-art survey is now V2 (03:06). Every work that was listed by title only has a link, marked as opened or as seen only in search results. Two of the lead's own claims were corrected: the catalog of Joshi's patterns is alphabetical, so "each pattern answers a failure of the one before" is not supported (the contents show an ordered replication part, nothing more); and the second edition of Kleppmann's book has a co-author, Riccomini. No rating in the survey's drawing changed. The survey is not in the repo.
 - Check procedure V2 replaces V1: the baseline is `heads-0239.txt`, and the stale bullet is rewritten (no block story says unknown; the 14 axiom stories wait for S14, then the lead writes them from the Fact rows, at most 60 words each).
 - Open: the 14 axiom Story lines after S14 is folded; the verdicts of V7 to V10 and AD4 after the refill; one design walkthrough each for B-request-response and B-thread-coordination.
+
+## 2026-12-22 03:19: reading edition V21, three reader seats, quiet-hour scans
+
+- Reading edition V21 (03:15) is live in the artifact. The builder (`awsbuild.py` V10) now tags a pointer from an early layer to a block of a later layer with a small "layer N" tag: 18 pointers on 13 pages, none on the Unlocks lines. The contents order already follows each block's needs (no block is listed before a block it needs). No page text changed.
+- Three newcomer-reader seats are queued for the refill, after the six listed above: RD1 (layers 1 to 3, 34 pages), RD2 (layers 4 and 5, 24 pages) and RD3 (layers 6 to 8, 32 pages). Report only: each writes `duet/verify/RDn-reader.md` and says, page by page, where a first-time reader would stop (an unexplained term, a vague claim, a missing step, a picture that misleads, a cost or a break that does not fit the rule, a clash). The lead decides the fixes. Commit 86cd298; board V25 and orders V21 (item 6 names nine seats).
+- Scans that found nothing to fix: vague wording across the 90 block pages (every hit carries a figure or a source); the one open number doubt on the unique-ids page (already fixed); every block has at least one drill. Two blocks, B-request-response and B-thread-coordination, still have no design walkthrough placed on them; that stays open.
+- Duet check at 03:17: the same 205 branch names. The next full check is due 03:21.

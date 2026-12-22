@@ -1,0 +1,44 @@
+<!-- V1 · 2026-12-21 20:26 CST -->
+# B-bulkhead · Bulkhead
+
+Layer 6 · level 3 · lenses: rel · keep or derive: DERIVE
+
+## The pressure
+
+One service has 100 workers and calls three dependencies, A, B and C, at 700 calls a second each. All is well while each call takes 50 ms: 700 × 0.05 = 35 workers per dependency, 105 in all. Then B slows to 5 s a call. Calls to B each hold a worker 100 times longer, the shared pool fills with them within a moment, and calls to A and C wait for a free worker too. One slow dependency has taken everything down.
+
+## The block
+
+**Picture.** The watertight compartments of a ship. A breach floods one of them and the others stay dry.
+
+**Rule.**
+- give each dependency its own pool, sized by Q03 (workers = rate × time) with headroom: 40 for each of the three
+- when B's 40 workers are all busy, further calls to B are refused or queued briefly in B's own lane; A's and C's workers are untouched
+- the loss is bounded by the pool: one third of the traffic fails instead of all of it
+- the walls must hold all the way down: a shared connection limit, memory or thread scheduler is a hole in the wall
+
+**Cost.** Three pools of 40 reserve 120 workers where one shared pool would do with 105, about 14 percent more, and some capacity sits idle in each pool while the others are full.
+
+**Breaks when.** The pools look separate and share something under them: one database connection pool, one machine, one network card. The wall exists only on the diagram. It also breaks when a request needs A, B and C all together, since then B's slowness holds back every request.
+
+**Unlocks.** B-tenant-isolation applies the same idea to customers instead of dependencies.
+
+## Logic, Fact and Story
+
+**Logic** (holds on any cloud, whatever the vendor). Shared capacity means shared fate. Separate what can fail separately and the damage from one fault is limited to its own compartment, at a price paid every day in spare room.
+
+**Fact** (AWS, dated). none yet.
+
+**Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
+
+## On AWS
+
+Pointers only: separate thread or connection pools in your own code, separate queues and worker groups per dependency, and separate functions with their own concurrency limits. Look up what each service lets you reserve per caller.
+
+## In numbers
+
+proposed: per-dependency workers = rate × time = 700 × 0.05 = 35, so pools of 40 give 120 in total against 105 shared; a slow B costs one third of the calls.
+
+## Referee
+
+Q03Little checks the rate times time rule that sizes each pool.

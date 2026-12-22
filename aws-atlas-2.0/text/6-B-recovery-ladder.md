@@ -1,0 +1,45 @@
+<!-- V1 · 2026-12-21 20:26 CST -->
+# B-recovery-ladder · The recovery ladder
+
+Layer 6 · level 6 · lenses: rel, cost · keep or derive: KEEP
+
+## The pressure
+
+With the objectives written down, the question is how much to spend. There is no single answer, but there are four standard ones, each dearer than the last and each recovering faster. The skill is picking the cheapest rung that still meets both numbers, and being honest about the time it really takes.
+
+## The block
+
+**Picture.** A set of spare tyres. A repair shop's phone number; a spare in the boot; a spare already mounted and flat; a second set of wheels turning with the first.
+
+**Rule.**
+- rung 1, backup and restore: copies of the data elsewhere and nothing running; recovery is a rebuild plus a restore, hours (6.9 hours for 5 TB, B-backup-restore); cost is storage only
+- rung 2, pilot light: the data is replicated live and the application stays off or tiny; start it on demand, tens of minutes; cost is the data store running
+- rung 3, warm standby: a scaled-down copy of the whole service already running; scale it up, minutes; cost is a fraction of the full one
+- rung 4, both sites live: traffic is already shared (B-global-routing); recovery is a reroute, seconds to minutes; cost is about double
+- choose the cheapest rung whose measured recovery fits the RTO and whose copy gap fits the RPO: a target of 30 minutes rules out rung 1 at once
+
+**Cost.** Relative to one site, with invented ratios for illustration: 1.05, 1.2, 1.5 and 2.0 for the four rungs. What you save by choosing a lower rung is paid back in the length of every outage.
+
+**Breaks when.** The rung is picked from the table and never run: real recovery turns out longer (B-game-day). Or recovery depends on something in the failed place, such as a tool, a key or a runbook stored there (B-static-stability).
+
+**Unlocks.** B-multi-region and B-game-day.
+
+## Logic, Fact and Story
+
+**Logic** (holds on any cloud, whatever the vendor). Recovery time falls as spending rises, in steps rather than smoothly, and the two objectives say where to stop climbing. Money buys time on the first rung and readiness on the last.
+
+**Fact** (AWS, dated). none yet.
+
+**Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
+
+## On AWS
+
+Pointers only: AWS Elastic Disaster Recovery (continuous copying of servers to a recovery site) and Amazon Route 53 (to move traffic). Look up the recovery time each documents, and compare it with your own measurement.
+
+## In numbers
+
+proposed: restore time = 5 TB ÷ 200 MB/s = 25,000 s = 6.9 h, which misses a 30 minute target, so rung 1 is out.
+
+## Referee
+
+none: cited. The page rests on B-recovery-objectives and B-backup-restore, whose sums follow Q05 and Q01.

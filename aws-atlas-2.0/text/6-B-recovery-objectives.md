@@ -1,0 +1,44 @@
+<!-- V1 · 2026-12-21 20:26 CST -->
+# B-recovery-objectives · Recovery time and recovery point
+
+Layer 6 · level 1 · lenses: rel · keep or derive: KEEP
+
+## The pressure
+
+"Be reliable" is not a requirement; nobody can build to it or test it. At scale something is always broken (D01), so recovery is a routine, and routines have numbers. Two of them decide most of the design and most of the bill: how long you may be down, and how much recent data you may lose.
+
+## The block
+
+**Picture.** An insurance policy. You choose what is covered and how long you can wait for the payout, and a shorter wait costs a higher premium.
+
+**Rule.**
+- RTO, the recovery time objective: the longest you may be down after a failure
+- RPO, the recovery point objective: the most recent data you may lose, which equals the gap since the last usable copy (the backup interval, or the replication lag)
+- an availability target gives a downtime allowance (Q05): 99.9 percent allows (1 − 0.999) × 525,600 = 525.6 minutes a year, 99.95 percent allows 262.8 minutes (DR-009), 99.99 percent allows 52.6
+- set them for each system or part, not once for everything; a pair of small numbers selects a dearer rung of B-recovery-ladder
+
+**Cost.** Each step down in RTO or RPO multiplies the cost, so a number set tighter than the business needs pays for a protection nobody uses. Pushing the numbers up is the cheapest saving, and the one that needs somebody with authority to sign it.
+
+**Breaks when.** The numbers are wishes. An RTO of 1 hour that has never been measured, against a restore that takes 6.9 hours, protects nothing. Or the numbers are set for one part, but recovery of a chain adds up: restore the data, start the application, warm the caches, move traffic.
+
+**Unlocks.** B-recovery-ladder.
+
+## Logic, Fact and Story
+
+**Logic** (holds on any cloud, whatever the vendor). A requirement that cannot be measured cannot be met. Two numbers, a time and an age of data, turn a feeling about safety into a price.
+
+**Fact** (AWS, dated). none yet.
+
+**Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
+
+## On AWS
+
+Pointers only: the Reliability pillar of the Well-Architected Framework (F009 lists the six pillars) is where AWS frames recovery targets; read it for the questions to ask, not for numbers.
+
+## In numbers
+
+DR-009: downtime a year at 99.95 percent = (1 − 0.9995) × 365 × 24 × 60 = 262.8 minutes.
+
+## Referee
+
+Q05Q06Availability checks the availability arithmetic that gives the downtime allowance.

@@ -1,0 +1,44 @@
+<!-- V1 · 2026-12-21 20:26 CST -->
+# B-multi-az-service · Service across zones
+
+Layer 6 · level 5 · lenses: rel · keep or derive: KEEP
+
+## The pressure
+
+A service that lives in one zone is exactly as available as that zone. At 99.9 percent that is about 8.8 hours a year. Two zones fail independently, so the chance both are down at once is 0.001 × 0.001 = one in a million: 99.9999 percent (DR-008). But that holds only if every layer has a copy in each zone. One single-zone database in the middle of the chain turns the whole service back into one zone.
+
+## The block
+
+**Picture.** A bridge with two roadways on separate supports. A fault under one leaves the other open, provided the traffic can actually switch over and the open lane can take it all.
+
+**Rule.**
+- put a copy of every layer in at least two zones: the load balancer, the application machines and the data store
+- a health check (B-health-check) lets the balancer stop sending to a zone that fails
+- parallel copies multiply unavailability only if they are independent (Q06); a bad deploy, a shared setting or a shared dependency fails both at once
+- series layers multiply availability (Q05): three layers each in two zones give 0.999999 to the power 3 = 99.9997 percent; the same chain with one layer in a single zone at 0.999 gives 0.999999 squared × 0.999 = 99.8998 percent
+
+**Cost.** About twice the machines and a data store that copies between zones, a transfer that is billed (M06). Each zone must also carry the other's load when it fails, which is B-static-stability.
+
+**Breaks when.** The copies are not independent, or the survivor cannot carry the load. Two zones each at 60 percent of capacity face 120 percent when one fails, and the service is down anyway, now for a reason that no availability sum showed.
+
+**Unlocks.** B-static-stability, B-recovery-ladder and B-safe-deploy.
+
+## Logic, Fact and Story
+
+**Logic** (holds on any cloud, whatever the vendor). Redundancy buys availability only where the copies fail for different reasons. Independence is the whole claim, and it must be built, not assumed.
+
+**Fact** (AWS, dated). F001: an Availability Zone is one or more data centres with independent power, networking and connectivity inside a Region, placed up to about 100 km apart so that one flood or power loss does not reach another zone.
+
+**Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
+
+## On AWS
+
+Pointers only: Application Load Balancer (spreads calls over targets in several zones), Amazon RDS Multi-AZ and Amazon Aurora (a standby or replicas in another zone). Look up how each one fails over and how long it takes.
+
+## In numbers
+
+DR-008: two independent zones at 0.999 each give 100 × (1 − 0.001²) = 99.9999 percent.
+
+## Referee
+
+Q05Q06Availability checks the series and parallel arithmetic used above.

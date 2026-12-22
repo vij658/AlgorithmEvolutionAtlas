@@ -1,4 +1,4 @@
-<!-- V3 · 2026-12-21 22:12 CST -->
+<!-- V4 · 2026-12-21 22:13 CST -->
 # V1: second reader for the origin facts F500 to F526 and F600 to F626
 
 Each row was checked against the page named by its source_id in data/sources.csv, read on 2026-12-21 (Chicago date). No Fact row was changed.
@@ -35,5 +35,15 @@ Each row was checked against the page named by its source_id in data/sources.csv
 | F600 | ok | | Quinlan and Dorward, Bell Labs, 2002, tape and jukebox troubles, SHA-1 names, write-once, free duplicates, full backup as cheap as incremental |
 | F601 | ok | | append-only log, rebuildable index, 27.8 and 31.3 percent, totals 59.7 and 76.5 percent, about a decade of data |
 | F602 | ok | | exabyte as about 10^14 blocks of 8 KB, collision chance below 10^-20, larger hashes later, client and server can recheck the hash |
+| F603 | weak | SOSP 2001 | the paper as fetched does not state its venue or year; the authors, the frozen interactive work, SHA-1 chunk indexes on both sides, skipping chunks the other side holds and the order-of-magnitude saving match |
+| F604 | ok | | content-defined cuts, Rabin fingerprint over 48-byte windows, low 13 bits, about 8 KB average, 2 KB minimum and 64 KB maximum |
+| F605 | ok | | content-addressable filesystem, key-value core, SHA-1 over type, size and null byte plus content, two-character folders, blobs, trees and commits as stated |
+| F606 | weak | hits, 64 barrels and the sorter are not on the named page | the named page is the abstract: it confirms 1998, at least 24 million pages and little academic work on large engines; the indexing detail is in the full paper, not read |
+| F607 | unread | none checked | the named page is the abstract only; lexicon, doclists, two-byte hits and the short barrels are not on it |
+| F608 | ok | | Kriegel, Poetke, Seidl, VLDB 2000, the three uses, the disk and R-tree problems with long overlapping intervals, Edelsbrunner 1980 |
+| F609 | ok | | registration at the first node inside the interval, lower and upper lists, two composite indexes, tree never stored, queries in one SQL statement |
+| F610 | ok | | Brodsky, Uber marketplace team, June 2018, open-sourced that year, millions of events a day, surge pricing in hexagons, postal codes and hand-drawn zones |
+| F611 | ok | | one neighbour distance against two and three, movement error, 16 resolutions, one seventh per level, 64-bit index, cells within k steps |
+| F612 | ok | | specialised systems needing transaction-consistent capture, built 2005, open-sourced 2013, relays, commit order by transaction, bootstrap then catch-up |
 
-counts so far (rows F500 to F526, F600 to F602): ok 21, weak 4, wrong 1, unread 4
+counts so far (rows F500 to F526, F600 to F612): ok 28, weak 6, wrong 1, unread 5

@@ -1,4 +1,4 @@
-# V8 · 2026-12-21 21:21 CST
+# V9 · 2026-12-21 21:37 CST
 source_id,kind,title,by,year,url,checked,as_of
 src-az-whitepaper,aws-official,AWS Fault Isolation Boundaries whitepaper: Availability Zones,AWS,,https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/availability-zones.html,yes,2026-12-15
 src-fault-iso-cp,aws-official,AWS Fault Isolation Boundaries whitepaper: Control planes and data planes,AWS,,https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/control-planes-and-data-planes.html,yes,2026-12-17
@@ -89,3 +89,9 @@ src-dapper-2010,paper,"Dapper, a Large-Scale Distributed Systems Tracing Infrast
 src-sre-embracing-risk,paper,"Site Reliability Engineering, chapter 3: Embracing Risk","Alvidrez (error budget section by Roth), Google",,https://sre.google/sre-book/embracing-risk/,yes,2026-12-21
 src-cloudformation-2011,case-study,Introducing AWS CloudFormation,AWS,2011,https://aws.amazon.com/about-aws/whats-new/2011/02/25/introducing-aws-cloudformation,yes,2026-12-21
 src-fowler-breaker-2014,case-study,CircuitBreaker (bliki),Fowler,2014,https://martinfowler.com/bliki/CircuitBreaker.html,yes,2026-12-21
+src-s3-conditional-writes,aws-official,Amazon S3 User Guide: preventing object overwrites with conditional writes,AWS,,https://docs.aws.amazon.com/AmazonS3/latest/userguide/conditional-writes.html,yes,2026-12-21
+src-ddb-items,aws-official,DynamoDB Developer Guide: working with items and attributes,AWS,,https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/WorkingWithItems.html,yes,2026-12-21
+src-sqs-fifo-terms,aws-official,Amazon SQS Developer Guide: FIFO queue key terms,AWS,,https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-key-terms.html,yes,2026-12-21
+src-sqs-fifo-backlog,aws-official,Amazon SQS Developer Guide: avoiding large backlogs with the same message group ID,AWS,,https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/avoid-backlog-with-the-same-message-group-id.html,yes,2026-12-21
+src-sqs-fifo-quotas,aws-official,Amazon SQS Developer Guide: FIFO queue quotas,AWS,,https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/quotas-fifo.html,yes,2026-12-21
+src-sqs-queue-types,aws-official,Amazon SQS Developer Guide: queue types,AWS,,https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-queue-types.html,yes,2026-12-21

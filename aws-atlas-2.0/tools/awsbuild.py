@@ -1,4 +1,4 @@
-# V4 · 2026-12-21 20:07 CST
+# V5 · 2026-12-21 20:12 CST
 """awsbuild.py: the reading edition of AWS Atlas 2.0 as one full-width page, axioms first and then every layer.
 
   python3 -I tools/awsbuild.py                 write build/aws-atlas-reading-edition_<date>_V<n>.html (n counts up)
@@ -319,6 +319,43 @@ def block_box(c, b):
             % (bid, esc(bid), esc(b['name']), ''.join(chips), ''.join(body), ''.join(meta), ub))
 
 
+def memo_items(c):
+    """Everything with a keep-or-derive flag: [(id, name, first math line, anchor, flag)] for axioms and for blocks that have a page."""
+    out = []
+    for a in c.axioms:
+        pg = c.apage.get(a['axiom_id'])
+        if pg and pg.get('keep_derive') in ('KEEP', 'DERIVE'):
+            out.append((a['axiom_id'], a['name'], pg['math'].split(' \u00b7 ')[0], 'ax-' + a['axiom_id'], pg['keep_derive']))
+    for b in c.blocks:
+        pg = c.pages.get(b['block_id'])
+        if not pg:
+            continue
+        m = re.search(r'keep or derive: (KEEP|DERIVE)', pg['meta'])
+        rule = ''
+        for lab, txt in split_parts(pg['secs'].get('The block', ''), ['Picture', 'Rule', 'Cost', 'Breaks when', 'Unlocks']):
+            if lab == 'Rule':
+                bl = [x[2:].strip() for x in txt.split('\n') if x.startswith('- ')]
+                rule = bl[0] if bl else txt.split('\n')[0]
+                break
+        if m:
+            out.append((b['block_id'], b['name'], re.sub(r'[`*]', '', rule), 'b-' + b['block_id'], m.group(1)))
+    return out
+
+
+def memo_html(c):
+    items = memo_items(c)
+    keep = [x for x in items if x[4] == 'KEEP']
+    der = [x for x in items if x[4] == 'DERIVE']
+
+    def col(lst):
+        return ''.join('<label class="mi"><input type="checkbox" data-k="%s"><span><a href="#%s"><b>%s</b> %s</a><code>%s</code></span></label>'
+                       % (esc(i), esc(h), esc(i), esc(n), esc(m)) for i, n, m, h, _ in lst)
+    return ('<details class="memo" data-scope><summary><b>What to keep in memory, and what to derive</b> <small id="memocount">%d keep · %d derive</small></summary>'
+            '<p class="meta">Tick what you can say from memory (the ticks stay in this browser only). <b>Keep</b> means hold it as it is. <b>Derive</b> means you should be able to work it out again from the lines above it.</p>'
+            '<div class="memogrid"><div><h3 class="mk">Keep</h3>%s</div><div><h3 class="md">Derive</h3>%s</div></div></details>'
+            % (len(keep), len(der), col(keep), col(der)))
+
+
 CTL = ('<span class="ctl"><button type="button" data-act="open">Expand all</button>'
        '<button type="button" data-act="close">Collapse all</button></span>')
 
@@ -391,6 +428,7 @@ HEAD = '''<section class="hero"><div class="rb"></div><h1>AWS Atlas 2.0 · the a
 <span class="tag" style="background:#fff4d1;border-color:#e0b020;color:#4a3600">Fact</span> is about AWS, with a source and a date; it can go stale.
 <span class="tag" style="background:#efe6fb;border-color:#9b7bd0;color:#3d2468">Story</span> says how people came to need the rule, labelled documented, independent, folklore or unknown. <b>KEEP</b> means hold it in memory; <b>DERIVE</b> means work it out again from what it stands on.</p>
 <p>Tap a heading to fold it. Expand all opens everything under that heading; Collapse all folds it. Every code box has a Copy button.</p></section>
+%MEMO%
 <details class="toc"><summary>Contents</summary><ol>%TOC%</ol></details>
 '''
 
@@ -424,6 +462,12 @@ main{width:100%;max-width:none;margin:0;padding:.5rem .6rem 3rem}
 .rb{height:8px;margin:0 -.9rem .5rem;background:linear-gradient(90deg,hsl(40 85% 58%),hsl(210 80% 58%),hsl(135 60% 46%),hsl(270 70% 62%),hsl(335 78% 62%),hsl(175 65% 44%),hsl(20 85% 58%),hsl(240 70% 62%),hsl(300 65% 60%),hsl(95 60% 48%))}
 .hero h1{margin:.2rem 0;font:800 1.55rem/1.2 system-ui,sans-serif}.hero p{margin:.3rem 0;max-width:90rem}
 .meta{font:13px system-ui,sans-serif;color:var(--mut)}
+.memo{margin:.5rem 0;background:var(--card);border:1.5px solid #6fae7a;border-radius:.55rem;padding:.4rem .7rem}
+.memo>summary{font:14px system-ui,sans-serif;color:var(--fg)}.memo>summary b{color:#17582a}html[data-theme=dark] .memo>summary b{color:#9be3ac}
+.memogrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:.6rem}
+.memogrid h3{margin:.3rem 0;font:800 1rem system-ui,sans-serif;padding:.2rem .5rem;border-radius:.35rem}.mk{background:#d6f3dc;color:#17582a}.md{background:#e8dcf7;color:#3d2468}
+html[data-theme=dark] .mk{background:#173a22;color:#bff0c9}html[data-theme=dark] .md{background:#2a1f3d;color:#dccdf4}
+.mi{display:flex;gap:.5rem;align-items:flex-start;padding:.3rem .2rem;border-bottom:1px solid var(--line);font:14px/1.35 system-ui,sans-serif}.mi input{margin-top:.3rem;width:1.1rem;height:1.1rem;flex:none}.mi span{min-width:0}.mi code{display:block;margin-top:.1rem;font-size:12.5px;color:var(--mut);overflow-wrap:anywhere}
 .toc{margin:.5rem 0;background:var(--card);border:1px solid var(--line);border-radius:.55rem;padding:.4rem .7rem}
 .toc>summary{font:700 14px system-ui,sans-serif;color:var(--acc)}
 .toc ol{margin:.4rem 0;padding-left:1.4rem;columns:17rem;column-gap:1.4rem;font:14px/1.4 system-ui,sans-serif}.toc li{margin-bottom:.25rem}.toc ul{padding-left:1rem;font-size:13px}
@@ -545,6 +589,15 @@ q.addEventListener('input',function(){
 });
 function openHash(){var h=location.hash.slice(1);if(!h)return;var t=document.getElementById(decodeURIComponent(h));if(t){reveal(t);t.scrollIntoView();}}
 window.addEventListener('hashchange',openHash);openHash();
+(function(){
+  var KEY='aws-atlas-known',boxes=document.querySelectorAll('.mi input'),cnt=document.getElementById('memocount'),base=cnt?cnt.textContent:'',known={};
+  try{known=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(err){known={};}
+  function show(){var n=0;for(var i=0;i<boxes.length;i++){if(boxes[i].checked)n++;}if(cnt)cnt.textContent=base+' · '+n+' of '+boxes.length+' known';}
+  for(var i=0;i<boxes.length;i++){boxes[i].checked=!!known[boxes[i].getAttribute('data-k')];
+    boxes[i].addEventListener('change',function(){if(this.checked)known[this.getAttribute('data-k')]=1;else delete known[this.getAttribute('data-k')];
+      try{localStorage.setItem(KEY,JSON.stringify(known));}catch(err){}show();});}
+  show();
+})();
 var fs=document.getElementById('fs'),de=document.documentElement;
 if(document.fullscreenEnabled||document.webkitFullscreenEnabled){fs.hidden=false;
   fs.onclick=function(){try{var on=document.fullscreenElement||document.webkitFullscreenElement,p;
@@ -562,6 +615,7 @@ th.onclick=function(){setTheme(root.getAttribute('data-theme')==='dark'?'light':
 def page(c, version, when):
     nav, body, toc, index = build_body(c)
     head = (HEAD.replace('%VER%', str(version)).replace('%WHEN%', when).replace('%STATS%', esc(stats(c))).replace('%TOC%', '\n'.join(toc)))
+    head = head.replace('%MEMO%', memo_html(c))
     out = TEMPLATE.replace('%NAV%', ''.join(nav)).replace('%HEAD%', head).replace('%BODY%', '\n'.join(body))
     out = out.replace('%INDEX%', json.dumps(index, separators=(',', ':')).replace('</', '<\\/'))
     return '<!-- V%d · %s CST -->\n%s\n' % (version, when, out)

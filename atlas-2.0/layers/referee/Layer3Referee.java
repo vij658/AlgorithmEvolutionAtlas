@@ -2840,5 +2840,202 @@ public class Layer3Referee {
         }
     }
 
+    // ---- chunk 11: 25 problems, Layer3Problems.java from line 2663 (problem 2379) to problem 2671
+    // 2379 Minimum Recolors to Get K Consecutive Black Blocks: count whites in every window
+    static void p2379() { for (int t = 0; t < 500; t++) { String b = rs(ri(1, 25), "WB"); int k = ri(1, b.length()); long e = Long.MAX_VALUE; for (int i = 0; i + k <= b.length(); i++) { long c = 0; for (int j = i; j < i + k; j++) if (b.charAt(j) == 'W') c++; e = Math.min(e, c); } same(e, Layer3Problems.lc2379MinimumRecolorsToGetKConsecutiveBlackBlocks(b, k), b, k); } }
+
+    // 2390 Removing Stars From a String: each star deletes the last kept letter
+    static void p2390() {
+        for (int t = 0; t < 500; t++) {
+            StringBuilder in = new StringBuilder(); int letters = 0; for (int i = ri(1, 25); i > 0; i--) { if (letters > 0 && rb()) { in.append('*'); letters--; } else { in.append((char) ('a' + ri(0, 2))); letters++; } }
+            StringBuilder e = new StringBuilder(); for (char c : in.toString().toCharArray()) { if (c == '*') e.deleteCharAt(e.length() - 1); else e.append(c); }
+            same(e.toString(), Layer3Problems.lc2390RemovingStarsFromAString(in.toString()), in.toString());
+        }
+    }
+
+    // 2391 Minimum Amount of Time to Collect Garbage: drive each truck house by house until it has picked up all of its kind
+    static void p2391() {
+        for (int t = 0; t < 400; t++) {
+            int n = ri(2, 10); String[] g = new String[n]; for (int i = 0; i < n; i++) g[i] = rs(ri(1, 4), "MPG"); int[] tr = ia(n - 1, 1, 100); long e = 0;
+            for (char k : "MPG".toCharArray()) { int left = 0; for (String x : g) for (char c : x.toCharArray()) if (c == k) left++; for (int i = 0; i < n && left > 0; i++) { if (i > 0) e += tr[i - 1]; for (char c : g[i].toCharArray()) if (c == k) { e++; left--; } } }
+            same(e, Layer3Problems.lc2391MinimumAmountOfTimeToCollectGarbage(copy(g), copy(tr)), g, tr);
+        }
+    }
+
+    // 2395 Find Subarrays With Equal Sum: every two pairs of neighbours
+    static void p2395() { for (int t = 0; t < 500; t++) { int[] a = ia(ri(2, 12), -5, 5); boolean e = false; for (int i = 0; i + 1 < a.length; i++) for (int j = i + 1; j + 1 < a.length; j++) if (a[i] + a[i + 1] == a[j] + a[j + 1]) e = true; same(e, Layer3Problems.lc2395FindSubarraysWithEqualSum(copy(a)), a); } }
+
+    // 2404 Most Frequent Even Element: count every even value by scanning, smallest on ties
+    static void p2404() { for (int t = 0; t < 500; t++) { int[] a = ia(ri(1, 20), 0, 9); int e = -1, bc = 0; for (int v = 0; v <= 9; v += 2) { int c = 0; for (int x : a) if (x == v) c++; if (c > bc) { bc = c; e = v; } } same(e, Layer3Problems.lc2404MostFrequentEvenElement(copy(a)), a); } }
+
+    // 2416 Sum of Prefix Scores of Strings: for each prefix count the words that start with it
+    static void p2416() { for (int t = 0; t < 400; t++) { String[] w = rsa(ri(1, 10), 1, 5, "ab"); int[] e = new int[w.length]; for (int i = 0; i < w.length; i++) for (int l = 1; l <= w[i].length(); l++) for (String x : w) if (x.startsWith(w[i].substring(0, l))) e[i]++; same(e, Layer3Problems.lc2416SumOfPrefixScoresOfStrings(copy(w)), (Object) w); } }
+
+    // 2425 Bitwise XOR of All Pairings: every pair
+    static void p2425() { for (int t = 0; t < 500; t++) { int[] a = ia(ri(1, 12), 0, 1000000000), b = ia(ri(1, 12), 0, 1000000000); int e = 0; for (int x : a) for (int y : b) e ^= x ^ y; same(e, Layer3Problems.lc2425BitwiseXorOfAllPairings(copy(a), copy(b)), a, b); } }
+
+    // 2453 Destroy Sequential Targets: for each target as a seed, count the targets it hits
+    static void p2453() {
+        for (int t = 0; t < 500; t++) {
+            int[] a = ia(ri(1, 15), 1, 40); int sp = ri(1, 10), e = 0, bc = -1;
+            for (int s : a) { int c = 0; for (int x : a) if (x >= s && (x - s) % sp == 0) c++; if (c > bc || (c == bc && s < e)) { bc = c; e = s; } }
+            same(e, Layer3Problems.lc2453DestroySequentialTargets(copy(a), sp), a, sp);
+        }
+    }
+
+    // 2465 Number of Distinct Averages: take out the smallest and largest over and over, keep the averages in a set
+    static void p2465() {
+        for (int t = 0; t < 500; t++) {
+            int[] a = ia(2 * ri(1, 8), 0, t % 2 == 0 ? 5 : 100); List<Integer> l = list(a); Set<Double> s = new HashSet<>();
+            while (!l.isEmpty()) { int lo = Collections.min(l), hi = Collections.max(l); l.remove((Integer) lo); l.remove((Integer) hi); s.add((lo + hi) / 2.0); }
+            same(s.size(), Layer3Problems.lc2465NumberOfDistinctAverages(copy(a)), a);
+        }
+    }
+
+    // 2478 Number of Beautiful Partitions: every way to cut into k pieces, each checked
+    static void p2478() {
+        for (int t = 0; t < 300; t++) {
+            String s = rs(ri(1, 14), t % 2 == 0 ? "2149" : "1234567890"); int k = ri(1, 4), mL = ri(1, 4), n = s.length(); long e = 0;
+            for (int m = 0; m < (1 << (n - 1)); m++) {
+                if (Integer.bitCount(m) != k - 1) continue; boolean ok = true; int st = 0;
+                for (int i = 0; i < n && ok; i++) if (i == n - 1 || (m >> i & 1) == 1) { if (i - st + 1 < mL || "2357".indexOf(s.charAt(st)) < 0 || "2357".indexOf(s.charAt(i)) >= 0) ok = false; st = i + 1; }
+                if (ok) e++;
+            }
+            same(e, Layer3Problems.lc2478NumberOfBeautifulPartitions(s, k, mL), s, k, mL);
+        }
+    }
+
+    // 2491 Divide Players Into Teams of Equal Skill: every pairing; any pairing with equal team sums gives the answer
+    static long pair2491(List<Integer> l, long target) { if (l.isEmpty()) return 0; int x = l.get(0); for (int i = 1; i < l.size(); i++) if (x + l.get(i) == target) { List<Integer> r = new ArrayList<>(l); int y = r.remove(i); r.remove(0); long rest = pair2491(r, target); if (rest >= 0) return rest + (long) x * y; } return -1; }
+    static void p2491() {
+        for (int t = 0; t < 400; t++) {
+            int h = ri(1, 5); int[] a = new int[2 * h]; int T = ri(2, 20);
+            for (int i = 0; i < h; i++) { a[2 * i] = ri(1, T - 1); a[2 * i + 1] = T - a[2 * i]; } if (t % 3 == 0) a[0] = ri(1, 20); shuffle(a);
+            long tot = 0; for (int x : a) tot += x; long e = tot % h != 0 ? -1 : pair2491(list(a), tot / h);
+            same(e, Layer3Problems.lc2491DividePlayersIntoTeamsOfEqualSkill(copy(a)), a);
+        }
+    }
+
+    // 2512 Reward Top K Students: score each report word by word with linear lookups, then sort
+    static void p2512() {
+        for (int t = 0; t < 300; t++) {
+            String[] pos = {"good", "fine"}, neg = {"bad"}; int n = ri(1, 8); String[] rep = new String[n]; int[] id = distinct(n, 1, 100);
+            String[] vocab = {"good", "fine", "bad", "ok", "meh"}; for (int i = 0; i < n; i++) { List<String> w = new ArrayList<>(); for (int j = ri(1, 5); j > 0; j--) w.add(vocab[ri(0, 4)]); rep[i] = String.join(" ", w); }
+            int k = ri(1, n); int[] sc = new int[n]; for (int i = 0; i < n; i++) for (String w : rep[i].split(" ")) { if (Arrays.asList(pos).contains(w)) sc[i] += 3; if (Arrays.asList(neg).contains(w)) sc[i] -= 1; }
+            Integer[] o = new Integer[n]; for (int i = 0; i < n; i++) o[i] = i; Arrays.sort(o, (x, y) -> sc[x] != sc[y] ? sc[y] - sc[x] : id[x] - id[y]);
+            List<Integer> e = new ArrayList<>(); for (int i = 0; i < k; i++) e.add(id[o[i]]);
+            same(e, Layer3Problems.lc2512RewardTopKStudents(pos, neg, copy(rep), copy(id), k), rep, id, k);
+        }
+    }
+
+    // 2527 Find Xor-Beauty of Array: every triple of places
+    static void p2527() { for (int t = 0; t < 300; t++) { int[] a = ia(ri(1, 12), 1, 1000000000); int e = 0; for (int x : a) for (int y : a) for (int z : a) e ^= (x | y) & z; same(e, Layer3Problems.lc2527FindXorBeautyOfArray(copy(a)), a); } }
+
+    // 2529 Maximum Count of Positive Integer and Negative Integer: count both kinds
+    static void p2529() { for (int t = 0; t < 500; t++) { int[] a = sortedArr(ri(1, 25), -3, 3); long p = 0, q = 0; for (int x : a) { if (x > 0) p++; if (x < 0) q++; } same(Math.max(p, q), Layer3Problems.lc2529MaximumCountOfPositiveIntegerAndNegativeInteger(copy(a)), a); } }
+
+    // 2531 Make Number of Distinct Characters Equal: every swap of one place in each word
+    static void p2531() {
+        for (int t = 0; t < 400; t++) {
+            String a = rs(ri(1, 8), "abcd"), b = rs(ri(1, 8), "abce"); boolean e = false;
+            for (int i = 0; i < a.length() && !e; i++) for (int j = 0; j < b.length() && !e; j++) { char[] x = a.toCharArray(), y = b.toCharArray(); char c = x[i]; x[i] = y[j]; y[j] = c; Set<Character> sx = new HashSet<>(), sy = new HashSet<>(); for (char q : x) sx.add(q); for (char q : y) sy.add(q); if (sx.size() == sy.size()) e = true; }
+            same(e, Layer3Problems.lc2531MakeNumberOfDistinctCharactersEqual(a, b), a, b);
+        }
+    }
+
+    // 2547 Minimum Cost to Split an Array: every way to cut; each piece costs k plus the count of its values that repeat (all copies)
+    static void p2547() {
+        for (int t = 0; t < 300; t++) {
+            int n = ri(1, 12); int[] a = ia(n, 0, Math.min(n - 1, t % 2 == 0 ? 2 : 5)); int k = ri(1, 5); long e = Long.MAX_VALUE;   // values below n, as the problem says
+            for (int m = 0; m < (1 << (n - 1)); m++) { long c = 0; int st = 0; for (int i = 0; i < n; i++) if (i == n - 1 || (m >> i & 1) == 1) { c += k; for (int x = st; x <= i; x++) { int cnt = 0; for (int y = st; y <= i; y++) if (a[y] == a[x]) cnt++; if (cnt > 1) c++; } st = i + 1; } e = Math.min(e, c); }
+            same(e, Layer3Problems.lc2547MinimumCostToSplitAnArray(copy(a), k), a, k);
+        }
+    }
+
+    // 2559 Count Vowel Strings in Ranges: check each word of each range
+    static void p2559() {
+        for (int t = 0; t < 300; t++) {
+            String[] w = rsa(ri(1, 12), 1, 4, "aebx"); int[][] q = new int[ri(1, 8)][]; for (int i = 0; i < q.length; i++) { int l = ri(0, w.length - 1); q[i] = new int[]{l, ri(l, w.length - 1)}; }
+            int[] e = new int[q.length]; for (int i = 0; i < q.length; i++) for (int j = q[i][0]; j <= q[i][1]; j++) if ("aeiou".indexOf(w[j].charAt(0)) >= 0 && "aeiou".indexOf(w[j].charAt(w[j].length() - 1)) >= 0) e[i]++;
+            same(e, Layer3Problems.lc2559CountVowelStringsInRanges(copy(w), copy(q)), w, q);
+        }
+    }
+
+    // 2580 Count Ways to Group Overlapping Ranges: join overlapping ranges with a union-find, then two to the number of groups by BigInteger
+    static int find2580(int[] p, int x) { while (p[x] != x) x = p[x] = p[p[x]]; return x; }
+    static void p2580() {
+        for (int t = 0; t < 300; t++) {
+            int n = t % 10 == 0 ? ri(50, 200) : ri(1, 10); int[][] r = new int[n][]; int span = t % 10 == 0 ? 100000 : 30;
+            for (int i = 0; i < n; i++) { int a = ri(0, span); r[i] = new int[]{a, a + ri(0, t % 10 == 0 ? 3 : 6)}; }
+            int[] p = new int[n]; for (int i = 0; i < n; i++) p[i] = i;
+            for (int i = 0; i < n; i++) for (int j = i + 1; j < n; j++) if (r[i][0] <= r[j][1] && r[j][0] <= r[i][1]) p[find2580(p, i)] = find2580(p, j);
+            int c = 0; for (int i = 0; i < n; i++) if (find2580(p, i) == i) c++;
+            same(java.math.BigInteger.TWO.modPow(java.math.BigInteger.valueOf(c), java.math.BigInteger.valueOf(1000000007L)).longValue(), Layer3Problems.lc2580CountWaysToGroupOverlappingRanges(copy(r)), r);
+        }
+    }
+
+    // 2597 The Number of Beautiful Subsets: every non-empty subset
+    static void p2597() {
+        for (int t = 0; t < 300; t++) {
+            int[] a = ia(ri(1, 12), 1, 10); int k = ri(1, 5); long e = 0;
+            for (int m = 1; m < (1 << a.length); m++) { boolean ok = true; for (int i = 0; i < a.length; i++) for (int j = i + 1; j < a.length; j++) if ((m >> i & 1) == 1 && (m >> j & 1) == 1 && Math.abs(a[i] - a[j]) == k) ok = false; if (ok) e++; }
+            same(e, Layer3Problems.lc2597TheNumberOfBeautifulSubsets(copy(a), k), a, k);
+        }
+    }
+
+    // 2598 Smallest Missing Non-negative Integer After Operations: build 0, 1, 2, ... from the entries whose remainder fits, until one is missing
+    static void p2598() {
+        for (int t = 0; t < 500; t++) {
+            int[] a = ia(ri(1, 20), -20, 20); int v = ri(1, 6); int[] cnt = new int[v]; for (int x : a) cnt[Math.floorMod(x, v)]++;
+            long m = 0; while (cnt[(int) (m % v)] > 0) { cnt[(int) (m % v)]--; m++; }
+            same(m, Layer3Problems.lc2598SmallestMissingNonNegativeIntegerAfterOperations(copy(a), v), a, v);
+        }
+    }
+
+    // 2606 Find the Substring With Maximum Cost: every stretch, the empty one worth zero
+    static void p2606() {
+        for (int t = 0; t < 400; t++) {
+            String s = rs(ri(1, 20), "abcz"); String ch = new String(new char[]{'a', 'z'}).substring(0, ri(0, 2)); int[] v = ia(ch.length(), -1000, 1000);
+            Map<Character, Integer> val = new HashMap<>(); for (int i = 0; i < ch.length(); i++) val.put(ch.charAt(i), v[i]); long e = 0;
+            for (int i = 0; i < s.length(); i++) { long c = 0; for (int j = i; j < s.length(); j++) { c += val.getOrDefault(s.charAt(j), s.charAt(j) - 'a' + 1); e = Math.max(e, c); } }
+            same(e, Layer3Problems.lc2606FindTheSubstringWithMaximumCost(s, ch, copy(v)), s, ch, v);
+        }
+    }
+
+    // 2614 Prime In Diagonal: trial division on every diagonal value
+    static boolean prime2614(int x) { if (x < 2) return false; for (int d = 2; (long) d * d <= x; d++) if (x % d == 0) return false; return true; }
+    static void p2614() {
+        for (int t = 0; t < 400; t++) {
+            int n = ri(1, 6); int[][] g = grid(n, n, 1, t % 2 == 0 ? 30 : 4000000); int e = 0;
+            for (int i = 0; i < n; i++) { if (prime2614(g[i][i])) e = Math.max(e, g[i][i]); if (prime2614(g[i][n - 1 - i])) e = Math.max(e, g[i][n - 1 - i]); }
+            same(e, Layer3Problems.lc2614PrimeInDiagonal(copy(g)), g);
+        }
+    }
+
+    // 2615 Sum of Distances: every pair of places
+    static void p2615() { for (int t = 0; t < 400; t++) { int[] a = ia(ri(1, 25), 0, t % 2 == 0 ? 2 : 9); long[] e = new long[a.length]; for (int i = 0; i < a.length; i++) for (int j = 0; j < a.length; j++) if (a[i] == a[j]) e[i] += Math.abs(i - j); same(e, Layer3Problems.lc2615SumOfDistances(copy(a)), a); } }
+
+    // 2657 Find the Prefix Common Array of Two Arrays: for each prefix, intersect two sets
+    static void p2657() {
+        for (int t = 0; t < 400; t++) {
+            int n = ri(1, 15); int[] a = perm(n), b = perm(n); for (int i = 0; i < n; i++) { a[i]++; b[i]++; } int[] e = new int[n];
+            for (int i = 0; i < n; i++) { Set<Integer> x = new HashSet<>(), y = new HashSet<>(); for (int j = 0; j <= i; j++) { x.add(a[j]); y.add(b[j]); } x.retainAll(y); e[i] = x.size(); }
+            same(e, Layer3Problems.lc2657FindThePrefixCommonArrayOfTwoArrays(copy(a), copy(b)), a, b);
+        }
+    }
+
+    // 2671 Frequency Tracker: random operations against a map of counts scanned in full
+    static void p2671() {
+        for (int t = 0; t < 100; t++) {
+            Layer3Problems.lc2671FrequencyTracker f = new Layer3Problems.lc2671FrequencyTracker(); Map<Integer, Integer> c = new HashMap<>(); List<String> log = new ArrayList<>();
+            for (int k = 0; k < 150; k++) {
+                int x = ri(1, 6), op = ri(0, 2);
+                if (op == 0) { f.add(x); c.merge(x, 1, Integer::sum); log.add("add " + x); }
+                else if (op == 1) { f.deleteOne(x); if (c.getOrDefault(x, 0) > 0) c.merge(x, -1, Integer::sum); log.add("del " + x); }
+                else { int q = ri(1, 6); log.add("has " + q); same(c.containsValue(q), f.hasFrequency(q), log.subList(Math.max(0, log.size() - 15), log.size())); }
+            }
+        }
+    }
+
     // ==== END PROBLEMS
 }

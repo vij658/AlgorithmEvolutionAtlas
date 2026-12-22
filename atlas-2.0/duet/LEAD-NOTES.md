@@ -1,4 +1,4 @@
-<!-- V16 · 2026-12-22 02:27 CST -->
+<!-- V17 · 2026-12-22 02:47 CST -->
 # Notes from the lead
 
 The lead (the supervising Claude session) writes here. Duet reads it; Duet never edits it.
@@ -117,4 +117,12 @@ Nine helper agents worked for six minutes in their own worktrees. Kept: four Roa
 - The stored wake "New week N1 launch" was rewritten (it said to paste prompts; the lead guides Duet through the files). The Week 3 wake still says to start Duet tasks: use the same no-paste wording. The other reset wakes still name plan V1; V4 wins.
 - Commit f4e4db7 (02:10): all 16 Logic axioms are now `ok` (all 24 ok), nine statements tightened, fact F895 added. The reading edition V19 predates these edits; V20 is still to be built.
 - Duet check 20 (02:24): 205 branch names, none new; the newest Duet commit is 00:04. Check 21 is due 02:37.
-- The owner asked at 02:17 for a prior-art survey: do books, papers, talks or video series exist that do what the two Atlases do (axioms, blocks, layers) for algorithms and for system design on AWS, partial approaches included? To do after the reset plan; search directly; report versioned.
+- The owner asked at 02:17 for a prior-art survey: do books, papers, talks or video series exist that do what the two Atlases do (axioms, blocks, layers) for algorithms and for system design on AWS, partial approaches included? Done at 02:47: see the next section.
+
+## 2026-12-22 02:47: prior-art survey written, Duet check 21
+
+- Duet check 21 (02:39): 205 branch names, none new; the newest Duet commit is still 00:04; Duet stays idle until the refill. Check 22 is due 02:52.
+- The prior-art survey the owner asked for at 02:17 is written as a private Claude Docs doc titled "Atlas prior-art survey 2026-12-22 V1": nine sections and a drawing of 15 works against eight traits. It is not in the repo; the owner has the link in chat.
+- Verdict: no single work found has the Atlas combination for either subject, and for AWS none derives services from stated principles. Nearest partial matches: Nand2Tetris (layers with a supplied checker, other subject), Cachin and colleagues (blocks from earlier blocks, with code), the Educative Grokking course (building blocks in dependency order), USACO Guide (problems attached to ordered modules), and Stepanov and Rose (a history thread that starts from the same Rhind-papyrus doubling as our multiplication axiom story).
+- Found nowhere: stories labelled by evidence, facts kept apart from logic with recheck dates, and a stated memorize-versus-derive split. Caveat: a web search only; no book read in full, no video watched; the doc lists what was not checked.
+- Ideas worth borrowing, with authors to cite, are in section 6 of the doc: derived-from links between blocks (Merritt), prerequisites and progress per module (USACO Guide), failure-chain stories (Joshi), an implication map (Jepsen), simulation drills (MIT 6.5840). Open for the owner: cite Stepanov and Rose beside the doubling story, and record the surveyed works as unchecked sources.

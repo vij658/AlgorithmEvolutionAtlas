@@ -5680,5 +5680,198 @@ public class Layer3Referee {
     static long route1575(int[] loc, int at, int fin, int fuel) { long w = at == fin ? 1 : 0; for (int nx = 0; nx < loc.length; nx++) if (nx != at && Math.abs(loc[at] - loc[nx]) <= fuel) w += route1575(loc, nx, fin, fuel - Math.abs(loc[at] - loc[nx])); return w; }
     static void p1575() { for (int t = 0; t < 300; t++) { int[] loc = distinct(ri(2, 5), 1, 10); int s = ri(0, loc.length - 1), f = ri(0, loc.length - 1), fuel = ri(1, 9); same(route1575(loc, s, f, fuel) % 1000000007L, Layer3Problems.lc1575CountAllPossibleRoutes(copy(loc), s, f, fuel), loc, s, f, fuel); } }
 
+    // ---- chunk 26: 25 problems, Layer3Problems.java from line 8798 (problem 1616) to problem 1912
+    // 1616 Split Two Strings to Make Palindrome: every split point, both ways round
+    static void p1616() { for (int t = 0; t < 400; t++) { int n = ri(1, 9); String a = rs(n, "ab"), b = rs(n, "ab"); if (t % 3 == 0) b = new StringBuilder(a).reverse().toString().substring(0, ri(0, n)) + rs(n, "ab").substring(0, 0); if (b.length() < n) b = b + rs(n - b.length(), "ab"); boolean e = false; for (int i = 0; i <= n; i++) for (String x : new String[]{a.substring(0, i) + b.substring(i), b.substring(0, i) + a.substring(i)}) if (new StringBuilder(x).reverse().toString().equals(x)) e = true; same(e, Layer3Problems.lc1616SplitTwoStringsToMakePalindrome(a, b), a, b); } }
+
+    // 1627 Graph Connectivity With Threshold: join cities whose gcd beats the threshold, then search
+    static void p1627() {
+        for (int t = 0; t < 200; t++) {
+            int n = ri(2, 30), th = ri(0, n); int[] comp = new int[n + 1]; Arrays.fill(comp, -1); int id = 0;
+            for (int s = 1; s <= n; s++) if (comp[s] < 0) { ArrayDeque<Integer> q = new ArrayDeque<>(); q.add(s); comp[s] = id; while (!q.isEmpty()) { int u = q.poll(); for (int v = 1; v <= n; v++) if (comp[v] < 0 && java.math.BigInteger.valueOf(u).gcd(java.math.BigInteger.valueOf(v)).intValue() > th) { comp[v] = id; q.add(v); } } id++; }
+            int[][] qs = new int[ri(1, 6)][]; List<Boolean> e = new ArrayList<>(); for (int i = 0; i < qs.length; i++) { int a = ri(1, n), b; do b = ri(1, n); while (b == a); qs[i] = new int[]{a, b}; e.add(comp[a] == comp[b]); }
+            same(e, Layer3Problems.lc1627GraphConnectivityWithThreshold(n, th, copy(qs)), n, th, qs);
+        }
+    }
+
+    // 1647 Minimum Deletions to Make Character Frequencies Unique: every choice of new counts
+    static void p1647() {
+        for (int t = 0; t < 300; t++) {
+            String s = rs(ri(1, 14), "abcd"); int[] f = new int[4]; for (char c : s.toCharArray()) f[c - 'a']++; long e = Long.MAX_VALUE;
+            for (int a = 0; a <= f[0]; a++) for (int b = 0; b <= f[1]; b++) for (int c = 0; c <= f[2]; c++) for (int d = 0; d <= f[3]; d++) { int[] g = {a, b, c, d}; boolean ok = true; for (int i = 0; i < 4; i++) for (int j = i + 1; j < 4; j++) if (g[i] > 0 && g[i] == g[j]) ok = false; if (ok) e = Math.min(e, f[0] - a + f[1] - b + f[2] - c + f[3] - d); }
+            same(e, Layer3Problems.lc1647MinimumDeletionsToMakeCharacterFrequenciesUnique(s), s);
+        }
+    }
+
+    // 1655 Distribute Repeating Integers: try every value for every customer
+    static boolean give1655(int[] left, int[] q, int i) { if (i == q.length) return true; for (int v = 0; v < left.length; v++) if (left[v] >= q[i]) { left[v] -= q[i]; boolean ok = give1655(left, q, i + 1); left[v] += q[i]; if (ok) return true; } return false; }
+    static void p1655() { for (int t = 0; t < 300; t++) { int[] a = ia(ri(1, 14), 1, 4), q = ia(ri(1, 6), 1, 4); Map<Integer, Integer> f = new HashMap<>(); for (int x : a) f.merge(x, 1, Integer::sum); int[] left = arr(new ArrayList<>(f.values())); same(give1655(left, q, 0), Layer3Problems.lc1655DistributeRepeatingIntegers(copy(a), copy(q)), a, q); } }
+
+    // 1681 Minimum Incompatibility: every way to split into groups, each group built around the first free place
+    static long split1681(int[] a, int used, int size) { int n = a.length; if (used == (1 << n) - 1) return 0; int low = Integer.numberOfTrailingZeros(~used); long best = Long.MAX_VALUE / 4; for (int m = 0; m < (1 << n); m++) { if ((m & used) != 0 || (m >> low & 1) == 0 || Integer.bitCount(m) != size) continue; Set<Integer> vals = new HashSet<>(); int lo = 99, hi = -99; for (int i = 0; i < n; i++) if ((m >> i & 1) == 1) { vals.add(a[i]); lo = Math.min(lo, a[i]); hi = Math.max(hi, a[i]); } if (vals.size() != size) continue; best = Math.min(best, hi - lo + split1681(a, used | m, size)); } return best; }
+    static void p1681() { for (int t = 0; t < 200; t++) { int n = new int[]{1, 2, 4, 6, 8}[ri(0, 4)]; int[] a = ia(n, 1, n); List<Integer> ks = new ArrayList<>(); for (int k = 1; k <= n; k++) if (n % k == 0) ks.add(k); int k = ks.get(ri(0, ks.size() - 1)); long e = split1681(a, 0, n / k); same(e >= Long.MAX_VALUE / 4 ? -1L : e, Layer3Problems.lc1681MinimumIncompatibility(copy(a), k), a, k); } }
+
+    // 1719 Number Of Ways To Reconstruct A Tree: every rooted tree on the nodes, keep those with exactly these ancestor pairs
+    static void p1719() {
+        for (int t = 0; t < 300; t++) {
+            int n = ri(2, 5); int[] lab = distinct(n, 1, 500); List<int[]> pr = new ArrayList<>();
+            if (t % 2 == 0) { int[] par = new int[n]; par[0] = -1; for (int i = 1; i < n; i++) par[i] = ri(0, i - 1); for (int i = 1; i < n; i++) for (int x = par[i]; x >= 0; x = par[x]) if (rb() || t % 4 == 0) pr.add(new int[]{lab[x], lab[i]}); }
+            else for (int i = 0; i < n; i++) for (int j = i + 1; j < n; j++) if (rb()) pr.add(new int[]{lab[i], lab[j]});
+            if (pr.isEmpty()) pr.add(new int[]{lab[0], lab[1]});
+            Set<Integer> nodes = new TreeSet<>(); Set<String> want = new HashSet<>(); for (int[] p : pr) { nodes.add(p[0]); nodes.add(p[1]); want.add(Math.min(p[0], p[1]) + "," + Math.max(p[0], p[1])); } int[] nd = arr(new ArrayList<>(nodes)); int m = nd.length;
+            int total = 1; for (int i = 0; i < m; i++) total *= m + 1; int count = 0;
+            for (int c = 0; c < total; c++) { int[] par = new int[m]; int cc = c, roots = 0; for (int i = 0; i < m; i++) { par[i] = cc % (m + 1) - 1; cc /= m + 1; if (par[i] < 0) roots++; if (par[i] == i) roots = 99; } if (roots != 1) continue; Set<String> got = new HashSet<>(); boolean ok = true; for (int i = 0; i < m && ok; i++) { int steps = 0; for (int x = par[i]; x >= 0; x = par[x]) { if (++steps > m) { ok = false; break; } got.add(Math.min(nd[x], nd[i]) + "," + Math.max(nd[x], nd[i])); } } if (ok && got.equals(want)) count++; }
+            same(Math.min(count, 2), Layer3Problems.lc1719NumberOfWaysToReconstructATree(pr.toArray(new int[0][])), pr);
+        }
+    }
+
+    // 1722 Minimize Hamming Distance After Swap Operations: a search over every arrangement the swaps can reach
+    static void p1722() {
+        for (int t = 0; t < 300; t++) {
+            int n = ri(1, 6); int[] s = ia(n, 1, 3), tg = ia(n, 1, 3); int[][] sw = new int[ri(0, 4)][]; for (int i = 0; i < sw.length; i++) { int a = ri(0, n - 1), b = ri(0, n - 1); if (a == b) b = (a + 1) % Math.max(n, 1); sw[i] = new int[]{a, b}; } if (n == 1) sw = new int[0][];
+            Set<String> seen = new HashSet<>(); ArrayDeque<int[]> q = new ArrayDeque<>(); q.add(s.clone()); seen.add(Arrays.toString(s)); int e = n;
+            while (!q.isEmpty()) { int[] x = q.poll(); int h = 0; for (int i = 0; i < n; i++) if (x[i] != tg[i]) h++; e = Math.min(e, h); for (int[] w : sw) { int[] y = x.clone(); int z = y[w[0]]; y[w[0]] = y[w[1]]; y[w[1]] = z; if (seen.add(Arrays.toString(y))) q.add(y); } }
+            same(e, Layer3Problems.lc1722MinimizeHammingDistanceAfterSwapOperations(copy(s), copy(tg), copy(sw)), s, tg, sw);
+        }
+    }
+
+    // 1733 Minimum Number of People to Teach: for each language, every set of people to teach it
+    static void p1733() {
+        for (int t = 0; t < 200; t++) {
+            int n = ri(1, 3), people = ri(2, 6); int[][] lang = new int[people][]; for (int p = 0; p < people; p++) lang[p] = distinct(ri(1, n), 1, n); int[][] fr = new int[ri(1, 5)][]; for (int i = 0; i < fr.length; i++) { int a = ri(1, people), b; do b = ri(1, people); while (b == a); fr[i] = new int[]{Math.min(a, b), Math.max(a, b)}; }
+            int e = people; for (int l = 1; l <= n; l++) for (int m = 0; m < (1 << people); m++) { List<Set<Integer>> k = new ArrayList<>(); for (int p = 0; p < people; p++) { Set<Integer> s = new HashSet<>(list(lang[p])); if ((m >> p & 1) == 1) s.add(l); k.add(s); } boolean ok = true; for (int[] f : fr) { Set<Integer> x = new HashSet<>(k.get(f[0] - 1)); x.retainAll(k.get(f[1] - 1)); if (x.isEmpty()) ok = false; } if (ok) e = Math.min(e, Integer.bitCount(m)); }
+            same(e, Layer3Problems.lc1733MinimumNumberOfPeopleToTeach(n, copy(lang), copy(fr)), n, lang, fr);
+        }
+    }
+
+    // 1775 Equal Sum Arrays With Minimum Number of Operations: a search over every set of die faces
+    static void p1775() {
+        for (int t = 0; t < 100; t++) {
+            int[] a = ia(ri(1, 3), 1, 6), b = ia(ri(1, 2), 1, 6); int na = a.length; int[] all = new int[na + b.length]; System.arraycopy(a, 0, all, 0, na); System.arraycopy(b, 0, all, na, b.length);
+            Map<String, Integer> d = new HashMap<>(); ArrayDeque<int[]> q = new ArrayDeque<>(); q.add(all.clone()); d.put(Arrays.toString(all), 0); int e = -1;
+            while (!q.isEmpty()) { int[] x = q.poll(); int dd = d.get(Arrays.toString(x)); int s1 = 0, s2 = 0; for (int i = 0; i < x.length; i++) if (i < na) s1 += x[i]; else s2 += x[i]; if (s1 == s2) { e = dd; break; } for (int i = 0; i < x.length; i++) for (int v = 1; v <= 6; v++) { int[] y = x.clone(); y[i] = v; if (d.putIfAbsent(Arrays.toString(y), dd + 1) == null) q.add(y); } }
+            same(e, Layer3Problems.lc1775EqualSumArraysWithMinimumNumberOfOperations(copy(a), copy(b)), a, b);
+        }
+    }
+
+    // 1782 Count Pairs Of Nodes: every pair of nodes, edges touching either counted directly
+    static void p1782() {
+        for (int t = 0; t < 300; t++) {
+            int n = ri(2, 8); int[][] ed = new int[ri(1, 12)][]; for (int i = 0; i < ed.length; i++) { int a = ri(1, n), b; do b = ri(1, n); while (b == a); ed[i] = new int[]{a, b}; } int[] qs = ia(ri(1, 5), 0, ed.length);
+            int[] e = new int[qs.length]; for (int a = 1; a <= n; a++) for (int b = a + 1; b <= n; b++) { int inc = 0; for (int[] x : ed) if (x[0] == a || x[1] == a || x[0] == b || x[1] == b) inc++; for (int i = 0; i < qs.length; i++) if (inc > qs[i]) e[i]++; }
+            same(e, Layer3Problems.lc1782CountPairsOfNodes(n, copy(ed), copy(qs)), n, ed, qs);
+        }
+    }
+
+    // 1787 Make the XOR of All Segments Equal to Zero: every repeating pattern of k values with XOR zero
+    static void p1787() {
+        same(1L, Layer3Problems.lc1787MakeTheXorOfAllSegmentsEqualToZero(new int[]{1}, 1), "[1], k 1");   // the first group must be free to change whole
+        for (int t = 0; t < 300; t++) {
+            int[] a = ia(ri(1, 7), 0, 3); int k = ri(1, Math.min(a.length, 5)); long e = Long.MAX_VALUE; int total = 1; for (int i = 0; i < k; i++) total *= 4;
+            for (int c = 0; c < total; c++) { int[] p = new int[k]; int cc = c, x = 0; for (int i = 0; i < k; i++) { p[i] = cc % 4; cc /= 4; x ^= p[i]; } if (x != 0) continue; long ch = 0; for (int i = 0; i < a.length; i++) if (a[i] != p[i % k]) ch++; e = Math.min(e, ch); }
+            same(e, Layer3Problems.lc1787MakeTheXorOfAllSegmentsEqualToZero(copy(a), k), a, k);
+        }
+    }
+
+    // 1799 Maximize Score After N Operations: every pairing, larger gcds in later steps
+    static void match1799(int[] a, int used, List<Integer> g, long[] best) { int n = a.length; if (used == (1 << n) - 1) { List<Integer> s = new ArrayList<>(g); Collections.sort(s); long v = 0; for (int i = 0; i < s.size(); i++) v += (long) (i + 1) * s.get(i); best[0] = Math.max(best[0], v); return; } int i = Integer.numberOfTrailingZeros(~used); for (int j = i + 1; j < n; j++) if ((used >> j & 1) == 0) { g.add(java.math.BigInteger.valueOf(a[i]).gcd(java.math.BigInteger.valueOf(a[j])).intValue()); match1799(a, used | 1 << i | 1 << j, g, best); g.remove(g.size() - 1); } }
+    static void p1799() { for (int t = 0; t < 300; t++) { int[] a = ia(2 * ri(1, 4), 1, 30); long[] b = {0}; match1799(a, 0, new ArrayList<>(), b); same(b[0], Layer3Problems.lc1799MaximizeScoreAfterNOperations(copy(a)), a); } }
+
+    // 1803 Count Pairs With XOR in a Range: every pair
+    static void p1803() { for (int t = 0; t < 300; t++) { int[] a = ia(ri(1, 14), 1, t % 2 == 0 ? 20 : 20000); int lo = ri(1, t % 2 == 0 ? 20 : 20000), hi = ri(lo, t % 2 == 0 ? 31 : 20000); long e = 0; for (int i = 0; i < a.length; i++) for (int j = i + 1; j < a.length; j++) { int x = a[i] ^ a[j]; if (x >= lo && x <= hi) e++; } same(e, Layer3Problems.lc1803CountPairsWithXorInARange(copy(a), lo, hi), a, lo, hi); } }
+
+    // 1814 Count Nice Pairs in an Array: every pair, reversals made with strings
+    static void p1814() { for (int t = 0; t < 300; t++) { int[] a = ia(ri(1, 14), 0, t % 2 == 0 ? 120 : 1000000000); long e = 0; for (int i = 0; i < a.length; i++) for (int j = i + 1; j < a.length; j++) { long ri = Long.parseLong(new StringBuilder("" + a[i]).reverse().toString()), rj = Long.parseLong(new StringBuilder("" + a[j]).reverse().toString()); if ((long) a[i] + rj == (long) a[j] + ri) e++; } same(e % 1000000007L, Layer3Problems.lc1814CountNicePairsInAnArray(copy(a)), a); } }
+
+    // 1815 Maximum Number of Groups Getting Fresh Donuts: every order of the groups
+    static void p1815() {
+        for (int t = 0; t < 100; t++) {
+            int b = ri(1, 6); int[] g = ia(ri(1, 7), 1, 12); long e = 0;
+            for (int[] p : perms(g.length)) { long served = 0, fresh = 0; for (int i : p) { if (served % b == 0) fresh++; served += g[i]; } e = Math.max(e, fresh); }
+            same(e, Layer3Problems.lc1815MaximumNumberOfGroupsGettingFreshDonuts(b, copy(g)), b, g);
+        }
+    }
+
+    // 1817 Finding the Users Active Minutes: a set of minutes per user
+    static void p1817() { for (int t = 0; t < 300; t++) { int[][] logs = new int[ri(1, 14)][]; for (int i = 0; i < logs.length; i++) logs[i] = new int[]{ri(0, 4), ri(1, 5)}; int k = ri(5, 7); Map<Integer, Set<Integer>> m = new HashMap<>(); for (int[] l : logs) m.computeIfAbsent(l[0], x -> new HashSet<>()).add(l[1]); int[] e = new int[k]; for (Set<Integer> s : m.values()) e[s.size() - 1]++; same(e, Layer3Problems.lc1817FindingTheUsersActiveMinutes(copy(logs), k), logs, k); } }
+
+    // 1825 Finding MK Average: keep the last m values, sort them on each ask
+    static void p1825() {
+        for (int t = 0; t < 200; t++) {
+            int k = ri(1, 3), m = ri(2 * k + 1, 2 * k + 5); Layer3Problems.lc1825MKAverage s = new Layer3Problems.lc1825MKAverage(m, k); List<Integer> all = new ArrayList<>();
+            for (int step = 0; step < 40; step++) {
+                if (rb()) { int x = ri(1, 10); s.addElement(x); all.add(x); }
+                else { int e = -1; if (all.size() >= m) { List<Integer> w = new ArrayList<>(all.subList(all.size() - m, all.size())); Collections.sort(w); long sum = 0; for (int i = k; i < m - k; i++) sum += w.get(i); e = (int) (sum / (m - 2 * k)); } same(e, s.calculateMKAverage(), m, k, all); }
+            }
+        }
+    }
+
+    // 1861 Rotating the Box: turn first, then let stones fall one row at a time until none moves
+    static void p1861() {
+        for (int t = 0; t < 300; t++) {
+            int R = ri(1, 5), C = ri(1, 6); char[][] b = new char[R][C]; for (int r = 0; r < R; r++) for (int c = 0; c < C; c++) b[r][c] = "#.*".charAt(ri(0, 2));
+            char[][] e = new char[C][R]; for (int r = 0; r < R; r++) for (int c = 0; c < C; c++) e[c][R - 1 - r] = b[r][c];
+            boolean moved = true; while (moved) { moved = false; for (int r = C - 2; r >= 0; r--) for (int c = 0; c < R; c++) if (e[r][c] == '#' && e[r + 1][c] == '.') { e[r + 1][c] = '#'; e[r][c] = '.'; moved = true; } }
+            char[][] in = new char[R][]; for (int r = 0; r < R; r++) in[r] = b[r].clone(); char[][] got = Layer3Problems.lc1861RotatingTheBox(in); boolean ok = got.length == C; for (int r = 0; ok && r < C; r++) ok = Arrays.equals(e[r], got[r]);
+            check(ok, "rotated box", Arrays.deepToString(b), Arrays.deepToString(got), Arrays.deepToString(e));
+        }
+    }
+
+    // 1862 Sum of Floored Pairs: every ordered pair
+    static void p1862() { for (int t = 0; t < 300; t++) { int[] a = ia(ri(1, 14), 1, t % 2 == 0 ? 10 : 100000); long e = 0; for (int x : a) for (int y : a) e += x / y; same(e % 1000000007L, Layer3Problems.lc1862SumOfFlooredPairs(copy(a)), a); } }
+
+    // 1864 Minimum Number of Swaps to Make the Binary String Alternating: a search over swaps of any two places
+    static void p1864() {
+        for (int t = 0; t < 300; t++) {
+            String s = rs(ri(1, 8), "01"); Map<String, Integer> d = new HashMap<>(); ArrayDeque<String> q = new ArrayDeque<>(); q.add(s); d.put(s, 0); int e = -1;
+            while (!q.isEmpty()) { String x = q.poll(); boolean alt = true; for (int i = 1; i < x.length(); i++) if (x.charAt(i) == x.charAt(i - 1)) alt = false; if (alt) { e = d.get(x); break; } for (int i = 0; i < x.length(); i++) for (int j = i + 1; j < x.length(); j++) { char[] c = x.toCharArray(); char z = c[i]; c[i] = c[j]; c[j] = z; String y = new String(c); if (d.putIfAbsent(y, d.get(x) + 1) == null) q.add(y); } }
+            same(e, Layer3Problems.lc1864MinimumNumberOfSwapsToMakeTheBinaryStringAlternating(s), s);
+        }
+    }
+
+    // 1878 Get Biggest Three Rhombus Sums: collect each border's cells into a set and add them
+    static void p1878() {
+        for (int t = 0; t < 300; t++) {
+            int R = ri(1, 6), C = ri(1, 6); int[][] g = grid(R, C, 1, 9); TreeSet<Integer> all = new TreeSet<>();
+            for (int r = 0; r < R; r++) for (int c = 0; c < C; c++) for (int d = 0; r + 2 * d < R && c - d >= 0 && c + d < C; d++) { Set<Integer> cells = new HashSet<>(); for (int k = 0; k <= d; k++) { cells.add((r + k) * C + c + k); cells.add((r + k) * C + c - k); cells.add((r + 2 * d - k) * C + c + k); cells.add((r + 2 * d - k) * C + c - k); } int s = 0; for (int x : cells) s += g[x / C][x % C]; all.add(s); }
+            List<Integer> e = new ArrayList<>(); for (int x : all.descendingSet()) if (e.size() < 3) e.add(x);
+            same(arr(e), Layer3Problems.lc1878GetBiggestThreeRhombusSumsInAGrid(copy(g)), g);
+        }
+    }
+
+    // 1883 Minimum Skips to Arrive at Meeting On Time: every set of skipped waits, time kept exactly in units of 1/speed hour
+    static void p1883() {
+        for (int t = 0; t < 300; t++) {
+            int[] d = ia(ri(1, 9), 1, 10); int sp = ri(1, 6), hb = ri(1, 15); int n = d.length, e = -1;
+            for (int m = 0; m < (1 << n); m++) { long time = 0; for (int i = 0; i < n; i++) { time += d[i]; if (i < n - 1 && (m >> i & 1) == 0) time = (time + sp - 1) / sp * sp; } int skips = Integer.bitCount(m & ((1 << (n - 1)) - 1)); if ((m >> (n - 1) & 1) == 1) continue; if (time <= (long) hb * sp && (e < 0 || skips < e)) e = skips; }
+            same(e, Layer3Problems.lc1883MinimumSkipsToArriveAtMeetingOnTime(copy(d), sp, hb), d, sp, hb);
+        }
+    }
+
+    // 1897 Redistribute Characters to Make All Strings Equal: each letter's total must split evenly
+    static void p1897() { for (int t = 0; t < 400; t++) { String[] w = new String[ri(1, 5)]; for (int i = 0; i < w.length; i++) w[i] = rs(ri(1, 5), "abc"); int[] f = new int[26]; for (String x : w) for (char c : x.toCharArray()) f[c - 'a']++; boolean e = true; for (int c : f) if (c % w.length != 0) e = false; same(e, Layer3Problems.lc1897RedistributeCharactersToMakeAllStringsEqual(w.clone()), w); } }
+
+    // 1900 The Earliest and Latest Rounds Where Players Compete: play out every result of every round
+    static void rounds1900(List<Integer> pl, int a, int b, int round, int[] out) {
+        int n = pl.size(); int ia2 = pl.indexOf(a), ib = pl.indexOf(b); if (ia2 + ib == n - 1) { out[0] = Math.min(out[0], round); out[1] = Math.max(out[1], round); return; }
+        int m = n / 2; for (int c = 0; c < (1 << m); c++) { List<Integer> win = new ArrayList<>(); boolean ok = true; for (int i = 0; i < m; i++) { int l = pl.get(i), r = pl.get(n - 1 - i); int w = (c >> i & 1) == 0 ? l : r; if ((l == a || l == b) && w != l) ok = false; if ((r == a || r == b) && w != r) ok = false; win.add(w); } if (!ok) continue; if (n % 2 == 1) win.add(pl.get(n / 2)); Collections.sort(win); rounds1900(win, a, b, round + 1, out); }
+    }
+    static void p1900() { for (int n = 2; n <= 11; n++) for (int a = 1; a <= n; a++) for (int b = a + 1; b <= n; b++) { List<Integer> pl = new ArrayList<>(); for (int i = 1; i <= n; i++) pl.add(i); int[] out = {99, 0}; rounds1900(pl, a, b, 1, out); same(out, Layer3Problems.lc1900TheEarliestAndLatestRoundsWherePlayersCompete(n, a, b), n, a, b); } }
+
+    // 1912 Design Movie Rental System: plain lists, sorted on each search and report
+    static void p1912() {
+        for (int t = 0; t < 150; t++) {
+            int shops = ri(1, 4); List<int[]> ent = new ArrayList<>(); Set<String> seen = new HashSet<>(); for (int i = 0; i < ri(1, 10); i++) { int s = ri(0, shops - 1), mv = ri(1, 3); if (seen.add(s + "," + mv)) ent.add(new int[]{s, mv, ri(1, 5)}); }
+            Layer3Problems.lc1912MovieRentingSystem sys = new Layer3Problems.lc1912MovieRentingSystem(shops, ent.toArray(new int[0][])); Set<String> rented = new HashSet<>();
+            for (int step = 0; step < 30; step++) {
+                int op = ri(0, 3);
+                if (op == 0) { int mv = ri(1, 3); List<int[]> c = new ArrayList<>(); for (int[] e2 : ent) if (e2[1] == mv && !rented.contains(e2[0] + "," + e2[1])) c.add(e2); c.sort((x, y) -> x[2] != y[2] ? x[2] - y[2] : x[0] - y[0]); List<Integer> e = new ArrayList<>(); for (int[] x : c) if (e.size() < 5) e.add(x[0]); same(e, sys.search(mv), "search", mv); }
+                else if (op == 1) { List<int[]> free = new ArrayList<>(); for (int[] e2 : ent) if (!rented.contains(e2[0] + "," + e2[1])) free.add(e2); if (free.isEmpty()) continue; int[] x = free.get(ri(0, free.size() - 1)); sys.rent(x[0], x[1]); rented.add(x[0] + "," + x[1]); }
+                else if (op == 2) { if (rented.isEmpty()) continue; String k = new ArrayList<>(rented).get(ri(0, rented.size() - 1)); String[] p = k.split(","); sys.drop(Integer.parseInt(p[0]), Integer.parseInt(p[1])); rented.remove(k); }
+                else { List<int[]> c = new ArrayList<>(); for (int[] e2 : ent) if (rented.contains(e2[0] + "," + e2[1])) c.add(e2); c.sort((x, y) -> x[2] != y[2] ? x[2] - y[2] : x[0] != y[0] ? x[0] - y[0] : x[1] - y[1]); List<List<Integer>> e = new ArrayList<>(); for (int[] x : c) if (e.size() < 5) e.add(Arrays.asList(x[0], x[1])); same(e, sys.report(), "report"); }
+            }
+        }
+    }
+
     // ==== END PROBLEMS
 }

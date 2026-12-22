@@ -1,4 +1,4 @@
-// V5 · 2026-12-21 21:43 CST
+// V6 · 2026-12-21 21:52 CST
 import java.util.*;
 import java.util.function.*;
 
@@ -9000,6 +9000,7 @@ public class Layer3Problems {
         long none = Long.MAX_VALUE / 4;
         long[] rowMin = new long[k + 1];
         Arrays.fill(rowMin, none);
+        rowMin[0] = 0;                                                       // no groups yet: XOR zero for free, so the first group may take any value
         long[] t = Layer3.tabulate((k + 1) * span - 1, (box, s) -> {         // box[g*span + x]: changes in the first g groups giving XOR x
             int g = s / span, x = s % span;
             if (g == 0) return x == 0 ? 0L : none;

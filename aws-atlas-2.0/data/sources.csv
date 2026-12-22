@@ -1,5 +1,4 @@
-# V10 · 2026-12-21 21:42 CST
-# V12 · 2026-12-21 21:41 CST
+# V11 · 2026-12-21 22:06 CST
 source_id,kind,title,by,year,url,checked,as_of
 src-az-whitepaper,aws-official,AWS Fault Isolation Boundaries whitepaper: Availability Zones,AWS,,https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/availability-zones.html,yes,2026-12-15
 src-fault-iso-cp,aws-official,AWS Fault Isolation Boundaries whitepaper: Control planes and data planes,AWS,,https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/control-planes-and-data-planes.html,yes,2026-12-17
@@ -132,3 +131,4 @@ src-rds-multiaz-failover,aws-official,Amazon RDS User Guide: failing over a Mult
 src-vpc-what-is,aws-official,Amazon VPC User Guide: what is Amazon VPC,AWS,,https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html,yes,2026-12-21
 src-vpc-nat-gateway,aws-official,Amazon VPC User Guide: NAT gateways,AWS,,https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html,yes,2026-12-21
 src-wa-region-cost,aws-official,Well-Architected Framework (2025-02-25 edition): COST07-BP02 choose Regions based on cost,AWS,2025,https://docs.aws.amazon.com/wellarchitected/2025-02-25/framework/cost_pricing_model_region_cost.html,yes,2026-12-21
+src-sigv4-iam,aws-official,IAM User Guide: AWS Signature Version 4 for API requests,AWS,,https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_sigv.html,yes,2026-12-21

@@ -5873,5 +5873,165 @@ public class Layer3Referee {
         }
     }
 
+    // ---- chunk 27: 25 problems, Layer3Problems.java from line 9302 (problem 1914) to problem 2130
+    // 1914 Cyclically Rotating a Grid: move every ring one step anticlockwise, k times, edge by edge
+    static void p1914() {
+        for (int t = 0; t < 200; t++) {
+            int R = 2 * ri(1, 3), C = 2 * ri(1, 3), k = ri(1, 25); int[][] g = grid(R, C, 0, 99), e = copy(g);
+            for (int step = 0; step < k; step++) { int[][] o = copy(e); for (int L = 0; 2 * L < Math.min(R, C); L++) { int top = L, left = L, bottom = R - 1 - L, right = C - 1 - L;
+                for (int c = left; c < right; c++) e[top][c] = o[top][c + 1]; for (int r = top; r < bottom; r++) e[r][right] = o[r + 1][right]; for (int c = right; c > left; c--) e[bottom][c] = o[bottom][c - 1]; for (int r = bottom; r > top; r--) e[r][left] = o[r - 1][left]; } }
+            same(e, Layer3Problems.lc1914CyclicallyRotatingAGrid(copy(g), k), g, k);
+        }
+    }
+
+    // 1955 Count Number of Special Subsequences: every subset checked as 0s then 1s then 2s
+    static void p1955() { for (int t = 0; t < 300; t++) { int[] a = ia(ri(1, 12), 0, 2); long e = 0; for (int m = 1; m < (1 << a.length); m++) { List<Integer> s = new ArrayList<>(); for (int i = 0; i < a.length; i++) if ((m >> i & 1) == 1) s.add(a[i]); boolean ok = s.get(0) == 0 && s.get(s.size() - 1) == 2 && s.contains(1); for (int i = 1; i < s.size(); i++) if (s.get(i) < s.get(i - 1)) ok = false; if (ok) e++; } same(e, Layer3Problems.lc1955CountNumberOfSpecialSubsequences(copy(a)), a); } }
+
+    // 1959 Minimum Total Space Wasted With K Resizing Operations: every set of cut places, at most k cuts
+    static void p1959() { for (int t = 0; t < 300; t++) { int[] a = ia(ri(1, 9), 1, 20); int n = a.length, k = ri(0, n - 1); long e = Long.MAX_VALUE; for (int m = 0; m < (1 << (n - 1)); m++) { if (Integer.bitCount(m) > k) continue; long w = 0; int st = 0; for (int i = 0; i < n; i++) if (i == n - 1 || (m >> i & 1) == 1) { int mx = 0; long s = 0; for (int j = st; j <= i; j++) { mx = Math.max(mx, a[j]); s += a[j]; } w += (long) mx * (i - st + 1) - s; st = i + 1; } e = Math.min(e, w); } same(e, Layer3Problems.lc1959MinimumTotalSpaceWastedWithKResizingOperations(copy(a), k), a, k); } }
+
+    // 1960 Maximum Product of the Length of Two Palindromic Substrings: every pair of odd palindromic stretches that do not overlap
+    static void p1960() {
+        for (int t = 0; t < 300; t++) {
+            String s = rs(ri(2, 12), t % 2 == 0 ? "ab" : "abc"); int n = s.length(); boolean[][] pal = new boolean[n][n]; for (int i = 0; i < n; i++) for (int j = i; j < n; j++) { String x = s.substring(i, j + 1); pal[i][j] = (j - i) % 2 == 0 && new StringBuilder(x).reverse().toString().equals(x); }
+            long e = 0; for (int i = 0; i < n; i++) for (int j = i; j < n; j++) if (pal[i][j]) for (int a = j + 1; a < n; a++) for (int b = a; b < n; b++) if (pal[a][b]) e = Math.max(e, (long) (j - i + 1) * (b - a + 1));
+            same(e, Layer3Problems.lc1960MaximumProductOfTheLengthOfTwoPalindromicSubstrings(s), s);
+        }
+    }
+
+    // 1969 Minimum Non-Zero Product of the Array Elements: the closed form with BigInteger, and the known small answers
+    static void p1969() {
+        same(1L, Layer3Problems.lc1969MinimumNonZeroProductOfTheArrayElements(1), 1); same(6L, Layer3Problems.lc1969MinimumNonZeroProductOfTheArrayElements(2), 2); same(1512L, Layer3Problems.lc1969MinimumNonZeroProductOfTheArrayElements(3), 3);
+        java.math.BigInteger M = java.math.BigInteger.valueOf(1000000007L), two = java.math.BigInteger.valueOf(2);
+        for (int p = 1; p <= 60; p++) { java.math.BigInteger top = two.pow(p).subtract(java.math.BigInteger.ONE); java.math.BigInteger e = top.mod(M).multiply(top.subtract(java.math.BigInteger.ONE).mod(M).modPow(two.pow(p - 1).subtract(java.math.BigInteger.ONE), M)).mod(M); same(e.longValue(), Layer3Problems.lc1969MinimumNonZeroProductOfTheArrayElements(p), p); }
+    }
+
+    // 1982 Find Array Given Subset Sums: the values given must make exactly the listed subset sums
+    static void p1982() {
+        for (int t = 0; t < 300; t++) {
+            int n = ri(1, 6); int[] v = ia(n, -6, 6); int[] sums = new int[1 << n]; for (int m = 0; m < (1 << n); m++) for (int i = 0; i < n; i++) if ((m >> i & 1) == 1) sums[m] += v[i]; shuffle(sums);
+            int[] got = Layer3Problems.lc1982FindArrayGivenSubsetSums(n, copy(sums)); boolean ok = got.length == n;
+            if (ok) { int[] gs = new int[1 << n]; for (int m = 0; m < (1 << n); m++) for (int i = 0; i < n; i++) if ((m >> i & 1) == 1) gs[m] += got[i]; ok = Arrays.equals(sorted(gs), sorted(copy(sums))); }
+            check(ok, "subset sums match", v, got);
+        }
+    }
+
+    // 1986 Minimum Number of Work Sessions: try every session for every task, one more session at a time
+    static boolean fill1986(int[] a, int i, int[] room) { if (i == a.length) return true; Set<Integer> tried = new HashSet<>(); for (int s = 0; s < room.length; s++) if (room[s] >= a[i] && tried.add(room[s])) { room[s] -= a[i]; boolean ok = fill1986(a, i + 1, room); room[s] += a[i]; if (ok) return true; } return false; }
+    static void p1986() { for (int t = 0; t < 300; t++) { int st = ri(5, 15); int[] a = ia(ri(1, 10), 1, st); long e = 0; for (int s = 1; s <= a.length; s++) { int[] room = new int[s]; Arrays.fill(room, st); if (fill1986(a, 0, room)) { e = s; break; } } same(e, Layer3Problems.lc1986MinimumNumberOfWorkSessionsToFinishTheTasks(copy(a), st), a, st); } }
+
+    // 1994 The Number of Good Subsets: every subset, its product checked for repeated primes
+    static void p1994() {
+        for (int t = 0; t < 200; t++) {
+            int[] a = ia(ri(1, 13), 1, 30); long e = 0;
+            for (int m = 1; m < (1 << a.length); m++) { long prod = 1; for (int i = 0; i < a.length; i++) if ((m >> i & 1) == 1) prod *= a[i]; if (prod == 1) continue; boolean ok = true; for (long p = 2; p <= 29; p++) if (prod % (p * p) == 0) ok = false; if (ok) e++; }
+            same(e % 1000000007L, Layer3Problems.lc1994TheNumberOfGoodSubsets(copy(a)), a);
+        }
+    }
+
+    // 1995 Count Special Quadruplets: every quadruple
+    static void p1995() { for (int t = 0; t < 300; t++) { int[] a = ia(ri(4, 14), 1, 10); long e = 0; int n = a.length; for (int i = 0; i < n; i++) for (int j = i + 1; j < n; j++) for (int k = j + 1; k < n; k++) for (int l = k + 1; l < n; l++) if (a[i] + a[j] + a[k] == a[l]) e++; same(e, Layer3Problems.lc1995CountSpecialQuadruplets(copy(a)), a); } }
+
+    // 2001 Number of Pairs of Interchangeable Rectangles: every pair, ratios compared by cross multiplication
+    static void p2001() { for (int t = 0; t < 300; t++) { int[][] r = grid(ri(1, 14), 2, 1, t % 2 == 0 ? 6 : 100000); long e = 0; for (int i = 0; i < r.length; i++) for (int j = i + 1; j < r.length; j++) if ((long) r[i][0] * r[j][1] == (long) r[j][0] * r[i][1]) e++; same(e, Layer3Problems.lc2001NumberOfPairsOfInterchangeableRectangles(copy(r)), r); } }
+
+    // 2002 Maximum Product of the Length of Two Palindromic Subsequences: every pair of disjoint picks
+    static void p2002() { for (int t = 0; t < 150; t++) { String s = rs(ri(2, 10), "abc"); int n = s.length(); int[] pl = new int[1 << n]; for (int m = 1; m < (1 << n); m++) { StringBuilder b = new StringBuilder(); for (int i = 0; i < n; i++) if ((m >> i & 1) == 1) b.append(s.charAt(i)); if (b.toString().equals(new StringBuilder(b).reverse().toString())) pl[m] = b.length(); } long e = 0; for (int a = 1; a < (1 << n); a++) for (int b = 1; b < (1 << n); b++) if ((a & b) == 0) e = Math.max(e, (long) pl[a] * pl[b]); same(e, Layer3Problems.lc2002MaximumProductOfTheLengthOfTwoPalindromicSubsequences(s), s); } }
+
+    // 2007 Find Original Array From Doubled Array: any answer must double back to the given row; empty only when no pairing works
+    static boolean pair2007(List<Integer> a) { if (a.isEmpty()) return true; int x = a.get(0); for (int j = 1; j < a.size(); j++) if (a.get(j) == 2 * x || x == 2 * a.get(j)) { List<Integer> r = new ArrayList<>(a); r.remove(j); r.remove(0); if (pair2007(r)) return true; } return false; }
+    static void p2007() {
+        for (int t = 0; t < 300; t++) {
+            int[] c = ia(ri(1, 8), 0, 8); if (t % 2 == 0) { c = ia(2 * ri(1, 4), 0, 6); for (int i = 0; i + 1 < c.length; i += 2) c[i + 1] = 2 * c[i]; shuffle(c); }
+            boolean can = c.length % 2 == 0 && pair2007(list(c)); int[] got = Layer3Problems.lc2007FindOriginalArrayFromDoubledArray(copy(c));
+            if (!can) same(0, got.length, "no original", c); else { List<Integer> both = new ArrayList<>(); for (int x : got) { both.add(x); both.add(2 * x); } same(sorted(list(c)), sorted(both), "doubles back", c, got); }
+        }
+    }
+
+    // 2014 Longest Subsequence Repeated k Times: every subsequence as a candidate, longest then largest
+    static void p2014() {
+        for (int t = 0; t < 150; t++) {
+            int k = ri(2, 4); String s = rs(ri(1, Math.min(12, 8 * k - 1)), "abc"); String e = "";
+            for (int m = 1; m < (1 << s.length()); m++) { StringBuilder b = new StringBuilder(); for (int i = 0; i < s.length(); i++) if ((m >> i & 1) == 1) b.append(s.charAt(i)); String c = b.toString(); if (c.length() < e.length() || (c.length() == e.length() && c.compareTo(e) <= 0)) continue; if (sub792(c.repeat(k), s)) e = c; }
+            same(e, Layer3Problems.lc2014LongestSubsequenceRepeatedKTimes(s, k), s, k);
+        }
+    }
+
+    // 2017 Grid Game: the first robot tries each turning column; the second robot then tries each of its own
+    static void p2017() {
+        for (int t = 0; t < 300; t++) {
+            int n = ri(1, 10); int[][] g = grid(2, n, 1, t % 2 == 0 ? 10 : 100000); long e = Long.MAX_VALUE;
+            for (int d = 0; d < n; d++) { int[][] h = copy(g); for (int c = 0; c <= d; c++) h[0][c] = 0; for (int c = d; c < n; c++) h[1][c] = 0; long b = 0; for (int d2 = 0; d2 < n; d2++) { long s = 0; for (int c = 0; c <= d2; c++) s += h[0][c]; for (int c = d2; c < n; c++) s += h[1][c]; b = Math.max(b, s); } e = Math.min(e, b); }
+            same(e, Layer3Problems.lc2017GridGame(copy(g)), g);
+        }
+    }
+
+    // 2029 Stone Game IX: play the game out with every move, remembering states
+    static Map<String, Boolean> memo2029 = new HashMap<>();
+    static boolean win2029(int c0, int c1, int c2, int sum, boolean alice) {          // true when Alice wins from here
+        if (c0 + c1 + c2 == 0) return false; String key = c0 + "," + c1 + "," + c2 + "," + sum + "," + alice; Boolean m = memo2029.get(key); if (m != null) return m;
+        boolean moverWins = false; boolean any = false; int[] c = {c0, c1, c2};
+        for (int r = 0; r < 3; r++) if (c[r] > 0) { int ns = (sum + r) % 3; if (ns == 0) continue; any = true; c[r]--; boolean aliceWins = win2029(c[0], c[1], c[2], ns, !alice); c[r]++; if (aliceWins == alice) moverWins = true; }
+        boolean res = any ? (moverWins == alice) : !alice;   // a player with only losing moves loses
+        memo2029.put(key, res); return res;
+    }
+    static void p2029() { for (int t = 0; t < 400; t++) { int[] a = ia(ri(1, 14), 1, 20); int[] c = new int[3]; for (int x : a) c[x % 3]++; same(win2029(c[0], c[1], c[2], 0, true), Layer3Problems.lc2029StoneGameIX(copy(a)), a); } }
+
+    // 2032 Two Out of Three: sets for each row
+    static void p2032() { for (int t = 0; t < 300; t++) { int[] a = ia(ri(1, 6), 1, 8), b = ia(ri(1, 6), 1, 8), c = ia(ri(1, 6), 1, 8); List<Integer> e = new ArrayList<>(); for (int v = 1; v <= 8; v++) { int k = (list(a).contains(v) ? 1 : 0) + (list(b).contains(v) ? 1 : 0) + (list(c).contains(v) ? 1 : 0); if (k >= 2) e.add(v); } same(e, Layer3Problems.lc2032TwoOutOfThree(copy(a), copy(b), copy(c)), a, b, c); } }
+
+    // 2034 Stock Price Fluctuation: a plain map from time to price, scanned on each ask
+    static void p2034() {
+        for (int t = 0; t < 200; t++) {
+            Layer3Problems.lc2034StockPrice sp = new Layer3Problems.lc2034StockPrice(); Map<Integer, Integer> m = new HashMap<>();
+            for (int step = 0; step < 40; step++) { if (m.isEmpty() || rb()) { int ts = ri(1, 8), p = ri(1, 20); sp.update(ts, p); m.put(ts, p); } else { int op = ri(0, 2); int e = op == 0 ? m.get(Collections.max(m.keySet())) : op == 1 ? Collections.max(m.values()) : Collections.min(m.values()); int got = op == 0 ? sp.current() : op == 1 ? sp.maximum() : sp.minimum(); same(e, got, op, m); } }
+        }
+    }
+
+    // 2048 Next Greater Numerically Balanced Number: count digits with a string for each number upward, with known answers
+    static boolean bal2048(int x) { String s = "" + x; for (char c : s.toCharArray()) { int d = c - '0', k = 0; for (char e : s.toCharArray()) if (e == c) k++; if (k != d) return false; } return true; }
+    static void p2048() {
+        for (int t = 0; t < 200; t++) { int n = t < 30 ? t : ri(0, 5000); int e = n + 1; while (!bal2048(e)) e++; same(e, Layer3Problems.lc2048NextGreaterNumericallyBalancedNumber(n), n); }
+        same(1224444, Layer3Problems.lc2048NextGreaterNumericallyBalancedNumber(1000000), "1000000");
+    }
+
+    // 2049 Count Nodes With the Highest Score: remove each node and measure the parts by search
+    static void p2049() {
+        for (int t = 0; t < 300; t++) {
+            int n = ri(2, 12); int[] par = new int[n]; par[0] = -1; int[] kids = new int[n]; for (int i = 1; i < n; i++) { int p; do p = ri(0, i - 1); while (kids[p] == 2); par[i] = p; kids[p]++; }
+            long best = -1; int cnt = 0;
+            for (int rm = 0; rm < n; rm++) { int[] comp = new int[n]; Arrays.fill(comp, -1); long score = 1; for (int s = 0; s < n; s++) if (s != rm && comp[s] < 0) { int size = 0; ArrayDeque<Integer> q = new ArrayDeque<>(); q.add(s); comp[s] = s; while (!q.isEmpty()) { int u = q.poll(); size++; for (int v = 0; v < n; v++) if (v != rm && comp[v] < 0 && (par[v] == u || par[u] == v)) { comp[v] = s; q.add(v); } } score *= size; } if (score > best) { best = score; cnt = 1; } else if (score == best) cnt++; }
+            same(cnt, Layer3Problems.lc2049CountNodesWithTheHighestScore(copy(par)), par);
+        }
+    }
+
+    // 2054 Two Best Non-Overlapping Events: every single event and every pair that do not touch
+    static void p2054() { for (int t = 0; t < 300; t++) { int[][] ev = new int[ri(1, 10)][]; for (int i = 0; i < ev.length; i++) { int s = ri(1, 20); ev[i] = new int[]{s, ri(s, 22), ri(1, 50)}; } long e = 0; for (int i = 0; i < ev.length; i++) { e = Math.max(e, ev[i][2]); for (int j = 0; j < ev.length; j++) if (ev[i][1] < ev[j][0]) e = Math.max(e, ev[i][2] + ev[j][2]); } same(e, Layer3Problems.lc2054TwoBestNonOverlappingEvents(copy(ev)), ev); } }
+
+    // 2055 Plates Between Candles: for each range find the outer candles and count between them
+    static void p2055() { for (int t = 0; t < 300; t++) { String s = rs(ri(1, 14), "*|*"); int[][] q = new int[ri(1, 6)][]; int[] e = new int[q.length]; for (int i = 0; i < q.length; i++) { int l = ri(0, s.length() - 1), r = ri(l, s.length() - 1); q[i] = new int[]{l, r}; int a = s.indexOf('|', l), b = s.lastIndexOf('|', r); if (a >= 0 && b >= 0 && a < b) for (int x = a; x <= b; x++) if (s.charAt(x) == '*') e[i]++; } same(e, Layer3Problems.lc2055PlatesBetweenCandles(s, copy(q)), s, q); } }
+
+    // 2081 Sum of k-Mirror Numbers: count upward, checking both bases with strings
+    static void p2081() {
+        for (int k = 2; k <= 9; k++) for (int n = 1; n <= 8; n++) { long sum = 0; int found = 0; for (long x = 1; found < n; x++) { String a = Long.toString(x), b = Long.toString(x, k); if (a.equals(new StringBuilder(a).reverse().toString()) && b.equals(new StringBuilder(b).reverse().toString())) { sum += x; found++; } } same(sum, Layer3Problems.lc2081SumOfKMirrorNumbers(k, n), k, n); }
+        same(20379000L, Layer3Problems.lc2081SumOfKMirrorNumbers(7, 17), "k 7, n 17");
+    }
+
+    // 2094 Finding 3-Digit Even Numbers: every choice of three different places
+    static void p2094() { for (int t = 0; t < 200; t++) { int[] d = ia(ri(3, 8), 0, 9); TreeSet<Integer> e = new TreeSet<>(); for (int i = 0; i < d.length; i++) for (int j = 0; j < d.length; j++) for (int k = 0; k < d.length; k++) if (i != j && j != k && i != k && d[i] != 0 && d[k] % 2 == 0) e.add(d[i] * 100 + d[j] * 10 + d[k]); same(new ArrayList<>(e), Layer3Problems.lc2094Finding3DigitEvenNumbers(copy(d)), d); } }
+
+    // 2122 Recover the Original Array: the answer, with its k, must give back the shuffled row
+    static void p2122() {
+        for (int t = 0; t < 300; t++) {
+            int n = ri(1, 6), k = ri(1, 5); int[] o = ia(n, 1, 20); int[] nums = new int[2 * n]; for (int i = 0; i < n; i++) { nums[2 * i] = o[i] - k; nums[2 * i + 1] = o[i] + k; } shuffle(nums);
+            int[] got = Layer3Problems.lc2122RecoverTheOriginalArray(copy(nums)); boolean ok = false;
+            if (got.length == n) for (int kk = 1; kk <= 40 && !ok; kk++) { List<Integer> b = new ArrayList<>(); for (int x : got) { b.add(x - kk); b.add(x + kk); } if (sorted(b).equals(sorted(list(nums)))) ok = true; }
+            check(ok, "gives back the row", nums, got);
+        }
+    }
+
+    // 2130 Maximum Twin Sum of a Linked List: pair the values from both ends
+    static void p2130() { for (int t = 0; t < 300; t++) { int[] a = ia(2 * ri(1, 7), 1, 100); long e = 0; for (int i = 0; i < a.length / 2; i++) e = Math.max(e, a[i] + a[a.length - 1 - i]); same(e, Layer3Problems.lc2130MaximumTwinSumOfALinkedList(node(a)), a); } }
+
     // ==== END PROBLEMS
 }

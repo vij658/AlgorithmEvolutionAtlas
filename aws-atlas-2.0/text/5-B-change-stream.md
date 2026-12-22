@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-21 21:59 CST -->
+<!-- V3 · 2026-12-21 22:45 CST -->
 # B-change-stream · Change stream
 
 Layer 5 · level 3 · lenses: rel, ops · keep or derive: KEEP
@@ -18,7 +18,7 @@ An orders database takes 2,000 writes a second, and an analytics warehouse must 
 - a reader may see a change twice, so it applies a change only if its sequence number is newer than the one it last applied for that key
 - moving a live database (DS-046) is a snapshot plus a replay of the stream from the snapshot's position
 
-**Cost.** The log keeps changes only for a limited time. Each reader's lag is a number to alarm on. Readers see each change at least once, never exactly once, so they must be idempotent.
+**Cost.** The log keeps changes only for a limited time. Each reader's lag is a number to alarm on. A reader that crashes or retries sees a change again, so processing is at least once even where the log holds each record once; readers must be idempotent.
 
 **Breaks when.** A reader falls further behind than the log keeps changes: the oldest ones are gone and it must start again from a snapshot. So does a reader slower than the writer. Applying 1,500 of 2,000 changes a second, a reader falls 500 a second behind; after 10 minutes 300,000 changes wait, 200 s of work even if writes stopped.
 
@@ -28,7 +28,7 @@ An orders database takes 2,000 writes a second, and an analytics warehouse must 
 
 **Logic** (holds on any cloud, whatever the vendor). Two writes to two systems cannot be made one step from outside, but one write that the store itself also logs can.
 
-**Fact** (AWS, dated). DynamoDB's option for strongly consistent reads does not apply to its streams, F008, as of 2026-12-21.
+**Fact** (AWS, dated). F617: The DynamoDB guide says a stream records each create, update and delete of an item in near real time, with the item's key and, by choice, its old and new images. Each record appears exactly once and records for one item follow the order of its changes, but there is no order across a partition. Records live 24 hours, and a write that changes nothing adds no record.
 
 **Story** `[label: documented]` `[src: src-databus-2013, src-ddb-streams-2014]`. LinkedIn built Databus in 2005 to capture committed changes from its databases, in commit order, for systems such as a search index, and open-sourced it in 2013 (F612). AWS announced DynamoDB Streams in November 2014 as an ordered record of item changes kept for 24 hours (F616).
 

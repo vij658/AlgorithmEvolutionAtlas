@@ -1,4 +1,4 @@
-<!-- V3 · 2026-12-21 22:34 CST -->
+<!-- V4 · 2026-12-21 22:45 CST -->
 # B-content-dedup · Content-addressed storage
 
 Layer 1 · level 2 · lenses: cost, perf · keep or derive: KEEP
@@ -34,7 +34,7 @@ A file sync service (DS-010) has a million users, and each of them keeps the sam
 
 ## On AWS
 
-Pointers only: Amazon S3 (an object key can be the hash of the object; look up the checksums it can compute on upload) and Amazon DynamoDB (one place to keep the count of users per chunk).
+Pointers only: Amazon S3 (an object key can be the hash of the object; look up the checksums it can compute on upload) and Amazon DynamoDB (one place to keep the count of users per chunk). Amazon FSx for Windows File Server (F459) reaches a similar saving another way: a background job removes duplicate portions after the files are written, with no content names.
 
 ## In numbers
 

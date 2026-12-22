@@ -1,4 +1,4 @@
-<!-- V5 · 2026-12-21 23:00 CST -->
+<!-- V6 · 2026-12-21 23:10 CST -->
 # B-location-index · Location index
 
 Layer 4 · level 5 · lenses: perf · keep or derive: KEEP
@@ -28,13 +28,13 @@ Ride matching (DS-012) has 300,000 drivers reporting a position every 4 seconds:
 
 **Logic** (holds on any cloud, whatever the vendor). Interleaving bits maps two dimensions onto one line that mostly keeps neighbours together; "mostly" is why you read the surrounding cells and then filter by true distance.
 
-**Fact** (AWS, dated). none yet.
+**Fact** (AWS, dated). F466: An AWS Compute Blog article on geohashing says a geohash names a rectangular grid cell whose length sets its precision, and a search radius usually overlaps several cells; its diagram shows nine, the target cell and its eight neighbours. The query takes every pin in those cells and keeps those inside the radius. It gives no length for a given radius.
 
 **Story** `[label: documented]` `[src: src-uber-h3-2018]`. In 2018 Uber described H3, a grid it built and open-sourced to bucket its millions of daily location events into cells, for uses such as weighing supply against demand for surge pricing (F610). It chose hexagons because a hexagon's centre is equally far from every neighbour; H3 has 16 resolutions and gives each cell a 64-bit index (F611).
 
 ## On AWS
 
-Pointers only: Amazon OpenSearch Service (geo-point fields and distance queries) and Amazon DynamoDB (a cell code as the partition key, with the neighbour cells read in parallel).
+Pointers only: Amazon OpenSearch Service (geo-point fields and distance queries) and Amazon DynamoDB (a cell code as the partition key, with the neighbour cells read in parallel). F466 draws the same nine-cell search.
 
 ## In numbers
 

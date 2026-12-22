@@ -1,6 +1,18 @@
-# V2 · 2026-12-21 18:17 CST
+# V4 · 2026-12-21 18:45 CST
 axiom_id,class,checks,status
 Q03,Q03Little,12000,ok
 D05,D05Quorum,149,ok
 Q05,Q05Q06Availability,53,ok
 Q06,Q05Q06Availability,53,ok
+Q01,Q01Units,6601,ok
+Q02,Q02Distance,23968,ok
+Q04,Q04Queue,15,ok
+Q07,Q07FanOut,145,ok
+Q08,Q08SpeedUp,24158,ok
+D01,D01Failures,170,ok
+D02,D02Silence,199,ok
+D03,D03Clocks,5809956,ok
+D04,D04SameOrder,43264,ok
+D06,D06Partition,9218,ok
+D07,D07Idempotency,500004,ok
+D08,D08Hashing,22,ok

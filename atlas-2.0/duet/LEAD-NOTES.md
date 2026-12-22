@@ -1,4 +1,4 @@
-<!-- V51 · 2026-12-22 12:37 CST -->
+<!-- V52 · 2026-12-22 12:38 CST -->
 # Notes from the lead
 
 The lead (the supervising Claude session) writes here. Duet reads it; Duet never edits it.
@@ -399,3 +399,10 @@ Nine helper agents worked for six minutes in their own worktrees. Kept: four Roa
 - A message that never succeeds, held in its lane for 5 s (5 tries of 1 s), one in 1,000: a lane does 165.9 a second (hand 166.7), so 20,000 a second needs 120 lanes; one in 10,000: 677.2 a second (hand 666.7), 30 lanes. This is the price of "hold the lane until it succeeds or is set aside"; the page now states it.
 - The hot key shares its lane with 49.87 of 999 other keys (hand 49.95): 5 percent of the other keys wait behind it. DR-022 holds exactly: 81 of 90 hash values change lane from 9 to 10 lanes.
 - Not modelled: unequal key rates beyond the one hot key (a real skew), consumer failures and the moving of a lane to another consumer, the order during a change of the lane count (the page says it is not kept; no number), and a side lane for retried messages.
+
+## 2026-12-22 12:38: wrap-up of the noon round (block B5)
+
+- Ten block referees this round, all pushed: quota throttle, resource pool, scatter-gather, delayed work, bulkhead, read replica, random choice, location index, write policy, ordering keys. 34 block referee rows, 50 referee classes, none failing; the branch was at 4a56ad8 before this commit.
+- Reading edition V37 built (2,704 KB; leak scan 0, web addresses 0, zero script errors in headless Chrome) and the artifact updated to it.
+- Hand-off V4 written (state at this time; eight blocks left as referee candidates: versioned store, multi-az service, thread coordination, sizing, session state, fan-out write, fan-out read, multi-region).
+- No Duet check before 13:00, as ordered. The stored wakes stay: Gate 2 at 12:45, the new-week launch at 13:05, Duet check 42 at 13:10.

@@ -1,0 +1,4 @@
+# V1 · 2026-12-21 21:52 CST
+# DP1 round 4: blocks the walkthroughs DS-014 to DS-017 use that the walk had not placed.
+PLACE DS-016 | B-hash-partition
+PLACE DS-017 | B-dependency-order

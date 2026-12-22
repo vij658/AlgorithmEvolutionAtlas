@@ -1,0 +1,4 @@
+# V1 · 2026-12-21 21:54 CST
+# DP1 round 5: blocks the walkthroughs DS-018 to DS-021 use that the walk had not placed.
+PLACE DS-018 | B-ranked-index
+PLACE DS-021 | B-inverted-index

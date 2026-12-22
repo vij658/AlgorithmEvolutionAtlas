@@ -1,0 +1,4 @@
+# V1 · 2026-12-21 21:50 CST
+# DP1 round 3: blocks the walkthroughs DS-010 to DS-013 use that the walk had not placed.
+PLACE DS-010 | B-content-dedup
+PLACE DS-012 | B-location-index,B-conditional-write

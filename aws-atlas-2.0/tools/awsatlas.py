@@ -1,4 +1,4 @@
-# V5 · 2026-12-21 21:53 CST
+# V6 · 2026-12-22 04:36 CST
 """AWS Atlas command line. Run from inside aws-atlas-2.0 with: python3 -I tools/awsatlas.py COMMAND
 
   check            validate every data file (must print CHECK PASSED)
@@ -76,10 +76,11 @@ def cmd_status():
 
 
 def cmd_referee():
-    """Compile every class in referee/, run the ones listed in INDEX.csv, write the real checks and status back."""
+    """Compile every class in referee/, run the ones listed in INDEX.csv (axioms) and INDEX-blocks.csv (blocks), write the real checks and status back."""
     import shutil
     import tempfile
     idx = rows('../referee/INDEX.csv')
+    bidx = rows('../referee/INDEX-blocks.csv')
     src = sorted((d.ROOT / 'referee').glob('*.java'))
     out = pathlib.Path(tempfile.mkdtemp(prefix='awsref-'))
     try:
@@ -88,7 +89,7 @@ def cmd_referee():
             print('COMPILE FAILED\n' + p.stderr)
             return 1
         result = {}
-        for c in sorted({r['class'] for r in idx}):
+        for c in sorted({r['class'] for r in idx + bidx}):
             r = subprocess.run(['java', '-cp', str(out), c], capture_output=True, text=True, timeout=300)
             line = (r.stdout.strip().splitlines() or [''])[0]
             m = re.match(r'OK (\S+) checks=(\d+)$', line)
@@ -96,10 +97,12 @@ def cmd_referee():
             print('%-24s %s' % (c, line or (r.stderr.strip()[:200] or 'no output')))
     finally:
         shutil.rmtree(out, ignore_errors=True)
-    for r in idx:
+    for r in idx + bidx:
         st, n = result[r['class']]
         r['status'], r['checks'] = st, str(n)
     d.save('INDEX.csv', ['axiom_id', 'class', 'checks', 'status'], idx, folder=d.ROOT / 'referee')
+    if bidx:
+        d.save('INDEX-blocks.csv', ['block_id', 'class', 'checks', 'status'], bidx, folder=d.ROOT / 'referee')
     bad = [c for c, (st, _) in result.items() if st != 'ok']
     print('REFEREES: %d classes, %d failing' % (len(result), len(bad)))
     return 1 if bad else 0

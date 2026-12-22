@@ -1,4 +1,4 @@
-<!-- V5 · 2026-12-21 22:31 CST -->
+<!-- V6 · 2026-12-22 04:49 CST -->
 # B-circuit-breaker · Circuit breaker
 
 Layer 6 · level 2 · lenses: rel · keep or derive: DERIVE
@@ -41,4 +41,4 @@ DR-149: workers tied up by a failing dependency = rate × timeout = 2,000 × 1 =
 
 ## Referee
 
-Q03Little checks the rate times time rule behind the number of workers tied up. D01Failures weights every failure pattern of small fleets exactly and simulates a fleet of 1000, to show that some machine failing is the normal case (D01).
+BkCircuitBreaker plays the rule against 2,000 calls a second to a failing dependency. Without a breaker 2,000 workers stay tied up; with one, the failure share reaches half 5.5 s in, and after that only the trial calls (at most 3) hold workers. Good calls are refused until the next trial, up to cooldown + timeout = 31 s after recovery. A fleet of 1,000 breakers that opened together sends all its trial calls in one second, and under 12 percent of them in any second with up to 50 percent added to each cooldown. Q03Little checks the rate times time rule behind the number of workers tied up. D01Failures weights every failure pattern of small fleets exactly and simulates a fleet of 1000, to show that some machine failing is the normal case (D01).

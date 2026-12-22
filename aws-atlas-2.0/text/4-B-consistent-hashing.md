@@ -1,4 +1,4 @@
-<!-- V6 · 2026-12-21 23:00 CST -->
+<!-- V7 · 2026-12-22 04:49 CST -->
 # B-consistent-hashing · Consistent hashing
 
 Layer 4 · level 4 · lenses: perf, rel · keep or derive: KEEP
@@ -43,4 +43,4 @@ More drills: DR-097.
 
 ## Referee
 
-D08Hashing sends a million keys to buckets with two hash functions, evenly and with a skewed mix, and checks that hashing spreads keys but not one hot key (D08).
+BkConsistentHashing places 100,000 keys on a ring and plays the rule. When a store joins, keys move only to it and none moves between old stores: about 1 key in n + 1 moves, where placing by key mod n moves most of them. When a store leaves, only its own keys move, spread over the others. With one point each, the largest of 10 shares comes out near 2.9 times the average; with 100 points each the spread of the shares is near 10 percent; a store with twice the points takes about twice the share. D08Hashing sends a million keys to buckets with two hash functions, evenly and with a skewed mix, and checks that hashing spreads keys but not one hot key (D08).

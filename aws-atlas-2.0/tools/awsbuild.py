@@ -1,4 +1,4 @@
-# V11 · 2026-12-22 04:15 CST
+# V12 · 2026-12-22 04:36 CST
 """awsbuild.py: the reading edition of AWS Atlas 2.0 as one full-width page, axioms first and then every layer.
 
   python3 -I tools/awsbuild.py                 write build/aws-atlas-reading-edition_<date>_V<n>.html (n counts up)
@@ -80,6 +80,7 @@ def load():
             c.dblocks.setdefault(r['problem_id'], []).append(r['block_id'])
     idx = d.load('../referee/INDEX.csv', optional=True) or []
     c.referee = {r['axiom_id']: r for r in idx}
+    c.blockref = {r['block_id']: r for r in (d.load('../referee/INDEX-blocks.csv', optional=True) or [])}
     c.axcode = {}
     for k in c.ax:
         p = d.DATA / 'axiom-code' / (k + '.java')
@@ -386,6 +387,10 @@ def block_box(c, b):
             body.append('<div class="nums"><h5>In numbers</h5>%s%s</div>' % (md_html(c, s['In numbers']), extra))
         if s.get('Referee'):
             body.append('<div class="refl"><h5>Referee</h5>%s</div>' % md_html(c, s['Referee']))
+        rfb = c.blockref.get(bid)
+        if rfb and (ROOT / 'referee' / (rfb['class'] + '.java')).exists():
+            code = '\n'.join((ROOT / 'referee' / (rfb['class'] + '.java')).read_text(encoding='utf-8').splitlines()[1:]).strip('\n')
+            body.append(code_box('The referee: %s' % rfb['class'], code, '%s checks · %s' % (rfb['checks'], rfb['status']), fixed=False))
     else:
         body.append('<p class="ask">%s</p>' % esc(b['note']))
         body.append('<p class="todo">The page for this block is not written yet.</p>')

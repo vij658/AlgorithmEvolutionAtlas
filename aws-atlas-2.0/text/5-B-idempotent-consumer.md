@@ -1,4 +1,4 @@
-<!-- V6 · 2026-12-22 00:01 CST -->
+<!-- V7 · 2026-12-22 04:49 CST -->
 # B-idempotent-consumer · Idempotent consumer
 
 Layer 5 · level 2 · lenses: rel · keep or derive: KEEP
@@ -41,4 +41,4 @@ DR-140: duplicate charges a day = 2,000 × 0.001 × 86,400 = 172,800. DR-141: id
 
 ## Referee
 
-D07Idempotency lets clients retry payments through a lossy channel with a server that can crash after applying, and checks that the effect stays single only when the record is stored with the effect (D07).
+BkIdempotentConsumer runs five handlers through crashes and late copies; only an id stored with the effect in one write, or a set-a-value operation, comes out exact. D07Idempotency checks the axiom beneath it with retried payments over a lossy channel (D07).

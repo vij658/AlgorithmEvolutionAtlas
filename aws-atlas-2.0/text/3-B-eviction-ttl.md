@@ -1,4 +1,4 @@
-<!-- V6 · 2026-12-22 03:30 CST -->
+<!-- V7 · 2026-12-22 04:49 CST -->
 # B-eviction-ttl · Eviction and lifetime
 
 Layer 3 · level 4 · lenses: perf · keep or derive: DERIVE
@@ -41,4 +41,4 @@ DR-115: store reads a second from refresh = hot keys ÷ TTL = 1,000 ÷ 60 = 16.7
 
 ## Referee
 
-Q01Units counts one seeded event log three ways and checks that the totals agree exactly (Q01); the sums above follow that rule.
+BkEvictionTtl checks a cache against a plain list model, LRU against LFU on a moving working set and on one scan, and the refresh bound of 1,000 ÷ 60 = 16.7 reads a second, with and without jitter on the lifetimes. Q01Units counts one seeded event log three ways and checks that the totals agree exactly (Q01); the sums above follow that rule.

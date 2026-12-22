@@ -1,4 +1,4 @@
-# V4 · 2026-12-21 20:07 CST
+# V5 · 2026-12-22 04:36 CST
 """The checks for the AWS Atlas data. run() prints every ERROR and WARN and returns the number of errors."""
 import datetime
 import pathlib
@@ -210,6 +210,32 @@ def check_axioms_full(ax, facts):
             err('referee/INDEX.csv ' + k, 'unknown axiom')
         if not (d.ROOT / 'referee' / (ref['class'] + '.java')).exists():
             err('referee/INDEX.csv ' + k, 'referee/%s.java does not exist' % ref['class'])
+
+
+def check_block_referees(blocks):
+    """referee/INDEX-blocks.csv: one row per block that has a Java referee (a rule that code can decide)."""
+    idx = d.load('../referee/INDEX-blocks.csv', optional=True) or []
+    cols_ok('referee/INDEX-blocks.csv', idx, ['block_id', 'class', 'checks', 'status'])
+    seen = set()
+    for r in idx:
+        k = r['block_id']
+        w = 'referee/INDEX-blocks.csv ' + k
+        if k in seen:
+            err(w, 'listed twice')
+        seen.add(k)
+        if k not in blocks:
+            err(w, 'unknown block')
+            continue
+        if not (d.ROOT / 'referee' / (r['class'] + '.java')).exists():
+            err(w, 'referee/%s.java does not exist' % r['class'])
+        if r['status'] != 'ok':
+            err(w, 'status is %r; run python3 -I tools/awsatlas.py referee until it says ok' % r['status'])
+        page = d.ROOT / 'text' / ('%s-%s.md' % (blocks[k]['layer'], k))
+        if page.exists():
+            body = page.read_text(encoding='utf-8')
+            ref_part = body.split('\n## Referee', 1)[-1] if '\n## Referee' in body else ''
+            if r['class'] not in ref_part:
+                err(w, 'the Referee part of %s must name the class %s' % (page.name, r['class']))
 
 
 def levels_of(blocks, ax):
@@ -696,6 +722,7 @@ def run(quiet=False):
     check_axiom_pages(ax, src)
     check_axioms_full(ax, facts)
     blocks, lev = check_blocks(ax, lenses)
+    check_block_referees(blocks)
     check_layer_stories(blocks)
     ids = check_problems(ax, blocks)
     check_placements(ids, blocks)

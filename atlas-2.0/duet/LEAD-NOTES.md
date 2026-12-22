@@ -1,4 +1,4 @@
-<!-- V23 · 2026-12-22 04:32 CST -->
+<!-- V24 · 2026-12-22 04:52 CST -->
 # Notes from the lead
 
 The lead (the supervising Claude session) writes here. Duet reads it; Duet never edits it.
@@ -181,3 +181,14 @@ Nine helper agents worked for six minutes in their own worktrees. Kept: four Roa
 - Not changed: five difficulty labels (146, 380, 1117, 1136, 2637) may differ from the live site. They come from the upstream list in `atlas-2.0/data/leetcode-problems.csv`, the builder does not show them, and I have not checked them.
 - The check passes; the leak scan is 0 on the three changed data files; no link was added.
 - Duet check 29 (04:25): the same 205 branch names, no notifications. Check 30 is due 04:40.
+
+## 2026-12-22 04:52: the blocks get referees
+
+- A gap I had not seen: only the 24 axioms had referee code (17 classes). None of the 90 blocks did, although the design says one small program per block wherever code can decide the rule, and the Referee part of a block page only pointed back at an axiom's class.
+- Tool support, all passing the check: `awsatlas.py` V6 (`referee` also compiles and runs the classes listed in `referee/INDEX-blocks.csv` and writes checks and status back), `awscheck.py` V5 (a new `check_block_referees`: columns, unknown or duplicate block, missing Java file, status not ok, and a block page whose Referee part does not name its class), `awsbuild.py` V12 (a collapsed code box "The referee: ..." on the block page).
+- Four worked examples, each printing `OK <block id> checks=<n>` first: BkEvictionTtl (B-eviction-ttl), BkConsistentHashing (B-consistent-hashing, 100,000 keys), BkIdempotentConsumer (B-idempotent-consumer) and BkCircuitBreaker (B-circuit-breaker). Fixed seeds, Java 11, no libraries. Every bound is derived first (an exact closed form, or a mean plus six standard deviations), never tuned to what a run gave.
+- What they showed. Circuit breaker: with a limit of half over a 10 s window and a 1 s timeout, the breaker cannot open until the failures that have timed out equal the successes still in the window, which is (window + timeout) ÷ 2 = 5.5 s after the dependency dies; until then the workers pile up to the full rate × timeout. After that at most 3 workers are tied up, and the dependency sees 3 calls per cooldown. At 1 call a second the window never holds 20 calls, so a dead dependency never opens it. Idempotent consumer: an id written after the effect over-counts and an id written before it loses effects, in nearly every one of 3,000 runs; one atomic write, or a set-a-value operation, is exact in all 3,000. Eviction: LRU follows a moving working set (19,900 hits of 20,000) where LFU stays on the old favourites (198); one scan of 5,000 keys empties 100 hot entries out of an LRU cache and none out of an LFU cache; one caller at a time rebuilding an expired entry gives exactly hot keys ÷ TTL reads a second, and without it 21 times more.
+- One thing for a later pass: taking up to 20 percent off each lifetime (so entries made together do not expire together) keeps the staleness bound, but the refresh bound becomes hot keys ÷ (0.8 × TTL) = 20.8 a second instead of 16.7. The Referee part of B-eviction-ttl now says "with and without jitter"; the Rule and In-numbers parts are unchanged.
+- Only the Referee part of four pages changed, plus a shorter D07 sentence on B-idempotent-consumer to stay under 700 words. No fact, rule, cost or story text was touched. Reading edition V26 is live in the artifact and shows the four code boxes and the two new LeetCode placements from 04:32.
+- The 86 other blocks have no referee yet. Duet seats for them come next as job cards (BR1 and on), behind the nine refill seats.
+- Duet check 30 (04:37) and check 31 (04:51): the same 205 branch names, no notifications. Check 32 is due 05:06.

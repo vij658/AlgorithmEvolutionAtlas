@@ -1,0 +1,44 @@
+<!-- V1 · 2026-12-21 20:22 CST -->
+# B-global-routing · Routing users to a Region
+
+Layer 7 · level 4 · lenses: perf, rel · keep or derive: DERIVE
+
+## The pressure
+
+A user 16,000 km from the only Region pays for the distance on every round trip: 2 × 16,000 ÷ 200,000 = 0.16 s, and a request that needs three round trips takes about half a second before any work is done. A second Region 1,000 km away costs 2 × 1,000 ÷ 200,000 = 10 ms per round trip. And when a Region fails, users must be moved, quickly.
+
+## The block
+
+**Picture.** A switchboard with a live list of which offices are open. It connects each caller to the nearest open one and reconnects them when one closes.
+
+**Rule.**
+- send each user to the nearest healthy Region, by measured latency or by location
+- a health check decides what is healthy; fail it three times in a row, 10 s apart, and the Region is dropped after 30 s
+- DNS answers are cached for their time to live (TTL), so users keep going to the old answer for up to the TTL after the answer changes: time to move ≈ detection + TTL = 30 + 60 = 90 s
+- a front door with fixed addresses, behind which the route changes, does not wait for caches
+
+**Cost.** Health checks cost something, and the second Region must run. To take over from a failed one it must hold enough room: two Regions each at 60 percent of capacity face 120 percent when one fails, so each must stay at 50 percent or lower.
+
+**Breaks when.** The health check tests the wrong thing: a port that is open while the application is broken says healthy, and a check on a shared dependency fails in every Region at once, so all are dropped. A flapping check also moves users back and forth.
+
+**Unlocks.** B-multi-region.
+
+## Logic, Fact and Story
+
+**Logic** (holds on any cloud, whatever the vendor). Distance sets a floor on latency (Q02), and failover is a race between how fast you notice and how long old answers live in caches.
+
+**Fact** (AWS, dated). none yet.
+
+**Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
+
+## On AWS
+
+Pointers only: Amazon Route 53 (routing policies and health checks) and AWS Global Accelerator (fixed addresses that lead to healthy endpoints). Look up the failover time each one documents.
+
+## In numbers
+
+proposed: time to move = 3 checks × 10 s + a TTL of 60 s = 90 s; round trip = 2 × distance ÷ speed in fibre = 2 × 16,000 ÷ 200,000 = 0.16 s.
+
+## Referee
+
+none: cited. The page rests on Q02, which has no checker class yet.

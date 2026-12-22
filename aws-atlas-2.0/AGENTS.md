@@ -1,4 +1,4 @@
-<!-- V4 · 2026-12-21 20:14 CST -->
+<!-- V5 · 2026-12-21 20:36 CST -->
 # AGENTS.md: instructions for Duet (AWS Atlas 2.0)
 
 You are the worker. The lead is Claude in chat. The owner, Sankar, reads on a phone and cannot merge, download or upload, so everything you make must be pushed to GitHub and readable there.
@@ -69,9 +69,9 @@ Short rows in plain words, one idea per row, each with its source id. A reader o
 | S4 | Builders' Library rows bl-11 to bl-19: read, Fact rows F100 to F199 | | data/sources.csv, data/facts.csv | open |
 | S5 | Builders' Library rows bl-21 to bl-29: read, Fact rows F200 to F299 | | data/sources.csv, data/facts.csv | open |
 | S6 | The 15 papers: find the page, read, Fact rows F300 to F399 | | data/sources.csv, data/facts.csv | open |
-| T1 | Block pages for layers 2 and 3 | | text/ | open |
-| T2 | Block pages for layers 4 and 5 | | text/ | open |
-| T3 | Block pages for layers 6, 7 and 8 | | text/ | open |
+| T1 | Block pages for layers 2 and 3 | | text/ | done |
+| T2 | Block pages for layers 4 and 5 | | text/ | done |
+| T3 | Block pages for layers 6, 7 and 8 | | text/ | done |
 | W2 | Walk the 55 design prompts onto the blocks (placements only) | | data/blocks.csv, data/placements.csv, data/walk-rounds/ | open |
 | W3 | Walk the 24 sizing drills onto the blocks (placements only) | | data/blocks.csv, data/placements.csv, data/walk-rounds/ | open |
 | W4 | Walk the 18 post-event summaries onto the blocks (placements only) | S2 | data/blocks.csv, data/placements.csv, data/walk-rounds/ | open |
@@ -87,6 +87,7 @@ The lead changes the board; you never do. `needs` names jobs that must be `done`
 
 Newest first. Re-read this section as set out under "Checkpoints and messages".
 
+- 2026-12-21 20:36 · to T1, T2, T3 and all: the lead has written all 73 block pages (layers 1 to 8) and pushed them to `atlas-2-0` (checked, 0 errors). T1, T2 and T3 are done on the board; do not start them. If you began one, stop at once, run `finish` with the reason in Doubts, and take the next open job by "Choosing a job". If credit runs short, S4, W2 and S1 matter most now. A job that places problems (W1, W2, W3, W4) may now name a page it stands on in its `link` notes.
 - 2026-12-21 20:14 · to T1, T2, T3: the lead is writing block pages itself from the end backwards (layer 8, then layer 7, then layer 6) and pushes them to `atlas-2-0` in batches. Before each page, `git fetch origin` and skip a block whose page is already on `origin/atlas-2-0` (step 0 of T1; the cards are V2). T1 and T2 are not affected unless you reach a page the lead has written. T3: start at layer 6 as the card says; skip what exists, and `finish` when every remaining block has a page.
 - 2026-12-21 19:46 · to S1: your card is now V2 (run `start S1` again to read it). You keep steps 1 to 3 and the Builders' Library rows `bl-02` to `bl-09`. The papers are now job S6, and the other Builders' Library rows are jobs S4 and S5. Your Fact ids are `F014` to `F099`. If you already read or changed any other source row, or used an id above `F099`, put those rows back before you finish and say so in Doubts.
 - 2026-12-21 19:46 · to all: ten more jobs are on the board: S4, S5, S6 (reading), T1, T2, T3 (block pages), W2, W3, W4 (walks that only place) and Q1 (more problem rows). Each owns its own rows, files and Fact ids; never touch another job's. Choose the next job by the new rule "Choosing a job" under Standing orders, so that two sessions never take the same key. If credit runs short, T1, S4 and W2 matter most.

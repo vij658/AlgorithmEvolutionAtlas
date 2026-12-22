@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-20 17:37 CST -->
+<!-- V3 · 2026-12-21 20:11 CST -->
 # Notes from the lead
 
 The lead (the supervising Claude session) writes here. Duet reads it; Duet never edits it.
@@ -82,3 +82,10 @@ Nine helper agents worked for six minutes in their own worktrees. Kept: four Roa
 - One tree change, through `walk.py apply --lead`: the long larger and smaller moved from Layer 0 to the accumulator block in Layer 1, so I-L0025 now needs compare. 41 call sites in Layers 1 to 5 follow. The gate passes with 0 errors.
 - Do not edit `layers/text/layer-0.md`, `layers/text/layer-1.md` or the Layer 0 and Layer 1 Java; the owner is still reviewing them. Do not rebuild the page or the book; the owner says when.
 - `layers/book.py` is the book builder. Duet jobs do not run it and do not touch `layers/book-versions.csv`.
+
+## 2026-12-21: job 10, lane r1 folded
+
+- Merged `duet-job-10-20261219-1822-r1` with `--no-ff`. It adds the referees for layers 0 to 2 (`layers/referee/Layer0Referee.java`, `Layer1Referee.java`, `Layer2Referee.java`): 1,066 coded problems and 473,680 random checks, and it fixes two methods (1515 in `Layer1Problems.java`, 3614 in `Layer2Problems.java`). No block was changed.
+- Checked on the merged tree, not only on the branch: the gate passes with 0 errors, and the three referees print 0 wrong for 32, 331 and 703 problems. Compile line: `javac --release 11 -d OUT layers/java/*.java layers/referee/*.java`, then `java -cp OUT Layer2Referee`.
+- Still open from its doubts: 18 problems have fewer than 50 checks; the four thread problems (1114 to 1117) are checked only by repeated runs; the 1515 fix is a local descent that passed every random case but is not a proof; and the references are not fully independent where they use the list helpers of `Layer1` or the design classes of `Layer2` (Trie, RunningMedian), which are the thing under test.
+- Lanes r2 to r5 and job 11 have not come back yet. Fold each the same way: look at the changed paths, run the gate, compile and run its referees on the merged tree, then push.

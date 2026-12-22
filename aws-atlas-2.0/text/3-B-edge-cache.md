@@ -1,0 +1,44 @@
+<!-- V1 · 2026-12-21 20:34 CST -->
+# B-edge-cache · Edge cache
+
+Layer 3 · level 4 · lenses: perf, cost · keep or derive: DERIVE
+
+## The pressure
+
+A user 16,000 km from the origin pays 2 × 16,000 ÷ 200,000 = 0.16 s for every round trip (Q02), and a page that needs three takes about half a second before anything is shown. No tuning of the origin removes that. The only cure is to have the answer nearby. A copy 1,000 km away costs 10 ms a trip.
+
+## The block
+
+**Picture.** Newsagents all over the country that each keep today's paper. Readers buy at the corner shop, and the printing works only supplies the shops.
+
+**Rule.**
+- a name lookup (B-dns) sends the user to a nearby cache location
+- the location returns a stored response if it is still fresh by the response's own lifetime; if not, it fetches from the origin, stores, and returns
+- the origin sees only the misses: at 20,000 requests a second and a 95 percent hit rate, 20,000 × 0.05 = 1,000 a second reach it
+- to change a stored object either wait for its lifetime, ask all locations to drop it, or, best, give each new version a new name, so nothing needs removing
+
+**Cost.** Staleness for the length of the lifetime, an invalidation that is slow and may be billed, and the risk of storing what must not be shared.
+
+**Breaks when.** A response meant for one user is stored and served to others, which leaks it. Or the cache key leaves out something that changes the response, such as language or device, and one version is shown to everybody.
+
+**Unlocks.** Nothing stands on it in the tree yet.
+
+## Logic, Fact and Story
+
+**Logic** (holds on any cloud, whatever the vendor). Distance is a floor on latency (Q02), so the only way to go below it is to move the data closer. A cache at the edge is cache-aside with the cache placed by geography.
+
+**Fact** (AWS, dated). none yet.
+
+**Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
+
+## On AWS
+
+Pointers only: Amazon CloudFront. Look up how it keys its cache, how long it keeps objects by default, and how invalidation is billed.
+
+## In numbers
+
+proposed: round trip = 2 × 16,000 ÷ 200,000 = 0.16 s; at 1,000 km 2 × 1,000 ÷ 200,000 = 0.01 s; origin load = 20,000 × (1 − 0.95) = 1,000 a second.
+
+## Referee
+
+none: cited. The page rests on Q02, which has no checker class yet.

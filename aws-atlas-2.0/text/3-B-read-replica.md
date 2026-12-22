@@ -1,0 +1,44 @@
+<!-- V1 · 2026-12-21 20:34 CST -->
+# B-read-replica · Read replica
+
+Layer 3 · level 3 · lenses: perf, rel · keep or derive: KEEP
+
+## The pressure
+
+A database takes 10,000 reads and 500 writes a second, and reads are 95 percent of the work. One machine is at its limit. Copies that follow the primary can share the reads; writes still go to one place, the serial part (Q08). The copies are never quite current, because they apply the primary's changes a moment after it does.
+
+## The block
+
+**Picture.** Photocopies of the master ledger placed in other offices. Looking something up is quick and local; each copy is as old as the last courier delivery.
+
+**Rule.**
+- the primary takes all writes and ships its log; each replica applies the same operations in the same order (D04), so it ends equal, a little later
+- read capacity grows with the copies: three replicas make four machines, so 10,000 reads become 2,500 each; write capacity does not grow
+- a read from a replica can be old by the lag; a user who writes and reads back at once may not see the write, so send that user to the primary for a short while
+- if the primary waits until a majority of copies hold each change before it answers (D05), a replica chosen from that majority has every acknowledged write when it is promoted
+
+**Cost.** Each replica costs a machine. A replica that cannot apply changes as fast as they come falls further behind without limit (Q04). Promoting a replica that has not seen the last changes loses them: a lag of 0.5 s at 500 writes a second is up to 250 writes.
+
+**Breaks when.** A program needs its own latest write, or needs two reads to agree and they hit different replicas. Or a failover promotes the most lagging copy.
+
+**Unlocks.** B-multi-region copies data to another Region in the same way, with a longer lag.
+
+## Logic, Fact and Story
+
+**Logic** (holds on any cloud, whatever the vendor). Copies that apply the same changes in the same order end equal, but not at the same time (D04). A replica trades freshness for capacity, and the lag is the price.
+
+**Fact** (AWS, dated). none yet.
+
+**Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
+
+## On AWS
+
+Pointers only: Amazon RDS read replicas and Amazon Aurora replicas. Look up how each reports its lag, and whether replicas share storage with the primary.
+
+## In numbers
+
+proposed: reads per machine = 10,000 ÷ 4 = 2,500; writes lost on promotion = write rate × lag = 500 × 0.5 = 250.
+
+## Referee
+
+D05Quorum checks the overlap that makes a majority-acknowledged write survive a change of primary.

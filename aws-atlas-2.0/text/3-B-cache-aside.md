@@ -1,0 +1,44 @@
+<!-- V1 · 2026-12-21 20:34 CST -->
+# B-cache-aside · Cache-aside
+
+Layer 3 · level 3 · lenses: perf · keep or derive: KEEP
+
+## The pressure
+
+A hundred popular records are read 10,000 times a second and each read of the store takes 10 ms. Memory in the same zone answers in about a millisecond (Q02 keeps it from being zero). The popular part of the data is small enough to hold in memory; the rest is not. The question is how to hold it without two copies drifting apart (D04).
+
+## The block
+
+**Picture.** A desk beside the filing cabinet. The papers you use most sit on the desk. If one is not there you fetch it from the cabinet and leave a copy on the desk for next time.
+
+**Rule.**
+- read: look in the cache; on a hit return it; on a miss read the store, put the value in the cache with a lifetime, and return it
+- write: update the store, then delete the cache entry, so the next read fills it afresh
+- mean time = hit share × cache time + miss share × store time: at a 95 percent hit rate with 1 ms and 10 ms that is 0.95 × 1 + 0.05 × 10 = 1.45 ms
+- the store sees only the misses: 10,000 × (1 − 0.95) = 500 reads a second (DR-018)
+
+**Cost.** Memory, one more part in the path (Q05), and staleness: the cache may hold an old value until it is deleted or expires.
+
+**Breaks when.** The hit rate is low, as when a million keys are read evenly and the cache holds ten thousand: about one read in a hundred is a hit. Or the cache is lost and the store takes 10,000 reads a second instead of 500, twenty times its usual load; B-stampede-guard exists for that day.
+
+**Unlocks.** B-eviction-ttl, B-stampede-guard, B-edge-cache, B-write-policy, B-session-state and B-fan-out-write.
+
+## Logic, Fact and Story
+
+**Logic** (holds on any cloud, whatever the vendor). A copy near the use turns a slow read into a fast one, at the price of a second place where the truth can be out of date. Everything that follows is about how stale is acceptable and how to keep it so.
+
+**Fact** (AWS, dated). none yet.
+
+**Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
+
+## On AWS
+
+Pointers only: Amazon ElastiCache (an in-memory store you manage the use of) and DAX (a cache built for DynamoDB). Look up how each treats a miss and an expiry.
+
+## In numbers
+
+DR-018: database reads left after a cache = 10,000 × (1 − 0.95) = 500 a second.
+
+## Referee
+
+none: cited. The page rests on Q02 and D04, which have no checker class yet.

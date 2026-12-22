@@ -1,4 +1,4 @@
-<!-- V3 · 2026-12-21 21:12 CST -->
+<!-- V4 · 2026-12-22 00:14 CST -->
 # B-secondary-index · Secondary index
 
 Layer 4 · level 4 · lenses: perf · keep or derive: DERIVE
@@ -29,7 +29,7 @@ Orders are spread over stores by order id. Now someone asks for all the orders o
 
 **Fact** (AWS, dated). F008: strongly consistent reads, which return the latest data and cost twice an eventually consistent read, are not available on global secondary indexes or on streams.
 
-**Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
+**Story** `[label: documented]` `[src: src-vogels-gsi-2013]`. DynamoDB lived this problem in public. Until late 2013 its queries could use only the primary key, plus local indexes inside one partition; for any other attribute a developer kept a separate index table and handled its consistency, or ran scatter-gather queries that slowed as data grew (F993). The global secondary index was the answer: a second key over the whole table, kept by the service, with its capacity tuned on its own (F993).
 
 ## On AWS
 

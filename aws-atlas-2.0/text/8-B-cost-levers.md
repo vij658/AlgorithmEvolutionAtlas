@@ -1,4 +1,4 @@
-<!-- V5 · 2026-12-21 22:09 CST -->
+<!-- V6 · 2026-12-22 00:14 CST -->
 # B-cost-levers · Cost levers
 
 Layer 8 · level 2 · lenses: cost, sus · keep or derive: DERIVE
@@ -29,7 +29,7 @@ The bill from B-metered-bill has several lines, and with made-up prices two of t
 
 **Fact** (AWS, dated). F019: The pricing whitepaper names three basic drivers of AWS cost: compute, storage and outbound data transfer. In most cases inbound transfer and transfer between AWS services in the same Region cost nothing, with exceptions to check. Prices go stale fastest, so this page holds none; the prices above are invented. F711: Savings Plans trade a 1- or 3-year commitment to spend a set amount per hour for a lower rate. The guide states up to 66 percent off for Compute Savings Plans, which follow usage across Regions, instance families and operating systems and also cover Fargate and Lambda, and up to 72 percent off for EC2 Instance Savings Plans, which are tied to one instance family in one Region. F732: The S3 guide sets minimum storage periods: 30 days for Standard-IA and One Zone-IA, 90 days for Glacier Instant Retrieval and Glacier Flexible Retrieval, 180 days for Glacier Deep Archive, and none for Standard, Intelligent-Tiering and Express One Zone. The infrequent-access and Instant Retrieval classes bill at least 128 KB per object and charge per GB retrieved; the two colder Glacier classes add 40 KB of metadata per object and need a restore before reading.
 
-**Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
+**Story** `[label: documented]` `[src: src-vogels-spot-2009]`. Vogels's 2009 launch post for Spot Instances lays out three ways to buy EC2: on demand by the hour, reserved for a one- or three-year payment, and spot at a changing price for work that can be stopped and restarted (F996, F997).
 
 ## On AWS
 

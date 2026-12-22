@@ -1,4 +1,4 @@
-<!-- V4 · 2026-12-21 21:14 CST -->
+<!-- V5 · 2026-12-22 00:14 CST -->
 # B-delayed-work · Delayed and scheduled work
 
 Layer 5 · level 2 · lenses: ops · keep or derive: DERIVE
@@ -29,7 +29,7 @@ Close an unpaid order after 30 minutes. Send a reminder in a day. Run the report
 
 **Fact** (AWS, dated). F103: Amazon adds jitter to backoff and to periodic timers and delayed work, and prefers a fixed per-host jitter value to a fresh random one so that overload repeats in a pattern that can be diagnosed.
 
-**Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
+**Story** `[label: documented]` `[src: src-sqs-delay-blog-2011]`. SQS gained delay queues and message timers, so that a message stays hidden for a set time after it is posted, the same delay for a whole queue or its own delay for each message; the announcement's own example spaces four messages one minute apart (F994).
 
 ## On AWS
 

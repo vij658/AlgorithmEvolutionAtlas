@@ -1,4 +1,4 @@
-<!-- V3 · 2026-12-21 20:46 CST -->
+<!-- V4 · 2026-12-22 00:14 CST -->
 # B-encryption-keys · Encryption and key management
 
 Layer 8 · level 2 · lenses: sec · keep or derive: KEEP
@@ -29,7 +29,7 @@ The store holds 10,000,000 objects of 1 MB each: 10 TB. If a disk, a backup or a
 
 **Fact** (AWS, dated). F003: the customer is responsible for security in the cloud, which depends on the services chosen, for example guest systems, applications, firewalls and their own data. The fact does not name keys; guarding the keys is one way the customer meets that duty for the data.
 
-**Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
+**Story** `[label: documented]` `[src: src-kms-blog-2014]`. AWS's 2014 post introducing its Key Management Service describes the state before it: server-side encryption in S3, EBS, Redshift and RDS used master keys that AWS itself generated, stored and managed, and customers had no central place to manage their own. KMS added one, with keys created, rotated, enabled and disabled on request, defined per service, application type or data classification, and every use logged (F995).
 
 ## On AWS
 

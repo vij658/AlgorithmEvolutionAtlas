@@ -1,4 +1,4 @@
-<!-- V3 · 2026-12-21 23:00 CST -->
+<!-- V4 · 2026-12-22 00:14 CST -->
 # B-prefix-index · Prefix index
 
 Layer 3 · level 3 · lenses: perf · keep or derive: KEEP
@@ -29,7 +29,7 @@ A search box offers names as the user types. With 10,000,000 names in a record s
 
 **Fact** (AWS, dated). F452: In S3 a prefix is a string at the start of an object key, of any length up to the 1,024-byte key limit. Prefixes organise keys the way directories do, but the guide says they are not directories. A listing by prefix returns only the keys that begin with it, and a delimiter such as a slash rolls up keys that share a further common prefix into one summary entry.
 
-**Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
+**Story** `[label: documented]` `[src: src-rfc1519-1993]`. The Internet met the same need in 1993. Routing tables were growing beyond what software, hardware and people could manage, and RFC 1519 answered by giving addresses meaning through a shared prefix: a provider holds a block, its customers take addresses from inside it, and one route covers them all, with routers picking the longest match (F991, F992).
 
 ## On AWS
 

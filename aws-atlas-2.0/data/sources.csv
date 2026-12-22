@@ -1,4 +1,4 @@
-# V35 · 2026-12-22 00:12 CST
+# V36 · 2026-12-22 00:14 CST
 source_id,kind,title,by,year,url,checked,as_of
 src-az-whitepaper,aws-official,AWS Fault Isolation Boundaries whitepaper: Availability Zones,AWS,,https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/availability-zones.html,yes,2026-12-15
 src-fault-iso-cp,aws-official,AWS Fault Isolation Boundaries whitepaper: Control planes and data planes,AWS,,https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/control-planes-and-data-planes.html,yes,2026-12-17
@@ -186,3 +186,8 @@ src-ebs-preview-2008,case-study,"Block to the Future: persistent storage for EC2
 src-vogels-ebs-2008,case-study,Amazon EBS - Elastic Block Store has launched (All Things Distributed),Werner Vogels,2008,https://allthingsdistributed.com/2008/08/amazon_ebs_elastic_block_store.html,yes,2026-12-22
 src-rfc1918-1996,paper,RFC 1918: Address Allocation for Private Internets,"Rekhter, Moskowitz, Karrenberg, de Groot and Lear",1996,https://www.rfc-editor.org/rfc/rfc1918,yes,2026-12-22
 src-rds-proxy-ga-2020,case-study,"Amazon RDS Proxy for scalable serverless applications, now generally available (AWS News Blog)",AWS,2020,https://aws.amazon.com/blogs/aws/amazon-rds-proxy-now-generally-available,yes,2026-12-22
+src-rfc1519-1993,paper,RFC 1519: Classless Inter-Domain Routing (CIDR): an Address Assignment and Aggregation Strategy,"Fuller, Li, Yu and Varadhan",1993,https://www.rfc-editor.org/rfc/rfc1519.html,yes,2026-12-22
+src-vogels-gsi-2013,case-study,"Taking DynamoDB beyond key-value: now with faster, more flexible, more powerful query capabilities (All Things Distributed)",Werner Vogels,2013,https://www.allthingsdistributed.com/2013/12/dynamodb-global-secondary-indexes.html,yes,2026-12-22
+src-sqs-delay-blog-2011,case-study,"Amazon Simple Queue Service: batch operations, delay queue, and message timers (AWS News Blog)",AWS,2011,https://aws.amazon.com/blogs/aws/amazon-simple-queue-service-batch-operations-delay-queue-and-message-timers,yes,2026-12-22
+src-kms-blog-2014,case-study,New: AWS Key Management Service (AWS News Blog),AWS,2014,https://aws.amazon.com/blogs/aws/new-key-management-service/,yes,2026-12-22
+src-vogels-spot-2009,case-study,Expanding the cloud: Amazon EC2 Spot Instances (All Things Distributed),Werner Vogels,2009,https://www.allthingsdistributed.com/2009/12/amazon_ec2_spot_instances.html,yes,2026-12-22

@@ -1,5 +1,5 @@
-<!-- V6 · 2026-12-22 00:03 CST -->
-Owner's $493 save point reached at 00:02 CST (first pushed after 24 of 33 pages).
+<!-- V7 · 2026-12-22 00:04 CST -->
+Owner's $493 save point reached at 00:02 CST (checkpoint pushed then after 24 of 33 pages; all 33 read since).
 # AD3: second reader for the design walkthroughs DS-068 to DS-100
 
 Each page read, every worked number recomputed with python3 -c, each block's use held against the Rule on its block page. Fact lines were not checked (other seats do that). No page was changed.
@@ -36,5 +36,8 @@ Each page read, every worked number recomputed with python3 -c, each block's use
 | DS-095 | 10: 2,000 at the peak, 1,000 from two, 6 and 2 machines, 400 MB of sessions, 10,000 requests to a dead server, 4 at full load, 6 over three zones, 2.7 percent a minute, 1.11 growth | misuse | Step 5 sets the autoscaling floor at one server per zone, but the B-autoscaling rule asks for a floor of at least two per zone; every number recomputes | python3 -c "import math; print(math.ceil(2000/350), math.ceil(400/350), 200000*2/1e6, 2000/6*30, 4*3/2, (2000/400)**(1/60)-1, 1.027**4)" gives 6, 2, 0.4, 10000.0, 6.0, 0.0272, 1.112 |
 | DS-096 | 11: 16.7 a second, 9.2 and 172.5 and 5.8 in flight, 10,000 waiting, 1,440 orders a day, 1,440,000 ids, 83 workers, 2,880 tries, 60,000 in an hour | ok | none | python3 -c "print(1000/60, 16.67*0.55, 16.67*10.35, 16.67*0.35, 16.67*600, 1000*60*24*0.001, 1000*60*24, 16.67*5, 86400/30, 1000*60)" gives 16.67, 9.17, 172.5, 5.83, 10002, 1440.0, 1440000, 83.4, 2880.0, 60000 |
 | DS-097 | 11: 83 percent, 5.9 times, 50 ms, 4,000 reads and 40 percent per copy, 1,600 and 800 misses, 2.4 ms, 16.7 refreshes, 1,000 callers, 3 percent of the primary | ok | none | python3 -c "print(8300/10000, 1/(1-0.83), 10/(1-0.8), 8000/2/10000, 8000*0.2, 0.8*1+0.2*8, 1000/60, 500*2, 300/10000)" gives 0.83, 5.88, 50.0, 0.4, 1600.0, 2.4, 16.67, 1000, 0.03 |
+| DS-098 | 12: 30,000 writes, 25,000 s or 6.9 hours, 43.2 million on a nightly copy, 27 times the 15 minutes, chain 13.5 minutes, 7,700 a month or 38.5 percent, 6,500 and 1,200 for a pilot light, 90 s to move users, 500 writes lost | ok | none (25,000 s is 27.8 times 900 s, so "27 times" is a rounding, not an error) | python3 -c "print(500*60, 5e6/200/3600, 500*86400, 25000/900, 3+2+2+5+1.5, 6000+1200+500, 7700/20000, 7700-6500, 30+60)" gives 30000, 6.94, 43200000, 27.8, 13.5, 7700, 0.385, 1200, 90 |
+| DS-099 | 4: 57.9 and 174 MB a second, 150 TB a month, 6,750 dollars a month | ok | none | python3 -c "print(5e6/86400, 3*5e6/86400, 5*30, 150000*0.045)" gives 57.87, 173.6, 150, 6750.0 |
+| DS-100 | 6: 160 ms round trip, 11,400 shared and 7,600 personal reads, 1,900 a Region, 1.4 ms, 190 reads a copy | ok | none | python3 -c "print(2*16000/200, 0.6*19000, 0.4*19000, 7600/4, 0.9*1+0.1*5, 1900*0.1)" gives 160.0, 11400.0, 7600.0, 1900.0, 1.4, 190.0 |
 
-counts: ok 27, fix 1, misuse 1, weak 1, unread 0
+counts: ok 30, fix 1, misuse 1, weak 1, unread 0

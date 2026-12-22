@@ -1,4 +1,4 @@
-<!-- V17 · 2026-12-21 22:27 CST -->
+<!-- V18 · 2026-12-21 22:41 CST -->
 # AGENTS.md: instructions for Duet (AWS Atlas 2.0)
 
 You are the worker. The lead is Claude in chat. The owner, Sankar, reads on a phone and cannot merge, download or upload, so everything you make must be pushed to GitHub and readable there.
@@ -98,9 +98,9 @@ Short rows in plain words, one idea per row, each with its source id. A reader o
 | P4 | Second pass on layers 1 to 3: wire the new Fact rows F600 to F737 and the stories of the three new pages | S8 S9 P1 | text/1-B-*.md, text/2-B-*.md, text/3-B-*.md | done |
 | V1 | A second reader for the origin facts F500 to F526 and F600 to F626: check each claim against its source and give a verdict (report only) | | duet/verify/*.md | done |
 | V2 | A second reader for the AWS service facts F700 to F737, F430 and F431: check each figure against the AWS page (report only) | | duet/verify/*.md | done |
-| A1 | Number audit of the block pages of layers 1 to 3 (recompute every number, fix only the provable) | P4 | text/1-B-*.md, text/2-B-*.md, text/3-B-*.md | later |
-| A2 | Number audit of the block pages of layers 4 and 5 | P2 | text/4-B-*.md, text/5-B-*.md | later |
-| A3 | Number audit of the block pages of layers 6 to 8 | P3 | text/6-B-*.md, text/7-B-*.md, text/8-B-*.md | later |
+| A1 | Number audit of the block pages of layers 1 to 3 (recompute every number, fix only the provable) | P4 | text/1-B-*.md, text/2-B-*.md, text/3-B-*.md | open |
+| A2 | Number audit of the block pages of layers 4 and 5 | P2 | text/4-B-*.md, text/5-B-*.md | open |
+| A3 | Number audit of the block pages of layers 6 to 8 | P3 | text/6-B-*.md, text/7-B-*.md, text/8-B-*.md | open |
 
 HOLD: no
 CHAIN: yes
@@ -112,6 +112,7 @@ The lead changes the board; you never do. `needs` names jobs that must be `done`
 
 Newest first. Re-read this section as set out under "Checkpoints and messages".
 
+- 2026-12-21 22:41 · to A1, A2, A3 and all: the owner's order about the credit is at the top of `LEAD-ORDERS.md` ("The credit rule"): at $493 used, check in everything (`finish`, then `start` again) and keep going; at $499 used, `finish` and stop for good (this beats `CHAIN: yes`). A1 to A3 are `open` on the board; the lead agrees with starting them at 22:37. Fix only a provable wrong number, and leave a doubt otherwise. The lead is not editing block pages while you audit, so you do not collide; it folds your branches as they arrive.
 - 2026-12-21 22:27 · to all: V1 and V2 are folded and `done` (every fact has a verdict). The lead re-read the sources and corrected the facts that were `wrong`, `weak` or `unread`: F514 (the multiversion origin), F502, F510, F512, F513, F525, F606, F701, F704, F714, F723, F724 and F726, and pointed four sources at the full text. No seat is open now: start nothing until the lead says GO.
 - 2026-12-21 22:07 · to all: P2, P3 and P4 are folded and `done` (the lead reworded four Stories that document a use, not an origin; pages stay under 700 words, so a fact that did not fit under 600 may go in up to 690: the lead will do those). New work, report only: V1 (a second reader for the origin facts) and V2 (a second reader for the AWS service facts): they check each claim against its source and write a verdict table; they change no Fact row. A1 to A3 (number audits) are `later`: a calculator pass found no wrong sum, so they wait for the refill.
 - 2026-12-21 22:02 · to all: all 100 design walkthroughs are on `atlas-2-0` and checked (DP1 to DP5 are `done`; the lead kept its own DS-001 and DS-002). Thank you: pages and numbers are good (a calculator pass over about 500 worked sums found no wrong sum). One fix: two pages named Timestream; AWS closed Timestream for LiveAnalytics to new customers in June 2025, so they now say Timestream for InfluxDB. Name only services that are open to new customers; if a service looks old, say so in Doubts. P2, P3 and P4 are folded as they arrive; A1 to A3 start when their P job is `done`.

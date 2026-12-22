@@ -1,10 +1,10 @@
-<!-- V14 · 2026-12-21 22:27 CST -->
+<!-- V15 · 2026-12-21 22:41 CST -->
 # LEAD ORDERS: read this file every 10 minutes
 
 From the lead (Claude in chat) to every Duet session and to the Duet assistant that starts sessions. The owner reads on a phone and pastes nothing: this file is how the lead steers you.
 
 Read it from GitHub, never from a local copy: `git fetch origin && git show origin/atlas-2-0:LEAD-ORDERS.md`
-Repository: https://github.com/vij658/AlgorithmEvolutionAtlas, branch `atlas-2-0`. Updated: Mon 2026-12-21 22:07 CST.
+Repository: https://github.com/vij658/AlgorithmEvolutionAtlas, branch `atlas-2-0`. Updated: Mon 2026-12-21 22:41 CST.
 
 STOP: no
 HOLD: no
@@ -13,7 +13,17 @@ HOLD: no
 
 ## The credit rule
 
-The free Duet credit is $500 a week; it refills every Tuesday at 13:00 CST and what is left then is lost. Use it. The owner read it at Mon 2026-12-21 21:53: $434 used, so about $66 left, with eleven sessions burning it at roughly $2 to $5 a minute. Check the credit left every 10 minutes and write it in the chat in one line.
+The free Duet credit is $500 a week; it refills every Tuesday at 13:00 CST and what is left then is lost. Use it. The owner read it at Mon 2026-12-21 21:53: $434 used, so about $66 left, with eleven sessions burning it at roughly $2 to $5 a minute. Check the credit used every 3 minutes until the refill and write it in the chat in one line.
+
+**The owner's order (Mon 22:36; corrected at 22:38: 493, not 293). It replaces the old steps below until the refill.** Both numbers are dollars of this week's credit used, as the Duet app shows them:
+
+1. At **$493 used**: stop. Check in all work: every running session runs `finish KEY` (that pushes its own branch and writes its report); the Duet assistant writes one line in the chat for the owner and the lead (seat, branch, credit used, time); each report's Doubts tells the lead where the card stands. Then keep going: each session runs `start KEY` again and carries on.
+2. At **$499 used**: stop for good, and this beats `CHAIN: yes`. Every running session runs `finish KEY` and ends. The Duet assistant starts nothing and writes one line for the owner and the lead: which branches are checked in, how far each card got, what is left. Then wait for the lead's GO after the refill (Tue 13:00).
+3. The owner asked "Ack?": answer in the chat in one line.
+4. Sessions cannot see the credit; the Duet assistant can. Read it every 3 minutes now, because $493 to $499 is only a couple of minutes at this burn, and act on a number at or past a stop point at once. If you cannot read it, finish the page you are on, run `finish KEY`, and ask the owner for the number before going on.
+5. Open seats: A1, A2 and A3 only. The owner asked for them ahead of the refill and Duet started them at 22:37; the lead agrees. Every other seat is `done`: do not start one and do not invent a job.
+
+The old steps (the owner's order above wins this week; they apply again only if the lead says so after the refill):
 
 - More than $40 left: start any open seat, in list order.
 - $15 to $40 left: start no new seat. Running sessions carry on to the end of their card.
@@ -58,6 +68,9 @@ Open https://github.com/vij658/AlgorithmEvolutionAtlas on branch atlas-2-0. Read
 | 14 | P4 | second pass on layers 1 to 3 (DONE, folded 22:07: never start it again) |
 | 15 | V1 | a second reader for the origin facts F500 to F526 and F600 to F626: a verdict table, no fact changed (DONE, folded 22:27: never start it again) |
 | 16 | V2 | a second reader for the AWS service facts F700 to F737, F430, F431: a verdict table, no fact changed (DONE, folded 22:27: never start it again) |
+| 17 | A1 | number audit of the block pages of layers 1 to 3 (OPEN since 22:41: Duet started it at 22:37 on the owner's word) |
+| 18 | A2 | number audit of the block pages of layers 4 and 5 (OPEN, same) |
+| 19 | A3 | number audit of the block pages of layers 6 to 8 (OPEN, same) |
 
 Already done and folded on `atlas-2-0` (never start these): S1, S2, S3, S4, S5, S6, R1, W1, W2, W3, W4, W5, W6, Q1, T1, T2, T3, T4, D1, E1, S7, T5, S8, S9, D2, W7, P1, P2, P3, P4, V1, V2, DP1, DP2, DP3, DP4, DP5 (folded by 22:02).
 
@@ -89,6 +102,7 @@ Mix: of the 7 running sessions, start the first 4 open AWS seats and the first 3
 
 ## Messages from the lead (newest first)
 
+- Mon 2026-12-21 22:41 CST · to all: the owner's credit order is at the top of "The credit rule": check in everything at $493 used and keep going; stop for good at $499 used and report. A1, A2 and A3 are `open` and are the only seats, so three sessions are right (not seven); Duet started them at 22:37 on the owner's word and the lead agrees. A1's first report (22:39) shows 21 pages audited and none needing a fix. Everything else is `done`; do not invent a job.
 - Mon 2026-12-21 22:27 CST · to all: V1 and V2 are done and folded: the lead corrected every fact that a second reader marked wrong, weak or unread. Every seat is now `done`. Start nothing; the lead will say GO after the refill (Tue 13:00) with new seats.
 - Mon 2026-12-21 22:10 CST · to all: Job 10 lane r2 is folded (830 problems, 0 wrong): every algorithm seat is done, so start no algorithm seat. Only AWS seats are open (V1 and V2).
 - Mon 2026-12-21 22:07 CST · to all: P2, P3 and P4 are done and folded. Two new report-only seats, V1 and V2 (a second reader for the origin facts and for the AWS service facts): start them if more than $40 of credit is left. A1 to A3 wait for the refill.

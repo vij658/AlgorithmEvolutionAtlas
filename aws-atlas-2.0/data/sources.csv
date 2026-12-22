@@ -1,4 +1,4 @@
-# V1 · 2026-12-21 18:11 CST
+# V2 · 2026-12-21 20:01 CST
 source_id,kind,title,by,year,url,checked,as_of
 src-az-whitepaper,aws-official,AWS Fault Isolation Boundaries whitepaper: Availability Zones,AWS,,https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/availability-zones.html,yes,2026-12-15
 src-fault-iso-cp,aws-official,AWS Fault Isolation Boundaries whitepaper: Control planes and data planes,AWS,,https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/control-planes-and-data-planes.html,yes,2026-12-17
@@ -46,7 +46,7 @@ bl-17,aws-official,Avoiding insurmountable queue backlogs,AWS,,https://builder.a
 bl-18,aws-official,Avoiding overload in distributed systems by putting the smaller service in control,AWS,,https://builder.aws.com/content/3EukISjbJAGNdrxjKaN6RG0wlHG/avoiding-overload-in-distributed-systems-by-putting-the-smaller-service-in-control,listed,2026-12-11
 bl-19,aws-official,Ensuring rollback safety during deployments,AWS,,https://builder.aws.com/content/3F04j2yRAAMBuPSPs50xwXZqg01/ensuring-rollback-safety-during-deployments,listed,2026-12-11
 bl-20,aws-official,Amazon's approach to high-availability deployment,AWS,,https://builder.aws.com/content/3F087SyGBr7uIRtrGQDJC6trKA8/amazons-approach-to-high-availability-deployment,listed,2026-12-11
-bl-21,aws-official,"Automating safe, hands-off deployments",AWS,,https://builder.aws.com/content/3ErTKQOTKc5NIw031UePBPxTQ6I/automating-safe-hands-off-deployments,listed,2026-12-11
+bl-21,aws-official,"Automating safe, hands-off deployments",AWS,,https://builder.aws.com/content/3ErTKQOTKc5NIw031UePBPxTQ6I/automating-safe-hands-off-deployments,yes,2026-12-21
 bl-22,aws-official,Hands-off: Automating continuous delivery pipelines at Amazon,AWS,,https://builder.aws.com/content/3Ev3Nho3q1Cs04EZUVB1ckhNJWL/hands-off-automating-continuous-delivery-pipelines-at-amazon,listed,2026-12-11
 bl-23,aws-official,Amazon's approach to automated software and systems testing,AWS,,https://builder.aws.com/content/3F07fTC9nQCkhqCTP5vIzgyOcIH/amazons-approach-to-automated-software-and-systems-testing,listed,2026-12-11
 bl-24,aws-official,Amazon's approach to security during development,AWS,,https://builder.aws.com/content/3F07JXrYkwtKDhPgoUbI0UAA0Zf/amazons-approach-to-security-during-development,listed,2026-12-11

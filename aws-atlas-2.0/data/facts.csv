@@ -1,4 +1,4 @@
-# V1 · 2026-12-21 18:11 CST
+# V2 · 2026-12-21 20:01 CST
 fact_id,claim,source_id,as_of,recheck,status,axiom,note
 F001,"An Availability Zone is one or more discrete data centres with independent power, networking and connectivity inside a Region. Zones are placed up to about 100 km apart to avoid shared-fate failures such as utility power loss or floods, share no generators or cooling, are fed from different substations, and receive updates at separate times.",src-az-whitepaper,2026-12-15,2027-06-30,ok,M01,
 F002,S3 Standard is designed for 99.999999999 percent durability and 99.99 percent availability of objects over a year. Most storage classes keep data across at least three Availability Zones in a Region; the One Zone-IA class keeps it in a single zone.,src-s3-durability,2026-12-16,2027-06-30,ok,M02,Design targets as the page states them.
@@ -13,3 +13,5 @@ F010,"The associate exam guide has four content domains weighted 30, 26, 24 and 
 F011,"AWS lists 18 post-event summaries on one page, from April 2011 to October 2025.",src-aws-pes,2026-12-21,2027-03-31,ok,,A count: recheck sooner.
 F012,The Builders Library list page shows 30 articles and does not say whether the list is complete.,src-builders-library,2026-12-11,2027-03-31,ok,,A count: recheck sooner.
 F013,AWS says it operates over 100 Availability Zones within multiple Regions worldwide.,src-az-whitepaper,2026-12-15,2027-03-31,ok,M01,A count: recheck sooner.
+F200,"Amazon deploys a change to one box first, then to production in waves of growing size; early waves touch one Availability Zone or cell at a time in a Region, which limits the blast radius of a bad change.",bl-21,2026-12-21,2027-06-21,ok,M01,
+F201,"Between deployment steps the pipeline waits a bake time and watches for slow-burning problems; it rolls back on its own to the last deployed version when high-severity alarms fire, so no developer has to watch.",bl-21,2026-12-21,2027-06-21,ok,,

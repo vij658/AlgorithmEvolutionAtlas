@@ -1,4 +1,4 @@
-# V1 · 2026-12-21 18:13 CST
+# V4 · 2026-12-21 20:05 CST
 problem_id,lc_id,title,slug,difficulty,premium,mechanism,pressure,algo_block,status
 LC-0023,23,Merge k Sorted Lists,merge-k-sorted-lists,Hard,no,merge sorted runs into one,4,I-A0130,seed
 LC-0146,146,LRU Cache,lru-cache,Hard,no,evict the least recently used entry,3,I-A0901,seed
@@ -97,3 +97,43 @@ LC-3822,3822,Design Order Management System,design-order-management-system,Mediu
 LC-3829,3829,Design Ride Sharing System,design-ride-sharing-system,Medium,no,,,I-W0006,seed
 LC-3885,3885,Design Event Manager,design-event-manager,Medium,no,,,I-A0654,seed
 LC-4080,4080,Design Bus Seat Booking System,design-bus-seat-booking-system,Medium,no,,,I-A0654,seed
+LC-0281,281,Zigzag Iterator,zigzag-iterator,Medium,yes,alternate between input lists in turn,2,I-W0006,seed-title
+LC-0284,284,Peeking Iterator,peeking-iterator,Medium,no,look one item ahead in a stream without consuming it,5,,seed
+LC-0352,352,Data Stream as Disjoint Intervals,data-stream-as-disjoint-intervals,Hard,no,merge arriving values into a sorted set of intervals,5,,seed
+LC-0358,358,Rearrange String k Distance Apart,rearrange-string-k-distance-apart,Hard,yes,keep equal items at least k apart,5,,seed-title
+LC-0382,382,Linked List Random Node,linked-list-random-node,Medium,no,reservoir sample one item from a stream of unknown length,5,I-A0942,seed
+LC-0710,710,Random Pick with Blacklist,random-pick-with-blacklist,Hard,no,remap excluded ids so random picks stay uniform,4,,seed
+LC-0715,715,Range Module,range-module,Hard,no,track covered ranges as ranges are added and removed,4,,seed
+LC-0900,900,RLE Iterator,rle-iterator,Medium,no,consume a run-length encoded stream without expanding it,5,,seed
+LC-1094,1094,Car Pooling,car-pooling,Medium,no,sweep pickup and drop-off events to check capacity at every moment,1,I-A0028,seed
+LC-1136,1136,Parallel Courses,parallel-courses,Hard,yes,dependency levels give the fewest parallel rounds,5,I-A0305,seed-title
+LC-1203,1203,Sort Items by Groups Respecting Dependencies,sort-items-by-groups-respecting-dependencies,Hard,no,order tasks inside groups and the groups by their dependencies,5,,seed
+LC-1229,1229,Meeting Scheduler,meeting-scheduler,Medium,yes,find the earliest common free slot,1,,seed-title
+LC-1352,1352,Product of the Last K Numbers,product-of-the-last-k-numbers,Medium,no,"running products of the last k values, reset on zero",5,,seed
+LC-1429,1429,First Unique Number,first-unique-number,Medium,yes,queue of unique values plus counts,5,,seed-title
+LC-1606,1606,Find Servers That Handled Most Number of Requests,find-servers-that-handled-most-number-of-requests,Hard,no,give each request to the next free server around a ring,2,,seed
+LC-1801,1801,Number of Orders in the Backlog,number-of-orders-in-the-backlog,Medium,no,match buy and sell heaps and keep the unmatched backlog,5,,seed
+LC-1825,1825,Finding MK Average,finding-mk-average,Hard,no,trimmed mean of the last m values as the stream moves,5,,seed
+LC-1882,1882,Process Tasks Using Servers,process-tasks-using-servers,Medium,no,free and busy server heaps assign each arriving task,2,,seed
+LC-1942,1942,The Number of the Smallest Unoccupied Chair,the-number-of-the-smallest-unoccupied-chair,Medium,no,seat each arrival in the lowest freed chair,1,,seed
+LC-1993,1993,Operations on Tree,operations-on-tree,Medium,no,lock a node only when no ancestor or descendant holds a lock,7,,seed
+LC-2034,2034,Stock Price Fluctuation,stock-price-fluctuation,Medium,no,latest timestamp wins and corrections replace earlier prices,5,,seed
+LC-2043,2043,Simple Bank System,simple-bank-system,Medium,no,check both accounts and the balance before each transfer,7,I-L0043,seed
+LC-2102,2102,Sequentially Ordinal Rank Tracker,sequentially-ordinal-rank-tracker,Hard,no,two heaps track the next best item as items arrive,5,,seed
+LC-2276,2276,Count Integers in Intervals,count-integers-in-intervals,Hard,no,merge added intervals and keep a running covered count,4,,seed
+LC-2336,2336,Smallest Number in Infinite Set,smallest-number-in-infinite-set,Medium,no,hand out the smallest free number and take returned ones back,1,,seed
+LC-2365,2365,Task Scheduler II,task-scheduler-ii,Medium,no,each task type waits out a cooldown before it runs again,2,,seed
+LC-2402,2402,Meeting Rooms III,meeting-rooms-iii,Hard,no,assign the lowest free room and delay meetings when all are busy,2,,seed
+LC-2424,2424,Longest Uploaded Prefix,longest-uploaded-prefix,Medium,no,track the longest run of chunks received without a gap,5,,seed
+LC-2526,2526,Find Consecutive Integers from a Data Stream,find-consecutive-integers-from-a-data-stream,Medium,no,count the current run of matching values in a stream,5,,seed
+LC-2622,2622,Cache With Time Limit,cache-with-time-limit,Medium,no,each entry carries its expiry; count only live keys,3,,seed
+LC-2623,2623,Memoize,memoize,Medium,no,cache results by their arguments so repeat calls are skipped,3,,seed
+LC-2627,2627,Debounce,debounce,Medium,no,run only after calls have stopped for a set delay,5,,seed
+LC-2636,2636,Promise Pool,promise-pool,Medium,no,run async tasks with at most n in flight,1,,seed
+LC-2637,2637,Promise Time Limit,promise-time-limit,Easy,no,reject a task that has not finished within the limit,6,,seed
+LC-2666,2666,Allow One Function Call,allow-one-function-call,Easy,no,run the function once and ignore every later call,6,,seed
+LC-2676,2676,Throttle,throttle,Medium,no,run at most once per interval and keep the latest pending call,2,,seed
+LC-2694,2694,Event Emitter,event-emitter,Medium,no,keep subscribers per event and call each in order on emit,5,,seed
+LC-2715,2715,Execute Cancellable Function With Delay,execute-cancellable-function-with-delay,Easy,no,schedule a call and let the caller cancel it before it fires,6,,seed
+LC-2721,2721,Execute Asynchronous Functions in Parallel,execute-asynchronous-functions-in-parallel,Medium,no,run all tasks at once; fail on the first error,4,,seed
+LC-2725,2725,Interval Cancellation,interval-cancellation,Easy,no,repeat a call on a timer until it is cancelled,5,,seed

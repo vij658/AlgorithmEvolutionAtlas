@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-22 14:37 CST -->
+<!-- V2 · 2026-12-22 14:56 CST -->
 # AR-10 · A second Region
 
 ## How we got here
@@ -7,7 +7,7 @@ At AR-09 the cells limit what a change can break, but all ten stand in one Regio
 
 ## The design
 
-Only a nearer Region shortens the distance. A second Region serves the users near it, and each user is sent to the nearest healthy Region by measured latency; a health check drops a Region that fails, and the time to move is at most detection plus the cached life of the answer, 30 + 60 = 90 s (**B-global-routing**; F716 lists Route 53's routing policies, latency and failover among them). The same pair covers the loss of a Region, but a copy in another Region is a copy that is behind (**B-multi-region**). Copying without waiting loses rate × lag if the home Region is lost; waiting adds a round trip to every write; and failover must use only what already runs in the standby (F006: the data plane is simpler and more reliable than the control plane).
+Only a nearer Region shortens the distance. A second Region serves the users near it, and each user is sent to the nearest healthy Region by measured latency; a health check drops a Region that fails, and the time to move is at most detection plus the cached life of the answer, 3 checks × 10 s + 60 s = 90 s (**B-global-routing**; F716 lists Route 53's routing policies, latency and failover among them). The same pair covers the loss of a Region, but a copy in another Region is a copy that is behind (**B-multi-region**). Copying without waiting loses rate × lag if the home Region is lost; waiting adds a round trip to every write; and failover must use only what already runs in the standby (F006: the data plane is simpler and more reliable than the control plane).
 
 How much to spend is a ladder: backup and restore (hours), pilot light (tens of minutes), warm standby (minutes), both live (seconds to minutes), each dearer than the last. Pick the cheapest rung whose measured recovery and copy gap meet the objectives (**B-recovery-ladder**; F438 describes AWS's four strategies). A standby fixes the loss of a Region and not the distance. Both live fixes both, and then two writers can clash on an item changed from both Regions, such as a note's reaction count. Last writer wins would lose increments (both Regions read 10 and write 11), so the count is kept as one count per Region, copies merged by taking the larger of each, the total their sum. Last writer wins stays for items where a lost write is cheap, such as a display name, though it can drop a write silently when clocks differ (**B-conflict-resolution**; F441: DynamoDB global tables in their default mode settle concurrent updates by last writer wins). The types are multi-Region with a standby, multi-Region active in both, and the merge-based multi-writer.
 

@@ -1,5 +1,5 @@
-# V13 · 2026-12-22 09:59 CST
-"""awsbuild.py: the reading edition of AWS Atlas 2.0 as one full-width page: the axioms, every layer, the designs, chapter 2 (the ladder of rungs and the map of architecture types) and the drills.
+# V14 · 2026-12-22 10:18 CST
+"""awsbuild.py: the reading edition of AWS Atlas 2.0 as one full-width page: the axioms, every layer, the designs, chapter 2 (the ladder of rungs with a small picture of each, and the map of architecture types) and the drills.
 
   python3 -I tools/awsbuild.py                 write build/aws-atlas-reading-edition_<date>_V<n>.html (n counts up)
   python3 -I tools/awsbuild.py --out FILE      write FILE instead (no version counting)
@@ -18,6 +18,7 @@ import sys
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import awsdata as d  # noqa: E402
+import awspics  # noqa: E402
 
 ROOT = d.ROOT
 esc = html.escape
@@ -549,13 +550,34 @@ def bold_first(text):
     return '\n'.join(out)
 
 
+def rung_picture(c, r):
+    """The small architecture picture of a rung (drawn by tools/awspics.py) in a figure whose caption names the blocks its parts stand for."""
+    names = {k: v['name'] for k, v in c.bl.items()}
+    adds = [b for b in d.split_list(r['adds']) if b in c.bl]
+    pic = awspics.picture(r['rung_id'], r['name'], adds, names)
+    if not pic:
+        return ''
+    if pic['stray']:
+        sys.stderr.write('NOTE: the picture of %s tags blocks that this rung does not add: %s\n' % (r['rung_id'], ', '.join(pic['stray'])))
+
+    def link(b):
+        return '<a href="#b-%s">%s</a>' % (esc(b), esc(names[b]))
+    first = r['rung_id'] == c.rungs[0]['rung_id']
+    cap = 'Thick outline: new at this rung.%s%s Tap a part to open its block.' % (
+        '' if first else ' Thin outline: carried up from the rungs below.', ' Italic lines: ideas with no machine of their own.' if pic['notes'] else '')
+    extra = ' '.join('<b>%s</b> stands for %s.' % (esc(lab), ', '.join(link(b) for b in ids)) for lab, ids in pic['multi'])
+    if pic['left']:
+        extra += ' Not drawn: %s.' % ', '.join(link(b) for b in pic['left'])
+    return '<figure class="pic">%s<figcaption>%s %s</figcaption></figure>' % (pic['svg'], cap, extra)
+
+
 def rung_box(c, r):
     rid = r['rung_id']
     pg = c.rpages.get(rid)
     bk = r['breaks_at']
     chips = [chip(r['force'], 'k-logic'), chip(('breaks at ' + fmt_num(bk)) if bk.isdigit() else 'no user count', '' if bk.isdigit() else 'st-draft'),
              chip('page' if pg else 'row only', 'st-written' if pg else 'st-draft')]
-    body = []
+    body = [rung_picture(c, r)]
     if pg:
         s = pg['secs']
         for head in RUNG_SECS:
@@ -596,7 +618,7 @@ def rung_box(c, r):
     if r['referee'] and rf:
         body.append('<p class="built">Referee: %s, %s checks, %s</p>' % (esc(r['referee']), esc(rf['checks']), esc(rf['status'])))
     return ('<details class="box dsn" id="ar-%s"%s><summary class="bt"><span class="tt">%s · %s</span><span class="chips">%s</span></summary><div class="bb">%s</div></details>'
-            % (rid, ' open' if pg else '', esc(rid), esc(r['name']), ''.join(chips), ''.join(body)))
+            % (rid, ' open', esc(rid), esc(r['name']), ''.join(chips), ''.join(body)))
 
 
 def family_box(c, f):
@@ -846,7 +868,8 @@ def stats(c):
     s = '%d axioms · %d blocks (%d pages written) · %d facts ok of %d · %d problems and designs placed on blocks · %d of %d design walkthroughs written · %d napkin drills' % (
         len(c.axioms), len(c.blocks), pages, ok, len(c.facts), len({p for ps in c.placed.values() for p in ps}), len(c.dpages), len(c.designs), len(c.drills))
     if c.rungs:
-        s += ' · chapter 2: %d rungs (%d pages written), %d architecture types' % (len(c.rungs), len(c.rpages), len(c.families))
+        s += ' · chapter 2: %d rungs (%d pages written, %d pictures), %d architecture types' % (
+            len(c.rungs), len(c.rpages), sum(1 for r in c.rungs if r['rung_id'] in awspics.PICS), len(c.families))
     return s
 
 
@@ -928,6 +951,37 @@ html[data-theme=dark] .ax>.bt{background:hsl(var(--h) 30% 24%);color:hsl(var(--h
 .chips{display:flex;gap:.25rem;flex-wrap:wrap;margin-left:auto}
 .chip{font:700 10.5px/1 system-ui,sans-serif;padding:.2rem .45rem;border-radius:1rem;white-space:nowrap;background:#e4e8ef;color:#434d5c}
 a.chip{text-decoration:none}
+figure.pic{margin:.5rem 0;background:var(--card);border:1px solid var(--line);border-radius:.5rem;padding:.3rem .5rem}
+figure.pic figcaption{font:12.5px/1.45 system-ui,sans-serif;color:var(--mut)}figure.pic figcaption a{color:var(--acc)}
+svg.pic{display:block;width:100%;height:auto;max-width:440px;margin:.3rem auto;font:12px system-ui,sans-serif}
+svg.pic text{fill:var(--fg);font:12px system-ui,sans-serif}
+svg.pic .pic-bl{font:700 10.5px system-ui,sans-serif;fill:var(--mut)}
+svg.pic .pic-n rect{stroke-width:1.2;pointer-events:all}
+svg.pic .pic-n.new rect{stroke-width:3}
+svg.pic .pic-b{fill:none;stroke:var(--mut);stroke-dasharray:5 4;stroke-width:1.2}
+svg.pic .pic-b.new{stroke-width:2.4}
+svg.pic .pic-e{stroke:var(--mut);stroke-width:1.5;fill:none}
+svg.pic .pic-e.dash{stroke-dasharray:4 3}
+svg.pic .pic-ah{fill:var(--mut)}
+svg.pic .k-client rect{fill:#eceff4;stroke:#7b8798}
+svg.pic .k-app rect{fill:#d6f3dc;stroke:#2f9e5a}
+svg.pic .k-data rect{fill:#ffe9a8;stroke:#c9961a}
+svg.pic .k-store rect{fill:#d4e6fb;stroke:#4a86c7}
+svg.pic .k-edge rect{fill:#d9f2f0;stroke:#2c9a92}
+svg.pic .k-cache rect{fill:#efe6fb;stroke:#8a68c4}
+svg.pic .k-queue rect{fill:#ffe6c4;stroke:#d9822b}
+svg.pic .k-ops rect{fill:#fde1e8;stroke:#c75a78}
+svg.pic .k-note rect{fill:none;stroke:none}
+svg.pic .k-note text{font-style:italic;fill:var(--mut)}
+svg.pic a{cursor:pointer}
+html[data-theme=dark] svg.pic .k-client rect{fill:#232b37;stroke:#8c97a8}
+html[data-theme=dark] svg.pic .k-app rect{fill:#173a22;stroke:#4fbf80}
+html[data-theme=dark] svg.pic .k-data rect{fill:#3a2f0c;stroke:#d8aa35}
+html[data-theme=dark] svg.pic .k-store rect{fill:#14263d;stroke:#6aa6e8}
+html[data-theme=dark] svg.pic .k-edge rect{fill:#10302d;stroke:#4cc2b8}
+html[data-theme=dark] svg.pic .k-cache rect{fill:#2a1f3d;stroke:#a98bde}
+html[data-theme=dark] svg.pic .k-queue rect{fill:#3a2412;stroke:#e59a4c}
+html[data-theme=dark] svg.pic .k-ops rect{fill:#3a1a20;stroke:#e0809b}
 .k-logic{background:#d4e6fb;color:#163050}.k-fact{background:#ffe9a8;color:#4a3600}
 .kd-keep{background:#d6f3dc;color:#17582a}.kd-derive{background:#e8dcf7;color:#3d2468}
 sup.fwd{font-size:.66em;font-weight:600;background:#fff0c2;color:#6b4a00;border-radius:3px;padding:0 3px;margin-left:2px;white-space:nowrap}

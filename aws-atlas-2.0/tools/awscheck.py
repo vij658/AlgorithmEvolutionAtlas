@@ -1,4 +1,4 @@
-# V9 · 2026-12-22 09:39 CST
+# V10 · 2026-12-22 10:17 CST
 """The checks for the AWS Atlas data. run() prints every ERROR and WARN and returns the number of errors."""
 import datetime
 import math
@@ -830,6 +830,29 @@ def check_ladder(ax, blocks, facts, src):
         e = cell(fr, 'enters_at')
         if e in rungs and f not in d.split_list(rungs[e].get('family')):
             err('families.csv ' + f, 'enters at %s, but that rung does not list it' % e)
+    # tools/awspics.py draws one picture per rung: what it tags exists and is added by that rung, and its text is own words
+    try:
+        import awspics
+    except ImportError:
+        awspics = None
+    if awspics:
+        names = {b: blocks[b].get('name', b) for b in blocks}
+        for r in rows:
+            k = cell(r, 'rung_id')
+            if k not in awspics.PICS:
+                warn('rungs.csv ' + k, 'tools/awspics.py draws no picture for this rung')
+                continue
+            try:
+                res = awspics.picture(k, cell(r, 'name'), [b for b in d.split_list(r.get('adds')) if b in blocks], names)
+            except ValueError as e:
+                err('tools/awspics.py ' + k, str(e))
+                continue
+            if res['stray']:
+                err('tools/awspics.py ' + k, 'the picture tags blocks that this rung does not add: ' + ', '.join(res['stray']))
+            if res['left']:
+                warn('tools/awspics.py ' + k, 'the picture leaves out blocks that this rung adds: ' + ', '.join(res['left']))
+            for lab in res['labels']:
+                own_text('tools/awspics.py ' + k, lab)
     # referee/INDEX-rungs.csv: which class recomputes the numbers of which rung (run: python3 -I tools/awsatlas.py referee)
     idx = d.load('../referee/INDEX-rungs.csv', optional=True) or []
     cols_ok('referee/INDEX-rungs.csv', idx, ['rung_id', 'class', 'checks', 'status'])

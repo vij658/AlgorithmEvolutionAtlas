@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-22 09:41 CST -->
+<!-- V3 · 2026-12-22 10:17 CST -->
 # DESIGN-CH2: chapter 2, the architecture ladder
 
 Plan for the second chapter of the AWS Atlas. Written by the lead on 2026-12-22 at the owner's request. Read `DESIGN.md` first: this chapter stands on its axioms, blocks, layers and designs and changes none of them.
@@ -72,7 +72,7 @@ Each row is a design. "Breaks at" is the most daily users the design carries, ro
 | AR-07 | Survive partial failure: deadlines, retries with jitter, breakers, bulkheads, shedding | n/a | failure: 8 dependencies per feed load, each 1 percent slow, give 7.7 percent slow | Q07, D01, D02 |
 | AR-08 | Agree: leaders, leases, quorums, sagas, an outbox | n/a | failure: with dozens of shards a failover is routine, and two leaders must never both write | D02, D05, D06, D07 |
 | AR-09 | Services and cells: split by owner; copies of the whole stack, each serving a slice of users | n/a | change: one bad release reaches 100 percent of users, with 10 cells at most 10 | Q05, D01 |
-| AR-10 | A second Region | n/a | distance and availability: 8,000 km is 80 ms each way at best; a Region can be lost | Q02, D06, M01 |
+| AR-10 | A second Region | n/a | distance and availability: 8,000 km is 80 ms there and back at best; a Region can be lost | Q02, D06, M01 |
 | AR-11 | Run it: objectives, capacity and quotas, cost, game days | n/a | cost and change: the bill and the limits become design inputs | M05, M06 |
 
 Every figure for rungs 00 to 10 is recomputed by `referee/ArLadder.java` (164 checks, run at 09:40 on 2026-12-22) and by the drills `DR-300` to `DR-327`. Zones: with the program servers in three zones and the database pair in two, availability is 0.999995, 2.78 minutes a year, failover time not counted. Rungs 07 to 11 are triggered by counts and risks, not by users, so "breaks at" is `n/a` and the number sits in the page and its drills (8 stores: 7.73 percent slow; 33 shards: a failover every 11.06 days; 10 cells: a bad release reaches 10 percent; 8,000 km: 80 ms, four trips 320 ms).

@@ -9225,7 +9225,7 @@ public class Layer2Problems {
             char c = s.charAt(i[0]);
             long size = len[i[0]];
             if (c == '#') { if (want[0] >= size / 2) want[0] -= size / 2; }
-            else if (c == '%') want[0] = Layer1.mirror((int) Math.min(size, Integer.MAX_VALUE), (int) want[0]) + (size > Integer.MAX_VALUE ? size - Integer.MAX_VALUE : 0);
+            else if (c == '%') want[0] = size <= Integer.MAX_VALUE ? Layer1.mirror((int) size, (int) want[0]) : size - 1 - want[0];   // a long string mirrors in long
             else if (c != '*' && want[0] == size - 1) { found[0] = c; return false; }
             i[0]--;
             return i[0] >= 0;

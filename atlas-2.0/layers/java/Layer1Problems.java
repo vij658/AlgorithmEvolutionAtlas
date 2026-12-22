@@ -2564,7 +2564,23 @@ public class Layer1Problems {
         };
         double[] start = {0, 0};
         for (int[] q : positions) { start[0] += (double) q[0] / positions.length; start[1] += (double) q[1] / positions.length; }   // begin at the centre of mass
-        return cost.applyAsDouble(Layer1.descend(start, cost, 50, 1e-7));
+        double[] at = Layer1.descend(start, cost, 50, 1e-7);
+        for (int round = 0; round < 20; round++) {                 // steps along the axes can stall on a customer's corner;
+            double gx = 0, gy = 0;                                  // so step again along the downhill pull of the others
+            for (int[] q : positions) {
+                double d = Math.hypot(q[0] - at[0], q[1] - at[1]);
+                if (d > 1e-6) { gx += (q[0] - at[0]) / d; gy += (q[1] - at[1]) / d; }
+            }
+            double len = Math.hypot(gx, gy);
+            if (len < 1e-12) break;
+            final double ux = gx / len, uy = gy / len;
+            final double[] base = at;
+            ToDoubleFunction<double[]> turned = s -> cost.applyAsDouble(new double[]{base[0] + s[0] * ux - s[1] * uy, base[1] + s[0] * uy + s[1] * ux});
+            double[] moved = Layer1.descend(new double[]{0, 0}, turned, 50, 1e-7);
+            if (turned.applyAsDouble(moved) >= cost.applyAsDouble(at) - 1e-12) break;
+            at = new double[]{base[0] + moved[0] * ux - moved[1] * uy, base[1] + moved[0] * uy + moved[1] * ux};
+        }
+        return cost.applyAsDouble(at);
     }
 
     // @problem 1801 Number of Orders in the Backlog

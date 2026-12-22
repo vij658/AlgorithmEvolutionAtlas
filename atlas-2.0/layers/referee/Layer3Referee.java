@@ -4284,5 +4284,162 @@ public class Layer3Referee {
     // 2475 Number of Unequal Triplets in Array: every triple
     static void p2475() { for (int t = 0; t < 400; t++) { int[] a = ia(ri(1, 20), 1, 5); long e = 0; for (int i = 0; i < a.length; i++) for (int j = i + 1; j < a.length; j++) for (int k = j + 1; k < a.length; k++) if (a[i] != a[j] && a[j] != a[k] && a[i] != a[k]) e++; same(e, Layer3Problems.lc2475NumberOfUnequalTripletsInArray(copy(a)), a); } }
 
+    // ---- chunk 18: 25 problems, Layer3Problems.java from line 5387 (problem 2477) to problem 2870
+    // 2477 Minimum Fuel Cost to Report to the Capital: each road is driven by enough cars for everyone below it; sizes by recursion
+    static int size2477(List<List<Integer>> adj, int u, int p, int seats, long[] fuel) { int s = 1; for (int v : adj.get(u)) if (v != p) s += size2477(adj, v, u, seats, fuel); if (p >= 0) fuel[0] += (s + seats - 1) / seats; return s; }
+    static void p2477() { for (int t = 0; t < 400; t++) { int n = ri(1, 25); int[][] ed = treeEdges(n); int seats = ri(1, 5); List<List<Integer>> adj = new ArrayList<>(); for (int i = 0; i < n; i++) adj.add(new ArrayList<>()); for (int[] e : ed) { adj.get(e[0]).add(e[1]); adj.get(e[1]).add(e[0]); } long[] f = {0}; size2477(adj, 0, -1, seats, f); same(f[0], Layer3Problems.lc2477MinimumFuelCostToReportToTheCapital(copy(ed), seats), ed, seats); } }
+
+    // 2483 Minimum Penalty for a Shop: score each closing hour by counting both sides
+    static void p2483() { for (int t = 0; t < 400; t++) { String c = rs(ri(1, 20), "YN"); int e = 0; long best = Long.MAX_VALUE; for (int j = 0; j <= c.length(); j++) { long p = 0; for (int i = 0; i < c.length(); i++) if (i < j ? c.charAt(i) == 'N' : c.charAt(i) == 'Y') p++; if (p < best) { best = p; e = j; } } same(e, Layer3Problems.lc2483MinimumPenaltyForAShop(c), c); } }
+
+    // 2484 Count Palindromic Subsequences: every choice of five places
+    static void p2484() {
+        for (int t = 0; t < 200; t++) {
+            String s = rs(ri(1, 16), t % 2 == 0 ? "01" : "0123"); int n = s.length(); long e = 0;
+            for (int a = 0; a < n; a++) for (int b = a + 1; b < n; b++) for (int c = b + 1; c < n; c++) for (int d = c + 1; d < n; d++) for (int f = d + 1; f < n; f++) if (s.charAt(a) == s.charAt(f) && s.charAt(b) == s.charAt(d)) e++;
+            same(e % 1000000007L, Layer3Problems.lc2484CountPalindromicSubsequences(s), s);
+        }
+    }
+
+    // 2487 Remove Nodes From Linked List: keep a value when nothing to its right is larger
+    static void p2487() { for (int t = 0; t < 400; t++) { int[] a = ia(ri(1, 20), 1, 8); List<Integer> e = new ArrayList<>(); for (int i = 0; i < a.length; i++) { boolean keep = true; for (int j = i + 1; j < a.length; j++) if (a[j] > a[i]) keep = false; if (keep) e.add(a[i]); } same(e, vals(Layer3Problems.lc2487RemoveNodesFromLinkedList(node(a))), a); } }
+
+    // 2499 Minimum Total Cost to Make Arrays Unequal: a cheapest-path search over every arrangement of the first row, each swap of i and j costing i + j
+    static void p2499() {
+        for (int t = 0; t < 150; t++) {
+            int n = ri(1, 6); int[] a = ia(n, 1, 3), b = ia(n, 1, 3); Map<String, Long> dist = new HashMap<>(); PriorityQueue<Object[]> pq = new PriorityQueue<>((x, y) -> Long.compare((long) x[0], (long) y[0])); pq.add(new Object[]{0L, a.clone()}); long e = -1;
+            while (!pq.isEmpty()) { Object[] top = pq.poll(); long d = (long) top[0]; int[] x = (int[]) top[1]; String k = Arrays.toString(x); if (dist.containsKey(k)) continue; dist.put(k, d); boolean ok = true; for (int i = 0; i < n; i++) if (x[i] == b[i]) ok = false; if (ok) { e = d; break; } for (int i = 0; i < n; i++) for (int j = i + 1; j < n; j++) { int[] y = x.clone(); int z = y[i]; y[i] = y[j]; y[j] = z; if (!dist.containsKey(Arrays.toString(y))) pq.add(new Object[]{d + i + j, y}); } }
+            same(e, Layer3Problems.lc2499MinimumTotalCostToMakeArraysUnequal(copy(a), copy(b)), a, b);
+        }
+    }
+
+    // prime factors with repeats, by trial division
+    static List<Integer> pf(int x) { List<Integer> l = new ArrayList<>(); for (int d = 2; (long) d * d <= x; d++) while (x % d == 0) { l.add(d); x /= d; } if (x > 1) l.add(x); return l; }
+
+    // 2507 Smallest Value After Replacing With Sum of Prime Factors: replace until the value stops changing
+    static void p2507() { for (int n = 2; n <= 3000; n++) { int x = n; while (true) { int s = 0; for (int p : pf(x)) s += p; if (s == x) break; x = s; } same((long) x, Layer3Problems.lc2507SmallestValueAfterReplacingWithSumOfPrimeFactors(n), n); } }
+
+    // 2521 Distinct Prime Factors of Product of Array: every prime of every value in a set
+    static void p2521() { for (int t = 0; t < 400; t++) { int[] a = ia(ri(1, 12), 2, 1000); Set<Integer> s = new HashSet<>(); for (int x : a) s.addAll(pf(x)); same(s.size(), Layer3Problems.lc2521DistinctPrimeFactorsOfProductOfArray(copy(a)), a); } }
+
+    // 2523 Closest Prime Numbers in Range: every pair of primes in the range by trial division
+    static void p2523() {
+        for (int t = 0; t < 400; t++) {
+            int l = ri(1, t % 3 == 0 ? 100 : 100000), r = l + ri(0, 300); List<Integer> ps = new ArrayList<>(); for (int x = l; x <= r; x++) if (prime2614(x)) ps.add(x);
+            int[] e = {-1, -1}; for (int i = 0; i < ps.size(); i++) for (int j = i + 1; j < ps.size(); j++) if (e[0] < 0 || ps.get(j) - ps.get(i) < e[1] - e[0] || (ps.get(j) - ps.get(i) == e[1] - e[0] && ps.get(i) < e[0])) { e[0] = ps.get(i); e[1] = ps.get(j); }
+            same(e, Layer3Problems.lc2523ClosestPrimeNumbersInRange(l, r), l, r);
+        }
+    }
+
+    // 2550 Count Collisions of Monkeys on a Polygon: every set of directions for small n, collisions checked; BigInteger for large n
+    static void p2550() {
+        for (int n = 3; n <= 14; n++) {
+            long e = 0;
+            for (int m = 0; m < (1 << n); m++) { boolean col = false; int[] at = new int[n]; for (int i = 0; i < n; i++) at[i] = (m >> i & 1) == 1 ? (i + 1) % n : (i + n - 1) % n; Set<Integer> s = new HashSet<>(); for (int x : at) if (!s.add(x)) col = true; for (int i = 0; i < n; i++) { int j = (i + 1) % n; if (at[i] == j && at[j] == i) col = true; } if (col) e++; }
+            same(e, Layer3Problems.lc2550CountCollisionsOfMonkeysOnAPolygon(n), n);
+        }
+        same(java.math.BigInteger.TWO.modPow(java.math.BigInteger.valueOf(1000000000), java.math.BigInteger.valueOf(1000000007)).subtract(java.math.BigInteger.TWO).mod(java.math.BigInteger.valueOf(1000000007)).longValue(), Layer3Problems.lc2550CountCollisionsOfMonkeysOnAPolygon(1000000000), 1000000000);
+    }
+
+    // 2552 Count Increasing Quadruplets: every four places
+    static void p2552() { for (int t = 0; t < 200; t++) { int n = ri(4, 13); int[] a = perm(n); for (int i = 0; i < n; i++) a[i]++; long e = 0; for (int i = 0; i < n; i++) for (int j = i + 1; j < n; j++) for (int k = j + 1; k < n; k++) for (int l = k + 1; l < n; l++) if (a[i] < a[k] && a[k] < a[j] && a[j] < a[l]) e++; same(e, Layer3Problems.lc2552CountIncreasingQuadruplets(copy(a)), a); } }
+
+    // 2584 Split the Array to Make Coprime Products: multiply both sides with BigInteger at every cut
+    static void p2584() {
+        for (int t = 0; t < 300; t++) {
+            int[] a = ia(ri(1, 12), 1, t % 2 == 0 ? 12 : 1000); int e = -1;
+            for (int i = 0; i + 1 < a.length && e < 0; i++) { java.math.BigInteger x = java.math.BigInteger.ONE, y = java.math.BigInteger.ONE; for (int j = 0; j < a.length; j++) if (j <= i) x = x.multiply(java.math.BigInteger.valueOf(a[j])); else y = y.multiply(java.math.BigInteger.valueOf(a[j])); if (x.gcd(y).equals(java.math.BigInteger.ONE)) e = i; }
+            same(e, Layer3Problems.lc2584SplitTheArrayToMakeCoprimeProducts(copy(a)), a);
+        }
+    }
+
+    // 2587 Rearrange Array to Maximize Prefix Score: every ordering
+    static int best2587(List<Integer> rest, long sum) { if (rest.isEmpty()) return 0; int b = 0; Set<Integer> tried = new HashSet<>(); for (int i = 0; i < rest.size(); i++) if (tried.add(rest.get(i))) { List<Integer> r = new ArrayList<>(rest); int x = r.remove(i); long s = sum + x; b = Math.max(b, (s > 0 ? 1 : 0) + best2587(r, s)); } return b; }
+    static void p2587() { for (int t = 0; t < 200; t++) { int[] a = ia(ri(1, 7), -10, 10); same(best2587(list(a), 0), Layer3Problems.lc2587RearrangeArrayToMaximizePrefixScore(copy(a)), a); } }
+
+    // 2610 Convert an Array Into a 2D Array With Conditions: the rows must hold distinct values, use every value, and be as few as the most common value's count
+    static void p2610() {
+        for (int t = 0; t < 400; t++) {
+            int[] a = ia(ri(1, 20), 1, 5); List<List<Integer>> g = Layer3Problems.lc2610ConvertAnArrayIntoA2DArrayWithConditions(copy(a)); int most = 0; for (int x : a) most = Math.max(most, Collections.frequency(list(a), x));
+            List<Integer> all = new ArrayList<>(); boolean ok = g.size() == most; for (List<Integer> r : g) { if (new HashSet<>(r).size() != r.size()) ok = false; all.addAll(r); }
+            check(ok && sorted(all).equals(list(sorted(a))), "input", a, "got", g);
+        }
+    }
+
+    // 2670 Find the Distinct Difference Array: sets of each side for every place
+    static void p2670() { for (int t = 0; t < 400; t++) { int[] a = ia(ri(1, 20), 1, 6); int[] e = new int[a.length]; for (int i = 0; i < a.length; i++) { Set<Integer> l = new HashSet<>(), r = new HashSet<>(); for (int j = 0; j < a.length; j++) (j <= i ? l : r).add(a[j]); e[i] = l.size() - r.size(); } same(e, Layer3Problems.lc2670FindTheDistinctDifferenceArray(copy(a)), a); } }
+
+    // 2673 Make Costs of Paths Equal in a Binary Tree: on the numbered perfect tree, raise the cheaper child path at each node, bottom up
+    static long[] path2673(int[] c, int i) { int n = c.length; if (2 * i + 1 >= n) return new long[]{c[i], 0}; long[] l = path2673(c, 2 * i + 1), r = path2673(c, 2 * i + 2); return new long[]{c[i] + Math.max(l[0], r[0]), l[1] + r[1] + Math.abs(l[0] - r[0])}; }
+    static void p2673() { for (int t = 0; t < 400; t++) { int n = (1 << ri(1, 7)) - 1; int[] c = ia(n, 1, 10000); same(path2673(c, 0)[1], Layer3Problems.lc2673MakeCostsOfPathsEqualInABinaryTree(n, copy(c)), c); } }
+
+    // 2680 Maximum OR: every way to share the k doublings among the entries
+    static long best2680(int[] a, int i, int left, long acc) { if (i == a.length - 1) return acc | ((long) a[i] << left); long b = 0; for (int d = 0; d <= left; d++) b = Math.max(b, best2680(a, i + 1, left - d, acc | ((long) a[i] << d))); return b; }
+    static void p2680() { for (int t = 0; t < 300; t++) { int[] a = ia(ri(1, 6), 1, t % 2 == 0 ? 16 : 1000000000); int k = ri(1, 5); same(best2680(a, 0, k, 0), Layer3Problems.lc2680MaximumOr(copy(a), k), a, k); } }
+
+    // 2683 Neighboring Bitwise XOR: try both first bits, rebuild, check the wrap-around
+    static void p2683() { for (int t = 0; t < 500; t++) { int[] d = ia(ri(1, 15), 0, 1); boolean e = false; for (int s = 0; s < 2; s++) { int[] o = new int[d.length]; o[0] = s; for (int i = 0; i + 1 < d.length; i++) o[i + 1] = o[i] ^ d[i]; if ((o[d.length - 1] ^ o[0]) == d[d.length - 1]) e = true; } same(e, Layer3Problems.lc2683NeighboringBitwiseXor(copy(d)), d); } }
+
+    // 2761 Prime Pairs With Target Sum: every x by trial division
+    static void p2761() { for (int n = 1; n <= 2000; n += (n < 100 ? 1 : 37)) { List<List<Integer>> e = new ArrayList<>(); for (int x = 2; x <= n - x; x++) if (prime2614(x) && prime2614(n - x)) e.add(Arrays.asList(x, n - x)); same(e, Layer3Problems.lc2761PrimePairsWithTargetSum(n), n); } }
+
+    // 2766 Relocate Marbles: a sorted set of positions, moved step by step
+    static void p2766() {
+        for (int t = 0; t < 400; t++) {
+            int[] a = ia(ri(1, 10), 1, 20); TreeSet<Integer> s = new TreeSet<>(list(a)); int m = ri(0, 6); int[] f = new int[m], to = new int[m];
+            for (int i = 0; i < m; i++) { List<Integer> l = new ArrayList<>(s); f[i] = l.get(ri(0, l.size() - 1)); to[i] = ri(1, 20); s.remove(f[i]); s.add(to[i]); }
+            same(new ArrayList<>(s), Layer3Problems.lc2766RelocateMarbles(copy(a), copy(f), copy(to)), a, f, to);
+        }
+    }
+
+    // 2768 Number of Black Blocks: look at every 2 by 2 block of a small grid
+    static void p2768() {
+        for (int t = 0; t < 300; t++) {
+            int m = ri(2, 8), n = ri(2, 8); Set<String> bl = new HashSet<>(); List<int[]> cs = new ArrayList<>(); for (int k = ri(0, 10); k > 0; k--) { int r = ri(0, m - 1), c = ri(0, n - 1); if (bl.add(r + "," + c)) cs.add(new int[]{r, c}); }
+            long[] e = new long[5]; for (int r = 0; r + 1 < m; r++) for (int c = 0; c + 1 < n; c++) { int k = 0; for (int dr = 0; dr < 2; dr++) for (int dc = 0; dc < 2; dc++) if (bl.contains((r + dr) + "," + (c + dc))) k++; e[k]++; }
+            same(e, Layer3Problems.lc2768NumberOfBlackBlocks(m, n, cs.toArray(new int[0][])), m, n, cs);
+        }
+        same(new long[]{(100000L - 1) * (100000L - 1) - 1, 1, 0, 0, 0}, Layer3Problems.lc2768NumberOfBlackBlocks(100000, 100000, new int[][]{{0, 0}}), "corner of a 1e5 grid");
+    }
+
+    // 2835 Minimum Operations to Form Subsequence With Target Sum: a breadth-first search over the multisets that halving can make
+    static boolean sum2835(List<Integer> l, int target) { boolean[] can = new boolean[target + 1]; can[0] = true; for (int x : l) for (int s = target; s >= x; s--) if (can[s - x]) can[s] = true; return can[target]; }
+    static void p2835() {
+        for (int t = 0; t < 200; t++) {
+            List<Integer> a = new ArrayList<>(); for (int i = ri(1, 4); i > 0; i--) a.add(1 << ri(0, 4)); int target = ri(1, 40); Collections.sort(a);
+            int e = -1; Map<String, Integer> d = new HashMap<>(); ArrayDeque<List<Integer>> q = new ArrayDeque<>(); q.add(a); d.put(a.toString(), 0);
+            while (!q.isEmpty()) { List<Integer> x = q.poll(); int k = d.get(x.toString()); if (sum2835(x, target)) { e = k; break; } for (int i = 0; i < x.size(); i++) if (x.get(i) > 1 && (i == 0 || !x.get(i).equals(x.get(i - 1)))) { List<Integer> y = new ArrayList<>(x); int v = y.remove(i); y.add(v / 2); y.add(v / 2); Collections.sort(y); if (d.putIfAbsent(y.toString(), k + 1) == null) q.add(y); } }
+            same(e, Layer3Problems.lc2835MinimumOperationsToFormSubsequenceWithTargetSum(new ArrayList<>(a), target), a, target);
+        }
+    }
+
+    // 2850 Minimum Moves to Spread Stones Over Grid: a breadth-first search over stone layouts, one stone one step at a time
+    static void p2850() {
+        for (int t = 0; t < 40; t++) {
+            int[] c = new int[9]; for (int k = 0; k < 9; k++) c[ri(0, 8)]++;
+            Map<String, Integer> d = new HashMap<>(); ArrayDeque<int[]> q = new ArrayDeque<>(); q.add(c.clone()); d.put(Arrays.toString(c), 0); long e = -1;
+            while (!q.isEmpty()) { int[] x = q.poll(); int k = d.get(Arrays.toString(x)); boolean done = true; for (int v : x) if (v != 1) done = false; if (done) { e = k; break; } for (int i = 0; i < 9; i++) if (x[i] > 1) for (int j : new int[]{i - 3, i + 3, i % 3 > 0 ? i - 1 : -1, i % 3 < 2 ? i + 1 : -1}) if (j >= 0 && j < 9) { int[] y = x.clone(); y[i]--; y[j]++; if (d.putIfAbsent(Arrays.toString(y), k + 1) == null) q.add(y); } }
+            int[][] g = new int[3][3]; for (int i = 0; i < 9; i++) g[i / 3][i % 3] = c[i];
+            same(e, Layer3Problems.lc2850MinimumMovesToSpreadStonesOverGrid(copy(g)), g);
+        }
+    }
+
+    // 2856 Minimum Array Length After Pair Removals: try every removal of two different values, remembering counts already seen
+    static int best2856(int[] cnt, Map<String, Integer> memo) { String k = Arrays.toString(cnt); Integer m = memo.get(k); if (m != null) return m; int tot = 0; for (int c : cnt) tot += c; int b = tot; for (int i = 0; i < cnt.length; i++) for (int j = i + 1; j < cnt.length; j++) if (cnt[i] > 0 && cnt[j] > 0) { cnt[i]--; cnt[j]--; b = Math.min(b, best2856(cnt, memo)); cnt[i]++; cnt[j]++; } memo.put(k, b); return b; }
+    static void p2856() { for (int t = 0; t < 300; t++) { int[] a = sortedArr(ri(1, 12), 1, 4); int[] cnt = new int[5]; for (int x : a) cnt[x]++; same(best2856(cnt, new HashMap<>()), Layer3Problems.lc2856MinimumArrayLengthAfterPairRemovals(list(a)), a); } }
+
+    // 2862 Maximum Element-Sum of a Complete Subset of Indices: every set of places whose pairwise products are squares
+    static boolean sq2862(long x) { long r = (long) Math.sqrt((double) x); while (r * r > x) r--; while ((r + 1) * (r + 1) <= x) r++; return r * r == x; }
+    static void p2862() {
+        for (int t = 0; t < 200; t++) {
+            int n = ri(1, 13); int[] a = ia(n, 1, 1000); long e = 0;
+            for (int m = 1; m < (1 << n); m++) { boolean ok = true; long s = 0; for (int i = 0; i < n && ok; i++) if ((m >> i & 1) == 1) { s += a[i]; for (int j = i + 1; j < n; j++) if ((m >> j & 1) == 1 && !sq2862((long) (i + 1) * (j + 1))) { ok = false; break; } } if (ok) e = Math.max(e, s); }
+            same(e, Layer3Problems.lc2862MaximumElementSumOfACompleteSubsetOfIndices(list(a)), a);
+        }
+    }
+
+    // 2870 Minimum Number of Operations to Make Array Empty: for each count, every split into twos and threes
+    static void p2870() { for (int t = 0; t < 400; t++) { int[] a = ia(ri(1, 25), 1, 5); long e = 0; for (int v = 1; v <= 5; v++) { int c = 0; for (int x : a) if (x == v) c++; if (c == 0) continue; long best = -1; for (int three = 0; 3 * three <= c; three++) if ((c - 3 * three) % 2 == 0) { long ops = three + (c - 3 * three) / 2; if (best < 0 || ops < best) best = ops; } if (best < 0) { e = -1; break; } e += best; } same(e, Layer3Problems.lc2870MinimumNumberOfOperationsToMakeArrayEmpty(copy(a)), a); } }
+
     // ==== END PROBLEMS
 }

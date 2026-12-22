@@ -1,4 +1,4 @@
-<!-- V4 · 2026-12-22 00:12 CST -->
+<!-- V5 · 2026-12-22 11:52 CST -->
 # B-resource-pool · Pool of reusable resources
 
 Layer 1 · level 3 · lenses: cost, perf · keep or derive: DERIVE
@@ -43,4 +43,4 @@ More drills: DR-053, DR-054.
 
 ## Referee
 
-Q03Little checks on random traces, by two routes, that the average number inside equals the arrival rate times the average time inside; that is the sizing rule above.
+BkResourcePool checks that the heap gives the same lowest free id as a plain scan, and that the ids ever made equal the most meetings overlapping at one moment (LC-0253). It also shows that with 60 out on average a pool of 60 is short 47 moments in 100 and turns 1 request in 10 away, that about 85 ids keep the shortfall to 1 moment in 1,000, and that a slow 0.5 s holding turns 96 in 100 away. Q03Little checks on random traces, by two routes, that the average number inside equals the arrival rate times the average time inside; that is the sizing rule above.

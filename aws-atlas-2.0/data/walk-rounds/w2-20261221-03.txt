@@ -1,0 +1,17 @@
+# V1 · 2026-12-21 20:01 CST
+# W2 round 3: designs DS-031 to DS-045.
+PLACE DS-031 | B-cache-aside,B-hash-partition,B-stateless-fleet,B-timeout,B-delayed-work,B-object-storage
+PLACE DS-032 | B-object-storage,B-record-store,B-hash-partition,B-queue,B-secondary-index,B-retry-jitter
+PLACE DS-033 | B-conflict-resolution,B-ordering-keys,B-append-only-log,B-pub-sub,B-hash-partition
+PLACE DS-034 | B-record-store,B-atomic-commit,B-lease-fencing,B-idempotent-consumer,B-secondary-index
+PLACE DS-035 | B-hot-key-split,B-hash-partition,B-append-only-log,B-time-window,B-sizing,B-write-policy
+PLACE DS-036 | B-append-only-log,B-time-window,B-hash-partition,B-sizing,B-object-storage
+PLACE DS-037 | B-object-storage,B-record-store,B-hash-partition,B-shard-map,B-quorum-store,B-multi-az-service
+PLACE DS-038 | B-encryption-keys,B-least-privilege,B-identity-permission,B-delayed-work,B-cache-aside
+PLACE DS-039 | B-tenant-isolation,B-bulkhead,B-quota-throttle,B-hash-partition,B-least-privilege,B-network-boundary,B-encryption-keys
+PLACE DS-040 | B-queue,B-pub-sub,B-idempotent-consumer,B-dead-letter,B-retry-jitter,B-autoscaling
+PLACE DS-041 | B-object-storage,B-append-only-log,B-range-partition,B-cost-levers,B-metered-bill,B-least-privilege
+PLACE DS-042 | B-cache-aside,B-edge-cache,B-eviction-ttl,B-read-replica,B-record-store,B-pub-sub
+PLACE DS-043 | B-global-routing,B-dns,B-health-check,B-multi-region,B-static-stability
+PLACE DS-044 | B-safe-deploy,B-three-signals,B-alarm,B-slo-error-budget,B-infra-as-code,B-multi-az-service
+PLACE DS-045 | B-cost-levers,B-metered-bill,B-sizing,B-object-storage,B-autoscaling

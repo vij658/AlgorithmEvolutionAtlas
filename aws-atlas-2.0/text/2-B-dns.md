@@ -1,4 +1,4 @@
-<!-- V4 · 2026-12-21 21:38 CST -->
+<!-- V5 · 2026-12-21 21:58 CST -->
 # B-dns · Names and addresses
 
 Layer 2 · level 2 · lenses: perf, rel · keep or derive: DERIVE
@@ -28,7 +28,7 @@ People and programs use names; the network uses addresses. Something has to turn
 
 **Logic** (holds on any cloud, whatever the vendor). A name is a level of indirection, which lets a thing move without telling everyone. The price is that the indirection is cached, so a move is only as fast as the oldest copy of the answer.
 
-**Fact** (AWS, dated). none yet.
+**Fact** (AWS, dated). F716: Route 53 offers these routing policies: simple for one resource, failover for active-passive, geolocation by where users are, geoproximity by where resources are with optional shifting, latency to the Region with the best latency, IP-based by the source address range, multivalue answer returning up to eight healthy records at random, weighted in set proportions, and AZ-affinity favouring the caller's own zone or Region.
 
 **Story** `[label: documented]` `[src: src-rfc1034-1987]`. Before DNS, every host's name and address sat in one file, copied by every host from one center. As the network grew, each copy cost more and local changes waited on that center. RFC 1034, by Mockapetris in November 1987, describes the replacement: a hierarchical, distributed name space with local caching (F508).
 

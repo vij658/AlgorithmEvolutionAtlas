@@ -1,4 +1,4 @@
-<!-- V5 · 2026-12-21 21:38 CST -->
+<!-- V6 · 2026-12-21 21:58 CST -->
 # B-load-balancer · Load balancer
 
 Layer 2 · level 2 · lenses: perf, rel · keep or derive: KEEP
@@ -27,7 +27,7 @@ One machine takes 1,000 requests a second and the service needs 6,000. Clients k
 
 **Logic** (holds on any cloud, whatever the vendor). Spreading is counting. For it to work the machines behind the balancer must be interchangeable, which is the next block's job.
 
-**Fact** (AWS, dated). F206: A load balancer can fail open: when every server fails its check it keeps sending traffic to all of them. Automation that takes servers out of service needs rate limits and thresholds so a partial problem does not become a full outage. F109: Amazon services reject excess requests early so that the requests they accept keep low latency, and they give load-balancer health pings the highest priority so that an overloaded fleet is not shrunk further.
+**Fact** (AWS, dated). F206: A load balancer can fail open: when every server fails its check it keeps sending traffic to all of them. Automation that takes servers out of service needs rate limits and thresholds so a partial problem does not become a full outage. F109: Amazon services reject excess requests early so that the requests they accept keep low latency, and they give load-balancer health pings the highest priority so that an overloaded fleet is not shrunk further. F714: Elastic Load Balancing names Application, Network and Gateway Load Balancers as current types, with the Classic Load Balancer called the previous generation that users should move off. A load balancer spreads incoming traffic over targets such as instances, containers and IP addresses in one or more Availability Zones, checks the health of its targets, and sends traffic only to healthy ones.
 
 **Story** `[label: documented]` `[src: src-ec2-scaling-2009, src-vogels-scaling-2009]`. AWS announced Elastic Load Balancing on 17 May 2009, as a public beta beside CloudWatch and Auto Scaling (F515). Vogels wrote that it spreads traffic and stops sending to unhealthy instances, part of the automation Amazon already used inside its own retail platform (F516).
 

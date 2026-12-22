@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 21:38 CST -->
+<!-- V2 · 2026-12-21 21:59 CST -->
 # B-interval-index · Interval index
 
 Layer 3 · level 5 · lenses: rel, perf · keep or derive: KEEP
@@ -29,7 +29,7 @@ A hotel system (DS-034) holds room 412 from the 3rd to the 6th. A new request as
 
 **Fact** (AWS, dated). none yet.
 
-**Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
+**Story** `[label: documented]` `[src: src-ri-tree-2000]`. At VLDB in 2000 Kriegel, Poetke and Seidl noted that temporal, engineering and spatial databases all keep intervals, and that R-trees can do poorly on long, overlapping ones; they credit the interval tree to Edelsbrunner in 1980 (F608). Their version keeps two composite indexes in a plain table and answers an overlap with one query (F609).
 
 ## On AWS
 

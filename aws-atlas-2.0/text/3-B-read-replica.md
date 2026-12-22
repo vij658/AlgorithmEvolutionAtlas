@@ -1,4 +1,4 @@
-<!-- V4 · 2026-12-21 21:39 CST -->
+<!-- V5 · 2026-12-21 21:59 CST -->
 # B-read-replica · Read replica
 
 Layer 3 · level 3 · lenses: perf, rel · keep or derive: KEEP
@@ -27,7 +27,7 @@ A database takes 10,000 reads and 500 writes a second, and reads are 95 percent 
 
 **Logic** (holds on any cloud, whatever the vendor). Copies that apply the same changes in the same order end equal, but not at the same time (D04). A replica trades freshness for capacity, and the lag is the price.
 
-**Fact** (AWS, dated). F317: DynamoDB splits a table into partitions by key range and replicates each across Availability Zones, with Multi-Paxos electing a leader. Only the leader takes writes and strongly consistent reads, and a write is acknowledged once a quorum of replicas has stored its log record.
+**Fact** (AWS, dated). F317: DynamoDB splits a table into partitions by key range and replicates each across Availability Zones, with Multi-Paxos electing a leader. Only the leader takes writes and strongly consistent reads, and a write is acknowledged once a quorum of replicas has stored its log record. F733: A Multi-AZ DB instance in RDS keeps a standby in a different Availability Zone and replicates to it synchronously. The guide says the standby cannot serve reads, so this is not a way to scale reads (use a read replica or a Multi-AZ DB cluster for that), and that synchronous replication can raise write and commit latency compared with a single-zone instance.
 
 **Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
 

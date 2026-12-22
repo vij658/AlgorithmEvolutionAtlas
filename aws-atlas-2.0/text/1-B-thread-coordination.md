@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-21 21:37 CST -->
+<!-- V3 · 2026-12-21 21:58 CST -->
 # B-thread-coordination · Locks and turn-taking between threads
 
 Layer 1 · level 3 · lenses: rel, perf · keep or derive: KEEP
@@ -27,7 +27,7 @@ A worker pool (B-worker-pool) runs many threads on one machine, and they share m
 
 **Logic** (holds on any cloud, whatever the vendor). Shared state plus more than one writer needs an agreed order; a lock is the cheapest way to agree when all the writers live on one machine.
 
-**Fact** (AWS, dated). none yet.
+**Fact** (AWS, dated). F721: Lambda adds up to 1,000 execution environments every 10 seconds for each function in each Region, which the guide equates to 10,000 more requests per second every 10 seconds, refilled gradually and not saved up. It keeps scaling until the account concurrency quota; requests beyond what the function can reach are throttled with a 429 error. Reserved concurrency caps what one function may take.
 
 **Story** `[label: documented]` `[src: src-dijkstra-ewd123]`. Dijkstra's notes on cooperating sequential processes showed that mutual exclusion built from shared variables alone is intricate and that busy waiting wastes the machine. He introduced the semaphore, whose P operation waits while the value is zero (F506), and used semaphores to let a producer and a consumer share a bounded buffer (F507).
 

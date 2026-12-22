@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-21 21:28 CST -->
+<!-- V3 · 2026-12-21 21:58 CST -->
 # B-conditional-write · Conditional write
 
 Layer 2 · level 4 · lenses: rel · keep or derive: KEEP
@@ -27,7 +27,7 @@ A stateless fleet (B-stateless-fleet) has many machines, and any of them may ser
 
 **Logic** (holds on any cloud, whatever the vendor). Read, then write, is two steps, and anything can happen between them. Putting the check inside the write makes it one step that only the store can order.
 
-**Fact** (AWS, dated). none yet.
+**Fact** (AWS, dated). F702: DynamoDB PutItem, UpdateItem and DeleteItem accept a condition expression. The whole expression must be true against the most recent version of the item, or the write is refused with ConditionalCheckFailedException. Setting ReturnValuesOnConditionCheckFailure to ALL_OLD returns the item as it stands with that error; the default returns nothing. F700: S3 takes two conditional headers on PutObject, CompleteMultipartUpload and CopyObject. If-None-Match with the value * lets the write through only when no object has that key yet; If-Match with an ETag lets it through only when the current object still has that ETag. In a versioned bucket If-None-Match looks only at the current version, so a delete marker counts as no object.
 
 **Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
 

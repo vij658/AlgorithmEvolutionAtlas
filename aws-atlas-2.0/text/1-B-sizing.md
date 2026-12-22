@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-21 21:12 CST -->
+<!-- V3 · 2026-12-21 21:58 CST -->
 # B-sizing · Back-of-envelope sizing
 
 Layer 1 · level 1 · lenses: cost, perf · keep or derive: KEEP
@@ -27,7 +27,7 @@ A new app has ten million users and each does twenty things a day. Before anyone
 
 **Logic** (holds on any cloud, whatever the vendor). Rates, totals and times turn into each other by multiplying and dividing. At 2,314.8 requests a second with each taking 0.2 s, 2,314.8 × 0.2 = 463 requests are inside the system at once, in whatever order they arrive.
 
-**Fact** (AWS, dated). none yet.
+**Fact** (AWS, dated). F719: In DynamoDB provisioned mode the bill is per hour for the capacity set, used or not. One read capacity unit covers one strongly consistent read, or two eventually consistent reads, per second of an item up to 4 KB; one write capacity unit covers one write per second of an item up to 1 KB. Item sizes are rounded up to the next unit.
 
 **Story** `[label: unknown]`. We have not read a documented origin for the habit of sizing on the back of an envelope, so we do not claim one.
 

@@ -1,0 +1,8 @@
+# V1 · 2026-12-21 21:14 CST
+# W4 round 2: post-event summaries OU-007 to OU-012 (placements only).
+PLACE OU-007 | B-static-stability,B-zone-spread,B-multi-az-service
+PLACE OU-008 | B-infra-as-code,B-safe-deploy,B-dns
+PLACE OU-009 | B-game-day,B-least-privilege
+PLACE OU-010 | B-game-day,B-block-storage,B-backup-restore,B-zone-spread
+PLACE OU-011 | B-timeout,B-retry-jitter,B-backpressure,B-three-signals
+PLACE OU-012 | B-static-stability,B-backpressure,B-bulkhead,B-multi-az-service

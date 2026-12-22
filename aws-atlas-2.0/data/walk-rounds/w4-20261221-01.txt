@@ -1,0 +1,8 @@
+# V1 · 2026-12-21 21:14 CST
+# W4 round 1: post-event summaries OU-001 to OU-006 (placements only).
+PLACE OU-001 | B-dns,B-conditional-write,B-lease-fencing,B-backpressure,B-health-check
+PLACE OU-002 | B-health-check,B-shard-map,B-load-shedding,B-safe-deploy
+PLACE OU-003 | B-autoscaling,B-capacity-planning,B-bulkhead
+PLACE OU-004 | B-retry-jitter,B-backpressure,B-static-stability,B-three-signals
+PLACE OU-005 | B-safe-deploy,B-health-check
+PLACE OU-006 | B-capacity-planning,B-shard-map,B-bulkhead

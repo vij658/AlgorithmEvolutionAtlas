@@ -1,4 +1,4 @@
-# V8 · 2026-12-21 21:21 CST
+# V10 · 2026-12-21 21:42 CST
 source_id,kind,title,by,year,url,checked,as_of
 src-az-whitepaper,aws-official,AWS Fault Isolation Boundaries whitepaper: Availability Zones,AWS,,https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/availability-zones.html,yes,2026-12-15
 src-fault-iso-cp,aws-official,AWS Fault Isolation Boundaries whitepaper: Control planes and data planes,AWS,,https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/control-planes-and-data-planes.html,yes,2026-12-17
@@ -89,3 +89,19 @@ src-dapper-2010,paper,"Dapper, a Large-Scale Distributed Systems Tracing Infrast
 src-sre-embracing-risk,paper,"Site Reliability Engineering, chapter 3: Embracing Risk","Alvidrez (error budget section by Roth), Google",,https://sre.google/sre-book/embracing-risk/,yes,2026-12-21
 src-cloudformation-2011,case-study,Introducing AWS CloudFormation,AWS,2011,https://aws.amazon.com/about-aws/whats-new/2011/02/25/introducing-aws-cloudformation,yes,2026-12-21
 src-fowler-breaker-2014,case-study,CircuitBreaker (bliki),Fowler,2014,https://martinfowler.com/bliki/CircuitBreaker.html,yes,2026-12-21
+src-venti-2002,paper,Venti: a new approach to archival storage,Quinlan and Dorward,2002,https://www.usenix.org/legacy/events/fast02/quinlan/quinlan_html/index.html,yes,2026-12-21
+src-lbfs-2001,paper,A Low-bandwidth Network File System,"Muthitacharoen, Chen and Mazieres",2001,https://www.scs.stanford.edu/nyu/02fa/sched/lbfs.pdf,yes,2026-12-21
+src-progit-objects,paper,"Pro Git, section 10.2: Git Internals - Git Objects",Chacon and Straub,,https://git-scm.com/book/en/v2/Git-Internals-Git-Objects,yes,2026-12-21
+src-brin-page-1998,paper,The Anatomy of a Large-Scale Hypertextual Web Search Engine,Brin and Page,1998,https://research.google/pubs/the-anatomy-of-a-large-scale-hypertextual-web-search-engine/,yes,2026-12-21
+src-ri-tree-2000,paper,Managing Intervals Efficiently in Object-Relational Databases,"Kriegel, Poetke and Seidl",2000,https://www.vldb.org/conf/2000/P407.pdf,yes,2026-12-21
+src-uber-h3-2018,case-study,H3: Uber's Hexagonal Hierarchical Spatial Index,Brodsky (Uber Engineering),2018,https://www.uber.com/us/en/blog/h3/,yes,2026-12-21
+src-databus-2013,case-study,Open sourcing Databus: LinkedIn's low latency change data capture system,"Botev, Nagaraj, Das and Surlaker (LinkedIn Engineering)",2013,https://engineering.linkedin.com/data-replication/open-sourcing-databus-linkedins-low-latency-change-data-capture-system,yes,2026-12-21
+src-the-log-2013,case-study,The Log: What every software engineer should know about real-time data's unifying abstraction,LinkedIn Engineering,2013,https://engineering.linkedin.com/distributed-systems/log-what-every-software-engineer-should-know-about-real-time-datas-unifying,yes,2026-12-21
+src-ddb-streams-2014,aws-official,Introducing DynamoDB Streams (What's New),AWS,2014,https://aws.amazon.com/about-aws/whats-new/2014/11/10/introducing-dynamodb-streams,yes,2026-12-21
+src-ddb-streams-guide,aws-official,DynamoDB Developer Guide: change data capture for DynamoDB Streams,AWS,,https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Streams.html,yes,2026-12-21
+src-chan-variance,paper,Algorithms for Computing the Sample Variance: Analysis and Recommendations (report STAN-CS-79-773),"Chan, Golub and LeVeque",,https://apps.dtic.mil/sti/pdfs/ADA133112.pdf,yes,2026-12-21
+src-flink-windows-2015,case-study,Introducing Stream Windows in Apache Flink,Apache Flink project,2015,https://flink.apache.org/2015/12/04/introducing-stream-windows-in-apache-flink/,yes,2026-12-21
+src-cell-what,aws-official,Reducing the Scope of Impact with Cell-Based Architecture: what is a cell-based architecture,AWS,,https://docs.aws.amazon.com/wellarchitected/latest/reducing-scope-of-impact-with-cell-based-architecture/what-is-a-cell-based-architecture.html,yes,2026-12-21
+src-cell-why,aws-official,Reducing the Scope of Impact with Cell-Based Architecture: why use a cell-based architecture,AWS,,https://docs.aws.amazon.com/wellarchitected/latest/reducing-scope-of-impact-with-cell-based-architecture/why-to-use-a-cell-based-architecture.html,yes,2026-12-21
+src-s3-pes-2017,case-study,Summary of the Amazon S3 Service Disruption in the Northern Virginia (US-EAST-1) Region,AWS,2017,https://aws.amazon.com/message/41926/,yes,2026-12-21
+src-asg-scalein,aws-official,EC2 Auto Scaling User Guide: instance scale-in protection,AWS,,https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-instance-protection.html,yes,2026-12-21

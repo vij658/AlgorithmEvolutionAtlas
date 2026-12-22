@@ -1,6 +1,4 @@
-# V11 · 2026-12-21 21:42 CST
-# V13 · 2026-12-21 21:41 CST
-# V8 · 2026-12-21 21:21 CST
+# V12 · 2026-12-21 21:48 CST
 fact_id,claim,source_id,as_of,recheck,status,axiom,note
 F001,"An Availability Zone is one or more discrete data centres with independent power, networking and connectivity inside a Region. Zones are placed up to about 100 km apart to avoid shared-fate failures such as utility power loss or floods, share no generators or cooling, are fed from different substations, and receive updates at separate times.",src-az-whitepaper,2026-12-15,2027-06-30,ok,M01,
 F002,S3 Standard is designed for 99.999999999 percent durability and 99.99 percent availability of objects over a year. Most storage classes keep data across at least three Availability Zones in a Region; the One Zone-IA class keeps it in a single zone.,src-s3-durability,2026-12-16,2027-06-30,ok,M02,Design targets as the page states them.
@@ -41,7 +39,7 @@ F110,"Amazon measures goodput, the requests answered without error and fast enou
 F111,"Amazon keeps shed requests out of latency metrics, alarms on rejections per client and operation, and notes that shedding can hide CPU-based autoscaling signals and reduce the headroom kept for zone failover.",bl-16,2026-12-21,2027-06-21,ok,,
 F112,"AWS Lambda hashes each customer to a small subset of a fixed set of queues and adds work to the least full of them (shuffle sharding), so one customer's backlog does not hold up the others.",bl-17,2026-12-21,2027-06-21,ok,,
 F113,"Amazon teams alarm on the age of queued messages and on dead-letter queue volume, and a consumer heartbeats or stops before the SQS visibility timeout ends, because otherwise a second consumer can process the same message in parallel.",bl-17,2026-12-21,2027-06-21,ok,,
-F114,"The Builders' Library article on queue backlogs states that SQS FIFO looks only at the most recent 20,000 unprocessed messages, so one message group with a larger backlog can starve the others.",bl-17,2026-12-21,2027-03-21,ok,M05,A limit from a 2019 article; check the SQS guide.
+F114,"The Builders' Library article on queue backlogs (2019) states that SQS FIFO looks only at the most recent 20,000 unprocessed messages, so one message group with a larger backlog can starve the others. The SQS guide today gives the figure as 120,000 (F706).",bl-17,2026-12-21,2027-03-21,ok,M05,"Dated: the 2019 article says 20,000; the guide read on 2026-12-21 says 120,000 (F706). Use F706 for the number."
 F115,Some Amazon consumers move traffic above a customer's rate to spillover queues and move messages past a set age to a backlog queue that is worked only once the live queue has caught up.,bl-17,2026-12-21,2027-06-21,ok,,
 F116,"In AWS services the data plane fleet is often 100 or more times larger than its control plane, and Amazon lets the smaller fleet set the pace of work, for example by having the control plane push to the data plane.",bl-18,2026-12-21,2027-03-21,ok,M07,
 F117,"A common AWS pattern has the control plane write configuration to S3 and the data plane poll and cache it, so the data plane keeps running on its last known configuration while the control plane is down. The Builders' Library article on the smaller service in control says it does not suit large, fast-changing configuration.",bl-18,2026-12-21,2027-06-21,ok,M07,

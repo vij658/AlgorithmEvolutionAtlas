@@ -1,4 +1,4 @@
-<!-- V5 · 2026-12-21 21:15 CST -->
+<!-- V6 · 2026-12-21 21:48 CST -->
 # B-ordering-keys · Ordering keys
 
 Layer 5 · level 4 · lenses: rel · keep or derive: KEEP
@@ -28,7 +28,7 @@ An account sees two events: deposit 100, then withdraw 80. In the other order th
 
 **Logic** (holds on any cloud, whatever the vendor). Order is costly. Buy it only where it is needed, for one key at a time, and let everything else run in parallel.
 
-**Fact** (AWS, dated). F007: standard SQS queues guarantee at-least-once delivery and best-effort ordering, so consumers must handle duplicate and out-of-order messages. Per-key order needs a queue or stream built to give it. F114: The Builders' Library article on queue backlogs states that SQS FIFO looks only at the most recent 20,000 unprocessed messages, so one message group with a larger backlog can starve the others.
+**Fact** (AWS, dated). F007: standard SQS queues guarantee at-least-once delivery and best-effort ordering, so consumers must handle duplicate and out-of-order messages. Per-key order needs a queue or stream built to give it. F706: The SQS Developer Guide states that a FIFO queue scans the first 120,000 messages to find message groups it can serve, so a large backlog in one group keeps later messages of other groups waiting until it clears. An older article gave 20,000 (F114); the guide is the current figure.
 
 **Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
 

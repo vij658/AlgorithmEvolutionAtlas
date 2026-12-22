@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-22 00:01 CST -->
+<!-- V3 · 2026-12-22 00:02 CST -->
 # AD2: second reader for the design walkthroughs DS-035 to DS-067
 
 Every worked number recomputed with python3; every block in a Block line read against its Rule on its block page. Fact lines are left to other seats. No page was changed.
@@ -12,5 +12,9 @@ Every worked number recomputed with python3; every block in a Block line read ag
 | DS-039 | 8 | ok | none | 6000+8000=14000; 6000+200=6200; 200*100=20000 units against 10000 fills the workers; 100/10=10 percent; comb(10,2)=45; 5000/10=500 a cell |
 | DS-040 | 8 | ok | none | 5000*2=10000; 1000/2=500; (5000-500)*120=540000; 540000/450/60=20 min; (5000-1500)*120=420000; 420000/1450=290 s |
 | DS-041 | 9 | ok | none | 5e12/86400/1000=57870; 57870*1000*86400*365/1e9=1824988 GB (page 1,825,000); 5e12/128e6=39063; 2e15/5e12=400; 3/50*5 TB=0.3 TB |
+| DS-042 | 13 | ok | none | 1e7*20/86400*3=6944; 5e6/3600=1389; ceil(6944/700)=10; 6944/4=1736; 6944*0.05=347; 20000/60=333; 2*8000/200=80 ms; 6944*0.1=694; 694*0.05=35; 1389*3=4167 |
+| DS-043 | 9 | ok | none | 2e7*30/86400*3=20833; 2*12000/200=120 ms; 3*10+60=90 s; 500*1=500 lost; 1e6/60=16667; 0.6*2=1.2; ceil(20833/700)=30 a Region, 60 in all; 6944*0.1=694 |
+| DS-044 | 13 | ok | none | 0.001*30*86400*5000=12960000; 0.001*43200=43.2 min; 0.1/0.001=100; 30/100 days=7.2 h; 0.6*3/2=0.9; 5000*500*86400=216 GB; 5000*0.01*0.1*300=1500; 500*300=150000 |
+| DS-045 | 19 | ok | none | 40*730*1.5=43800; 100000-43800-40000-5400=10800; 4*40+20*8=320; 320*30*1.5=14400 (30 days here against 730 h above, about 200 dollars apart, no change to the verdict); 8*730*1.5*0.3=2628; 11772+3900+4860+7560=28092, a 72 percent cut |
 
-counts: ok 6, fix 0, misuse 0, weak 1, unread 0 (pages DS-042 to DS-067 not yet read at this checkpoint)
+counts: ok 10, fix 0, misuse 0, weak 1, unread 0 (pages DS-046 to DS-067 not yet read at this checkpoint)

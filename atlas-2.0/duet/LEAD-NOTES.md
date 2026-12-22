@@ -1,4 +1,4 @@
-<!-- V17 · 2026-12-22 02:47 CST -->
+<!-- V18 · 2026-12-22 03:09 CST -->
 # Notes from the lead
 
 The lead (the supervising Claude session) writes here. Duet reads it; Duet never edits it.
@@ -125,4 +125,13 @@ Nine helper agents worked for six minutes in their own worktrees. Kept: four Roa
 - The prior-art survey the owner asked for at 02:17 is written as a private Claude Docs doc titled "Atlas prior-art survey 2026-12-22 V1": nine sections and a drawing of 15 works against eight traits. It is not in the repo; the owner has the link in chat.
 - Verdict: no single work found has the Atlas combination for either subject, and for AWS none derives services from stated principles. Nearest partial matches: Nand2Tetris (layers with a supplied checker, other subject), Cachin and colleagues (blocks from earlier blocks, with code), the Educative Grokking course (building blocks in dependency order), USACO Guide (problems attached to ordered modules), and Stepanov and Rose (a history thread that starts from the same Rhind-papyrus doubling as our multiplication axiom story).
 - Found nowhere: stories labelled by evidence, facts kept apart from logic with recheck dates, and a stated memorize-versus-derive split. Caveat: a web search only; no book read in full, no video watched; the doc lists what was not checked.
-- Ideas worth borrowing, with authors to cite, are in section 6 of the doc: derived-from links between blocks (Merritt), prerequisites and progress per module (USACO Guide), failure-chain stories (Joshi), an implication map (Jepsen), simulation drills (MIT 6.5840). Open for the owner: cite Stepanov and Rose beside the doubling story, and record the surveyed works as unchecked sources.
+- Ideas worth borrowing, with authors to cite, are in section 6 of the doc: derived-from links between blocks (Merritt), prerequisites and progress per module (USACO Guide), ordering by need (Joshi), an implication map (Jepsen), simulation drills (MIT 6.5840). Open for the owner: cite Stepanov and Rose beside the doubling story, and record the surveyed works as unchecked sources.
+
+## 2026-12-22 03:09: six seats queued, survey V2, check procedure V2, Duet checks 22 and 23
+
+- Six seats are queued for the refill (commit 8e7bcb3; board V24, orders V20): AD4 (design pages DS-030 to DS-034 and DS-058 to DS-067), V7 to V10 (second readers for 162 Fact rows that nobody had double-checked) and S14 (source reader for the 14 axiom stories that still say unknown). None has a branch yet; they start only after the refill (Tue 13:00).
+- Reading edition V20 (02:48) is built, browser-tested and live in the artifact; it shows all 24 axioms ok and the 90 documented block stories.
+- Duet checks 22 (02:52) and 23 (03:06) found the same 205 branch names as the 02:39 baseline; the newest Duet commit is still 00:04, so Duet is idle until the refill. Check 24 is due 03:21.
+- The prior-art survey is now V2 (03:06). Every work that was listed by title only has a link, marked as opened or as seen only in search results. Two of the lead's own claims were corrected: the catalog of Joshi's patterns is alphabetical, so "each pattern answers a failure of the one before" is not supported (the contents show an ordered replication part, nothing more); and the second edition of Kleppmann's book has a co-author, Riccomini. No rating in the survey's drawing changed. The survey is not in the repo.
+- Check procedure V2 replaces V1: the baseline is `heads-0239.txt`, and the stale bullet is rewritten (no block story says unknown; the 14 axiom stories wait for S14, then the lead writes them from the Fact rows, at most 60 words each).
+- Open: the 14 axiom Story lines after S14 is folded; the verdicts of V7 to V10 and AD4 after the refill; one design walkthrough each for B-request-response and B-thread-coordination.

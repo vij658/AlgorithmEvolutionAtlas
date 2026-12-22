@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-21 20:46 CST -->
+<!-- V3 · 2026-12-22 02:03 CST -->
 # B-multi-region · Two-Region service
 
 Layer 7 · level 7 · lenses: rel · keep or derive: KEEP
@@ -30,7 +30,7 @@ Zones sit inside one Region. A fault that takes out the whole Region, or the too
 
 **Fact** (AWS, dated). F006: a control plane handles the administrative APIs that create and change resources, and a data plane does the service's main work. The page says the data plane is simpler and more reliable, so depending on it is likely to give higher availability than depending on the control plane.
 
-**Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
+**Story** `[label: documented]` `[src: src-s3-crr-2015, src-ddb-global-tables-2017]`. Two AWS launches show the lagging copy this block is about. In March 2015 S3 Cross-Region Replication began to copy each new object to a bucket in a Region the customer chose, for distance, rules and nearness to customers; the post gave no time for a copy to appear (F886). In November 2017 DynamoDB global tables accepted writes in every Region, settled two writes to one item by letting the last one win, and said updates usually finish within a second, with metrics for the lag (F887).
 
 ## On AWS
 

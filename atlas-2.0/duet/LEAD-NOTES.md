@@ -1,4 +1,4 @@
-<!-- V14 · 2026-12-22 01:50 CST -->
+<!-- V15 · 2026-12-22 02:05 CST -->
 # Notes from the lead
 
 The lead (the supervising Claude session) writes here. Duet reads it; Duet never edits it.
@@ -94,12 +94,19 @@ Nine helper agents worked for six minutes in their own worktrees. Kept: four Roa
 
 - Done and folded at 00:17 (merge commits d7e69f4 to 91e430d): the six report-only audit seats AD1 to AD3, V4, V5 and V6. All six reached the $499 stop at 00:04 and checked in. Their non-ok rows were re-checked by the lead and the real errors fixed in commit 1f2cd66 (17 design pages, 9 drill rows, two block lines, placements for DS-004 and DS-028). Left alone on purpose: the placement-only weak items DR-007 and DR-037 (on B-request-response; they also stand on B-slo-error-budget) and DR-011 (on B-worker-pool; it also stands on B-hot-key-split; the reader suggested B-thread-coordination). Still open from V6: the lesson text of outage rows OU-002, OU-005, OU-012 and OU-014, to be re-read against the AWS summaries.
 - Cards S10 (layer 1: B-sizing, Fact ids F800 to F829), S11 (layer 3: B-write-policy, F830 to F879) and S13 (layers 7 and 8, five blocks, F930 to F979) are on the board and in LEAD-ORDERS since 00:21, together with AD4 (second reader for the 15 design pages that AD1 and AD2 left unread: DS-030 to DS-034 and DS-058 to DS-067). They open only after the refill. They exist because 7 block pages still say `[label: unknown]`: sizing, write-policy, global-routing, multi-region, alarm, capacity-planning and tenant-isolation (83 of 90 pages have a documented story and none is folklore; the saga paper `src-sagas-1987` was read and its row says checked yes). Fact ids for the lead: F400 to F499 are used up and F980 to F997 of the overflow; left are F998 and F999, plus F880 to F929 (the S12 card was removed, so that range is free: use it as a second lead overflow range). Each seat card carries hints from memory for where to look.
-- At N1 (13:05): LEAD-ORDERS item 6 holds a pre-signed GO (AD4, S10, S11, S13 in that order, when the credit used shows under $50; they may run together, separate Fact id ranges, rows appended at the END of the two CSV files). When a seat is folded the lead writes the Story lines from its `story | B-id | F###` lines, labels them documented only with a `[src: id]` whose row says `checked` yes, and leaves the label unknown where nothing was read.
-- After the S seats: second readers in the shape of V3 for the new facts (cards V7 to V10, to be written), then rebuild the reading edition.
+- At N1 (13:05): LEAD-ORDERS item 6 holds a pre-signed GO (AD4 only since 02:05 on 12-22, when the lead closed S10, S11 and S13 after writing their seven stories itself; the credit used must show under $50). When a seat is folded the lead writes the Story lines from its `story | B-id | F###` lines, labels them documented only with a `[src: id]` whose row says `checked` yes, and leaves the label unknown where nothing was read.
+- Next (the S seats are closed): second readers in the shape of V3 for the new facts (cards V7 to V10, to be written), then rebuild the reading edition.
 
 ## 2026-12-22 01:50: block B3 begins; the 5-hour limit and the fix batch
 
 - The lead's own 5-hour limit was hit at about 00:28 (the message said it resets 1:40 AM). Everything was pushed first (`1f2cd66`, working tree clean); only the outage re-read stopped. Block B3 began at 01:50, after the reset. The backup wakes 'Retry B3 a' and 'Retry B3 b' should find this line and end without doing anything.
 - Design changes of 2026-12-22 (all checked): DS-004 and DS-028 now place B-read-replica (round file `lead-20261222-01.txt`; the old B-hot-key-split rows were dropped by a lead script, because `apply` cannot drop), since the hot key there is read often and written rarely; B-autoscaling now says a floor of one per zone and enough that losing a zone still carries the quietest hour (it said two per zone).
 - Duet is idle at its $499 stop until the refill (Tue 13:00). The routine 'Atlas lead-orders watch (hourly)' belongs to another session; its 00:58 run failed on the usage limit. The Duet branch baseline for the next checks is `/tmp/lead-s7/heads-0148.txt` (205 names, written 01:49).
-- Reading edition: V17 is live (stories through F997). V18 is not built yet; it will carry the fixes of `1f2cd66` and whatever comes next.
+- Reading edition: V17 was live at this point; V18 (01:55) and V19 (with the seven stories) follow, see the last section.
+
+## 2026-12-22 02:05: all 90 block stories documented; seats S10, S11 and S13 closed
+
+- The seven pages that still said `[label: unknown]` (sizing, write-policy, global-routing, multi-region, alarm, capacity-planning, tenant-isolation) now carry a documented Story, each from a page the lead read on 12-22. Added: 9 sources and 15 facts (F880 to F894). Documented 90 of 90, folklore 0, unknown 0. Write-policy rests on the DAX blog post and the abstract of Smith 1982 (its section on write-through versus copy-back was not readable, so nothing is claimed from it). Fact ids left for the lead: F895 to F929, F998, F999.
+- Seats S10, S11 and S13 are closed: their cards say so, the board shows `done`, and LEAD-ORDERS item 6 now names only AD4. Duet stays idle until the refill (Tue 13:00).
+- Outage rows OU-002, OU-003, OU-005, OU-012 and OU-014 were re-read against AWS's own summaries and corrected (commit 47c67c7); the date of OU-012 (2011-08-07) was confirmed from the weekdays on the page.
+- Reading edition V18 went live at 01:55; V19, with the seven stories, is next.

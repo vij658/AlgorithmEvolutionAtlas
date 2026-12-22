@@ -1,4 +1,4 @@
-# V36 · 2026-12-22 00:14 CST
+# V37 · 2026-12-22 02:03 CST
 source_id,kind,title,by,year,url,checked,as_of
 src-az-whitepaper,aws-official,AWS Fault Isolation Boundaries whitepaper: Availability Zones,AWS,,https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/availability-zones.html,yes,2026-12-15
 src-fault-iso-cp,aws-official,AWS Fault Isolation Boundaries whitepaper: Control planes and data planes,AWS,,https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/control-planes-and-data-planes.html,yes,2026-12-17
@@ -191,3 +191,12 @@ src-vogels-gsi-2013,case-study,"Taking DynamoDB beyond key-value: now with faste
 src-sqs-delay-blog-2011,case-study,"Amazon Simple Queue Service: batch operations, delay queue, and message timers (AWS News Blog)",AWS,2011,https://aws.amazon.com/blogs/aws/amazon-simple-queue-service-batch-operations-delay-queue-and-message-timers,yes,2026-12-22
 src-kms-blog-2014,case-study,New: AWS Key Management Service (AWS News Blog),AWS,2014,https://aws.amazon.com/blogs/aws/new-key-management-service/,yes,2026-12-22
 src-vogels-spot-2009,case-study,Expanding the cloud: Amazon EC2 Spot Instances (All Things Distributed),Werner Vogels,2009,https://www.allthingsdistributed.com/2009/12/amazon_ec2_spot_instances.html,yes,2026-12-22
+src-bentley-1984,paper,"The Back of the Envelope (Programming Pearls column, Communications of the ACM)",Jon Bentley,1984,https://homes.cs.washington.edu/~reges/ballparking/bentley.pdf,yes,2026-12-22
+src-smith-cache-1982,paper,"Cache Memories (ACM Computing Surveys, vol. 14, no. 3)",Alan Jay Smith,1982,https://www.docketalarm.com/cases/PTAB/IPR2019-00297/Qualcomm_Inc._v._Apple_Inc/11-11-2018-Petitioner/Exhibit-1008-Smith___Cache_Memories,yes,2026-12-22
+src-dax-writethrough-blog-2017,case-study,Amazon DynamoDB Accelerator (DAX): A Read-Through/Write-Through Cache for DynamoDB (AWS Database Blog),Joseph Idziorek,2017,https://aws.amazon.com/blogs/database/amazon-dynamodb-accelerator-dax-a-read-throughwrite-through-cache-for-dynamodb/,yes,2026-12-22
+src-route53-lbr-2012,case-study,Latency Based Multi-Region Routing now Available for AWS (AWS News Blog),Jeff Barr,2012,https://aws.amazon.com/blogs/aws/latency-based-multi-region-routing-now-available-for-aws,yes,2026-12-22
+src-s3-crr-2015,case-study,New - Cross-Region Replication for Amazon S3 (AWS News Blog),Jeff Barr,2015,https://aws.amazon.com/blogs/aws/new-cross-region-replication-for-amazon-s3,yes,2026-12-22
+src-ddb-global-tables-2017,case-study,New for Amazon DynamoDB - Global Tables and On-Demand Backup (AWS News Blog),Jeff Barr,2017,https://aws.amazon.com/blogs/aws/new-for-amazon-dynamodb-global-tables-and-on-demand-backup,yes,2026-12-22
+src-sre-workbook-alerting-2018,paper,Alerting on SLOs (chapter 5 of The Site Reliability Workbook),"Steven Thurgood and others, Google",2018,https://sre.google/workbook/alerting-on-slos/,yes,2026-12-22
+src-service-quotas-blog-2019,case-study,Introducing Service Quotas: View and manage your quotas for AWS services from one central location (AWS Cloud Operations Blog),AWS,2019,https://aws.amazon.com/blogs/mt/introducing-service-quotas-view-and-manage-your-quotas-for-aws-services-from-one-central-location,yes,2026-12-22
+src-saas-isolation-apn-2020,case-study,Explore SaaS Tenant Isolation Strategies in New SaaS Whitepaper (AWS Partner Network Blog),Tod Golding,2020,https://aws.amazon.com/blogs/apn/explore-saas-tenant-isolation-strategies-in-new-saas-whitepaper,yes,2026-12-22

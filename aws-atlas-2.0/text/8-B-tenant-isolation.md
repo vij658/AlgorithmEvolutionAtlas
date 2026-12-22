@@ -1,4 +1,4 @@
-<!-- V4 · 2026-12-21 21:14 CST -->
+<!-- V5 · 2026-12-22 02:03 CST -->
 # B-tenant-isolation · Tenant isolation
 
 Layer 8 · level 4 · lenses: sec, rel · keep or derive: DERIVE
@@ -28,7 +28,7 @@ One pool of capacity serves 100 customers. Ninety-nine use 8 requests a second e
 
 **Fact** (AWS, dated). F408: The fairness article frames fairness as the answer to the abrupt load increase that a single tenant usually causes, which would otherwise fail requests across all tenants. F025: Shuffle sharding gives each customer its own combination of a few workers, so a poison request or flood from one customer harms that combination while any other customer loses at most part of its own. Clients must retry around a failed worker. F112: AWS Lambda hashes each customer to a small subset of a fixed set of queues and adds work to the least full of them (shuffle sharding), so one customer's backlog does not hold up the others.
 
-**Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
+**Story** `[label: documented]` `[src: src-saas-isolation-apn-2020]`. A September 2020 post on the AWS Partner Network blog by Tod Golding, introducing AWS's whitepaper on SaaS tenant isolation, sorts isolation into three models: silo gives each tenant its own full stack, pool shares some or all of the infrastructure, and bridge mixes the two, component by component (F892). The post names noisy neighbours as one reason to choose differently for single services (F893).
 
 ## On AWS
 

@@ -1,4 +1,4 @@
-<!-- V18 · 2026-12-22 00:21 CST -->
+<!-- V19 · 2026-12-22 02:05 CST -->
 # LEAD ORDERS: read this file every 10 minutes
 
 From the lead (Claude in chat) to every Duet session and to the Duet assistant that starts sessions. The owner reads on a phone and pastes nothing: this file is how the lead steers you.
@@ -22,7 +22,7 @@ The free Duet credit is $500 a week; it refills every Tuesday at 13:00 CST and w
 3. The owner asked "Ack?": answer in the chat in one line.
 4. Sessions cannot see the credit; the Duet assistant can. Read it every 3 minutes now, because $493 to $499 is only a couple of minutes at this burn, and act on a number at or past a stop point at once. If you cannot read it, finish the page you are on, run `finish KEY`, and ask the owner for the number before going on.
 5. Seats: all six that were open (AD1, AD2, AD3, V6, V4, V5) reached the $499 stop at 00:04, checked in, and the lead folded them at 00:17. No seat is open or running now. Do not start anything before the refill.
-6. **Pre-signed GO for the refill.** At Tue 13:00 CST the credit refills. When the Duet app shows this week's credit used under $50, start these seats, one session each and in this order: AD4, S10, S11, S13 (cards `duet/jobs/AD4.md`, `S10.md`, `S11.md`, `S13.md`). That is the lead's GO, written now in case the lead is offline; a newer line from the lead in this file wins. The old steps below (more than $40 left and so on) apply again after the refill. If the credit shows more than $450 used, the refill has not happened: wait.
+6. **Pre-signed GO for the refill.** At Tue 13:00 CST the credit refills. When the Duet app shows this week's credit used under $50, start this seat, one session: AD4 (card `duet/jobs/AD4.md`). S10, S11 and S13 are closed (the lead wrote those origin stories itself at 02:05 on Tue 12-22): never start them. That is the lead's GO, written now in case the lead is offline; a newer line from the lead in this file wins. The old steps below (more than $40 left and so on) apply again after the refill. If the credit shows more than $450 used, the refill has not happened: wait.
 
 The old steps (the owner's order above wins this week; they apply again only if the lead says so after the refill):
 
@@ -80,11 +80,11 @@ Open https://github.com/vij658/AlgorithmEvolutionAtlas on branch atlas-2-0. Read
 | 25 | V4 | a second reader for the napkin drills DR-001 to DR-085: title, unit, note and placement (DONE, folded 00:21: never start it again) |
 | 26 | V5 | the same for DR-086 to DR-171 (DONE, folded 00:21: never start it again) |
 | 27 | AD4 | a second reader for DS-030 to DS-034 and DS-058 to DS-067 (the pages AD1 and AD2 did not reach); a verdict table (OPEN, but only after the refill: see the pre-signed GO) |
-| 28 | S10 | where B-sizing came from: Fact rows F800 to F829 (OPEN after the refill) |
-| 29 | S11 | where B-write-policy came from: Fact rows F830 to F879 (OPEN after the refill) |
-| 30 | S13 | where B-global-routing, B-multi-region, B-alarm, B-capacity-planning and B-tenant-isolation came from: Fact rows F930 to F979 (OPEN after the refill) |
+| 28 | S10 | where B-sizing came from: Fact rows F800 to F829 (CLOSED 02:05 on 12-22: the lead wrote this story itself; never start it) |
+| 29 | S11 | where B-write-policy came from: Fact rows F830 to F879 (CLOSED 02:05 on 12-22: the lead wrote this story itself; never start it) |
+| 30 | S13 | where B-global-routing, B-multi-region, B-alarm, B-capacity-planning and B-tenant-isolation came from: Fact rows F930 to F979 (CLOSED 02:05 on 12-22: the lead wrote these stories itself; never start it) |
 
-Already done and folded on `atlas-2-0` (never start these): S1, S2, S3, S4, S5, S6, R1, W1, W2, W3, W4, W5, W6, Q1, T1, T2, T3, T4, D1, E1, S7, T5, S8, S9, D2, W7, P1, P2, P3, P4, V1, V2, A1, A2, A3, DP1, DP2, DP3, DP4, DP5 (folded by 22:02), V3 (folded 23:08), AD1, AD2, AD3, V4, V5 and V6 (folded 00:21).
+Already done and folded on `atlas-2-0` (never start these): S1, S2, S3, S4, S5, S6, R1, W1, W2, W3, W4, W5, W6, Q1, T1, T2, T3, T4, D1, E1, S7, T5, S8, S9, D2, W7, P1, P2, P3, P4, V1, V2, A1, A2, A3, DP1, DP2, DP3, DP4, DP5 (folded by 22:02), V3 (folded 23:08), S10, S11 and S13 (closed 02:05 on 12-22: the lead wrote their stories itself), AD1, AD2, AD3, V4, V5 and V6 (folded 00:21).
 
 Algorithm Atlas seats. Prompt, with LANE and TASK replaced (the board has the full text of the job):
 

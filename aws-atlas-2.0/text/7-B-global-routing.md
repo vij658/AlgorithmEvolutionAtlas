@@ -1,4 +1,4 @@
-<!-- V3 · 2026-12-21 21:58 CST -->
+<!-- V4 · 2026-12-22 02:03 CST -->
 # B-global-routing · Routing users to a Region
 
 Layer 7 · level 4 · lenses: perf, rel · keep or derive: DERIVE
@@ -29,7 +29,7 @@ A user 16,000 km from the only Region pays for the distance on every round trip:
 
 **Fact** (AWS, dated). F716: Route 53 offers these routing policies: simple for one resource, failover for active-passive, geolocation by where users are, geoproximity by where resources are with optional shifting, latency to the Region with the best latency, IP-based by the source address range, multivalue answer returning up to eight healthy records at random, weighted in set proportions, and AZ-affinity favouring the caller's own zone or Region.
 
-**Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
+**Story** `[label: documented]` `[src: src-route53-lbr-2012]`. On 21 March 2012 Jeff Barr announced latency based routing for Route 53: each user is answered with the Region of lowest network latency, using the same technology as CloudFront and a store of anonymous latency measurements taken across the internet (F884). The same post shows how to move gradually: a weighted record sends about 1 percent of queries to the latency rule and the share is raised over time. It does not mention health checks or failover (F885).
 
 ## On AWS
 

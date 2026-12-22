@@ -1,4 +1,4 @@
-<!-- V3 · 2026-12-21 21:14 CST -->
+<!-- V4 · 2026-12-22 02:03 CST -->
 # B-alarm · Alarms that page a person
 
 Layer 8 · level 3 · lenses: ops · keep or derive: DERIVE
@@ -29,7 +29,7 @@ With a budget of 43.2 minutes a month, a service can be down for one long outage
 
 **Fact** (AWS, dated). F204: Dashboards help people judge customer impact, find causes and follow recovery, but detecting problems is left to automated alarms because people cannot watch screens reliably. Each dashboard is built for a named audience and purpose.
 
-**Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
+**Story** `[label: documented]` `[src: src-sre-workbook-alerting-2018]`. The burn-rate sum is written out in 'Alerting on SLOs', a chapter of Google's Site Reliability Workbook (2018). It defines burn rate as how fast a service uses its error budget compared with what the objective allows, and judges an alert by precision, recall, detection time and reset time (F888). For a 99.9 percent, 30-day objective it recommends a page at a burn rate of 14.4 over one hour (2 percent of the budget), a page at 6 over six hours (5 percent) and a ticket at 1 over three days (10 percent), each with a short window one twelfth as long so the alert stops soon after the errors do (F889).
 
 ## On AWS
 

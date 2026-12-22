@@ -1,4 +1,4 @@
-<!-- V4 · 2026-12-21 21:14 CST -->
+<!-- V5 · 2026-12-22 02:03 CST -->
 # B-capacity-planning · Quotas and capacity planning
 
 Layer 8 · level 2 · lenses: ops · keep or derive: DERIVE
@@ -29,7 +29,7 @@ A design sized for ten times today's load can stop at a limit nobody sized: a se
 
 **Fact** (AWS, dated). F020: Amazon tries first to stay ahead of load by forecasting demand and scaling early, with spare room to lose a zone. Load shedding and rate limits are the fallback for spikes that outrun scaling. Never guess a limit: look it up in the service's own list at the moment of the decision. The numbers above are invented.
 
-**Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
+**Story** `[label: documented]` `[src: src-service-quotas-blog-2019]`. On 24 June 2019 AWS introduced Service Quotas: one place to view quotas, which it had called limits, to ask for increases and to track the request, with default quotas for about 90 services at launch (F890). Its example developer checks the Lambda concurrency quota, reads usage from a graph, asks for more and sets an alarm at 80 percent of the default: the habit this block asks for (F891).
 
 ## On AWS
 

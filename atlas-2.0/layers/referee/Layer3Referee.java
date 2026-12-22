@@ -5514,5 +5514,171 @@ public class Layer3Referee {
     static long sched1335(int[] a, int i, int d) { if (d == 0) return i == a.length ? 0 : Long.MAX_VALUE / 4; long b = Long.MAX_VALUE / 4; int hard = 0; for (int j = i; j <= a.length - d; j++) { hard = Math.max(hard, a[j]); b = Math.min(b, hard + sched1335(a, j + 1, d - 1)); } return b; }
     static void p1335() { for (int t = 0; t < 300; t++) { int[] a = ia(ri(1, 9), 0, 20); int d = ri(1, 10); long e = a.length < d ? -1 : sched1335(a, 0, d); same(e, Layer3Problems.lc1335MinimumDifficultyOfAJobSchedule(copy(a), d), a, d); } }
 
+    // ---- chunk 25: 25 problems, Layer3Problems.java from line 8396 (problem 1338) to problem 1575
+    // 1338 Reduce Array Size to The Half: every set of values to remove
+    static void p1338() { for (int t = 0; t < 300; t++) { int[] a = ia(2 * ri(1, 6), 0, 6); List<Integer> vals = new ArrayList<>(new TreeSet<>(list(a))); int e = vals.size(); for (int m = 0; m < (1 << vals.size()); m++) { int gone = 0; for (int x : a) if ((m >> vals.indexOf(x) & 1) == 1) gone++; if (2 * gone >= a.length) e = Math.min(e, Integer.bitCount(m)); } same(e, Layer3Problems.lc1338ReduceArraySizeToTheHalf(copy(a)), a); } }
+
+    // 1339 Maximum Product of Splitted Binary Tree: cut each edge for real and add up both parts
+    static long tsum1339(Layer2.TreeNode n) { return n == null ? 0 : n.val + tsum1339(n.left) + tsum1339(n.right); }
+    static void p1339() {
+        for (int t = 0; t < 200; t++) {
+            Layer2.TreeNode r = rtree(ri(2, 12), 1, t % 2 == 0 ? 10 : 10000); long best = 0; List<Layer2.TreeNode> all = new ArrayList<>(); preorder(r, all::add);
+            for (Layer2.TreeNode p : all) for (int side = 0; side < 2; side++) { Layer2.TreeNode kid = side == 0 ? p.left : p.right; if (kid == null) continue; if (side == 0) p.left = null; else p.right = null; long a = tsum1339(r), b = tsum1339(kid); best = Math.max(best, a * b); if (side == 0) p.left = kid; else p.right = kid; }
+            same(best % 1000000007L, Layer3Problems.lc1339MaximumProductOfSplittedBinaryTree(copyTree(r)), levels(r));
+        }
+    }
+
+    // 1380 Lucky Numbers in a Matrix: test every cell, any order
+    static void p1380() { for (int t = 0; t < 300; t++) { int R = ri(1, 5), C = ri(1, 5); int[] v = distinct(R * C, 1, 60); int[][] g = new int[R][C]; for (int i = 0; i < R * C; i++) g[i / C][i % C] = v[i]; List<Integer> e = new ArrayList<>(); for (int r = 0; r < R; r++) for (int c = 0; c < C; c++) { boolean ok = true; for (int x = 0; x < C; x++) if (g[r][x] < g[r][c]) ok = false; for (int x = 0; x < R; x++) if (g[x][c] > g[r][c]) ok = false; if (ok) e.add(g[r][c]); } same(sorted(e), sorted(Layer3Problems.lc1380LuckyNumbersInAMatrix(copy(g))), g); } }
+
+    // 1386 Cinema Seat Allocation: for each touched row try every set of the three group places
+    static void p1386() {
+        for (int t = 0; t < 300; t++) {
+            int n = t % 3 == 0 ? ri(1, 1000000000) : ri(1, 5); Set<String> seen = new HashSet<>(); List<int[]> rs = new ArrayList<>(); int cnt = ri(0, 10); for (int i = 0; i < cnt; i++) { int r = ri(1, Math.min(n, 5)), c = ri(1, 10); if (seen.add(r + "," + c)) rs.add(new int[]{r, c}); }
+            Map<Integer, Set<Integer>> rows = new HashMap<>(); for (int[] s : rs) rows.computeIfAbsent(s[0], x -> new HashSet<>()).add(s[1]);
+            long e = 2L * (n - rows.size()); int[] starts = {2, 4, 6};
+            for (Set<Integer> taken : rows.values()) { int best = 0; for (int m = 0; m < 8; m++) { boolean[] used = new boolean[11]; boolean ok = true; for (int g = 0; g < 3; g++) if ((m >> g & 1) == 1) for (int s = starts[g]; s < starts[g] + 4; s++) { if (used[s] || taken.contains(s)) ok = false; used[s] = true; } if (ok) best = Math.max(best, Integer.bitCount(m)); } e += best; }
+            same((int) e, Layer3Problems.lc1386CinemaSeatAllocation(n, rs.toArray(new int[0][])), n, rs);
+        }
+    }
+
+    // 1387 Sort Integers by The Power Value: count the steps by hand and sort with the library
+    static void p1387() { for (int t = 0; t < 300; t++) { int lo = ri(1, 1000), hi = lo + ri(0, 40), k = ri(1, hi - lo + 1); List<Integer> v = new ArrayList<>(); for (int x = lo; x <= hi; x++) v.add(x); v.sort((a, b) -> { int pa = 0, pb = 0; for (long x = a; x != 1; x = x % 2 == 0 ? x / 2 : 3 * x + 1) pa++; for (long x = b; x != 1; x = x % 2 == 0 ? x / 2 : 3 * x + 1) pb++; return pa != pb ? pa - pb : a - b; }); same((int) v.get(k - 1), Layer3Problems.lc1387SortIntegersByThePowerValue(lo, hi, k), lo, hi, k); } }
+
+    // 1394 Find Lucky Integer in an Array: count each value
+    static void p1394() { for (int t = 0; t < 400; t++) { int[] a = ia(ri(1, 12), 1, 5); long e = -1; for (int v = 1; v <= 5; v++) { int c = 0; for (int x : a) if (x == v) c++; if (c == v) e = v; } same(e, Layer3Problems.lc1394FindLuckyIntegerInAnArray(copy(a)), a); } }
+
+    // 1399 Count Largest Group: group by digit sum with a map
+    static void p1399() { for (int n = 1; n <= 400; n++) { Map<Integer, Integer> f = new HashMap<>(); for (int i = 1; i <= n; i++) { int s = 0; for (int x = i; x > 0; x /= 10) s += x % 10; f.merge(s, 1, Integer::sum); } int top = Collections.max(f.values()); int e = 0; for (int c : f.values()) if (c == top) e++; same(e, Layer3Problems.lc1399CountLargestGroup(n), n); } { Map<Integer, Integer> f = new HashMap<>(); for (int i = 1; i <= 10000; i++) { int s = 0; for (int x = i; x > 0; x /= 10) s += x % 10; f.merge(s, 1, Integer::sum); } int top = Collections.max(f.values()), e = 0; for (int c : f.values()) if (c == top) e++; same(e, Layer3Problems.lc1399CountLargestGroup(10000), "n 10000"); } }
+
+    // 1417 Reformat The String: any answer must alternate kinds and use the same characters; nothing only when the counts differ by two or more
+    static void p1417() {
+        for (int t = 0; t < 400; t++) {
+            String s = rs(ri(1, 10), rb() ? "ab1" : "a12"); String got = Layer3Problems.lc1417ReformatTheString(s); int d = 0; for (char c : s.toCharArray()) if (Character.isDigit(c)) d++; boolean can = Math.abs(2 * d - s.length()) <= 1;
+            if (!can) same("", got, s); else { char[] x = s.toCharArray(), y = got.toCharArray(); Arrays.sort(x); Arrays.sort(y); check(Arrays.equals(x, y), "same characters", s, got); boolean alt = true; for (int i = 1; i < got.length(); i++) if (Character.isDigit(got.charAt(i)) == Character.isDigit(got.charAt(i - 1))) alt = false; check(alt, "kinds alternate", s, got); }
+        }
+    }
+
+    // 1418 Display Table of Food Orders: count into a sorted table by hand
+    static void p1418() {
+        String[] names = {"David", "Corina", "Carla"}, dishes = {"Ceviche", "Fried Chicken", "Water", "Beef Burrito"};
+        for (int t = 0; t < 200; t++) {
+            List<List<String>> o = new ArrayList<>(); int n = ri(1, 10); for (int i = 0; i < n; i++) o.add(Arrays.asList(names[ri(0, 2)], String.valueOf(ri(1, 12)), dishes[ri(0, 3)]));
+            TreeSet<String> ds = new TreeSet<>(); TreeMap<Integer, Map<String, Integer>> tb = new TreeMap<>(); for (List<String> x : o) { ds.add(x.get(2)); tb.computeIfAbsent(Integer.parseInt(x.get(1)), k -> new HashMap<>()).merge(x.get(2), 1, Integer::sum); }
+            List<List<String>> e = new ArrayList<>(); List<String> head = new ArrayList<>(); head.add("Table"); head.addAll(ds); e.add(head); for (int tn : tb.keySet()) { List<String> row = new ArrayList<>(); row.add("" + tn); for (String d : ds) row.add("" + tb.get(tn).getOrDefault(d, 0)); e.add(row); }
+            same(e, Layer3Problems.lc1418DisplayTableOfFoodOrdersInARestaurant(o), o);
+        }
+    }
+
+    // 1420 Build Array Where You Can Find The Maximum Exactly K Comparisons: every row, count the new maximums
+    static void p1420() {
+        for (int n = 1; n <= 6; n++) for (int m = 1; m <= 4; m++) { int total = 1; for (int i = 0; i < n; i++) total *= m; long[] c = new long[n + 2]; for (int x = 0; x < total; x++) { int xx = x, mx = 0, cost = 0; for (int i = 0; i < n; i++) { int v = xx % m + 1; xx /= m; if (v > mx) { mx = v; cost++; } } c[cost]++; } for (int k = 0; k <= n + 1; k++) same(c[k], Layer3Problems.lc1420BuildArrayWhereYouCanFindTheMaximumExactlyKComparisons(n, m, k), n, m, k); }
+        for (int[] c : new int[][]{{50, 100, 25}, {37, 17, 7}, {9, 1, 1}}) {             // a plain table, last value by last value, for larger sizes
+            long M = 1000000007L; long[][] w = new long[c[1] + 1][c[2] + 2]; for (int v = 1; v <= c[1]; v++) w[v][1] = 1;
+            for (int len = 2; len <= c[0]; len++) { long[][] nx = new long[c[1] + 1][c[2] + 2]; for (int mx = 1; mx <= c[1]; mx++) for (int k = 1; k <= c[2]; k++) { if (w[mx][k] == 0) continue; nx[mx][k] = (nx[mx][k] + w[mx][k] * mx) % M; for (int v = mx + 1; v <= c[1]; v++) nx[v][k + 1] = (nx[v][k + 1] + w[mx][k]) % M; } w = nx; }
+            long e = 0; for (int mx = 1; mx <= c[1]; mx++) e = (e + w[mx][c[2]]) % M; same(e, Layer3Problems.lc1420BuildArrayWhereYouCanFindTheMaximumExactlyKComparisons(c[0], c[1], c[2]), c);
+        }
+    }
+
+    // 1452 People Whose List of Favorite Companies Is Not a Subset: plain set containment
+    static void p1452() {
+        String[] co = {"leetcode", "google", "facebook", "amazon", "microsoft"};
+        for (int t = 0; t < 300; t++) {
+            List<Set<String>> sets = new ArrayList<>(); List<List<String>> in = new ArrayList<>(); int n = ri(1, 6); while (sets.size() < n) { Set<String> s = new TreeSet<>(); for (String c : co) if (rb()) s.add(c); if (s.isEmpty() || sets.contains(s)) continue; sets.add(s); List<String> l = new ArrayList<>(s); Collections.shuffle(l, rnd); in.add(l); }
+            List<Integer> e = new ArrayList<>(); for (int p = 0; p < n; p++) { boolean inside = false; for (int q = 0; q < n; q++) if (q != p && sets.get(q).containsAll(sets.get(p))) inside = true; if (!inside) e.add(p); }
+            same(e, Layer3Problems.lc1452PeopleWhoseListOfFavoriteCompaniesIsNotASubsetOfAnotherList(in), in);
+        }
+    }
+
+    // 1457 Pseudo-Palindromic Paths: walk each path, count the digits at the leaf
+    static int pal1457(Layer2.TreeNode n, int[] c) { if (n == null) return 0; c[n.val]++; int r; if (n.left == null && n.right == null) { int odd = 0; for (int x : c) if (x % 2 == 1) odd++; r = odd <= 1 ? 1 : 0; } else r = pal1457(n.left, c) + pal1457(n.right, c); c[n.val]--; return r; }
+    static void p1457() { for (int t = 0; t < 300; t++) { Layer2.TreeNode r = rtree(ri(1, 14), 1, 4); same(pal1457(r, new int[10]), Layer3Problems.lc1457PseudoPalindromicPathsInABinaryTree(copyTree(r)), levels(r)); } }
+
+    // 1481 Least Number of Unique Integers after K Removals: every choice of k places to remove
+    static void p1481() { for (int t = 0; t < 300; t++) { int[] a = ia(ri(1, 10), 0, 4); int k = ri(0, a.length), e = Integer.MAX_VALUE; for (int m = 0; m < (1 << a.length); m++) if (Integer.bitCount(m) == k) { Set<Integer> s = new HashSet<>(); for (int i = 0; i < a.length; i++) if ((m >> i & 1) == 0) s.add(a[i]); e = Math.min(e, s.size()); } same(e, Layer3Problems.lc1481LeastNumberOfUniqueIntegersAfterKRemovals(copy(a), k), a, k); } }
+
+    // 1488 Avoid Flood in The City: any plan given must keep every lake from flooding; nothing only when every choice of drying fails
+    static boolean flood1488(int[] r, int i, Set<Integer> full) {
+        if (i == r.length) return true;
+        if (r[i] > 0) { if (full.contains(r[i])) return false; full.add(r[i]); boolean ok = flood1488(r, i + 1, full); full.remove(r[i]); return ok; }
+        if (flood1488(r, i + 1, full)) return true;
+        for (int lake : new ArrayList<>(full)) { full.remove(lake); boolean ok = flood1488(r, i + 1, full); full.add(lake); if (ok) return true; }
+        return false;
+    }
+    static void p1488() {
+        for (int t = 0; t < 400; t++) {
+            int[] r = ia(ri(1, 10), 0, 3); boolean can = flood1488(r, 0, new HashSet<>()); int[] got = Layer3Problems.lc1488AvoidFloodInTheCity(copy(r));
+            if (!can) same(0, got.length, "no plan exists", r);
+            else { boolean ok = got.length == r.length; Set<Integer> full = new HashSet<>(); for (int i = 0; ok && i < r.length; i++) { if (r[i] > 0) { if (got[i] != -1 || full.contains(r[i])) ok = false; full.add(r[i]); } else { if (got[i] < 1) ok = false; full.remove(got[i]); } } check(ok, "plan keeps every lake safe", r, got); }
+        }
+    }
+
+    // 1498 Number of Subsequences That Satisfy the Given Sum Condition: every subset
+    static void p1498() { for (int t = 0; t < 300; t++) { int[] a = ia(ri(1, 12), 1, 10); int target = ri(1, 20); long e = 0; for (int m = 1; m < (1 << a.length); m++) { int lo = 99, hi = 0; for (int i = 0; i < a.length; i++) if ((m >> i & 1) == 1) { lo = Math.min(lo, a[i]); hi = Math.max(hi, a[i]); } if (lo + hi <= target) e++; } same(e, Layer3Problems.lc1498NumberOfSubsequencesThatSatisfyTheGivenSumCondition(copy(a), target), a, target); } }
+
+    // 1508 Range Sum of Sorted Subarray Sums: list every stretch sum and sort
+    static void p1508() { for (int t = 0; t < 300; t++) { int[] a = ia(ri(1, 10), 1, 100); int n = a.length; List<Long> s = new ArrayList<>(); for (int i = 0; i < n; i++) { long x = 0; for (int j = i; j < n; j++) { x += a[j]; s.add(x); } } Collections.sort(s); int l = ri(1, s.size()), r = ri(l, s.size()); long e = 0; for (int i = l - 1; i < r; i++) e += s.get(i); same(e % 1000000007L, Layer3Problems.lc1508RangeSumOfSortedSubarraySums(copy(a), n, l, r), a, l, r); } }
+
+    // 1512 Number of Good Pairs: every pair
+    static void p1512() { for (int t = 0; t < 400; t++) { int[] a = ia(ri(1, 14), 1, 4); long e = 0; for (int i = 0; i < a.length; i++) for (int j = i + 1; j < a.length; j++) if (a[i] == a[j]) e++; same(e, Layer3Problems.lc1512NumberOfGoodPairs(copy(a)), a); } }
+
+    // 1519 Number of Nodes in the Sub-Tree With the Same Label: for each node, search its subtree away from the root
+    static void p1519() {
+        for (int t = 0; t < 300; t++) {
+            int n = ri(1, 10); int[][] ed = treeEdges(n); String lab = rs(n, "abc"); List<List<Integer>> adj = new ArrayList<>(); for (int i = 0; i < n; i++) adj.add(new ArrayList<>()); for (int[] e2 : ed) { adj.get(e2[0]).add(e2[1]); adj.get(e2[1]).add(e2[0]); }
+            int[] par = new int[n]; Arrays.fill(par, -2); par[0] = -1; ArrayDeque<Integer> q = new ArrayDeque<>(); q.add(0); while (!q.isEmpty()) { int u = q.poll(); for (int v : adj.get(u)) if (par[v] == -2) { par[v] = u; q.add(v); } }
+            int[] e = new int[n]; for (int v = 0; v < n; v++) for (int u = 0; u < n; u++) { int x = u; while (x != -1 && x != v) x = par[x]; if (x == v && lab.charAt(u) == lab.charAt(v)) e[v]++; }
+            same(e, Layer3Problems.lc1519NumberOfNodesInTheSubTreeWithTheSameLabel(n, copy(ed), lab), n, ed, lab);
+        }
+    }
+
+    // 1520 Maximum Number of Non-Overlapping Substrings: list every closed stretch, then try every set of them that do not overlap
+    static int[] best1520; static long bestLen1520; static List<int[]> pick1520;
+    static void choose1520(List<int[]> sp, int i, List<int[]> cur, long len) { if (i == sp.size()) { if (cur.size() > best1520[0] || (cur.size() == best1520[0] && len < bestLen1520)) { best1520[0] = cur.size(); bestLen1520 = len; pick1520 = new ArrayList<>(cur); } return; } choose1520(sp, i + 1, cur, len); int[] s = sp.get(i); for (int[] c : cur) if (!(s[1] < c[0] || c[1] < s[0])) return; cur.add(s); choose1520(sp, i + 1, cur, len + s[1] - s[0] + 1); cur.remove(cur.size() - 1); }
+    static void p1520() {
+        for (int t = 0; t < 200; t++) {
+            String s = rs(ri(1, 10), "abcd"); List<int[]> sp = new ArrayList<>();
+            for (int i = 0; i < s.length(); i++) for (int j = i; j < s.length(); j++) { boolean ok = true; for (int k = i; k <= j && ok; k++) { char c = s.charAt(k); if (s.indexOf(c) < i || s.lastIndexOf(c) > j) ok = false; } if (ok) sp.add(new int[]{i, j}); }
+            best1520 = new int[]{-1}; bestLen1520 = Long.MAX_VALUE; choose1520(sp, 0, new ArrayList<>(), 0); List<String> e = new ArrayList<>(); for (int[] x : pick1520) e.add(s.substring(x[0], x[1] + 1));
+            same(sorted(e), sorted(Layer3Problems.lc1520MaximumNumberOfNonOverlappingSubstrings(s)), s);
+        }
+    }
+
+    // 1524 Number of Sub-arrays With Odd Sum: every stretch
+    static void p1524() { for (int t = 0; t < 400; t++) { int[] a = ia(ri(1, 14), 1, 100); long e = 0; for (int i = 0; i < a.length; i++) { long s = 0; for (int j = i; j < a.length; j++) { s += a[j]; if (s % 2 == 1) e++; } } same(e, Layer3Problems.lc1524NumberOfSubArraysWithOddSum(copy(a)), a); } }
+
+    // 1530 Number of Good Leaf Nodes Pairs: tree distance between every pair of leaves through their common ancestor
+    static void p1530() {
+        for (int t = 0; t < 300; t++) {
+            Layer2.TreeNode r = rtree(ri(1, 14), 1, 9); int dist = ri(1, 8); List<Layer2.TreeNode> all = new ArrayList<>(); preorder(r, all::add); Map<Layer2.TreeNode, Layer2.TreeNode> par = new IdentityHashMap<>(); for (Layer2.TreeNode n : all) { if (n.left != null) par.put(n.left, n); if (n.right != null) par.put(n.right, n); }
+            List<Layer2.TreeNode> leaves = new ArrayList<>(); for (Layer2.TreeNode n : all) if (n.left == null && n.right == null) leaves.add(n); long e = 0;
+            for (int i = 0; i < leaves.size(); i++) for (int j = i + 1; j < leaves.size(); j++) { Map<Layer2.TreeNode, Integer> up = new IdentityHashMap<>(); int d = 0; for (Layer2.TreeNode x = leaves.get(i); x != null; x = par.get(x)) up.put(x, d++); d = 0; for (Layer2.TreeNode x = leaves.get(j); x != null; x = par.get(x), d++) if (up.containsKey(x)) { if (up.get(x) + d <= dist) e++; break; } }
+            same(e, Layer3Problems.lc1530NumberOfGoodLeafNodesPairs(copyTree(r), dist), levels(r), dist);
+        }
+    }
+
+    // 1531 String Compression II: every set of at most k deletions, code length counted by hand
+    static void p1531() {
+        for (int t = 0; t < 200; t++) {
+            String s = rs(ri(1, 11), t % 2 == 0 ? "ab" : "abc"); if (t % 7 == 0) s = "a".repeat(ri(1, 12)) + rs(ri(0, 2), "b"); int k = ri(0, Math.min(4, s.length())); long e = Long.MAX_VALUE;
+            for (int m = 0; m < (1 << s.length()); m++) { if (Integer.bitCount(m) > k) continue; StringBuilder sb = new StringBuilder(); for (int i = 0; i < s.length(); i++) if ((m >> i & 1) == 0) sb.append(s.charAt(i)); String x = sb.toString(); long len = 0; for (int i = 0; i < x.length(); ) { int j = i; while (j < x.length() && x.charAt(j) == x.charAt(i)) j++; int run = j - i; len += 1 + (run > 1 ? String.valueOf(run).length() : 0); i = j; } e = Math.min(e, len); }
+            same(e, Layer3Problems.lc1531StringCompressionII(s, k), s, k);
+        }
+    }
+
+    // 1553 Minimum Number of Days to Eat N Oranges: a table over every count up to n for small n, with the known answers
+    static void p1553() {
+        int N = 3000; long[] d = new long[N + 1]; for (int i = 1; i <= N; i++) { d[i] = d[i - 1] + 1; if (i % 2 == 0) d[i] = Math.min(d[i], d[i / 2] + 1); if (i % 3 == 0) d[i] = Math.min(d[i], d[i / 3] + 1); }
+        for (int t = 0; t < 400; t++) { int n = t < 50 ? t + 1 : ri(1, N); same(d[n], Layer3Problems.lc1553MinimumNumberOfDaysToEatNOranges(n), n); }
+        same(4L, Layer3Problems.lc1553MinimumNumberOfDaysToEatNOranges(10), 10); same(3L, Layer3Problems.lc1553MinimumNumberOfDaysToEatNOranges(6), 6);
+    }
+
+    // 1573 Number of Ways to Split a String: every pair of cuts
+    static void p1573() { for (int t = 0; t < 300; t++) { String s = rs(ri(3, 14), t % 4 == 0 ? "0" : "01"); int n = s.length(); long e = 0; for (int i = 1; i < n; i++) for (int j = i + 1; j < n; j++) { int a = 0, b = 0, c = 0; for (int x = 0; x < n; x++) if (s.charAt(x) == '1') { if (x < i) a++; else if (x < j) b++; else c++; } if (a == b && b == c) e++; } same(e, Layer3Problems.lc1573NumberOfWaysToSplitAString(s), s); } }
+
+    // 1575 Count All Possible Routes: every route by plain recursion
+    static long route1575(int[] loc, int at, int fin, int fuel) { long w = at == fin ? 1 : 0; for (int nx = 0; nx < loc.length; nx++) if (nx != at && Math.abs(loc[at] - loc[nx]) <= fuel) w += route1575(loc, nx, fin, fuel - Math.abs(loc[at] - loc[nx])); return w; }
+    static void p1575() { for (int t = 0; t < 300; t++) { int[] loc = distinct(ri(2, 5), 1, 10); int s = ri(0, loc.length - 1), f = ri(0, loc.length - 1), fuel = ri(1, 9); same(route1575(loc, s, f, fuel) % 1000000007L, Layer3Problems.lc1575CountAllPossibleRoutes(copy(loc), s, f, fuel), loc, s, f, fuel); } }
+
     // ==== END PROBLEMS
 }

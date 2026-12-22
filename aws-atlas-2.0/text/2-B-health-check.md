@@ -1,4 +1,4 @@
-<!-- V5 · 2026-12-21 21:38 CST -->
+<!-- V6 · 2026-12-21 22:09 CST -->
 # B-health-check · Health check
 
 Layer 2 · level 3 · lenses: rel, ops · keep or derive: DERIVE
@@ -27,7 +27,7 @@ The balancer must stop sending requests to a machine that is dead, and it cannot
 
 **Logic** (holds on any cloud, whatever the vendor). Silence cannot say why it is silent (D02). A health check turns it into a decision by a rule, and every rule is wrong sometimes. The design question is which wrong is cheaper.
 
-**Fact** (AWS, dated). F205: Health checks come in levels: liveness (the server answers), local health (its own disk and processes) and dependency health. A dependency check can mark every server unhealthy when a shared dependency fails, so fast load-balancer checks are usually kept local. F206: A load balancer can fail open: when every server fails its check it keeps sending traffic to all of them. Automation that takes servers out of service needs rate limits and thresholds so a partial problem does not become a full outage.
+**Fact** (AWS, dated). F205: Health checks come in levels: liveness (the server answers), local health (its own disk and processes) and dependency health. A dependency check can mark every server unhealthy when a shared dependency fails, so fast load-balancer checks are usually kept local. F206: A load balancer can fail open: when every server fails its check it keeps sending traffic to all of them. Automation that takes servers out of service needs rate limits and thresholds so a partial problem does not become a full outage. F717: A Route 53 health check probes the endpoint named in the check on a schedule, not when a query arrives, and not the address in the record itself. When a query comes, Route 53 picks a record by the routing policy and, if that record is unhealthy, drops it and picks again. A record with no health check is always treated as healthy.
 
 **Story** `[label: documented]` `[src: src-ec2-scaling-2009, src-vogels-scaling-2009]`. AWS announced Elastic Load Balancing with Auto Scaling and CloudWatch on 17 May 2009 (F515). Vogels wrote that the balancer checks instance health and stops sending traffic to unhealthy instances until they recover (F516).
 

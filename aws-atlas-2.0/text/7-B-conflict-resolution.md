@@ -1,4 +1,4 @@
-<!-- V4 · 2026-12-21 21:14 CST -->
+<!-- V5 · 2026-12-21 22:09 CST -->
 # B-conflict-resolution · Conflict resolution
 
 Layer 7 · level 1 · lenses: rel · keep or derive: DERIVE
@@ -29,7 +29,7 @@ Two Regions both accept writes to one item, a profile's display name or a counte
 
 **Fact** (AWS, dated). none yet. Look up the rule the service uses; do not assume it.
 
-**Story** `[label: documented]` `[src: src-dynamo-2007]`. The Dynamo paper reasoned that a shopping cart must accept updates even while servers fail, so it let writes succeed anywhere and merged divergent versions when they were read, using vector clocks to see which versions descend from which (F302, F422).
+**Story** `[label: documented]` `[src: src-dynamo-2007, src-crdt-shapiro]`. The Dynamo paper reasoned that a shopping cart must accept updates even while servers fail, so it let writes succeed anywhere and merged divergent versions when they were read, using vector clocks to see which versions descend from which (F302, F422). Shapiro, Preguica, Baquero and Zawirski later argued that settling concurrent updates by ad hoc rules is fragile, citing anomalies in the Amazon shopping cart, and aimed for strong eventual consistency: replicas that have received the same updates end in equal state, with no rollback and no consensus (F534). Their convergence test is that states only move upward and a merge takes the least upper bound, or that concurrent operations commute (F535).
 
 ## On AWS
 

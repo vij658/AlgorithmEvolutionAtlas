@@ -1,4 +1,4 @@
-<!-- V3 · 2026-12-21 21:14 CST -->
+<!-- V4 · 2026-12-21 22:09 CST -->
 # B-zone-spread · Spreading a fleet over zones
 
 Layer 2 · level 4 · lenses: rel · keep or derive: KEEP
@@ -27,7 +27,7 @@ A fleet of nine machines in one zone has the availability of that zone: when the
 
 **Logic** (holds on any cloud, whatever the vendor). Parallel copies multiply unavailability only when they fail for different reasons (Q06). A zone is the unit within which reasons are shared, so the copies must be put in different units.
 
-**Fact** (AWS, dated). F001: an Availability Zone is one or more data centres with independent power, networking and connectivity inside a Region, placed up to about 100 km apart so that one flood or power loss does not reach another zone. F411: The correlated-failures article names these sources of correlation: shared power, network and cooling; common dependencies such as DNS; operator actions and tools that touch many servers; hardware from one defective batch or of one age; identical software on every server; and clients that change behaviour together.
+**Fact** (AWS, dated). F001: an Availability Zone is one or more data centres with independent power, networking and connectivity inside a Region, placed up to about 100 km apart so that one flood or power loss does not reach another zone. F410: The Builders' Library article on correlated failures says redundancy only pays when failures are independent. Its example gives one server a 0.01 percent chance of failing on a day and two independent servers a 0.000001 percent chance of both failing that day; a shared cause erodes that benefit. F411: The correlated-failures article names these sources of correlation: shared power, network and cooling; common dependencies such as DNS; operator actions and tools that touch many servers; hardware from one defective batch or of one age; identical software on every server; and clients that change behaviour together.
 
 **Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
 

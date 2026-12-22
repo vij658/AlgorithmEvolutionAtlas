@@ -1,4 +1,4 @@
-<!-- V5 · 2026-12-21 21:37 CST -->
+<!-- V6 · 2026-12-21 22:09 CST -->
 # B-object-storage · Object storage
 
 Layer 1 · level 1 · lenses: cost, rel · keep or derive: KEEP
@@ -27,7 +27,7 @@ Photos, logs, backups and exports: a great deal of data, written once, read whol
 
 **Logic** (holds on any cloud, whatever the vendor). Durability is the chance of never losing the object; availability is the chance of being able to reach it right now. They are separate numbers for the same object, and a design needs to ask for each one.
 
-**Fact** (AWS, dated). F002: the standard storage class is designed for eleven nines of durability and four nines of availability over a year, and most classes keep data in at least three zones of a Region while one class keeps it in a single zone.
+**Fact** (AWS, dated). F002: the standard storage class is designed for eleven nines of durability and four nines of availability over a year, and most classes keep data in at least three zones of a Region while one class keeps it in a single zone. F731: Every S3 class in the guide is designed for eleven nines of durability (99.999999999 percent) except Reduced Redundancy at 99.99 percent. Designed availability differs: 99.99 percent for Standard, 99.9 for Standard-IA, Intelligent-Tiering and Glacier Instant Retrieval, 99.95 for Express One Zone, 99.5 for One Zone-IA, and 99.99 for the two colder Glacier classes once objects are restored. All but the two one-zone classes keep data in at least three zones.
 
 **Story** `[label: documented]` `[src: src-s3-launch-2006]`. On 14 March 2006 AWS announced Amazon S3 for software developers: storage reached through a programming interface over the Internet, with no minimum fee, and Amazon said it ran its own websites on the same storage (F504).
 

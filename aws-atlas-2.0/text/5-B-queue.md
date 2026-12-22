@@ -1,4 +1,4 @@
-<!-- V5 · 2026-12-21 21:59 CST -->
+<!-- V6 · 2026-12-21 22:09 CST -->
 # B-queue · Queue
 
 Layer 5 · level 1 · lenses: rel, perf · keep or derive: KEEP
@@ -27,7 +27,7 @@ For a minute 2,000 requests a second arrive and the workers can do 1,200. A dire
 
 **Logic** (holds on any cloud, whatever the vendor). A queue turns a mismatch of rates in time into a length in space. It smooths bursts at the price of waiting, and it cannot fix a mismatch that lasts.
 
-**Fact** (AWS, dated). F007: standard SQS queues guarantee at-least-once delivery and best-effort ordering, so consumers must handle duplicate and out-of-order messages. F113: Amazon teams alarm on the age of queued messages and on dead-letter queue volume, and a consumer heartbeats or stops before the SQS visibility timeout ends, because otherwise a second consumer can process the same message in parallel.
+**Fact** (AWS, dated). F007: standard SQS queues guarantee at-least-once delivery and best-effort ordering, so consumers must handle duplicate and out-of-order messages. F113: Amazon teams alarm on the age of queued messages and on dead-letter queue volume, and a consumer heartbeats or stops before the SQS visibility timeout ends, because otherwise a second consumer can process the same message in parallel. F708: The SQS guide sets the two queue types side by side. A standard queue delivers at least once, so a message may now and then arrive twice, and keeps order only on a best-effort basis. A FIFO queue gives exactly-once processing and first-in-first-out delivery inside each message group. F707: The SQS FIFO quota page states no limit on the number of message groups and an unlimited backlog, but at most 120,000 in-flight messages (received and not yet deleted). At that limit SQS returns no error, though processing may suffer; AWS Support can raise it.
 
 **Story** `[label: documented]` `[src: src-sqs-history]`. AWS's own history says Amazon SQS was first offered as a beta in late 2004 and reached production in 2006, with unlimited queues and items of up to 8 KB; customers came to use it as a buffer between the parts of an application (F526).
 

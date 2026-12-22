@@ -1,4 +1,4 @@
-<!-- V3 · 2026-12-21 21:58 CST -->
+<!-- V4 · 2026-12-21 22:09 CST -->
 # B-multi-az-service · Service across zones
 
 Layer 6 · level 5 · lenses: rel · keep or derive: KEEP
@@ -27,7 +27,7 @@ A service that lives in one zone is exactly as available as that zone. At 99.9 p
 
 **Logic** (holds on any cloud, whatever the vendor). Redundancy buys availability only where the copies fail for different reasons. Independence is the whole claim, and it must be built, not assumed.
 
-**Fact** (AWS, dated). F001: an Availability Zone is one or more data centres with independent power, networking and connectivity inside a Region, placed up to about 100 km apart so that one flood or power loss does not reach another zone. F410: The Builders' Library article on correlated failures says redundancy only pays when failures are independent. Its example gives one server a 0.01 percent chance of failing on a day and two independent servers a 0.000001 percent chance of both failing that day; a shared cause erodes that benefit. F734: RDS fails a Multi-AZ instance over to its standby on its own when the primary host is unhealthy or unreachable, its storage fails, it is patched offline, or it is busy and unresponsive. Failover repoints the instance DNS record to the standby; the guide says it typically takes 60 to 120 seconds, longer with large transactions, and clients must reconnect. It advises a Java DNS cache of at most 60 seconds.
+**Fact** (AWS, dated). F001: an Availability Zone is one or more data centres with independent power, networking and connectivity inside a Region, placed up to about 100 km apart so that one flood or power loss does not reach another zone. F410: The Builders' Library article on correlated failures says redundancy only pays when failures are independent. Its example gives one server a 0.01 percent chance of failing on a day and two independent servers a 0.000001 percent chance of both failing that day; a shared cause erodes that benefit. F734: RDS fails a Multi-AZ instance over to its standby on its own when the primary host is unhealthy or unreachable, its storage fails, it is patched offline, or it is busy and unresponsive. Failover repoints the instance DNS record to the standby; the guide says it typically takes 60 to 120 seconds, longer with large transactions, and clients must reconnect. It advises a Java DNS cache of at most 60 seconds. F733: A Multi-AZ DB instance in RDS keeps a standby in a different Availability Zone and replicates to it synchronously. The guide says the standby cannot serve reads, so this is not a way to scale reads (use a read replica or a Multi-AZ DB cluster for that), and that synchronous replication can raise write and commit latency compared with a single-zone instance.
 
 **Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
 

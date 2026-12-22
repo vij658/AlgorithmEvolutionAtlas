@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-21 21:14 CST -->
+<!-- V3 · 2026-12-21 22:09 CST -->
 # B-quorum-store · Quorum reads and writes
 
 Layer 7 · level 4 · lenses: rel · keep or derive: DERIVE
@@ -29,7 +29,7 @@ A key-value store keeps three copies of each item, spread by hash. A write that 
 
 **Fact** (AWS, dated). F008: DynamoDB reads are eventually consistent by default. Setting the consistent-read option on GetItem, Query or Scan returns the most recent data including all earlier successful writes, at twice the cost of an eventually consistent read. Strongly consistent reads are not available on global secondary indexes or on streams.
 
-**Story** `[label: documented]` `[src: src-dynamo-2007]`. Amazon's Dynamo paper of 2007 kept N copies of each item and let a read wait for R replies and a write for W; with R plus W above N every read meets every write (F301). It kept R and W below N, because the slowest replica that is needed sets the latency.
+**Story** `[label: documented]` `[src: src-gifford-1979, src-dynamo-2007]`. The counting rule is documented before Dynamo: in December 1979 Gifford presented weighted voting for replicated files, where a read gathers r votes and a write w votes, with r plus w above the total, so every read meets at least one current copy (F533). We have not read an older source for it. Amazon's Dynamo paper of 2007 kept N copies of each item and let a read wait for R replies and a write for W; with R plus W above N every read meets every write (F301). It kept R and W below N, because the slowest replica that is needed sets the latency.
 
 ## On AWS
 

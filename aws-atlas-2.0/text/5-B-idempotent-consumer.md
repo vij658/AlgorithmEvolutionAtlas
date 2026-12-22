@@ -1,4 +1,4 @@
-<!-- V4 · 2026-12-21 21:14 CST -->
+<!-- V5 · 2026-12-21 22:09 CST -->
 # B-idempotent-consumer · Idempotent consumer
 
 Layer 5 · level 2 · lenses: rel · keep or derive: KEEP
@@ -27,7 +27,7 @@ A queue delivers at least once (F007), so now and then the same message arrives 
 
 **Logic** (holds on any cloud, whatever the vendor). Delivery at least once plus an operation that has the same effect when repeated behaves as if delivery were exactly once (D07). The guarantee lives in the consumer, not in the wire.
 
-**Fact** (AWS, dated). F007: standard SQS queues guarantee at-least-once delivery and best-effort ordering, so consumers must handle duplicate and out-of-order messages. F104: AWS mutating APIs accept a caller-supplied request identifier (ClientToken in EC2). A repeat with the same identifier gets a reply equivalent to the first success, and the AWS SDK and CLI create one and reuse it on retries when the caller gives none. F105: When a known request identifier arrives with different parameters, the service returns a validation error. It stores the original parameters with the identifier, records the identifier and the change atomically, and keeps the record only for a limited time.
+**Fact** (AWS, dated). F007: standard SQS queues guarantee at-least-once delivery and best-effort ordering, so consumers must handle duplicate and out-of-order messages. F104: AWS mutating APIs accept a caller-supplied request identifier (ClientToken in EC2). A repeat with the same identifier gets a reply equivalent to the first success, and the AWS SDK and CLI create one and reuse it on retries when the caller gives none. F105: When a known request identifier arrives with different parameters, the service returns a validation error. It stores the original parameters with the identifier, records the identifier and the change atomically, and keeps the record only for a limited time. F705: SQS FIFO drops a message as a duplicate when it arrives with the same deduplication ID within the 5-minute deduplication interval. The sender can set the ID, or turn on content-based deduplication so SQS hashes the body to make it. SQS keeps tracking the ID even after the message is received and deleted.
 
 **Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
 

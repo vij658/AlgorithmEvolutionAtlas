@@ -1,4 +1,4 @@
-<!-- V4 · 2026-12-21 21:59 CST -->
+<!-- V5 · 2026-12-21 22:09 CST -->
 # B-append-only-log · Append-only log
 
 Layer 5 · level 1 · lenses: rel, perf · keep or derive: KEEP
@@ -28,7 +28,7 @@ A queue forgets a message once it is taken. That is a problem when billing and s
 
 **Logic** (holds on any cloud, whatever the vendor). A log makes order a stored fact. The position is the time on which all readers and copies agree, which is what D03 says clocks cannot give.
 
-**Fact** (AWS, dated). F729: A Kinesis data stream keeps records for 24 hours by default and can be set to keep them for up to 8,760 hours, which is 365 days. The guide says a retention period above 24 hours costs extra and sends readers to the pricing page for how much.
+**Fact** (AWS, dated). F729: A Kinesis data stream keeps records for 24 hours by default and can be set to keep them for up to 8,760 hours, which is 365 days. The guide says a retention period above 24 hours costs extra and sends readers to the pricing page for how much. F728: Kinesis gives each record a sequence number when it is written, unique per partition key within its shard and generally rising over time for one key. Each shard is read by one consumer instance at a time, which keeps records in order within a shard; sequence numbers do not order records across the whole stream.
 
 **Story** `[label: documented]` `[src: src-kafka-2011]`. Kreps, Narkhede and Rao of LinkedIn presented Kafka in June 2011 to carry large volumes of activity data that the message systems of the day handled poorly (F519). Each partition of a topic is a log to which messages are appended; a message is addressed by its offset, and consumers keep their own offsets, so they can rewind (F520).
 

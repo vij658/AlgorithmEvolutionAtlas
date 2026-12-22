@@ -1,4 +1,4 @@
-<!-- V7 · 2026-12-21 23:03 CST -->
+<!-- V8 · 2026-12-21 23:04 CST -->
 # V3: second reader for the lead's own facts F438 to F461, F432 to F437, F400 to F412, F420 to F422
 
 Each source page was read through the fetch tool's stored copy. No Fact row was changed. Rows are in the card's order.
@@ -47,5 +47,9 @@ Each source page was read through the fetch tool's stored copy. No Fact row was 
 | F409 | ok | nothing | Lower quotas for expensive APIs and counting larger responses as several requests both match. |
 | F410 | ok | nothing | Benefit only with uncorrelated failures, 0.01 percent for one server a day and 0.000001 percent for two both failing, match. |
 | F411 | ok | nothing | Shared power, network and cooling, common dependencies such as DNS, operator tools on many servers, a defective hardware batch or ageing hardware, identical software and clients changing behaviour together all match. |
+| F412 | ok | nothing | Spread over Regions and zones, no deployment to several zones at once, independent cells, velocity controls and feedback loops on tools, shuffle sharding, and jitter seeded with a stable value such as a server name or address all match. |
+| F420 | weak | "1997" | Hot spots that swamp a popular site, even spread over caches, a small change in the cache set moving few items, and clients with inconsistent views all match; the PDF text itself does not print a year or venue (only its file name points to STOC 1997). |
+| F421 | ok | nothing | Tens of thousands of servers and network components with small and large ones failing continuously, failure handling as the normal case without hurting availability, and state handling during failures driving reliability and scalability all match. |
+| F422 | ok | nothing | Shopping cart must take writes through failures since rejecting them hurts customers, conflict resolution pushed to reads, the application merging divergent versions, and consistency given up for availability all match. |
 
-counts: ok 38, weak 4, wrong 0, unread 0
+counts: ok 41, weak 5, wrong 0, unread 0

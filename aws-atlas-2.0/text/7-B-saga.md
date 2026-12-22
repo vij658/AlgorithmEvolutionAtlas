@@ -1,4 +1,4 @@
-<!-- V4 · 2026-12-22 00:10 CST -->
+<!-- V5 · 2026-12-22 07:22 CST -->
 # B-saga · Saga
 
 Layer 7 · level 3 · lenses: rel · keep or derive: DERIVE
@@ -13,9 +13,10 @@ Book a trip: reserve a seat, reserve a room, take the payment. Three services, t
 
 **Rule.**
 - split the task into steps t1 to tn, each with a compensation c1 to cn that cancels its effect
-- run the steps in order; if step k fails, run c(k−1) down to c1
+- run the steps in order; if step k fails, run c(k−1) down to c1, last first, since each step stands on the one before it
+- if step k only timed out, it may have been done (D02): run ck as well, written to do nothing when its step never ran
 - every step and every compensation must be safe to repeat (D07), because each is started by a message that can arrive twice (F007)
-- do the step that cannot be undone last, so that nothing after it can fail
+- do the step that cannot be undone last, so that nothing after it can fail: first of five steps that each fail 1 time in 100, it goes out and is then rolled back in 3.9 percent of runs, last in none
 
 **Cost.** You write twice as many things, and between steps the half-done state is visible to others: a seat is held and the payment is not yet taken. A saga gives up isolation to keep availability.
 
@@ -41,4 +42,4 @@ DR-160: with each step succeeding 99 times in 100, five steps all succeed with 0
 
 ## Referee
 
-Q05Q06Availability tests the same product rule, probabilities of independent steps multiplied. D07Idempotency lets clients retry payments through a lossy channel with a server that can crash after applying, and checks that the effect stays single only when the record is stored with the effect (D07).
+BkSaga tries every way step k can go wrong: after a clean failure, undoing steps k−1 to 1 leaves nothing, but a timeout may hide a step that was done (D02), so ck runs too. It tries every order of undoing up to six steps that each stand on the one before: only last first leaves nothing standing on a gap. A refund that adds on every arrival is wrong in 29,880 of 100,000 sagas when 30 percent of messages come twice; one keyed by saga and step, in none. Q05Q06Availability tests the product rule behind DR-160 and DR-161; D07Idempotency tests that a repeat changes nothing when the record is stored with the effect (D07).

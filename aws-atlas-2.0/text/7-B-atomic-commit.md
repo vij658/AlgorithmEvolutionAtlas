@@ -1,11 +1,11 @@
-<!-- V5 · 2026-12-21 23:22 CST -->
+<!-- V6 · 2026-12-22 07:29 CST -->
 # B-atomic-commit · Atomic commit across stores
 
 Layer 7 · level 4 · lenses: rel · keep or derive: KEEP
 
 ## The pressure
 
-Move 100 from an account in one store to an account in another. Either both change or neither does. Each store can commit alone, but a crash between the two leaves 100 gone or 100 made up. Silence is ambiguous (D02): when the second store does not answer, the first cannot tell whether it committed.
+Move 100 between accounts in two stores. Either both change or neither does. Each store can commit alone, but a crash between the two leaves 100 gone or 100 made up. Silence is ambiguous (D02): when the second store does not answer, the first cannot tell whether it committed.
 
 ## The block
 
@@ -17,9 +17,9 @@ Move 100 from an account in one store to an account in another. Either both chan
 - the decision exists the moment the coordinator writes it; no store may change its mind after saying yes
 - a coordinator that dies between the phases leaves every store that said yes waiting, in doubt, with its locks held
 
-**Cost.** Two round trips and two disk writes per transaction, and locks held across both. At 1,000 transactions a second with 5 ms between prepare and decision, 5 are in the window at any moment, and a coordinator crash strands all of them.
+**Cost.** Two round trips, two disk writes at every store and one at the coordinator, and locks held across both. At 1,000 transactions a second and 5 ms between prepare and decision, 5 are in the window on average (10 or more in 3 windows in 100); a coordinator crash strands them all.
 
-**Breaks when.** The coordinator is lost for longer than the stores can hold locks: the stores block rather than guess, so one machine can stall many (D06 chosen as consistency). It also breaks when a store has no prepare step, such as a plain web API that only commits at once.
+**Breaks when.** The coordinator is lost for longer than the stores can hold locks: the stores block rather than guess, so one machine can stall many (D06 chosen as consistency). It also breaks with a store that has no prepare step, such as a plain web API that only commits at once: one splits the outcome if the coordinator dies right after it commits, two whenever the second says no.
 
 **Unlocks.** Nothing stands on it in the tree yet; B-saga is the way around it when a lock across all the stores is too dear.
 
@@ -33,7 +33,7 @@ Move 100 from an account in one store to an account in another. Either both chan
 
 ## On AWS
 
-Pointers only: Amazon DynamoDB transactions (several items written all together or not at all). Look up the limits on items and size, and what a transaction promises across Regions.
+Pointers only: Amazon DynamoDB transactions (several items written together or not at all). Look up their limits and what they promise across Regions.
 
 ## In numbers
 
@@ -41,4 +41,4 @@ DR-153: transactions in doubt = rate × window = 1,000 × 0.005 = 5, by the same
 
 ## Referee
 
-Q03Little checks the rate times time rule behind the count of transactions in the window. D02Silence lists every world of a lossy call (request lost or slow, callee crashing, reply lost) and checks that a caller who hears nothing cannot tell them apart (D02). D04SameOrder replays one command log into three replicas built differently, one of them crashing and replaying from a snapshot, and checks that they end in the same state (D04).
+BkAtomicCommit tries every world of two to four stores, the coordinator dying before or after it writes the decision. Written first, all stores end alike; a store that said yes and heard nothing fits both outcomes, so deciding alone is wrong somewhere. Telling first, a majority rule, silence counted as yes and stores that commit at once each split some world. It counts one run and the window of DR-153.

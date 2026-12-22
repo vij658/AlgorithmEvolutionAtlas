@@ -1,4 +1,4 @@
-<!-- V3 · 2026-12-21 21:12 CST -->
+<!-- V4 · 2026-12-21 22:30 CST -->
 # B-fan-out-write · Fan-out on write
 
 Layer 4 · level 4 · lenses: perf · keep or derive: KEEP
@@ -27,7 +27,7 @@ A timeline shows the latest posts of the 200 accounts a user follows. Built at r
 
 **Logic** (holds on any cloud, whatever the vendor). The work of answering a question can be done early or late. Doing it early costs once per write and per follower; doing it late costs once per read. The cheaper side is the one that happens less often.
 
-**Fact** (AWS, dated). none yet.
+**Fact** (AWS, dated). F444: When an Amazon SQS queue is subscribed to an Amazon SNS topic, each message published to the topic makes SNS send a message to the queue, as a JSON document holding the published subject and message plus metadata. The guide says SNS pushes time-critical events to applications so they need not poll, and SQS decouples sender and receiver so they need not be available at the same time, with messages kept in the queue for later processing.
 
 **Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
 

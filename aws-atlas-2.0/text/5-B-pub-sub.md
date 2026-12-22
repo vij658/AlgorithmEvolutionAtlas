@@ -1,4 +1,4 @@
-<!-- V4 · 2026-12-21 22:24 CST -->
+<!-- V5 · 2026-12-21 22:30 CST -->
 # B-pub-sub · Publish and subscribe
 
 Layer 5 · level 2 · lenses: perf · keep or derive: DERIVE
@@ -27,7 +27,7 @@ An order is placed. Billing, shipping, email and analytics all need to hear of i
 
 **Logic** (holds on any cloud, whatever the vendor). Decoupling here is about knowledge: the publisher does not know who listens. That removes calls from its critical path and so removes failures from it as well (Q05).
 
-**Fact** (AWS, dated). none yet.
+**Fact** (AWS, dated). F444: When an Amazon SQS queue is subscribed to an Amazon SNS topic, each message published to the topic makes SNS send a message to the queue, as a JSON document holding the published subject and message plus metadata. The guide says SNS pushes time-critical events to applications so they need not poll, and SQS decouples sender and receiver so they need not be available at the same time, with messages kept in the queue for later processing.
 
 **Story** `[label: documented]` `[src: src-infobus-1993]`. In 1993 Oki, Pfluegl, Siegel and Skeen of Teknekron described the Information Bus for systems that run around the clock, such as trading floors and chip plants. Publishers label each object with a subject and consumers subscribe to subjects, so neither knows the other and new ones can join while it runs (F525).
 

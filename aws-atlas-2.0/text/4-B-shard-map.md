@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-21 20:46 CST -->
+<!-- V3 · 2026-12-21 22:30 CST -->
 # B-shard-map · Shard map and moving keys
 
 Layer 4 · level 5 · lenses: ops · keep or derive: DERIVE
@@ -27,7 +27,7 @@ Everyone must agree on which store holds which keys, and the answer changes as s
 
 **Logic** (holds on any cloud, whatever the vendor). A move is safe because ownership changes in one atomic step, at a point in the log that everyone agrees on (D04). Copying can be slow; switching must be instant and single.
 
-**Fact** (AWS, dated). none yet.
+**Fact** (AWS, dated). F443: Each DynamoDB partition is designed for at most 3,000 read units and 1,000 write units a second, where a read unit is one strongly consistent read, or two eventually consistent reads, of an item up to 4 KB, and a write unit is one write of an item up to 1 KB. The guide asks for uniform read and write activity across all partition keys of a table and its indexes, and says adaptive capacity applies to both on-demand and provisioned tables.
 
 **Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
 

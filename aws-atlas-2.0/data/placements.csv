@@ -1,4 +1,4 @@
-# V16 · 2026-12-21 21:47 CST
+# V17 · 2026-12-21 21:50 CST
 problem_id,block_id
 LC-0146,B-eviction-ttl
 LC-0146,B-cache-aside
@@ -889,3 +889,6 @@ DS-001,B-stampede-guard
 DS-001,B-quorum-store
 DS-002,B-timeout
 DS-008,B-prefix-index
+DS-010,B-content-dedup
+DS-012,B-location-index
+DS-012,B-conditional-write

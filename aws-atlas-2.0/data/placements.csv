@@ -1,6 +1,4 @@
-# V8 · 2026-12-21 18:42 CST
-# V7 · 2026-12-21 20:02 CST
-# V5 · 2026-12-21 20:04 CST
+# V9 · 2026-12-21 21:14 CST
 problem_id,block_id
 LC-0146,B-eviction-ttl
 LC-0146,B-cache-aside
@@ -446,3 +444,24 @@ DR-023,B-edge-cache
 DR-023,B-sizing
 DR-024,B-worker-pool
 DR-024,B-queue
+OU-001,B-dns
+OU-001,B-conditional-write
+OU-001,B-lease-fencing
+OU-001,B-backpressure
+OU-001,B-health-check
+OU-002,B-health-check
+OU-002,B-shard-map
+OU-002,B-load-shedding
+OU-002,B-safe-deploy
+OU-003,B-autoscaling
+OU-003,B-capacity-planning
+OU-003,B-bulkhead
+OU-004,B-retry-jitter
+OU-004,B-backpressure
+OU-004,B-static-stability
+OU-004,B-three-signals
+OU-005,B-safe-deploy
+OU-005,B-health-check
+OU-006,B-capacity-planning
+OU-006,B-shard-map
+OU-006,B-bulkhead

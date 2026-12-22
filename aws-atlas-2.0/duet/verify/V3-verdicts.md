@@ -1,4 +1,4 @@
-<!-- V6 · 2026-12-21 23:03 CST -->
+<!-- V7 · 2026-12-21 23:03 CST -->
 # V3: second reader for the lead's own facts F438 to F461, F432 to F437, F400 to F412, F420 to F422
 
 Each source page was read through the fetch tool's stored copy. No Fact row was changed. Rows are in the card's order.
@@ -41,5 +41,11 @@ Each source page was read through the fetch tool's stored copy. No Fact row was 
 | F403 | ok | nothing | Idempotent work can often tolerate two leaders with little efficiency loss, and an underlying database can keep two lease holders from interfering. |
 | F404 | ok | nothing | Single point of failure, of scaling and of trust with a high blast radius, and harder partial deployments match; Amazon weighs other options before leader election (Step Functions named for data processing and workflows). |
 | F405 | ok | nothing | Quotas usually per AWS account and sometimes on a finer resource such as a DynamoDB table, a default quota per caller, and requests to raise it all match. |
+| F406 | ok | nothing | Over-limit calls usually get 429 with some (older) services returning 503, and load shedding as cheap rejection that keeps performance steady for accepted requests all match. |
+| F407 | ok | nothing | Tokens added at a rate up to a burst capacity, rejection with no token, and pairing a low-rate high-burst bucket with a high-rate low-burst bucket for a bounded burst rate all match. |
+| F408 | ok | nothing | Article ties fairness to an abrupt load rise most likely from one tenant and to avoiding failed requests across all tenants. |
+| F409 | ok | nothing | Lower quotas for expensive APIs and counting larger responses as several requests both match. |
+| F410 | ok | nothing | Benefit only with uncorrelated failures, 0.01 percent for one server a day and 0.000001 percent for two both failing, match. |
+| F411 | ok | nothing | Shared power, network and cooling, common dependencies such as DNS, operator tools on many servers, a defective hardware batch or ageing hardware, identical software and clients changing behaviour together all match. |
 
-counts: ok 32, weak 4, wrong 0, unread 0
+counts: ok 38, weak 4, wrong 0, unread 0

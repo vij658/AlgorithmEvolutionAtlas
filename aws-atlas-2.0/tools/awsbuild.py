@@ -1,10 +1,10 @@
-# V12 · 2026-12-22 04:36 CST
-"""awsbuild.py: the reading edition of AWS Atlas 2.0 as one full-width page, axioms first and then every layer.
+# V13 · 2026-12-22 09:59 CST
+"""awsbuild.py: the reading edition of AWS Atlas 2.0 as one full-width page: the axioms, every layer, the designs, chapter 2 (the ladder of rungs and the map of architecture types) and the drills.
 
   python3 -I tools/awsbuild.py                 write build/aws-atlas-reading-edition_<date>_V<n>.html (n counts up)
   python3 -I tools/awsbuild.py --out FILE      write FILE instead (no version counting)
 
-The page is generated from data/*.csv, data/axiom-code/*.java, referee/*.java and text/*.md. Never edit it by hand: change the data
+The page is generated from data/*.csv, data/axiom-code/*.java, referee/*.java and text/*.md; the forces and assumptions table of chapter 2 is read from DESIGN-CH2.md (sections 3 and 4). Never edit it by hand: change the data
 or the page text and build again. Colours: blue is Logic (true on any cloud), amber is Fact (AWS, dated), violet is Story (labelled).
 """
 import argparse
@@ -23,6 +23,7 @@ ROOT = d.ROOT
 esc = html.escape
 LAYER_HUE = {0: 215, 1: 32, 2: 135, 3: 270, 4: 335, 5: 175, 6: 8, 7: 240, 8: 300, 9: 95}
 HUE_DESIGNS = 52
+HUE_LADDER = 190
 FAMILY_ORDER = ['Quantities', 'Distributed', 'AWS']
 FAMILY_NOTE = {
     'Quantities': 'Numbers first: rates, sizes, queues, availability. Every sizing and every availability sum starts here.',
@@ -115,6 +116,21 @@ def load():
         m = re.match(r'^design-(DS-\d{3})\.md$', p.name)
         if m and m.group(1) in c.dsmap:
             c.dpages[m.group(1)] = parse_page(p)
+    # chapter 2: the ladder of rungs and the map of architecture types
+    c.rungs = t('rungs.csv')
+    c.rung = {r['rung_id']: r for r in c.rungs}
+    c.families = t('families.csv')
+    c.fam = {r['family_id']: r for r in c.families}
+    c.rung_of = {}
+    for r in c.rungs:
+        for b in d.split_list(r['adds']):
+            c.rung_of.setdefault(b, r['rung_id'])
+    c.rpages = {}
+    for p in sorted(tdir.glob('rung-AR-*.md')) if tdir.is_dir() else []:
+        m = re.match(r'^rung-(AR-\d{2})\.md$', p.name)
+        if m and m.group(1) in c.rung:
+            c.rpages[m.group(1)] = parse_page(p)
+    c.rungref = {r['rung_id']: r for r in (d.load('../referee/INDEX-rungs.csv', optional=True) or [])}
     return c
 
 
@@ -151,6 +167,8 @@ def inline(c, s):
     s = re.sub(r'\b([QDM]\d\d)\b', lambda m: '<a href="#ax-%s">%s</a>' % (m.group(1), m.group(1)) if m.group(1) in c.ax else m.group(0), s)
     s = re.sub(r'\b(DR-\d{3})\b', lambda m: '<a href="#dr-%s">%s</a>' % (m.group(1), m.group(1)) if m.group(1) in c.drills else m.group(0), s)
     s = re.sub(r'\b(DS-\d{3})\b', lambda m: '<a href="#ds-%s">%s</a>' % (m.group(1), m.group(1)) if m.group(1) in c.dsmap else m.group(0), s)
+    s = re.sub(r'\b(AR-\d{2})\b', lambda m: '<a href="#ar-%s">%s</a>' % (m.group(1), m.group(1)) if m.group(1) in getattr(c, 'rung', {}) else m.group(0), s)
+    s = re.sub(r'\b(AF-\d{2})\b', lambda m: '<a href="#af-%s">%s</a>' % (m.group(1), m.group(1)) if m.group(1) in getattr(c, 'fam', {}) else m.group(0), s)
     s = re.sub(r'\b(F\d{3})\b', r'<span class="fid">\1</span>', s)
     return s
 
@@ -336,8 +354,9 @@ def givens_text(g):
     return ', '.join(x.strip().replace('=', ' = ') for x in (g or '').split(';') if x.strip())
 
 
-def drill_box(c, r, usedon, bname):
-    links = ' · '.join('<a href="#b-%s">%s</a>' % (esc(b), esc(bname.get(b, b))) for b in usedon)
+def drill_box(c, r, usedon, bname, rungs=()):
+    links = ' · '.join(['<a href="#b-%s">%s</a>' % (esc(b), esc(bname.get(b, b))) for b in usedon]
+                       + ['<a href="#ar-%s">rung %s</a>' % (esc(x), esc(x)) for x in rungs])
     return ('<details class="box drl" id="dr-%s"><summary class="bt"><span class="tt">%s · %s</span><span class="chips">%s</span></summary>'
             '<div class="bb"><p class="dgiv"><b>Given</b> %s</p><p class="dgo"><b>Work out</b> <code>%s</code></p>'
             '<p class="dans"><b>Answer</b> %s %s</p><p class="meta">%s</p>%s</div></details>'
@@ -358,6 +377,11 @@ def block_box(c, b):
     if kd:
         chips.append(chip(kd, 'kd-' + kd.lower()))
     chips.append(chip('page' if pg else 'no page yet', 'st-written' if pg else 'st-draft'))
+    if c.rungs:
+        if bid in c.rung_of:
+            chips.append('<a class="chip st-written" href="#ar-%s">rung %s</a>' % (c.rung_of[bid], c.rung_of[bid]))
+        else:
+            chips.append(chip('beside the ladder', 'st-draft'))
     needs = ' · '.join(('<a href="#ax-%s">%s</a>' % (n, n)) if n in c.ax else ('<a href="#b-%s">%s</a>' % (n, n)) for n in d.split_list(b['needs']))
     body = []
     if pg:
@@ -468,8 +492,206 @@ def design_box(c, r):
     blocks = sorted({b for b in c.dblocks.get(did, []) if b in c.bl}, key=lambda b: (int(c.bl[b]['layer']), b))
     if blocks:
         body.append('<p class="built">Stands on %d blocks: %s</p>' % (len(blocks), ' · '.join('<a href="#b-%s">%s</a>' % (esc(b), esc(b)) for b in blocks)))
+        climbed = sorted({c.rung_of[b] for b in blocks if b in c.rung_of})
+        if climbed:
+            body.append('<p class="built">Climbs rungs of the ladder: %s</p>' % ' · '.join('<a href="#ar-%s">%s</a>' % (x, x) for x in climbed))
     return ('<details class="box dsn" id="ds-%s"%s><summary class="bt"><span class="tt">%s · %s</span><span class="chips">%s</span></summary><div class="bb">%s</div></details>'
             % (did, ' open' if pg else '', esc(did), esc(r['title']), ''.join(chips), ''.join(body)))
+
+
+# ---------------------------------------------------------------------------------------------- chapter 2: the ladder
+
+CH2_INTRO = [
+    'Chapter 1 is a parts list: rules first, then blocks, one at a time. This chapter is the film. One invented product, Notes, keeps growing, from one machine to ten million people a day. At every step you see the design as it stands, the number where it stops working, the rule that says so, the blocks that fix it, and the new trouble the fix brings.',
+    'Notes lets people post short notes with an optional photo, follow each other, and read a feed of the latest notes from the people they follow. It is invented, and every figure in this chapter is an assumption of the model, never a measurement and never an AWS limit. Change a figure and the order of the rungs can change, because the ladder is worked out from numbers and not memorised.',
+    'A system does not climb because of load alone. Seven forces push it up: load, data, availability, failure, distance, change and cost. Each rung is labelled with the force that binds, because the habit to build is to ask which force binds before reaching for a block.',
+    'A layer groups blocks by the pressure that forces them; a rung groups the blocks that a growing system needs at one moment. Every block and every design above now shows the rung it stands on, and the map of architecture types after the rungs says where each type first appears and what to choose instead.',
+]
+TYPE_GROUPS = [
+    ('topology', 'Topology', 'How the machines are arranged.'),
+    ('split', 'Code split', 'How the program is cut up.'),
+    ('flow', 'Data flow', 'How work and data move between the parts.'),
+    ('state', 'State and agreement', 'How copies of the data stay in step.'),
+]
+RUNG_SECS = ['How we got here', 'The design', 'The numbers', 'What breaks next', 'Alternatives and skips', 'Referee']
+
+
+def plan_table(prefix):
+    """The first table under the heading of DESIGN-CH2.md that starts with `prefix` (for example '3.'); [] when there is none."""
+    p = ROOT / 'DESIGN-CH2.md'
+    if not p.exists():
+        return []
+    rows, on = [], False
+    for ln in p.read_text(encoding='utf-8').splitlines():
+        if ln.startswith('## '):
+            if on and rows:
+                break
+            on = ln.startswith('## ' + prefix)
+        elif on and ln.startswith('|'):
+            rows.append(ln)
+        elif on and rows:
+            break
+    return rows
+
+
+def fmt_num(x):
+    return '{:,}'.format(int(x)) if str(x).isdigit() else str(x)
+
+
+def bold_first(text):
+    """'- First sentence. Rest.' becomes '- **First sentence.** Rest.' when the first sentence is short."""
+    out = []
+    for ln in text.split('\n'):
+        m = re.match(r'^- (.{3,110}?\.)\s+(.*)$', ln)
+        if m and len(m.group(1).split()) <= 16 and '**' not in m.group(1):
+            ln = '- **%s** %s' % (m.group(1), m.group(2))
+        out.append(ln)
+    return '\n'.join(out)
+
+
+def rung_box(c, r):
+    rid = r['rung_id']
+    pg = c.rpages.get(rid)
+    bk = r['breaks_at']
+    chips = [chip(r['force'], 'k-logic'), chip(('breaks at ' + fmt_num(bk)) if bk.isdigit() else 'no user count', '' if bk.isdigit() else 'st-draft'),
+             chip('page' if pg else 'row only', 'st-written' if pg else 'st-draft')]
+    body = []
+    if pg:
+        s = pg['secs']
+        for head in RUNG_SECS:
+            txt = s.get(head)
+            if not txt:
+                continue
+            if head == 'The numbers':
+                extra = ''
+                for dr in dict.fromkeys(re.findall(r'\bDR-\d{3}\b', txt)):
+                    q = c.drills.get(dr)
+                    if q:
+                        extra += ('<p class="drill"><b>%s</b> · given %s · <code>%s = %s %s</code> <small>(checked by the machine)</small></p>'
+                                  % (esc(dr), esc(givens_text(q['givens'])), esc(q['expr']), esc(q['answer']), esc(q['unit'])))
+                body.append('<div class="nums"><h5>%s</h5>%s%s</div>' % (esc(head), md_html(c, txt), extra))
+            elif head == 'Referee':
+                body.append('<div class="refl"><h5>Referee</h5>%s</div>' % md_html(c, txt))
+            else:
+                body.append('<div class="dsec"><h5>%s</h5>%s</div>' % (esc(head), md_html(c, bold_first(txt) if head == 'Alternatives and skips' else txt)))
+        if s.get('Story'):
+            body.append('<div class="storybox2"><span class="tag">Story</span> %s</div>' % inline(c, s['Story'].replace('\n', ' ')))
+    else:
+        body.append('<p class="ask"><b>Where it stops.</b> %s</p><p class="ask"><b>What it leaves unsolved.</b> %s</p>' % (inline(c, r['limit']), inline(c, r['issue'])))
+        if r['note']:
+            body.append('<p class="meta">%s</p>' % inline(c, r['note']))
+        body.append('<p class="todo">The page for this rung is not written yet.</p>')
+    adds = d.split_list(r['adds'])
+    body.append('<p class="built">Adds %d blocks: %s</p>' % (len(adds), ' · '.join('<a href="#b-%s">%s</a>' % (esc(b), esc(b)) for b in adds if b in c.bl)))
+    fams = [x for x in d.split_list(r['family']) if x in c.fam]
+    if fams:
+        body.append('<p class="built">Types that enter here: %s</p>' % ' · '.join('<a href="#af-%s">%s</a>' % (x, esc(c.fam[x]['name'])) for x in fams))
+    axs = [a for a in d.split_list(r['axioms']) if a in c.ax]
+    if axs:
+        body.append('<p class="built">Axioms behind it: %s</p>' % ' · '.join('<a href="#ax-%s">%s %s</a>' % (a, a, esc(c.ax[a]['name'])) for a in axs))
+    nxt = r['next']
+    if nxt in c.rung:
+        body.append('<p class="built">Next: <a href="#ar-%s">%s · %s</a></p>' % (nxt, nxt, esc(c.rung[nxt]['name'])))
+    rf = c.rungref.get(rid)
+    if r['referee'] and rf:
+        body.append('<p class="built">Referee: %s, %s checks, %s</p>' % (esc(r['referee']), esc(rf['checks']), esc(rf['status'])))
+    return ('<details class="box dsn" id="ar-%s"%s><summary class="bt"><span class="tt">%s · %s</span><span class="chips">%s</span></summary><div class="bb">%s</div></details>'
+            % (rid, ' open' if pg else '', esc(rid), esc(r['name']), ''.join(chips), ''.join(body)))
+
+
+def family_box(c, f):
+    fid = f['family_id']
+    at = f['enters_at']
+    chips = [chip(f['group']),
+             ('<a class="chip st-written" href="#ar-%s">enters at %s</a>' % (at, at)) if at in c.rung else chip('beside the ladder', 'st-draft'),
+             chip({'seed': 'outline', 'drafted': 'draft', 'ok': 'checked'}.get(f['status'], f['status']), 'st-draft' if f['status'] == 'seed' else 'st-written')]
+    parts = []
+    for lab, key in (('Pressure', 'pressure'), ('Shape', 'shape'), ('Cost', 'costs'), ('Instead', 'instead')):
+        if f.get(key):
+            parts.append('<div class="part part-%s"><span class="pl">%s</span><div><p>%s</p></div></div>' % (lab.lower(), lab, inline(c, f[key])))
+    blocks = [b for b in d.split_list(f['blocks']) if b in c.bl]
+    axs = [a for a in d.split_list(f['axioms']) if a in c.ax]
+    meta = []
+    if blocks:
+        meta.append('<p class="built">Blocks inside it: %s</p>' % ' · '.join('<a href="#b-%s">%s</a>' % (esc(b), esc(b)) for b in blocks))
+    if axs:
+        meta.append('<p class="built">Axioms behind it: %s</p>' % ' · '.join('<a href="#ax-%s">%s</a>' % (a, a) for a in axs))
+    if f.get('note'):
+        meta.append('<p class="meta">%s</p>' % inline(c, f['note']))
+    return ('<details class="box blk" id="af-%s"><summary class="bt"><span class="tt">%s · %s</span><span class="chips">%s</span></summary><div class="bb"><div class="parts">%s</div>%s</div></details>'
+            % (fid, esc(fid), esc(f['name']), ''.join(chips), ''.join(parts), ''.join(meta)))
+
+
+def ladder_table(c):
+    rows = []
+    for r in c.rungs:
+        rid = r['rung_id']
+        fams = ' · '.join('<a href="#af-%s">%s</a>' % (x, esc(c.fam[x]['name'])) for x in d.split_list(r['family']) if x in c.fam) or 'the same types, hardened'
+        rows.append('<tr><td><a href="#ar-%s"><b>%s</b></a></td><td>%s</td><td>%s</td><td style="white-space:nowrap">%s</td><td>%d</td><td>%s</td></tr>'
+                    % (rid, esc(rid), esc(r['name']), esc(r['force']), esc(fmt_num(r['breaks_at']) if r['breaks_at'].isdigit() else 'no user count'),
+                       len(d.split_list(r['adds'])), fams))
+    return ('<div class="tw glance"><table><thead><tr><th>Rung</th><th>The design</th><th>Force that binds</th><th>Breaks at (daily users)</th><th>Blocks added</th><th>Types that enter</th></tr></thead><tbody>%s</tbody></table></div>'
+            % ''.join(rows))
+
+
+def design_ladder_table(c):
+    rows = []
+    for r in c.designs:
+        did = r['design_id']
+        climbed = sorted({c.rung_of[b] for b in c.dblocks.get(did, []) if b in c.rung_of})
+        if not climbed:
+            continue
+        rows.append('<tr><td><a href="#ds-%s"><b>%s</b></a> %s</td><td>%s</td><td>%s</td></tr>'
+                    % (esc(did), esc(did), esc(r['title']), ' · '.join('<a href="#ar-%s">%s</a>' % (x, x) for x in climbed), '<a href="#ar-%s">%s</a>' % (climbed[-1], climbed[-1])))
+    return ('<div class="tw"><table><thead><tr><th>Design</th><th>Rungs its blocks stand on</th><th>Highest</th></tr></thead><tbody>%s</tbody></table></div>' % ''.join(rows)), len(rows)
+
+
+def ladder_section(c, nav, body, toc, index):
+    """Chapter 2: the ladder table, one box per rung, the map of architecture types and the design crosswalk."""
+    if not c.rungs:
+        return
+    body.append('<details class="lay" id="ladder" data-scope open style="--h:%d"><summary class="lh"><h2>Chapter 2 · The ladder</h2><span class="meta">%d rungs · %d pages written · %d architecture types</span>%s</summary>'
+                % (HUE_LADDER, len(c.rungs), len(c.rpages), len(c.families), CTL))
+    nav.append('<a href="#ladder" style="--h:%d">Ladder</a>' % HUE_LADDER)
+    toc.append('<li><a href="#ladder">Chapter 2 · The ladder</a><ul>')
+    for para in CH2_INTRO:
+        body.append('<p class="pad prose lstory">%s</p>' % inline(c, para))
+    ft, at = plan_table('3.'), plan_table('4.')
+    if ft and at:
+        body.append('<details class="sec" data-scope><summary class="sh"><h3>The model: forces and assumptions</h3><span class="meta">every figure on the rung pages comes from here</span>%s</summary><div class="bb">%s%s</div></details>'
+                    % (CTL, table_html(c, ft), table_html(c, at)))
+    else:
+        print('NOTE: the force and assumption tables of DESIGN-CH2.md were not found; the model section is left out', file=sys.stderr)
+    body.append('<details class="sec" data-scope open><summary class="sh"><h3>The rungs at a glance</h3><span class="meta">%d designs, each standing on the one before</span>%s</summary><div class="bb">%s</div></details>'
+                % (len(c.rungs), CTL, ladder_table(c)))
+    body.append('<details class="sec" data-scope open><summary class="sh"><h3>The rungs, one at a time</h3><span class="meta">%d rungs</span>%s</summary><div class="grid dsg">' % (len(c.rungs), CTL))
+    for r in c.rungs:
+        body.append(rung_box(c, r))
+        index.append({'k': 'r', 'id': r['rung_id'], 't': r['name'], 'h': 'ar-' + r['rung_id']})
+        toc.append('<li><a href="#ar-%s">%s · %s</a></li>' % (r['rung_id'], r['rung_id'], esc(r['name'])))
+    body.append('</div></details>')
+    off = [b['block_id'] for b in c.blocks if b['block_id'] not in c.rung_of]
+    if off:
+        body.append('<p class="pad prose">Beside the ladder: %d blocks that the growth of Notes does not force. They serve features the plain product does not have, such as search, ranking, nearby places and history, so they hang off the ladder as branches: %s.</p>'
+                    % (len(off), ' · '.join('<a href="#b-%s">%s</a>' % (esc(b), esc(b)) for b in off)))
+    body.append('<details class="sec" id="types" data-scope open><summary class="sh"><h3>The map of architecture types</h3><span class="meta">%d types in %d groups: the pressure that makes you choose one, its cost, and what to choose instead</span>%s</summary>' % (len(c.families), len(TYPE_GROUPS), CTL))
+    toc.append('<li><a href="#types">The map of architecture types</a></li>')
+    for key, name, note in TYPE_GROUPS:
+        rows = [f for f in c.families if f['group'] == key]
+        if not rows:
+            continue
+        body.append('<details class="sec" data-scope open><summary class="sh"><h3>%s</h3><span class="meta">%d · %s</span>%s</summary><div class="grid blocks">' % (esc(name), len(rows), esc(note), CTL))
+        for f in rows:
+            body.append(family_box(c, f))
+            index.append({'k': 'f', 'id': f['family_id'], 't': f['name'], 'h': 'af-' + f['family_id']})
+        body.append('</div></details>')
+    body.append('</details>')
+    table, n = design_ladder_table(c)
+    if n:
+        body.append('<details class="sec" data-scope><summary class="sh"><h3>How the designs above climb</h3><span class="meta">%d designs, worked out from the blocks each one stands on</span>%s</summary><div class="bb"><p class="meta">A design that skips a rung simply stands on none of its blocks.</p>%s</div></details>'
+                    % (n, CTL, table))
+    body.append('</details>')
+    toc.append('</ul></li>')
 
 
 def memo_items(c):
@@ -581,12 +803,17 @@ def build_body(c):
             toc.append('<li>%d more designs, not written yet</li>' % len(todo))
         body.append('</details>')
         toc.append('</ul></li>')
+    ladder_section(c, nav, body, toc, index)
     # napkin drills: practice, the answer opens on a tap
     bname = {b['block_id']: b['name'] for b in c.blocks}
     usedon = {}
     for bid, pg in c.pages.items():
         for dr in dict.fromkeys(re.findall(r'\bDR-\d{3}\b', pg['secs'].get('In numbers', ''))):
             usedon.setdefault(dr, []).append(bid)
+    usedrung = {}
+    for rid, pg in c.rpages.items():
+        for dr in dict.fromkeys(re.findall(r'\bDR-\d{3}\b', pg['secs'].get('The numbers', ''))):
+            usedrung.setdefault(dr, []).append(rid)
     if c.drills:
         body.append('<details class="lay" id="drills" data-scope open style="--h:%d"><summary class="lh"><h2>Napkin drills</h2><span class="meta">%d sums, grouped by the rule they drill; the answer opens on a tap</span>%s</summary>'
                     % (LAYER_HUE[9], len(c.drills), CTL))
@@ -600,7 +827,7 @@ def build_body(c):
             body.append('<details class="sec" data-scope open><summary class="sh"><h3>%s · %s</h3><span class="meta">%d drills</span>%s</summary><div class="grid dgrid">'
                         % (esc(a['axiom_id']), esc(a['name']), len(rows), CTL))
             for r in sorted(rows, key=lambda x: x['drill_id']):
-                body.append(drill_box(c, r, usedon.get(r['drill_id'], []), bname))
+                body.append(drill_box(c, r, usedon.get(r['drill_id'], []), bname, usedrung.get(r['drill_id'], [])))
                 index.append({'k': 'd', 'id': r['drill_id'], 't': r['title'], 'h': 'dr-' + r['drill_id']})
             body.append('</div></details>')
         body.append('</details>')
@@ -616,17 +843,20 @@ def build_body(c):
 def stats(c):
     pages = len(c.pages)
     ok = sum(1 for f in c.facts.values() if f['status'] == 'ok')
-    return '%d axioms · %d blocks (%d pages written) · %d facts ok of %d · %d problems and designs placed on blocks · %d of %d design walkthroughs written · %d napkin drills' % (
+    s = '%d axioms · %d blocks (%d pages written) · %d facts ok of %d · %d problems and designs placed on blocks · %d of %d design walkthroughs written · %d napkin drills' % (
         len(c.axioms), len(c.blocks), pages, ok, len(c.facts), len({p for ps in c.placed.values() for p in ps}), len(c.dpages), len(c.designs), len(c.drills))
+    if c.rungs:
+        s += ' · chapter 2: %d rungs (%d pages written), %d architecture types' % (len(c.rungs), len(c.rpages), len(c.families))
+    return s
 
 
-HEAD = '''<section class="hero"><div class="rb"></div><h1>AWS Atlas 2.0 · the axioms and the layers</h1>
+HEAD = '''<section class="hero"><div class="rb"></div><h1>AWS Atlas 2.0 · the axioms, the layers and the ladder</h1>
 <p class="meta">Version %VER% · built %WHEN% CST · %STATS%</p>
 <p>A few rules that depend on nothing, and every block built only from earlier ones. Read from the first axiom up, or jump: every name is a link, and every box can be folded.</p>
 <p><span class="tag" style="background:#e4effc;border-color:#6f9fdc;color:#163050">Logic</span> is true on any cloud, and a machine can check it.
 <span class="tag" style="background:#fff4d1;border-color:#e0b020;color:#4a3600">Fact</span> is about AWS, with a source and a date; it can go stale.
 <span class="tag" style="background:#efe6fb;border-color:#9b7bd0;color:#3d2468">Story</span> says how people came to need the rule, labelled documented, independent, folklore or unknown. <b>KEEP</b> means hold it in memory; <b>DERIVE</b> means work it out again from what it stands on. A small <sup class="fwd">layer 6</sup> after a block name marks a block that comes later: you do not need it yet.</p>
-<p>Tap a heading to fold it. Expand all opens everything under that heading; Collapse all folds it. Every code box has a Copy button. After the layers come the designs, whole systems walked up from one machine, and the last section holds napkin drills: work the sum out first, then tap to check.</p></section>
+<p>Tap a heading to fold it. Expand all opens everything under that heading; Collapse all folds it. Every code box has a Copy button. After the layers come the designs, whole systems walked up from one machine. Then comes chapter 2, the ladder: one product that grows from one machine to ten million users a rung at a time, with a map of the major architecture types. The last section holds napkin drills: work the sum out first, then tap to check.</p></section>
 %MEMO%
 <details class="toc"><summary>Contents</summary><ol>%TOC%</ol></details>
 '''
@@ -634,7 +864,7 @@ HEAD = '''<section class="hero"><div class="rb"></div><h1>AWS Atlas 2.0 · the a
 TEMPLATE = r'''<!DOCTYPE html>
 <html lang="en" data-theme="light"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AWS Atlas 2.0 · the axioms and the layers</title>
+<title>AWS Atlas 2.0 · the axioms, the layers and the ladder</title>
 <meta name="claude:search" content="A reading edition of a system-design book for Amazon Web Services. It opens with 24 short axioms, each in its own coloured box with the math, when it breaks, a labelled story and a few lines of Java, then climbs through the layers one block at a time. Every box folds, every code box has a Copy button, and there is a search field, a dark theme and a full-screen button. It reads like a textbook with fold-out boxes.">
 <style>
 :root{--h:210;--bg:#eef2f8;--fg:#18202c;--mut:#566173;--line:#d5dce8;--acc:#1c5fb0;--card:#fff;--code:#fffdf7;--hd:rgba(255,255,255,.95);color-scheme:light}
@@ -697,6 +927,7 @@ html[data-theme=dark] .ax>.bt{background:hsl(var(--h) 30% 24%);color:hsl(var(--h
 .blk>.bt{background:var(--c3);color:var(--c4)}
 .chips{display:flex;gap:.25rem;flex-wrap:wrap;margin-left:auto}
 .chip{font:700 10.5px/1 system-ui,sans-serif;padding:.2rem .45rem;border-radius:1rem;white-space:nowrap;background:#e4e8ef;color:#434d5c}
+a.chip{text-decoration:none}
 .k-logic{background:#d4e6fb;color:#163050}.k-fact{background:#ffe9a8;color:#4a3600}
 .kd-keep{background:#d6f3dc;color:#17582a}.kd-derive{background:#e8dcf7;color:#3d2468}
 sup.fwd{font-size:.66em;font-weight:600;background:#fff0c2;color:#6b4a00;border-radius:3px;padding:0 3px;margin-left:2px;white-space:nowrap}
@@ -735,7 +966,8 @@ details.more{margin:.35rem 0}details.more>summary{font:600 13px system-ui,sans-s
 .step .parts{margin:.3rem .4rem .4rem}.part-pressure{background:#fff1e0}.part-cost{background:#fdecee}.part-block{background:var(--c2)}
 html[data-theme=dark] .part-pressure{background:#3a2412}html[data-theme=dark] .part-cost{background:#3a1a20}
 .tw{overflow-x:auto;margin:.4rem 0}.tw table{border-collapse:collapse;width:100%;font:13px/1.4 system-ui,sans-serif}
-.tw th,.tw td{border:1px solid var(--c3);padding:.25rem .45rem;text-align:left;vertical-align:top}.tw th{background:var(--c2);color:var(--c4);font-weight:800}
+.tw th,.tw td{border:1px solid var(--c3);padding:.25rem .45rem;text-align:left;vertical-align:top}
+.glance th:nth-child(1),.glance td:nth-child(1),.glance th:nth-child(4),.glance td:nth-child(4),.glance th:nth-child(6),.glance td:nth-child(6){white-space:nowrap}.tw th{background:var(--c2);color:var(--c4);font-weight:800}
 .cd{margin:.4rem 0;border:1px solid hsl(var(--h) 45% 70%);border-radius:.35rem;overflow:hidden}
 .cdh,.cd>summary{display:flex;align-items:center;gap:.4rem;padding:.25rem .5rem;background:hsl(var(--h) 70% 88%);font:700 12.5px system-ui,sans-serif;color:hsl(var(--h) 70% 18%)}
 html[data-theme=dark] .cdh,html[data-theme=dark] .cd>summary{background:hsl(var(--h) 30% 24%);color:hsl(var(--h) 80% 88%)}
@@ -747,7 +979,7 @@ pre.code .cm{color:var(--mut)}code{font:.92em ui-monospace,SFMono-Regular,Menlo,
 @media (max-width:600px){main{padding:.35rem .35rem 3rem}.lh h2{font-size:1.15rem}.lay>.grid,.lay>.sec,.lay>.pad{margin-left:.35rem;margin-right:.35rem}.hero{padding:0 .6rem .4rem}.rb{margin:0 -.6rem .4rem}.part{grid-template-columns:1fr}}
 </style></head><body id="top" data-scope>
 <header>
-<div class="r1"><input id="q" type="search" placeholder="Search an axiom, a block or a problem" autocomplete="off">
+<div class="r1"><input id="q" type="search" placeholder="Search an axiom, a block, a rung or a problem" autocomplete="off">
 <button class="gb" type="button" id="fs" hidden>Full screen</button><button class="gb" type="button" id="th">Dark</button></div>
 <div class="r2"><span class="gbs"><button class="gb" type="button" data-act="open">Expand all</button><button class="gb" type="button" data-act="close">Collapse all</button></span><span class="bar">%NAV%</span></div>
 <div id="hits"></div>

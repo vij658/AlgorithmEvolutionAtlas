@@ -1,4 +1,4 @@
-<!-- V5 · 2026-12-21 23:02 CST -->
+<!-- V6 · 2026-12-21 23:03 CST -->
 # V3: second reader for the lead's own facts F438 to F461, F432 to F437, F400 to F412, F420 to F422
 
 Each source page was read through the fetch tool's stored copy. No Fact row was changed. Rows are in the card's order.
@@ -35,5 +35,11 @@ Each source page was read through the fetch tool's stored copy. No Fact row was 
 | F435 | ok | nothing | max-age or Expires held between the minimum and maximum TTL, default TTL when neither is sent (24 hours with no cache policy), 304 keeps and 200 replaces after expiry, and early eviction of rarely requested files all match. |
 | F436 | ok | nothing | Write-through for PutItem, UpdateItem, DeleteItem and BatchWriteItem, table first then cluster with success only if both, eventually consistent hits served from DAX, strong reads passed through uncached, and a 5-minute item TTL all match. |
 | F437 | weak | "allkeys-lru may evict any key" | Default volatile-lru evicting only keys with a TTL, LRU order, and noeviction failing writes with an out-of-memory error match; the page lists allkeys-lru and recommends it but never says what it evicts. |
+| F400 | ok | nothing | Article says leases rest only on local elapsed duration, not wall-clock time, and that Amazon avoids depending on time, using it only for human consumption rather than for ordering. |
+| F401 | ok | nothing | Article says exactly one leader cannot be guaranteed, there may be none or two during failures, and a system needing at most one must depose the old leader before electing a new one. |
+| F402 | ok | nothing | Check remaining lease time often, above all before side effects, avoid heartbeating from a background thread, and slow networks, timeouts, retries and GC pauses as causes of early expiry all match. |
+| F403 | ok | nothing | Idempotent work can often tolerate two leaders with little efficiency loss, and an underlying database can keep two lease holders from interfering. |
+| F404 | ok | nothing | Single point of failure, of scaling and of trust with a high blast radius, and harder partial deployments match; Amazon weighs other options before leader election (Step Functions named for data processing and workflows). |
+| F405 | ok | nothing | Quotas usually per AWS account and sometimes on a finer resource such as a DynamoDB table, a default quota per caller, and requests to raise it all match. |
 
-counts: ok 26, weak 4, wrong 0, unread 0
+counts: ok 32, weak 4, wrong 0, unread 0

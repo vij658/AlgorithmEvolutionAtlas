@@ -1,6 +1,4 @@
-# V11 · 2026-12-21 21:15 CST
-# V12 · 2026-12-21 21:15 CST
-# V13 · 2026-12-21 21:18 CST
+# V12 · 2026-12-21 21:22 CST
 block_id,name,layer,needs,aws,lens,status,note
 B-sizing,Back-of-envelope sizing,1,Q01|Q02|Q03,,cost|perf,draft,"The first step of every design: turn users and actions into rates, sizes and a bill before choosing anything."
 B-request-response,Request and response,1,Q01|Q02|D02,EC2,perf,draft,"One caller asks and one callee answers; the answer can be late, wrong or missing."
@@ -56,7 +54,7 @@ B-backup-restore,Backup and restore,6,M02|B-object-storage,AWS Backup|S3,rel|cos
 B-recovery-objectives,Recovery time and recovery point,6,Q05|D01,,rel,draft,How long you may be down and how much recent data you may lose; they decide how much you spend.
 B-recovery-ladder,Recovery ladder,6,B-recovery-objectives|B-backup-restore|B-multi-az-service,AWS Elastic Disaster Recovery|Route 53,rel|cost,draft,From backup and restore through a small standby to a full second site; each rung costs more and recovers faster.
 B-leader-election,Leader election,7,D02|D05|D06,,rel,draft,Choose one coordinator by majority so that two cannot both believe they lead.
-B-lease-fencing,Lease and fencing token,7,D03|B-leader-election,,rel,draft,A leader's right expires; a growing token lets storage refuse a leader that does not know it was replaced.
+B-lease-fencing,Lease and fencing token,7,D03|B-leader-election|B-conditional-write,,rel,draft,A leader's right expires; a growing token lets storage refuse a leader that does not know it was replaced.
 B-replicated-log,Replicated log by consensus,7,D04|D05|B-leader-election|B-append-only-log,,rel,draft,"A majority agrees on each entry in order, so copies apply the same operations in the same order."
 B-quorum-store,Quorum reads and writes,7,D05|B-hash-partition,DynamoDB,rel,draft,"Write to w copies and read from r with r plus w above the number of copies, so a read meets the latest write."
 B-atomic-commit,Atomic commit across stores,7,D02|D04|B-hash-partition,DynamoDB transactions,rel,draft,Several stores all apply a change or none do; the coordinator is the weak point.
@@ -83,3 +81,11 @@ B-dependency-order,Work in dependency order,5,D04|B-queue,Step Functions|CloudFo
 B-conditional-write,Conditional write,2,D04|B-record-store|B-stateless-fleet,DynamoDB,rel,draft,"Change a record only if it still holds what you last read, so two callers racing for the same seat or time slot cannot both win."
 B-versioned-store,Versions read at a point in time,3,D03|D04|B-record-store,S3,rel,draft,"Keep every version of a value with its time or snapshot number, and answer a read as of any earlier point."
 B-thread-coordination,Locks and turn-taking between threads,1,Q08|D04|B-worker-pool,,rel|perf,draft,"Workers on one machine that share state take a lock or wait for a signal, so steps run in a safe order and no worker waits forever."
+B-content-dedup,Content-addressed storage,1,D08|B-object-storage,S3,cost|perf,draft,"Name each chunk by a hash of its bytes, so two chunks with the same name are the same chunk and are stored once. Anchors: LC-0609, DS-010, DS-011."
+B-inverted-index,Inverted index,3,B-record-store|B-ranked-index,OpenSearch Service,perf,draft,"For each word keep the list of documents that contain it, so a keyword query reads a few lists and merges them instead of scanning every document. Anchors: DS-021, DS-032, DS-049."
+B-interval-index,Interval index,3,B-ranked-index|B-conditional-write,DynamoDB,rel|perf,draft,"Keep time ranges ordered by start, so the ranges that overlap a new one are found by looking near its start, and a claim is accepted only if none overlaps. Anchors: DS-019, DS-034, LC-0253, LC-0729."
+B-location-index,Location index,4,B-prefix-index|B-scatter-gather,OpenSearch Service|DynamoDB,perf,draft,"Cut the map into cells named by a prefix of a coordinate code, so nearby places share a cell name; a nearby search reads its own cell and the cells around it. Anchors: DS-012, DS-090."
+B-change-stream,Change stream,5,B-append-only-log|B-record-store,DynamoDB Streams|Kinesis,rel|ops,draft,"Every change to a store is also appended to an ordered log that other systems read, so indexes, caches and copies follow the store without asking it. Anchors: DS-041, DS-046, DS-069."
+B-running-aggregate,Running aggregate,5,B-time-window|B-record-store,Kinesis|Managed Service for Apache Flink,perf,draft,"Keep a small state for each key and update it as each event arrives, so a count, mean or median is read without rescanning the events. Anchors: LC-0295, LC-0346, LC-1396, DS-035, DS-036."
+B-cell,Cell,6,D01|B-bulkhead|B-shard-map,,rel|ops,draft,"Split a service into complete, independent copies of a bounded size and send each customer to one, so a failure or a bad change reaches one cell only. Anchors: OU-002, OU-003, OU-006."
+B-capacity-floor,Capacity floor,6,D01|B-autoscaling|B-health-check,Auto Scaling,rel|ops,draft,"A tool that removes capacity must stop at a floor and move no faster than a set rate, so one wrong command or setting cannot remove too much at once. Anchors: OU-008, OU-009."

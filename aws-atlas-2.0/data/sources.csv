@@ -1,4 +1,4 @@
-# V5 · 2026-12-21 21:15 CST
+# V8 · 2026-12-21 21:21 CST
 source_id,kind,title,by,year,url,checked,as_of
 src-az-whitepaper,aws-official,AWS Fault Isolation Boundaries whitepaper: Availability Zones,AWS,,https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/availability-zones.html,yes,2026-12-15
 src-fault-iso-cp,aws-official,AWS Fault Isolation Boundaries whitepaper: Control planes and data planes,AWS,,https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/control-planes-and-data-planes.html,yes,2026-12-17
@@ -67,3 +67,25 @@ src-s3-launch-2006,case-study,Amazon Web Services launches Amazon S3 (press rele
 src-codd-1970,paper,A Relational Model of Data for Large Shared Data Banks,Codd,1970,https://web.eecs.umich.edu/~michjc/eecs584/Papers/codd_1970.pdf,yes,2026-12-21
 src-dijkstra-ewd123,paper,Cooperating sequential processes (EWD123),Dijkstra,,https://www.cs.utexas.edu/~EWD/transcriptions/EWD01xx/EWD123.html,yes,2026-12-21
 src-rfc1034-1987,paper,RFC 1034: Domain names - concepts and facilities,Mockapetris,1987,https://www.rfc-editor.org/rfc/rfc1034.html,yes,2026-12-21
+src-belady-pioneer,case-study,Computer Pioneers: Laszlo A. Belady,IEEE Computer Society,,https://history.computer.org/pioneers/belady.html,yes,2026-12-21
+src-xfetch-2015,paper,Optimal Probabilistic Cache Stampede Prevention,"Vattani, Chierichetti and Lowenstein",2015,https://vldb.org/pvldb/vol8/p886-vattani.pdf,yes,2026-12-21
+src-akamai-2010,paper,The Akamai Network: A Platform for High-Performance Internet Applications,"Nygren, Sitaraman and Sun",2010,https://groups.cs.umass.edu/wp-content/uploads/sites/3/2019/12/The-akamai-network-a-platform-for-high-performance-internet-applications.pdf,yes,2026-12-21
+src-skip-lists-pugh,paper,Skip Lists: A Probabilistic Alternative to Balanced Trees,Pugh,,https://cacm.acm.org/research/skip-lists-a-probabilistic-alternative-to-balanced-trees,yes,2026-12-21
+src-multiversion-buckley,paper,Obtaining Progressive Protocols for a Simple Multiversion Database Model,Buckley and Silberschatz,,https://www.vldb.org/conf/1983/P074.PDF,yes,2026-12-21
+src-ec2-scaling-2009,case-study,"Now Available: Monitoring, Auto Scaling and Elastic Load Balancing for Amazon EC2",AWS,2009,https://aws.amazon.com/about-aws/whats-new/2009/05/17/monitoring-auto-scaling-elastic-load-balancing,yes,2026-12-21
+src-vogels-scaling-2009,case-study,"Automating the management of Amazon EC2 using Amazon CloudWatch, Auto Scaling and Elastic Load Balancing",Vogels,2009,https://www.allthingsdistributed.com/2009/05/amazon_cloudwatch.html,yes,2026-12-21
+src-mapreduce-2004,paper,MapReduce: Simplified Data Processing on Large Clusters,Dean and Ghemawat,2004,https://research.google/pubs/pub62/,yes,2026-12-21
+src-kafka-2011,paper,Kafka: a Distributed Messaging System for Log Processing,"Kreps, Narkhede and Rao",2011,https://people.csail.mit.edu/matei/courses/2015/6.S897/readings/kafka.pdf,yes,2026-12-21
+src-jacobson-1988,paper,Congestion Avoidance and Control,Jacobson and Karels,1988,https://people.eecs.berkeley.edu/~sylvia/cs268/papers/congavoid.pdf,yes,2026-12-21
+src-rfc9562-2024,paper,RFC 9562: Universally Unique IDentifiers (UUIDs),"Davis, Peabody and Leach",2024,https://www.rfc-editor.org/rfc/rfc9562.html,yes,2026-12-21
+src-infobus-1993,paper,The Information Bus: An Architecture for Extensible Distributed Systems,"Oki, Pflugl, Siegel and Skeen",1993,https://www.dpss.inesc-id.pt/~ler/docencia/tm0405/papers/InformationBus.pdf,yes,2026-12-21
+src-sqs-history,case-study,Amazon SQS: 15 Years and Still Queueing (AWS News Blog),AWS,,https://aws.amazon.com/blogs/aws/amazon-sqs-15-years-and-still-queueing,yes,2026-12-21
+src-garcia-molina-1982,paper,Elections in a Distributed Computing System,Garcia-Molina,1982,https://homepage.divms.uiowa.edu/~ghosh/Bully.pdf,yes,2026-12-21
+src-leases-1989,paper,Leases: An Efficient Fault-Tolerant Mechanism for Distributed File Cache Consistency,Gray and Cheriton,1989,https://www.andrew.cmu.edu/course/15-440/assets/READINGS/gray1989.pdf,yes,2026-12-21
+src-chubby-burrows,paper,The Chubby lock service for loosely-coupled distributed systems,Burrows,,https://www.usenix.org/legacy/events/osdi06/tech/full_papers/burrows/burrows_html/index.html,yes,2026-12-21
+src-gifford-1979,paper,Weighted Voting for Replicated Data (Xerox PARC report CSL-79-14),Gifford,1979,https://ftp.mirrorservice.org/sites/www.bitsavers.org/pdf/xerox/parc/techReports/CSL-79-14_Weighted_Voting_for_Replicated_Data.pdf,yes,2026-12-21
+src-crdt-shapiro,paper,Conflict-free Replicated Data Types,"Shapiro, Preguica, Baquero and Zawirski",,https://www.cs.tufts.edu/~nr/cs257/archive/marc-shapiro/CRDTs_SSS-2011.pdf,yes,2026-12-21
+src-dapper-2010,paper,"Dapper, a Large-Scale Distributed Systems Tracing Infrastructure",Sigelman et al.,2010,https://research.google/pubs/pub36356/,yes,2026-12-21
+src-sre-embracing-risk,paper,"Site Reliability Engineering, chapter 3: Embracing Risk","Alvidrez (error budget section by Roth), Google",,https://sre.google/sre-book/embracing-risk/,yes,2026-12-21
+src-cloudformation-2011,case-study,Introducing AWS CloudFormation,AWS,2011,https://aws.amazon.com/about-aws/whats-new/2011/02/25/introducing-aws-cloudformation,yes,2026-12-21
+src-fowler-breaker-2014,case-study,CircuitBreaker (bliki),Fowler,2014,https://martinfowler.com/bliki/CircuitBreaker.html,yes,2026-12-21

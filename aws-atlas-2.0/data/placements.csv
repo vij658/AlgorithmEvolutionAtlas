@@ -1,4 +1,4 @@
-# V4 · 2026-12-21 20:03 CST
+# V5 · 2026-12-21 20:04 CST
 problem_id,block_id
 LC-0146,B-eviction-ttl
 LC-0146,B-cache-aside
@@ -55,3 +55,21 @@ DR-010,B-fan-out-read
 DR-011,B-worker-pool
 DR-011,B-hot-key-split
 DR-012,B-quorum-store
+DR-013,B-stateless-fleet
+DR-014,B-stateless-fleet
+DR-014,B-health-check
+DR-015,B-object-storage
+DR-016,B-cost-levers
+DR-017,B-metered-bill
+DR-018,B-cache-aside
+DR-018,B-record-store
+DR-019,B-hash-partition
+DR-019,B-capacity-planning
+DR-020,B-queue
+DR-021,B-retry-jitter
+DR-022,B-consistent-hashing
+DR-022,B-hash-partition
+DR-023,B-edge-cache
+DR-023,B-sizing
+DR-024,B-worker-pool
+DR-024,B-queue

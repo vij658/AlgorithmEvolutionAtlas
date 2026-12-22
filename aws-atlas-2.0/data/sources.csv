@@ -1,4 +1,4 @@
-# V1 · 2026-12-21 18:11 CST
+# V2 · 2026-12-21 20:02 CST
 source_id,kind,title,by,year,url,checked,as_of
 src-az-whitepaper,aws-official,AWS Fault Isolation Boundaries whitepaper: Availability Zones,AWS,,https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/availability-zones.html,yes,2026-12-15
 src-fault-iso-cp,aws-official,AWS Fault Isolation Boundaries whitepaper: Control planes and data planes,AWS,,https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/control-planes-and-data-planes.html,yes,2026-12-17
@@ -11,9 +11,9 @@ src-wa-pillars,aws-official,Well-Architected Framework: the pillars,AWS,,https:/
 src-saa-c03-guide,aws-official,AWS Certified Solutions Architect Associate (SAA-C03) exam guide,AWS,,https://docs.aws.amazon.com/pdfs/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03.pdf,yes,2026-12-21
 src-aws-pes,aws-official,AWS post-event summaries,AWS,,https://aws.amazon.com/premiumsupport/technology/pes/,yes,2026-12-21
 src-builders-library,aws-official,Amazon Builders' Library (list page),AWS,,https://builder.aws.com/learn/topics/builders-library,yes,2026-12-11
-src-dynamo-2007,paper,Dynamo: Amazon's Highly Available Key-value Store,DeCandia et al.,2007,,no,
-src-lamport-1978,paper,"Time, Clocks, and the Ordering of Events in a Distributed System",Lamport,1978,,no,
-src-paxos-simple,paper,Paxos Made Simple,Lamport,2001,,no,
+src-dynamo-2007,paper,Dynamo: Amazon's Highly Available Key-value Store,DeCandia et al.,2007,https://www.allthingsdistributed.com/2007/10/amazons_dynamo.html,yes,2026-12-21
+src-lamport-1978,paper,"Time, Clocks, and the Ordering of Events in a Distributed System",Lamport,1978,https://www.microsoft.com/en-us/research/publication/time-clocks-ordering-events-distributed-system,yes,2026-12-21
+src-paxos-simple,paper,Paxos Made Simple,Lamport,2001,https://www.microsoft.com/research/publication/paxos-made-simple,yes,2026-12-21
 src-raft-2014,paper,In Search of an Understandable Consensus Algorithm,Ongaro and Ousterhout,2014,,no,
 src-karger-1997,paper,Consistent Hashing and Random Trees,Karger et al.,1997,,no,
 src-tail-at-scale,paper,The Tail at Scale,Dean and Barroso,2013,,no,

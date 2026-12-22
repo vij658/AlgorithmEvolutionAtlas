@@ -1,4 +1,4 @@
-// V1 · 2026-12-22 09:38 CST
+// V2 · 2026-12-22 09:42 CST
 import java.util.*;
 
 /**
@@ -23,7 +23,7 @@ import java.util.*;
  *  - Availability. Machines and volumes 0.999 each, a zone event 0.0003 (invented). One box, machine and volume: 0.999^2 = 0.998001, down
  *    0.001999, 17.5 hours a year. Program machine, database machine and its volume in series: 0.999^3 = 0.997003, down 0.002997 x 43,800
  *    minutes = 131.3 minutes a month; 99.9 percent allows 43.8, so it is 2.997 times over (my first note said three times, which is
- *    not quite so). Series is worse than one box.
+ *    not quite so). Series is worse than one box. One box alone: 0.001999 x 43,800 = 87.56 minutes a month, also over.
  *    Pairs in one zone: program pair 1 - 0.001^2 = 0.999999; database pair, each side machine and volume, 1 - 0.001999^2 = 0.999996004;
  *    times 0.9997 for the zone: 0.999695005, down 0.000304995 x 8,760 = 2.67 hours a year; 99.99 percent allows 52.6 minutes.
  *    Zones: program servers in 3 zones (down each 1 - 0.9997 x 0.999 = 0.0012997, cubed 2.2e-9), database pair in 2 zones (down each
@@ -175,6 +175,7 @@ public class ArLadder {
         double monthMinutes = 43_800;
         need(Math.abs(twoTiers * monthMinutes - 131.27) < 0.01 && twoTiers * monthMinutes / 43.8 > 2.99 && twoTiers * monthMinutes / 43.8 < 3.0, "two tiers are down 131.3 minutes a month, 2.997 times what 99.9 percent allows, but " + twoTiers * monthMinutes);
         need(oneBox * monthMinutes > 43.8, "even one box misses 99.9 percent (43.8 minutes a month)");
+        near("one box, minutes a month", oneBox * monthMinutes, 87.5562, 0.001);
         need(Math.abs(oneBox * 8_760 - 17.51) < 0.01, "one box is down 17.5 hours a year, but " + oneBox * 8_760);
 
         // ---------- AR-02: a pair behind a balancer; the database is the serial part ----------

@@ -1,4 +1,4 @@
-<!-- V4 · 2026-12-21 21:14 CST -->
+<!-- V5 · 2026-12-21 21:59 CST -->
 # B-dead-letter · Dead-letter queue
 
 Layer 5 · level 2 · lenses: ops, rel · keep or derive: DERIVE
@@ -28,7 +28,7 @@ One message in the queue can never succeed: its format is wrong. The consumer fa
 
 **Logic** (holds on any cloud, whatever the vendor). A line that cannot tell a bad message from a bad moment stops on every bad message. Counting tries and setting aside the repeat failures is the cheap way to tell the two apart.
 
-**Fact** (AWS, dated). F113: Amazon teams alarm on the age of queued messages and on dead-letter queue volume, and a consumer heartbeats or stops before the SQS visibility timeout ends, because otherwise a second consumer can process the same message in parallel.
+**Fact** (AWS, dated). F113: Amazon teams alarm on the age of queued messages and on dead-letter queue volume, and a consumer heartbeats or stops before the SQS visibility timeout ends, because otherwise a second consumer can process the same message in parallel. F706: The SQS Developer Guide states that a FIFO queue scans the first 120,000 messages to find message groups it can serve, so a large backlog in one group keeps later messages of other groups waiting until it clears. Its advice is a dead-letter queue, so a message that keeps failing moves aside. The guide figure is 120,000, not the 20,000 that F114 takes from a 2019 article.
 
 **Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
 

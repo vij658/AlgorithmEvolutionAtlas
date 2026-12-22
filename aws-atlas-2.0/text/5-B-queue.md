@@ -1,4 +1,4 @@
-<!-- V4 · 2026-12-21 21:14 CST -->
+<!-- V5 · 2026-12-21 21:59 CST -->
 # B-queue · Queue
 
 Layer 5 · level 1 · lenses: rel, perf · keep or derive: KEEP
@@ -29,7 +29,7 @@ For a minute 2,000 requests a second arrive and the workers can do 1,200. A dire
 
 **Fact** (AWS, dated). F007: standard SQS queues guarantee at-least-once delivery and best-effort ordering, so consumers must handle duplicate and out-of-order messages. F113: Amazon teams alarm on the age of queued messages and on dead-letter queue volume, and a consumer heartbeats or stops before the SQS visibility timeout ends, because otherwise a second consumer can process the same message in parallel.
 
-**Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
+**Story** `[label: documented]` `[src: src-sqs-history]`. AWS's own history says Amazon SQS was first offered as a beta in late 2004 and reached production in 2006, with unlimited queues and items of up to 8 KB; customers came to use it as a buffer between the parts of an application (F526).
 
 ## On AWS
 

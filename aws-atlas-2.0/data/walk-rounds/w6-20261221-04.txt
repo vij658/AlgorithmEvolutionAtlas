@@ -1,0 +1,14 @@
+# V1 · 2026-12-21 21:18 CST
+# W6 round 4: designs DS-092 to DS-100 and drills DR-025 to DR-027.
+PLACE DS-092 | B-pub-sub,B-bulkhead,B-timeout,B-three-signals,B-object-storage,B-safe-deploy
+PLACE DS-093 | B-sizing,B-queue,B-worker-pool,B-autoscaling,B-backpressure,B-cost-levers,B-load-shedding
+PLACE DS-094 | B-object-storage,B-sizing,B-metered-bill,B-cost-levers,B-backup-restore,B-recovery-objectives
+PLACE DS-095 | B-load-balancer,B-stateless-fleet,B-autoscaling,B-health-check,B-session-state,B-zone-spread
+PLACE DS-096 | B-queue,B-pub-sub,B-timeout,B-idempotent-consumer,B-outbox,B-dead-letter
+PLACE DS-097 | B-record-store,B-read-replica,B-cache-aside,B-eviction-ttl,B-stampede-guard
+PLACE DS-098 | B-recovery-objectives,B-recovery-ladder,B-multi-region,B-global-routing,B-cost-levers,B-infra-as-code
+PLACE DS-099 | B-network-boundary,B-object-storage,B-identity-permission,B-metered-bill,B-cost-levers
+PLACE DS-100 | B-edge-cache,B-read-replica,B-global-routing,B-multi-region,B-dns,B-cache-aside
+PLACE DR-025 | B-sizing
+PLACE DR-026 | B-sizing,B-object-storage
+PLACE DR-027 | B-sizing,B-edge-cache

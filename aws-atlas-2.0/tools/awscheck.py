@@ -1,4 +1,4 @@
-# V3 · 2026-12-21 19:55 CST
+# V4 · 2026-12-21 20:07 CST
 """The checks for the AWS Atlas data. run() prints every ERROR and WARN and returns the number of errors."""
 import datetime
 import pathlib
@@ -410,6 +410,24 @@ STORY_RE = re.compile(r'\[label: (documented|independent|folklore|unknown)\]')
 SRC_REF_RE = re.compile(r'\[src: ([^\]]+)\]')
 
 
+def check_layer_stories(blocks):
+    """data/layers.csv column story: the reading path of the layer, in own words. Unknown block ids are errors; a block of the layer that the story never names is a warning."""
+    for r in d.load('layers.csv'):
+        story = (r.get('story') or '').strip()
+        if not story:
+            continue
+        w = 'layers.csv layer ' + r['layer']
+        own_text(w, story, 170)
+        named = set(re.findall(r'\bB-[a-z0-9]+(?:-[a-z0-9]+)*\b', story))
+        for b in sorted(named):
+            if b not in blocks:
+                err(w, 'the story names an unknown block ' + b)
+        if r['layer'] not in ('0', '9'):
+            for b, row in blocks.items():
+                if row['layer'] == r['layer'] and b not in named:
+                    warn(w, 'the story never names the block ' + b)
+
+
 def check_pages(blocks, facts, src):
     """One page per block in text/<layer>-<block-id>.md, written from templates/block.md (see duet/jobs/T1.md)."""
     tdir = d.ROOT / 'text'
@@ -533,6 +551,7 @@ def run(quiet=False):
     check_axiom_pages(ax, src)
     check_axioms_full(ax, facts)
     blocks, lev = check_blocks(ax, lenses)
+    check_layer_stories(blocks)
     ids = check_problems(ax, blocks)
     check_placements(ids, blocks)
     check_exam(blocks)

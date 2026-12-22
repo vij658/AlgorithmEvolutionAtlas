@@ -1,4 +1,4 @@
-# V1 · 2026-12-21 19:58 CST
+# V4 · 2026-12-21 20:07 CST
 """awsbuild.py: the reading edition of AWS Atlas 2.0 as one full-width page, axioms first and then every layer.
 
   python3 -I tools/awsbuild.py                 write build/aws-atlas-reading-edition_<date>_V<n>.html (n counts up)
@@ -21,7 +21,7 @@ import awsdata as d  # noqa: E402
 
 ROOT = d.ROOT
 esc = html.escape
-LAYER_HUE = {0: 215, 1: 40, 2: 135, 3: 270, 4: 335, 5: 175, 6: 20, 7: 240, 8: 300, 9: 95}
+LAYER_HUE = {0: 215, 1: 32, 2: 135, 3: 270, 4: 335, 5: 175, 6: 8, 7: 240, 8: 300, 9: 95}
 FAMILY_ORDER = ['Quantities', 'Distributed', 'AWS']
 FAMILY_NOTE = {
     'Quantities': 'Numbers first: rates, sizes, queues, availability. Every sizing and every availability sum starts here.',
@@ -264,7 +264,7 @@ def axiom_box(c, a, i):
         links = ' · '.join('<a href="#b-%s">%s</a>' % (b, esc(c.bl[b]['name'])) for b in direct)
         parts.append('<details class="more"><summary>Used by <small>%d blocks directly · %d blocks in all · %d problems and designs</small></summary><p class="used">%s</p></details>'
                      % (len(direct), len(allb), len(set(probs)), links))
-    return ('<div class="box ax" id="ax-%s" style="--h:%d"><h4 class="bt"><span>%s · %s</span><span class="chips">%s</span></h4><div class="bb">%s</div></div>'
+    return ('<details class="box ax" id="ax-%s" open style="--h:%d"><summary class="bt"><span class="tt">%s · %s</span><span class="chips">%s</span></summary><div class="bb">%s</div></details>'
             % (k, golden(i), k, esc(a['name']), ''.join(chips), ''.join(parts)))
 
 
@@ -315,7 +315,7 @@ def block_box(c, b):
     meta.append('<p class="built">Built from: %s%s</p>' % (needs, (' · lenses: ' + esc(', '.join(lens))) if lens else ''))
     placed = c.placed.get(bid, [])
     ub = used_by(c, placed)
-    return ('<div class="box blk" id="b-%s"><h4 class="bt"><span>%s · %s</span><span class="chips">%s</span></h4><div class="bb">%s%s%s</div></div>'
+    return ('<details class="box blk" id="b-%s" open><summary class="bt"><span class="tt">%s · %s</span><span class="chips">%s</span></summary><div class="bb">%s%s%s</div></details>'
             % (bid, esc(bid), esc(b['name']), ''.join(chips), ''.join(body), ''.join(meta), ub))
 
 
@@ -330,6 +330,8 @@ def build_body(c):
                 % (LAYER_HUE[0], len(c.axioms), CTL))
     nav.append('<a href="#axioms" style="--h:%d">Axioms</a>' % LAYER_HUE[0])
     toc.append('<li><a href="#axioms">The axioms</a><ul>')
+    if c.layers.get(0, {}).get('story'):
+        body.append('<p class="pad prose lstory">%s</p>' % inline(c, c.layers[0]['story']))
     i = 0
     for fam in FAMILY_ORDER:
         rows = [a for a in c.axioms if a['family'] == fam]
@@ -353,6 +355,8 @@ def build_body(c):
         body.append('<details class="lay" id="layer-%d" data-scope open style="--h:%d"><summary class="lh"><h2>Layer %d · %s</h2><span class="meta">%d blocks · %d pages written</span>%s</summary>'
                     % (n, hue, n, esc(L.get('name', '')), len(bs), pages, CTL))
         body.append('<p class="pad prose"><b>The pressure.</b> %s. <b>What breaks below.</b> %s.</p>' % (esc(L.get('pressure', '')), esc(L.get('breaks_below', '') or 'nothing yet')))
+        if L.get('story'):
+            body.append('<p class="pad prose lstory">%s</p>' % inline(c, L['story']))
         body.append('<div class="grid blocks">')
         toc.append('<li><a href="#layer-%d">Layer %d · %s</a><ul>' % (n, n, esc(L.get('name', ''))))
         for b in bs:
@@ -394,6 +398,7 @@ TEMPLATE = r'''<!DOCTYPE html>
 <html lang="en" data-theme="light"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AWS Atlas 2.0 · the axioms and the layers</title>
+<meta name="claude:search" content="A reading edition of a system-design book for Amazon Web Services. It opens with 24 short axioms, each in its own coloured box with the math, when it breaks, a labelled story and a few lines of Java, then climbs through the layers one block at a time. Every box folds, every code box has a Copy button, and there is a search field, a dark theme and a full-screen button. It reads like a textbook with fold-out boxes.">
 <style>
 :root{--h:210;--bg:#eef2f8;--fg:#18202c;--mut:#566173;--line:#d5dce8;--acc:#1c5fb0;--card:#fff;--code:#fffdf7;--hd:rgba(255,255,255,.95);color-scheme:light}
 html[data-theme=dark]{--bg:#10141b;--fg:#e7eaf0;--mut:#9ba6b8;--line:#2a3342;--acc:#8cb9f2;--card:#171d27;--code:#0f131a;--hd:rgba(16,20,27,.95);color-scheme:dark}
@@ -422,7 +427,7 @@ main{width:100%;max-width:none;margin:0;padding:.5rem .6rem 3rem}
 .toc{margin:.5rem 0;background:var(--card);border:1px solid var(--line);border-radius:.55rem;padding:.4rem .7rem}
 .toc>summary{font:700 14px system-ui,sans-serif;color:var(--acc)}
 .toc ol{margin:.4rem 0;padding-left:1.4rem;columns:17rem;column-gap:1.4rem;font:14px/1.4 system-ui,sans-serif}.toc li{margin-bottom:.25rem}.toc ul{padding-left:1rem;font-size:13px}
-.lay{--c1:hsl(var(--h) 92% 96%);--c2:hsl(var(--h) 85% 90%);--c3:hsl(var(--h) 65% 78%);--c4:hsl(var(--h) 70% 22%);--c5:hsl(var(--h) 62% 38%);margin:.8rem 0 1.4rem;border:2px solid var(--c5);border-radius:.75rem;background:var(--c1);padding-bottom:.5rem}
+.lay{--c1:hsl(var(--h) 92% 96%);--c2:hsl(var(--h) 85% 90%);--c3:hsl(var(--h) 65% 78%);--c4:hsl(var(--h) 70% 22%);--c5:hsl(var(--h) 80% 38%);margin:.8rem 0 1.4rem;border:2px solid var(--c5);border-radius:.75rem;background:var(--c1);padding-bottom:.5rem}
 html[data-theme=dark] .lay{--c1:hsl(var(--h) 30% 13%);--c2:hsl(var(--h) 32% 20%);--c3:hsl(var(--h) 30% 31%);--c4:hsl(var(--h) 85% 85%);--c5:hsl(var(--h) 50% 36%)}
 .lay a{color:var(--c4)}
 .lay>.grid,.lay>.sec,.lay>.pad{margin-left:.6rem;margin-right:.6rem}
@@ -436,6 +441,7 @@ html[data-theme=dark] .lay{--c1:hsl(var(--h) 30% 13%);--c2:hsl(var(--h) 32% 20%)
 .sh{display:flex;flex-wrap:wrap;align-items:center;gap:.2rem .6rem;margin:.3rem 0;padding:.4rem .7rem;background:var(--c2);border-left:8px solid var(--c5);border-radius:.4rem;color:var(--c4)}
 .sh h3{margin:0;font:800 1.1rem/1.25 system-ui,sans-serif}.sh .meta{color:var(--c4);opacity:.8}
 .prose{margin:.4rem .6rem;font:14px/1.5 system-ui,sans-serif;color:var(--fg)}
+.lstory{font:15px/1.55 Georgia,'Times New Roman',serif;background:var(--card);border-left:6px solid var(--c5);border-radius:.4rem;padding:.5rem .75rem;margin:.5rem .6rem}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,var(--min,27rem)),1fr));gap:.55rem;align-items:start;margin:.45rem 0}
 .blocks{--min:32rem}.axg{--min:28rem}
 .box{background:var(--card);border:1px solid var(--c3);border-radius:.55rem;overflow:hidden;min-width:0}
@@ -444,9 +450,9 @@ html[data-theme=dark] .ax{background:hsl(var(--h) 22% 15%);border-color:hsl(var(
 .ax>.bt{background:hsl(var(--h) 70% 86%);color:hsl(var(--h) 70% 18%)}
 html[data-theme=dark] .ax>.bt{background:hsl(var(--h) 30% 24%);color:hsl(var(--h) 80% 88%)}
 .blk{border-left:5px solid var(--c5)}
-.bt{margin:0;padding:.34rem .6rem;font:700 .98rem/1.3 system-ui,sans-serif;display:flex;gap:.5rem;align-items:baseline;justify-content:space-between;flex-wrap:wrap}
+.bt{margin:0;padding:.34rem .6rem;font:700 .98rem/1.3 system-ui,sans-serif;display:flex;gap:.1rem .45rem;align-items:baseline;flex-wrap:wrap}.bt .tt{flex:1 1 11rem;min-width:0}
 .blk>.bt{background:var(--c3);color:var(--c4)}
-.chips{display:flex;gap:.25rem;flex-wrap:wrap}
+.chips{display:flex;gap:.25rem;flex-wrap:wrap;margin-left:auto}
 .chip{font:700 10.5px/1 system-ui,sans-serif;padding:.2rem .45rem;border-radius:1rem;white-space:nowrap;background:#e4e8ef;color:#434d5c}
 .k-logic{background:#d4e6fb;color:#163050}.k-fact{background:#ffe9a8;color:#4a3600}
 .kd-keep{background:#d6f3dc;color:#17582a}.kd-derive{background:#e8dcf7;color:#3d2468}
@@ -506,7 +512,7 @@ function reveal(t){var d=t.closest('details');while(d){d.open=true;d=d.parentEle
 function setAll(sc,open){
   if(open&&sc.tagName==='DETAILS')sc.open=true;
   var ds=sc.querySelectorAll('details');
-  for(var i=0;i<ds.length;i++){var d=ds[i];if(open)d.open=true;else if(d.classList.contains('cd')||d.classList.contains('more')||d.classList.contains('story'))d.open=false;}
+  for(var i=0;i<ds.length;i++){ds[i].open=open;}
 }
 function copy(text,btn){
   function done(ok){var o=btn.getAttribute('data-l');if(!o){o=btn.textContent;btn.setAttribute('data-l',o);}

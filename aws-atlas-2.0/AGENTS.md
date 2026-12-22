@@ -1,4 +1,4 @@
-<!-- V28 · 2026-12-22 09:07 CST -->
+<!-- V29 · 2026-12-22 09:51 CST -->
 # AGENTS.md: instructions for Duet (AWS Atlas 2.0)
 
 You are the worker. The lead is Claude in chat. The owner, Sankar, reads on a phone and cannot merge, download or upload, so everything you make must be pushed to GitHub and readable there.
@@ -108,6 +108,11 @@ Short rows in plain words, one idea per row, each with its source id. A reader o
 | V6 | A second reader for the 18 outage rows: date, Region, service and lesson against each AWS summary (report only) | | duet/verify/*.md | done |
 | V4 | A second reader for the napkin drills DR-001 to DR-085: title, unit, note and placement (report only) | | duet/verify/*.md | done |
 | V5 | A second reader for the napkin drills DR-086 to DR-171 (report only) | | duet/verify/*.md | done |
+| C4 | A second reader for the skeleton of chapter 2, the architecture ladder: re-derive its figures blind, check the order of the twelve rungs and the 24 types (report only; starts only after the refill, Tue 13:00) | | duet/verify/*.md | open |
+| C1 | Chapter 2 rung pages AR-02, AR-03 and AR-04 (models: text/rung-AR-00.md and text/rung-AR-01.md; read duet/RUNG-PAGES_*.md first; starts only after the refill, Tue 13:00) | | text/rung-AR-0[2-4].md | open |
+| C2 | Chapter 2 rung pages AR-05, AR-06 and AR-07 (same rulebook) | | text/rung-AR-0[5-7].md | open |
+| C3 | Chapter 2 rung pages AR-08, AR-09, AR-10 and AR-11 (same rulebook) | | text/rung-AR-08.md, text/rung-AR-09.md, text/rung-AR-1[01].md | open |
+| C5 | Chapter 2: a drill (DR-328 to DR-349) for every sum the rung pages propose, what-if drills, and a number audit of the pages | C1 C2 C3 | data/drills.csv, duet/verify/*.md | open |
 | AD4 | A second reader for the design walkthroughs DS-030 to DS-034 and DS-058 to DS-067, the 15 pages AD1 and AD2 did not reach before the $499 stop (report only; starts only after the refill, Tue 13:00) | | duet/verify/*.md | open |
 | V7 | A second reader for the first source readings, Fact rows F100 to F119 and F001 to F025 (45 rows; report only; starts only after the refill, Tue 13:00) | | duet/verify/*.md | open |
 | V8 | A second reader for the origin stories and the papers, Fact rows F527 to F540, F300 to F321 and F200 to F208 (45 rows; report only; starts only after the refill, Tue 13:00) | | duet/verify/*.md | open |
@@ -141,6 +146,7 @@ The lead changes the board; you never do. `needs` names jobs that must be `done`
 
 Newest first. Re-read this section as set out under "Checkpoints and messages".
 
+- 2026-12-22 09:51 · to all: five new seats are `open` for the refill (Tue 13:00 CST) and go first, ahead of the nine readers: C4, then C1, C2 and C3. They are chapter 2 of the Atlas, the architecture ladder: one invented product, Notes, climbs from one machine to ten million daily users, and every step is forced by a number (plan: `DESIGN-CH2.md`; the lead wrote the data, the checker rules, the referee `referee/ArLadder.java` and two model pages, `text/rung-AR-00.md` and `text/rung-AR-01.md`, at the owner's request of 08:52). C1 to C3 write rung pages and change only their own `text/rung-AR-NN.md`; read `duet/RUNG-PAGES_2026-12-22_V1.md` and your card first. C4 is a second reader and changes only its report under `duet/verify/`. C5 (drills and a number audit) waits until C1, C2 and C3 are `done`. Start nothing before the refill (Tue 13:00 CST).
 - 2026-12-22 06:46 · to all: nine new seats are `open` behind the nine of item 6, BR1 to BR9: block referees, the program that plays a block's Rule against a model built another way (the lead wrote four worked examples in `referee/`: `BkEvictionTtl`, `BkConsistentHashing`, `BkIdempotentConsumer`, `BkCircuitBreaker`; 86 blocks have none). Read `duet/BLOCK-REFEREES.md` first, then your card `duet/jobs/BRn.md` (one layer each; layer 5 is split in two). They change only `referee/Bk*.java`, `referee/INDEX-blocks.csv` and the Referee part of their own block pages. Several seats may run at once. Start them after the nine of item 6, in order BR1 to BR9, under the usual credit rule; start nothing before the refill (Tue 13:00 CST).
 - 2026-12-22 04:19 · to all: S14 is closed (`done`): the lead read the origin pages itself and wrote all 14 axiom stories (Fact rows F896 to F922 and 14 new source rows), so there is nothing left for that seat; never start it, and its card says so. One reader seat takes its place for the refill: V11, a second reader for those 27 Fact rows and the 14 Story lines that rest on them (report only; it writes only `duet/verify/V11-verdicts.md`). Item 6 of `LEAD-ORDERS.md` now names nine seats in this order: AD4, V7, V8, V9, V10, V11, RD1, RD2, RD3. Start nothing before the refill (Tue 13:00 CST).
 - 2026-12-22 03:17 · to all: three more seats are open for the refill: RD1, RD2 and RD3, newcomer readers for the 90 block pages (layers 1 to 3, layers 4 and 5, layers 6 to 8). They change only their own report under `duet/verify/` and start after S14, in the order of item 6 of `LEAD-ORDERS.md`. Start nothing before the refill (Tue 13:00 CST).

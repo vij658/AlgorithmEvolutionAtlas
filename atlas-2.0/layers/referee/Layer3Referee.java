@@ -4123,5 +4123,166 @@ public class Layer3Referee {
     // 2100 Find Good Days to Rob the Bank: check the days on both sides of each day
     static void p2100() { for (int t = 0; t < 400; t++) { int[] s = ia(ri(1, 20), 0, 4); int tm = ri(0, 4); List<Integer> e = new ArrayList<>(); for (int i = tm; i + tm < s.length; i++) { boolean ok = true; for (int j = i - tm; j < i; j++) if (s[j] < s[j + 1]) ok = false; for (int j = i; j < i + tm; j++) if (s[j] > s[j + 1]) ok = false; if (ok) e.add(i); } same(e, Layer3Problems.lc2100FindGoodDaysToRobTheBank(copy(s), tm), s, tm); } }
 
+    // ---- chunk 17: 25 problems, Layer3Problems.java from line 4968 (problem 2134) to problem 2475
+    // 2134 Minimum Swaps to Group All 1's Together II: every circular window as long as the count of ones
+    static void p2134() { for (int t = 0; t < 500; t++) { int[] a = ia(ri(1, 25), 0, 1); int n = a.length, ones = 0; for (int x : a) ones += x; long e = 0; if (ones > 0) { e = Long.MAX_VALUE; for (int s = 0; s < n; s++) { long z = 0; for (int i = 0; i < ones; i++) if (a[(s + i) % n] == 0) z++; e = Math.min(e, z); } } same(e, Layer3Problems.lc2134MinimumSwapsToGroupAll1sTogetherII(copy(a)), a); } }
+
+    // 2135 Count Words Obtained After Adding a Letter: for each target, try every start word plus every letter it lacks
+    static String sortL(String s) { char[] c = s.toCharArray(); Arrays.sort(c); return new String(c); }
+    static String distinctWord(int len) { List<Character> l = new ArrayList<>(); for (char c = 'a'; c <= 'f'; c++) l.add(c); Collections.shuffle(l, rnd); StringBuilder sb = new StringBuilder(); for (int i = 0; i < len; i++) sb.append(l.get(i)); return sb.toString(); }
+    static void p2135() {
+        for (int t = 0; t < 300; t++) {
+            String[] st = new String[ri(1, 6)], tg = new String[ri(1, 6)]; for (int i = 0; i < st.length; i++) st[i] = distinctWord(ri(1, 4)); for (int i = 0; i < tg.length; i++) tg[i] = distinctWord(ri(1, 5));
+            int e = 0; for (String x : tg) { boolean ok = false; for (String s : st) for (char c = 'a'; c <= 'z'; c++) if (s.indexOf(c) < 0 && sortL(s + c).equals(sortL(x))) ok = true; if (ok) e++; }
+            same(e, Layer3Problems.lc2135CountWordsObtainedAfterAddingALetter(copy(st), copy(tg)), st, tg);
+        }
+    }
+
+    // 2172 Maximum AND Sum of Array: every way to put each number in a slot that has room
+    static long best2172(int[] a, int i, int[] room, int slots) { if (i == a.length) return 0; long b = Long.MIN_VALUE; for (int s = 1; s <= slots; s++) if (room[s] > 0) { room[s]--; b = Math.max(b, (a[i] & s) + best2172(a, i + 1, room, slots)); room[s]++; } return b; }
+    static void p2172() { for (int t = 0; t < 300; t++) { int slots = ri(1, 4); int[] a = ia(ri(1, Math.min(7, 2 * slots)), 1, 15); int[] room = new int[slots + 1]; Arrays.fill(room, 2); same(best2172(a, 0, room, slots), Layer3Problems.lc2172MaximumAndSumOfArray(copy(a), slots), a, slots); } }
+
+    // 2182 Construct String With Repeat Limit: every text built from some of the letters that keeps runs within the limit, the largest
+    static String best2182;
+    static void build2182(int[] left, StringBuilder cur, int lim) {
+        String s = cur.toString(); if (best2182 == null || s.compareTo(best2182) > 0) best2182 = s;
+        for (int c = 0; c < 26; c++) if (left[c] > 0) { int run = 0; for (int i = cur.length() - 1; i >= 0 && cur.charAt(i) == 'a' + c; i--) run++; if (run >= lim) continue; left[c]--; cur.append((char) ('a' + c)); build2182(left, cur, lim); cur.setLength(cur.length() - 1); left[c]++; }
+    }
+    static void p2182() { for (int t = 0; t < 200; t++) { String s = rs(ri(1, 7), "abcc"); int lim = ri(1, 3); int[] left = new int[26]; for (char c : s.toCharArray()) left[c - 'a']++; best2182 = null; build2182(left, new StringBuilder(), lim); same(best2182, Layer3Problems.lc2182ConstructStringWithRepeatLimit(s, lim), s, lim); } }
+
+    // 2197 Replace Non-Coprime Numbers in Array: merge the leftmost neighbouring pair with a common factor until none is left
+    static void p2197() {
+        for (int t = 0; t < 400; t++) {
+            int[] a = ia(ri(1, 15), 1, t % 2 == 0 ? 12 : 100); List<Long> l = new ArrayList<>(); for (int x : a) l.add((long) x);
+            while (true) { int i = 0; for (; i + 1 < l.size(); i++) if (java.math.BigInteger.valueOf(l.get(i)).gcd(java.math.BigInteger.valueOf(l.get(i + 1))).longValue() > 1) break; if (i + 1 >= l.size()) break; long x = l.get(i), y = l.get(i + 1); long g = java.math.BigInteger.valueOf(x).gcd(java.math.BigInteger.valueOf(y)).longValue(); l.set(i, x / g * y); l.remove(i + 1); }
+            same(l, Layer3Problems.lc2197ReplaceNonCoprimeNumbersInArray(copy(a)), a);
+        }
+    }
+
+    // 2207 Maximize Number of Subsequences in a String: insert either letter at every place and count the pattern by pairs
+    static long count2207(String s, char a, char b) { long c = 0; for (int i = 0; i < s.length(); i++) for (int j = i + 1; j < s.length(); j++) if (s.charAt(i) == a && s.charAt(j) == b) c++; return c; }
+    static void p2207() { for (int t = 0; t < 400; t++) { String s = rs(ri(1, 15), "abc"); String p = rs(2, t % 3 == 0 ? "a" : "ab"); long e = 0; for (int i = 0; i <= s.length(); i++) for (char c : p.toCharArray()) e = Math.max(e, count2207(s.substring(0, i) + c + s.substring(i), p.charAt(0), p.charAt(1))); same(e, Layer3Problems.lc2207MaximizeNumberOfSubsequencesInAString(s, p), s, p); } }
+
+    // 2209 Minimum White Tiles After Covering With Carpets: every set of carpet starts
+    static long best2209(String f, int left, int len, boolean[] cov, int from) { long e = 0; for (int i = 0; i < f.length(); i++) if (f.charAt(i) == '1' && !cov[i]) e++; if (left == 0) return e; for (int s = from; s < f.length(); s++) { boolean[] c = cov.clone(); for (int i = s; i < Math.min(f.length(), s + len); i++) c[i] = true; e = Math.min(e, best2209(f, left - 1, len, c, s)); } return e; }
+    static void p2209() { for (int t = 0; t < 300; t++) { String f = rs(ri(1, 12), "01"); int k = ri(1, 3), len = ri(1, 4); same(best2209(f, k, len, new boolean[f.length()], 0), Layer3Problems.lc2209MinimumWhiteTilesAfterCoveringWithCarpets(f, k, len), f, k, len); } }
+
+    // 2213 Longest Substring of One Repeating Character: apply each change and measure every run again
+    static void p2213() {
+        for (int t = 0; t < 300; t++) {
+            char[] s = rs(ri(1, 20), "ab").toCharArray(); String in = new String(s); int q = ri(1, 10); StringBuilder qc = new StringBuilder(); int[] qi = new int[q]; int[] e = new int[q];
+            for (int i = 0; i < q; i++) { qi[i] = ri(0, s.length - 1); char c = "abc".charAt(ri(0, 2)); qc.append(c); s[qi[i]] = c; int best = 0; for (int x = 0; x < s.length; ) { int y = x; while (y < s.length && s[y] == s[x]) y++; best = Math.max(best, y - x); x = y; } e[i] = best; }
+            same(e, Layer3Problems.lc2213LongestSubstringOfOneRepeatingCharacter(in, qc.toString(), copy(qi)), in, qc.toString(), qi);
+        }
+    }
+
+    // 2225 Find Players With Zero or One Losses: count losses per player by scanning
+    static void p2225() {
+        for (int t = 0; t < 400; t++) {
+            int[][] m = new int[ri(1, 12)][]; Set<String> s = new HashSet<>(); for (int i = 0; i < m.length; i++) { int a, b; do { a = ri(1, 8); b = ri(1, 8); } while (a == b || !s.add(a + "," + b)); m[i] = new int[]{a, b}; }
+            TreeSet<Integer> pl = new TreeSet<>(); for (int[] x : m) { pl.add(x[0]); pl.add(x[1]); } List<Integer> z = new ArrayList<>(), o = new ArrayList<>(); for (int p : pl) { int l = 0; for (int[] x : m) if (x[1] == p) l++; if (l == 0) z.add(p); if (l == 1) o.add(p); }
+            same(Arrays.asList(z, o), Layer3Problems.lc2225FindPlayersWithZeroOrOneLosses(copy(m)), m);
+        }
+    }
+
+    // 2227 Encrypt and Decrypt Strings: encrypt by the table; decrypt counts dictionary words whose encryption matches
+    static void p2227() {
+        for (int t = 0; t < 200; t++) {
+            char[] keys = distinctWord(ri(1, 5)).toCharArray(); String[] vals = rsa(keys.length, 2, 2, "xy"); String[] dict = new LinkedHashSet<>(Arrays.asList(rsa(ri(1, 8), 1, 3, "abcdef"))).toArray(new String[0]);
+            Layer3Problems.lc2227Encrypter en = new Layer3Problems.lc2227Encrypter(copy(keys), copy(vals), copy(dict));
+            for (int q = 0; q < 10; q++) {
+                String w = rs(ri(1, 3), new String(keys)); StringBuilder e = new StringBuilder(); for (char c : w.toCharArray()) e.append(vals[new String(keys).indexOf(c)]); same(e.toString(), en.encrypt(w), "encrypt", w);
+                String code = rs(2 * ri(1, 3), "xy"); int c = 0; for (String d : dict) { StringBuilder x = new StringBuilder(); boolean ok = true; for (char ch : d.toCharArray()) { int k = new String(keys).indexOf(ch); if (k < 0) { ok = false; break; } x.append(vals[k]); } if (ok && x.toString().equals(code)) c++; }
+                same(c, en.decrypt(code), "decrypt", code, keys, vals, dict);
+            }
+        }
+    }
+
+    // 2245 Maximum Trailing Zeros in a Cornered Path: every corner, every pair of arm directions and lengths, factors of 2 and 5 counted per cell
+    static int fac2245(int x, int p) { int c = 0; while (x % p == 0) { x /= p; c++; } return c; }
+    static void p2245() {
+        for (int t = 0; t < 200; t++) {
+            int R = ri(1, 5), C = ri(1, 5); int[] pool = {1, 2, 4, 5, 10, 25, 8, 20, 3, 1000}; int[][] g = new int[R][C]; for (int i = 0; i < R; i++) for (int j = 0; j < C; j++) g[i][j] = pool[ri(0, pool.length - 1)];
+            long e = 0;
+            for (int r = 0; r < R; r++) for (int c = 0; c < C; c++) for (int hd = -1; hd <= 1; hd += 2) for (int vd = -1; vd <= 1; vd += 2) for (int hl = 0; hl < C; hl++) for (int vl = 0; vl < R; vl++) {
+                int c2 = fac2245(g[r][c], 2), c5 = fac2245(g[r][c], 5); boolean ok = true;
+                for (int k = 1; k <= hl; k++) { int cc = c + hd * k; if (cc < 0 || cc >= C) { ok = false; break; } c2 += fac2245(g[r][cc], 2); c5 += fac2245(g[r][cc], 5); }
+                for (int k = 1; k <= vl && ok; k++) { int rr = r + vd * k; if (rr < 0 || rr >= R) { ok = false; break; } c2 += fac2245(g[rr][c], 2); c5 += fac2245(g[rr][c], 5); }
+                if (ok) e = Math.max(e, Math.min(c2, c5));
+            }
+            same(e, Layer3Problems.lc2245MaximumTrailingZerosInACorneredPath(copy(g)), g);
+        }
+    }
+
+    // 2261 K Divisible Elements Subarrays: a set of every qualifying stretch as a list
+    static void p2261() { for (int t = 0; t < 400; t++) { int[] a = ia(ri(1, 15), 1, t % 2 == 0 ? 6 : 200); int k = ri(1, 3), p = ri(1, 5); Set<List<Integer>> s = new HashSet<>(); for (int i = 0; i < a.length; i++) for (int j = i; j < a.length; j++) { int c = 0; for (int q = i; q <= j; q++) if (a[q] % p == 0) c++; if (c <= k) s.add(list(Arrays.copyOfRange(a, i, j + 1))); } same(s.size(), Layer3Problems.lc2261KDivisibleElementsSubarrays(copy(a), k, p), a, k, p); } }
+
+    // 2275 Largest Combination With Bitwise AND Greater Than Zero: every subset
+    static void p2275() { for (int t = 0; t < 300; t++) { int[] a = ia(ri(1, 12), 1, t % 2 == 0 ? 15 : 10000000); int e = 0; for (int m = 1; m < (1 << a.length); m++) { int x = -1; for (int i = 0; i < a.length; i++) if ((m >> i & 1) == 1) x &= a[i]; if (x > 0) e = Math.max(e, Integer.bitCount(m)); } same(e, Layer3Problems.lc2275LargestCombinationWithBitwiseAndGreaterThanZero(copy(a)), a); } }
+
+    // 2285 Maximum Total Importance of Roads: every way to number the cities
+    static long best2285(int[] num, int k, int n, int[][] roads, boolean[] used) { if (k == n) { long s = 0; for (int[] r : roads) s += num[r[0]] + num[r[1]]; return s; } long b = 0; for (int v = 1; v <= n; v++) if (!used[v]) { used[v] = true; num[k] = v; b = Math.max(b, best2285(num, k + 1, n, roads, used)); used[v] = false; } return b; }
+    static void p2285() { for (int t = 0; t < 200; t++) { int n = ri(2, 7); List<int[]> rs = new ArrayList<>(); Set<String> s = new HashSet<>(); for (int c = ri(1, 10); c > 0; c--) { int a = ri(0, n - 1), b = ri(0, n - 1); if (a != b && s.add(Math.min(a, b) + "," + Math.max(a, b))) rs.add(new int[]{a, b}); } if (rs.isEmpty()) rs.add(new int[]{0, 1}); int[][] r = rs.toArray(new int[0][]); same(best2285(new int[n], 0, n, r, new boolean[n + 1]), Layer3Problems.lc2285MaximumTotalImportanceOfRoads(n, copy(r)), n, r); } }
+
+    // 2300 Successful Pairs of Spells and Potions: every pair
+    static void p2300() { for (int t = 0; t < 400; t++) { int[] s = ia(ri(1, 10), 1, 100000), p = ia(ri(1, 10), 1, 100000); long succ = rl(1, 10000000000L); int[] e = new int[s.length]; for (int i = 0; i < s.length; i++) for (int x : p) if ((long) s[i] * x >= succ) e[i]++; same(e, Layer3Problems.lc2300SuccessfulPairsOfSpellsAndPotions(copy(s), copy(p), succ), s, p, succ); } }
+
+    // 2342 Max Sum of a Pair With Equal Sum of Digits: every pair
+    static void p2342() { for (int t = 0; t < 400; t++) { int[] a = ia(ri(1, 20), 1, t % 2 == 0 ? 100 : 1000000000); int e = -1; for (int i = 0; i < a.length; i++) for (int j = i + 1; j < a.length; j++) if (ds3551(a[i]) == ds3551(a[j])) e = Math.max(e, a[i] + a[j]); same(e, Layer3Problems.lc2342MaxSumOfAPairWithEqualSumOfDigits(copy(a)), a); } }
+
+    // 2352 Equal Row and Column Pairs: compare every row with every column
+    static void p2352() { for (int t = 0; t < 400; t++) { int n = ri(1, 6); int[][] g = grid(n, n, 1, t % 2 == 0 ? 2 : 3); int e = 0; for (int r = 0; r < n; r++) for (int c = 0; c < n; c++) { boolean ok = true; for (int i = 0; i < n; i++) if (g[r][i] != g[i][c]) ok = false; if (ok) e++; } same(e, Layer3Problems.lc2352EqualRowAndColumnPairs(copy(g)), g); } }
+
+    // 2364 Count Number of Bad Pairs: every pair
+    static void p2364() { for (int t = 0; t < 400; t++) { int[] a = ia(ri(1, 25), 1, 30); long e = 0; for (int i = 0; i < a.length; i++) for (int j = i + 1; j < a.length; j++) if (j - i != a[j] - a[i]) e++; same(e, Layer3Problems.lc2364CountNumberOfBadPairs(copy(a)), a); } }
+
+    // 2384 Largest Palindromic Number: every ordering of every choice of digits, kept when a palindrome without a leading zero
+    static void pal2384(String rest, String cur, String[] best) {
+        if (!cur.isEmpty() && (cur.length() == 1 || cur.charAt(0) != '0') && new StringBuilder(cur).reverse().toString().equals(cur)) { if (best[0] == null || cur.length() > best[0].length() || (cur.length() == best[0].length() && cur.compareTo(best[0]) > 0)) best[0] = cur; }
+        Set<Character> tried = new HashSet<>(); for (int i = 0; i < rest.length(); i++) if (tried.add(rest.charAt(i))) pal2384(rest.substring(0, i) + rest.substring(i + 1), cur + rest.charAt(i), best);
+    }
+    static void p2384() { for (int t = 0; t < 200; t++) { String s = rs(ri(1, 7), t % 2 == 0 ? "009" : "0123"); String[] b = {null}; pal2384(s, "", b); same(b[0], Layer3Problems.lc2384LargestPalindromicNumber(s), s); } }
+
+    // 2420 Find All Good Indices: check k values on each side directly
+    static void p2420() { for (int t = 0; t < 400; t++) { int[] a = ia(ri(3, 20), 0, 4); int k = ri(1, (a.length - 1) / 2); List<Integer> e = new ArrayList<>(); for (int i = k; i < a.length - k; i++) { boolean ok = true; for (int j = i - k; j < i - 1; j++) if (a[j] < a[j + 1]) ok = false; for (int j = i + 1; j < i + k; j++) if (a[j] > a[j + 1]) ok = false; if (ok) e.add(i); } same(e, Layer3Problems.lc2420FindAllGoodIndices(copy(a), k), a, k); } }
+
+    // 2438 Range Product Queries of Powers: multiply the powers in each range with BigInteger
+    static void p2438() {
+        for (int t = 0; t < 400; t++) {
+            int n = t % 3 == 0 ? Integer.MAX_VALUE - ri(0, 5) : ri(1, 1000000000); List<Long> pw = new ArrayList<>(); for (int b = 0; b < 31; b++) if ((n >> b & 1) == 1) pw.add(1L << b);
+            int[][] q = new int[ri(1, 6)][]; for (int i = 0; i < q.length; i++) { int l = ri(0, pw.size() - 1); q[i] = new int[]{l, ri(l, pw.size() - 1)}; }
+            int[] e = new int[q.length]; for (int i = 0; i < q.length; i++) { java.math.BigInteger p = java.math.BigInteger.ONE; for (int j = q[i][0]; j <= q[i][1]; j++) p = p.multiply(java.math.BigInteger.valueOf(pw.get(j))); e[i] = p.mod(java.math.BigInteger.valueOf(1000000007)).intValue(); }
+            same(e, Layer3Problems.lc2438RangeProductQueriesOfPowers(n, copy(q)), n, q);
+        }
+    }
+
+    // 2439 Minimize Maximum of Array: try each cap from 0 up, pushing any excess one place left from the right end
+    static void p2439() {
+        for (int t = 0; t < 400; t++) {
+            int[] a = ia(ri(1, 12), 0, 30); long e = -1;
+            for (long cap = 0; e < 0; cap++) { long[] b = new long[a.length]; for (int i = 0; i < a.length; i++) b[i] = a[i]; for (int i = a.length - 1; i > 0; i--) if (b[i] > cap) { b[i - 1] += b[i] - cap; b[i] = cap; } if (b[0] <= cap) e = cap; }
+            same(e, Layer3Problems.lc2439MinimizeMaximumOfArray(copy(a)), a);
+        }
+    }
+
+    // 2440 Create Components With Same Value: every set of edges to delete, parts found by a search
+    static void p2440() {
+        for (int t = 0; t < 300; t++) {
+            int n = ri(1, 11); int[][] ed = treeEdges(n); int[] v = ia(n, 1, t % 2 == 0 ? 2 : 6); int e = 0;
+            for (int m = 0; m < (1 << ed.length); m++) {
+                int[] comp = new int[n]; Arrays.fill(comp, -1); int c = 0; Set<Long> sums = new HashSet<>();
+                for (int s = 0; s < n; s++) if (comp[s] < 0) { long sum = 0; ArrayDeque<Integer> q = new ArrayDeque<>(); q.add(s); comp[s] = c; while (!q.isEmpty()) { int u = q.poll(); sum += v[u]; for (int k = 0; k < ed.length; k++) if ((m >> k & 1) == 0) { int w = ed[k][0] == u ? ed[k][1] : ed[k][1] == u ? ed[k][0] : -1; if (w >= 0 && comp[w] < 0) { comp[w] = c; q.add(w); } } } sums.add(sum); c++; }
+                if (sums.size() == 1) e = Math.max(e, Integer.bitCount(m));
+            }
+            same(e, Layer3Problems.lc2440CreateComponentsWithSameValue(copy(v), copy(ed)), v, ed);
+        }
+    }
+
+    // 2454 Next Greater Element IV: scan right from each place for the second larger value
+    static void p2454() { for (int t = 0; t < 400; t++) { int[] a = ia(ri(1, 20), 0, 6); int[] e = new int[a.length]; for (int i = 0; i < a.length; i++) { e[i] = -1; int seen = 0; for (int j = i + 1; j < a.length; j++) if (a[j] > a[i] && ++seen == 2) { e[i] = a[j]; break; } } same(e, Layer3Problems.lc2454NextGreaterElementIV(copy(a)), a); } }
+
+    // 2475 Number of Unequal Triplets in Array: every triple
+    static void p2475() { for (int t = 0; t < 400; t++) { int[] a = ia(ri(1, 20), 1, 5); long e = 0; for (int i = 0; i < a.length; i++) for (int j = i + 1; j < a.length; j++) for (int k = j + 1; k < a.length; k++) if (a[i] != a[j] && a[j] != a[k] && a[i] != a[k]) e++; same(e, Layer3Problems.lc2475NumberOfUnequalTripletsInArray(copy(a)), a); } }
+
     // ==== END PROBLEMS
 }

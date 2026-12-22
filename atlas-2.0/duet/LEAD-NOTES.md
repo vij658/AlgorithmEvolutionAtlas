@@ -1,4 +1,4 @@
-<!-- V22 · 2026-12-22 04:19 CST -->
+<!-- V23 · 2026-12-22 04:32 CST -->
 # Notes from the lead
 
 The lead (the supervising Claude session) writes here. Duet reads it; Duet never edits it.
@@ -169,3 +169,15 @@ Nine helper agents worked for six minutes in their own worktrees. Kept: four Roa
 - Reading edition V25 (04:19) is built and live in the artifact; the check passes and the leak scan is 0.
 - Seat V11 replaces S14 in the refill list (still nine seats: AD4, V7 to V11, RD1 to RD3). Board V26, orders V22, check procedure V3.
 - Duet check 28 (04:09): the same 205 branch names; HEAD and origin are both 60ac6f9 before this commit. Check 29 is due 04:25.
+
+## 2026-12-22 04:32: the LeetCode design rows get their mechanism
+
+- 33 of the 39 LeetCode rows that had no mechanism now have one (`problems-leetcode.csv` V5): 26 not-premium rows in 12 words or fewer, and 7 premium rows (353, 604, 1166, 1628, 1756, 3369, 3391) written from the title alone in 8 words or fewer. Pressure is set where the need is clear and left blank for 2642. Status is unchanged.
+- Read against a real description before writing: 3815, 3829, 3885, 4080, 3508, 3709 and 3484. For 3408 I saw only part of the page (its editorial names a heap and a table). The older rows (211, 707, 731, 732, 1381, 1472, 1656, 1670, 1912, 2166, 2241, 2296, 2349, 2353, 2502, 2642, 2650, 3242) were written from what I know of each problem, not from a page read today, so a reader seat could check them against the statements.
+- Six premium rows keep no mechanism because the title alone does not make the idea clear: 348, 1500, 2254, 2408, 2590 and 3822. Their placements stay as the earlier jobs made them, from the titles.
+- Seat W7 had doubted that 4080 (bus seat booking) stands on the interval index. The statement shows seats that are toggled, a cost fixed when a seat is booked, a running total of booked time, and a best order that costs one second per booked seat. So the existing placement on B-running-aggregate is right, and no interval index is involved.
+- Two new placements through the tool (round `lead-20261222-02`): 2650 on B-timeout (cancelling work that was given up on is what makes a timeout safe) and 3709 on B-running-aggregate, next to B-time-window. Placements 1111; LeetCode rows placed 132 of 137.
+- Five rows stay unplaced on purpose: 707, 1381, 1472, 2296 and 2642. In each, the whole idea is a general data structure or graph technique that the algorithm Atlas covers by LeetCode id, and no block's rule is that idea. They came in with the Design family.
+- Not changed: five difficulty labels (146, 380, 1117, 1136, 2637) may differ from the live site. They come from the upstream list in `atlas-2.0/data/leetcode-problems.csv`, the builder does not show them, and I have not checked them.
+- The check passes; the leak scan is 0 on the three changed data files; no link was added.
+- Duet check 29 (04:25): the same 205 branch names, no notifications. Check 30 is due 04:40.

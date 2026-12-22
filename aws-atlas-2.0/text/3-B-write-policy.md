@@ -1,4 +1,4 @@
-<!-- V6 · 2026-12-22 03:30 CST -->
+<!-- V7 · 2026-12-22 12:31 CST -->
 # B-write-policy · Write policy
 
 Layer 3 · level 4 · lenses: perf · keep or derive: DERIVE
@@ -14,9 +14,9 @@ Cache-aside says to write the store and drop the cache entry. There are other ch
 **Rule.**
 - write-through: write the cache and the store together and answer when both have it; a write waits for both and nothing is lost
 - write-around: write the store only and drop the cache entry; the next read fills it; simple, and the next read pays
-- write-back: write the cache and the store later, in batches; fast, and gives the store fewer writes, but anything not yet flushed is lost if the cache is lost
-- 500 writes a second flushed every 5 s puts up to 500 × 5 = 2,500 writes at risk, just before each flush
-- always use one path and one order, for example store first, then cache: two writers using two orders leave the copies unequal for good
+- write-back: write the cache and the store later, in batches; fast, and the store gets one write per key per flush (2,500 writes on 100 keys become 100, on a million keys 2,497), but anything not yet flushed is lost if the cache is lost
+- 500 writes a second flushed every 5 s puts up to 500 × 5 = 2,500 writes at risk just before each flush and 1,250 at a random moment; random arrivals pass 2,500 in about 0.7 percent of crashes
+- always use one path and one order, for example store first, then cache: of the 6 ways two writers' steps can interleave, two orders end unequal for good in 4 and one order in 2; one writer at a time ends equal
 
 **Cost.** Write-through costs latency, write-back costs durability, and write-around costs one miss after each write. Each needs the cache to be a part you can trust with the data that it holds.
 
@@ -42,4 +42,4 @@ DR-120: the most writes at risk with write-back = rate × flush interval = 500 �
 
 ## Referee
 
-D04SameOrder replays one command log into three replicas built differently, one of them crashing and replaying from a snapshot, and checks that they end in the same state (D04).
+BkWritePolicy lists every interleaving of two writers, crashes a write-back cache at random instants and counts the rows each flush writes. D04SameOrder replays one command log into three replicas and checks that they end in the same state (D04).

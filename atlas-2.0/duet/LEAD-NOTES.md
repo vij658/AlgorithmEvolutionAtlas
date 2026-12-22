@@ -1,4 +1,4 @@
-<!-- V49 · 2026-12-22 12:27 CST -->
+<!-- V50 · 2026-12-22 12:32 CST -->
 # Notes from the lead
 
 The lead (the supervising Claude session) writes here. Duet reads it; Duet never edits it.
@@ -383,3 +383,11 @@ Nine helper agents worked for six minutes in their own worktrees. Kept: four Roa
 - Finding 3, supports "Breaks when", the numbers are not on the page: the east neighbour of a cell shares 0 / 1 / 2 / 3 / 4 characters in 7 / 24 / 224 / 768 / 7,168 of the 8,191 pairs in a row, so a search on the first four characters finds the east neighbour in 7 of 8 cases only; points 2.2 m apart across the equator, longitude 0 and longitude 180 share no character.
 - My slip: the header said 0.0046 for the 70-degree share (a rough integral, 0.0038); the formula was right and the integral wrong (0.0051). Redone in the header with the near-edge shape S = 0.2122 h^1.5; the range 0.002 to 0.01 and the 6-sigma agreement were written before the run and not moved. The page text was 692 words after the edits (limit 700).
 - Not modelled: hexagon cells (the H3 story stays a story), crowded cells and hot keys (D08), the pole caps, great-circle distance (a flat degree of 111.32 km is used), real tables and prefix queries; the 3^d - 1 neighbours is arithmetic only. 48 referee classes, none failing.
+
+## 2026-12-22 12:32: the write-policy referee; "up to 2,500 writes at risk" is the worst moment of a steady stream, and one order is not enough for two writers
+
+- `BkWritePolicy`. Hand figures first (class header), all met on the first run (12 checks, 3 s).
+- Two writers, every interleaving (exhaustive, 6 each): opposite orders (a store-first writer against a cache-first one) end with unequal copies in 4 of 6 (ABAB, ABBA, BAAB, BABA); the same order, which is the page's advice, still in 2 of 6 (ABBA, BAAB); one writer at a time (AABB, BBAA) ends equal in both cases, even with opposite orders. So the work against the race is done by taking turns; the order decides what a failure between the two steps leaves behind. The page now gives the 4 and 2.
+- Write-back loss window. Steady 500 a second flushed every 5 s: 0 to 2,499 writes at risk, mean 1,249.5, one crash in 5 loses 2,000 or more (grid of 500,000 instants). Poisson arrivals of the same average: mean 1,246.9 (hand 1,250), sd 723.9 (hand 722.5), above 2,500 in 0.0070 of 40,000 crashes (1 in 143; hand 0.0077, allowed 0.005 to 0.011), largest 2,633 (hand about 2,625). The page's "up to 2,500" is the worst moment of a steady stream, not a bound; it now also gives the 1,250 average and the 0.7 percent.
+- Coalescing, rows one flush writes of 2,500 writes: 100.0 on 100 keys, 917.9 on 1,000 (hand 918.0), 2,211.4 on 10,000 (hand 2,212.1), 2,496.9 on 1,000,000, and 260.0 when 90 percent land on 10 hot keys; store writes saved 96.0 / 63.3 / 11.5 / 0.1 / 89.6 percent. The page's "fewer writes" is only as large as the key skew allows; it now says one write per key per flush, with 100 keys and a million keys as the two ends.
+- Not modelled: a crash during a flush (a half-written batch), write-around and write-through latency (the page has no numbers for them), a flush that fails and retries, eviction before the flush, counters where every write counts and not only the latest per key.

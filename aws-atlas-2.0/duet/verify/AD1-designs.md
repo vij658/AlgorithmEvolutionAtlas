@@ -1,9 +1,9 @@
-<!-- V5 · 2026-12-22 00:03 CST -->
+<!-- V6 · 2026-12-22 00:04 CST -->
 # AD1: second reader for the design walkthroughs DS-001 to DS-034
 
 Each page was read in text/; every worked number was recomputed with python3 and every block in a Block line was held against the Rule on its block page. No page was changed. Fact lines were not checked here (other seats do that).
 
-Pages with a verdict so far: 25 of 34.
+Pages with a verdict so far: 27 of 34.
 
 | page | numbers checked | verdict | what differs | the python line or one line on why |
 |---|---|---|---|---|
@@ -32,5 +32,7 @@ Pages with a verdict so far: 25 of 34.
 | DS-023 | 9 | weak | the finished picture says the other zones carry the 24,000 when a zone fails; 18 machines over three zones leave 12 x 2,000 = 24,000, which is 100 percent busy against the page's own 70 percent plan; holding the plan through a zone loss needs 18 x 3 / 2 = 27 machines (B-static-stability) | `python3 -c "import math; print(math.ceil(24000/1400), 18/300, 100/18, 600*30, 8000*500*86400/1e9, 12*2000, 18*3/2)"` |
 | DS-024 | 9 | fix | Step 5 says each Region runs near 50 percent in normal times; 50 machines of 1,000 a second carrying half of the 34,722 peak are about 35 percent busy (half of the 70 percent plan, which they reach after a failover) | `python3 -c "import math; a=2e7*50/86400*3; print(a, a/10, 3472*5, math.ceil(a/700), a/2/(50*1000), a/(50*1000), 1.5/2)"` |
 | DS-025 | 7 | ok | none | `python3 -c "print(400*900, 8e6/200/3600, 400*86400, 400*2, 5+10+5+20+10)"` |
+| DS-026 | 5 | ok | none | `python3 -c "print(5000/3, 15-10, 5//2+1, 5-(5//2+1))"` |
+| DS-027 | 6 | weak | Step 4 and the finished picture give 7 to 10 seconds in all without showing the sum; detection of 3 to 6 s followed by a full 5 s lease wait is 8 to 11 s (past the 10 s target), while a lease counted from the last renewal mostly runs out during detection, about 5 to 7 s | `python3 -c "print(5-(5//2+1), 3*1, [d+5 for d in (3,6)], [max(d,5) for d in (3,6)])"` |
 
-counts: ok 18, fix 3, misuse 1, weak 3, unread 0
+counts: ok 19, fix 3, misuse 1, weak 4, unread 0

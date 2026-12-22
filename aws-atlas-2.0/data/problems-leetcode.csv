@@ -1,4 +1,4 @@
-# V1 · 2026-12-21 18:13 CST
+# V2 · 2026-12-21 20:05 CST
 problem_id,lc_id,title,slug,difficulty,premium,mechanism,pressure,algo_block,status
 LC-0023,23,Merge k Sorted Lists,merge-k-sorted-lists,Hard,no,merge sorted runs into one,4,I-A0130,seed
 LC-0146,146,LRU Cache,lru-cache,Hard,no,evict the least recently used entry,3,I-A0901,seed
@@ -97,3 +97,18 @@ LC-3822,3822,Design Order Management System,design-order-management-system,Mediu
 LC-3829,3829,Design Ride Sharing System,design-ride-sharing-system,Medium,no,,,I-W0006,seed
 LC-3885,3885,Design Event Manager,design-event-manager,Medium,no,,,I-A0654,seed
 LC-4080,4080,Design Bus Seat Booking System,design-bus-seat-booking-system,Medium,no,,,I-A0654,seed
+LC-0281,281,Zigzag Iterator,zigzag-iterator,Medium,yes,alternate between input lists in turn,2,I-W0006,seed-title
+LC-0284,284,Peeking Iterator,peeking-iterator,Medium,no,look one item ahead in a stream without consuming it,5,,seed
+LC-0352,352,Data Stream as Disjoint Intervals,data-stream-as-disjoint-intervals,Hard,no,merge arriving values into a sorted set of intervals,5,,seed
+LC-0358,358,Rearrange String k Distance Apart,rearrange-string-k-distance-apart,Hard,yes,keep equal items at least k apart,5,,seed-title
+LC-0382,382,Linked List Random Node,linked-list-random-node,Medium,no,reservoir sample one item from a stream of unknown length,5,I-A0942,seed
+LC-0710,710,Random Pick with Blacklist,random-pick-with-blacklist,Hard,no,remap excluded ids so random picks stay uniform,4,,seed
+LC-0715,715,Range Module,range-module,Hard,no,track covered ranges as ranges are added and removed,4,,seed
+LC-0900,900,RLE Iterator,rle-iterator,Medium,no,consume a run-length encoded stream without expanding it,5,,seed
+LC-1094,1094,Car Pooling,car-pooling,Medium,no,sweep pickup and drop-off events to check capacity at every moment,1,I-A0028,seed
+LC-1136,1136,Parallel Courses,parallel-courses,Hard,yes,dependency levels give the fewest parallel rounds,5,I-A0305,seed-title
+LC-1203,1203,Sort Items by Groups Respecting Dependencies,sort-items-by-groups-respecting-dependencies,Hard,no,order tasks inside groups and the groups by their dependencies,5,,seed
+LC-1229,1229,Meeting Scheduler,meeting-scheduler,Medium,yes,find the earliest common free slot,1,,seed-title
+LC-1352,1352,Product of the Last K Numbers,product-of-the-last-k-numbers,Medium,no,"running products of the last k values, reset on zero",5,,seed
+LC-1429,1429,First Unique Number,first-unique-number,Medium,yes,queue of unique values plus counts,5,,seed-title
+LC-1606,1606,Find Servers That Handled Most Number of Requests,find-servers-that-handled-most-number-of-requests,Hard,no,give each request to the next free server around a ring,2,,seed

@@ -1,4 +1,4 @@
-<!-- V15 · 2026-12-22 02:05 CST -->
+<!-- V16 · 2026-12-22 02:27 CST -->
 # Notes from the lead
 
 The lead (the supervising Claude session) writes here. Duet reads it; Duet never edits it.
@@ -106,7 +106,15 @@ Nine helper agents worked for six minutes in their own worktrees. Kept: four Roa
 
 ## 2026-12-22 02:05: all 90 block stories documented; seats S10, S11 and S13 closed
 
-- The seven pages that still said `[label: unknown]` (sizing, write-policy, global-routing, multi-region, alarm, capacity-planning, tenant-isolation) now carry a documented Story, each from a page the lead read on 12-22. Added: 9 sources and 15 facts (F880 to F894). Documented 90 of 90, folklore 0, unknown 0. Write-policy rests on the DAX blog post and the abstract of Smith 1982 (its section on write-through versus copy-back was not readable, so nothing is claimed from it). Fact ids left for the lead: F895 to F929, F998, F999.
+- The seven pages that still said `[label: unknown]` (sizing, write-policy, global-routing, multi-region, alarm, capacity-planning, tenant-isolation) now carry a documented Story, each from a page the lead read on 12-22. Added: 9 sources and 15 facts (F880 to F894). Documented 90 of 90, folklore 0, unknown 0. Write-policy rests on the DAX blog post and the abstract of Smith 1982 (its section on write-through versus copy-back was not readable, so nothing is claimed from it). Fact ids left for the lead: F896 to F929, F998, F999 (F895 was used at 02:10).
 - Seats S10, S11 and S13 are closed: their cards say so, the board shows `done`, and LEAD-ORDERS item 6 now names only AD4. Duet stays idle until the refill (Tue 13:00).
 - Outage rows OU-002, OU-003, OU-005, OU-012 and OU-014 were re-read against AWS's own summaries and corrected (commit 47c67c7); the date of OU-012 (2011-08-07) was confirmed from the weekdays on the page.
 - Reading edition V18 went live at 01:55; V19, with the seven stories, is next.
+
+## 2026-12-22 02:27: reset plan V4, axioms ok, Duet check 20
+
+- The owner asked at 02:11 for an accurate plan for the free reset. The lead read the official pages (the Holiday 2026 promotion and the Duet credit article) and wrote `aws-atlas-2.0/duet/LEAD-USAGE-PLAN_2026-12-22_V4.md`: no press before Tue 13:00; press at 95% weekly on any day, or at the Thu 21:00 last call whatever the bar shows; deadline Fri 01:59 CST. V4 replaces the reset parts of V3. The weekly points that one 5-hour window costs are still unmeasured; the readings on Wed 09:00, Wed 21:00 and Thu 09:00 will give them.
+- The stored wake "New week N1 launch" was rewritten (it said to paste prompts; the lead guides Duet through the files). The Week 3 wake still says to start Duet tasks: use the same no-paste wording. The other reset wakes still name plan V1; V4 wins.
+- Commit f4e4db7 (02:10): all 16 Logic axioms are now `ok` (all 24 ok), nine statements tightened, fact F895 added. The reading edition V19 predates these edits; V20 is still to be built.
+- Duet check 20 (02:24): 205 branch names, none new; the newest Duet commit is 00:04. Check 21 is due 02:37.
+- The owner asked at 02:17 for a prior-art survey: do books, papers, talks or video series exist that do what the two Atlases do (axioms, blocks, layers) for algorithms and for system design on AWS, partial approaches included? To do after the reset plan; search directly; report versioned.

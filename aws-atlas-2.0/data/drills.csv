@@ -1,4 +1,4 @@
-# V2 · 2026-12-21 20:45 CST
+# V3 · 2026-12-21 21:15 CST
 # V2 · 2026-12-21 18:42 CST
 drill_id,title,givens,expr,answer,unit,tolerance,axiom,note
 DR-001,Average requests per second,users=10000000;actions=20,users*actions/86400,2314.814815,req/s,0.0001,Q01,Twenty actions per user per day.
@@ -120,3 +120,13 @@ DR-047,Retries allowed by a 10 percent retry budget,rate=10000;budget=0.1,rate*b
 DR-048,Worst-case load from two tries at four layers,tries=2;layers=4,tries**layers,16,times,0.0001,D07,"Each layer tries each call twice, so the bottom layer can see sixteen times the load."
 DR-049,Keys that move when a hash ring grows from 20 to 21 nodes,n=20,100/(n+1),4.761904762,percent,0.0001,D08,On average only the new node's share moves; hash-mod would move almost all keys.
 DR-050,Hottest shard load over average with one hot key,hot=0.3;n=10,(hot+(1-hot)/n)*n,3.7,times,0.0001,D08,One key carries 30 percent of traffic; hashing cannot split a single key.
+DR-051,Bytes on the wire for a thousand length-prefixed messages,messages=1000;payload=200;header=4,messages*(payload+header),204000,bytes,0.0001,Q01,"Each message carries a 4-byte length before its 200 bytes, so a reader that gets bytes in odd chunks knows where each message ends."
+DR-052,Largest message a two-byte length prefix can describe,bits=16,2**bits-1,65535,bytes,0.0001,Q01,Sixteen bits count only to 65535; a bigger message needs a wider prefix or splitting. Picking the prefix width sets a hard limit forever.
+DR-053,Seats on hold at once during a ticket sale,rate=50;hold=600,rate*hold,30000,seats,0.0001,Q03,"Fifty seats a second go on a ten-minute hold; Little's law gives how many are out of the pool at once, sold or not."
+DR-054,Highest request rate a pool of 200 connections can carry,pool=200;hold=0.05,pool/hold,4000,req/s,0.0001,Q03,"Turn Little's law around: pool size over holding time is the ceiling. If each call slows down, the ceiling falls with it."
+DR-055,Speed-up of 32 workers when 5 percent of the work holds a lock,s=0.05;n=32,1/(s+(1-s)/n),12.54901961,times,0.0001,Q08,"The locked part runs one worker at a time, so 32 workers give far less than 32 times; the cap is one over s."
+DR-056,Time to get a lock held 1 ms by eight busy threads,threads=8;rate=100;hold=0.001,hold*1000/(1-threads*rate*hold),5,ms,0.0001,Q04,"The lock is busy 80 percent of the time, so it behaves like a queue near full load: a 1 ms hold costs 5 ms."
+DR-057,Chance a read-then-conditional-write on a hot item succeeds first time,rate=50;window=0.04,exp(-rate*window),0.1353352832,probability,0.0001,D04,"Other writes arrive at random, 50 a second, during the 40 ms between read and write; any one of them makes the condition fail."
+DR-058,Write attempts per success on that hot item,rate=50;window=0.04,exp(rate*window),7.389056099,attempts,0.0001,D07,"Each failed condition means read again and retry; it is safe because the write is conditional, but the hot key becomes the limit."
+DR-059,Matches left after typing three letters among two million terms,terms=2000000;letters=26;typed=3,terms/letters**typed,113.7915339,terms,0.0001,D08,"Assumes letters spread evenly, which real words do not: common starts hold far more, so a prefix index meets hot prefixes."
+DR-060,Time to list a folder of 25000 keys one page at a time,keys=25000;page=1000;ms=20,ceil(keys/page)*ms,500,ms,0.0001,Q01,"Each page names where the next one starts, so pages come one after another; listing time grows with the folder."

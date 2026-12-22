@@ -436,7 +436,7 @@ def check_pages(blocks, facts, src):
     classes = {p.stem for p in (d.ROOT / 'referee').glob('*.java')}
     drills = {r['drill_id'] for r in (d.load('drills.csv', optional=True) or [])}
     for p in sorted(tdir.glob('*.md')):
-        if p.name == 'README.md':
+        if p.name == 'README.md' or p.name.startswith('design-'):
             continue
         w = 'text/' + p.name
         m = re.match(r'^(\d)-(B-[a-z0-9-]+)\.md$', p.name)
@@ -511,6 +511,151 @@ def check_pages(blocks, facts, src):
             err(w, 'a page is 120 to 700 words; this one has %d' % n)
 
 
+DESIGN_HEADS = ['The ask', 'Version 1: one machine', 'Then, one pressure at a time', 'The finished picture',
+                'Alternatives not taken', 'The six lenses, one line each', 'Referee']
+STEP_LABELS = ['**Pressure.**', '**Block.**', '**Cost.**', '**Next.**']
+BLOCK_ID_RE = re.compile(r'\bB-[a-z0-9]+(?:-[a-z0-9]+)*\b')
+
+
+def section_of(body, head):
+    i = body.find('\n## ' + head)
+    if i < 0:
+        return ''
+    j = body.find('\n## ', i + 4)
+    return body[i + 4 + len(head):j if j >= 0 else len(body)].strip()
+
+
+def check_design_pages(blocks, facts, src):
+    """One page per design in text/design-DS-001.md, written from templates/design.md (see duet/jobs/DP1.md). Pages are optional; each one that exists must pass."""
+    tdir = d.ROOT / 'text'
+    if not tdir.is_dir():
+        return
+    classes = {p.stem for p in (d.ROOT / 'referee').glob('*.java')}
+    drills = {r['drill_id'] for r in (d.load('drills.csv', optional=True) or [])}
+    designs = {r['design_id']: r for r in (d.load('designs.csv', optional=True) or [])}
+    outages = {r['outage_id']: r for r in (d.load('outages.csv', optional=True) or [])}
+    lens_names = [r['name'] for r in (d.load('lenses.csv', optional=True) or [])]
+    placed = {}
+    for r in (d.load('placements.csv', optional=True) or []):
+        placed.setdefault(r['problem_id'], set()).add(r['block_id'])
+    for p in sorted(tdir.glob('design-*.md')):
+        w = 'text/' + p.name
+        m = re.match(r'^design-(DS-\d{3})\.md$', p.name)
+        if not m:
+            err(w, 'a design page is named design-DS-001.md')
+            continue
+        did = m.group(1)
+        if did not in designs:
+            err(w, 'there is no design ' + did)
+            continue
+        text = p.read_text(encoding='utf-8')
+        body = '\n'.join(text.splitlines()[1:])
+        if 'Template for one design walkthrough' in text:
+            err(w, 'the template note is still in the page; delete it')
+        h1 = [ln for ln in body.splitlines() if ln.startswith('# ')]
+        if not h1 or not h1[0].startswith('# %s \u00b7 ' % did):
+            err(w, 'the first heading must be "# %s \u00b7 <title>"' % did)
+        pos = -1
+        for h in DESIGN_HEADS:
+            i = body.find('\n## ' + h)
+            if i < 0:
+                err(w, 'missing the heading "## %s"' % h)
+            elif i < pos:
+                err(w, 'the heading "## %s" is out of order' % h)
+            else:
+                pos = i
+        # the ask: numbers that the checker can recompute
+        ask = section_of(body, 'The ask')
+        dr = re.findall(r'\bDR-\d{3}\b', ask)
+        for x in dr:
+            if x not in drills:
+                err(w, 'The ask names an unknown drill ' + x)
+        if not dr and 'proposed:' not in ask:
+            err(w, 'The ask names a drill id (DR-0xx) or says "proposed:" and gives the expression')
+        # the steps
+        steps = re.split(r'^### ', section_of(body, 'Then, one pressure at a time'), flags=re.M)[1:]
+        if len(steps) < 3 or len(steps) > 10:
+            err(w, 'Then, one pressure at a time needs 3 to 10 steps, each headed "### Step N \u00b7 name"; this has %d' % len(steps))
+        named = set()
+        for n, st in enumerate(steps, 1):
+            if not st.startswith('Step %d \u00b7 ' % n):
+                err(w, 'step %d must be headed "### Step %d \u00b7 name"' % (n, n))
+            at = -1
+            for lab in STEP_LABELS:
+                k = st.find(lab)
+                if k < 0:
+                    err(w, 'step %d lacks the label %s' % (n, lab))
+                elif k < at:
+                    err(w, 'step %d has %s out of order' % (n, lab))
+                else:
+                    at = k
+            bp = re.search(r'\*\*Block\.\*\*(.*?)(?=\*\*Cost\.\*\*|$)', st, re.S)
+            ids = BLOCK_ID_RE.findall(bp.group(1)) if bp else []
+            if bp and not ids:
+                err(w, 'step %d: the Block line names no block id (B-...)' % n)
+            for b in ids:
+                if b not in blocks:
+                    err(w, 'step %d names %s, which is not a block' % (n, b))
+                else:
+                    named.add(b)
+        if len(named) < 3:
+            err(w, 'the steps must name at least 3 different blocks; they name %d' % len(named))
+        for b in sorted(named - placed.get(did, set())):
+            warn(w, 'names %s, which the walk did not place %s on (add the placement or drop the block)' % (b, did))
+        # the finished picture: a table of requirement, block and AWS pointer
+        pic = section_of(body, 'The finished picture')
+        rows = [ln for ln in pic.splitlines() if ln.strip().startswith('|')]
+        data_rows = [ln for ln in rows if not re.match(r'^\|[\s:|-]+\|?\s*$', ln.strip())]
+        if len(data_rows) < 4:
+            err(w, 'The finished picture needs a table with a header and at least three rows (requirement | block | AWS pointer)')
+        else:
+            for ln in data_rows:
+                cells = [c.strip() for c in ln.strip().strip('|').split('|')]
+                if len(cells) != 3:
+                    err(w, 'a table row in The finished picture must have 3 cells: ' + ln.strip()[:60])
+                    break
+            for b in BLOCK_ID_RE.findall('\n'.join(data_rows)):
+                if b not in blocks:
+                    err(w, 'the table names %s, which is not a block' % b)
+        alt = [ln for ln in section_of(body, 'Alternatives not taken').splitlines() if re.match(r'^(- |\d+\. )', ln.strip())]
+        if len(alt) < 2:
+            err(w, 'Alternatives not taken lists at least two, each as a bullet or a numbered line')
+        lens_part = section_of(body, 'The six lenses, one line each')
+        for nm in lens_names:
+            if nm.lower() not in lens_part.lower():
+                err(w, 'The six lenses must say something about "%s"' % nm)
+        ref_part = section_of(body, 'Referee')
+        if 'none: cited' not in ref_part and not any(c in ref_part for c in classes):
+            err(w, 'the Referee part must name a class in referee/ or say "none: cited"')
+        for fid in sorted(set(re.findall(r'\bF\d{3}\b', body))):
+            f = facts.get(fid)
+            if not f:
+                err(w, 'quotes %s, which is not in facts.csv' % fid)
+            elif f['status'] != 'ok':
+                err(w, 'quotes %s, whose status is %s; only ok Facts may appear on a page' % (fid, f['status']))
+            else:
+                rc = d.parse_date(f['recheck'])
+                if rc and rc < d.today():
+                    err(w, 'quotes %s, which is stale (recheck %s)' % (fid, f['recheck']))
+        if '\n## Story' in body:
+            sp = section_of(body, 'Story')
+            lab = STORY_RE.search(sp)
+            if not lab or lab.group(1) not in ('documented', 'independent'):
+                err(w, 'a Story on a design page carries [label: documented] or [label: independent], or the section is left out')
+            ou = re.findall(r'\bOU-\d{3}\b', sp)
+            if not ou:
+                err(w, 'the Story names the outage it rests on (OU-0xx)')
+            for o in ou:
+                if o not in outages:
+                    err(w, 'Story names an unknown outage ' + o)
+                elif outages[o]['status'] != 'read':
+                    err(w, 'Story names %s, which was not read (status %s)' % (o, outages[o]['status']))
+        own_text(w, body)
+        n = d.words(body)
+        if n < 500 or n > 1300:
+            err(w, 'a design page is 500 to 1300 words; this one has %d' % n)
+
+
 def chicago_now():
     """The clock the stamps use, as a naive local time. Falls back to a fixed UTC-6 when zoneinfo has no data."""
     try:
@@ -556,6 +701,7 @@ def run(quiet=False):
     check_placements(ids, blocks)
     check_exam(blocks)
     check_pages(blocks, facts, src)
+    check_design_pages(blocks, facts, src)
     check_stamps()
     if not quiet:
         for line in ERR + WARN:

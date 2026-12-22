@@ -1,4 +1,4 @@
-# V12 · 2026-12-21 21:22 CST
+# V14 · 2026-12-21 21:35 CST
 block_id,name,layer,needs,aws,lens,status,note
 B-sizing,Back-of-envelope sizing,1,Q01|Q02|Q03,,cost|perf,draft,"The first step of every design: turn users and actions into rates, sizes and a bill before choosing anything."
 B-request-response,Request and response,1,Q01|Q02|D02,EC2,perf,draft,"One caller asks and one callee answers; the answer can be late, wrong or missing."

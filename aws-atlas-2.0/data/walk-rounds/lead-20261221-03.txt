@@ -1,0 +1,3 @@
+# V1 · 2026-12-21 21:35 CST
+# Lead round 3: the two blocks the pilot design page DS-001 names in its steps.
+PLACE DS-001 | B-stampede-guard,B-quorum-store

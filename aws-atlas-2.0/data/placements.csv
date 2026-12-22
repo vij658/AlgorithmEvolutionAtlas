@@ -1,4 +1,4 @@
-# V12 · 2026-12-21 21:22 CST
+# V14 · 2026-12-21 21:35 CST
 problem_id,block_id
 LC-0146,B-eviction-ttl
 LC-0146,B-cache-aside
@@ -882,3 +882,8 @@ DR-048,B-retry-jitter
 DR-049,B-consistent-hashing
 DR-050,B-hot-key-split
 DR-050,B-hash-partition
+DS-001,B-zone-spread
+DS-001,B-conditional-write
+DS-001,B-load-balancer
+DS-001,B-stampede-guard
+DS-001,B-quorum-store

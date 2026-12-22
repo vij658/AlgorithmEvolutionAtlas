@@ -1,4 +1,4 @@
-# V6 · 2026-12-21 20:47 CST
+# V8 · 2026-12-21 21:37 CST
 """awsbuild.py: the reading edition of AWS Atlas 2.0 as one full-width page, axioms first and then every layer.
 
   python3 -I tools/awsbuild.py                 write build/aws-atlas-reading-edition_<date>_V<n>.html (n counts up)
@@ -22,6 +22,7 @@ import awsdata as d  # noqa: E402
 ROOT = d.ROOT
 esc = html.escape
 LAYER_HUE = {0: 215, 1: 32, 2: 135, 3: 270, 4: 335, 5: 175, 6: 8, 7: 240, 8: 300, 9: 95}
+HUE_DESIGNS = 52
 FAMILY_ORDER = ['Quantities', 'Distributed', 'AWS']
 FAMILY_NOTE = {
     'Quantities': 'Numbers first: rates, sizes, queues, availability. Every sizing and every availability sum starts here.',
@@ -61,9 +62,14 @@ def load():
     for r in t('outages.csv'):
         titles[r['outage_id']] = r['title']
     c.titles = titles
+    c.designs = t('designs.csv')
+    c.dsmap = {r['design_id']: r for r in c.designs}
     c.placed = {}
+    c.dblocks = {}
     for r in t('placements.csv'):
         c.placed.setdefault(r['block_id'], []).append(r['problem_id'])
+        if r['problem_id'] in c.dsmap:
+            c.dblocks.setdefault(r['problem_id'], []).append(r['block_id'])
     idx = d.load('../referee/INDEX.csv', optional=True) or []
     c.referee = {r['axiom_id']: r for r in idx}
     c.axcode = {}
@@ -95,6 +101,11 @@ def load():
         m = re.match(r'^(\d)-(B-[a-z0-9-]+)\.md$', p.name)
         if m and m.group(2) in c.bl:
             c.pages[m.group(2)] = parse_page(p)
+    c.dpages = {}
+    for p in sorted(tdir.glob('design-DS-*.md')) if tdir.is_dir() else []:
+        m = re.match(r'^design-(DS-\d{3})\.md$', p.name)
+        if m and m.group(1) in c.dsmap:
+            c.dpages[m.group(1)] = parse_page(p)
     return c
 
 
@@ -119,12 +130,22 @@ def inline(c, s):
     s = re.sub(r'\[src: ([^\]]+)\]', lambda m: '<span class="src">source: %s</span>' % m.group(1), s)
     s = re.sub(r'\b(B-[a-z0-9]+(?:-[a-z0-9]+)*)\b', lambda m: '<a href="#b-%s">%s</a>' % (m.group(1), m.group(1)) if m.group(1) in c.bl else m.group(0), s)
     s = re.sub(r'\b([QDM]\d\d)\b', lambda m: '<a href="#ax-%s">%s</a>' % (m.group(1), m.group(1)) if m.group(1) in c.ax else m.group(0), s)
+    s = re.sub(r'\b(DR-\d{3})\b', lambda m: '<a href="#dr-%s">%s</a>' % (m.group(1), m.group(1)) if m.group(1) in c.drills else m.group(0), s)
+    s = re.sub(r'\b(DS-\d{3})\b', lambda m: '<a href="#ds-%s">%s</a>' % (m.group(1), m.group(1)) if m.group(1) in c.dsmap else m.group(0), s)
     s = re.sub(r'\b(F\d{3})\b', r'<span class="fid">\1</span>', s)
     return s
 
 
+def table_html(c, rows):
+    cells = [[x.strip() for x in r.strip().strip('|').split('|')] for r in rows]
+    body = [r for r in cells[1:] if not all(re.fullmatch(r':?-{3,}:?', x) for x in r)]
+    return ('<div class="tw"><table><thead><tr>%s</tr></thead><tbody>%s</tbody></table></div>'
+            % (''.join('<th>%s</th>' % inline(c, x) for x in cells[0]),
+               ''.join('<tr>%s</tr>' % ''.join('<td>%s</td>' % inline(c, x) for x in r) for r in body)))
+
+
 def md_html(c, text):
-    out, para, ul = [], [], []
+    out, para, ul, tb = [], [], [], []
 
     def flush():
         if para:
@@ -133,15 +154,22 @@ def md_html(c, text):
         if ul:
             out.append('<ul>%s</ul>' % ''.join('<li>%s</li>' % inline(c, x) for x in ul))
             ul.clear()
+        if tb:
+            out.append(table_html(c, tb))
+            tb.clear()
     for ln in text.split('\n'):
-        if ln.startswith('- '):
-            if para:
+        if ln.startswith('|'):
+            if para or ul:
+                flush()
+            tb.append(ln)
+        elif ln.startswith('- '):
+            if para or tb:
                 flush()
             ul.append(ln[2:].strip())
         elif not ln.strip():
             flush()
         else:
-            if ul:
+            if ul or tb:
                 flush()
             para.append(ln.strip())
     flush()
@@ -205,7 +233,10 @@ def used_by(c, ids, label_extra=''):
         return ''
     segs = []
     for pid in ids:
-        segs.append('<span class="pu"><b>%s</b> %s</span>' % (esc(pid), esc(c.titles.get(pid, ''))))
+        if pid in c.dsmap:
+            segs.append('<span class="pu"><a href="#ds-%s"><b>%s</b></a> %s</span>' % (esc(pid), esc(pid), esc(c.titles.get(pid, ''))))
+        else:
+            segs.append('<span class="pu"><b>%s</b> %s</span>' % (esc(pid), esc(c.titles.get(pid, ''))))
     return ('<details class="more"><summary>The problems that stand on it <small>%d%s</small></summary><p class="used">%s</p></details>'
             % (len(ids), label_extra, ' · '.join(segs)))
 
@@ -334,6 +365,73 @@ def block_box(c, b):
             % (bid, esc(bid), esc(b['name']), ''.join(chips), ''.join(body), ''.join(meta), ub))
 
 
+def bold_lead(text, maxw=12):
+    """'- Name: reason' becomes '- **Name**: reason' when the part before the first colon is short."""
+    out = []
+    for ln in text.split('\n'):
+        m = re.match(r'^- ([^:*]{2,120}):\s+(.*)$', ln)
+        if m and len(m.group(1).split()) <= maxw:
+            ln = '- **%s**: %s' % (m.group(1), m.group(2))
+        out.append(ln)
+    return '\n'.join(out)
+
+
+def steps_html(c, text):
+    """The '### Step N · name' parts of a design page, each with its Pressure, Block, Cost and Next lines."""
+    chunks, cur = [], None
+    for ln in text.split('\n'):
+        if ln.startswith('### '):
+            cur = [ln[4:].strip(), []]
+            chunks.append(cur)
+        elif cur is not None:
+            cur[1].append(ln)
+    out = []
+    for title, lines in chunks:
+        rows = []
+        for lab, txt in split_parts('\n'.join(lines), ['Pressure', 'Block', 'Cost', 'Next']):
+            rows.append('<div class="part part-%s"><span class="pl">%s</span><div>%s</div></div>' % (lab.lower(), esc(lab), md_html(c, txt)))
+        out.append('<div class="step"><h4>%s</h4><div class="parts">%s</div></div>' % (inline(c, title), ''.join(rows)))
+    return ''.join(out)
+
+
+def design_box(c, r):
+    did = r['design_id']
+    pg = c.dpages.get(did)
+    layers = [x for x in d.split_list(r['pressure']) if x.isdigit()]
+    chips = []
+    if layers:
+        chips.append(chip('presses layer ' + ', '.join(layers)))
+    if r['scale']:
+        chips.append(chip(r['scale']))
+    chips.append(chip('walkthrough' if pg else 'not written yet', 'st-written' if pg else 'st-draft'))
+    body = []
+    if pg:
+        s = pg['secs']
+        plain = [('The ask', 'The ask'), ('Version 1: one machine', 'Version 1: one machine')]
+        for key, head in plain:
+            if s.get(key):
+                body.append('<div class="dsec"><h5>%s</h5>%s</div>' % (esc(head), md_html(c, s[key])))
+        if s.get('Then, one pressure at a time'):
+            body.append('<div class="dsec"><h5>Then, one pressure at a time</h5>%s</div>' % steps_html(c, s['Then, one pressure at a time']))
+        if s.get('The finished picture'):
+            body.append('<div class="dsec"><h5>The finished picture</h5>%s</div>' % md_html(c, s['The finished picture']))
+        if s.get('Alternatives not taken'):
+            body.append('<div class="dsec"><h5>Alternatives not taken</h5>%s</div>' % md_html(c, bold_lead(s['Alternatives not taken'])))
+        if s.get('The six lenses, one line each'):
+            body.append('<div class="dsec"><h5>The six lenses, one line each</h5>%s</div>' % md_html(c, bold_lead(s['The six lenses, one line each'])))
+        if s.get('Referee'):
+            body.append('<div class="refl"><h5>Referee</h5>%s</div>' % md_html(c, s['Referee']))
+        if s.get('Story'):
+            body.append('<div class="storybox2"><span class="tag">Story</span> %s</div>' % inline(c, s['Story'].replace('\n', ' ')))
+    else:
+        body.append('<p class="ask">%s</p><p class="todo">The walkthrough for this design is not written yet.</p>' % esc(r['prompt']))
+    blocks = sorted({b for b in c.dblocks.get(did, []) if b in c.bl}, key=lambda b: (int(c.bl[b]['layer']), b))
+    if blocks:
+        body.append('<p class="built">Stands on %d blocks: %s</p>' % (len(blocks), ' · '.join('<a href="#b-%s">%s</a>' % (esc(b), esc(b)) for b in blocks)))
+    return ('<details class="box dsn" id="ds-%s"%s><summary class="bt"><span class="tt">%s · %s</span><span class="chips">%s</span></summary><div class="bb">%s</div></details>'
+            % (did, ' open' if pg else '', esc(did), esc(r['title']), ''.join(chips), ''.join(body)))
+
+
 def memo_items(c):
     """Everything with a keep-or-derive flag: [(id, name, first math line, anchor, flag)] for axioms and for blocks that have a page."""
     out = []
@@ -420,6 +518,29 @@ def build_body(c):
         body.append('</div></details>')
         toc.append('</ul></li>')
         nav.append('<a href="#layer-%d" style="--h:%d">%d</a>' % (n, hue, n))
+    # designs: whole systems, each walked up from one machine
+    if c.designs:
+        written = [r for r in c.designs if r['design_id'] in c.dpages]
+        todo = [r for r in c.designs if r['design_id'] not in c.dpages]
+        body.append('<details class="lay" id="designs" data-scope open style="--h:%d"><summary class="lh"><h2>The designs</h2><span class="meta">%d designs · %d walkthroughs written</span>%s</summary>'
+                    % (HUE_DESIGNS, len(c.designs), len(written), CTL))
+        nav.append('<a href="#designs" style="--h:%d">Designs</a>' % HUE_DESIGNS)
+        body.append('<p class="pad prose lstory">Every design starts as one machine and is pushed up the same ladder as the layers, one pressure at a time. Each step names the block that answers the pressure, what the answer costs, and what it opens up. Designs whose walkthrough is not written yet show the ask and the blocks they will stand on.</p>')
+        toc.append('<li><a href="#designs">The designs</a><ul>')
+        for title, rows, op in (('Walkthroughs', written, ' open'), ('Not written yet', todo, '')):
+            if not rows:
+                continue
+            body.append('<details class="sec" data-scope%s><summary class="sh"><h3>%s</h3><span class="meta">%d designs</span>%s</summary><div class="grid dsg">' % (op, title, len(rows), CTL))
+            for r in rows:
+                body.append(design_box(c, r))
+                index.append({'k': 's', 'id': r['design_id'], 't': r['title'], 'h': 'ds-' + r['design_id']})
+                if r['design_id'] in c.dpages:
+                    toc.append('<li><a href="#ds-%s">%s · %s</a></li>' % (r['design_id'], r['design_id'], esc(r['title'])))
+            body.append('</div></details>')
+        if todo:
+            toc.append('<li>%d more designs, not written yet</li>' % len(todo))
+        body.append('</details>')
+        toc.append('</ul></li>')
     # napkin drills: practice, the answer opens on a tap
     bname = {b['block_id']: b['name'] for b in c.blocks}
     usedon = {}
@@ -443,7 +564,7 @@ def build_body(c):
                 index.append({'k': 'd', 'id': r['drill_id'], 't': r['title'], 'h': 'dr-' + r['drill_id']})
             body.append('</div></details>')
         body.append('</details>')
-    seen = set()
+    seen = set(c.dsmap)
     for bid, ps in c.placed.items():
         for p in ps:
             if p not in seen:
@@ -455,8 +576,8 @@ def build_body(c):
 def stats(c):
     pages = len(c.pages)
     ok = sum(1 for f in c.facts.values() if f['status'] == 'ok')
-    return '%d axioms · %d blocks (%d pages written) · %d facts ok of %d · %d problems and designs placed on blocks · %d napkin drills' % (
-        len(c.axioms), len(c.blocks), pages, ok, len(c.facts), len({p for ps in c.placed.values() for p in ps}), len(c.drills))
+    return '%d axioms · %d blocks (%d pages written) · %d facts ok of %d · %d problems and designs placed on blocks · %d of %d design walkthroughs written · %d napkin drills' % (
+        len(c.axioms), len(c.blocks), pages, ok, len(c.facts), len({p for ps in c.placed.values() for p in ps}), len(c.dpages), len(c.designs), len(c.drills))
 
 
 HEAD = '''<section class="hero"><div class="rb"></div><h1>AWS Atlas 2.0 · the axioms and the layers</h1>
@@ -465,7 +586,7 @@ HEAD = '''<section class="hero"><div class="rb"></div><h1>AWS Atlas 2.0 · the a
 <p><span class="tag" style="background:#e4effc;border-color:#6f9fdc;color:#163050">Logic</span> is true on any cloud, and a machine can check it.
 <span class="tag" style="background:#fff4d1;border-color:#e0b020;color:#4a3600">Fact</span> is about AWS, with a source and a date; it can go stale.
 <span class="tag" style="background:#efe6fb;border-color:#9b7bd0;color:#3d2468">Story</span> says how people came to need the rule, labelled documented, independent, folklore or unknown. <b>KEEP</b> means hold it in memory; <b>DERIVE</b> means work it out again from what it stands on.</p>
-<p>Tap a heading to fold it. Expand all opens everything under that heading; Collapse all folds it. Every code box has a Copy button. The last section holds napkin drills: work the sum out first, then tap to check.</p></section>
+<p>Tap a heading to fold it. Expand all opens everything under that heading; Collapse all folds it. Every code box has a Copy button. After the layers come the designs, whole systems walked up from one machine, and the last section holds napkin drills: work the sum out first, then tap to check.</p></section>
 %MEMO%
 <details class="toc"><summary>Contents</summary><ol>%TOC%</ol></details>
 '''
@@ -559,13 +680,20 @@ html[data-theme=dark] details.story>summary{color:#dccdf4}
 .lab-documented{background:#d6f3dc;color:#17582a}.lab-independent{background:#d9e8ff;color:#1b4a8a}.lab-folklore{background:#ffe6c4;color:#78410a}
 .src{font:12.5px system-ui,sans-serif;color:var(--mut)}.fid{font:700 11.5px ui-monospace,Menlo,monospace;background:#ffe9a8;color:#4a3600;padding:0 .3rem;border-radius:.25rem}
 details.more{margin:.35rem 0}details.more>summary{font:600 13px system-ui,sans-serif;color:var(--mut)}
-.pressure,.onaws,.nums,.refl{margin:.35rem 0}.pressure h5,.onaws h5,.nums h5,.refl h5{margin:.1rem 0;font:800 12px system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--c4)}
+.pressure,.onaws,.nums,.refl,.dsec{margin:.35rem 0}.pressure h5,.onaws h5,.nums h5,.refl h5,.dsec h5{margin:.1rem 0;font:800 12px system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--c4)}
 .pressure{background:var(--c1);border-left:4px solid var(--c5);padding:.25rem .5rem;border-radius:.3rem}
 .parts{display:grid;gap:.25rem;margin:.4rem 0}.part{display:grid;grid-template-columns:6.2rem 1fr;gap:.5rem;padding:.25rem .45rem;background:var(--c1);border-radius:.3rem}
 .part p{margin:.1rem 0}.part ul{margin:.1rem 0}.pl{font:800 12px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--c4)}
 .part-breaks{background:#fff1e0}html[data-theme=dark] .part-breaks{background:#3a2412}
 .drill{font:13px system-ui,sans-serif}.drl>.bt{background:var(--c3);color:var(--c4)}.dgrid{--min:22rem}.dgiv,.dgo,.dans{margin:.25rem 0;font:14px/1.45 system-ui,sans-serif}.dans{padding:.25rem .5rem;border-left:4px solid #2f9e5a;background:#e1f5e8;border-radius:.3rem;color:#12452a}html[data-theme=dark] .dans{background:#12301f;color:#bff0c9}.todo{font:13px system-ui,sans-serif;color:#a24b1a}.ask{font:15px/1.45 Georgia,serif}
 .pu b{font-family:ui-monospace,Menlo,monospace;font-size:12px}
+.dsn{border-left:5px solid var(--c5)}.dsn>.bt{background:var(--c3);color:var(--c4)}.dsg{--min:36rem}
+.step{margin:.45rem 0;border:1px solid var(--c3);border-radius:.45rem;background:var(--card);overflow:hidden}
+.step>h4{margin:0;padding:.28rem .55rem;font:800 .95rem/1.3 system-ui,sans-serif;background:var(--c2);color:var(--c4)}
+.step .parts{margin:.3rem .4rem .4rem}.part-pressure{background:#fff1e0}.part-cost{background:#fdecee}.part-block{background:var(--c2)}
+html[data-theme=dark] .part-pressure{background:#3a2412}html[data-theme=dark] .part-cost{background:#3a1a20}
+.tw{overflow-x:auto;margin:.4rem 0}.tw table{border-collapse:collapse;width:100%;font:13px/1.4 system-ui,sans-serif}
+.tw th,.tw td{border:1px solid var(--c3);padding:.25rem .45rem;text-align:left;vertical-align:top}.tw th{background:var(--c2);color:var(--c4);font-weight:800}
 .cd{margin:.4rem 0;border:1px solid hsl(var(--h) 45% 70%);border-radius:.35rem;overflow:hidden}
 .cdh,.cd>summary{display:flex;align-items:center;gap:.4rem;padding:.25rem .5rem;background:hsl(var(--h) 70% 88%);font:700 12.5px system-ui,sans-serif;color:hsl(var(--h) 70% 18%)}
 html[data-theme=dark] .cdh,html[data-theme=dark] .cd>summary{background:hsl(var(--h) 30% 24%);color:hsl(var(--h) 80% 88%)}

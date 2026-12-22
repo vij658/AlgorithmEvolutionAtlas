@@ -1,4 +1,4 @@
-<!-- V3 · 2026-12-21 23:00 CST -->
+<!-- V4 · 2026-12-21 23:12 CST -->
 # B-interval-index · Interval index
 
 Layer 3 · level 5 · lenses: rel, perf · keep or derive: KEEP
@@ -27,13 +27,13 @@ A hotel system (DS-034) holds room 412 from the 3rd to the 6th. A new request as
 
 **Logic** (holds on any cloud, whatever the vendor). If the ranges already held never overlap, they are also ordered by their ends, so only the two nearest ranges can clash with a new one. Order turns a search over all bookings into a look at two.
 
-**Fact** (AWS, dated). none yet.
+**Fact** (AWS, dated). F468: A DynamoDB Query names one partition key value and may add one condition on the sort key: equal, less, greater, between, or begins-with. The items of a partition are stored sorted by sort key, and the result comes back in that order, ascending by default or descending when ScanIndexForward is false. Limit caps the items evaluated, not necessarily the items returned. A filter expression cannot test key attributes.
 
 **Story** `[label: documented]` `[src: src-ri-tree-2000]`. At VLDB in 2000 Kriegel, Poetke and Seidl noted that temporal, engineering and spatial databases all keep intervals, and that R-trees can do poorly on long, overlapping ones; they credit the interval tree to Edelsbrunner in 1980 (F608). Their version keeps two composite indexes in a plain table and answers an overlap with one query (F609).
 
 ## On AWS
 
-Pointers only: Amazon DynamoDB (a sort key on the start time to find neighbours, and a transaction or a condition expression to make the check and the write one step).
+Pointers only: Amazon DynamoDB (a sort key on the start time to find neighbours, and a transaction or a condition expression to make the check and the write one step). F468 says what a sort-key query can do. Using it to find the nearest earlier start (a condition on the key, a downward read, a limit of one) is this page's own reading of that fact, not an AWS recipe.
 
 ## In numbers
 

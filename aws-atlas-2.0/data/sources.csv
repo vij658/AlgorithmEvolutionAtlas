@@ -1,4 +1,4 @@
-# V25 · 2026-12-21 23:10 CST
+# V27 · 2026-12-21 23:12 CST
 source_id,kind,title,by,year,url,checked,as_of
 src-az-whitepaper,aws-official,AWS Fault Isolation Boundaries whitepaper: Availability Zones,AWS,,https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/availability-zones.html,yes,2026-12-15
 src-fault-iso-cp,aws-official,AWS Fault Isolation Boundaries whitepaper: Control planes and data planes,AWS,,https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/control-planes-and-data-planes.html,yes,2026-12-17
@@ -166,3 +166,5 @@ src-abku-1999,paper,Balanced Allocations,"Azar, Broder, Karlin and Upfal",1999,h
 src-alb-routing,aws-official,Elastic Load Balancing: target group attributes of an Application Load Balancer (routing algorithm),AWS,,https://docs.aws.amazon.com/elasticloadbalancing/latest/application/edit-target-group-attributes.html,yes,2026-12-21
 src-xray-trace-id,aws-official,AWS X-Ray Developer Guide: sending trace data (trace ID format),AWS,,https://docs.aws.amazon.com/xray/latest/devguide/xray-api-sendingdata.html,yes,2026-12-21
 src-aws-geohash-blog,aws-official,Implementing geohashing at scale in serverless web applications,AWS Compute Blog,,https://aws.amazon.com/blogs/compute/implementing-geohashing-at-scale-in-serverless-web-applications/,yes,2026-12-21
+src-ddb-batchgetitem,aws-official,BatchGetItem (Amazon DynamoDB API Reference),AWS,,https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_BatchGetItem.html,yes,2026-12-21
+src-ddb-query,aws-official,Query (Amazon DynamoDB API Reference),AWS,,https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_Query.html,yes,2026-12-21

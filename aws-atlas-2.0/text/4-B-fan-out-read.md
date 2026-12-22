@@ -1,4 +1,4 @@
-<!-- V3 · 2026-12-21 21:12 CST -->
+<!-- V4 · 2026-12-21 23:11 CST -->
 # B-fan-out-read · Fan-out on read
 
 Layer 4 · level 4 · lenses: perf · keep or derive: DERIVE
@@ -27,13 +27,13 @@ The opposite choice: store each post once under its author, and build a reader's
 
 **Logic** (holds on any cloud, whatever the vendor). Doing the work late is right when writes are many and each is read by few. It turns a cost per write into a cost per read, and the tail of the slowest call (Q07) becomes the main thing to manage.
 
-**Fact** (AWS, dated). none yet.
+**Fact** (AWS, dated). F467: DynamoDB BatchGetItem fetches items by primary key from one or more tables, up to 100 items and 16 MB in one call, and may fetch them in parallel to cut response time. It returns them in no particular order. If a size, throughput or per-partition limit is hit it returns a partial result, with UnprocessedKeys to retry from. Reads are eventually consistent unless ConsistentRead is set.
 
 **Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
 
 ## On AWS
 
-Pointers only: the block row names no AWS service. Look up how the store you use does parallel reads and what it offers to bound the time of a call.
+Pointers only: the block row names no AWS service. F467 is one case, a DynamoDB batch read; look up how the store you use does parallel reads and what it offers to bound the time of a call.
 
 ## In numbers
 

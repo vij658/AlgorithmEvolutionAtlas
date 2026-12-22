@@ -1480,5 +1480,218 @@ public class Layer4Referee {
         }
     }
 
+    // ---- problems 1475 to 2226 (chunk 6)
+    // 1475 Final Prices With a Special Discount: look ahead for the first price at most this one
+    static void p1475() { for (int t = 0; t < 400; t++) { int[] a = ia(ri(1, 15), 1, t % 2 == 0 ? 5 : 1000); int[] e = a.clone(); for (int i = 0; i < a.length; i++) for (int j = i + 1; j < a.length; j++) if (a[j] <= a[i]) { e[i] = a[i] - a[j]; break; } same(e, Layer4Problems.lc1475FinalPricesWithASpecialDiscountInAShop(copy(a)), a); } }
+    // 1482 Days to Make m Bouquets: try each day, counting full runs of bloomed neighbours
+    static void p1482() {
+        for (int t = 0; t < 400; t++) {
+            int[] b = ia(ri(1, 12), 1, t % 2 == 0 ? 10 : 1000000000); int m = ri(1, 5), k = ri(1, 4); long e = -1;
+            if ((long) m * k <= b.length) { TreeSet<Integer> days = new TreeSet<>(list(b)); for (int d : days) { int made = 0, run = 0; for (int x : b) { run = x <= d ? run + 1 : 0; if (run == k) { made++; run = 0; } } if (made >= m) { e = d; break; } } }
+            same(e, Layer4Problems.lc1482MinimumNumberOfDaysToMakeMBouquets(copy(b), m, k), b, m, k);
+        }
+    }
+    // 1497 Array Pairs Divisible by k: try every pairing by recursion
+    static boolean pair1497(List<Integer> l, int k) { if (l.isEmpty()) return true; int a = l.remove(0); for (int i = 0; i < l.size(); i++) { int b = l.get(i); if (Math.floorMod(a + b, k) == 0) { l.remove(i); boolean ok = pair1497(l, k); l.add(i, b); if (ok) { l.add(0, a); return true; } } } l.add(0, a); return false; }
+    static void p1497() { for (int t = 0; t < 400; t++) { int[] a = ia(2 * ri(1, 5), -20, 20); int k = ri(1, 8); same(pair1497(list(a), k), Layer4Problems.lc1497CheckIfArrayPairsAreDivisibleByK(copy(a), k), a, k); } }
+    // 1546 Non-Overlapping Subarrays With Sum Target: a table over prefixes, every last stretch tried
+    static void p1546() {
+        for (int t = 0; t < 400; t++) {
+            int[] a = ia(ri(1, 15), -3, 3); int target = ri(-4, 4); int n = a.length; int[] dp = new int[n + 1];
+            for (int i = 1; i <= n; i++) { dp[i] = dp[i - 1]; long s = 0; for (int j = i - 1; j >= 0; j--) { s += a[j]; if (s == target) dp[i] = Math.max(dp[i], dp[j] + 1); } }
+            same(dp[n], Layer4Problems.lc1546MaximumNumberOfNonOverlappingSubarraysWithSumEqualsTarget(copy(a), target), a, target);
+        }
+    }
+    // 1567 Longest Subarray With Positive Product: every stretch, tracking the sign
+    static void p1567() { for (int t = 0; t < 400; t++) { int[] a = ia(ri(1, 15), -2, 2); int e = 0; for (int i = 0; i < a.length; i++) { int sg = 1; for (int j = i; j < a.length; j++) { sg *= Integer.signum(a[j]); if (sg > 0) e = Math.max(e, j - i + 1); } } same(e, Layer4Problems.lc1567MaximumLengthOfSubarrayWithPositiveProduct(copy(a)), a); } }
+    // 1577 Square Equal to Product: every triple of both kinds
+    static void p1577() {
+        for (int t = 0; t < 300; t++) {
+            int[] a = ia(ri(1, 10), 1, t % 2 == 0 ? 6 : 100000), b = ia(ri(1, 10), 1, t % 2 == 0 ? 6 : 100000); long e = 0;
+            for (int x : a) for (int j = 0; j < b.length; j++) for (int k = j + 1; k < b.length; k++) if ((long) x * x == (long) b[j] * b[k]) e++;
+            for (int x : b) for (int j = 0; j < a.length; j++) for (int k = j + 1; k < a.length; k++) if ((long) x * x == (long) a[j] * a[k]) e++;
+            same(e, Layer4Problems.lc1577NumberOfWaysWhereSquareOfNumberIsEqualToProductOfTwoNumbers(copy(a), copy(b)), a, b);
+        }
+    }
+    // 1593 Split Into Max Unique Substrings: every set of cut points
+    static void p1593() {
+        for (int t = 0; t < 200; t++) {
+            String s = rs(ri(1, 12), t % 2 == 0 ? "ab" : "abc"); int e = 0;
+            for (int m = 0; m < (1 << (s.length() - 1)); m++) { Set<String> parts = new HashSet<>(); int st = 0, c = 0; boolean ok = true; for (int i = 1; i <= s.length(); i++) if (i == s.length() || (m >> (i - 1) & 1) == 1) { if (!parts.add(s.substring(st, i))) ok = false; c++; st = i; } if (ok) e = Math.max(e, c); }
+            same(e, Layer4Problems.lc1593SplitAStringIntoTheMaxNumberOfUniqueSubstrings(s), s);
+        }
+    }
+    // 1636 Sort by Increasing Frequency: count with a loop, sort boxed values with the rule
+    static void p1636() {
+        for (int t = 0; t < 400; t++) {
+            int[] a = ia(ri(1, 15), -5, 5); Integer[] b = new Integer[a.length]; for (int i = 0; i < a.length; i++) b[i] = a[i];
+            Arrays.sort(b, (x, y) -> { int fx = 0, fy = 0; for (int v : a) { if (v == x) fx++; if (v == y) fy++; } return fx != fy ? fx - fy : y - x; });
+            int[] e = new int[a.length]; for (int i = 0; i < a.length; i++) e[i] = b[i];
+            same(e, Layer4Problems.lc1636SortArrayByIncreasingFrequency(copy(a)), a);
+        }
+    }
+    // 1649 Create Sorted Array: count smaller and larger among those already in, by a scan
+    static void p1649() {
+        for (int t = 0; t < 300; t++) {
+            int[] a = ia(ri(1, 30), 1, t % 2 == 0 ? 5 : 100000); long e = 0;
+            for (int i = 0; i < a.length; i++) { long lt = 0, gt = 0; for (int j = 0; j < i; j++) { if (a[j] < a[i]) lt++; if (a[j] > a[i]) gt++; } e = (e + Math.min(lt, gt)) % 1_000_000_007L; }
+            same(e, Layer4Problems.lc1649CreateSortedArrayThroughInstructions(copy(a)), a);
+        }
+    }
+    // 1658 Reduce X to Zero: every count from the left with every count from the right
+    static void p1658() {
+        for (int t = 0; t < 400; t++) {
+            int[] a = ia(ri(1, 12), 1, 10); int x = ri(1, 50); int n = a.length, e = -1;
+            for (int i = 0; i <= n; i++) for (int j = 0; i + j <= n; j++) { long s = 0; for (int p = 0; p < i; p++) s += a[p]; for (int p = n - j; p < n; p++) s += a[p]; if (s == x && (e < 0 || i + j < e)) e = i + j; }
+            same(e, Layer4Problems.lc1658MinimumOperationsToReduceXToZero(copy(a), x), a, x);
+        }
+    }
+    // 1674 Make Array Complementary: try every pair sum, each pair costing 0, 1 or 2 changes
+    static void p1674() {
+        for (int t = 0; t < 400; t++) {
+            int lim = ri(1, 8); int[] a = ia(2 * ri(1, 6), 1, lim); int n = a.length; long best = Long.MAX_VALUE;
+            for (int s = 2; s <= 2 * lim; s++) { long c = 0; for (int i = 0; i < n / 2; i++) { int x = a[i], y = a[n - 1 - i]; if (x + y == s) continue; if ((s - x >= 1 && s - x <= lim) || (s - y >= 1 && s - y <= lim)) c += 1; else c += 2; } best = Math.min(best, c); }
+            same(best, Layer4Problems.lc1674MinimumMovesToMakeArrayComplementary(copy(a), lim), a, lim);
+        }
+    }
+    // 1679 Max K-Sum Pairs: the largest matching by recursion
+    static int match1679(int[] a, boolean[] used, int i, int k) { while (i < a.length && used[i]) i++; if (i >= a.length) return 0; used[i] = true; int best = match1679(a, used, i + 1, k); for (int j = i + 1; j < a.length; j++) if (!used[j] && a[i] + a[j] == k) { used[j] = true; best = Math.max(best, 1 + match1679(a, used, i + 1, k)); used[j] = false; } used[i] = false; return best; }
+    static void p1679() { for (int t = 0; t < 300; t++) { int[] a = ia(ri(1, 10), 1, 6); int k = ri(2, 10); same((long) match1679(a, new boolean[a.length], 0, k), Layer4Problems.lc1679MaxNumberOfKSumPairs(copy(a), k), a, k); } }
+    // 1711 Count Good Meals: every pair, tested for a single set bit
+    static void p1711() { for (int t = 0; t < 400; t++) { int[] a = ia(ri(1, 15), 0, t % 2 == 0 ? 8 : 1 << 20); if (t % 7 == 0) a[0] = 1 << 20; long e = 0; for (int i = 0; i < a.length; i++) for (int j = i + 1; j < a.length; j++) { int s = a[i] + a[j]; if (s > 0 && (s & (s - 1)) == 0) e++; } same(e, Layer4Problems.lc1711CountGoodMeals(copy(a)), a); } }
+    // 1723 Minimum Time to Finish All Jobs: every assignment of jobs to workers
+    static void p1723() {
+        for (int t = 0; t < 200; t++) {
+            int n = ri(1, 7), k = ri(1, Math.min(n, 4)); int[] j = ia(n, 1, 20); long best = Long.MAX_VALUE; int total = 1; for (int i = 0; i < n; i++) total *= k;
+            for (int c = 0; c < total; c++) { long[] w = new long[k]; int x = c; for (int i = 0; i < n; i++) { w[x % k] += j[i]; x /= k; } long m = 0; for (long v : w) m = Math.max(m, v); best = Math.min(best, m); }
+            same(best, Layer4Problems.lc1723FindMinimumTimeToFinishAllJobs(copy(j), k), j, k);
+        }
+    }
+    // 1760 Minimum Limit of Balls: try caps upward, splits needed per bag counted by repeated subtraction
+    static void p1760() {
+        for (int t = 0; t < 400; t++) {
+            int[] a = ia(ri(1, 8), 1, 40); int ops = ri(1, 20); long cap = 1;
+            for (; ; cap++) { long need = 0; for (int x : a) { long left = x; while (left > cap) { left -= cap; need++; } } if (need <= ops) break; }
+            same(cap, Layer4Problems.lc1760MinimumLimitOfBallsInABag(copy(a), ops), a, ops);
+        }
+    }
+    // 1833 Maximum Ice Cream Bars: every subset that fits the coins
+    static void p1833() { for (int t = 0; t < 300; t++) { int[] c = ia(ri(1, 12), 1, 20); int coins = ri(1, 80), e = 0; for (int m = 0; m < (1 << c.length); m++) { long s = 0; for (int i = 0; i < c.length; i++) if ((m >> i & 1) == 1) s += c[i]; if (s <= coins) e = Math.max(e, Integer.bitCount(m)); } same(e, Layer4Problems.lc1833MaximumIceCreamBars(copy(c), coins), c, coins); } }
+    // 1865 Finding Pairs With a Certain Sum: count every pair on each query
+    static void p1865() {
+        for (int t = 0; t < 150; t++) {
+            int[] a = ia(ri(1, 8), 1, 10), b = ia(ri(1, 8), 1, 10); Layer4Problems.lc1865FindSumPairs o = new Layer4Problems.lc1865FindSumPairs(a.clone(), b.clone());
+            for (int s = 0; s < 25; s++) { if (rb()) { int i = ri(0, b.length - 1), v = ri(1, 5); b[i] += v; o.add(i, v); } else { int tot = ri(2, 30); long e = 0; for (int x : a) for (int y : b) if (x + y == tot) e++; same(e, o.count(tot), a, b, tot); } }
+        }
+    }
+    // 1870 Minimum Speed to Arrive on Time: try speeds upward with exact whole-number arithmetic in hundredths of an hour
+    static void p1870() {
+        for (int t = 0; t < 300; t++) {
+            int n = ri(1, 6); int[] d = ia(n, 1, 30); int cents = ri(1, 100 * (n + 2)); double hour = cents / 100.0; long e = -1;
+            for (long s = 1; s <= 5000; s++) { long whole = 0; for (int i = 0; i + 1 < n; i++) whole += (d[i] + s - 1) / s; if (100 * (whole * s + d[n - 1]) <= (long) cents * s) { e = s; break; } }
+            same(e, Layer4Problems.lc1870MinimumSpeedToArriveOnTime(copy(d), hour), d, hour);
+        }
+    }
+    // 1886 Matrix Obtained By Rotation: compare the target with the four turns built by index
+    static void p1886() {
+        for (int t = 0; t < 400; t++) {
+            int n = ri(1, 4); int[][] m = grid(n, n, 0, 1), g = m; int[][] target = grid(n, n, 0, 1); boolean e = false;
+            if (rb()) { target = m; for (int r = ri(0, 3); r > 0; r--) { int[][] x = new int[n][n]; for (int i = 0; i < n; i++) for (int j = 0; j < n; j++) x[j][n - 1 - i] = target[i][j]; target = x; } }
+            for (int r = 0; r < 4; r++) { if (Arrays.deepEquals(g, target)) e = true; int[][] x = new int[n][n]; for (int i = 0; i < n; i++) for (int j = 0; j < n; j++) x[j][n - 1 - i] = g[i][j]; g = x; }
+            same(e, Layer4Problems.lc1886DetermineWhetherMatrixCanBeObtainedByRotation(copy(m), copy(target)), m, target);
+        }
+    }
+    // 1954 Minimum Garden Perimeter: count the apples cell by cell for small plots; the closed sum checked step by step for large needs
+    static void p1954() {
+        long[] apples = new long[41];
+        for (int k = 1; k <= 40; k++) { long s = 0; for (int x = -k; x <= k; x++) for (int y = -k; y <= k; y++) s += Math.abs(x) + Math.abs(y); apples[k] = s; }
+        for (int t = 0; t < 300; t++) { long need = t < 100 ? t + 1 : rl(1, apples[40]); int k = 1; while (apples[k] < need) k++; same(8L * k, Layer4Problems.lc1954MinimumGardenPerimeterToCollectEnoughApples(need), need); }
+        for (long need : new long[]{1000000000000000L, 999999999999999L, 123456789012345L}) { long k = 1; while (2 * k * (k + 1) * (2 * k + 1) < need) k++; same(8 * k, Layer4Problems.lc1954MinimumGardenPerimeterToCollectEnoughApples(need), need); }
+    }
+    // 1968 Not Equal to Average of Neighbours: a reordering with no middle value the mean of its neighbours
+    static void p1968() {
+        for (int t = 0; t < 400; t++) {
+            int[] a = distinct(ri(3, 15), 0, t % 2 == 0 ? 20 : 100000); int[] g = Layer4Problems.lc1968ArrayWithElementsNotEqualToAverageOfNeighbors(copy(a));
+            boolean ok = g != null && Arrays.equals(sorted(g), sorted(a)); for (int i = 1; ok && i + 1 < g.length; i++) if (g[i - 1] + g[i + 1] == 2 * g[i]) ok = false;
+            check(ok, "input", a, "got", g);
+        }
+    }
+    // 2006 Pairs With Absolute Difference K: every pair
+    static void p2006() { for (int t = 0; t < 400; t++) { int[] a = ia(ri(1, 15), 1, 10); int k = ri(1, 5); long e = 0; for (int i = 0; i < a.length; i++) for (int j = i + 1; j < a.length; j++) if (Math.abs(a[i] - a[j]) == k) e++; same(e, Layer4Problems.lc2006CountNumberOfPairsWithAbsoluteDifferenceK(copy(a), k), a, k); } }
+    // 2019 Score of Students: the right value by precedence, every bracketing by an interval table
+    static void p2019() {
+        for (int t = 0; t < 300; t++) {
+            int m = ri(1, 6); int[] d = ia(m, 0, 9); char[] op = new char[m - 1]; StringBuilder sb = new StringBuilder().append(d[0]);
+            for (int i = 0; i < m - 1; i++) { op[i] = rb() ? '+' : '*'; sb.append(op[i]).append(d[i + 1]); }
+            int right = 0, prod = d[0]; for (int i = 0; i < m - 1; i++) { if (op[i] == '*') prod *= d[i + 1]; else { right += prod; prod = d[i + 1]; } } right += prod;
+            Set<Integer>[][] w = new Set[m][m];
+            for (int len = 1; len <= m; len++) for (int i = 0; i + len - 1 < m; i++) { int j = i + len - 1; Set<Integer> s = new HashSet<>(); if (len == 1) s.add(d[i]); for (int k = i; k < j; k++) for (int x : w[i][k]) for (int y : w[k + 1][j]) { int v = op[k] == '+' ? x + y : x * y; if (v <= 1000) s.add(v); } w[i][j] = s; }
+            List<Integer> pool = new ArrayList<>(w[0][m - 1]); int[] ans = new int[ri(1, 10)];
+            for (int i = 0; i < ans.length; i++) ans[i] = rb() ? right : rb() && !pool.isEmpty() ? pool.get(ri(0, pool.size() - 1)) : ri(0, 1000);
+            int e = 0; for (int x : ans) e += x == right ? 5 : w[0][m - 1].contains(x) ? 2 : 0;
+            same(e, Layer4Problems.lc2019TheScoreOfStudentsSolvingMathExpression(sb.toString(), copy(ans)), sb.toString(), ans);
+        }
+    }
+    // 2033 Uni-Value Grid: try every target from the least to the greatest value in steps of x
+    static void p2033() {
+        for (int t = 0; t < 400; t++) {
+            int R = ri(1, 4), C = ri(1, 4), x = ri(1, 4); int base = ri(1, 5); int[][] g = new int[R][C];
+            for (int i = 0; i < R; i++) for (int j = 0; j < C; j++) g[i][j] = t % 4 == 0 ? ri(1, 20) : base + x * ri(0, 6);
+            int lo = Integer.MAX_VALUE, hi = 0; boolean ok = true; for (int[] r : g) for (int v : r) { lo = Math.min(lo, v); hi = Math.max(hi, v); if ((v - g[0][0]) % x != 0) ok = false; }
+            long e = -1; if (ok) { e = Long.MAX_VALUE; for (int v = lo; v <= hi; v += x) { long s = 0; for (int[] r : g) for (int c : r) s += Math.abs(c - v) / x; e = Math.min(e, s); } }
+            same(e, Layer4Problems.lc2033MinimumOperationsToMakeAUniValueGrid(copy(g), x), g, x);
+        }
+    }
+    // 2035 Partition Into Two Equal Halves: every subset of exactly half the places
+    static void p2035() {
+        for (int t = 0; t < 200; t++) {
+            int n = ri(1, 6); int[] a = ia(2 * n, t % 2 == 0 ? -20 : -10000000, t % 2 == 0 ? 20 : 10000000); long tot = 0; for (int v : a) tot += v; long best = Long.MAX_VALUE;
+            for (int m = 0; m < (1 << (2 * n)); m++) { if (Integer.bitCount(m) != n) continue; long s = 0; for (int i = 0; i < 2 * n; i++) if ((m >> i & 1) == 1) s += a[i]; best = Math.min(best, Math.abs(tot - 2 * s)); }
+            same(best, Layer4Problems.lc2035PartitionArrayIntoTwoArraysToMinimizeSumDifference(copy(a)), a);
+        }
+    }
+    // 2064 Minimized Maximum of Products: try caps upward
+    static void p2064() {
+        for (int t = 0; t < 400; t++) {
+            int[] q = ia(ri(1, 6), 1, 30); int n = ri(q.length, q.length + 10); long cap = 1;
+            for (; ; cap++) { long st = 0; for (int x : q) st += (x + cap - 1) / cap; if (st <= n) break; }
+            same(cap, Layer4Problems.lc2064MinimizedMaximumOfProductsDistributedToAnyStore(n, copy(q)), n, q);
+        }
+    }
+    // 2074 Reverse Nodes in Even Length Groups: cut the array into groups of growing size, reverse those of even length
+    static void p2074() {
+        for (int t = 0; t < 400; t++) {
+            int[] a = ia(ri(1, 25), 0, 99); List<Integer> e = new ArrayList<>(); int i = 0, g = 1;
+            while (i < a.length) { List<Integer> grp = new ArrayList<>(); for (int j = i; j < Math.min(a.length, i + g); j++) grp.add(a[j]); if (grp.size() % 2 == 0) Collections.reverse(grp); e.addAll(grp); i += g; g++; }
+            same(e, list(vals(Layer4Problems.lc2074ReverseNodesInEvenLengthGroups(node(a)))), a);
+        }
+    }
+    // 2089 Target Indices After Sorting: sort and collect
+    static void p2089() { for (int t = 0; t < 400; t++) { int[] a = ia(ri(1, 15), 1, t % 2 == 0 ? 4 : 100); int x = ri(1, 4); int[] s = sorted(a); List<Integer> e = new ArrayList<>(); for (int i = 0; i < s.length; i++) if (s[i] == x) e.add(i); same(e, Layer4Problems.lc2089FindTargetIndicesAfterSortingArray(copy(a), x), a, x); } }
+    // 2141 Maximum Running Time of N Computers: scan every time from the top down; a time works when the batteries, each capped at it, hold n times it
+    static void p2141() {
+        for (int t = 0; t < 300; t++) {
+            int[] b = ia(ri(1, 8), 1, 30); int n = ri(1, b.length); long tot = 0; for (int x : b) tot += x; long e = 0;
+            for (long T = tot / n; T >= 0; T--) { long p = 0; for (int x : b) p += Math.min(x, T); if (p >= n * T) { e = T; break; } }
+            same(e, Layer4Problems.lc2141MaximumRunningTimeOfNComputers(n, copy(b)), n, b);
+        }
+    }
+    // 2156 Substring With Given Hash Value: hash every window directly
+    static long hash2156(String s, int from, int k, long p, long m) { long h = 0, pw = 1; for (int i = 0; i < k; i++) { h = (h + (s.charAt(from + i) - 'a' + 1) * pw) % m; pw = pw * p % m; } return h; }
+    static void p2156() {
+        for (int t = 0; t < 300; t++) {
+            String s = rs(ri(1, 20), t % 2 == 0 ? "ab" : "abcz"); int k = ri(1, s.length()); int p = ri(1, 1000000000), m = ri(1, 1000000000);
+            int at = ri(0, s.length() - k); int hv = (int) hash2156(s, at, k, p, m); String e = null;
+            for (int i = 0; i + k <= s.length(); i++) if (hash2156(s, i, k, p, m) == hv) { e = s.substring(i, i + k); break; }
+            same(e, Layer4Problems.lc2156FindSubstringWithGivenHashValue(s, p, m, k, hv), s, p, m, k, hv);
+        }
+    }
+    // 2186 Steps to Make Two Strings Anagram II: both lengths less twice the letters they share
+    static void p2186() { for (int t = 0; t < 400; t++) { String s = rs(ri(1, 12), "abc"), u = rs(ri(1, 12), "abcd"); List<Character> l = new ArrayList<>(); for (char c : u.toCharArray()) l.add(c); int common = 0; for (char c : s.toCharArray()) if (l.remove((Character) c)) common++; same((long) s.length() + u.length() - 2L * common, Layer4Problems.lc2186MinimumNumberOfStepsToMakeTwoStringsAnagramII(s, u), s, u); } }
+    // 2187 Minimum Time to Complete Trips: try times upward
+    static void p2187() { for (int t = 0; t < 400; t++) { int[] a = ia(ri(1, 6), 1, 10); int tr = ri(1, 40); long T = 1; for (; ; T++) { long c = 0; for (int x : a) c += T / x; if (c >= tr) break; } same(T, Layer4Problems.lc2187MinimumTimeToCompleteTrips(copy(a), tr), a, tr); } }
+    // 2226 Maximum Candies to K Children: try shares from the top down
+    static void p2226() { for (int t = 0; t < 400; t++) { int[] c = ia(ri(1, 8), 1, 40); long k = rl(1, 60); long e = 0; for (long s = 40; s >= 1; s--) { long kids = 0; for (int x : c) kids += x / s; if (kids >= k) { e = s; break; } } same(e, Layer4Problems.lc2226MaximumCandiesAllocatedToKChildren(copy(c), k), c, k); } }
+
     // ==== END PROBLEMS
 }

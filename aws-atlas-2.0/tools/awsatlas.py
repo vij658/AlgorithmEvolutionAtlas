@@ -1,10 +1,10 @@
-# V7 · 2026-12-22 04:55 CST
+# V9 · 2026-12-22 09:38 CST
 """AWS Atlas command line. Run from inside aws-atlas-2.0 with: python3 -I tools/awsatlas.py COMMAND
 
   check            validate every data file (must print CHECK PASSED)
   status           counts by file and layer
   show ID          one axiom, fact, source, block, problem, design, drill, outage or exam task
-  referee          compile referee/*.java, run the classes listed in referee/INDEX.csv, write checks and status back
+  referee          compile referee/*.java, run the classes listed in referee/INDEX*.csv, write checks and status back
   apply FILE       apply a walk round from data/walk-rounds/ (blocks and placements); --lead allows REVISE
   start KEY        begin a Duet job: makes your own branch and prints the job card
   finish KEY       end a Duet job: checks, scope-checks, writes the report, commits and pushes your own branch
@@ -73,14 +73,21 @@ def cmd_status():
     print('drills      %d' % len(dr))
     print('outages     %d (%s)' % (len(ou), count(ou, 'status')))
     print('exam tasks  %d (%s)' % (len(ex), count(ex, 'status')))
+    rg, fm = rows('rungs.csv'), rows('families.csv')
+    if rg or fm:
+        on = {b for r in rg for b in d.split_list(r.get('adds'))}
+        pg = len(list((d.ROOT / 'text').glob('rung-AR-*.md')))
+        print('ladder      %d rungs (%s; pages %d; blocks placed %d of %d) | types %d (%s)' % (
+            len(rg), count(rg, 'status'), pg, len(on), len(blocks), len(fm), count(fm, 'group')))
 
 
 def cmd_referee():
-    """Compile every class in referee/, run the ones listed in INDEX.csv (axioms) and INDEX-blocks.csv (blocks), write the real checks and status back."""
+    """Compile every class in referee/, run the ones listed in INDEX.csv (axioms), INDEX-blocks.csv (blocks) and INDEX-rungs.csv (rungs), write the real checks and status back."""
     import shutil
     import tempfile
     idx = rows('../referee/INDEX.csv')
     bidx = rows('../referee/INDEX-blocks.csv')
+    ridx = rows('../referee/INDEX-rungs.csv')
     src = sorted((d.ROOT / 'referee').glob('*.java'))
     out = pathlib.Path(tempfile.mkdtemp(prefix='awsref-'))
     try:
@@ -89,7 +96,7 @@ def cmd_referee():
             print('COMPILE FAILED\n' + p.stderr)
             return 1
         result = {}
-        for c in sorted({r['class'] for r in idx + bidx}):
+        for c in sorted({r['class'] for r in idx + bidx + ridx}):
             r = subprocess.run(['java', '-cp', str(out), c], capture_output=True, text=True, timeout=300)
             line = (r.stdout.strip().splitlines() or [''])[0]
             m = re.match(r'OK (\S+) checks=(\d+)$', line)
@@ -97,8 +104,8 @@ def cmd_referee():
             print('%-24s %s' % (c, line or (r.stderr.strip()[:200] or 'no output')))
     finally:
         shutil.rmtree(out, ignore_errors=True)
-    before = {id(r): ((r.get('status') or ''), (r.get('checks') or '')) for r in idx + bidx}
-    for r in idx + bidx:
+    before = {id(r): ((r.get('status') or ''), (r.get('checks') or '')) for r in idx + bidx + ridx}
+    for r in idx + bidx + ridx:
         st, n = result[r['class']]
         r['status'], r['checks'] = st, str(n)
     # write an index back only when one of its values changed: a job that adds block referees must not rewrite the axiom index
@@ -106,6 +113,8 @@ def cmd_referee():
         d.save('INDEX.csv', ['axiom_id', 'class', 'checks', 'status'], idx, folder=d.ROOT / 'referee')
     if any(before[id(r)] != (r['status'], r['checks']) for r in bidx):
         d.save('INDEX-blocks.csv', ['block_id', 'class', 'checks', 'status'], bidx, folder=d.ROOT / 'referee')
+    if any(before[id(r)] != (r['status'], r['checks']) for r in ridx):
+        d.save('INDEX-rungs.csv', ['rung_id', 'class', 'checks', 'status'], ridx, folder=d.ROOT / 'referee')
     bad = [c for c, (st, _) in result.items() if st != 'ok']
     print('REFEREES: %d classes, %d failing' % (len(result), len(bad)))
     return 1 if bad else 0

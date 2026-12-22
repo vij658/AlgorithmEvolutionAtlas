@@ -1,6 +1,7 @@
-# V5 · 2026-12-22 04:36 CST
+# V9 · 2026-12-22 09:39 CST
 """The checks for the AWS Atlas data. run() prints every ERROR and WARN and returns the number of errors."""
 import datetime
+import math
 import pathlib
 import re
 import sys
@@ -462,7 +463,7 @@ def check_pages(blocks, facts, src):
     classes = {p.stem for p in (d.ROOT / 'referee').glob('*.java')}
     drills = {r['drill_id'] for r in (d.load('drills.csv', optional=True) or [])}
     for p in sorted(tdir.glob('*.md')):
-        if p.name == 'README.md' or p.name.startswith('design-'):
+        if p.name == 'README.md' or p.name.startswith(('design-', 'rung-')):
             continue
         w = 'text/' + p.name
         m = re.match(r'^(\d)-(B-[a-z0-9-]+)\.md$', p.name)
@@ -682,6 +683,284 @@ def check_design_pages(blocks, facts, src):
             err(w, 'a design page is 500 to 1500 words; this one has %d' % n)
 
 
+# ---- chapter 2: the architecture ladder (DESIGN-CH2.md) ----
+RUNG_COLS = ['rung_id', 'name', 'family', 'adds', 'force', 'breaks_at', 'limit', 'axioms', 'issue', 'next', 'drills', 'referee',
+             'status', 'note']
+FAMILY_COLS = ['family_id', 'name', 'group', 'pressure', 'shape', 'blocks', 'axioms', 'enters_at', 'costs', 'instead', 'status',
+               'note']
+RUNG_FORCES = ('load', 'data', 'availability', 'failure', 'distance', 'change', 'cost')
+FAMILY_GROUPS = ('topology', 'split', 'flow', 'state')
+LADDER_STATUS = ('seed', 'drafted', 'ok')
+RUNG_HEADS = ['How we got here', 'The design', 'The numbers', 'What breaks next', 'Alternatives and skips', 'Referee']
+
+
+def cell(r, k):
+    return (r.get(k) or '').strip()
+
+
+def check_families(ax, blocks, rung_ids):
+    """data/families.csv: the major architecture types, one row each. Returns the rows by id."""
+    rows = d.load('families.csv', optional=True) or []
+    if not rows or not cols_ok('families.csv', rows, FAMILY_COLS):
+        return {}
+    fams = unique('families.csv', rows, 'family_id')
+    for k, r in fams.items():
+        w = 'families.csv ' + k
+        if not re.match(r'^AF-\d{2}$', k):
+            err(w, 'id must look like AF-01')
+        if cell(r, 'group') not in FAMILY_GROUPS:
+            err(w, 'group must be one of ' + ', '.join(FAMILY_GROUPS))
+        if cell(r, 'status') not in LADDER_STATUS:
+            err(w, 'status must be seed, drafted or ok')
+        for col, mx in (('name', 8), ('pressure', 30), ('shape', 55), ('costs', 55), ('instead', 55), ('note', 30)):
+            if col != 'note' and not cell(r, col):
+                err(w, col + ' must not be empty')
+            own_text(w + ' ' + col, cell(r, col), mx)
+        bl = d.split_list(r.get('blocks'))
+        if not bl:
+            err(w, 'a type names the blocks it is made of')
+        for b in bl:
+            if b not in blocks:
+                err(w, 'unknown block ' + b)
+        axs = d.split_list(r.get('axioms'))
+        if not axs:
+            err(w, 'a type names the axioms behind it')
+        for a in axs:
+            if a not in ax:
+                err(w, 'unknown axiom ' + a)
+        e = cell(r, 'enters_at')
+        if e and e not in rung_ids:
+            err(w, 'enters_at names an unknown rung ' + e)
+    rs = list(fams.values())
+    for i, a in enumerate(rs):
+        for b in rs[i + 1:]:
+            if d.norm_name(a['name']) == d.norm_name(b['name']):
+                err('families.csv ' + b['family_id'], 'same name as ' + a['family_id'])
+    return fams
+
+
+def check_ladder(ax, blocks, facts, src):
+    """data/rungs.csv and text/rung-AR-NN.md. The rows are claims; the pages tell the walk; referee/ArLadder.java recomputes the numbers."""
+    rows = d.load('rungs.csv', optional=True) or []
+    rung_ids = [cell(r, 'rung_id') for r in rows]
+    fams = check_families(ax, blocks, set(rung_ids))
+    if not rows or not cols_ok('rungs.csv', rows, RUNG_COLS):
+        return
+    classes = {p.stem for p in (d.ROOT / 'referee').glob('*.java')}
+    drill_rows = {r['drill_id']: r for r in (d.load('drills.csv', optional=True) or [])}
+    drills = set(drill_rows)
+    rungs = unique('rungs.csv', rows, 'rung_id')
+    n = len(rows)
+    if rung_ids != ['AR-%02d' % i for i in range(n)]:
+        err('rungs.csv', 'rung ids must run AR-00, AR-01, ... in order with no gap')
+    placed, prev = {}, None
+    for i, r in enumerate(rows):
+        k = cell(r, 'rung_id')
+        w = 'rungs.csv ' + k
+        if cell(r, 'force') not in RUNG_FORCES:
+            err(w, 'force must be one of ' + ', '.join(RUNG_FORCES))
+        if cell(r, 'status') not in LADDER_STATUS:
+            err(w, 'status must be seed, drafted or ok')
+        bk = cell(r, 'breaks_at')
+        if bk != 'n/a':
+            if not re.match(r'^\d+$', bk):
+                err(w, 'breaks_at is a whole number of daily users, or n/a')
+            else:
+                if prev is not None and int(bk) <= prev:
+                    err(w, 'breaks_at must rise from one numbered rung to the next (%s after %d)' % (bk, prev))
+                prev = int(bk)
+        nxt = cell(r, 'next')
+        if i < n - 1 and nxt != 'AR-%02d' % (i + 1):
+            err(w, 'next must be AR-%02d' % (i + 1))
+        if i == n - 1 and nxt:
+            err(w, 'the last rung has no next')
+        axs = d.split_list(r.get('axioms'))
+        if not axs:
+            err(w, 'a rung names the axioms behind its limit')
+        for a in axs:
+            if a not in ax:
+                err(w, 'unknown axiom ' + a)
+        for f in d.split_list(r.get('family')):
+            if f not in fams:
+                err(w, 'unknown type ' + f)
+            elif cell(fams[f], 'enters_at') != k:
+                err(w, '%s enters the ladder at %s, not here' % (f, cell(fams[f], 'enters_at') or 'no rung'))
+        for dr in d.split_list(r.get('drills')):
+            if dr not in drills:
+                err(w, 'unknown drill ' + dr)
+        # a rung that breaks because of load or data has its breaking point worked out by one of its drills (to the nearest user)
+        if bk.isdigit() and cell(r, 'force') in ('load', 'data') and d.split_list(r.get('drills')):
+            got = []
+            for dr in d.split_list(r.get('drills')):
+                try:
+                    got.append(math.floor(float(drill_rows[dr]['answer']) + 1e-9))
+                except (KeyError, ValueError):
+                    pass
+            if int(bk) not in got:
+                err(w, 'no drill of this rung works out its breaking point %s (the most users it carries, rounded down)' % bk)
+        if cell(r, 'referee') and cell(r, 'referee') not in classes:
+            err(w, 'referee/%s.java does not exist' % cell(r, 'referee'))
+        adds = d.split_list(r.get('adds'))
+        if not adds:
+            err(w, 'a rung adds at least one block')
+        for b in adds:
+            if b not in blocks:
+                err(w, 'adds unknown block ' + b)
+            elif b in placed:
+                err(w, '%s is already added by %s' % (b, rows[placed[b]]['rung_id']))
+            else:
+                placed[b] = i
+        for col, mx in (('name', 8), ('limit', 70), ('issue', 45), ('note', 45)):
+            if col in ('limit', 'issue') and not cell(r, col):
+                err(w, col + ' must not be empty')
+            own_text(w + ' ' + col, cell(r, col), mx)
+    # the rule of need, across rungs: whatever a block needs is on the ladder already
+    for i, r in enumerate(rows):
+        for b in d.split_list(r.get('adds')):
+            if b not in blocks:
+                continue
+            for nd in d.split_list(blocks[b]['needs']):
+                if nd in ax or nd not in blocks:
+                    continue
+                if nd not in placed:
+                    err('rungs.csv ' + cell(r, 'rung_id'), '%s needs %s, which no rung adds' % (b, nd))
+                elif placed[nd] > i:
+                    err('rungs.csv ' + cell(r, 'rung_id'), '%s needs %s, which rung %s adds later' % (b, nd, rows[placed[nd]]['rung_id']))
+    for f, fr in fams.items():
+        e = cell(fr, 'enters_at')
+        if e in rungs and f not in d.split_list(rungs[e].get('family')):
+            err('families.csv ' + f, 'enters at %s, but that rung does not list it' % e)
+    # referee/INDEX-rungs.csv: which class recomputes the numbers of which rung (run: python3 -I tools/awsatlas.py referee)
+    idx = d.load('../referee/INDEX-rungs.csv', optional=True) or []
+    cols_ok('referee/INDEX-rungs.csv', idx, ['rung_id', 'class', 'checks', 'status'])
+    listed = {}
+    for r in idx:
+        k = cell(r, 'rung_id')
+        w = 'referee/INDEX-rungs.csv ' + k
+        if k in listed:
+            err(w, 'listed twice')
+        listed[k] = cell(r, 'class')
+        if k not in rungs:
+            err(w, 'unknown rung')
+            continue
+        if not (d.ROOT / 'referee' / (cell(r, 'class') + '.java')).exists():
+            err(w, 'referee/%s.java does not exist' % cell(r, 'class'))
+        if cell(r, 'status') != 'ok':
+            err(w, 'status is %r; run python3 -I tools/awsatlas.py referee until it says ok' % cell(r, 'status'))
+        if cell(rungs[k], 'referee') != cell(r, 'class'):
+            err(w, 'rungs.csv lists the referee %r for this rung, not %r' % (cell(rungs[k], 'referee'), cell(r, 'class')))
+    for k, r in rungs.items():
+        if cell(r, 'referee') and k not in listed:
+            err('rungs.csv ' + k, 'its referee %s is not listed in referee/INDEX-rungs.csv' % cell(r, 'referee'))
+    check_rung_pages(rungs, ax, blocks, facts, src, classes, drills)
+
+
+def check_rung_pages(rungs, ax, blocks, facts, src, classes, drills):
+    """One page per rung in text/rung-AR-00.md, written from templates/rung.md. Pages are optional; each one that exists must pass."""
+    tdir = d.ROOT / 'text'
+    have = set()
+    for p in sorted(tdir.glob('rung-*.md')) if tdir.is_dir() else []:
+        w = 'text/' + p.name
+        m = re.match(r'^rung-(AR-\d{2})\.md$', p.name)
+        if not m:
+            err(w, 'a rung page is named rung-AR-00.md')
+            continue
+        rid = m.group(1)
+        row = rungs.get(rid)
+        if not row:
+            err(w, 'there is no rung ' + rid)
+            continue
+        have.add(rid)
+        if cell(row, 'status') == 'seed':
+            warn(w, 'the page exists, so rungs.csv should say drafted or ok for %s, not seed' % rid)
+        text = p.read_text(encoding='utf-8')
+        body = '\n'.join(text.splitlines()[1:])
+        if 'Template for one rung page' in text:
+            err(w, 'the template note is still in the page; delete it')
+        h1 = [ln for ln in body.splitlines() if ln.startswith('# ')]
+        if not h1 or not h1[0].startswith('# %s \u00b7 ' % rid):
+            err(w, 'the first heading must be "# %s \u00b7 <name>"' % rid)
+        pos = -1
+        for h in RUNG_HEADS:
+            i = body.find('\n## ' + h)
+            if i < 0:
+                err(w, 'missing the heading "## %s"' % h)
+            elif i < pos:
+                err(w, 'the heading "## %s" is out of order' % h)
+            else:
+                pos = i
+        named = set(BLOCK_ID_RE.findall(body))
+        for b in sorted(named):
+            if b not in blocks:
+                err(w, 'names %s, which is not a block' % b)
+        for b in d.split_list(row.get('adds')):
+            if b not in named:
+                err(w, 'never mentions %s, which this rung adds' % b)
+        num = section_of(body, 'The numbers')
+        dr = re.findall(r'\bDR-\d{3}\b', num)
+        for x in dr:
+            if x not in drills:
+                err(w, 'The numbers names an unknown drill ' + x)
+        if not dr and 'proposed:' not in num:
+            err(w, 'The numbers names a drill id (DR-3xx) or says "proposed:" and gives the expression')
+        for x in d.split_list(row.get('drills')):
+            if x not in dr:
+                err(w, 'The numbers must name %s, which the row lists' % x)
+        if not re.search(r'assum', num, re.I):
+            err(w, 'The numbers must say in a plain word that they come from assumptions (the model, not AWS)')
+        bk = cell(row, 'breaks_at')
+        if bk.isdigit() and int(bk) > 0 and bk not in num.replace(',', ''):
+            err(w, 'The numbers must state the breaking point %s that rungs.csv gives' % '{:,}'.format(int(bk)))
+        nx = section_of(body, 'What breaks next')
+        axs = d.split_list(row.get('axioms'))
+        if axs and not any(re.search(r'\b%s\b' % a, nx) for a in axs):
+            err(w, 'What breaks next must name one of the axioms of this rung (%s)' % ', '.join(axs))
+        if cell(row, 'next') and cell(row, 'next') not in nx:
+            err(w, 'What breaks next must name the next rung ' + cell(row, 'next'))
+        alt = [ln for ln in section_of(body, 'Alternatives and skips').splitlines() if re.match(r'^(- |\d+\. )', ln.strip())]
+        if len(alt) < 2:
+            err(w, 'Alternatives and skips lists at least two, each as a bullet or a numbered line')
+        ref_part = section_of(body, 'Referee')
+        if 'none: cited' not in ref_part and not any(c in ref_part for c in classes):
+            err(w, 'the Referee part must name a class in referee/ or say "none: cited"')
+        if cell(row, 'referee') and cell(row, 'referee') not in ref_part:
+            err(w, 'the Referee part must name the class %s, which the row lists' % cell(row, 'referee'))
+        for fid in sorted(set(re.findall(r'\bF\d{3}\b', body))):
+            f = facts.get(fid)
+            if not f:
+                err(w, 'quotes %s, which is not in facts.csv' % fid)
+            elif f['status'] != 'ok':
+                err(w, 'quotes %s, whose status is %s; only ok Facts may appear on a page' % (fid, f['status']))
+            else:
+                rc = d.parse_date(f['recheck'])
+                if rc and rc < d.today():
+                    err(w, 'quotes %s, which is stale (recheck %s)' % (fid, f['recheck']))
+        if '\n## Story' in body:
+            sp = section_of(body, 'Story')
+            sm = STORY_RE.search(sp)
+            if not sm:
+                err(w, 'the Story needs [label: documented|independent|folklore|unknown]')
+            elif sm.group(1) in ('documented', 'independent'):
+                ref = SRC_REF_RE.search(sp)
+                ids = [x.strip() for x in ref.group(1).split(',')] if ref else []
+                if not ids:
+                    err(w, 'a documented or independent Story needs [src: source ids]')
+                for sid in ids:
+                    if sid not in src:
+                        err(w, 'Story names an unknown source ' + sid)
+                    elif src[sid]['checked'] != 'yes':
+                        err(w, 'Story cites %s, which was not read (checked=%s)' % (sid, src[sid]['checked']))
+        own_text(w, body)
+        wc = d.words(body)
+        if wc < 400 or wc > 900:
+            err(w, 'a rung page is 400 to 900 words; this one has %d' % wc)
+    for rid, row in rungs.items():
+        if cell(row, 'status') in ('drafted', 'ok') and rid not in have:
+            err('rungs.csv ' + rid, 'status is %s but text/rung-%s.md does not exist' % (cell(row, 'status'), rid))
+        if cell(row, 'status') == 'ok' and (not cell(row, 'referee') or not d.split_list(row.get('drills'))):
+            err('rungs.csv ' + rid, 'status ok needs a referee class and at least one drill')
+
+
 def chicago_now():
     """The clock the stamps use, as a naive local time. Falls back to a fixed UTC-6 when zoneinfo has no data."""
     try:
@@ -729,6 +1008,7 @@ def run(quiet=False):
     check_exam(blocks)
     check_pages(blocks, facts, src)
     check_design_pages(blocks, facts, src)
+    check_ladder(ax, blocks, facts, src)
     check_stamps()
     if not quiet:
         for line in ERR + WARN:

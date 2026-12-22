@@ -1,0 +1,7 @@
+# V1 · 2026-12-21 18:22 CST
+# Two branches that each add rows at the end of these files merge without a conflict; the check then finds any duplicate id.
+data/blocks.csv merge=union
+data/placements.csv merge=union
+data/designs.csv merge=union
+data/drills.csv merge=union
+data/facts.csv merge=union

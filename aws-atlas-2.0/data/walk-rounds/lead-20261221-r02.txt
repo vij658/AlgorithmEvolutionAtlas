@@ -1,0 +1,42 @@
+# V1 · 2026-12-21 18:20 CST
+# Lead round 2: blocks for layers 5 to 8.
+NEW B-queue | Queue | 5 | Q03,Q04,D02 | SQS | rel,perf | Work waits its turn; the queue absorbs bursts and hides slowness until the backlog grows.
+NEW B-append-only-log | Append-only log | 5 | D03,D04 | Kinesis Data Streams,MSK | rel,perf | Records added at the end and read by position: every reader sees the same order and can resume where it stopped.
+NEW B-pub-sub | Publish and subscribe | 5 | B-queue | SNS,EventBridge | perf | One event delivered to many independent subscribers.
+NEW B-idempotent-consumer | Idempotent consumer | 5 | D07,B-queue | SQS,Lambda | rel | A consumer that can see the same message twice and still change things once.
+NEW B-dead-letter | Dead-letter queue | 5 | D02,B-queue | SQS | ops,rel | A side queue for messages that keep failing, so one bad message cannot block the rest.
+NEW B-backpressure | Backpressure | 5 | Q04,B-queue | | rel | Tell producers to slow down when consumers fall behind, instead of letting the backlog grow without limit.
+NEW B-ordering-keys | Order within a key | 5 | D04,B-append-only-log,B-hash-partition | SQS FIFO,Kinesis Data Streams | rel | Keep order for messages with the same key by sending them down the same lane; there is no order across lanes.
+NEW B-time-window | Counting in time windows | 5 | Q01,D03,B-append-only-log | Kinesis Data Streams | perf | Group events into fixed or sliding windows by event time; late events are the hard case.
+NEW B-delayed-work | Scheduled and delayed work | 5 | D03,B-queue | EventBridge Scheduler,SQS | ops | Run work later or on a schedule without a machine that must stay alive to remember it.
+NEW B-outbox | Outbox | 5 | D07,B-queue,B-record-store | DynamoDB Streams,RDS | rel | Record the change and the message to send in one write and let a relay publish it, so neither is lost alone.
+NEW B-timeout | Timeout | 6 | D02,Q07 | | rel | Give up on silence after a time you chose; it is a guess, so what follows must be safe.
+NEW B-retry-jitter | Retry with backoff and jitter | 6 | D07,Q04,B-timeout | | rel | Try again after growing, randomised pauses so that many callers do not return together.
+NEW B-circuit-breaker | Circuit breaker | 6 | D01,B-timeout | | rel | Stop calling a dependency that keeps failing, and test it again after a pause.
+NEW B-bulkhead | Bulkhead | 6 | D01,B-worker-pool | | rel | Give each dependency its own pool so that one slow one cannot use up every worker.
+NEW B-load-shedding | Load shedding | 6 | Q04,B-backpressure | | rel | Refuse some work early so that the work accepted still finishes in time.
+NEW B-multi-az-service | Multi-zone service | 6 | Q06,M01,B-zone-spread,B-health-check | ALB,RDS Multi-AZ,Aurora | rel | Every layer of the service has copies in at least two zones, and traffic moves when a zone fails.
+NEW B-static-stability | Static stability | 6 | M07,B-multi-az-service | | rel | Keep enough spare capacity running that a zone failure needs no new resources created at the worst moment.
+NEW B-backup-restore | Backup and restore | 6 | M02,B-object-storage | AWS Backup,S3 | rel,cost | Copies made on a schedule and proved by restoring them; a backup never restored is a guess.
+NEW B-recovery-objectives | Recovery time and recovery point | 6 | Q05,D01 | | rel | How long you may be down and how much recent data you may lose; they decide how much you spend.
+NEW B-recovery-ladder | Recovery ladder | 6 | B-recovery-objectives,B-backup-restore,B-multi-az-service | AWS Elastic Disaster Recovery,Route 53 | rel,cost | From backup and restore through a small standby to a full second site; each rung costs more and recovers faster.
+NEW B-leader-election | Leader election | 7 | D02,D05,D06 | | rel | Choose one coordinator by majority so that two cannot both believe they lead.
+NEW B-lease-fencing | Lease and fencing token | 7 | D03,B-leader-election | | rel | A leader's right expires; a growing token lets storage refuse a leader that does not know it was replaced.
+NEW B-replicated-log | Replicated log by consensus | 7 | D04,D05,B-leader-election,B-append-only-log | | rel | A majority agrees on each entry in order, so copies apply the same operations in the same order.
+NEW B-quorum-store | Quorum reads and writes | 7 | D05,B-hash-partition | DynamoDB | rel | Write to w copies and read from r with r plus w above the number of copies, so a read meets the latest write.
+NEW B-atomic-commit | Atomic commit across stores | 7 | D02,D04,B-hash-partition | DynamoDB transactions | rel | Several stores all apply a change or none do; the coordinator is the weak point.
+NEW B-saga | Saga | 7 | D07,B-queue,B-idempotent-consumer | Step Functions | rel | A long task as steps, each with an undo, instead of one transaction across everything.
+NEW B-conflict-resolution | Conflict resolution | 7 | D03,D04,D06 | DynamoDB global tables | rel | When two Regions accept writes to one item, a rule decides the winner or merges both.
+NEW B-global-routing | Routing users to a Region | 7 | B-dns,B-health-check | Route 53,Global Accelerator | perf,rel | Send each user to the nearest healthy Region and move them when it fails.
+NEW B-multi-region | Two-Region service | 7 | B-recovery-ladder,B-global-routing,B-read-replica | Aurora Global Database,S3 replication,DynamoDB global tables | rel | Run in a second Region, passively or actively; the way data is copied sets what you can promise.
+NEW B-three-signals | Metrics, logs and traces | 8 | Q03,D03 | CloudWatch,X-Ray | ops | The three kinds of evidence about a running system and the question each one answers.
+NEW B-slo-error-budget | Objectives and error budget | 8 | Q05,B-three-signals | CloudWatch | ops,rel | A target for how good the service must be, and the amount of failure it may spend on change.
+NEW B-alarm | Alarms that page a person | 8 | B-slo-error-budget | CloudWatch alarms,SNS | ops | Fire on symptoms that affect users, and only when a person must act.
+NEW B-safe-deploy | Safe deployment | 8 | B-multi-az-service,B-three-signals | CodeDeploy,CloudFormation | ops,rel | Ship in steps with automatic rollback, and make sure the previous version can still read the new data.
+NEW B-infra-as-code | Infrastructure as code | 8 | M05 | CloudFormation,CDK | ops | Describe the infrastructure in files that are reviewed, checked and applied the same way every time.
+NEW B-least-privilege | Least privilege and audit | 8 | M03,M04,B-identity-permission | IAM,CloudTrail | sec | Give each part only the access it needs and keep a record of every use.
+NEW B-encryption-keys | Encryption and key management | 8 | M03,B-identity-permission | KMS,Secrets Manager | sec | Keep data encrypted and the keys under separate, audited control.
+NEW B-cost-levers | Cost levers | 8 | M06,B-metered-bill,B-sizing | Cost Explorer,Savings Plans | cost,sus | Right-size, commit for steady load, move cold data to cheaper tiers and delete what nobody uses.
+NEW B-capacity-planning | Quotas and capacity planning | 8 | M05,B-quota-throttle,B-sizing | Service Quotas | ops | Know the limits you will meet at ten times today's load and ask for changes before you need them.
+NEW B-game-day | Game day | 8 | B-recovery-ladder,B-three-signals | AWS Fault Injection Service | ops,rel | Break something on purpose, on a plan, to find out whether the recovery works.
+NEW B-tenant-isolation | Tenant isolation | 8 | B-bulkhead,B-hash-partition,B-least-privilege | | sec,rel | Keep one customer's load or breach from reaching another's, by limits and by where each customer lives.

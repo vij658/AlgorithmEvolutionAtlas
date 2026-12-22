@@ -1,0 +1,24 @@
+# V1 · 2026-12-21 18:20 CST
+# Lead round 3: a first sample of placements, to show the style. Each problem stands on the blocks it needs.
+# Premium problems are placed from the title alone.
+PLACE LC-0146 | B-eviction-ttl,B-cache-aside
+PLACE LC-0460 | B-eviction-ttl
+PLACE LC-0359 | B-quota-throttle
+PLACE LC-0535 | B-unique-ids
+PLACE LC-0355 | B-fan-out-read,B-fan-out-write
+PLACE LC-0933 | B-time-window
+PLACE LC-0362 | B-time-window
+PLACE LC-0023 | B-scatter-gather
+PLACE LC-0622 | B-queue
+PLACE LC-1188 | B-queue,B-worker-pool
+PLACE DS-001 | B-unique-ids,B-cache-aside,B-edge-cache,B-hash-partition
+PLACE DS-002 | B-quota-throttle,B-stateless-fleet
+PLACE DS-004 | B-fan-out-write,B-fan-out-read,B-cache-aside,B-queue
+PLACE DS-013 | B-timeout,B-retry-jitter,B-idempotent-consumer
+PLACE DS-052 | B-stampede-guard,B-cache-aside
+PLACE DS-053 | B-hot-key-split,B-hash-partition
+PLACE DS-054 | B-retry-jitter,B-circuit-breaker,B-load-shedding
+PLACE DR-001 | B-sizing
+PLACE DR-005 | B-worker-pool
+PLACE DR-008 | B-zone-spread
+PLACE DR-016 | B-metered-bill

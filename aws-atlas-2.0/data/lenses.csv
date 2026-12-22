@@ -1,0 +1,8 @@
+# V1 · 2026-12-21 18:11 CST
+lens_id,name,asks
+ops,Operational excellence,Can we run it and see it and change it safely?
+sec,Security,Who can do what and is the data protected?
+rel,Reliability,Does it keep working when parts fail and recover when they come back?
+perf,Performance efficiency,Does it use the right resources at the right size for the load?
+cost,Cost optimization,Do we pay only for what the design needs?
+sus,Sustainability,Does it use resources it does not need?

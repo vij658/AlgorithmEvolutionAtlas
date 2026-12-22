@@ -1,0 +1,415 @@
+# V1 · 2026-12-21 18:16 CST
+"""The checks for the AWS Atlas data. run() prints every ERROR and WARN and returns the number of errors."""
+import datetime
+import pathlib
+import re
+import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import awsdata as d  # noqa: E402
+
+ERR, WARN = [], []
+SRC_KINDS = {'aws-official', 'paper', 'case-study', 'original', 'video'}
+CHECKED = {'yes', 'listed', 'no'}
+FAMILY = {'Q': 'Quantities', 'D': 'Distributed', 'M': 'AWS'}
+
+
+def err(where, msg):
+    ERR.append('ERROR %s: %s' % (where, msg))
+
+
+def warn(where, msg):
+    WARN.append('WARN  %s: %s' % (where, msg))
+
+
+def cols_ok(name, rows, cols):
+    if not rows:
+        return True
+    miss = [c for c in cols if c not in rows[0]]
+    if miss:
+        err(name, 'missing columns: ' + ', '.join(miss))
+        return False
+    return True
+
+
+def own_text(where, s, maxw=None):
+    s = s or ''
+    if 'http' in s.lower():
+        err(where, 'a URL in an own-words field (URLs live only in sources.csv and outages.csv)')
+    if maxw and d.words(s) > maxw:
+        err(where, 'too long: %d words, at most %d' % (d.words(s), maxw))
+    if d.long_quotes(s):
+        err(where, 'a quotation of 16 words or more; use your own words')
+
+
+def unique(name, rows, key):
+    seen = {}
+    for r in rows:
+        k = r[key]
+        if k in seen:
+            err(name + ' ' + k, 'duplicate id')
+        seen[k] = r
+    return seen
+
+
+def check_layers():
+    rows = d.load('layers.csv')
+    cols_ok('layers.csv', rows, ['layer', 'name', 'pressure', 'breaks_below', 'opens_with'])
+    if sorted(int(r['layer']) for r in rows) != list(range(10)):
+        err('layers.csv', 'layers must be 0 to 9, each once')
+
+
+def check_lenses():
+    rows = d.load('lenses.csv')
+    cols_ok('lenses.csv', rows, ['lens_id', 'name', 'asks'])
+    return set(unique('lenses.csv', rows, 'lens_id'))
+
+
+def check_sources():
+    rows = d.load('sources.csv')
+    cols_ok('sources.csv', rows, ['source_id', 'kind', 'title', 'by', 'year', 'url', 'checked', 'as_of'])
+    src = unique('sources.csv', rows, 'source_id')
+    for k, r in src.items():
+        w = 'sources.csv ' + k
+        if r['kind'] not in SRC_KINDS:
+            err(w, 'kind must be one of ' + ', '.join(sorted(SRC_KINDS)))
+        if r['checked'] not in CHECKED:
+            err(w, 'checked must be yes, listed or no')
+        if r['url'] and not r['url'].startswith('https://'):
+            err(w, 'url must start with https://')
+        if r['checked'] in ('yes', 'listed') and not r['url']:
+            err(w, 'a source that was read or listed needs its url')
+        if r['checked'] == 'yes':
+            ad = d.parse_date(r['as_of'])
+            if not ad:
+                err(w, 'a source that was read needs as_of (YYYY-MM-DD)')
+            elif ad > d.today():
+                err(w, 'as_of is in the future')
+    return src
+
+
+def check_axioms_basic():
+    rows = d.load('axioms.csv')
+    cols_ok('axioms.csv', rows, ['axiom_id', 'family', 'name', 'kind', 'statement', 'referee_kind', 'facts', 'status', 'note'])
+    ax = unique('axioms.csv', rows, 'axiom_id')
+    for k, r in ax.items():
+        w = 'axioms.csv ' + k
+        if not re.match(r'^[QDM]\d\d$', k):
+            err(w, 'id must look like Q01, D01 or M01')
+        elif FAMILY[k[0]] != r['family']:
+            err(w, 'family %s does not match the id letter (%s)' % (r['family'], FAMILY[k[0]]))
+        if r['kind'] not in ('Logic', 'Fact'):
+            err(w, 'kind must be Logic or Fact')
+        if (r['kind'] == 'Fact') != (r['family'] == 'AWS'):
+            err(w, 'Fact axioms are exactly the AWS family')
+        if r['referee_kind'] not in ('identity', 'exhaustive', 'simulation', 'cited'):
+            err(w, 'referee_kind must be identity, exhaustive, simulation or cited')
+        if r['status'] not in ('draft', 'ok'):
+            err(w, 'status must be draft or ok')
+        own_text(w, r['statement'], 75)
+    return ax
+
+
+def check_facts(src, ax):
+    rows = d.load('facts.csv')
+    cols_ok('facts.csv', rows, ['fact_id', 'claim', 'source_id', 'as_of', 'recheck', 'status', 'axiom', 'note'])
+    facts = unique('facts.csv', rows, 'fact_id')
+    for k, r in facts.items():
+        w = 'facts.csv ' + k
+        own_text(w, r['claim'], 90)
+        own_text(w, r['note'], 60)
+        if r['status'] not in ('ok', 'unverified'):
+            err(w, 'status must be ok or unverified')
+        if r['source_id'] not in src:
+            err(w, 'unknown source ' + r['source_id'])
+        if r['axiom'] and r['axiom'] not in ax:
+            err(w, 'unknown axiom ' + r['axiom'])
+        if r['status'] == 'ok':
+            s = src.get(r['source_id'])
+            if s and s['checked'] != 'yes':
+                err(w, 'no source, no Fact: %s was not read (checked=%s)' % (r['source_id'], s['checked']))
+            a, rc = d.parse_date(r['as_of']), d.parse_date(r['recheck'])
+            if not a or not rc:
+                err(w, 'as_of and recheck must be dates (YYYY-MM-DD)')
+            else:
+                if a > d.today():
+                    err(w, 'as_of is in the future')
+                if rc <= a:
+                    err(w, 'recheck must be after as_of')
+                if rc < d.today():
+                    err(w, 'STALE: recheck date %s has passed; read the source again and update as_of and recheck' % r['recheck'])
+    return facts
+
+
+def check_axioms_full(ax, facts):
+    idx = d.load('../referee/INDEX.csv', optional=True) or []
+    cols_ok('referee/INDEX.csv', idx, ['axiom_id', 'class', 'checks', 'status'])
+    referee = {r['axiom_id']: r for r in idx}
+    for k, r in ax.items():
+        w = 'axioms.csv ' + k
+        fl = d.split_list(r['facts'])
+        for f in fl:
+            if f not in facts:
+                err(w, 'unknown fact ' + f)
+        if r['kind'] == 'Fact' and r['status'] == 'ok':
+            if not fl:
+                err(w, 'a Fact axiom that is ok needs fact rows')
+            for f in fl:
+                if f in facts and facts[f]['status'] != 'ok':
+                    err(w, 'rests on %s which is %s' % (f, facts[f]['status']))
+        if r['status'] == 'ok' and r['referee_kind'] != 'cited':
+            ref = referee.get(k)
+            if not ref or ref['status'] != 'ok':
+                err(w, 'status ok needs a passing referee in referee/INDEX.csv')
+    for k, ref in referee.items():
+        if k not in ax:
+            err('referee/INDEX.csv ' + k, 'unknown axiom')
+        if not (d.ROOT / 'referee' / (ref['class'] + '.java')).exists():
+            err('referee/INDEX.csv ' + k, 'referee/%s.java does not exist' % ref['class'])
+
+
+def levels_of(blocks, ax):
+    memo, state = {}, {}
+
+    def lv(b, path):
+        if b in memo:
+            return memo[b]
+        if state.get(b) == 1:
+            err('blocks.csv ' + b, 'cycle: ' + ' -> '.join(path + [b]))
+            return 0
+        state[b] = 1
+        best = 0
+        for n in d.split_list(blocks[b]['needs']):
+            if n in blocks:
+                best = max(best, lv(n, path + [b]))
+        state[b] = 2
+        memo[b] = best + 1
+        return memo[b]
+    for b in blocks:
+        lv(b, [])
+    return memo
+
+
+def check_blocks(ax, lenses):
+    rows = d.load('blocks.csv', optional=True) or []
+    cols_ok('blocks.csv', rows, ['block_id', 'name', 'layer', 'needs', 'aws', 'lens', 'status', 'note'])
+    blocks = unique('blocks.csv', rows, 'block_id')
+    for k, r in blocks.items():
+        w = 'blocks.csv ' + k
+        if not re.match(r'^B-[a-z0-9]+(-[a-z0-9]+)*$', k):
+            err(w, 'id must look like B-cache-aside')
+        try:
+            layer = int(r['layer'])
+        except ValueError:
+            err(w, 'layer must be a number 1 to 8')
+            continue
+        if layer not in range(1, 9):
+            err(w, 'layer must be 1 to 8 (layer 0 is the axioms, 9 the designs)')
+        needs = d.split_list(r['needs'])
+        if not needs:
+            err(w, 'a block must need something; every chain ends in an axiom')
+        for n in needs:
+            if n in ax:
+                continue
+            if n not in blocks:
+                err(w, 'needs unknown ' + n)
+            else:
+                try:
+                    if int(blocks[n]['layer']) > layer:
+                        err(w, 'needs %s from a later layer (%s > %d)' % (n, blocks[n]['layer'], layer))
+                except ValueError:
+                    pass
+        for lz in d.split_list(r['lens']):
+            if lz not in lenses:
+                err(w, 'unknown lens ' + lz)
+        if r['status'] not in ('draft', 'written', 'checked'):
+            err(w, 'status must be draft, written or checked')
+        own_text(w, r['name'], 12)
+        own_text(w, r['note'], 60)
+    ids = list(blocks)
+    for i, a in enumerate(ids):
+        for b in ids[i + 1:]:
+            if d.norm_name(blocks[a]['name']) == d.norm_name(blocks[b]['name']):
+                err('blocks.csv ' + b, 'same name as ' + a)
+            elif d.similar(blocks[a]['name'], blocks[b]['name']) >= 0.75:
+                warn('blocks.csv ' + b, 'name very close to %s: one idea or two?' % a)
+    lev = levels_of(blocks, ax)
+    return blocks, lev
+
+
+def check_problems(ax, blocks):
+    ids = {}
+    # LeetCode rows
+    rows = d.load('problems-leetcode.csv')
+    cols_ok('problems-leetcode.csv', rows, ['problem_id', 'lc_id', 'title', 'slug', 'difficulty', 'premium', 'mechanism', 'pressure', 'algo_block', 'status'])
+    master = {}
+    mp = d.ROOT.parent / 'atlas-2.0' / 'data' / 'leetcode-problems.csv'
+    if mp.exists():
+        import csv
+        with open(mp, encoding='utf-8', newline='') as f:
+            master = {r['id']: r for r in csv.DictReader(f)}
+    for k, r in unique('problems-leetcode.csv', rows, 'problem_id').items():
+        w = 'problems-leetcode.csv ' + k
+        ids[k] = 'LC'
+        if k != 'LC-%04d' % int(r['lc_id']):
+            err(w, 'problem_id must be LC- and the 4-digit LeetCode number')
+        if r['premium'] not in ('yes', 'no'):
+            err(w, 'premium must be yes or no')
+        if r['pressure'] and (not r['pressure'].isdigit() or int(r['pressure']) not in range(1, 9)):
+            err(w, 'pressure must be a layer 1 to 8 or blank')
+        if r['status'] not in ('seed', 'seed-title', 'walked'):
+            err(w, 'status must be seed, seed-title or walked')
+        own_text(w, r['mechanism'], 12 if r['premium'] == 'no' else 8)
+        m = master.get(r['lc_id'])
+        if master and not m:
+            err(w, 'not in atlas-2.0/data/leetcode-problems.csv')
+        elif m:
+            for a, b in (('title', 'title'), ('slug', 'slug'), ('difficulty', 'difficulty'), ('premium', 'premium')):
+                if r[a] != m[b]:
+                    err(w, '%s differs from the master list (%s vs %s)' % (a, r[a], m[b]))
+    # designs
+    rows = d.load('designs.csv')
+    cols_ok('designs.csv', rows, ['design_id', 'title', 'prompt', 'pressure', 'scale', 'source_kind', 'source_id', 'status'])
+    for k, r in unique('designs.csv', rows, 'design_id').items():
+        w = 'designs.csv ' + k
+        ids[k] = 'DS'
+        if not re.match(r'^DS-\d{3}$', k):
+            err(w, 'id must look like DS-001')
+        own_text(w, r['prompt'], 60)
+        own_text(w, r['title'], 10)
+        ps = d.split_list(r['pressure'])
+        if not ps or any(not p.isdigit() or int(p) not in range(1, 9) for p in ps):
+            err(w, 'pressure must be layers 1 to 8 separated by |')
+        if r['source_kind'] not in SRC_KINDS:
+            err(w, 'source_kind must be one of ' + ', '.join(sorted(SRC_KINDS)))
+        if r['status'] not in ('seed', 'walked', 'written', 'checked'):
+            err(w, 'status must be seed, walked, written or checked')
+    # drills
+    rows = d.load('drills.csv')
+    cols_ok('drills.csv', rows, ['drill_id', 'title', 'givens', 'expr', 'answer', 'unit', 'tolerance', 'axiom', 'note'])
+    for k, r in unique('drills.csv', rows, 'drill_id').items():
+        w = 'drills.csv ' + k
+        ids[k] = 'DR'
+        if r['axiom'] not in ax:
+            err(w, 'unknown axiom ' + r['axiom'])
+        own_text(w, r['title'], 14)
+        own_text(w, r['note'], 30)
+        try:
+            got = d.safe_eval(r['expr'], d.parse_givens(r['givens']))
+            want, tol = float(r['answer']), float(r['tolerance'])
+            if abs(got - want) > tol * max(abs(want), 1e-12):
+                err(w, 'the stored answer %s is not what the expression gives (%.10g)' % (r['answer'], got))
+        except Exception as e:  # noqa: BLE001 - report any bad row, never crash
+            err(w, 'cannot evaluate: %s' % e)
+        if not r['unit']:
+            err(w, 'a drill needs a unit')
+    # outages
+    rows = d.load('outages.csv')
+    cols_ok('outages.csv', rows, ['outage_id', 'date', 'title', 'url', 'region', 'service', 'lesson', 'axioms', 'status'])
+    for k, r in unique('outages.csv', rows, 'outage_id').items():
+        w = 'outages.csv ' + k
+        ids[k] = 'OU'
+        if not d.parse_date(r['date']):
+            err(w, 'date must be YYYY-MM-DD')
+        if not r['url'].startswith('https://aws.amazon.com/message/'):
+            err(w, 'url must be an AWS post-event summary (https://aws.amazon.com/message/...)')
+        if r['status'] not in ('listed', 'read', 'checked'):
+            err(w, 'status must be listed, read or checked')
+        own_text(w, r['lesson'], 60)
+        for a in d.split_list(r['axioms']):
+            if a not in ax:
+                err(w, 'unknown axiom ' + a)
+        if r['status'] in ('read', 'checked') and (not r['lesson'] or not r['axioms']):
+            err(w, 'a summary that was read needs a lesson and the axioms it touches')
+    return ids
+
+
+def check_placements(ids, blocks):
+    rows = d.load('placements.csv', optional=True) or []
+    cols_ok('placements.csv', rows, ['problem_id', 'block_id'])
+    seen = set()
+    for r in rows:
+        w = 'placements.csv %s %s' % (r['problem_id'], r['block_id'])
+        if r['problem_id'] not in ids:
+            err(w, 'unknown problem')
+        if r['block_id'] not in blocks:
+            err(w, 'unknown block')
+        if (r['problem_id'], r['block_id']) in seen:
+            err(w, 'duplicate placement')
+        seen.add((r['problem_id'], r['block_id']))
+    return rows
+
+
+def check_exam(blocks):
+    rows = d.load('exam-tasks.csv')
+    cols_ok('exam-tasks.csv', rows, ['task_id', 'domain', 'weight', 'title', 'blocks', 'status', 'source_id'])
+    dom = {}
+    for k, r in unique('exam-tasks.csv', rows, 'task_id').items():
+        w = 'exam-tasks.csv ' + k
+        dom.setdefault(r['domain'], set()).add(r['weight'])
+        for b in d.split_list(r['blocks']):
+            if b not in blocks:
+                err(w, 'unknown block ' + b)
+        if r['status'] not in ('uncovered', 'partial', 'covered'):
+            err(w, 'status must be uncovered, partial or covered')
+        if r['status'] != 'uncovered' and not r['blocks']:
+            err(w, 'a covered task names its blocks')
+    if any(len(v) != 1 for v in dom.values()):
+        err('exam-tasks.csv', 'one domain has two different weights')
+    elif dom and sum(int(next(iter(v))) for v in dom.values()) != 100:
+        err('exam-tasks.csv', 'domain weights must add up to 100')
+
+
+def chicago_now():
+    """The clock the stamps use, as a naive local time. Falls back to a fixed UTC-6 when zoneinfo has no data."""
+    try:
+        from zoneinfo import ZoneInfo
+        return datetime.datetime.now(ZoneInfo('America/Chicago')).replace(tzinfo=None)
+    except Exception:
+        return datetime.datetime.utcnow() - datetime.timedelta(hours=6)
+
+
+def check_stamps():
+    skip = {'.git', '__pycache__'}
+    now = chicago_now()
+    for p in sorted(d.ROOT.rglob('*')):
+        if not p.is_file() or p.suffix not in ('.md', '.csv', '.java', '.py', '.yaml', '.yml', '.txt'):
+            continue
+        if any(part in skip for part in p.parts):
+            continue
+        with open(p, encoding='utf-8') as f:
+            head = f.readline() + (f.readline() if p.suffix == '.py' else '')
+        m = d.STAMP_RE.search(head)
+        if not m:
+            err(str(p.relative_to(d.ROOT)), 'must start with a version stamp: V<n> · YYYY-MM-DD HH:MM CST')
+            continue
+        # a stamp is a real time: one later than the clock is invented (get it with: TZ=America/Chicago date '+%Y-%m-%d %H:%M')
+        when = datetime.datetime.strptime(m.group(2) + ' ' + m.group(3), '%Y-%m-%d %H:%M')
+        if when > now + datetime.timedelta(minutes=5):
+            err(str(p.relative_to(d.ROOT)), 'stamp %s %s is later than the clock; use the real time' % (m.group(2), m.group(3)))
+
+
+def run(quiet=False):
+    ERR.clear()
+    WARN.clear()
+    check_layers()
+    lenses = check_lenses()
+    src = check_sources()
+    ax = check_axioms_basic()
+    facts = check_facts(src, ax)
+    check_axioms_full(ax, facts)
+    blocks, lev = check_blocks(ax, lenses)
+    ids = check_problems(ax, blocks)
+    check_placements(ids, blocks)
+    check_exam(blocks)
+    check_stamps()
+    if not quiet:
+        for line in ERR + WARN:
+            print(line)
+        print('%d errors, %d warnings' % (len(ERR), len(WARN)))
+        print('CHECK PASSED' if not ERR else 'CHECK FAILED')
+    return len(ERR)
+
+
+if __name__ == '__main__':
+    sys.exit(1 if run() else 0)

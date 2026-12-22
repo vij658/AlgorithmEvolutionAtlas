@@ -1,0 +1,57 @@
+# V1 · 2026-12-21 18:13 CST
+design_id,title,prompt,pressure,scale,source_kind,source_id,status
+DS-001,URL shortener,Turn long web addresses into short ones and send each visitor to the right page; reads outnumber writes a hundred to one.,3|4,hundreds of millions of links,original,,seed
+DS-002,API rate limiter,Stop any caller from exceeding an agreed request rate even though its requests land on many servers at once.,2|3|6,thousands of requests per second,original,,seed
+DS-003,Key-value store,Store values by key so that every key lives on several machines and survives the loss of any one of them.,4|7,billions of keys,original,,seed
+DS-004,News feed,Show each person the latest posts of the people they follow; a few accounts have millions of followers.,3|4|5,tens of millions of users,original,,seed
+DS-005,Chat service,"Deliver messages between people and groups in order, including to devices that are offline right now.",5|6|7,millions of connections,original,,seed
+DS-006,Notification service,"Send email, push and text messages to millions of people without sending any message twice.",5|6,millions of messages an hour,original,,seed
+DS-007,Web crawler,Fetch pages from the open web politely and without fetching the same page twice.,4|5,billions of pages,original,,seed
+DS-008,Search autocomplete,"Suggest popular completions as someone types, within a tenth of a second.",3|4,tens of thousands of queries per second,original,,seed
+DS-009,Video streaming,Let millions of people watch the same recorded videos smoothly on any connection.,2|3,millions of viewers at once,original,,seed
+DS-010,File sync and sharing,Keep one folder identical across a person's devices and let them share it with others.,5|7,millions of folders,original,,seed
+DS-011,Photo sharing,"Accept photo uploads, show them in feeds and keep them cheaply for years.",3|4|5|8,millions of photos a day,original,,seed
+DS-012,Ride matching,Pair riders with nearby drivers within seconds while locations change every few seconds.,4|5,hundreds of thousands of drivers,original,,seed
+DS-013,Payment processing,Charge a customer exactly once even when the network fails halfway through a request.,6|7,thousands of payments a second,original,,seed
+DS-014,Unique id generator,Hand out ids that never collide across thousands of machines and roughly follow time.,4|7,one million ids a second,original,,seed
+DS-015,Metrics and alerting,"Collect numbers from every machine every few seconds, keep them, and alert when they go wrong.",5|8,millions of series,original,,seed
+DS-016,Message queue service,Build a queue that survives machine loss and lets many workers share its work.,5|7,millions of messages a minute,original,,seed
+DS-017,Job scheduler,"Run tasks at set times or after other tasks finish, once each, even if a scheduler machine dies.",5|7,millions of jobs a day,original,,seed
+DS-018,Live leaderboard,Rank millions of players as scores change and answer where one player stands at once.,3|4,millions of players,original,,seed
+DS-019,Ticket booking,Sell a limited number of seats without selling any seat twice while a crowd arrives at once.,6|7,a hundred thousand buyers in a minute,original,,seed
+DS-020,Online checkout,"Take an order, reserve stock, charge a card and confirm, with no step left half done.",7,thousands of orders a minute,original,,seed
+DS-021,Log pipeline,"Gather logs from every server, keep them searchable for a month and cheaply after that.",5|8,terabytes a day,original,,seed
+DS-022,Feature flags,"Turn behaviour on for some users and off for others without a deploy, and keep working if the flag service is down.",3|6,thousands of flags,original,,seed
+DS-023,API gateway,"Put one front door before many services that handles identity, limits and routing.",2|8,thousands of requests per second,original,,seed
+DS-024,Two-Region active-active app,Serve users from two Regions at the same time and survive the loss of a whole Region.,7,global users,original,,seed
+DS-025,Database disaster recovery,"Recover a database after a Region is lost, within an agreed maximum of lost data and downtime.",6,terabytes,original,,seed
+DS-026,Distributed lock service,Let one worker at a time do a job even when workers pause or crash while holding the lock.,7,thousands of locks,original,,seed
+DS-027,Cluster leader election,Pick exactly one coordinator and replace it quickly when it fails.,7,small clusters,original,,seed
+DS-028,Distributed cache,Spread a cache over many nodes so that adding or losing a node loses little.,3|4,millions of keys per node,original,,seed
+DS-029,Global content delivery,Serve images and pages from near each user and keep them fresh when they change.,3,global traffic,original,,seed
+DS-030,Time-series database,Store billions of timestamped points and answer range queries quickly.,4|5,billions of points,original,,seed
+DS-031,Recommendation serving,Serve precomputed suggestions in under fifty milliseconds while the model refreshes in the background.,3|5,millions of requests a minute,original,,seed
+DS-032,Email service,"Receive, store and search the mail of millions of mailboxes.",4|5,millions of mailboxes,original,,seed
+DS-033,Collaborative editing,Let several people edit one document at once and converge on the same text.,7,tens of editors per document,original,,seed
+DS-034,Hotel reservations,Prevent double bookings across overlapping date ranges.,6|7,hundreds of thousands of rooms,original,,seed
+DS-035,Distributed counter,Count events arriving at a hundred thousand per second and report the total within a second.,4|5,a hundred thousand events per second,original,,seed
+DS-036,Web analytics,Count page views per page per minute from a firehose of click events.,5,billions of events a day,original,,seed
+DS-037,Object storage,Store billions of objects durably and serve each one by name.,4|6,billions of objects,original,,seed
+DS-038,Secrets and key management,"Store and rotate secrets and keys so that only authorised code can read them, with a record of every read.",8,thousands of secrets,original,,seed
+DS-039,Multi-tenant platform,Keep one noisy customer from slowing the others and one breach from reaching them.,4|6|8,thousands of tenants,original,,seed
+DS-040,Event-driven backend,"Handle bursts by running code only when events arrive, with retries that are safe.",5|6,bursty traffic,original,,seed
+DS-041,Data lake,"Land raw data, clean it and make it cheap to query.",5|8,petabytes,original,,seed
+DS-042,Product catalogue,Serve millions of product pages whose prices change every hour.,3,millions of products,original,,seed
+DS-043,Traffic routing between Regions,Send each user to the nearest healthy Region and move them when it fails.,6|7,global users,original,,seed
+DS-044,Safe deployment pipeline,"Ship a change to a live service in steps, with automatic rollback when the numbers worsen.",8,hundreds of deployments a day,original,,seed
+DS-045,Analytics cost reduction,Cut the monthly bill of a data platform by half without changing the answers it gives.,8,a large monthly bill,original,,seed
+DS-046,Live database migration,Move a running database to another engine with no downtime.,7|8,terabytes,original,,seed
+DS-047,Live updates to browsers,Push updates to a million connected browsers within a second.,2|5,a million connections,original,,seed
+DS-048,Backup and restore,Back up a fleet of systems and prove that every backup can be restored.,6|8,hundreds of systems,original,,seed
+DS-049,Search engine,Index billions of documents and answer keyword queries in under a second.,4,billions of documents,original,,seed
+DS-050,Presence,Show which people are online right now.,5,millions of users,original,,seed
+DS-051,Configuration push,Deliver new settings to thousands of servers safely and in steps.,5|8,thousands of servers,original,,seed
+DS-052,Cache stampede,A hot cache entry expires and ten thousand requests reach the database together. Keep the database alive.,3|6,one hot key,original,,seed
+DS-053,Hot partition,One celebrity key sends most of the traffic to one shard. Keep the shard alive.,4,one hot key,original,,seed
+DS-054,Retry storm,A dependency slows down and every caller retries. Stop the failure from growing.,6,many callers,original,,seed
+DS-055,Region failure drill,Plan and run a rehearsal in which a whole Region disappears.,6|8,a whole Region,original,,seed

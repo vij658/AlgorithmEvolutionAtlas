@@ -1,0 +1,75 @@
+# V3 · 2026-12-21 18:19 CST
+block_id,name,layer,needs,aws,lens,status,note
+B-sizing,Back-of-envelope sizing,1,Q01|Q02|Q03,,cost|perf,draft,"The first step of every design: turn users and actions into rates, sizes and a bill before choosing anything."
+B-request-response,Request and response,1,Q01|Q02|D02,EC2,perf,draft,"One caller asks and one callee answers; the answer can be late, wrong or missing."
+B-worker-pool,Worker pool,1,Q03|Q04|B-request-response,EC2|Lambda,perf,draft,A fixed number of workers each handling one request at a time; the size follows from Little's law.
+B-block-storage,Block storage on a disk,1,Q01|Q02,EBS,perf|rel,draft,"A disk attached to one machine: fast, but it lives and dies with that machine and its zone."
+B-object-storage,Object storage,1,M02|Q01,S3,cost|rel,draft,"Whole objects stored and fetched by name, with durability far above availability."
+B-record-store,Record store on one machine,1,Q01|D08|B-block-storage,RDS|DynamoDB,perf,draft,"Records found by key through an index; one machine, one copy, one failure domain."
+B-identity-permission,Identity and permission,1,M03|M04,IAM,sec,draft,"Who is asking and what they may do; nothing is allowed unless a policy allows it, and a deny wins."
+B-metered-bill,The bill as a function of the design,1,M06|Q01,,cost,draft,Every metered thing times its price; the shape of the design sets the bill.
+B-load-balancer,Load balancer,2,D08|B-request-response,ALB|NLB,perf|rel,draft,"Spreads requests over several machines; it is itself a part that can fail, so there are several."
+B-stateless-fleet,Stateless fleet,2,Q05|Q06|B-load-balancer|B-worker-pool,EC2 Auto Scaling|ECS,rel|perf,draft,"Identical machines that keep nothing between requests, so any machine can answer and any machine can be lost."
+B-health-check,Health check,2,D02|B-load-balancer,ELB health checks|Route 53 health checks,rel|ops,draft,"A probe that decides, by a guess, whether a machine should receive traffic."
+B-autoscaling,Autoscaling,2,Q03|Q04|B-stateless-fleet,EC2 Auto Scaling|Application Auto Scaling,perf|cost,draft,"Add and remove machines to follow load; it reacts after the load moves, so it needs headroom."
+B-zone-spread,Spread over zones,2,Q05|Q06|M01|B-stateless-fleet,ALB|EC2 Auto Scaling,rel,draft,Place the fleet in several Availability Zones so that one zone failing leaves the rest serving.
+B-dns,Names to addresses,2,Q02|B-request-response,Route 53,perf|rel,draft,Turn a name into an address and let the answer change; caches make a change slow to spread.
+B-network-boundary,Network boundaries,2,M03|M04,VPC|security groups,sec,draft,Private address spaces and rules about which traffic may reach which part.
+B-quota-throttle,Quotas and throttling,2,M05|Q04,Service Quotas|API Gateway,ops|rel,draft,"Every API has a limit; a caller over it is slowed or refused, so bursts and retries must respect it."
+B-cache-aside,Cache-aside read path,3,Q02|D04|B-record-store,ElastiCache|DAX,perf,draft,Read the cache first; on a miss read the store and fill the cache. The cache can be stale.
+B-eviction-ttl,Eviction and expiry,3,B-cache-aside,ElastiCache,perf,draft,Decide what leaves a full cache (least recently used and its relatives) and how long an entry may live.
+B-stampede-guard,Stampede guard,3,Q04|Q07|B-cache-aside,ElastiCache,rel|perf,draft,When a hot entry expires only one caller refills it while the others wait or take the old value.
+B-read-replica,Read replica,3,D04|D05|B-record-store,RDS read replicas|Aurora replicas,perf|rel,draft,"A copy that follows the primary with a delay: reads scale, but they may be old."
+B-edge-cache,Edge cache,3,Q02|B-cache-aside|B-dns,CloudFront,perf|cost,draft,Copies of responses held near the user; invalidation is the hard part.
+B-write-policy,Write-through and write-behind,3,D04|B-cache-aside,DAX|ElastiCache,perf,draft,"Write the cache and the store together, or the cache first and the store later at the risk of loss."
+B-session-state,State moved out of the servers,3,B-stateless-fleet|B-cache-aside,ElastiCache|DynamoDB,rel,draft,Keep sessions in a shared store so that any machine in the fleet can serve any user.
+B-hash-partition,Partition by hash,4,D08|B-record-store,DynamoDB,perf,draft,"Send each key to one of n stores by hash: capacity grows with n, cross-key operations get harder."
+B-range-partition,Partition by range,4,D08|B-record-store,,perf,draft,Keep neighbouring keys together so range queries stay on one store; the newest range gets hot.
+B-consistent-hashing,Consistent hashing,4,D08|B-hash-partition,,perf|rel,draft,Place keys and nodes on a ring so that adding a node moves only a small share of the keys.
+B-hot-key-split,Hot key spreading,4,D08|Q08|B-hash-partition,,perf,draft,Split one very busy key over several stores and merge on read; a hash cannot do this alone.
+B-shard-map,Shard map and rebalancing,4,B-consistent-hashing,,ops,draft,"The table of which store holds which keys, and the procedure for moving keys while serving."
+B-secondary-index,Secondary index,4,D04|B-hash-partition,DynamoDB,perf,draft,A second partitioning of the same data by another attribute; reads from it may lag the base data.
+B-fan-out-write,Fan-out on write,4,Q07|B-hash-partition|B-cache-aside,,perf,draft,"Push each new item into every follower's list when it is written: reads are cheap, writes multiply."
+B-fan-out-read,Fan-out on read,4,Q07|B-hash-partition,,perf,draft,"Build each reader's list at read time from the accounts they follow: writes are cheap, reads multiply."
+B-scatter-gather,Scatter and gather,4,Q07|B-hash-partition,,perf,draft,Ask every split and merge the answers; the slowest split sets the time.
+B-unique-ids,Unique ids without a coordinator,4,D03|D08,,perf,draft,"Make ids that never collide across machines and roughly follow time, without asking a central service each time."
+B-queue,Queue,5,Q03|Q04|D02,SQS,rel|perf,draft,Work waits its turn; the queue absorbs bursts and hides slowness until the backlog grows.
+B-append-only-log,Append-only log,5,D03|D04,Kinesis Data Streams|MSK,rel|perf,draft,Records added at the end and read by position: every reader sees the same order and can resume where it stopped.
+B-pub-sub,Publish and subscribe,5,B-queue,SNS|EventBridge,perf,draft,One event delivered to many independent subscribers.
+B-idempotent-consumer,Idempotent consumer,5,D07|B-queue,SQS|Lambda,rel,draft,A consumer that can see the same message twice and still change things once.
+B-dead-letter,Dead-letter queue,5,D02|B-queue,SQS,ops|rel,draft,"A side queue for messages that keep failing, so one bad message cannot block the rest."
+B-backpressure,Backpressure,5,Q04|B-queue,,rel,draft,"Tell producers to slow down when consumers fall behind, instead of letting the backlog grow without limit."
+B-ordering-keys,Order within a key,5,D04|B-append-only-log|B-hash-partition,SQS FIFO|Kinesis Data Streams,rel,draft,Keep order for messages with the same key by sending them down the same lane; there is no order across lanes.
+B-time-window,Counting in time windows,5,Q01|D03|B-append-only-log,Kinesis Data Streams,perf,draft,Group events into fixed or sliding windows by event time; late events are the hard case.
+B-delayed-work,Scheduled and delayed work,5,D03|B-queue,EventBridge Scheduler|SQS,ops,draft,Run work later or on a schedule without a machine that must stay alive to remember it.
+B-outbox,Outbox,5,D07|B-queue|B-record-store,DynamoDB Streams|RDS,rel,draft,"Record the change and the message to send in one write and let a relay publish it, so neither is lost alone."
+B-timeout,Timeout,6,D02|Q07,,rel,draft,"Give up on silence after a time you chose; it is a guess, so what follows must be safe."
+B-retry-jitter,Retry with backoff and jitter,6,D07|Q04|B-timeout,,rel,draft,"Try again after growing, randomised pauses so that many callers do not return together."
+B-circuit-breaker,Circuit breaker,6,D01|B-timeout,,rel,draft,"Stop calling a dependency that keeps failing, and test it again after a pause."
+B-bulkhead,Bulkhead,6,D01|B-worker-pool,,rel,draft,Give each dependency its own pool so that one slow one cannot use up every worker.
+B-load-shedding,Load shedding,6,Q04|B-backpressure,,rel,draft,Refuse some work early so that the work accepted still finishes in time.
+B-multi-az-service,Multi-zone service,6,Q06|M01|B-zone-spread|B-health-check,ALB|RDS Multi-AZ|Aurora,rel,draft,"Every layer of the service has copies in at least two zones, and traffic moves when a zone fails."
+B-static-stability,Static stability,6,M07|B-multi-az-service,,rel,draft,Keep enough spare capacity running that a zone failure needs no new resources created at the worst moment.
+B-backup-restore,Backup and restore,6,M02|B-object-storage,AWS Backup|S3,rel|cost,draft,Copies made on a schedule and proved by restoring them; a backup never restored is a guess.
+B-recovery-objectives,Recovery time and recovery point,6,Q05|D01,,rel,draft,How long you may be down and how much recent data you may lose; they decide how much you spend.
+B-recovery-ladder,Recovery ladder,6,B-recovery-objectives|B-backup-restore|B-multi-az-service,AWS Elastic Disaster Recovery|Route 53,rel|cost,draft,From backup and restore through a small standby to a full second site; each rung costs more and recovers faster.
+B-leader-election,Leader election,7,D02|D05|D06,,rel,draft,Choose one coordinator by majority so that two cannot both believe they lead.
+B-lease-fencing,Lease and fencing token,7,D03|B-leader-election,,rel,draft,A leader's right expires; a growing token lets storage refuse a leader that does not know it was replaced.
+B-replicated-log,Replicated log by consensus,7,D04|D05|B-leader-election|B-append-only-log,,rel,draft,"A majority agrees on each entry in order, so copies apply the same operations in the same order."
+B-quorum-store,Quorum reads and writes,7,D05|B-hash-partition,DynamoDB,rel,draft,"Write to w copies and read from r with r plus w above the number of copies, so a read meets the latest write."
+B-atomic-commit,Atomic commit across stores,7,D02|D04|B-hash-partition,DynamoDB transactions,rel,draft,Several stores all apply a change or none do; the coordinator is the weak point.
+B-saga,Saga,7,D07|B-queue|B-idempotent-consumer,Step Functions,rel,draft,"A long task as steps, each with an undo, instead of one transaction across everything."
+B-conflict-resolution,Conflict resolution,7,D03|D04|D06,DynamoDB global tables,rel,draft,"When two Regions accept writes to one item, a rule decides the winner or merges both."
+B-global-routing,Routing users to a Region,7,B-dns|B-health-check,Route 53|Global Accelerator,perf|rel,draft,Send each user to the nearest healthy Region and move them when it fails.
+B-multi-region,Two-Region service,7,B-recovery-ladder|B-global-routing|B-read-replica,Aurora Global Database|S3 replication|DynamoDB global tables,rel,draft,"Run in a second Region, passively or actively; the way data is copied sets what you can promise."
+B-three-signals,"Metrics, logs and traces",8,Q03|D03,CloudWatch|X-Ray,ops,draft,The three kinds of evidence about a running system and the question each one answers.
+B-slo-error-budget,Objectives and error budget,8,Q05|B-three-signals,CloudWatch,ops|rel,draft,"A target for how good the service must be, and the amount of failure it may spend on change."
+B-alarm,Alarms that page a person,8,B-slo-error-budget,CloudWatch alarms|SNS,ops,draft,"Fire on symptoms that affect users, and only when a person must act."
+B-safe-deploy,Safe deployment,8,B-multi-az-service|B-three-signals,CodeDeploy|CloudFormation,ops|rel,draft,"Ship in steps with automatic rollback, and make sure the previous version can still read the new data."
+B-infra-as-code,Infrastructure as code,8,M05,CloudFormation|CDK,ops,draft,"Describe the infrastructure in files that are reviewed, checked and applied the same way every time."
+B-least-privilege,Least privilege and audit,8,M03|M04|B-identity-permission,IAM|CloudTrail,sec,draft,Give each part only the access it needs and keep a record of every use.
+B-encryption-keys,Encryption and key management,8,M03|B-identity-permission,KMS|Secrets Manager,sec,draft,"Keep data encrypted and the keys under separate, audited control."
+B-cost-levers,Cost levers,8,M06|B-metered-bill|B-sizing,Cost Explorer|Savings Plans,cost|sus,draft,"Right-size, commit for steady load, move cold data to cheaper tiers and delete what nobody uses."
+B-capacity-planning,Quotas and capacity planning,8,M05|B-quota-throttle|B-sizing,Service Quotas,ops,draft,Know the limits you will meet at ten times today's load and ask for changes before you need them.
+B-game-day,Game day,8,B-recovery-ladder|B-three-signals,AWS Fault Injection Service,ops|rel,draft,"Break something on purpose, on a plan, to find out whether the recovery works."
+B-tenant-isolation,Tenant isolation,8,B-bulkhead|B-hash-partition|B-least-privilege,,sec|rel,draft,"Keep one customer's load or breach from reaching another's, by limits and by where each customer lives."

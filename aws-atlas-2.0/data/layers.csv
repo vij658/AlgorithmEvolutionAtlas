@@ -1,0 +1,12 @@
+# V1 · 2026-12-21 18:11 CST
+layer,name,pressure,breaks_below,opens_with
+0,Axioms,none: they depend on nothing,,The laws and guarantees every design rests on
+1,One machine,a request must be answered,,Sizing and the single server
+2,Many machines,one machine is too small and too fragile,One machine runs out of capacity and is a single point of failure,A fleet behind a balancer
+3,Copies,reads are too many or too far away,A fleet still reads one slow store from far away,Caches and replicas
+4,Splits,one store is too big or too hot,Copies cannot take more writes or hold more data,Partitions and shard maps
+5,Time,work arrives faster or later than it can be done,Splits make requests span machines and spikes crush them,Queues and logs
+6,Failure,parts fail and nothing announces it,Queues and fleets hide failure until it spreads,Timeouts retries zones and recovery
+7,Agreement,several machines must decide one thing,Surviving failure creates two answers to one question,Leaders consensus and sagas
+8,Operate,the system must be run changed secured and paid for,A correct design still fails in operation,Observability deploys security and cost
+9,Designs,whole systems,,Each design walks the layers

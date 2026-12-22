@@ -1,0 +1,99 @@
+# V1 · 2026-12-21 18:13 CST
+problem_id,lc_id,title,slug,difficulty,premium,mechanism,pressure,algo_block,status
+LC-0023,23,Merge k Sorted Lists,merge-k-sorted-lists,Hard,no,merge sorted runs into one,4,I-A0130,seed
+LC-0146,146,LRU Cache,lru-cache,Hard,no,evict the least recently used entry,3,I-A0901,seed
+LC-0157,157,Read N Characters Given Read4,read-n-characters-given-read4,Easy,yes,buffer a reader that returns fixed chunks,1,I-L0028,seed-title
+LC-0158,158,Read N Characters Given Read4 II - Call multiple times,read-n-characters-given-read4-ii-call-multiple-times,Hard,yes,buffer a chunked reader across calls,1,I-W0006,seed-title
+LC-0207,207,Course Schedule,course-schedule,Medium,no,order work by dependencies and detect cycles,5,I-A0275,seed
+LC-0208,208,Implement Trie (Prefix Tree),implement-trie-prefix-tree,Medium,no,prefix index for completion,3,I-A0721,seed
+LC-0210,210,Course Schedule II,course-schedule-ii,Medium,no,a valid order for dependent work,5,I-A0303,seed
+LC-0211,211,Design Add and Search Words Data Structure,add-and-search-word-data-structure-design,Medium,no,,,I-A0723,seed
+LC-0239,239,Sliding Window Maximum,sliding-window-maximum,Hard,no,maximum over a sliding window,5,I-A0012,seed
+LC-0253,253,Meeting Rooms II,meeting-rooms-ii,Medium,yes,how many resources are needed at once,2,I-A0029,seed-title
+LC-0271,271,Encode and Decode Strings,encode-and-decode-strings,Medium,yes,framing values on the wire,1,I-L0034,seed-title
+LC-0295,295,Find Median from Data Stream,find-median-from-data-stream,Hard,no,running median of a stream,5,I-A0873,seed
+LC-0297,297,Serialize and Deserialize Binary Tree,serialize-and-deserialize-binary-tree,Hard,no,turn a structure into bytes and back,1,I-A0211,seed
+LC-0346,346,Moving Average from Data Stream,moving-average-from-data-stream,Easy,yes,average over a sliding window of a stream,5,I-A0168,seed-title
+LC-0347,347,Top K Frequent Elements,top-k-frequent-elements,Medium,no,top-k by count,5,I-A0104,seed
+LC-0348,348,Design Tic-Tac-Toe,design-tic-tac-toe,Medium,yes,,,I-L0043,seed-title
+LC-0353,353,Design Snake Game,design-snake-game,Medium,yes,,,I-A0174,seed-title
+LC-0355,355,Design Twitter,design-twitter,Medium,no,merge recent posts from many followed accounts,4,I-A0847,seed
+LC-0359,359,Logger Rate Limiter,logger-rate-limiter,Easy,yes,allow at most one per key per window,2,I-A0908,seed-title
+LC-0362,362,Design Hit Counter,design-hit-counter,Medium,yes,count hits over a time window,5,I-A0169,seed-title
+LC-0379,379,Design Phone Directory,design-phone-directory,Medium,yes,hand out and recycle numbers,4,I-W0006,seed-title
+LC-0380,380,Insert Delete GetRandom O(1),insert-delete-getrandom-o1,Hard,no,constant-time set with a random pick,1,I-A0651,seed
+LC-0381,381,Insert Delete GetRandom O(1) - Duplicates allowed,insert-delete-getrandom-o1-duplicates-allowed,Hard,no,constant-time multiset with a random pick,1,I-A0651,seed
+LC-0432,432,All O`one Data Structure,all-oone-data-structure,Hard,no,constant-time counts with min and max,3,I-A0902,seed
+LC-0449,449,Serialize and Deserialize BST,serialize-and-deserialize-bst,Medium,no,turn a structure into bytes and back,1,I-A0211,seed
+LC-0460,460,LFU Cache,lfu-cache,Hard,no,evict the least frequently used entry,3,I-A0902,seed
+LC-0528,528,Random Pick with Weight,random-pick-with-weight,Medium,no,pick by weight,2,I-A0021,seed
+LC-0535,535,Encode and Decode TinyURL,encode-and-decode-tinyurl,Medium,no,short id for a long key,4,I-A0654,seed
+LC-0588,588,Design In-Memory File System,design-in-memory-file-system,Hard,yes,path tree with files,1,I-A0721,seed-title
+LC-0604,604,Design Compressed String Iterator,design-compressed-string-iterator,Easy,yes,,,I-L0032,seed-title
+LC-0609,609,Find Duplicate File in System,find-duplicate-file-in-system,Medium,no,group by content to find duplicates,4,I-A0654,seed
+LC-0621,621,Task Scheduler,task-scheduler,Medium,no,run tasks with a cooldown between repeats,2,I-A0606,seed
+LC-0622,622,Design Circular Queue,design-circular-queue,Medium,no,bounded ring buffer,5,I-A0164,seed
+LC-0631,631,Design Excel Sum Formula,design-excel-sum-formula,Hard,yes,recompute derived cells when inputs change,5,I-L0052,seed-title
+LC-0635,635,Design Log Storage System,design-log-storage-system,Medium,yes,range query over timestamped keys,4,I-W0039,seed-title
+LC-0641,641,Design Circular Deque,design-circular-deque,Medium,no,bounded ring buffer at both ends,5,I-A0164,seed
+LC-0642,642,Design Search Autocomplete System,design-search-autocomplete-system,Hard,yes,suggest completions by popularity,3,I-A0724,seed-title
+LC-0703,703,Kth Largest Element in a Stream,kth-largest-element-in-a-stream,Easy,no,running top-k of a stream,5,I-A0103,seed
+LC-0705,705,Design HashSet,design-hashset,Easy,no,hash set with buckets,1,I-A0655,seed
+LC-0706,706,Design HashMap,design-hashmap,Easy,no,hash table with buckets,1,I-A0654,seed
+LC-0707,707,Design Linked List,design-linked-list,Medium,no,,,I-L0049,seed
+LC-0729,729,My Calendar I,my-calendar-i,Medium,no,reject a booking that overlaps one already held,7,I-W0039,seed
+LC-0731,731,My Calendar II,my-calendar-ii,Medium,no,,,I-A0029,seed
+LC-0732,732,My Calendar III,my-calendar-iii,Hard,no,,,I-A0029,seed
+LC-0933,933,Number of Recent Calls,number-of-recent-calls,Easy,no,count events in a sliding window,5,I-W0006,seed
+LC-0981,981,Time Based Key-Value Store,time-based-key-value-store,Medium,no,versioned values read at a point in time,3,I-A0656,seed
+LC-1114,1114,Print in Order,print-in-order,Easy,no,run steps in a fixed order across threads,1,I-A0926,seed
+LC-1115,1115,Print FooBar Alternately,print-foobar-alternately,Medium,no,two threads take strict turns,1,I-A0926,seed
+LC-1116,1116,Print Zero Even Odd,print-zero-even-odd,Medium,no,three threads take turns,1,I-A0926,seed
+LC-1117,1117,Building H2O,building-h2o,Hard,no,threads wait to form a group,1,I-A0926,seed
+LC-1146,1146,Snapshot Array,snapshot-array,Medium,no,versioned values read by snapshot,3,I-A0906,seed
+LC-1166,1166,Design File System,design-file-system,Medium,yes,,,I-A0721,seed-title
+LC-1188,1188,Design Bounded Blocking Queue,design-bounded-blocking-queue,Medium,yes,bounded blocking queue,5,I-A0924,seed-title
+LC-1195,1195,Fizz Buzz Multithreaded,fizz-buzz-multithreaded,Medium,no,four threads cooperate on one sequence,1,I-A0926,seed
+LC-1206,1206,Design Skiplist,design-skiplist,Hard,no,ordered structure with expected log time,1,I-A0249,seed
+LC-1226,1226,The Dining Philosophers,the-dining-philosophers,Medium,no,avoid deadlock when sharing locks,1,I-A0923,seed
+LC-1236,1236,Web Crawler,web-crawler,Medium,yes,visit each page once from a start page,5,I-A0161,seed-title
+LC-1242,1242,Web Crawler Multithreaded,web-crawler-multithreaded,Medium,yes,crawl in parallel without repeats,5,I-A0161,seed-title
+LC-1244,1244,Design A Leaderboard,design-a-leaderboard,Medium,yes,ranked scores with top-k,3,I-A0654,seed-title
+LC-1279,1279,Traffic Light Controlled Intersection,traffic-light-controlled-intersection,Easy,yes,mutual exclusion over a shared resource,1,I-A0926,seed-title
+LC-1348,1348,Tweet Counts Per Frequency,tweet-counts-per-frequency,Medium,no,bucketed counts per time window,5,I-A0656,seed
+LC-1381,1381,Design a Stack With Increment Operation,design-a-stack-with-increment-operation,Medium,no,,,I-A0027,seed
+LC-1396,1396,Design Underground System,design-underground-system,Medium,no,per-key running averages from events,5,I-A0654,seed
+LC-1472,1472,Design Browser History,design-browser-history,Medium,no,,,I-L0047,seed
+LC-1500,1500,Design a File Sharing System,design-a-file-sharing-system,Medium,yes,,,I-W0037,seed-title
+LC-1603,1603,Design Parking System,design-parking-system,Easy,no,bounded counters per slot type,1,I-L0043,seed
+LC-1628,1628,Design an Expression Tree With Evaluate Function,design-an-expression-tree-with-evaluate-function,Medium,yes,,,I-A0144,seed-title
+LC-1656,1656,Design an Ordered Stream,design-an-ordered-stream,Easy,no,,,I-L0043,seed
+LC-1670,1670,Design Front Middle Back Queue,design-front-middle-back-queue,Medium,no,,,I-W0006,seed
+LC-1756,1756,Design Most Recently Used Queue,design-most-recently-used-queue,Medium,yes,,,I-A0887,seed-title
+LC-1797,1797,Design Authentication Manager,design-authentication-manager,Medium,no,tokens that expire after a time to live,3,I-A0656,seed
+LC-1834,1834,Single-Threaded CPU,single-threaded-cpu,Medium,no,pick the next job by start time and length,2,I-A0853,seed
+LC-1845,1845,Seat Reservation Manager,seat-reservation-manager,Medium,no,hand out and return the smallest free id,4,I-W0037,seed
+LC-1912,1912,Design Movie Rental System,design-movie-rental-system,Hard,no,,,I-W0039,seed
+LC-2166,2166,Design Bitset,design-bitset,Medium,no,,,I-W0030,seed
+LC-2241,2241,Design an ATM Machine,design-an-atm-machine,Medium,no,,,I-L0028,seed
+LC-2254,2254,Design Video Sharing Platform,design-video-sharing-platform,Hard,yes,,,I-A0654,seed-title
+LC-2296,2296,Design a Text Editor,design-a-text-editor,Hard,no,,,I-A0912,seed
+LC-2349,2349,Design a Number Container System,design-a-number-container-system,Medium,no,,,I-A0861,seed
+LC-2353,2353,Design a Food Rating System,design-a-food-rating-system,Medium,no,,,I-A0861,seed
+LC-2408,2408,Design SQL,design-sql,Medium,yes,,,I-A0654,seed-title
+LC-2502,2502,Design Memory Allocator,design-memory-allocator,Medium,no,,,I-L0028,seed
+LC-2590,2590,Design a Todo List,design-a-todo-list,Medium,yes,,,I-W0039,seed-title
+LC-2642,2642,Design Graph With Shortest Path Calculator,design-graph-with-shortest-path-calculator,Hard,no,,,I-A0281,seed
+LC-2650,2650,Design Cancellable Function,design-cancellable-function,Hard,no,,,,seed
+LC-3242,3242,Design Neighbor Sum Service,design-neighbor-sum-service,Easy,no,,,I-A0641,seed
+LC-3369,3369,Design an Array Statistics Tracker,design-an-array-statistics-tracker,Hard,yes,,,I-A0643,seed-title
+LC-3391,3391,Design a 3D Binary Matrix with Efficient Layer Tracking,design-a-3d-binary-matrix-with-efficient-layer-tracking,Medium,yes,,,I-A0861,seed-title
+LC-3408,3408,Design Task Manager,design-task-manager,Medium,no,,,I-A0872,seed
+LC-3484,3484,Design Spreadsheet,design-spreadsheet,Medium,no,,,I-A0654,seed
+LC-3508,3508,Implement Router,implement-router,Medium,no,,,I-A0164,seed
+LC-3709,3709,Design Exam Scores Tracker,design-exam-scores-tracker,Medium,no,,,I-A0021,seed
+LC-3815,3815,Design Auction System,design-auction-system,Medium,no,,,I-A0654,seed
+LC-3822,3822,Design Order Management System,design-order-management-system,Medium,yes,,,I-A0654,seed-title
+LC-3829,3829,Design Ride Sharing System,design-ride-sharing-system,Medium,no,,,I-W0006,seed
+LC-3885,3885,Design Event Manager,design-event-manager,Medium,no,,,I-A0654,seed
+LC-4080,4080,Design Bus Seat Booking System,design-bus-seat-booking-system,Medium,no,,,I-A0654,seed

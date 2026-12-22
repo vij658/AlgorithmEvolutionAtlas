@@ -1,0 +1,20 @@
+# V1 · 2026-12-21 18:13 CST
+outage_id,date,title,url,region,service,lesson,axioms,status
+OU-001,2025-10-19,Summary of the Amazon DynamoDB Service Disruption in the Northern Virginia (US-EAST-1) Region,https://aws.amazon.com/message/101925/,US-EAST-1,DynamoDB,,,listed
+OU-002,2024-07-30,Summary of the Amazon Kinesis Data Streams Service Event in Northern Virginia (US-EAST-1) Region,https://aws.amazon.com/message/073024/,US-EAST-1,Kinesis Data Streams,,,listed
+OU-003,2023-06-13,Summary of the AWS Lambda Service Event in Northern Virginia (US-EAST-1) Region,https://aws.amazon.com/message/061323/,US-EAST-1,Lambda,,,listed
+OU-004,2021-12-07,Summary of the AWS Service Event in the Northern Virginia (US-EAST-1) Region,https://aws.amazon.com/message/12721/,US-EAST-1,,,,listed
+OU-005,2021-09-02,Summary of AWS Direct Connect Event in the Tokyo (AP-NORTHEAST-1) Region,https://aws.amazon.com/message/17908/,AP-NORTHEAST-1,Direct Connect,,,listed
+OU-006,2020-11-25,Summary of the Amazon Kinesis Event in the Northern Virginia (US-EAST-1) Region,https://aws.amazon.com/message/11201/,US-EAST-1,Kinesis,,,listed
+OU-007,2019-08-23,Summary of the Amazon EC2 and Amazon EBS Service Event in the Tokyo (AP-NORTHEAST-1) Region,https://aws.amazon.com/message/56489/,AP-NORTHEAST-1,EC2 and EBS,,,listed
+OU-008,2018-11-22,Summary of the Amazon EC2 DNS Resolution Issues in the Asia Pacific (Seoul) Region (AP-NORTHEAST-2),https://aws.amazon.com/message/74876-2/,AP-NORTHEAST-2,EC2 DNS resolution,,,listed
+OU-009,2017-02-28,Summary of the Amazon S3 Service Disruption in the Northern Virginia (US-EAST-1) Region,https://aws.amazon.com/message/41926/,US-EAST-1,S3,,,listed
+OU-010,2016-06-04,Summary of the AWS Service Event in the Sydney Region,https://aws.amazon.com/message/4372T8/,Sydney,,,,listed
+OU-011,2015-09-20,Summary of the Amazon DynamoDB Service Disruption and Related Impacts in the US-East Region,https://aws.amazon.com/message/5467D2/,US-East,DynamoDB,,,listed
+OU-012,2014-08-07,"Summary of the Amazon EC2, Amazon EBS, and Amazon RDS Service Event in the EU West Region",https://aws.amazon.com/message/2329B7/,EU West,EC2 EBS and RDS,,,listed
+OU-013,2014-06-13,Summary of the Amazon SimpleDB Service Disruption,https://aws.amazon.com/message/65649/,,SimpleDB,,,listed
+OU-014,2013-12-17,Summary of the December 17th event in the South America Region (SA-EAST-1),https://aws.amazon.com/message/656481/,SA-EAST-1,,,,listed
+OU-015,2012-12-24,"Summary of the December 24, 2012 Amazon ELB Service Event in the US-East Region",https://aws.amazon.com/message/680587/,US-East,ELB,,,listed
+OU-016,2012-10-22,"Summary of the October 22, 2012 AWS Service Event in the US-East Region",https://aws.amazon.com/message/680342/,US-East,,,,listed
+OU-017,2012-06-29,Summary of the AWS Service Event in the US East Region,https://aws.amazon.com/message/67457/,US East,,,,listed
+OU-018,2011-04-21,Summary of the Amazon EC2 and Amazon RDS Service Disruption in the US East Region,https://aws.amazon.com/message/65648/,US East,EC2 and RDS,,,listed

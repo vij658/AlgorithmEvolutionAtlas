@@ -1,0 +1,26 @@
+# V1 · 2026-12-21 18:13 CST
+drill_id,title,givens,expr,answer,unit,tolerance,axiom,note
+DR-001,Average requests per second,users=10000000;actions=20,users*actions/86400,2314.814815,req/s,0.0001,Q01,Twenty actions per user per day.
+DR-002,Peak requests per second,users=10000000;actions=20;peak=3,users*actions/86400*peak,6944.444444,req/s,0.0001,Q01,Peak is three times the average.
+DR-003,Storage added per year,uploads=2000000;mb=3;days=365,uploads*mb*days/1000000,2190,TB,0.0001,Q01,Decimal units.
+DR-004,Round-trip floor between two Regions,km=4000,km/100,40,ms,0.0001,Q02,A floor; real paths are longer.
+DR-005,Requests in flight,rate=500;seconds=0.2,rate*seconds,100,requests,0.0001,Q03,Items inside equal rate times time inside.
+DR-006,Workers needed,rate=2000;ms=50,rate*ms/1000,100,workers,0.0001,Q03,Each request holds one worker for its whole time.
+DR-007,Availability of three parts in series,a=0.999,100*a**3,99.7002999,percent,0.0001,Q05,Each part 99.9 percent and independent.
+DR-008,Availability of two independent zones,a=0.999,100*(1-(1-a)**2),99.9999,percent,0.0001,Q06,Either zone can serve.
+DR-009,Downtime per year at 99.95 percent,a=0.9995,(1-a)*365*24*60,262.8,minutes,0.0001,Q05,A 365-day year.
+DR-010,Chance a 100-way fan-out is slow,p=0.01;n=100,100*(1-(1-p)**n),63.39676587,percent,0.0001,Q07,Each call is slow one time in a hundred.
+DR-011,Speed-up with 5 percent serial work and 20 workers,s=0.05;n=20,1/(s+(1-s)/n),10.25641026,times,0.0001,Q08,Serial fraction caps the gain.
+DR-012,Smallest read quorum for 5 copies and write quorum 3,n=5;w=3,n-w+1,3,copies,0.0001,D05,Read plus write must exceed the copies.
+DR-013,Machines failing per year,machines=2000;p=0.04,machines*p,80,machines,0.0001,D01,Each fails with probability 4 percent in a year.
+DR-014,Days between failures in that fleet,machines=2000;p=0.04,365/(machines*p),4.5625,days,0.0001,D01,On average.
+DR-015,Objects lost per year at the S3 design target,objects=10000000000,objects*10**-11,0.1,objects,0.0001,M02,If the eleven-nines target held exactly; one object per ten years.
+DR-016,Monthly compute bill at a made-up price,price=0.10;hours=730;count=12,price*hours*count,876,dollars,0.0001,M06,The price is invented for the drill and is never a real AWS price.
+DR-017,Monthly transfer bill at a made-up price,price=0.09;tb_per_day=5;days=30,price*tb_per_day*1000*days,13500,dollars,0.0001,M06,Invented price; decimal units.
+DR-018,Database reads left after a cache,rate=10000;hit=0.95,rate*(1-hit),500,req/s,0.0001,Q01,Only misses reach the store.
+DR-019,Shards for a write peak,peak=12000;per_shard=1000;max_util=0.7,ceil(peak/(per_shard*max_util)),18,shards,0.0001,Q04,Plan each shard at 70 percent at most.
+DR-020,Time to drain a backlog,backlog=3600000;drain=2000;arrive=1200,backlog/(drain-arrive)/60,75,minutes,0.0001,Q03,Arrivals continue while draining.
+DR-021,Worst-case load from stacked retries,tries=3;layers=3,tries**layers,27,times,0.0001,D07,Each layer retries each call.
+DR-022,Keys that move when hash-mod goes from 9 to 10 nodes,n=9,100*n/(n+1),90,percent,0.0001,D08,A hash ring moves about a tenth instead.
+DR-023,Streaming bandwidth,mbps=5;viewers=2000000,mbps*viewers/1000000,10,Tbps,0.0001,Q01,Decimal units.
+DR-024,Rate a worker pool can absorb,workers=40;ms=25,workers*1000/ms,1600,req/s,0.0001,Q03,Each worker handles one message at a time.

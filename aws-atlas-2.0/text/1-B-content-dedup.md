@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 21:38 CST -->
+<!-- V2 · 2026-12-21 21:58 CST -->
 # B-content-dedup · Content-addressed storage
 
 Layer 1 · level 2 · lenses: cost, perf · keep or derive: KEEP
@@ -30,7 +30,7 @@ A file sync service (DS-010) has a million users, and each of them keeps the sam
 
 **Fact** (AWS, dated). none yet.
 
-**Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
+**Story** `[label: documented]` `[src: src-venti-2002, src-lbfs-2001, src-progit-objects]`. In 2002 Venti, from Bell Labs, named each archived block by its SHA-1 fingerprint, so a block stored twice took no extra space (F600). In 2001 LBFS indexed file chunks by hash at both ends and never sent a chunk the other side already held (F603). Git keys each object by a hash of its content (F605).
 
 ## On AWS
 

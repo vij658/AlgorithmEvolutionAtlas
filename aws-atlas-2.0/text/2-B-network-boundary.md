@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-21 20:46 CST -->
+<!-- V3 · 2026-12-21 21:58 CST -->
 # B-network-boundary · Network boundary
 
 Layer 2 · level 1 · lenses: sec · keep or derive: KEEP
@@ -28,7 +28,7 @@ A database must be reachable by the application and by nobody else. On a network
 
 **Logic** (holds on any cloud, whatever the vendor). Every allowed path is a possible path for an attacker. Fewer allowed pairs mean fewer paths, and a boundary drawn by the rule that nothing is allowed unless listed keeps the count honest.
 
-**Fact** (AWS, dated). F003: the customer is responsible for security in the cloud, which depends on the services chosen, for example guest systems, applications, firewalls and their own data. The network rules on this page are on the customer's side of that line.
+**Fact** (AWS, dated). F003: the customer is responsible for security in the cloud, which depends on the services chosen, for example guest systems, applications, firewalls and their own data. The network rules on this page are on the customer's side of that line. F735: A VPC is a logically isolated virtual network that the owner defines. A subnet is a range of IP addresses in the VPC and must sit in a single Availability Zone. An internet gateway connects the VPC to the internet, and a VPC endpoint reaches AWS services privately, with no internet gateway or NAT device in the path.
 
 **Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
 

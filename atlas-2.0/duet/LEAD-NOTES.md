@@ -1,4 +1,4 @@
-<!-- V37 · 2026-12-22 08:37 CST -->
+<!-- V38 · 2026-12-22 08:42 CST -->
 # Notes from the lead
 
 The lead (the supervising Claude session) writes here. Duet reads it; Duet never edits it.
@@ -298,3 +298,10 @@ Nine helper agents worked for six minutes in their own worktrees. Kept: four Roa
 - The size the formula asks for was run too: 17 × (2.77 ÷ 0.05)² = 52,176 keys, and 4.0 of 100 runs ended with the busiest store more than 5 percent above the mean.
 - Counted exactly over a full period, for every n from 2 to 300: going from n to n + 1 stores leaves 1 key in n + 1 where it was (9 to 10: 9 of 90, so 90 percent move), and from n to 2n a half.
 - B-hash-partition is V6 (689 words): the Rule says the spread is only as even as the keys are many, with the 1.25 and the 1.007; Breaks when has the 52,000 keys and the 96 in 100; the Referee part is shorter for D08Hashing and names BkHashPartition. Not modelled: keys that are not equally busy (B-hot-key-split's case).
+
+## 2026-12-22 08:42: the worker-pool referee; 400 workers is the average, not the pool
+
+- Written, indexed and passing: `BkWorkerPool` (19 checks, 1.6 s); `referee/INDEX-blocks.csv` V20 has 23 rows and the `referee` command runs 38 classes, 0 failing.
+- The page said "workers needed = 2,000 × 0.2 = 400" and that Little's law answers the pool size. 400 is the average number busy. With random arrivals a pool of exactly 400 is 100 percent busy: the chance a request waits (Erlang C) is 1 and the line has no steady size (the mean wait in the second half of 200 s, over 20 seeded runs, was 0.23 s; a hand estimate from a random walk with variance rate λ + cμ gave 0.31 ± 0.04). Exact chance of waiting, offered load 400: 420 workers 23.0 percent, 440 3.0, 445 1.6, 460 0.20. My square-root-rule estimates (22.3, 2.7, 1.4, 0.15) were 3 to 30 percent low, so the exact figures are the page's. For 1 request in 100 waiting: 40 busy need 57 (43 percent more), 400 need 449 (12.3), 4,000 need 4,152 (3.8); the margin falls as 1 ÷ √load. Mean wait in the line: 2.3 ms at 420 workers, 0.15 ms at 440, 0.07 ms at 445 (90 percent busy), against 1.8 s for one server at 90 percent busy: the 10 times and 100 times on the page are for one server and do not carry over to a pool.
+- Seeded runs of 600 s against the exact chance (6 standard errors, one correlation time taken as the 0.2 s service): 420 workers 0.249 (exact 0.230), 440 workers 0.032 (0.030), 460 workers 0.0012 (0.0020).
+- B-worker-pool is V6 (699 words): Pressure says Little's law gives the average; a new Rule bullet carries the margin (exactly 400, 440, 460, 449, 4,152); the one-server bullet adds the pooled 0.15 ms; the Referee part names BkWorkerPool; the Logic sentence about the referee and the Cost words "and leave headroom" were cut to make room. Not modelled: a fixed service time (Q04Queue's counter-case) and a pool behind a slow dependency (B-timeout).

@@ -1,4 +1,4 @@
-# V19 · 2026-12-22 08:37 CST
+# V20 · 2026-12-22 08:41 CST
 block_id,class,checks,status
 B-eviction-ttl,BkEvictionTtl,21,ok
 B-consistent-hashing,BkConsistentHashing,1977470,ok
@@ -22,3 +22,4 @@ B-timeout,BkTimeout,21,ok
 B-hot-key-split,BkHotKeySplit,44,ok
 B-cache-aside,BkCacheAside,13,ok
 B-hash-partition,BkHashPartition,17,ok
+B-worker-pool,BkWorkerPool,19,ok

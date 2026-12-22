@@ -1,11 +1,15 @@
-# V1 · 2026-12-21 21:22 CST
-# Lead round 1: the gaps the walk reported, each with at least two anchors among the outages, designs and LeetCode rows.
-NEW B-content-dedup | Content-addressed storage | 1 | D08,B-object-storage | S3 | cost,perf | Name each chunk by a hash of its bytes, so two chunks with the same name are the same chunk and are stored once. Anchors: LC-0609, DS-010, DS-011.
-NEW B-inverted-index | Inverted index | 3 | B-record-store,B-ranked-index | OpenSearch Service | perf | For each word keep the list of documents that contain it, so a keyword query reads a few lists and merges them instead of scanning every document. Anchors: DS-021, DS-032, DS-049.
-NEW B-interval-index | Interval index | 3 | B-ranked-index,B-conditional-write | DynamoDB | rel,perf | Keep time ranges ordered by start, so the ranges that overlap a new one are found by looking near its start, and a claim is accepted only if none overlaps. Anchors: DS-019, DS-034, LC-0253, LC-0729.
-NEW B-location-index | Location index | 4 | B-prefix-index,B-scatter-gather | OpenSearch Service,DynamoDB | perf | Cut the map into cells named by a prefix of a coordinate code, so nearby places share a cell name; a nearby search reads its own cell and the cells around it. Anchors: DS-012, DS-090.
-NEW B-change-stream | Change stream | 5 | B-append-only-log,B-record-store | DynamoDB Streams,Kinesis | rel,ops | Every change to a store is also appended to an ordered log that other systems read, so indexes, caches and copies follow the store without asking it. Anchors: DS-041, DS-046, DS-069.
-NEW B-running-aggregate | Running aggregate | 5 | B-time-window,B-record-store | Kinesis,Managed Service for Apache Flink | perf | Keep a small state for each key and update it as each event arrives, so a count, mean or median is read without rescanning the events. Anchors: LC-0295, LC-0346, LC-1396, DS-035, DS-036.
-NEW B-cell | Cell | 6 | D01,B-bulkhead,B-shard-map | | rel,ops | Split a service into complete, independent copies of a bounded size and send each customer to one, so a failure or a bad change reaches one cell only. Anchors: OU-002, OU-003, OU-006.
-NEW B-capacity-floor | Capacity floor | 6 | D01,B-autoscaling,B-health-check | Auto Scaling | rel,ops | A tool that removes capacity must stop at a floor and move no faster than a set rate, so one wrong command or setting cannot remove too much at once. Anchors: OU-008, OU-009.
-REVISE B-lease-fencing | needs | D03,B-leader-election,B-conditional-write
+# V1 · 2026-12-21 22:50 CST
+# Lead round 1: 13 of the 21 LeetCode design rows that sat on no block, placed by their mechanism. Left unplaced on purpose: LC-0380 and LC-0381 (they wait for a random-choice block), LC-2642 (shortest path), LC-2650 (cancellation) and four pure data-structure rows (LC-0707, LC-1381, LC-1472, LC-2296) that no block teaches.
+PLACE LC-0348 | B-running-aggregate
+PLACE LC-0353 | B-queue
+PLACE LC-1500 | B-resource-pool,B-inverted-index
+PLACE LC-1628 | B-dependency-order
+PLACE LC-1670 | B-queue,B-ranked-index
+PLACE LC-1756 | B-ranked-index
+PLACE LC-2166 | B-running-aggregate
+PLACE LC-2254 | B-resource-pool,B-running-aggregate
+PLACE LC-2590 | B-ranked-index,B-secondary-index
+PLACE LC-3242 | B-secondary-index
+PLACE LC-3391 | B-running-aggregate,B-ranked-index
+PLACE LC-3822 | B-record-store,B-secondary-index
+PLACE LC-4080 | B-running-aggregate

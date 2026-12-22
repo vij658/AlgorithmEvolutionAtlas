@@ -1,4 +1,4 @@
-# V17 · 2026-12-21 21:56 CST
+# V18 · 2026-12-21 22:50 CST
 problem_id,block_id
 LC-0146,B-eviction-ttl
 LC-0146,B-cache-aside
@@ -950,3 +950,22 @@ DS-016,B-hash-partition
 DS-017,B-dependency-order
 DS-018,B-ranked-index
 DS-034,B-conditional-write
+LC-0348,B-running-aggregate
+LC-0353,B-queue
+LC-1500,B-resource-pool
+LC-1500,B-inverted-index
+LC-1628,B-dependency-order
+LC-1670,B-queue
+LC-1670,B-ranked-index
+LC-1756,B-ranked-index
+LC-2166,B-running-aggregate
+LC-2254,B-resource-pool
+LC-2254,B-running-aggregate
+LC-2590,B-ranked-index
+LC-2590,B-secondary-index
+LC-3242,B-secondary-index
+LC-3391,B-running-aggregate
+LC-3391,B-ranked-index
+LC-3822,B-record-store
+LC-3822,B-secondary-index
+LC-4080,B-running-aggregate

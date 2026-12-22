@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 22:10 CST -->
+<!-- V2 · 2026-12-21 22:11 CST -->
 # V2: second reader for the AWS service facts F430, F431, F700 to F737
 
 Each source page was read through the fetch tool's stored copy (retrieval dates are in Doubts where they matter). No Fact row was changed.
@@ -17,5 +17,18 @@ Each source page was read through the fetch tool's stored copy (retrieval dates 
 | F707 | ok | nothing | No group quota, unlimited backlog, 120,000 in flight, no error at the limit, Support can raise it. |
 | F708 | ok | nothing | At-least-once with occasional duplicates and best-effort order; exactly-once and order within a group for FIFO. |
 | F709 | ok | nothing | 300 calls per second per method, 3,000 messages with batches of 10, 30,000 in high throughput mode, "very high, nearly unlimited" for standard. |
+| F710 | ok | nothing | Pay as you go with no commitment or upfront cost, per-second billing for Linux, RHEL and Windows, and a 60-second minimum in the table. |
+| F711 | ok | nothing | One- or three-year spend per hour; up to 66 percent for Compute (any Region, family, OS, plus Fargate and Lambda) and 72 percent for EC2 Instance plans (one family in one Region). |
+| F712 | ok | nothing | Reserved Instances called older with Savings Plans advised instead, newer families may lack them, Spot up to 90 percent off, Savings Plans do not cover Spot. |
+| F713 | ok | nothing | Two-minute notice through EventBridge and instance-action metadata, best effort, no two-minute lead with hibernation, check every 5 seconds. |
+| F714 | weak | list of current types | Classic as previous generation, spreading over targets in one or more zones and healthy-only routing all match; the page copy also lists Elastic Load Balancing for Envoy among current-generation types, which the claim leaves out. |
+| F715 | ok | nothing | Application layer with path routing, layer 4 TCP and UDP from the layer-4 header, GENEVE appliances with no layer named, Classic at either layer. |
+| F716 | ok | nothing | The page names the same nine policies; multivalue gives up to eight healthy records at random; AZ-affinity also falls back through a zone group, a detail the claim skips without being wrong. |
+| F717 | ok | nothing | Checks run on a schedule, probe the health check's endpoint and not the record value, an unhealthy pick is dropped and chosen again, a record with no check counts as healthy. |
+| F718 | ok | nothing | Per-request billing, nothing for idle throughput, default and recommended, 4,000 writes and 12,000 reads for a new table, double the previous peak, 30 minutes. |
+| F719 | ok | nothing | Hourly bill for set capacity, 4 KB per read unit (one strong or two eventual reads), 1 KB per write unit, sizes rounded up. |
+| F720 | ok | nothing | Target between a minimum and maximum, two minutes in a row, 70 percent suggested, on by default from the console, 40,000 account units, four switches to on-demand in a rolling 24 hours. |
+| F721 | ok | nothing | 1,000 environments per 10 seconds per function per Region (10,000 requests per second), refilled gradually without saving up, up to the account limit, 429 on throttle, reserved concurrency caps a function. |
+| F722 | ok | nothing | 1,000 per Region raisable to tens of thousands, new accounts lower, 1,800 seconds, 128 to 10,240 MB, 6 MB sync each way and 1 MB async. |
 
-counts so far (12 of 40): ok 10, weak 2, wrong 0, unread 0
+counts so far (25 of 40): ok 22, weak 3, wrong 0, unread 0

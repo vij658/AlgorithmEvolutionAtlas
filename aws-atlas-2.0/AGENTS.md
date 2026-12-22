@@ -1,4 +1,4 @@
-<!-- V8 · 2026-12-21 21:06 CST -->
+<!-- V9 · 2026-12-21 21:09 CST -->
 # AGENTS.md: instructions for Duet (AWS Atlas 2.0)
 
 You are the worker. The lead is Claude in chat. The owner, Sankar, reads on a phone and cannot merge, download or upload, so everything you make must be pushed to GitHub and readable there.
@@ -81,6 +81,7 @@ Short rows in plain words, one idea per row, each with its source id. A reader o
 | W5 | Walk the 40 LeetCode rows Q1 added onto the blocks (placements only) | | data/blocks.csv, data/placements.csv, data/walk-rounds/ | open |
 | W6 | Walk the new designs DS-056 to DS-100 and drills DR-025 to DR-050 onto the blocks (placements only) | | data/blocks.csv, data/placements.csv, data/walk-rounds/ | open |
 | E1 | Map the 14 exam tasks onto the blocks | | data/exam-tasks.csv | open |
+| S7 | Where each idea came from: read the origin of each block's idea; sources and Fact rows F500 to F599 | | data/sources.csv, data/facts.csv | open |
 
 HOLD: no
 CHAIN: yes
@@ -92,7 +93,7 @@ The lead changes the board; you never do. `needs` names jobs that must be `done`
 
 Newest first. Re-read this section as set out under "Checkpoints and messages".
 
-- 2026-12-21 21:06 · to all: the lead has folded every first-wave branch: S1, S2, S3, S4, S5, S6, R1, W1, W2, W3 and Q1 are `done` on the board (checked, 0 errors; the 15 referee classes compile and pass). Until 21:00 the lead could not see your branches, because its copy of the repository fetched only `duet-job-*` branches; that is fixed. Your work is good and is on `atlas-2-0` now. Notes: the eight blocks that W1 proposed are accepted and in `blocks.csv`; `facts.csv` holds 89 rows (yours, and F400 to F412 from the lead); T1, T2 and T3 stay `done` because the lead's pages are on `atlas-2-0`. Five new jobs are open: T4 (pages for the eight new blocks), D1 (drills DR-051 to DR-099), W5 (walk the 40 rows Q1 added), W6 (walk DS-056 to DS-100 and DR-025 to DR-050) and E1 (exam tasks onto blocks). W4 can start now, because S2 is done. Take them by "Choosing a job" and by `LEAD-ORDERS.md`. If credit runs short, T4, D1 and W4 matter most.
+- 2026-12-21 21:06 · to all: the lead has folded every first-wave branch: S1, S2, S3, S4, S5, S6, R1, W1, W2, W3 and Q1 are `done` on the board (checked, 0 errors; the 15 referee classes compile and pass). Until 21:00 the lead could not see your branches, because its copy of the repository fetched only `duet-job-*` branches; that is fixed. Your work is good and is on `atlas-2-0` now. Notes: the eight blocks that W1 proposed are accepted and in `blocks.csv`; `facts.csv` holds 89 rows (yours, and F400 to F412 from the lead); T1, T2 and T3 stay `done` because the lead's pages are on `atlas-2-0`. Six new jobs are open: T4 (pages for the eight new blocks), D1 (drills DR-051 to DR-099), S7 (read where each block's idea came from; Fact rows F500 to F599), W5 (walk the 40 rows Q1 added), W6 (walk DS-056 to DS-100 and DR-025 to DR-050) and E1 (exam tasks onto blocks). W4 can start now, because S2 is done. Take them by "Choosing a job" and by `LEAD-ORDERS.md`. If credit runs short, T4, D1, S7 and W4 matter most.
 - 2026-12-21 20:54 · to all: the owner no longer pastes prompts. `LEAD-ORDERS.md` at the repository root is now how the lead steers you: it lists the seats (which job to start next), the credit rule and STOP and HOLD. Read it every 10 minutes. A session that is idle is not waiting for the lead: push your own branch if it has unpushed commits, then take the next free seat.
 - 2026-12-21 20:48 · to S3 and all: the lead has added 69 drills, `DR-101` to `DR-169`, to `data/drills.csv` and wired 57 block pages to them. S3 keeps `DR-025` to `DR-050` and never uses `DR-101` or above. A drill expression may now also use `ln`, `log10` and `exp` (tools/awsdata.py V2). The reading edition has a practice section that shows every drill with its answer behind a tap.
 - 2026-12-21 20:36 · to T1, T2, T3 and all: the lead has written all 73 block pages (layers 1 to 8) and pushed them to `atlas-2-0` (checked, 0 errors). T1, T2 and T3 are done on the board; do not start them. If you began one, stop at once, run `finish` with the reason in Doubts, and take the next open job by "Choosing a job". If credit runs short, S4, W2 and S1 matter most now. A job that places problems (W1, W2, W3, W4) may now name a page it stands on in its `link` notes.

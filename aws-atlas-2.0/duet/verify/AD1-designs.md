@@ -1,9 +1,9 @@
-<!-- V2 · 2026-12-22 00:02 CST -->
+<!-- V3 · 2026-12-22 00:03 CST -->
 # AD1: second reader for the design walkthroughs DS-001 to DS-034
 
 Each page was read in text/; every worked number was recomputed with python3 and every block in a Block line was held against the Rule on its block page. No page was changed. Fact lines were not checked here (other seats do that).
 
-Pages with a verdict so far: 15 of 34.
+Pages with a verdict so far: 21 of 34.
 
 | page | numbers checked | verdict | what differs | the python line or one line on why |
 |---|---|---|---|---|
@@ -22,5 +22,11 @@ Pages with a verdict so far: 15 of 34.
 | DS-013 | 7 | ok | none | `python3 -c "print(700*86400, 60.48e6*1000/1e9, 2000*.3, 2000*3, 60.5e6*100/1e9)"` |
 | DS-014 | 7 | ok | none | `python3 -c "print(2**41/1000/86400/365.25, 2**10, 2**12*1000, 1e6/1000/10/4096, 1e6/100)"` |
 | DS-015 | 10 | ok | none | `python3 -c "print(5e4*200/10, 16e6*86400/1e12*15, 1e6/7e4, 1e7*8640*365*16/1e12, 1e7*1440*365*16/1e12, 30*.001/.01)"` |
+| DS-016 | 7 | fix | Step 3 says each zone needs room for a third more load when another fails; with three zones the two survivors each carry half again their load (u x 3 / 2, so run at 67 percent at most, as B-zone-spread and B-static-stability say) | `python3 -c "print(5e6/60, 83333*1000*4*86400*3/1e12, 83333/7000, (1/2)/(1/3))"` |
+| DS-017 | 7 | weak | Step 2 and the lenses say spreading the midnight wave over 10 minutes keeps the pool at a steady size; spreading cuts the start rate only: 1,667 starts a second of 300 s jobs still means about 500,000 running at once, about 29 times the 17,400 average, so the wave must queue or the pool must grow | `python3 -c "print(5e6/86400*300, 1e6/600, 1e6/600*300, 1e6/600*300/(5e6/86400*300))"` |
+| DS-018 | 6 | ok | none | `python3 -c "import math; print(math.ceil(math.log2(1e7)), 5e4*24, 32*1e7/1e6, 5e4/10, 2e4*10)"` |
+| DS-019 | 7 | weak | Step 4 says the seats-left count takes thousands of writes a second; the page admits 33 buyers a second who hold 2 seats each, about 67 holds a second plus as many releases at most, so the hot count needs no split at these numbers (the split itself follows the B-hot-key-split rule) | `python3 -c "print(1e5/60, 6000/180, 10000/(6000/180), 20000/1667, 6000/180*2, 6000/180*2*2)"` |
+| DS-020 | 4 | ok | none | `python3 -c "print(3000/60, 50*2, 50*3*3)"` |
+| DS-021 | 7 | ok | none | `python3 -c "print(5e12/86400/1e6, 5e12/86400/500, 5*30, 5*365/10, 115741*3600, 365/30)"` |
 
-counts: ok 13, fix 1, misuse 1, weak 0, unread 0
+counts: ok 16, fix 2, misuse 1, weak 2, unread 0

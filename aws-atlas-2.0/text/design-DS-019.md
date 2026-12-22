@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 21:54 CST -->
+<!-- V2 · 2026-12-21 22:13 CST -->
 # DS-019 · Ticket booking
 
 ## The ask
@@ -10,7 +10,7 @@ Sell a limited number of seats without selling any seat twice, while a crowd arr
 - Suppose the booking system handles 6,000 buyers in checkout at once.
 - Never sell a seat twice; never charge a buyer without a ticket; tell late buyers the truth quickly.
 
-proposed: admitted a second = 6000 ÷ 180 = 33 (Q03); the seats last 10000 ÷ 33 = 300 s.
+proposed: admitted a second = 6000 ÷ 180 = 33 (Q03); the seats last 10000 ÷ 33 ≈ 300 s.
 
 ## Version 1: one machine
 

@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 21:48 CST -->
+<!-- V2 · 2026-12-21 22:13 CST -->
 # DS-088 · Feature store kept fresh
 
 ## The ask
@@ -27,7 +27,7 @@ One database holds a row per user with the features, and a nightly job recompute
 
 ### Step 2 · Windows that cost one update
 
-**Pressure.** A sliding hour moved every minute puts each event in 60 windows: 6,944 × 60 = 416,667 updates a second.
+**Pressure.** A sliding hour moved every minute puts each event in 60 windows: 6,944 × 60 ≈ 416,667 updates a second.
 **Block.** B-time-window: keep one-minute tumbling buckets per user, one update per event, 6,944 a second; "last hour" is the sum of the latest 60 buckets, added up at read time. A watermark closes a bucket, and an event later than the allowance is corrected in a separate step.
 **Cost.** Each read adds 60 small numbers, and a phone with a wrong clock files its event in the wrong minute (D03); use the time the event reached the log where the two disagree.
 **Next.** The buckets for 100 million users must be stored and read fast.

@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 21:53 CST -->
+<!-- V2 · 2026-12-21 22:13 CST -->
 # DS-096 · Decoupling a slow order page
 
 ## The ask
@@ -7,7 +7,7 @@ An order page calls stock, payment and email in one request, so slow email makes
 
 - 1,000 orders a minute is 1,000 / 60 = 16.7 a second.
 - Stock takes 50 ms, payment 300 ms, email 200 ms on a good day: 16.7 × 0.55 = 9.2 requests in flight (Q03).
-- When email slows to 10 s, in flight becomes 16.7 × 10.35 = 172.5 against a pool of 50 workers, and orders fail behind the email.
+- When email slows to 10 s, in flight becomes 16.7 × 10.35 ≈ 172.5 against a pool of 50 workers, and orders fail behind the email.
 - An order once paid must get its confirmation email; no order may be charged twice.
 
 DR-143 counts half-done orders without an outbox: orders a day × failure share.
@@ -22,7 +22,7 @@ One request does it all in a row: reserve stock, take payment, send the email, s
 
 **Pressure.** A 10 s email holds every order for 10 s and fills the 50 workers at 172.5 needed.
 **Block.** B-queue: the page reserves stock and takes payment, then puts "send confirmation for order X" in a queue and replies; a separate worker sends emails at its own pace. The page now holds 16.7 × 0.35 = 5.8 workers.
-**Cost.** The email arrives seconds later rather than before the page loads; if the email service stops for 10 minutes, 16.7 × 600 = 10,000 messages wait, and the oldest one's age is the number to watch.
+**Cost.** The email arrives seconds later rather than before the page loads; if the email service stops for 10 minutes, 16.7 × 600 ≈ 10,000 messages wait, and the oldest one's age is the number to watch.
 **Next.** The order is saved and the message queued in two separate steps; a crash between them loses the email.
 
 ### Step 2 · Save the order and the message together

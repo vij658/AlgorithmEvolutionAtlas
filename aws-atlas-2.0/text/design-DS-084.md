@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 21:45 CST -->
+<!-- V2 · 2026-12-21 22:13 CST -->
 # DS-084 · Deleting a customer's data everywhere
 
 ## The ask
@@ -6,7 +6,7 @@
 When a customer asks, delete their data within 30 days from the databases, the backups, the logs and the analytics copies, while legal holds keep some records for seven years. The figures are invented and each is worked out.
 
 - 20,000,000 customers, of whom 0.1 percent ask each month: 20,000 requests a month, 20,000 / 30 = 667 a day (B-sizing).
-- Each request touches 6 places (orders database, search index, analytics copy, logs, backups, support tickets): 667 × 6 = 4,000 deletions a day.
+- Each request touches 6 places (orders database, search index, analytics copy, logs, backups, support tickets): 667 × 6 ≈ 4,000 deletions a day.
 - The orders table holds 2,000,000,000 rows, keyed by order, not by customer.
 - Never miss a place, never delete a held record, never lose a request.
 

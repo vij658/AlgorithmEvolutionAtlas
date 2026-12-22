@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 21:43 CST -->
+<!-- V2 · 2026-12-21 22:13 CST -->
 # DS-062 · Food ordering grows from one city to forty
 
 ## The ask
@@ -6,7 +6,7 @@
 A food-ordering service runs in 40 cities on one database that holds orders, menus and courier tracking and reaches 90 percent CPU every evening. Grow it without a long outage. The figures are invented and each is worked out.
 
 - 1,200,000 orders a day, 40 percent of them in a three-hour evening: 0.4 × 1,200,000 / (3 × 3,600) = 44.4 orders a second at the evening peak (B-sizing).
-- A customer reads about 30 menu pages before ordering: 44.4 × 30 = 1,333 menu reads a second.
+- A customer reads about 30 menu pages before ordering: 44.4 × 30 ≈ 1,333 menu reads a second.
 - 15,000 couriers on the road, each sending a position every 5 seconds: 15,000 / 5 = 3,000 writes a second.
 - An order row of about 2 KB kept a year: 1,200,000 × 2,000 × 365 = 876 GB.
 - At 90 percent busy the mean wait is 1 / (1 − 0.9) = 10 service times; at 70 percent it is 3.3 (Q04).

@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 21:47 CST -->
+<!-- V2 · 2026-12-21 22:13 CST -->
 # DS-006 · Notification service
 
 ## The ask
@@ -10,7 +10,7 @@ Send email, push and text messages to millions of people without sending any mes
 - Suppose the text provider takes 100 a second from us. The rest of the 417 must wait.
 - A notification may be late by minutes, never sent twice, never silently dropped.
 
-proposed: time to send a ten-minute campaign's texts = 417 × 600 ÷ 100 = 2500 s, about 42 minutes.
+proposed: time to send a ten-minute campaign's texts = 417 × 600 ÷ 100 ≈ 2500 s, about 42 minutes.
 
 ## Version 1: one machine
 

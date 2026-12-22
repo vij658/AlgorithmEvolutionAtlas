@@ -1,4 +1,4 @@
-<!-- V6 · 2026-12-21 22:09 CST -->
+<!-- V7 · 2026-12-21 22:13 CST -->
 # B-health-check · Health check
 
 Layer 2 · level 3 · lenses: rel, ops · keep or derive: DERIVE
@@ -13,7 +13,7 @@ The balancer must stop sending requests to a machine that is dead, and it cannot
 
 **Rule.**
 - probe every 10 s; mark a machine out after 3 misses in a row, back in after 2 passes
-- detection time = 3 × 10 = 30 s; in that time a machine with 1 ninth of the traffic of a 6,000 a second service takes 667 × 30 = 20,000 requests it cannot serve
+- detection time = 3 × 10 = 30 s; in that time a machine with 1 ninth of the traffic of a 6,000 a second service takes 667 × 30 ≈ 20,000 requests it cannot serve
 - a shallow probe asks only whether the process answers; a deep probe also tests what it depends on
 - if every target looks unhealthy, send to all of them anyway; some chance beats certain failure
 
@@ -37,7 +37,7 @@ Pointers only: Elastic Load Balancing health checks (for machines behind a balan
 
 ## In numbers
 
-DR-106: requests lost before a dead machine is dropped = (6,000 ÷ 9) × (3 × 10 s) = 667 × 30 = 20,000.
+DR-106: requests lost before a dead machine is dropped = (6,000 ÷ 9) × (3 × 10 s) = 667 × 30 ≈ 20,000.
 
 ## Referee
 

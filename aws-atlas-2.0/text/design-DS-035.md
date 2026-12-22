@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 21:52 CST -->
+<!-- V2 · 2026-12-22 00:27 CST -->
 # DS-035 · Distributed counter
 
 ## The ask
@@ -58,7 +58,7 @@ One record holds the total, and each event adds one to it. It works at a few hun
 | requirement | block | AWS pointer |
 |---|---|---|
 | know the load | B-sizing | the sums above |
-| one key past its limit | B-hot-key-split | sub-keys in DynamoDB |
+| one key past its limit | B-hot-key-split, then B-write-policy | 143 sub-counters at first; then each ingest server writes its own sum once a second and the split is no longer needed |
 | fewer writes | B-write-policy | sums in each worker's memory |
 | nothing lost, nothing doubled | B-append-only-log, B-hash-partition | Amazon Kinesis Data Streams |
 | a total within a second | B-time-window | windows in the counting workers |

@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 21:45 CST -->
+<!-- V2 · 2026-12-22 00:27 CST -->
 # DS-023 · API gateway
 
 ## The ask
@@ -71,7 +71,7 @@ One proxy looks each caller up in a table, counts its calls in memory and forwar
 | one slow service stays one problem | B-timeout | gateway integration timeouts |
 | find where a request failed | B-three-signals | Amazon CloudWatch, AWS X-Ray |
 
-When a zone fails, the balancer stops sending to its gateways and the other zones carry the 24,000, which is why 18 machines must be spread evenly and run below the ceiling.
+When a zone fails, the balancer stops sending to its gateways and the other zones carry the load. At the average 8,000 a second the 12 machines left run at 8,000 ÷ 24,000 = 33 percent; at the 24,000 peak they run at 24,000 ÷ 24,000 = 100 percent, with no spare. Keeping the 70 percent plan through a zone loss at the peak needs 18 × 3 ÷ 2 = 27 machines; this design takes 18 and accepts that a zone lost in the peak hour leaves no room, a price the owner can choose to pay.
 
 ## Alternatives not taken
 

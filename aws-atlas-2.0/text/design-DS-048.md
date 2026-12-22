@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 21:50 CST -->
+<!-- V2 · 2026-12-22 00:27 CST -->
 # DS-048 · Backup and restore
 
 ## The ask
@@ -63,7 +63,7 @@ Each system's owner runs a nightly dump to a disk on the same machine. It is che
 | copies production cannot delete | B-least-privilege, B-encryption-keys | IAM, CloudTrail, KMS |
 | every copy restored and checked | B-game-day | AWS Backup restore testing |
 
-If ransomware takes the production account, the backup account still holds 30 days of locked, encrypted copies under its own key; the tier 1 systems come back first, about 42 minutes each with two restores running side by side.
+If ransomware takes the production account, the backup account still holds 30 days of locked, encrypted copies under its own key; the tier 1 systems come back first, about 42 minutes each; to have all 30 back inside the 2 hours, 15 restores run side by side, two in a row each, 2 × 42 = 84 minutes.
 
 ## Alternatives not taken
 

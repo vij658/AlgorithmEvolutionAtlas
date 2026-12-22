@@ -1,4 +1,4 @@
-<!-- V5 · 2026-12-21 21:38 CST -->
+<!-- V6 · 2026-12-22 00:27 CST -->
 # B-autoscaling · Autoscaling
 
 Layer 2 · level 4 · lenses: perf, cost · keep or derive: DERIVE
@@ -15,7 +15,7 @@ Load follows the day: 2,000 requests a second at night and 6,000 at the peak. Pa
 - target tracking: keep one measure, such as busy share per machine, near a target; machines wanted = machines now × measure ÷ target, so 10 machines at 80 percent with a target of 50 give 10 × 80 ÷ 50 = 16
 - the lag is the measuring interval plus the decision plus the start-up, say 6 minutes; load growing 10 percent a minute is 1.1 to the power 6 = 1.77 times as large by then, so the target must leave room for it
 - scale out quickly and in slowly, with a cooldown, so the fleet does not flap
-- set a floor (at least two per zone) and a ceiling (budget and quotas)
+- set a floor (at least one per zone, and enough that losing a zone still carries the quietest hour) and a ceiling (budget and quotas)
 
 **Cost.** Lag, flapping and a bill that moves. The savings are real only if machines really are removed at night and nothing is left running for the sake of the last request.
 

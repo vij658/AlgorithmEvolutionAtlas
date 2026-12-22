@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 21:47 CST -->
+<!-- V2 · 2026-12-22 00:27 CST -->
 # DS-028 · Distributed cache
 
 ## The ask
@@ -42,7 +42,7 @@ One cache server in front of the database, read by cache-aside: look in the cach
 ### Step 4 · Split the hot keys
 
 **Pressure.** The front-page item is read 30,000 times a second, all on one node rated at 14,000.
-**Block.** B-hot-key-split: keys on the hot list are stored under k copies, key#0 to key#(k−1), with k = ceil(30,000 ÷ 14,000) = 3; a reader picks one copy at random, and a write deletes all three.
+**Block.** B-read-replica applied to cache keys: each key on the hot list is stored under k copies, key#0 to key#(k−1), each on its own node, with k = ceil(30,000 ÷ 14,000) = 3; a reader picks one copy at random, and a write deletes all three. A split of the key into sub-keys is for a key written hot; this one is read hot.
 **Cost.** Three copies to keep in step, and a hot list that must follow the traffic; a new hot key hurts until it is detected.
 **Next.** The nodes fill up.
 
@@ -61,7 +61,7 @@ One cache server in front of the database, read by cache-aside: look in the cach
 | 100 GB over 20 nodes | B-hash-partition | ElastiCache cluster with shards |
 | growth and loss move little | B-consistent-hashing | client library with a hash ring |
 | every client sees the same ring | B-shard-map | cluster topology kept by the service |
-| one item read 30,000 times a second | B-hot-key-split | sub-keys in the application |
+| one item read 30,000 times a second | B-read-replica | three copies of the key under different names |
 | full nodes, bounded staleness | B-eviction-ttl | the cache's eviction policy and lifetimes |
 
 When a node fails, 1 in 20 reads misses until its neighbour fills up, and the database rises from 10,000 to 19,500 reads a second. Losing two nodes at once would pass 20,000, so nodes are spread over zones and the database gets a guard against stampedes.

@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 21:52 CST -->
+<!-- V2 · 2026-12-22 00:27 CST -->
 # DS-017 · Job scheduler
 
 ## The ask
@@ -28,8 +28,8 @@ One server keeps a table of jobs and their due times, wakes every second, starts
 ### Step 2 · Hand due jobs to a pool
 
 **Pressure.** At midnight, 1 million jobs are due at once; one machine running them would take days.
-**Block.** B-queue and B-worker-pool: the scheduler puts each due job on a queue; a pool of workers takes them. At 58 jobs a second × 300 s each, about 17,400 jobs run at any moment on average (Q03); the pool is sized for that, with room for the midnight wave, which the scheduler releases over 10 minutes at 1,667 a second.
-**Cost.** Jobs due at 00:00 may start at 00:08. Owners who need the exact second must say so and pay for reserved room.
+**Block.** B-queue and B-worker-pool: the scheduler puts each due job on a queue; a pool of workers takes them. At 58 jobs a second × 300 s each, about 17,400 jobs run at any moment on average (Q03). The midnight wave is a different size: released over 10 minutes at 1,667 a second, it means 1,667 × 300 = 500,100 jobs running at once, about 29 times the average, so the pool grows for the wave (workers billed by the second, added as the queue's backlog grows) or the wave waits in the queue behind a smaller pool.
+**Cost.** Jobs due at 00:00 may start at 00:08; and if the pool stays at the size of an average day, the million jobs take 1,000,000 × 300 ÷ 17,400 = 17,241 s, about 4.8 hours, to run. Owners who need the exact second must say so and pay for reserved room.
 **Next.** The scheduler itself is now the single point.
 
 ### Step 3 · One scheduler at a time
@@ -84,9 +84,9 @@ When the leader's zone fails, a new leader is chosen within seconds and carries 
 - Operational excellence: alarm on jobs overdue by more than ten minutes and on jobs stuck waiting.
 - Security: each job runs with only the permissions its owner granted it.
 - Reliability: a scheduler machine's loss costs seconds, not a night.
-- Performance efficiency: the midnight wave is spread so the pool stays at a steady size.
-- Cost optimization: the pool follows the average plus a spread peak, not a million at once.
-- Sustainability: spreading the round-hour wave avoids capacity that idles 23 hours a day.
+- Performance efficiency: the midnight wave is spread so starts stay under the 2,000 a second the workers can take; the pool still has to grow for it.
+- Cost optimization: workers billed by the second grow for the wave and shrink after it; a million 5-minute jobs are 300 million worker-seconds however they are spread.
+- Sustainability: spreading the round-hour wave over an hour, not ten minutes, needs 300,000,000 ÷ 3,600 = 83,333 workers instead of 500,000, and the capacity is released afterwards.
 
 ## Referee
 

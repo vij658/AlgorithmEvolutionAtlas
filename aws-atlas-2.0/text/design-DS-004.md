@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 21:45 CST -->
+<!-- V2 · 2026-12-22 00:27 CST -->
 # DS-004 · News feed
 
 ## The ask
@@ -35,7 +35,7 @@ One database holds posts and a table of who follows whom. A feed is a query: the
 
 ### Step 3 · Treat the giants differently
 
-**Pressure.** One post from the 10-million account is 10,000,000 list writes; at 100,000 a second that is 100 s of the whole fan-out capacity, and it breaks the one-minute promise for everyone queued behind it.
+**Pressure.** One post from the 10-million account is 10,000,000 list writes. Even a fan-out fleet that could write 100,000 list entries a second (assumed: nearly five times the 20,833 a second the ordinary load needs) spends 10,000,000 ÷ 100,000 = 100 s on that one post, and that breaks the one-minute promise for everyone queued behind it.
 **Block.** B-fan-out-read for the few accounts above 100,000 followers: their posts are not pushed. At view time the feed merges the stored list with the latest posts of the giants the viewer follows.
 **Cost.** A view now makes one list read plus one read per followed giant, a handful for most people. The rule "who is a giant" needs a list kept up to date.
 **Next.** The lists outgrow one machine.
@@ -50,8 +50,8 @@ One database holds posts and a table of who follows whom. A feed is a query: the
 ### Step 5 · Spread the giants' reads
 
 **Pressure.** If half of all viewers follow the same giant, its recent posts are read 10,417 × 0.5 = 5,208 times a second: one key on one node.
-**Block.** B-hot-key-split for the read side: keep the giant's recent posts under k copies, say 10 keys, and have each viewer read one at random. B-cache-aside in front holds them in memory with a lifetime of a few seconds.
-**Cost.** A new post must be written to all 10 copies, and a viewer may miss it for one lifetime.
+**Block.** B-read-replica with B-cache-aside: keep the giant's recent posts in k copies, say 10, each on its own node, and have each viewer read one copy at random; the cache holds them in memory with a lifetime of a few seconds. These are copies of one value, not the sub-keys of a split key, which spreads a key that is written hot; this key is read hot and changes only when the giant posts.
+**Cost.** A new post must reach all 10 copies, and a viewer may miss it for one lifetime.
 **Next.** Nothing more of our own: the ask has no ranking, no ads and one Region, so no time windows, no scoring and no copies across Regions.
 
 ## The finished picture
@@ -62,7 +62,7 @@ One database holds posts and a table of who follows whom. A feed is a query: the
 | posting returns at once | B-queue | SQS with a fleet of workers |
 | giants are merged at read time | B-fan-out-read | the same post table, read by author |
 | lists outgrow one node | B-hash-partition | DynamoDB keyed by follower id |
-| a giant's posts read everywhere | B-hot-key-split | several cached copies in ElastiCache |
+| a giant's posts read everywhere | B-read-replica, B-cache-aside | several cached copies in ElastiCache |
 
 When the fan-out workers fall behind, feeds go stale but still open, and the age of the oldest message shows how far behind. The weak spot is a new giant who has not yet been moved to the read side.
 

@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 21:56 CST -->
+<!-- V2 · 2026-12-22 00:27 CST -->
 # DS-056 · Concert ticketing outgrows one server
 
 ## The ask
@@ -55,7 +55,7 @@ One server runs the program and the database. A buyer picks a seat, the program 
 
 ### Step 6 · Split the seat store by event and section
 
-**Pressure.** The other events on sale add 4,000 writes a second; with this one, 4,600 against 1,000 per store.
+**Pressure.** The other events on sale add 4,000 writes a second. This concert adds 200 holds a second, each followed by a sale or a release, about 3 writes for each seat (assumed): 200 × 3 = 600. Together that is 4,600 against 1,000 per store.
 **Block.** B-hash-partition: hash (event, section) to one of ceil(4,600 / 700) = 7 stores. A hold touches one seat, so each conditional write stays on one store.
 **Cost.** A list across events now asks every store, and this concert's busiest section is still one store's load, which the waiting room keeps small.
 **Next.** Nothing more: payment and refunds are another design, and no Region failover is asked for.

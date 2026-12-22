@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 21:52 CST -->
+<!-- V2 · 2026-12-22 00:27 CST -->
 # DS-095 · Scaling a web tier with least effort
 
 ## The ask
@@ -45,12 +45,12 @@ The app runs on one server, which keeps sessions in its own memory; a second ser
 **Pressure.** Four servers are needed at the Monday peak (2,000 ÷ 500); if they sit in one zone, losing it stops the app.
 **Block.** B-zone-spread: servers spread evenly over three zones; to survive one, run 4 × 3 ÷ 2 = 6 at the peak, two per zone, so losing a zone leaves 4, enough at full load.
 **Cost.** Two extra servers at every peak, and the session store must also span zones, or it becomes the one zone everything depends on.
-**Next.** Six on Monday, two the rest of the week: someone must change the count.
+**Next.** Six on Monday, three the rest of the week: someone must change the count.
 
 ### Step 5 · Let the count follow the load
 
 **Pressure.** The load grows from 400 to 2,000 in an hour, about 2.7 percent a minute; a new server takes 4 minutes to start, by which time the load is 1.027⁴ = 1.11 times larger.
-**Block.** B-autoscaling: keep each server near 60 percent busy (machines wanted = machines now × measure ÷ target), scale out quickly and in slowly, a floor of one per zone and a ceiling of 12; and because Monday is known, schedule six servers from 7:45.
+**Block.** B-autoscaling: keep each server near 60 percent busy (machines wanted = machines now × measure ÷ target), scale out quickly and in slowly, a floor of one per zone, 3 in all (the load needs 2, but a group over three zones cannot hold fewer than 3), and a ceiling of 12; and because Monday is known, schedule six servers from 7:45.
 **Cost.** The ceiling must fit the account's quotas; a slow dependency makes servers look idle, and adding servers then adds load to it.
 **Next.** Nothing more: the ask is the web tier, so the database, caches and other Regions stay outside this design.
 
@@ -78,7 +78,7 @@ If a zone fails at 8:30 on Monday, two of six servers go; four carry 2,000 a sec
 - Security: servers in private subnets; only the balancer faces the internet.
 - Reliability: three zones, shallow health checks, sessions in a store with copies.
 - Performance efficiency: about 60 percent busy per server at all hours.
-- Cost optimization: two servers most of the week, six for a few hours on Monday.
+- Cost optimization: three servers most of the week, six for a few hours on Monday.
 - Sustainability: idle servers are removed instead of left running.
 
 ## Referee

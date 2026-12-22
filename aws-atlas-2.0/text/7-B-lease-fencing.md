@@ -1,4 +1,4 @@
-<!-- V6 · 2026-12-21 21:58 CST -->
+<!-- V7 · 2026-12-22 00:27 CST -->
 # B-lease-fencing · Lease and fencing token
 
 Layer 7 · level 5 · lenses: rel · keep or derive: KEEP
@@ -37,7 +37,7 @@ Pointers only: a conditional write to a DynamoDB item can keep the token and acc
 
 ## In numbers
 
-DR-158: time a stale leader could act alone = pause − lease = 15 − 10 = 5 s; with tokens the writes it gets accepted in that time are 0.
+DR-158: seconds past its lease when a paused leader wakes = pause − lease = 15 − 10 = 5 s; with tokens the writes it then sends are refused: 0 accepted.
 
 ## Referee
 

@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 21:47 CST -->
+<!-- V2 · 2026-12-22 00:27 CST -->
 # DS-008 · Search autocomplete
 
 ## The ask
@@ -41,7 +41,7 @@ One server keeps every past search with its count. For each key press it scans f
 
 ### Step 4 · Keep the short prefixes in memory
 
-**Pressure.** The first one or two letters of every search hit the same few nodes: there are only 37 one-character and 1,296 two-character prefixes, and they carry a large share of all lookups.
+**Pressure.** The first one or two letters of every search hit the same few nodes: there are only 36 one-character (26 letters and 10 digits) and 1,296 two-character prefixes, and they carry a large share of all lookups.
 **Block.** B-cache-aside: every server keeps the lists for prefixes of up to three characters in its own memory with a lifetime of ten minutes, and reads the store only on a miss.
 **Cost.** A short prefix's list can be ten minutes old on top of the hour. A cold server sends all its short prefixes to the store at once on start-up.
 **Next.** The people typing are far from the servers.

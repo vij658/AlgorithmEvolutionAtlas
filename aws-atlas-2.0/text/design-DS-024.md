@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 21:45 CST -->
+<!-- V2 · 2026-12-22 00:27 CST -->
 # DS-024 · Two-Region active-active app
 
 ## The ask
@@ -49,7 +49,7 @@ One server in one Region holds the program and the database. A user on the far s
 ### Step 5 · The survivor already holds the load
 
 **Pressure.** When a Region is lost, the other takes 34,722 actions a second instead of about half; launching machines during the event depends on the services that may be failing.
-**Block.** B-static-stability: each Region is sized for the whole peak. At 1,000 actions a second per machine planned at 70 percent, that is ceil(34,722 ÷ 700) = 50 machines in each Region, each Region running near 50 percent in normal times. Failover uses only what already runs; nobody calls a create or change API during the outage (F006).
+**Block.** B-static-stability: each Region is sized for the whole peak. At 1,000 actions a second per machine planned at 70 percent, that is ceil(34,722 ÷ 700) = 50 machines in each Region, each Region about 35 percent busy at the peak while both are up (17,361 ÷ 50,000), and near the planned 70 percent after the other is lost. Failover uses only what already runs; nobody calls a create or change API during the outage (F006).
 **Cost.** About twice the compute of one Region, paid every day for the rare day it is needed.
 **Next.** Nothing more of our own: zones and caches are earlier layers already in each Region, and the ask needs no stronger agreement than Step 4.
 

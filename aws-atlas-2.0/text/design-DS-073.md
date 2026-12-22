@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 21:49 CST -->
+<!-- V2 · 2026-12-22 00:27 CST -->
 # DS-073 · Losing one of three zones
 
 ## The ask
@@ -22,7 +22,7 @@ One server and one database in one zone. When the zone goes dark the shop is gon
 
 **Pressure.** All web servers in one zone means the noon outage takes the whole shop.
 **Block.** B-zone-spread: 9 servers, 3 per zone, behind a load balancer with a node in each zone; losing a zone leaves 6 of 9, two thirds of the capacity.
-**Cost.** Traffic between zones and a fleet a third larger than one zone would need.
+**Cost.** Traffic between zones and a fleet half as large again as the 6 servers that carry the load (9 ÷ 6 = 1.5).
 **Next.** Two thirds of the capacity must be enough.
 
 ### Step 2 · Enough capacity already running

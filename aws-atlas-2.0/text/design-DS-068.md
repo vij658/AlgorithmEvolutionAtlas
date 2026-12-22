@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 21:47 CST -->
+<!-- V2 · 2026-12-22 00:27 CST -->
 # DS-068 · Product search index kept fresh
 
 ## The ask
@@ -48,9 +48,9 @@ One database holds the products and answers searches with a text match on the na
 
 ### Step 5 · Split the index, ask every part
 
-**Pressure.** One node holding 100 GB answers 2,000 searches a second with no room to grow and no copy.
+**Pressure.** One node holds all 100 GB with no room to grow and no copy, and every one of the 2,000 searches a second reads it.
 **Block.** B-hash-partition: products go to 8 shards by a hash of the product id, 12.5 GB each. B-scatter-gather: a search goes to all 8 in parallel, takes the best few from each and merges them, with a deadline.
-**Cost.** Every search waits for the slowest of 8 shards, so a slow shard slows every search (Q07); copies of each shard let the search ask another.
+**Cost.** Every search becomes 8 requests, 2,000 × 8 = 16,000 shard requests a second, and waits for the slowest of 8 shards (Q07). Each shard still sees all 2,000 searches a second, so more shards do not add search capacity: copies of each shard do, and they let a search ask another when one is slow.
 **Next.** The weekly rebuild must not lose the changes made while it runs.
 
 ### Step 6 · Rebuild beside the live index
@@ -82,7 +82,7 @@ If the indexer stops, searches keep answering from the last indexed state and th
 - Operational excellence: alarm when the age of the oldest unindexed change passes 20 seconds, ahead of the 30-second promise.
 - Security: the indexer may write the index and read the topic, nothing else; searches are read-only.
 - Reliability: each shard has a copy in another zone; the weekly rebuild repairs any drift.
-- Performance efficiency: 8 shards of 12.5 GB each answer in parallel.
+- Performance efficiency: 8 shards of 12.5 GB each answer in parallel; search capacity grows with the copies, not with more shards.
 - Cost optimization: two indexes only during the rebuild; size the shards by the search peak.
 - Sustainability: index only the fields searches use.
 

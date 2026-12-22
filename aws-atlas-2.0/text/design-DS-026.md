@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 21:47 CST -->
+<!-- V2 · 2026-12-22 00:27 CST -->
 # DS-026 · Distributed lock service
 
 ## The ask
@@ -10,7 +10,7 @@ Let exactly one worker at a time do a given job, such as running the nightly bil
 - A worker can freeze for 15 seconds, during a long pause of its runtime or a stalled virtual machine.
 - The service must survive the loss of any two of its machines and must never let two workers act as holders.
 
-DR-158: overlap = pause − lease = 15 − 10 = 5 seconds in which a frozen holder still believes it holds the lock.
+DR-158: seconds past its lease when the frozen holder wakes = pause − lease = 15 − 10 = 5, and it still believes it holds the lock.
 
 ## Version 1: one machine
 

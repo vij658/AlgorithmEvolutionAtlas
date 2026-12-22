@@ -1,0 +1,4 @@
+# V1 · 2026-12-22 00:28 CST
+# Lead round 1: two designs use copies of a hot read key (B-read-replica), not the sub-keys of B-hot-key-split.
+PLACE DS-004 | B-read-replica
+PLACE DS-028 | B-read-replica

@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-21 22:13 CST -->
+<!-- V3 · 2026-12-22 00:27 CST -->
 # DS-019 · Ticket booking
 
 ## The ask
@@ -41,7 +41,7 @@ One server and one table of seats: a buyer picks a seat, the server marks it sol
 
 ### Step 4 · Spread the hot number
 
-**Pressure.** Every hold and release changes one "seats left" count for the show: thousands of writes a second on one key, on one store node.
+**Pressure.** Every hold, release and sale changes one "seats left" count for the show. At 33 buyers admitted a second with 2 seats each that is about 66 holds a second, and as many releases or sales again: 132 writes a second on one key, on one store node. One node takes far more than that (about 1,000 a second in the sums of B-hot-key-split), so this show alone does not force a split; it is the margin for a sale ten times as big, which would put 1,320 a second on that one key.
 **Block.** B-hot-key-split: split the seats into 20 pools of 1,000, each with its own count, a key of its own on its own node. A buyer is placed in a pool with seats; the total shown is the sum of the 20 counts, read once a second.
 **Cost.** One pool can be empty while others are not, so a buyer may be moved to another pool. The total shown is a second old.
 **Next.** A held seat must become a paid ticket, or be freed.

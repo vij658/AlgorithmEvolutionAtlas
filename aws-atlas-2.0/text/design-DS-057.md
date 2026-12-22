@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-21 22:13 CST -->
+<!-- V3 · 2026-12-22 00:27 CST -->
 # DS-057 · Team chat outgrows one server
 
 ## The ask
@@ -35,7 +35,7 @@ One server holds every connection and one database table of messages with a coun
 ### Step 3 · Ids made on every server
 
 **Pressure.** A client whose send timed out sends again, and the message appears twice; a shared counter for 926 a second is one machine every send depends on.
-**Block.** B-unique-ids: each message gets a 64-bit id made of 41 bits of time in milliseconds, 10 bits of server number, 12 bits of count and one bit left at zero, 4,096,000 ids a second per server for about 70 years. The client makes the id before sending, so a resend carries the same id and the store keeps one copy.
+**Block.** B-unique-ids: each message gets a 64-bit id made of 41 bits of time in milliseconds, 10 bits of server number, 12 bits of count and one bit left at zero, 4,096,000 ids a second per server for about 70 years. The id is made on the server that accepts the message, so the 500,000 clients need no machine number. Each send also carries a request key of 128 random bits made by the client (the block's other option), and a server that sees the same key twice returns the id it already made, so a resend is kept once.
 **Cost.** Ids from different servers follow time only to within clock skew (D03), so two messages sent in the same moment through two servers can carry ids in the wrong order. The id names a message; it cannot order a channel.
 **Next.** Order must come from something other than clocks.
 

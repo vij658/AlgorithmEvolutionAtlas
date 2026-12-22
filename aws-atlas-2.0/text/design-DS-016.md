@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 21:52 CST -->
+<!-- V2 · 2026-12-22 00:27 CST -->
 # DS-016 · Message queue service
 
 ## The ask
@@ -36,7 +36,7 @@ One server keeps a list in memory and on disk: producers add to the back, worker
 
 **Pressure.** The ask names the loss of a zone, and three copies in one building share its power.
 **Block.** B-multi-az-service: the three copies of every log sit in three zones, and so do the front-end servers that producers and workers talk to; a health check stops traffic to a zone that fails.
-**Cost.** Each accepted message crosses zones, adding about a millisecond. Each zone must have room for a third more load when another fails.
+**Cost.** Each accepted message crosses zones, adding about a millisecond. Each zone must have room for half as much again when another fails: the two that remain carry 3 ÷ 2 = 1.5 times their load, so each zone runs at no more than 67 percent.
 **Next.** 83,333 messages a second need more than one log.
 
 ### Step 4 · Many logs per queue

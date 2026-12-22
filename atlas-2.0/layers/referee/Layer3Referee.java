@@ -6820,5 +6820,20 @@ public class Layer3Referee {
         }
     }
 
+    // ---- chunk 34: 5 problems, Layer3Problems.java from line 12664 (problem 3709) to problem 3741
+    // 3709 Design Exam Scores Tracker: keep the records in a list and add up the ones in range
+    static void p3709() { for (int t = 0; t < 200; t++) { Layer3Problems.lc3709ExamTracker tr = new Layer3Problems.lc3709ExamTracker(); List<int[]> rec = new ArrayList<>(); int time = 0; for (int s = 0; s < 30; s++) { if (rb()) { time += ri(1, 3); int sc = ri(1, 1000000000); tr.record(time, sc); rec.add(new int[]{time, sc}); } else { int a = ri(0, time + 2), b = ri(a, time + 3); long e = 0; for (int[] x : rec) if (x[0] >= a && x[0] <= b) e += x[1]; same(e, tr.totalScore(a, b), a, b, rec.size()); } } } }
+
+    // 3722 Lexicographically Smallest String After Reverse: every prefix and suffix reversed with StringBuilder
+    static void p3722() { for (int t = 0; t < 400; t++) { String s = rs(ri(1, 10), "abc"); String e = null; for (int k = 1; k <= s.length(); k++) for (String x : new String[]{new StringBuilder(s.substring(0, k)).reverse() + s.substring(k), s.substring(0, s.length() - k) + new StringBuilder(s.substring(s.length() - k)).reverse()}) if (e == null || x.compareTo(e) < 0) e = x; same(e, Layer3Problems.lc3722LexicographicallySmallestStringAfterReverse(s), s); } }
+
+    // 3725 Count Ways to Choose Coprime Integers from Rows: every choice of one value per row
+    static void p3725() { for (int t = 0; t < 200; t++) { int R = ri(1, 5), C = ri(1, 4); int[][] g = grid(R, C, 1, 150); if (t % 2 == 0) g = grid(R, C, 1, 12); long e = 0; int total = 1; for (int i = 0; i < R; i++) total *= C; for (int x = 0; x < total; x++) { int xx = x; java.math.BigInteger gg = java.math.BigInteger.ZERO; for (int r = 0; r < R; r++) { gg = gg.gcd(java.math.BigInteger.valueOf(g[r][xx % C])); xx /= C; } if (gg.intValue() == 1) e++; } same(e % 1000000007L, Layer3Problems.lc3725CountWaysToChooseCoprimeIntegersFromRows(copy(g)), g); } }
+
+    // 3740 and 3741 Minimum Distance Between Three Equal Elements: every triple of equal values
+    static long tri3740(int[] a) { long e = Long.MAX_VALUE; for (int i = 0; i < a.length; i++) for (int j = i + 1; j < a.length; j++) for (int k = j + 1; k < a.length; k++) if (a[i] == a[j] && a[j] == a[k]) e = Math.min(e, (long) Math.abs(i - j) + Math.abs(j - k) + Math.abs(k - i)); return e == Long.MAX_VALUE ? -1 : e; }
+    static void p3740() { for (int t = 0; t < 400; t++) { int n = ri(1, 14); int[] a = ia(n, 1, Math.max(1, Math.min(n, 4))); same((int) tri3740(a), Layer3Problems.lc3740MinimumDistanceBetweenThreeEqualElementsI(copy(a)), a); } }
+    static void p3741() { for (int t = 0; t < 400; t++) { int[] a = ia(ri(1, 14), 1, 4); if (t % 3 == 0) for (int i = 0; i < a.length; i++) a[i] = rb() ? 1000000000 : -1000000000 + ri(0, 1); same(tri3740(a), Layer3Problems.lc3741MinimumDistanceBetweenThreeEqualElementsII(copy(a)), a); } }
+
     // ==== END PROBLEMS
 }

@@ -1,4 +1,4 @@
-<!-- V3 · 2026-12-22 00:03 CST -->
+<!-- V4 · 2026-12-22 00:03 CST -->
 # AD1: second reader for the design walkthroughs DS-001 to DS-034
 
 Each page was read in text/; every worked number was recomputed with python3 and every block in a Block line was held against the Rule on its block page. No page was changed. Fact lines were not checked here (other seats do that).

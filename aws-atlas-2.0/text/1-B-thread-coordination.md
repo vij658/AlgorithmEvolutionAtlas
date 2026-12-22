@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 21:15 CST -->
+<!-- V2 · 2026-12-21 21:37 CST -->
 # B-thread-coordination · Locks and turn-taking between threads
 
 Layer 1 · level 3 · lenses: rel, perf · keep or derive: KEEP
@@ -29,7 +29,7 @@ A worker pool (B-worker-pool) runs many threads on one machine, and they share m
 
 **Fact** (AWS, dated). none yet.
 
-**Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
+**Story** `[label: documented]` `[src: src-dijkstra-ewd123]`. Dijkstra's notes on cooperating sequential processes showed that mutual exclusion built from shared variables alone is intricate and that busy waiting wastes the machine. He introduced the semaphore, whose P operation waits while the value is zero (F506), and used semaphores to let a producer and a consumer share a bounded buffer (F507).
 
 ## On AWS
 

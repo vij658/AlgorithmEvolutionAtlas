@@ -1,4 +1,4 @@
-<!-- V4 · 2026-12-21 21:14 CST -->
+<!-- V5 · 2026-12-21 21:37 CST -->
 # B-metered-bill · The bill as a function of the design
 
 Layer 1 · level 1 · lenses: cost · keep or derive: DERIVE
@@ -28,7 +28,7 @@ Owning a data centre means buying machines once and paying little for each extra
 
 **Fact** (AWS, dated). F018: AWS prices each service on its own and on demand, so a customer pays only for what is used and pays nothing for resources that are not running. F019: The pricing whitepaper names three basic drivers of AWS cost: compute, storage and outbound data transfer. In most cases inbound transfer and transfer between AWS services in the same Region cost nothing, with exceptions to check. Prices are the kind of fact that goes stale fastest, so this page keeps none and the prices above are invented.
 
-**Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
+**Story** `[label: documented]` `[src: src-s3-launch-2006]`. When AWS announced Amazon S3 on 14 March 2006, the release priced it per gigabyte stored each month and per gigabyte transferred, with no minimum fee (F504).
 
 ## On AWS
 

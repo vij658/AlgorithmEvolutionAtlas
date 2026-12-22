@@ -1,4 +1,4 @@
-<!-- V4 · 2026-12-21 21:14 CST -->
+<!-- V5 · 2026-12-21 21:37 CST -->
 # B-request-response · Request and response
 
 Layer 1 · level 1 · lenses: perf · keep or derive: KEEP
@@ -29,7 +29,7 @@ One program on one machine needs something from another program on another machi
 
 **Fact** (AWS, dated). F207: One request and its reply pass through eight steps that can each fail on their own; when no reply arrives, the caller cannot tell whether the work was done, not done, or received and not processed.
 
-**Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
+**Story** `[label: documented]` `[src: src-birrell-rpc-1984]`. In 1984 Birrell and Nelson at Xerox PARC described remote procedure call, built to make talking to another machine almost as easy as a local call (F500). Generated stubs packed the call into packets, and a runtime on each machine retransmitted and acknowledged them (F501).
 
 ## On AWS
 

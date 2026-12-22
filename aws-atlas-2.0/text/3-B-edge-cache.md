@@ -1,4 +1,4 @@
-<!-- V3 · 2026-12-21 21:12 CST -->
+<!-- V4 · 2026-12-21 21:39 CST -->
 # B-edge-cache · Edge cache
 
 Layer 3 · level 4 · lenses: perf, cost · keep or derive: DERIVE
@@ -29,7 +29,7 @@ A user 16,000 km from the origin pays 2 × 16,000 ÷ 200,000 = 0.16 s for every 
 
 **Fact** (AWS, dated). none yet.
 
-**Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
+**Story** `[label: documented]` `[src: src-akamai-2010]`. A July 2010 paper by Nygren, Sitaraman and Sun says Akamai pioneered content delivery networks more than a decade earlier, because the Internet was not built for the speed and reliability commercial sites need. No single network reaches most users, so Akamai put servers inside many networks near them (F512).
 
 ## On AWS
 

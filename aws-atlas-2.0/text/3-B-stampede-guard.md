@@ -1,4 +1,4 @@
-<!-- V4 · 2026-12-21 21:14 CST -->
+<!-- V5 · 2026-12-21 21:39 CST -->
 # B-stampede-guard · Stampede guard
 
 Layer 3 · level 4 · lenses: rel, perf · keep or derive: KEEP
@@ -29,7 +29,7 @@ A hot entry is read 5,000 times a second and takes 200 ms to rebuild. It expires
 
 **Fact** (AWS, dated). F021: Queues should be bounded or served newest first so the system does not spend work on requests whose clients have already given up. A cache that goes cold can overload what sits behind it, so warm it first or limit concurrency.
 
-**Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
+**Story** `[label: documented]` `[src: src-xfetch-2015]`. In 2015 Vattani, Chierichetti and Lowenstein, one of them at Goodreads, part of Amazon, described the stampede: a popular cached item expires, many requests rebuild it at once, and the store behind the cache is overloaded (F510). Their fix, XFetch, lets each request rebuild a little early, with a chance that rises as expiry nears (F511).
 
 ## On AWS
 

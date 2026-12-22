@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 21:15 CST -->
+<!-- V2 · 2026-12-21 21:37 CST -->
 # B-serialization-framing · Serialization and framing
 
 Layer 1 · level 2 · lenses: perf, rel · keep or derive: KEEP
@@ -29,7 +29,7 @@ A request and its response (B-request-response) travel as bytes, not as objects.
 
 **Fact** (AWS, dated). none yet.
 
-**Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
+**Story** `[label: documented]` `[src: src-birrell-rpc-1984]`. In Birrell and Nelson's 1984 remote procedure call design, a user stub packs the procedure and its arguments into packets and a server stub unpacks them into an ordinary local call. A tool generated the stubs from interface modules, so nobody wrote the packing code by hand (F501).
 
 ## On AWS
 

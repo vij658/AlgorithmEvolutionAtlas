@@ -1,4 +1,4 @@
-<!-- V50 · 2026-12-22 12:32 CST -->
+<!-- V51 · 2026-12-22 12:37 CST -->
 # Notes from the lead
 
 The lead (the supervising Claude session) writes here. Duet reads it; Duet never edits it.
@@ -391,3 +391,11 @@ Nine helper agents worked for six minutes in their own worktrees. Kept: four Roa
 - Write-back loss window. Steady 500 a second flushed every 5 s: 0 to 2,499 writes at risk, mean 1,249.5, one crash in 5 loses 2,000 or more (grid of 500,000 instants). Poisson arrivals of the same average: mean 1,246.9 (hand 1,250), sd 723.9 (hand 722.5), above 2,500 in 0.0070 of 40,000 crashes (1 in 143; hand 0.0077, allowed 0.005 to 0.011), largest 2,633 (hand about 2,625). The page's "up to 2,500" is the worst moment of a steady stream, not a bound; it now also gives the 1,250 average and the 0.7 percent.
 - Coalescing, rows one flush writes of 2,500 writes: 100.0 on 100 keys, 917.9 on 1,000 (hand 918.0), 2,211.4 on 10,000 (hand 2,212.1), 2,496.9 on 1,000,000, and 260.0 when 90 percent land on 10 hot keys; store writes saved 96.0 / 63.3 / 11.5 / 0.1 / 89.6 percent. The page's "fewer writes" is only as large as the key skew allows; it now says one write per key per flush, with 100 keys and a million keys as the two ends.
 - Not modelled: a crash during a flush (a half-written batch), write-around and write-through latency (the page has no numbers for them), a flush that fails and retries, eviction before the flush, counters where every write counts and not only the latest per key.
+
+## 2026-12-22 12:37: the ordering-keys referee; 20 lanes cannot carry 20,000 a second of hashed keys (27 are needed), and holding a lane for failing messages costs a lane most of its speed
+
+- `BkOrderingKeys`. Hand figures first (class header), all met by the first run (10 checks, 0.7 s).
+- Busiest lane of 20 at 20,000 a second, a lane taking 1,000: 1,085 with 10,000 keys (hand 1,081), 1,272 with 1,000 keys (hand 1,257), 1,916 with 100 keys (hand about 1,900). The page's "20,000 / 1,000 = 20 lanes" holds only for an even load. With 1,000 keys the average busiest lane first fits with 27 lanes (hand 27); at 20 lanes it is 27 percent over. The page now says so.
+- A message that never succeeds, held in its lane for 5 s (5 tries of 1 s), one in 1,000: a lane does 165.9 a second (hand 166.7), so 20,000 a second needs 120 lanes; one in 10,000: 677.2 a second (hand 666.7), 30 lanes. This is the price of "hold the lane until it succeeds or is set aside"; the page now states it.
+- The hot key shares its lane with 49.87 of 999 other keys (hand 49.95): 5 percent of the other keys wait behind it. DR-022 holds exactly: 81 of 90 hash values change lane from 9 to 10 lanes.
+- Not modelled: unequal key rates beyond the one hot key (a real skew), consumer failures and the moving of a lane to another consumer, the order during a change of the lane count (the page says it is not kept; no number), and a side lane for retried messages.

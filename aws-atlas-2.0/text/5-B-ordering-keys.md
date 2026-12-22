@@ -1,4 +1,4 @@
-<!-- V7 · 2026-12-21 21:59 CST -->
+<!-- V8 · 2026-12-22 12:35 CST -->
 # B-ordering-keys · Ordering keys
 
 Layer 5 · level 4 · lenses: rel · keep or derive: KEEP
@@ -16,11 +16,11 @@ An account sees two events: deposit 100, then withdraw 80. In the other order th
 - lane = hash of the key, mod the number of lanes (D08); every message of one key goes to one lane
 - one consumer reads a lane at a time, so the lane's order is the order handled
 - there is no order across lanes, and none is needed if events on different keys do not affect each other (D04)
-- 20,000 a second ÷ 1,000 per lane = 20 lanes
+- 20,000 a second ÷ 1,000 per lane = 20 lanes if the load were even; keys fall unevenly, so with 1,000 keys the busiest of 20 lanes gets about 1,270 a second and 27 lanes are needed
 
-**Cost.** Parallelism is limited to the number of lanes. A hot key (D08) sits in one lane however many there are: a key with 10 percent of 20,000 is 2,000 a second, twice what a lane takes. Changing the number of lanes moves most keys (DR-022 shows 90 percent) and the order is not kept during the move.
+**Cost.** Parallelism is limited to the number of lanes. A hot key (D08) sits in one lane however many there are: a key with 10 percent of 20,000 is 2,000 a second, twice what a lane takes, and every other key in that lane (about 1 in 20) waits behind it. Changing the number of lanes moves most keys (DR-022 shows 90 percent) and the order is not kept during the move.
 
-**Breaks when.** The key is the wrong one: ordered per user when the rule needs order per order. Or a failed message is retried while later ones of the same key go ahead, which reorders them. Hold the lane until it succeeds or is set aside.
+**Breaks when.** The key is the wrong one: ordered per user when the rule needs order per order. Or a failed message is retried while later ones of the same key go ahead, which reorders them. Hold the lane until it succeeds or is set aside; a lane held 5 s for one message in a thousand falls from 1,000 a second to 167, so 20,000 a second then needs 120 lanes.
 
 **Unlocks.** Nothing stands on it in the tree yet.
 
@@ -42,4 +42,4 @@ DR-022: hash-mod from 9 lanes to 10 moves 100 × 9 ÷ 10 = 90 percent of the key
 
 ## Referee
 
-D04SameOrder replays one command log into three replicas built differently, one of them crashing and replaying from a snapshot, and checks that they end in the same state (D04).
+BkOrderingKeys deals keys to lanes, holds a lane for poison messages and checks the 90 percent of DR-022. D04SameOrder replays one command log into three replicas and checks that they end in the same state (D04).

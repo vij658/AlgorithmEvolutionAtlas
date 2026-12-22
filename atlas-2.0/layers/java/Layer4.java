@@ -1,4 +1,4 @@
-// V2 · 2026-12-20 17:28 CST
+// V3 · 2026-12-21 21:42 CST
 import java.util.*;
 import java.util.function.*;
 
@@ -2310,8 +2310,12 @@ public class Layer4 {
     // ---------------------------------------------------------------- counting and number theory
 
     // @block I-A0751 Modular inverse
-    // For a prime p, a^(p-2) is the inverse of a (Fermat's little theorem).
-    public static long inverseByFermat(long a, long p) { return Layer2.isPrime(p) ? Layer3.modPow(a, p - 2, p) : -1; }
+    // For a prime p, a^(p-2) is the inverse of a (Fermat's little theorem). The test that p is prime runs once per modulus, not once per call.
+    private static long primeChecked = 0;   // the last modulus that passed the test
+    public static long inverseByFermat(long a, long p) {
+        if (p != primeChecked) { if (!Layer2.isPrime(p)) return -1; primeChecked = p; }
+        return Layer3.modPow(a, p - 2, p);
+    }
     public static boolean fermatAgreesWithEuclid(long a, long p) { return Layer4.inverseByFermat(a, p) == Layer3.modInverse(a, p); }
 
     // @block I-A0761 nCr with Pascal's triangle

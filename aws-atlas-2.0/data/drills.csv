@@ -1,4 +1,5 @@
 # V2 · 2026-12-21 20:45 CST
+# V2 · 2026-12-21 18:42 CST
 drill_id,title,givens,expr,answer,unit,tolerance,axiom,note
 DR-001,Average requests per second,users=10000000;actions=20,users*actions/86400,2314.814815,req/s,0.0001,Q01,Twenty actions per user per day.
 DR-002,Peak requests per second,users=10000000;actions=20;peak=3,users*actions/86400*peak,6944.444444,req/s,0.0001,Q01,Peak is three times the average.
@@ -93,3 +94,29 @@ DR-166,"Chance at least one of 2,000 hand-set options is wrong",q=0.999;n=2000,1
 DR-167,Permissions in a role that allows every action on every resource,actions=200;resources=1000,actions*resources,200000,permissions,0.0001,M04,"A wildcard grants the full product; a least-privilege role names three actions on two resources, which is six."
 DR-168,Share of all requests failing when 1 percent get a 10 percent bug,share=0.01;bug=0.1,100*share*bug,0.1,percent,0.0001,D01,Limiting the blast radius multiplies the bug rate by the traffic share the new build reaches.
 DR-169,Share of demand lost with no per-tenant cap,capacity=1000;demand=1592,100*(1-capacity/demand),37.18592965,percent,0.0001,Q04,"When one tenant's burst pushes demand past capacity, everyone shares the loss; a cap of 20 a second per tenant removes it."
+DR-025,Peak check-in writes per second,users=50000000;checkins=2;peak=4,users*checkins/86400*peak,4629.62963,req/s,0.0001,Q01,Two check-ins per user per day; peak is four times the average.
+DR-026,Log storage per year kept in three copies,gb_per_day=40;copies=3;days=365,gb_per_day*copies*days/1000,43.8,TB,0.0001,Q01,Every copy takes space; decimal units.
+DR-027,Bandwidth to serve image views,views=20000;kb=200,views*kb*8/1000000,32,Gbps,0.0001,Q01,Twenty thousand views a second of 200 kilobyte images; bytes times eight gives bits; decimal units.
+DR-028,Monthly storage bill at an invented price,tb=500;price=20,tb*price,10000,dollars,0.0001,Q01,"Invented price of 20 dollars per TB-month, never a real price."
+DR-029,Backlog built up during a 20-minute consumer outage,rate=1500;minutes=20,rate*minutes*60,1800000,messages,0.0001,Q01,Messages keep arriving while nothing reads them.
+DR-030,Round-trip floor across an ocean,km=9000,km/100,90,ms,0.0001,Q02,"Fibre covers about 200 km per millisecond, so a round trip costs D over 100; real paths are longer."
+DR-031,Four sequential calls between distant Regions,km=3000;calls=4,calls*km/100,120,ms,0.0001,Q02,Calls made one after another add their round trips; this is only the floor.
+DR-032,Database connections a service needs,rate=3000;ms=20,rate*ms/1000,60,connections,0.0001,Q03,Each query holds one connection for 20 milliseconds.
+DR-033,Threads held when a dependency slows down,rate=800;seconds=2.5,rate*seconds,2000,threads,0.0001,Q03,"Same arrival rate, but each call now waits 2.5 seconds, so far more threads are busy."
+DR-034,Time to drain a 1.8 million message backlog,backlog=1800000;drain=2500;arrive=1500,backlog/(drain-arrive)/60,30,minutes,0.0001,Q03,Only the spare capacity above arrivals shrinks the backlog.
+DR-035,Time in system at 80 percent load,service_ms=10;util=0.8,service_ms/(1-util),50,ms,0.0001,Q04,"One server, random arrivals: service time divided by one minus utilisation."
+DR-036,Time in system at 95 percent load,service_ms=10;util=0.95,service_ms/(1-util),200,ms,0.0001,Q04,Same server as the 80 percent drill; four times slower for a little more load.
+DR-037,Availability of five parts in series,a=0.9995;n=5,100*a**n,99.75024988,percent,0.0001,Q05,Each part 99.95 percent and independent; all five must be up.
+DR-038,Monthly downtime of four parts in series,a=0.999;n=4;minutes=43200,(1-a**n)*minutes,172.5409728,minutes,0.0001,Q05,Each part 99.9 percent and independent; a 30-day month.
+DR-039,Balancer in front of two servers,lb=0.9999;s=0.99,100*lb*(1-(1-s)**2),99.980001,percent,0.0001,Q06,"The balancer is in series with a pair of independent servers, either of which can serve."
+DR-040,Chance a 50-way fan-out is slow,p=0.02;n=50,100*(1-(1-p)**n),63.58303199,percent,0.0001,Q07,Each call is slow two times in a hundred and independent.
+DR-041,Per-call slow chance allowed for a 100-way fan-out,target=0.01;inv_n=0.01,100*(1-(1-target)**inv_n),0.01004983082,percent,0.0001,Q07,"To keep requests slow only 1 percent of the time, each of 100 calls must be about a hundred times better."
+DR-042,Speed-up with 10 percent serial work and 100 workers,s=0.1;n=100,1/(s+(1-s)/n),9.174311927,times,0.0001,Q08,Even 100 workers give less than ten times; the serial part dominates.
+DR-043,Chance no disk fails in a day,disks=10000;p=0.00005,100*(1-p)**disks,60.65230779,percent,0.0001,D01,"Each disk fails with probability 0.005 percent per day, independently."
+DR-044,Disk replacements per week in a large fleet,disks=50000;afr=0.02,disks*afr/52,19.23076923,disks,0.0001,D01,Two percent of disks fail each year; spread over 52 weeks.
+DR-045,Majority quorum for seven copies,n=7,floor(n/2)+1,4,copies,0.0001,D05,Any two majorities of seven share at least one copy.
+DR-046,Smallest write quorum when reads ask two of five copies,n=5;r=2,n-r+1,4,copies,0.0001,D05,Read plus write must exceed the number of copies.
+DR-047,Retries allowed by a 10 percent retry budget,rate=10000;budget=0.1,rate*budget,1000,retries/s,0.0001,D07,Capping retries at a tenth of calls stops a slow dependency from being flooded.
+DR-048,Worst-case load from two tries at four layers,tries=2;layers=4,tries**layers,16,times,0.0001,D07,"Each layer tries each call twice, so the bottom layer can see sixteen times the load."
+DR-049,Keys that move when a hash ring grows from 20 to 21 nodes,n=20,100/(n+1),4.761904762,percent,0.0001,D08,On average only the new node's share moves; hash-mod would move almost all keys.
+DR-050,Hottest shard load over average with one hot key,hot=0.3;n=10,(hot+(1-hot)/n)*n,3.7,times,0.0001,D08,One key carries 30 percent of traffic; hashing cannot split a single key.

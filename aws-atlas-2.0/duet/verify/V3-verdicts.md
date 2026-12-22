@@ -1,4 +1,4 @@
-<!-- V4 · 2026-12-21 23:01 CST -->
+<!-- V5 · 2026-12-21 23:02 CST -->
 # V3: second reader for the lead's own facts F438 to F461, F432 to F437, F400 to F412, F420 to F422
 
 Each source page was read through the fetch tool's stored copy. No Fact row was changed. Rows are in the card's order.
@@ -29,5 +29,11 @@ Each source page was read through the fetch tool's stored copy. No Fact row was 
 | F459 | ok | nothing | Duplicated portions stored once, compression on by default after dedup, a continual background process transparent to users, savings of 50 to 60, 30 to 50 and 70 to 80 percent, and the resource warning all match. |
 | F460 | ok | nothing | Multiple variants with version IDs, overwrite makes a new restorable version, delete marker becomes current, no return to unversioned only suspend, and every version a whole object charged normally all match. |
 | F461 | weak | "a restore creates a new table and does not overwrite the source" | Continuous backups, per-second restore, 35-day default and 1 to 35 range, independent table from a global replica, cross-Region restore and its charges match; the page never says a restore makes a new table and leaves the source alone, it only mentions restoring to a new table in the cross-Region pricing line. |
+| F432 | ok | nothing | One worker thread runs several requests at once and they share the handler object and global state, advice to avoid mutable globals or keep state per request, and a synchronous handler limits a thread to one request all match. |
+| F433 | ok | nothing | Concurrency as in-flight requests, a separate environment per concurrent request, and reuse for later requests of the same function without re-initialising all match. |
+| F434 | weak | "can still appear in reads, queries and scans" | Deletion typically within a few days, Number in Unix seconds, no write capacity for the first delete and replicated deletes charged all match; the page only advises filtering expired items out of Scan and Query results and does not mention single-item reads. |
+| F435 | ok | nothing | max-age or Expires held between the minimum and maximum TTL, default TTL when neither is sent (24 hours with no cache policy), 304 keeps and 200 replaces after expiry, and early eviction of rarely requested files all match. |
+| F436 | ok | nothing | Write-through for PutItem, UpdateItem, DeleteItem and BatchWriteItem, table first then cluster with success only if both, eventually consistent hits served from DAX, strong reads passed through uncached, and a 5-minute item TTL all match. |
+| F437 | weak | "allkeys-lru may evict any key" | Default volatile-lru evicting only keys with a TTL, LRU order, and noeviction failing writes with an out-of-memory error match; the page lists allkeys-lru and recommends it but never says what it evicts. |
 
-counts: ok 22, weak 2, wrong 0, unread 0
+counts: ok 26, weak 4, wrong 0, unread 0

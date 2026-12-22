@@ -6586,5 +6586,120 @@ public class Layer3Referee {
     // 3318 Find X-Sum of All K-Long Subarrays I: count each window and sort by count, then value
     static void p3318() { for (int t = 0; t < 300; t++) { int[] a = ia(ri(1, 12), 1, 6); int k = ri(1, a.length), x = ri(1, k); int[] e = new int[a.length - k + 1]; for (int s = 0; s + k <= a.length; s++) { Map<Integer, Integer> f = new HashMap<>(); for (int i = s; i < s + k; i++) f.merge(a[i], 1, Integer::sum); List<Integer> keys = new ArrayList<>(f.keySet()); keys.sort((p, q) -> !f.get(p).equals(f.get(q)) ? f.get(q) - f.get(p) : q - p); for (int i = 0; i < Math.min(x, keys.size()); i++) e[s] += keys.get(i) * f.get(keys.get(i)); } same(e, Layer3Problems.lc3318FindXSumOfAllKLongSubarraysI(copy(a), k, x), a, k, x); } }
 
+    // ---- chunk 32: 25 problems, Layer3Problems.java from line 11606 (problem 3319) to problem 3471
+    // 3319 K-th Largest Perfect Subtree Size: a subtree is perfect when its size is 2^height - 1
+    static int size3319(Layer2.TreeNode n) { return n == null ? 0 : 1 + size3319(n.left) + size3319(n.right); }
+    static void p3319() {
+        for (int t = 0; t < 300; t++) {
+            Layer2.TreeNode r = rtree(ri(1, 15), 1, 9); List<Integer> sz = new ArrayList<>(); List<Layer2.TreeNode> all = new ArrayList<>(); preorder(r, all::add);
+            for (Layer2.TreeNode x : all) { int s = size3319(x), h = h2458(x, Integer.MIN_VALUE) + 1; if (s == (1 << h) - 1) sz.add(s); } sz.sort(Collections.reverseOrder()); int k = ri(1, 6);
+            same(k <= sz.size() ? sz.get(k - 1) : -1, Layer3Problems.lc3319KThLargestPerfectSubtreeSizeInBinaryTree(copyTree(r), k), levels(r), k);
+        }
+    }
+
+    // 3321 Find X-Sum of All K-Long Subarrays II: count each window afresh and sort
+    static void p3321() { for (int t = 0; t < 300; t++) { int[] a = ia(ri(1, 14), 1, t % 2 == 0 ? 6 : 1000000000); if (t % 2 == 1) for (int i = 0; i < a.length; i++) if (rb()) a[i] = a[0]; int k = ri(1, a.length), x = ri(1, k); long[] e = new long[a.length - k + 1]; for (int s = 0; s + k <= a.length; s++) { Map<Integer, Integer> f = new HashMap<>(); for (int i = s; i < s + k; i++) f.merge(a[i], 1, Integer::sum); List<Integer> keys = new ArrayList<>(f.keySet()); keys.sort((p, q) -> !f.get(p).equals(f.get(q)) ? f.get(q) - f.get(p) : Integer.compare(q, p)); for (int i = 0; i < Math.min(x, keys.size()); i++) e[s] += (long) keys.get(i) * f.get(keys.get(i)); } same(e, Layer3Problems.lc3321FindXSumOfAllKLongSubarraysII(copy(a), k, x), a, k, x); } }
+
+    // 3327 Check if DFS Strings Are Palindromes: build each node's string by recursion and reverse it
+    static String dfs3327(int u, List<List<Integer>> kids, String s) { StringBuilder b = new StringBuilder(); for (int v : kids.get(u)) b.append(dfs3327(v, kids, s)); return b.append(s.charAt(u)).toString(); }
+    static void p3327() { for (int t = 0; t < 300; t++) { int n = ri(1, 12); int[] par = new int[n]; par[0] = -1; for (int i = 1; i < n; i++) par[i] = ri(0, i - 1); String s = rs(n, "ab"); List<List<Integer>> kids = new ArrayList<>(); for (int i = 0; i < n; i++) kids.add(new ArrayList<>()); for (int i = 1; i < n; i++) kids.get(par[i]).add(i); boolean[] e = new boolean[n]; for (int u = 0; u < n; u++) { String x = dfs3327(u, kids, s); e[u] = x.equals(new StringBuilder(x).reverse().toString()); } same(e, Layer3Problems.lc3327CheckIfDfsStringsArePalindromes(copy(par), s), par, s); } }
+
+    // 3333 Find the Original Typed String II: every choice of how much of each run was meant
+    static void p3333() { for (int t = 0; t < 300; t++) { String w = rs(ri(1, 10), "aab"); List<Integer> runs = new ArrayList<>(); for (int i = 0; i < w.length(); ) { int j = i; while (j < w.length() && w.charAt(j) == w.charAt(i)) j++; runs.add(j - i); i = j; } int k = ri(1, w.length()); long e = 0; int total = 1; for (int r : runs) total *= r; for (int x = 0; x < total; x++) { int xx = x, len = 0; for (int r : runs) { len += xx % r + 1; xx /= r; } if (len >= k) e++; } same(e % 1000000007L, Layer3Problems.lc3333FindTheOriginalTypedStringII(w, k), w, k); } }
+
+    // 3334 Find the Maximum Factor Score of Array: GCD and LCM with BigInteger after each removal
+    static void p3334() { for (int t = 0; t < 300; t++) { int[] a = ia(ri(1, 8), 1, 30); java.math.BigInteger best = java.math.BigInteger.ZERO; for (int skip = -1; skip < a.length; skip++) { java.math.BigInteger g = java.math.BigInteger.ZERO, l = java.math.BigInteger.ONE; boolean any = false; for (int i = 0; i < a.length; i++) if (i != skip) { java.math.BigInteger x = java.math.BigInteger.valueOf(a[i]); g = g.gcd(x); l = l.multiply(x).divide(l.gcd(x)); any = true; } if (any) best = best.max(g.multiply(l)); } same(best.longValue(), Layer3Problems.lc3334FindTheMaximumFactorScoreOfArray(copy(a)), a); } }
+
+    // 3335 Total Characters in String After Transformations I: rewrite the text itself each round
+    static void p3335() { for (int t = 0; t < 200; t++) { String s = rs(ri(1, 6), "axyz"); int r = ri(1, 30); String cur = s; for (int i = 0; i < r && cur.length() < 400000; i++) { StringBuilder b = new StringBuilder(); for (char c : cur.toCharArray()) b.append(c == 'z' ? "ab" : String.valueOf((char) (c + 1))); cur = b.toString(); } if (cur.length() >= 400000) continue; same((long) cur.length(), Layer3Problems.lc3335TotalCharactersInStringAfterTransformationsI(s, r), s, r); } }
+
+    // 3336 Find the Number of Subsequences With Equal GCD: put each value in the first, the second or neither
+    static void p3336() { for (int t = 0; t < 200; t++) { int[] a = ia(ri(1, 8), 1, 12); long e = 0; int total = 1; for (int i = 0; i < a.length; i++) total *= 3; for (int x = 0; x < total; x++) { int xx = x; long g1 = 0, g2 = 0; boolean h1 = false, h2 = false; for (int v : a) { int c = xx % 3; xx /= 3; if (c == 1) { g1 = java.math.BigInteger.valueOf(g1).gcd(java.math.BigInteger.valueOf(v)).longValue(); h1 = true; } if (c == 2) { g2 = java.math.BigInteger.valueOf(g2).gcd(java.math.BigInteger.valueOf(v)).longValue(); h2 = true; } } if (h1 && h2 && g1 == g2) e++; } same(e % 1000000007L, Layer3Problems.lc3336FindTheNumberOfSubsequencesWithEqualGcd(copy(a)), a); } }
+
+    // 3346 Maximum Frequency After Operations I: every target value and every set of entries to nudge
+    static void p3346() { for (int t = 0; t < 200; t++) { int[] a = ia(ri(1, 8), 1, 12); int k = ri(0, 3), ops = ri(0, a.length); int e = 0; for (int v = 0; v <= 15; v++) for (int m = 0; m < (1 << a.length); m++) { if (Integer.bitCount(m) > ops) continue; int c = 0; for (int i = 0; i < a.length; i++) if ((m >> i & 1) == 1 ? Math.abs(a[i] - v) <= k : a[i] == v) c++; e = Math.max(e, c); } same(e, Layer3Problems.lc3346MaximumFrequencyOfAnElementAfterPerformingOperationsI(copy(a), k, ops), a, k, ops); } }
+
+    // 3364 Minimum Positive Sum Subarray: every stretch of allowed length
+    static void p3364() { for (int t = 0; t < 300; t++) { int[] a = ia(ri(1, 12), -5, 5); int l = ri(1, a.length), r = ri(l, a.length); long e = Long.MAX_VALUE; for (int i = 0; i < a.length; i++) { long s = 0; for (int j = i; j < a.length; j++) { s += a[j]; int len = j - i + 1; if (len >= l && len <= r && s > 0) e = Math.min(e, s); } } same(e == Long.MAX_VALUE ? -1L : e, Layer3Problems.lc3364MinimumPositiveSumSubarray(list(a), l, r), a, l, r); } }
+
+    // 3367 Maximize Sum of Weights after Edge Removals: every set of edges to keep
+    static void p3367() { for (int t = 0; t < 300; t++) { int n = ri(2, 9); int[][] te = treeEdges(n); int[][] ed = new int[te.length][]; for (int i = 0; i < te.length; i++) ed[i] = new int[]{te[i][0], te[i][1], ri(1, 20)}; int k = ri(1, 3); long e = 0; for (int m = 0; m < (1 << ed.length); m++) { int[] deg = new int[n]; long s = 0; for (int i = 0; i < ed.length; i++) if ((m >> i & 1) == 1) { deg[ed[i][0]]++; deg[ed[i][1]]++; s += ed[i][2]; } boolean ok = true; for (int d : deg) if (d > k) ok = false; if (ok) e = Math.max(e, s); } same(e, Layer3Problems.lc3367MaximizeSumOfWeightsAfterEdgeRemovals(copy(ed), k), ed, k); } }
+
+    // 3376 Minimum Time to Break Locks I: every order of the locks, minute by minute
+    static void p3376() { for (int t = 0; t < 200; t++) { int n = ri(1, 7); int[] s = ia(n, 1, 20); int K = ri(1, 5); long e = Long.MAX_VALUE; for (int[] p : perms(n)) { long time = 0; int x = 1; for (int i : p) { long energy = 0; while (energy < s[i]) { time++; energy += x; } x += K; } e = Math.min(e, time); } same(e, Layer3Problems.lc3376MinimumTimeToBreakLocksI(list(s), K), s, K); } }
+
+    // 3380 Maximum Area Rectangle With Point Constraints I: every pair of x values and pair of y values
+    static void p3380() {
+        for (int t = 0; t < 300; t++) {
+            Set<String> seen = new HashSet<>(); List<int[]> pts = new ArrayList<>(); int n = ri(1, 10); while (pts.size() < n) { int x = ri(0, 4), y = ri(0, 4); if (seen.add(x + "," + y)) pts.add(new int[]{x, y}); } int[][] p = pts.toArray(new int[0][]); int e = -1;
+            for (int x1 = 0; x1 <= 4; x1++) for (int x2 = x1 + 1; x2 <= 4; x2++) for (int y1 = 0; y1 <= 4; y1++) for (int y2 = y1 + 1; y2 <= 4; y2++) { if (!seen.contains(x1 + "," + y1) || !seen.contains(x1 + "," + y2) || !seen.contains(x2 + "," + y1) || !seen.contains(x2 + "," + y2)) continue; int in = 0; for (int[] q : p) if (q[0] >= x1 && q[0] <= x2 && q[1] >= y1 && q[1] <= y2) in++; if (in == 4) e = Math.max(e, (x2 - x1) * (y2 - y1)); }
+            same(e, Layer3Problems.lc3380MaximumAreaRectangleWithPointConstraintsI(copy(p)), p);
+        }
+    }
+
+    // 3381 Maximum Subarray Sum With Length Divisible by K: every stretch of a fitting length
+    static void p3381() { for (int t = 0; t < 300; t++) { int[] a = ia(ri(1, 12), -10, 10); int k = ri(1, a.length); long e = Long.MIN_VALUE; for (int i = 0; i < a.length; i++) { long s = 0; for (int j = i; j < a.length; j++) { s += a[j]; if ((j - i + 1) % k == 0) e = Math.max(e, s); } } same(e, Layer3Problems.lc3381MaximumSubarraySumWithLengthDivisibleByK(copy(a), k), a, k); } }
+
+    // 3388 Count Beautiful Splits in an Array: every pair of cuts, parts compared directly
+    static void p3388() { for (int t = 0; t < 300; t++) { int[] a = ia(ri(1, 12), 0, 2); int n = a.length; long e = 0; for (int i = 1; i < n; i++) for (int j = i + 1; j < n; j++) { int[] p1 = Arrays.copyOfRange(a, 0, i), p2 = Arrays.copyOfRange(a, i, j), p3 = Arrays.copyOfRange(a, j, n); boolean f = p1.length <= p2.length && Arrays.equals(p1, Arrays.copyOf(p2, p1.length)); boolean s = p2.length <= p3.length && Arrays.equals(p2, Arrays.copyOf(p3, p2.length)); if (f || s) e++; } same(e, Layer3Problems.lc3388CountBeautifulSplitsInAnArray(copy(a)), a); } }
+
+    // 3389 Minimum Operations to Make Character Frequencies Equal: a search over letter counts, one delete, insert or next-letter change per step
+    static void p3389() {
+        for (int t = 0; t < 100; t++) {
+            String s = rs(ri(1, 6), "abc"); int L = 6; int[] c0 = new int[L]; for (char c : s.toCharArray()) c0[c - 'a']++; Map<String, Integer> d = new HashMap<>(); ArrayDeque<int[]> q = new ArrayDeque<>(); q.add(c0); d.put(Arrays.toString(c0), 0); long e = -1;
+            while (!q.isEmpty()) { int[] x = q.poll(); int dd = d.get(Arrays.toString(x)); int g = 0; boolean ok = true; for (int v : x) if (v > 0) { if (g == 0) g = v; else if (v != g) ok = false; } if (ok) { e = dd; break; } int tot = 0; for (int v : x) tot += v; for (int i = 0; i < L; i++) { if (x[i] > 0) { int[] y = x.clone(); y[i]--; if (d.putIfAbsent(Arrays.toString(y), dd + 1) == null) q.add(y); if (i + 1 < L) { int[] z = x.clone(); z[i]--; z[i + 1]++; if (d.putIfAbsent(Arrays.toString(z), dd + 1) == null) q.add(z); } } if (tot < 8) { int[] y = x.clone(); y[i]++; if (d.putIfAbsent(Arrays.toString(y), dd + 1) == null) q.add(y); } } }
+            same(e, Layer3Problems.lc3389MinimumOperationsToMakeCharacterFrequenciesEqual(s), s);
+        }
+    }
+
+    // 3396 Minimum Number of Operations to Make Elements in Array Distinct: drop three at a time until distinct
+    static void p3396() { for (int t = 0; t < 400; t++) { int[] a = ia(ri(1, 14), 1, 8); List<Integer> l = list(a); long e = 0; while (new HashSet<>(l).size() != l.size()) { l = new ArrayList<>(l.subList(Math.min(3, l.size()), l.size())); e++; } same(e, Layer3Problems.lc3396MinimumNumberOfOperationsToMakeElementsInArrayDistinct(copy(a)), a); } }
+
+    // 3404 Count Special Subsequences: every quadruple with the gaps
+    static void p3404() { for (int t = 0; t < 200; t++) { int[] a = ia(ri(7, 14), 1, 6); int n = a.length; long e = 0; for (int p = 0; p < n; p++) for (int q = p + 2; q < n; q++) for (int r = q + 2; r < n; r++) for (int s = r + 2; s < n; s++) if (a[p] * a[r] == a[q] * a[s]) e++; same(e, Layer3Problems.lc3404CountSpecialSubsequences(copy(a)), a); } }
+
+    // 3410 Maximize Subarray Sum After Removing All Occurrences: remove each value (or none) and try every stretch
+    static void p3410() { for (int t = 0; t < 300; t++) { int[] a = ia(ri(1, 10), -5, 5); long e = Long.MIN_VALUE; List<Integer> opts = new ArrayList<>(new HashSet<>(list(a))); opts.add(null); for (Integer v : opts) { List<Integer> b = new ArrayList<>(); for (int x : a) if (v == null || x != v) b.add(x); if (b.isEmpty()) continue; for (int i = 0; i < b.size(); i++) { long s = 0; for (int j = i; j < b.size(); j++) { s += b.get(j); e = Math.max(e, s); } } } same(e, Layer3Problems.lc3410MaximizeSubarraySumAfterRemovingAllOccurrencesOfOneElement(copy(a)), a); } }
+
+    // 3411 Maximum Subarray With Equal Products: every stretch with BigInteger product, GCD and LCM
+    static void p3411() { for (int t = 0; t < 300; t++) { int[] a = ia(ri(2, 10), 1, 10); int e = 0; for (int i = 0; i < a.length; i++) { java.math.BigInteger p = java.math.BigInteger.ONE, g = java.math.BigInteger.ZERO, l = java.math.BigInteger.ONE; for (int j = i; j < a.length; j++) { java.math.BigInteger x = java.math.BigInteger.valueOf(a[j]); p = p.multiply(x); g = g.gcd(x); l = l.multiply(x).divide(l.gcd(x)); if (p.equals(g.multiply(l))) e = Math.max(e, j - i + 1); } } same(e, Layer3Problems.lc3411MaximumSubarrayWithEqualProducts(copy(a)), a); } }
+
+    // 3434 Maximum Frequency After Subarray Operation: every stretch and every amount
+    static void p3434() { for (int t = 0; t < 200; t++) { int[] a = ia(ri(1, 10), 1, 5); int k = ri(1, 5); long e = 0; for (int i = 0; i < a.length; i++) for (int j = i; j < a.length; j++) for (int x = -5; x <= 5; x++) { long c = 0; for (int p = 0; p < a.length; p++) if ((p >= i && p <= j ? a[p] + x : a[p]) == k) c++; e = Math.max(e, c); } same(e, Layer3Problems.lc3434MaximumFrequencyAfterSubarrayOperation(copy(a), k), a, k); } }
+
+    // 3440 Reschedule Meetings for Maximum Free Time II: move each meeting to every free start, order free to change
+    static void p3440() {
+        for (int t = 0; t < 200; t++) {
+            int T = ri(2, 14); List<int[]> m = new ArrayList<>(); int at = 0; while (at < T && m.size() < 4) { int s = at + ri(0, 2); if (s >= T) break; int e2 = Math.min(T, s + ri(1, 3)); m.add(new int[]{s, e2}); at = e2; } if (m.isEmpty()) continue; int n = m.size(); int[] st = new int[n], en = new int[n]; for (int i = 0; i < n; i++) { st[i] = m.get(i)[0]; en[i] = m.get(i)[1]; }
+            long e = 0; for (int mv = -1; mv < n; mv++) { int len = mv < 0 ? 0 : en[mv] - st[mv]; for (int s = 0; s + len <= T; s++) { if (mv < 0 && s > 0) break; boolean[] busy = new boolean[T]; boolean ok = true; for (int i = 0; i < n; i++) { int a = i == mv ? s : st[i], b = i == mv ? s + len : en[i]; for (int x = a; x < b; x++) { if (busy[x]) ok = false; busy[x] = true; } } if (!ok) continue; e = Math.max(e, free3439(busy)); } }
+            same(e, Layer3Problems.lc3440RescheduleMeetingsForMaximumFreeTimeII(T, copy(st), copy(en)), T, st, en);
+        }
+    }
+
+    // 3444 Minimum Increments for Target Multiples: give every target to some value, each value rising to the first multiple of its targets' LCM
+    static void p3444() { for (int t = 0; t < 200; t++) { int[] a = ia(ri(1, 4), 1, 20), tg = ia(ri(1, 3), 1, 8); int n = a.length, m = tg.length; long e = Long.MAX_VALUE; int total = 1; for (int i = 0; i < m; i++) total *= n; for (int x = 0; x < total; x++) { long[] l = new long[n]; Arrays.fill(l, 1); int xx = x; for (int j = 0; j < m; j++) { int i = xx % n; xx /= n; java.math.BigInteger A = java.math.BigInteger.valueOf(l[i]), B = java.math.BigInteger.valueOf(tg[j]); l[i] = A.multiply(B).divide(A.gcd(B)).longValue(); } long c = 0; for (int i = 0; i < n; i++) { long v = a[i]; while (v % l[i] != 0) { v++; c++; } } e = Math.min(e, c); } same(e, Layer3Problems.lc3444MinimumIncrementsForTargetMultiplesInAnArray(copy(a), copy(tg)), a, tg); } }
+
+    // 3445 Maximum Difference Between Even and Odd Frequency II: every stretch and every pair of digits
+    static void p3445() {
+        for (int t = 0; t < 300; t++) {
+            String s = rs(ri(3, 12), "01234".substring(0, ri(2, 5))); int k = ri(1, s.length()); long e = Long.MIN_VALUE;
+            for (int i = 0; i < s.length(); i++) for (int j = i + k - 1; j < s.length(); j++) { int[] f = new int[5]; for (int x = i; x <= j; x++) f[s.charAt(x) - '0']++; for (int a = 0; a < 5; a++) for (int b = 0; b < 5; b++) if (f[a] % 2 == 1 && f[b] > 0 && f[b] % 2 == 0) e = Math.max(e, f[a] - f[b]); }
+            if (e == Long.MIN_VALUE) continue; same(e, Layer3Problems.lc3445MaximumDifferenceBetweenEvenAndOddFrequencyII(s, k), s, k);
+        }
+    }
+
+    // 3458 Select K Disjoint Special Substrings: list every special stretch, then the most that do not overlap
+    static int most3458(List<int[]> sp, int i, int end) { if (i == sp.size()) return 0; int skip = most3458(sp, i + 1, end); int[] x = sp.get(i); return x[0] > end ? Math.max(skip, 1 + most3458(sp, i + 1, x[1])) : skip; }
+    static void p3458() {
+        for (int t = 0; t < 300; t++) {
+            String s = rs(ri(2, 10), "abcd"); int k = ri(0, 4); List<int[]> sp = new ArrayList<>();
+            for (int i = 0; i < s.length(); i++) for (int j = i; j < s.length(); j++) { if (i == 0 && j == s.length() - 1) continue; boolean ok = true; for (int x = i; x <= j; x++) { char c = s.charAt(x); if (s.indexOf(c) < i || s.lastIndexOf(c) > j) ok = false; } if (ok) sp.add(new int[]{i, j}); }
+            sp.sort((x, y) -> x[0] - y[0]); same(k == 0 || most3458(sp, 0, -1) >= k, Layer3Problems.lc3458SelectKDisjointSpecialSubstrings(s, k), s, k);
+        }
+    }
+
+    // 3471 Find the Largest Almost Missing Integer: count the windows that hold each value
+    static void p3471() { for (int t = 0; t < 300; t++) { int[] a = ia(ri(1, 12), 0, 8); int k = ri(1, a.length); long e = -1; for (int v : new HashSet<>(list(a))) { int w = 0; for (int i = 0; i + k <= a.length; i++) { boolean has = false; for (int j = i; j < i + k; j++) if (a[j] == v) has = true; if (has) w++; } if (w == 1) e = Math.max(e, v); } same(e, Layer3Problems.lc3471FindTheLargestAlmostMissingInteger(copy(a), k), a, k); } }
+
     // ==== END PROBLEMS
 }

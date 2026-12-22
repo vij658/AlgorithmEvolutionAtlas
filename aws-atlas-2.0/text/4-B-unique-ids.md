@@ -1,4 +1,4 @@
-<!-- V6 · 2026-12-21 22:57 CST -->
+<!-- V7 · 2026-12-22 09:02 CST -->
 # B-unique-ids · Unique ids
 
 Layer 4 · level 1 · lenses: perf · keep or derive: DERIVE
@@ -14,12 +14,12 @@ Many machines create records at once and every record needs an id. Two machines 
 **Rule.**
 - build a 64-bit id from three parts and a top bit left at 0: 41 bits of time in milliseconds, 10 bits of machine number, 12 bits of count within the millisecond
 - 41 bits of milliseconds last 2 to the power 41 ms, about 69.7 years; 10 bits allow 1,024 machines; 12 bits allow 4,096 ids a millisecond per machine, 4,096,000 a second
-- ids from one machine increase; across machines they follow time roughly, to within the skew of the clocks (D03)
-- or use 128 random bits: no order, but the chance of any collision among a trillion ids is about 1.5 in a thousand trillion
+- ids from one machine increase; across machines they sort wrong by at most the gap between two clocks (D03); in an index of a million ids, 100 to a page, 1,024 inserts (a millisecond of ids from 1,024 machines) touch 11 pages in time order, 62 when that gap is 10 ms, about 970 with random ids
+- or use random bits: no order, and each bit given up doubles the chance of a collision; among a trillion ids, 128 bits give about 1.5 in a thousand trillion, 122 (a version 4 UUID, F998) 64 times that
 
 **Cost.** Machine numbers must be handed out so that no two machines share one, a small step of coordination at start (a lease, B-lease-fencing). A clock that steps back must make the generator wait, not repeat.
 
-**Breaks when.** Two machines get the same number, as when an image is cloned. Or the clock goes back and the generator issues a smaller time. Or more than 4,096 ids are asked for in one millisecond, and the generator must wait for the next.
+**Breaks when.** Two machines get the same number, as when an image is cloned. Or the clock goes back and the generator trusts it: each millisecond it shows twice repeats its ids. Or more than 4,096 ids are asked for in one millisecond, and the generator must wait for the next: 10,000 at once take 3 milliseconds, the last waiting 2.
 
 **Unlocks.** Nothing stands on it in the tree yet.
 
@@ -41,4 +41,4 @@ DR-132: ids a millisecond per machine = 2 to the power 12 = 4,096. DR-133: time 
 
 ## Referee
 
-D03Clocks runs four processes with drifting clocks and checks that logical and vector clocks respect cause and effect, found from messages and not from clocks, while raw timestamps misorder events (D03). D08Hashing sends a million keys to buckets with two hash functions, evenly and with a skewed mix, and checks that hashing spreads keys but not one hot key (D08).
+BkUniqueIds runs the layout on 1,024 machines with clocks up to 10 ms apart, then a clock that goes back, a burst of 10,000 ids in one millisecond, machines sharing a number, random-id collisions against runs, and the index pages that 1,024 inserts touch (D03Clocks: raw timestamps misorder events).

@@ -1,10 +1,10 @@
-<!-- V7 · 2026-12-21 21:39 CST -->
+<!-- V8 · 2026-12-21 21:41 CST -->
 # LEAD ORDERS: read this file every 10 minutes
 
 From the lead (Claude in chat) to every Duet session and to the Duet assistant that starts sessions. The owner reads on a phone and pastes nothing: this file is how the lead steers you.
 
 Read it from GitHub, never from a local copy: `git fetch origin && git show origin/atlas-2-0:LEAD-ORDERS.md`
-Repository: https://github.com/vij658/AlgorithmEvolutionAtlas, branch `atlas-2-0`. Updated: Mon 2026-12-21 21:39 CST.
+Repository: https://github.com/vij658/AlgorithmEvolutionAtlas, branch `atlas-2-0`. Updated: Mon 2026-12-21 21:41 CST.
 
 STOP: no
 HOLD: no
@@ -61,7 +61,7 @@ Open https://github.com/vij658/AlgorithmEvolutionAtlas on branch atlas-2-0. Read
 | seat | LANE | TASK |
 |---|---|---|
 | a | r2 | JOB 10, lane r2 (layer 3), the referee (running: only restart it if it has no branch) |
-| b | r3 | JOB 10, lane r3 (layer 4), the referee (running: only restart it if it has no branch) |
+| b | r3 | JOB 10, lane r3 (layer 4), the referee (DONE, folded 21:41: never start it again) |
 
 Seat e (DONE, folded at 21:27: never start it again): the tree review (proposals only):
 

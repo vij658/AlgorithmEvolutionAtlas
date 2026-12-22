@@ -1,4 +1,4 @@
-# V10 · 2026-12-21 21:14 CST
+# V11 · 2026-12-21 21:15 CST
 problem_id,block_id
 LC-0146,B-eviction-ttl
 LC-0146,B-cache-aside
@@ -485,3 +485,24 @@ OU-012,B-static-stability
 OU-012,B-backpressure
 OU-012,B-bulkhead
 OU-012,B-multi-az-service
+OU-013,B-timeout
+OU-013,B-retry-jitter
+OU-013,B-health-check
+OU-013,B-lease-fencing
+OU-014,B-infra-as-code
+OU-014,B-zone-spread
+OU-014,B-game-day
+OU-015,B-least-privilege
+OU-015,B-backup-restore
+OU-015,B-static-stability
+OU-016,B-dns
+OU-016,B-alarm
+OU-016,B-three-signals
+OU-016,B-quota-throttle
+OU-017,B-multi-az-service
+OU-017,B-leader-election
+OU-017,B-bulkhead
+OU-018,B-retry-jitter
+OU-018,B-static-stability
+OU-018,B-bulkhead
+OU-018,B-backpressure

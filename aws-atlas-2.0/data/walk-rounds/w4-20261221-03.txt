@@ -1,0 +1,8 @@
+# V1 · 2026-12-21 21:15 CST
+# W4 round 3: post-event summaries OU-013 to OU-018 (placements only).
+PLACE OU-013 | B-timeout,B-retry-jitter,B-health-check,B-lease-fencing
+PLACE OU-014 | B-infra-as-code,B-zone-spread,B-game-day
+PLACE OU-015 | B-least-privilege,B-backup-restore,B-static-stability
+PLACE OU-016 | B-dns,B-alarm,B-three-signals,B-quota-throttle
+PLACE OU-017 | B-multi-az-service,B-leader-election,B-bulkhead
+PLACE OU-018 | B-retry-jitter,B-static-stability,B-bulkhead,B-backpressure

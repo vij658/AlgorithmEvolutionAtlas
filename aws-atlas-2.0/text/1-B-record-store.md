@@ -1,4 +1,4 @@
-<!-- V5 · 2026-12-21 21:37 CST -->
+<!-- V6 · 2026-12-21 21:53 CST -->
 # B-record-store · Record store on one machine
 
 Layer 1 · level 2 · lenses: perf · keep or derive: KEEP
@@ -29,7 +29,7 @@ Programs ask for one record by its key: user 4217, order 99120. A disk holds the
 
 **Fact** (AWS, dated). none yet.
 
-**Story** `[label: documented]` `[src: src-codd-1970]`. In June 1970, at IBM Research in San Jose, Codd argued that programs should not depend on how data is stored: record order, indexes and access paths could change and break them. He proposed relations instead, to give data independence (F505).
+**Story** `[label: documented]` `[src: src-codd-1970]`. In June 1970, at IBM Research in San Jose, Codd argued that programs should not depend on how data is stored: record order, indexes and access paths could change and break them. He proposed relations instead, to give data independence (F505). That paper is about the interface, not the keyed index this block is built on; we have not read where the index itself came from.
 
 ## On AWS
 

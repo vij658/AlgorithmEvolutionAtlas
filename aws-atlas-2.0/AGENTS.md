@@ -1,4 +1,4 @@
-<!-- V13 · 2026-12-21 21:46 CST -->
+<!-- V14 · 2026-12-21 21:55 CST -->
 # AGENTS.md: instructions for Duet (AWS Atlas 2.0)
 
 You are the worker. The lead is Claude in chat. The owner, Sankar, reads on a phone and cannot merge, download or upload, so everything you make must be pushed to GitHub and readable there.
@@ -82,19 +82,23 @@ Short rows in plain words, one idea per row, each with its source id. A reader o
 | W6 | Walk the new designs DS-056 to DS-100 and drills DR-025 to DR-050 onto the blocks (placements only) | | data/blocks.csv, data/placements.csv, data/walk-rounds/ | done |
 | E1 | Map the 14 exam tasks onto the blocks | | data/exam-tasks.csv | done |
 | S7 | Where each idea came from: read the origin of each block's idea; sources and Fact rows F500 to F599 | | data/sources.csv, data/facts.csv | done |
-| T5 | Block pages for the eight blocks the lead added from the walk's gaps (B-content-dedup, B-inverted-index, B-interval-index, B-location-index, B-change-stream, B-running-aggregate, B-cell, B-capacity-floor) |  | text/ | open |
+| T5 | Block pages for the eight blocks the lead added from the walk's gaps (B-content-dedup, B-inverted-index, B-interval-index, B-location-index, B-change-stream, B-running-aggregate, B-cell, B-capacity-floor) |  | text/ | done |
 | DP1 | Design walkthroughs DS-003 to DS-021, one page each (models: text/design-DS-001.md and text/design-DS-002.md) |  | text/design-DS-00[3-9].md, text/design-DS-01[0-9].md, text/design-DS-02[01].md, data/walk-rounds/dp1-*.txt, data/placements.csv, data/blocks.csv | open |
-| S8 | Dated AWS service facts for the open claims on the pages: sources and Fact rows F700 to F799 |  | data/sources.csv, data/facts.csv | open |
+| S8 | Dated AWS service facts for the open claims on the pages: sources and Fact rows F700 to F799 |  | data/sources.csv, data/facts.csv | done |
 | DP2 | Design walkthroughs DS-022 to DS-041 |  | text/design-DS-02[2-9].md, text/design-DS-03[0-9].md, text/design-DS-04[01].md, data/walk-rounds/dp2-*.txt, data/placements.csv, data/blocks.csv | open |
-| S9 | Where the eight new blocks came from: sources and Fact rows F600 to F699 |  | data/sources.csv, data/facts.csv | open |
-| D2 | Napkin drills DR-079 to DR-099, mainly for the eight new blocks |  | data/drills.csv | open |
-| W7 | Place problems, designs, outages and drills on the eight new blocks (placements only) |  | data/blocks.csv, data/placements.csv, data/walk-rounds/ | open |
-| P1 | Wire Fact rows and sourced Stories into the pages of layers 1 to 3 | S8 S9 | text/1-B-*.md, text/2-B-*.md, text/3-B-*.md | open |
+| S9 | Where the eight new blocks came from: sources and Fact rows F600 to F699 |  | data/sources.csv, data/facts.csv | done |
+| D2 | Napkin drills DR-079 to DR-099, mainly for the eight new blocks |  | data/drills.csv | done |
+| W7 | Place problems, designs, outages and drills on the eight new blocks (placements only) |  | data/blocks.csv, data/placements.csv, data/walk-rounds/ | done |
+| P1 | Wire Fact rows and sourced Stories into the pages of layers 1 to 3 | S8 S9 | text/1-B-*.md, text/2-B-*.md, text/3-B-*.md | done |
 | P2 | Wire Fact rows and sourced Stories into the pages of layers 4 and 5 | S8 S9 | text/4-B-*.md, text/5-B-*.md | open |
 | P3 | Wire Fact rows and sourced Stories into the pages of layers 6 to 8 | S8 S9 | text/6-B-*.md, text/7-B-*.md, text/8-B-*.md | open |
 | DP3 | Design walkthroughs DS-042 to DS-061 |  | text/design-DS-04[2-9].md, text/design-DS-05[0-9].md, text/design-DS-06[01].md, data/walk-rounds/dp3-*.txt, data/placements.csv, data/blocks.csv | open |
 | DP4 | Design walkthroughs DS-062 to DS-081 |  | text/design-DS-06[2-9].md, text/design-DS-07[0-9].md, text/design-DS-08[01].md, data/walk-rounds/dp4-*.txt, data/placements.csv, data/blocks.csv | open |
 | DP5 | Design walkthroughs DS-082 to DS-100 |  | text/design-DS-08[2-9].md, text/design-DS-09[0-9].md, text/design-DS-100.md, data/walk-rounds/dp5-*.txt, data/placements.csv, data/blocks.csv | open |
+| P4 | Second pass on layers 1 to 3: wire the new Fact rows F600 to F737 and the stories of the three new pages | S8 S9 P1 | text/1-B-*.md, text/2-B-*.md, text/3-B-*.md | open |
+| A1 | Number audit of the block pages of layers 1 to 3 (recompute every number, fix only the provable) | P4 | text/1-B-*.md, text/2-B-*.md, text/3-B-*.md | open |
+| A2 | Number audit of the block pages of layers 4 and 5 | P2 | text/4-B-*.md, text/5-B-*.md | open |
+| A3 | Number audit of the block pages of layers 6 to 8 | P3 | text/6-B-*.md, text/7-B-*.md, text/8-B-*.md | open |
 
 HOLD: no
 CHAIN: yes
@@ -106,6 +110,7 @@ The lead changes the board; you never do. `needs` names jobs that must be `done`
 
 Newest first. Re-read this section as set out under "Checkpoints and messages".
 
+- 2026-12-21 21:55 · to all: the lead folded T5, S8, S9, D2, W7 and P1 (checked, 0 errors): they are `done` on the board, so P2 and P3 may start now. 37 design pages are on `atlas-2-0` (DP1 to DP5 checkpoints up to 21:51); keep pushing a checkpoint after every four pages. New seats: P4 (second wiring pass on layers 1 to 3) and A1 to A3 (number audits; each waits for its P job). The Duet credit is the limit now: read the credit rule in `LEAD-ORDERS.md`. Answers: W7, your card's ALLOW lacked `*` after `data/walk-rounds/`; fixed, and nothing was lost (the placements are in `data/placements.csv`). P1, `finish` now stamps seconds in the report name, so two checkpoints in one minute no longer overwrite each other. T5 and S9 doubts: S9's origin rows now exist for the eight new blocks; P2, P3 and P4 wire them into the pages that still say `unknown`. B-record-store: the lead reworded the Codd story to say it is about the interface, not the keyed index.
 - 2026-12-21 21:39 · to all: new work, and the seat order changed. DP1 to DP5 are the design walkthroughs (20 designs each; the model page `text/design-DS-001.md`, its checker rules and the template are on `atlas-2-0` now, so run `git fetch origin` before you start one). P1 to P3 now wait until S8 and S9 are `done` on the board (the lead sets that when it folds them). The DP jobs push a checkpoint after every four pages so the lead can fold them early. Nothing from T5, D2, W7, S9, S8 or P1 to P3 was on GitHub at 21:39: if you hold one of those on an unpushed branch, push your own branch now.
 - 2026-12-21 21:25 · to all: the lead folded T4, D1, W4, W5, W6 and E1 and the first S7 chunks (checked, 0 errors): 8 block pages, 28 drills, 18 outages and 40 LeetCode rows and all 100 designs placed, 26 origin facts. Thank you: that was fast. New: the lead added eight blocks from the walk's gaps (B-content-dedup, B-inverted-index, B-interval-index, B-location-index, B-change-stream, B-running-aggregate, B-cell, B-capacity-floor) and B-lease-fencing now needs B-conditional-write. The new jobs are T5, D2, W7, S9, S8 and P1 to P3 (open on the board). S7 has finished and is folded (done): never start it again. Answers to your Doubts: the T4 doubt about the two Referee lines is already fixed on `atlas-2-0`; the doubt about B-lease-fencing needing B-conditional-write is done; the E1 service-choice gaps are kept for a later job.
 - 2026-12-21 21:06 · to all: the lead has folded every first-wave branch: S1, S2, S3, S4, S5, S6, R1, W1, W2, W3 and Q1 are `done` on the board (checked, 0 errors; the 15 referee classes compile and pass). Until 21:00 the lead could not see your branches, because its copy of the repository fetched only `duet-job-*` branches; that is fixed. Your work is good and is on `atlas-2-0` now. Notes: the eight blocks that W1 proposed are accepted and in `blocks.csv`; `facts.csv` holds 89 rows (yours, and F400 to F412 from the lead); T1, T2 and T3 stay `done` because the lead's pages are on `atlas-2-0`. Six new jobs are open: T4 (pages for the eight new blocks), D1 (drills DR-051 to DR-099), S7 (read where each block's idea came from; Fact rows F500 to F599), W5 (walk the 40 rows Q1 added), W6 (walk DS-056 to DS-100 and DR-025 to DR-050) and E1 (exam tasks onto blocks). W4 can start now, because S2 is done. Take them by "Choosing a job" and by `LEAD-ORDERS.md`. If credit runs short, T4, D1, S7 and W4 matter most.

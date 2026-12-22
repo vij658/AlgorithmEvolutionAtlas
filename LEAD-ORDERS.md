@@ -1,10 +1,10 @@
-<!-- V9 · 2026-12-21 21:46 CST -->
+<!-- V10 · 2026-12-21 21:55 CST -->
 # LEAD ORDERS: read this file every 10 minutes
 
 From the lead (Claude in chat) to every Duet session and to the Duet assistant that starts sessions. The owner reads on a phone and pastes nothing: this file is how the lead steers you.
 
 Read it from GitHub, never from a local copy: `git fetch origin && git show origin/atlas-2-0:LEAD-ORDERS.md`
-Repository: https://github.com/vij658/AlgorithmEvolutionAtlas, branch `atlas-2-0`. Updated: Mon 2026-12-21 21:46 CST.
+Repository: https://github.com/vij658/AlgorithmEvolutionAtlas, branch `atlas-2-0`. Updated: Mon 2026-12-21 21:55 CST.
 
 STOP: no
 HOLD: no
@@ -13,7 +13,13 @@ HOLD: no
 
 ## The credit rule
 
-The free Duet credit is $500 a week; it refills every Tuesday at 13:00 CST and what is left then is lost. Use it. Check the credit left every 10 minutes. With less than $15 left, start nothing new, let running sessions reach `finish`, and say so to the owner in one line. The lead says GO again after the refill.
+The free Duet credit is $500 a week; it refills every Tuesday at 13:00 CST and what is left then is lost. Use it. The owner read it at Mon 2026-12-21 21:53: $434 used, so about $66 left, with eleven sessions burning it at roughly $2 to $5 a minute. Check the credit left every 10 minutes and write it in the chat in one line.
+
+- More than $40 left: start any open seat, in list order.
+- $15 to $40 left: start no new seat. Running sessions carry on to the end of their card.
+- Less than $15 left: start nothing new. Running sessions finish their chunk, run `finish` and stop. Say so to the owner in one line.
+
+The lead says GO again after the refill (Tue 13:00). If the credit runs out and a session is cut off, the last checkpoint on GitHub is what counts: that is why you push one after every chunk.
 
 ## If you are a session (you were started on a job)
 
@@ -36,21 +42,25 @@ Open https://github.com/vij658/AlgorithmEvolutionAtlas on branch atlas-2-0. Read
 
 | seat | KEY | what it produces |
 |---|---|---|
-| 1 | T5 | block pages for the eight blocks the lead added from the walk's gaps |
-| 2 | DP1 | design walkthroughs DS-003 to DS-021 (model pages: text/design-DS-001.md and text/design-DS-002.md) |
-| 3 | S8 | dated AWS service facts for the open claims on the pages, Fact rows F700 to F799 |
-| 4 | DP2 | design walkthroughs DS-022 to DS-041 |
-| 5 | S9 | where the eight new blocks came from: origins read, Fact rows F600 to F699 |
-| 6 | D2 | napkin drills DR-079 to DR-099, mainly for the eight new blocks |
-| 7 | W7 | problems, designs, outages and drills placed on the eight new blocks |
-| 8 | P1 | Fact rows and sourced Stories wired into the pages of layers 1 to 3 (waits for S8 and S9 to be done) |
-| 9 | P2 | the same for layers 4 and 5 (waits for S8 and S9) |
-| 10 | P3 | the same for layers 6 to 8 (waits for S8 and S9) |
-| 11 | DP3 | design walkthroughs DS-042 to DS-061 |
-| 12 | DP4 | design walkthroughs DS-062 to DS-081 |
-| 13 | DP5 | design walkthroughs DS-082 to DS-100 |
+| 1 | T5 | block pages for the eight blocks the lead added from the walk's gaps (DONE, folded 21:50: never start it again) |
+| 2 | DP1 | design walkthroughs DS-003 to DS-021 (model pages: text/design-DS-001.md and text/design-DS-002.md) (running: its checkpoints are folded as they arrive) |
+| 3 | S8 | dated AWS service facts for the open claims on the pages, Fact rows F700 to F799 (DONE, folded 21:50: never start it again) |
+| 4 | DP2 | design walkthroughs DS-022 to DS-041 (running: its checkpoints are folded as they arrive) |
+| 5 | S9 | where the eight new blocks came from: origins read, Fact rows F600 to F699 (DONE, folded 21:50: never start it again) |
+| 6 | D2 | napkin drills DR-079 to DR-099, mainly for the eight new blocks (DONE, folded 21:50: never start it again) |
+| 7 | W7 | problems, designs, outages and drills placed on the eight new blocks (DONE, folded 21:50: never start it again) |
+| 8 | P1 | Fact rows and sourced Stories wired into the pages of layers 1 to 3 (S8 and S9 are done: it may start) (DONE, folded 21:50: never start it again) |
+| 9 | P2 | the same for layers 4 and 5 (S8 and S9 are done: it may start) |
+| 10 | P3 | the same for layers 6 to 8 (S8 and S9 are done: it may start) |
+| 11 | DP3 | design walkthroughs DS-042 to DS-061 (running: its checkpoints are folded as they arrive) |
+| 12 | DP4 | design walkthroughs DS-062 to DS-081 (running: its checkpoints are folded as they arrive) |
+| 13 | DP5 | design walkthroughs DS-082 to DS-100 (running: its checkpoints are folded as they arrive) |
+| 14 | P4 | second pass on layers 1 to 3 with the new Fact rows F600 to F737 and the stories of the three new pages |
+| 15 | A1 | number audit of the block pages of layers 1 to 3 (waits for P4) |
+| 16 | A2 | number audit of the block pages of layers 4 and 5 (waits for P2) |
+| 17 | A3 | number audit of the block pages of layers 6 to 8 (waits for P3) |
 
-Already done and folded on `atlas-2-0` (never start these): S1, S2, S3, S4, S5, S6, R1, W1, W2, W3, W4, W5, W6, Q1, T1, T2, T3, T4, D1, E1, S7.
+Already done and folded on `atlas-2-0` (never start these): S1, S2, S3, S4, S5, S6, R1, W1, W2, W3, W4, W5, W6, Q1, T1, T2, T3, T4, D1, E1, S7, T5, S8, S9, D2, W7, P1 (folded 21:50).
 
 Algorithm Atlas seats. Prompt, with LANE and TASK replaced (the board has the full text of the job):
 
@@ -80,6 +90,7 @@ Mix: of the 7 running sessions, start the first 4 open AWS seats and the first 3
 
 ## Messages from the lead (newest first)
 
+- Mon 2026-12-21 21:55 CST · to all: the lead folded T5, S8, S9, D2, W7 and P1 (checked, 0 errors): `done`, so P2 and P3 may start. 37 design pages are on `atlas-2-0`; DP1 to DP5 keep pushing checkpoints. The owner read the credit at 21:53: $434 used, about $66 left. New credit rule above; the order of value is DP1 to DP5, then P2 and P3, then P4 and A1 to A3. `finish` now stamps seconds in report names.
 - Mon 2026-12-21 21:39 CST · to all: the seat list has 13 AWS seats now and a new order. DP1 to DP5 are design walkthroughs (20 designs each; the model page, the checker rules and the template are on `atlas-2-0`: run `git fetch origin` first). P1 to P3 wait until S8 and S9 are `done` on the board. At 21:39 none of seats 1 to 10 had a branch on GitHub: start the first free seats in list order (T5, DP1, S8, DP2, S9, D2, W7 ...) until seven sessions are running in all; the two algorithm lanes r2 and r3 count among the seven while they run. The lead reads new branches every 15 to 20 minutes.
 
 - Mon 2026-12-21 21:29 CST · to all: S7 is folded and `done`. The seat list above has had eight new seats since 21:26 (T5, D2, W7, S9, S8, P1, P2, P3): if your last read of this file showed none, read it again now. The lead reads new branches every 15 minutes.

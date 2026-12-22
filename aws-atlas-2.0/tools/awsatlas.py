@@ -1,4 +1,4 @@
-# V4 · 2026-12-21 18:59 CST
+# V5 · 2026-12-21 21:53 CST
 """AWS Atlas command line. Run from inside aws-atlas-2.0 with: python3 -I tools/awsatlas.py COMMAND
 
   check            validate every data file (must print CHECK PASSED)
@@ -224,7 +224,7 @@ def cmd_finish(key):
     buf = io.StringIO()
     with contextlib.redirect_stdout(buf):
         cmd_status()
-    stamp = d.now().strftime('%Y%m%d-%H%M')
+    stamp = d.now().strftime('%Y%m%d-%H%M%S')
     rep = d.ROOT / 'duet' / 'reports' / ('%s-%s.md' % (key, stamp))
     rep.write_text('<!-- %s -->\n# Report: job %s\n\nBranch `%s`, finished %s.\n\n## Where things stand\n\n```\n%s```\n\n## Doubts\n\n%s\n' % (
         d.stamp_text(1), key, cur, d.now().strftime('%Y-%m-%d %H:%M CST'), buf.getvalue(), unsure.read_text(encoding='utf-8').strip()), encoding='utf-8')

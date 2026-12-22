@@ -2111,5 +2111,218 @@ public class Layer4Referee {
     }
     static void p1621() { for (int n = 2; n <= 30; n++) for (int k = 1; k < n; k += (n < 10 ? 1 : 3)) same(seg1621(n, 0, k, new HashMap<>()), Layer4Problems.lc1621NumberOfSetsOfKNonOverlappingLineSegments(n, k), n, k); }
 
+    // ---- problems 1622 to 2831 (chunk 9)
+    // 1622 Fancy Sequence: a plain list where every add and multiply touches each value
+    static void p1622() {
+        final long P = 1_000_000_007L;
+        for (int t = 0; t < 150; t++) {
+            Layer4Problems.lc1622Fancy o = new Layer4Problems.lc1622Fancy(); List<Long> l = new ArrayList<>(); List<String> ops = new ArrayList<>();
+            for (int s = 0; s < 40; s++) {
+                int op = ri(0, 3);
+                if (op == 0) { int v = ri(1, 100); l.add((long) v); o.append(v); ops.add("append " + v); }
+                else if (op == 1) { int v = ri(1, 100); for (int i = 0; i < l.size(); i++) l.set(i, (l.get(i) + v) % P); o.addAll(v); ops.add("addAll " + v); }
+                else if (op == 2) { int v = ri(1, 100); for (int i = 0; i < l.size(); i++) l.set(i, l.get(i) * v % P); o.multAll(v); ops.add("multAll " + v); }
+                else { int i = ri(0, l.size() + 1); same(i < l.size() ? l.get(i) : -1L, o.getIndex(i), ops, "get", i); }
+            }
+        }
+    }
+    // 1625 Smallest String After Operations: every reachable rotation with every number of additions on odd places (and on even places when b is odd)
+    static void p1625() {
+        for (int t = 0; t < 300; t++) {
+            int n = 2 * ri(1, 4); String s = rs(n, "0123456789"); int a = ri(1, 9), b = ri(1, n - 1); String best = null;
+            Set<Integer> rots = new HashSet<>(); int r = 0; do { rots.add(r); r = (r + b) % n; } while (r != 0);
+            for (int rot : rots) for (int x = 0; x < 10; x++) for (int y = 0; y < (b % 2 == 1 ? 10 : 1); y++) {
+                String u = s.substring(n - rot) + s.substring(0, n - rot); char[] c = u.toCharArray();
+                for (int i = 0; i < n; i++) c[i] = (char) ('0' + (c[i] - '0' + (i % 2 == 1 ? x : y) * a) % 10);
+                String v = new String(c); if (best == null || v.compareTo(best) < 0) best = v;
+            }
+            same(best, Layer4Problems.lc1625LexicographicallySmallestStringAfterApplyingOperations(s, a, b), s, a, b);
+        }
+    }
+    // 1641 Count Sorted Vowel Strings: count non-decreasing words by recursion on the last vowel
+    static long vow1641(int n, int last) { if (n == 0) return 1; long c = 0; for (int v = last; v < 5; v++) c += vow1641(n - 1, v); return c; }
+    static void p1641() { for (int n = 1; n <= 18; n++) same(vow1641(n, 0), Layer4Problems.lc1641CountSortedVowelStrings(n), n); }
+    // 1643 Kth Smallest Instructions: list every arrangement of the moves in order
+    static void gen1643(int h, int v, String cur, List<String> out) { if (h == 0 && v == 0) { out.add(cur); return; } if (h > 0) gen1643(h - 1, v, cur + "H", out); if (v > 0) gen1643(h, v - 1, cur + "V", out); }
+    static void p1643() { for (int t = 0; t < 200; t++) { int down = ri(1, 6), right = ri(1, 6); List<String> all = new ArrayList<>(); gen1643(right, down, "", all); int k = ri(1, all.size()); same(all.get(k - 1), Layer4Problems.lc1643KthSmallestInstructions(new int[]{down, right}, k), down, right, k); } }
+    // 1726 Tuple with Same Product: every ordered four places, all different
+    static void p1726() {
+        for (int t = 0; t < 200; t++) {
+            int[] a = distinct(ri(1, 10), 1, t % 2 == 0 ? 12 : 30); long e = 0; int n = a.length;
+            for (int i = 0; i < n; i++) for (int j = 0; j < n; j++) for (int k = 0; k < n; k++) for (int l = 0; l < n; l++) if (i != j && i != k && i != l && j != k && j != l && k != l && a[i] * a[j] == a[k] * a[l]) e++;
+            same(e, Layer4Problems.lc1726TupleWithSameProduct(copy(a)), a);
+        }
+    }
+    // 1738 Kth Largest XOR Coordinate Value: xor each top-left box cell by cell, sort
+    static void p1738() {
+        for (int t = 0; t < 300; t++) {
+            int R = ri(1, 5), C = ri(1, 5); int[][] m = grid(R, C, 0, t % 2 == 0 ? 3 : 1000000); List<Integer> v = new ArrayList<>();
+            for (int r = 0; r < R; r++) for (int c = 0; c < C; c++) { int x = 0; for (int i = 0; i <= r; i++) for (int j = 0; j <= c; j++) x ^= m[i][j]; v.add(x); }
+            v.sort(Collections.reverseOrder()); int k = ri(1, v.size());
+            same(v.get(k - 1), Layer4Problems.lc1738FindKthLargestXorCoordinateValue(copy(m), k), m, k);
+        }
+    }
+    // 1854 Maximum Population Year: count the living in every year
+    static void p1854() { for (int t = 0; t < 300; t++) { int[][] lg = new int[ri(1, 10)][]; for (int i = 0; i < lg.length; i++) { int b = ri(1950, 2049); lg[i] = new int[]{b, ri(b + 1, 2050)}; } int by = 1950, bc = -1; for (int y = 1950; y <= 2050; y++) { int c = 0; for (int[] x : lg) if (x[0] <= y && y < x[1]) c++; if (c > bc) { bc = c; by = y; } } same(by, Layer4Problems.lc1854MaximumPopulationYear(copy(lg)), (Object) lg); } }
+    // 1893 All Integers in a Range Covered: test each number against each interval
+    static void p1893() { for (int t = 0; t < 400; t++) { int[][] r = new int[ri(1, 5)][]; for (int i = 0; i < r.length; i++) { int a = ri(1, 50); r[i] = new int[]{a, ri(a, 50)}; } int l = ri(1, 50), h = ri(l, 50); boolean e = true; for (int x = l; x <= h; x++) { boolean c = false; for (int[] y : r) if (y[0] <= x && x <= y[1]) c = true; if (!c) e = false; } same(e, Layer4Problems.lc1893CheckIfAllTheIntegersInARangeAreCovered(copy(r), l, h), r, l, h); } }
+    // 1931 Painting a Grid With Three Colours: colour cell by cell with backtracking and count
+    static long paint1931(int[][] g, int i, int m, int n) { if (i == m * n) return 1; int r = i / n, c = i % n; long s = 0; for (int x = 0; x < 3; x++) { if (r > 0 && g[r - 1][c] == x) continue; if (c > 0 && g[r][c - 1] == x) continue; g[r][c] = x; s += paint1931(g, i + 1, m, n); } g[r][c] = -1; return s % 1_000_000_007L; }
+    static void p1931() { for (int m = 1; m <= 5; m++) for (int n = 1; m * n <= 12; n++) same(paint1931(new int[m][n], 0, m, n), Layer4Problems.lc1931PaintingAGridWithThreeDifferentColors(m, n), m, n); }
+    // 1943 Describe the Painting: the set of colours over each unit, pieces cut where the set changes
+    static void p1943() {
+        for (int t = 0; t < 300; t++) {
+            int k = ri(1, 6); int[][] seg = new int[k][]; int[] col = distinct(k, 1, 30); for (int i = 0; i < k; i++) { int a = ri(1, 12); seg[i] = new int[]{a, ri(a + 1, 14), col[i]}; }
+            List<List<Long>> e = new ArrayList<>(); Set<Integer> prev = null; int start = 0;
+            for (int x = 1; x <= 14; x++) {
+                Set<Integer> cur = new TreeSet<>(); if (x < 14) for (int[] s : seg) if (s[0] <= x && x < s[1]) cur.add(s[2]);
+                if (prev != null && !cur.equals(prev)) { if (!prev.isEmpty()) { long sum = 0; for (int c : prev) sum += c; e.add(Arrays.asList((long) start, (long) x, sum)); } start = x; }
+                if (prev == null) start = x; prev = cur;
+            }
+            List<List<Long>> g = new ArrayList<>(); for (long[] p : Layer4Problems.lc1943DescribeThePainting(copy(seg))) g.add(Arrays.asList(p[0], p[1], p[2]));
+            same(e, g, (Object) seg);
+        }
+    }
+    // 1948 Delete Duplicate Folders: compare every two folders' contents by recursion, delete the ones with a twin, list what stays
+    static class F1948 { TreeMap<String, F1948> kids = new TreeMap<>(); }
+    static boolean same1948(F1948 a, F1948 b) { if (!a.kids.keySet().equals(b.kids.keySet())) return false; for (String k : a.kids.keySet()) if (!same1948(a.kids.get(k), b.kids.get(k))) return false; return true; }
+    static void all1948(F1948 f, List<F1948> out) { for (F1948 k : f.kids.values()) { out.add(k); all1948(k, out); } }
+    static void kept1948(F1948 f, Set<F1948> gone, String path, List<String> out) { for (Map.Entry<String, F1948> e : f.kids.entrySet()) { if (gone.contains(e.getValue())) continue; String p = path + "/" + e.getKey(); out.add(p); kept1948(e.getValue(), gone, p, out); } }
+    static void p1948() {
+        for (int t = 0; t < 300; t++) {
+            F1948 root = new F1948(); List<List<String>> paths = new ArrayList<>(); Set<String> have = new HashSet<>();
+            for (int i = ri(1, 10); i > 0; i--) { List<String> p = new ArrayList<>(); for (int d = ri(1, 3); d > 0; d--) p.add(rs(1, "abc")); for (int j = 1; j <= p.size(); j++) { List<String> pre = new ArrayList<>(p.subList(0, j)); if (have.add(pre.toString())) paths.add(pre); } }
+            for (List<String> p : paths) { F1948 f = root; for (String nm : p) f = f.kids.computeIfAbsent(nm, x -> new F1948()); }
+            List<F1948> all = new ArrayList<>(); all1948(root, all); Set<F1948> gone = Collections.newSetFromMap(new IdentityHashMap<>());
+            for (F1948 a : all) for (F1948 b : all) if (a != b && !a.kids.isEmpty() && same1948(a, b)) gone.add(a);
+            List<String> e = new ArrayList<>(); kept1948(root, gone, "", e); Collections.sort(e);
+            List<String> g = new ArrayList<>(); for (List<String> p : Layer4Problems.lc1948DeleteDuplicateFoldersInSystem(paths)) g.add("/" + String.join("/", p)); Collections.sort(g);
+            same(e, g, paths);
+        }
+    }
+    // 2003 Smallest Missing Genetic Value: gather each subtree's values and count up from 1
+    static void p2003() {
+        for (int t = 0; t < 300; t++) {
+            int n = ri(1, 12); int[] par = new int[n]; par[0] = -1; for (int i = 1; i < n; i++) par[i] = ri(0, i - 1); int[] v = distinct(n, 1, t % 2 == 0 ? n + 1 : 2 * n); int[] e = new int[n];
+            for (int x = 0; x < n; x++) { Set<Integer> s = new HashSet<>(); for (int y = 0; y < n; y++) { int z = y; while (z != -1 && z != x) z = par[z]; if (z == x) s.add(v[y]); } int m = 1; while (s.contains(m)) m++; e[x] = m; }
+            same(e, Layer4Problems.lc2003SmallestMissingGeneticValueInEachSubtree(copy(par), copy(v)), par, v);
+        }
+    }
+    // 2016 Maximum Difference Between Increasing Elements: every pair
+    static void p2016() { for (int t = 0; t < 400; t++) { int[] a = ia(ri(2, 12), 1, t % 2 == 0 ? 5 : 1000000000); long e = -1; for (int i = 0; i < a.length; i++) for (int j = i + 1; j < a.length; j++) if (a[j] > a[i]) e = Math.max(e, a[j] - a[i]); same(e, Layer4Problems.lc2016MaximumDifferenceBetweenIncreasingElements(copy(a)), a); } }
+    // 2053 Kth Distinct String: count each text by a scan, walk in order
+    static void p2053() { for (int t = 0; t < 400; t++) { String[] a = rsa(ri(1, 10), 1, 2, "ab"); int k = ri(1, 5); String e = ""; int c = 0; for (String x : a) { int f = 0; for (String y : a) if (y.equals(x)) f++; if (f == 1 && ++c == k) { e = x; break; } } same(e, Layer4Problems.lc2053KthDistinctStringInAnArray(copy(a), k), a, k); } }
+    // 2065 Maximum Path Quality: a search over states (node, nodes visited, time used); a state at node 0 scores its visited values
+    static void p2065() {
+        for (int t = 0; t < 300; t++) {
+            int n = ri(1, 5); List<int[]> el = new ArrayList<>(); Set<Long> used = new HashSet<>();
+            for (int k = ri(0, n * (n - 1) / 2); k > 0; k--) { int u = ri(0, n - 1), v = ri(0, n - 1); if (u == v) continue; int a = Math.min(u, v), b = Math.max(u, v); if (!used.add((long) a * 10 + b)) continue; el.add(new int[]{a, b, ri(1, 5)}); }
+            int[][] e = el.toArray(new int[0][]); int[] val = ia(n, 0, 20); int maxT = ri(1, 14);
+            Set<Long> seen = new HashSet<>(); ArrayDeque<int[]> q = new ArrayDeque<>(); q.add(new int[]{0, 1, 0}); seen.add(0L * 1000 + 1 * 20); long best = val[0];
+            while (!q.isEmpty()) {
+                int[] s = q.poll(); if (s[0] == 0) { long qv = 0; for (int i = 0; i < n; i++) if ((s[1] >> i & 1) == 1) qv += val[i]; best = Math.max(best, qv); }
+                for (int[] x : e) for (int d = 0; d < 2; d++) if (x[d] == s[0] && s[2] + x[2] <= maxT) { int w = x[1 - d], m = s[1] | (1 << w), tm = s[2] + x[2]; long key = ((long) w * 100 + m) * 100 + tm; if (seen.add(key)) q.add(new int[]{w, m, tm}); }
+            }
+            same(best, Layer4Problems.lc2065MaximumPathQualityOfAGraph(copy(val), copy(e), maxT), val, e, maxT);
+        }
+    }
+    // 2080 Range Frequency Queries: count in the stretch on each query
+    static void p2080() { for (int t = 0; t < 150; t++) { int[] a = ia(ri(1, 15), 1, 5); Layer4Problems.lc2080RangeFreqQuery o = new Layer4Problems.lc2080RangeFreqQuery(a.clone()); for (int s = 0; s < 20; s++) { int l = ri(0, a.length - 1), r = ri(l, a.length - 1), v = ri(1, 6); long e = 0; for (int i = l; i <= r; i++) if (a[i] == v) e++; same(e, o.query(l, r, v), a, l, r, v); } } }
+    // 2101 Detonate the Maximum Bombs: from each bomb, spread blasts until nothing new goes off
+    static void p2101() {
+        for (int t = 0; t < 300; t++) {
+            int n = ri(1, 10); int[][] b = new int[n][]; for (int i = 0; i < n; i++) b[i] = new int[]{ri(-10, 10), ri(-10, 10), ri(1, 8)}; int best = 0;
+            for (int s = 0; s < n; s++) { boolean[] on = new boolean[n]; on[s] = true; boolean ch = true; while (ch) { ch = false; for (int i = 0; i < n; i++) if (on[i]) for (int j = 0; j < n; j++) if (!on[j]) { long dx = b[i][0] - b[j][0], dy = b[i][1] - b[j][1]; if (dx * dx + dy * dy <= (long) b[i][2] * b[i][2]) { on[j] = true; ch = true; } } } int c = 0; for (boolean x : on) if (x) c++; best = Math.max(best, c); }
+            same(best, Layer4Problems.lc2101DetonateTheMaximumBombs(copy(b)), (Object) b);
+        }
+    }
+    // 2165 Smallest Rearranged Number: every ordering of the digits, no leading zero
+    static void p2165() {
+        for (int t = 0; t < 200; t++) {
+            long num = t % 10 == 0 ? 0 : rl(-9999999, 9999999); String ds = String.valueOf(Math.abs(num)); int[] d = new int[ds.length()]; for (int i = 0; i < d.length; i++) d[i] = ds.charAt(i) - '0';
+            long best = num >= 0 ? Long.MAX_VALUE : Long.MAX_VALUE;
+            for (List<Integer> p : allPerms(d)) { if (p.size() > 1 && p.get(0) == 0) continue; long v = 0; for (int x : p) v = v * 10 + x; if (num < 0) v = -v; best = Math.min(best, v); }
+            same(best, Layer4Problems.lc2165SmallestValueOfTheRearrangedNumber(num), num);
+        }
+    }
+    // 2221 Triangular Sum: the last value is the row weighted by a Pascal row taken mod 10
+    static void p2221() {
+        for (int t = 0; t < 400; t++) {
+            int[] a = ia(ri(1, 30), 0, 9); int n = a.length; int[] pas = new int[n]; pas[0] = 1;
+            for (int r = 1; r < n; r++) for (int i = r; i > 0; i--) pas[i] = (pas[i] + pas[i - 1]) % 10;
+            int e = 0; for (int i = 0; i < n; i++) e = (e + pas[i] * a[i]) % 10;
+            same(e, Layer4Problems.lc2221FindTriangularSumOfAnArray(copy(a)), a);
+        }
+    }
+    // 2231 Largest Number After Parity Swaps: a search over every number reachable by swapping same-parity digits
+    static void p2231() {
+        for (int t = 0; t < 300; t++) {
+            int num = ri(1, 9999999); String s = String.valueOf(num); Set<String> seen = new HashSet<>(); ArrayDeque<String> q = new ArrayDeque<>(); q.add(s); seen.add(s); long best = num;
+            while (!q.isEmpty()) { String u = q.poll(); best = Math.max(best, Long.parseLong(u)); for (int i = 0; i < u.length(); i++) for (int j = i + 1; j < u.length(); j++) if ((u.charAt(i) - u.charAt(j)) % 2 == 0) { char[] c = u.toCharArray(); char x = c[i]; c[i] = c[j]; c[j] = x; String w = new String(c); if (seen.add(w)) q.add(w); } }
+            same(best, Layer4Problems.lc2231LargestNumberAfterDigitSwapsByParity(num), num);
+        }
+    }
+    // 2360 Longest Cycle in a Graph: from each node, follow the arrows n steps and see whether it comes back
+    static void p2360() {
+        for (int t = 0; t < 400; t++) {
+            int n = ri(2, 12); int[] e = new int[n]; for (int i = 0; i < n; i++) { e[i] = ri(-1, n - 1); if (e[i] == i) e[i] = -1; } long best = -1;
+            for (int s = 0; s < n; s++) { int v = e[s]; for (int k = 1; k <= n && v != -1; k++) { if (v == s) { best = Math.max(best, k); break; } v = e[v]; } }
+            same(best, Layer4Problems.lc2360LongestCycleInAGraph(copy(e)), e);
+        }
+    }
+    // 2381 Shifting Letters II: apply each shift letter by letter
+    static void p2381() { for (int t = 0; t < 300; t++) { String s = rs(ri(1, 12), "abyz"); int[][] sh = new int[ri(1, 8)][]; char[] c = s.toCharArray(); for (int i = 0; i < sh.length; i++) { int l = ri(0, s.length() - 1), r = ri(l, s.length() - 1), d = ri(0, 1); sh[i] = new int[]{l, r, d}; for (int j = l; j <= r; j++) c[j] = (char) ('a' + Math.floorMod(c[j] - 'a' + (d == 1 ? 1 : -1), 26)); } same(new String(c), Layer4Problems.lc2381ShiftingLettersII(s, copy(sh)), s, sh); } }
+    // 2400 Ways to Reach a Position After k Steps: a walk table, step by step
+    static void p2400() {
+        for (int t = 0; t < 300; t++) {
+            int a = ri(1, 30), b = ri(1, 30), k = ri(1, t % 3 == 0 ? 200 : 30); int off = 300; long[] w = new long[2 * off + 1]; w[a + off] = 1;
+            for (int s = 0; s < k; s++) { long[] nx = new long[w.length]; for (int i = 1; i + 1 < w.length; i++) if (w[i] != 0) { nx[i - 1] = (nx[i - 1] + w[i]) % 1_000_000_007L; nx[i + 1] = (nx[i + 1] + w[i]) % 1_000_000_007L; } w = nx; }
+            same(w[b + off], Layer4Problems.lc2400NumberOfWaysToReachAPositionAfterExactlyKSteps(a, b, k), a, b, k);
+        }
+    }
+    // 2401 Longest Nice Subarray: every stretch, every pair inside tested for a shared bit
+    static void p2401() { for (int t = 0; t < 400; t++) { int[] a = ia(ri(1, 12), 1, t % 2 == 0 ? 16 : 1000000000); int e = 0; for (int i = 0; i < a.length; i++) for (int j = i; j < a.length; j++) { boolean ok = true; for (int x = i; x <= j; x++) for (int y = x + 1; y <= j; y++) if ((a[x] & a[y]) != 0) ok = false; if (ok) e = Math.max(e, j - i + 1); } same(e, Layer4Problems.lc2401LongestNiceSubarray(copy(a)), a); } }
+    // 2426 Pairs Satisfying Inequality: every pair
+    static void p2426() { for (int t = 0; t < 400; t++) { int n = ri(2, 12); int[] a = ia(n, -10000, 10000), b = ia(n, -10000, 10000); if (t % 2 == 0) { a = ia(n, -3, 3); b = ia(n, -3, 3); } int d = ri(-10000, 10000); if (t % 2 == 0) d = ri(-3, 3); long e = 0; for (int i = 0; i < n; i++) for (int j = i + 1; j < n; j++) if (a[i] - a[j] <= b[i] - b[j] + d) e++; same(e, Layer4Problems.lc2426NumberOfPairsSatisfyingInequality(copy(a), copy(b), d), a, b, d); } }
+    // 2509 Cycle Length Queries: list each node's ancestors by halving and meet them
+    static void p2509() {
+        for (int t = 0; t < 200; t++) {
+            int n = ri(2, 30); int top = (1 << n) - 1; int[][] q = new int[ri(1, 6)][]; int[] e = new int[q.length];
+            for (int i = 0; i < q.length; i++) { int a = ri(1, Math.min(top, 1000000)), b = ri(1, Math.min(top, 1000000)); if (a == b) b = a == 1 ? 2 : a - 1; q[i] = new int[]{a, b}; List<Integer> pa = new ArrayList<>(); for (int x = a; x >= 1; x /= 2) pa.add(x); int steps = 0, x = b; while (!pa.contains(x)) { x /= 2; steps++; } e[i] = steps + pa.indexOf(x) + 1; }
+            same(e, Layer4Problems.lc2509CycleLengthQueriesInATree(n, copy(q)), n, q);
+        }
+    }
+    // 2516 Take K of Each Character: every count from the left with every count from the right
+    static void p2516() {
+        for (int t = 0; t < 400; t++) {
+            String s = rs(ri(1, 14), "abc"); int k = ri(0, 3), n = s.length(), e = -1;
+            for (int i = 0; i <= n; i++) for (int j = 0; i + j <= n; j++) { int[] c = new int[3]; for (int p = 0; p < i; p++) c[s.charAt(p) - 'a']++; for (int p = n - j; p < n; p++) c[s.charAt(p) - 'a']++; if (c[0] >= k && c[1] >= k && c[2] >= k && (e < 0 || i + j < e)) e = i + j; }
+            same(e, Layer4Problems.lc2516TakeKOfEachCharacterFromLeftAndRight(s, k), s, k);
+        }
+    }
+    // 2536 Increment Submatrices by One: add each rectangle cell by cell
+    static void p2536() { for (int t = 0; t < 300; t++) { int n = ri(1, 8); int[][] q = new int[ri(1, 6)][]; int[][] e = new int[n][n]; for (int i = 0; i < q.length; i++) { int r1 = ri(0, n - 1), r2 = ri(r1, n - 1), c1 = ri(0, n - 1), c2 = ri(c1, n - 1); q[i] = new int[]{r1, c1, r2, c2}; for (int r = r1; r <= r2; r++) for (int c = c1; c <= c2; c++) e[r][c]++; } same(e, Layer4Problems.lc2536IncrementSubmatricesByOne(n, copy(q)), n, q); } }
+    // 2538 Max and Min Price Sum: for each root, the costliest path from it less the cheapest, which is the root alone
+    static long far2538(List<List<Integer>> adj, int v, int p, int[] price) { long b = 0; for (int w : adj.get(v)) if (w != p) b = Math.max(b, far2538(adj, w, v, price)); return price[v] + b; }
+    static void p2538() {
+        for (int t = 0; t < 300; t++) {
+            int n = ri(1, 12); int[][] e = treeEdges(n); int[] pr = ia(n, 1, 20); List<List<Integer>> adj = new ArrayList<>(); for (int i = 0; i < n; i++) adj.add(new ArrayList<>()); for (int[] x : e) { adj.get(x[0]).add(x[1]); adj.get(x[1]).add(x[0]); }
+            long best = 0; for (int r = 0; r < n; r++) best = Math.max(best, far2538(adj, r, -1, pr) - pr[r]);
+            same(best, Layer4Problems.lc2538DifferenceBetweenMaximumAndMinimumPriceSum(n, copy(e), copy(pr)), n, e, pr);
+        }
+    }
+    // 2607 Make K-Subarray Sums Equal: places joined by steps of k around the circle form groups; each group moves to its best member value
+    static void p2607() {
+        for (int t = 0; t < 400; t++) {
+            int n = ri(1, 12), k = ri(1, n); int[] a = ia(n, 1, 20); boolean[] seen = new boolean[n]; long e = 0;
+            for (int s = 0; s < n; s++) { if (seen[s]) continue; List<Integer> g = new ArrayList<>(); for (int i = s; !seen[i]; i = (i + k) % n) { seen[i] = true; g.add(a[i]); } long best = Long.MAX_VALUE; for (int v : g) { long c = 0; for (int x : g) c += Math.abs(x - v); best = Math.min(best, c); } e += best; }
+            same(e, Layer4Problems.lc2607MakeKSubarraySumsEqual(copy(a), k), a, k);
+        }
+    }
+    // 2744 Maximum Number of String Pairs: every pair of distinct two-letter words
+    static void p2744() { for (int t = 0; t < 400; t++) { Set<String> s = new LinkedHashSet<>(); int n = ri(1, 12); while (s.size() < n) s.add(rs(2, "abcd")); String[] w = s.toArray(new String[0]); int e = 0; for (int i = 0; i < w.length; i++) for (int j = i + 1; j < w.length; j++) if (w[i].equals(new StringBuilder(w[j]).reverse().toString())) e++; same(e, Layer4Problems.lc2744FindMaximumNumberOfStringPairs(copy(w)), (Object) w); } }
+    // 2831 Longest Equal Subarray: for every stretch and value, delete the others if there are at most k
+    static void p2831() { for (int t = 0; t < 400; t++) { int[] a = ia(ri(1, 14), 1, 3); int k = ri(0, 4), e = 0; for (int i = 0; i < a.length; i++) for (int j = i; j < a.length; j++) for (int v = 1; v <= 3; v++) { int c = 0; for (int x = i; x <= j; x++) if (a[x] == v) c++; if (j - i + 1 - c <= k) e = Math.max(e, c); } same(e, Layer4Problems.lc2831FindTheLongestEqualSubarray(list(a), k), a, k); } }
+
     // ==== END PROBLEMS
 }

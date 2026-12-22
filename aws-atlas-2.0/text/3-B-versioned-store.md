@@ -1,4 +1,4 @@
-<!-- V5 · 2026-12-21 23:00 CST -->
+<!-- V6 · 2026-12-22 13:12 CST -->
 # B-versioned-store · Versions read at a point in time
 
 Layer 3 · level 3 · lenses: rel · keep or derive: KEEP
@@ -13,9 +13,10 @@ A record store (B-record-store) keeps the latest value of each key and throws th
 
 **Rule.**
 - a write never replaces: it appends (key, version, value), with versions that only rise for that key
-- a read "as of v" finds the largest version ≤ v by binary search over the key's versions (LC-0981): ⌈log₂ 50⌉ = 6 steps for 50 versions
+- a read "as of v" finds the largest version ≤ v by binary search over the key's versions (LC-0981): ⌈log₂ 51⌉ = 6 steps for 50 versions (51 answers)
 - take versions from one counter or a snapshot number (LC-1146), not from machine clocks, which disagree (D03)
 - copies that apply the same versions in the same order hold the same history (D04)
+- a copy answers "as of v" right only if it has applied every version up to v, else it returns an older value (50 writes behind, 1,000 keys written evenly: 4.9 percent of latest reads are old; 51 percent if one key takes half the writes and reads)
 
 **Cost.** Storage grows with every write: 1,000,000 keys × 50 versions × 1 KB = 50 GB. A retention rule must say when old versions may go.
 
@@ -43,4 +44,4 @@ More drills: DR-063, DR-064.
 
 ## Referee
 
-D03Clocks runs processes whose clocks are offset and drift and checks that cause and effect is found from message order, not clock readings; that is why versions come from a counter here.
+D03Clocks checks that cause and effect is found from message order, not clock readings, so versions come from a counter. BkVersionedStore checks the as-of read, the rising rule and a lagging copy.

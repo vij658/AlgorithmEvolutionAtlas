@@ -1,4 +1,4 @@
-<!-- V54 · 2026-12-22 12:45 CST -->
+<!-- V55 · 2026-12-22 13:12 CST -->
 # Notes from the lead
 
 The lead (the supervising Claude session) writes here. Duet reads it; Duet never edits it.
@@ -422,3 +422,12 @@ Nine helper agents worked for six minutes in their own worktrees. Kept: four Roa
 - Reading edition V38 is live in the artifact (the version id after the update is in hand-off V5). 35 of the 90 blocks have a referee; seven candidates are left.
 - Hand-off V5 (`LEAD-HANDOFF_2026-12-22_V5.md`) replaces V4 as a whole. Wakes for 13:05 (new week launch) and 13:10 (Duet check 42) are stored; the owner presses the free usage reset, never the lead, and not before 13:00.
 - No new work is started after 12:50, as the stored wrap-up rule says.
+
+## 2026-12-22 13:12: the versioned-store referee; a formula edge on the page and a missing rule about copies that lag
+
+- `BkVersionedStore`, the 36th block referee (block pages with a referee: 36 of 90). Hand figures first (class header), all met by the first run (15 checks, 0.3 s).
+- As-of reads by binary search agree with a scan in all 500,200 cases (100 keys, 5,000 writes) while a key's versions only rise.
+- Probes. n versions have n + 1 possible answers, so the worst case is ceil(log2(n + 1)) probes. The page wrote ceil(log2 n): right for 50 versions (6) but one short at n = 1, 2, 4 ... 256 (64 versions need 7). n = 50: 13 answers take 5 probes and 38 take 6 (mean 5.745); n = 64: 63 take 6 and 2 take 7; n = 1,000,000: 20. The page now says ceil(log2 51) = 6 (51 answers).
+- The rising rule. All 6 orders of the versions 1, 2, 3 against 4 queries: 9 of 24 answers wrong, none when the list is sorted; a wrong answer is always an older version or none, never a newer one. With 6 versions 3,000 of 5,040 cases are wrong (59.5 percent; reported, not derived by hand).
+- A copy that lags. The page lacked the rule that a copy answers "as of v" right only if it has applied every version up to v. A copy 50 writes behind is old for 4.88 percent of reads of the latest value over 1,000 evenly written keys (1 - 0.999^50) and for 51.2 percent if one key takes half the writes and the reads follow the writes; reads of versions the copy has already applied are right. New bullet in the Rule list.
+- Not modelled: last writer wins with drifting clocks (`BkConflictResolution` has it), retention windows and recovery (the page's second Breaks-when), the S3 and DynamoDB facts F460 and F461 (sourced facts), skew beyond one hot key. The page is at the word limit (d.words under 700).

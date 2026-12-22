@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-21 20:46 CST -->
+<!-- V3 · 2026-12-21 20:51 CST -->
 # B-record-store · Record store on one machine
 
 Layer 1 · level 2 · lenses: perf · keep or derive: KEEP
@@ -21,7 +21,7 @@ Programs ask for one record by its key: user 4217, order 99120. A disk holds the
 
 **Breaks when.** One key gets a large share of the traffic: the index finds it quickly, but every request still lands on the same page of the same disk of the same machine. The other break is growth past one machine.
 
-**Unlocks.** B-secondary-index on layer 4 is a second index over the same records. B-hash-partition and B-range-partition split the records across machines when one is not enough, and B-read-replica adds copies.
+**Unlocks.** B-hash-partition and B-range-partition split the records across machines when one is not enough, and B-read-replica adds copies. B-cache-aside keeps the hot records in memory in front of it, and B-outbox writes a record and the message about it in one transaction. B-secondary-index on layer 4 is a second index over the same records, reached through the partitions.
 
 ## Logic, Fact and Story
 

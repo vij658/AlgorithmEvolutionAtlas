@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-21 20:46 CST -->
+<!-- V3 · 2026-12-21 20:51 CST -->
 # B-identity-permission · Identity and permission
 
 Layer 1 · level 1 · lenses: sec · keep or derive: KEEP
@@ -21,7 +21,7 @@ Many people and many programs touch one account. One program may read a bucket a
 
 **Breaks when.** You believe an allow in one place beats a deny in another, or you forget that more than one kind of statement can apply. The count shows why patterns are needed: 50 people × 200 actions × 1,000 resources is 10,000,000 combinations, and nobody reviews ten million lines.
 
-**Unlocks.** B-network-boundary on layer 2 adds a second wall, around where traffic may flow. The cost and safety reviews on layer 8 start from who is allowed to do what.
+**Unlocks.** B-least-privilege on layer 8 is the habit of granting no more than the job needs, and B-encryption-keys asks the same question about who may use a key. B-network-boundary on layer 2 adds a second wall, around where traffic may flow; it stands on the same two axioms rather than on this block. The cost and safety reviews on layer 8 start from who is allowed to do what.
 
 ## Logic, Fact and Story
 

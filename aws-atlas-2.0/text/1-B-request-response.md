@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 20:01 CST -->
+<!-- V2 · 2026-12-21 20:51 CST -->
 # B-request-response · Request and response
 
 Layer 1 · level 1 · lenses: perf · keep or derive: KEEP
@@ -21,7 +21,7 @@ One program on one machine needs something from another program on another machi
 
 **Breaks when.** The caller reads silence as "it did not happen". A call that usually takes 100 ms and takes 2.1 s one time in a hundred, with a deadline of 2 s and a blind retry, runs the work twice on 1 call in 100. For a payment that is a double charge.
 
-**Unlocks.** B-worker-pool stands on it. The plans for silence are B-timeout and B-retry-jitter on layer 6, and the idea that makes a retry safe is on layer 5 in B-idempotent-consumer.
+**Unlocks.** B-worker-pool stands on it, and so do B-load-balancer and B-dns on layer 2: a balancer routes requests, and a name lookup is itself a request and a response. The plans for silence are B-timeout and B-retry-jitter on layer 6, and the idea that makes a retry safe is on layer 5 in B-idempotent-consumer.
 
 ## Logic, Fact and Story
 

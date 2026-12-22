@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 20:01 CST -->
+<!-- V2 · 2026-12-21 20:51 CST -->
 # B-worker-pool · Worker pool
 
 Layer 1 · level 2 · lenses: perf · keep or derive: DERIVE
@@ -20,7 +20,7 @@ Requests arrive at 2,000 a second and each one holds a worker for 0.2 s. If ever
 
 **Breaks when.** The time per request grows because something behind the pool slows down. At 2,000 a second and 1 s per request the pool needs 2,000 workers. A pool of 400 absorbs 400 a second, and the line in front grows by 1,600 a second until something gives.
 
-**Unlocks.** B-queue on layer 5 is the line in front, written down as a block of its own. B-autoscaling on layer 2 changes the pool size as the rate changes, and B-backpressure and B-load-shedding say what to do when the line grows.
+**Unlocks.** B-stateless-fleet on layer 2 stands on it directly: a fleet is the pool repeated over many machines. B-bulkhead on layer 6 cuts one pool into separate parts. B-queue on layer 5 is the line in front, written down as a block of its own; B-autoscaling on layer 2 changes the pool size as the rate changes, and B-backpressure and B-load-shedding say what to do when the line grows.
 
 ## Logic, Fact and Story
 

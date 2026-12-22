@@ -1,9 +1,12 @@
+<!-- V1 · 2026-12-21 20:54 CST -->
 # AGENTS.md: instructions for Duet (and any agent) working on Atlas 2.0
 
 You are working in the `atlas-2.0/` folder of https://github.com/vij658/AlgorithmEvolutionAtlas, on the branch `atlas-2-0`. The repository is the memory; you hold one piece of work at a time; the tools count and check. This file is everything you need to run a Duet job. `CLAUDE.md` in this folder holds the shorter rules for ordinary sessions.
 
 <!-- BOARD -->
 ## 0. Board: orders from the lead (read this first)
+
+ORDERS: the owner no longer pastes prompts. Read `LEAD-ORDERS.md` at the repository root of `atlas-2-0` every 10 minutes (`git show origin/atlas-2-0:LEAD-ORDERS.md`): it lists the seats to start (Job 10 lanes r2 to r5 and Job 11 are open now), the credit rule, STOP and HOLD.
 
 The lead is the supervising Claude session. You work for the lead. Re-read this board every 10 minutes and act on the task it names. Updated 2026-12-15 08:49 UTC.
 

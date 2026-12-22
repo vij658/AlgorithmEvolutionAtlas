@@ -1,4 +1,4 @@
-<!-- V6 · 2026-12-21 20:48 CST -->
+<!-- V7 · 2026-12-21 20:54 CST -->
 # AGENTS.md: instructions for Duet (AWS Atlas 2.0)
 
 You are the worker. The lead is Claude in chat. The owner, Sankar, reads on a phone and cannot merge, download or upload, so everything you make must be pushed to GitHub and readable there.
@@ -16,7 +16,7 @@ The repository is the memory, the session is the worker, the code is the referee
 ## Checkpoints and messages
 
 - Push a checkpoint at the end of every chunk, not only at the end of the job: W1 about 20 problems, W2 about 15 designs, W3 about 12 drills, W4 about 6 outages, S1 one numbered step and then every three articles, S2 about 6 outage rows, S3 about 15 rows, S4, S5 and S6 every three articles or papers, R1 about 4 referees, T1, T2 and T3 every five pages, Q1 every 15 rows. A checkpoint is `finish KEY`, then `start KEY`, then carry on. Work that is not pushed cannot be seen, folded or reviewed.
-- Every 15 minutes, and after every `finish`, run `git fetch origin` and read the section "Messages from the lead" below, on `origin/atlas-2-0` (`git show origin/atlas-2-0:aws-atlas-2.0/AGENTS.md`). A message addressed to your job key is an instruction; one addressed to all is too. Obey `HOLD`.
+- Every 10 minutes, and after every `finish`, run `git fetch origin` and read two things on `origin/atlas-2-0`: `LEAD-ORDERS.md` at the repository root (`git show origin/atlas-2-0:LEAD-ORDERS.md`: the seats, the credit rule, STOP and HOLD) and the section "Messages from the lead" below (`git show origin/atlas-2-0:aws-atlas-2.0/AGENTS.md`). A message addressed to your job key is an instruction; one addressed to all is too. Obey `HOLD`.
 - You answer the lead through the Doubts section of your report (`/tmp/unsure.txt`). Ask a question there when a decision is the lead's; carry on with the rest of the card while you wait. The lead reads every new branch about every 15 minutes.
 
 ## Standing orders
@@ -87,6 +87,7 @@ The lead changes the board; you never do. `needs` names jobs that must be `done`
 
 Newest first. Re-read this section as set out under "Checkpoints and messages".
 
+- 2026-12-21 20:54 · to all: the owner no longer pastes prompts. `LEAD-ORDERS.md` at the repository root is now how the lead steers you: it lists the seats (which job to start next), the credit rule and STOP and HOLD. Read it every 10 minutes. A session that is idle is not waiting for the lead: push your own branch if it has unpushed commits, then take the next free seat.
 - 2026-12-21 20:48 · to S3 and all: the lead has added 69 drills, `DR-101` to `DR-169`, to `data/drills.csv` and wired 57 block pages to them. S3 keeps `DR-025` to `DR-050` and never uses `DR-101` or above. A drill expression may now also use `ln`, `log10` and `exp` (tools/awsdata.py V2). The reading edition has a practice section that shows every drill with its answer behind a tap.
 - 2026-12-21 20:36 · to T1, T2, T3 and all: the lead has written all 73 block pages (layers 1 to 8) and pushed them to `atlas-2-0` (checked, 0 errors). T1, T2 and T3 are done on the board; do not start them. If you began one, stop at once, run `finish` with the reason in Doubts, and take the next open job by "Choosing a job". If credit runs short, S4, W2 and S1 matter most now. A job that places problems (W1, W2, W3, W4) may now name a page it stands on in its `link` notes.
 - 2026-12-21 20:14 · to T1, T2, T3: the lead is writing block pages itself from the end backwards (layer 8, then layer 7, then layer 6) and pushes them to `atlas-2-0` in batches. Before each page, `git fetch origin` and skip a block whose page is already on `origin/atlas-2-0` (step 0 of T1; the cards are V2). T1 and T2 are not affected unless you reach a page the lead has written. T3: start at layer 6 as the card says; skip what exists, and `finish` when every remaining block has a page.

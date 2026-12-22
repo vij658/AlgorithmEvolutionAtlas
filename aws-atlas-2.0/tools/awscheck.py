@@ -1,4 +1,4 @@
-# V10 · 2026-12-22 10:17 CST
+# V11 · 2026-12-22 10:22 CST
 """The checks for the AWS Atlas data. run() prints every ERROR and WARN and returns the number of errors."""
 import datetime
 import math
@@ -853,6 +853,19 @@ def check_ladder(ax, blocks, facts, src):
                 warn('tools/awspics.py ' + k, 'the picture leaves out blocks that this rung adds: ' + ', '.join(res['left']))
             for lab in res['labels']:
                 own_text('tools/awspics.py ' + k, lab)
+        for fid, fr in fams.items():
+            if fid not in awspics.TYPES:
+                warn('families.csv ' + fid, 'tools/awspics.py draws no picture for this type')
+                continue
+            try:
+                res = awspics.type_picture(fid, cell(fr, 'name'), d.split_list(fr.get('blocks')), names)
+            except ValueError as e:
+                err('tools/awspics.py ' + fid, str(e))
+                continue
+            if res['stray']:
+                err('tools/awspics.py ' + fid, 'the picture tags blocks that this type does not list: ' + ', '.join(res['stray']))
+            for lab in res['labels']:
+                own_text('tools/awspics.py ' + fid, lab)
     # referee/INDEX-rungs.csv: which class recomputes the numbers of which rung (run: python3 -I tools/awsatlas.py referee)
     idx = d.load('../referee/INDEX-rungs.csv', optional=True) or []
     cols_ok('referee/INDEX-rungs.csv', idx, ['rung_id', 'class', 'checks', 'status'])

@@ -1,12 +1,12 @@
-# V1 · 2026-12-22 10:18 CST
-"""awspics.py: the small architecture pictures of chapter 2, one per rung, drawn as inline SVG for the reading edition.
+# V2 · 2026-12-22 10:22 CST
+"""awspics.py: the small architecture pictures of chapter 2, one per rung and one per architecture type, drawn as inline SVG for the reading edition.
 
 A picture is a tree of boxes (V stacks, H rows, Box groups, Node leaves) and a list of edges between ids. The layout is automatic and
 the output is plain SVG with class names; the page's style sheet colours it (light and dark). The pictures illustrate the rows of
 data/rungs.csv: a node can name the block it stands for, a tap on it opens that block, and the builder reports every block that a rung
 adds and its picture does not show. Nothing here is Atlas data and nothing here is an AWS fact: sizes and counts are the model's.
 
-  python3 -I tools/awspics.py          print, for every rung, the blocks its picture shows and the blocks it leaves out
+  python3 -I tools/awspics.py          print, for every rung, the blocks its picture shows and the blocks it leaves out, then one line per architecture type
 """
 import html
 import sys
@@ -332,6 +332,225 @@ def pic_11():
     return root, [('ob', 'sys', '..>'), ('cp', 'sys', '..>'), ('cv', 'sys', '..>'), ('gd', 'sys', '..>')]
 
 
+# ------------------------------------------------------------------------------------------------ the 24 architecture types
+# A type picture shows the shape of the design; the thick outline marks the part that defines the type. A tag may name only a block the type lists
+# in data/families.csv. Counts such as "3 copies" are examples, not data.
+
+def fam_01():
+    root = V(n('Client', 'client', 'c'),
+             Box('One machine', H(n('Database', 'data', 'd', block='B-record-store', w=96),
+                                  n('Program', 'app', 'p', block='B-request-response', w=96),
+                                  n('Files', 'store', 'f', block='B-block-storage', w=96)), id='m', new=True),
+             note('The client finds the machine by name', 'B-dns'))
+    return root, [('c', 'p'), ('p', 'd', '<->'), ('p', 'f', '<->')]
+
+
+def fam_02():
+    root = V(n('Client', 'client', 'c'),
+             n('Program machine', 'app', 'p'),
+             H(Box('Private: only the program reaches it', V(
+                 n('Database machine', 'data', 'd', block='B-network-boundary'),
+                 n('Backups', 'store', 'bk', block='B-backup-restore'), gap=18), id='pn', new=True),
+               n('Object store\n(photos)', 'store', 'o', block='B-object-storage')))
+    return root, [('c', 'p'), ('p', 'pn'), ('p', 'o'), ('d', 'bk')]
+
+
+def fam_03():
+    root = V(n('Client', 'client', 'c'),
+             n('Balancer', 'edge', 'lb', block='B-load-balancer'),
+             Box('Identical servers, nothing kept between requests', H(
+                 n('Program', 'app', 'a1'), n('Program', 'app', 'a2'), n('Program', 'app', 'a3')), id='fl', new=True, block='B-stateless-fleet'),
+             H(n('Database', 'data', 'd', w=90), n('Standby', 'data', 's', w=90)))
+    return root, [('c', 'lb'), ('lb', 'fl'), ('fl', 'd'), ('d', 's', '<..>')]
+
+
+def fam_04():
+    root = V(n('Program servers', 'app', 'pr', w=324),
+             H(n('Cache\n(repeat reads)', 'cache', 'ca', block='B-cache-aside', new=True, w=96),
+               n('Replicas\n(other reads)', 'data', 'r', block='B-read-replica', new=True, w=96),
+               n('Primary\n(all writes)', 'data', 'p', w=96)))
+    return root, [('pr', 'ca'), ('pr', 'r'), ('pr', 'p'), ('p', 'r', '..>')]
+
+
+def fam_05():
+    root = V(H(n('Client', 'client', 'c1', w=80), n('Client', 'client', 'c2', w=80), n('Client', 'client', 'c3', w=80)),
+             H(n('Edge cache', 'edge', 'e1', block='B-edge-cache', new=True, w=80), n('Edge cache', 'edge', 'e2', new=True, w=80),
+               n('Edge cache', 'edge', 'e3', new=True, w=80)),
+             n('Origin: program and object store', 'app', 'o', block='B-object-storage', w=250),
+             V(n('Caches near the users keep the popular bytes;', 'note'), n('the origin serves only what is missing', 'note'), gap=0))
+    return root, [('c1', 'e1'), ('c2', 'e2'), ('c3', 'e3'), ('e1', 'o', '..>'), ('e2', 'o', '..>'), ('e3', 'o', '..>')]
+
+
+def fam_06():
+    def zone(i):
+        return Box('Zone %d' % i, V(n('Program', 'app', 'a%d' % i, w=92), n('Database copy', 'data', 'd%d' % i, w=92), gap=8), id='z%d' % i, new=True,
+                   block='B-zone-spread' if i == 1 else None)
+    row = H(zone(1), zone(2), zone(3))
+    root = V(n('Balancer (spans the zones)', 'edge', 'lb', w=size(row)[0]), row,
+             note('Spare room in each zone: any one can be lost', 'B-capacity-floor'))
+    return root, [('lb', 'z1'), ('lb', 'z2'), ('lb', 'z3')]
+
+
+def fam_07():
+    def shard(i):
+        return Box('Shard %s' % i, n('Rows by key', 'data', 'r' + i, w=92), id='s' + i, new=True)
+    row = H(shard('1'), shard('2'), shard('N'))
+    root = V(n('Shard map\n(key to shard)', 'data', 'sm', block='B-shard-map', w=130),
+             n('Program servers', 'app', 'pr', w=size(row)[0]), row,
+             note('A function of the key (hash or range) places each row;\nshards share nothing', 'B-hash-partition'))
+    return root, [('sm', 'pr', '<..>'), ('pr', 's1'), ('pr', 's2'), ('pr', 'sN')]
+
+
+def fam_08():
+    def cell(i):
+        return Box('Cell %s' % i, V(n('Whole\nstack', 'app', 'a' + i, w=84), n('Own data', 'data', 'd' + i, w=84), gap=8), id='c' + i, new=True,
+                   block='B-cell' if i == '1' else None)
+    row = H(cell('1'), cell('2'), cell('N'))
+    root = V(n('Client', 'client', 'c'), n('Thin router (user to cell)', 'edge', 'rt', block='B-shard-map', w=size(row)[0]), row,
+             note('Each cell serves a fixed slice of the users', 'B-tenant-isolation'))
+    return root, [('c', 'rt'), ('rt', 'c1'), ('rt', 'c2'), ('rt', 'cN')]
+
+
+def fam_09():
+    root = V(n('Global routing', 'edge', 'gr', block='B-global-routing'),
+             H(Box('Region A: production', V(n('Full stack', 'app', 'a1', w=130), n('Data', 'data', 'd1', w=130), gap=10), id='r1'),
+               Box('Region B: standby', V(n('Nothing, a small core,\nor a scaled-down copy', 'app', 'a2', w=150), n('Copy of the data', 'data', 'd2', w=150), gap=10),
+                   id='r2', new=True, block='B-recovery-ladder')),
+             note('Which standby: set by the budget and the recovery targets', 'B-recovery-objectives'))
+    return root, [('gr', 'r1'), ('gr', 'r2', '..>'), ('d1', 'd2', '..>')]
+
+
+def fam_10():
+    def region(i, label):
+        return Box(label, V(n('Cells', 'app', 'a%d' % i, w=100), n('Writable data', 'data', 'd%d' % i, w=100), gap=10), id='r%d' % i, new=True,
+                   block='B-multi-region' if i == 1 else None)
+    root = V(n('Client', 'client', 'c'),
+             n('Global routing\n(nearest healthy Region)', 'edge', 'gr', block='B-global-routing'),
+             H(region(1, 'Region A'), region(2, 'Region B')),
+             note('If both take writes, a rule settles what clashed', 'B-conflict-resolution'))
+    return root, [('c', 'gr'), ('gr', 'r1'), ('gr', 'r2'), ('d1', 'd2', '<..>')]
+
+
+def fam_11():
+    root = V(Box('One program, built and released as a unit', H(
+                 n('Feed', 'app', 'm1', w=70), n('Posts', 'app', 'm2', w=70), n('Follows', 'app', 'm3', w=70), n('Photos', 'app', 'm4', w=70), gap=10),
+                 id='pg', new=True, block='B-request-response', also=('B-worker-pool',)),
+             n('Database', 'data', 'd', w=110),
+             note('The parts are modules inside the one program', 'B-thread-coordination'))
+    return root, [('pg', 'd')]
+
+
+def fam_12():
+    def svc(i, label):
+        return Box(label, V(n('Program', 'app', 'a' + i, w=84), n('Own data', 'data', 'd' + i, w=84), gap=8), id='s' + i, new=True)
+    root = V(n('Client', 'client', 'c'),
+             H(svc('1', 'Posts team'), svc('2', 'Feed team'), svc('3', 'Follows team'), gap=34),
+             note('Calls cross the network: deadlines, retries, breakers', 'B-timeout', 'B-retry-jitter', 'B-circuit-breaker'))
+    return root, [('c', 's2'), ('s1', 's2'), ('s2', 's3')]
+
+
+def fam_13():
+    root = V(n('Client', 'client', 'c'),
+             n('Managed gateway', 'edge', 'gw'),
+             Box('Short functions, scaled by the provider', H(
+                 n('Function', 'app', 'f1', w=70), n('Function', 'app', 'f2', w=70), n('Function', 'app', 'f3', w=70)), id='fn', new=True, block='B-stateless-fleet'),
+             H(n('Managed queue', 'queue', 'q', block='B-queue', w=110), n('Managed store', 'data', 's', w=110)),
+             note('Billed by use; every service has quotas', 'B-metered-bill', 'B-quota-throttle'))
+    return root, [('c', 'gw'), ('gw', 'fn'), ('fn', 'q'), ('fn', 's')]
+
+
+def fam_14():
+    root = V(n('Caller\n(waits for the reply)', 'client', 'a'),
+             n('Callee', 'app', 'b', block='B-request-response', new=True),
+             note('The request goes down, the reply comes back up;\nboth sides agree a message format and a deadline', 'B-serialization-framing', 'B-timeout'))
+    return root, [('a', 'b', '<->')]
+
+
+def fam_15():
+    workers = H(n('Worker', 'app', 'w1'), n('Worker', 'app', 'w2'), n('Worker', 'app', 'w3'))
+    root = V(n('Asker', 'client', 'a'),
+             n('Queue', 'queue', 'q', block='B-queue', new=True, w=size(workers)[0]),
+             workers,
+             note('Workers take items at their own pace and can be added\nwithout the asker knowing; a full queue pushes back', 'B-backpressure'))
+    return root, [('a', 'q'), ('q', 'w1'), ('q', 'w2'), ('q', 'w3')]
+
+
+def fam_16():
+    subs = H(n('Subscriber\n(own copy)', 'app', 's1', w=88), n('Subscriber\n(own copy)', 'app', 's2', w=88), n('Subscriber\n(own copy)', 'app', 's3', w=88))
+    root = V(n('Publisher', 'client', 'p'),
+             n('Topic', 'queue', 't', block='B-pub-sub', new=True, w=size(subs)[0]),
+             subs,
+             note('Each subscriber handles its copy in its own time', 'B-queue'))
+    return root, [('p', 't'), ('t', 's1'), ('t', 's2'), ('t', 's3')]
+
+
+def fam_17():
+    readers = H(n('Search index', 'data', 'r1', w=96), n('Cache', 'cache', 'r2', w=96), n('Report', 'data', 'r3', w=96))
+    root = V(n('Writers', 'client', 'w'),
+             n('Log: every change appended in order', 'queue', 'l', block='B-append-only-log', new=True, w=size(readers)[0]),
+             readers,
+             note('Replay the log to build, or rebuild, any of them', 'B-change-stream', 'B-ordering-keys'))
+    return root, [('w', 'l'), ('l', 'r1', '..>'), ('l', 'r2', '..>'), ('l', 'r3', '..>')]
+
+
+def fam_18():
+    root = V(n('Client', 'client', 'c'),
+             H(n('Write model\n(takes writes)', 'data', 'wm', block='B-fan-out-write', w=110), n('Queue', 'queue', 'q', block='B-queue', w=70),
+               n('Read model\n(answers reads)', 'data', 'rm', block='B-fan-out-read', new=True, w=110)))
+    return root, [('c', 'wm'), ('c', 'rm'), ('wm', 'q'), ('q', 'rm')]
+
+
+def fam_19():
+    root = V(Box('Batch: a fixed set in, a result out', H(
+                 n('Fixed set', 'store', 'b1', w=80), n('Job', 'app', 'b2', w=60, block='B-dependency-order'), n('Result', 'data', 'b3', w=80)), id='bt', new=True),
+             Box('Stream: an endless flow in small windows', H(
+                 n('Endless flow', 'queue', 's1', block='B-append-only-log', w=90), n('Windows,\nrunning totals', 'app', 's2', w=100),
+                 n('Live result', 'data', 's3', w=90)), id='st', new=True, block='B-queue'), gap=10)
+    return root, [('b1', 'b2'), ('b2', 'b3'), ('s1', 's2'), ('s2', 's3')]
+
+
+def fam_20():
+    followers = H(n('Follower\n(reads)', 'data', 'f1', block='B-read-replica', w=96), n('Follower\n(reads)', 'data', 'f2', w=96))
+    root = V(n('Clients', 'client', 'c'),
+             n('Leader\n(takes every write)', 'data', 'l', block='B-leader-election', new=True, w=130),
+             followers,
+             note('Writes reach the followers in order;\na follower takes over if the leader is lost', 'B-lease-fencing'))
+    return root, [('c', 'l'), ('l', 'f1', '..>'), ('l', 'f2', '..>')]
+
+
+def fam_21():
+    root = V(n('Client', 'client', 'c'),
+             H(n('Node A', 'data', 'a', w=80), n('Node B', 'data', 'b', w=80), n('Node C', 'data', 'cn', w=80)),
+             note('Example: 3 copies; a write waits for 2, a read asks 2.\n2 + 2 is more than 3, so a read meets the latest write', 'B-quorum-store'))
+    return root, [('c', 'a'), ('c', 'b'), ('c', 'cn')]
+
+
+def fam_22():
+    followers = H(n('Node 2', 'data', 'f2', w=64), n('Node 3', 'data', 'f3', w=64), n('Node 4', 'data', 'f4', w=64), n('Node 5', 'data', 'f5', w=64))
+    root = V(n('Node 1: leader', 'data', 'l', block='B-leader-election', new=True, w=130),
+             followers,
+             note('An odd number of nodes (here 5); a majority (3)\nagrees on each log entry; every node applies\nthe log in the same order', 'B-replicated-log', 'B-lease-fencing'))
+    return root, [('l', 'f2'), ('l', 'f3'), ('l', 'f4'), ('l', 'f5')]
+
+
+def fam_23():
+    def site(i, label):
+        return Box(label, V(n('Program', 'app', 'a' + i, w=84), n('Data', 'data', 'd' + i, w=84), gap=8), id='s' + i, new=True)
+    root = V(H(site('1', 'Site A'), site('2', 'Site B'), gap=70),
+             note('Each site takes writes and changes flow both ways;\na rule or a data type merges what clashed', 'B-conflict-resolution', 'B-versioned-store'))
+    return root, [('d1', 'd2', '<..>')]
+
+
+def fam_24():
+    root = V(H(n('Peer', 'app', 'p1', w=64), n('Peer', 'app', 'p2', w=64), n('Peer', 'app', 'p3', w=64), gap=34),
+             H(n('Peer', 'app', 'p4', w=64), n('Peer', 'app', 'p5', w=64), gap=70),
+             note('Each peer is client and server and holds\npieces of the data; a shared structure\ntells who holds what', 'B-consistent-hashing', 'B-hash-partition'))
+    return root, [('p1', 'p2', '<->'), ('p2', 'p3', '<->'), ('p1', 'p4', '<->'), ('p2', 'p4', '<->'), ('p2', 'p5', '<->'), ('p3', 'p5', '<->'), ('p4', 'p5', '<->')]
+
+
+TYPES = {'AF-%02d' % i: globals()['fam_%02d' % i] for i in range(1, 25)}
+
+
 PICS = {'AR-%02d' % i: globals()['pic_%02d' % i] for i in range(12)}
 
 
@@ -353,6 +572,21 @@ def picture(rid, title, adds, names):
     return {'svg': svg(rid, root, edges, '%s %s' % (rid, title), names), 'shown': shown, 'left': left, 'stray': stray, 'multi': multi, 'notes': has_notes(root), 'labels': all_labels(root)}
 
 
+def type_picture(fid, title, blocks, names):
+    """A dict {svg, stray, notes, labels} or None: the picture of an architecture type, the blocks it tags that the type does not list, whether it has
+    notes (ideas without a box) and the text it shows."""
+    fn = TYPES.get(fid)
+    if not fn:
+        return None
+    root, edges = fn()
+    _, anyb, _ = drawn_blocks(root)
+    bad = sorted(b for b in anyb if b not in names)
+    if bad:
+        raise ValueError('%s: the picture names blocks that do not exist: %s' % (fid, ', '.join(bad)))
+    return {'svg': svg(fid, root, edges, '%s %s' % (fid, title), names), 'stray': sorted(b for b in anyb if b not in blocks),
+            'notes': has_notes(root), 'labels': all_labels(root)}
+
+
 def main():
     sys.path.insert(0, __file__.rsplit('/', 1)[0])
     import awsdata as d
@@ -364,6 +598,10 @@ def main():
             print('%s  shown %d of %d%s%s' % (r['rung_id'], len(shown), len(shown) + len(left),
                                               ('  left out: ' + ' '.join(x[2:] for x in left)) if left else '',
                                               ('  NOT ADDED HERE: ' + ' '.join(stray)) if stray else ''))
+    for f in d.load('families.csv'):
+        res = type_picture(f['family_id'], f['name'], d.split_list(f['blocks']), names)
+        print('%s  %s%s' % (f['family_id'], 'picture' if res else 'NO PICTURE',
+                            ('  NOT LISTED BY THE TYPE: ' + ' '.join(res['stray'])) if res and res['stray'] else ''))
     return 0
 
 

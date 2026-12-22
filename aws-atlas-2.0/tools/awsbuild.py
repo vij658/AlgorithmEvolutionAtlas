@@ -1,5 +1,5 @@
-# V14 · 2026-12-22 10:18 CST
-"""awsbuild.py: the reading edition of AWS Atlas 2.0 as one full-width page: the axioms, every layer, the designs, chapter 2 (the ladder of rungs with a small picture of each, and the map of architecture types) and the drills.
+# V15 · 2026-12-22 10:22 CST
+"""awsbuild.py: the reading edition of AWS Atlas 2.0 as one full-width page: the axioms, every layer, the designs, chapter 2 (the ladder of rungs with a small picture of each, and the map of architecture types, a picture of each) and the drills.
 
   python3 -I tools/awsbuild.py                 write build/aws-atlas-reading-edition_<date>_V<n>.html (n counts up)
   python3 -I tools/awsbuild.py --out FILE      write FILE instead (no version counting)
@@ -621,6 +621,18 @@ def rung_box(c, r):
             % (rid, ' open', esc(rid), esc(r['name']), ''.join(chips), ''.join(body)))
 
 
+def family_picture(c, f):
+    """The small picture of an architecture type (drawn by tools/awspics.py), with a short caption."""
+    names = {k: v['name'] for k, v in c.bl.items()}
+    pic = awspics.type_picture(f['family_id'], f['name'], d.split_list(f['blocks']), names)
+    if not pic:
+        return ''
+    if pic['stray']:
+        sys.stderr.write('NOTE: the picture of %s tags blocks that this type does not list: %s\n' % (f['family_id'], ', '.join(pic['stray'])))
+    cap = 'Thick outline: the part that defines this type.%s Tap a part to open its block.' % (' Italic lines: ideas with no machine of their own.' if pic['notes'] else '')
+    return '<figure class="pic">%s<figcaption>%s</figcaption></figure>' % (pic['svg'], cap)
+
+
 def family_box(c, f):
     fid = f['family_id']
     at = f['enters_at']
@@ -640,8 +652,8 @@ def family_box(c, f):
         meta.append('<p class="built">Axioms behind it: %s</p>' % ' · '.join('<a href="#ax-%s">%s</a>' % (a, a) for a in axs))
     if f.get('note'):
         meta.append('<p class="meta">%s</p>' % inline(c, f['note']))
-    return ('<details class="box blk" id="af-%s"><summary class="bt"><span class="tt">%s · %s</span><span class="chips">%s</span></summary><div class="bb"><div class="parts">%s</div>%s</div></details>'
-            % (fid, esc(fid), esc(f['name']), ''.join(chips), ''.join(parts), ''.join(meta)))
+    return ('<details class="box blk" id="af-%s"><summary class="bt"><span class="tt">%s · %s</span><span class="chips">%s</span></summary><div class="bb">%s<div class="parts">%s</div>%s</div></details>'
+            % (fid, esc(fid), esc(f['name']), ''.join(chips), family_picture(c, f), ''.join(parts), ''.join(meta)))
 
 
 def ladder_table(c):
@@ -868,8 +880,9 @@ def stats(c):
     s = '%d axioms · %d blocks (%d pages written) · %d facts ok of %d · %d problems and designs placed on blocks · %d of %d design walkthroughs written · %d napkin drills' % (
         len(c.axioms), len(c.blocks), pages, ok, len(c.facts), len({p for ps in c.placed.values() for p in ps}), len(c.dpages), len(c.designs), len(c.drills))
     if c.rungs:
-        s += ' · chapter 2: %d rungs (%d pages written, %d pictures), %d architecture types' % (
-            len(c.rungs), len(c.rpages), sum(1 for r in c.rungs if r['rung_id'] in awspics.PICS), len(c.families))
+        s += ' · chapter 2: %d rungs (%d pages written, %d pictures), %d architecture types (%d pictures)' % (
+            len(c.rungs), len(c.rpages), sum(1 for r in c.rungs if r['rung_id'] in awspics.PICS), len(c.families),
+            sum(1 for f in c.families if f['family_id'] in awspics.TYPES))
     return s
 
 

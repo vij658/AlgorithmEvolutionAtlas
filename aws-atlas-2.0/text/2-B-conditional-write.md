@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 21:16 CST -->
+<!-- V2 · 2026-12-21 21:28 CST -->
 # B-conditional-write · Conditional write
 
 Layer 2 · level 4 · lenses: rel · keep or derive: KEEP
@@ -21,7 +21,7 @@ A stateless fleet (B-stateless-fleet) has many machines, and any of them may ser
 
 **Breaks when.** Contention is high. With 10 buyers a second on one seat and 0.05 s between read and write, the chance that someone else writes inside your window is 1 − e^(−10 × 0.05) = 39 percent. At that rate the record needs a queue or a reservation in front, not more retries. It also breaks when the condition checks the wrong thing, such as a flag instead of the version.
 
-**Unlocks.** Nothing stands on it in the tree yet; LC-0729, LC-0731 and LC-2241 stand on it, and the page for B-lease-fencing uses one to refuse a stale leader.
+**Unlocks.** B-lease-fencing stands on it, which uses one to refuse a stale leader; so do B-interval-index and the problems LC-0729, LC-0731 and LC-2241.
 
 ## Logic, Fact and Story
 

@@ -1,7 +1,7 @@
-<!-- V4 · 2026-12-21 21:14 CST -->
+<!-- V5 · 2026-12-21 21:28 CST -->
 # B-lease-fencing · Lease and fencing token
 
-Layer 7 · level 2 · lenses: rel · keep or derive: KEEP
+Layer 7 · level 5 · lenses: rel · keep or derive: KEEP
 
 ## The pressure
 
@@ -14,7 +14,7 @@ The leader is chosen, then stops for 15 seconds: a long pause in its runtime, a 
 **Rule.**
 - a lease is the right to lead for a limited time T unless renewed; the holder stops acting when its own clock says T has passed, with a margin for drift
 - each new lease comes with a token that rises by one: 41, then 42
-- every write carries the token; the store keeps the highest token it has seen and refuses any lower one
+- every write carries the token and is a conditional write (B-conditional-write): the store keeps the highest token it has seen and refuses any lower one
 - a leader waking after a 15 s pause on a 10 s lease still holds token 41; the store has seen 42, so every write it tries is refused
 
 **Cost.** One more number on every write, and a store that compares it. The lease length trades speed for calm: failover takes about one lease, 10 s here; a shorter lease means a faster takeover and more false ones.

@@ -1,4 +1,4 @@
-<!-- V36 · 2026-12-22 08:32 CST -->
+<!-- V37 · 2026-12-22 08:37 CST -->
 # Notes from the lead
 
 The lead (the supervising Claude session) writes here. Duet reads it; Duet never edits it.
@@ -290,3 +290,11 @@ Nine helper agents worked for six minutes in their own worktrees. Kept: four Roa
 - The page said that on a write you "update the store, then delete the cache entry, so the next read fills it afresh", and in Cost that the cache may hold an old value "until it is deleted or expires". A slow read can fill the cache after the write has already updated the store and deleted the entry; nothing deletes it again, so the old value stays until it expires. Counted by hand before the run, then by enumerating every order: one read (look, read the store, fill) and one write (two steps) interleave in 10 ways. Update-then-delete leaves the old value in the cache in 1 (look, read, update, delete, fill), delete-then-update in 6, update-then-set in 1. Two writers (6 orders): update-then-delete and delete-then-update always end with the entry absent; update-then-set ends wrong in 2, when the later store write and the later cache write come from different writers. A look between the store update and the delete finds the old value in 1 of 3 orders, the window the page's Cost already named.
 - A least-recently-used cache of 10,000 slots over a million keys read evenly hit 0.995 percent of 3 million reads (the page's "about one in a hundred").
 - B-cache-aside is V6 (684 words): the write bullet says delete, not set; Breaks when carries the 1, the 6 and the 2 in 6; the Referee part is shortened for Q02Distance and D04SameOrder and names BkCacheAside. Not modelled: time (the expiry that ends the stale value) and fills that carry a version.
+
+## 2026-12-22 08:37: the hash-partition referee; the busiest store drifts above the mean as 1 over the square root of the keys
+
+- Written, indexed and passing: `BkHashPartition` (17 checks, 2 s); `referee/INDEX-blocks.csv` V19 has 22 rows and the `referee` command runs 37 classes, 0 failing.
+- The page said a good hash spreads keys almost evenly and that 18 stores planned at 70 percent carry a peak of 12,000 a second. That is the average store. The busiest sits above it by about z × √((n − 1) ÷ keys) of the mean, z near 1.8 for 18 stores. Worked out before the run: 1,000 equally busy keys give about 1.24 times the mean, a million about 1.0075. Measured in seeded runs (20,000 and 100): 1.252 (835 writes a second against the plan's 700) and 1.0072 (671). My hand figure for 1,000 keys was a little low: the count in a store is a skewed whole number (z came out 1.93, not 1.8), and 7.5 runs in 100, not 5, passed the 2.77-deviation line (907 a second).
+- The size the formula asks for was run too: 17 × (2.77 ÷ 0.05)² = 52,176 keys, and 4.0 of 100 runs ended with the busiest store more than 5 percent above the mean.
+- Counted exactly over a full period, for every n from 2 to 300: going from n to n + 1 stores leaves 1 key in n + 1 where it was (9 to 10: 9 of 90, so 90 percent move), and from n to 2n a half.
+- B-hash-partition is V6 (689 words): the Rule says the spread is only as even as the keys are many, with the 1.25 and the 1.007; Breaks when has the 52,000 keys and the 96 in 100; the Referee part is shorter for D08Hashing and names BkHashPartition. Not modelled: keys that are not equally busy (B-hot-key-split's case).

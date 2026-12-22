@@ -1,4 +1,4 @@
-<!-- V5 · 2026-12-22 00:07 CST -->
+<!-- V6 · 2026-12-22 08:35 CST -->
 # B-hash-partition · Hash partitioning
 
 Layer 4 · level 3 · lenses: perf · keep or derive: KEEP
@@ -13,13 +13,13 @@ One machine holds 2 TB and takes 1,000 writes a second. The business needs 12,00
 
 **Rule.**
 - store = hash of the key, mod n; a good hash puts m keys into n stores almost evenly (D08): one million keys in 100 stores land near 10,000 each
-- capacity grows with n, if the load is spread: plan each store at 70 percent at most (Q04), so for a peak of 12,000 and 1,000 per store you need ceil(12,000 ÷ 700) = 18 stores (DR-019)
+- capacity grows with n, if the load is spread: plan each store at 70 percent at most (Q04), so for a peak of 12,000 and 1,000 per store you need ceil(12,000 ÷ 700) = 18 stores (DR-019); the spread is only as even as the keys are many: the busiest store takes 1.25 times the mean at 1,000 equally busy keys (835 a second on 18 stores, over the plan) and 1.007 at a million (671)
 - an operation on one key goes to one store; an operation across keys, such as a join, a transaction or a range scan, now spans stores
 - changing n changes the answer for most keys
 
 **Cost.** Locality is given up: neighbouring keys are far apart, so range queries ask every store (B-scatter-gather). Each store is a failure point of its own, and a cross-key promise is dearer.
 
-**Breaks when.** One key carries a big share of the traffic: the hash cannot help, that key stays in one store however many exist (D08, B-hot-key-split). It also breaks when n changes: going from 9 stores to 10 moves 90 percent of the keys (DR-022, B-consistent-hashing).
+**Breaks when.** One key carries a big share of the traffic: the hash cannot help, that key stays in one store however many exist (D08, B-hot-key-split). It also breaks when keys are few: about 52,000 equally busy keys keep the busiest of 18 stores within 5 percent of the mean in 96 runs of 100. And when n changes: going from 9 stores to 10 moves 90 percent of the keys (DR-022, B-consistent-hashing).
 
 **Unlocks.** B-consistent-hashing, B-hot-key-split, B-secondary-index, B-fan-out-write, B-fan-out-read, B-scatter-gather, B-ordering-keys, B-quorum-store, B-atomic-commit and B-tenant-isolation.
 
@@ -43,4 +43,4 @@ More drills: DR-097.
 
 ## Referee
 
-D08Hashing sends a million keys to buckets with two hash functions, evenly and with a skewed mix, and checks that hashing spreads keys but not one hot key (D08).
+D08Hashing: hashing spreads a million keys but not one hot key (D08). BkHashPartition: the share of keys that stay when n grows by one (1 in n + 1); 1,000 and a million equally busy keys on 18 stores.

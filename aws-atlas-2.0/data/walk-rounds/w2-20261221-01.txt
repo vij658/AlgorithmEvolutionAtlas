@@ -1,0 +1,17 @@
+# V1 · 2026-12-21 20:00 CST
+# W2 round 1: designs DS-001 to DS-015. Full block lists; pairs already placed are kept as they are.
+PLACE DS-001 | B-unique-ids,B-cache-aside,B-edge-cache,B-hash-partition,B-sizing,B-stateless-fleet
+PLACE DS-002 | B-quota-throttle,B-stateless-fleet,B-time-window,B-session-state,B-hash-partition,B-load-shedding
+PLACE DS-003 | B-record-store,B-hash-partition,B-consistent-hashing,B-shard-map,B-quorum-store
+PLACE DS-004 | B-fan-out-write,B-fan-out-read,B-cache-aside,B-queue,B-hash-partition,B-hot-key-split
+PLACE DS-005 | B-ordering-keys,B-append-only-log,B-pub-sub,B-idempotent-consumer,B-hash-partition,B-session-state,B-unique-ids
+PLACE DS-006 | B-queue,B-pub-sub,B-idempotent-consumer,B-dead-letter,B-retry-jitter,B-quota-throttle
+PLACE DS-007 | B-queue,B-hash-partition,B-idempotent-consumer,B-quota-throttle,B-object-storage,B-worker-pool
+PLACE DS-008 | B-cache-aside,B-range-partition,B-time-window,B-append-only-log,B-edge-cache
+PLACE DS-009 | B-object-storage,B-edge-cache,B-sizing,B-metered-bill,B-queue,B-worker-pool
+PLACE DS-010 | B-object-storage,B-record-store,B-append-only-log,B-conflict-resolution,B-identity-permission,B-pub-sub
+PLACE DS-011 | B-object-storage,B-edge-cache,B-fan-out-write,B-queue,B-cost-levers,B-record-store
+PLACE DS-012 | B-sizing,B-hash-partition,B-session-state,B-pub-sub,B-timeout
+PLACE DS-013 | B-timeout,B-retry-jitter,B-idempotent-consumer,B-record-store,B-outbox,B-encryption-keys
+PLACE DS-014 | B-unique-ids,B-sizing,B-lease-fencing,B-stateless-fleet
+PLACE DS-015 | B-append-only-log,B-time-window,B-hash-partition,B-three-signals,B-alarm,B-cost-levers

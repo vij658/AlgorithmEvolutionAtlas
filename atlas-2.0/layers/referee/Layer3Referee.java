@@ -2628,5 +2628,217 @@ public class Layer3Referee {
         }
     }
 
+    // ---- chunk 10: 25 problems, Layer3Problems.java from line 2326 (problem 1987) to problem 2347
+    // 1987 Number of Unique Good Subsequences: every subsequence collected in a set
+    static void p1987() {
+        for (int t = 0; t < 300; t++) {
+            String b = rs(ri(1, 14), "01"); Set<String> s = new HashSet<>();
+            for (int m = 1; m < (1 << b.length()); m++) { StringBuilder sb = new StringBuilder(); for (int i = 0; i < b.length(); i++) if ((m >> i & 1) == 1) sb.append(b.charAt(i)); String x = sb.toString(); if (x.equals("0") || x.charAt(0) == '1') s.add(x); }
+            same((long) s.size(), Layer3Problems.lc1987NumberOfUniqueGoodSubsequences(b), b);
+        }
+    }
+
+    // 1997 First Day Where You Have Been in All the Rooms: walk the days one by one
+    static void p1997() {
+        for (int t = 0; t < 300; t++) {
+            int n = ri(2, 12); int[] nv = new int[n]; for (int i = 0; i < n; i++) nv[i] = ri(0, i);
+            int[] cnt = new int[n]; boolean[] seen = new boolean[n]; int left = n, room = 0; long day = 0;
+            while (true) { cnt[room]++; if (!seen[room]) { seen[room] = true; left--; } if (left == 0) break; room = cnt[room] % 2 == 1 ? nv[room] : (room + 1) % n; day++; }
+            same(day % 1000000007L, Layer3Problems.lc1997FirstDayWhereYouHaveBeenInAllTheRooms(copy(nv)), nv);
+        }
+    }
+
+    // 2000 Reverse Prefix of Word: find the letter by a loop and reverse by hand
+    static void p2000() {
+        for (int t = 0; t < 400; t++) {
+            String w = rs(ri(1, 15), "abcd"); char c = "abcdz".charAt(ri(0, 4)); int i = w.indexOf(c); String e = w;
+            if (i >= 0) { StringBuilder sb = new StringBuilder(); for (int k = i; k >= 0; k--) sb.append(w.charAt(k)); e = sb + w.substring(i + 1); }
+            same(e, Layer3Problems.lc2000ReversePrefixOfWord(w, c), w, c);
+        }
+    }
+
+    // 2012 Sum of Beauty in the Array: compare each inner value with every value on each side
+    static void p2012() {
+        for (int t = 0; t < 400; t++) {
+            int[] a = ia(ri(3, 20), 1, t % 2 == 0 ? 5 : 100); int e = 0;
+            for (int i = 1; i + 1 < a.length; i++) { boolean two = true; for (int j = 0; j < i; j++) if (a[j] >= a[i]) two = false; for (int k = i + 1; k < a.length; k++) if (a[k] <= a[i]) two = false; if (two) e += 2; else if (a[i - 1] < a[i] && a[i] < a[i + 1]) e++; }
+            same(e, Layer3Problems.lc2012SumOfBeautyInTheArray(copy(a)), a);
+        }
+    }
+
+    // 2085 Count Common Words With One Occurrence: count in both lists by scanning
+    static void p2085() {
+        for (int t = 0; t < 400; t++) {
+            String[] a = rsa(ri(1, 10), 1, 2, "ab"), b = rsa(ri(1, 10), 1, 2, "ab"); int e = 0;
+            for (String w : new HashSet<>(Arrays.asList(a))) if (Collections.frequency(Arrays.asList(a), w) == 1 && Collections.frequency(Arrays.asList(b), w) == 1) e++;
+            same(e, Layer3Problems.lc2085CountCommonWordsWithOneOccurrence(copy(a), copy(b)), a, b);
+        }
+    }
+
+    // 2090 K Radius Subarray Averages: add the window directly for each place
+    static void p2090() {
+        for (int t = 0; t < 400; t++) {
+            int[] a = ia(ri(1, 25), 0, 100000); int k = ri(0, 8); int[] e = new int[a.length];
+            for (int i = 0; i < a.length; i++) { if (i - k < 0 || i + k >= a.length) { e[i] = -1; continue; } long s = 0; for (int j = i - k; j <= i + k; j++) s += a[j]; e[i] = (int) (s / (2 * k + 1)); }
+            same(e, Layer3Problems.lc2090KRadiusSubarrayAverages(copy(a), k), a, k);
+        }
+    }
+
+    // 2095 Delete the Middle Node of a Linked List: drop place n/2
+    static void p2095() { for (int t = 0; t < 400; t++) { int[] a = ia(ri(1, 25), 1, 100); List<Integer> e = list(a); e.remove(a.length / 2); same(e, vals(Layer3Problems.lc2095DeleteTheMiddleNodeOfALinkedList(node(a))), a); } }
+
+    // 2121 Intervals Between Identical Elements: every pair of places
+    static void p2121() { for (int t = 0; t < 400; t++) { int[] a = ia(ri(1, 25), 1, t % 2 == 0 ? 3 : 10); long[] e = new long[a.length]; for (int i = 0; i < a.length; i++) for (int j = 0; j < a.length; j++) if (a[i] == a[j]) e[i] += Math.abs(i - j); same(e, Layer3Problems.lc2121IntervalsBetweenIdenticalElements(copy(a)), a); } }
+
+    // 2150 Find All Lonely Numbers in the Array: check each value against the whole row
+    static void p2150() {
+        for (int t = 0; t < 400; t++) {
+            int[] a = ia(ri(1, 20), 0, 30); TreeSet<Integer> e = new TreeSet<>();
+            for (int x : a) { int c = 0; boolean nb = false; for (int y : a) { if (y == x) c++; if (y == x - 1 || y == x + 1) nb = true; } if (c == 1 && !nb) e.add(x); }
+            same(new ArrayList<>(e), Layer3Problems.lc2150FindAllLonelyNumbersInTheArray(copy(a)), a);
+        }
+    }
+
+    // 2167 Minimum Time to Remove All Cars Containing Illegal Goods: every split into left part, right part and middle (two per bad car)
+    static void p2167() {
+        for (int t = 0; t < 400; t++) {
+            String s = rs(ri(1, 20), t % 2 == 0 ? "01" : "0001"); int n = s.length(); long e = Long.MAX_VALUE;
+            for (int l = 0; l <= n; l++) for (int r = 0; l + r <= n; r++) { long c = l + r; for (int i = l; i < n - r; i++) if (s.charAt(i) == '1') c += 2; e = Math.min(e, c); }
+            same(e, Layer3Problems.lc2167MinimumTimeToRemoveAllCarsContainingIllegalGoods(s), s);
+        }
+    }
+
+    // 2170 Minimum Operations to Make the Array Alternating: every pair of different target values for even and odd places
+    static void p2170() {
+        for (int t = 0; t < 500; t++) {
+            int[] a = ia(ri(1, 15), 1, t % 2 == 0 ? 2 : 5); int e = Integer.MAX_VALUE;
+            for (int x = 1; x <= 6; x++) for (int y = 1; y <= 6; y++) { if (x == y) continue; int c = 0; for (int i = 0; i < a.length; i++) if (a[i] != (i % 2 == 0 ? x : y)) c++; e = Math.min(e, c); }
+            same(e, Layer3Problems.lc2170MinimumOperationsToMakeTheArrayAlternating(copy(a)), a);
+        }
+    }
+
+    // 2190 Most Frequent Number Following Key In an Array: count what follows each key (inputs with one clear winner)
+    static void p2190() {
+        int done = 0;
+        while (done < 400) {
+            int[] a = ia(ri(2, 20), 1, 4); int key = a[ri(0, a.length - 2)]; Map<Integer, Integer> c = new HashMap<>();
+            for (int i = 0; i + 1 < a.length; i++) if (a[i] == key) c.merge(a[i + 1], 1, Integer::sum);
+            int top = Collections.max(c.values()); List<Integer> w = new ArrayList<>(); for (Map.Entry<Integer, Integer> x : c.entrySet()) if (x.getValue() == top) w.add(x.getKey());
+            if (w.size() != 1) continue;
+            done++; same(w.get(0), Layer3Problems.lc2190MostFrequentNumberFollowingKeyInAnArray(copy(a), key), a, key);
+        }
+    }
+
+    // 2200 Find All K-Distant Indices in an Array: every pair of places
+    static void p2200() {
+        for (int t = 0; t < 400; t++) {
+            int[] a = ia(ri(1, 20), 1, 4); int key = a[ri(0, a.length - 1)], k = ri(1, 5); List<Integer> e = new ArrayList<>();
+            for (int i = 0; i < a.length; i++) { boolean ok = false; for (int j = 0; j < a.length; j++) if (a[j] == key && Math.abs(i - j) <= k) ok = true; if (ok) e.add(i); }
+            same(e, Layer3Problems.lc2200FindAllKDistantIndicesInAnArray(copy(a), key, k), a, key, k);
+        }
+    }
+
+    // 2206 Divide Array Into Equal Pairs: sort and compare neighbours two at a time
+    static void p2206() { for (int t = 0; t < 500; t++) { int[] a = sorted(ia(2 * ri(1, 10), 1, t % 2 == 0 ? 3 : 8)); boolean e = true; for (int i = 0; i < a.length; i += 2) if (a[i] != a[i + 1]) e = false; shuffle(a); same(e, Layer3Problems.lc2206DivideArrayIntoEqualPairs(copy(a)), a); } }
+
+    // 2215 Find the Difference of Two Arrays: sorted sets and removeAll (compared as sorted lists)
+    static void p2215() {
+        for (int t = 0; t < 400; t++) {
+            int[] a = ia(ri(1, 15), -5, 5), b = ia(ri(1, 15), -5, 5); TreeSet<Integer> x = new TreeSet<>(list(a)), y = new TreeSet<>(list(b)); TreeSet<Integer> xo = new TreeSet<>(x), yo = new TreeSet<>(y); xo.removeAll(y); yo.removeAll(x);
+            List<List<Integer>> got = Layer3Problems.lc2215FindTheDifferenceOfTwoArrays(copy(a), copy(b));
+            same(Arrays.asList(new ArrayList<>(xo), new ArrayList<>(yo)), Arrays.asList(sorted(got.get(0)), sorted(got.get(1))), a, b);
+        }
+    }
+
+    // 2248 Intersection of Multiple Arrays: each value 1..1000 checked in every row
+    static void p2248() {
+        for (int t = 0; t < 300; t++) {
+            int[][] g = new int[ri(1, 5)][]; for (int i = 0; i < g.length; i++) g[i] = distinct(ri(1, 10), 1, t % 2 == 0 ? 12 : 1000); List<Integer> e = new ArrayList<>();
+            for (int v = 1; v <= 1000; v++) { boolean all = true; for (int[] r : g) { boolean f = false; for (int x : r) if (x == v) f = true; if (!f) all = false; } if (all) e.add(v); }
+            same(e, Layer3Problems.lc2248IntersectionOfMultipleArrays(copy(g)), g);
+        }
+    }
+
+    // 2256 Minimum Average Difference: sum both sides directly for each place, the first smallest
+    static void p2256() {
+        for (int t = 0; t < 400; t++) {
+            int[] a = ia(ri(1, 20), 0, 100000); int e = -1; long best = Long.MAX_VALUE;
+            for (int i = 0; i < a.length; i++) { long l = 0, r = 0; for (int j = 0; j <= i; j++) l += a[j]; for (int j = i + 1; j < a.length; j++) r += a[j]; long d = Math.abs(l / (i + 1) - (i == a.length - 1 ? 0 : r / (a.length - 1 - i))); if (d < best) { best = d; e = i; } }
+            same(e, Layer3Problems.lc2256MinimumAverageDifference(copy(a)), a);
+        }
+    }
+
+    // 2269 Find the K-Beauty of a Number: every substring of the decimal text
+    static void p2269() {
+        for (int t = 0; t < 500; t++) {
+            int num = t % 2 == 0 ? ri(1, 10000) : ri(1, 1000000000); String s = String.valueOf(num); int k = ri(1, s.length()), e = 0;
+            for (int i = 0; i + k <= s.length(); i++) { long p = Long.parseLong(s.substring(i, i + k)); if (p != 0 && num % p == 0) e++; }
+            same(e, Layer3Problems.lc2269FindTheKBeautyOfANumber(num, k), num, k);
+        }
+    }
+
+    // 2272 Substring With Largest Variance: every substring, every pair of letters it holds
+    static void p2272() {
+        for (int t = 0; t < 400; t++) {
+            String s = rs(ri(1, 16), t % 2 == 0 ? "ab" : "abc"); long e = 0;
+            for (int i = 0; i < s.length(); i++) { int[] c = new int[26]; for (int j = i; j < s.length(); j++) { c[s.charAt(j) - 'a']++; for (int x = 0; x < 26; x++) for (int y = 0; y < 26; y++) if (c[x] > 0 && c[y] > 0) e = Math.max(e, c[x] - c[y]); } }
+            same(e, Layer3Problems.lc2272SubstringWithLargestVariance(s), s);
+        }
+    }
+
+    // 2283 Check if Number Has Equal Digit Count and Digit Value: count each digit by scanning
+    static void p2283() {
+        String[] known = {"1210", "030", "2020", "21200", "3211000", "0", "1"};
+        for (String s : known) { boolean e = true; for (int i = 0; i < s.length(); i++) { int c = 0; for (char ch : s.toCharArray()) if (ch - '0' == i) c++; if (c != s.charAt(i) - '0') e = false; } same(e, Layer3Problems.lc2283CheckIfNumberHasEqualDigitCountAndDigitValue(s), s); }
+        for (int t = 0; t < 500; t++) {
+            String s = rs(ri(1, 6), "01234"); boolean e = true; for (int i = 0; i < s.length(); i++) { int c = 0; for (char ch : s.toCharArray()) if (ch - '0' == i) c++; if (c != s.charAt(i) - '0') e = false; }
+            same(e, Layer3Problems.lc2283CheckIfNumberHasEqualDigitCountAndDigitValue(s), s);
+        }
+    }
+
+    // 2284 Sender With Largest Word Count: totals in a map, then the best by count then name
+    static void p2284() {
+        for (int t = 0; t < 400; t++) {
+            int n = ri(1, 10); String[] m = new String[n], s = new String[n]; Map<String, Integer> c = new HashMap<>();
+            for (int i = 0; i < n; i++) { m[i] = String.join(" ", rsa(ri(1, 4), 1, 3, "xy")); s[i] = rs(1, "A") + rs(ri(0, 2), "ab"); c.merge(s[i], m[i].split(" ").length, Integer::sum); }
+            String e = null; for (Map.Entry<String, Integer> x : c.entrySet()) if (e == null || x.getValue() > c.get(e) || (x.getValue().equals(c.get(e)) && x.getKey().compareTo(e) > 0)) e = x.getKey();
+            same(e, Layer3Problems.lc2284SenderWithLargestWordCount(copy(m), copy(s)), m, s);
+        }
+    }
+
+    // 2318 Number of Distinct Roll Sequences: every sequence of rolls checked against both rules
+    static long count2318(int n, int a, int b, int left) { if (left == 0) return 1; long c = 0; for (int x = 1; x <= 6; x++) { if (b != 0 && (x == b || x == a)) continue; if (b != 0) { int p = x, q = b; while (q != 0) { int r = p % q; p = q; q = r; } if (p != 1) continue; } c += count2318(n, b, x, left - 1); } return c; }
+    static void p2318() { for (int n = 1; n <= 7; n++) same(count2318(n, 0, 0, n), Layer3Problems.lc2318NumberOfDistinctRollSequences(n), n); same(184L, Layer3Problems.lc2318NumberOfDistinctRollSequences(4), 4); }
+
+    // 2321 Maximum Score Of Spliced Array: every stretch swapped, either row taken
+    static void p2321() {
+        for (int t = 0; t < 400; t++) {
+            int n = ri(1, 15); int[] a = ia(n, 1, 10000), b = ia(n, 1, 10000); long e = 0;
+            for (int l = 0; l < n; l++) for (int r = l; r < n; r++) { long x = 0, y = 0; for (int i = 0; i < n; i++) { boolean in = i >= l && i <= r; x += in ? b[i] : a[i]; y += in ? a[i] : b[i]; } e = Math.max(e, Math.max(x, y)); }
+            long sa = 0, sb = 0; for (int i = 0; i < n; i++) { sa += a[i]; sb += b[i]; } e = Math.max(e, Math.max(sa, sb));
+            same(e, Layer3Problems.lc2321MaximumScoreOfSplicedArray(copy(a), copy(b)), a, b);
+        }
+    }
+
+    // 2326 Spiral Matrix IV: walk the spiral with turns at the edge or a filled cell, writing list values
+    static void p2326() {
+        for (int t = 0; t < 300; t++) {
+            int m = ri(1, 8), n = ri(1, 8); int[] v = ia(ri(1, m * n), 0, 1000); int[][] g = new int[m][n]; for (int[] r : g) Arrays.fill(r, -1); boolean[][] seen = new boolean[m][n];
+            int y = 0, x = 0, d = 0; int[] dr = {0, 1, 0, -1}, dc = {1, 0, -1, 0};
+            for (int k = 0; k < m * n; k++) { if (k < v.length) g[y][x] = v[k]; seen[y][x] = true; int ny = y + dr[d], nx = x + dc[d]; if (ny < 0 || ny >= m || nx < 0 || nx >= n || seen[ny][nx]) { d = (d + 1) % 4; ny = y + dr[d]; nx = x + dc[d]; } y = ny; x = nx; }
+            same(g, Layer3Problems.lc2326SpiralMatrixIV(m, n, node(v)), m, n, v);
+        }
+    }
+
+    // 2347 Best Poker Hand: count ranks and suits directly
+    static void p2347() {
+        for (int t = 0; t < 600; t++) {
+            int[] r = ia(5, 1, t % 2 == 0 ? 4 : 13); char[] s = rs(5, t % 3 == 0 ? "a" : "abcd").toCharArray(); String e;
+            boolean fl = s[0] == s[1] && s[1] == s[2] && s[2] == s[3] && s[3] == s[4]; int most = 0; for (int x : r) { int c = 0; for (int y : r) if (y == x) c++; most = Math.max(most, c); }
+            e = fl ? "Flush" : most >= 3 ? "Three of a Kind" : most == 2 ? "Pair" : "High Card";
+            same(e, Layer3Problems.lc2347BestPokerHand(copy(r), copy(s)), r, new String(s));
+        }
+    }
+
     // ==== END PROBLEMS
 }

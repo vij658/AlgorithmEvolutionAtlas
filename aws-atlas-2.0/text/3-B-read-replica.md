@@ -1,4 +1,4 @@
-<!-- V6 · 2026-12-22 00:03 CST -->
+<!-- V7 · 2026-12-22 12:14 CST -->
 # B-read-replica · Read replica
 
 Layer 3 · level 3 · lenses: perf, rel · keep or derive: KEEP
@@ -17,7 +17,7 @@ A database takes 10,000 reads and 500 writes a second, and reads are 95 percent 
 - a read from a replica can be old by the lag; a user who writes and reads back at once may not see the write, so send that user to the primary for a short while
 - if the primary waits until a majority of copies hold each change before it answers (D05), a replica chosen from that majority has every acknowledged write when it is promoted
 
-**Cost.** Each replica costs a machine. A replica that cannot apply changes as fast as they come falls further behind without limit (Q04). Promoting a replica that has not seen the last changes loses them: a lag of 0.5 s at 500 writes a second is up to 250 writes.
+**Cost.** Each replica costs a machine. A replica that cannot apply changes as fast as they come falls further behind without limit (Q04). Promoting a replica that has not seen the last changes loses them: a lag of 0.5 s at 500 writes a second is 250 writes on average.
 
 **Breaks when.** A program needs its own latest write, or needs two reads to agree and they hit different replicas. Or a failover promotes the most lagging copy.
 
@@ -41,4 +41,4 @@ Reads per machine = 10,000 ÷ 4 = 2,500. DR-116: writes lost on promotion = writ
 
 ## Referee
 
-D05Quorum checks the overlap that makes a majority-acknowledged write survive a change of primary. D04SameOrder replays one command log into three replicas built differently, one of them crashing and replaying from a snapshot, and checks that they end in the same state (D04).
+BkReadReplica: four machines carry 3.5 times one, not 4, because every copy applies every write. A lag of 0.5 s loses 250 writes on average, more in half the failures; promoting the most lagging of three copies loses 459, the most advanced 83. D05Quorum checks that a majority-acknowledged write survives a change of primary. D04SameOrder replays one log into three replicas, one crashing, and checks they end equal (D04).

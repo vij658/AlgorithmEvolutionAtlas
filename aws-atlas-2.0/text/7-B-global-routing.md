@@ -1,11 +1,11 @@
-<!-- V5 · 2026-12-22 07:14 CST -->
+<!-- V6 · 2026-12-22 14:51 CST -->
 # B-global-routing · Routing users to a Region
 
 Layer 7 · level 4 · lenses: perf, rel · keep or derive: DERIVE
 
 ## The pressure
 
-A user 16,000 km from the only Region pays for the distance on every round trip: 2 × 16,000 ÷ 200,000 = 0.16 s, and a request that needs three round trips takes about half a second before any work is done. A second Region 1,000 km away costs 2 × 1,000 ÷ 200,000 = 10 ms per round trip. And when a Region fails, users must be moved, quickly.
+A user 16,000 km from the only Region pays for the distance on every round trip: 2 × 16,000 ÷ 200,000 = 0.16 s, and a request that needs three round trips takes about half a second before any work is done. A second Region 1,000 km away costs 2 × 1,000 ÷ 200,000 = 0.01 s, 10 ms, per round trip. And when a Region fails, users must be moved, quickly.
 
 ## The block
 

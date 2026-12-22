@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-22 14:40 CST -->
+<!-- V2 · 2026-12-22 14:48 CST -->
 # AR-11 · Run it
 
 ## How we got here
@@ -39,4 +39,4 @@ M06 says a bill is a function of the shape of the design, so each added feature 
 
 ## Referee
 
-none: cited. The row has no drill and no referee class: its figures are the model's counts and the block pages' invented prices and times, and the proposed: sums are not run.
+none: cited. The row has no drill and no referee class. One of its three blocks, the one on cost levers, has a block referee of its own; the proposed: sums are not run, and every price and quota is invented.

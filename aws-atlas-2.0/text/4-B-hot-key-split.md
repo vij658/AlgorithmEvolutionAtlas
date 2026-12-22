@@ -1,4 +1,4 @@
-<!-- V7 · 2026-12-22 08:26 CST -->
+<!-- V8 · 2026-12-22 14:51 CST -->
 # B-hot-key-split · Splitting a hot key
 
 Layer 4 · level 4 · lenses: perf · keep or derive: DERIVE
@@ -19,7 +19,7 @@ One counter, a like count or a seats-left count, draws half of all the writes: 1
 
 **Cost.** Every read of the whole key costs k lookups, 15 times as many, and a write that must be read back at once needs the merge. The hot list needs upkeep.
 
-**Breaks when.** The hot set moves faster than it is detected: a new celebrity every hour. Or the sub-keys collide: hashed into 100 stores, 15 put two in one store 67 times in 100, and that store takes 2 × 667 = 1,333 a second against its 1,000. Fifty sub-keys break the 70 percent plan 15 times in 100 (a store over 1,000 1 time in 1,000), at 50 lookups a read. Or an operation must be atomic across the sub-keys, which brings back the cost of B-atomic-commit. When reads are the problem and the value changes rarely, a cache or a copy (B-cache-aside, B-read-replica) is cheaper than a split.
+**Breaks when.** The hot set moves faster than it is detected: a new celebrity every hour. Or the sub-keys collide: hashed into 100 stores, 15 put two in one store 67 times in 100, and that store takes 2 × 666.7 = 1,333 a second against its 1,000. Fifty sub-keys break the 70 percent plan 15 times in 100 (a store over 1,000 1 time in 1,000), at 50 lookups a read. Or an operation must be atomic across the sub-keys, which brings back the cost of B-atomic-commit. When reads are the problem and the value changes rarely, a cache or a copy (B-cache-aside, B-read-replica) is cheaper than a split.
 
 **Unlocks.** Nothing stands on it in the tree yet.
 

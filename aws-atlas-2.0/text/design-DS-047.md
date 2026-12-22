@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 21:50 CST -->
+<!-- V2 · 2026-12-22 14:51 CST -->
 # DS-047 · Live updates to browsers
 
 ## The ask
@@ -42,7 +42,7 @@ One server keeps every browser's connection open and, when a score arrives, writ
 ### Step 4 · Write the update to every follower
 
 **Pressure.** One goal in the final means 200,000 messages within a second, about 200,000 / 29 = 6,897 a server.
-**Block.** B-fan-out-write: each server keeps a local index from match to its open connections and writes the update to each. If a server writes 100,000 messages a second, its share takes 6,897 / 100,000 = 69 ms.
+**Block.** B-fan-out-write: each server keeps a local index from match to its open connections and writes the update to each. If a server writes 100,000 messages a second, its share takes 6,897 / 100,000 = 0.069 s, 69 ms.
 **Cost.** The work is paid on each update, multiplied by followers, and a fan who never looks at the tab still gets every message.
 **Next.** The server writes fast; some browsers read slowly.
 

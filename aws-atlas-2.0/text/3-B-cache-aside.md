@@ -1,4 +1,4 @@
-<!-- V5 · 2026-12-21 23:22 CST -->
+<!-- V6 · 2026-12-22 08:31 CST -->
 # B-cache-aside · Cache-aside
 
 Layer 3 · level 3 · lenses: perf · keep or derive: KEEP
@@ -13,13 +13,13 @@ A hundred popular records are read 10,000 times a second and each read of the st
 
 **Rule.**
 - read: look in the cache; on a hit return it; on a miss read the store, put the value in the cache with a lifetime, and return it
-- write: update the store, then delete the cache entry, so the next read fills it afresh
+- write: update the store, then delete the cache entry (a delete, not a set: two writers can cross), so the next read fills it afresh
 - mean time = hit share × cache time + miss share × store time: at a 95 percent hit rate with 1 ms and 10 ms that is 0.95 × 1 + 0.05 × 10 = 1.45 ms
 - the store sees only the misses: 10,000 × (1 − 0.95) = 500 reads a second (DR-018)
 
 **Cost.** Memory, one more part in the path (Q05), and staleness: the cache may hold an old value until it is deleted or expires.
 
-**Breaks when.** The hit rate is low, as when a million keys are read evenly and the cache holds ten thousand: about one read in a hundred is a hit. Or the cache is lost and the store takes 10,000 reads a second instead of 500, twenty times its usual load; B-stampede-guard exists for that day.
+**Breaks when.** The hit rate is low, as when a million keys are read evenly and the cache holds ten thousand: about one read in a hundred is a hit. Or the cache is lost and the store takes 10,000 reads a second instead of 500, twenty times its usual load; B-stampede-guard exists for that day. Or a slow read fills the cache after a write has updated the store and deleted the entry: the old value stays until it expires. Of the 10 ways a read's three steps and a write's two can interleave, 1 does this; with the write deleting first and updating after, 6 do. Two writers that set the entry cross in 2 of their 6 orders; two that delete never do.
 
 **Unlocks.** B-eviction-ttl, B-stampede-guard, B-edge-cache, B-write-policy, B-session-state and B-fan-out-write.
 
@@ -43,4 +43,4 @@ More drills: DR-098.
 
 ## Referee
 
-Q02Distance sends packets over fibre links in an event simulation and checks that no round trip beats the distance floor (Q02). D04SameOrder replays one command log into three replicas built differently, one of them crashing and replaying from a snapshot, and checks that they end in the same state (D04).
+Q02Distance: no round trip beats the distance floor (Q02). D04SameOrder: replicas fed one command log, one crashing and replaying from a snapshot, end in the same state (D04). BkCacheAside lists every order in which one read meets one write, and two writes meet, and runs a least-recently-used cache of 10,000 slots over a million keys read evenly.

@@ -1,4 +1,4 @@
-<!-- V35 · 2026-12-22 08:27 CST -->
+<!-- V36 · 2026-12-22 08:32 CST -->
 # Notes from the lead
 
 The lead (the supervising Claude session) writes here. Duet reads it; Duet never edits it.
@@ -283,3 +283,10 @@ Nine helper agents worked for six minutes in their own worktrees. Kept: four Roa
 - Fifty sub-keys of 200 a second in 100 stores: some store over the 70 percent plan in 15.0 splits of 100 and over 1,000 in 0.11. A hundred sub-keys: over plan 0.1 percent, over 1,000 almost never, but each read of the whole then costs 100 lookups. Placing sub-key i on store h + i never puts two together while k ≤ n.
 - B-hot-key-split is V7 (697 words): 15 is "at least", one to a store; the collision numbers are in Breaks when; the Referee part names BkHotKeySplit beside D08Hashing and Q08SpeedUp. DR-126's title now says "Fewest sub-keys" (drills V17).
 - Not modelled, and the page does not claim it: the other half of the traffic (10,000 a second) also lands on these stores, 100 a second each in 100 stores, which would move the 70 percent plan.
+
+## 2026-12-22 08:32: the cache-aside referee; one order in ten leaves the old value in the cache
+
+- Written, indexed and passing: `BkCacheAside` (13 checks, 0.5 s); `referee/INDEX-blocks.csv` V17 has 21 rows and the `referee` command runs 36 classes, 0 failing.
+- The page said that on a write you "update the store, then delete the cache entry, so the next read fills it afresh", and in Cost that the cache may hold an old value "until it is deleted or expires". A slow read can fill the cache after the write has already updated the store and deleted the entry; nothing deletes it again, so the old value stays until it expires. Counted by hand before the run, then by enumerating every order: one read (look, read the store, fill) and one write (two steps) interleave in 10 ways. Update-then-delete leaves the old value in the cache in 1 (look, read, update, delete, fill), delete-then-update in 6, update-then-set in 1. Two writers (6 orders): update-then-delete and delete-then-update always end with the entry absent; update-then-set ends wrong in 2, when the later store write and the later cache write come from different writers. A look between the store update and the delete finds the old value in 1 of 3 orders, the window the page's Cost already named.
+- A least-recently-used cache of 10,000 slots over a million keys read evenly hit 0.995 percent of 3 million reads (the page's "about one in a hundred").
+- B-cache-aside is V6 (684 words): the write bullet says delete, not set; Breaks when carries the 1, the 6 and the 2 in 6; the Referee part is shortened for Q02Distance and D04SameOrder and names BkCacheAside. Not modelled: time (the expiry that ends the stale value) and fills that carry a version.

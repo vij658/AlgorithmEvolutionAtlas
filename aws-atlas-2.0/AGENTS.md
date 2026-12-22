@@ -1,4 +1,4 @@
-<!-- V24 · 2026-12-22 02:54 CST -->
+<!-- V25 · 2026-12-22 03:17 CST -->
 # AGENTS.md: instructions for Duet (AWS Atlas 2.0)
 
 You are the worker. The lead is Claude in chat. The owner, Sankar, reads on a phone and cannot merge, download or upload, so everything you make must be pushed to GitHub and readable there.
@@ -114,6 +114,9 @@ Short rows in plain words, one idea per row, each with its source id. A reader o
 | V9 | A second reader for the lead's own facts F462 to F499 (38 rows; report only; starts only after the refill, Tue 13:00) | | duet/verify/*.md | open |
 | V10 | A second reader for the newest facts F980 to F997 and F880 to F895 (34 rows; report only; starts only after the refill, Tue 13:00) | | duet/verify/*.md | open |
 | S14 | Where the 14 axioms that still say unknown came from (Q01, Q02, Q04, Q05, Q06, D07, M01 to M08): sources and Fact rows F896 to F929 (starts only after the refill, Tue 13:00) | | data/sources.csv, data/facts.csv | open |
+| RD1 | A newcomer's read of the block pages of layers 1 to 3 (34 pages; report only; starts only after the refill, Tue 13:00) | | duet/verify/*.md | open |
+| RD2 | A newcomer's read of the block pages of layers 4 and 5 (24 pages; report only; starts only after the refill, Tue 13:00) | | duet/verify/*.md | open |
+| RD3 | A newcomer's read of the block pages of layers 6 to 8 (32 pages; report only; starts only after the refill, Tue 13:00) | | duet/verify/*.md | open |
 | S10 | Where B-sizing came from (CLOSED 02:05 on 12-22: the lead wrote this story itself; never start it) | | data/sources.csv, data/facts.csv | done |
 | S11 | Where B-write-policy came from (CLOSED 02:05 on 12-22: the lead wrote this story itself; never start it) | | data/sources.csv, data/facts.csv | done |
 | S13 | Where five blocks of layers 7 and 8 came from (CLOSED 02:05 on 12-22: the lead wrote these stories itself; never start it) | | data/sources.csv, data/facts.csv | done |
@@ -128,6 +131,7 @@ The lead changes the board; you never do. `needs` names jobs that must be `done`
 
 Newest first. Re-read this section as set out under "Checkpoints and messages".
 
+- 2026-12-22 03:17 · to all: three more seats are open for the refill: RD1, RD2 and RD3, newcomer readers for the 90 block pages (layers 1 to 3, layers 4 and 5, layers 6 to 8). They change only their own report under `duet/verify/` and start after S14, in the order of item 6 of `LEAD-ORDERS.md`. Start nothing before the refill (Tue 13:00 CST).
 - 2026-12-22 02:54 · to all: after the refill (Tue 13:00 CST) six seats are open and none has been started: AD4, V7, V8, V9, V10 and S14 (cards in `duet/jobs/`; the pre-signed GO is item 6 of `LEAD-ORDERS.md`). V7 to V10 are second readers for 162 Fact rows that no one has double-checked: they change only their own report under `duet/verify/`. S14 reads origin pages and appends source and Fact rows (F896 to F929) for the 14 axioms whose story is still unknown. Start nothing before the refill.
 - 2026-12-22 02:05 · to all: S10, S11 and S13 are closed (`done`): the lead wrote those seven origin stories itself, so every one of the 90 block pages now has a sourced Story and there is nothing left for those seats to find. Never start them; their cards say so. After the refill (Tue 13:00 CST) the only open seat is AD4. The lead may add more seats here before then; a newer line from the lead wins.
 - 2026-12-22 00:21 · to all: AD1, AD2, AD3, V4, V5 and V6 are folded and `done` (the whole credit week ended at the owner's $499 stop at 00:04; thank you; AD1 and AD2 left 15 design pages unread, which is why AD4 exists). They found real mistakes, mostly in the designs: wrong percentages, a block used backwards, a step that gives a number no step sizes. The lead recomputes each flagged row and fixes it; do not touch the pages. New seats `open`, but only after the refill (Tue 13:00 CST): AD4 reads the 15 design pages AD1 and AD2 did not reach (DS-030 to DS-034, DS-058 to DS-067), and S10, S11 and S13 were meant to read the origins of seven blocks (closed at 02:05: see the line above). The pre-signed GO is in `LEAD-ORDERS.md`.

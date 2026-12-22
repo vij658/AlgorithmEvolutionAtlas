@@ -1,0 +1,44 @@
+<!-- V1 · 2026-12-21 20:32 CST -->
+# B-fan-out-write · Fan-out on write
+
+Layer 4 · level 4 · lenses: perf · keep or derive: KEEP
+
+## The pressure
+
+A timeline shows the latest posts of the 200 accounts a user follows. Built at read time, each view asks 200 places and waits for the slowest; if one call in a hundred is slow, 1 − 0.99 to the power 200 = 86.6 percent of views contain a slow call (Q07). The alternative is to do the work once, when the post is written, and leave reading trivial.
+
+## The block
+
+**Picture.** A newspaper printed once and delivered to each subscriber's door. Reading is instant; the labour is in the delivery round.
+
+**Rule.**
+- when a post is made, append its id to the list of every follower, a list kept in a store cut by follower (B-hash-partition) and cached (B-cache-aside)
+- a read fetches the one list and the posts it names: one lookup, not 200
+- the work moves to the write: 10,000 posts a second × 200 followers on average = 2,000,000 list writes a second
+- the other way, with the same traffic, is B-fan-out-read; choose by comparing posts × followers with reads × accounts followed
+
+**Cost.** Write amplification, equal to the number of followers, and the storage of all the lists. A user who never returns still gets a list written.
+
+**Breaks when.** An account has a very large following: 10,000,000 followers means 10,000,000 writes for one post, which at 100,000 a second takes 100 s to deliver. The usual cure is a hybrid: fan out on write for ordinary accounts, and for the few huge ones merge their posts in at read time. Deleting a post also means finding it in every list.
+
+**Unlocks.** Nothing stands on it in the tree yet.
+
+## Logic, Fact and Story
+
+**Logic** (holds on any cloud, whatever the vendor). The work of answering a question can be done early or late. Doing it early costs once per write and per follower; doing it late costs once per read. The cheaper side is the one that happens less often.
+
+**Fact** (AWS, dated). none yet.
+
+**Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
+
+## On AWS
+
+Pointers only: the block row names no AWS service. A key-value store partitioned by follower and an in-memory cache are the usual parts; look up what each offers for appending to a list.
+
+## In numbers
+
+proposed: list writes a second = 10,000 × 200 = 2,000,000; delivery of one post from an account with 10,000,000 followers at 100,000 writes a second = 100 s.
+
+## Referee
+
+none: cited. The tail argument is Q07, which has no checker class yet.

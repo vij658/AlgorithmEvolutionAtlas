@@ -1,0 +1,44 @@
+<!-- V1 · 2026-12-21 20:32 CST -->
+# B-hash-partition · Hash partitioning
+
+Layer 4 · level 3 · lenses: perf · keep or derive: KEEP
+
+## The pressure
+
+One machine holds 2 TB and takes 1,000 writes a second. The business needs 12,000 a second. A bigger machine is a bigger single point; copies do not help writes. The remaining way is to cut the data into pieces and give each piece its own machine, and the cut must be one that every client can compute without asking anyone.
+
+## The block
+
+**Picture.** Letters sorted into pigeonholes by a number computed from the address. Everyone who knows the sum finds the same pigeonhole, and each hole belongs to its own clerk.
+
+**Rule.**
+- store = hash of the key, mod n; a good hash puts m keys into n stores almost evenly (D08): one million keys in 100 stores land near 10,000 each
+- capacity grows with n, if the load is spread: plan each store at 70 percent at most (Q04), so for a peak of 12,000 and 1,000 per store you need ceil(12,000 ÷ 700) = 18 stores (DR-019)
+- an operation on one key goes to one store; an operation across keys, such as a join, a transaction or a range scan, now spans stores
+- changing n changes the answer for most keys
+
+**Cost.** Locality is given up: neighbouring keys are far apart, so range queries ask every store (B-scatter-gather). Each store is a failure point of its own, and a cross-key promise is dearer.
+
+**Breaks when.** One key carries a big share of the traffic: the hash cannot help, that key stays in one store however many exist (D08, B-hot-key-split). It also breaks when n changes: going from 9 stores to 10 moves 90 percent of the keys (DR-022, B-consistent-hashing).
+
+**Unlocks.** B-consistent-hashing, B-hot-key-split, B-secondary-index, B-fan-out-write, B-fan-out-read, B-scatter-gather, B-ordering-keys, B-quorum-store, B-atomic-commit and B-tenant-isolation.
+
+## Logic, Fact and Story
+
+**Logic** (holds on any cloud, whatever the vendor). Spreading by hash turns capacity into counting: n stores hold about 1 ÷ n of the keys each. What it gives up is the order and the neighbourhood of the keys.
+
+**Fact** (AWS, dated). none yet.
+
+**Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
+
+## On AWS
+
+Pointers only: Amazon DynamoDB places each item by a hash of its partition key. Look up how it handles a hot partition and how much a single partition can take.
+
+## In numbers
+
+DR-019: shards for a write peak of 12,000 with 1,000 per shard planned at 70 percent = ceil(12,000 ÷ (1,000 × 0.7)) = 18.
+
+## Referee
+
+none: cited. The page rests on D08, which has no checker class yet.

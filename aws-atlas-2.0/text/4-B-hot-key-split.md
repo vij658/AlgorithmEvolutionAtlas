@@ -1,0 +1,44 @@
+<!-- V1 · 2026-12-21 20:32 CST -->
+# B-hot-key-split · Splitting a hot key
+
+Layer 4 · level 4 · lenses: perf · keep or derive: DERIVE
+
+## The pressure
+
+One account draws half of all the reads: 10,000 of 20,000 a second, and a store takes 1,000. Hash partitioning cannot help, since that key lives in one bucket however many buckets exist (D08). The half that is serial caps the whole at 1 ÷ 0.5 = 2 times what one store does (Q08), whether there are 10 stores or 100.
+
+## The block
+
+**Picture.** One shop assistant with one very popular product. Hiring more assistants for the other aisles does nothing. The product has to be put on several shelves, and a customer who wants the full count looks at all of them.
+
+**Rule.**
+- split the hot key into k sub-keys, key#0 to key#(k−1), each a key of its own and so each in its own store
+- a write goes to one sub-key chosen at random; a read of the whole must read all k and merge them
+- choose k from the load: 10,000 ÷ (1,000 × 0.7) = 14.3, so k = 15 sub-keys at 70 percent each
+- split only the keys known to be hot; a list of them is kept and updated from the metrics
+
+**Cost.** Every read of the whole key costs k lookups, 15 times as many, and a write that must be read back at once needs the merge. The list of hot keys has to be kept up to date.
+
+**Breaks when.** The hot set moves faster than it is detected: a new celebrity every hour. Or an operation must be atomic across the sub-keys, which brings back the cost of B-atomic-commit. When reads are the problem and the value changes rarely, a cache or a copy (B-cache-aside, B-read-replica) is cheaper than a split.
+
+**Unlocks.** Nothing stands on it in the tree yet.
+
+## Logic, Fact and Story
+
+**Logic** (holds on any cloud, whatever the vendor). A serial part cannot be shared by adding machines. The only way out is to turn one thing into several things, and to pay for putting them together again.
+
+**Fact** (AWS, dated). none yet.
+
+**Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
+
+## On AWS
+
+Pointers only: the block row names no AWS service. Look up how the store you use reports a hot key or partition, and what it offers before you split by hand.
+
+## In numbers
+
+proposed: sub-keys = ceil(10,000 ÷ (1,000 × 0.7)) = 15; speed-up cap with a serial share of 0.5 = 1 ÷ 0.5 = 2 times.
+
+## Referee
+
+none: cited. The cap is Q08 and the placement is D08; neither has a checker class yet.

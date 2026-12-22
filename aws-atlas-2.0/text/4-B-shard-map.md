@@ -1,0 +1,44 @@
+<!-- V1 · 2026-12-21 20:32 CST -->
+# B-shard-map · Shard map and moving keys
+
+Layer 4 · level 5 · lenses: ops · keep or derive: DERIVE
+
+## The pressure
+
+Everyone must agree on which store holds which keys, and the answer changes as stores come and go. A client with an old map sends a request to the old owner in the middle of a move. The map must be small, versioned and cheap to read, and moving a slice must go on while the slice is still being served.
+
+## The block
+
+**Picture.** The directory board in a building, with a date on it. During a move a sign says "moving: ask at the old desk, they will redirect you".
+
+**Rule.**
+- the map lists each range, or each point on the ring, and its store, with a version number; it lives in a small store that is strongly consistent (B-quorum-store or B-replicated-log)
+- clients keep a copy and refresh it when a store answers "not mine", with the new version attached
+- moving a slice: copy it while the old store keeps serving; copy the changes made meanwhile; switch the map in one step and raise its version; the old store then redirects and finally deletes
+- 1 TB at 200 MB a second takes 5,000 s, 83 minutes; writes of 1 MB a second meanwhile add 5 GB, caught up in 25 s
+
+**Cost.** The map store is a part every move depends on, so its availability multiplies in (Q05); data requests do not, as clients cache. A move spends bandwidth and slows the source.
+
+**Breaks when.** Two stores both believe they own a slice and both take writes: the map version, or a lease with a fencing token (B-lease-fencing), must make one of them refuse. Or the map store is down while many clients hold old maps after a move.
+
+**Unlocks.** Nothing stands on it in the tree yet.
+
+## Logic, Fact and Story
+
+**Logic** (holds on any cloud, whatever the vendor). A move is safe because ownership changes in one atomic step, at a point in the log that everyone agrees on (D04). Copying can be slow; switching must be instant and single.
+
+**Fact** (AWS, dated). none yet.
+
+**Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
+
+## On AWS
+
+Pointers only: the block row names no AWS service. Managed stores do this for you and hide the map; look up what their documentation says about rebalancing and what a client sees during it.
+
+## In numbers
+
+proposed: move time = 1,000,000 MB ÷ 200 MB/s = 5,000 s; changes during the copy = 5,000 s × 1 MB/s = 5 GB, caught up in 5,000 MB ÷ 200 MB/s = 25 s.
+
+## Referee
+
+none: cited. The page rests on D04, which has no checker class yet.

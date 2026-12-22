@@ -1,0 +1,44 @@
+<!-- V1 · 2026-12-21 20:32 CST -->
+# B-fan-out-read · Fan-out on read
+
+Layer 4 · level 4 · lenses: perf · keep or derive: DERIVE
+
+## The pressure
+
+The opposite choice: store each post once under its author, and build a reader's timeline when they ask for it. A post costs one write, whoever follows. But each view asks the stores of every account the user follows, 200 of them, and the view takes as long as the slowest. At 100,000 views a second that is 20,000,000 lookups a second, and 86.6 percent of views meet a slow call if one in a hundred is slow (Q07).
+
+## The block
+
+**Picture.** A reader going round the shops each morning to collect that day's papers, instead of having them delivered. Nothing is wasted on those who do not read, but each reader walks.
+
+**Rule.**
+- store posts by author (B-hash-partition), newest first
+- on a read, ask the store of each followed account for its recent posts, in parallel, and merge by time or rank to the top 50
+- put a deadline on the whole: show what has arrived when it passes, and say that it is partial
+- cache the merged result for a short time (B-cache-aside), because the same view is often asked again
+
+**Cost.** Read latency is that of the slowest of 200 calls, and read load is 200 times the views. In return writes are cheap, there is no storm when a huge account posts, and the view is always fresh.
+
+**Breaks when.** The user follows thousands of accounts, so each view makes thousands of calls. Or most reads land on a few big accounts: these are hot keys (D08) and need B-hot-key-split or a cache in front.
+
+**Unlocks.** Nothing stands on it in the tree yet.
+
+## Logic, Fact and Story
+
+**Logic** (holds on any cloud, whatever the vendor). Doing the work late is right when writes are many and each is read by few. It turns a cost per write into a cost per read, and the tail of the slowest call (Q07) becomes the main thing to manage.
+
+**Fact** (AWS, dated). none yet.
+
+**Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
+
+## On AWS
+
+Pointers only: the block row names no AWS service. Look up how the store you use does parallel reads and what it offers to bound the time of a call.
+
+## In numbers
+
+proposed: lookups a second = views × accounts followed = 100,000 × 200 = 20,000,000; chance of a slow call in a view = 1 − 0.99 to the power 200 = 86.6 percent.
+
+## Referee
+
+none: cited. The tail argument is Q07, which has no checker class yet.

@@ -1,0 +1,44 @@
+<!-- V1 · 2026-12-21 20:32 CST -->
+# B-range-partition · Range partitioning
+
+Layer 4 · level 3 · lenses: perf · keep or derive: DERIVE
+
+## The pressure
+
+A report asks for all orders from one week. Cut by hash, those orders are spread over every store and the query must ask them all. Cut by range, the orders of one week sit together and the query asks one store. The price of that neighbourhood is that new orders also sit together, and all of them arrive at the newest range.
+
+## The block
+
+**Picture.** A set of encyclopedia volumes. A to C in volume one, and so on. Looking up everything from Ba to Bz opens one book; but everyone writing a new entry about today queues at the last volume.
+
+**Rule.**
+- cut the ordered key space into ranges, each held by one store: weeks 1 to 52 on 52 stores
+- a range query visits only the stores whose range overlaps: one week is 1 store, against 52 stores if the same data were cut by hash
+- when a range grows too big or too hot, split it in two at a middle key
+- the table of boundaries has to be known to everyone (B-shard-map)
+
+**Cost.** Writes are not spread. Keys that grow with time put every new write on the newest range: its store takes all of them, so write capacity is that of one store, 52 times lower than the 52 stores could give. That is a serial part in the sense of Q08.
+
+**Breaks when.** The key grows in order (a time, a counter). The fix is to put a small bucket in front, key = (hash of id mod 10, time): writes now spread over 10 stores and a range query asks 10, a fair middle. It also breaks when a few ranges are far more popular than others.
+
+**Unlocks.** Nothing stands on it in the tree yet.
+
+## Logic, Fact and Story
+
+**Logic** (holds on any cloud, whatever the vendor). Locality and balance pull against each other. Hashing buys balance and loses the neighbourhood; ranges keep the neighbourhood and risk a hot end. A design picks which the questions it must answer need most.
+
+**Fact** (AWS, dated). none yet.
+
+**Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
+
+## On AWS
+
+Pointers only: the block row names no AWS service. Many stores sort items inside one partition by a sort key, which gives ranges within a partition. Look up whether the store you use can cut ranges across machines.
+
+## In numbers
+
+proposed: stores visited by a one-week query = 1 with ranges by week, against 52 with hash over 52 stores; write capacity with all new writes on the newest range = 1 store, not 52.
+
+## Referee
+
+none: cited. The page rests on D08 and Q08, which have no checker class yet.

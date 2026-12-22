@@ -1,0 +1,44 @@
+<!-- V1 · 2026-12-21 20:32 CST -->
+# B-unique-ids · Unique ids
+
+Layer 4 · level 1 · lenses: perf · keep or derive: DERIVE
+
+## The pressure
+
+Many machines create records at once and every record needs an id. Two machines must never give the same one. A single central counter would settle it, but it is a serial point that every write waits for (Q08) and a part that fails (D01). Asking the clocks to agree on the order is no better, since they do not (D03). Ids that roughly follow time are wanted, so an index fills at the end instead of scattering.
+
+## The block
+
+**Picture.** A numbered ticket roll in every shop, where each number is built from the time, the shop's own number and a count of tickets within that second. No two shops can print the same ticket.
+
+**Rule.**
+- build a 64-bit id from three parts: 41 bits of time in milliseconds, 10 bits of machine number, 12 bits of count within the millisecond
+- 41 bits of milliseconds last 2 to the power 41 ms, about 69.7 years; 10 bits allow 1,024 machines; 12 bits allow 4,096 ids a millisecond per machine, 4,096,000 a second
+- ids from one machine increase; across machines they follow time roughly, to within the skew of the clocks (D03)
+- or use 128 random bits: no order, but the chance of any collision among a trillion ids is about 1.5 in a thousand trillion
+
+**Cost.** Machine numbers must be handed out so that no two machines share one, a small step of coordination at start (a lease, B-lease-fencing). A clock that steps back must make the generator wait, not repeat.
+
+**Breaks when.** Two machines get the same number, as when an image is cloned. Or the clock goes back and the generator issues a smaller time. Or more than 4,096 ids are asked for in one millisecond, and the generator must wait for the next.
+
+**Unlocks.** Nothing stands on it in the tree yet.
+
+## Logic, Fact and Story
+
+**Logic** (holds on any cloud, whatever the vendor). Uniqueness comes from partitioning the space of ids among machines in advance, not from asking each time. Order comes only roughly, from a clock that is only roughly right.
+
+**Fact** (AWS, dated). none yet.
+
+**Story** `[label: folklore]`. The split of 41 bits of time, 10 of machine and 12 of count is usually credited to Twitter's Snowflake. We have not read it here.
+
+## On AWS
+
+Pointers only: the block row names no AWS service. Check whether the store you use hands out its own ids before you build a generator.
+
+## In numbers
+
+proposed: ids a millisecond per machine = 2 to the power 12 = 4,096; time range = 2 to the power 41 ms ÷ (1,000 × 86,400 × 365) = 69.7 years.
+
+## Referee
+
+none: cited. The page rests on D03 and D08, which have no checker class yet.

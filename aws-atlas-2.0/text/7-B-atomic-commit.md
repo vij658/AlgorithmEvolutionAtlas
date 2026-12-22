@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 20:22 CST -->
+<!-- V2 · 2026-12-21 20:46 CST -->
 # B-atomic-commit · Atomic commit across stores
 
 Layer 7 · level 4 · lenses: rel · keep or derive: KEEP
@@ -37,7 +37,7 @@ Pointers only: Amazon DynamoDB transactions (several items written all together 
 
 ## In numbers
 
-proposed: transactions in doubt = rate × window = 1,000 × 0.005 = 5, by the same rule as Q03.
+DR-153: transactions in doubt = rate × window = 1,000 × 0.005 = 5, by the same rule as Q03.
 
 ## Referee
 

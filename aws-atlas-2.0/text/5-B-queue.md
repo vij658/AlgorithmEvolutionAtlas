@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 20:29 CST -->
+<!-- V2 · 2026-12-21 20:46 CST -->
 # B-queue · Queue
 
 Layer 5 · level 1 · lenses: rel, perf · keep or derive: KEEP
@@ -37,7 +37,7 @@ Pointers only: Amazon SQS. Look up the visibility timeout, the retention, and ho
 
 ## In numbers
 
-DR-020: a backlog of 3,600,000 drained at 2,000 a second against 1,200 arriving takes 3,600,000 ÷ (2,000 − 1,200) ÷ 60 = 75 minutes. proposed: the oldest message waits 3,600,000 ÷ 2,000 = 1,800 s = 30 minutes.
+DR-020: a backlog of 3,600,000 drained at 2,000 a second against 1,200 arriving takes 3,600,000 ÷ (2,000 − 1,200) ÷ 60 = 75 minutes. DR-145: the oldest message waits 3,600,000 ÷ 2,000 = 1,800 s = 30 minutes.
 
 ## Referee
 

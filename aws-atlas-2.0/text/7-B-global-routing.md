@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 20:22 CST -->
+<!-- V2 · 2026-12-21 20:46 CST -->
 # B-global-routing · Routing users to a Region
 
 Layer 7 · level 4 · lenses: perf, rel · keep or derive: DERIVE
@@ -37,7 +37,7 @@ Pointers only: Amazon Route 53 (routing policies and health checks) and AWS Glob
 
 ## In numbers
 
-proposed: time to move = 3 checks × 10 s + a TTL of 60 s = 90 s; round trip = 2 × distance ÷ speed in fibre = 2 × 16,000 ÷ 200,000 = 0.16 s.
+DR-155: time to move = 3 checks × 10 s + a TTL of 60 s = 90 s. DR-114: round trip = 2 × distance ÷ speed in fibre = 2 × 16,000 ÷ 200,000 = 0.16 s.
 
 ## Referee
 

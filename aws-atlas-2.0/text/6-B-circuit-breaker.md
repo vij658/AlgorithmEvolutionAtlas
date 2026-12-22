@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 20:26 CST -->
+<!-- V2 · 2026-12-21 20:46 CST -->
 # B-circuit-breaker · Circuit breaker
 
 Layer 6 · level 2 · lenses: rel · keep or derive: DERIVE
@@ -37,7 +37,7 @@ Pointers only: a breaker is usually a library in your own code or a proxy in fro
 
 ## In numbers
 
-proposed: workers tied up by a failing dependency = rate × timeout = 2,000 × 1 = 2,000, against about 0 once the breaker is open.
+DR-149: workers tied up by a failing dependency = rate × timeout = 2,000 × 1 = 2,000, against about 0 once the breaker is open.
 
 ## Referee
 

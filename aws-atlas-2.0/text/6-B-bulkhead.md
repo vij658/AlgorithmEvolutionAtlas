@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 20:26 CST -->
+<!-- V2 · 2026-12-21 20:46 CST -->
 # B-bulkhead · Bulkhead
 
 Layer 6 · level 3 · lenses: rel · keep or derive: DERIVE
@@ -37,7 +37,7 @@ Pointers only: separate thread or connection pools in your own code, separate qu
 
 ## In numbers
 
-proposed: per-dependency workers = rate × time = 700 × 0.05 = 35, so pools of 40 give 120 in total against 105 shared; a slow B costs one third of the calls.
+DR-148: per-dependency workers = rate × time = 700 × 0.05 = 35, so pools of 40 give 120 in total against 105 shared; a slow B costs one third of the calls.
 
 ## Referee
 

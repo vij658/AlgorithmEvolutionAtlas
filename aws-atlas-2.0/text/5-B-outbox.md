@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 20:29 CST -->
+<!-- V2 · 2026-12-21 20:46 CST -->
 # B-outbox · Outbox
 
 Layer 5 · level 3 · lenses: rel · keep or derive: KEEP
@@ -37,7 +37,7 @@ Pointers only: Amazon DynamoDB Streams (a change feed from a table) and Amazon R
 
 ## In numbers
 
-proposed: half-done orders a day = 1,000,000 × 0.001 = 1,000 without an outbox, and 0 with one, at the price of a few repeated messages.
+DR-143: half-done orders a day = 1,000,000 × 0.001 = 1,000 without an outbox, and 0 with one, at the price of a few repeated messages.
 
 ## Referee
 

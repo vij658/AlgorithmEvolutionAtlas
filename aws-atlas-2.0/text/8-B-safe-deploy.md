@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 20:16 CST -->
+<!-- V2 · 2026-12-21 20:46 CST -->
 # B-safe-deploy · Safe deployment
 
 Layer 8 · level 6 · lenses: ops, rel · keep or derive: KEEP
@@ -37,7 +37,7 @@ Pointers only: AWS CodeDeploy (deployment in steps with rollback on alarms) and 
 
 ## In numbers
 
-proposed: overall error = share × bug rate = 0.01 × 0.1 = 0.001, that is 0.1 percent of all requests at a 1 percent share.
+DR-168: overall error = share × bug rate = 0.01 × 0.1 = 0.001, that is 0.1 percent of all requests at a 1 percent share.
 
 ## Referee
 

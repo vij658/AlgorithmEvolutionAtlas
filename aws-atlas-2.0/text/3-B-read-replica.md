@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 20:34 CST -->
+<!-- V2 · 2026-12-21 20:46 CST -->
 # B-read-replica · Read replica
 
 Layer 3 · level 3 · lenses: perf, rel · keep or derive: KEEP
@@ -37,7 +37,7 @@ Pointers only: Amazon RDS read replicas and Amazon Aurora replicas. Look up how 
 
 ## In numbers
 
-proposed: reads per machine = 10,000 ÷ 4 = 2,500; writes lost on promotion = write rate × lag = 500 × 0.5 = 250.
+Reads per machine = 10,000 ÷ 4 = 2,500. DR-116: writes lost on promotion = write rate × lag = 500 × 0.5 = 250.
 
 ## Referee
 

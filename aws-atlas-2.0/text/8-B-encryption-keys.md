@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-21 20:18 CST -->
+<!-- V3 · 2026-12-21 20:46 CST -->
 # B-encryption-keys · Encryption and key management
 
 Layer 8 · level 2 · lenses: sec · keep or derive: KEEP
@@ -37,7 +37,7 @@ Pointers only: AWS Key Management Service (keys, wrapping and key policies) and 
 
 ## In numbers
 
-proposed: bytes moved when the master key changes = objects × key size = 10,000,000 × 32 = 320 MB, against objects × object size = 10,000,000 × 1,000,000 = 10 TB.
+DR-164: bytes moved when the master key changes = objects × key size = 10,000,000 × 32 = 320 MB, against objects × object size = 10,000,000 × 1,000,000 = 10 TB.
 
 ## Referee
 

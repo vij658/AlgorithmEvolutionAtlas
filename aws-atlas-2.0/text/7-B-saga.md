@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 20:22 CST -->
+<!-- V2 · 2026-12-21 20:46 CST -->
 # B-saga · Saga
 
 Layer 7 · level 3 · lenses: rel · keep or derive: DERIVE
@@ -37,7 +37,7 @@ Pointers only: AWS Step Functions (steps run in order, with retries and an error
 
 ## In numbers
 
-proposed: with each step succeeding 99 times in 100, five steps all succeed with 0.99 to the power 5 = 0.951, so 4.9 percent of runs need compensation; ten steps give 9.6 percent.
+DR-160: with each step succeeding 99 times in 100, five steps all succeed with 0.99 to the power 5 = 0.951, so 4.9 percent of runs need compensation. DR-161: ten steps give 9.6 percent.
 
 ## Referee
 

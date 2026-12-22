@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 20:36 CST -->
+<!-- V2 · 2026-12-21 20:46 CST -->
 # B-load-balancer · Load balancer
 
 Layer 2 · level 2 · lenses: perf, rel · keep or derive: KEEP
@@ -37,7 +37,7 @@ Pointers only: Application Load Balancer (looks at each request) and Network Loa
 
 ## In numbers
 
-proposed: machines = ceil(6,000 ÷ (1,000 × 0.7)) = 9, by the same sum as DR-019.
+DR-107: machines = ceil(6,000 ÷ (1,000 × 0.7)) = 9, by the same sum as DR-019.
 
 ## Referee
 

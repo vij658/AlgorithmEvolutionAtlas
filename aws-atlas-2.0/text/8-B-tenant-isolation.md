@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-21 20:18 CST -->
+<!-- V3 · 2026-12-21 20:46 CST -->
 # B-tenant-isolation · Tenant isolation
 
 Layer 8 · level 4 · lenses: sec, rel · keep or derive: DERIVE
@@ -36,7 +36,7 @@ Pointers only: separate AWS accounts for a tenant or a group of tenants (the har
 
 ## In numbers
 
-proposed: loss without a cap = 1 − capacity ÷ demand = 1 − 1,000 ÷ 1,592 = 37.2 percent; with a cap of 20 a second the demand is 812 and the loss is 0.
+DR-169: loss without a cap = 1 − capacity ÷ demand = 1 − 1,000 ÷ 1,592 = 37.2 percent; with a cap of 20 a second the demand is 812 and the loss is 0.
 
 ## Referee
 

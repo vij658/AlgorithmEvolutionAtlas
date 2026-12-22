@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 20:36 CST -->
+<!-- V2 · 2026-12-21 20:46 CST -->
 # B-autoscaling · Autoscaling
 
 Layer 2 · level 4 · lenses: perf, cost · keep or derive: DERIVE
@@ -37,7 +37,7 @@ Pointers only: EC2 Auto Scaling and Application Auto Scaling (scaling of other s
 
 ## In numbers
 
-proposed: machines wanted = 10 × 80 ÷ 50 = 16; load growth over the lag = 1.1 to the power 6 = 1.77.
+DR-103: machines wanted = 10 × 80 ÷ 50 = 16. DR-104: load growth over the lag = 1.1 to the power 6 = 1.77.
 
 ## Referee
 

@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 20:26 CST -->
+<!-- V2 · 2026-12-21 20:46 CST -->
 # B-backup-restore · Backup and restore
 
 Layer 6 · level 2 · lenses: rel, cost · keep or derive: KEEP
@@ -37,7 +37,7 @@ Pointers only: AWS Backup (schedules, retention and copies to other accounts and
 
 ## In numbers
 
-DR-015: objects lost a year at the design target = 10,000,000,000 × 10 to the power −11 = 0.1. proposed: restore time = 5,000,000 MB ÷ 200 MB/s = 25,000 s = 6.9 h.
+DR-015: objects lost a year at the design target = 10,000,000,000 × 10 to the power −11 = 0.1. DR-147: restore time = 5,000,000 MB ÷ 200 MB/s = 25,000 s = 6.9 h.
 
 ## Referee
 

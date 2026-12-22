@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 20:36 CST -->
+<!-- V2 · 2026-12-21 20:46 CST -->
 # B-health-check · Health check
 
 Layer 2 · level 3 · lenses: rel, ops · keep or derive: DERIVE
@@ -37,7 +37,7 @@ Pointers only: Elastic Load Balancing health checks (for machines behind a balan
 
 ## In numbers
 
-proposed: requests lost before a dead machine is dropped = (6,000 ÷ 9) × (3 × 10 s) = 667 × 30 = 20,000.
+DR-106: requests lost before a dead machine is dropped = (6,000 ÷ 9) × (3 × 10 s) = 667 × 30 = 20,000.
 
 ## Referee
 

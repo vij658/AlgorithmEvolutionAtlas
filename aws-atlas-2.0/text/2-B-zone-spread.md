@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 20:36 CST -->
+<!-- V2 · 2026-12-21 20:46 CST -->
 # B-zone-spread · Spreading a fleet over zones
 
 Layer 2 · level 4 · lenses: rel · keep or derive: KEEP
@@ -37,7 +37,7 @@ Pointers only: Application Load Balancer (nodes in each zone) and EC2 Auto Scali
 
 ## In numbers
 
-proposed: capacity after losing one of three zones = 6 ÷ 9 = 67 percent; with a spread of 5, 2, 2 it is 4 ÷ 9 = 44 percent.
+DR-112: capacity after losing one of three zones = 6 ÷ 9 = 67 percent. DR-113: with a spread of 5, 2, 2 it is 4 ÷ 9 = 44 percent.
 
 ## Referee
 

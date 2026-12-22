@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 20:32 CST -->
+<!-- V2 · 2026-12-21 20:46 CST -->
 # B-shard-map · Shard map and moving keys
 
 Layer 4 · level 5 · lenses: ops · keep or derive: DERIVE
@@ -37,7 +37,7 @@ Pointers only: the block row names no AWS service. Managed stores do this for yo
 
 ## In numbers
 
-proposed: move time = 1,000,000 MB ÷ 200 MB/s = 5,000 s; changes during the copy = 5,000 s × 1 MB/s = 5 GB, caught up in 5,000 MB ÷ 200 MB/s = 25 s.
+DR-130: move time = 1,000,000 MB ÷ 200 MB/s = 5,000 s. DR-131: changes during the copy = 5,000 s × 1 MB/s = 5 GB, caught up in 5,000 MB ÷ 200 MB/s = 25 s.
 
 ## Referee
 

@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 20:22 CST -->
+<!-- V2 · 2026-12-21 20:46 CST -->
 # B-conflict-resolution · Conflict resolution
 
 Layer 7 · level 1 · lenses: rel · keep or derive: DERIVE
@@ -37,7 +37,7 @@ Pointers only: Amazon DynamoDB global tables accept writes in several Regions; t
 
 ## In numbers
 
-proposed: with the other Region writing the item at 0.1 a second and a copy lag of 1 s, a write meets a conflicting one with probability 1 − e to the power −0.1 = 9.5 percent.
+DR-154: with the other Region writing the item at 0.1 a second and a copy lag of 1 s, a write meets a conflicting one with probability 1 − e to the power −0.1 = 9.5 percent.
 
 ## Referee
 

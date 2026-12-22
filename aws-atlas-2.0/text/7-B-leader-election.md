@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 20:22 CST -->
+<!-- V2 · 2026-12-21 20:46 CST -->
 # B-leader-election · Leader election
 
 Layer 7 · level 1 · lenses: rel · keep or derive: KEEP
@@ -37,7 +37,7 @@ Pointers only: you rarely write an election yourself. A managed database picks i
 
 ## In numbers
 
-proposed: failures tolerated = voters − majority: 5 − 3 = 2 for five voters, 4 − 3 = 1 for four, 3 − 2 = 1 for three.
+DR-156: failures tolerated = voters − majority: 5 − 3 = 2 for five voters, 4 − 3 = 1 for four, 3 − 2 = 1 for three. DR-157: six voters have a majority of 4 and tolerate 6 − 4 = 2, no more than five.
 
 ## Referee
 

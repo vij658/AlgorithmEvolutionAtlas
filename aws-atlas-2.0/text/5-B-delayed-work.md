@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 20:29 CST -->
+<!-- V2 · 2026-12-21 20:46 CST -->
 # B-delayed-work · Delayed and scheduled work
 
 Layer 5 · level 2 · lenses: ops · keep or derive: DERIVE
@@ -37,7 +37,7 @@ Pointers only: Amazon EventBridge Scheduler (run a target at a time, or on a sch
 
 ## In numbers
 
-proposed: drain time at once = 1,000,000 ÷ 2,000 = 500 s; spread over 10 minutes = 1,000,000 ÷ 600 = 1,667 a second.
+Drain time at once = 1,000,000 ÷ 2,000 = 500 s. DR-139: spread over 10 minutes = 1,000,000 ÷ 600 = 1,667 a second.
 
 ## Referee
 

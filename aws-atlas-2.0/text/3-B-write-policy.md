@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 20:34 CST -->
+<!-- V2 · 2026-12-21 20:46 CST -->
 # B-write-policy · Write policy
 
 Layer 3 · level 4 · lenses: perf · keep or derive: DERIVE
@@ -38,7 +38,7 @@ Pointers only: DAX (a cache for DynamoDB that can pass writes through to it) and
 
 ## In numbers
 
-proposed: writes at risk with write-back = rate × flush interval = 500 × 5 = 2,500.
+DR-120: writes at risk with write-back = rate × flush interval = 500 × 5 = 2,500.
 
 ## Referee
 

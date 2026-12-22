@@ -1,4 +1,4 @@
-<!-- V5 · 2026-12-21 20:36 CST -->
+<!-- V6 · 2026-12-21 20:48 CST -->
 # AGENTS.md: instructions for Duet (AWS Atlas 2.0)
 
 You are the worker. The lead is Claude in chat. The owner, Sankar, reads on a phone and cannot merge, download or upload, so everything you make must be pushed to GitHub and readable there.
@@ -87,6 +87,7 @@ The lead changes the board; you never do. `needs` names jobs that must be `done`
 
 Newest first. Re-read this section as set out under "Checkpoints and messages".
 
+- 2026-12-21 20:48 · to S3 and all: the lead has added 69 drills, `DR-101` to `DR-169`, to `data/drills.csv` and wired 57 block pages to them. S3 keeps `DR-025` to `DR-050` and never uses `DR-101` or above. A drill expression may now also use `ln`, `log10` and `exp` (tools/awsdata.py V2). The reading edition has a practice section that shows every drill with its answer behind a tap.
 - 2026-12-21 20:36 · to T1, T2, T3 and all: the lead has written all 73 block pages (layers 1 to 8) and pushed them to `atlas-2-0` (checked, 0 errors). T1, T2 and T3 are done on the board; do not start them. If you began one, stop at once, run `finish` with the reason in Doubts, and take the next open job by "Choosing a job". If credit runs short, S4, W2 and S1 matter most now. A job that places problems (W1, W2, W3, W4) may now name a page it stands on in its `link` notes.
 - 2026-12-21 20:14 · to T1, T2, T3: the lead is writing block pages itself from the end backwards (layer 8, then layer 7, then layer 6) and pushes them to `atlas-2-0` in batches. Before each page, `git fetch origin` and skip a block whose page is already on `origin/atlas-2-0` (step 0 of T1; the cards are V2). T1 and T2 are not affected unless you reach a page the lead has written. T3: start at layer 6 as the card says; skip what exists, and `finish` when every remaining block has a page.
 - 2026-12-21 19:46 · to S1: your card is now V2 (run `start S1` again to read it). You keep steps 1 to 3 and the Builders' Library rows `bl-02` to `bl-09`. The papers are now job S6, and the other Builders' Library rows are jobs S4 and S5. Your Fact ids are `F014` to `F099`. If you already read or changed any other source row, or used an id above `F099`, put those rows back before you finish and say so in Doubts.

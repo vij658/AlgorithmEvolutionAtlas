@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 20:34 CST -->
+<!-- V2 · 2026-12-21 20:46 CST -->
 # B-edge-cache · Edge cache
 
 Layer 3 · level 4 · lenses: perf, cost · keep or derive: DERIVE
@@ -37,7 +37,7 @@ Pointers only: Amazon CloudFront. Look up how it keys its cache, how long it kee
 
 ## In numbers
 
-proposed: round trip = 2 × 16,000 ÷ 200,000 = 0.16 s; at 1,000 km 2 × 1,000 ÷ 200,000 = 0.01 s; origin load = 20,000 × (1 − 0.95) = 1,000 a second.
+DR-114: round trip = 2 × 16,000 ÷ 200,000 = 0.16 s; at 1,000 km 2 × 1,000 ÷ 200,000 = 0.01 s. Origin load = 20,000 × (1 − 0.95) = 1,000 a second, by the same sum as DR-018.
 
 ## Referee
 

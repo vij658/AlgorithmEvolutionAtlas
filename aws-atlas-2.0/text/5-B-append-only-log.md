@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 20:29 CST -->
+<!-- V2 · 2026-12-21 20:46 CST -->
 # B-append-only-log · Append-only log
 
 Layer 5 · level 1 · lenses: rel, perf · keep or derive: KEEP
@@ -38,7 +38,7 @@ Pointers only: Amazon Kinesis Data Streams and Amazon MSK. Look up the retention
 
 ## In numbers
 
-proposed: bytes a day = 1,000 × 1,000 × 86,400 = 86.4 GB; seven days = 604.8 GB.
+Bytes a day = 1,000 × 1,000 × 86,400 = 86.4 GB. DR-134: seven days = 604.8 GB.
 
 ## Referee
 

@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 20:26 CST -->
+<!-- V2 · 2026-12-21 20:46 CST -->
 # B-timeout · Timeout
 
 Layer 6 · level 1 · lenses: rel · keep or derive: KEEP
@@ -37,7 +37,7 @@ Pointers only: SDK clients, load balancers and functions each have timeout setti
 
 ## In numbers
 
-DR-006: workers needed = rate × time = 2,000 × 50 ÷ 1,000 = 100. proposed: workers tied up by a 5 s limit = 2,000 × 5 = 10,000.
+DR-006: workers needed = rate × time = 2,000 × 50 ÷ 1,000 = 100. DR-152: workers tied up by a 5 s limit = 2,000 × 5 = 10,000.
 
 ## Referee
 

@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 20:29 CST -->
+<!-- V2 · 2026-12-21 20:46 CST -->
 # B-ordering-keys · Ordering keys
 
 Layer 5 · level 4 · lenses: rel · keep or derive: KEEP
@@ -38,7 +38,7 @@ Pointers only: Amazon SQS FIFO queues (a group id as the key) and Amazon Kinesis
 
 ## In numbers
 
-DR-022: hash-mod from 9 lanes to 10 moves 100 × 9 ÷ 10 = 90 percent of the keys. proposed: lanes = 20,000 ÷ 1,000 = 20.
+DR-022: hash-mod from 9 lanes to 10 moves 100 × 9 ÷ 10 = 90 percent of the keys. DR-142: lanes = 20,000 ÷ 1,000 = 20.
 
 ## Referee
 

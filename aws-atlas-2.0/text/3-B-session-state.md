@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 20:34 CST -->
+<!-- V2 · 2026-12-21 20:46 CST -->
 # B-session-state · Session state
 
 Layer 3 · level 4 · lenses: rel · keep or derive: DERIVE
@@ -38,7 +38,7 @@ Pointers only: Amazon ElastiCache or Amazon DynamoDB as the shared store, each w
 
 ## In numbers
 
-proposed: availability with the store in series = 0.999 × 0.9999 = 0.9989; storage = 2,000,000 × 2 KB = 4 GB.
+DR-117: availability with the store in series = 0.999 × 0.9999 = 0.9989. DR-118: storage = 2,000,000 × 2 KB = 4 GB.
 
 ## Referee
 

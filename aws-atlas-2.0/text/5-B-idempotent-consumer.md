@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 20:29 CST -->
+<!-- V2 · 2026-12-21 20:46 CST -->
 # B-idempotent-consumer · Idempotent consumer
 
 Layer 5 · level 2 · lenses: rel · keep or derive: KEEP
@@ -37,7 +37,7 @@ Pointers only: Amazon SQS (message ids, and deduplication on FIFO queues) and AW
 
 ## In numbers
 
-proposed: duplicate charges a day = 2,000 × 0.001 × 86,400 = 172,800; ids to keep = 2,000 × 86,400 = 172,800,000, × 16 bytes = 2.8 GB.
+DR-140: duplicate charges a day = 2,000 × 0.001 × 86,400 = 172,800. DR-141: ids to keep = 2,000 × 86,400 = 172,800,000, × 16 bytes = 2.8 GB.
 
 ## Referee
 

@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 20:01 CST -->
+<!-- V2 · 2026-12-21 20:46 CST -->
 # B-identity-permission · Identity and permission
 
 Layer 1 · level 1 · lenses: sec · keep or derive: KEEP
@@ -37,7 +37,7 @@ Pointers only: IAM (users, roles, policies, and the policy evaluation page of th
 
 ## In numbers
 
-proposed: combinations = people × actions × resources = 50 × 200 × 1,000 = 10,000,000.
+DR-101: combinations = people × actions × resources = 50 × 200 × 1,000 = 10,000,000.
 
 ## Referee
 

@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 20:29 CST -->
+<!-- V2 · 2026-12-21 20:46 CST -->
 # B-backpressure · Backpressure
 
 Layer 5 · level 2 · lenses: rel · keep or derive: DERIVE
@@ -38,7 +38,7 @@ Pointers only: there is no single service for it. Use the queue's own depth and 
 
 ## In numbers
 
-proposed: surplus 150 − 100 = 50 a second; backlog after an hour 50 × 3,600 = 180,000; age of the oldest 180,000 ÷ 100 = 1,800 s.
+Surplus 150 − 100 = 50 a second. DR-136: backlog after an hour 50 × 3,600 = 180,000. DR-137: age of the oldest 180,000 ÷ 100 = 1,800 s.
 
 ## Referee
 

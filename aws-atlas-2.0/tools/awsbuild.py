@@ -1,4 +1,4 @@
-# V5 · 2026-12-21 20:12 CST
+# V6 · 2026-12-21 20:47 CST
 """awsbuild.py: the reading edition of AWS Atlas 2.0 as one full-width page, axioms first and then every layer.
 
   python3 -I tools/awsbuild.py                 write build/aws-atlas-reading-edition_<date>_V<n>.html (n counts up)
@@ -268,6 +268,20 @@ def axiom_box(c, a, i):
             % (k, golden(i), k, esc(a['name']), ''.join(chips), ''.join(parts)))
 
 
+def givens_text(g):
+    """name=value;name=value  ->  name = value, name = value"""
+    return ', '.join(x.strip().replace('=', ' = ') for x in (g or '').split(';') if x.strip())
+
+
+def drill_box(c, r, usedon, bname):
+    links = ' · '.join('<a href="#b-%s">%s</a>' % (esc(b), esc(bname.get(b, b))) for b in usedon)
+    return ('<details class="box drl" id="dr-%s"><summary class="bt"><span class="tt">%s · %s</span><span class="chips">%s</span></summary>'
+            '<div class="bb"><p class="dgiv"><b>Given</b> %s</p><p class="dgo"><b>Work out</b> <code>%s</code></p>'
+            '<p class="dans"><b>Answer</b> %s %s</p><p class="meta">%s</p>%s</div></details>'
+            % (esc(r['drill_id']), esc(r['drill_id']), esc(r['title']), chip(r['unit']), esc(givens_text(r['givens'])), esc(r['expr']),
+               esc(r['answer']), esc(r['unit']), esc(r['note']), ('<p class="built">Used on: %s</p>' % links) if links else ''))
+
+
 def block_box(c, b):
     bid = b['block_id']
     pg = c.pages.get(bid)
@@ -302,7 +316,8 @@ def block_box(c, b):
             for dr in dict.fromkeys(re.findall(r'\bDR-\d{3}\b', s['In numbers'])):
                 r = c.drills.get(dr)
                 if r:
-                    extra += '<p class="drill"><code>%s = %s %s</code> <small>(checked by the machine)</small></p>' % (esc(r['expr']), esc(r['answer']), esc(r['unit']))
+                    extra += ('<p class="drill"><b>%s</b> · given %s · <code>%s = %s %s</code> <small>(checked by the machine)</small></p>'
+                              % (esc(dr), esc(givens_text(r['givens'])), esc(r['expr']), esc(r['answer']), esc(r['unit'])))
             body.append('<div class="nums"><h5>In numbers</h5>%s%s</div>' % (md_html(c, s['In numbers']), extra))
         if s.get('Referee'):
             body.append('<div class="refl"><h5>Referee</h5>%s</div>' % md_html(c, s['Referee']))
@@ -405,6 +420,29 @@ def build_body(c):
         body.append('</div></details>')
         toc.append('</ul></li>')
         nav.append('<a href="#layer-%d" style="--h:%d">%d</a>' % (n, hue, n))
+    # napkin drills: practice, the answer opens on a tap
+    bname = {b['block_id']: b['name'] for b in c.blocks}
+    usedon = {}
+    for bid, pg in c.pages.items():
+        for dr in dict.fromkeys(re.findall(r'\bDR-\d{3}\b', pg['secs'].get('In numbers', ''))):
+            usedon.setdefault(dr, []).append(bid)
+    if c.drills:
+        body.append('<details class="lay" id="drills" data-scope open style="--h:%d"><summary class="lh"><h2>Napkin drills</h2><span class="meta">%d sums, grouped by the rule they drill; the answer opens on a tap</span>%s</summary>'
+                    % (LAYER_HUE[9], len(c.drills), CTL))
+        nav.append('<a href="#drills" style="--h:%d">Drills</a>' % LAYER_HUE[9])
+        body.append('<p class="pad prose lstory">Work each sum out on paper first, then tap the box to check. Every answer here is recomputed by the checker from the numbers shown, so a drill that is wrong cannot be saved. Prices and limits in a drill are invented, never real AWS values.</p>')
+        toc.append('<li><a href="#drills">Napkin drills</a></li>')
+        for a in c.axioms:
+            rows = [r for r in c.drills.values() if r['axiom'] == a['axiom_id']]
+            if not rows:
+                continue
+            body.append('<details class="sec" data-scope open><summary class="sh"><h3>%s · %s</h3><span class="meta">%d drills</span>%s</summary><div class="grid dgrid">'
+                        % (esc(a['axiom_id']), esc(a['name']), len(rows), CTL))
+            for r in sorted(rows, key=lambda x: x['drill_id']):
+                body.append(drill_box(c, r, usedon.get(r['drill_id'], []), bname))
+                index.append({'k': 'd', 'id': r['drill_id'], 't': r['title'], 'h': 'dr-' + r['drill_id']})
+            body.append('</div></details>')
+        body.append('</details>')
     seen = set()
     for bid, ps in c.placed.items():
         for p in ps:
@@ -417,8 +455,8 @@ def build_body(c):
 def stats(c):
     pages = len(c.pages)
     ok = sum(1 for f in c.facts.values() if f['status'] == 'ok')
-    return '%d axioms · %d blocks (%d pages written) · %d facts ok of %d · %d problems and designs placed on blocks' % (
-        len(c.axioms), len(c.blocks), pages, ok, len(c.facts), len({p for ps in c.placed.values() for p in ps}))
+    return '%d axioms · %d blocks (%d pages written) · %d facts ok of %d · %d problems and designs placed on blocks · %d napkin drills' % (
+        len(c.axioms), len(c.blocks), pages, ok, len(c.facts), len({p for ps in c.placed.values() for p in ps}), len(c.drills))
 
 
 HEAD = '''<section class="hero"><div class="rb"></div><h1>AWS Atlas 2.0 · the axioms and the layers</h1>
@@ -427,7 +465,7 @@ HEAD = '''<section class="hero"><div class="rb"></div><h1>AWS Atlas 2.0 · the a
 <p><span class="tag" style="background:#e4effc;border-color:#6f9fdc;color:#163050">Logic</span> is true on any cloud, and a machine can check it.
 <span class="tag" style="background:#fff4d1;border-color:#e0b020;color:#4a3600">Fact</span> is about AWS, with a source and a date; it can go stale.
 <span class="tag" style="background:#efe6fb;border-color:#9b7bd0;color:#3d2468">Story</span> says how people came to need the rule, labelled documented, independent, folklore or unknown. <b>KEEP</b> means hold it in memory; <b>DERIVE</b> means work it out again from what it stands on.</p>
-<p>Tap a heading to fold it. Expand all opens everything under that heading; Collapse all folds it. Every code box has a Copy button.</p></section>
+<p>Tap a heading to fold it. Expand all opens everything under that heading; Collapse all folds it. Every code box has a Copy button. The last section holds napkin drills: work the sum out first, then tap to check.</p></section>
 %MEMO%
 <details class="toc"><summary>Contents</summary><ol>%TOC%</ol></details>
 '''
@@ -526,7 +564,7 @@ details.more{margin:.35rem 0}details.more>summary{font:600 13px system-ui,sans-s
 .parts{display:grid;gap:.25rem;margin:.4rem 0}.part{display:grid;grid-template-columns:6.2rem 1fr;gap:.5rem;padding:.25rem .45rem;background:var(--c1);border-radius:.3rem}
 .part p{margin:.1rem 0}.part ul{margin:.1rem 0}.pl{font:800 12px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--c4)}
 .part-breaks{background:#fff1e0}html[data-theme=dark] .part-breaks{background:#3a2412}
-.drill{font:13px system-ui,sans-serif}.todo{font:13px system-ui,sans-serif;color:#a24b1a}.ask{font:15px/1.45 Georgia,serif}
+.drill{font:13px system-ui,sans-serif}.drl>.bt{background:var(--c3);color:var(--c4)}.dgrid{--min:22rem}.dgiv,.dgo,.dans{margin:.25rem 0;font:14px/1.45 system-ui,sans-serif}.dans{padding:.25rem .5rem;border-left:4px solid #2f9e5a;background:#e1f5e8;border-radius:.3rem;color:#12452a}html[data-theme=dark] .dans{background:#12301f;color:#bff0c9}.todo{font:13px system-ui,sans-serif;color:#a24b1a}.ask{font:15px/1.45 Georgia,serif}
 .pu b{font-family:ui-monospace,Menlo,monospace;font-size:12px}
 .cd{margin:.4rem 0;border:1px solid hsl(var(--h) 45% 70%);border-radius:.35rem;overflow:hidden}
 .cdh,.cd>summary{display:flex;align-items:center;gap:.4rem;padding:.25rem .5rem;background:hsl(var(--h) 70% 88%);font:700 12.5px system-ui,sans-serif;color:hsl(var(--h) 70% 18%)}

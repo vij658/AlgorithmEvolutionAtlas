@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 20:22 CST -->
+<!-- V2 · 2026-12-21 20:46 CST -->
 # B-multi-region · Two-Region service
 
 Layer 7 · level 7 · lenses: rel · keep or derive: KEEP
@@ -38,7 +38,7 @@ Pointers only: Aurora Global Database (a database copied to other Regions), Amaz
 
 ## In numbers
 
-proposed: writes at risk = rate × lag = 500 a second × 1 s = 500 writes.
+DR-159: writes at risk = rate × lag = 500 a second × 1 s = 500 writes.
 
 ## Referee
 

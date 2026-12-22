@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 20:32 CST -->
+<!-- V2 · 2026-12-21 20:46 CST -->
 # B-secondary-index · Secondary index
 
 Layer 4 · level 4 · lenses: perf · keep or derive: DERIVE
@@ -37,7 +37,7 @@ Pointers only: Amazon DynamoDB (global secondary indexes, which have their own p
 
 ## In numbers
 
-proposed: writes a second = inserts × (1 + k) = 12,000 × (1 + 3) = 48,000.
+DR-129: writes a second = inserts × (1 + k) = 12,000 × (1 + 3) = 48,000.
 
 ## Referee
 

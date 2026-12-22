@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-21 20:18 CST -->
+<!-- V3 · 2026-12-21 20:46 CST -->
 # B-capacity-planning · Quotas and capacity planning
 
 Layer 8 · level 2 · lenses: ops · keep or derive: DERIVE
@@ -37,7 +37,7 @@ Pointers only: Service Quotas (see every limit and ask for a change), the quota 
 
 ## In numbers
 
-proposed: months to the limit = ln(limit ÷ load) ÷ ln(1 + g) = ln(1,000 ÷ 80) ÷ ln(1.2) = 13.9, with an invented limit.
+DR-163: months to the limit = ln(limit ÷ load) ÷ ln(1 + g) = ln(1,000 ÷ 80) ÷ ln(1.2) = 13.9, with an invented limit.
 
 ## Referee
 

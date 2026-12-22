@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 20:32 CST -->
+<!-- V2 · 2026-12-21 20:46 CST -->
 # B-fan-out-write · Fan-out on write
 
 Layer 4 · level 4 · lenses: perf · keep or derive: KEEP
@@ -37,7 +37,7 @@ Pointers only: the block row names no AWS service. A key-value store partitioned
 
 ## In numbers
 
-proposed: list writes a second = 10,000 × 200 = 2,000,000; delivery of one post from an account with 10,000,000 followers at 100,000 writes a second = 100 s.
+DR-124: list writes a second = 10,000 × 200 = 2,000,000. DR-125: delivery of one post from an account with 10,000,000 followers at 100,000 writes a second = 100 s.
 
 ## Referee
 

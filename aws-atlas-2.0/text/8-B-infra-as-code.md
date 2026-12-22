@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 20:16 CST -->
+<!-- V2 · 2026-12-21 20:46 CST -->
 # B-infra-as-code · Infrastructure as code
 
 Layer 8 · level 1 · lenses: ops · keep or derive: KEEP
@@ -37,7 +37,7 @@ Pointers only: AWS CloudFormation (templates that describe resources) and the AW
 
 ## In numbers
 
-proposed: chance that at least one of n manual settings is wrong = 100 × (1 − (1 − p)^n) = 100 × (1 − 0.999^2,000) = 86.5 percent.
+DR-166: chance that at least one of n manual settings is wrong = 100 × (1 − (1 − p)^n) = 100 × (1 − 0.999^2,000) = 86.5 percent.
 
 ## Referee
 

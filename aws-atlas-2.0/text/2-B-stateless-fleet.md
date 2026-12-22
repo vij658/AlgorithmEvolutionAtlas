@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 20:36 CST -->
+<!-- V2 · 2026-12-21 20:46 CST -->
 # B-stateless-fleet · Stateless fleet
 
 Layer 2 · level 3 · lenses: rel, perf · keep or derive: KEEP
@@ -37,7 +37,7 @@ Pointers only: EC2 Auto Scaling groups (machines from one template) and Amazon E
 
 ## In numbers
 
-proposed: at least 8 of 10 machines up at 99 percent each = 0.99989, that is 99.989 percent; all 8 of 8 = 0.99 to the power 8 = 0.923.
+DR-110: at least 8 of 10 machines up at 99 percent each = 0.99989, that is 99.989 percent. DR-111: all 8 of 8 = 0.99 to the power 8 = 0.923.
 
 ## Referee
 

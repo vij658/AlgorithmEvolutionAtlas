@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 20:32 CST -->
+<!-- V2 · 2026-12-21 20:46 CST -->
 # B-unique-ids · Unique ids
 
 Layer 4 · level 1 · lenses: perf · keep or derive: DERIVE
@@ -37,7 +37,7 @@ Pointers only: the block row names no AWS service. Check whether the store you u
 
 ## In numbers
 
-proposed: ids a millisecond per machine = 2 to the power 12 = 4,096; time range = 2 to the power 41 ms ÷ (1,000 × 86,400 × 365) = 69.7 years.
+DR-132: ids a millisecond per machine = 2 to the power 12 = 4,096. DR-133: time range = 2 to the power 41 ms ÷ (1,000 × 86,400 × 365) = 69.7 years.
 
 ## Referee
 

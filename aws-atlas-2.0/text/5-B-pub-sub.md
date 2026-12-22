@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 20:29 CST -->
+<!-- V2 · 2026-12-21 20:46 CST -->
 # B-pub-sub · Publish and subscribe
 
 Layer 5 · level 2 · lenses: perf · keep or derive: DERIVE
@@ -37,7 +37,7 @@ Pointers only: Amazon SNS (a topic that fans out to queues and other targets) an
 
 ## In numbers
 
-proposed: four required calls at 0.999 each = 0.999 to the power 4 = 0.996, against 0.999 for one publish.
+DR-144: four required calls at 0.999 each = 0.999 to the power 4 = 0.996, against 0.999 for one publish.
 
 ## Referee
 

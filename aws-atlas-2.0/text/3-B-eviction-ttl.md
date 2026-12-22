@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 20:34 CST -->
+<!-- V2 · 2026-12-21 20:46 CST -->
 # B-eviction-ttl · Eviction and lifetime
 
 Layer 3 · level 4 · lenses: perf · keep or derive: DERIVE
@@ -37,7 +37,7 @@ Pointers only: Amazon ElastiCache. Look up the eviction policies it offers and h
 
 ## In numbers
 
-proposed: store reads a second from refresh = hot keys ÷ TTL = 1,000 ÷ 60 = 16.7.
+DR-115: store reads a second from refresh = hot keys ÷ TTL = 1,000 ÷ 60 = 16.7.
 
 ## Referee
 

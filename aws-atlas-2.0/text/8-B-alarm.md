@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 20:16 CST -->
+<!-- V2 · 2026-12-21 20:46 CST -->
 # B-alarm · Alarms that page a person
 
 Layer 8 · level 3 · lenses: ops · keep or derive: DERIVE
@@ -37,7 +37,7 @@ Pointers only: CloudWatch alarms (a rule on a metric or on several), and Amazon 
 
 ## In numbers
 
-proposed: days to empty = period × budget fraction ÷ error ratio = 30 × 0.001 ÷ 0.01 = 3 days.
+DR-162: days to empty = period × budget fraction ÷ error ratio = 30 × 0.001 ÷ 0.01 = 3 days.
 
 ## Referee
 

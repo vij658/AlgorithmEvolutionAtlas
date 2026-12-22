@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 20:32 CST -->
+<!-- V2 · 2026-12-21 20:46 CST -->
 # B-fan-out-read · Fan-out on read
 
 Layer 4 · level 4 · lenses: perf · keep or derive: DERIVE
@@ -37,7 +37,7 @@ Pointers only: the block row names no AWS service. Look up how the store you use
 
 ## In numbers
 
-proposed: lookups a second = views × accounts followed = 100,000 × 200 = 20,000,000; chance of a slow call in a view = 1 − 0.99 to the power 200 = 86.6 percent.
+DR-122: lookups a second = views × accounts followed = 100,000 × 200 = 20,000,000. DR-123: chance of a slow call in a view = 1 − 0.99 to the power 200 = 86.6 percent.
 
 ## Referee
 

@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 20:16 CST -->
+<!-- V2 · 2026-12-21 20:46 CST -->
 # B-least-privilege · Least privilege and audit
 
 Layer 8 · level 2 · lenses: sec · keep or derive: KEEP
@@ -38,7 +38,7 @@ Pointers only: IAM (roles, policies and the access analysis tools it offers) and
 
 ## In numbers
 
-proposed: permissions held = actions × resources = 200 × 1,000 = 200,000, against 3 × 2 = 6.
+DR-167: permissions held = actions × resources = 200 × 1,000 = 200,000, against 3 × 2 = 6.
 
 ## Referee
 

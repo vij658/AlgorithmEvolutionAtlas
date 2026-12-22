@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 20:29 CST -->
+<!-- V2 · 2026-12-21 20:46 CST -->
 # B-time-window · Time windows
 
 Layer 5 · level 2 · lenses: perf · keep or derive: DERIVE
@@ -37,7 +37,7 @@ Pointers only: Amazon Kinesis Data Streams carries the events; the windowing is 
 
 ## In numbers
 
-proposed: window memory = keys × windows per event × bytes = 1,000,000 × 6 × 100 = 600 MB; updates = 1,000 × 6 = 6,000 a second.
+DR-146: window memory = keys × windows per event × bytes = 1,000,000 × 6 × 100 = 600 MB. Updates = 1,000 × 6 = 6,000 a second.
 
 ## Referee
 

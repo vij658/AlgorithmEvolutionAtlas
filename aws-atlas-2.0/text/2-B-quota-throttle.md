@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 20:36 CST -->
+<!-- V2 · 2026-12-21 20:46 CST -->
 # B-quota-throttle · Quotas and throttling
 
 Layer 2 · level 1 · lenses: ops, rel · keep or derive: KEEP
@@ -38,7 +38,7 @@ Pointers only: Service Quotas (see the limits and ask for a change) and Amazon A
 
 ## In numbers
 
-proposed: time to push 1,000 items at 100 a second with a burst of 200 = (1,000 − 200) ÷ 100 = 8 s.
+DR-109: time to push 1,000 items at 100 a second with a burst of 200 = (1,000 − 200) ÷ 100 = 8 s.
 
 ## Referee
 

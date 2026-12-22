@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 20:32 CST -->
+<!-- V2 · 2026-12-21 20:46 CST -->
 # B-hot-key-split · Splitting a hot key
 
 Layer 4 · level 4 · lenses: perf · keep or derive: DERIVE
@@ -37,7 +37,7 @@ Pointers only: the block row names no AWS service. Look up how the store you use
 
 ## In numbers
 
-proposed: sub-keys = ceil(10,000 ÷ (1,000 × 0.7)) = 15; speed-up cap with a serial share of 0.5 = 1 ÷ 0.5 = 2 times.
+DR-126: sub-keys = ceil(10,000 ÷ (1,000 × 0.7)) = 15. DR-127: speed-up cap with a serial share of 0.5 = 1 ÷ 0.5 = 2 times.
 
 ## Referee
 

@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 20:26 CST -->
+<!-- V2 · 2026-12-21 20:46 CST -->
 # B-load-shedding · Load shedding
 
 Layer 6 · level 3 · lenses: rel · keep or derive: KEEP
@@ -37,7 +37,7 @@ Pointers only: the throttling features of the front door in use (Amazon API Gate
 
 ## In numbers
 
-proposed: limit in flight = service rate × target time = 100 × 0.2 = 20; backlog growth = arrivals − service = 130 − 100 = 30 a second.
+DR-150: limit in flight = service rate × target time = 100 × 0.2 = 20. Backlog growth = arrivals − service = 130 − 100 = 30 a second.
 
 ## Referee
 

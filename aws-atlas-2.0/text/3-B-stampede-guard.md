@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 20:34 CST -->
+<!-- V2 · 2026-12-21 20:46 CST -->
 # B-stampede-guard · Stampede guard
 
 Layer 3 · level 4 · lenses: rel, perf · keep or derive: KEEP
@@ -37,7 +37,7 @@ Pointers only: Amazon ElastiCache gives the store for the marker and the values.
 
 ## In numbers
 
-proposed: callers that miss during a rebuild = rate × rebuild time = 5,000 × 0.2 = 1,000, reduced to 1 rebuild with a guard.
+DR-119: callers that miss during a rebuild = rate × rebuild time = 5,000 × 0.2 = 1,000, reduced to 1 rebuild with a guard.
 
 ## Referee
 

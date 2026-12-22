@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 20:32 CST -->
+<!-- V2 · 2026-12-21 20:46 CST -->
 # B-consistent-hashing · Consistent hashing
 
 Layer 4 · level 4 · lenses: perf, rel · keep or derive: KEEP
@@ -37,7 +37,7 @@ Pointers only: the block row names no AWS service. Look up how the store you use
 
 ## In numbers
 
-DR-022: from 9 to 10 stores hash-mod moves 100 × 9 ÷ 10 = 90 percent of the keys. proposed: the ring moves 100 ÷ 10 = 10 percent, 1 TB of 10 TB.
+DR-022: from 9 to 10 stores hash-mod moves 100 × 9 ÷ 10 = 90 percent of the keys. DR-121: the ring moves 100 ÷ 10 = 10 percent, 1 TB of 10 TB.
 
 ## Referee
 

@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 20:32 CST -->
+<!-- V2 · 2026-12-21 20:46 CST -->
 # B-scatter-gather · Scatter and gather
 
 Layer 4 · level 4 · lenses: perf · keep or derive: DERIVE
@@ -37,7 +37,7 @@ Pointers only: the block row names no AWS service. Look up how the search or dat
 
 ## In numbers
 
-proposed: slow searches = 1 − 0.99 to the power 50 = 0.395; requests a second = 1,000 × 50 = 50,000.
+DR-128: slow searches = 1 − 0.99 to the power 50 = 0.395. Requests a second = 1,000 × 50 = 50,000.
 
 ## Referee
 

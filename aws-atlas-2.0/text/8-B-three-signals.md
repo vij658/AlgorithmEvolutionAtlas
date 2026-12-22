@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 20:16 CST -->
+<!-- V2 · 2026-12-21 20:46 CST -->
 # B-three-signals · Metrics, logs and traces
 
 Layer 8 · level 1 · lenses: ops · keep or derive: KEEP
@@ -37,7 +37,7 @@ Pointers only: Amazon CloudWatch (metrics, logs and alarms in one place) and AWS
 
 ## In numbers
 
-proposed: log bytes a day = rate × bytes per line × 86,400 = 2,000 × 500 × 86,400 ÷ 1,000,000,000 = 86.4 GB. The checker has no drill for it yet.
+DR-135: log bytes a day = rate × bytes per line × 86,400 = 2,000 × 500 × 86,400 ÷ 1,000,000,000 = 86.4 GB.
 
 ## Referee
 

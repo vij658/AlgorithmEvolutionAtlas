@@ -1,4 +1,4 @@
-# V1 · 2026-12-21 18:16 CST
+# V2 · 2026-12-21 20:43 CST
 """Shared helpers for the AWS Atlas tools: paths, CSV load and save with version stamps, dates, safe arithmetic."""
 import ast
 import csv
@@ -89,7 +89,8 @@ def save(name, header, rows, folder=None):
 
 
 # ---- arithmetic for drills: numbers, names, + - * / ** %, and a few functions; nothing else ----
-FUNCS = {'ceil': math.ceil, 'floor': math.floor, 'min': min, 'max': max, 'abs': abs, 'sqrt': math.sqrt}
+FUNCS = {'ceil': math.ceil, 'floor': math.floor, 'min': min, 'max': max, 'abs': abs, 'sqrt': math.sqrt,
+         'ln': math.log, 'log10': math.log10, 'exp': math.exp}
 _OK = (ast.Expression, ast.BinOp, ast.UnaryOp, ast.Constant, ast.Name, ast.Load, ast.Call,
        ast.Add, ast.Sub, ast.Mult, ast.Div, ast.Pow, ast.USub, ast.UAdd, ast.Mod, ast.FloorDiv)
 

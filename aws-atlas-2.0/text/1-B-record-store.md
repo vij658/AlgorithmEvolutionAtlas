@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 20:01 CST -->
+<!-- V2 · 2026-12-21 20:46 CST -->
 # B-record-store · Record store on one machine
 
 Layer 1 · level 2 · lenses: perf · keep or derive: KEEP
@@ -37,7 +37,7 @@ Pointers only: Amazon RDS (a relational database run for you, on a machine you c
 
 ## In numbers
 
-proposed: reads = ⌈log(n) ÷ log(f)⌉, with n = 100,000,000 and f = 100, gives 4 page reads in place of up to 100,000,000 record looks. The checker has no logarithm yet, so the drill is not added.
+DR-102: reads = ⌈log(n) ÷ log(f)⌉, with n = 100,000,000 and f = 100, gives 4 page reads in place of up to 100,000,000 record looks; the checker recomputes it.
 
 ## Referee
 

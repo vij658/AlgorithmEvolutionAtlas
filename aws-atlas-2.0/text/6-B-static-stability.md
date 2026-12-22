@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 20:26 CST -->
+<!-- V2 · 2026-12-21 20:46 CST -->
 # B-static-stability · Static stability
 
 Layer 6 · level 6 · lenses: rel · keep or derive: KEEP
@@ -37,7 +37,7 @@ Pointers only: Auto Scaling groups and load balancers spread across zones; read 
 
 ## In numbers
 
-proposed: spare for the loss of one of z zones: u ≤ (z − 1) ÷ z, so 12 machines of peak need 24 over two zones and 18 over three.
+DR-151: spare for the loss of one of z zones: u ≤ (z − 1) ÷ z, so 12 machines of peak need 24 over two zones and 18 over three.
 
 ## Referee
 

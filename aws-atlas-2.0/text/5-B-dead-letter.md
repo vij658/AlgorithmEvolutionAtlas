@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 20:29 CST -->
+<!-- V2 · 2026-12-21 20:46 CST -->
 # B-dead-letter · Dead-letter queue
 
 Layer 5 · level 2 · lenses: ops, rel · keep or derive: DERIVE
@@ -38,7 +38,7 @@ Pointers only: Amazon SQS dead-letter queues and their redrive. Look up how the 
 
 ## In numbers
 
-proposed: wasted attempts a day = 86,400 ÷ 30 = 2,880 for one poison message; with N = 5 it costs at most 5.
+DR-138: wasted attempts a day = 86,400 ÷ 30 = 2,880 for one poison message; with N = 5 it costs at most 5.
 
 ## Referee
 

@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-21 20:18 CST -->
+<!-- V3 · 2026-12-21 20:46 CST -->
 # B-game-day · Game day
 
 Layer 8 · level 7 · lenses: ops, rel · keep or derive: KEEP
@@ -37,7 +37,7 @@ Pointers only: AWS Fault Injection Service (planned experiments that cause failu
 
 ## In numbers
 
-proposed: measured recovery = 5 + 10 + 25 + 7 = 47 minutes; gap = 47 − 30 = 17 minutes.
+DR-165: measured recovery = 5 + 10 + 25 + 7 = 47 minutes; gap = 47 − 30 = 17 minutes.
 
 ## Referee
 

@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 21:51 CST -->
+<!-- V2 · 2026-12-21 21:53 CST -->
 # DS-093 · Bursty image generation on accelerators
 
 ## The ask
@@ -10,7 +10,7 @@ Image generation requests arrive in bursts of ten times the average, and a new a
 - 30 percent of requests come from paying users, 6 a second in a burst.
 - Waits under 30 s for paying users always; free users may be asked to try later.
 
-DR-006 does the workers sum: rate × time each = 20 × 6 = 120 machines busy in a burst.
+proposed: machines busy in a burst = 20 × 6 = 120 (Q03; DR-006 is the same sum, rate × time each).
 
 ## Version 1: one machine
 

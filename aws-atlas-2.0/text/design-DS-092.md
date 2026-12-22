@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 21:50 CST -->
+<!-- V2 · 2026-12-21 21:53 CST -->
 # DS-092 · Shadow testing a new model
 
 ## The ask
@@ -10,7 +10,7 @@ Send a copy of live traffic, 2,000 requests a second, to a new model without aff
 - The new model takes about 40 ms, so 2,000 × 0.04 = 80 shadow calls are in flight at once (Q03).
 - Users must see no change in speed or errors, even if the new model is slow, broken or down.
 
-DR-005 does the in-flight sum: rate × seconds each = 2,000 × 0.04 = 80.
+proposed: shadow calls in flight = 2000 × 0.04 = 80 (Q03; DR-005 is the same sum, rate × seconds).
 
 ## Version 1: one machine
 

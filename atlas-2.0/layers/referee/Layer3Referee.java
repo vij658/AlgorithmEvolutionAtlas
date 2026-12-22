@@ -5199,5 +5199,160 @@ public class Layer3Referee {
     }
     static void p781() { for (int t = 0; t < 300; t++) { int[] a = ia(ri(1, 8), 0, 3); same(group781(a, 0, new ArrayList<>()), Layer3Problems.lc781RabbitsInForest(copy(a)), a); } }
 
+    // ---- chunk 23: 25 problems, Layer3Problems.java from line 7577 (problem 792) to problem 954
+    // 792 Number of Matching Subsequences: a two-finger check for each word
+    static boolean sub792(String w, String s) { int i = 0; for (int j = 0; j < s.length() && i < w.length(); j++) if (s.charAt(j) == w.charAt(i)) i++; return i == w.length(); }
+    static void p792() { for (int t = 0; t < 300; t++) { String s = rs(ri(1, 12), "abc"); String[] w = new String[ri(1, 8)]; for (int i = 0; i < w.length; i++) w[i] = rs(ri(1, 4), "abc"); int e = 0; for (String x : w) if (sub792(x, s)) e++; same(e, Layer3Problems.lc792NumberOfMatchingSubsequences(s, w.clone()), s, w); } }
+
+    // 811 Subdomain Visit Count: split every domain at each dot and add up, any order
+    static void p811() {
+        String[] doms = {"google.mail.com", "yahoo.com", "intel.mail.com", "wiki.org", "a.b.c.d", "com", "mail.com"};
+        for (int t = 0; t < 300; t++) {
+            String[] cp = new String[ri(1, 5)]; Map<String, Long> f = new TreeMap<>(); for (int i = 0; i < cp.length; i++) { int v = ri(1, 10000); String d = doms[ri(0, doms.length - 1)]; cp[i] = v + " " + d; String[] parts = d.split("\\."); for (int k = 0; k < parts.length; k++) f.merge(String.join(".", Arrays.copyOfRange(parts, k, parts.length)), (long) v, Long::sum); }
+            List<String> e = new ArrayList<>(); for (String d : f.keySet()) e.add(f.get(d) + " " + d);
+            same(sorted(e), sorted(Layer3Problems.lc811SubdomainVisitCount(cp.clone())), cp);
+        }
+    }
+
+    // 813 Largest Sum of Averages: every way to cut into at most k groups
+    static double avg813(int[] a, int i, int k) { if (i == a.length) return 0; if (k == 0) return -1e18; double b = -1e18; long s = 0; for (int j = i; j < a.length; j++) { s += a[j]; b = Math.max(b, (double) s / (j - i + 1) + avg813(a, j + 1, k - 1)); } return b; }
+    static void p813() { for (int t = 0; t < 300; t++) { int[] a = ia(ri(1, 9), 1, 100); int k = ri(1, a.length); same(avg813(a, 0, k), Layer3Problems.lc813LargestSumOfAverages(copy(a), k), a, k); } }
+
+    // 817 Linked List Components: mark the chosen values along the list and count the runs
+    static void p817() { for (int t = 0; t < 300; t++) { int n = ri(1, 12); int[] vals = perm(n); List<Integer> pick = new ArrayList<>(); for (int v : vals) if (rb()) pick.add(v); if (pick.isEmpty()) pick.add(vals[0]); Set<Integer> in = new HashSet<>(pick); int e = 0; for (int i = 0; i < n; i++) if (in.contains(vals[i]) && (i == 0 || !in.contains(vals[i - 1]))) e++; same(e, Layer3Problems.lc817LinkedListComponents(node(vals), arr(pick)), vals, pick); } }
+
+    // 819 Most Common Word: split by hand, count, checked only when one word clearly leads
+    static void p819() {
+        String[] ws = {"Bob", "hit", "a", "ball", "the", "BALL", "flew", "far"}; String[] punct = {" ", ", ", "! ", "?", "'", ";", "."};
+        for (int t = 0; t < 400; t++) {
+            StringBuilder p = new StringBuilder(); int n = ri(1, 12); for (int i = 0; i < n; i++) p.append(ws[ri(0, ws.length - 1)]).append(punct[ri(0, punct.length - 1)]);
+            List<String> ban = new ArrayList<>(); for (String w : new String[]{"hit", "a", "the"}) if (rb()) ban.add(w);
+            Map<String, Integer> f = new HashMap<>(); for (String w : p.toString().toLowerCase().split("[^a-z]+")) if (!w.isEmpty() && !ban.contains(w)) f.merge(w, 1, Integer::sum);
+            if (f.isEmpty()) continue; int top = Collections.max(f.values()); List<String> lead = new ArrayList<>(); for (String w : f.keySet()) if (f.get(w) == top) lead.add(w); if (lead.size() != 1) continue;
+            same(lead.get(0), Layer3Problems.lc819MostCommonWord(p.toString(), ban.toArray(new String[0])), p, ban);
+        }
+    }
+
+    // 822 Card Flipping Game: every way to flip the cards
+    static void p822() {
+        for (int t = 0; t < 300; t++) {
+            int n = ri(1, 8); int[] f = ia(n, 1, 6), b = ia(n, 1, 6); long e = Long.MAX_VALUE;
+            for (int m = 0; m < (1 << n); m++) { Set<Integer> front = new HashSet<>(); List<Integer> back = new ArrayList<>(); for (int i = 0; i < n; i++) { boolean fl = (m >> i & 1) == 1; front.add(fl ? b[i] : f[i]); back.add(fl ? f[i] : b[i]); } for (int x : back) if (!front.contains(x)) e = Math.min(e, x); }
+            same(e == Long.MAX_VALUE ? 0L : e, Layer3Problems.lc822CardFlippingGame(copy(f), copy(b)), f, b);
+        }
+    }
+
+    // 825 Friends Of Appropriate Ages: every ordered pair under the three rules as stated
+    static void p825() { for (int t = 0; t < 400; t++) { int[] a = ia(ri(1, 15), 1, 120); if (t % 2 == 0) for (int i = 0; i < a.length; i++) a[i] = ri(10, 30); long e = 0; for (int x = 0; x < a.length; x++) for (int y = 0; y < a.length; y++) if (x != y && !(a[y] <= 0.5 * a[x] + 7 || a[y] > a[x] || (a[y] > 100 && a[x] < 100))) e++; same(e, Layer3Problems.lc825FriendsOfAppropriateAges(copy(a)), a); } }
+
+    // 832 Flipping an Image: build the answer cell by cell
+    static void p832() { for (int t = 0; t < 300; t++) { int R = ri(1, 6), C = ri(1, 6); int[][] g = grid(R, C, 0, 1), e = new int[R][C]; for (int r = 0; r < R; r++) for (int c = 0; c < C; c++) e[r][c] = 1 - g[r][C - 1 - c]; same(e, Layer3Problems.lc832FlippingAnImage(copy(g)), g); } }
+
+    // 835 Image Overlap: every slide, count the ones that meet
+    static void p835() { for (int t = 0; t < 300; t++) { int n = ri(1, 6); int[][] a = grid(n, n, 0, 1), b = grid(n, n, 0, 1); int e = 0; for (int dr = -n; dr <= n; dr++) for (int dc = -n; dc <= n; dc++) { int c = 0; for (int r = 0; r < n; r++) for (int cc = 0; cc < n; cc++) { int r2 = r + dr, c2 = cc + dc; if (r2 >= 0 && r2 < n && c2 >= 0 && c2 < n && a[r][cc] == 1 && b[r2][c2] == 1) c++; } e = Math.max(e, c); } same(e, Layer3Problems.lc835ImageOverlap(copy(a), copy(b)), a, b); } }
+
+    // 838 Push Dominoes: step the row second by second until nothing moves
+    static void p838() {
+        for (int t = 0; t < 400; t++) {
+            char[] s = rs(ri(1, 14), "..LR").toCharArray(); String in = new String(s); boolean[] moved = new boolean[s.length]; for (int i = 0; i < s.length; i++) moved[i] = s[i] != '.';
+            while (true) { char[] nx = s.clone(); boolean ch = false; for (int i = 0; i < s.length; i++) if (s[i] == '.') { boolean fromL = i > 0 && s[i - 1] == 'R', fromR = i + 1 < s.length && s[i + 1] == 'L'; if (fromL && !fromR) { nx[i] = 'R'; ch = true; } else if (fromR && !fromL) { nx[i] = 'L'; ch = true; } } if (!ch) break; s = nx; }
+            same(new String(s), Layer3Problems.lc838PushDominoes(in), in);
+        }
+    }
+
+    // 846 Hand of Straights: take the smallest card left and pull its straight from a sorted map
+    static void p846() { for (int t = 0; t < 400; t++) { int[] h = ia(ri(1, 12), 0, 6); int k = ri(1, 4); TreeMap<Integer, Integer> m = new TreeMap<>(); for (int x : h) m.merge(x, 1, Integer::sum); boolean e = true; while (!m.isEmpty() && e) { int x = m.firstKey(); for (int y = x; y < x + k; y++) { Integer c = m.get(y); if (c == null) { e = false; break; } if (c == 1) m.remove(y); else m.put(y, c - 1); } } same(e, Layer3Problems.lc846HandOfStraights(copy(h), k), h, k); } }
+
+    // 850 Rectangle Area II: cut the plane at every edge in both directions and add the covered cells, with BigInteger
+    static void p850() {
+        for (int t = 0; t < 300; t++) {
+            int w = t % 3 == 0 ? 1000000000 : 6; int[][] r = new int[ri(1, 6)][]; for (int i = 0; i < r.length; i++) { int x1 = ri(0, w - 1), y1 = ri(0, w - 1); r[i] = new int[]{x1, y1, ri(x1 + 1, w), ri(y1 + 1, w)}; }
+            TreeSet<Integer> xs = new TreeSet<>(), ys = new TreeSet<>(); for (int[] q : r) { xs.add(q[0]); xs.add(q[2]); ys.add(q[1]); ys.add(q[3]); } Integer[] X = xs.toArray(new Integer[0]), Y = ys.toArray(new Integer[0]);
+            java.math.BigInteger area = java.math.BigInteger.ZERO; for (int i = 0; i + 1 < X.length; i++) for (int j = 0; j + 1 < Y.length; j++) { boolean cov = false; for (int[] q : r) if (q[0] <= X[i] && X[i + 1] <= q[2] && q[1] <= Y[j] && Y[j + 1] <= q[3]) cov = true; if (cov) area = area.add(java.math.BigInteger.valueOf((long) X[i + 1] - X[i]).multiply(java.math.BigInteger.valueOf((long) Y[j + 1] - Y[j]))); }
+            same(area.mod(java.math.BigInteger.valueOf(1000000007L)).longValue(), Layer3Problems.lc850RectangleAreaII(copy(r)), r);
+        }
+    }
+
+    // 859 Buddy Strings: try every swap
+    static void p859() { for (int t = 0; t < 400; t++) { String s = rs(ri(1, 7), "abc"), g = rb() ? s : rs(s.length() + (t % 9 == 0 ? 1 : 0), "abc"); if (t % 3 == 0 && s.length() >= 2) { char[] c = s.toCharArray(); int i = ri(0, c.length - 1), j = ri(0, c.length - 1); char x = c[i]; c[i] = c[j]; c[j] = x; g = new String(c); } boolean e = false; if (s.length() == g.length()) for (int i = 0; i < s.length(); i++) for (int j = i + 1; j < s.length(); j++) { char[] c = s.toCharArray(); char x = c[i]; c[i] = c[j]; c[j] = x; if (new String(c).equals(g)) e = true; } same(e, Layer3Problems.lc859BuddyStrings(s, g), s, g); } }
+
+    // 895 Maximum Frequency Stack: keep the whole stack as a list; pop the most frequent value nearest the top
+    static void p895() {
+        for (int t = 0; t < 200; t++) {
+            Layer3Problems.lc895FreqStack fs = new Layer3Problems.lc895FreqStack(); List<Integer> st = new ArrayList<>();
+            for (int s = 0; s < 40; s++) {
+                if (st.isEmpty() || ri(0, 2) > 0) { int x = ri(0, 4); fs.push(x); st.add(x); }
+                else { Map<Integer, Integer> f = new HashMap<>(); for (int x : st) f.merge(x, 1, Integer::sum); int top = Collections.max(f.values()); int at = -1; for (int i = st.size() - 1; i >= 0; i--) if (f.get(st.get(i)) == top) { at = i; break; } int e = st.remove(at); same(e, fs.pop(), "pop", st); }
+            }
+        }
+    }
+
+    // 897 Increasing Order Search Tree: every node in sorted order down the right side, no left children
+    static void p897() {
+        for (int t = 0; t < 300; t++) {
+            int[] v = sorted(distinct(ri(1, 12), -50, 50)); Layer2.TreeNode r = rbst(v, 0, v.length - 1); Layer2.TreeNode got = Layer3Problems.lc897IncreasingOrderSearchTree(r);
+            List<Integer> seen = new ArrayList<>(); boolean leftFree = true; for (Layer2.TreeNode n = got; n != null; n = n.right) { seen.add(n.val); if (n.left != null) leftFree = false; }
+            same(list(v), seen, v); check(leftFree, "no left child", v);
+        }
+    }
+
+    // 898 Bitwise ORs of Subarrays: every stretch into a set
+    static void p898() { for (int t = 0; t < 300; t++) { int[] a = ia(ri(1, 14), 0, t % 2 == 0 ? 15 : 1000000000); Set<Integer> s = new HashSet<>(); for (int i = 0; i < a.length; i++) { int x = 0; for (int j = i; j < a.length; j++) { x |= a[j]; s.add(x); } } same(s.size(), Layer3Problems.lc898BitwiseOrsOfSubarrays(copy(a)), a); } }
+
+    // 903 Valid Permutations for DI Sequence: every order of 0 to n checked against the pattern
+    static void p903() { for (int t = 0; t < 120; t++) { String s = rs(ri(1, 7), "DI"); int n = s.length(); long e = 0; for (int[] p : perms(n + 1)) { boolean ok = true; for (int i = 0; i < n; i++) if ((s.charAt(i) == 'I') != (p[i] < p[i + 1])) ok = false; if (ok) e++; } same(e, Layer3Problems.lc903ValidPermutationsForDiSequence(s), s); } }
+
+    // 906 Super Palindromes: count roots one by one for small ranges, and the known count of 70 below 10^18
+    static boolean pal906(long x) { String s = String.valueOf(x); return new StringBuilder(s).reverse().toString().equals(s); }
+    static void p906() {
+        for (int t = 0; t < 60; t++) { long lo = rl(1, 100000000L), hi = rl(lo, 100000000L); if (t % 4 == 0) { lo = ri(1, 1000); hi = lo + ri(0, 1000); } int e = 0; for (long x = 1; x * x <= hi; x++) if (x * x >= lo && pal906(x) && pal906(x * x)) e++; same(e, Layer3Problems.lc906SuperPalindromes(String.valueOf(lo), String.valueOf(hi)), lo, hi); }
+        same(4, Layer3Problems.lc906SuperPalindromes("4", "1000"), "4..1000"); same(70, Layer3Problems.lc906SuperPalindromes("1", "999999999999999999"), "all below 10^18, known 70");
+    }
+
+    // 914 X of a Kind in a Deck of Cards: try every group size
+    static void p914() { for (int t = 0; t < 400; t++) { int[] d = ia(ri(1, 12), 0, 3); Map<Integer, Integer> f = new HashMap<>(); for (int x : d) f.merge(x, 1, Integer::sum); boolean e = false; for (int x = 2; x <= d.length; x++) { boolean ok = true; for (int c : f.values()) if (c % x != 0) ok = false; if (ok) e = true; } same(e, Layer3Problems.lc914XOfAKindInADeckOfCards(copy(d)), d); } }
+
+    // 920 Number of Music Playlists: list every playlist and check both rules
+    static void p920() {
+        for (int n = 1; n <= 4; n++) for (int goal = n; goal <= 6; goal++) for (int k = 0; k < n; k++) {
+            int total = 1; for (int i = 0; i < goal; i++) total *= n; long e = 0;
+            for (int c = 0; c < total; c++) { int[] p = new int[goal]; int cc = c; for (int i = 0; i < goal; i++) { p[i] = cc % n; cc /= n; } Set<Integer> all = new HashSet<>(); for (int x : p) all.add(x); if (all.size() != n) continue; boolean ok = true; for (int i = 0; i < goal && ok; i++) for (int j = Math.max(0, i - k); j < i; j++) if (p[j] == p[i]) ok = false; if (ok) e++; }
+            same(e, Layer3Problems.lc920NumberOfMusicPlaylists(n, goal, k), n, goal, k);
+        }
+    }
+
+    // 923 3Sum With Multiplicity: every index triple
+    static void p923() { for (int t = 0; t < 300; t++) { int[] a = ia(ri(3, 16), 0, t % 2 == 0 ? 4 : 100); int target = t % 2 == 0 ? ri(0, 12) : ri(0, 300); long e = 0; for (int i = 0; i < a.length; i++) for (int j = i + 1; j < a.length; j++) for (int k = j + 1; k < a.length; k++) if (a[i] + a[j] + a[k] == target) e++; same(e, Layer3Problems.lc923ThreeSumWithMultiplicity(copy(a), target), a, target); } }
+
+    // 924 Minimize Malware Spread: clean each start in turn and spread the rest by search
+    static void p924() {
+        for (int t = 0; t < 300; t++) {
+            int n = ri(2, 9); int[][] g = new int[n][n]; for (int i = 0; i < n; i++) { g[i][i] = 1; for (int j = i + 1; j < n; j++) g[i][j] = g[j][i] = ri(0, 3) == 0 ? 1 : 0; }
+            int[] init = distinct(ri(1, n - 1), 0, n - 1); int e = -1, bestCnt = Integer.MAX_VALUE;
+            for (int rm : sorted(init.clone())) { boolean[] inf = new boolean[n]; ArrayDeque<Integer> q = new ArrayDeque<>(); for (int x : init) if (x != rm) { inf[x] = true; q.add(x); } while (!q.isEmpty()) { int u = q.poll(); for (int v = 0; v < n; v++) if (g[u][v] == 1 && !inf[v]) { inf[v] = true; q.add(v); } } int c = 0; for (boolean b : inf) if (b) c++; if (c < bestCnt) { bestCnt = c; e = rm; } }
+            same(e, Layer3Problems.lc924MinimizeMalwareSpread(copy(g), copy(init)), g, init);
+        }
+    }
+
+    // 936 Stamping The Sequence: any order given must print the target within 10n stamps; when none is given, a search over every stamped state shows none exists
+    static void p936() {
+        for (int t = 0; t < 300; t++) {
+            String stamp = rs(ri(1, 3), "ab"); int n = ri(stamp.length(), 7); String target = rs(n, "ab");
+            if (t % 2 == 0) { char[] c = new char[n]; Arrays.fill(c, 'a'); boolean[] hit = new boolean[n]; for (int s = 0; s < 6; s++) { int i = ri(0, n - stamp.length()); for (int j = 0; j < stamp.length(); j++) { c[i + j] = stamp.charAt(j); hit[i + j] = true; } } boolean all = true; for (boolean h : hit) all &= h; if (all) target = new String(c); }
+            Set<String> seen = new HashSet<>(); ArrayDeque<String> q = new ArrayDeque<>(); String s0 = "?".repeat(n); q.add(s0); seen.add(s0); boolean can = false;
+            while (!q.isEmpty()) { String x = q.poll(); if (x.equals(target)) { can = true; break; } for (int i = 0; i + stamp.length() <= n; i++) { String y = x.substring(0, i) + stamp + x.substring(i + stamp.length()); if (seen.add(y)) q.add(y); } }
+            int[] got = Layer3Problems.lc936StampingTheSequence(stamp, target);
+            if (!can) same(0, got.length, "no order exists", stamp, target);
+            else { check(got.length > 0 && got.length <= 10 * n, "an order of fitting length", stamp, target, got); char[] c = s0.toCharArray(); for (int i : got) { if (i < 0 || i + stamp.length() > n) { check(false, "stamp off the edge", i, stamp, target); break; } for (int j = 0; j < stamp.length(); j++) c[i + j] = stamp.charAt(j); } same(target, new String(c), "printed", stamp, got); }
+        }
+    }
+
+    // 940 Distinct Subsequences II: every subsequence into a set
+    static void p940() { for (int t = 0; t < 300; t++) { String s = rs(ri(1, 12), "abc"); Set<String> all = new HashSet<>(); for (int m = 1; m < (1 << s.length()); m++) { StringBuilder sb = new StringBuilder(); for (int i = 0; i < s.length(); i++) if ((m >> i & 1) == 1) sb.append(s.charAt(i)); all.add(sb.toString()); } same((long) all.size(), Layer3Problems.lc940DistinctSubsequencesII(s), s); } }
+
+    // 954 Array of Doubled Pairs: try every way to pair the values
+    static boolean pair954(List<Integer> a) { if (a.isEmpty()) return true; int x = a.get(0); for (int j = 1; j < a.size(); j++) { int y = a.get(j); if (y == 2 * x || x == 2 * y) { List<Integer> r = new ArrayList<>(a); r.remove(j); r.remove(0); if (pair954(r)) return true; } } return false; }
+    static void p954() { for (int t = 0; t < 300; t++) { int[] a = ia(2 * ri(0, 4), -4, 4); if (t % 2 == 0) for (int i = 0; i + 1 < a.length; i += 2) a[i + 1] = 2 * a[i]; shuffle(a); same(pair954(list(a)), Layer3Problems.lc954ArrayOfDoubledPairs(copy(a)), a); } }
+
     // ==== END PROBLEMS
 }

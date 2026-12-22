@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-21 20:46 CST -->
+<!-- V3 · 2026-12-21 21:39 CST -->
 # B-eviction-ttl · Eviction and lifetime
 
 Layer 3 · level 4 · lenses: perf · keep or derive: DERIVE
@@ -29,7 +29,7 @@ The cache is a hundredth of the data: 10 GB in front of 1 TB. When it is full so
 
 **Fact** (AWS, dated). none yet.
 
-**Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
+**Story** `[label: documented]` `[src: src-belady-pioneer, src-xfetch-2015]`. Belady studied page replacement at IBM and published it in 1966; his optimal rule, which knows the whole future sequence of references, is the yardstick for practical eviction rules (F509). In 2015 Vattani and colleagues let each request refresh an entry early, with a chance that rises as expiry nears, so refreshes rarely coincide (F511).
 
 ## On AWS
 
@@ -41,4 +41,4 @@ DR-115: store reads a second from refresh = hot keys ÷ TTL = 1,000 ÷ 60 = 16.7
 
 ## Referee
 
-none: cited. The sums follow Q01, which has no checker class of its own.
+Q01Units counts one seeded event log three ways and checks that the totals agree exactly (Q01); the sums above follow that rule.

@@ -1,4 +1,4 @@
-<!-- V3 · 2026-12-21 21:12 CST -->
+<!-- V4 · 2026-12-21 21:39 CST -->
 # B-read-replica · Read replica
 
 Layer 3 · level 3 · lenses: perf, rel · keep or derive: KEEP
@@ -27,7 +27,7 @@ A database takes 10,000 reads and 500 writes a second, and reads are 95 percent 
 
 **Logic** (holds on any cloud, whatever the vendor). Copies that apply the same changes in the same order end equal, but not at the same time (D04). A replica trades freshness for capacity, and the lag is the price.
 
-**Fact** (AWS, dated). none yet.
+**Fact** (AWS, dated). F317: DynamoDB splits a table into partitions by key range and replicates each across Availability Zones, with Multi-Paxos electing a leader. Only the leader takes writes and strongly consistent reads, and a write is acknowledged once a quorum of replicas has stored its log record.
 
 **Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
 

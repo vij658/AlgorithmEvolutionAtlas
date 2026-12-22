@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 21:16 CST -->
+<!-- V2 · 2026-12-21 21:39 CST -->
 # B-versioned-store · Versions read at a point in time
 
 Layer 3 · level 3 · lenses: rel · keep or derive: KEEP
@@ -29,7 +29,7 @@ A record store (B-record-store) keeps the latest value of each key and throws th
 
 **Fact** (AWS, dated). The Dynamo paper describes keeping more than one version of a value, with vector clocks recording which version descends from which, and the client reconciling conflicting versions on read, F302, as of 2026-12-21.
 
-**Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
+**Story** `[label: documented]` `[src: src-multiversion-buckley]`. Buckley and Silberschatz describe the multiversion idea: an update writes a new version instead of overwriting the old one, so a reader can use a suitable older version and neither waits for writers nor is rejected by them. They credit Reed's 1978 MIT doctoral thesis with first developing the idea formally (F514).
 
 ## On AWS
 

@@ -1,4 +1,4 @@
-<!-- V3 · 2026-12-21 22:24 CST -->
+<!-- V4 · 2026-12-21 22:34 CST -->
 # B-versioned-store · Versions read at a point in time
 
 Layer 3 · level 3 · lenses: rel · keep or derive: KEEP
@@ -27,13 +27,13 @@ A record store (B-record-store) keeps the latest value of each key and throws th
 
 **Logic** (holds on any cloud, whatever the vendor). Keeping history turns "what is it" into "what was it at v". The price is storage and a number that orders the versions honestly.
 
-**Fact** (AWS, dated). The Dynamo paper describes keeping more than one version of a value, with vector clocks recording which version descends from which, and the client reconciling conflicting versions on read, F302, as of 2026-12-21.
+**Fact** (AWS, dated). F460: S3 Versioning keeps multiple variants of an object in one bucket, each version with its own version ID: an overwrite makes a new version and the previous one can be restored. A DELETE without a version ID inserts a delete marker as the current version instead of removing the object. Once a bucket has versioning enabled it cannot return to unversioned, only be suspended. Each version is a whole object, and every stored version is charged at normal rates. F461: DynamoDB point-in-time recovery takes automatic, continuous backups of a table's data and allows a restore to any second within the recovery period: 35 days by default, configurable from 1 to 35 days. A restore creates a new table and does not overwrite the source; the restored table is independent and no longer part of the global table it came from. A restore may cross Regions, and the guide says data transferred out and the restore are charged.
 
 **Story** `[label: documented]` `[src: src-multiversion-buckley]`. Buckley and Silberschatz describe the multiversion idea: an update writes a new version instead of overwriting the old one, so a transaction can read a suitable older version. They trace its use to a 1973 Honeywell file system and name several who developed it formally, among them Reed's 1978 MIT thesis (F514). A read may still wait until the version it needs has been inserted. We have not read an older origin.
 
 ## On AWS
 
-Pointers only: Amazon S3 Versioning (keeps each version of an object) and DynamoDB point-in-time recovery (restores a table as it stood at an earlier moment; look up how far back it reaches).
+Pointers only: Amazon S3 Versioning and DynamoDB point-in-time recovery; F460 and F461 say what each keeps and how far back it reaches.
 
 ## In numbers
 

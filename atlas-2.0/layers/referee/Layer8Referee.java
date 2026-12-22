@@ -1,4 +1,4 @@
-// V1 · 2026-12-21 21:05 CST
+// V1 · 2026-12-21 21:11 CST
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.util.*;
@@ -410,7 +410,7 @@ public class Layer8Referee {
         }
     }
     static void p818() {
-        for (int t = 1; t <= 300; t++) { int target = t <= 200 ? t : ri(1, 1000); same(ref818(target), Layer8Problems.lc818RaceCar(target), target); }
+        for (int t = 1; t <= 300; t++) { int target = t <= 200 ? t : t <= 290 ? ri(1, 1000) : t == 300 ? 10000 : ri(1000, 10000); same(ref818(target), Layer8Problems.lc818RaceCar(target), target); }
     }
 
     // 864 Shortest Path to Get All Keys: tries every order of the keys, with a plain search between neighbours of the order
@@ -776,8 +776,9 @@ public class Layer8Referee {
     // 1654 Minimum Jumps to Reach Home: breadth-first search with a far wider window
     static void p1654() {
         for (int t = 0; t < 400; t++) {
-            int a = ri(1, 30), b = ri(1, 30), x = ri(0, 60);
-            int[] forb = distinct(ri(1, 8), 1, 80); final int xx = x;
+            boolean big = t >= 360;                                  // the last cases go to the problem's limits (2000)
+            int a = big ? ri(1, 2000) : ri(1, 30), b = big ? ri(1, 2000) : ri(1, 30), x = big ? ri(0, 2000) : ri(0, 60);
+            int[] forb = big ? distinct(ri(1, 1000), 1, 2000) : distinct(ri(1, 8), 1, 80); final int xx = x;
             forb = Arrays.stream(forb).filter(v -> v != xx).toArray(); if (forb.length == 0) forb = new int[]{x + 1};
             int bound = 20000; boolean[][] seen = new boolean[bound + 1][2]; for (int f : forb) seen[f][0] = seen[f][1] = true;
             ArrayDeque<int[]> q = new ArrayDeque<>(); q.add(new int[]{0, 0}); seen[0][0] = true; int exp = -1;
@@ -873,7 +874,7 @@ public class Layer8Referee {
     // 2812 Find the Safest Path in a Grid: the largest limit under which cells at least that far from every thief still join the corners
     static void p2812() {
         for (int t = 0; t < 300; t++) {
-            int n = ri(1, 7); int[][] g = grid(n, n, 0, 9); for (int[] row : g) for (int j = 0; j < n; j++) row[j] = row[j] < 2 ? 1 : 0;
+            int n = ri(1, 7); int[][] g = grid(n, n, 0, 99); for (int[] row : g) for (int j = 0; j < n; j++) row[j] = row[j] < (t % 2 == 0 ? 20 : 4) ? 1 : 0;
             g[ri(0, n - 1)][ri(0, n - 1)] = 1;
             int[][] near = new int[n][n];
             for (int r = 0; r < n; r++) for (int c = 0; c < n; c++) { int d = Integer.MAX_VALUE; for (int a = 0; a < n; a++) for (int b = 0; b < n; b++) if (g[a][b] == 1) d = Math.min(d, Math.abs(a - r) + Math.abs(b - c)); near[r][c] = d; }

@@ -1,4 +1,4 @@
-// V1 · 2026-12-21 21:05 CST
+// V1 · 2026-12-21 21:11 CST
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.util.*;
@@ -327,7 +327,16 @@ public class Layer7Referee {
         }
     }
     static void p473() {
-        for (int t = 0; t < 300; t++) { int[] a = ia(ri(1, 8), 1, t % 2 == 0 ? 3 : 20); same(groups(a, 4), Layer7Problems.lc473MatchsticksToSquare(copy(a)), a); }
+        for (int t = 0; t < 300; t++) {
+            int[] a = ia(ri(1, 8), 1, t % 2 == 0 ? 3 : 20);
+            if (t % 3 == 0) {                                        // four equal sides cut into pieces, then shuffled
+                List<Integer> parts = new ArrayList<>(); int side = ri(1, 12);
+                for (int s = 0; s < 4; s++) { int left = side; while (left > 0 && parts.size() < 8) { int p = parts.size() == 7 || rb() ? left : ri(1, left); parts.add(p); left -= p; } if (left > 0) parts.add(left); }
+                Collections.shuffle(parts, rnd); a = arr(parts);
+                if (a.length > 9) a = Arrays.copyOf(a, 9);
+            }
+            same(groups(a, 4), Layer7Problems.lc473MatchsticksToSquare(copy(a)), a);
+        }
     }
 
     // 752 Open the Lock: a plain breadth-first search over all 10,000 codes held as numbers
@@ -1030,7 +1039,7 @@ public class Layer7Referee {
     static boolean isPrime(int x) { if (x < 2) return false; for (int d = 2; d * d <= x; d++) if (x % d == 0) return false; return true; }
     static void p3377() {
         for (int t = 0; t < 300; t++) {
-            int width = t < 150 ? 1 : 2, lo = width == 1 ? 1 : 10, hi = width == 1 ? 9 : 99, limit = width == 1 ? 10 : 100;
+            int width = t < 120 ? 1 : t < 270 ? 2 : 3, lo = width == 1 ? 1 : width == 2 ? 10 : 100, hi = width == 1 ? 9 : width == 2 ? 99 : 999, limit = width == 1 ? 10 : width == 2 ? 100 : 1000;
             int n = ri(lo, hi), m = ri(lo, hi); long exp;
             if (isPrime(n) || isPrime(m)) exp = -1;
             else {

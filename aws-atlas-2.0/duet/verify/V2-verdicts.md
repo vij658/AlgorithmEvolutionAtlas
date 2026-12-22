@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-21 22:11 CST -->
+<!-- V3 · 2026-12-21 22:12 CST -->
 # V2: second reader for the AWS service facts F430, F431, F700 to F737
 
 Each source page was read through the fetch tool's stored copy (retrieval dates are in Doubts where they matter). No Fact row was changed.
@@ -30,5 +30,20 @@ Each source page was read through the fetch tool's stored copy (retrieval dates 
 | F720 | ok | nothing | Target between a minimum and maximum, two minutes in a row, 70 percent suggested, on by default from the console, 40,000 account units, four switches to on-demand in a rolling 24 hours. |
 | F721 | ok | nothing | 1,000 environments per 10 seconds per function per Region (10,000 requests per second), refilled gradually without saving up, up to the account limit, 429 on throttle, reserved concurrency caps a function. |
 | F722 | ok | nothing | 1,000 per Region raisable to tens of thousands, new accounts lower, 1,800 seconds, 128 to 10,240 MB, 6 MB sync each way and 1 MB async. |
+| F723 | weak | "changing the account email, root password or root access keys" | The page limits those three changes to standalone accounts outside an organization, and says an organization's management account can also fix the deny-all S3 and SQS policies of member accounts; the rest of the list matches. |
+| F724 | weak | "removing root credentials after use" | Advice against everyday use, an Identity Center admin, deleting unneeded keys and MFA enforced but registered by the customer all match; for member accounts the page copy says root credentials can be removed centrally and new member accounts have none, with no "after use" wording. |
+| F725 | ok | nothing | Events from an identity or a service through console, SDKs or command line; management, data, network activity and Insights; CreateSubnet, console sign-in, S3 object calls and Lambda Invoke; management only by default. |
+| F726 | weak | last sentence | 90 days, one Region at a time, no charge, no data, Insights or network events, and trail, event data store or Lake for more all match; the "not in call order" sentence is on the CloudTrail concepts page, not this one. |
+| F727 | ok | nothing | 1,000 records and 1 MB per second in, 5 reads and 2 MB per second out, 256-character key, MD5 to hash ranges, on-demand scales by itself, provisioned bills per shard per hour. |
+| F728 | ok | nothing | Sequence number unique per partition key within a shard and generally rising; one consumer instance per shard keeps shard order. |
+| F729 | ok | nothing | 24 hours by default, up to 8,760 hours (365 days), extra charge above 24 hours, pricing page for the amount. |
+| F730 | ok | nothing | The page names the same classes with the same uses, and advises against Reduced Redundancy. |
+| F731 | ok | nothing | Eleven nines for every class but Reduced Redundancy (99.99), the same availability figures, 99.99 after restore for the two colder Glacier classes, and three or more zones for all but the one-zone classes. |
+| F732 | ok | nothing | 30, 30, 90, 90 and 180 days, none for the other three, 128 KB minimum and per-GB retrieval for Standard-IA, One Zone-IA and Instant Retrieval, 40 KB metadata and a restore for the colder two. |
+| F733 | ok | nothing | Synchronous standby in another zone that serves no reads (read replica or Multi-AZ cluster instead) and higher write and commit latency. |
+| F734 | ok | nothing | The trigger list, the DNS switch, typically 60 to 120 seconds, longer with large transactions, reconnect, and a Java DNS cache of at most 60 seconds all match. |
+| F735 | ok | nothing | Logically isolated network you define, subnet in a single zone, internet gateway to the internet, endpoint with no internet gateway or NAT device. |
+| F736 | ok | nothing | Outbound only from a private subnet, public type in a public subnet with an Elastic IP through the internet gateway, private type to other VPCs or on premises with no Elastic IP, always started from inside. |
+| F737 | ok | nothing | Prices differ by Region from local land, fibre, power and taxes; cheaper Region where requirements allow, count data transfer, move only when the forecast saving beats the cost of moving. |
 
-counts so far (25 of 40): ok 22, weak 3, wrong 0, unread 0
+counts: ok 34, weak 6, wrong 0, unread 0

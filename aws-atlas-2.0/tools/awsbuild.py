@@ -1,4 +1,4 @@
-# V9 · 2026-12-21 22:03 CST
+# V10 · 2026-12-22 03:14 CST
 """awsbuild.py: the reading edition of AWS Atlas 2.0 as one full-width page, axioms first and then every layer.
 
   python3 -I tools/awsbuild.py                 write build/aws-atlas-reading-edition_<date>_V<n>.html (n counts up)
@@ -136,7 +136,17 @@ def inline(c, s):
     s = re.sub(r'\*\*([^*]+)\*\*', r'<b>\1</b>', s)
     s = re.sub(r'\[label: (documented|independent|folklore|unknown)\]', lambda m: '<span class="lab lab-%s">%s</span>' % (m.group(1), m.group(1)), s)
     s = re.sub(r'\[src: ([^\]]+)\]', lambda m: '<span class="src">source: %s</span>' % m.group(1), s)
-    s = re.sub(r'\b(B-[a-z0-9]+(?:-[a-z0-9]+)*)\b', lambda m: '<a href="#b-%s">%s</a>' % (m.group(1), m.group(1)) if m.group(1) in c.bl else m.group(0), s)
+    def blk_link(m):
+        b = m.group(1)
+        if b not in c.bl:
+            return b
+        tag = ''
+        cur = getattr(c, 'cur_layer', None)
+        if cur is not None and not getattr(c, 'skip_fwd', False) and int(c.bl[b]['layer']) > cur:
+            lay = c.bl[b]['layer']
+            tag = '<sup class="fwd" title="This block comes later, on layer %s. You do not need it yet.">layer %s</sup>' % (lay, lay)
+        return '<a href="#b-%s">%s</a>%s' % (b, b, tag)
+    s = re.sub(r'\b(B-[a-z0-9]+(?:-[a-z0-9]+)*)\b', blk_link, s)
     s = re.sub(r'\b([QDM]\d\d)\b', lambda m: '<a href="#ax-%s">%s</a>' % (m.group(1), m.group(1)) if m.group(1) in c.ax else m.group(0), s)
     s = re.sub(r'\b(DR-\d{3})\b', lambda m: '<a href="#dr-%s">%s</a>' % (m.group(1), m.group(1)) if m.group(1) in c.drills else m.group(0), s)
     s = re.sub(r'\b(DS-\d{3})\b', lambda m: '<a href="#ds-%s">%s</a>' % (m.group(1), m.group(1)) if m.group(1) in c.dsmap else m.group(0), s)
@@ -335,6 +345,7 @@ def drill_box(c, r, usedon, bname):
 
 def block_box(c, b):
     bid = b['block_id']
+    c.cur_layer = int(b['layer'])
     pg = c.pages.get(bid)
     lens = [c.lenses[x]['name'] for x in d.split_list(b['lens']) if x in c.lenses]
     kd = ''
@@ -354,7 +365,9 @@ def block_box(c, b):
         if s.get('The block'):
             rows = []
             for lab, txt in split_parts(s['The block'], ['Picture', 'Rule', 'Cost', 'Breaks when', 'Unlocks']):
+                c.skip_fwd = lab.startswith('Unlocks')
                 rows.append('<div class="part part-%s"><span class="pl">%s</span><div>%s</div></div>' % (lab.split()[0].lower(), esc(lab), md_html(c, txt)))
+            c.skip_fwd = False
             body.append('<div class="parts">%s</div>' % ''.join(rows))
         if s.get('Logic, Fact and Story'):
             for lab, txt in split_parts(s['Logic, Fact and Story'], ['Logic', 'Fact', 'Story']):
@@ -381,6 +394,7 @@ def block_box(c, b):
     meta.append('<p class="built">Built from: %s%s</p>' % (needs, (' · lenses: ' + esc(', '.join(lens))) if lens else ''))
     placed = c.placed.get(bid, [])
     ub = used_by(c, placed) + algo_ideas(c, placed)
+    c.cur_layer = None
     return ('<details class="box blk" id="b-%s" open><summary class="bt"><span class="tt">%s · %s</span><span class="chips">%s</span></summary><div class="bb">%s%s%s</div></details>'
             % (bid, esc(bid), esc(b['name']), ''.join(chips), ''.join(body), ''.join(meta), ub))
 
@@ -605,7 +619,7 @@ HEAD = '''<section class="hero"><div class="rb"></div><h1>AWS Atlas 2.0 · the a
 <p>A few rules that depend on nothing, and every block built only from earlier ones. Read from the first axiom up, or jump: every name is a link, and every box can be folded.</p>
 <p><span class="tag" style="background:#e4effc;border-color:#6f9fdc;color:#163050">Logic</span> is true on any cloud, and a machine can check it.
 <span class="tag" style="background:#fff4d1;border-color:#e0b020;color:#4a3600">Fact</span> is about AWS, with a source and a date; it can go stale.
-<span class="tag" style="background:#efe6fb;border-color:#9b7bd0;color:#3d2468">Story</span> says how people came to need the rule, labelled documented, independent, folklore or unknown. <b>KEEP</b> means hold it in memory; <b>DERIVE</b> means work it out again from what it stands on.</p>
+<span class="tag" style="background:#efe6fb;border-color:#9b7bd0;color:#3d2468">Story</span> says how people came to need the rule, labelled documented, independent, folklore or unknown. <b>KEEP</b> means hold it in memory; <b>DERIVE</b> means work it out again from what it stands on. A small <sup class="fwd">layer 6</sup> after a block name marks a block that comes later: you do not need it yet.</p>
 <p>Tap a heading to fold it. Expand all opens everything under that heading; Collapse all folds it. Every code box has a Copy button. After the layers come the designs, whole systems walked up from one machine, and the last section holds napkin drills: work the sum out first, then tap to check.</p></section>
 %MEMO%
 <details class="toc"><summary>Contents</summary><ol>%TOC%</ol></details>
@@ -679,6 +693,8 @@ html[data-theme=dark] .ax>.bt{background:hsl(var(--h) 30% 24%);color:hsl(var(--h
 .chip{font:700 10.5px/1 system-ui,sans-serif;padding:.2rem .45rem;border-radius:1rem;white-space:nowrap;background:#e4e8ef;color:#434d5c}
 .k-logic{background:#d4e6fb;color:#163050}.k-fact{background:#ffe9a8;color:#4a3600}
 .kd-keep{background:#d6f3dc;color:#17582a}.kd-derive{background:#e8dcf7;color:#3d2468}
+sup.fwd{font-size:.66em;font-weight:600;background:#fff0c2;color:#6b4a00;border-radius:3px;padding:0 3px;margin-left:2px;white-space:nowrap}
+html[data-theme=dark] sup.fwd{background:#4a3d12;color:#f1d98a}
 .st-ok,.st-written{background:#d6f3dc;color:#17582a}.st-draft{background:#ffefc2;color:#6f4b00}
 html[data-theme=dark] .chip{background:#2c3442;color:#c4cbd8}
 .bb{padding:.35rem .6rem .5rem}.bb p{margin:.3rem 0}.bb ul{margin:.3rem 0;padding-left:1.15rem}.bb li{margin:.12rem 0}

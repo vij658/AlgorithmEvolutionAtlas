@@ -1,4 +1,4 @@
-<!-- V5 · 2026-12-21 21:15 CST -->
+<!-- V6 · 2026-12-22 00:01 CST -->
 # B-timeout · Timeout
 
 Layer 6 · level 1 · lenses: rel · keep or derive: KEEP
@@ -29,7 +29,7 @@ A caller sends a request and no reply comes. It cannot tell whether the request 
 
 **Fact** (AWS, dated). F100: Amazon sets the timeout on a call to another service from the downstream latency percentile that matches the false-timeout rate it will accept; the Builders' Library article on timeouts and retries takes, in its in-Region example, the 99.9th percentile to accept 0.1 percent false timeouts.
 
-**Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
+**Story** `[label: documented]` `[src: bl-12]`. Amazon's own account starts from the plain fact that failures happen, from servers, networks, load balancers, software and operators alike, and that the aim is to stop a small failure rate turning into an outage (F484). Its author tells of a system that saw a few timeouts to a dependency right after each deployment and not otherwise: the limit was about 20 ms, and the timer also covered opening a new secure connection, which on a fresh server took longer. Raising the limit was the first patch; the lasting fix was to open connections at process start (F485). The rule it gives for choosing a limit is F100.
 
 ## On AWS
 

@@ -1,4 +1,4 @@
-<!-- V4 · 2026-12-21 21:14 CST -->
+<!-- V5 · 2026-12-22 00:01 CST -->
 # B-load-shedding · Load shedding
 
 Layer 6 · level 3 · lenses: rel · keep or derive: KEEP
@@ -29,7 +29,7 @@ A server can do 100 requests a second. As the arrivals approach that, the wait g
 
 **Fact** (AWS, dated). F109: Amazon services reject excess requests early so that the requests they accept keep low latency, and they give load-balancer health pings the highest priority so that an overloaded fleet is not shrunk further. F110: Amazon measures goodput, the requests answered without error and fast enough to be useful, beside throughput, and load-tests services well past their breaking point, aiming for goodput that stays flat as offered load keeps rising. F111: Amazon keeps shed requests out of latency metrics, alarms on rejections per client and operation, and notes that shedding can hide CPU-based autoscaling signals and reduce the headroom kept for zone failover.
 
-**Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
+**Story** `[label: documented]` `[src: bl-16]`. The article's author, on Amazon's Service Frameworks team, describes struggling to pick default connection limits for servers and load balancers: too low and requests were cut off with capacity to spare, too high and servers slowed to a crawl, and a value that suited one workload failed when the workload or its dependencies changed (F486). That is the need. An overloaded server keeps accepting work, passes the client's timeout, and its clients retry and multiply the load (F487); rejecting early, with health pings first, is the answer in F109.
 
 ## On AWS
 

@@ -1,0 +1,45 @@
+<!-- V1 · 2026-12-21 20:36 CST -->
+# B-dns · Names and addresses
+
+Layer 2 · level 2 · lenses: perf, rel · keep or derive: DERIVE
+
+## The pressure
+
+People and programs use names; the network uses addresses. Something has to turn one into the other, and the answer has to be able to change, when a machine is replaced or a Region fails. The answers are copied and remembered by every resolver and device along the way, so a change reaches different users at different times.
+
+## The block
+
+**Picture.** A phone book that people copy and keep in their drawers. When a number changes, those with old copies keep dialling the old one until their copy expires.
+
+**Rule.**
+- a record maps a name to an address, or to another name, and carries a time to live (TTL), the longest a copy may be kept
+- a resolver asks the servers that own the name, keeps the answer for the TTL, and gives it to everyone who asks until then
+- after a change the old answer can survive for up to the TTL: an hour at 3,600 s, a minute at 60 s
+- to move a name quickly, lower its TTL a day ahead, change the record, and raise it again afterwards
+- a lookup costs at least one round trip to the resolver (Q02), paid once per TTL per resolver
+
+**Cost.** A short TTL means more lookups reach the owning servers, and more users pay for a lookup; with 1,000,000 resolvers each asking once per 60 s that is about 16,667 queries a second. A long one makes every change slow.
+
+**Breaks when.** A client, library or device keeps an answer longer than the TTL says, so a change takes longer than planned. Or the name has a single owner and that owner is down. Or the plan for failover relies on a change that must wait out a long TTL.
+
+**Unlocks.** B-edge-cache and B-global-routing.
+
+## Logic, Fact and Story
+
+**Logic** (holds on any cloud, whatever the vendor). A name is a level of indirection, which lets a thing move without telling everyone. The price is that the indirection is cached, so a move is only as fast as the oldest copy of the answer.
+
+**Fact** (AWS, dated). none yet.
+
+**Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
+
+## On AWS
+
+Pointers only: Amazon Route 53 (records, routing policies and health checks). Look up its TTL settings and what its routing policies do when a target fails.
+
+## In numbers
+
+proposed: worst-case age of an answer = the TTL, so 60 s against 3,600 s; owner load = resolvers ÷ TTL = 1,000,000 ÷ 60 = 16,667 a second.
+
+## Referee
+
+none: cited. The page rests on Q02, which has no checker class yet.

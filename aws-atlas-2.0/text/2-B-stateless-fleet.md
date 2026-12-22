@@ -1,0 +1,44 @@
+<!-- V1 · 2026-12-21 20:36 CST -->
+# B-stateless-fleet · Stateless fleet
+
+Layer 2 · level 3 · lenses: rel, perf · keep or derive: KEEP
+
+## The pressure
+
+At scale machines fail every day (D01). A machine that keeps something between requests, such as a session, a file or a lock, cannot be lost without losing that thing, and requests must come back to it. Identical machines that keep nothing can be lost, replaced and added at will, and that turns failure from an event into a routine.
+
+## The block
+
+**Picture.** Taxis from one company in a city. Any taxi will take you; if one breaks down you hail the next and lose nothing but a minute.
+
+**Rule.**
+- every machine is built from the same image and gets its settings from outside when it starts
+- nothing that matters lives only on a machine: sessions go to a shared store (B-session-state), files to object storage, records to a database
+- a fleet of n machines that needs k to carry the load is up when at least k are up; at 99 percent each, 10 machines with 8 needed are up 99.989 percent of the time, where 8 machines with all 8 needed give 92.3 percent (Q05, Q06)
+- so keep spare: plan n = k + 2 or more, and any one machine can be killed without anyone noticing
+
+**Cost.** State must go somewhere else, so each request may need a call to a shared store. Start-up must be fast and fully automatic, or replacing a machine takes too long to be routine.
+
+**Breaks when.** A machine holds something after all: a local file, a cache that is the only copy, a lock. Or the machines share a flaw, one image or one deploy, and fail together; the sum above assumes independent failures, and the word independent carries the whole claim (Q06).
+
+**Unlocks.** B-autoscaling, B-zone-spread and B-session-state.
+
+## Logic, Fact and Story
+
+**Logic** (holds on any cloud, whatever the vendor). Interchangeable parts turn a hard question, how do I keep this machine alive, into an easy one, how many do I need. The fleet is a pool of workers (B-worker-pool) with a balancer in front.
+
+**Fact** (AWS, dated). none yet.
+
+**Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
+
+## On AWS
+
+Pointers only: EC2 Auto Scaling groups (machines from one template) and Amazon ECS (identical containers). Look up how each replaces a machine that fails its health check.
+
+## In numbers
+
+proposed: at least 8 of 10 machines up at 99 percent each = 0.99989, that is 99.989 percent; all 8 of 8 = 0.99 to the power 8 = 0.923.
+
+## Referee
+
+Q05Q06Availability checks the series and parallel rules this sum extends.

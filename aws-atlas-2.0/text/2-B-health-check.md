@@ -1,0 +1,44 @@
+<!-- V1 · 2026-12-21 20:36 CST -->
+# B-health-check · Health check
+
+Layer 2 · level 3 · lenses: rel, ops · keep or derive: DERIVE
+
+## The pressure
+
+The balancer must stop sending requests to a machine that is dead, and it cannot see. It can only probe and wait. A probe that gets no answer might mean a dead machine, a slow one, or a broken path to it (D02). So a health check is a guess, and the settings of the guess decide how long traffic goes to a dead machine and how often a good one is wrongly dropped.
+
+## The block
+
+**Picture.** A watchman who knocks on each door every ten seconds. After three knocks with no answer he writes the room off; after two answers he writes it back on.
+
+**Rule.**
+- probe every 10 s; mark a machine out after 3 misses in a row, back in after 2 passes
+- detection time = 3 × 10 = 30 s; in that time a machine with 1 ninth of the traffic of a 6,000 a second service takes 667 × 30 = 20,000 requests it cannot serve
+- a shallow probe asks only whether the process answers; a deep probe also tests what it depends on
+- if every target looks unhealthy, send to all of them anyway; some chance beats certain failure
+
+**Cost.** Probe traffic, small, and a trade between speed and calm: quick settings catch a dead machine fast and also drop good ones during a busy moment.
+
+**Breaks when.** The check is too deep. A shared database slows, every machine fails its deep probe, and the balancer removes the whole fleet: a dependency's trouble becomes a total outage. Keep removal from rotation on the shallow side. It also breaks when the check is too shallow and a process that is up but returning errors stays in rotation.
+
+**Unlocks.** B-multi-az-service and B-global-routing.
+
+## Logic, Fact and Story
+
+**Logic** (holds on any cloud, whatever the vendor). Silence cannot say why it is silent (D02). A health check turns it into a decision by a rule, and every rule is wrong sometimes. The design question is which wrong is cheaper.
+
+**Fact** (AWS, dated). none yet.
+
+**Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
+
+## On AWS
+
+Pointers only: Elastic Load Balancing health checks (for machines behind a balancer) and Amazon Route 53 health checks (for endpoints and Regions). Look up the interval, threshold and path settings of each.
+
+## In numbers
+
+proposed: requests lost before a dead machine is dropped = (6,000 ÷ 9) × (3 × 10 s) = 667 × 30 = 20,000.
+
+## Referee
+
+none: cited. The page rests on D02, which has no checker class yet.

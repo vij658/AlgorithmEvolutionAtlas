@@ -1,0 +1,45 @@
+<!-- V1 · 2026-12-21 20:36 CST -->
+# B-network-boundary · Network boundary
+
+Layer 2 · level 1 · lenses: sec · keep or derive: KEEP
+
+## The pressure
+
+A database must be reachable by the application and by nobody else. On a network open to everyone, every address is tried by strangers within minutes, so something that should be private is not safe by being hard to find. A private network has to be drawn on purpose, with rules about which part may talk to which.
+
+## The block
+
+**Picture.** A building with a front desk. The lobby is open; the offices are behind doors, and a door opens only for the badges on its list. Nobody walks from the street to the vault.
+
+**Rule.**
+- a private address range of your own, cut into subnets: some with a route to the internet, some without
+- a rule set on each part, allow-only: traffic is refused unless a rule permits it, and rules name groups, not addresses, because addresses change
+- with three tiers, web, application and data, there are 6 ordered pairs, and only 2 should be allowed: web to application, and application to data
+- an explicit deny beats every allow (M04), so one rule can fence off what no other rule may open
+- the data tier has no route to or from the internet at all
+
+**Cost.** Failures look like silence: a missing rule shows as a timeout, which is not told apart from a dead machine (D02). Reaching other services from a private subnet needs a gateway or an endpoint, and these are billed (M06).
+
+**Breaks when.** Rules widen over time: a door is opened to the whole internet for a test and never closed. Or the network is flat and a break-in at the web tier reaches the data tier directly. Or the rules name addresses that have since changed hands.
+
+**Unlocks.** Nothing stands on it in the tree yet.
+
+## Logic, Fact and Story
+
+**Logic** (holds on any cloud, whatever the vendor). Every allowed path is a possible path for an attacker. Fewer allowed pairs mean fewer paths, and a boundary drawn by the rule that nothing is allowed unless listed keeps the count honest.
+
+**Fact** (AWS, dated). F003: the customer is responsible for security in the cloud, which depends on the services chosen, for example guest systems, applications, firewalls and their own data. The network rules on this page are on the customer's side of that line.
+
+**Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
+
+## On AWS
+
+Pointers only: Amazon VPC (your private network, with subnets and route tables) and security groups (allow rules attached to parts). Look up how network ACLs differ from security groups, and which of the two can deny.
+
+## In numbers
+
+proposed: ordered pairs of 3 tiers = 3 × 2 = 6; allowed = 2, a third of them.
+
+## Referee
+
+none: cited. The page rests on M03 and M04, which have no checker class yet.

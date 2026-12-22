@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-21 20:46 CST -->
+<!-- V3 · 2026-12-21 21:59 CST -->
 # B-pub-sub · Publish and subscribe
 
 Layer 5 · level 2 · lenses: perf · keep or derive: DERIVE
@@ -29,7 +29,7 @@ An order is placed. Billing, shipping, email and analytics all need to hear of i
 
 **Fact** (AWS, dated). none yet.
 
-**Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
+**Story** `[label: documented]` `[src: src-infobus-1993]`. In 1993 Oki, Pflugl, Siegel and Skeen of Teknekron described the Information Bus for systems that run around the clock, such as trading floors and chip plants. Publishers label each object with a subject and consumers subscribe to subjects, so neither knows the other and new ones can join while it runs (F525).
 
 ## On AWS
 

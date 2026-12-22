@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 21:40 CST -->
+<!-- V2 · 2026-12-21 21:59 CST -->
 # B-change-stream · Change stream
 
 Layer 5 · level 3 · lenses: rel, ops · keep or derive: KEEP
@@ -30,7 +30,7 @@ An orders database takes 2,000 writes a second, and an analytics warehouse must 
 
 **Fact** (AWS, dated). DynamoDB's option for strongly consistent reads does not apply to its streams, F008, as of 2026-12-21.
 
-**Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
+**Story** `[label: documented]` `[src: src-databus-2013, src-ddb-streams-2014]`. LinkedIn built Databus in 2005 to capture committed changes from its databases, in commit order, for systems such as a search index, and open-sourced it in 2013 (F612). AWS announced DynamoDB Streams in November 2014 as an ordered record of item changes kept for 24 hours (F616).
 
 ## On AWS
 

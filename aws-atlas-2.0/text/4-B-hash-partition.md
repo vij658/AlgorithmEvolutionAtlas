@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-21 21:12 CST -->
+<!-- V3 · 2026-12-21 21:58 CST -->
 # B-hash-partition · Hash partitioning
 
 Layer 4 · level 3 · lenses: perf · keep or derive: KEEP
@@ -27,7 +27,7 @@ One machine holds 2 TB and takes 1,000 writes a second. The business needs 12,00
 
 **Logic** (holds on any cloud, whatever the vendor). Spreading by hash turns capacity into counting: n stores hold about 1 ÷ n of the keys each. What it gives up is the order and the neighbourhood of the keys.
 
-**Fact** (AWS, dated). none yet.
+**Fact** (AWS, dated). F727: A Kinesis data stream is made of shards, each a fixed unit of capacity: writes of up to 1,000 records and 1 MB per second, reads of up to 5 calls and 2 MB per second. The producer gives each record a partition key of up to 256 characters; an MD5 hash of the key picks the shard by hash range. On-demand mode adds shards by itself; provisioned mode bills per shard-hour for a count the owner sets.
 
 **Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
 

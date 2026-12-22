@@ -1,4 +1,4 @@
-<!-- V3 · 2026-12-21 21:12 CST -->
+<!-- V4 · 2026-12-21 21:58 CST -->
 # B-unique-ids · Unique ids
 
 Layer 4 · level 1 · lenses: perf · keep or derive: DERIVE
@@ -29,7 +29,7 @@ Many machines create records at once and every record needs an id. Two machines 
 
 **Fact** (AWS, dated). none yet.
 
-**Story** `[label: folklore]`. The split of 41 bits of time, 10 of machine and 12 of count is usually credited to Twitter's Snowflake. We have not read it here.
+**Story** `[label: documented]` `[src: src-rfc9562-2024]`. RFC 9562 of May 2024 replaced RFC 4122 because UUIDs had become common database keys: random version 4 values scatter inserts across B-tree indexes, and many projects, Snowflake among them, had invented time-sortable ids (F523). Its version 7 puts a millisecond Unix timestamp in the top 48 bits and random bits below, so ids sort by creation time (F524).
 
 ## On AWS
 

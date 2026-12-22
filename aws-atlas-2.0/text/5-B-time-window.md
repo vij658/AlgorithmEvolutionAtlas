@@ -1,4 +1,4 @@
-<!-- V3 · 2026-12-21 21:12 CST -->
+<!-- V4 · 2026-12-21 21:59 CST -->
 # B-time-window · Time windows
 
 Layer 5 · level 2 · lenses: perf · keep or derive: DERIVE
@@ -29,7 +29,7 @@ Count the orders per minute. By whose clock? The time an event happened is stamp
 
 **Fact** (AWS, dated). none yet.
 
-**Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
+**Story** `[label: documented]` `[src: src-flink-windows-2015]`. A December 2015 post on the Apache Flink site explains that a sensor stream never ends, so no final sum exists, and a rolling sum hides change over time. Windows cut it into finite groups: tumbling ones that do not overlap, sliding ones that do, and ones of a fixed count (F620).
 
 ## On AWS
 

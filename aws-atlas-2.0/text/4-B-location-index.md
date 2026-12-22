@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-21 21:49 CST -->
+<!-- V3 · 2026-12-21 21:58 CST -->
 # B-location-index · Location index
 
 Layer 4 · level 5 · lenses: perf · keep or derive: KEEP
@@ -30,7 +30,7 @@ Ride matching (DS-012) has 300,000 drivers reporting a position every 4 seconds:
 
 **Fact** (AWS, dated). none yet.
 
-**Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
+**Story** `[label: documented]` `[src: src-uber-h3-2018]`. In 2018 Uber described H3, a grid it built and open-sourced to bucket its millions of daily location events into cells, for uses such as weighing supply against demand for surge pricing (F610). It chose hexagons because a hexagon's centre is equally far from every neighbour; H3 has 16 resolutions and gives each cell a 64-bit index (F611).
 
 ## On AWS
 

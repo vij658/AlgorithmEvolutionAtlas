@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 21:40 CST -->
+<!-- V2 · 2026-12-21 21:59 CST -->
 # B-running-aggregate · Running aggregate
 
 Layer 5 · level 3 · lenses: perf · keep or derive: KEEP
@@ -30,7 +30,7 @@ Web analytics (DS-036) counts page views per page per minute from billions of ev
 
 **Fact** (AWS, dated). Amazon logs first and computes aggregate metrics from the logs later, and it watches high percentiles of latency rather than averages, F203, as of 2026-12-21.
 
-**Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
+**Story** `[label: documented]` `[src: src-chan-variance]`. Chan, Golub and LeVeque studied how to compute a variance: the textbook one-pass formula subtracts two large, nearly equal sums and can lose most of its digits, while updating formulas adjust a running mean instead (F618). Two batches kept as count, mean and sum of squared deviations can be merged with a correction term (F619).
 
 ## On AWS
 

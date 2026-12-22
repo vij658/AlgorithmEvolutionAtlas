@@ -1,4 +1,4 @@
-<!-- V4 · 2026-12-21 23:00 CST -->
+<!-- V5 · 2026-12-22 00:03 CST -->
 # B-conditional-write · Conditional write
 
 Layer 2 · level 4 · lenses: rel · keep or derive: KEEP
@@ -29,7 +29,7 @@ A stateless fleet (B-stateless-fleet) has many machines, and any of them may ser
 
 **Fact** (AWS, dated). F702: DynamoDB PutItem, UpdateItem and DeleteItem accept a condition expression. The whole expression must be true against the most recent version of the item, or the write is refused with ConditionalCheckFailedException. Setting ReturnValuesOnConditionCheckFailure to ALL_OLD returns the item as it stands with that error; the default returns nothing. F700: S3 takes two conditional headers on PutObject, CompleteMultipartUpload and CopyObject. If-None-Match with the value * lets the write through only when no object has that key yet; If-Match with an ETag lets it through only when the current object still has that ETag. In a versioned bucket If-None-Match looks only at the current version, so a delete marker counts as no object.
 
-**Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
+**Story** `[label: documented]` `[src: src-ddb-version-control, src-s3-cond-write-2024]`. DynamoDB's guide names the failure this block exists for: without concurrency control, two writers can each read an item and write it back, and one update is lost; its answer is a version attribute plus a conditional write, so that the second writer's write fails and it retries (F493). S3 came to the same need late: in 2024 it added a check that no object exists under the key yet, so parallel clients stop overwriting one another and need no agreement layer of their own (F494).
 
 ## On AWS
 

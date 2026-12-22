@@ -1,4 +1,4 @@
-<!-- V5 · 2026-12-21 21:59 CST -->
+<!-- V6 · 2026-12-22 00:03 CST -->
 # B-read-replica · Read replica
 
 Layer 3 · level 3 · lenses: perf, rel · keep or derive: KEEP
@@ -29,7 +29,7 @@ A database takes 10,000 reads and 500 writes a second, and reads are 95 percent 
 
 **Fact** (AWS, dated). F317: DynamoDB splits a table into partitions by key range and replicates each across Availability Zones, with Multi-Paxos electing a leader. Only the leader takes writes and strongly consistent reads, and a write is acknowledged once a quorum of replicas has stored its log record. F733: A Multi-AZ DB instance in RDS keeps a standby in a different Availability Zone and replicates to it synchronously. The guide says the standby cannot serve reads, so this is not a way to scale reads (use a read replica or a Multi-AZ DB cluster for that), and that synchronous replication can raise write and commit latency compared with a single-zone instance.
 
-**Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
+**Story** `[label: documented]` `[src: src-rds-readrep-2010]`. When RDS announced read replicas in 2010, it described this block's pressure in plain words: read-heavy web applications overload one database, so the reads are spread over copies that follow the main instance (F495). It named the cost at once as well: the copies are asynchronous and can lag, so a read that must see the latest write goes to the main instance (F495), and replicas complement Multi-AZ without replacing it (F496).
 
 ## On AWS
 

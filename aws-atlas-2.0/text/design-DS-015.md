@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 21:52 CST -->
+<!-- V2 · 2026-12-21 21:58 CST -->
 # DS-015 · Metrics and alerting
 
 ## The ask
@@ -66,7 +66,7 @@ Every machine sends its numbers to one server, which appends them to a file per 
 | requirement | block | AWS pointer |
 |---|---|---|
 | a million points a second, buffered | B-append-only-log | Kinesis Data Streams |
-| room for 10 million series | B-hash-partition | Amazon Timestream or a self-run store on EC2 |
+| room for 10 million series | B-hash-partition | Timestream for InfluxDB, or a self-run store on EC2 |
 | a year of history at a minute | B-time-window | a rollup job on Lambda or Managed Service for Apache Flink |
 | no series explosion | B-three-signals | CloudWatch Logs for per-request detail |
 | pages that mean something | B-alarm | CloudWatch alarms |

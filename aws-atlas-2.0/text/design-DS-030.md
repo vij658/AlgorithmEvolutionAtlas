@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 21:50 CST -->
+<!-- V2 · 2026-12-21 21:58 CST -->
 # DS-030 · Time-series database
 
 ## The ask
@@ -58,7 +58,7 @@ One relational table with three columns, series, time and value, and an index on
 | requirement | block | AWS pointer |
 |---|---|---|
 | 100,000 points a second | B-append-only-log | Amazon Kinesis Data Streams |
-| days kept and dropped whole | B-range-partition | Amazon Timestream, or tables per day |
+| days kept and dropped whole | B-range-partition | Timestream for InfluxDB, or tables per day |
 | today's writes spread | B-hash-partition | partition keys on the series |
 | year charts from summaries | B-time-window | rollup tables |
 | old raw data cheap | B-cost-levers | Amazon S3 storage classes |

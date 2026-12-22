@@ -1707,5 +1707,224 @@ public class Layer3Referee {
         }
     }
 
+    // ---- chunk 6: 25 problems, Layer3Problems.java from line 1124 (problem 3289) to problem 541
+    // 3289 The Two Sneaky Numbers of Digitville: count each value
+    static void p3289() {
+        for (int t = 0; t < 400; t++) {
+            int n = ri(2, 30); int a = ri(0, n - 1), b; do b = ri(0, n - 1); while (b == a);
+            int[] v = new int[n + 2]; for (int i = 0; i < n; i++) v[i] = i; v[n] = a; v[n + 1] = b; shuffle(v);
+            int[] c = new int[n]; for (int x : v) c[x]++; List<Integer> e = new ArrayList<>(); for (int x = 0; x < n; x++) if (c[x] == 2) e.add(x);
+            same(e, Layer3Problems.lc3289TheTwoSneakyNumbersOfDigitville(copy(v)), v);
+        }
+    }
+
+    // 19 Remove Nth Node From End of List: drop place size-n from the values
+    static void p19() {
+        for (int t = 0; t < 500; t++) { int[] a = ia(ri(1, 30), 0, 100); int n = ri(1, a.length); List<Integer> e = list(a); e.remove(a.length - n); same(e, vals(Layer3Problems.lc19RemoveNthNodeFromEndOfList(node(a), n)), a, n); }
+    }
+
+    // 27 Remove Element: the count of other values, and the front must hold exactly those values
+    static void p27() {
+        for (int t = 0; t < 500; t++) {
+            int[] a = ia(ri(0, 25), 0, 4), in = copy(a); int v = ri(0, 5);
+            List<Integer> e = new ArrayList<>(); for (int x : a) if (x != v) e.add(x);
+            int k = Layer3Problems.lc27RemoveElement(in, v); same(e.size(), k, a, v);
+            if (k == e.size()) same(sorted(e), sorted(list(Arrays.copyOf(in, k))), a, v);
+        }
+    }
+
+    // 57 Insert Interval: add it, then join overlapping or touching pairs until stable, sorted by start
+    static void p57() {
+        for (int t = 0; t < 500; t++) {
+            List<int[]> l = new ArrayList<>(); int x = ri(0, 3); for (int i = ri(0, 6); i > 0; i--) { int a = x, b = a + ri(0, 4); l.add(new int[]{a, b}); x = b + ri(1, 4); }
+            int p = ri(0, x + 2), q = p + ri(0, 10); int[][] iv = l.toArray(new int[0][]);
+            List<int[]> cur = new ArrayList<>(); for (int[] y : iv) cur.add(y.clone()); cur.add(new int[]{p, q});
+            boolean ch = true; while (ch) { ch = false; outer: for (int i = 0; i < cur.size(); i++) for (int j = i + 1; j < cur.size(); j++) { int[] a = cur.get(i), b = cur.get(j); if (a[0] <= b[1] && b[0] <= a[1]) { a[0] = Math.min(a[0], b[0]); a[1] = Math.max(a[1], b[1]); cur.remove(j); ch = true; break outer; } } }
+            cur.sort((u, w) -> u[0] - w[0]);
+            same(cur.toArray(new int[0][]), Layer3Problems.lc57InsertInterval(copy(iv), new int[]{p, q}), iv, new int[]{p, q});
+        }
+    }
+
+    // 59 Spiral Matrix II: walk the spiral, turning at the edge or a filled cell
+    static void p59() {
+        for (int n = 1; n <= 20; n++) {
+            int[][] g = new int[n][n]; int y = 0, x = 0, d = 0; int[] dr = {0, 1, 0, -1}, dc = {1, 0, -1, 0};
+            for (int k = 1; k <= n * n; k++) { g[y][x] = k; int ny = y + dr[d], nx = x + dc[d]; if (ny < 0 || ny >= n || nx < 0 || nx >= n || g[ny][nx] != 0) { d = (d + 1) % 4; ny = y + dr[d]; nx = x + dc[d]; } y = ny; x = nx; }
+            same(g, Layer3Problems.lc59SpiralMatrixII(n), n);
+        }
+    }
+
+    // 80 Remove Duplicates from Sorted Array II: each value kept at most twice, in order
+    static void p80() {
+        for (int t = 0; t < 500; t++) {
+            int[] a = sortedArr(ri(1, 30), -4, 4), in = copy(a); List<Integer> e = new ArrayList<>(); Map<Integer, Integer> c = new HashMap<>();
+            for (int x : a) if (c.merge(x, 1, Integer::sum) <= 2) e.add(x);
+            int k = Layer3Problems.lc80RemoveDuplicatesFromSortedArrayII(in); same(e.size(), k, a); if (k == e.size()) same(e, list(Arrays.copyOf(in, k)), a);
+        }
+    }
+
+    // 82 Remove Duplicates from Sorted List II: keep only values seen exactly once
+    static void p82() {
+        for (int t = 0; t < 500; t++) {
+            int[] a = sortedArr(ri(0, 25), -5, 5); Map<Integer, Integer> c = new HashMap<>(); for (int x : a) c.merge(x, 1, Integer::sum);
+            List<Integer> e = new ArrayList<>(); for (int x : a) if (c.get(x) == 1) e.add(x);
+            same(e, vals(Layer3Problems.lc82RemoveDuplicatesFromSortedListII(node(a))), a);
+        }
+    }
+
+    // 107 Binary Tree Level Order Traversal II: levels by depth recursion, then reversed
+    static void p107() {
+        for (int t = 0; t < 400; t++) { Layer2.TreeNode r = rtree(ri(0, 30), -50, 50); List<List<Integer>> e = new ArrayList<>(); lv102(r, 0, e); Collections.reverse(e); same(e, Layer3Problems.lc107BinaryTreeLevelOrderTraversalII(copyTree(r)), levels(r)); }
+    }
+
+    // 110 Balanced Binary Tree: check every node with a separately computed height
+    static int h110(Layer2.TreeNode t) { return t == null ? 0 : 1 + Math.max(h110(t.left), h110(t.right)); }
+    static boolean bal110(Layer2.TreeNode t) { return t == null || (Math.abs(h110(t.left) - h110(t.right)) <= 1 && bal110(t.left) && bal110(t.right)); }
+    static void p110() { for (int t = 0; t < 500; t++) { Layer2.TreeNode r = rtree(ri(0, 20), 0, 9); same(bal110(r), Layer3Problems.lc110BalancedBinaryTree(copyTree(r)), levels(r)); } }
+
+    // 216 Combination Sum III: every subset of 1..9 with k members and sum n
+    static void p216() {
+        for (int k = 1; k <= 9; k++) for (int n = 1; n <= 60; n++) {
+            List<List<Integer>> e = new ArrayList<>(); for (int m = 0; m < 512; m++) { if (Integer.bitCount(m) != k) continue; int s = 0; List<Integer> l = new ArrayList<>(); for (int i = 0; i < 9; i++) if ((m >> i & 1) == 1) { s += i + 1; l.add(i + 1); } if (s == n) e.add(l); }
+            same(sortedLists(e, true), sortedLists(Layer3Problems.lc216CombinationSumIII(k, n), true), k, n);
+        }
+    }
+
+    // 219 Contains Duplicate II: every pair within k places
+    static void p219() {
+        for (int t = 0; t < 500; t++) {
+            int[] a = ia(ri(1, 25), 0, t % 2 == 0 ? 5 : 30); int k = ri(0, 8); boolean e = false;
+            for (int i = 0; i < a.length; i++) for (int j = i + 1; j <= Math.min(a.length - 1, i + k); j++) if (a[i] == a[j]) e = true;
+            same(e, Layer3Problems.lc219ContainsDuplicateII(copy(a), k), a, k);
+        }
+    }
+
+    // 260 Single Number III: count each value, the two lone ones sorted
+    static void p260() {
+        for (int t = 0; t < 500; t++) {
+            int[] d = t % 4 == 0 ? new int[]{Integer.MIN_VALUE, Integer.MAX_VALUE, ri(-5, 5)} : distinct(ri(2, 12), -1000, 1000); List<Integer> v = new ArrayList<>();
+            for (int i = 0; i < d.length; i++) { v.add(d[i]); if (i >= 2) v.add(d[i]); }
+            int[] a = arr(v); shuffle(a); int[] e = sorted(new int[]{d[0], d[1]});
+            same(e, Layer3Problems.lc260SingleNumberIII(copy(a)), a);
+        }
+    }
+
+    // 345 Reverse Vowels of a String: two fingers from the ends, swapping vowels
+    static void p345() {
+        for (int t = 0; t < 500; t++) {
+            char[] s = rs(ri(1, 20), "aEbcIoU.x ").toCharArray(); String in = new String(s); String V = "aeiouAEIOU";
+            for (int i = 0, j = s.length - 1; i < j; ) { if (V.indexOf(s[i]) < 0) i++; else if (V.indexOf(s[j]) < 0) j--; else { char c = s[i]; s[i] = s[j]; s[j] = c; i++; j--; } }
+            same(new String(s), Layer3Problems.lc345ReverseVowelsOfAString(in), in);
+        }
+    }
+
+    // 350 Intersection of Two Arrays II: each value as many times as the smaller count (order free)
+    static void p350() {
+        for (int t = 0; t < 500; t++) {
+            int[] a = ia(ri(1, 15), 0, 6), b = ia(ri(1, 15), 0, 6); List<Integer> e = new ArrayList<>();
+            for (int v = 0; v <= 6; v++) { int x = 0, y = 0; for (int q : a) if (q == v) x++; for (int q : b) if (q == v) y++; for (int i = 0; i < Math.min(x, y); i++) e.add(v); }
+            same(e, sorted(Layer3Problems.lc350IntersectionOfTwoArraysII(copy(a), copy(b))), a, b);
+        }
+    }
+
+    // 372 Super Pow: BigInteger power with the exponent read from the digits
+    static void p372() {
+        for (int t = 0; t < 500; t++) {
+            long a = t % 3 == 0 ? rl(1, 5000) : rl(1, Integer.MAX_VALUE); int[] d = ia(ri(1, 30), 0, 9); if (d.length > 1 && d[0] == 0) d[0] = ri(1, 9);
+            StringBuilder sb = new StringBuilder(); for (int x : d) sb.append(x);
+            same(java.math.BigInteger.valueOf(a).modPow(new java.math.BigInteger(sb.toString()), java.math.BigInteger.valueOf(1337)).longValue(), Layer3Problems.lc372SuperPow(a, copy(d)), a, d);
+        }
+    }
+
+    // 383 Ransom Note: take each note letter out of a list of the magazine letters
+    static void p383() {
+        for (int t = 0; t < 500; t++) {
+            String n = rs(ri(1, 10), "abc"), m = rs(ri(1, 15), "abcd"); List<Character> l = new ArrayList<>(); for (char c : m.toCharArray()) l.add(c);
+            boolean e = true; for (char c : n.toCharArray()) if (!l.remove((Character) c)) e = false;
+            same(e, Layer3Problems.lc383RansomNote(n, m), n, m);
+        }
+    }
+
+    // 423 Reconstruct Original Digits from English: random digits written as words, letters shuffled; the sorted digits must come back
+    static void p423() {
+        String[] w = {"zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"};
+        for (int t = 0; t < 500; t++) {
+            int[] d = sorted(ia(ri(1, 15), 0, 9)); StringBuilder sb = new StringBuilder(), e = new StringBuilder(); for (int x : d) { sb.append(w[x]); e.append(x); }
+            List<Character> cs = new ArrayList<>(); for (char c : sb.toString().toCharArray()) cs.add(c); Collections.shuffle(cs, rnd); StringBuilder s = new StringBuilder(); for (char c : cs) s.append(c);
+            same(e.toString(), Layer3Problems.lc423ReconstructOriginalDigitsFromEnglish(s.toString()), s.toString());
+        }
+    }
+
+    // 442 Find All Duplicates in an Array: count each value
+    static void p442() {
+        for (int t = 0; t < 500; t++) {
+            int n = ri(1, 30); List<Integer> v = new ArrayList<>(); for (int x = 1; x <= n && v.size() < n; x++) { int c = ri(0, 2); for (int i = 0; i < c && v.size() < n; i++) v.add(x); }
+            while (v.size() < n) { int x = ri(1, n); if (Collections.frequency(v, x) == 0) v.add(x); else if (Collections.frequency(v, x) == 1) v.add(x); }
+            int[] a = arr(v); shuffle(a); List<Integer> e = new ArrayList<>(); for (int x = 1; x <= n; x++) if (Collections.frequency(v, x) == 2) e.add(x);
+            same(e, Layer3Problems.lc442FindAllDuplicatesInAnArray(copy(a)), a);
+        }
+    }
+
+    // 445 Add Two Numbers II: BigInteger sum, digits highest first
+    static void p445() {
+        for (int t = 0; t < 400; t++) {
+            java.math.BigInteger a = t < 10 ? java.math.BigInteger.valueOf(ri(0, 9)) : new java.math.BigInteger(ri(1, 60), rnd), b = t % 5 == 0 ? java.math.BigInteger.ZERO : new java.math.BigInteger(ri(1, 60), rnd);
+            int[] da = a.toString().chars().map(c -> c - '0').toArray(), db = b.toString().chars().map(c -> c - '0').toArray(), de = a.add(b).toString().chars().map(c -> c - '0').toArray();
+            same(de, vals(Layer3Problems.lc445AddTwoNumbersII(node(da), node(db))), da, db);
+        }
+    }
+
+    // 459 Repeated Substring Pattern: try every proper divisor length
+    static void p459() {
+        for (int t = 0; t < 500; t++) {
+            String s = t % 2 == 0 ? String.join("", Collections.nCopies(ri(1, 5), rs(ri(1, 4), "ab"))) : rs(ri(1, 12), "ab"); if (t % 6 == 0) s = s + rs(1, "ab");
+            boolean e = false; for (int L = 1; L < s.length(); L++) if (s.length() % L == 0 && String.join("", Collections.nCopies(s.length() / L, s.substring(0, L))).equals(s)) e = true;
+            same(e, Layer3Problems.lc459RepeatedSubstringPattern(s), s);
+        }
+    }
+
+    // 503 Next Greater Element II: scan round from each place
+    static void p503() {
+        for (int t = 0; t < 500; t++) {
+            int[] a = ia(ri(1, 25), -5, 5); int n = a.length; int[] e = new int[n];
+            for (int i = 0; i < n; i++) { e[i] = -1; for (int k = 1; k < n; k++) if (a[(i + k) % n] > a[i]) { e[i] = a[(i + k) % n]; break; } }
+            same(e, Layer3Problems.lc503NextGreaterElementII(copy(a)), a);
+        }
+    }
+
+    // 513 Find Bottom Left Tree Value: the first value met at the greatest depth, left side first
+    static int[] deep513;
+    static void walk513(Layer2.TreeNode t, int d) { if (t == null) return; if (d > deep513[0]) { deep513[0] = d; deep513[1] = t.val; } walk513(t.left, d + 1); walk513(t.right, d + 1); }
+    static void p513() { for (int t = 0; t < 500; t++) { Layer2.TreeNode r = rtree(ri(1, 30), -100, 100); deep513 = new int[]{-1, 0}; walk513(r, 0); same(deep513[1], Layer3Problems.lc513FindBottomLeftTreeValue(copyTree(r)), levels(r)); } }
+
+    // 515 Find Largest Value in Each Tree Row: the depth recursion, keeping the largest
+    static void p515() {
+        for (int t = 0; t < 500; t++) {
+            Layer2.TreeNode r = rtree(ri(0, 30), -100, 100);
+            if (t % 3 == 0) { List<Layer2.TreeNode> all = new ArrayList<>(); ArrayDeque<Layer2.TreeNode> q = new ArrayDeque<>(); if (r != null) q.add(r); while (!q.isEmpty()) { Layer2.TreeNode x = q.poll(); x.val = rnd.nextInt(); if (x.left != null) q.add(x.left); if (x.right != null) q.add(x.right); } }
+            List<List<Integer>> lv = new ArrayList<>(); lv102(r, 0, lv); List<Long> e = new ArrayList<>(); for (List<Integer> l : lv) e.add((long) Collections.max(l));
+            same(e, Layer3Problems.lc515FindLargestValueInEachTreeRow(copyTree(r)), levels(r));
+        }
+    }
+
+    // 538 Convert BST to Greater Tree: each node gets the sum of all values not smaller than its own
+    static void all538(Layer2.TreeNode t, List<Integer> out) { if (t == null) return; out.add(t.val); all538(t.left, out); all538(t.right, out); }
+    static void set538(Layer2.TreeNode t, List<Integer> all) { if (t == null) return; int s = 0; for (int v : all) if (v >= t.val) s += v; set538(t.left, all); set538(t.right, all); t.val = s; }
+    static void p538() {
+        for (int t = 0; t < 400; t++) {
+            int[] v = sorted(distinct(ri(0, 25), -100, 100)); Layer2.TreeNode r = rbst(v, 0, v.length - 1), e = copyTree(r); List<Integer> all = new ArrayList<>(); all538(e, all); set538(e, all);
+            same(levels(e), levels(Layer3Problems.lc538ConvertBstToGreaterTree(copyTree(r))), levels(r));
+        }
+    }
+
+    // 541 Reverse String II: swap inside each first-k part by hand
+    static void p541() {
+        for (int t = 0; t < 500; t++) {
+            char[] s = rs(ri(1, 30), "abcdef").toCharArray(); String in = new String(s); int k = ri(1, 10);
+            for (int st = 0; st < s.length; st += 2 * k) for (int i = st, j = Math.min(st + k, s.length) - 1; i < j; i++, j--) { char c = s[i]; s[i] = s[j]; s[j] = c; }
+            same(new String(s), Layer3Problems.lc541ReverseStringII(in, k), in, k);
+        }
+    }
+
     // ==== END PROBLEMS
 }

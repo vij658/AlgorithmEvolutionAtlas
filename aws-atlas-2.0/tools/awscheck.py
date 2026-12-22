@@ -1,4 +1,4 @@
-# V1 · 2026-12-21 18:16 CST
+# V2 · 2026-12-21 19:45 CST
 """The checks for the AWS Atlas data. run() prints every ERROR and WARN and returns the number of errors."""
 import datetime
 import pathlib
@@ -360,6 +360,95 @@ def check_exam(blocks):
         err('exam-tasks.csv', 'domain weights must add up to 100')
 
 
+PAGE_HEADS = ['The pressure', 'The block', 'Logic, Fact and Story', 'On AWS', 'In numbers', 'Referee']
+PAGE_LABELS = ['**Picture.**', '**Rule.**', '**Cost.**', '**Breaks when.**', '**Unlocks.**']
+STORY_RE = re.compile(r'\[label: (documented|independent|folklore|unknown)\]')
+SRC_REF_RE = re.compile(r'\[src: ([^\]]+)\]')
+
+
+def check_pages(blocks, facts, src):
+    """One page per block in text/<layer>-<block-id>.md, written from templates/block.md (see duet/jobs/T1.md)."""
+    tdir = d.ROOT / 'text'
+    if not tdir.is_dir():
+        return
+    classes = {p.stem for p in (d.ROOT / 'referee').glob('*.java')}
+    drills = {r['drill_id'] for r in (d.load('drills.csv', optional=True) or [])}
+    for p in sorted(tdir.glob('*.md')):
+        if p.name == 'README.md':
+            continue
+        w = 'text/' + p.name
+        m = re.match(r'^(\d)-(B-[a-z0-9-]+)\.md$', p.name)
+        if not m:
+            err(w, 'a page is named <layer>-<block-id>.md, for example 2-B-load-balancer.md')
+            continue
+        layer, bid = m.group(1), m.group(2)
+        b = blocks.get(bid)
+        if not b:
+            err(w, 'there is no block ' + bid)
+            continue
+        if b['layer'] != layer:
+            err(w, 'the file name says layer %s but %s is in layer %s' % (layer, bid, b['layer']))
+        text = p.read_text(encoding='utf-8')
+        body = '\n'.join(text.splitlines()[1:])
+        if 'Template for one block page' in text:
+            err(w, 'the template note is still in the page; delete it')
+        h1 = [ln for ln in body.splitlines() if ln.startswith('# ')]
+        if not h1 or not h1[0].startswith('# %s \u00b7 ' % bid):
+            err(w, 'the first heading must be "# %s \u00b7 <name>"' % bid)
+        if not re.search(r'^Layer %s \u00b7 level \d+ \u00b7 lenses: .+ \u00b7 keep or derive: (KEEP|DERIVE)\s*$' % layer, body, re.M):
+            err(w, 'a line must read "Layer %s \u00b7 level N \u00b7 lenses: a, b \u00b7 keep or derive: KEEP" (or DERIVE)' % layer)
+        pos = -1
+        for h in PAGE_HEADS:
+            i = body.find('\n## ' + h)
+            if i < 0:
+                err(w, 'missing the heading "## %s"' % h)
+            elif i < pos:
+                err(w, 'the heading "## %s" is out of order' % h)
+            else:
+                pos = i
+        for lab in PAGE_LABELS + ['**Logic**', '**Fact**', '**Story**']:
+            if lab not in body:
+                err(w, 'missing the label ' + lab)
+        sm = STORY_RE.search(body)
+        if not sm:
+            err(w, 'the Story needs [label: documented|independent|folklore|unknown]')
+        elif sm.group(1) in ('documented', 'independent'):
+            ref = SRC_REF_RE.search(body)
+            ids = [x.strip() for x in ref.group(1).split(',')] if ref else []
+            if not ids:
+                err(w, 'a documented or independent Story needs [src: source ids]')
+            for sid in ids:
+                if sid not in src:
+                    err(w, 'Story names an unknown source ' + sid)
+                elif src[sid]['checked'] != 'yes':
+                    err(w, 'Story cites %s, which was not read (checked=%s)' % (sid, src[sid]['checked']))
+        for fid in sorted(set(re.findall(r'\bF\d{3}\b', body))):
+            f = facts.get(fid)
+            if not f:
+                err(w, 'quotes %s, which is not in facts.csv' % fid)
+            elif f['status'] != 'ok':
+                err(w, 'quotes %s, whose status is %s; only ok Facts may appear on a page' % (fid, f['status']))
+            else:
+                rc = d.parse_date(f['recheck'])
+                if rc and rc < d.today():
+                    err(w, 'quotes %s, which is stale (recheck %s)' % (fid, f['recheck']))
+        ref_part = body.split('\n## Referee', 1)[-1] if '\n## Referee' in body else ''
+        if 'none: cited' not in ref_part and not any(c in ref_part for c in classes):
+            err(w, 'the Referee part must name a class in referee/ or say "none: cited"')
+        num_part = body.split('\n## In numbers', 1)[-1].split('\n## ', 1)[0] if '\n## In numbers' in body else ''
+        drill_ids = re.findall(r'\bDR-\d{3}\b', num_part)
+        if drill_ids:
+            for x in drill_ids:
+                if x not in drills:
+                    err(w, 'In numbers names an unknown drill ' + x)
+        elif 'proposed:' not in num_part:
+            err(w, 'In numbers names a drill id (DR-0xx) or says "proposed:" and gives the expression')
+        own_text(w, body)
+        n = d.words(body)
+        if n < 120 or n > 700:
+            err(w, 'a page is 120 to 700 words; this one has %d' % n)
+
+
 def chicago_now():
     """The clock the stamps use, as a naive local time. Falls back to a fixed UTC-6 when zoneinfo has no data."""
     try:
@@ -402,6 +491,7 @@ def run(quiet=False):
     ids = check_problems(ax, blocks)
     check_placements(ids, blocks)
     check_exam(blocks)
+    check_pages(blocks, facts, src)
     check_stamps()
     if not quiet:
         for line in ERR + WARN:

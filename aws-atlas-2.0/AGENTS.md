@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-21 18:59 CST -->
+<!-- V3 · 2026-12-21 19:46 CST -->
 # AGENTS.md: instructions for Duet (AWS Atlas 2.0)
 
 You are the worker. The lead is Claude in chat. The owner, Sankar, reads on a phone and cannot merge, download or upload, so everything you make must be pushed to GitHub and readable there.
@@ -7,7 +7,7 @@ The repository is the memory, the session is the worker, the code is the referee
 ## Every session, in this order
 
 1. `git fetch origin`. Open `aws-atlas-2.0/` and read `CLAUDE.md` (ten short rules). The board below is the truth only on `origin/atlas-2-0`; read it there.
-2. Pick the job. The lead's prompt names a key (S1, S2, S3, R1, W1). With no key, take the first `open` job on the board whose `needs` are done.
+2. Pick the job. The lead's prompt names a key (any key on the board). With no key, choose as the standing orders say ("Choosing a job").
 3. `cd aws-atlas-2.0 && python3 -I tools/awsatlas.py start KEY`. It makes your branch `duet-aws-KEY-<date>-<time>` and prints the job card. Do exactly what the card says, nothing more.
 4. Work in small steps. After every file you change run `python3 -I tools/awsatlas.py check`. Fix every error before you go on.
 5. Write `/tmp/unsure.txt` (below), then `python3 -I tools/awsatlas.py finish KEY`. It checks, refuses files outside the card, writes the report, commits and pushes your branch. Read its last lines.
@@ -15,7 +15,7 @@ The repository is the memory, the session is the worker, the code is the referee
 
 ## Checkpoints and messages
 
-- Push a checkpoint at the end of every chunk, not only at the end of the job: W1 about 20 problems, S1 one numbered step, S2 about 6 outage rows, S3 about 15 rows, R1 about 4 referees. A checkpoint is `finish KEY`, then `start KEY`, then carry on. Work that is not pushed cannot be seen, folded or reviewed.
+- Push a checkpoint at the end of every chunk, not only at the end of the job: W1 about 20 problems, W2 about 15 designs, W3 about 12 drills, W4 about 6 outages, S1 one numbered step and then every three articles, S2 about 6 outage rows, S3 about 15 rows, S4, S5 and S6 every three articles or papers, R1 about 4 referees, T1, T2 and T3 every five pages, Q1 every 15 rows. A checkpoint is `finish KEY`, then `start KEY`, then carry on. Work that is not pushed cannot be seen, folded or reviewed.
 - Every 15 minutes, and after every `finish`, run `git fetch origin` and read the section "Messages from the lead" below, on `origin/atlas-2-0` (`git show origin/atlas-2-0:aws-atlas-2.0/AGENTS.md`). A message addressed to your job key is an instruction; one addressed to all is too. Obey `HOLD`.
 - You answer the lead through the Doubts section of your report (`/tmp/unsure.txt`). Ask a question there when a decision is the lead's; carry on with the rest of the card while you wait. The lead reads every new branch about every 15 minutes.
 
@@ -24,7 +24,8 @@ The repository is the memory, the session is the worker, the code is the referee
 Read the two lines in the board on `origin/atlas-2-0`.
 
 - `HOLD: yes` means stop after the step you are on, run `finish`, and do nothing more.
-- `CHAIN: yes` means that after `finish` you start the next `open` job on the board whose `needs` are done, without asking. When none is left, stop. Do not invent jobs.
+- `CHAIN: yes` means that after `finish` you choose the next job (below) and start it, without asking. When none is left, stop. Do not invent jobs.
+- **Choosing a job** (when the prompt names no key, and after `finish` when `CHAIN: yes`): run `git fetch origin`, then `git for-each-ref --sort=-committerdate refs/remotes/origin --format='%(refname:short) %(committerdate:relative)' | grep duet-aws-` and read the keys in the branch names. Skip a key whose branch was pushed less than 90 minutes ago by another session, skip the key you have just finished (its done-line is met), and skip a key whose `needs` are not yet `done` on the board (the lead sets `done` when it has folded a job's branch). Take the first `open` key that is left; prefer a key that has no branch at all. When none is left, stop. Two sessions never work on one key at the same time.
 - Never run two jobs at once in one session; finish one before you start the next.
 - Stop when the card's done-line is met, not when you run out of ideas. Spend credit on the card, not on extras.
 
@@ -60,21 +61,34 @@ Short rows in plain words, one idea per row, each with its source id. A reader o
 <!-- BOARD -->
 | key | what | needs | files it may change | status |
 |---|---|---|---|---|
-| S1 | Sources and facts: read the pages behind the draft AWS axioms, add Fact rows | | data/sources.csv, data/facts.csv | open |
+| S1 | Sources and facts: the pages behind the draft AWS axioms M04 to M06, then Builders' Library rows bl-02 to bl-09 (Fact ids F014 to F099) | | data/sources.csv, data/facts.csv | open |
 | S2 | The 18 post-event summaries: read each, write the lesson and the axioms it shows | | data/outages.csv | open |
 | S3 | More original design prompts and sizing drills | | data/designs.csv, data/drills.csv | open |
 | R1 | Java referees for the draft axioms that code can decide | | referee/ | open |
 | W1 | Walk the LeetCode seed: place each problem on the blocks it stands on | | data/blocks.csv, data/placements.csv, data/walk-rounds/ | open |
+| S4 | Builders' Library rows bl-11 to bl-19: read, Fact rows F100 to F199 | | data/sources.csv, data/facts.csv | open |
+| S5 | Builders' Library rows bl-21 to bl-29: read, Fact rows F200 to F299 | | data/sources.csv, data/facts.csv | open |
+| S6 | The 15 papers: find the page, read, Fact rows F300 to F399 | | data/sources.csv, data/facts.csv | open |
+| T1 | Block pages for layers 2 and 3 | | text/ | open |
+| T2 | Block pages for layers 4 and 5 | | text/ | open |
+| T3 | Block pages for layers 6, 7 and 8 | | text/ | open |
+| W2 | Walk the 55 design prompts onto the blocks (placements only) | | data/blocks.csv, data/placements.csv, data/walk-rounds/ | open |
+| W3 | Walk the 24 sizing drills onto the blocks (placements only) | | data/blocks.csv, data/placements.csv, data/walk-rounds/ | open |
+| W4 | Walk the 18 post-event summaries onto the blocks (placements only) | S2 | data/blocks.csv, data/placements.csv, data/walk-rounds/ | open |
+| Q1 | 25 to 40 more LeetCode rows for the AWS list | | data/problems-leetcode.csv | open |
 
 HOLD: no
 CHAIN: yes
 <!-- /BOARD -->
 
-The lead changes the board; you never do. Jobs S1, S2, S3, R1 touch different files, so they can run in separate sessions at the same time. W1 runs one session at a time; each run continues from the newest unfolded W1 branch (the `start` command does this for you).
+The lead changes the board; you never do. `needs` names jobs that must be `done` first; the lead sets `done` after it has folded a job's branch. Every job owns its own files or its own rows, so jobs run in separate sessions at the same time. S1, S4, S5 and S6 share `data/sources.csv` and `data/facts.csv`, but each has its own source rows and its own Fact ids (S1 F014 to F099, S4 F100 to F199, S5 F200 to F299, S6 F300 to F399), and no job touches another's rows. W1, W2, W3 and W4 each run one session at a time; W1 may add up to eight blocks, W2 to W4 only place. A run continues from the newest unfolded branch of its key (the `start` command does this for you).
 
 ## Messages from the lead
 
 Newest first. Re-read this section as set out under "Checkpoints and messages".
+
+- 2026-12-21 19:46 · to S1: your card is now V2 (run `start S1` again to read it). You keep steps 1 to 3 and the Builders' Library rows `bl-02` to `bl-09`. The papers are now job S6, and the other Builders' Library rows are jobs S4 and S5. Your Fact ids are `F014` to `F099`. If you already read or changed any other source row, or used an id above `F099`, put those rows back before you finish and say so in Doubts.
+- 2026-12-21 19:46 · to all: ten more jobs are on the board: S4, S5, S6 (reading), T1, T2, T3 (block pages), W2, W3, W4 (walks that only place) and Q1 (more problem rows). Each owns its own rows, files and Fact ids; never touch another job's. Choose the next job by the new rule "Choosing a job" under Standing orders, so that two sessions never take the same key. If credit runs short, T1, S4 and W2 matter most.
 
 - 2026-12-21 18:59 · to S1 and S2: these two jobs need to read web pages. If you cannot fetch pages in this session, do not guess and do not stall: run `finish` at once with the reason in Doubts. The lead will handle it another way.
 - 2026-12-21 18:59 · to all: five jobs are open and can start now: W1 (alone in its lane), and S1, S2, S3, R1 side by side. Push checkpoints as set out above. If credit runs short, W1 and S3 matter most. The lead starts reading new branches at 19:15 and every 15 minutes after.

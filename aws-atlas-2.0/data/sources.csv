@@ -1,4 +1,4 @@
-# V17 · 2026-12-21 22:30 CST
+# V18 · 2026-12-21 22:31 CST
 source_id,kind,title,by,year,url,checked,as_of
 src-az-whitepaper,aws-official,AWS Fault Isolation Boundaries whitepaper: Availability Zones,AWS,,https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/availability-zones.html,yes,2026-12-15
 src-fault-iso-cp,aws-official,AWS Fault Isolation Boundaries whitepaper: Control planes and data planes,AWS,,https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/control-planes-and-data-planes.html,yes,2026-12-17
@@ -144,3 +144,9 @@ src-ddb-global-tables,aws-official,DynamoDB Developer Guide: how global tables w
 src-outbox-pg,aws-official,AWS Prescriptive Guidance: transactional outbox pattern,AWS,,https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html,yes,2026-12-21
 src-ddb-partition-key-design,aws-official,DynamoDB Developer Guide: designing and using partition keys effectively,AWS,,https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-partition-key-design.html,yes,2026-12-21
 src-sns-sqs-fanout,aws-official,SNS Developer Guide: fanout SNS notifications to SQS queues,AWS,,https://docs.aws.amazon.com/sns/latest/dg/SendMessageToSQS.html,yes,2026-12-21
+src-ebs-snapshots,aws-official,EBS User Guide: Amazon EBS snapshots,AWS,,https://docs.aws.amazon.com/ebs/latest/userguide/ebs-snapshots.html,yes,2026-12-21
+src-rds-proxy,aws-official,RDS User Guide: Amazon RDS Proxy,AWS,,https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html,yes,2026-12-21
+src-sqs-message-quotas,aws-official,SQS Developer Guide: quotas related to messages,AWS,,https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/quotas-messages.html,yes,2026-12-21
+src-cfn-dependson,aws-official,CloudFormation User Guide: DependsOn attribute,AWS,,https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-attribute-dependson.html,yes,2026-12-21
+src-circuit-breaker-pg,aws-official,AWS Prescriptive Guidance: circuit breaker pattern,AWS,,https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/circuit-breaker.html,yes,2026-12-21
+src-scatter-gather-pg,aws-official,AWS Prescriptive Guidance: scatter-gather pattern,AWS,,https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/scatter-gather.html,yes,2026-12-21

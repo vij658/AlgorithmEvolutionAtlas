@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-21 21:37 CST -->
+<!-- V3 · 2026-12-21 22:31 CST -->
 # B-serialization-framing · Serialization and framing
 
 Layer 1 · level 2 · lenses: perf, rel · keep or derive: KEEP
@@ -27,7 +27,7 @@ A request and its response (B-request-response) travel as bytes, not as objects.
 
 **Logic** (holds on any cloud, whatever the vendor). Any channel that delivers bytes in arbitrary chunks needs the message boundary carried inside the bytes, because nothing else on the wire marks it.
 
-**Fact** (AWS, dated). none yet.
+**Fact** (AWS, dated). F447: An Amazon SQS message can hold from 1 byte to 1,048,576 bytes (1 MiB). For bigger payloads the SQS Extended Client Library for Java or Python stores the payload in S3 and sends a reference to it, up to 2 GB and only with synchronous clients. One batch request carries at most 10 messages.
 
 **Story** `[label: documented]` `[src: src-birrell-rpc-1984]`. In Birrell and Nelson's 1984 remote procedure call design, a user stub packs the procedure and its arguments into packets and a server stub unpacks them into an ordinary local call. A tool generated the stubs from interface modules, so nobody wrote the packing code by hand (F501).
 

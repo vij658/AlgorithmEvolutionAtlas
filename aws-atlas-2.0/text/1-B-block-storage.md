@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-21 21:12 CST -->
+<!-- V3 · 2026-12-21 22:31 CST -->
 # B-block-storage · Block storage on a disk
 
 Layer 1 · level 1 · lenses: perf, rel · keep or derive: KEEP
@@ -27,7 +27,7 @@ A program needs somewhere to keep data that outlives the process and that it can
 
 **Logic** (holds on any cloud, whatever the vendor). A store that can change bytes in place is what databases are built on, because they update records without rewriting everything. What it cannot do on its own is outlive the machine it is attached to.
 
-**Fact** (AWS, dated). none yet.
+**Fact** (AWS, dated). F445: An Amazon EBS snapshot saves only the blocks that changed since the most recent snapshot. Deleting a snapshot removes only the data that no other snapshot references, so it may not lower the storage bill. Snapshots live in S3 buckets that the customer cannot reach directly and are managed through the EC2 console or API; a volume made from a snapshot starts as an exact replica of the source volume at snapshot time.
 
 **Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
 

@@ -1,4 +1,4 @@
-<!-- V4 · 2026-12-21 21:58 CST -->
+<!-- V5 · 2026-12-21 22:31 CST -->
 # B-circuit-breaker · Circuit breaker
 
 Layer 6 · level 2 · lenses: rel · keep or derive: DERIVE
@@ -27,7 +27,7 @@ A dependency has failed. Each call to it still waits the full timeout before giv
 
 **Logic** (holds on any cloud, whatever the vendor). Failing at once is cheaper than failing slowly. It frees workers, gives the sick part room to recover, and lets the caller keep serving what does not need the dependency.
 
-**Fact** (AWS, dated). none yet.
+**Fact** (AWS, dated). F449: AWS Prescriptive Guidance describes a circuit breaker that stops a caller from retrying a call that keeps failing, which would otherwise exhaust thread pools and slow the whole application. While the circuit is closed, calls go through and timeouts count as failures; past a threshold it opens and calls fail at once without reaching the callee; the breaker then tries calls again from time to time and closes when one succeeds. It advises logging the calls that fail while it is open.
 
 **Story** `[label: documented]` `[src: src-fowler-breaker-2014]`. In a 2014 article Martin Fowler credits Michael Nygard's book Release It! with making the circuit breaker popular (F540). He describes a breaker that counts failures, opens past a threshold so calls fail at once, and after an interval lets one trial call through, closing again if it succeeds (F540).
 

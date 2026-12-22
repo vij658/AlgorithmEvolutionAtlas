@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 21:15 CST -->
+<!-- V2 · 2026-12-21 22:31 CST -->
 # B-resource-pool · Pool of reusable resources
 
 Layer 1 · level 3 · lenses: cost, perf · keep or derive: DERIVE
@@ -27,7 +27,7 @@ A service makes 3,000 database queries a second. If each query opens a fresh con
 
 **Logic** (holds on any cloud, whatever the vendor). A pool turns an unbounded demand into a bounded one; Little's law says where the bound must sit.
 
-**Fact** (AWS, dated). none yet.
+**Fact** (AWS, dated). F446: RDS Proxy keeps a pool of database connections that applications share, which avoids the memory and CPU cost of opening a new connection each time. The owner can cap the connections it opens; it queues or throttles requests it cannot serve at once, and rejects those beyond the limits. A statement with text longer than 16 KB pins the session to one connection.
 
 **Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
 

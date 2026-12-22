@@ -1,4 +1,4 @@
-<!-- V7 路 2026-12-22 00:07 CST -->
+<!-- V8 路 2026-12-22 11:47 CST -->
 # B-quota-throttle 路 Quotas and throttling
 
 Layer 2 路 level 1 路 lenses: ops, rel 路 keep or derive: KEEP
@@ -42,4 +42,4 @@ DR-109: time to push 1,000 items at 100 a second with a burst of 200 = (1,000 鈭
 
 ## Referee
 
-Q04Queue runs a one-server queue customer by customer against the formula, and also shows the counter-case of a fixed service time (Q04). The page also rests on M05, which has no checker class.
+BkQuotaThrottle plays the bucket tick by tick and confirms the 200, 8 s and 10 s; immediate retries cost 321,400 attempts, and five callers each under the limit are refused together. Q04Queue covers the waiting; M05 has no class.

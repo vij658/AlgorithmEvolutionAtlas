@@ -1,0 +1,45 @@
+<!-- V1 · 2026-12-21 21:40 CST -->
+# B-running-aggregate · Running aggregate
+
+Layer 5 · level 3 · lenses: perf · keep or derive: KEEP
+
+## The pressure
+
+Web analytics (DS-036) counts page views per page per minute from billions of events a day. Answering "how many views did this page get?" by reading the day's events again each time means rereading billions of rows for one number. A distributed counter (DS-035) must report a total within a second while 100,000 events a second arrive.
+
+## The block
+
+**Picture.** A turnstile with a clicker. Nobody keeps a list of everyone who passed; each person adds one, and the number is always ready to read.
+
+**Rule.**
+- keep a small state per key and update it as each event arrives: a count adds 1, a sum adds the value, a mean is sum / count
+- for a window, keep one sum per time bucket (B-time-window), add the new bucket and drop the oldest; a moving average (LC-0346) is this
+- per-pair totals, such as journey times between two stations (LC-1396), are one sum and one count per pair
+- write the state to the record store (B-record-store) now and then, so a restart resumes instead of rereading
+- a median cannot be kept this small: LC-0295 needs two heaps that hold every value
+
+**Cost.** The state must survive a crash, so it is checkpointed. An event delivered twice is counted twice unless the counter remembers what it has applied. An event that arrives after its window closed must be dropped or used to correct a published number.
+
+**Breaks when.** The answer is not built from parts: a median, a high percentile or a distinct count needs all the values, or an approximation. It also breaks on one hot key. If one record takes 1,000 updates a second (a given here, not a measured limit), a single counter cannot take 100,000; split it into 100 sub-counters and add them up on read.
+
+**Unlocks.** Nothing stands on it in the tree yet. It is kept because LC-0295, LC-0346, LC-1396, DS-035 and DS-036 need it.
+
+## Logic, Fact and Story
+
+**Logic** (holds on any cloud, whatever the vendor). If an answer can be updated from the previous answer and one new event, the events need not be kept. Count, sum, minimum and maximum can; median and percentiles cannot.
+
+**Fact** (AWS, dated). Amazon logs first and computes aggregate metrics from the logs later, and it watches high percentiles of latency rather than averages, F203, as of 2026-12-21.
+
+**Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
+
+## On AWS
+
+Pointers only: Amazon Kinesis Data Streams (the events, split by key), Amazon Managed Service for Apache Flink (keeps the per-key state and its checkpoints) and Amazon CloudWatch metrics (sums and percentiles per period).
+
+## In numbers
+
+proposed: sub-counters = ceil(rate / per_key), with rate = 100,000 updates a second and per_key = 1,000, gives 100.
+
+## Referee
+
+none: cited

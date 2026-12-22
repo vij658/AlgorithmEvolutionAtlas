@@ -1,0 +1,45 @@
+<!-- V1 · 2026-12-21 21:38 CST -->
+# B-location-index · Location index
+
+Layer 4 · level 5 · lenses: perf · keep or derive: KEEP
+
+## The pressure
+
+Ride matching (DS-012) has 300,000 drivers reporting a position every 4 seconds: 75,000 writes a second. A rider wants the drivers within 2 km. Measuring the distance to every driver for each of 10,000 requests a second is 3,000,000,000 distance checks a second. A prefix index (B-prefix-index) finds keys that start alike, but a position is two numbers, and sorting by one says nothing about the other.
+
+## The block
+
+**Picture.** A map cut into squares, each with a code like "9q8yy"; close squares share the start of their code. To find drivers near you, look in your square and the eight around it.
+
+**Rule.**
+- interleave the bits of latitude and longitude into one code; every 5 bits make one character, and a longer prefix names a smaller rectangle
+- six characters give 15 bits per axis; on an Earth about 40,075 km round, a cell is 1.2 km wide at the equator
+- choose the length so that a cell is about as wide as the search radius
+- a search reads the rider's cell and its 8 neighbours, then measures the true distance to the drivers it found
+- the 9 cells may live on different shards, so the search is a scatter-gather (B-scatter-gather)
+
+**Cost.** Each report is a write, and a driver crossing an edge moves cells. Cells are equal in area, not in people: a downtown cell can hold thousands of drivers while a rural one holds none, which makes hot keys (D08) and wasted reads.
+
+**Breaks when.** Two points sit on either side of a big edge, such as the equator or the 180th meridian: they are close, yet their codes share no prefix, so the neighbours must be computed, never guessed from the prefix. It also breaks as dimensions grow (DS-090): the cells around a cell number 3^d − 1, which is 8 on a map but 59,048 in 10 dimensions, so embeddings need a different index.
+
+**Unlocks.** Nothing stands on it in the tree yet. It is kept because DS-012 and DS-090 need it.
+
+## Logic, Fact and Story
+
+**Logic** (holds on any cloud, whatever the vendor). Interleaving bits maps two dimensions onto one line that mostly keeps neighbours together; "mostly" is why you read the surrounding cells and then filter by true distance.
+
+**Fact** (AWS, dated). none yet.
+
+**Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
+
+## On AWS
+
+Pointers only: Amazon OpenSearch Service (geo-point fields and distance queries) and Amazon DynamoDB (a cell code as the partition key, with the neighbour cells read in parallel).
+
+## In numbers
+
+proposed: cell width = 40075 / 2^15 km, with a 6-character code (15 bits per axis), gives 1.223 km at the equator.
+
+## Referee
+
+Q07FanOut checks the formula for the tail of a fan-out against a seeded simulation (Q07): a search that waits on 9 cells spread over shards is slow as often as that formula says.

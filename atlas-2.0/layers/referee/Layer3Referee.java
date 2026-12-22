@@ -5354,5 +5354,165 @@ public class Layer3Referee {
     static boolean pair954(List<Integer> a) { if (a.isEmpty()) return true; int x = a.get(0); for (int j = 1; j < a.size(); j++) { int y = a.get(j); if (y == 2 * x || x == 2 * y) { List<Integer> r = new ArrayList<>(a); r.remove(j); r.remove(0); if (pair954(r)) return true; } } return false; }
     static void p954() { for (int t = 0; t < 300; t++) { int[] a = ia(2 * ri(0, 4), -4, 4); if (t % 2 == 0) for (int i = 0; i + 1 < a.length; i += 2) a[i + 1] = 2 * a[i]; shuffle(a); same(pair954(list(a)), Layer3Problems.lc954ArrayOfDoubledPairs(copy(a)), a); } }
 
+    // ---- chunk 24: 25 problems, Layer3Problems.java from line 7991 (problem 963) to problem 1335
+    // 963 Minimum Area Rectangle II: every corner with two sides at a right angle, fourth corner looked up
+    static void p963() {
+        for (int t = 0; t < 300; t++) {
+            Set<String> seen = new HashSet<>(); List<int[]> pts = new ArrayList<>(); int n = ri(1, 10); while (pts.size() < n) { int x = ri(0, 5), y = ri(0, 5); if (seen.add(x + "," + y)) pts.add(new int[]{x, y}); } int[][] p = pts.toArray(new int[0][]);
+            double e = Double.MAX_VALUE; for (int[] a : p) for (int[] b : p) for (int[] c : p) { if (a == b || a == c || b == c) continue; if ((b[0] - a[0]) * (c[0] - a[0]) + (b[1] - a[1]) * (c[1] - a[1]) != 0) continue; if (!seen.contains((b[0] + c[0] - a[0]) + "," + (b[1] + c[1] - a[1]))) continue; e = Math.min(e, Math.hypot(b[0] - a[0], b[1] - a[1]) * Math.hypot(c[0] - a[0], c[1] - a[1])); }
+            same(e == Double.MAX_VALUE ? 0.0 : e, Layer3Problems.lc963MinimumAreaRectangleII(copy(p)), p);
+        }
+    }
+
+    // 964 Least Operators to Express Number: write the target as a sum of signed multiples of powers of x, trying each digit and its borrow, with the known answers
+    static Map<String, Long> memo964 = new HashMap<>();
+    static long expr964(long t, int k, int x) {
+        if (t == 0) return 0; if (k > 40) return Long.MAX_VALUE / 4; String key = t + "," + k + "," + x; Long m = memo964.get(key); if (m != null) return m;
+        long cost = k == 0 ? 2 : k; long r = t % x;
+        long a = r * cost + expr964(t / x, k + 1, x);
+        long b = r == 0 ? Long.MAX_VALUE / 4 : (x - r) * cost + expr964(t / x + 1, k + 1, x);
+        memo964.put(key, Math.min(a, b)); return Math.min(a, b);
+    }
+    static void p964() {
+        same(5L, Layer3Problems.lc964LeastOperatorsToExpressNumber(3, 19), "3 19"); same(8L, Layer3Problems.lc964LeastOperatorsToExpressNumber(5, 501), "5 501"); same(3L, Layer3Problems.lc964LeastOperatorsToExpressNumber(100, 100000000), "100 1e8");
+        for (int t = 0; t < 300; t++) { int x = ri(2, 12), target = ri(1, t % 2 == 0 ? 300 : 200000000); same(expr964(target, 0, x) - 1, Layer3Problems.lc964LeastOperatorsToExpressNumber(x, target), x, target); }
+    }
+
+    // 975 Odd Even Jump: jump from each start by the rules, scanning for each target
+    static void p975() {
+        for (int t = 0; t < 300; t++) {
+            int[] a = ia(ri(1, 12), 0, 6); int n = a.length, e = 0;
+            for (int s = 0; s < n; s++) { int i = s; boolean odd = true; while (i != n - 1) { int best = -1; for (int j = i + 1; j < n; j++) if (odd ? a[j] >= a[i] && (best < 0 || a[j] < a[best]) : a[j] <= a[i] && (best < 0 || a[j] > a[best])) best = j; if (best < 0) break; i = best; odd = !odd; } if (i == n - 1) e++; }
+            same(e, Layer3Problems.lc975OddEvenJump(copy(a)), a);
+        }
+    }
+
+    // 1002 Find Common Characters: the smallest count of each letter over the words
+    static void p1002() { for (int t = 0; t < 300; t++) { String[] w = new String[ri(1, 5)]; for (int i = 0; i < w.length; i++) w[i] = rs(ri(1, 8), "abcl"); List<String> e = new ArrayList<>(); for (char c = 'a'; c <= 'z'; c++) { int m = Integer.MAX_VALUE; for (String s : w) { int k = 0; for (char d : s.toCharArray()) if (d == c) k++; m = Math.min(m, k); } for (int i = 0; i < m; i++) e.add("" + c); } same(sorted(e), sorted(Layer3Problems.lc1002FindCommonCharacters(w.clone())), w); } }
+
+    // 1031 Maximum Sum of Two Non-Overlapping Subarrays: every pair of windows that do not overlap
+    static void p1031() { for (int t = 0; t < 300; t++) { int f = ri(1, 4), s = ri(1, 4); int[] a = ia(ri(f + s, 12), 0, 20); long e = Long.MIN_VALUE; for (int i = 0; i + f <= a.length; i++) for (int j = 0; j + s <= a.length; j++) if (i + f <= j || j + s <= i) { long x = 0; for (int k = 0; k < f; k++) x += a[i + k]; for (int k = 0; k < s; k++) x += a[j + k]; e = Math.max(e, x); } same(e, Layer3Problems.lc1031MaximumSumOfTwoNonOverlappingSubarrays(copy(a), f, s), a, f, s); } }
+
+    // 1090 Largest Values From Labels: every subset within both limits
+    static void p1090() { for (int t = 0; t < 300; t++) { int n = ri(1, 10); int[] v = ia(n, 0, 20), l = ia(n, 0, 3); int want = ri(1, n), lim = ri(1, n); long e = 0; for (int m = 0; m < (1 << n); m++) { if (Integer.bitCount(m) > want) continue; int[] c = new int[4]; long s = 0; boolean ok = true; for (int i = 0; i < n; i++) if ((m >> i & 1) == 1) { if (++c[l[i]] > lim) ok = false; s += v[i]; } if (ok) e = Math.max(e, s); } same(e, Layer3Problems.lc1090LargestValuesFromLabels(copy(v), copy(l), want, lim), v, l, want, lim); } }
+
+    // 1095 Find in Mountain Array: a plain scan for the first place, and the book may read at most 100 values
+    static void p1095() {
+        for (int t = 0; t < 300; t++) {
+            int n = ri(3, t % 3 == 0 ? 10000 : 12), peak = ri(1, n - 2); int[] a = new int[n]; a[0] = ri(0, 3); for (int i = 1; i <= peak; i++) a[i] = a[i - 1] + ri(1, 3); for (int i = peak + 1; i < n; i++) a[i] = a[i - 1] - ri(1, 3);
+            int target = rb() ? a[ri(0, n - 1)] : ri(-5, a[peak] + 2); int e = -1; for (int i = 0; i < n; i++) if (a[i] == target) { e = i; break; }
+            int[] calls = {0}; int got = Layer3Problems.lc1095FindInMountainArray(target, n, i -> { calls[0]++; return a[i]; });
+            same(e, got, "n", n, "peak", peak, "target", target); check(calls[0] <= 100, "at most 100 reads", calls[0], n);
+        }
+    }
+
+    // 1125 Smallest Sufficient Team: the smallest covering size by trying every group; the book's team must cover and be that size
+    static void p1125() {
+        String[] sk = {"java", "nodejs", "reactjs", "aws", "sql", "go"};
+        for (int t = 0; t < 200; t++) {
+            int r = ri(1, 6), np = ri(1, 8); String[] req = Arrays.copyOf(sk, r); List<List<String>> people = new ArrayList<>(); int[] has = new int[np];
+            for (int p = 0; p < np; p++) { List<String> s = new ArrayList<>(); for (int i = 0; i < r; i++) if (ri(0, 2) == 0) { s.add(req[i]); has[p] |= 1 << i; } people.add(s); }
+            int all = 0; for (int h : has) all |= h; if (all != (1 << r) - 1) { int p = ri(0, np - 1); for (int i = 0; i < r; i++) if ((all >> i & 1) == 0) { people.get(p).add(req[i]); has[p] |= 1 << i; } }
+            int best = np; for (int m = 1; m < (1 << np); m++) { int c = 0; for (int p = 0; p < np; p++) if ((m >> p & 1) == 1) c |= has[p]; if (c == (1 << r) - 1) best = Math.min(best, Integer.bitCount(m)); }
+            List<Integer> got = Layer3Problems.lc1125SmallestSufficientTeam(req.clone(), people); int c = 0; for (int p : got) c |= has[p];
+            same(best, got.size(), "team size", req, people); check(c == (1 << r) - 1 && new HashSet<>(got).size() == got.size(), "team covers every skill once each", got, req, people);
+        }
+    }
+
+    // 1128 Number of Equivalent Domino Pairs: every pair
+    static void p1128() { for (int t = 0; t < 300; t++) { int[][] d = grid(ri(1, 12), 2, 1, 9); long e = 0; for (int i = 0; i < d.length; i++) for (int j = i + 1; j < d.length; j++) if ((d[i][0] == d[j][0] && d[i][1] == d[j][1]) || (d[i][0] == d[j][1] && d[i][1] == d[j][0])) e++; same(e, Layer3Problems.lc1128NumberOfEquivalentDominoPairs(copy(d)), d); } }
+
+    // 1156 Swap For Longest Repeated Character Substring: try every swap
+    static void p1156() { for (int t = 0; t < 300; t++) { String s = rs(ri(1, 10), "aab"); long e = 0; for (int i = 0; i < s.length(); i++) for (int j = i; j < s.length(); j++) { char[] c = s.toCharArray(); char x = c[i]; c[i] = c[j]; c[j] = x; int run = 0; for (int k = 0; k < c.length; k++) { run = k > 0 && c[k] == c[k - 1] ? run + 1 : 1; e = Math.max(e, run); } } same(e, Layer3Problems.lc1156SwapForLongestRepeatedCharacterSubstring(s), s); } }
+
+    // 1157 Online Majority Element In Subarray: count each value in the stretch
+    static void p1157() {
+        for (int t = 0; t < 100; t++) {
+            int[] a = ia(ri(1, 60), 1, 3); Layer3Problems.lc1157MajorityChecker mc = new Layer3Problems.lc1157MajorityChecker(copy(a));
+            for (int q = 0; q < 20; q++) { int l = ri(0, a.length - 1), r = ri(l, a.length - 1), len = r - l + 1, th = ri(len / 2 + 1, len); int e = -1; for (int v = 1; v <= 3; v++) { int c = 0; for (int i = l; i <= r; i++) if (a[i] == v) c++; if (c >= th) e = v; } same(e, mc.query(l, r, th), a, l, r, th); }
+        }
+    }
+
+    // 1169 Invalid Transactions: every pair checked by the two rules, any order
+    static void p1169() {
+        String[] names = {"alice", "bob"}, cities = {"mtv", "beijing"};
+        for (int t = 0; t < 300; t++) {
+            String[] tr = new String[ri(1, 8)]; for (int i = 0; i < tr.length; i++) tr[i] = names[ri(0, 1)] + "," + ri(0, 200) + "," + (rb() ? ri(0, 1000) : ri(900, 2000)) + "," + cities[ri(0, 1)];
+            List<String> e = new ArrayList<>(); for (int i = 0; i < tr.length; i++) { String[] a = tr[i].split(","); boolean bad = Integer.parseInt(a[2]) > 1000; for (int j = 0; j < tr.length; j++) { String[] b = tr[j].split(","); if (j != i && a[0].equals(b[0]) && !a[3].equals(b[3]) && Math.abs(Integer.parseInt(a[1]) - Integer.parseInt(b[1])) <= 60) bad = true; } if (bad) e.add(tr[i]); }
+            same(sorted(e), sorted(Layer3Problems.lc1169InvalidTransactions(tr.clone())), tr);
+        }
+    }
+
+    // 1170 Compare Strings by Frequency of the Smallest Character: count by hand
+    static int f1170(String s) { char m = 'z'; for (char c : s.toCharArray()) if (c < m) m = c; int k = 0; for (char c : s.toCharArray()) if (c == m) k++; return k; }
+    static void p1170() { for (int t = 0; t < 300; t++) { String[] q = new String[ri(1, 5)], w = new String[ri(1, 6)]; for (int i = 0; i < q.length; i++) q[i] = rs(ri(1, 10), "abc"); for (int i = 0; i < w.length; i++) w[i] = rs(ri(1, 10), "abc"); int[] e = new int[q.length]; for (int i = 0; i < q.length; i++) for (String x : w) if (f1170(q[i]) < f1170(x)) e[i]++; same(e, Layer3Problems.lc1170CompareStringsByFrequencyOfTheSmallestCharacter(q.clone(), w.clone()), q, w); } }
+
+    // 1175 Prime Arrangements: every order checked for n up to 8, and the known answer for 100
+    static void p1175() {
+        for (int n = 1; n <= 8; n++) { long e = 0; for (int[] p : perms(n)) { boolean ok = true; for (int i = 0; i < n; i++) { boolean pi = isPrime1175(i + 1), pv = isPrime1175(p[i] + 1); if (pi != pv) ok = false; } if (ok) e++; } same(e, Layer3Problems.lc1175PrimeArrangements(n), n); }
+        same(682289015L, Layer3Problems.lc1175PrimeArrangements(100), "n 100, known");
+    }
+    static boolean isPrime1175(int x) { if (x < 2) return false; for (int d = 2; d * d <= x; d++) if (x % d == 0) return false; return true; }
+
+    // 1178 Number of Valid Words for Each Puzzle: check each word against each puzzle
+    static void p1178() {
+        for (int t = 0; t < 200; t++) {
+            String[] w = new String[ri(1, 10)]; for (int i = 0; i < w.length; i++) w[i] = rs(ri(4, 8), "abcdefghij"); String[] pz = new String[ri(1, 5)]; for (int i = 0; i < pz.length; i++) { List<Character> l = new ArrayList<>(); for (char c = 'a'; c <= 'j'; c++) l.add(c); Collections.shuffle(l, rnd); StringBuilder sb = new StringBuilder(); for (int k = 0; k < 7; k++) sb.append(l.get(k)); pz[i] = sb.toString(); }
+            int[] e = new int[pz.length]; for (int i = 0; i < pz.length; i++) for (String x : w) { boolean ok = x.indexOf(pz[i].charAt(0)) >= 0; for (char c : x.toCharArray()) if (pz[i].indexOf(c) < 0) ok = false; if (ok) e[i]++; }
+            same(e, Layer3Problems.lc1178NumberOfValidWordsForEachPuzzle(w.clone(), pz.clone()), w, pz);
+        }
+    }
+
+    // 1207 Unique Number of Occurrences: count, then look for a repeated count
+    static void p1207() { for (int t = 0; t < 400; t++) { int[] a = ia(ri(1, 12), -3, 3); Map<Integer, Integer> f = new HashMap<>(); for (int x : a) f.merge(x, 1, Integer::sum); same(new HashSet<>(f.values()).size() == f.size(), Layer3Problems.lc1207UniqueNumberOfOccurrences(copy(a)), a); } }
+
+    // 1247 Minimum Swaps to Make Strings Equal: a search over swaps of one letter from each text
+    static void p1247() {
+        for (int t = 0; t < 300; t++) {
+            int n = ri(1, 5); String a = rs(n, "xy"), b = rs(n, "xy"); Map<String, Integer> d = new HashMap<>(); ArrayDeque<String> q = new ArrayDeque<>(); q.add(a + "|" + b); d.put(a + "|" + b, 0); int e = -1;
+            while (!q.isEmpty()) { String s = q.poll(); int dd = d.get(s); String x = s.substring(0, n), y = s.substring(n + 1); if (x.equals(y)) { e = dd; break; } for (int i = 0; i < n; i++) for (int j = 0; j < n; j++) { char[] cx = x.toCharArray(), cy = y.toCharArray(); char c = cx[i]; cx[i] = cy[j]; cy[j] = c; String ns = new String(cx) + "|" + new String(cy); if (d.putIfAbsent(ns, dd + 1) == null) q.add(ns); } }
+            same(e, Layer3Problems.lc1247MinimumSwapsToMakeStringsEqual(a, b), a, b);
+        }
+    }
+
+    // 1262 Greatest Sum Divisible by Three: every subset
+    static void p1262() { for (int t = 0; t < 300; t++) { int[] a = ia(ri(1, 12), 1, 30); long e = 0; for (int m = 0; m < (1 << a.length); m++) { long s = 0; for (int i = 0; i < a.length; i++) if ((m >> i & 1) == 1) s += a[i]; if (s % 3 == 0) e = Math.max(e, s); } same(e, Layer3Problems.lc1262GreatestSumDivisibleByThree(copy(a)), a); } }
+
+    // 1269 Number of Ways to Stay in the Same Place After Some Steps: every walk by plain recursion
+    static long walk1269(int left, int p, int len) { if (p < 0 || p >= len) return 0; if (left == 0) return p == 0 ? 1 : 0; return walk1269(left - 1, p, len) + walk1269(left - 1, p - 1, len) + walk1269(left - 1, p + 1, len); }
+    static void p1269() { for (int s = 1; s <= 10; s++) for (int len = 1; len <= 6; len++) same(walk1269(s, 0, len) % 1000000007L, Layer3Problems.lc1269NumberOfWaysToStayInTheSamePlaceAfterSomeSteps(s, len), s, len); same(4L, Layer3Problems.lc1269NumberOfWaysToStayInTheSamePlaceAfterSomeSteps(3, 2), "3 2"); same(8L, Layer3Problems.lc1269NumberOfWaysToStayInTheSamePlaceAfterSomeSteps(4, 2), "4 2"); same(1L, Layer3Problems.lc1269NumberOfWaysToStayInTheSamePlaceAfterSomeSteps(500, 1), "500 steps, length 1"); }
+
+    // 1296 Divide Array in Sets of K Consecutive Numbers: pull groups from the smallest value of a sorted map
+    static void p1296() { for (int t = 0; t < 400; t++) { int[] h = ia(ri(1, 12), 0, 6); int k = ri(1, 4); TreeMap<Integer, Integer> m = new TreeMap<>(); for (int x : h) m.merge(x, 1, Integer::sum); boolean e = true; while (!m.isEmpty() && e) { int x = m.firstKey(); for (int y = x; y < x + k; y++) { Integer c = m.get(y); if (c == null) { e = false; break; } if (c == 1) m.remove(y); else m.put(y, c - 1); } } same(e, Layer3Problems.lc1296DivideArrayInSetsOfKConsecutiveNumbers(copy(h), k), h, k); } }
+
+    // 1297 Maximum Number of Occurrences of a Substring: every allowed length, every stretch
+    static void p1297() { for (int t = 0; t < 300; t++) { String s = rs(ri(1, 14), "abc"); int ml = ri(1, 3), mn = ri(1, Math.min(4, s.length())), mx = ri(mn, Math.min(5, s.length())); Map<String, Integer> f = new HashMap<>(); for (int len = mn; len <= mx; len++) for (int i = 0; i + len <= s.length(); i++) { String w = s.substring(i, i + len); if (w.chars().distinct().count() <= ml) f.merge(w, 1, Integer::sum); } int e = f.isEmpty() ? 0 : Collections.max(f.values()); same(e, Layer3Problems.lc1297MaximumNumberOfOccurrencesOfASubstring(s, ml, mn, mx), s, ml, mn, mx); } }
+
+    // 1305 All Elements in Two Binary Search Trees: collect both and sort
+    static void p1305() { for (int t = 0; t < 300; t++) { int[] v1 = sorted(distinct(ri(0, 8), -20, 20)), v2 = sorted(distinct(ri(0, 8), -20, 20)); Layer2.TreeNode a = v1.length == 0 ? null : rbst(v1, 0, v1.length - 1), b = v2.length == 0 ? null : rbst(v2, 0, v2.length - 1); List<Integer> e = new ArrayList<>(list(v1)); e.addAll(list(v2)); Collections.sort(e); same(arr(e), Layer3Problems.lc1305AllElementsInTwoBinarySearchTrees(a, b), v1, v2); } }
+
+    // 1320 Minimum Distance to Type a Word Using Two Fingers: every way to share the letters between the fingers
+    static void p1320() {
+        for (int t = 0; t < 300; t++) {
+            String w = rs(ri(1, 10), "AGZPYCKE"); int n = w.length(); long e = Long.MAX_VALUE;
+            for (int m = 0; m < (1 << n); m++) { long c = 0; int[] last = {-1, -1}; for (int i = 0; i < n; i++) { int f = m >> i & 1, k = w.charAt(i) - 'A'; if (last[f] >= 0) c += Math.abs(last[f] / 6 - k / 6) + Math.abs(last[f] % 6 - k % 6); last[f] = k; } e = Math.min(e, c); }
+            same(e, Layer3Problems.lc1320MinimumDistanceToTypeAWordUsingTwoFingers(w), w);
+        }
+    }
+
+    // 1332 Remove Palindromic Subsequences: a search over which letters are left, removing any palindromic pick
+    static void p1332() {
+        same(0, Layer3Problems.lc1332RemovePalindromicSubsequences(""), "empty");
+        for (int t = 0; t < 200; t++) {
+            String s = rs(ri(1, 8), "ab"); int n = s.length(), full = (1 << n) - 1; int[] d = new int[1 << n]; Arrays.fill(d, -1); d[full] = 0; ArrayDeque<Integer> q = new ArrayDeque<>(); q.add(full);
+            while (!q.isEmpty()) { int m = q.poll(); if (m == 0) break; for (int sub = m; sub > 0; sub = (sub - 1) & m) { StringBuilder sb = new StringBuilder(); for (int i = 0; i < n; i++) if ((sub >> i & 1) == 1) sb.append(s.charAt(i)); if (sb.toString().equals(sb.reverse().toString()) && d[m & ~sub] < 0) { d[m & ~sub] = d[m] + 1; q.add(m & ~sub); } } }
+            same(d[0], Layer3Problems.lc1332RemovePalindromicSubsequences(s), s);
+        }
+    }
+
+    // 1335 Minimum Difficulty of a Job Schedule: every way to cut the jobs into d days
+    static long sched1335(int[] a, int i, int d) { if (d == 0) return i == a.length ? 0 : Long.MAX_VALUE / 4; long b = Long.MAX_VALUE / 4; int hard = 0; for (int j = i; j <= a.length - d; j++) { hard = Math.max(hard, a[j]); b = Math.min(b, hard + sched1335(a, j + 1, d - 1)); } return b; }
+    static void p1335() { for (int t = 0; t < 300; t++) { int[] a = ia(ri(1, 9), 0, 20); int d = ri(1, 10); long e = a.length < d ? -1 : sched1335(a, 0, d); same(e, Layer3Problems.lc1335MinimumDifficultyOfAJobSchedule(copy(a), d), a, d); } }
+
     // ==== END PROBLEMS
 }

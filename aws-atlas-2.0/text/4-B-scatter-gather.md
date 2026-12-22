@@ -1,4 +1,4 @@
-<!-- V5 · 2026-12-21 22:31 CST -->
+<!-- V6 · 2026-12-21 23:06 CST -->
 # B-scatter-gather · Scatter and gather
 
 Layer 4 · level 4 · lenses: perf · keep or derive: DERIVE
@@ -27,7 +27,7 @@ A search over 50 shards has no single store that can answer. The only way is to 
 
 **Logic** (holds on any cloud, whatever the vendor). A request that waits for n calls inherits the tail of all of them (Q07). Scatter trades capacity for completeness, because every shard is asked every time.
 
-**Fact** (AWS, dated). F450: AWS Prescriptive Guidance describes scatter-gather: a request goes to several recipients in parallel, and an aggregator collects the replies and combines them or picks the best. It names two modes: distribution, where a controller divides the request among known recipients and can hand work from one that lags to another, and auction, where the request is published to a topic and recipients answer into a response queue. The slowest recipient limits response time, and a reply built after timeouts is partial and should say so.
+**Fact** (AWS, dated). F450: AWS Prescriptive Guidance describes scatter-gather: a request goes to several recipients in parallel, and an aggregator collects the replies and combines them or picks the best. Two modes: distribution, where a controller divides the request among known recipients and can hand a lagging one's work to another, and auction, where the request goes to a topic and recipients answer into a response queue. When every recipient must finish before the final step, the slowest sets the response time; a reply built after timeouts is partial and should say so.
 
 **Story** `[label: documented]` `[src: src-tail-at-scale]`. In 2013 Jeff Dean and Luiz Barroso showed that rare slowness becomes common when a request waits for many servers: with servers slow one time in a hundred, 63 percent of requests that touch 100 of them take over a second (F310). They also described sending a second copy of a request to another replica after a wait, and taking whichever answer comes first (F311).
 

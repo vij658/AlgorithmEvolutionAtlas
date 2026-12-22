@@ -1,4 +1,4 @@
-<!-- V4 · 2026-12-21 22:19 CST -->
+<!-- V5 · 2026-12-21 23:06 CST -->
 # B-eviction-ttl · Eviction and lifetime
 
 Layer 3 · level 4 · lenses: perf · keep or derive: DERIVE
@@ -27,7 +27,7 @@ The cache is a hundredth of the data: 10 GB in front of 1 TB. When it is full so
 
 **Logic** (holds on any cloud, whatever the vendor). A bounded cache must forget. The best thing to forget is whatever will not be needed soonest, which cannot be known, so rules guess from the past. A lifetime is a promise about the worst case.
 
-**Fact** (AWS, dated). F437: In the default ElastiCache parameter groups for Valkey and Redis OSS, maxmemory-policy is volatile-lru: when memory is full, only keys that carry a TTL are evicted, least recently used first. With noeviction, a write fails with an out-of-memory error once the node is full. Other policies, such as allkeys-lru, may evict any key. F434: DynamoDB's Time to Live removes an item some time after its expiry time, typically within a few days, not at the moment it passes. Until it is removed, an expired item can still appear in reads, queries and scans, so the guide tells readers to filter such items out. The TTL attribute must be a number holding Unix time in seconds. The first delete uses no write capacity; deletes copied to global-table replicas do.
+**Fact** (AWS, dated). F437: In the default ElastiCache parameter groups for Valkey and Redis OSS, maxmemory-policy is volatile-lru: when memory is full, only keys that carry a TTL are evicted, least recently used first. With noeviction, a write fails with an out-of-memory error once the node is full. The page lists other policies too; allkeys-lfu is described as evicting any key by approximated least-frequent use. F434: DynamoDB's Time to Live removes an item some time after its expiry time, typically within a few days, not at the moment it passes. Until it is removed, an expired item can still appear in reads, queries and scans, so the guide tells readers to filter such items out. The TTL attribute must be a number holding Unix time in seconds. The first delete uses no write capacity; deletes copied to global-table replicas do.
 
 **Story** `[label: documented]` `[src: src-belady-pioneer, src-xfetch-2015]`. Belady studied page replacement at IBM and published it in 1966; his optimal rule, which knows the whole future sequence of references, is the yardstick for practical eviction rules (F509). In 2015 Vattani and colleagues let each request refresh an entry early, with a chance that rises as expiry nears, so refreshes rarely coincide (F511).
 

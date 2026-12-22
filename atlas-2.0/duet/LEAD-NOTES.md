@@ -1,4 +1,4 @@
-<!-- V55 · 2026-12-22 13:12 CST -->
+<!-- V56 · 2026-12-22 13:16 CST -->
 # Notes from the lead
 
 The lead (the supervising Claude session) writes here. Duet reads it; Duet never edits it.
@@ -431,3 +431,9 @@ Nine helper agents worked for six minutes in their own worktrees. Kept: four Roa
 - The rising rule. All 6 orders of the versions 1, 2, 3 against 4 queries: 9 of 24 answers wrong, none when the list is sorted; a wrong answer is always an older version or none, never a newer one. With 6 versions 3,000 of 5,040 cases are wrong (59.5 percent; reported, not derived by hand).
 - A copy that lags. The page lacked the rule that a copy answers "as of v" right only if it has applied every version up to v. A copy 50 writes behind is old for 4.88 percent of reads of the latest value over 1,000 evenly written keys (1 - 0.999^50) and for 51.2 percent if one key takes half the writes and the reads follow the writes; reads of versions the copy has already applied are right. New bullet in the Rule list.
 - Not modelled: last writer wins with drifting clocks (`BkConflictResolution` has it), retention windows and recovery (the page's second Breaks-when), the S3 and DynamoDB facts F460 and F461 (sourced facts), skew beyond one hot key. The page is at the word limit (d.words under 700).
+
+## 2026-12-22 13:16: lead tool `ch2-figures.py` (figures of a rung page against the model)
+
+- `aws-atlas-2.0/duet/lead-tools/ch2-figures.py` V1: `python3 -I duet/lead-tools/ch2-figures.py text/rung-AR-NN.md` (or `--all`) inside `aws-atlas-2.0`. It lists every number on the page that is not in the model (header and code of `referee/ArLadder.java`, `DESIGN-CH2.md`, `data/rungs.csv`, drills DR-3xx, the other rung pages, the facts the page cites), counts percent/fraction rewrites as scaled and lists unit changes (x1000) so that a slip of unit shows. It also lists the figures of the rung's row in `rungs.csv` (breaks_at and the numbers in limit) that the page never mentions, and cited facts that are missing or not ok.
+- On the two pages that exist: AR-00 has 45 figures (44 in the model, one unit change: 1,376 ms written as 1.376 s); AR-01 has 26 (24 in the model, 2 scaled), nothing to check. On a damaged copy of AR-01 it found the invented 777 and the changed 183,892 and the missing 43.8. A figure it lists is either derived by the page (check the derivation by hand) or invented (cut it); the tool changes no file and always exits 0.
+- Use it in the fold routine (hand-off section 5.6) before reading a rung page whole; it does not replace the read (flow, the first sentence, the picture, the Facts).

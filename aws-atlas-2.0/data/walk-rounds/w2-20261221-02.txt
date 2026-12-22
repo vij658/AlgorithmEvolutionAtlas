@@ -1,0 +1,17 @@
+# V1 · 2026-12-21 20:01 CST
+# W2 round 2: designs DS-016 to DS-030.
+PLACE DS-016 | B-queue,B-append-only-log,B-replicated-log,B-multi-az-service,B-dead-letter,B-idempotent-consumer,B-timeout
+PLACE DS-017 | B-delayed-work,B-queue,B-leader-election,B-lease-fencing,B-idempotent-consumer,B-worker-pool
+PLACE DS-018 | B-cache-aside,B-write-policy,B-hash-partition,B-scatter-gather,B-sizing
+PLACE DS-019 | B-queue,B-load-shedding,B-lease-fencing,B-idempotent-consumer,B-hot-key-split,B-saga
+PLACE DS-020 | B-saga,B-outbox,B-idempotent-consumer,B-queue,B-retry-jitter,B-timeout
+PLACE DS-021 | B-append-only-log,B-backpressure,B-object-storage,B-cost-levers,B-secondary-index,B-three-signals
+PLACE DS-022 | B-cache-aside,B-eviction-ttl,B-static-stability,B-pub-sub,B-safe-deploy
+PLACE DS-023 | B-load-balancer,B-stateless-fleet,B-identity-permission,B-quota-throttle,B-network-boundary,B-timeout,B-three-signals
+PLACE DS-024 | B-multi-region,B-global-routing,B-conflict-resolution,B-static-stability,B-recovery-objectives,B-health-check
+PLACE DS-025 | B-recovery-objectives,B-recovery-ladder,B-backup-restore,B-multi-region,B-read-replica,B-game-day
+PLACE DS-026 | B-lease-fencing,B-replicated-log,B-leader-election,B-timeout
+PLACE DS-027 | B-leader-election,B-lease-fencing,B-health-check,B-timeout,B-replicated-log
+PLACE DS-028 | B-cache-aside,B-consistent-hashing,B-eviction-ttl,B-shard-map,B-hot-key-split,B-hash-partition
+PLACE DS-029 | B-edge-cache,B-dns,B-global-routing,B-eviction-ttl,B-object-storage,B-cache-aside
+PLACE DS-030 | B-range-partition,B-hash-partition,B-append-only-log,B-time-window,B-cost-levers

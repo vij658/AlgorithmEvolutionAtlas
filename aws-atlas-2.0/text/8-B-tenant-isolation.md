@@ -1,4 +1,4 @@
-<!-- V5 · 2026-12-22 02:03 CST -->
+<!-- V6 · 2026-12-22 17:14 CST -->
 # B-tenant-isolation · Tenant isolation
 
 Layer 8 · level 4 · lenses: sec, rel · keep or derive: DERIVE
@@ -40,4 +40,4 @@ DR-169: loss without a cap = 1 − capacity ÷ demand = 1 − 1,000 ÷ 1,592 = 3
 
 ## Referee
 
-none: cited. The page rests on B-bulkhead and Q03; Q03Little checks only the rate times time rule.
+BkTenantIsolation runs a shared pool tick by tick: with no cap every tenant loses 37.2 percent; with a token bucket of 20 nobody else loses until the cap passes 208; a shared database behind the caps still hurts them. Hashed cells lose 1 ÷ k of the tenants, and a cross-tenant read is refused, even with a prefix slip.

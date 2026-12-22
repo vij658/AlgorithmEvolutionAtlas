@@ -1,4 +1,4 @@
-<!-- V4 · 2026-12-22 00:14 CST -->
+<!-- V5 · 2026-12-22 17:16 CST -->
 # B-encryption-keys · Encryption and key management
 
 Layer 8 · level 2 · lenses: sec · keep or derive: KEEP
@@ -41,4 +41,4 @@ DR-164: bytes moved when the master key changes = objects × key size = 10,000,0
 
 ## Referee
 
-none: cited. The page rests on M03 and on the key sizes of the cipher, neither of which a class in referee/ checks.
+BkEncryptionKeys wraps one data key per object under a master key. It checks that a rotation moves only the keys, 32 bytes each (320 MB against 10 TB), that the old key then opens nothing, that one shared key would re-encrypt everything and open everything when leaked, that reading needs both permissions, and that a disabled key leaves everything unreadable.

@@ -1,4 +1,4 @@
-# V37 · 2026-12-22 17:08 CST
+# V38 · 2026-12-22 17:22 CST
 block_id,class,checks,status
 B-eviction-ttl,BkEvictionTtl,21,ok
 B-consistent-hashing,BkConsistentHashing,1977470,ok
@@ -41,3 +41,6 @@ B-alarm,BkAlarm,43011,ok
 B-safe-deploy,BkSafeDeploy,325,ok
 B-capacity-planning,BkCapacityPlanning,7065,ok
 B-infra-as-code,BkInfraAsCode,124305,ok
+B-tenant-isolation,BkTenantIsolation,4004,ok
+B-encryption-keys,BkEncryptionKeys,12027,ok
+B-three-signals,BkThreeSignals,1071192,ok

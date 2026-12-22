@@ -1,4 +1,4 @@
-<!-- V5 · 2026-12-21 21:59 CST -->
+<!-- V6 · 2026-12-22 17:20 CST -->
 # B-three-signals · Metrics, logs and traces
 
 Layer 8 · level 1 · lenses: ops · keep or derive: KEEP
@@ -41,4 +41,4 @@ DR-135: log bytes a day = rate × bytes per line × 86,400 = 2,000 × 500 × 86,
 
 ## Referee
 
-Q03Little checks the rule that the number inside equals the rate times the time (Q03). D03Clocks runs four processes with drifting clocks and checks that logical and vector clocks respect cause and effect, found from messages and not from clocks, while raw timestamps misorder events (D03).
+Q03Little checks the rule that the number inside equals the rate times the time (Q03). D03Clocks runs four processes with drifting clocks and checks that logical and vector clocks respect cause and effect, found from messages and not from clocks, while raw timestamps misorder events (D03). BkThreeSignals adds the sizes of a day, one span per hop, and a seeded incident: the metric flags, the trace names the dependency, the log says why.

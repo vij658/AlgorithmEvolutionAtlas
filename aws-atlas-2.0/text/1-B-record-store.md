@@ -1,4 +1,4 @@
-<!-- V4 · 2026-12-21 21:12 CST -->
+<!-- V5 · 2026-12-21 21:37 CST -->
 # B-record-store · Record store on one machine
 
 Layer 1 · level 2 · lenses: perf · keep or derive: KEEP
@@ -29,7 +29,7 @@ Programs ask for one record by its key: user 4217, order 99120. A disk holds the
 
 **Fact** (AWS, dated). none yet.
 
-**Story** `[label: folklore]`. The B-tree is usually dated to 1970 and credited to Rudolf Bayer and Edward McCreight. The point of it is that a disk read is slow, so the tree is made wide and shallow to need very few of them. We have not read their paper here.
+**Story** `[label: documented]` `[src: src-codd-1970]`. In June 1970, at IBM Research in San Jose, Codd argued that programs should not depend on how data is stored: record order, indexes and access paths could change and break them. He proposed relations instead, to give data independence (F505).
 
 ## On AWS
 

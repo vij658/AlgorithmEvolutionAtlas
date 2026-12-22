@@ -1,4 +1,4 @@
-<!-- V4 · 2026-12-21 21:14 CST -->
+<!-- V5 · 2026-12-21 21:37 CST -->
 # B-identity-permission · Identity and permission
 
 Layer 1 · level 1 · lenses: sec · keep or derive: KEEP
@@ -29,7 +29,7 @@ Many people and many programs touch one account. One program may read a bucket a
 
 **Fact** (AWS, dated). F004: in IAM policy evaluation an explicit deny overrides any allow. F003: AWS is responsible for the security of the cloud, and the customer for security in the cloud, which depends on the services chosen. F005: A request is denied unless a policy allows it (implicit deny).
 
-**Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
+**Story** `[label: documented]` `[src: src-saltzer-1975]`. In 1975 Saltzer and Schroeder set out eight design principles for protecting stored information. Fail-safe defaults refuse access unless a stated condition grants it, and complete mediation checks authority on every access (F502); least privilege gives each program and user only what the job needs (F503).
 
 ## On AWS
 

@@ -1,4 +1,4 @@
-<!-- V4 · 2026-12-21 21:12 CST -->
+<!-- V5 · 2026-12-21 21:37 CST -->
 # B-object-storage · Object storage
 
 Layer 1 · level 1 · lenses: cost, rel · keep or derive: KEEP
@@ -29,7 +29,7 @@ Photos, logs, backups and exports: a great deal of data, written once, read whol
 
 **Fact** (AWS, dated). F002: the standard storage class is designed for eleven nines of durability and four nines of availability over a year, and most classes keep data in at least three zones of a Region while one class keeps it in a single zone.
 
-**Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
+**Story** `[label: documented]` `[src: src-s3-launch-2006]`. On 14 March 2006 AWS announced Amazon S3 for software developers: storage reached through a programming interface over the Internet, with no minimum fee, and Amazon said it ran its own websites on the same storage (F504).
 
 ## On AWS
 

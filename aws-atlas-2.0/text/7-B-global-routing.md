@@ -1,4 +1,4 @@
-<!-- V4 · 2026-12-22 02:03 CST -->
+<!-- V5 · 2026-12-22 07:14 CST -->
 # B-global-routing · Routing users to a Region
 
 Layer 7 · level 4 · lenses: perf, rel · keep or derive: DERIVE
@@ -13,9 +13,9 @@ A user 16,000 km from the only Region pays for the distance on every round trip:
 
 **Rule.**
 - send each user to the nearest healthy Region, by measured latency or by location
-- a health check decides what is healthy; fail it three times in a row, 10 s apart, and the Region is dropped after 30 s
-- DNS answers are cached for their time to live (TTL), so users keep going to the old answer for up to the TTL after the answer changes: time to move ≈ detection + TTL = 30 + 60 = 90 s
-- a front door with fixed addresses, behind which the route changes, does not wait for caches
+- a health check decides what is healthy; fail it three times in a row, 10 s apart, and the Region is dropped 20 to 30 s after it fails, by when in the period it fails
+- DNS answers are cached for their time to live (TTL), so users keep going to the old answer for up to the TTL after the answer changes: time to move is at most detection + TTL = 30 + 60 = 90 s, and 55 s on average
+- a front door with fixed addresses, behind which the route changes, does not wait for caches: it moves in the detection time alone, 20 to 30 s
 
 **Cost.** Health checks cost something, and the second Region must run. To take over from a failed one it must hold enough room: two Regions each at 60 percent of capacity face 120 percent when one fails, so each must stay at 50 percent or lower.
 
@@ -37,8 +37,8 @@ Pointers only: Amazon Route 53 (routing policies and health checks) and AWS Glob
 
 ## In numbers
 
-DR-155: time to move = 3 checks × 10 s + a TTL of 60 s = 90 s. DR-114: round trip = 2 × distance ÷ speed in fibre = 2 × 16,000 ÷ 200,000 = 0.16 s.
+DR-155: time to move at worst = 3 checks × 10 s + a TTL of 60 s = 90 s; on average 25 + 30 = 55 s. DR-114: round trip = 2 × distance ÷ speed in fibre = 2 × 16,000 ÷ 200,000 = 0.16 s.
 
 ## Referee
 
-none: cited. The page rests on Q02, which has no checker class yet.
+BkGlobalRouting sweeps every millisecond of the check period and every age of a cached answer: a Region is dropped 20 s to just under 30 s after it fails; users behind DNS move 20 s to just under 90 s after it fails (mean 55 s), behind a front door in the detection time alone; two Regions must each stay at 50 percent or less.

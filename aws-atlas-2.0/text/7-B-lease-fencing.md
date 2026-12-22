@@ -1,4 +1,4 @@
-<!-- V7 · 2026-12-22 00:27 CST -->
+<!-- V8 · 2026-12-22 07:08 CST -->
 # B-lease-fencing · Lease and fencing token
 
 Layer 7 · level 5 · lenses: rel · keep or derive: KEEP
@@ -41,4 +41,4 @@ DR-158: seconds past its lease when a paused leader wakes = pause − lease = 15
 
 ## Referee
 
-D03Clocks runs four processes with drifting clocks and checks that logical and vector clocks respect cause and effect, found from messages and not from clocks, while raw timestamps misorder events (D03).
+BkLeaseFencing tries every pause: with tokens the old leader's write never lands after the new leader's; tokens made from a clock fail when clocks differ by more than the gap between grants. D03Clocks checks that raw timestamps misorder events.

@@ -1,4 +1,4 @@
-# V4 · 2026-12-22 07:00 CST
+# V6 · 2026-12-22 07:18 CST
 block_id,class,checks,status
 B-eviction-ttl,BkEvictionTtl,21,ok
 B-consistent-hashing,BkConsistentHashing,1977470,ok
@@ -8,3 +8,6 @@ B-health-check,BkHealthCheck,40061,ok
 B-quorum-store,BkQuorumStore,8155,ok
 B-leader-election,BkLeaderElection,1010335,ok
 B-replicated-log,BkReplicatedLog,14378,ok
+B-lease-fencing,BkLeaseFencing,46612,ok
+B-global-routing,BkGlobalRouting,2120037,ok
+B-cost-levers,BkCostLevers,75,ok

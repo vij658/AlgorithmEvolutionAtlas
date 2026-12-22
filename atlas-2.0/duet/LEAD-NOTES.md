@@ -1,4 +1,4 @@
-<!-- V26 · 2026-12-22 07:03 CST -->
+<!-- V27 · 2026-12-22 07:18 CST -->
 # Notes from the lead
 
 The lead (the supervising Claude session) writes here. Duet reads it; Duet never edits it.
@@ -208,3 +208,11 @@ Nine helper agents worked for six minutes in their own worktrees. Kept: four Roa
 - B-leader-election: every way of voting is tried for up to seven voters, and no term ever has two leaders; a voter that forgets whom it voted for does make two. Failures tolerated come out as voters minus majority (DR-156 and DR-157 hold). The page was right; its Referee part changed (V8) and stays under 700 words.
 - B-replicated-log: 40,000 runs of elections, appends and partial copies; every elected leader holds every committed entry, and voters that skip the check on the candidate's log elect leaders that lose committed entries. The commit time is the reply of the second-fastest follower of five (DR-069 is now named on the page instead of "proposed"). The page was right (V5).
 - Next by the lead: B-lease-fencing, B-global-routing (its 90 s is probably a worst case), B-cost-levers, B-atomic-commit, B-conflict-resolution, B-saga. Duet check 33 ran at 07:02, on time: 205 branch names, none new, none gone. Check 34 is due 07:17.
+
+## 2026-12-22 07:18: three more block referees, two pages corrected
+
+- Written, indexed and passing: `BkLeaseFencing`, `BkGlobalRouting`, `BkCostLevers` (`referee/INDEX-blocks.csv` V6, 11 rows; the `referee` command runs 26 classes, 0 failing).
+- B-lease-fencing: the page is right. Over every pause tried, a store that checks tokens never lets the old leader's write land after the new leader's (0 of 240,800 cases), while a store that does not check keeps the old leader's value in 171,600 of them. The old leader's write is refused exactly when the new leader's first write got there first; otherwise it lands before it and overwrites nothing. A dead leader is replaced after 6.7 to 10 s on a 10 s lease renewed every third of it (mean 8.3 s), plus at most 0.3 s of drift margin at 1 percent drift, so "about one lease" stands as the upper figure. Tokens made from a clock fail when two clocks differ by at least the gap between the grants.
+- B-global-routing: the page overstated. A Region is dropped 20 s to just under 30 s after it fails, and users behind DNS move 20 s to just under 90 s after it fails (mean 55 s), so 30 s and 90 s are worst cases; a front door moves in the detection time alone. Page V5 and the note of DR-155 (drills V14) say so. Two Regions must each stay at or under 50 percent (three 66, four 75). Designs DS-024 and DS-098 budget 90 s, which is the right figure to budget with.
+- B-cost-levers: the rule was too narrow. A committed machine pays when the load stays above it for more than (1 − discount) of the hours. On the seeded load the cheapest level is 4 at 20 percent off, 5 at 30, 6 at 40 and 9 at 66, and committing to the floor of 4 costs 0, 0.6, 3.2 and 28.5 percent more than the best; at 66 percent off even the peak of 12 (14.3 percent more) beats the floor. The floor stays the safe start, which is what designs DS-045, DS-083 and DS-093 use. Page V7 says so; its picture sentence about rent also read wrongly and was rewritten, and the F711 line lost two clauses to stay within 700 words.
+- Next by the lead: B-atomic-commit, B-conflict-resolution, B-saga. Duet check 34 ran inline at 07:16 (205 branch names, none new, none gone); check 35 is due 07:31.

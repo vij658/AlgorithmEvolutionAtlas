@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 21:38 CST -->
+<!-- V2 · 2026-12-21 21:49 CST -->
 # B-location-index · Location index
 
 Layer 4 · level 5 · lenses: perf · keep or derive: KEEP
@@ -20,7 +20,7 @@ Ride matching (DS-012) has 300,000 drivers reporting a position every 4 seconds:
 
 **Cost.** Each report is a write, and a driver crossing an edge moves cells. Cells are equal in area, not in people: a downtown cell can hold thousands of drivers while a rural one holds none, which makes hot keys (D08) and wasted reads.
 
-**Breaks when.** Two points sit on either side of a big edge, such as the equator or the 180th meridian: they are close, yet their codes share no prefix, so the neighbours must be computed, never guessed from the prefix. It also breaks as dimensions grow (DS-090): the cells around a cell number 3^d − 1, which is 8 on a map but 59,048 in 10 dimensions, so embeddings need a different index.
+**Breaks when.** Two points sit on either side of a big edge, such as the equator or longitude 180: they are close, yet their codes share no prefix, so the neighbours must be computed, never guessed from the prefix. It also breaks as dimensions grow (DS-090): the cells around a cell number 3^d − 1, which is 8 on a map but 59,048 in 10 dimensions, so embeddings need a different index.
 
 **Unlocks.** Nothing stands on it in the tree yet. It is kept because DS-012 and DS-090 need it.
 

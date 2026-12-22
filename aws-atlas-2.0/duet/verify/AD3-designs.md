@@ -1,4 +1,4 @@
-<!-- V3 · 2026-12-22 00:02 CST -->
+<!-- V4 · 2026-12-22 00:02 CST -->
 # AD3: second reader for the design walkthroughs DS-068 to DS-100
 
 Each page read, every worked number recomputed with python3 -c, each block's use held against the Rule on its block page. Fact lines were not checked (other seats do that). No page was changed.
@@ -20,5 +20,11 @@ Each page read, every worked number recomputed with python3 -c, each block's use
 | DS-080 | 3: 250 tenants a database, 100 large tenants, 4,999 others in one shared database | ok | none | python3 -c "print(5000/20, 0.02*5000, 5000-1)" gives 250.0, 100.0, 4999 |
 | DS-081 | 2: 2,433 rotations a year, 6.7 a day | ok | none | python3 -c "print(200*365/30, 200/30)" gives 2433.3, 6.67 |
 | DS-082 | 8: 10 million records a day, 115.7 and 347 a second, 25,550 GB, 3,066,000 files, 61,320 an account, 98 MB to re-wrap, 200,000 permissions | ok | none | python3 -c "print(50*200000/86400, 3*50*200000/86400, 10*365*7, 50*24*365*7, 24*365*7, 3066000*32/1e6, 200*1000)" gives 115.74, 347.2, 25550, 3066000, 61320, 98.1, 200000 |
+| DS-083 | 13: 1,333 a day, 20 times the logs, 49,248 GB and 24,624 dollars, 13,500 for transfer, 38,124 and 95 percent, 12,150, about 36,800 back, 1,467 and 2,667 a day, burn 1.82, 16.5 days, 2 slips | ok | none | python3 -c "print((1728-86.4)*30*0.5, 5000*30*0.09, 24624+13500, 0.9*13500+24624, (80000/30)/(44000/30), 30/1.82)" gives 24624.0, 13500.0, 38124, 36774.0, 1.818, 16.48 |
+| DS-084 | 6: 20,000 requests a month, 667 a day, 4,000 deletions, 1.3 trillion rows a day by scan, 4.7 page reads, 640 MB of keys | ok | none | python3 -c "import math; print(20e6*0.001/30*6, 667*2e9, math.log(2e9,100), 20e6*32/1e6)" gives 4000.0, 1.334e12, 4.65, 640.0 |
+| DS-085 | 4: 200,000 permissions, 12 million combinations, 12 grants a day, 6,667 times smaller | ok | none | python3 -c "print(200*1000, 60*200*1000, 60*0.2, 200000/30)" gives 200000, 12000000, 12.0, 6666.7 |
+| DS-086 | 13: 69,000 and 34,500 dollars, 5 TB a day, 13.5 TB read, 1.5 billion objects, 6,900 plus 10,800 = 17,700, saving 51,300 or 74 percent, 405 for reads, 27,000 to move, half a month to repay, 2.5 million files a day, 18,100 in all | ok | none | python3 -c "print(300000*0.023+2700000*0.004, 69000-17700, 51300/69000, 13500*0.03, 1.35e9/1000*0.02, 27000/51300, 5e12/2e6)" gives 17700.0, 51300, 0.743, 405.0, 27000.0, 0.53, 2500000.0 |
+| DS-087 | 12: 33.3 a second, 150 in flight, 100 ms at 70 percent, 215 machines, 65 spare, 1.61 growth, 7,167 a second, 1,667 waiting for 0.23 s, cap 717, 5,000 slots, 143 after a zone | ok | none | python3 -c "import math; print(5000*0.03, 30/(1-0.7), math.ceil(5000/(33.3*0.7)), 1.1**5, 215/0.03, (8000-215/0.03)*2, 1667/7167, 7167*0.1, 215*2/3)" gives 150.0, 100.0, 215, 1.61, 7166.7, 1666.7, 0.233, 716.7, 143.3 |
+| DS-088 | 10: 2,315 and 6,944 events a second, 40 GB live, 100 GB a day, 36.5 TB a year, 416,667 updates, 26,944 operations, 13 stores, 1.4 ms, 20 steps | ok | none | python3 -c "import math; print(200e6/86400, 3*200e6/86400, 100e6*50*8/1e9, 200e6*500/1e9, math.ceil(26944/2100), 0.9*1+0.1*5, math.ceil(math.log2(525600)))" gives 2314.8, 6944.4, 40.0, 100.0, 13, 1.4, 20 |
 
-counts: ok 13, fix 1, misuse 0, weak 1, unread 0
+counts: ok 19, fix 1, misuse 0, weak 1, unread 0

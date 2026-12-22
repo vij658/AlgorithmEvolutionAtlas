@@ -1,4 +1,4 @@
-# V11 · 2026-12-21 21:15 CST
+# V12 · 2026-12-21 21:15 CST
 problem_id,block_id
 LC-0146,B-eviction-ttl
 LC-0146,B-cache-aside
@@ -489,3 +489,13 @@ LC-2526,B-alarm
 LC-2526,B-time-window
 LC-2622,B-eviction-ttl
 LC-2622,B-cache-aside
+LC-2623,B-cache-aside
+LC-2627,B-delayed-work
+LC-2636,B-worker-pool
+LC-2637,B-timeout
+LC-2666,B-idempotent-consumer
+LC-2676,B-quota-throttle
+LC-2694,B-pub-sub
+LC-2715,B-delayed-work
+LC-2721,B-scatter-gather
+LC-2725,B-delayed-work

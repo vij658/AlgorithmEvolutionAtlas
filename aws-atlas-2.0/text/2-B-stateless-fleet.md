@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-21 20:46 CST -->
+<!-- V3 · 2026-12-21 21:38 CST -->
 # B-stateless-fleet · Stateless fleet
 
 Layer 2 · level 3 · lenses: rel, perf · keep or derive: KEEP
@@ -27,7 +27,7 @@ At scale machines fail every day (D01). A machine that keeps something between r
 
 **Logic** (holds on any cloud, whatever the vendor). Interchangeable parts turn a hard question, how do I keep this machine alive, into an easy one, how many do I need. The fleet is a pool of workers (B-worker-pool) with a balancer in front.
 
-**Fact** (AWS, dated). none yet.
+**Fact** (AWS, dated). F421: The Dynamo paper of 2007 says that with tens of thousands of servers and network parts, small and large parts fail all the time. Failure handling must therefore be the normal case and must not cost availability, and how persistent state behaves during failures decides reliability and scalability.
 
 **Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
 

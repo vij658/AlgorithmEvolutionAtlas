@@ -1,4 +1,4 @@
-<!-- V4 · 2026-12-21 21:14 CST -->
+<!-- V5 · 2026-12-21 21:38 CST -->
 # B-load-balancer · Load balancer
 
 Layer 2 · level 2 · lenses: perf, rel · keep or derive: KEEP
@@ -29,7 +29,7 @@ One machine takes 1,000 requests a second and the service needs 6,000. Clients k
 
 **Fact** (AWS, dated). F206: A load balancer can fail open: when every server fails its check it keeps sending traffic to all of them. Automation that takes servers out of service needs rate limits and thresholds so a partial problem does not become a full outage. F109: Amazon services reject excess requests early so that the requests they accept keep low latency, and they give load-balancer health pings the highest priority so that an overloaded fleet is not shrunk further.
 
-**Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
+**Story** `[label: documented]` `[src: src-ec2-scaling-2009, src-vogels-scaling-2009]`. AWS announced Elastic Load Balancing on 17 May 2009, as a public beta beside CloudWatch and Auto Scaling (F515). Vogels wrote that it spreads traffic and stops sending to unhealthy instances, part of the automation Amazon already used inside its own retail platform (F516).
 
 ## On AWS
 

@@ -1,4 +1,4 @@
-<!-- V4 · 2026-12-21 21:14 CST -->
+<!-- V5 · 2026-12-21 21:38 CST -->
 # B-autoscaling · Autoscaling
 
 Layer 2 · level 4 · lenses: perf, cost · keep or derive: DERIVE
@@ -29,7 +29,7 @@ Load follows the day: 2,000 requests a second at night and 6,000 at the peak. Pa
 
 **Fact** (AWS, dated). F020: Amazon tries first to stay ahead of load by forecasting demand and scaling early, with spare room to lose a zone. Load shedding and rate limits are the fallback for spikes that outrun scaling. F111: Amazon keeps shed requests out of latency metrics, alarms on rejections per client and operation, and notes that shedding can hide CPU-based autoscaling signals and reduce the headroom kept for zone failover.
 
-**Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
+**Story** `[label: documented]` `[src: src-ec2-scaling-2009, src-vogels-scaling-2009]`. On 17 May 2009 AWS announced CloudWatch, Auto Scaling and Elastic Load Balancing together, as a public beta (F515). Vogels wrote that they gave customers the automation Amazon already used in its own retail platform (F516).
 
 ## On AWS
 

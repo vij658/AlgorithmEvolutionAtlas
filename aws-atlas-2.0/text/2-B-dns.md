@@ -1,4 +1,4 @@
-<!-- V3 · 2026-12-21 21:12 CST -->
+<!-- V4 · 2026-12-21 21:38 CST -->
 # B-dns · Names and addresses
 
 Layer 2 · level 2 · lenses: perf, rel · keep or derive: DERIVE
@@ -30,7 +30,7 @@ People and programs use names; the network uses addresses. Something has to turn
 
 **Fact** (AWS, dated). none yet.
 
-**Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
+**Story** `[label: documented]` `[src: src-rfc1034-1987]`. Before DNS, every host's name and address sat in one file, copied by every host from one center. As the network grew, each copy cost more and local changes waited on that center. RFC 1034, by Mockapetris in November 1987, describes the replacement: a hierarchical, distributed name space with local caching (F508).
 
 ## On AWS
 

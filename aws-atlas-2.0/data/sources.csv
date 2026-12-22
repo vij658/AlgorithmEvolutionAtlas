@@ -1,4 +1,4 @@
-# V4 · 2026-12-21 21:03 CST
+# V5 · 2026-12-21 21:15 CST
 source_id,kind,title,by,year,url,checked,as_of
 src-az-whitepaper,aws-official,AWS Fault Isolation Boundaries whitepaper: Availability Zones,AWS,,https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/availability-zones.html,yes,2026-12-15
 src-fault-iso-cp,aws-official,AWS Fault Isolation Boundaries whitepaper: Control planes and data planes,AWS,,https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/control-planes-and-data-planes.html,yes,2026-12-17
@@ -61,3 +61,9 @@ src-quotas-intro,aws-official,Service Quotas User Guide: what is Service Quotas,
 src-ec2-throttling,aws-official,EC2 Developer Guide: request throttling for the EC2 API,AWS,,https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-throttling.html,yes,2026-12-21
 src-lambda-quotas,aws-official,Lambda Developer Guide: Lambda quotas,AWS,,https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html,yes,2026-12-21
 src-pricing-principles,aws-official,How AWS Pricing Works whitepaper: key principles,AWS,,https://docs.aws.amazon.com/whitepapers/latest/how-aws-pricing-works/key-principles.html,yes,2026-12-21
+src-birrell-rpc-1984,paper,Implementing Remote Procedure Calls,Birrell and Nelson,1984,https://www.microsoft.com/en-us/research/publication/implementing-remote-procedure-calls/,yes,2026-12-21
+src-saltzer-1975,paper,The Protection of Information in Computer Systems,Saltzer and Schroeder,1975,https://web.mit.edu/saltzer/www/publications/protection/,yes,2026-12-21
+src-s3-launch-2006,case-study,Amazon Web Services launches Amazon S3 (press release),Amazon,2006,https://press.aboutamazon.com/2006/3/amazon-web-services-launches,yes,2026-12-21
+src-codd-1970,paper,A Relational Model of Data for Large Shared Data Banks,Codd,1970,https://web.eecs.umich.edu/~michjc/eecs584/Papers/codd_1970.pdf,yes,2026-12-21
+src-dijkstra-ewd123,paper,Cooperating sequential processes (EWD123),Dijkstra,,https://www.cs.utexas.edu/~EWD/transcriptions/EWD01xx/EWD123.html,yes,2026-12-21
+src-rfc1034-1987,paper,RFC 1034: Domain names - concepts and facilities,Mockapetris,1987,https://www.rfc-editor.org/rfc/rfc1034.html,yes,2026-12-21

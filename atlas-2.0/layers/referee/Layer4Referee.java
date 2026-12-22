@@ -992,5 +992,278 @@ public class Layer4Referee {
         }
     }
 
+    // ---- problems 901 to 324 (chunk 4)
+    // 901 Online Stock Span: count back from today
+    static void p901() {
+        for (int t = 0; t < 200; t++) {
+            Layer4.StockSpanner o = Layer4Problems.lc901OnlineStockSpan(); List<Integer> p = new ArrayList<>();
+            for (int s = 0; s < 25; s++) { int x = ri(1, t % 2 == 0 ? 5 : 100); p.add(x); int c = 0; for (int i = p.size() - 1; i >= 0 && p.get(i) <= x; i--) c++; same(c, o.next(x), p); }
+        }
+    }
+    // 938 Range Sum of BST: add every key in range
+    static void p938() { for (int t = 0; t < 400; t++) { Layer2.TreeNode r = rbstN(ri(1, 15), 1, 100); int lo = ri(1, 100), hi = ri(lo, 100); long e = 0; for (int v : in(r)) if (v >= lo && v <= hi) e += v; same(e, Layer4Problems.lc938RangeSumOfBst(copyTree(r), lo, hi), levels(r), lo, hi); } }
+    // 952 Largest Component by Common Factor: join every pair with a gcd above 1, search the groups
+    static int gcd(int a, int b) { return b == 0 ? a : gcd(b, a % b); }
+    static void p952() {
+        for (int t = 0; t < 300; t++) {
+            int[] a = distinct(ri(1, 14), 1, t % 2 == 0 ? 40 : 2000); int n = a.length; boolean[] seen = new boolean[n]; int best = 0;
+            for (int s = 0; s < n; s++) { if (seen[s]) continue; int c = 0; ArrayDeque<Integer> q = new ArrayDeque<>(); q.add(s); seen[s] = true; while (!q.isEmpty()) { int u = q.poll(); c++; for (int v = 0; v < n; v++) if (!seen[v] && gcd(a[u], a[v]) > 1) { seen[v] = true; q.add(v); } } best = Math.max(best, c); }
+            same(best, Layer4Problems.lc952LargestComponentSizeByCommonFactor(copy(a)), a);
+        }
+    }
+    // 969 Pancake Sorting: apply the flips and check the row ends sorted, within 10 n flips
+    static void p969() {
+        for (int t = 0; t < 400; t++) {
+            int n = ri(1, 12); int[] a = perm(n); for (int i = 0; i < n; i++) a[i]++;
+            List<Integer> f = Layer4Problems.lc969PancakeSorting(copy(a)); int[] b = a.clone(); boolean ok = f != null && f.size() <= 10 * n;
+            if (ok) for (int k : f) { if (k < 1 || k > n) { ok = false; break; } for (int i = 0, j = k - 1; i < j; i++, j--) { int x = b[i]; b[i] = b[j]; b[j] = x; } }
+            check(ok && Arrays.equals(b, sorted(a)), "input", a, "flips", f);
+        }
+    }
+    // 979 Distribute Coins: each edge carries the surplus of the side below it, counted node by node
+    static long sumT(Layer2.TreeNode t) { return t == null ? 0 : t.val + sumT(t.left) + sumT(t.right); }
+    static void p979() {
+        for (int t = 0; t < 400; t++) {
+            int n = ri(1, 12); Layer2.TreeNode r = rtree(n, 0, 0); List<Layer2.TreeNode> ns = nodes(r);
+            for (int c = 0; c < n; c++) ns.get(ri(0, n - 1)).val++;
+            long e = 0; for (Layer2.TreeNode x : ns) if (x != r) e += Math.abs(sumT(x) - size(x));
+            same(e, Layer4Problems.lc979DistributeCoinsInBinaryTree(copyTree(r)), levels(r));
+        }
+    }
+    // 1008 BST from Preorder: insert the values one by one into an empty search tree
+    static void p1008() { for (int t = 0; t < 400; t++) { Layer2.TreeNode r = rbstN(ri(1, 15), 1, 1000); int[] p = arr(pre(r)); Layer2.TreeNode e = null; for (int v : p) e = ins(e, v); Layer2.TreeNode g = Layer4Problems.lc1008ConstructBinarySearchTreeFromPreorderTraversal(p.clone()); check(sameTree(e, g), "input", p, "got", levels(g)); } }
+    // 1011 Capacity To Ship: try every capacity upward, loading each day as full as it goes
+    static void p1011() {
+        for (int t = 0; t < 300; t++) {
+            int[] w = ia(ri(1, 12), 1, 20); int d = ri(1, w.length); long cap = 1;
+            for (; ; cap++) { int days = 1; long load = 0; boolean ok = true; for (int x : w) { if (x > cap) { ok = false; break; } if (load + x > cap) { days++; load = 0; } load += x; } if (ok && days <= d) break; }
+            same(cap, Layer4Problems.lc1011CapacityToShipPackagesWithinDDays(copy(w), d), w, d);
+        }
+    }
+    // 1038 BST to Greater Sum Tree: for each key, the sum of keys at least as large, in key order
+    static void p1038() { for (int t = 0; t < 400; t++) { Layer2.TreeNode r = rbstN(ri(1, 15), 0, 100); List<Integer> v = in(r); List<Integer> e = new ArrayList<>(); for (int x : v) { int s = 0; for (int y : v) if (y >= x) s += y; e.add(s); } same(e, Layer4Problems.lc1038BinarySearchTreeToGreaterSumTree(copyTree(r)), levels(r)); } }
+    // 1048 Longest String Chain: longest path where the next word is one letter longer and holds the word as a subsequence
+    static boolean pred1048(String a, String b) { if (b.length() != a.length() + 1) return false; int i = 0; for (int j = 0; j < b.length() && i < a.length(); j++) if (a.charAt(i) == b.charAt(j)) i++; return i == a.length(); }
+    static int chain1048(String[] w, int i, int[] memo) { if (memo[i] > 0) return memo[i]; int b = 1; for (int j = 0; j < w.length; j++) if (pred1048(w[i], w[j])) b = Math.max(b, 1 + chain1048(w, j, memo)); return memo[i] = b; }
+    static void p1048() {
+        for (int t = 0; t < 400; t++) {
+            Set<String> s = new LinkedHashSet<>(); int n = ri(1, 12); while (s.size() < n) s.add(rs(ri(1, 5), "ab")); String[] w = s.toArray(new String[0]);
+            int[] memo = new int[w.length]; int e = 0; for (int i = 0; i < w.length; i++) e = Math.max(e, chain1048(w, i, memo));
+            same(e, Layer4Problems.lc1048LongestStringChain(copy(w)), (Object) w);
+        }
+    }
+    // 1109 Corporate Flight Bookings: add each booking seat by seat
+    static void p1109() {
+        for (int t = 0; t < 400; t++) {
+            int n = ri(1, 12); int[][] b = new int[ri(1, 8)][]; long[] e = new long[n];
+            for (int i = 0; i < b.length; i++) { int f = ri(1, n), l = ri(f, n), s = ri(1, 10000); b[i] = new int[]{f, l, s}; for (int j = f; j <= l; j++) e[j - 1] += s; }
+            same(e, Layer4Problems.lc1109CorporateFlightBookings(copy(b), n), b, n);
+        }
+    }
+    // 1146 Snapshot Array: keep a full copy of the array at every snap
+    static void p1146() {
+        for (int t = 0; t < 200; t++) {
+            int n = ri(1, 6); Layer4.SnapshotArray o = Layer4Problems.lc1146SnapshotArray(n); int[] cur = new int[n]; List<int[]> snaps = new ArrayList<>();
+            for (int s = 0; s < 40; s++) {
+                int op = ri(0, 2);
+                if (op == 0) { int i = ri(0, n - 1), v = ri(0, 9); cur[i] = v; o.set(i, v); }
+                else if (op == 1) { same(snaps.size(), o.snap(), "snap"); snaps.add(cur.clone()); }
+                else if (!snaps.isEmpty()) { int id = ri(0, snaps.size() - 1), i = ri(0, n - 1); same(snaps.get(id)[i], o.get(i, id), "get", i, id); }
+            }
+        }
+    }
+    // 1310 XOR Queries: xor each stretch directly
+    static void p1310() {
+        for (int t = 0; t < 300; t++) {
+            int[] a = ia(ri(1, 12), 1, 1000000000); int[][] q = new int[ri(1, 8)][]; int[] e = new int[q.length];
+            for (int i = 0; i < q.length; i++) { int l = ri(0, a.length - 1), r = ri(l, a.length - 1); q[i] = new int[]{l, r}; for (int j = l; j <= r; j++) e[i] ^= a[j]; }
+            same(e, Layer4Problems.lc1310XorQueriesOfASubarray(copy(a), copy(q)), a, q);
+        }
+    }
+    // 1349 Maximum Students Taking Exam: every set of good seats, with no pair side by side or diagonally in front
+    static void p1349() {
+        for (int t = 0; t < 300; t++) {
+            int R = ri(1, 4), C = ri(1, 4); char[][] g = cgrid(R, C, t % 2 == 0 ? ".#" : "..#");
+            List<int[]> ok = new ArrayList<>(); for (int i = 0; i < R; i++) for (int j = 0; j < C; j++) if (g[i][j] == '.') ok.add(new int[]{i, j});
+            int best = 0;
+            for (int m = 0; m < (1 << ok.size()); m++) {
+                boolean fine = true;
+                for (int x = 0; x < ok.size() && fine; x++) if ((m >> x & 1) == 1) for (int y = 0; y < ok.size(); y++) if (y != x && (m >> y & 1) == 1) {
+                    int[] a = ok.get(x), b = ok.get(y);
+                    if (a[0] == b[0] && Math.abs(a[1] - b[1]) == 1) fine = false;
+                    if (a[0] - b[0] == 1 && Math.abs(a[1] - b[1]) == 1) fine = false;
+                }
+                if (fine) best = Math.max(best, Integer.bitCount(m));
+            }
+            same((long) best, Layer4Problems.lc1349MaximumStudentsTakingExam(copy(g)), (Object) g);
+        }
+    }
+    // 1392 Longest Happy Prefix: try every length from the longest proper one down
+    static void p1392() {
+        for (int t = 0; t < 400; t++) {
+            String s = rs(ri(1, 20), t % 2 == 0 ? "a" : t % 3 == 0 ? "ab" : "abc"); String e = "";
+            for (int l = s.length() - 1; l > 0; l--) if (s.substring(0, l).equals(s.substring(s.length() - l))) { e = s.substring(0, l); break; }
+            same(e, Layer4Problems.lc1392LongestHappyPrefix(s), s);
+        }
+    }
+    // 1448 Count Good Nodes: compare each node with every node on its path from the root
+    static int good1448(Layer2.TreeNode t, List<Integer> path) { if (t == null) return 0; boolean g = true; for (int v : path) if (v > t.val) g = false; path.add(t.val); int c = (g ? 1 : 0) + good1448(t.left, path) + good1448(t.right, path); path.remove(path.size() - 1); return c; }
+    static void p1448() { for (int t = 0; t < 400; t++) { Layer2.TreeNode r = rtree(ri(1, 15), -5, 5); same(good1448(r, new ArrayList<>()), Layer4Problems.lc1448CountGoodNodesInBinaryTree(copyTree(r)), levels(r)); } }
+    // 1489 Critical and Pseudo-Critical Edges: list every spanning tree of least weight
+    static void p1489() {
+        for (int t = 0; t < 200; t++) {
+            int n = ri(2, 5); List<int[]> el = new ArrayList<>(); Set<Long> used = new HashSet<>();
+            for (int i = 1; i < n; i++) { int u = ri(0, i - 1); used.add((long) u * 10 + i); el.add(new int[]{u, i, ri(1, 4)}); }
+            for (int k = ri(0, 5); k > 0; k--) { int u = ri(0, n - 1), v = ri(0, n - 1); if (u == v) continue; int a = Math.min(u, v), b = Math.max(u, v); if (!used.add((long) a * 10 + b)) continue; el.add(new int[]{a, b, ri(1, 4)}); }
+            Collections.shuffle(el, rnd); int[][] e = el.toArray(new int[0][]); int m = e.length;
+            int best = Integer.MAX_VALUE; List<Integer> masks = new ArrayList<>();
+            for (int mask = 0; mask < (1 << m); mask++) {
+                if (Integer.bitCount(mask) != n - 1) continue;
+                int[] p = new int[n]; for (int i = 0; i < n; i++) p[i] = i; int w = 0; boolean tree = true;
+                for (int i = 0; i < m && tree; i++) if ((mask >> i & 1) == 1) { int a = e[i][0], b = e[i][1]; while (p[a] != a) a = p[a]; while (p[b] != b) b = p[b]; if (a == b) tree = false; else { p[a] = b; w += e[i][2]; } }
+                if (!tree) continue;
+                if (w < best) { best = w; masks.clear(); } if (w == best) masks.add(mask);
+            }
+            List<Integer> crit = new ArrayList<>(), pseudo = new ArrayList<>();
+            for (int i = 0; i < m; i++) { int in = 0; for (int mk : masks) if ((mk >> i & 1) == 1) in++; if (in == masks.size()) crit.add(i); else if (in > 0) pseudo.add(i); }
+            List<List<Integer>> g = Layer4Problems.lc1489FindCriticalAndPseudoCriticalEdgesInMinimumSpanningTree(n, copy(e));
+            boolean ok = g != null && g.size() == 2 && sorted(g.get(0)).equals(crit) && sorted(g.get(1)).equals(pseudo);
+            check(ok, "input", n, e, "expected", crit, pseudo, "got", g);
+        }
+    }
+    // 1541 Minimum Insertions to Balance: a 0-1 search over (place, open count, half a closer pair) where each insertion costs 1
+    static int ref1541(String s) {
+        int n = s.length(), K = n + 3; int[][][] d = new int[n + 1][K + 1][2]; for (int[][] a : d) for (int[] b : a) Arrays.fill(b, Integer.MAX_VALUE);
+        ArrayDeque<int[]> q = new ArrayDeque<>(); d[0][0][0] = 0; q.add(new int[]{0, 0, 0});
+        while (!q.isEmpty()) {
+            int[] c = q.pollFirst(); int i = c[0], k = c[1], h = c[2], dist = d[i][k][h];
+            for (int ch = 0; ch < 2; ch++) for (int read = 0; read < 2; read++) {      // ch 0 is '(', 1 is ')'; read 1 takes it from s, read 0 inserts it
+                if (read == 1 && (i >= n || (s.charAt(i) == '(') != (ch == 0))) continue;
+                int ni = i + read, nk = k, nh = h;
+                if (ch == 0) { if (h == 1 || k + 1 > K) continue; nk = k + 1; } else if (h == 0) { if (k == 0) continue; nh = 1; } else { nh = 0; nk = k - 1; }
+                int nd = dist + (read == 1 ? 0 : 1);
+                if (nd < d[ni][nk][nh]) { d[ni][nk][nh] = nd; if (read == 1) q.addFirst(new int[]{ni, nk, nh}); else q.addLast(new int[]{ni, nk, nh}); }
+            }
+        }
+        return d[n][0][0];
+    }
+    static void p1541() { for (int t = 0; t < 400; t++) { String s = rs(ri(1, 18), t % 3 == 0 ? "(()" : "()"); same(ref1541(s), Layer4Problems.lc1541MinimumInsertionsToBalanceAParenthesesString(s), s); } }
+    // 1755 Closest Subsequence Sum: every subset
+    static void p1755() {
+        for (int t = 0; t < 300; t++) {
+            int[] a = ia(ri(1, 14), t % 2 == 0 ? -20 : -10000000, t % 2 == 0 ? 20 : 10000000); int goal = t % 2 == 0 ? ri(-100, 100) : ri(-1000000000, 1000000000); long best = Long.MAX_VALUE;
+            for (int m = 0; m < (1 << a.length); m++) { long s = 0; for (int i = 0; i < a.length; i++) if ((m >> i & 1) == 1) s += a[i]; best = Math.min(best, Math.abs(s - goal)); }
+            same(best, Layer4Problems.lc1755ClosestSubsequenceSum(copy(a), goal), a, goal);
+        }
+    }
+    // 1830 Minimum Operations to Make String Sorted: the place of the text among its distinct orderings
+    static void p1830() {
+        for (int t = 0; t < 200; t++) {
+            String s = rs(ri(1, 7), t % 2 == 0 ? "ab" : "abcd"); TreeSet<String> all = new TreeSet<>(); perm1830("", s, all);
+            same((long) all.headSet(s).size(), Layer4Problems.lc1830MinimumNumberOfOperationsToMakeStringSorted(s), s);
+        }
+        same(0L, Layer4Problems.lc1830MinimumNumberOfOperationsToMakeStringSorted("aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"), "all a");
+    }
+    static void perm1830(String p, String rest, Set<String> out) { if (rest.isEmpty()) { out.add(p); return; } for (int i = 0; i < rest.length(); i++) perm1830(p + rest.charAt(i), rest.substring(0, i) + rest.substring(i + 1), out); }
+    // 2223 Sum of Scores: compare each suffix with the text character by character
+    static void p2223() {
+        for (int t = 0; t < 400; t++) {
+            String s = rs(ri(1, 25), t % 2 == 0 ? "ab" : "a"); long e = 0;
+            for (int i = 0; i < s.length(); i++) { int k = 0; while (i + k < s.length() && s.charAt(k) == s.charAt(i + k)) k++; e += k; }
+            same(e, Layer4Problems.lc2223SumOfScoresOfBuiltStrings(s), s);
+        }
+    }
+    // 2273 Removing Anagrams: keep a word unless its sorted letters match the last kept word's
+    static void p2273() {
+        for (int t = 0; t < 400; t++) {
+            String[] w = rsa(ri(1, 10), 1, 3, "ab"); List<String> e = new ArrayList<>();
+            for (String x : w) if (e.isEmpty() || !srt(e.get(e.size() - 1)).equals(srt(x))) e.add(x);
+            same(e, Layer4Problems.lc2273FindResultantArrayAfterRemovingAnagrams(copy(w)), (Object) w);
+        }
+    }
+    // 3295 Report Spam Message: count the message words found in the banned list
+    static void p3295() {
+        for (int t = 0; t < 400; t++) {
+            String[] m = rsa(ri(1, 8), 1, 2, "ab"), b = rsa(ri(1, 4), 1, 2, "abc"); Set<String> bs = new HashSet<>(Arrays.asList(b)); int c = 0; for (String x : m) if (bs.contains(x)) c++;
+            same(c >= 2, Layer4Problems.lc3295ReportSpamMessage(copy(m), copy(b)), m, b);
+        }
+    }
+    // 3408 Design Task Manager: a plain map of tasks, scanned for the top one on each run
+    static void p3408() {
+        for (int t = 0; t < 150; t++) {
+            Map<Integer, int[]> live = new HashMap<>(); List<List<Integer>> start = new ArrayList<>(); int nextId = 1;
+            for (int i = ri(1, 4); i > 0; i--) { int u = ri(1, 3), p = ri(0, 5); start.add(Arrays.asList(u, nextId, p)); live.put(nextId++, new int[]{u, p}); }
+            Layer4Problems.lc3408TaskManager o = new Layer4Problems.lc3408TaskManager(start); List<String> ops = new ArrayList<>();
+            for (int s = 0; s < 40; s++) {
+                int op = ri(0, 3);
+                if (op == 0) { int u = ri(1, 3), p = ri(0, 5); live.put(nextId, new int[]{u, p}); o.add(u, nextId, p); ops.add("add " + u + " " + nextId + " " + p); nextId++; }
+                else if (op == 1 && !live.isEmpty()) { List<Integer> ks = new ArrayList<>(live.keySet()); int id = ks.get(ri(0, ks.size() - 1)), p = ri(0, 5); live.get(id)[1] = p; o.edit(id, p); ops.add("edit " + id + " " + p); }
+                else if (op == 2 && !live.isEmpty()) { List<Integer> ks = new ArrayList<>(live.keySet()); int id = ks.get(ri(0, ks.size() - 1)); live.remove(id); o.rmv(id); ops.add("rmv " + id); }
+                else {
+                    int best = -1; for (int id : live.keySet()) if (best < 0 || live.get(id)[1] > live.get(best)[1] || (live.get(id)[1] == live.get(best)[1] && id > best)) best = id;
+                    int e = best < 0 ? -1 : live.remove(best)[0]; ops.add("execTop"); same(e, o.execTop(), start, ops);
+                }
+            }
+        }
+    }
+    // 16 3Sum Closest: every triple; the answer must be a triple sum at the least distance
+    static void p16() {
+        for (int t = 0; t < 400; t++) {
+            int[] a = ia(ri(3, 12), -50, 50); int target = ri(-150, 150); long bd = Long.MAX_VALUE; Set<Long> sums = new HashSet<>();
+            for (int i = 0; i < a.length; i++) for (int j = i + 1; j < a.length; j++) for (int k = j + 1; k < a.length; k++) { long s = a[i] + a[j] + a[k]; sums.add(s); bd = Math.min(bd, Math.abs(s - target)); }
+            long g = Layer4Problems.lc16ThreeSumClosest(copy(a), target);
+            check(sums.contains(g) && Math.abs(g - target) == bd, "input", a, target, "best distance", bd, "got", g);
+        }
+    }
+    // 24 Swap Nodes in Pairs: swap neighbours in an array
+    static void p24() { for (int t = 0; t < 300; t++) { int[] a = ia(ri(1, 15), 0, 100); int[] e = a.clone(); for (int i = 0; i + 1 < e.length; i += 2) { int x = e[i]; e[i] = e[i + 1]; e[i + 1] = x; } same(e, vals(Layer4Problems.lc24SwapNodesInPairs(node(a))), a); } }
+    // 113 Path Sum II: list every root-to-leaf path
+    static void paths113(Layer2.TreeNode t, List<Integer> cur, List<List<Integer>> out) { if (t == null) return; cur.add(t.val); if (t.left == null && t.right == null) out.add(new ArrayList<>(cur)); paths113(t.left, cur, out); paths113(t.right, cur, out); cur.remove(cur.size() - 1); }
+    static void p113() {
+        for (int t = 0; t < 400; t++) {
+            Layer2.TreeNode r = rtree(ri(0, 12), -3, 3); List<List<Integer>> all = new ArrayList<>(); paths113(r, new ArrayList<>(), all);
+            int target = !all.isEmpty() && rb() ? all.get(ri(0, all.size() - 1)).stream().mapToInt(Integer::intValue).sum() : ri(-6, 6);
+            List<List<Integer>> e = new ArrayList<>(); for (List<Integer> p : all) if (p.stream().mapToInt(Integer::intValue).sum() == target) e.add(p);
+            same(sortedLists(e, false), sortedLists(Layer4Problems.lc113PathSumII(copyTree(r), target), false), levels(r), target);
+        }
+    }
+    // 154 Find Minimum in Rotated Sorted Array II: the plain minimum
+    static void p154() {
+        for (int t = 0; t < 400; t++) {
+            int[] s = sortedArr(ri(1, 15), -3, 3); int k = ri(0, s.length - 1); int[] a = new int[s.length]; for (int i = 0; i < s.length; i++) a[i] = s[(i + k) % s.length];
+            same(s[0], Layer4Problems.lc154FindMinimumInRotatedSortedArrayII(copy(a)), a);
+        }
+    }
+    // 209 Minimum Size Subarray Sum: every stretch
+    static void p209() {
+        for (int t = 0; t < 400; t++) {
+            int[] a = ia(ri(1, 15), 1, 10); int target = ri(1, 60); int e = 0;
+            for (int i = 0; i < a.length; i++) { long s = 0; for (int j = i; j < a.length; j++) { s += a[j]; if (s >= target) { if (e == 0 || j - i + 1 < e) e = j - i + 1; break; } } }
+            same(e, Layer4Problems.lc209MinimumSizeSubarraySum(target, copy(a)), target, a);
+        }
+    }
+    // 313 Super Ugly Number: test each number by dividing out the given primes
+    static void p313() {
+        int[] P = {2, 3, 5, 7, 11, 13, 17, 19, 23, 29};
+        for (int t = 0; t < 100; t++) {
+            int k = ri(1, 5); int[] pr = new int[k]; List<Integer> pool = new ArrayList<>(list(P)); Collections.shuffle(pool, rnd); for (int i = 0; i < k; i++) pr[i] = pool.get(i); Arrays.sort(pr);
+            TreeSet<Long> u = new TreeSet<>(); u.add(1L); ArrayDeque<Long> q = new ArrayDeque<>(); q.add(1L);      // every product of the primes up to a bound, by a search
+            while (!q.isEmpty()) { long v = q.poll(); for (int p : pr) { long w = v * p; if (w <= 100000 && u.add(w)) q.add(w); } }
+            List<Long> ul = new ArrayList<>(u); int n = ri(1, Math.min(60, ul.size())); long x = ul.get(n - 1);
+            same(x, Layer4Problems.lc313SuperUglyNumber(n, copy(pr)), n, pr);
+        }
+    }
+    // 324 Wiggle Sort II: the answer is a reordering that goes strictly low, high, low; inputs are made so one exists
+    static void p324() {
+        for (int t = 0; t < 400; t++) {
+            int n = ri(1, 14); int[] w = new int[n]; for (int i = 0; i < n; i++) w[i] = i % 2 == 0 ? ri(0, 3) : ri(4, 7);
+            for (int i = 1; i < n; i++) if (i % 2 == 1 && w[i] <= w[i - 1]) w[i] = w[i - 1] + 1;
+            int[] a = w.clone(); shuffle(a);
+            int[] g = Layer4Problems.lc324WiggleSortII(copy(a)); boolean ok = g != null && Arrays.equals(sorted(g), sorted(a));
+            for (int i = 1; ok && i < g.length; i++) if (i % 2 == 1 ? g[i] <= g[i - 1] : g[i] >= g[i - 1]) ok = false;
+            check(ok, "input", a, "got", g);
+        }
+    }
+
     // ==== END PROBLEMS
 }

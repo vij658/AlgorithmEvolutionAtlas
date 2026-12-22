@@ -1,4 +1,4 @@
-# V9 · 2026-12-21 21:14 CST
+# V10 · 2026-12-21 21:14 CST
 problem_id,block_id
 LC-0146,B-eviction-ttl
 LC-0146,B-cache-aside
@@ -465,3 +465,23 @@ OU-005,B-health-check
 OU-006,B-capacity-planning
 OU-006,B-shard-map
 OU-006,B-bulkhead
+OU-007,B-static-stability
+OU-007,B-zone-spread
+OU-007,B-multi-az-service
+OU-008,B-infra-as-code
+OU-008,B-safe-deploy
+OU-008,B-dns
+OU-009,B-game-day
+OU-009,B-least-privilege
+OU-010,B-game-day
+OU-010,B-block-storage
+OU-010,B-backup-restore
+OU-010,B-zone-spread
+OU-011,B-timeout
+OU-011,B-retry-jitter
+OU-011,B-backpressure
+OU-011,B-three-signals
+OU-012,B-static-stability
+OU-012,B-backpressure
+OU-012,B-bulkhead
+OU-012,B-multi-az-service

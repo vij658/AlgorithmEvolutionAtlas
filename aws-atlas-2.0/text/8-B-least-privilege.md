@@ -1,4 +1,4 @@
-<!-- V5 · 2026-12-21 22:26 CST -->
+<!-- V6 · 2026-12-22 17:31 CST -->
 # B-least-privilege · Least privilege and audit
 
 Layer 8 · level 2 · lenses: sec · keep or derive: KEEP
@@ -42,4 +42,4 @@ DR-167: permissions held = actions × resources = 200 × 1,000 = 200,000, agains
 
 ## Referee
 
-none: cited. The evaluation rule is checked against the AWS documentation, not by a program here.
+BkLeastPrivilege counts what a role can do over 200 actions and 1,000 resources: 200,000 pairs for the broad role, 6 for the narrow one. Deny wins in any order (a first-match rule fails this), adding only what a failing request proves leaves exactly the pairs used, and a hash-chained log shows edits only against a head kept apart.

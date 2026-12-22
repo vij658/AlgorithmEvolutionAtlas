@@ -1,4 +1,4 @@
-<!-- V3 · 2026-12-21 22:34 CST -->
+<!-- V4 · 2026-12-22 17:28 CST -->
 # B-slo-error-budget · Objectives and error budget
 
 Layer 8 · level 2 · lenses: ops, rel · keep or derive: KEEP
@@ -41,4 +41,4 @@ DR-009: at 99.95 percent the year allows (1 − 0.9995) × 365 × 24 × 60 = 262
 
 ## Referee
 
-Q05Q06Availability tests the availability arithmetic that sets the best objective a design can reach.
+Q05Q06Availability tests the availability arithmetic that sets the best objective a design can reach. BkSloErrorBudget keeps the budget in whole numbers, in time and in requests: on a day of hill-shaped traffic, the 21.6 minutes of budget last 11.7 minutes of total outage at the peak and 93.6 at night. It also finds the longest chain a 99.95 percent objective can carry: five parts of 99.99 percent.

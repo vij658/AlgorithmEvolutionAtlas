@@ -1,4 +1,4 @@
-<!-- V5 · 2026-12-21 23:20 CST -->
+<!-- V6 · 2026-12-22 17:39 CST -->
 # B-game-day · Game day
 
 Layer 8 · level 7 · lenses: ops, rel · keep or derive: KEEP
@@ -41,4 +41,4 @@ DR-165: measured recovery = 5 + 10 + 25 + 7 = 47 minutes; gap = 47 − 30 = 17 m
 
 ## Referee
 
-none: cited. The page rests on the targets of B-recovery-objectives; it has no checker class of its own.
+BkGameDay rejects a plan that lacks a hypothesis, a blast radius, an abort condition or an owner for each signal, adds the drill's steps (47 minutes against 30) and shows that fixing the biggest step saves exactly its share. Killing one instance of fifty teaches nothing unless the system runs nearly full, and an abort rule caps the harm of a failed run.

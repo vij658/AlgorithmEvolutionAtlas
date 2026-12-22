@@ -1,4 +1,4 @@
-<!-- V5 · 2026-12-22 00:03 CST -->
+<!-- V6 · 2026-12-22 00:03 CST -->
 # AD2: second reader for the design walkthroughs DS-035 to DS-067
 
 Owner's $493 save point reached at 00:02 CST: this checkpoint holds DS-035 to DS-051; the rest is still to read.
@@ -24,5 +24,7 @@ Every worked number recomputed with python3; every block in a Block line read ag
 | DS-049 | 16 | weak | Step 2 says each shard holds the index for its own 300 GB of documents; 300 GB is the shard's share of the index, its documents are 50 TB/50=1 TB | 15000/300=50 shards; 5e9*10e3=50 TB; /50=1 TB; other sums agree: 100*(1-0.99**50)=39.5; ceil(1736/700)=3; 1736*0.6=1042; (2000-500)*3600=5.4e6; /384/3600=3.9 h; 1736/2=868 |
 | DS-050 | 10 | ok | none | 2e7/30=666667; 2e7*100=2 GB; 1e8*10/86400=11574; 2e7/10=2e6; ceil(666667/70000)=10; 50000*200=1e7; 11574*40=462963, about a twentieth of 1e7 |
 | DS-051 | 9 | ok | none | 0.01*0.5=0.5 percent; 0.33*0.5=17 percent; 5000*2=10000 s (2.8 h); 5000/30=167; 5000/3=1667; 4*10=40 min; 5000/10=500 |
+| DS-052 | 9 | ok | none | 50/0.2=250; 10000*0.2=2000; 10000*2=20000; 1000/250=4 s; 60*0.1 either side=12 s; 1000/12=83; 1000/60=17; 250*0.2=50 in flight |
+| DS-053 | 8 | ok | none | ceil(12000/700)=18; 12000/18=667; ceil(10000/700)=15; 10000/15=667; 18*(1-(17/18)**15)=10.4; 2*667=1333; (0.3+0.7/10)*10=3.7 |
 
-counts: ok 14, fix 0, misuse 0, weak 3, unread 0 (pages DS-052 to DS-067 not yet read at this checkpoint)
+counts: ok 16, fix 0, misuse 0, weak 3, unread 0 (pages DS-054 to DS-067 not yet read at this checkpoint)

@@ -1,0 +1,13 @@
+# V1 · 2026-12-21 23:01 CST
+# Lead round 8: every drill a block page names in In numbers is also placed on that block.
+PLACE DR-003 | B-block-storage
+PLACE DR-006 | B-timeout
+PLACE DR-009 | B-recovery-objectives
+PLACE DR-015 | B-backup-restore
+PLACE DR-017 | B-cost-levers
+PLACE DR-018 | B-edge-cache
+PLACE DR-019 | B-load-balancer
+PLACE DR-022 | B-ordering-keys
+PLACE DR-131 | B-shard-map
+PLACE DR-146 | B-time-window
+PLACE DR-168 | B-safe-deploy

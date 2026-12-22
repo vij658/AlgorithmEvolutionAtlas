@@ -729,5 +729,334 @@ public class Layer7Referee {
         for (int t = 0; t < 300; t++) { int[][] g = grid(ri(1, 6), ri(1, 6), 0, 2); int k = ri(0, 8); best3742 = -1; walk3742(g, 0, 0, 0, 0, k); same(best3742, Layer7Problems.lc3742MaximumPathScoreInAGrid(copy(g), k), g, k); }
     }
 
+    // ---- 20 problems, Layer7Problems.java lines 472 to 902
+    // 433 Minimum Genetic Mutation: Floyd-Warshall over the start gene and the bank
+    static void p433() {
+        for (int t = 0; t < 300; t++) {
+            String al = t % 2 == 0 ? "AC" : "ACGT"; String start = rs(8, al);
+            List<String> bank = new ArrayList<>(new LinkedHashSet<>());
+            String cur = start; for (int i = 0, m = ri(0, 6); i < m; i++) { char[] ch = cur.toCharArray(); ch[ri(0, 7)] = al.charAt(ri(0, al.length() - 1)); cur = new String(ch); if (!bank.contains(cur)) bank.add(cur); }
+            for (int i = 0, m = ri(0, 4); i < m; i++) { String w = rs(8, al); if (!bank.contains(w)) bank.add(w); }
+            String end = rb() && !bank.isEmpty() ? bank.get(ri(0, bank.size() - 1)) : rs(8, al);
+            if (end.equals(start)) continue;
+            List<String> ws = new ArrayList<>(); ws.add(start); for (String b : bank) if (!ws.contains(b)) ws.add(b);
+            int n = ws.size(), INF = 1 << 20; int[][] d = new int[n][n];
+            for (int i = 0; i < n; i++) for (int j = 0; j < n; j++) d[i][j] = i == j ? 0 : oneApart(ws.get(i), ws.get(j)) ? 1 : INF;
+            for (int m = 0; m < n; m++) for (int i = 0; i < n; i++) for (int j = 0; j < n; j++) d[i][j] = Math.min(d[i][j], d[i][m] + d[m][j]);
+            int e = bank.contains(end) ? ws.indexOf(end) : -1; int exp = e < 0 || d[0][e] >= INF ? -1 : d[0][e];
+            String[] b = bank.toArray(new String[0]);
+            same(exp, Layer7Problems.lc433MinimumGeneticMutation(start, end, b.clone()), start, end, b);
+        }
+    }
+
+    // 1458 Max Dot Product of Two Subsequences: every pair of equal-size non-empty place sets
+    static void p1458() {
+        for (int t = 0; t < 300; t++) {
+            int[] a = ia(ri(1, 7), -1000, 1000), b = ia(ri(1, 7), -1000, 1000); if (t % 3 == 0) { a = ia(a.length, -5, 5); b = ia(b.length, -5, 5); }
+            long best = Long.MIN_VALUE;
+            for (int x = 1; x < (1 << a.length); x++) for (int y = 1; y < (1 << b.length); y++) {
+                if (Integer.bitCount(x) != Integer.bitCount(y)) continue;
+                List<Integer> pa = new ArrayList<>(), pb = new ArrayList<>(); for (int i = 0; i < a.length; i++) if ((x >> i & 1) == 1) pa.add(a[i]); for (int i = 0; i < b.length; i++) if ((y >> i & 1) == 1) pb.add(b[i]);
+                long s = 0; for (int i = 0; i < pa.size(); i++) s += (long) pa.get(i) * pb.get(i); best = Math.max(best, s);
+            }
+            same(best, Layer7Problems.lc1458MaxDotProductOfTwoSubsequences(copy(a), copy(b)), a, b);
+        }
+    }
+
+    // 2088 Count Fertile Pyramids in a Land: every apex and every height of at least 2, both ways up
+    static void p2088() {
+        for (int t = 0; t < 300; t++) {
+            int R = ri(1, 7), C = ri(1, 7); int[][] g = grid(R, C, 0, 9); for (int[] row : g) for (int j = 0; j < C; j++) row[j] = row[j] < (t % 2 == 0 ? 2 : 5) ? 0 : 1;
+            int cnt = 0;
+            for (int r = 0; r < R; r++) for (int c = 0; c < C; c++) for (int dir = -1; dir <= 1; dir += 2) for (int h = 2; h <= R; h++) {
+                boolean ok = true;
+                for (int k = 0; k < h && ok; k++) { int row = r + dir * k; if (row < 0 || row >= R || c - k < 0 || c + k >= C) { ok = false; break; } for (int j = c - k; j <= c + k; j++) if (g[row][j] != 1) ok = false; }
+                if (ok) cnt++;
+            }
+            same(cnt, Layer7Problems.lc2088CountFertilePyramidsInALand(copy(g)), g);
+        }
+    }
+
+    // 2267 Check if There Is a Valid Parentheses String Path: every right-and-down path, checked as a bracket string
+    static boolean walk2267(char[][] g, int r, int c, int open) {
+        open += g[r][c] == '(' ? 1 : -1; if (open < 0) return false;
+        if (r == g.length - 1 && c == g[0].length - 1) return open == 0;
+        return (r + 1 < g.length && walk2267(g, r + 1, c, open)) || (c + 1 < g[0].length && walk2267(g, r, c + 1, open));
+    }
+    static void p2267() {
+        for (int t = 0; t < 400; t++) { char[][] g = cgrid(ri(1, 6), ri(1, 6), "()"); same(walk2267(g, 0, 0, 0), Layer7Problems.lc2267CheckIfThereIsAValidParenthesesStringPath(copy(g)), g); }
+    }
+
+    // 2290 Minimum Obstacle Removal to Reach Corner: Bellman-Ford rounds where entering an obstacle costs 1
+    static void p2290() {
+        for (int t = 0; t < 400; t++) {
+            int R = ri(1, 6), C = ri(1, 6); if (R * C < 2) C = 2; int[][] g = grid(R, C, 0, 1); g[0][0] = 0; g[R - 1][C - 1] = 0;
+            int[][] d = new int[R][C]; for (int[] row : d) Arrays.fill(row, 1 << 20); d[0][0] = 0;
+            for (boolean ch = true; ch; ) { ch = false; for (int r = 0; r < R; r++) for (int c = 0; c < C; c++) for (int[] m : new int[][]{{1, 0}, {-1, 0}, {0, 1}, {0, -1}}) {
+                int a = r + m[0], b = c + m[1]; if (a < 0 || b < 0 || a >= R || b >= C) continue; if (d[r][c] + g[a][b] < d[a][b]) { d[a][b] = d[r][c] + g[a][b]; ch = true; } } }
+            same(d[R - 1][C - 1], Layer7Problems.lc2290MinimumObstacleRemovalToReachCorner(copy(g)), g);
+        }
+    }
+
+    // 2642 Design Graph With Shortest Path Calculator: Floyd-Warshall recomputed for every question
+    static void p2642() {
+        for (int t = 0; t < 300; t++) {
+            int n = ri(1, 6); List<int[]> es = new ArrayList<>(); Set<Long> pairs = new HashSet<>();
+            for (int i = 0, m = ri(0, 2 * n); i < m; i++) { int u = ri(0, n - 1), v = ri(0, n - 1); if (u != v && pairs.add((long) u * 100 + v)) es.add(new int[]{u, v, ri(1, 20)}); }
+            int[][] edges = es.toArray(new int[0][]); List<int[]> steps = new ArrayList<>();
+            for (int i = 0, m = ri(1, 10); i < m; i++) { int u = ri(0, n - 1), v = ri(0, n - 1);
+                if (rb() && u != v && pairs.add((long) u * 100 + v)) steps.add(new int[]{0, u, v, ri(1, 20)}); else steps.add(new int[]{1, u, v}); }
+            List<Long> exp = new ArrayList<>(); List<int[]> all = new ArrayList<>(es);
+            for (int[] s : steps) {
+                if (s[0] == 0) { all.add(new int[]{s[1], s[2], s[3]}); continue; }
+                long INF = Long.MAX_VALUE / 4; long[][] d = new long[n][n]; for (long[] row : d) Arrays.fill(row, INF); for (int i = 0; i < n; i++) d[i][i] = 0;
+                for (int[] e : all) d[e[0]][e[1]] = Math.min(d[e[0]][e[1]], e[2]);
+                for (int m = 0; m < n; m++) for (int i = 0; i < n; i++) for (int j = 0; j < n; j++) d[i][j] = Math.min(d[i][j], d[i][m] + d[m][j]);
+                exp.add(d[s[1]][s[2]] >= INF ? -1L : d[s[1]][s[2]]);
+            }
+            int[][] st = steps.toArray(new int[0][]);
+            same(exp, Layer7Problems.lc2642DesignGraphWithShortestPathCalculator(n, copy(edges), copy(st)), n, edges, st);
+        }
+    }
+
+    // 2684 Maximum Number of Moves in a Grid: a depth-first walk from every cell of the first column
+    static int walk2684(int[][] g, int r, int c) {
+        int best = 0; if (c + 1 >= g[0].length) return 0;
+        for (int d = -1; d <= 1; d++) { int a = r + d; if (a >= 0 && a < g.length && g[a][c + 1] > g[r][c]) best = Math.max(best, 1 + walk2684(g, a, c + 1)); }
+        return best;
+    }
+    static void p2684() {
+        for (int t = 0; t < 400; t++) {
+            int[][] g = grid(ri(2, 6), ri(2, 7), 1, t % 2 == 0 ? 5 : 1000000); int best = 0;
+            for (int r = 0; r < g.length; r++) best = Math.max(best, walk2684(g, r, 0));
+            same(best, Layer7Problems.lc2684MaximumNumberOfMovesInAGrid(copy(g)), g);
+        }
+    }
+
+    // 3363 Find the Maximum Number of Fruits Collected: every move sequence of each child that ends at the corner in n-1 moves, cells counted once
+    static void paths3363(int n, int r, int c, int[][] mv, int left, List<Integer> path, List<List<Integer>> out) {
+        if (r < 0 || c < 0 || r >= n || c >= n) return; path.add(r * n + c);
+        if (left == 0) { if (r == n - 1 && c == n - 1) out.add(new ArrayList<>(path)); }
+        else for (int[] m : mv) paths3363(n, r + m[0], c + m[1], mv, left - 1, path, out);
+        path.remove(path.size() - 1);
+    }
+    static void p3363() {
+        for (int t = 0; t < 200; t++) {
+            int n = ri(2, 5); int[][] f = grid(n, n, 0, 1000);
+            List<List<Integer>> a = new ArrayList<>(), b = new ArrayList<>(), c = new ArrayList<>();
+            paths3363(n, 0, 0, new int[][]{{1, 1}, {1, 0}, {0, 1}}, n - 1, new ArrayList<>(), a);
+            paths3363(n, 0, n - 1, new int[][]{{1, -1}, {1, 0}, {1, 1}}, n - 1, new ArrayList<>(), b);
+            paths3363(n, n - 1, 0, new int[][]{{-1, 1}, {0, 1}, {1, 1}}, n - 1, new ArrayList<>(), c);
+            long best = 0;
+            for (List<Integer> x : a) for (List<Integer> y : b) for (List<Integer> z : c) {
+                Set<Integer> cells = new HashSet<>(x); cells.addAll(y); cells.addAll(z); long s = 0; for (int v : cells) s += f[v / n][v % n]; best = Math.max(best, s); }
+            same(best, Layer7Problems.lc3363FindTheMaximumNumberOfFruitsCollected(copy(f)), f);
+        }
+    }
+
+    // 3650 Minimum Cost Path with Edge Reversals: Bellman-Ford rounds over every edge forwards (cost w) and backwards (cost 2w)
+    static void p3650() {
+        for (int t = 0; t < 400; t++) {
+            int n = ri(2, 7); int[][] es = edges(n, ri(0, 2 * n), false); int[][] edges = new int[es.length][]; for (int i = 0; i < es.length; i++) edges[i] = new int[]{es[i][0], es[i][1], ri(1, 10)};
+            long INF = Long.MAX_VALUE / 4; long[] d = new long[n]; Arrays.fill(d, INF); d[0] = 0;
+            for (boolean ch = true; ch; ) { ch = false; for (int[] e : edges) {
+                if (d[e[0]] < INF && d[e[0]] + e[2] < d[e[1]]) { d[e[1]] = d[e[0]] + e[2]; ch = true; }
+                if (d[e[1]] < INF && d[e[1]] + 2L * e[2] < d[e[0]]) { d[e[0]] = d[e[1]] + 2L * e[2]; ch = true; } } }
+            same(d[n - 1] >= INF ? -1 : d[n - 1], Layer7Problems.lc3650MinimumCostPathWithEdgeReversals(n, copy(edges)), n, edges);
+        }
+    }
+
+    // 126 Word Ladder II: every simple chain by depth-first search, kept when as short as the shortest one
+    static void chains126(String w, String end, List<String> words, Set<String> used, LinkedList<String> path, List<List<String>> out) {
+        if (w.equals(end)) { out.add(new ArrayList<>(path)); return; }
+        for (String x : words) if (!used.contains(x) && oneApart(w, x)) { used.add(x); path.add(x); chains126(x, end, words, used, path, out); path.removeLast(); used.remove(x); }
+    }
+    static void p126() {
+        for (int t = 0; t < 300; t++) {
+            int L = ri(1, 3); String al = t % 2 == 0 ? "ab" : "abc";
+            String begin = rs(L, al); List<String> list = new ArrayList<>(new LinkedHashSet<>(Arrays.asList(rsa(ri(1, 9), L, L, al))));
+            String end = !list.isEmpty() && rb() ? list.get(ri(0, list.size() - 1)) : rs(L, al); if (end.equals(begin)) continue;
+            List<List<String>> all = new ArrayList<>();
+            if (list.contains(end)) { Set<String> used = new HashSet<>(); used.add(begin); LinkedList<String> path = new LinkedList<>(); path.add(begin); chains126(begin, end, list, used, path, all); }
+            int shortest = Integer.MAX_VALUE; for (List<String> c : all) shortest = Math.min(shortest, c.size());
+            List<List<String>> exp = new ArrayList<>(); for (List<String> c : all) if (c.size() == shortest) exp.add(c);
+            List<List<String>> got = Layer7Problems.lc126WordLadderII(begin, end, new ArrayList<>(list));
+            same(sortedStringLists(exp, false), got == null ? null : sortedStringLists(got, false), begin, end, list);
+        }
+    }
+
+    // 1301 Number of Paths with Max Score: every path from S to E moving up, left or diagonally
+    static long top1301, ways1301;
+    static void walk1301(List<String> b, int r, int c, long sum) {
+        if (r < 0 || c < 0) return; char ch = b.get(r).charAt(c); if (ch == 'X') return;
+        if (r == 0 && c == 0) { if (sum > top1301) { top1301 = sum; ways1301 = 1; } else if (sum == top1301) ways1301++; return; }
+        if (Character.isDigit(ch)) sum += ch - '0';
+        walk1301(b, r - 1, c, sum); walk1301(b, r, c - 1, sum); walk1301(b, r - 1, c - 1, sum);
+    }
+    static void p1301() {
+        for (int t = 0; t < 300; t++) {
+            int n = ri(2, 5); List<String> b = new ArrayList<>();
+            for (int i = 0; i < n; i++) { StringBuilder sb = new StringBuilder(); for (int j = 0; j < n; j++) sb.append(ri(0, 9) < 2 ? 'X' : (char) ('0' + ri(1, t % 2 == 0 ? 2 : 9))); b.add(sb.toString()); }
+            b.set(0, 'E' + b.get(0).substring(1)); b.set(n - 1, b.get(n - 1).substring(0, n - 1) + 'S');
+            top1301 = -1; ways1301 = 0; walk1301(b, n - 1, n - 1, 0);
+            int[] exp = top1301 < 0 ? new int[]{0, 0} : new int[]{(int) top1301, (int) (ways1301 % 1_000_000_007L)};
+            same(exp, Layer7Problems.lc1301NumberOfPathsWithMaxScore(new ArrayList<>(b)), b);
+        }
+    }
+
+    // 1594 Maximum Non Negative Product in a Matrix: every right-and-down path's product
+    static long best1594;
+    static void walk1594(int[][] g, int r, int c, long p) {
+        p *= g[r][c]; if (r == g.length - 1 && c == g[0].length - 1) { best1594 = Math.max(best1594, p); return; }
+        if (r + 1 < g.length) walk1594(g, r + 1, c, p); if (c + 1 < g[0].length) walk1594(g, r, c + 1, p);
+    }
+    static void p1594() {
+        for (int t = 0; t < 400; t++) {
+            int[][] g = grid(ri(1, 6), ri(1, 6), -4, 4); best1594 = Long.MIN_VALUE; walk1594(g, 0, 0, 1);
+            same(best1594 < 0 ? -1 : best1594 % 1_000_000_007L, Layer7Problems.lc1594MaximumNonNegativeProductInAMatrix(copy(g)), g);
+        }
+    }
+
+    // 1617 Count Subtrees With Max Distance Between Cities: every set of cities, checked for being connected, measured by all-pairs search
+    static void p1617() {
+        for (int t = 0; t < 300; t++) {
+            int n = ri(2, 8); int[][] te = treeEdges(n); int[] lab = perm(n); int[][] edges = new int[te.length][];
+            for (int i = 0; i < te.length; i++) edges[i] = new int[]{lab[te[i][0]] + 1, lab[te[i][1]] + 1};
+            int[] exp = new int[n - 1];
+            for (int mask = 1; mask < (1 << n); mask++) {
+                if (Integer.bitCount(mask) < 2) continue; int[][] d = new int[n][n]; for (int[] row : d) Arrays.fill(row, 1 << 20);
+                for (int v = 0; v < n; v++) d[v][v] = 0;
+                for (int[] e : edges) { int a = e[0] - 1, b = e[1] - 1; if ((mask >> a & 1) == 1 && (mask >> b & 1) == 1) d[a][b] = d[b][a] = 1; }
+                for (int m = 0; m < n; m++) if ((mask >> m & 1) == 1) for (int i = 0; i < n; i++) for (int j = 0; j < n; j++) d[i][j] = Math.min(d[i][j], d[i][m] + d[m][j]);
+                int far = 0; boolean conn = true;
+                for (int i = 0; i < n; i++) for (int j = 0; j < n; j++) if ((mask >> i & 1) == 1 && (mask >> j & 1) == 1) { if (d[i][j] >= 1 << 20) conn = false; else far = Math.max(far, d[i][j]); }
+                if (conn) exp[far - 1]++;
+            }
+            same(exp, Layer7Problems.lc1617CountSubtreesWithMaxDistanceBetweenCities(n, copy(edges)), n, edges);
+        }
+    }
+
+    // random connected weighted graph on nodes base..base+n-1 with distinct pairs
+    static int[][] connected(int n, int base, int extra, int maxW) {
+        List<int[]> es = new ArrayList<>(); Set<Long> pairs = new HashSet<>();
+        for (int i = 1; i < n; i++) { int u = ri(0, i - 1); pairs.add((long) u * 100 + i); es.add(new int[]{u + base, i + base, ri(1, maxW)}); }
+        for (int i = 0; i < extra; i++) { int u = ri(0, n - 1), v = ri(0, n - 1); if (u == v) continue; if (pairs.add((long) Math.min(u, v) * 100 + Math.max(u, v))) es.add(new int[]{u + base, v + base, ri(1, maxW)}); }
+        return es.toArray(new int[0][]);
+    }
+    static long[][] floyd(int n, int[][] es, boolean directed) {
+        long INF = Long.MAX_VALUE / 4; long[][] d = new long[n][n]; for (long[] row : d) Arrays.fill(row, INF); for (int i = 0; i < n; i++) d[i][i] = 0;
+        for (int[] e : es) { d[e[0]][e[1]] = Math.min(d[e[0]][e[1]], e[2]); if (!directed) d[e[1]][e[0]] = Math.min(d[e[1]][e[0]], e[2]); }
+        for (int m = 0; m < n; m++) for (int i = 0; i < n; i++) for (int j = 0; j < n; j++) d[i][j] = Math.min(d[i][j], d[i][m] + d[m][j]);
+        return d;
+    }
+
+    // 1786 Number of Restricted Paths: Floyd-Warshall distances to n, then every path that keeps getting strictly closer
+    static long count1786(int v, int n, List<List<Integer>> adj, long[] dist) { if (v == n) return 1; long s = 0; for (int w : adj.get(v)) if (dist[w] < dist[v]) s += count1786(w, n, adj, dist); return s; }
+    static void p1786() {
+        for (int t = 0; t < 300; t++) {
+            int n = ri(1, 7); int[][] edges = connected(n, 1, ri(0, 2 * n), t % 2 == 0 ? 2 : 6);
+            long[][] d = floyd(n + 1, edges, false); long[] dist = new long[n + 1]; for (int v = 1; v <= n; v++) dist[v] = d[v][n];
+            List<List<Integer>> adj = new ArrayList<>(); for (int i = 0; i <= n; i++) adj.add(new ArrayList<>()); for (int[] e : edges) { adj.get(e[0]).add(e[1]); adj.get(e[1]).add(e[0]); }
+            same(count1786(1, n, adj, dist) % 1_000_000_007L, Layer7Problems.lc1786NumberOfRestrictedPathsFromFirstToLastNode(n, copy(edges)), n, edges);
+        }
+    }
+
+    // 1976 Number of Ways to Arrive at Destination: every simple path from 0 to n-1, counted when its length is the shortest
+    static long len1976, cnt1976;
+    static void walk1976(int v, int n, List<List<int[]>> adj, long len, boolean[] used) {
+        if (len > len1976) return;
+        if (v == n - 1) { if (len < len1976) { len1976 = len; cnt1976 = 1; } else cnt1976++; return; }
+        used[v] = true; for (int[] e : adj.get(v)) if (!used[e[0]]) walk1976(e[0], n, adj, len + e[1], used); used[v] = false;
+    }
+    static void p1976() {
+        for (int t = 0; t < 300; t++) {
+            int n = ri(1, 7); int[][] roads = connected(n, 0, ri(0, 2 * n), t % 2 == 0 ? 2 : 5);
+            List<List<int[]>> adj = new ArrayList<>(); for (int i = 0; i < n; i++) adj.add(new ArrayList<>()); for (int[] e : roads) { adj.get(e[0]).add(new int[]{e[1], e[2]}); adj.get(e[1]).add(new int[]{e[0], e[2]}); }
+            len1976 = Long.MAX_VALUE; cnt1976 = 0; walk1976(0, n, adj, 0, new boolean[n]);
+            same(cnt1976 % 1_000_000_007L, Layer7Problems.lc1976NumberOfWaysToArriveAtDestination(n, copy(roads)), n, roads);
+        }
+    }
+
+    // 2203 Minimum Weighted Subgraph With the Required Paths: every set of edges, kept when both sources reach the destination
+    static void p2203() {
+        for (int t = 0; t < 300; t++) {
+            int n = ri(3, 5); int[][] es = edges(n, ri(1, 10), false); int[][] edges = new int[es.length][]; for (int i = 0; i < es.length; i++) edges[i] = new int[]{es[i][0], es[i][1], ri(1, 10)};
+            int[] who = perm(n); int s1 = who[0], s2 = who[1], dest = who[2]; long best = Long.MAX_VALUE;
+            for (int mask = 0; mask < (1 << edges.length); mask++) {
+                long w = 0; List<int[]> kept = new ArrayList<>(); for (int i = 0; i < edges.length; i++) if ((mask >> i & 1) == 1) { kept.add(edges[i]); w += edges[i][2]; }
+                if (w >= best) continue; long[][] d = floyd(n, kept.toArray(new int[0][]), true);
+                if (d[s1][dest] < Long.MAX_VALUE / 4 && d[s2][dest] < Long.MAX_VALUE / 4) best = w;
+            }
+            same(best == Long.MAX_VALUE ? -1 : best, Layer7Problems.lc2203MinimumWeightedSubgraphWithTheRequiredPaths(n, copy(edges), s1, s2, dest), n, edges, s1, s2, dest);
+        }
+    }
+
+    // 2646 Minimize the Total Price of the Trips: every set of non-neighbouring nodes to halve, each trip priced along its tree path
+    static void p2646() {
+        for (int t = 0; t < 300; t++) {
+            int n = ri(1, 8); int[][] edges = treeEdges(n); int[] price = new int[n]; for (int i = 0; i < n; i++) price[i] = 2 * ri(1, t % 2 == 0 ? 3 : 500);
+            int[][] trips = new int[ri(1, 6)][]; for (int i = 0; i < trips.length; i++) trips[i] = new int[]{ri(0, n - 1), ri(0, n - 1)};
+            long[][] d = floyd(n, Arrays.stream(edges).map(e -> new int[]{e[0], e[1], 1}).toArray(int[][]::new), false);
+            List<List<Integer>> paths = new ArrayList<>();
+            for (int[] tr : trips) { List<Integer> p = new ArrayList<>(); for (int v = 0; v < n; v++) if (d[tr[0]][v] + d[v][tr[1]] == d[tr[0]][tr[1]]) p.add(v); paths.add(p); }
+            long best = Long.MAX_VALUE;
+            for (int mask = 0; mask < (1 << n); mask++) {
+                boolean ok = true; for (int[] e : edges) if ((mask >> e[0] & 1) == 1 && (mask >> e[1] & 1) == 1) ok = false; if (!ok) continue;
+                long s = 0; for (List<Integer> p : paths) for (int v : p) s += (mask >> v & 1) == 1 ? price[v] / 2 : price[v]; best = Math.min(best, s);
+            }
+            same(best, Layer7Problems.lc2646MinimizeTheTotalPriceOfTheTrips(n, copy(edges), copy(price), copy(trips)), n, edges, price, trips);
+        }
+    }
+
+    // 3123 Find Edges in Shortest Paths: every simple path from 0 to n-1 over edge numbers; the edges of the shortest ones are marked
+    static long len3123; static List<List<Integer>> best3123;
+    static void walk3123(int v, int n, int[][] es, long len, boolean[] used, LinkedList<Integer> path) {
+        if (len > len3123) return;
+        if (v == n - 1) { if (len < len3123) { len3123 = len; best3123.clear(); } best3123.add(new ArrayList<>(path)); return; }
+        used[v] = true;
+        for (int i = 0; i < es.length; i++) for (int s = 0; s < 2; s++) if (es[i][s] == v && !used[es[i][1 - s]]) { path.add(i); walk3123(es[i][1 - s], n, es, len + es[i][2], used, path); path.removeLast(); }
+        used[v] = false;
+    }
+    static void p3123() {
+        for (int t = 0; t < 300; t++) {
+            int n = ri(2, 6); int[][] es = edges(n, ri(1, 9), false); int[][] edges = new int[es.length][]; for (int i = 0; i < es.length; i++) edges[i] = new int[]{es[i][0], es[i][1], ri(1, t % 2 == 0 ? 2 : 6)};
+            len3123 = Long.MAX_VALUE; best3123 = new ArrayList<>(); walk3123(0, n, edges, 0, new boolean[n], new LinkedList<>());
+            boolean[] exp = new boolean[edges.length]; for (List<Integer> p : best3123) for (int i : p) exp[i] = true;
+            same(exp, Layer7Problems.lc3123FindEdgesInShortestPaths(n, copy(edges)), n, edges);
+        }
+    }
+
+    // 3377 Digit Operations to Make Two Integers Equal: Bellman-Ford rounds over every non-prime number of the width, primes found by trial division
+    static boolean isPrime(int x) { if (x < 2) return false; for (int d = 2; d * d <= x; d++) if (x % d == 0) return false; return true; }
+    static void p3377() {
+        for (int t = 0; t < 300; t++) {
+            int width = t < 150 ? 1 : 2, lo = width == 1 ? 1 : 10, hi = width == 1 ? 9 : 99, limit = width == 1 ? 10 : 100;
+            int n = ri(lo, hi), m = ri(lo, hi); long exp;
+            if (isPrime(n) || isPrime(m)) exp = -1;
+            else {
+                long INF = Long.MAX_VALUE / 4; long[] d = new long[limit]; Arrays.fill(d, INF); d[n] = n;
+                for (boolean ch = true; ch; ) { ch = false; for (int x = 0; x < limit; x++) if (d[x] < INF) for (int p = 1; p < limit; p *= 10) for (int s = -1; s <= 1; s += 2) {
+                    int dig = x / p % 10 + s; if (dig < 0 || dig > 9) continue; int y = x + s * p; if (isPrime(y)) continue; if (d[x] + y < d[y]) { d[y] = d[x] + y; ch = true; } } }
+                exp = d[m] >= INF ? -1 : d[m];
+            }
+            same(exp, Layer7Problems.lc3377DigitOperationsToMakeTwoIntegersEqual(n, m), n, m);
+        }
+    }
+
+    // 3651 Minimum Cost Path with Teleportations: Bellman-Ford rounds over (cell, jumps used), steps right or down pay the cell entered, a jump to any cell of no larger value is free
+    static void p3651() {
+        for (int t = 0; t < 300; t++) {
+            int R = ri(1, 4), C = ri(1, 4); int[][] g = grid(R, C, 0, t % 2 == 0 ? 3 : 30); int k = ri(0, 3); int N = R * C;
+            long INF = Long.MAX_VALUE / 4; long[][] d = new long[N][k + 1]; for (long[] row : d) Arrays.fill(row, INF); d[0][0] = 0;
+            for (boolean ch = true; ch; ) { ch = false;
+                for (int v = 0; v < N; v++) for (int u = 0; u <= k; u++) { if (d[v][u] >= INF) continue; int r = v / C, c = v % C;
+                    if (r + 1 < R && d[v][u] + g[r + 1][c] < d[v + C][u]) { d[v + C][u] = d[v][u] + g[r + 1][c]; ch = true; }
+                    if (c + 1 < C && d[v][u] + g[r][c + 1] < d[v + 1][u]) { d[v + 1][u] = d[v][u] + g[r][c + 1]; ch = true; }
+                    if (u < k) for (int w = 0; w < N; w++) if (g[w / C][w % C] <= g[r][c] && d[v][u] < d[w][u + 1]) { d[w][u + 1] = d[v][u]; ch = true; } } }
+            long exp = INF; for (int u = 0; u <= k; u++) exp = Math.min(exp, d[N - 1][u]);
+            same(exp, Layer7Problems.lc3651MinimumCostPathWithTeleportations(copy(g), k), g, k);
+        }
+    }
+
     // ==== END PROBLEMS
 }

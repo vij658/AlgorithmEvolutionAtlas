@@ -1,4 +1,4 @@
-<!-- V3 · 2026-12-21 21:58 CST -->
+<!-- V4 · 2026-12-21 22:17 CST -->
 # B-thread-coordination · Locks and turn-taking between threads
 
 Layer 1 · level 3 · lenses: rel, perf · keep or derive: KEEP
@@ -27,13 +27,13 @@ A worker pool (B-worker-pool) runs many threads on one machine, and they share m
 
 **Logic** (holds on any cloud, whatever the vendor). Shared state plus more than one writer needs an agreed order; a lock is the cheapest way to agree when all the writers live on one machine.
 
-**Fact** (AWS, dated). F721: Lambda adds up to 1,000 execution environments every 10 seconds for each function in each Region, which the guide equates to 10,000 more requests per second every 10 seconds, refilled gradually and not saved up. It keeps scaling until the account concurrency quota; requests beyond what the function can reach are throttled with a 429 error. Reserved concurrency caps what one function may take.
+**Fact** (AWS, dated). F433: In Lambda, concurrency means requests in flight at the same moment, and Lambda starts a separate execution environment for each concurrent request. An environment that has finished a request can serve later requests for the same function without running its initialization again. F432: In the Lambda Managed Instances model for Node.js, one worker thread handles several requests at the same time, and they share the same handler object and global state. The guide tells developers to make their code safe for concurrent requests: avoid mutable global state, or keep it per request. A synchronous handler lets a worker thread take only one request at a time.
 
 **Story** `[label: documented]` `[src: src-dijkstra-ewd123]`. Dijkstra's notes on cooperating sequential processes showed that mutual exclusion built from shared variables alone is intricate and that busy waiting wastes the machine. He introduced the semaphore, whose P operation waits while the value is zero (F506), and used semaphores to let a producer and a consumer share a bounded buffer (F507).
 
 ## On AWS
 
-Pointers only: AWS Lambda (look up how it runs invocations side by side before adding threads inside one) and Amazon CloudWatch (where a rising wait time shows a lock that has become the bottleneck).
+Pointers only: AWS Lambda (an ordinary function gets a separate environment for each concurrent request, F433; the Managed Instances model puts several requests into one worker, F432, and that is where the rules of this block apply) and Amazon CloudWatch (where a rising wait time shows a lock that has become the bottleneck).
 
 ## In numbers
 

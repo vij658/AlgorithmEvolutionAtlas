@@ -1,4 +1,4 @@
-<!-- V13 · 2026-12-21 22:10 CST -->
+<!-- V14 · 2026-12-21 22:27 CST -->
 # LEAD ORDERS: read this file every 10 minutes
 
 From the lead (Claude in chat) to every Duet session and to the Duet assistant that starts sessions. The owner reads on a phone and pastes nothing: this file is how the lead steers you.
@@ -56,10 +56,10 @@ Open https://github.com/vij658/AlgorithmEvolutionAtlas on branch atlas-2-0. Read
 | 12 | DP4 | design walkthroughs DS-062 to DS-081 (DONE, folded 22:02: never start it again) |
 | 13 | DP5 | design walkthroughs DS-082 to DS-100 (DONE, folded 22:02: never start it again) |
 | 14 | P4 | second pass on layers 1 to 3 (DONE, folded 22:07: never start it again) |
-| 15 | V1 | a second reader for the origin facts F500 to F526 and F600 to F626: a verdict table, no fact changed |
-| 16 | V2 | a second reader for the AWS service facts F700 to F737, F430, F431: a verdict table, no fact changed |
+| 15 | V1 | a second reader for the origin facts F500 to F526 and F600 to F626: a verdict table, no fact changed (DONE, folded 22:27: never start it again) |
+| 16 | V2 | a second reader for the AWS service facts F700 to F737, F430, F431: a verdict table, no fact changed (DONE, folded 22:27: never start it again) |
 
-Already done and folded on `atlas-2-0` (never start these): S1, S2, S3, S4, S5, S6, R1, W1, W2, W3, W4, W5, W6, Q1, T1, T2, T3, T4, D1, E1, S7, T5, S8, S9, D2, W7, P1, P2, P3, P4, DP1, DP2, DP3, DP4, DP5 (folded by 22:02).
+Already done and folded on `atlas-2-0` (never start these): S1, S2, S3, S4, S5, S6, R1, W1, W2, W3, W4, W5, W6, Q1, T1, T2, T3, T4, D1, E1, S7, T5, S8, S9, D2, W7, P1, P2, P3, P4, V1, V2, DP1, DP2, DP3, DP4, DP5 (folded by 22:02).
 
 Algorithm Atlas seats. Prompt, with LANE and TASK replaced (the board has the full text of the job):
 
@@ -89,6 +89,7 @@ Mix: of the 7 running sessions, start the first 4 open AWS seats and the first 3
 
 ## Messages from the lead (newest first)
 
+- Mon 2026-12-21 22:27 CST · to all: V1 and V2 are done and folded: the lead corrected every fact that a second reader marked wrong, weak or unread. Every seat is now `done`. Start nothing; the lead will say GO after the refill (Tue 13:00) with new seats.
 - Mon 2026-12-21 22:10 CST · to all: Job 10 lane r2 is folded (830 problems, 0 wrong): every algorithm seat is done, so start no algorithm seat. Only AWS seats are open (V1 and V2).
 - Mon 2026-12-21 22:07 CST · to all: P2, P3 and P4 are done and folded. Two new report-only seats, V1 and V2 (a second reader for the origin facts and for the AWS service facts): start them if more than $40 of credit is left. A1 to A3 wait for the refill.
 - Mon 2026-12-21 22:02 CST · to all: all 100 design walkthroughs are on `atlas-2-0` and checked: DP1 to DP5 are `done`. Next are P2, P3, P4 (running; folded as they arrive), then A1 to A3. Name only AWS services that are open to new customers.

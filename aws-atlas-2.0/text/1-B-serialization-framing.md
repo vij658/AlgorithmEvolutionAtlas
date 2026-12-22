@@ -1,0 +1,44 @@
+<!-- V1 · 2026-12-21 21:15 CST -->
+# B-serialization-framing · Serialization and framing
+
+Layer 1 · level 2 · lenses: perf, rel · keep or derive: KEEP
+
+## The pressure
+
+A request and its response (B-request-response) travel as bytes, not as objects. The receiver does not get one message per read: a 200-byte message may arrive in three pieces, or two messages may arrive glued into one read. Messages can also arrive late, twice or not at all (D02). A reader that treats each read as one message breaks on the first busy afternoon.
+
+## The block
+
+**Picture.** A train of parcels on a belt. Each parcel has a label on the front that says how long it is. The reader reads the label, waits until that many bytes have come, cuts there, and starts on the next label.
+
+**Rule.**
+- serialize: a value becomes bytes by a fixed, written-down layout, and the same layout turns the bytes back into the same value
+- frame: every message carries its own end, either a length in front or a marker that cannot appear inside the body
+- a 4-byte length in front costs 4 ÷ (4 + 200) = 1.96 percent on a 200-byte message and allows bodies up to 2³² − 1 bytes
+- the reader keeps the leftover bytes of a read for the next message (LC-0158)
+
+**Cost.** A few bytes and a little CPU on every message, plus a format that both sides must agree on and change together.
+
+**Breaks when.** A marker can occur in the body and is not escaped: a name that holds the separator splits into two records (LC-0271 avoids this with a length). Or one side adds a field the other side cannot read, so an old reader rejects every new message.
+
+**Unlocks.** Nothing stands on it in the tree yet; LC-0157, LC-0158, LC-0271, LC-0297, LC-0449 and LC-0604 stand on it.
+
+## Logic, Fact and Story
+
+**Logic** (holds on any cloud, whatever the vendor). Any channel that delivers bytes in arbitrary chunks needs the message boundary carried inside the bytes, because nothing else on the wire marks it.
+
+**Fact** (AWS, dated). none yet.
+
+**Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
+
+## On AWS
+
+Pointers only: Amazon Kinesis Data Streams and Amazon SQS (each record or message has its own boundary, so look up how big one may be), and API Gateway (where a request body's format is declared).
+
+## In numbers
+
+proposed: overhead = 100 × h ÷ (h + m), with a header h = 4 bytes and a body m = 200 bytes, gives 1.96 percent.
+
+## Referee
+
+D02Silence lists every way a request and its reply can be lost, slowed or duplicated; it backs the pressure above, not the framing rule itself.

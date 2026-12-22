@@ -1,4 +1,4 @@
-<!-- V56 · 2026-12-22 13:16 CST -->
+<!-- V57 · 2026-12-22 13:19 CST -->
 # Notes from the lead
 
 The lead (the supervising Claude session) writes here. Duet reads it; Duet never edits it.
@@ -437,3 +437,8 @@ Nine helper agents worked for six minutes in their own worktrees. Kept: four Roa
 - `aws-atlas-2.0/duet/lead-tools/ch2-figures.py` V1: `python3 -I duet/lead-tools/ch2-figures.py text/rung-AR-NN.md` (or `--all`) inside `aws-atlas-2.0`. It lists every number on the page that is not in the model (header and code of `referee/ArLadder.java`, `DESIGN-CH2.md`, `data/rungs.csv`, drills DR-3xx, the other rung pages, the facts the page cites), counts percent/fraction rewrites as scaled and lists unit changes (x1000) so that a slip of unit shows. It also lists the figures of the rung's row in `rungs.csv` (breaks_at and the numbers in limit) that the page never mentions, and cited facts that are missing or not ok.
 - On the two pages that exist: AR-00 has 45 figures (44 in the model, one unit change: 1,376 ms written as 1.376 s); AR-01 has 26 (24 in the model, 2 scaled), nothing to check. On a damaged copy of AR-01 it found the invented 777 and the changed 183,892 and the missing 43.8. A figure it lists is either derived by the page (check the derivation by hand) or invented (cut it); the tool changes no file and always exits 0.
 - Use it in the fold routine (hand-off section 5.6) before reading a rung page whole; it does not replace the read (flow, the first sentence, the picture, the Facts).
+
+## 2026-12-22 13:19: hand-off V6
+
+- `aws-atlas-2.0/duet/LEAD-HANDOFF_2026-12-22_V6.md` replaces V5 as a whole (V5 stays for the record): state 36 block referees and 52 referee classes (none failing), six block candidates left with a note on which of them mostly repeat the general referees (B-multi-az-service has no word room: 697 of 700 by `d.words`), the new lead tool `ch2-figures.py` in the fold routine (section 5.6, step 2), the ideas list without the finished tool, the `breaks_at` chart waiting on the C seats (only six rungs have a number), edition V38 lacks the versioned-store change, HEAD 1c95da7 when written, Duet credit refilled at 13:00 and no seat had pushed at 13:15.
+- Found while planning the fan-out referee: a plain 1/rank follower law cannot hold both a mean of 200 followers and one account of ten million (the account would need more followers than there are users), so a hybrid-threshold referee needs a distribution that fits its population; nothing was written for it yet.

@@ -1,4 +1,4 @@
-# V19 · 2026-12-21 22:33 CST
+# V20 · 2026-12-21 22:34 CST
 source_id,kind,title,by,year,url,checked,as_of
 src-az-whitepaper,aws-official,AWS Fault Isolation Boundaries whitepaper: Availability Zones,AWS,,https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/availability-zones.html,yes,2026-12-15
 src-fault-iso-cp,aws-official,AWS Fault Isolation Boundaries whitepaper: Control planes and data planes,AWS,,https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/control-planes-and-data-planes.html,yes,2026-12-17
@@ -153,3 +153,9 @@ src-scatter-gather-pg,aws-official,AWS Prescriptive Guidance: scatter-gather pat
 src-fis-what-is,aws-official,AWS Fault Injection Service User Guide: what is AWS FIS,AWS,,https://docs.aws.amazon.com/fis/latest/userguide/what-is.html,yes,2026-12-21
 src-s3-prefixes,aws-official,S3 User Guide: organizing objects using prefixes,AWS,,https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-prefixes.html,yes,2026-12-21
 src-cfn-drift,aws-official,CloudFormation User Guide: detect unmanaged configuration changes (drift),AWS,,https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-stack-drift.html,yes,2026-12-21
+src-cw-alarm-evaluation,aws-official,CloudWatch User Guide: how alarm state is evaluated,AWS,,https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/alarm-evaluation.html,yes,2026-12-21
+src-lambda-sqs,aws-official,Lambda Developer Guide: using Lambda with Amazon SQS,AWS,,https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.html,yes,2026-12-21
+src-cw-slo,aws-official,CloudWatch User Guide: service level objectives in Application Signals,AWS,,https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-ServiceLevelObjectives.html,yes,2026-12-21
+src-elasticache-use-cases,aws-official,ElastiCache User Guide: common use cases,AWS,,https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/elasticache-use-cases.html,yes,2026-12-21
+src-ddb-constraints,aws-official,DynamoDB Developer Guide: constraints,AWS,,https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Constraints.html,yes,2026-12-21
+src-fsx-dedup,aws-official,FSx for Windows File Server User Guide: data deduplication,AWS,,https://docs.aws.amazon.com/fsx/latest/WindowsGuide/using-data-dedup.html,yes,2026-12-21

@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-21 21:59 CST -->
+<!-- V3 · 2026-12-21 22:34 CST -->
 # B-slo-error-budget · Objectives and error budget
 
 Layer 8 · level 2 · lenses: ops, rel · keep or derive: KEEP
@@ -27,7 +27,7 @@ With the three signals in hand there is now a number for how the service is doin
 
 **Logic** (holds on any cloud, whatever the vendor). A budget is a way to price change. If failure has a fixed allowance, then each risky change can be compared with what is left, instead of with a feeling.
 
-**Fact** (AWS, dated). none yet.
+**Fact** (AWS, dated). F456: In CloudWatch Application Signals an SLO is a target for a service operation, measured by an SLI: a key metric paired with a threshold, such as 200 ms of latency. The attainment goal is the share of periods or requests that must meet the threshold in each interval, from hours to a year, calendar or rolling. The error budget is the breaching time, or number of bad requests, that the goal still allows; alarms can watch the burn rate, how fast it is used up.
 
 **Story** `[label: documented]` `[src: src-sre-embracing-risk]`. The Google SRE book argues that full reliability is the wrong target, since past some point it slows features and raises cost (F537). Product sets an objective, a neutral monitor measures it, and the gap is the quarter's error budget; releases pause once failures spend it (F538).
 

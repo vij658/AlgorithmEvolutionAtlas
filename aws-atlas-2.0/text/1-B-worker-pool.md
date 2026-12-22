@@ -1,4 +1,4 @@
-<!-- V4 · 2026-12-21 21:14 CST -->
+<!-- V5 · 2026-12-21 22:34 CST -->
 # B-worker-pool · Worker pool
 
 Layer 1 · level 2 · lenses: perf · keep or derive: DERIVE
@@ -26,7 +26,7 @@ Requests arrive at 2,000 a second and each one holds a worker for 0.2 s. If ever
 
 **Logic** (holds on any cloud, whatever the vendor). For any stable system the average number inside equals the arrival rate times the average time inside, so the pool size is derived, not guessed. The referee runs that rule on thousands of random arrival patterns.
 
-**Fact** (AWS, dated). none yet.
+**Fact** (AWS, dated). F455: Lambda reads an SQS queue through an event source mapping that polls the queue and invokes the function once per batch, by default with up to 10 messages, and deletes the batch when the function succeeds. When a batch fails, its messages stay hidden for the queue's visibility timeout and then reappear, so the function must cope with duplicates. A function can report which items of a batch failed, so the rest are not retried.
 
 **Story** `[label: documented]` `[src: src-little-1961]`. In 1961 John Little proved that the average number of items in a system equals the arrival rate times the average time each one stays, whatever the pattern of arrivals or the number of servers (F316). A worker pool is that rule read the other way: choose the crew from the rate and the time.
 

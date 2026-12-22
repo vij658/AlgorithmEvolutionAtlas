@@ -1,4 +1,4 @@
-<!-- V4 · 2026-12-21 21:59 CST -->
+<!-- V5 · 2026-12-21 22:34 CST -->
 # B-time-window · Time windows
 
 Layer 5 · level 2 · lenses: perf · keep or derive: DERIVE
@@ -27,7 +27,7 @@ Count the orders per minute. By whose clock? The time an event happened is stamp
 
 **Logic** (holds on any cloud, whatever the vendor). You cannot know that you have seen every event up to a time. Windows trade lateness of the answer against completeness of it, and the allowance is the dial.
 
-**Fact** (AWS, dated). none yet.
+**Fact** (AWS, dated). F454: A CloudWatch alarm builds each data point over a period and examines the latest N data points; it enters ALARM when at least M of them breach the threshold, not necessarily in a row, which makes an M-out-of-N alarm. For periods of a minute or longer it is evaluated every minute over a sliding window. Its states are OK, ALARM and INSUFFICIENT_DATA, the last when data is missing or too thin. High-resolution alarms can use periods of 10, 20 or 30 seconds and are evaluated every 10 seconds.
 
 **Story** `[label: documented]` `[src: src-flink-windows-2015]`. A December 2015 post on the Apache Flink site explains that a sensor stream never ends, so no final sum exists, and a rolling sum hides change over time. Windows cut it into finite groups: tumbling ones that do not overlap, sliding ones that do, and ones of a fixed count (F620).
 

@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-21 21:58 CST -->
+<!-- V3 · 2026-12-21 22:34 CST -->
 # B-content-dedup · Content-addressed storage
 
 Layer 1 · level 2 · lenses: cost, perf · keep or derive: KEEP
@@ -28,7 +28,7 @@ A file sync service (DS-010) has a million users, and each of them keeps the sam
 
 **Logic** (holds on any cloud, whatever the vendor). If the name is computed from the bytes, equal bytes cannot get two names, so "store once" needs no search and no coordination between writers: they agree without talking.
 
-**Fact** (AWS, dated). none yet.
+**Fact** (AWS, dated). F459: Data Deduplication in Amazon FSx for Windows File Server finds duplicated portions of a dataset and stores each only once; compression is on by default afterwards. It runs as a background process that keeps scanning and optimizing the file system, transparent to users. The guide reports typical savings of 50 to 60 percent for general file shares, 30 to 50 percent for user documents and 70 to 80 percent for software development data, and warns that the jobs use file server resources.
 
 **Story** `[label: documented]` `[src: src-venti-2002, src-lbfs-2001, src-progit-objects]`. In 2002 Venti, from Bell Labs, named each archived block by its SHA-1 fingerprint, so a block stored twice took no extra space (F600). In 2001 LBFS indexed file chunks by hash at both ends and never sent a chunk the other side already held (F603). Git keys each object by a hash of its content (F605).
 

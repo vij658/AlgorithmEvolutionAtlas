@@ -1,4 +1,4 @@
-<!-- V3 · 2026-12-21 22:24 CST -->
+<!-- V4 · 2026-12-21 22:34 CST -->
 # B-ranked-index · Ranked index
 
 Layer 3 · level 3 · lenses: perf · keep or derive: KEEP
@@ -27,7 +27,7 @@ A game has 10,000,000 players and shows the top 10 after every match. A record s
 
 **Logic** (holds on any cloud, whatever the vendor). Order costs a little on every write so that reads by rank cost almost nothing. When reads by rank are rare, sorting on demand is cheaper.
 
-**Fact** (AWS, dated). none yet.
+**Fact** (AWS, dated). F457: The ElastiCache guide says Valkey and Redis OSS sorted sets keep each element unique and in order: every added element is re-ranked at once and placed in its numeric position, so the leaderboard's work moves from the application to the cluster. Its example adds players with ZADD, which overwrites a score if the player exists, lists them from the highest score with ZREVRANGEBYSCORE, and finds a rank with ZREVRANK, which counts from zero.
 
 **Story** `[label: documented]` `[src: src-skip-lists-pugh]`. Pugh's skip list answers a problem with search trees: plain binary trees do badly on some insertion orders, and balanced trees avoid that only by rearranging themselves on every insert and delete. A skip list is a sorted linked list whose nodes get a random number of forward pointers, so randomness keeps the expected search cost logarithmic with simpler code (F513).
 

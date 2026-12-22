@@ -1,4 +1,4 @@
-# V1 · 2026-12-21 18:11 CST
+# V2 · 2026-12-21 18:45 CST
 source_id,kind,title,by,year,url,checked,as_of
 src-az-whitepaper,aws-official,AWS Fault Isolation Boundaries whitepaper: Availability Zones,AWS,,https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/availability-zones.html,yes,2026-12-15
 src-fault-iso-cp,aws-official,AWS Fault Isolation Boundaries whitepaper: Control planes and data planes,AWS,,https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/control-planes-and-data-planes.html,yes,2026-12-17
@@ -11,48 +11,53 @@ src-wa-pillars,aws-official,Well-Architected Framework: the pillars,AWS,,https:/
 src-saa-c03-guide,aws-official,AWS Certified Solutions Architect Associate (SAA-C03) exam guide,AWS,,https://docs.aws.amazon.com/pdfs/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03.pdf,yes,2026-12-21
 src-aws-pes,aws-official,AWS post-event summaries,AWS,,https://aws.amazon.com/premiumsupport/technology/pes/,yes,2026-12-21
 src-builders-library,aws-official,Amazon Builders' Library (list page),AWS,,https://builder.aws.com/learn/topics/builders-library,yes,2026-12-11
-src-dynamo-2007,paper,Dynamo: Amazon's Highly Available Key-value Store,DeCandia et al.,2007,,no,
-src-lamport-1978,paper,"Time, Clocks, and the Ordering of Events in a Distributed System",Lamport,1978,,no,
-src-paxos-simple,paper,Paxos Made Simple,Lamport,2001,,no,
-src-raft-2014,paper,In Search of an Understandable Consensus Algorithm,Ongaro and Ousterhout,2014,,no,
+src-iam-denyallow,aws-official,IAM User Guide: how enforcement code decides allow or deny,AWS,,https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic_policy-eval-denyallow.html,yes,2026-12-21
+src-quotas-intro,aws-official,Service Quotas User Guide: what is Service Quotas,AWS,,https://docs.aws.amazon.com/servicequotas/latest/userguide/intro.html,yes,2026-12-21
+src-ec2-throttling,aws-official,EC2 Developer Guide: request throttling for the EC2 API,AWS,,https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-throttling.html,yes,2026-12-21
+src-lambda-quotas,aws-official,Lambda Developer Guide: Lambda quotas,AWS,,https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html,yes,2026-12-21
+src-pricing-principles,aws-official,How AWS Pricing Works whitepaper: key principles,AWS,,https://docs.aws.amazon.com/whitepapers/latest/how-aws-pricing-works/key-principles.html,yes,2026-12-21
+src-dynamo-2007,paper,Dynamo: Amazon's Highly Available Key-value Store,DeCandia et al.,2007,https://dx.doi.org/10.1145/1294261.1294281,no,
+src-lamport-1978,paper,"Time, Clocks, and the Ordering of Events in a Distributed System",Lamport,1978,https://www.microsoft.com/en-us/research/publication/time-clocks-ordering-events-distributed-system,no,
+src-paxos-simple,paper,Paxos Made Simple,Lamport,2001,https://www.microsoft.com/research/publication/paxos-made-simple,no,
+src-raft-2014,paper,In Search of an Understandable Consensus Algorithm,Ongaro and Ousterhout,2014,https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro,no,
 src-karger-1997,paper,Consistent Hashing and Random Trees,Karger et al.,1997,,no,
-src-tail-at-scale,paper,The Tail at Scale,Dean and Barroso,2013,,no,
-src-flp-1985,paper,Impossibility of Distributed Consensus with One Faulty Process,Fischer Lynch Paterson,1985,,no,
-src-gilbert-lynch,paper,Brewer's Conjecture and the Feasibility of Consistent Available Partition-Tolerant Web Services,Gilbert and Lynch,2002,,no,
+src-tail-at-scale,paper,The Tail at Scale,Dean and Barroso,2013,https://research.google/pubs/pub40801/,no,
+src-flp-1985,paper,Impossibility of Distributed Consensus with One Faulty Process,Fischer Lynch Paterson,1985,https://groups.csail.mit.edu/tds/papers/Lynch/jacm85.pdf,no,
+src-gilbert-lynch,paper,Brewer's Conjecture and the Feasibility of Consistent Available Partition-Tolerant Web Services,Gilbert and Lynch,2002,https://www.comp.nus.edu.sg/~gilbert/pubs/BrewersConjecture-SigAct.pdf,no,
 src-little-1961,paper,A Proof for the Queuing Formula L = lambda W,Little,1961,,no,
-src-sagas-1987,paper,Sagas,Garcia-Molina and Salem,1987,,no,
+src-sagas-1987,paper,Sagas,Garcia-Molina and Salem,1987,https://www.cs.princeton.edu/research/techreps/598,no,
 src-aurora-2017,paper,Amazon Aurora: Design Considerations for High Throughput Cloud-Native Relational Databases,Verbitski et al.,2017,,no,
-src-dynamodb-2022,paper,Amazon DynamoDB: A Scalable Predictably Performant and Fully Managed NoSQL Database Service,Elhemali et al.,2022,,no,
-src-bloom-1970,paper,Space/Time Trade-offs in Hash Coding with Allowable Errors,Bloom,1970,,no,
+src-dynamodb-2022,paper,Amazon DynamoDB: A Scalable Predictably Performant and Fully Managed NoSQL Database Service,Elhemali et al.,2022,https://www.usenix.org/conference/atc22/presentation/elhemali,no,
+src-bloom-1970,paper,Space/Time Trade-offs in Hash Coding with Allowable Errors,Bloom,1970,https://cacm.acm.org/research/space-time-trade-offs-in-hash-coding-with-allowable-errors,no,
 src-metastable-2021,paper,Metastable Failures in Distributed Systems,Bronson et al.,2021,,no,
-src-formal-methods,paper,How Amazon Web Services Uses Formal Methods,Newcombe et al.,2015,,no,
-bl-01,aws-official,Fairness in multi-tenant systems,AWS,,https://builder.aws.com/content/3Eupj3d2bo4fEvlzYbICMZNhQ3B/fairness-in-multi-tenant-systems,listed,2026-12-11
-bl-02,aws-official,Resilience lessons from the lunch rush,AWS,,https://builder.aws.com/content/3Ev17ZWA9QX88MmoaULAKevIR8H/resilience-lessons-from-the-lunch-rush,listed,2026-12-11
-bl-03,aws-official,Using dependency isolation to contain concurrency overload,AWS,,https://builder.aws.com/content/3EuxuD6bWtQ6gEp9FaKQfd3Z2AM/using-dependency-isolation-to-contain-concurrency-overload,listed,2026-12-11
-bl-04,aws-official,My CI/CD pipeline is my release captain,AWS,,https://builder.aws.com/content/3Ev3XnnYuuBhlgnywbbVFzwibm1/my-cicd-pipeline-is-my-release-captain,listed,2026-12-11
-bl-05,aws-official,Going faster with continuous delivery,AWS,,https://builder.aws.com/content/3F08Mhh186qOa4VhG19egs06NJa/going-faster-with-continuous-delivery,listed,2026-12-11
-bl-06,aws-official,"Reliability, constant work, and a good cup of coffee",AWS,,https://builder.aws.com/content/3F05oqNtNUWxHJ5r6L6I2HrH4rI/reliability-constant-work-and-a-good-cup-of-coffee,listed,2026-12-11
+src-formal-methods,paper,How Amazon Web Services Uses Formal Methods,Newcombe et al.,2015,https://cacm.acm.org/magazines/2015/4/184701-how-amazon-web-services-uses-formal-methods/fulltext,no,
+bl-01,aws-official,Fairness in multi-tenant systems,AWS,,https://builder.aws.com/content/3Eupj3d2bo4fEvlzYbICMZNhQ3B/fairness-in-multi-tenant-systems,yes,2026-12-21
+bl-02,aws-official,Resilience lessons from the lunch rush,AWS,,https://builder.aws.com/content/3Ev17ZWA9QX88MmoaULAKevIR8H/resilience-lessons-from-the-lunch-rush,yes,2026-12-21
+bl-03,aws-official,Using dependency isolation to contain concurrency overload,AWS,,https://builder.aws.com/content/3EuxuD6bWtQ6gEp9FaKQfd3Z2AM/using-dependency-isolation-to-contain-concurrency-overload,yes,2026-12-21
+bl-04,aws-official,My CI/CD pipeline is my release captain,AWS,,https://builder.aws.com/content/3Ev3XnnYuuBhlgnywbbVFzwibm1/my-cicd-pipeline-is-my-release-captain,yes,2026-12-21
+bl-05,aws-official,Going faster with continuous delivery,AWS,,https://builder.aws.com/content/3F08Mhh186qOa4VhG19egs06NJa/going-faster-with-continuous-delivery,yes,2026-12-21
+bl-06,aws-official,"Reliability, constant work, and a good cup of coffee",AWS,,https://builder.aws.com/content/3F05oqNtNUWxHJ5r6L6I2HrH4rI/reliability-constant-work-and-a-good-cup-of-coffee,yes,2026-12-21
 bl-07,aws-official,Amazon's approach to failing successfully,AWS,,https://builder.aws.com/content/3F05J4fjklUZCE7kjuIp6LaTacl/amazons-approach-to-failing-successfully,listed,2026-12-11
 bl-08,aws-official,Amazon's approach to building resilient services,AWS,,https://builder.aws.com/content/3Ev4sNuZLsnpwl9CZAOOO8hkZyf/amazons-approach-to-building-resilient-services,listed,2026-12-11
-bl-09,aws-official,Workload isolation using shuffle-sharding,AWS,,https://builder.aws.com/content/3F06NpJ8YeoIGP8VHTw4n81pFn8/workload-isolation-using-shuffle-sharding,listed,2026-12-11
-bl-10,aws-official,Minimizing correlated failures in distributed systems,AWS,,https://builder.aws.com/content/3Ev2H7t3l2eZa9xBXiZcAjz12JK/minimizing-correlated-failures-in-distributed-systems,listed,2026-12-11
+bl-09,aws-official,Workload isolation using shuffle-sharding,AWS,,https://builder.aws.com/content/3F06NpJ8YeoIGP8VHTw4n81pFn8/workload-isolation-using-shuffle-sharding,yes,2026-12-21
+bl-10,aws-official,Minimizing correlated failures in distributed systems,AWS,,https://builder.aws.com/content/3Ev2H7t3l2eZa9xBXiZcAjz12JK/minimizing-correlated-failures-in-distributed-systems,yes,2026-12-21
 bl-11,aws-official,Beyond five 9s: Lessons from our highest available data planes,AWS,,https://builder.aws.com/content/3F073j4jJOsSRTDlQM3eiZxkFLm/beyond-five-9s-lessons-from-our-highest-available-data-planes,listed,2026-12-11
-bl-12,aws-official,"Timeouts, retries, and backoff with jitter",AWS,,https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter,listed,2026-12-11
-bl-13,aws-official,Making retries safe with idempotent APIs,AWS,,https://builder.aws.com/content/3Ev0BENTyBr0XxzRk5FDZzgNYos/making-retries-safe-with-idempotent-apis,listed,2026-12-11
-bl-14,aws-official,Avoiding fallback in distributed systems,AWS,,https://builder.aws.com/content/3EuS9Sakq7L3VLQIF3qzfMfke1Y/avoiding-fallback-in-distributed-systems,listed,2026-12-11
+bl-12,aws-official,"Timeouts, retries, and backoff with jitter",AWS,,https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter,yes,2026-12-21
+bl-13,aws-official,Making retries safe with idempotent APIs,AWS,,https://builder.aws.com/content/3Ev0BENTyBr0XxzRk5FDZzgNYos/making-retries-safe-with-idempotent-apis,yes,2026-12-21
+bl-14,aws-official,Avoiding fallback in distributed systems,AWS,,https://builder.aws.com/content/3EuS9Sakq7L3VLQIF3qzfMfke1Y/avoiding-fallback-in-distributed-systems,yes,2026-12-21
 bl-15,aws-official,Architecting and operating resilient serverless systems at scale,AWS,,https://builder.aws.com/content/3Ev4bbEHBC5KvyYC6IcNazUXJmk/architecting-and-operating-resilient-serverless-systems-at-scale,listed,2026-12-11
-bl-16,aws-official,Using load shedding to avoid overload,AWS,,https://builder.aws.com/content/3Eun1EEyX6p2e3VYNyRLSJzLuMV/using-load-shedding-to-avoid-overload,listed,2026-12-11
-bl-17,aws-official,Avoiding insurmountable queue backlogs,AWS,,https://builder.aws.com/content/3EuRcgkTP1MI0c7zM8W6HL3WIqA/avoiding-insurmountable-queue-backlogs,listed,2026-12-11
-bl-18,aws-official,Avoiding overload in distributed systems by putting the smaller service in control,AWS,,https://builder.aws.com/content/3EukISjbJAGNdrxjKaN6RG0wlHG/avoiding-overload-in-distributed-systems-by-putting-the-smaller-service-in-control,listed,2026-12-11
-bl-19,aws-official,Ensuring rollback safety during deployments,AWS,,https://builder.aws.com/content/3F04j2yRAAMBuPSPs50xwXZqg01/ensuring-rollback-safety-during-deployments,listed,2026-12-11
+bl-16,aws-official,Using load shedding to avoid overload,AWS,,https://builder.aws.com/content/3Eun1EEyX6p2e3VYNyRLSJzLuMV/using-load-shedding-to-avoid-overload,yes,2026-12-21
+bl-17,aws-official,Avoiding insurmountable queue backlogs,AWS,,https://builder.aws.com/content/3EuRcgkTP1MI0c7zM8W6HL3WIqA/avoiding-insurmountable-queue-backlogs,yes,2026-12-21
+bl-18,aws-official,Avoiding overload in distributed systems by putting the smaller service in control,AWS,,https://builder.aws.com/content/3EukISjbJAGNdrxjKaN6RG0wlHG/avoiding-overload-in-distributed-systems-by-putting-the-smaller-service-in-control,yes,2026-12-21
+bl-19,aws-official,Ensuring rollback safety during deployments,AWS,,https://builder.aws.com/content/3F04j2yRAAMBuPSPs50xwXZqg01/ensuring-rollback-safety-during-deployments,yes,2026-12-21
 bl-20,aws-official,Amazon's approach to high-availability deployment,AWS,,https://builder.aws.com/content/3F087SyGBr7uIRtrGQDJC6trKA8/amazons-approach-to-high-availability-deployment,listed,2026-12-11
-bl-21,aws-official,"Automating safe, hands-off deployments",AWS,,https://builder.aws.com/content/3ErTKQOTKc5NIw031UePBPxTQ6I/automating-safe-hands-off-deployments,listed,2026-12-11
+bl-21,aws-official,"Automating safe, hands-off deployments",AWS,,https://builder.aws.com/content/3ErTKQOTKc5NIw031UePBPxTQ6I/automating-safe-hands-off-deployments,yes,2026-12-21
 bl-22,aws-official,Hands-off: Automating continuous delivery pipelines at Amazon,AWS,,https://builder.aws.com/content/3Ev3Nho3q1Cs04EZUVB1ckhNJWL/hands-off-automating-continuous-delivery-pipelines-at-amazon,listed,2026-12-11
 bl-23,aws-official,Amazon's approach to automated software and systems testing,AWS,,https://builder.aws.com/content/3F07fTC9nQCkhqCTP5vIzgyOcIH/amazons-approach-to-automated-software-and-systems-testing,listed,2026-12-11
 bl-24,aws-official,Amazon's approach to security during development,AWS,,https://builder.aws.com/content/3F07JXrYkwtKDhPgoUbI0UAA0Zf/amazons-approach-to-security-during-development,listed,2026-12-11
-bl-25,aws-official,Instrumenting distributed systems for operational visibility,AWS,,https://builder.aws.com/content/3EuxPBdIiiUhB5IK47p3O3fxhy7/instrumenting-distributed-systems-for-operational-visibility,listed,2026-12-11
-bl-26,aws-official,Building dashboards for operational visibility,AWS,,https://builder.aws.com/content/3Ev2iw3R3ahQOM8BT4OUR0WP51z/building-dashboards-for-operational-visibility,listed,2026-12-11
-bl-27,aws-official,Implementing health checks,AWS,,https://builder.aws.com/content/3Ev53O39izHCtWLzp4XU6t8PC1O/implementing-health-checks,listed,2026-12-11
+bl-25,aws-official,Instrumenting distributed systems for operational visibility,AWS,,https://builder.aws.com/content/3EuxPBdIiiUhB5IK47p3O3fxhy7/instrumenting-distributed-systems-for-operational-visibility,yes,2026-12-21
+bl-26,aws-official,Building dashboards for operational visibility,AWS,,https://builder.aws.com/content/3Ev2iw3R3ahQOM8BT4OUR0WP51z/building-dashboards-for-operational-visibility,yes,2026-12-21
+bl-27,aws-official,Implementing health checks,AWS,,https://builder.aws.com/content/3Ev53O39izHCtWLzp4XU6t8PC1O/implementing-health-checks,yes,2026-12-21
 bl-28,aws-official,Operational Excellence at Amazon,AWS,,https://builder.aws.com/content/3Ev4irLmkHOBR3BhODX2vuE0Syf/operational-excellence-at-amazon,listed,2026-12-11
-bl-29,aws-official,Challenges with distributed systems,AWS,,https://builder.aws.com/content/3F08f7GPFiZMCgXD8gny6OjxR0Z/challenges-with-distributed-systems,listed,2026-12-11
-bl-30,aws-official,Leader Election in Distributed Systems,AWS,,https://builder.aws.com/content/3Ev0vH0hfkcUizISUWYTvHibtcp/leader-election-in-distributed-systems,listed,2026-12-11
+bl-29,aws-official,Challenges with distributed systems,AWS,,https://builder.aws.com/content/3F08f7GPFiZMCgXD8gny6OjxR0Z/challenges-with-distributed-systems,yes,2026-12-21
+bl-30,aws-official,Leader Election in Distributed Systems,AWS,,https://builder.aws.com/content/3Ev0vH0hfkcUizISUWYTvHibtcp/leader-election-in-distributed-systems,yes,2026-12-21

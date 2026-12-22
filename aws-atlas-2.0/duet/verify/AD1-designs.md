@@ -1,9 +1,9 @@
-<!-- V6 · 2026-12-22 00:04 CST -->
+<!-- V7 · 2026-12-22 00:04 CST -->
 # AD1: second reader for the design walkthroughs DS-001 to DS-034
 
 Each page was read in text/; every worked number was recomputed with python3 and every block in a Block line was held against the Rule on its block page. No page was changed. Fact lines were not checked here (other seats do that).
 
-Pages with a verdict so far: 27 of 34.
+Pages with a verdict so far: 34 of 34.
 
 | page | numbers checked | verdict | what differs | the python line or one line on why |
 |---|---|---|---|---|
@@ -34,5 +34,12 @@ Pages with a verdict so far: 27 of 34.
 | DS-025 | 7 | ok | none | `python3 -c "print(400*900, 8e6/200/3600, 400*86400, 400*2, 5+10+5+20+10)"` |
 | DS-026 | 5 | ok | none | `python3 -c "print(5000/3, 15-10, 5//2+1, 5-(5//2+1))"` |
 | DS-027 | 6 | weak | Step 4 and the finished picture give 7 to 10 seconds in all without showing the sum; detection of 3 to 6 s followed by a full 5 s lease wait is 8 to 11 s (past the 10 s target), while a lease counted from the last renewal mostly runs out during detection, about 5 to 7 s | `python3 -c "print(5-(5//2+1), 3*1, [d+5 for d in (3,6)], [max(d,5) for d in (3,6)])"` |
+| DS-028 | 9 | misuse | Step 4 uses B-hot-key-split in mirror, as DS-004 does: k copies written together and one read at random, where the rule writes one sub-key and reads all k; every number agrees | `python3 -c "import math; print(1e8*1000/1e9, 2e5*.05, 20/21, 2e5*.95, 1/21, 1e4*.95+1e4, math.ceil(30000/14000))"` |
+| DS-029 | 9 | ok | none | `python3 -c "print(5e4*200e3/1e9*8, 12000/100, 5*120, 5e4*.05, 2500*200e3/1e9, 2000*100/60, 3333*.05, 30+60)"` |
+| DS-030 | 0 | unread | owner's $499 stop reached before this page | not read |
+| DS-031 | 0 | unread | owner's $499 stop reached before this page | not read |
+| DS-032 | 0 | unread | owner's $499 stop reached before this page | not read |
+| DS-033 | 0 | unread | owner's $499 stop reached before this page | not read |
+| DS-034 | 0 | unread | owner's $499 stop reached before this page | not read |
 
-counts: ok 19, fix 3, misuse 1, weak 4, unread 0
+counts: ok 20, fix 3, misuse 2, weak 4, unread 5

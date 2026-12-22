@@ -1,4 +1,4 @@
-# V3 · 2026-12-21 18:28 CST
+# V4 · 2026-12-21 18:59 CST
 """AWS Atlas command line. Run from inside aws-atlas-2.0 with: python3 -I tools/awsatlas.py COMMAND
 
   check            validate every data file (must print CHECK PASSED)
@@ -236,7 +236,7 @@ def cmd_finish(key):
     print('FINISHED  job %s, branch %s, pushed' % (key, cur))
     print('CHECK     CHECK PASSED')
     print('REPORT    %sduet/reports/%s' % (pre, rep.name))
-    print('NEXT      stop; the lead folds this branch')
+    print('NEXT      if the job card is not fully done, run start %s again and carry on; if it is, follow the standing orders in AGENTS.md' % key)
     return 0
 
 

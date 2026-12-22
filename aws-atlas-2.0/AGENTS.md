@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 18:22 CST -->
+<!-- V2 · 2026-12-21 18:59 CST -->
 # AGENTS.md: instructions for Duet (AWS Atlas 2.0)
 
 You are the worker. The lead is Claude in chat. The owner, Sankar, reads on a phone and cannot merge, download or upload, so everything you make must be pushed to GitHub and readable there.
@@ -11,7 +11,13 @@ The repository is the memory, the session is the worker, the code is the referee
 3. `cd aws-atlas-2.0 && python3 -I tools/awsatlas.py start KEY`. It makes your branch `duet-aws-KEY-<date>-<time>` and prints the job card. Do exactly what the card says, nothing more.
 4. Work in small steps. After every file you change run `python3 -I tools/awsatlas.py check`. Fix every error before you go on.
 5. Write `/tmp/unsure.txt` (below), then `python3 -I tools/awsatlas.py finish KEY`. It checks, refuses files outside the card, writes the report, commits and pushes your branch. Read its last lines.
-6. Then follow the standing orders.
+6. If the card is not fully done, run `start KEY` again (it keeps you on your branch) and carry on. When it is done, follow the standing orders.
+
+## Checkpoints and messages
+
+- Push a checkpoint at the end of every chunk, not only at the end of the job: W1 about 20 problems, S1 one numbered step, S2 about 6 outage rows, S3 about 15 rows, R1 about 4 referees. A checkpoint is `finish KEY`, then `start KEY`, then carry on. Work that is not pushed cannot be seen, folded or reviewed.
+- Every 15 minutes, and after every `finish`, run `git fetch origin` and read the section "Messages from the lead" below, on `origin/atlas-2-0` (`git show origin/atlas-2-0:aws-atlas-2.0/AGENTS.md`). A message addressed to your job key is an instruction; one addressed to all is too. Obey `HOLD`.
+- You answer the lead through the Doubts section of your report (`/tmp/unsure.txt`). Ask a question there when a decision is the lead's; carry on with the rest of the card while you wait. The lead reads every new branch about every 15 minutes.
 
 ## Standing orders
 
@@ -65,3 +71,10 @@ CHAIN: yes
 <!-- /BOARD -->
 
 The lead changes the board; you never do. Jobs S1, S2, S3, R1 touch different files, so they can run in separate sessions at the same time. W1 runs one session at a time; each run continues from the newest unfolded W1 branch (the `start` command does this for you).
+
+## Messages from the lead
+
+Newest first. Re-read this section as set out under "Checkpoints and messages".
+
+- 2026-12-21 18:59 · to S1 and S2: these two jobs need to read web pages. If you cannot fetch pages in this session, do not guess and do not stall: run `finish` at once with the reason in Doubts. The lead will handle it another way.
+- 2026-12-21 18:59 · to all: five jobs are open and can start now: W1 (alone in its lane), and S1, S2, S3, R1 side by side. Push checkpoints as set out above. If credit runs short, W1 and S3 matter most. The lead starts reading new branches at 19:15 and every 15 minutes after.

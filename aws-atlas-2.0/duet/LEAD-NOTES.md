@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-21 18:29 CST -->
+<!-- V3 · 2026-12-21 19:00 CST -->
 # Lead notes
 
 Written by the lead (Claude in chat) for the lead's next session and for the owner. Duet does not edit this file.
@@ -25,3 +25,12 @@ All five jobs can start at once: S1, S2, S3 and R1 touch different files, and W1
 
 - Push the private material to a private repository, or keep it local?
 - Which cloud study track comes first when time is short: the associate exam tasks, or the designs?
+
+## The 15-minute check (the lead's routine)
+
+1. `git fetch origin`, then list `origin/duet-aws-*` branches by commit date.
+2. For each branch with news since the last check: read the newest report in `duet/reports/` on it (Doubts first), look at `git diff --stat origin/atlas-2-0...origin/BRANCH`, and run `python3 -I tools/awsatlas.py check` on it in a throwaway worktree.
+3. Spot-check a few rows against the card's rules: own words, a source for every Fact, no forced placements, no copied prompts.
+4. Fold a branch only when its check passes and its Doubts need no decision: `git merge --no-ff origin/BRANCH`, `check`, push `atlas-2-0`. Answer Doubts as a message at the top of the section "Messages from the lead" in `AGENTS.md`, and update the board.
+5. Tell the owner in one or two lines what changed; nothing more when nothing did.
+6. Schedule the next check 15 minutes later until all five jobs are folded or the owner says stop. A job with no push for 45 minutes after its prompt is reported to the owner.

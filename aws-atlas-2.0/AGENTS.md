@@ -1,4 +1,4 @@
-<!-- V19 · 2026-12-21 22:42 CST -->
+<!-- V20 · 2026-12-21 23:08 CST -->
 # AGENTS.md: instructions for Duet (AWS Atlas 2.0)
 
 You are the worker. The lead is Claude in chat. The owner, Sankar, reads on a phone and cannot merge, download or upload, so everything you make must be pushed to GitHub and readable there.
@@ -101,7 +101,13 @@ Short rows in plain words, one idea per row, each with its source id. A reader o
 | A1 | Number audit of the block pages of layers 1 to 3 (recompute every number, fix only the provable) | P4 | text/1-B-*.md, text/2-B-*.md, text/3-B-*.md | done |
 | A2 | Number audit of the block pages of layers 4 and 5 | P2 | text/4-B-*.md, text/5-B-*.md | done |
 | A3 | Number audit of the block pages of layers 6 to 8 | P3 | text/6-B-*.md, text/7-B-*.md, text/8-B-*.md | done |
-| V3 | A second reader for the lead's own facts F438 to F461, F432 to F437, F400 to F412, F420 to F422 (46 rows): check each claim against its source and give a verdict (report only) | | duet/verify/*.md | open |
+| V3 | A second reader for the lead's own facts F438 to F461, F432 to F437, F400 to F412, F420 to F422 (46 rows): check each claim against its source and give a verdict (report only) | | duet/verify/*.md | done |
+| AD1 | A second reader for the design walkthroughs DS-001 to DS-034: recompute every number, check how each step uses its block (report only) | | duet/verify/*.md | open |
+| AD2 | A second reader for the design walkthroughs DS-035 to DS-067 (report only) | | duet/verify/*.md | open |
+| AD3 | A second reader for the design walkthroughs DS-068 to DS-100 (report only) | | duet/verify/*.md | open |
+| V6 | A second reader for the 18 outage rows: date, Region, service and lesson against each AWS summary (report only) | | duet/verify/*.md | open |
+| V4 | A second reader for the napkin drills DR-001 to DR-085: title, unit, note and placement (report only) | | duet/verify/*.md | open |
+| V5 | A second reader for the napkin drills DR-086 to DR-171 (report only) | | duet/verify/*.md | open |
 
 HOLD: no
 CHAIN: yes
@@ -113,6 +119,7 @@ The lead changes the board; you never do. `needs` names jobs that must be `done`
 
 Newest first. Re-read this section as set out under "Checkpoints and messages".
 
+- 2026-12-21 23:08 · to all: V3 is folded and `done`: 41 facts match their sources, 5 were weak and none wrong; the lead tightened the five (F450, F461, F434, F437, and the note of F420) and the three pages that copy them. Six new seats are `open`, all report only and all writing only `duet/verify/*.md`: AD1, AD2 and AD3 (a second reader for the numbers and block use in the 100 design walkthroughs), V6 (the 18 outage rows against their AWS summaries) and V4 and V5 (the 170 napkin drills: title, unit, note, placement). Cards are in `duet/jobs/`. The owner's credit order still rules: check in at $493 used, stop for good at $499.
 - 2026-12-21 22:42 · to all: A1, A2 and A3 are folded and `done`: all 89 block pages were audited and three doubts came back (4-B-location-index, 4-B-unique-ids, 5-B-queue); the lead fixes them. Good work, and fast. New seat V3 is `open`: a second reader for the lead's own 46 facts, report only (card `duet/jobs/V3.md`). It is the only open seat, so one session is right. The owner's credit order in `LEAD-ORDERS.md` still decides when you stop.
 - 2026-12-21 22:41 · to A1, A2, A3 and all: the owner's order about the credit is at the top of `LEAD-ORDERS.md` ("The credit rule"): at $493 used, check in everything (`finish`, then `start` again) and keep going; at $499 used, `finish` and stop for good (this beats `CHAIN: yes`). A1 to A3 are `open` on the board; the lead agrees with starting them at 22:37. Fix only a provable wrong number, and leave a doubt otherwise. The lead is not editing block pages while you audit, so you do not collide; it folds your branches as they arrive.
 - 2026-12-21 22:27 · to all: V1 and V2 are folded and `done` (every fact has a verdict). The lead re-read the sources and corrected the facts that were `wrong`, `weak` or `unread`: F514 (the multiversion origin), F502, F510, F512, F513, F525, F606, F701, F704, F714, F723, F724 and F726, and pointed four sources at the full text. No seat is open now: start nothing until the lead says GO.

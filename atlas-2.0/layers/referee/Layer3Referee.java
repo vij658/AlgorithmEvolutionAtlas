@@ -3517,5 +3517,192 @@ public class Layer3Referee {
         }
     }
 
+    // ---- chunk 14: 25 problems, Layer3Problems.java from line 3735 (problem 3686) to problem 617
+    // 3686 Number of Stable Subsequences: every non-empty subsequence, checked for three same-parity neighbours
+    static void p3686() {
+        for (int t = 0; t < 300; t++) {
+            int[] a = ia(ri(1, 13), 1, 9); long e = 0;
+            for (int m = 1; m < (1 << a.length); m++) { int r = 0, lastP = -1; boolean ok = true; for (int i = 0; i < a.length; i++) if ((m >> i & 1) == 1) { int p = a[i] % 2; r = p == lastP ? r + 1 : 1; lastP = p; if (r >= 3) ok = false; } if (ok) e++; }
+            same(e % 1000000007L, Layer3Problems.lc3686NumberOfStableSubsequences(copy(a)), a);
+        }
+    }
+
+    // 3692 Majority Frequency Characters: group the letters by count with a map; the biggest group, the higher count on a tie (letters in any order)
+    static void p3692() {
+        for (int t = 0; t < 400; t++) {
+            String s = rs(ri(1, 20), "abcde"); Map<Character, Integer> c = new HashMap<>(); for (char x : s.toCharArray()) c.merge(x, 1, Integer::sum);
+            Map<Integer, List<Character>> g = new HashMap<>(); for (Map.Entry<Character, Integer> x : c.entrySet()) g.computeIfAbsent(x.getValue(), k -> new ArrayList<>()).add(x.getKey());
+            int best = -1; for (int k : g.keySet()) if (best < 0 || g.get(k).size() > g.get(best).size() || (g.get(k).size() == g.get(best).size() && k > best)) best = k;
+            List<Character> e = new ArrayList<>(g.get(best)); Collections.sort(e); StringBuilder sb = new StringBuilder(); for (char x : e) sb.append(x);
+            char[] got = Layer3Problems.lc3692MajorityFrequencyCharacters(s).toCharArray(); Arrays.sort(got);
+            same(sb.toString(), new String(got), s);
+        }
+    }
+
+    // 3699 Number of ZigZag Arrays I: every array of values from l to r, kept when the steps go strictly up and down in turn
+    static long zig3699(int n, int l, int r, int prev, int dir, int len) { if (len == n) return 1; long c = 0; for (int v = l; v <= r; v++) { if (len == 0) c += zig3699(n, l, r, v, 0, 1); else if (v != prev) { int d = v > prev ? 1 : -1; if (dir == 0 || d == -dir) c += zig3699(n, l, r, v, d, len + 1); } } return c; }
+    static void p3699() { for (int t = 0; t < 200; t++) { int n = ri(1, 7), l = ri(1, 10), r = l + ri(0, 4); same(zig3699(n, l, r, 0, 0, 0) % 1000000007L, Layer3Problems.lc3699NumberOfZigzagArraysI(n, l, r), n, l, r); } }
+
+    // 3702 Longest Subsequence With Non-Zero Bitwise XOR: every subsequence
+    static void p3702() { for (int t = 0; t < 400; t++) { int[] a = ia(ri(1, 12), 0, t % 2 == 0 ? 3 : 1); int e = 0; for (int m = 1; m < (1 << a.length); m++) { int x = 0; for (int i = 0; i < a.length; i++) if ((m >> i & 1) == 1) x ^= a[i]; if (x != 0) e = Math.max(e, Integer.bitCount(m)); } same(e, Layer3Problems.lc3702LongestSubsequenceWithNonZeroBitwiseXor(copy(a)), a); } }
+
+    // 3703 Remove K-Balanced Substrings: take out the leftmost k opens then k closes until none is left
+    static void p3703() {
+        for (int t = 0; t < 500; t++) {
+            String s = rs(ri(1, 20), "()"); int k = ri(1, 3); String pat = "(".repeat(k) + ")".repeat(k), r = s;
+            while (r.contains(pat)) { int i = r.indexOf(pat); r = r.substring(0, i) + r.substring(i + 2 * k); }
+            same(r, Layer3Problems.lc3703RemoveKBalancedSubstrings(s, k), s, k);
+        }
+    }
+
+    // 3712 Sum of Elements With Frequency Divisible by K: count each value by scanning
+    static void p3712() { for (int t = 0; t < 500; t++) { int[] a = ia(ri(1, 20), 1, 6); int k = ri(1, 4); long e = 0; for (int x : a) { int c = 0; for (int y : a) if (y == x) c++; if (c % k == 0) e += x; } same(e, Layer3Problems.lc3712SumOfElementsWithFrequencyDivisibleByK(copy(a), k), a, k); } }
+
+    // 3713 Longest Balanced Substring I: every stretch counted with a map
+    static void p3713() {
+        for (int t = 0; t < 300; t++) {
+            String s = rs(ri(1, 20), t % 2 == 0 ? "ab" : "abc"); long e = 0;
+            for (int i = 0; i < s.length(); i++) for (int j = i + 1; j <= s.length(); j++) { Map<Character, Integer> c = new HashMap<>(); for (char x : s.substring(i, j).toCharArray()) c.merge(x, 1, Integer::sum); if (new HashSet<>(c.values()).size() == 1) e = Math.max(e, j - i); }
+            same(e, Layer3Problems.lc3713LongestBalancedSubstringI(s), s);
+        }
+    }
+
+    // 3746 Minimum String Length After Balanced Removals: a search over every removal of a stretch with as many a's as b's
+    static void p3746() {
+        for (int t = 0; t < 200; t++) {
+            String s = rs(ri(1, 10), "ab"); Set<String> seen = new HashSet<>(); ArrayDeque<String> q = new ArrayDeque<>(); q.add(s); seen.add(s); int e = s.length();
+            while (!q.isEmpty()) { String x = q.poll(); e = Math.min(e, x.length()); for (int i = 0; i < x.length(); i++) { int d = 0; for (int j = i; j < x.length(); j++) { d += x.charAt(j) == 'a' ? 1 : -1; if (d == 0) { String y = x.substring(0, i) + x.substring(j + 1); if (seen.add(y)) q.add(y); } } } }
+            same(e, Layer3Problems.lc3746MinimumStringLengthAfterBalancedRemovals(s), s);
+        }
+    }
+
+    // 116 Populating Next Right Pointers in Each Node: the levels of a perfect tree, each read left to right as a chain
+    static void p116() {
+        for (int t = 0; t < 200; t++) {
+            int h = ri(0, 6); int n = (1 << h) - 1; Integer[] lv = new Integer[n]; for (int i = 0; i < n; i++) lv[i] = ri(-1000, 1000); Layer2.TreeNode r = n == 0 ? null : Layer2.tree(lv);
+            List<List<Integer>> e = new ArrayList<>(); lv102(r, 0, e); List<List<Integer>> got = new ArrayList<>(); for (Layer1.ListNode c : Layer3Problems.lc116PopulatingNextRightPointersInEachNode(copyTree(r))) got.add(list(vals(c)));
+            same(e, got, levels(r));
+        }
+    }
+
+    // 117 Populating Next Right Pointers in Each Node II: the levels of any tree, each read as a chain
+    static void p117() {
+        for (int t = 0; t < 400; t++) {
+            Layer2.TreeNode r = rtree(ri(0, 25), -100, 100); List<List<Integer>> e = new ArrayList<>(); lv102(r, 0, e); List<List<Integer>> got = new ArrayList<>(); for (Layer1.ListNode c : Layer3Problems.lc117PopulatingNextRightPointersInEachNodeII(copyTree(r))) got.add(list(vals(c)));
+            same(e, got, levels(r));
+        }
+    }
+
+    // 223 Rectangle Area: count every unit cell covered by either rectangle
+    static void p223() {
+        for (int t = 0; t < 500; t++) {
+            int ax1 = ri(-10, 10), ay1 = ri(-10, 10), ax2 = ri(ax1, 10), ay2 = ri(ay1, 10), bx1 = ri(-10, 10), by1 = ri(-10, 10), bx2 = ri(bx1, 10), by2 = ri(by1, 10); long e = 0;
+            for (int x = -10; x < 10; x++) for (int y = -10; y < 10; y++) if ((x >= ax1 && x < ax2 && y >= ay1 && y < ay2) || (x >= bx1 && x < bx2 && y >= by1 && y < by2)) e++;
+            same(e, Layer3Problems.lc223RectangleArea(ax1, ay1, ax2, ay2, bx1, by1, bx2, by2), ax1, ay1, ax2, ay2, bx1, by1, bx2, by2);
+        }
+        same(4000000000000000000L, Layer3Problems.lc223RectangleArea(-1000000000, -1000000000, 1000000000, 1000000000, -1000000000, -1000000000, 1000000000, 1000000000), "two equal squares of side 2e9");
+    }
+
+    // 328 Odd Even Linked List: values at places 1, 3, 5, ... then 2, 4, 6, ...
+    static void p328() { for (int t = 0; t < 500; t++) { int[] a = ia(ri(0, 25), -100, 100); List<Integer> e = new ArrayList<>(); for (int i = 0; i < a.length; i += 2) e.add(a[i]); for (int i = 1; i < a.length; i += 2) e.add(a[i]); same(e, vals(Layer3Problems.lc328OddEvenLinkedList(node(a))), a); } }
+
+    // 349 Intersection of Two Arrays: sets, retainAll (order free)
+    static void p349() { for (int t = 0; t < 500; t++) { int[] a = ia(ri(1, 15), 0, 10), b = ia(ri(1, 15), 0, 10); TreeSet<Integer> s = new TreeSet<>(list(a)); s.retainAll(list(b)); same(new ArrayList<>(s), sorted(Layer3Problems.lc349IntersectionOfTwoArrays(copy(a), copy(b))), a, b); } }
+
+    // 389 Find the Difference: take each letter of s out of a list made from t
+    static void p389() {
+        for (int t = 0; t < 500; t++) {
+            String s = rs(ri(0, 15), "abcz"); char add = (char) ('a' + ri(0, 25)); List<Character> l = new ArrayList<>(); for (char c : s.toCharArray()) l.add(c); l.add(add); Collections.shuffle(l, rnd); StringBuilder sb = new StringBuilder(); for (char c : l) sb.append(c);
+            List<Character> rest = new ArrayList<>(l); for (char c : s.toCharArray()) rest.remove((Character) c);
+            same(rest.get(0), Layer3Problems.lc389FindTheDifference(s, sb.toString()), s, sb.toString());
+        }
+    }
+
+    // a random tree with any number of children per node: node 0 is the root, kids in order
+    static List<List<Integer>> nary(int n) { List<List<Integer>> k = new ArrayList<>(); for (int i = 0; i < n; i++) k.add(new ArrayList<>()); for (int i = 1; i < n; i++) k.get(ri(0, i - 1)).add(i); return k; }
+
+    // 429 N-ary Tree Level Order Traversal: depth recursion over the child lists
+    static void lv429(int[] val, List<List<Integer>> k, int u, int d, List<List<Integer>> out) { if (out.size() == d) out.add(new ArrayList<>()); out.get(d).add(val[u]); for (int v : k.get(u)) lv429(val, k, v, d + 1, out); }
+    static void p429() { for (int t = 0; t < 400; t++) { int n = ri(1, 25); List<List<Integer>> k = nary(n); int[] v = ia(n, -100, 100); List<List<Integer>> e = new ArrayList<>(); lv429(v, k, 0, 0, e); same(e, Layer3Problems.lc429NAryTreeLevelOrderTraversal(copy(v), k, 0), v, k); } }
+
+    // 436 Find Right Interval: for each interval look at every start
+    static void p436() {
+        for (int t = 0; t < 400; t++) {
+            int n = ri(1, 15); int[] st = distinct(n, -30, 30); int[][] iv = new int[n][]; for (int i = 0; i < n; i++) iv[i] = new int[]{st[i], st[i] + ri(0, 15)};
+            int[] e = new int[n]; for (int i = 0; i < n; i++) { e[i] = -1; for (int j = 0; j < n; j++) if (iv[j][0] >= iv[i][1] && (e[i] < 0 || iv[j][0] < iv[e[i]][0])) e[i] = j; }
+            same(e, Layer3Problems.lc436FindRightInterval(copy(iv)), iv);
+        }
+    }
+
+    // 457 Circular Array Loop: from each start follow the jumps while they keep one direction; a revisit closes a loop, which must be longer than one
+    static void p457() {
+        for (int t = 0; t < 500; t++) {
+            int n = ri(1, 10); int[] a = new int[n]; for (int i = 0; i < n; i++) { a[i] = ri(1, 12) * (rb() ? 1 : -1); if (t % 3 == 0) a[i] = ri(1, 3) * (i % 2 == 0 || rb() ? 1 : -1); }
+            boolean e = false;
+            for (int s = 0; s < n && !e; s++) {
+                List<Integer> path = new ArrayList<>(); int i = s;
+                while (true) { if (Integer.signum(a[i]) != Integer.signum(a[s])) break; int at = path.indexOf(i); if (at >= 0) { if (path.size() - at > 1) e = true; break; } path.add(i); i = Math.floorMod(i + a[i], n); }
+            }
+            same(e, Layer3Problems.lc457CircularArrayLoop(copy(a)), a);
+        }
+    }
+
+    // 488 Zuma Game: try every ball from the hand at every place, clearing runs of three or more after each, remembering seen states
+    static String shrink488(String s) { for (int i = 0; i < s.length(); ) { int j = i; while (j < s.length() && s.charAt(j) == s.charAt(i)) j++; if (j - i >= 3) return shrink488(s.substring(0, i) + s.substring(j)); i = j; } return s; }
+    static int zuma488(String b, String h, Map<String, Integer> memo) {
+        if (b.isEmpty()) return 0; if (h.isEmpty()) return 99; String key = b + "|" + h; Integer m = memo.get(key); if (m != null) return m; int best = 99;
+        for (int j = 0; j < h.length(); j++) for (int i = 0; i <= b.length(); i++) best = Math.min(best, 1 + zuma488(shrink488(b.substring(0, i) + h.charAt(j) + b.substring(i)), h.substring(0, j) + h.substring(j + 1), memo));
+        memo.put(key, best); return best;
+    }
+    static void p488() {
+        for (int t = 0; t < 120; t++) {
+            String b; do b = rs(ri(1, 7), "RYB"); while (!shrink488(b).equals(b)); String h = rs(ri(1, 4), "RYB");
+            int e = zuma488(b, h, new HashMap<>()); same(e > 5 ? -1 : e, Layer3Problems.lc488ZumaGame(b, h), b, h);
+        }
+        same(2, Layer3Problems.lc488ZumaGame("RRWWRRBBRR", "WB"), "RRWWRRBBRR", "WB");   // needs a ball placed between two alike
+    }
+
+    // 519 Random Flip Matrix: flip every cell of small grids; each cell must come exactly once and inside the grid
+    static void p519() {
+        for (int t = 0; t < 200; t++) {
+            int r = ri(1, 8), c = ri(1, 8); Layer3Problems.lc519RandomFlip f = new Layer3Problems.lc519RandomFlip(r, c, new Random(t)); Set<Integer> seen = new HashSet<>(); boolean ok = true;
+            for (int k = 0; k < r * c; k++) { int[] x = f.flip(); if (x[0] < 0 || x[0] >= r || x[1] < 0 || x[1] >= c || !seen.add(x[0] * c + x[1])) ok = false; }
+            check(ok && seen.size() == r * c, "grid", r, c);
+        }
+        Layer3Problems.lc519RandomFlip big = new Layer3Problems.lc519RandomFlip(10000, 10000, new Random(7)); Set<Long> s = new HashSet<>(); boolean ok = true;
+        for (int k = 0; k < 1000; k++) { int[] x = big.flip(); if (x[0] < 0 || x[0] >= 10000 || x[1] < 0 || x[1] >= 10000 || !s.add(x[0] * 10000L + x[1])) ok = false; }
+        check(ok, "1000 flips of a 10000 by 10000 grid");
+    }
+
+    // 559 Maximum Depth of N-ary Tree: depth by a breadth-first walk
+    static void p559() { for (int t = 0; t < 400; t++) { int n = ri(1, 25); List<List<Integer>> k = nary(n); int[] v = new int[n]; List<List<Integer>> lv = new ArrayList<>(); lv429(v, k, 0, 0, lv); same(lv.size(), Layer3Problems.lc559MaximumDepthOfNAryTree(k, 0), k); } }
+
+    // 589 N-ary Tree Preorder Traversal: node, then each child in order
+    static void pre589(int[] v, List<List<Integer>> k, int u, List<Integer> out) { out.add(v[u]); for (int c : k.get(u)) pre589(v, k, c, out); }
+    static void p589() { for (int t = 0; t < 400; t++) { int n = ri(1, 25); List<List<Integer>> k = nary(n); int[] v = ia(n, -100, 100); List<Integer> e = new ArrayList<>(); pre589(v, k, 0, e); same(e, Layer3Problems.lc589NAryTreePreorderTraversal(copy(v), k, 0), v, k); } }
+
+    // 590 N-ary Tree Postorder Traversal: each child in order, then the node
+    static void post590(int[] v, List<List<Integer>> k, int u, List<Integer> out) { for (int c : k.get(u)) post590(v, k, c, out); out.add(v[u]); }
+    static void p590() { for (int t = 0; t < 400; t++) { int n = ri(1, 25); List<List<Integer>> k = nary(n); int[] v = ia(n, -100, 100); List<Integer> e = new ArrayList<>(); post590(v, k, 0, e); same(e, Layer3Problems.lc590NAryTreePostorderTraversal(copy(v), k, 0), v, k); } }
+
+    // 599 Minimum Index Sum of Two Lists: every pair of equal names, the least sum, all ties (order free)
+    static void p599() {
+        for (int t = 0; t < 400; t++) {
+            String[] a = new LinkedHashSet<>(Arrays.asList(rsa(ri(1, 8), 1, 2, "abc"))).toArray(new String[0]), b = new LinkedHashSet<>(Arrays.asList(rsa(ri(1, 8), 1, 2, "abc"))).toArray(new String[0]);
+            int best = Integer.MAX_VALUE; for (int i = 0; i < a.length; i++) for (int j = 0; j < b.length; j++) if (a[i].equals(b[j])) best = Math.min(best, i + j);
+            if (best == Integer.MAX_VALUE) { t--; continue; }
+            List<String> e = new ArrayList<>(); for (int i = 0; i < a.length; i++) for (int j = 0; j < b.length; j++) if (a[i].equals(b[j]) && i + j == best) e.add(a[i]);
+            same(sorted(e), sorted(Layer3Problems.lc599MinimumIndexSumOfTwoLists(copy(a), copy(b))), a, b);
+        }
+    }
+
+    // 606 Construct String from Binary Tree: write value(left)(right), then drop "()" where nothing follows it
+    static String full606(Layer2.TreeNode t) { if (t == null) return ""; String l = full606(t.left), r = full606(t.right); if (t.left == null && t.right == null) return "" + t.val; if (t.right == null) return t.val + "(" + l + ")"; return t.val + "(" + l + ")(" + r + ")"; }
+    static void p606() { for (int t = 0; t < 500; t++) { Layer2.TreeNode r = rtree(ri(1, 20), -50, 50); same(full606(r), Layer3Problems.lc606ConstructStringFromBinaryTree(copyTree(r)), levels(r)); } }
+
+    // 617 Merge Two Binary Trees: build a new tree node by node from both
+    static Layer2.TreeNode merge617(Layer2.TreeNode a, Layer2.TreeNode b) { if (a == null && b == null) return null; Layer2.TreeNode n = new Layer2.TreeNode((a == null ? 0 : a.val) + (b == null ? 0 : b.val)); n.left = merge617(a == null ? null : a.left, b == null ? null : b.left); n.right = merge617(a == null ? null : a.right, b == null ? null : b.right); return n; }
+    static void p617() { for (int t = 0; t < 500; t++) { Layer2.TreeNode a = rtree(ri(0, 15), -50, 50), b = rtree(ri(0, 15), -50, 50); same(levels(merge617(a, b)), levels(Layer3Problems.lc617MergeTwoBinaryTrees(copyTree(a), copyTree(b))), levels(a), levels(b)); } }
+
     // ==== END PROBLEMS
 }

@@ -1,7 +1,4 @@
-# V16 · 2026-12-21 21:49 CST
-# V19 · 2026-12-21 21:54 CST
-# V17 · 2026-12-21 21:52 CST
-# V16 · 2026-12-21 21:50 CST
+# V17 · 2026-12-21 21:56 CST
 problem_id,block_id
 LC-0146,B-eviction-ttl
 LC-0146,B-cache-aside
@@ -948,13 +945,8 @@ DS-022,B-object-storage
 DS-026,B-conditional-write
 DS-042,B-stateless-fleet
 DS-042,B-load-balancer
-DS-010,B-content-dedup
-DS-012,B-location-index
 DS-012,B-conditional-write
 DS-016,B-hash-partition
 DS-017,B-dependency-order
 DS-018,B-ranked-index
-DS-021,B-inverted-index
 DS-034,B-conditional-write
-DS-046,B-change-stream
-DS-049,B-inverted-index

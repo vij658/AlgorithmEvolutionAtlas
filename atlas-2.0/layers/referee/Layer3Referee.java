@@ -4603,5 +4603,218 @@ public class Layer3Referee {
         }
     }
 
+    // ---- chunk 20: 25 problems, Layer3Problems.java from line 6119 (problem 3206) to problem 3545
+    // 3206 Alternating Groups I: each tile as the middle of three around the circle
+    static void p3206() { for (int t = 0; t < 400; t++) { int[] c = ia(ri(3, 20), 0, 1); int n = c.length, e = 0; for (int i = 0; i < n; i++) if (c[(i + n - 1) % n] != c[i] && c[i] != c[(i + 1) % n]) e++; same(e, Layer3Problems.lc3206AlternatingGroupsI(copy(c)), c); } }
+
+    // 3209 Number of Subarrays With AND Value of K: the AND of every stretch
+    static void p3209() { for (int t = 0; t < 400; t++) { int[] a = ia(ri(1, 20), 0, 7); int k = ri(0, 7); long e = 0; for (int i = 0; i < a.length; i++) { int x = -1; for (int j = i; j < a.length; j++) { x &= a[j]; if (x == k) e++; } } same(e, Layer3Problems.lc3209NumberOfSubarraysWithAndValueOfK(copy(a), k), a, k); } }
+
+    // 3277 Maximum XOR Score Subarray Queries: fold every stretch by neighbour XOR until one value is left, best inside each range
+    static int fold3277(int[] a, int l, int r) { int[] x = Arrays.copyOfRange(a, l, r + 1); for (int len = x.length; len > 1; len--) for (int i = 0; i + 1 < len; i++) x[i] ^= x[i + 1]; return x[0]; }
+    static void p3277() {
+        for (int t = 0; t < 200; t++) {
+            int[] a = ia(ri(1, 10), 0, t % 2 == 0 ? 7 : 1000); int[][] q = new int[ri(1, 6)][]; for (int i = 0; i < q.length; i++) { int l = ri(0, a.length - 1); q[i] = new int[]{l, ri(l, a.length - 1)}; }
+            int[] e = new int[q.length]; for (int i = 0; i < q.length; i++) for (int l = q[i][0]; l <= q[i][1]; l++) for (int r = l; r <= q[i][1]; r++) e[i] = Math.max(e[i], fold3277(a, l, r));
+            same(e, Layer3Problems.lc3277MaximumXorScoreSubarrayQueries(copy(a), copy(q)), a, q);
+        }
+    }
+
+    // 3312 Sorted GCD Pair Queries: list every pair's gcd, sort, look up
+    static void p3312() {
+        for (int t = 0; t < 300; t++) {
+            int[] a = ia(ri(2, 15), 1, 30); List<Integer> g = new ArrayList<>(); for (int i = 0; i < a.length; i++) for (int j = i + 1; j < a.length; j++) g.add(java.math.BigInteger.valueOf(a[i]).gcd(java.math.BigInteger.valueOf(a[j])).intValue()); Collections.sort(g);
+            long[] q = new long[ri(1, 6)]; for (int i = 0; i < q.length; i++) q[i] = ri(0, g.size() - 1); int[] e = new int[q.length]; for (int i = 0; i < q.length; i++) e[i] = g.get((int) q[i]);
+            same(e, Layer3Problems.lc3312SortedGcdPairQueries(copy(a), copy(q)), a, q);
+        }
+    }
+
+    // 3326 Minimum Division Operations to Make Array Non Decreasing: each value stays or drops to its smallest prime factor; every choice tried
+    static void p3326() {
+        for (int t = 0; t < 300; t++) {
+            int[] a = ia(ri(1, 12), 1, t % 2 == 0 ? 30 : 1000); long e = -1;
+            for (int m = 0; m < (1 << a.length); m++) { int[] b = new int[a.length]; boolean ok = true; for (int i = 0; i < a.length; i++) { b[i] = a[i]; if ((m >> i & 1) == 1) { if (a[i] == 1 || pf(a[i]).get(0) == a[i]) { ok = false; break; } b[i] = pf(a[i]).get(0); } } if (!ok) continue; for (int i = 0; i + 1 < a.length; i++) if (b[i] > b[i + 1]) ok = false; if (ok && (e < 0 || Integer.bitCount(m) < e)) e = Integer.bitCount(m); }
+            same(e, Layer3Problems.lc3326MinimumDivisionOperationsToMakeArrayNonDecreasing(copy(a)), a);
+        }
+    }
+
+    // 3332 Maximum Points Tourist Can Earn: every start and every choice on each day
+    static long tour3332(int day, int c, int k, int n, int[][] st, int[][] tr) { if (day == k) return 0; long b = st[day][c] + tour3332(day + 1, c, k, n, st, tr); for (int to = 0; to < n; to++) if (to != c) b = Math.max(b, tr[c][to] + tour3332(day + 1, to, k, n, st, tr)); return b; }
+    static void p3332() { for (int t = 0; t < 200; t++) { int n = ri(1, 4), k = ri(1, 4); int[][] st = grid(k, n, 1, 20), tr = grid(n, n, 0, 20); for (int i = 0; i < n; i++) tr[i][i] = 0; long e = 0; for (int c = 0; c < n; c++) e = Math.max(e, tour3332(0, c, k, n, st, tr)); same(e, Layer3Problems.lc3332MaximumPointsTouristCanEarn(n, k, copy(st), copy(tr)), n, k, st, tr); } }
+
+    // 3337 Total Characters in String After Transformations II: letter counts stepped round by round
+    static void p3337() {
+        for (int t = 0; t < 200; t++) {
+            String s = rs(ri(1, 10), "abyz"); int rounds = ri(1, t % 2 == 0 ? 10 : 2000); int[] nums = ia(26, 1, 3); long[] cnt = new long[26]; for (char c : s.toCharArray()) cnt[c - 'a']++;
+            for (int r = 0; r < rounds; r++) { long[] nx = new long[26]; for (int c = 0; c < 26; c++) for (int j = 1; j <= nums[c]; j++) nx[(c + j) % 26] = (nx[(c + j) % 26] + cnt[c]) % 1000000007L; cnt = nx; }
+            long e = 0; for (long x : cnt) e = (e + x) % 1000000007L;
+            same(e, Layer3Problems.lc3337TotalCharactersInStringAfterTransformationsII(s, rounds, copy(nums)), s, rounds, nums);
+        }
+    }
+
+    // 3348 Smallest Divisible Digit Product II: count up from the number until the digits are zero-free and their product is a multiple of t
+    static void p3348() {
+        for (int t = 0; t < 300; t++) {
+            long num = ri(1, t % 2 == 0 ? 200 : 9999); long tt = ri(1, 60); String e = "-1";
+            boolean ok7 = true; for (int p : pf((int) tt)) if (p > 7) ok7 = false;
+            if (ok7) for (long x = num; ; x++) { String s = String.valueOf(x); if (s.indexOf('0') >= 0) continue; long prod = 1; for (char c : s.toCharArray()) prod *= c - '0'; if (prod % tt == 0) { e = s; break; } }
+            same(e, Layer3Problems.lc3348SmallestDivisibleDigitProductII(String.valueOf(num), tt), num, tt);
+        }
+    }
+
+    // 3361 Shift Distance Between Two Strings: a cheapest-path search on the 26-letter circle for each letter
+    static void p3361() {
+        for (int t = 0; t < 200; t++) {
+            int n = ri(1, 8); String s = rs(n, "abcxyz"), u = rs(n, "abcxyz"); int[] nc = ia(26, 0, 10), pc = ia(26, 0, 10); long e = 0;
+            for (int i = 0; i < n; i++) { long[] d = new long[26]; Arrays.fill(d, Long.MAX_VALUE); d[s.charAt(i) - 'a'] = 0; boolean[] done = new boolean[26]; for (int it = 0; it < 26; it++) { int b = -1; for (int v = 0; v < 26; v++) if (!done[v] && (b < 0 || d[v] < d[b])) b = v; done[b] = true; int f = (b + 1) % 26, g = (b + 25) % 26; if (d[b] + nc[b] < d[f]) d[f] = d[b] + nc[b]; if (d[b] + pc[b] < d[g]) d[g] = d[b] + pc[b]; } e += d[u.charAt(i) - 'a']; }
+            same(e, Layer3Problems.lc3361ShiftDistanceBetweenTwoStrings(s, u, copy(nc), copy(pc)), s, u, nc, pc);
+        }
+    }
+
+    // 3366 Minimum Array Sum: every choice per value (nothing, halve, subtract, both in either order) within the budgets
+    static long best3366(int[] a, int i, int k, int o1, int o2) {
+        if (i == a.length) return 0; int x = a[i]; long h = (x + 1) / 2;
+        long b = x + best3366(a, i + 1, k, o1, o2);
+        if (o1 > 0) b = Math.min(b, h + best3366(a, i + 1, k, o1 - 1, o2));
+        if (o2 > 0 && x >= k) b = Math.min(b, x - k + best3366(a, i + 1, k, o1, o2 - 1));
+        if (o1 > 0 && o2 > 0) { if (h >= k) b = Math.min(b, h - k + best3366(a, i + 1, k, o1 - 1, o2 - 1)); if (x >= k) b = Math.min(b, (x - k + 1) / 2 + best3366(a, i + 1, k, o1 - 1, o2 - 1)); }
+        return b;
+    }
+    static void p3366() { for (int t = 0; t < 300; t++) { int[] a = ia(ri(1, 7), 0, 30); int k = ri(0, 15), o1 = ri(0, a.length), o2 = ri(0, a.length); same(best3366(a, 0, k, o1, o2), Layer3Problems.lc3366MinimumArraySum(copy(a), k, o1, o2), a, k, o1, o2); } }
+
+    // 3375 Minimum Operations to Make Array Values Equal to K: a search over the rows the allowed lowering moves can reach
+    static void p3375() {
+        for (int t = 0; t < 300; t++) {
+            int[] a = ia(ri(1, 6), 1, 6); int k = ri(1, 6); Map<String, Integer> d = new HashMap<>(); ArrayDeque<int[]> q = new ArrayDeque<>(); q.add(a.clone()); d.put(Arrays.toString(a), 0); int e = -1;
+            while (!q.isEmpty()) { int[] x = q.poll(); int dd = d.get(Arrays.toString(x)); boolean all = true; for (int v : x) if (v != k) all = false; if (all) { e = dd; break; } for (int h = 0; h <= 6; h++) { Set<Integer> above = new HashSet<>(); for (int v : x) if (v > h) above.add(v); if (above.size() != 1) continue; int[] y = x.clone(); for (int i = 0; i < y.length; i++) if (y[i] > h) y[i] = h; if (d.putIfAbsent(Arrays.toString(y), dd + 1) == null) q.add(y); } }
+            same(e, Layer3Problems.lc3375MinimumOperationsToMakeArrayValuesEqualToK(copy(a), k), a, k);
+        }
+    }
+
+    // 3439 Reschedule Meetings for Maximum Free Time I: lay the meetings on a small timeline; every set of up to k meetings to move, packed in every order-keeping way, longest free stretch measured
+    static int free3439(boolean[] busy) { int best = 0, run = 0; for (boolean b : busy) { run = b ? 0 : run + 1; best = Math.max(best, run); } return best; }
+    static int place3439(int T, int[] st, int[] en, boolean[] moved, int i, boolean[] busy, int lastEnd) {
+        if (i == st.length) return free3439(busy);
+        int len = en[i] - st[i], best = 0;
+        if (!moved[i]) { if (st[i] < lastEnd) return 0; for (int x = st[i]; x < en[i]; x++) if (busy[x]) return 0; for (int x = st[i]; x < en[i]; x++) busy[x] = true; best = place3439(T, st, en, moved, i + 1, busy, en[i]); for (int x = st[i]; x < en[i]; x++) busy[x] = false; return best; }
+        for (int s = lastEnd; s + len <= T; s++) { boolean ok = true; for (int x = s; x < s + len; x++) if (busy[x]) ok = false; if (!ok) continue; for (int x = s; x < s + len; x++) busy[x] = true; best = Math.max(best, place3439(T, st, en, moved, i + 1, busy, s + len)); for (int x = s; x < s + len; x++) busy[x] = false; }
+        return best;
+    }
+    static void p3439() {
+        for (int t = 0; t < 80; t++) {
+            int T = ri(2, 12), n = ri(1, 4); List<int[]> m = new ArrayList<>(); int at = 0; for (int i = 0; i < n && at < T; i++) { int s = at + ri(0, 2); if (s >= T) break; int e2 = Math.min(T, s + ri(1, 2)); m.add(new int[]{s, e2}); at = e2; }
+            if (m.isEmpty()) { t--; continue; } int[] st = new int[m.size()], en = new int[m.size()]; for (int i = 0; i < m.size(); i++) { st[i] = m.get(i)[0]; en[i] = m.get(i)[1]; } int k = ri(1, m.size()); int e = 0;
+            for (int mask = 0; mask < (1 << st.length); mask++) if (Integer.bitCount(mask) <= k) { boolean[] mv = new boolean[st.length]; for (int i = 0; i < st.length; i++) mv[i] = (mask >> i & 1) == 1; e = Math.max(e, place3439(T, st, en, mv, 0, new boolean[T], 0)); }
+            same((long) e, Layer3Problems.lc3439RescheduleMeetingsForMaximumFreeTimeI(T, k, copy(st), copy(en)), T, k, st, en);
+        }
+    }
+
+    // 3447 Assign Elements to Groups with Constraints: for each group, scan the elements in order
+    static void p3447() { for (int t = 0; t < 400; t++) { int[] g = ia(ri(1, 10), 1, 30), el = ia(ri(1, 10), 1, 30); int[] e = new int[g.length]; for (int i = 0; i < g.length; i++) { e[i] = -1; for (int j = 0; j < el.length; j++) if (g[i] % el[j] == 0) { e[i] = j; break; } } same(e, Layer3Problems.lc3447AssignElementsToGroupsWithConstraints(copy(g), copy(el)), g, el); } }
+
+    // 3448 Count Substrings Divisible By Last Digit: every stretch read as a number
+    static void p3448() { for (int t = 0; t < 400; t++) { String s = rs(ri(1, 15), "0123456789"); long e = 0; for (int i = 0; i < s.length(); i++) for (int j = i; j < s.length(); j++) { int d = s.charAt(j) - '0'; if (d != 0 && new java.math.BigInteger(s.substring(i, j + 1)).mod(java.math.BigInteger.valueOf(d)).signum() == 0) e++; } same(e, Layer3Problems.lc3448CountSubstringsDivisibleByLastDigit(s), s); } }
+
+    // 3459 Length of Longest V-Shaped Diagonal Segment: from every 1, every direction, every turning point, walk and count
+    static void p3459() {
+        int[][] dir = {{1, 1}, {1, -1}, {-1, -1}, {-1, 1}};
+        for (int t = 0; t < 300; t++) {
+            int R = ri(1, 6), C = ri(1, 6); int[][] g = grid(R, C, 0, 2); long e = 0;
+            for (int r = 0; r < R; r++) for (int c = 0; c < C; c++) if (g[r][c] == 1) for (int d = 0; d < 4; d++) for (int turnAt = 0; turnAt <= 12; turnAt++) {
+                int y = r, x = c, len = 1, dd = d; int want = 2;
+                for (int step = 1; ; step++) { if (step == turnAt + 1 && turnAt > 0) dd = (d + 1) % 4; int ny = y + dir[dd][0], nx = x + dir[dd][1]; if (ny < 0 || ny >= R || nx < 0 || nx >= C || g[ny][nx] != want) break; y = ny; x = nx; len++; want = 2 - want; }
+                e = Math.max(e, len);
+            }
+            same(e, Layer3Problems.lc3459LengthOfLongestVShapedDiagonalSegment(copy(g)), g);
+        }
+    }
+
+    // 3469 Find Minimum Cost to Remove Array Elements: follow the rules with every choice of two among the first three
+    static long cost3469(List<Integer> l) { if (l.size() < 3) return l.isEmpty() ? 0 : Collections.max(l); long b = Long.MAX_VALUE; int[][] pick = {{0, 1}, {0, 2}, {1, 2}}; for (int[] p : pick) { List<Integer> r = new ArrayList<>(l); int x = r.get(p[0]), y = r.get(p[1]); r.remove(p[1]); r.remove(p[0]); b = Math.min(b, Math.max(x, y) + cost3469(r)); } return b; }
+    static void p3469() { for (int t = 0; t < 300; t++) { int[] a = ia(ri(1, 10), 1, 30); same(cost3469(list(a)), Layer3Problems.lc3469FindMinimumCostToRemoveArrayElements(copy(a)), a); } }
+
+    // 3470 Permutations IV: list the alternating permutations in order and take the k-th
+    static void alt3470(int n, List<Integer> cur, boolean[] used, List<int[]> out) { if (cur.size() == n) { out.add(arr(cur)); return; } for (int v = 1; v <= n; v++) if (!used[v] && (cur.isEmpty() || (v - cur.get(cur.size() - 1)) % 2 != 0)) { used[v] = true; cur.add(v); alt3470(n, cur, used, out); cur.remove(cur.size() - 1); used[v] = false; } }
+    static void p3470() {
+        for (int n = 1; n <= 8; n++) { List<int[]> all = new ArrayList<>(); alt3470(n, new ArrayList<>(), new boolean[n + 1], all); for (int t = 0; t < 15; t++) { long k = t < 3 ? t + 1 : t == 3 ? all.size() : t == 4 ? all.size() + 1 : rl(1, all.size() + 2); int[] e = k <= all.size() ? all.get((int) k - 1) : new int[0]; same(e, Layer3Problems.lc3470PermutationsIV(n, k), n, k); } }
+        same(new int[0], Layer3Problems.lc3470PermutationsIV(100, 1000000000000000L * 1000), "n 100, k past every count");
+    }
+
+    // 3479 Fruits Into Baskets III: each fruit scans the baskets from the left
+    static void p3479() { for (int t = 0; t < 400; t++) { int n = ri(1, 15); int[] f = ia(n, 1, 20), b = ia(n, 1, 20); boolean[] used = new boolean[n]; int e = 0; for (int x : f) { int at = -1; for (int i = 0; i < n; i++) if (!used[i] && b[i] >= x) { at = i; break; } if (at < 0) e++; else used[at] = true; } same(e, Layer3Problems.lc3479FruitsIntoBasketsIII(copy(f), copy(b)), f, b); } }
+
+    // 3480 Maximize Subarrays After Removing One Conflicting Pair: drop each pair in turn and count the stretches holding no other pair
+    static void p3480() {
+        for (int t = 0; t < 300; t++) {
+            int n = ri(2, 10); int[][] p = new int[ri(1, 6)][]; for (int i = 0; i < p.length; i++) { int a = ri(1, n), b; do b = ri(1, n); while (b == a); p[i] = new int[]{a, b}; } long e = 0;
+            for (int drop = 0; drop < p.length; drop++) { long c = 0; for (int l = 1; l <= n; l++) for (int r = l; r <= n; r++) { boolean ok = true; for (int i = 0; i < p.length; i++) if (i != drop && Math.min(p[i][0], p[i][1]) >= l && Math.max(p[i][0], p[i][1]) <= r) ok = false; if (ok) c++; } e = Math.max(e, c); }
+            same(e, Layer3Problems.lc3480MaximizeSubarraysAfterRemovingOneConflictingPair(n, copy(p)), n, p);
+        }
+    }
+
+    // 3484 Design Spreadsheet: a plain map of cells, formulas read by hand
+    static void p3484() {
+        for (int t = 0; t < 200; t++) {
+            Layer3Problems.lc3484Spreadsheet sh = new Layer3Problems.lc3484Spreadsheet(10); Map<String, Integer> ref = new HashMap<>();
+            for (int s = 0; s < 30; s++) {
+                String cell = (char) ('A' + ri(0, 2)) + "" + ri(1, 3); int op = ri(0, 2);
+                if (op == 0) { int v = ri(0, 100000); sh.setCell(cell, v); ref.put(cell, v); }
+                else if (op == 1) { sh.resetCell(cell); ref.remove(cell); }
+                else { String a = rb() ? cell : String.valueOf(ri(0, 100000)), b = rb() ? (char) ('A' + ri(0, 2)) + "" + ri(1, 3) : String.valueOf(ri(0, 100000)); int x = Character.isLetter(a.charAt(0)) ? ref.getOrDefault(a, 0) : Integer.parseInt(a), y = Character.isLetter(b.charAt(0)) ? ref.getOrDefault(b, 0) : Integer.parseInt(b); same(x + y, sh.getValue("=" + a + "+" + b), "=" + a + "+" + b, ref); }
+            }
+        }
+    }
+
+    // 3494 Find the Minimum Amount of Time to Brew Potions: for each potion try start times upward until no wizard is still busy
+    static void p3494() {
+        for (int t = 0; t < 200; t++) {
+            int n = ri(1, 5), m = ri(1, 5); int[] sk = ia(n, 1, 5), mn = ia(m, 1, 5); long[] done = new long[n]; long start = 0;
+            for (int j = 0; j < m; j++) { for (long s = start; ; s++) { boolean ok = true; long tm = s; for (int i = 0; i < n; i++) { if (tm < done[i]) { ok = false; break; } tm += (long) sk[i] * mn[j]; } if (ok) { long tm2 = s; for (int i = 0; i < n; i++) { tm2 += (long) sk[i] * mn[j]; done[i] = tm2; } start = s; break; } } }
+            same(done[n - 1], Layer3Problems.lc3494FindTheMinimumAmountOfTimeToBrewPotions(copy(sk), copy(mn)), sk, mn);
+        }
+    }
+
+    // 3495 Minimum Operations to Make Array Elements Zero: a search over the steps each number still needs, two numbers per move
+    static void p3495() {
+        for (int t = 0; t < 200; t++) {
+            int[][] q = new int[ri(1, 3)][]; long e = 0;
+            for (int i = 0; i < q.length; i++) {
+                int l = ri(1, 300), r = l + ri(1, 4); q[i] = new int[]{l, r}; int[] st = new int[r - l + 1]; for (int x = l; x <= r; x++) { int s = 0, y = x; while (y > 0) { y /= 4; s++; } st[x - l] = s; }
+                Map<String, Integer> d = new HashMap<>(); ArrayDeque<int[]> bq = new ArrayDeque<>(); int[] s0 = sorted(st); bq.add(s0); d.put(Arrays.toString(s0), 0);
+                while (!bq.isEmpty()) { int[] x = bq.poll(); int dd = d.get(Arrays.toString(x)); boolean z = true; for (int v : x) if (v > 0) z = false; if (z) { e += dd; break; } for (int a = 0; a < x.length; a++) for (int b = a + 1; b < x.length; b++) { int[] y = x.clone(); y[a] = Math.max(0, y[a] - 1); y[b] = Math.max(0, y[b] - 1); y = sorted(y); if (d.putIfAbsent(Arrays.toString(y), dd + 1) == null) bq.add(y); } }
+            }
+            same(e, Layer3Problems.lc3495MinimumOperationsToMakeArrayElementsZero(copy(q)), q);
+        }
+        same(1L, Layer3Problems.lc3495MinimumOperationsToMakeArrayElementsZero(new int[][]{{1, 2}}), "[1,2]");
+    }
+
+    // 3525 Find X Value of Array II: apply each change, then multiply out every stretch from the start place
+    static void p3525() {
+        for (int t = 0; t < 300; t++) {
+            int[] a = ia(ri(1, 10), 1, 1000000000); int k = ri(1, 5); int[][] q = new int[ri(1, 6)][]; for (int i = 0; i < q.length; i++) q[i] = new int[]{ri(0, a.length - 1), ri(1, 1000000000), ri(0, a.length - 1), ri(0, k - 1)};
+            int[] cur = copy(a); int[] e = new int[q.length];
+            for (int i = 0; i < q.length; i++) { cur[q[i][0]] = q[i][1]; long p = 1; for (int j = q[i][2]; j < cur.length; j++) { p = p * (cur[j] % k) % k; if (p == q[i][3]) e[i]++; } }
+            same(e, Layer3Problems.lc3525FindXValueOfArrayII(copy(a), k, copy(q)), a, k, q);
+        }
+    }
+
+    // 3542 Minimum Operations to Convert All Elements to Zero: a search over the rows the moves can reach
+    static void p3542() {
+        for (int t = 0; t < 200; t++) {
+            int[] a = ia(ri(1, 6), 0, 3); Map<String, Integer> d = new HashMap<>(); ArrayDeque<int[]> q = new ArrayDeque<>(); q.add(a.clone()); d.put(Arrays.toString(a), 0); int e = -1;
+            while (!q.isEmpty()) { int[] x = q.poll(); int dd = d.get(Arrays.toString(x)); boolean z = true; for (int v : x) if (v != 0) z = false; if (z) { e = dd; break; } for (int l = 0; l < x.length; l++) for (int r = l; r < x.length; r++) { int mn = Integer.MAX_VALUE; for (int i = l; i <= r; i++) mn = Math.min(mn, x[i]); if (mn == 0) continue; int[] y = x.clone(); for (int i = l; i <= r; i++) if (y[i] == mn) y[i] = 0; if (d.putIfAbsent(Arrays.toString(y), dd + 1) == null) q.add(y); } }
+            same(e, Layer3Problems.lc3542MinimumOperationsToConvertAllElementsToZero(copy(a)), a);
+        }
+    }
+
+    // 3545 Minimum Deletions for At Most K Distinct Characters: every set of letters to keep
+    static void p3545() {
+        for (int t = 0; t < 300; t++) {
+            String s = rs(ri(1, 20), "abcdef"); int k = ri(1, 6); int e = Integer.MAX_VALUE;
+            for (int m = 0; m < 64; m++) { if (Integer.bitCount(m) > k) continue; int del = 0; for (char c : s.toCharArray()) if ((m >> (c - 'a') & 1) == 0) del++; e = Math.min(e, del); }
+            same(e, Layer3Problems.lc3545MinimumDeletionsForAtMostKDistinctCharacters(s, k), s, k);
+        }
+    }
+
     // ==== END PROBLEMS
 }

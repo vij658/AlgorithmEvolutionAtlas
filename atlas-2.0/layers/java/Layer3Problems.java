@@ -1,4 +1,4 @@
-// V3 · 2026-12-21 21:11 CST
+// V4 · 2026-12-21 21:38 CST
 import java.util.*;
 import java.util.function.*;
 
@@ -6261,7 +6261,7 @@ public class Layer3Problems {
                     return num.substring(0, i) + d + "1".repeat(n - 1 - i - fill.length()) + fill;
             }
         String fill = lc3348Fill(need.clone(), of);
-        return "1".repeat(Math.max(1, n + 1 - fill.length())) + fill;
+        return "1".repeat(Math.max(0, n + 1 - fill.length())) + fill;    // a longer number needs only enough ones to pass the old length
     }
     public static int[] lc3348Left(int[] need, int[] have, int[] digit) {
         int[] left = new int[4];

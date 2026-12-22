@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-21 22:11 CST -->
+<!-- V3 · 2026-12-21 22:12 CST -->
 # V1: second reader for the origin facts F500 to F526 and F600 to F626
 
 Each row was checked against the page named by its source_id in data/sources.csv, read on 2026-12-21 (Chicago date). No Fact row was changed.
@@ -25,5 +25,15 @@ Each row was checked against the page named by its source_id in data/sources.csv
 | F517 | ok | | Dean and Ghemawat, OSDI 2004, map and reduce, runtime duties and use by people without distributed experience all match |
 | F518 | ok | | hundreds of programs, over a thousand jobs a day, many terabytes on thousands of machines |
 | F519 | ok | | Kreps, Narkhede, Rao, LinkedIn, NetDB June 2011, the shortcomings listed and hundreds of gigabytes a day all match |
+| F520 | ok | | partitions as appended segment files, offset addressing, consumer pull with own offsets, time-based retention, rewind and at-least-once all match |
+| F521 | ok | | October 1986, LBL and UC Berkeley 400 yards apart, 32 kilobits to 40 bits per second, and the packet-conservation rule match |
+| F522 | ok | | SIGCOMM 1988, slow-start from one packet, timer using RTT deviation, exponential backoff argued for, halve on timeout and about one packet per RTT growth match |
+| F523 | ok | | May 2024, Davis, Peabody and Leach, replaces RFC 4122, database keys, B-tree scatter, odd v1 epoch and MAC address, 16 schemes incl. ULID, Snowflake, KSUID |
+| F524 | ok | | 48-bit Unix millisecond timestamp in the top bits, the rest mostly random, sortable by creation time |
+| F525 | weak | one author's name is spelled Pflugl | the paper spells it Pfluegl; Teknekron, 1993, around-the-clock trading floors and fabs, subjects, mutual anonymity and over 150 sites all match |
+| F526 | ok | | quiet late-2004 beta, production in 2006, no cap on queues or items, 8 KB items, used as a buffer between parts of an application |
+| F600 | ok | | Quinlan and Dorward, Bell Labs, 2002, tape and jukebox troubles, SHA-1 names, write-once, free duplicates, full backup as cheap as incremental |
+| F601 | ok | | append-only log, rebuildable index, 27.8 and 31.3 percent, totals 59.7 and 76.5 percent, about a decade of data |
+| F602 | ok | | exabyte as about 10^14 blocks of 8 KB, collision chance below 10^-20, larger hashes later, client and server can recheck the hash |
 
-counts so far (rows F500 to F519): ok 12, weak 3, wrong 1, unread 4
+counts so far (rows F500 to F526, F600 to F602): ok 21, weak 4, wrong 1, unread 4

@@ -19,7 +19,7 @@ A fleet sized for the peak of 6,944 requests a second runs 14 machines all day, 
 
 **Breaks when.** Load grows faster than machines arrive. At a 60 percent target the fleet can absorb 1 ÷ 0.6 ≈ 1.67 times the load. If load grows 10 percent of the starting level each minute and machines take 5 minutes to serve, load reaches 1.5 times before help comes: just inside. At 20 percent a minute it reaches 2 times and the fleet overloads.
 
-**Unlocks.** Nothing on the board stands on it yet.
+**Unlocks.** No block stands on it yet.
 
 ## Logic, Fact and Story
 

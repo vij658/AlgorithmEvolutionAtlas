@@ -1,0 +1,44 @@
+<!-- V1 · 2026-12-21 20:01 CST -->
+# B-request-response · Request and response
+
+Layer 1 · level 1 · lenses: perf · keep or derive: KEEP
+
+## The pressure
+
+One program on one machine needs something from another program on another machine. It sends a message and waits. Almost everything later in this book is made of that exchange, and it has an ugly property: when no answer comes, the caller cannot tell what happened. The work may be done, half done, never started, or still running. Before building anything on top, this block says what the caller really knows.
+
+## The block
+
+**Picture.** Post a letter and wait for the reply. A silent mailbox means the letter was lost, or it was read and the reply was lost, or the reader is still writing. Waiting longer does not tell you which.
+
+**Rule.**
+- time for one exchange = round trip + time to do the work, and the round trip is at least d ÷ 100 ms for d kilometres one way
+- four things can happen: it worked, the request was lost, it ran but the reply was lost, it is still running
+- the caller sees an answer in one of the four and silence in the other three
+- so every wait needs a deadline, and every deadline needs a plan for the silence that follows
+
+**Cost.** Each exchange costs at least the round trip, even if the work takes no time. At d = 4,000 km that is 40 ms, so 25 exchanges one after another take at least 1,000 ms.
+
+**Breaks when.** The caller reads silence as "it did not happen". A call that usually takes 100 ms and takes 2.1 s one time in a hundred, with a deadline of 2 s and a blind retry, runs the work twice on 1 call in 100. For a payment that is a double charge.
+
+**Unlocks.** B-worker-pool stands on it. The plans for silence are B-timeout and B-retry-jitter on layer 6, and the idea that makes a retry safe is on layer 5 in B-idempotent-consumer.
+
+## Logic, Fact and Story
+
+**Logic** (holds on any cloud, whatever the vendor). Over a network that can lose or delay messages, a deadline turns silence into a decision, not into knowledge. With four outcomes and one visible, silence leaves three possibilities open, and no amount of cleverness on the caller's side removes them.
+
+**Fact** (AWS, dated). none yet.
+
+**Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
+
+## On AWS
+
+Pointers only: Elastic Load Balancing (spreads callers over many answerers), the timeout and retry settings of the AWS SDKs (read the current defaults in the SDK documentation, not here), CloudWatch latency metrics (the median and the slow tail).
+
+## In numbers
+
+DR-004: a round trip over 4,000 km cannot take less than 4,000 ÷ 100 = 40 ms; the checker recomputes it.
+
+## Referee
+
+none: cited. The two rules it leans on, Q02 and D02, have no referee class yet.

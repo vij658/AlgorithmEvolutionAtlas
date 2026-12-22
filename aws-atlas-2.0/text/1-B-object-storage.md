@@ -1,0 +1,44 @@
+<!-- V1 · 2026-12-21 20:01 CST -->
+# B-object-storage · Object storage
+
+Layer 1 · level 1 · lenses: cost, rel · keep or derive: KEEP
+
+## The pressure
+
+Photos, logs, backups and exports: a great deal of data, written once, read whole, kept for years. Nobody wants to run disks for it, and nobody can afford to lose it. The shape that fits is small: hand over an object under a name, and later hand over the name and get the object back.
+
+## The block
+
+**Picture.** A warehouse with tickets. You hand over a box and get a ticket; you hand over the ticket and get the box. Nobody opens the box inside the warehouse, so there is no editing in place and no renaming.
+
+**Rule.**
+- three moves on whole objects: put(key, bytes), get(key), delete(key)
+- to change an object, put a new whole object under the same key
+- expected loss per year = objects × (1 − durability)
+- unreachable time per year = (1 − availability) × the length of the year
+
+**Cost.** The bill is for bytes stored, for requests, and for bytes moved out. There is no charge for idle capacity because there is none to pay for.
+
+**Breaks when.** Durability is read as availability. At 10,000,000,000 objects and a loss chance of 10⁻¹¹ per object a year, the expected loss is 0.1 object a year, so one object per ten years. An availability of 99.99 percent still leaves (1 − 0.9999) × 525,600 = 52.6 minutes a year when objects cannot be fetched at all, with nothing lost. The other break: using it as a file system when the app needs appends or renames.
+
+**Unlocks.** Backups, logs and static content all land here. B-backup-restore on layer 6 and B-edge-cache on layer 3 stand on it.
+
+## Logic, Fact and Story
+
+**Logic** (holds on any cloud, whatever the vendor). Durability is the chance of never losing the object; availability is the chance of being able to reach it right now. They are separate numbers for the same object, and a design needs to ask for each one.
+
+**Fact** (AWS, dated). F002: the standard storage class is designed for eleven nines of durability and four nines of availability over a year, and most classes keep data in at least three zones of a Region while one class keeps it in a single zone.
+
+**Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
+
+## On AWS
+
+Pointers only: Amazon S3 (the storage classes differ in price, retrieval and how many zones hold the data; read the current table in the documentation), the S3 lifecycle rules (move or expire objects by age), and the Pricing Calculator for the three kinds of charge.
+
+## In numbers
+
+DR-015: 10,000,000,000 objects × 10⁻¹¹ = 0.1 object lost a year if the design target held exactly.
+
+## Referee
+
+none: cited. The durability number is a design target stated by AWS, not something a checker can prove.

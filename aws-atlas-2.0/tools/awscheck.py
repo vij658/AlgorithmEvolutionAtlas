@@ -1,4 +1,4 @@
-# V2 · 2026-12-21 19:45 CST
+# V3 · 2026-12-21 19:55 CST
 """The checks for the AWS Atlas data. run() prints every ERROR and WARN and returns the number of errors."""
 import datetime
 import pathlib
@@ -139,6 +139,50 @@ def check_facts(src, ax):
                 if rc < d.today():
                     err(w, 'STALE: recheck date %s has passed; read the source again and update as_of and recheck' % r['recheck'])
     return facts
+
+
+STORY_LABELS = ('documented', 'independent', 'folklore', 'unknown')
+
+
+def check_axiom_pages(ax, src):
+    """data/axiom-pages.csv holds, for each axiom, what its page needs: the math, when it breaks, a labelled story, keep or derive.
+    data/axiom-code/<id>.java holds the short Java for each Logic axiom."""
+    rows = d.load('axiom-pages.csv', optional=True)
+    if rows is None:
+        return
+    cols_ok('axiom-pages.csv', rows, ['axiom_id', 'math', 'breaks_when', 'story', 'story_label', 'story_src', 'keep_derive'])
+    pages = unique('axiom-pages.csv', rows, 'axiom_id')
+    for k in ax:
+        if k not in pages:
+            err('axiom-pages.csv', 'axiom %s has no row' % k)
+    for k, r in pages.items():
+        w = 'axiom-pages.csv ' + k
+        if k not in ax:
+            err(w, 'unknown axiom')
+            continue
+        if not r['math'] or not r['breaks_when']:
+            err(w, 'math and breaks_when must both be filled')
+        own_text(w, r['math'], 70)
+        own_text(w, r['breaks_when'], 60)
+        own_text(w, r['story'], 60)
+        lab = r['story_label']
+        if lab not in STORY_LABELS:
+            err(w, 'story_label must be one of ' + ', '.join(STORY_LABELS))
+        elif (lab == 'unknown') == bool(r['story']):
+            err(w, 'a story labelled unknown is left empty (say nothing you cannot source); any other label needs the story text')
+        ids = d.split_list(r['story_src'])
+        for sid in ids:
+            if sid not in src:
+                err(w, 'story_src names an unknown source ' + sid)
+            elif lab in ('documented', 'independent') and src[sid]['checked'] != 'yes':
+                err(w, 'a %s story cites %s, which was not read (checked=%s)' % (lab, sid, src[sid]['checked']))
+        if lab in ('documented', 'independent') and not ids:
+            err(w, 'a %s story needs story_src' % lab)
+        if r['keep_derive'] not in ('KEEP', 'DERIVE'):
+            err(w, 'keep_derive must be KEEP or DERIVE')
+    for k, a in ax.items():
+        if a['kind'] == 'Logic' and not (d.DATA / 'axiom-code' / (k + '.java')).exists():
+            err('axiom-code', 'Logic axiom %s has no data/axiom-code/%s.java' % (k, k))
 
 
 def check_axioms_full(ax, facts):
@@ -486,6 +530,7 @@ def run(quiet=False):
     src = check_sources()
     ax = check_axioms_basic()
     facts = check_facts(src, ax)
+    check_axiom_pages(ax, src)
     check_axioms_full(ax, facts)
     blocks, lev = check_blocks(ax, lenses)
     ids = check_problems(ax, blocks)

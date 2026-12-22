@@ -1,0 +1,44 @@
+<!-- V1 · 2026-12-21 20:01 CST -->
+# B-identity-permission · Identity and permission
+
+Layer 1 · level 1 · lenses: sec · keep or derive: KEEP
+
+## The pressure
+
+Many people and many programs touch one account. One program may read a bucket and must never delete a database; one engineer may do both. Every request has to say who is asking, and something has to answer yes or no each time, quickly, without a human. The design question is where the answer is written down and which side wins when two statements disagree.
+
+## The block
+
+**Picture.** A building with a badge reader at every door. The reader checks the badge against the lists. A line saying "never this door" overrules every line saying "this door is fine".
+
+**Rule.**
+- every request names a who, an action and a resource
+- allowed = (some statement allows it) AND NOT (any statement denies it)
+- permissions are written as patterns over many actions and resources, not as one line per combination
+- the person or program holding the badge matters as much as the lists
+
+**Cost.** Every extra place that can say yes or no makes the final answer harder to predict. The cost is not speed: it is the time someone spends finding which statement decided.
+
+**Breaks when.** You believe an allow in one place beats a deny in another, or you forget that more than one kind of statement can apply. The count shows why patterns are needed: 50 people × 200 actions × 1,000 resources is 10,000,000 combinations, and nobody reviews ten million lines.
+
+**Unlocks.** B-network-boundary on layer 2 adds a second wall, around where traffic may flow. The cost and safety reviews on layer 8 start from who is allowed to do what.
+
+## Logic, Fact and Story
+
+**Logic** (holds on any cloud, whatever the vendor). A rule set where a deny always wins is easy to audit: to prove an action is impossible you need one deny that applies, not a search through every allow. That is why the strongest "never" statements are written as denies.
+
+**Fact** (AWS, dated). F004: in IAM policy evaluation an explicit deny overrides any allow. F003: AWS is responsible for the security of the cloud, and the customer for security in the cloud, which depends on the services chosen. The other half of the evaluation, that a request nothing allows is refused, is not yet a checked Fact, so this page does not lean on it.
+
+**Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
+
+## On AWS
+
+Pointers only: IAM (users, roles, policies, and the policy evaluation page of the documentation), AWS Organizations (rules that sit above single accounts), CloudTrail (the record of who did what).
+
+## In numbers
+
+proposed: combinations = people × actions × resources = 50 × 200 × 1,000 = 10,000,000.
+
+## Referee
+
+none: cited. The evaluation rule is checked against the AWS documentation, not by a program here.

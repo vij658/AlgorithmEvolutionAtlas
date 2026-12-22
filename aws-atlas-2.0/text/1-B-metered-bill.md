@@ -1,0 +1,43 @@
+<!-- V1 · 2026-12-21 20:01 CST -->
+# B-metered-bill · The bill as a function of the design
+
+Layer 1 · level 1 · lenses: cost · keep or derive: DERIVE
+
+## The pressure
+
+Owning a data centre means buying machines once and paying little for each extra request. In the cloud every second of a machine, every gigabyte kept and every gigabyte sent out is a line on a bill. That moves the price from the purchasing department into the drawing: a design with no price on it is half a design, and two drawings that do the same job can differ many times over in cost.
+
+## The block
+
+**Picture.** A taxi meter against owning a car. The meter ticks for every minute and every kilometre, and the route you pick decides what you pay.
+
+**Rule.**
+- bill = the sum, over every metered thing, of price × quantity
+- the quantities come from B-sizing: how many hours, how many gigabytes, how many requests, how many gigabytes out
+- the shape of the design, not the sticker price, sets the largest line
+
+**Cost.** The model costs only arithmetic. The prices are the weak part: they differ by Region, by option and over time, so keep the formula and read the prices at the moment of the decision.
+
+**Breaks when.** Only the compute is counted. With invented prices, 12 machines for 730 hours at 0.10 dollars come to 876 dollars a month, while moving 5 TB a day out for 30 days at 0.09 dollars per GB comes to 13,500 dollars. The line nobody drew is the biggest.
+
+**Unlocks.** B-cost-levers stands on it, and every design that is compared on cost starts by writing its quantities and multiplying.
+
+## Logic, Fact and Story
+
+**Logic** (holds on any cloud, whatever the vendor). A total that is a sum of price times quantity is linear in each quantity. Halving the biggest quantity helps more than halving a small one, so the first job is to find the biggest line.
+
+**Fact** (AWS, dated). none yet. Prices are the kind of fact that goes stale fastest, so this page keeps none and the prices above are invented.
+
+**Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
+
+## On AWS
+
+Pointers only: the AWS Pricing Calculator (turns quantities into a bill), Cost Explorer and the cost and usage report (what was actually billed), and budgets and alerts (warnings before the month ends).
+
+## In numbers
+
+DR-016: 0.10 × 730 × 12 = 876 dollars. DR-017: 0.09 × 5 × 1,000 × 30 = 13,500 dollars. Both prices are invented for the drill.
+
+## Referee
+
+none: cited. The sum is checked by the drills; the prices are not checkable by a program here.

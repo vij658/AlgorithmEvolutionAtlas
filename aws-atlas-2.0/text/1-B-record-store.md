@@ -1,0 +1,44 @@
+<!-- V1 · 2026-12-21 20:01 CST -->
+# B-record-store · Record store on one machine
+
+Layer 1 · level 2 · lenses: perf · keep or derive: KEEP
+
+## The pressure
+
+Programs ask for one record by its key: user 4217, order 99120. A disk holds the data, but scanning it for one record costs time in proportion to everything stored. With 100,000,000 records that is up to 100,000,000 looks for a single answer. An index turns the search into a handful of reads.
+
+## The block
+
+**Picture.** A phone book against a pile of loose papers. In the book you open near the middle, see whether the name comes before or after, and halve the search. A wide book needs few page turns.
+
+**Rule.**
+- a scan reads up to n records
+- an ordered index with f entries per page reads about log base f of n pages: with n = 100,000,000 and f = 100 that is 4
+- a hash index finds a key in one step but keeps no order, so it cannot answer "all keys between a and b"
+- one machine and one copy are one failure domain
+
+**Cost.** Every index makes reads quicker and writes slower, because a write must update the index too, and it takes space. A table with five indexes does six writes for one insert.
+
+**Breaks when.** One key gets a large share of the traffic: the index finds it quickly, but every request still lands on the same page of the same disk of the same machine. The other break is growth past one machine.
+
+**Unlocks.** B-secondary-index on layer 4 is a second index over the same records. B-hash-partition and B-range-partition split the records across machines when one is not enough, and B-read-replica adds copies.
+
+## Logic, Fact and Story
+
+**Logic** (holds on any cloud, whatever the vendor). Finding a record by key is a search problem, and a search that halves the candidates each step beats a scan by a factor that grows with the data. Hashing a key to a bucket also spreads keys evenly on average and cannot spread one hot key.
+
+**Fact** (AWS, dated). none yet.
+
+**Story** `[label: folklore]`. The B-tree is usually dated to 1970 and credited to Rudolf Bayer and Edward McCreight. The point of it is that a disk read is slow, so the tree is made wide and shallow to need very few of them. We have not read their paper here.
+
+## On AWS
+
+Pointers only: Amazon RDS (a relational database run for you, on a machine you choose), DynamoDB (a key-value and document store that you address by key; its machines are not visible to you), and the engine documentation for how each one indexes.
+
+## In numbers
+
+proposed: reads = ⌈log(n) ÷ log(f)⌉, with n = 100,000,000 and f = 100, gives 4 page reads in place of up to 100,000,000 record looks. The checker has no logarithm yet, so the drill is not added.
+
+## Referee
+
+none: cited. The page leans on D08 for the hash, and that axiom has no referee class yet.

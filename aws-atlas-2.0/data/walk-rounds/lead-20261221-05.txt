@@ -1,0 +1,15 @@
+# V1 · 2026-12-21 22:50 CST
+# Lead round 5: 13 of the 21 LeetCode design rows that sat on no block, placed by their mechanism. Left unplaced on purpose: LC-0380 and LC-0381 (they wait for a random-choice block), LC-2642 (shortest path), LC-2650 (cancellation) and four pure data-structure rows (LC-0707, LC-1381, LC-1472, LC-2296) that no block teaches.
+PLACE LC-0348 | B-running-aggregate
+PLACE LC-0353 | B-queue
+PLACE LC-1500 | B-resource-pool,B-inverted-index
+PLACE LC-1628 | B-dependency-order
+PLACE LC-1670 | B-queue,B-ranked-index
+PLACE LC-1756 | B-ranked-index
+PLACE LC-2166 | B-running-aggregate
+PLACE LC-2254 | B-resource-pool,B-running-aggregate
+PLACE LC-2590 | B-ranked-index,B-secondary-index
+PLACE LC-3242 | B-secondary-index
+PLACE LC-3391 | B-running-aggregate,B-ranked-index
+PLACE LC-3822 | B-record-store,B-secondary-index
+PLACE LC-4080 | B-running-aggregate

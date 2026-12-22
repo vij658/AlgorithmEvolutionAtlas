@@ -1,16 +1,16 @@
-# V1 · 2026-12-21 18:13 CST
+# V2 · 2026-12-21 21:18 CST
 task_id,domain,weight,title,blocks,status,source_id
-EX-1.1,Design Secure Architectures,30,Design secure access to AWS resources,,uncovered,src-saa-c03-guide
-EX-1.2,Design Secure Architectures,30,Design secure workloads and applications,,uncovered,src-saa-c03-guide
-EX-1.3,Design Secure Architectures,30,Determine appropriate data security controls,,uncovered,src-saa-c03-guide
-EX-2.1,Design Resilient Architectures,26,Design scalable and loosely coupled architectures,,uncovered,src-saa-c03-guide
-EX-2.2,Design Resilient Architectures,26,Design highly available and/or fault-tolerant architectures,,uncovered,src-saa-c03-guide
-EX-3.1,Design High-Performing Architectures,24,Determine high-performing and/or scalable storage solutions,,uncovered,src-saa-c03-guide
-EX-3.2,Design High-Performing Architectures,24,Design high-performing and elastic compute solutions,,uncovered,src-saa-c03-guide
-EX-3.3,Design High-Performing Architectures,24,Determine high-performing database solutions,,uncovered,src-saa-c03-guide
-EX-3.4,Design High-Performing Architectures,24,Determine high-performing and/or scalable network architectures,,uncovered,src-saa-c03-guide
-EX-3.5,Design High-Performing Architectures,24,Determine high-performing data ingestion and transformation solutions,,uncovered,src-saa-c03-guide
-EX-4.1,Design Cost-Optimized Architectures,20,Design cost-optimized storage solutions,,uncovered,src-saa-c03-guide
-EX-4.2,Design Cost-Optimized Architectures,20,Design cost-optimized compute solutions,,uncovered,src-saa-c03-guide
-EX-4.3,Design Cost-Optimized Architectures,20,Design cost-optimized database solutions,,uncovered,src-saa-c03-guide
-EX-4.4,Design Cost-Optimized Architectures,20,Design cost-optimized network architectures,,uncovered,src-saa-c03-guide
+EX-1.1,Design Secure Architectures,30,Design secure access to AWS resources,B-identity-permission|B-least-privilege|B-tenant-isolation|B-zone-spread,partial,src-saa-c03-guide
+EX-1.2,Design Secure Architectures,30,Design secure workloads and applications,B-network-boundary|B-identity-permission|B-least-privilege|B-encryption-keys|B-quota-throttle,partial,src-saa-c03-guide
+EX-1.3,Design Secure Architectures,30,Determine appropriate data security controls,B-encryption-keys|B-least-privilege|B-identity-permission|B-backup-restore|B-multi-region|B-versioned-store,partial,src-saa-c03-guide
+EX-2.1,Design Resilient Architectures,26,Design scalable and loosely coupled architectures,B-queue|B-pub-sub|B-stateless-fleet|B-load-balancer|B-autoscaling|B-cache-aside|B-read-replica|B-saga,partial,src-saa-c03-guide
+EX-2.2,Design Resilient Architectures,26,Design highly available and/or fault-tolerant architectures,B-multi-az-service|B-zone-spread|B-health-check|B-static-stability|B-recovery-objectives|B-recovery-ladder|B-backup-restore|B-global-routing,partial,src-saa-c03-guide
+EX-3.1,Design High-Performing Architectures,24,Determine high-performing and/or scalable storage solutions,B-block-storage|B-object-storage|B-prefix-index|B-sizing|B-capacity-planning,partial,src-saa-c03-guide
+EX-3.2,Design High-Performing Architectures,24,Design high-performing and elastic compute solutions,B-worker-pool|B-stateless-fleet|B-autoscaling|B-queue|B-pub-sub|B-backpressure|B-scatter-gather|B-sizing,partial,src-saa-c03-guide
+EX-3.3,Design High-Performing Architectures,24,Determine high-performing database solutions,B-record-store|B-read-replica|B-cache-aside|B-write-policy|B-hash-partition|B-secondary-index|B-resource-pool|B-capacity-planning,partial,src-saa-c03-guide
+EX-3.4,Design High-Performing Architectures,24,Determine high-performing and/or scalable network architectures,B-network-boundary|B-load-balancer|B-edge-cache|B-global-routing|B-dns|B-zone-spread,partial,src-saa-c03-guide
+EX-3.5,Design High-Performing Architectures,24,Determine high-performing data ingestion and transformation solutions,B-append-only-log|B-time-window|B-queue|B-object-storage|B-serialization-framing|B-backpressure|B-scatter-gather,partial,src-saa-c03-guide
+EX-4.1,Design Cost-Optimized Architectures,20,Design cost-optimized storage solutions,B-cost-levers|B-metered-bill|B-object-storage|B-block-storage|B-backup-restore|B-sizing,partial,src-saa-c03-guide
+EX-4.2,Design Cost-Optimized Architectures,20,Design cost-optimized compute solutions,B-cost-levers|B-metered-bill|B-autoscaling|B-stateless-fleet|B-worker-pool|B-sizing|B-load-balancer,partial,src-saa-c03-guide
+EX-4.3,Design Cost-Optimized Architectures,20,Design cost-optimized database solutions,B-cost-levers|B-metered-bill|B-record-store|B-cache-aside|B-read-replica|B-backup-restore|B-recovery-objectives,partial,src-saa-c03-guide
+EX-4.4,Design Cost-Optimized Architectures,20,Design cost-optimized network architectures,B-metered-bill|B-cost-levers|B-edge-cache|B-network-boundary|B-zone-spread|B-global-routing|B-dns|B-quota-throttle,partial,src-saa-c03-guide

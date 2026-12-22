@@ -1,0 +1,12 @@
+# V1 · 2026-12-21 21:15 CST
+# W5 round 2: LC-1203 to LC-1993. No new blocks.
+PLACE LC-1203 | B-dependency-order
+PLACE LC-1229 | B-resource-pool
+PLACE LC-1352 | B-time-window
+PLACE LC-1429 | B-queue,B-idempotent-consumer
+PLACE LC-1606 | B-load-balancer,B-consistent-hashing
+PLACE LC-1801 | B-ranked-index,B-queue
+PLACE LC-1825 | B-time-window,B-ranked-index
+PLACE LC-1882 | B-worker-pool,B-ranked-index
+PLACE LC-1942 | B-resource-pool
+PLACE LC-1993 | B-thread-coordination,B-prefix-index

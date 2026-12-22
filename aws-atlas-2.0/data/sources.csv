@@ -1,4 +1,4 @@
-# V38 · 2026-12-22 02:10 CST
+# V39 · 2026-12-22 04:14 CST
 source_id,kind,title,by,year,url,checked,as_of
 src-az-whitepaper,aws-official,AWS Fault Isolation Boundaries whitepaper: Availability Zones,AWS,,https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/availability-zones.html,yes,2026-12-15
 src-fault-iso-cp,aws-official,AWS Fault Isolation Boundaries whitepaper: Control planes and data planes,AWS,,https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/control-planes-and-data-planes.html,yes,2026-12-17
@@ -201,3 +201,17 @@ src-sre-workbook-alerting-2018,paper,Alerting on SLOs (chapter 5 of The Site Rel
 src-service-quotas-blog-2019,case-study,Introducing Service Quotas: View and manage your quotas for AWS services from one central location (AWS Cloud Operations Blog),AWS,2019,https://aws.amazon.com/blogs/mt/introducing-service-quotas-view-and-manage-your-quotas-for-aws-services-from-one-central-location,yes,2026-12-22
 src-saas-isolation-apn-2020,case-study,Explore SaaS Tenant Isolation Strategies in New SaaS Whitepaper (AWS Partner Network Blog),Tod Golding,2020,https://aws.amazon.com/blogs/apn/explore-saas-tenant-isolation-strategies-in-new-saas-whitepaper,yes,2026-12-22
 src-telegeography-latency-2025,case-study,It's Time to Learn About Latency (TeleGeography blog),"Paul Brodsky, TeleGeography",2025,https://resources.telegeography.com/its-time-to-learn-about-latency,yes,2026-12-22
+src-mco-mib-1999,case-study,Mars Climate Orbiter Mishap Investigation Board: Phase I Report,NASA,1999,https://llis.nasa.gov/llis_lib/pdf/1009464main1_0641-mr.pdf,yes,2026-12-22
+src-cheshire-latency-1996,case-study,"It's the Latency, Stupid (essay, read through an archived copy)",Stuart Cheshire,1996,https://www.gwern.net/docs/www/www.stuartcheshire.org/8660e62396acce0a3c8d617af47da3fb749bc1c5.html,yes,2026-12-22
+src-erlang-biography,case-study,Agner Krarup Erlang (MacTutor biography),"MacTutor History of Mathematics, University of St Andrews",,https://mathshistory.st-andrews.ac.uk/Biographies/Erlang.html,yes,2026-12-22
+src-reliability-history,paper,A brief history of reliability (MacTutor page taken from a reliability textbook),Hoyland and Rausand,,https://mathshistory.st-andrews.ac.uk/Extras/reliability_history/,yes,2026-12-22
+src-raid-1988,paper,A Case for Redundant Arrays of Inexpensive Disks (RAID),"Patterson, Gibson and Katz",1988,https://web.mit.edu/6.033/2015/wwwdocs/papers/Patterson88.pdf,yes,2026-12-22
+src-ford-availability-2010,paper,Availability in Globally Distributed Storage Systems,Ford et al. (Google),2010,https://www.cs.princeton.edu/courses/archive/spring13/cos598C/Ford.pdf,yes,2026-12-22
+src-ec2-zones-2008,case-study,"Amazon Web Services launches Elastic IPs, static IPs for dynamic cloud computing (press release)",Amazon,2008,https://press.aboutamazon.com/2008/3/amazon-web-services-launches-elastic-ips-static-ips-for-dynamic-cloud-computing,yes,2026-12-22
+src-s3-rrs-2010,case-study,New: Amazon S3 Reduced Redundancy Storage (RRS) (AWS News Blog),Jeff Barr,2010,https://aws.amazon.com/blogs/aws/new-amazon-s3-reduced-redundancy-storage-rrs,yes,2026-12-22
+src-s3-strong-2020,case-study,Amazon S3 Update: Strong Read-After-Write Consistency (AWS News Blog),Jeff Barr,2020,https://aws.amazon.com/blogs/aws/amazon-s3-update-strong-read-after-write-consistency,yes,2026-12-22
+src-iam-ga-2011,case-study,"IAM: AWS Identity and Access Management, now generally available (AWS News Blog)",Jeff Barr,2011,https://aws.amazon.com/blogs/aws/iam-identity-access-management,yes,2026-12-22
+src-yegge-platforms-2011,case-study,Steve Yegge's 2011 platforms post (a university course copy),Steve Yegge,2011,https://courses.cs.washington.edu/courses/cse452/22wi/papers/yegge-platform-rant.html,yes,2026-12-22
+src-ebs-event-2011,case-study,Summary of the Amazon EC2 and Amazon RDS Service Disruption in the US East Region,AWS,2011,https://aws.amazon.com/message/65648/,yes,2026-12-22
+src-aws-security-2008,paper,"Amazon Web Services: Overview of Security Processes, September 2008 (copy read on SlideShare)",AWS,2008,https://www.slideshare.net/slideshow/amazon-web-services-overview-of-security-processes/1795625,yes,2026-12-22
+src-darkreading-2008,case-study,Amazon Pitches The Security Of Its Cloud (Dark Reading),Thomas Claburn,2008,https://darkreading.com/cyber-risk/amazon-pitches-the-security-of-its-cloud,yes,2026-12-22

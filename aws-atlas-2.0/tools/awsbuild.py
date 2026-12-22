@@ -1,4 +1,4 @@
-# V10 · 2026-12-22 03:14 CST
+# V11 · 2026-12-22 04:15 CST
 """awsbuild.py: the reading edition of AWS Atlas 2.0 as one full-width page, axioms first and then every layer.
 
   python3 -I tools/awsbuild.py                 write build/aws-atlas-reading-edition_<date>_V<n>.html (n counts up)
@@ -293,7 +293,8 @@ def axiom_box(c, a, i):
         for sid in d.split_list(pg.get('story_src', '')):
             s = c.src.get(sid)
             if s:
-                srcs.append('%s (%s, %s)%s' % (esc(s['title']), esc(s['by']), esc(s['year']), '' if s['checked'] == 'yes' else ' — not read yet'))
+                who = ', '.join(x for x in (esc(s['by']), esc(s['year'])) if x)
+                srcs.append('%s%s%s' % (esc(s['title']), ' (%s)' % who if who else '', '' if s['checked'] == 'yes' else ' — not read yet'))
         note = ('<p class="src">Source: %s.</p>' % '; '.join(srcs)) if srcs else ''
         parts.append('<details class="story"><summary>Story <span class="lab lab-%s">%s</span></summary><div class="storybox"><p>%s</p>%s</div></details>'
                      % (lab, lab, esc(pg['story']), note))

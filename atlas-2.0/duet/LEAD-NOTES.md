@@ -1,4 +1,4 @@
-<!-- V21 · 2026-12-22 03:55 CST -->
+<!-- V22 · 2026-12-22 04:19 CST -->
 # Notes from the lead
 
 The lead (the supervising Claude session) writes here. Duet reads it; Duet never edits it.
@@ -157,3 +157,15 @@ Nine helper agents worked for six minutes in their own worktrees. Kept: four Roa
 - Open, for the lead: two placements do not fit their page and were left. B-interval-index on DS-019 (the design has no interval search) and B-location-index on DS-089 (passages are not placed by coordinates). The tool has no operation that removes a placement, and placements change only through apply, so nothing was edited by hand. The other differences between page text and tree are B-sizing named but not placed, which is the convention, and B-conflict-resolution named only in the Alternatives of DS-043.
 - Reading edition V23 is built (90 blocks, 100 designs) and live in the artifact. The check passes; the leak scan and the no-link scan are clean on every changed file.
 - Duet check 26 (03:44): the same 205 branch names; the newest Duet commit is still 00:04. Check 27 is due 03:59.
+
+## 2026-12-22 04:19: the 14 axiom stories, reading edition V25
+
+- All 14 axiom Story lines that said unknown are written (`axiom-pages.csv` V6): Q01, Q02, Q04, Q05, Q06, D07 and M01 to M08. I read the origin pages myself with the lead's expiring tokens instead of waiting for seat S14, so S14 is closed and its card says so. Every story is 60 words or fewer, in own words, and names source rows that were read.
+- Sources and facts: 14 new source rows (`sources.csv` V39) and 27 new Fact rows F896 to F922 (`facts.csv` V46). Each fact has its own source, `as_of` 2026-12-22 and a recheck date six months ahead for web pages and a year ahead for papers; the note on each row is `story for AXIOM`. F923 to F929 stay unused.
+- Origins: Q01 the NASA board's report on the loss of the Mars Climate Orbiter (units that disagree, as the page's Breaks-when says); Q02 Cheshire's 1996 latency essay; Q04 a biography of Erlang at the Copenhagen Telephone Company; Q05 the V-1 story from a reliability textbook; Q06 the 1988 disk-array paper and Google's 2010 availability paper; D07 the Amazon article on idempotent APIs (read earlier); M01 the March 2008 Availability Zone announcement; M02 the May 2010 reduced-redundancy post, which gave the first durability figure; M03 the September 2008 AWS security whitepaper and a news item on why it was published; M04 the IAM announcement of 3 May 2011; M05 a 2011 retelling of the service-interface mandate; M06 the S3 launch release of March 2006 (read earlier); M07 AWS's summary of the April 2011 event; M08 the S3 consistency post of 1 December 2020.
+- Two stories are labelled folklore: Q05 (accounts of Lusser's role differ between sources) and M05 (told from memory by one person, not from a document). The other twelve are documented. With the ten that already had one, 21 axioms are documented and 3 folklore; none says unknown.
+- Limits of what was read: the 2008 security whitepaper was read through a copy, and only about the first two thirds of it was covered, so M03's story says what that part shows and nothing about wording; several pages were read through a summary, so a number or a name may have slipped. That is why seat V11 exists: a second reader for F896 to F922 and the 14 Story lines. Bentley's column (F880, F881) stays the origin of B-sizing and is not used for Q01.
+- The builder (`awsbuild.py` V11) leaves out an empty author or year in a story's source line, so a source with no year no longer shows a stray comma.
+- Reading edition V25 (04:19) is built and live in the artifact; the check passes and the leak scan is 0.
+- Seat V11 replaces S14 in the refill list (still nine seats: AD4, V7 to V11, RD1 to RD3). Board V26, orders V22, check procedure V3.
+- Duet check 28 (04:09): the same 205 branch names; HEAD and origin are both 60ac6f9 before this commit. Check 29 is due 04:25.

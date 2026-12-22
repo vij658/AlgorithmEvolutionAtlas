@@ -1,4 +1,4 @@
-# V3 · 2026-12-21 20:01 CST
+# V4 · 2026-12-21 20:01 CST
 source_id,kind,title,by,year,url,checked,as_of
 src-az-whitepaper,aws-official,AWS Fault Isolation Boundaries whitepaper: Availability Zones,AWS,,https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/availability-zones.html,yes,2026-12-15
 src-fault-iso-cp,aws-official,AWS Fault Isolation Boundaries whitepaper: Control planes and data planes,AWS,,https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/control-planes-and-data-planes.html,yes,2026-12-17
@@ -52,7 +52,7 @@ bl-23,aws-official,Amazon's approach to automated software and systems testing,A
 bl-24,aws-official,Amazon's approach to security during development,AWS,,https://builder.aws.com/content/3F07JXrYkwtKDhPgoUbI0UAA0Zf/amazons-approach-to-security-during-development,listed,2026-12-11
 bl-25,aws-official,Instrumenting distributed systems for operational visibility,AWS,,https://builder.aws.com/content/3EuxPBdIiiUhB5IK47p3O3fxhy7/instrumenting-distributed-systems-for-operational-visibility,yes,2026-12-21
 bl-26,aws-official,Building dashboards for operational visibility,AWS,,https://builder.aws.com/content/3Ev2iw3R3ahQOM8BT4OUR0WP51z/building-dashboards-for-operational-visibility,yes,2026-12-21
-bl-27,aws-official,Implementing health checks,AWS,,https://builder.aws.com/content/3Ev53O39izHCtWLzp4XU6t8PC1O/implementing-health-checks,listed,2026-12-11
+bl-27,aws-official,Implementing health checks,AWS,,https://builder.aws.com/content/3Ev53O39izHCtWLzp4XU6t8PC1O/implementing-health-checks,yes,2026-12-21
 bl-28,aws-official,Operational Excellence at Amazon,AWS,,https://builder.aws.com/content/3Ev4irLmkHOBR3BhODX2vuE0Syf/operational-excellence-at-amazon,listed,2026-12-11
-bl-29,aws-official,Challenges with distributed systems,AWS,,https://builder.aws.com/content/3F08f7GPFiZMCgXD8gny6OjxR0Z/challenges-with-distributed-systems,listed,2026-12-11
+bl-29,aws-official,Challenges with distributed systems,AWS,,https://builder.aws.com/content/3F08f7GPFiZMCgXD8gny6OjxR0Z/challenges-with-distributed-systems,yes,2026-12-21
 bl-30,aws-official,Leader Election in Distributed Systems,AWS,,https://builder.aws.com/content/3Ev0vH0hfkcUizISUWYTvHibtcp/leader-election-in-distributed-systems,listed,2026-12-11

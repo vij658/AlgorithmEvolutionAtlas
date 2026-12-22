@@ -1,21 +1,21 @@
-<!-- V7 · 2026-12-21 22:29 CST -->
+<!-- V8 · 2026-12-22 07:35 CST -->
 # B-conflict-resolution · Conflict resolution
 
 Layer 7 · level 1 · lenses: rel · keep or derive: DERIVE
 
 ## The pressure
 
-Two Regions both accept writes to one item, a profile's display name or a counter. While they cannot yet see each other (D06, availability chosen) each takes its own write. When the copies meet they differ. Timestamps look like the way to pick, but clocks disagree (D03), so the order they give is a guess. Someone must decide, by rule, what the item holds.
+Two Regions both accept writes to one item, a display name or a counter. While they cannot yet see each other (D06, availability chosen) each takes its own write, and when the copies meet they differ. Timestamps look like the way to pick, but clocks disagree (D03). Someone must decide, by rule, what the item holds.
 
 ## The block
 
 **Picture.** Two people edit the same paper copy while apart. When they meet they can keep the later one, merge both, or keep both and ask.
 
 **Rule.**
-- last writer wins: keep the write with the higher timestamp. Simple, but if two writes are 50 ms apart and the clocks differ by 100 ms, the earlier write can win, and the other is dropped without a trace
-- merge: when the data allows, define a combine that gives the same result in any order (add to a set, add to a counter). Operations that commute need no order (D04)
+- last writer wins: keep the write with the higher timestamp. Simple, but with writes 50 ms apart and clocks 100 ms off, the earlier write can win, and the other is dropped without a trace
+- merge: when the data allows, define a combine that gives the same result in any order (D04) and when a copy arrives twice (add to a set; for a counter, keep one count per Region and take the larger of each)
 - keep both: store the two versions and let the application or a person choose
-- a counter changed by read, add one, write back loses an update under last writer wins: two Regions both read 10, both write 11, and the item says 11 where 12 was meant
+- a counter changed by read, add one, write back loses updates under last writer wins: two Regions both read 10 and write 11, so the item says 11, not 12
 
 **Cost.** Last writer wins costs nothing and loses data silently. Merging needs data types built for it. Keeping both pushes the work to the application and to users.
 
@@ -33,12 +33,12 @@ Two Regions both accept writes to one item, a profile's display name or a counte
 
 ## On AWS
 
-Pointers only: Amazon DynamoDB global tables accept writes in several Regions, and F441 names how they settle two writes to one item; read it before you rely on that.
+Pointers only: Amazon DynamoDB global tables accept writes in several Regions; F441 names how they settle two writes to one item.
 
 ## In numbers
 
-DR-154: with the other Region writing the item at 0.1 a second and a copy lag of 1 s, a write meets a conflicting one with probability 1 − e to the power −0.1 = 9.5 percent.
+DR-154: with the other Region writing at 0.1 a second and a copy lag of 1 s, 1 − e to the power −0.1 = 9.5 percent of writes are made while its latest write is still on the way; 1 − e to the power −0.2 = 18.1 percent are concurrent with one, in either order (a proposed drill).
 
 ## Referee
 
-D03Clocks runs four processes with drifting clocks and checks that logical and vector clocks respect cause and effect, found from messages and not from clocks, while raw timestamps misorder events (D03). D04SameOrder replays one command log into three replicas built differently, one of them crashing and replaying from a snapshot, and checks that they end in the same state (D04). D06Partition tries every read and write policy of a two-copy register, partitioned and not, and checks that none is both consistent and available during the split (D06).
+BkConflictResolution tries every pair of clock offsets up to 100 ms: writes 50 ms apart go to the earlier one in 28 percent of pairs, never when the clocks are within 50 ms. Set adds and counter adds commute in every order, assignments do not. Adding one per delivery is right in 24 of 1,824 delivery sequences with repeats; one count per Region, merged by the larger, in all. A seeded run gives the windows of DR-154.

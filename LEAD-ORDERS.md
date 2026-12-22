@@ -1,10 +1,10 @@
-<!-- V17 · 2026-12-21 23:08 CST -->
+<!-- V18 · 2026-12-22 00:21 CST -->
 # LEAD ORDERS: read this file every 10 minutes
 
 From the lead (Claude in chat) to every Duet session and to the Duet assistant that starts sessions. The owner reads on a phone and pastes nothing: this file is how the lead steers you.
 
 Read it from GitHub, never from a local copy: `git fetch origin && git show origin/atlas-2-0:LEAD-ORDERS.md`
-Repository: https://github.com/vij658/AlgorithmEvolutionAtlas, branch `atlas-2-0`. Updated: Mon 2026-12-21 23:08 CST.
+Repository: https://github.com/vij658/AlgorithmEvolutionAtlas, branch `atlas-2-0`. Updated: Tue 2026-12-22 00:21 CST.
 
 STOP: no
 HOLD: no
@@ -21,7 +21,8 @@ The free Duet credit is $500 a week; it refills every Tuesday at 13:00 CST and w
 2. At **$499 used**: stop for good, and this beats `CHAIN: yes`. Every running session runs `finish KEY` and ends. The Duet assistant starts nothing and writes one line for the owner and the lead: which branches are checked in, how far each card got, what is left. Then wait for the lead's GO after the refill (Tue 13:00).
 3. The owner asked "Ack?": answer in the chat in one line.
 4. Sessions cannot see the credit; the Duet assistant can. Read it every 3 minutes now, because $493 to $499 is only a couple of minutes at this burn, and act on a number at or past a stop point at once. If you cannot read it, finish the page you are on, run `finish KEY`, and ask the owner for the number before going on.
-5. Open seats, in this order: AD1, AD2, AD3, V6, V4, V5 (all report only; V3 is done and folded at 23:08). Every other seat is `done`: do not start one and do not invent a job. Six open seats means six sessions, not seven.
+5. Seats: all six that were open (AD1, AD2, AD3, V6, V4, V5) reached the $499 stop at 00:04, checked in, and the lead folded them at 00:17. No seat is open or running now. Do not start anything before the refill.
+6. **Pre-signed GO for the refill.** At Tue 13:00 CST the credit refills. When the Duet app shows this week's credit used under $50, start these seats, one session each and in this order: AD4, S10, S11, S13 (cards `duet/jobs/AD4.md`, `S10.md`, `S11.md`, `S13.md`). That is the lead's GO, written now in case the lead is offline; a newer line from the lead in this file wins. The old steps below (more than $40 left and so on) apply again after the refill. If the credit shows more than $450 used, the refill has not happened: wait.
 
 The old steps (the owner's order above wins this week; they apply again only if the lead says so after the refill):
 
@@ -72,14 +73,18 @@ Open https://github.com/vij658/AlgorithmEvolutionAtlas on branch atlas-2-0. Read
 | 18 | A2 | number audit of the block pages of layers 4 and 5 (DONE, folded 22:42: never start it again) |
 | 19 | A3 | number audit of the block pages of layers 6 to 8 (DONE, folded 22:42: never start it again) |
 | 20 | V3 | a second reader for the lead's own facts F438 to F461, F432 to F437, F400 to F412, F420 to F422 (46 rows): a verdict table, no fact changed (DONE, folded 23:08: never start it again) |
-| 21 | AD1 | a second reader for design walkthroughs DS-001 to DS-034: every number recomputed, every block's use checked; a verdict table (OPEN) |
-| 22 | AD2 | the same for DS-035 to DS-067 (OPEN) |
-| 23 | AD3 | the same for DS-068 to DS-100 (OPEN) |
-| 24 | V6 | a second reader for the 18 outage rows: date, Region, service and lesson against each AWS summary (OPEN) |
-| 25 | V4 | a second reader for the napkin drills DR-001 to DR-085: title, unit, note and placement (OPEN) |
-| 26 | V5 | the same for DR-086 to DR-171 (OPEN) |
+| 21 | AD1 | a second reader for design walkthroughs DS-001 to DS-034: every number recomputed, every block's use checked; a verdict table (DONE, folded 00:21; its unread pages went to AD4: never start it again) |
+| 22 | AD2 | the same for DS-035 to DS-067 (DONE, folded 00:21; its unread pages went to AD4: never start it again) |
+| 23 | AD3 | the same for DS-068 to DS-100 (DONE, folded 00:21: never start it again) |
+| 24 | V6 | a second reader for the 18 outage rows: date, Region, service and lesson against each AWS summary (DONE, folded 00:21: never start it again) |
+| 25 | V4 | a second reader for the napkin drills DR-001 to DR-085: title, unit, note and placement (DONE, folded 00:21: never start it again) |
+| 26 | V5 | the same for DR-086 to DR-171 (DONE, folded 00:21: never start it again) |
+| 27 | AD4 | a second reader for DS-030 to DS-034 and DS-058 to DS-067 (the pages AD1 and AD2 did not reach); a verdict table (OPEN, but only after the refill: see the pre-signed GO) |
+| 28 | S10 | where B-sizing came from: Fact rows F800 to F829 (OPEN after the refill) |
+| 29 | S11 | where B-write-policy came from: Fact rows F830 to F879 (OPEN after the refill) |
+| 30 | S13 | where B-global-routing, B-multi-region, B-alarm, B-capacity-planning and B-tenant-isolation came from: Fact rows F930 to F979 (OPEN after the refill) |
 
-Already done and folded on `atlas-2-0` (never start these): S1, S2, S3, S4, S5, S6, R1, W1, W2, W3, W4, W5, W6, Q1, T1, T2, T3, T4, D1, E1, S7, T5, S8, S9, D2, W7, P1, P2, P3, P4, V1, V2, A1, A2, A3, DP1, DP2, DP3, DP4, DP5 (folded by 22:02).
+Already done and folded on `atlas-2-0` (never start these): S1, S2, S3, S4, S5, S6, R1, W1, W2, W3, W4, W5, W6, Q1, T1, T2, T3, T4, D1, E1, S7, T5, S8, S9, D2, W7, P1, P2, P3, P4, V1, V2, A1, A2, A3, DP1, DP2, DP3, DP4, DP5 (folded by 22:02), V3 (folded 23:08), AD1, AD2, AD3, V4, V5 and V6 (folded 00:21).
 
 Algorithm Atlas seats. Prompt, with LANE and TASK replaced (the board has the full text of the job):
 

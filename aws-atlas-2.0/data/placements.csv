@@ -1,4 +1,4 @@
-# V12 · 2026-12-21 21:22 CST
+# V13 · 2026-12-21 21:37 CST
 problem_id,block_id
 LC-0146,B-eviction-ttl
 LC-0146,B-cache-aside
@@ -882,3 +882,26 @@ DR-048,B-retry-jitter
 DR-049,B-consistent-hashing
 DR-050,B-hot-key-split
 DR-050,B-hash-partition
+LC-0609,B-content-dedup
+DS-010,B-content-dedup
+DS-011,B-content-dedup
+DS-058,B-content-dedup
+DS-021,B-inverted-index
+DS-032,B-inverted-index
+DS-049,B-inverted-index
+DS-068,B-inverted-index
+DS-089,B-inverted-index
+DS-089,B-location-index
+DS-019,B-interval-index
+DS-034,B-interval-index
+LC-0253,B-interval-index
+LC-0729,B-interval-index
+LC-0731,B-interval-index
+LC-0732,B-interval-index
+LC-0352,B-interval-index
+LC-0715,B-interval-index
+LC-2276,B-interval-index
+LC-1229,B-interval-index
+LC-1094,B-interval-index
+DS-012,B-location-index
+DS-090,B-location-index

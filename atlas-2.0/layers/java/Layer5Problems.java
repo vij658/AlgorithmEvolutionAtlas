@@ -1952,7 +1952,8 @@ public class Layer5Problems {
         for (int i = 0; i < recipes.length; i++) for (String x : ingredients.get(i)) edges.add(new int[]{id.get(x), i});
         boolean[] made = new boolean[n];
         for (String x : supplies) made[id.get(x)] = true;
-        for (int v : Layer5.kahnOrder(n, edges.toArray(new int[0][]))) {
+        // the freed part of Kahn's order: a recipe on a cycle of recipes, or needing one, is never freed and is never made
+        for (int v : Layer5.kahnFreed(n, edges.toArray(new int[0][]))) {
             if (v >= recipes.length) continue;                 // a plain ingredient: made only if it is a supply
             boolean ok = true;
             for (String x : ingredients.get(v)) ok &= made[id.get(x)];

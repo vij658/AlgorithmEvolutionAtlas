@@ -962,14 +962,19 @@ public class Layer5 {
 
     // @block I-A0301 Kahn's algorithm
     // Start from the nodes nothing points to; taking one away may free its successors. If some node is never freed,
-    // there is a cycle and the answer is empty.
-    public static List<Integer> kahnOrder(int n, int[][] edges) {
+    // there is a cycle and the answer is empty. kahnFreed keeps every node the queue frees even when a cycle blocks the
+    // rest: a node on a cycle, or after one, is never freed and is left out; kahnOrder asks that every node be freed.
+    public static List<Integer> kahnFreed(int n, int[][] edges) {
         List<List<Integer>> adj = Layer2.adjacency(n, edges, true);
         int[] in = Layer2.inDegrees(n, edges);
         Layer2.Queue<Integer> q = new Layer2.Queue<>();
         for (int v = 0; v < n; v++) if (in[v] == 0) q.offer(v);
         List<Integer> order = new ArrayList<>();
         while (!q.isEmpty()) { int v = q.poll(); order.add(v); for (int w : adj.get(v)) if (--in[w] == 0) q.offer(w); }
+        return order;
+    }
+    public static List<Integer> kahnOrder(int n, int[][] edges) {
+        List<Integer> order = Layer5.kahnFreed(n, edges);
         return order.size() == n ? order : new ArrayList<>();
     }
     // Longest chain of steps: the breadth-first rounds of Kahn's queue, one round per level.
@@ -1848,14 +1853,17 @@ public class Layer5 {
 
     // @block I-A0644 Longest consecutive sequence
     // Put the values in a set and count upward only from a value whose one-smaller value is missing.
+    // Neighbours are reckoned in long, so the largest int has no next value and the smallest no previous one, and a
+    // repeated start is counted once, which keeps the walk linear.
     public static int longestConsecutive(int[] a) {
-        Layer4.KeySet set = new Layer4.KeySet();
-        for (int x : a) set.add(Integer.toString(x));
+        Layer4.KeySet set = new Layer4.KeySet(), started = new Layer4.KeySet();
+        for (int x : a) set.add(Long.toString(x));
         int best = 0;
         for (int x : a) {
-            if (set.contains(Integer.toString(x - 1))) continue;
+            if (set.contains(Long.toString((long) x - 1)) || started.contains(Long.toString(x))) continue;
+            started.add(Long.toString(x));
             int run = 1;
-            while (set.contains(Integer.toString(x + run))) run++;
+            while (set.contains(Long.toString((long) x + run))) run++;
             best = Math.max(best, run);
         }
         return best;
@@ -2144,7 +2152,8 @@ public class Layer5 {
         assert Layer5.closure(3, new int[][]{{0, 1}, {1, 2}})[0][2] && !Layer5.closure(3, new int[][]{{0, 1}, {1, 2}})[2][0];
         assert Layer5.closureAgreesWithDistances(4, new int[][]{{0, 1}, {1, 2}, {3, 0}});
         int[][] dag = {{0, 1}, {0, 2}, {1, 3}, {2, 3}};
-        assert Layer5.respectsEdges(Layer5.kahnOrder(4, dag), dag) && Layer5.kahnOrder(2, new int[][]{{0, 1}, {1, 0}}).isEmpty();
+        assert Layer5.respectsEdges(Layer5.kahnOrder(4, dag), dag) && Layer5.kahnOrder(2, new int[][]{{0, 1}, {1, 0}}).isEmpty()
+            && Layer5.kahnFreed(3, new int[][]{{1, 2}, {2, 1}}).equals(Arrays.asList(0));
         assert Layer5.kahnRounds(4, dag) == 3;
         assert Layer5.respectsEdges(Layer5.dfsTopoOrder(4, dag), dag);
         List<List<String>> acc = new ArrayList<>();
@@ -2243,6 +2252,7 @@ public class Layer5 {
         assert Layer5.anagramGroups("eat", "tea", "tan", "ate", "nat", "bat").size() == 3;
         assert Layer5.groupsAgreeWithLayer4("eat", "tea", "tan", "ate", "nat", "bat");
         assert Layer5.longestConsecutive(new int[]{100, 4, 200, 1, 3, 2}) == 4;
+        assert Layer5.longestConsecutive(new int[]{Integer.MAX_VALUE, Integer.MIN_VALUE}) == 1;
         assert Layer5.longestConsecutiveBySort(new int[]{0, 3, 7, 2, 5, 8, 4, 6, 0, 1}) == 9;
         assert Layer5.timeMapRun(new String[][]{{"foo", "bar", "1"}, {"foo", "bar2", "4"}}, "foo", 1, 3, 4, 5, 0).equals(Arrays.asList("bar", "bar", "bar2", "bar2", ""));
         assert Layer5.shortestPalindrome("aacecaaa").equals("aaacecaaa") && Layer5.shortestPalindrome("abcd").equals("dcbabcd");

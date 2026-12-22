@@ -1,4 +1,5 @@
-<!-- V4 · 2026-12-22 00:02 CST -->
+<!-- V5 · 2026-12-22 00:03 CST -->
+Owner's $493 save point reached at 00:02 CST (checkpoint after 24 of 33 pages).
 # AD3: second reader for the design walkthroughs DS-068 to DS-100
 
 Each page read, every worked number recomputed with python3 -c, each block's use held against the Rule on its block page. Fact lines were not checked (other seats do that). No page was changed.
@@ -26,5 +27,8 @@ Each page read, every worked number recomputed with python3 -c, each block's use
 | DS-086 | 13: 69,000 and 34,500 dollars, 5 TB a day, 13.5 TB read, 1.5 billion objects, 6,900 plus 10,800 = 17,700, saving 51,300 or 74 percent, 405 for reads, 27,000 to move, half a month to repay, 2.5 million files a day, 18,100 in all | ok | none | python3 -c "print(300000*0.023+2700000*0.004, 69000-17700, 51300/69000, 13500*0.03, 1.35e9/1000*0.02, 27000/51300, 5e12/2e6)" gives 17700.0, 51300, 0.743, 405.0, 27000.0, 0.53, 2500000.0 |
 | DS-087 | 12: 33.3 a second, 150 in flight, 100 ms at 70 percent, 215 machines, 65 spare, 1.61 growth, 7,167 a second, 1,667 waiting for 0.23 s, cap 717, 5,000 slots, 143 after a zone | ok | none | python3 -c "import math; print(5000*0.03, 30/(1-0.7), math.ceil(5000/(33.3*0.7)), 1.1**5, 215/0.03, (8000-215/0.03)*2, 1667/7167, 7167*0.1, 215*2/3)" gives 150.0, 100.0, 215, 1.61, 7166.7, 1666.7, 0.233, 716.7, 143.3 |
 | DS-088 | 10: 2,315 and 6,944 events a second, 40 GB live, 100 GB a day, 36.5 TB a year, 416,667 updates, 26,944 operations, 13 stores, 1.4 ms, 20 steps | ok | none | python3 -c "import math; print(200e6/86400, 3*200e6/86400, 100e6*50*8/1e9, 200e6*500/1e9, math.ceil(26944/2100), 0.9*1+0.1*5, math.ceil(math.log2(525600)))" gives 2314.8, 6944.4, 40.0, 100.0, 13, 1.4, 20 |
+| DS-089 | 9: 40 million passages, 122.9 GB, 0.69 and about 2 a second, 2,000 worker-seconds, 4 shards, 18.5 percent, 0.56 workers, 17 minutes with two, about 40,000 heap steps | ok | none | python3 -c "import math; print(40e6*768*4/1e9, 20000/28800, 40000*0.05, math.ceil(123/40), 1-0.95**4, 2000/3600, 2000/2/60, 10000*math.log2(10))" gives 122.88, 0.694, 2000.0, 4, 0.185, 0.556, 16.7, 33219 (under the page's upper bound of 40,000) |
+| DS-090 | 11: 1,536 and 2,304 GB, 12 shards of 41.7 million and 192 GB, 11.4 percent, 3 copies and 36 machines, 75 percent moved by plain mod, 576 GB moved, 144 GB and 720 s per new shard | ok | none | python3 -c "import math; print(500e6*768*4/1e9*1.5, math.ceil(2304/200), 2304/12, 1-0.99**12, math.ceil(3000/(1500*0.7)), sum(i%12!=i%16 for i in range(48000))/48000, 2304*4/16, 144000/200)" gives 2304.0, 12, 192.0, 0.1136, 3, 0.75, 576.0, 720.0 |
+| DS-091 | 13: 6 billion rows, 3 TB, 330 minutes, 1,110 minutes on one worker, 180 left, speed-ups 5.9, 9.1 and 10.3, 162 and 105 minutes, chains 312 and 255, 75 spare, 57 saved, 0.5 percent | ok | none | python3 -c "print(200e6*30*500/1e12, 40+60+960+20+30, 1/(0.05+0.95/8), 1/(0.05+0.95/16), 1/(0.05+0.95/20), 960*(0.05+0.95/8), 960*(0.05+0.95/16), 150+162, 150+105, 0.05*0.1)" gives 3.0, 1110, 5.93, 9.14, 10.26, 162.0, 105.0, 312, 255, 0.005 |
 
-counts: ok 19, fix 1, misuse 0, weak 1, unread 0
+counts: ok 22, fix 1, misuse 0, weak 1, unread 0

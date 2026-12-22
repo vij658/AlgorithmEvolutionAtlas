@@ -1,4 +1,4 @@
-<!-- V5 · 2026-12-21 22:19 CST -->
+<!-- V6 · 2026-12-21 22:24 CST -->
 # B-edge-cache · Edge cache
 
 Layer 3 · level 4 · lenses: perf, cost · keep or derive: DERIVE
@@ -29,7 +29,7 @@ A user 16,000 km from the origin pays 2 × 16,000 ÷ 200,000 = 0.16 s for every 
 
 **Fact** (AWS, dated). F435: CloudFront keeps an object in an edge cache for the origin's max-age or Expires time, held between the minimum and maximum TTL of the cache policy. When the origin sends neither, the default TTL applies, 24 hours if no cache policy is used. After the TTL passes, CloudFront asks the origin whether its copy is current: a 304 reply keeps it, a 200 reply replaces it. A rarely requested file may be dropped sooner.
 
-**Story** `[label: documented]` `[src: src-akamai-2010]`. A July 2010 paper by Nygren, Sitaraman and Sun says Akamai pioneered content delivery networks more than a decade earlier, because the Internet was not built for the speed and reliability commercial sites need. No single network reaches most users, so Akamai put servers inside many networks near them (F512).
+**Story** `[label: documented]` `[src: src-akamai-2010]`. A July 2010 paper by Nygren, Sitaraman and Sun says Akamai pioneered content delivery networks more than a decade earlier, because the Internet was not built for the speed and reliability commercial sites need. No single network carries most of the access traffic, so Akamai put servers inside many networks near users (F512).
 
 ## On AWS
 

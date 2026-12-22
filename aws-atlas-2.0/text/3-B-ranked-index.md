@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-21 21:39 CST -->
+<!-- V3 · 2026-12-21 22:24 CST -->
 # B-ranked-index · Ranked index
 
 Layer 3 · level 3 · lenses: perf · keep or derive: KEEP
@@ -29,7 +29,7 @@ A game has 10,000,000 players and shows the top 10 after every match. A record s
 
 **Fact** (AWS, dated). none yet.
 
-**Story** `[label: documented]` `[src: src-skip-lists-pugh]`. Pugh's skip list answers a problem with search trees: balanced trees avoid slow paths only with intricate rebalancing on every insert and delete. A skip list is a sorted linked list whose nodes get a random number of forward pointers, so randomness keeps the expected search cost logarithmic with simpler code (F513).
+**Story** `[label: documented]` `[src: src-skip-lists-pugh]`. Pugh's skip list answers a problem with search trees: plain binary trees do badly on some insertion orders, and balanced trees avoid that only by rearranging themselves on every insert and delete. A skip list is a sorted linked list whose nodes get a random number of forward pointers, so randomness keeps the expected search cost logarithmic with simpler code (F513).
 
 ## On AWS
 

@@ -1,4 +1,4 @@
-<!-- V7 · 2026-12-21 22:44 CST -->
+<!-- V8 · 2026-12-22 07:57 CST -->
 # B-queue · Queue
 
 Layer 5 · level 1 · lenses: rel, perf · keep or derive: KEEP
@@ -14,7 +14,7 @@ For a minute 2,000 requests a second arrive and the workers can do 1,200. A dire
 **Rule.**
 - producers add to the back, consumers take from the front, and the line has a length
 - the backlog changes by (arrivals − service) each second, and it drains only if service is the larger: time to drain = backlog ÷ (service − arrival) (Q01)
-- the age of the oldest message = backlog ÷ service rate (Q03); age is the number to watch, not length
+- a new message waits backlog ÷ service rate (Q03) and the oldest has waited backlog ÷ arrival rate; age is the number to watch, not length
 - a message can be delayed, lost or repeated on its way (D02), so a consumer must expect to see one twice
 
 **Cost.** The line adds waiting time and must itself be run or paid for. Worst of all it hides slowness: nothing fails while the backlog grows, until the messages are too old to matter.
@@ -39,7 +39,7 @@ Pointers only: Amazon SQS. Look up the visibility timeout, the retention, and ho
 
 proposed: backlog after the pressure's minute = (2000 − 1200) × 60 = 48000 messages.
 
-DR-020 (a later case, workers now at 2,000 a second): a backlog of 3,600,000 drained against 1,200 arriving takes 3,600,000 ÷ (2,000 − 1,200) ÷ 60 = 75 minutes. DR-145: the oldest message waits 3,600,000 ÷ 2,000 = 1,800 s = 30 minutes.
+DR-020 (a later case, workers now at 2,000 a second): a backlog of 3,600,000 drained against 1,200 arriving takes 3,600,000 ÷ (2,000 − 1,200) ÷ 60 = 75 minutes. DR-145: a new message waits 3,600,000 ÷ 2,000 = 1,800 s = 30 minutes.
 
 ## Referee
 

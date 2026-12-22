@@ -1,4 +1,4 @@
-# V15 · 2026-12-22 07:35 CST
+# V16 · 2026-12-22 07:57 CST
 drill_id,title,givens,expr,answer,unit,tolerance,axiom,note
 DR-001,Average requests per second,users=10000000;actions=20,users*actions/86400,2314.814815,req/s,0.0001,Q01,Twenty actions per user per day.
 DR-002,Peak requests per second,users=10000000;actions=20;peak=3,users*actions/86400*peak,6944.444444,req/s,0.0001,Q01,Peak is three times the average.
@@ -60,7 +60,7 @@ DR-133,Years a 41-bit millisecond counter lasts,bits=41,2**bits/(1000*86400*365)
 DR-134,"Gigabytes a week from 1,000 events a second of 1,000 bytes",rate=1000;bytes=1000;days=7,rate*bytes*86400*days/1000000000,604.8,GB,0.0001,Q01,"Rate times size times seconds, decimal units. One day is 86.4 GB, before any copies."
 DR-135,"Gigabytes of logs a day at 2,000 lines of 500 bytes a second",rate=2000;bytes=500,rate*bytes*86400/1000000000,86.4,GB,0.0001,Q01,"The same sum as any volume: rate times size times 86,400 seconds."
 DR-136,Backlog after an hour of 150 arrivals a second against 100 served,in_rate=150;out_rate=100;secs=3600,(in_rate-out_rate)*secs,180000,messages,0.0001,Q04,The surplus of 50 a second piles up with nowhere to go.
-DR-137,Seconds the oldest message waits behind that backlog,backlog=180000;out_rate=100,backlog/out_rate,1800,seconds,0.0001,Q03,A message at the back waits for everything ahead of it at the service rate.
+DR-137,Seconds a new message waits behind that backlog,backlog=180000;out_rate=100,backlog/out_rate,1800,seconds,0.0001,Q03,A message at the back waits for everything ahead of it at the service rate.
 DR-138,Attempts a day wasted on one poison message retried every 30 seconds,period=30,86400/period,2880,attempts,0.0001,D07,A message that can never succeed burns an attempt every period for ever; a retry limit caps the waste.
 DR-139,Starts a second when a million jobs are spread over 10 minutes,jobs=1000000;minutes=10,jobs/(minutes*60),1666.666667,starts/s,0.0001,Q01,Spreading the start times turns a spike into a steady rate.
 DR-140,Duplicate charges a day without an idempotency key,rate=2000;dup=0.001,rate*dup*86400,172800,charges,0.0001,D07,"One delivery in a thousand repeats; at 2,000 a second that is 172,800 repeats a day."
@@ -68,7 +68,7 @@ DR-141,Gigabytes to remember a day of 16-byte message ids,rate=2000;bytes=16,rat
 DR-142,"Lanes for 20,000 messages a second at 1,000 per lane",rate=20000;per_lane=1000,rate/per_lane,20,lanes,0.0001,D04,"Order holds only inside a lane, so throughput sets the lane count."
 DR-143,Half-done orders a day without an outbox,orders=1000000;fail=0.001,orders*fail,1000,orders,0.0001,D01,One order in a thousand crashes between the database write and the message; the outbox makes both one transaction.
 DR-144,Availability when four publishes must all succeed,a=0.999;n=4,100*a**n,99.6005996,percent,0.0001,Q05,Four required calls in series multiply; one publish to a topic hides the four behind a single call.
-DR-145,"Seconds the oldest message waits behind 3.6 million at 2,000 a second",backlog=3600000;rate=2000,backlog/rate,1800,seconds,0.0001,Q03,"Everything ahead of a message must be served first, at the service rate."
+DR-145,"Seconds a new message waits behind 3.6 million at 2,000 a second",backlog=3600000;rate=2000,backlog/rate,1800,seconds,0.0001,Q03,"Everything ahead of a message must be served first, at the service rate."
 DR-146,"Megabytes for 1,000,000 keys with 6 windows of 100 bytes each",keys=1000000;windows=6;bytes=100,keys*windows*bytes/1000000,600,MB,0.0001,Q01,A sliding window keeps a counter per key for each window it overlaps.
 DR-147,Hours to restore 5 TB at 200 MB a second,size_mb=5000000;speed=200,size_mb/speed/3600,6.944444444,hours,0.0001,Q01,Decimal units. A backup is only as good as the time it takes to read it back.
 DR-148,Workers one dependency needs at 700 calls a second of 50 ms,rate=700;sec=0.05,rate*sec,35,workers,0.0001,Q03,Little's law per dependency; give each dependency its own pool of about this size.

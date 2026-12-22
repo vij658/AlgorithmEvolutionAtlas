@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-21 23:00 CST -->
+<!-- V3 · 2026-12-21 23:01 CST -->
 # V3: second reader for the lead's own facts F438 to F461, F432 to F437, F400 to F412, F420 to F422
 
 Each source page was read through the fetch tool's stored copy. No Fact row was changed. Rows are in the card's order.
@@ -17,5 +17,11 @@ Each source page was read through the fetch tool's stored copy. No Fact row was 
 | F447 | ok | nothing | 1 byte to 1,048,576 bytes, Extended Client Library for Java and Python via S3 up to 2 GB, synchronous clients only, and 10 messages a batch all match. |
 | F448 | ok | nothing | Parallel create, update and delete, implicit dependency through Ref, GetAtt and Sub with the referred resource created first and deleted last, and DependsOn overriding parallelism all match. |
 | F449 | ok | nothing | Retries consuming thread pools and slowing the application, timeouts tracked as failures, open after a threshold with immediate failure, periodic retries that close on success, and logging failed calls while open all match. |
+| F450 | weak | "the slowest recipient limits response time" | Definition, the two modes, reassigning from a lagging node and saying a timed-out reply is incomplete all match; the page limits the slowest-recipient point to operations that need every recipient before final processing. |
+| F451 | ok | nothing | Fault injection on chaos engineering principles, template with actions, targets and stop conditions, a CloudWatch alarm that stops the run, real resources and a strong advice to plan and try pre-production first all match. |
+| F452 | ok | nothing | String at the start of the key, any length up to the 1,024-byte key limit, like directories but not directories, prefix listing and delimiter roll-up all match. |
+| F453 | ok | nothing | Drift definitions for resource and stack, deleted properties and resources, only explicitly set properties compared, NOT_CHECKED for unsupported types, nested stacks checked on their own, and advice to bring resources back in line all match. |
+| F454 | ok | nothing | M of N breaching points not necessarily consecutive, evaluated every minute on a sliding window for periods of a minute or more, three states, and 10, 20 or 30 second high-resolution periods evaluated every 10 seconds all match. |
+| F455 | ok | nothing | Event source mapping polls and invokes once per batch, default up to 10 messages, deletes on success, whole batch reappears after the visibility timeout, duplicates possible, and batch item failures can be reported. |
 
-counts: ok 12, weak 0, wrong 0, unread 0
+counts: ok 17, weak 1, wrong 0, unread 0

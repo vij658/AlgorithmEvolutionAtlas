@@ -1,4 +1,4 @@
-<!-- V3 · 2026-12-21 21:58 CST -->
+<!-- V4 · 2026-12-21 22:44 CST -->
 # B-location-index · Location index
 
 Layer 4 · level 5 · lenses: perf · keep or derive: KEEP
@@ -13,8 +13,8 @@ Ride matching (DS-012) has 300,000 drivers reporting a position every 4 seconds:
 
 **Rule.**
 - interleave the bits of latitude and longitude into one code; every 5 bits make one character, and a longer prefix names a smaller rectangle
-- six characters give 15 bits per axis; on an Earth about 40,075 km round, a cell is 1.2 km wide at the equator
-- choose the length so that a cell is about as wide as the search radius
+- five characters give 13 bits of longitude and 12 of latitude; on an Earth about 40,075 km round, a cell is 4.9 km on a side at the equator (a six-character cell is 1.2 km wide but only 0.6 km tall)
+- choose the length so that the smaller side of a cell is at least the search radius; then the rider's cell and its 8 neighbours cover the whole circle
 - a search reads the rider's cell and its 8 neighbours, then measures the true distance to the drivers it found
 - the 9 cells may live on different shards, so the search is a scatter-gather (B-scatter-gather)
 
@@ -38,7 +38,7 @@ Pointers only: Amazon OpenSearch Service (geo-point fields and distance queries)
 
 ## In numbers
 
-proposed: cell width = 40075 / 2^15 km, with a 6-character code (15 bits per axis), gives 1.223 km at the equator.
+proposed: cell width = 40075 / 2^13 km, with a 5-character code (13 bits of longitude, 12 of latitude), gives 4.892 km at the equator; the height, 20037.5 / 2^12 km, is the same.
 
 ## Referee
 

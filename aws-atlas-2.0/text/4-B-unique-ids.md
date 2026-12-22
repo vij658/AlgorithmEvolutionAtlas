@@ -1,4 +1,4 @@
-<!-- V4 · 2026-12-21 21:58 CST -->
+<!-- V5 · 2026-12-21 22:44 CST -->
 # B-unique-ids · Unique ids
 
 Layer 4 · level 1 · lenses: perf · keep or derive: DERIVE
@@ -12,7 +12,7 @@ Many machines create records at once and every record needs an id. Two machines 
 **Picture.** A numbered ticket roll in every shop, where each number is built from the time, the shop's own number and a count of tickets within that second. No two shops can print the same ticket.
 
 **Rule.**
-- build a 64-bit id from three parts: 41 bits of time in milliseconds, 10 bits of machine number, 12 bits of count within the millisecond
+- build a 64-bit id from three parts and a top bit left at 0: 41 bits of time in milliseconds, 10 bits of machine number, 12 bits of count within the millisecond
 - 41 bits of milliseconds last 2 to the power 41 ms, about 69.7 years; 10 bits allow 1,024 machines; 12 bits allow 4,096 ids a millisecond per machine, 4,096,000 a second
 - ids from one machine increase; across machines they follow time roughly, to within the skew of the clocks (D03)
 - or use 128 random bits: no order, but the chance of any collision among a trillion ids is about 1.5 in a thousand trillion

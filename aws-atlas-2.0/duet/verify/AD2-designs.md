@@ -1,4 +1,4 @@
-<!-- V6 · 2026-12-22 00:03 CST -->
+<!-- V7 · 2026-12-22 00:03 CST -->
 # AD2: second reader for the design walkthroughs DS-035 to DS-067
 
 Owner's $493 save point reached at 00:02 CST: this checkpoint holds DS-035 to DS-051; the rest is still to read.
@@ -26,5 +26,7 @@ Every worked number recomputed with python3; every block in a Block line read ag
 | DS-051 | 9 | ok | none | 0.01*0.5=0.5 percent; 0.33*0.5=17 percent; 5000*2=10000 s (2.8 h); 5000/30=167; 5000/3=1667; 4*10=40 min; 5000/10=500 |
 | DS-052 | 9 | ok | none | 50/0.2=250; 10000*0.2=2000; 10000*2=20000; 1000/250=4 s; 60*0.1 either side=12 s; 1000/12=83; 1000/60=17; 250*0.2=50 in flight |
 | DS-053 | 8 | ok | none | ceil(12000/700)=18; 12000/18=667; ceil(10000/700)=15; 10000/15=667; 18*(1-(17/18)**15)=10.4; 2*667=1333; (0.3+0.7/10)*10=3.7 |
+| DS-054 | 11 | ok | none | 2000*0.05=100; 2000*2=4000; 2000*0.3=600; 2000*0.05*1.4=140; 2000*3=6000, /2500=2.4; 3**3=27; 3**5=243; 2000*0.1=200; 2000+200=2200; 2500*0.05=125 |
+| DS-055 | 8 | ok | none | 500*1=500; 40*0.25=10; 5+10+25+7=47, 17 over 30; 3*10=30 s; 30+60=90 s (1.5 min); 5+1.5+2+7=15.5; 5e6/200/3600=6.9 h |
 
-counts: ok 16, fix 0, misuse 0, weak 3, unread 0 (pages DS-054 to DS-067 not yet read at this checkpoint)
+counts: ok 18, fix 0, misuse 0, weak 3, unread 0 (pages DS-056 to DS-067 not yet read at this checkpoint)

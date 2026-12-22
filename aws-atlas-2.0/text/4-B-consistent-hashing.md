@@ -1,4 +1,4 @@
-<!-- V4 · 2026-12-21 21:14 CST -->
+<!-- V5 · 2026-12-21 21:58 CST -->
 # B-consistent-hashing · Consistent hashing
 
 Layer 4 · level 4 · lenses: perf, rel · keep or derive: KEEP
@@ -27,7 +27,7 @@ With hash mod n, going from 9 stores to 10 changes the home of 90 percent of the
 
 **Logic** (holds on any cloud, whatever the vendor). Make the answer to "where does this key live" depend on a small neighbourhood instead of on the whole count n. A change to the membership then disturbs only a neighbourhood.
 
-**Fact** (AWS, dated). none yet.
+**Fact** (AWS, dated). F300: Dynamo places keys and nodes on a consistent-hashing ring; a key belongs to the first node clockwise from it, so a node joining or leaving affects only its neighbours. Each machine takes several virtual positions on the ring so load spreads evenly.
 
 **Story** `[label: documented]` `[src: src-karger-1997]`. The 1997 paper began with hot spots on the web: a suddenly popular site is swamped. Its answer spreads items over caches roughly evenly and, when the set of caches changes, moves only a small share of the items instead of nearly all of them (F420, F309).
 

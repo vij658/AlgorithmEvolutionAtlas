@@ -558,5 +558,368 @@ public class Layer8Referee {
         }
     }
 
+    // ---- 22 problems, Layer8Problems.java lines 200 to 735
+    // 1263 Minimum Moves to Move a Box: pushes counted in rounds; each round floods the player's walk without pushing, then tries every push
+    static int ref1263(char[][] g) {
+        int R = g.length, C = g[0].length, box = 0, pl = 0, tg = 0;
+        for (int r = 0; r < R; r++) for (int c = 0; c < C; c++) { if (g[r][c] == 'B') box = r * C + c; if (g[r][c] == 'S') pl = r * C + c; if (g[r][c] == 'T') tg = r * C + c; }
+        int[] dr = {1, -1, 0, 0}, dc = {0, 0, 1, -1};
+        Set<Long> seen = new HashSet<>(); List<int[]> frontier = new ArrayList<>(); frontier.add(new int[]{box, pl});
+        for (int pushes = 0; !frontier.isEmpty(); pushes++) {
+            List<int[]> all = new ArrayList<>();                   // close the frontier under plain walking
+            ArrayDeque<int[]> q = new ArrayDeque<>();
+            for (int[] s : frontier) if (seen.add((long) s[0] * 10000 + s[1])) { q.add(s); all.add(s); }
+            while (!q.isEmpty()) { int[] s = q.poll(); int pr = s[1] / C, pc = s[1] % C;
+                for (int k = 0; k < 4; k++) { int a = pr + dr[k], b = pc + dc[k]; if (a < 0 || b < 0 || a >= R || b >= C || g[a][b] == '#' || a * C + b == s[0]) continue;
+                    int[] y = {s[0], a * C + b}; if (seen.add((long) y[0] * 10000 + y[1])) { q.add(y); all.add(y); } } }
+            for (int[] s : all) if (s[0] == tg) return pushes;
+            List<int[]> next = new ArrayList<>();
+            for (int[] s : all) { int pr = s[1] / C, pc = s[1] % C;
+                for (int k = 0; k < 4; k++) { int a = pr + dr[k], b = pc + dc[k]; if (a * C + b != s[0] || a < 0 || b < 0 || a >= R || b >= C) continue;
+                    int a2 = a + dr[k], b2 = b + dc[k]; if (a2 < 0 || b2 < 0 || a2 >= R || b2 >= C || g[a2][b2] == '#') continue;
+                    next.add(new int[]{a2 * C + b2, a * C + b}); } }
+            frontier = next;
+        }
+        return -1;
+    }
+    static void p1263() {
+        for (int t = 0; t < 400; t++) {
+            int R = ri(1, 6), C = ri(1, 6); if (R * C < 3) { R = 2; C = 2; }
+            char[][] g = new char[R][C]; for (char[] row : g) for (int j = 0; j < C; j++) row[j] = ri(0, 9) < 3 ? '#' : '.';
+            List<int[]> cells = new ArrayList<>(); for (int i = 0; i < R; i++) for (int j = 0; j < C; j++) cells.add(new int[]{i, j});
+            Collections.shuffle(cells, rnd);
+            g[cells.get(0)[0]][cells.get(0)[1]] = 'S'; g[cells.get(1)[0]][cells.get(1)[1]] = 'B'; g[cells.get(2)[0]][cells.get(2)[1]] = 'T';
+            same(ref1263(copy(g)), Layer8Problems.lc1263MinimumMovesToMoveABoxToTheirTargetLocation(copy(g)), (Object) g);
+        }
+    }
+
+    // 1293 Shortest Path with Obstacles Elimination: tries every set of at most k blocks to clear, with a plain search each time
+    static int bfsGrid(int[][] g, boolean[] cleared, List<int[]> blocks) {
+        int R = g.length, C = g[0].length; boolean[][] open = new boolean[R][C];
+        for (int i = 0; i < R; i++) for (int j = 0; j < C; j++) open[i][j] = g[i][j] == 0;
+        for (int i = 0; i < blocks.size(); i++) if (cleared[i]) open[blocks.get(i)[0]][blocks.get(i)[1]] = true;
+        if (!open[0][0]) return -1;
+        int[][] d = new int[R][C]; for (int[] row : d) Arrays.fill(row, -1); d[0][0] = 0; ArrayDeque<int[]> q = new ArrayDeque<>(); q.add(new int[]{0, 0});
+        int[] dr = {1, -1, 0, 0}, dc = {0, 0, 1, -1};
+        while (!q.isEmpty()) { int[] p = q.poll(); for (int k = 0; k < 4; k++) { int a = p[0] + dr[k], b = p[1] + dc[k];
+            if (a < 0 || b < 0 || a >= R || b >= C || !open[a][b] || d[a][b] >= 0) continue; d[a][b] = d[p[0]][p[1]] + 1; q.add(new int[]{a, b}); } }
+        return d[R - 1][C - 1];
+    }
+    static void p1293() {
+        for (int t = 0; t < 400; t++) {
+            int R = ri(1, 5), C = ri(1, 5); int[][] g = grid(R, C, 0, 9);
+            for (int[] row : g) for (int j = 0; j < C; j++) row[j] = row[j] < 4 ? 1 : 0;
+            g[0][0] = 0; g[R - 1][C - 1] = 0;
+            List<int[]> blocks = new ArrayList<>(); for (int i = 0; i < R; i++) for (int j = 0; j < C; j++) if (g[i][j] == 1) blocks.add(new int[]{i, j});
+            int k = ri(1, 4), best = -1;
+            for (int mask = 0; mask < (1 << blocks.size()); mask++) {
+                if (Integer.bitCount(mask) > k) continue;
+                boolean[] cl = new boolean[blocks.size()]; for (int i = 0; i < cl.length; i++) cl[i] = (mask >> i & 1) == 1;
+                int d = bfsGrid(g, cl, blocks); if (d >= 0 && (best < 0 || d < best)) best = d;
+            }
+            same(best, Layer8Problems.lc1293ShortestPathInAGridWithObstaclesElimination(copy(g), k), g, k);
+        }
+    }
+
+    // 1463 Cherry Pickup II: every path of each robot, all pairs of paths
+    static void paths1463(int rows, int cols, int r, int c, int[] path, List<int[]> out) {
+        if (c < 0 || c >= cols) return; path[r] = c;
+        if (r == rows - 1) { out.add(path.clone()); return; }
+        for (int d = -1; d <= 1; d++) paths1463(rows, cols, r + 1, c + d, path, out);
+    }
+    static void p1463() {
+        for (int t = 0; t < 300; t++) {
+            int R = ri(1, 5), C = ri(2, 5); int[][] g = grid(R, C, 0, 100);
+            List<int[]> a = new ArrayList<>(), b = new ArrayList<>(); paths1463(R, C, 0, 0, new int[R], a); paths1463(R, C, 0, C - 1, new int[R], b);
+            int best = 0;
+            for (int[] x : a) for (int[] y : b) { int s = 0; for (int r = 0; r < R; r++) s += g[r][x[r]] + (x[r] == y[r] ? 0 : g[r][y[r]]); best = Math.max(best, s); }
+            same(best, Layer8Problems.lc1463CherryPickupII(copy(g)), g);
+        }
+    }
+
+    // 1659 Maximize Grid Happiness: tries every filling of the grid with empty, introvert and extrovert
+    static void p1659() {
+        for (int t = 0; t < 200; t++) {
+            int m = ri(1, 3), n = ri(1, Math.min(5, 8 / m)), in = ri(0, Math.min(6, m * n)), ex = ri(0, Math.min(6, m * n));
+            int cells = m * n, best = 0, total = 1; for (int i = 0; i < cells; i++) total *= 3;
+            int[] kind = new int[cells];
+            for (int code = 0; code < total; code++) {
+                int x = code, ci = 0, ce = 0; for (int i = 0; i < cells; i++) { kind[i] = x % 3; x /= 3; if (kind[i] == 1) ci++; if (kind[i] == 2) ce++; }
+                if (ci > in || ce > ex) continue;
+                int h = 0;
+                for (int i = 0; i < cells; i++) {
+                    if (kind[i] == 0) continue; int r = i / n, c = i % n, nb = 0;
+                    if (r > 0 && kind[i - n] != 0) nb++; if (r < m - 1 && kind[i + n] != 0) nb++; if (c > 0 && kind[i - 1] != 0) nb++; if (c < n - 1 && kind[i + 1] != 0) nb++;
+                    h += kind[i] == 1 ? 120 - 30 * nb : 40 + 20 * nb;
+                }
+                best = Math.max(best, h);
+            }
+            same(best, Layer8Problems.lc1659MaximizeGridHappiness(m, n, in, ex), m, n, in, ex);
+        }
+    }
+
+    // 1771 Maximize Palindrome Length From Subsequences: every nonempty subsequence of each word, joined
+    static List<String> subs(String s) { List<String> out = new ArrayList<>(); for (int mask = 1; mask < (1 << s.length()); mask++) { StringBuilder sb = new StringBuilder(); for (int i = 0; i < s.length(); i++) if ((mask >> i & 1) == 1) sb.append(s.charAt(i)); out.add(sb.toString()); } return out; }
+    static boolean pal(String s) { for (int i = 0, j = s.length() - 1; i < j; i++, j--) if (s.charAt(i) != s.charAt(j)) return false; return true; }
+    static void p1771() {
+        for (int t = 0; t < 300; t++) {
+            String a = rs(ri(1, 6), t % 2 == 0 ? "ab" : "abc"), b = rs(ri(1, 6), t % 2 == 0 ? "ab" : "abc");
+            int best = 0; for (String x : subs(a)) for (String y : subs(b)) if (x.length() + y.length() > best && pal(x + y)) best = x.length() + y.length();
+            same(best, Layer8Problems.lc1771MaximizePalindromeLengthFromSubsequences(a, b), a, b);
+        }
+    }
+
+    // 1928 Minimum Cost to Reach Destination in Time: walks every trip within the time limit
+    static long best1928;
+    static void walk1928(List<int[]> es, int[] fee, int at, int timeLeft, long cost) {
+        if (at == fee.length - 1) best1928 = Math.min(best1928, cost);
+        for (int[] e : es) for (int s = 0; s < 2; s++) if (e[s] == at && e[2] <= timeLeft) walk1928(es, fee, e[1 - s], timeLeft - e[2], cost + fee[e[1 - s]]);
+    }
+    static void p1928() {
+        for (int t = 0; t < 300; t++) {
+            int n = ri(2, 5); List<int[]> es = new ArrayList<>();
+            for (int i = 0, m = ri(n - 1, 2 * n); i < m; i++) { int u = ri(0, n - 1), v = ri(0, n - 1); if (u != v) es.add(new int[]{u, v, ri(2, 6)}); }
+            int maxTime = ri(2, 14); int[] fee = ia(n, 1, t % 2 == 0 ? 3 : 1000);
+            best1928 = Long.MAX_VALUE; walk1928(es, fee, 0, maxTime, fee[0]);
+            int[][] edges = es.toArray(new int[0][]);
+            same(best1928 == Long.MAX_VALUE ? -1 : best1928, Layer8Problems.lc1928MinimumCostToReachDestinationInTime(maxTime, copy(edges), copy(fee)), maxTime, edges, fee);
+        }
+    }
+
+    // 2573 Find the String with LCP: tries every word in dictionary order and builds its table directly
+    static int[][] lcpOf(String w) { int n = w.length(); int[][] l = new int[n][n]; for (int i = 0; i < n; i++) for (int j = 0; j < n; j++) { int k = 0; while (i + k < n && j + k < n && w.charAt(i + k) == w.charAt(j + k)) k++; l[i][j] = k; } return l; }
+    static void p2573() {
+        for (int t = 0; t < 300; t++) {
+            int n = ri(1, 5); int[][] lcp = lcpOf(rs(n, t % 2 == 0 ? "ab" : "abcde"));
+            if (t % 3 == 1) { int i = ri(0, n - 1), j = ri(0, n - 1); lcp[i][j] = ri(0, n); }
+            if (t % 3 == 2) { int i = ri(0, n - 1), j = ri(0, n - 1); lcp[i][j] = lcp[j][i] = ri(0, n); }
+            String exp = ""; int total = 1; for (int i = 0; i < n; i++) total *= n;
+            for (int code = 0; code < total && exp.isEmpty(); code++) {
+                char[] w = new char[n]; int x = code; for (int i = n - 1; i >= 0; i--) { w[i] = (char) ('a' + x % n); x /= n; }
+                if (Arrays.deepEquals(lcpOf(new String(w)), lcp)) exp = new String(w);
+            }
+            same(exp, Layer8Problems.lc2573FindTheStringWithLcp(copy(lcp)), lcp);
+        }
+    }
+
+    // 2577 Minimum Time to Visit a Cell In a Grid: second-by-second flood over (cell, time), a move every second
+    static void p2577() {
+        for (int t = 0; t < 300; t++) {
+            int R = ri(2, 5), C = ri(2, 5); int[][] g = grid(R, C, 0, t % 2 == 0 ? 6 : 20); g[0][0] = 0;
+            int limit = 30 + 2 * R * C; boolean[][] now = new boolean[R][C]; now[0][0] = true; int exp = -1;
+            for (int time = 0; time <= limit && exp < 0; time++) {
+                if (now[R - 1][C - 1]) { exp = time; break; }
+                boolean[][] nx = new boolean[R][C];
+                for (int r = 0; r < R; r++) for (int c = 0; c < C; c++) if (now[r][c]) for (int[] m : new int[][]{{1, 0}, {-1, 0}, {0, 1}, {0, -1}}) {
+                    int a = r + m[0], b = c + m[1]; if (a >= 0 && b >= 0 && a < R && b < C && g[a][b] <= time + 1) nx[a][b] = true; }
+                now = nx;
+            }
+            same(exp, Layer8Problems.lc2577MinimumTimeToVisitACellInAGrid(copy(g)), g);
+        }
+    }
+
+    // 3341 and 3342 Find Minimum Time to Reach Last Room: second-by-second flood over (cell, moves made so far even or odd), waiting allowed
+    static int ref3341(int[][] mt, boolean alternating) {
+        int R = mt.length, C = mt[0].length; int top = 0; for (int[] row : mt) for (int v : row) top = Math.max(top, v);
+        int limit = top + 4 * R * C + 10;
+        boolean[][][] at = new boolean[R][C][2]; at[0][0][0] = true;
+        Map<Integer, List<int[]>> arrive = new HashMap<>();             // arrivals scheduled for a later second
+        for (int time = 0; time <= limit; time++) {
+            for (int[] a : arrive.getOrDefault(time, Collections.emptyList())) at[a[0]][a[1]][a[2]] = true;
+            if (at[R - 1][C - 1][0] || at[R - 1][C - 1][1]) return time;
+            for (int r = 0; r < R; r++) for (int c = 0; c < C; c++) for (int p = 0; p < 2; p++) if (at[r][c][p])
+                for (int[] m : new int[][]{{1, 0}, {-1, 0}, {0, 1}, {0, -1}}) {
+                    int a = r + m[0], b = c + m[1]; if (a < 0 || b < 0 || a >= R || b >= C || mt[a][b] > time) continue;
+                    int land = time + (alternating && p == 1 ? 2 : 1);
+                    arrive.computeIfAbsent(land, z -> new ArrayList<>()).add(new int[]{a, b, 1 - p});
+                }
+        }
+        return -1;
+    }
+    static void p3341() {
+        for (int t = 0; t < 300; t++) {
+            int[][] g = grid(ri(2, 5), ri(2, 5), 0, t % 2 == 0 ? 5 : 25); g[0][0] = 0;
+            same(ref3341(g, false), Layer8Problems.lc3341FindMinimumTimeToReachLastRoomI(copy(g)), g);
+        }
+    }
+    static void p3342() {
+        for (int t = 0; t < 300; t++) {
+            int[][] g = grid(ri(2, 5), ri(2, 5), 0, t % 2 == 0 ? 5 : 25); g[0][0] = 0;
+            same(ref3341(g, true), Layer8Problems.lc3342FindMinimumTimeToReachLastRoomII(copy(g)), g);
+        }
+    }
+
+    // 3472 Longest Palindromic Subsequence After at Most K Operations: every subsequence, priced by the circular distance of each mirrored pair
+    static void p3472() {
+        for (int t = 0; t < 300; t++) {
+            String s = rs(ri(1, 11), t % 2 == 0 ? "abyz" : "amnz"); int k = ri(1, 30), best = 0;
+            for (int mask = 1; mask < (1 << s.length()); mask++) {
+                int len = Integer.bitCount(mask); if (len <= best) continue;
+                StringBuilder sb = new StringBuilder(); for (int i = 0; i < s.length(); i++) if ((mask >> i & 1) == 1) sb.append(s.charAt(i));
+                int cost = 0; for (int i = 0, j = len - 1; i < j; i++, j--) { int d = Math.abs(sb.charAt(i) - sb.charAt(j)); cost += Math.min(d, 26 - d); }
+                if (cost <= k) best = len;
+            }
+            same(best, Layer8Problems.lc3472LongestPalindromicSubsequenceAfterAtMostKOperations(s, k), s, k);
+        }
+    }
+
+    // 1638 Count Substrings That Differ by One Character: every pair of starts and every length
+    static void p1638() {
+        for (int t = 0; t < 300; t++) {
+            String a = rs(ri(1, 12), t % 2 == 0 ? "ab" : "abc"), b = rs(ri(1, 12), t % 2 == 0 ? "ab" : "abc"); int cnt = 0;
+            for (int i = 0; i < a.length(); i++) for (int j = 0; j < b.length(); j++) for (int L = 1; i + L <= a.length() && j + L <= b.length(); L++) {
+                int diff = 0; for (int x = 0; x < L; x++) if (a.charAt(i + x) != b.charAt(j + x)) diff++; if (diff == 1) cnt++; }
+            same(cnt, Layer8Problems.lc1638CountSubstringsThatDifferByOneCharacter(a, b), a, b);
+        }
+    }
+
+    // 1654 Minimum Jumps to Reach Home: breadth-first search with a far wider window
+    static void p1654() {
+        for (int t = 0; t < 400; t++) {
+            int a = ri(1, 30), b = ri(1, 30), x = ri(0, 60);
+            int[] forb = distinct(ri(1, 8), 1, 80); final int xx = x;
+            forb = Arrays.stream(forb).filter(v -> v != xx).toArray(); if (forb.length == 0) forb = new int[]{x + 1};
+            int bound = 20000; boolean[][] seen = new boolean[bound + 1][2]; for (int f : forb) seen[f][0] = seen[f][1] = true;
+            ArrayDeque<int[]> q = new ArrayDeque<>(); q.add(new int[]{0, 0}); seen[0][0] = true; int exp = -1;
+            outer:
+            for (int d = 0; !q.isEmpty(); d++) for (int s = q.size(); s > 0; s--) { int[] p = q.poll(); if (p[0] == x) { exp = d; break outer; }
+                if (p[0] + a <= bound && !seen[p[0] + a][0]) { seen[p[0] + a][0] = true; q.add(new int[]{p[0] + a, 0}); }
+                if (p[1] == 0 && p[0] - b >= 0 && !seen[p[0] - b][1]) { seen[p[0] - b][1] = true; q.add(new int[]{p[0] - b, 1}); } }
+            same(exp, Layer8Problems.lc1654MinimumJumpsToReachHome(copy(forb), a, b, x), forb, a, b, x);
+        }
+    }
+
+    // 2662 Minimum Cost of a Path With Special Roads: Floyd-Warshall over start, target and every road end
+    static void p2662() {
+        for (int t = 0; t < 400; t++) {
+            int[] st = {ri(1, 20), ri(1, 20)}, tg = {ri(st[0], 25), ri(st[1], 25)}; int k = ri(0, 6);
+            int[][] roads = new int[k][]; for (int i = 0; i < k; i++) roads[i] = new int[]{ri(1, 25), ri(1, 25), ri(1, 25), ri(1, 25), ri(1, t % 2 == 0 ? 5 : 40)};
+            int P = 2 + 2 * k; int[][] pt = new int[P][]; pt[0] = st; pt[1] = tg;
+            for (int i = 0; i < k; i++) { pt[2 + 2 * i] = new int[]{roads[i][0], roads[i][1]}; pt[3 + 2 * i] = new int[]{roads[i][2], roads[i][3]}; }
+            long[][] d = new long[P][P];
+            for (int i = 0; i < P; i++) for (int j = 0; j < P; j++) d[i][j] = Math.abs(pt[i][0] - pt[j][0]) + Math.abs(pt[i][1] - pt[j][1]);
+            for (int i = 0; i < k; i++) d[2 + 2 * i][3 + 2 * i] = Math.min(d[2 + 2 * i][3 + 2 * i], roads[i][4]);
+            for (int m = 0; m < P; m++) for (int i = 0; i < P; i++) for (int j = 0; j < P; j++) d[i][j] = Math.min(d[i][j], d[i][m] + d[m][j]);
+            same(d[0][1], Layer8Problems.lc2662MinimumCostOfAPathWithSpecialRoads(st.clone(), tg.clone(), copy(roads)), st, tg, roads);
+        }
+    }
+
+    // 3592 Inverse Coin Change: tries every set of coin sizes up to n
+    static long ways(int amount, List<Integer> coins) { long[] w = new long[amount + 1]; w[0] = 1; for (int c : coins) for (int s = c; s <= amount; s++) w[s] += w[s - c]; return w[amount]; }
+    static void p3592() {
+        for (int t = 0; t < 300; t++) {
+            int n = ri(1, 9); int[] nw = new int[n]; List<Integer> base = new ArrayList<>(); for (int c = 1; c <= n; c++) if (rb()) base.add(c);
+            for (int i = 1; i <= n; i++) nw[i - 1] = (int) ways(i, base);
+            if (t % 3 == 1) nw[ri(0, n - 1)] += ri(-1, 2); if (t % 3 == 2) nw[ri(0, n - 1)] = ri(0, 4);
+            for (int i = 0; i < n; i++) nw[i] = Math.max(0, nw[i]);
+            List<Integer> exp = new ArrayList<>();
+            for (int mask = 0; mask < (1 << n); mask++) {
+                List<Integer> cs = new ArrayList<>(); for (int c = 1; c <= n; c++) if ((mask >> (c - 1) & 1) == 1) cs.add(c);
+                boolean ok = true; for (int i = 1; i <= n && ok; i++) ok = ways(i, cs) == nw[i - 1];
+                if (ok) { exp = cs; break; }
+            }
+            same(exp, Layer8Problems.lc3592InverseCoinChange(copy(nw)), nw);
+        }
+    }
+
+    // 1639 Number of Ways to Form a Target String: every rising choice of columns, times the words holding each letter there
+    static long ways1639(String[] w, String tg, int col, int j) {
+        if (j == tg.length()) return 1; long s = 0;
+        for (int c = col; c < w[0].length(); c++) { int cnt = 0; for (String x : w) if (x.charAt(c) == tg.charAt(j)) cnt++; if (cnt > 0) s += cnt * ways1639(w, tg, c + 1, j + 1); }
+        return s;
+    }
+    static void p1639() {
+        for (int t = 0; t < 300; t++) {
+            int L = ri(1, 9); String[] w = new String[ri(1, 5)]; for (int i = 0; i < w.length; i++) w[i] = rs(L, t % 2 == 0 ? "ab" : "abc");
+            String tg = rs(ri(1, Math.min(L, 5)), t % 2 == 0 ? "ab" : "abc");
+            same(ways1639(w, tg, 0, 0) % 1_000_000_007L, Layer8Problems.lc1639NumberOfWaysToFormATargetStringGivenADictionary(w.clone(), tg), w, tg);
+        }
+    }
+
+    // 1937 Maximum Number of Points with Cost: every choice of one column per row
+    static long best1937(int[][] p, int r, int prev) {
+        long best = Long.MIN_VALUE;
+        for (int c = 0; c < p[0].length; c++) { long v = p[r][c] - (prev < 0 ? 0 : Math.abs(c - prev)) + (r + 1 < p.length ? best1937(p, r + 1, c) : 0); best = Math.max(best, v); }
+        return best;
+    }
+    static void p1937() {
+        for (int t = 0; t < 300; t++) {
+            int[][] p = grid(ri(1, 5), ri(1, 5), 0, t % 2 == 0 ? 5 : 100000);
+            same(best1937(p, 0, -1), Layer8Problems.lc1937MaximumNumberOfPointsWithCost(copy(p)), p);
+        }
+    }
+
+    // 1977 Number of Ways to Separate Numbers: every way to cut the digits, compared as big numbers
+    static void p1977() {
+        for (int t = 0; t < 300; t++) {
+            String num = rs(ri(1, 13), t % 3 == 0 ? "01" : t % 3 == 1 ? "12" : "0123456789"); int n = num.length(); long cnt = 0;
+            for (int mask = 0; mask < (1 << (n - 1)); mask++) {
+                List<String> parts = new ArrayList<>(); int from = 0;
+                for (int i = 1; i <= n; i++) if (i == n || (mask >> (i - 1) & 1) == 1) { parts.add(num.substring(from, i)); from = i; }
+                boolean ok = true; java.math.BigInteger last = java.math.BigInteger.ZERO;
+                for (String p : parts) { if (p.charAt(0) == '0') { ok = false; break; } java.math.BigInteger v = new java.math.BigInteger(p); if (v.compareTo(last) < 0) { ok = false; break; } last = v; }
+                if (ok) cnt++;
+            }
+            same(cnt % 1_000_000_007L, Layer8Problems.lc1977NumberOfWaysToSeparateNumbers(num), num);
+        }
+    }
+
+    // 2430 Maximum Deletions on a String: plain recursion over every allowed step
+    static int ref2430(String s) { int best = 1; for (int l = 1; 2 * l <= s.length(); l++) if (s.substring(0, l).equals(s.substring(l, 2 * l))) best = Math.max(best, 1 + ref2430(s.substring(l))); return best; }
+    static void p2430() {
+        for (int t = 0; t < 300; t++) { String s = rs(ri(1, 14), t % 3 == 0 ? "a" : t % 3 == 1 ? "ab" : "abc"); same(ref2430(s), Layer8Problems.lc2430MaximumDeletionsOnAString(s), s); }
+    }
+
+    // 2812 Find the Safest Path in a Grid: the largest limit under which cells at least that far from every thief still join the corners
+    static void p2812() {
+        for (int t = 0; t < 300; t++) {
+            int n = ri(1, 7); int[][] g = grid(n, n, 0, 9); for (int[] row : g) for (int j = 0; j < n; j++) row[j] = row[j] < 2 ? 1 : 0;
+            g[ri(0, n - 1)][ri(0, n - 1)] = 1;
+            int[][] near = new int[n][n];
+            for (int r = 0; r < n; r++) for (int c = 0; c < n; c++) { int d = Integer.MAX_VALUE; for (int a = 0; a < n; a++) for (int b = 0; b < n; b++) if (g[a][b] == 1) d = Math.min(d, Math.abs(a - r) + Math.abs(b - c)); near[r][c] = d; }
+            int exp = 0;
+            for (int lim = 2 * n; lim >= 0; lim--) {
+                if (near[0][0] < lim) continue; boolean[][] seen = new boolean[n][n]; seen[0][0] = true; ArrayDeque<int[]> q = new ArrayDeque<>(); q.add(new int[]{0, 0});
+                while (!q.isEmpty()) { int[] p = q.poll(); for (int[] m : new int[][]{{1, 0}, {-1, 0}, {0, 1}, {0, -1}}) { int a = p[0] + m[0], b = p[1] + m[1];
+                    if (a < 0 || b < 0 || a >= n || b >= n || seen[a][b] || near[a][b] < lim) continue; seen[a][b] = true; q.add(new int[]{a, b}); } }
+                if (seen[n - 1][n - 1]) { exp = lim; break; }
+            }
+            List<List<Integer>> in = lists(g);
+            same(exp, Layer8Problems.lc2812FindTheSafestPathInAGrid(in), in);
+        }
+    }
+
+    // 3504 Longest Palindrome After Substring Concatenation II: every substring of s (maybe empty) joined to every substring of t (maybe empty)
+    static void p3504() {
+        for (int t = 0; t < 300; t++) {
+            String s = rs(ri(1, 8), t % 2 == 0 ? "ab" : "abc"), u = rs(ri(1, 8), t % 2 == 0 ? "ab" : "abc"); int best = 0;
+            for (int i = 0; i <= s.length(); i++) for (int j = i; j <= s.length(); j++) for (int a = 0; a <= u.length(); a++) for (int b = a; b <= u.length(); b++) {
+                String x = s.substring(i, j) + u.substring(a, b); if (x.length() > best && pal(x)) best = x.length(); }
+            same(best, Layer8Problems.lc3504LongestPalindromeAfterSubstringConcatenationII(s, u), s, u);
+        }
+    }
+
+    // 3594 Minimum Time to Transport All Individuals: relaxes every move over all states until nothing improves (no priority queue)
+    static void p3594() {
+        for (int t = 0; t < 300; t++) {
+            int n = ri(1, 4), k = ri(1, 3), m = ri(1, 4); int[] time = ia(n, 1, 10); double[] mul = new double[m];
+            for (int i = 0; i < m; i++) mul[i] = ri(10, 50) / 10.0;
+            int full = (1 << n) - 1; double INF = 1e18; double[][][] best = new double[1 << n][m][2];
+            for (double[][] a : best) for (double[] b : a) Arrays.fill(b, INF); best[full][0][0] = 0;
+            for (boolean changed = true; changed; ) {
+                changed = false;
+                for (int w = 0; w <= full; w++) for (int st = 0; st < m; st++) for (int side = 0; side < 2; side++) {
+                    double cur = best[w][st][side]; if (cur >= INF || w == 0) continue;
+                    if (side == 0) for (int g = w; g > 0; g = (g - 1) & w) { if (Integer.bitCount(g) > k) continue; int slow = 0; for (int i = 0; i < n; i++) if ((g >> i & 1) == 1) slow = Math.max(slow, time[i]);
+                        double d = slow * mul[st]; int ns = (st + (int) Math.floor(d)) % m; if (cur + d < best[w & ~g][ns][1] - 1e-12) { best[w & ~g][ns][1] = cur + d; changed = true; } }
+                    else for (int i = 0; i < n; i++) if ((w >> i & 1) == 0) { double d = time[i] * mul[st]; int ns = (st + (int) Math.floor(d)) % m;
+                        if (cur + d < best[w | 1 << i][ns][0] - 1e-12) { best[w | 1 << i][ns][0] = cur + d; changed = true; } }
+                }
+            }
+            double exp = INF; for (int st = 0; st < m; st++) exp = Math.min(exp, best[0][st][1]);
+            same(exp >= INF ? -1.0 : exp, Layer8Problems.lc3594MinimumTimeToTransportAllIndividuals(n, k, m, copy(time), mul.clone()), n, k, m, time, mul);
+        }
+    }
+
     // ==== END PROBLEMS
 }

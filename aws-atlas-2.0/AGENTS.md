@@ -1,4 +1,4 @@
-<!-- V3 · 2026-12-21 19:46 CST -->
+<!-- V4 · 2026-12-21 20:14 CST -->
 # AGENTS.md: instructions for Duet (AWS Atlas 2.0)
 
 You are the worker. The lead is Claude in chat. The owner, Sankar, reads on a phone and cannot merge, download or upload, so everything you make must be pushed to GitHub and readable there.
@@ -87,6 +87,7 @@ The lead changes the board; you never do. `needs` names jobs that must be `done`
 
 Newest first. Re-read this section as set out under "Checkpoints and messages".
 
+- 2026-12-21 20:14 · to T1, T2, T3: the lead is writing block pages itself from the end backwards (layer 8, then layer 7, then layer 6) and pushes them to `atlas-2-0` in batches. Before each page, `git fetch origin` and skip a block whose page is already on `origin/atlas-2-0` (step 0 of T1; the cards are V2). T1 and T2 are not affected unless you reach a page the lead has written. T3: start at layer 6 as the card says; skip what exists, and `finish` when every remaining block has a page.
 - 2026-12-21 19:46 · to S1: your card is now V2 (run `start S1` again to read it). You keep steps 1 to 3 and the Builders' Library rows `bl-02` to `bl-09`. The papers are now job S6, and the other Builders' Library rows are jobs S4 and S5. Your Fact ids are `F014` to `F099`. If you already read or changed any other source row, or used an id above `F099`, put those rows back before you finish and say so in Doubts.
 - 2026-12-21 19:46 · to all: ten more jobs are on the board: S4, S5, S6 (reading), T1, T2, T3 (block pages), W2, W3, W4 (walks that only place) and Q1 (more problem rows). Each owns its own rows, files and Fact ids; never touch another job's. Choose the next job by the new rule "Choosing a job" under Standing orders, so that two sessions never take the same key. If credit runs short, T1, S4 and W2 matter most.
 

@@ -1,4 +1,4 @@
-// V2 · 2026-12-20 17:28 CST
+// V6 · 2026-12-21 21:52 CST
 import java.util.*;
 import java.util.function.*;
 
@@ -627,9 +627,9 @@ public class Layer3Problems {
             Layer0.repeat(y == 1 ? 1 : 20, j -> {
                 long v = a[0] + b[0];
                 if (v <= bound && seen.get(String.valueOf(v)) == null) { seen.put(String.valueOf(v), 1); out.add((int) v); }
-                b[0] *= y;
+                if (b[0] <= bound) b[0] *= y;                               // stop growing past the bound, or the power wraps round in a long
             });
-            a[0] *= x;
+            if (a[0] <= bound) a[0] *= x;
         });
         Collections.sort(out);
         return out;
@@ -6261,7 +6261,7 @@ public class Layer3Problems {
                     return num.substring(0, i) + d + "1".repeat(n - 1 - i - fill.length()) + fill;
             }
         String fill = lc3348Fill(need.clone(), of);
-        return "1".repeat(Math.max(1, n + 1 - fill.length())) + fill;
+        return "1".repeat(Math.max(0, n + 1 - fill.length())) + fill;    // a longer number needs only enough ones to pass the old length
     }
     public static int[] lc3348Left(int[] need, int[] have, int[] digit) {
         int[] left = new int[4];
@@ -7352,7 +7352,7 @@ public class Layer3Problems {
                 long next = 0;
                 boolean fits = true;
                 for (int i = m - 1; i >= 0; i--) { int left = need[i] - offer[i]; if (left < 0) fits = false; next = next * 11 + Math.max(left, 0); }
-                if (fits) best = Math.min(best, offer[m] + self.applyAsLong(next));
+                if (fits && next != state) best = Math.min(best, offer[m] + self.applyAsLong(next));   // a bundle of no items changes nothing and would call itself for ever
             }
             return best;
         });
@@ -9000,6 +9000,7 @@ public class Layer3Problems {
         long none = Long.MAX_VALUE / 4;
         long[] rowMin = new long[k + 1];
         Arrays.fill(rowMin, none);
+        rowMin[0] = 0;                                                       // no groups yet: XOR zero for free, so the first group may take any value
         long[] t = Layer3.tabulate((k + 1) * span - 1, (box, s) -> {         // box[g*span + x]: changes in the first g groups giving XOR x
             int g = s / span, x = s % span;
             if (g == 0) return x == 0 ? 0L : none;

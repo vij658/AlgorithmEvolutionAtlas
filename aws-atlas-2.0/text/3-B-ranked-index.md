@@ -1,4 +1,4 @@
-<!-- V4 · 2026-12-21 22:34 CST -->
+<!-- V5 · 2026-12-21 23:00 CST -->
 # B-ranked-index · Ranked index
 
 Layer 3 · level 3 · lenses: perf · keep or derive: KEEP
@@ -38,6 +38,8 @@ Pointers only: Amazon ElastiCache (sorted sets keep members ordered by a score) 
 ## In numbers
 
 proposed: steps per update = ⌈log₂ n⌉, with n = 10,000,000 items, gives 24; at 50,000 updates a second that is 1,200,000 steps a second.
+
+More drills: DR-061, DR-062.
 
 ## Referee
 

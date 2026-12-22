@@ -1,4 +1,4 @@
-<!-- V3 · 2026-12-21 21:14 CST -->
+<!-- V4 · 2026-12-21 23:00 CST -->
 # B-range-partition · Range partitioning
 
 Layer 4 · level 3 · lenses: perf · keep or derive: DERIVE
@@ -38,6 +38,8 @@ Pointers only: the block row names no AWS service. Many stores sort items inside
 ## In numbers
 
 proposed: stores visited by a one-week query = 1 with ranges by week, against 52 with hash over 52 stores; write capacity with all new writes on the newest range = 1 store, not 52.
+
+More drills: DR-067, DR-068.
 
 ## Referee
 

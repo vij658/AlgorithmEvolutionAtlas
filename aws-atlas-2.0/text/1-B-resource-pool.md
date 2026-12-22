@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-21 22:31 CST -->
+<!-- V3 · 2026-12-21 23:00 CST -->
 # B-resource-pool · Pool of reusable resources
 
 Layer 1 · level 3 · lenses: cost, perf · keep or derive: DERIVE
@@ -38,6 +38,8 @@ Pointers only: Amazon RDS Proxy (a shared pool of database connections in front 
 ## In numbers
 
 DR-032: connections = rate × ms ÷ 1,000 = 3,000 × 20 ÷ 1,000 = 60.
+
+More drills: DR-053, DR-054.
 
 ## Referee
 

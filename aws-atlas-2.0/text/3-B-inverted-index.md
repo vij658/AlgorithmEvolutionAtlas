@@ -1,4 +1,4 @@
-<!-- V4 · 2026-12-21 22:46 CST -->
+<!-- V5 · 2026-12-21 23:00 CST -->
 # B-inverted-index · Inverted index
 
 Layer 3 · level 4 · lenses: perf · keep or derive: KEEP
@@ -38,6 +38,8 @@ Pointers only: Amazon OpenSearch Service (an inverted index split into shards; F
 ## In numbers
 
 DR-128: chance that a search over 50 shards waits for a slow one = 100 × (1 − 0.99^50) = 39.5 percent, which is the price of splitting an inverted index by document.
+
+More drills: DR-081, DR-082.
 
 ## Referee
 

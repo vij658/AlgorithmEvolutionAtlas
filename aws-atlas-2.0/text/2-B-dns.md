@@ -1,4 +1,4 @@
-<!-- V6 · 2026-12-21 22:09 CST -->
+<!-- V7 · 2026-12-21 23:00 CST -->
 # B-dns · Names and addresses
 
 Layer 2 · level 2 · lenses: perf, rel · keep or derive: DERIVE
@@ -39,6 +39,8 @@ Pointers only: Amazon Route 53 (records, routing policies and health checks). Lo
 ## In numbers
 
 Worst-case age of an answer = the TTL, so 60 s against 3,600 s. DR-105: owner load = resolvers ÷ TTL = 1,000,000 ÷ 60 = 16,667 a second.
+
+More drills: DR-075, DR-076.
 
 ## Referee
 

@@ -1,4 +1,4 @@
-<!-- V4 · 2026-12-21 22:34 CST -->
+<!-- V5 · 2026-12-21 23:00 CST -->
 # B-versioned-store · Versions read at a point in time
 
 Layer 3 · level 3 · lenses: rel · keep or derive: KEEP
@@ -38,6 +38,8 @@ Pointers only: Amazon S3 Versioning and DynamoDB point-in-time recovery; F460 an
 ## In numbers
 
 proposed: storage = keys × versions × kb ÷ 1,000,000, with 1,000,000 keys, 50 versions and 1 KB each, gives 50 GB.
+
+More drills: DR-063, DR-064.
 
 ## Referee
 

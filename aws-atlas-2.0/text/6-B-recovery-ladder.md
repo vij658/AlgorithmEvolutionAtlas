@@ -1,4 +1,4 @@
-<!-- V3 · 2026-12-21 22:29 CST -->
+<!-- V4 · 2026-12-21 23:00 CST -->
 # B-recovery-ladder · The recovery ladder
 
 Layer 6 · level 6 · lenses: rel, cost · keep or derive: KEEP
@@ -39,6 +39,8 @@ Pointers only: AWS Elastic Disaster Recovery (continuous copying of servers to a
 ## In numbers
 
 DR-147: restore time = 5 TB ÷ 200 MB/s = 25,000 s = 6.9 h, which misses a 30 minute target, so rung 1 is out.
+
+More drills: DR-096.
 
 ## Referee
 

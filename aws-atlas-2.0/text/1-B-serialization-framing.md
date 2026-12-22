@@ -1,4 +1,4 @@
-<!-- V3 · 2026-12-21 22:31 CST -->
+<!-- V4 · 2026-12-21 23:00 CST -->
 # B-serialization-framing · Serialization and framing
 
 Layer 1 · level 2 · lenses: perf, rel · keep or derive: KEEP
@@ -38,6 +38,8 @@ Pointers only: Amazon Kinesis Data Streams and Amazon SQS (each record or messag
 ## In numbers
 
 proposed: overhead = 100 × h ÷ (h + m), with a header h = 4 bytes and a body m = 200 bytes, gives 1.96 percent.
+
+More drills: DR-051, DR-052.
 
 ## Referee
 

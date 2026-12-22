@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-21 21:58 CST -->
+<!-- V3 · 2026-12-21 23:00 CST -->
 # B-cell · Cell
 
 Layer 6 · level 6 · lenses: rel, ops · keep or derive: KEEP
@@ -42,6 +42,8 @@ Pointers only: separate AWS accounts or stacks per cell, Amazon Route 53 or a sm
 ## In numbers
 
 proposed: share of customers reached by one failed cell = 100 / cells, with cells = 20, gives 5 percent.
+
+More drills: DR-091, DR-092.
 
 ## Referee
 

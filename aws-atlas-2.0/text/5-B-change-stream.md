@@ -1,4 +1,4 @@
-<!-- V3 · 2026-12-21 22:45 CST -->
+<!-- V4 · 2026-12-21 23:00 CST -->
 # B-change-stream · Change stream
 
 Layer 5 · level 3 · lenses: rel, ops · keep or derive: KEEP
@@ -39,6 +39,8 @@ Pointers only: Amazon DynamoDB Streams (the changes to a table, ordered per item
 ## In numbers
 
 DR-131: seconds to replay the changes made while a 1 TB copy ran = 1,000,000 / 200 × 1 / 200 = 25 s (the replay step of a live move).
+
+More drills: DR-087, DR-088.
 
 ## Referee
 

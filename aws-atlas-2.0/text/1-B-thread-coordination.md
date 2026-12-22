@@ -1,4 +1,4 @@
-<!-- V4 · 2026-12-21 22:17 CST -->
+<!-- V5 · 2026-12-21 23:00 CST -->
 # B-thread-coordination · Locks and turn-taking between threads
 
 Layer 1 · level 3 · lenses: rel, perf · keep or derive: KEEP
@@ -38,6 +38,8 @@ Pointers only: AWS Lambda (an ordinary function gets a separate environment for 
 ## In numbers
 
 DR-127: speed-up limit = 1 ÷ serial = 1 ÷ 0.5 = 2 times when half the work stays under a lock.
+
+More drills: DR-055, DR-056.
 
 ## Referee
 

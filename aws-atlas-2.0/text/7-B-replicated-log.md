@@ -1,4 +1,4 @@
-<!-- V3 · 2026-12-21 21:14 CST -->
+<!-- V4 · 2026-12-21 23:00 CST -->
 # B-replicated-log · Replicated log by consensus
 
 Layer 7 · level 2 · lenses: rel · keep or derive: KEEP
@@ -38,6 +38,8 @@ Pointers only: managed databases keep their copies in step for you. Read how the
 ## In numbers
 
 proposed: with 5 copies the commit time is the reply of the second-fastest follower; followers answering in 2, 3, 4 and 40 ms commit at 3 ms, and the 40 ms copy does not slow it.
+
+More drills: DR-069, DR-070.
 
 ## Referee
 

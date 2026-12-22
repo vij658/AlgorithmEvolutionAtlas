@@ -1,4 +1,4 @@
-<!-- V4 · 2026-12-21 22:31 CST -->
+<!-- V5 · 2026-12-21 23:00 CST -->
 # B-dependency-order · Work in dependency order
 
 Layer 5 · level 2 · lenses: ops, rel · keep or derive: KEEP
@@ -38,6 +38,8 @@ Pointers only: AWS Step Functions (a state machine that runs steps in order, wit
 ## In numbers
 
 proposed: run time = chain × minutes, with a longest chain of 4 steps of 5 minutes each, gives 20 minutes, against 12 × 5 = 60 minutes one by one.
+
+More drills: DR-065, DR-066.
 
 ## Referee
 

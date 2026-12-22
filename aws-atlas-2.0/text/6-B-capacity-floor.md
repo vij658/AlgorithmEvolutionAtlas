@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-21 21:58 CST -->
+<!-- V3 · 2026-12-21 23:00 CST -->
 # B-capacity-floor · Capacity floor
 
 Layer 6 · level 5 · lenses: rel, ops · keep or derive: KEEP
@@ -39,6 +39,8 @@ Pointers only: Amazon EC2 Auto Scaling (a group's minimum size and scale-in prot
 ## In numbers
 
 proposed: floor = ceil(peak / per_host / (2/3)), with peak = 30,000 requests a second, per_host = 500 and three even zones, gives 90 hosts.
+
+More drills: DR-093, DR-094.
 
 ## Referee
 

@@ -1,4 +1,4 @@
-<!-- V4 · 2026-12-21 22:44 CST -->
+<!-- V5 · 2026-12-21 23:00 CST -->
 # B-location-index · Location index
 
 Layer 4 · level 5 · lenses: perf · keep or derive: KEEP
@@ -39,6 +39,8 @@ Pointers only: Amazon OpenSearch Service (geo-point fields and distance queries)
 ## In numbers
 
 proposed: cell width = 40075 / 2^13 km, with a 5-character code (13 bits of longitude, 12 of latitude), gives 4.892 km at the equator; the height, 20037.5 / 2^12 km, is the same.
+
+More drills: DR-085, DR-086.
 
 ## Referee
 

@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-21 22:33 CST -->
+<!-- V3 · 2026-12-21 23:00 CST -->
 # B-prefix-index · Prefix index
 
 Layer 3 · level 3 · lenses: perf · keep or derive: KEEP
@@ -38,6 +38,8 @@ Pointers only: Amazon S3 (a listing can ask for keys that begin with a prefix, a
 ## In numbers
 
 DR-102: page reads = ⌈log(n) ÷ log(f)⌉ = ⌈log 100,000,000 ÷ log 100⌉ = 4 to reach the start of the range.
+
+More drills: DR-059, DR-060.
 
 ## Referee
 

@@ -1,4 +1,4 @@
-<!-- V6 · 2026-12-21 22:09 CST -->
+<!-- V7 · 2026-12-21 23:00 CST -->
 # B-object-storage · Object storage
 
 Layer 1 · level 1 · lenses: cost, rel · keep or derive: KEEP
@@ -38,6 +38,8 @@ Pointers only: Amazon S3 (the storage classes differ in price, retrieval and how
 ## In numbers
 
 DR-015: 10,000,000,000 objects × 10⁻¹¹ = 0.1 object lost a year if the design target held exactly.
+
+More drills: DR-099.
 
 ## Referee
 

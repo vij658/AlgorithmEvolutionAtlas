@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-21 21:59 CST -->
+<!-- V3 · 2026-12-21 23:00 CST -->
 # B-interval-index · Interval index
 
 Layer 3 · level 5 · lenses: rel, perf · keep or derive: KEEP
@@ -38,6 +38,8 @@ Pointers only: Amazon DynamoDB (a sort key on the start time to find neighbours,
 ## In numbers
 
 proposed: steps to find the neighbours = ceil(log2(bookings)), with bookings = 100,000, gives 17, against 100,000 for a scan.
+
+More drills: DR-083, DR-084.
 
 ## Referee
 

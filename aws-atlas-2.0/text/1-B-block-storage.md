@@ -1,4 +1,4 @@
-<!-- V3 · 2026-12-21 22:31 CST -->
+<!-- V4 · 2026-12-21 23:00 CST -->
 # B-block-storage · Block storage on a disk
 
 Layer 1 · level 1 · lenses: perf, rel · keep or derive: KEEP
@@ -38,6 +38,8 @@ Pointers only: Amazon EBS (a disk that is network-attached to one instance; the 
 ## In numbers
 
 DR-003: 2,000,000 uploads a day at 3 MB for 365 days add 2,000,000 × 3 × 365 ÷ 1,000,000 = 2,190 TB a year, in decimal units.
+
+More drills: DR-071, DR-072.
 
 ## Referee
 

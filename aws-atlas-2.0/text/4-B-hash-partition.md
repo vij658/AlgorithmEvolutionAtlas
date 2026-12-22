@@ -1,4 +1,4 @@
-<!-- V3 · 2026-12-21 21:58 CST -->
+<!-- V4 · 2026-12-21 23:00 CST -->
 # B-hash-partition · Hash partitioning
 
 Layer 4 · level 3 · lenses: perf · keep or derive: KEEP
@@ -38,6 +38,8 @@ Pointers only: Amazon DynamoDB places each item by a hash of its partition key. 
 ## In numbers
 
 DR-019: shards for a write peak of 12,000 with 1,000 per shard planned at 70 percent = ceil(12,000 ÷ (1,000 × 0.7)) = 18.
+
+More drills: DR-097.
 
 ## Referee
 

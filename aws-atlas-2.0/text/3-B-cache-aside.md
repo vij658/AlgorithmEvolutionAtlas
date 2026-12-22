@@ -1,4 +1,4 @@
-<!-- V3 · 2026-12-21 21:14 CST -->
+<!-- V4 · 2026-12-21 23:00 CST -->
 # B-cache-aside · Cache-aside
 
 Layer 3 · level 3 · lenses: perf · keep or derive: KEEP
@@ -38,6 +38,8 @@ Pointers only: Amazon ElastiCache (an in-memory store you manage the use of) and
 ## In numbers
 
 DR-018: database reads left after a cache = 10,000 × (1 − 0.95) = 500 a second.
+
+More drills: DR-098.
 
 ## Referee
 

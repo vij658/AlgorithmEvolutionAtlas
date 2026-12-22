@@ -1,4 +1,4 @@
-<!-- V4 · 2026-12-21 22:45 CST -->
+<!-- V5 · 2026-12-21 23:00 CST -->
 # B-content-dedup · Content-addressed storage
 
 Layer 1 · level 2 · lenses: cost, perf · keep or derive: KEEP
@@ -39,6 +39,8 @@ Pointers only: Amazon S3 (an object key can be the hash of the object; look up t
 ## In numbers
 
 proposed: storage saved = 100 × (1 − 1 / copies), with copies = 1,000,000 identical files, gives 99.9999 percent.
+
+More drills: DR-079, DR-080.
 
 ## Referee
 

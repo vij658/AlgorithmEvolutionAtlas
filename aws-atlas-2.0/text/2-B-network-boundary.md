@@ -1,4 +1,4 @@
-<!-- V4 · 2026-12-21 22:09 CST -->
+<!-- V5 · 2026-12-21 23:00 CST -->
 # B-network-boundary · Network boundary
 
 Layer 2 · level 1 · lenses: sec · keep or derive: KEEP
@@ -39,6 +39,8 @@ Pointers only: Amazon VPC (your private network, with subnets and route tables) 
 ## In numbers
 
 DR-108: ordered pairs of 3 tiers = 3 × 2 = 6; allowed = 2, a third of them.
+
+More drills: DR-077, DR-078.
 
 ## Referee
 

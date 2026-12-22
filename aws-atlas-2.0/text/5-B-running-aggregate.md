@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-21 21:59 CST -->
+<!-- V3 · 2026-12-21 23:00 CST -->
 # B-running-aggregate · Running aggregate
 
 Layer 5 · level 3 · lenses: perf · keep or derive: KEEP
@@ -39,6 +39,8 @@ Pointers only: Amazon Kinesis Data Streams (the events, split by key), Amazon Ma
 ## In numbers
 
 proposed: sub-counters = ceil(rate / per_key), with rate = 100,000 updates a second and per_key = 1,000, gives 100.
+
+More drills: DR-089, DR-090.
 
 ## Referee
 

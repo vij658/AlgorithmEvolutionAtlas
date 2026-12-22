@@ -1,4 +1,4 @@
-<!-- V3 · 2026-12-21 21:58 CST -->
+<!-- V4 · 2026-12-21 23:00 CST -->
 # B-conditional-write · Conditional write
 
 Layer 2 · level 4 · lenses: rel · keep or derive: KEEP
@@ -38,6 +38,8 @@ Pointers only: Amazon DynamoDB (a condition expression on a put or update, refus
 ## In numbers
 
 proposed: chance of a clash = 100 × (1 − exp(−rate × window)), with rate = 10 writes a second and window = 0.05 s, gives 39.35 percent.
+
+More drills: DR-057, DR-058.
 
 ## Referee
 

@@ -1,4 +1,4 @@
-# V8 · 2026-12-21 21:21 CST
+# V9 · 2026-12-21 21:40 CST
 source_id,kind,title,by,year,url,checked,as_of
 src-az-whitepaper,aws-official,AWS Fault Isolation Boundaries whitepaper: Availability Zones,AWS,,https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/availability-zones.html,yes,2026-12-15
 src-fault-iso-cp,aws-official,AWS Fault Isolation Boundaries whitepaper: Control planes and data planes,AWS,,https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/control-planes-and-data-planes.html,yes,2026-12-17
@@ -89,3 +89,9 @@ src-dapper-2010,paper,"Dapper, a Large-Scale Distributed Systems Tracing Infrast
 src-sre-embracing-risk,paper,"Site Reliability Engineering, chapter 3: Embracing Risk","Alvidrez (error budget section by Roth), Google",,https://sre.google/sre-book/embracing-risk/,yes,2026-12-21
 src-cloudformation-2011,case-study,Introducing AWS CloudFormation,AWS,2011,https://aws.amazon.com/about-aws/whats-new/2011/02/25/introducing-aws-cloudformation,yes,2026-12-21
 src-fowler-breaker-2014,case-study,CircuitBreaker (bliki),Fowler,2014,https://martinfowler.com/bliki/CircuitBreaker.html,yes,2026-12-21
+src-venti-2002,paper,Venti: a new approach to archival storage,Quinlan and Dorward,2002,https://www.usenix.org/legacy/events/fast02/quinlan/quinlan_html/index.html,yes,2026-12-21
+src-lbfs-2001,paper,A Low-bandwidth Network File System,"Muthitacharoen, Chen and Mazieres",2001,https://www.scs.stanford.edu/nyu/02fa/sched/lbfs.pdf,yes,2026-12-21
+src-progit-objects,paper,"Pro Git, section 10.2: Git Internals - Git Objects",Chacon and Straub,,https://git-scm.com/book/en/v2/Git-Internals-Git-Objects,yes,2026-12-21
+src-brin-page-1998,paper,The Anatomy of a Large-Scale Hypertextual Web Search Engine,Brin and Page,1998,https://research.google/pubs/the-anatomy-of-a-large-scale-hypertextual-web-search-engine/,yes,2026-12-21
+src-ri-tree-2000,paper,Managing Intervals Efficiently in Object-Relational Databases,"Kriegel, Poetke and Seidl",2000,https://www.vldb.org/conf/2000/P407.pdf,yes,2026-12-21
+src-uber-h3-2018,case-study,H3: Uber's Hexagonal Hierarchical Spatial Index,Brodsky (Uber Engineering),2018,https://www.uber.com/us/en/blog/h3/,yes,2026-12-21

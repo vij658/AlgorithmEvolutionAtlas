@@ -1,4 +1,4 @@
-<!-- V7 · 2026-12-22 00:04 CST -->
+<!-- V8 · 2026-12-22 00:04 CST -->
 Owner's $493 save point reached at 00:02 CST (checkpoint pushed then after 24 of 33 pages; all 33 read since).
 # AD3: second reader for the design walkthroughs DS-068 to DS-100
 

@@ -1,4 +1,4 @@
-# V12 · 2026-12-21 21:18 CST
+# V13 · 2026-12-21 21:18 CST
 problem_id,block_id
 LC-0146,B-eviction-ttl
 LC-0146,B-cache-aside
@@ -727,3 +727,41 @@ DR-026,B-sizing
 DR-026,B-object-storage
 DR-027,B-sizing
 DR-027,B-edge-cache
+DR-028,B-metered-bill
+DR-028,B-object-storage
+DR-029,B-queue
+DR-030,B-request-response
+DR-030,B-multi-region
+DR-031,B-request-response
+DR-031,B-multi-region
+DR-032,B-resource-pool
+DR-032,B-worker-pool
+DR-033,B-worker-pool
+DR-033,B-bulkhead
+DR-034,B-queue
+DR-034,B-backpressure
+DR-035,B-worker-pool
+DR-035,B-autoscaling
+DR-036,B-worker-pool
+DR-036,B-load-shedding
+DR-037,B-slo-error-budget
+DR-037,B-request-response
+DR-038,B-slo-error-budget
+DR-039,B-load-balancer
+DR-039,B-stateless-fleet
+DR-040,B-scatter-gather
+DR-041,B-scatter-gather
+DR-041,B-slo-error-budget
+DR-042,B-worker-pool
+DR-042,B-thread-coordination
+DR-043,B-block-storage
+DR-044,B-block-storage
+DR-044,B-capacity-planning
+DR-045,B-quorum-store
+DR-045,B-leader-election
+DR-046,B-quorum-store
+DR-047,B-retry-jitter
+DR-048,B-retry-jitter
+DR-049,B-consistent-hashing
+DR-050,B-hot-key-split
+DR-050,B-hash-partition

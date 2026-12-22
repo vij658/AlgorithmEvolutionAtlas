@@ -1,0 +1,25 @@
+# V1 · 2026-12-21 21:18 CST
+# W6 round 5: drills DR-028 to DR-050.
+PLACE DR-028 | B-metered-bill,B-object-storage
+PLACE DR-029 | B-queue
+PLACE DR-030 | B-request-response,B-multi-region
+PLACE DR-031 | B-request-response,B-multi-region
+PLACE DR-032 | B-resource-pool,B-worker-pool
+PLACE DR-033 | B-worker-pool,B-bulkhead
+PLACE DR-034 | B-queue,B-backpressure
+PLACE DR-035 | B-worker-pool,B-autoscaling
+PLACE DR-036 | B-worker-pool,B-load-shedding
+PLACE DR-037 | B-slo-error-budget,B-request-response
+PLACE DR-038 | B-slo-error-budget
+PLACE DR-039 | B-load-balancer,B-stateless-fleet
+PLACE DR-040 | B-scatter-gather
+PLACE DR-041 | B-scatter-gather,B-slo-error-budget
+PLACE DR-042 | B-worker-pool,B-thread-coordination
+PLACE DR-043 | B-block-storage
+PLACE DR-044 | B-block-storage,B-capacity-planning
+PLACE DR-045 | B-quorum-store,B-leader-election
+PLACE DR-046 | B-quorum-store
+PLACE DR-047 | B-retry-jitter
+PLACE DR-048 | B-retry-jitter
+PLACE DR-049 | B-consistent-hashing
+PLACE DR-050 | B-hot-key-split,B-hash-partition

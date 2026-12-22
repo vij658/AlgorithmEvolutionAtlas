@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-21 21:59 CST -->
+<!-- V3 · 2026-12-21 22:00 CST -->
 # B-dependency-order · Work in dependency order
 
 Layer 5 · level 2 · lenses: ops, rel · keep or derive: KEEP
@@ -29,7 +29,7 @@ A queue (B-queue) hands out work in the order it arrived, but real work has need
 
 **Fact** (AWS, dated). none yet.
 
-**Story** `[label: documented]` `[src: src-cloudformation-2011]`. On 25 February 2011 AWS announced CloudFormation: a team describes the resources it needs in a plain-text template, and the service creates them in an order that respects the dependencies between them (F539).
+**Story** `[label: documented]` `[src: src-cloudformation-2011]`. On 25 February 2011 AWS announced CloudFormation: a team describes the resources it needs in a plain-text template, and the service creates them in an order that respects the dependencies between them (F539). That is where AWS put dependency order into a service, not where the idea began; we have not read an origin for that.
 
 ## On AWS
 

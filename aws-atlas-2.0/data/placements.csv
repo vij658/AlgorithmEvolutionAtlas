@@ -1,4 +1,4 @@
-# V17 · 2026-12-21 21:50 CST
+# V18 · 2026-12-21 21:52 CST
 problem_id,block_id
 LC-0146,B-eviction-ttl
 LC-0146,B-cache-aside
@@ -892,3 +892,5 @@ DS-008,B-prefix-index
 DS-010,B-content-dedup
 DS-012,B-location-index
 DS-012,B-conditional-write
+DS-016,B-hash-partition
+DS-017,B-dependency-order

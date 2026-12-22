@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Serverless Architecture: Putting It Together | Meridian on AWS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0a0e17;--panel:#111827;--panel2:#151f33;--line:#26314a;--text:#e7ecf5;--dim:#8b96ac;--faint:#5b6478;--accent:#ff9900;--accent-soft:rgba(255,153,0,.09);--disp:'Space Grotesk',sans-serif;--body:'IBM Plex Sans',sans-serif;--mono:'IBM Plex Mono',monospace;}
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:var(--body);line-height:1.6;}
+  .wrap{max-width:920px;margin:0 auto;padding:56px 32px 90px;}
+  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);}
+  h1{font-family:var(--disp);font-size:36px;font-weight:600;margin:10px 0 8px;}
+  .slide{padding:44px 0;border-bottom:1px solid var(--line);}
+  .slide:last-of-type{border-bottom:none;}
+  .slide-num{font-family:var(--mono);font-size:11px;color:var(--faint);letter-spacing:.08em;margin-bottom:10px;}
+  .big-statement{font-family:var(--disp);font-size:28px;font-weight:600;line-height:1.3;max-width:760px;margin:0 0 18px;}
+  .big-statement em{color:var(--accent);font-style:normal;}
+  p{color:#c7cede;font-size:15.5px;margin:0 0 12px;max-width:720px;}
+  .factrow{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0 6px;}
+  .fact{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:9px 15px;font-size:13px;color:var(--dim);}
+  .fact strong{color:var(--text);}
+  ul{margin:0 0 14px;padding-left:20px;color:#c7cede;font-size:15px;max-width:700px;}
+  li{margin-bottom:6px;}
+  .diagram{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:24px;margin:22px 0;}
+  .diagram-title{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin-bottom:14px;}
+  .scenario{background:var(--panel);border:1px solid var(--accent);border-left-width:4px;border-radius:0 12px 12px 0;padding:20px 24px;margin:14px 0;}
+  .scenario .tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);margin-bottom:8px;}
+  .numbers{display:flex;gap:14px;flex-wrap:wrap;margin:16px 0;}
+  .num{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:10px 16px;flex:1;min-width:130px;}
+  .num .n{font-family:var(--disp);font-size:22px;font-weight:600;color:var(--accent);}
+  .num .l{font-size:11.5px;color:var(--dim);}
+  .callout{border-left:3px solid var(--accent);background:var(--accent-soft);border-radius:0 8px 8px 0;padding:12px 16px;margin:14px 0;max-width:720px;}
+  .callout.real{border-left-color:#5cc2ff;background:rgba(92,194,255,.08);}
+  .callout .lbl{font-family:var(--mono);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);margin-bottom:4px;}
+  .callout.real .lbl{color:#5cc2ff;}
+  .callout p{margin:0;color:#e7ecf5;font-size:14px;max-width:none;}
+  table{width:100%;border-collapse:collapse;margin:16px 0;font-size:13.5px;max-width:720px;}
+  th{text-align:left;font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--faint);padding:8px 10px;border-bottom:1px solid var(--line);}
+  td{padding:10px;border-bottom:1px solid var(--panel2);color:#c7cede;vertical-align:top;}
+  footer{border-top:1px solid var(--line);padding-top:24px;margin-top:20px;font-family:var(--mono);font-size:12.5px;color:var(--faint);}
+  footer a{color:var(--accent);}
+
+  .pagenav{display:flex;align-items:stretch;gap:14px;margin-top:40px;padding-top:26px;border-top:1px solid var(--line);flex-wrap:wrap;}
+  .pagenav a{flex:0 1 360px;display:block;text-decoration:none;border:1px solid var(--line);background:var(--panel2);border-radius:10px;padding:13px 18px;transition:border-color .15s,background .15s;}
+  .pagenav a:hover{border-color:var(--accent);background:var(--panel);}
+  .pagenav .dir{font-family:var(--mono);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:5px;}
+  .pagenav .lbl{font-family:var(--disp);font-size:14.5px;font-weight:600;color:var(--text);line-height:1.35;}
+  .pagenav .next{margin-left:auto;text-align:right;}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="eyebrow">Meridian on AWS &middot; Section 17 &middot; Topic: Serverless Solutions Architecture Discussions &middot; Lectures 227&ndash;230</div>
+<h1>Serverless Architecture: Putting It Together</h1>
+
+<div class="slide">
+  <div class="slide-num">01 &mdash; THE SYNTHESIS</div>
+  <p class="big-statement">Section 8 showed Meridian's server-based architecture matching the course's own reference design. This section is that same checkpoint, for the serverless side.</p>
+  <p>The course's own worked examples here &mdash; a serverless mobile backend, a serverless blog &mdash; are API Gateway plus Lambda plus DynamoDB, exactly the shape Meridian just built for the partner price-check integration, plus S3 and CloudFront for anything static. There's no new service in this section. It's confirmation that the serverless pieces, assembled individually across the last two topics, compose into the same pattern the course teaches as its own reference architecture.</p>
+</div>
+
+<div class="slide">
+  <div class="slide-num">02 &mdash; WHERE MERIDIAN STANDS</div>
+  <p class="big-statement">Two architectures now, side by side, each earned on its own terms rather than picked from a menu.</p>
+  <ul>
+    <li><strong>Server-based</strong> (Section 8): Route 53, ALB, ASG, ElastiCache, RDS &mdash; for checkout and browsing, where the traffic is constant and the team wants direct control</li>
+    <li><strong>Serverless</strong> (this section): API Gateway, Lambda, DynamoDB, DAX &mdash; for the partner integration and cart state, where traffic is sporadic or naturally key-based</li>
+  </ul>
+  <p>Neither replaced the other. Microservices architecture, in practice, usually looks exactly like this &mdash; not a single paradigm applied everywhere, but the right shape chosen per-service based on that service's actual traffic and data pattern.</p>
+</div>
+
+<div class="slide">
+  <div class="callout real">
+    <div class="lbl">Real source &mdash; the same pattern at hyperscale</div>
+    <p>Netflix's own Cloud Database Engineering team has documented running self-managed clusters (Cassandra, EVCache, Elasticsearch) directly alongside fully managed AWS services (S3, RDS) within the same overall architecture &mdash; not a transitional phase, a permanent, deliberate mix. The lesson doesn't change at scale, it just becomes more obviously correct: the mix Meridian is running is the same shape hyperscale companies run, not a smaller, less-mature version of "real" architecture.</p>
+    <p style="margin-top:10px;">The same mix is still in production today: Netflix's 2024 Data Gateway post describes thousands of database shards managed behind a common access layer.</p>
+    <p style="margin-top:10px;">Read: <a href="https://www.infoq.com/articles/polyglot-persistence-microservices/" style="color:#5cc2ff;">Polyglot Persistence (InfoQ, 2017)</a> &middot; <a href="https://netflixtechblog.medium.com/data-gateway-a-platform-for-growing-and-protecting-the-data-tier-f1ed8db8f5c6" style="color:#5cc2ff;">Data Gateway (Netflix, 2024) &rarr;</a></p>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="callout principle"><div class="lbl">Architectural lesson</div><p><strong>Polyglot infrastructure is normal, not a compromise.</strong> A senior architect's job isn't picking "serverless" or "servers" as a company-wide religion &mdash; it's matching each service's actual shape (traffic pattern, latency needs, team preference for control) to the right tool, and being comfortable running both at once under one system.</p></div>
+</div>
+
+<div class="slide">
+  <div class="slide-num">03 &mdash; EXAM ESSENTIALS</div>
+  <table>
+    <tr><th>Scenario</th><th>Answer</th></tr>
+    <tr><td>Question describes a mix of EC2-based and Lambda-based services</td><td>Normal, valid architecture &mdash; not a trick or an error in the question</td></tr>
+    <tr><td>"Which is more scalable, serverless or EC2-based"</td><td>Depends on the workload shape &mdash; not a universally correct answer</td></tr>
+  </table>
+</div>
+<footer>Watch: <a href="https://www.youtube.com/watch?v=INOeMtjeXUA" style="color:#ff9900;">Serverless Architecture using Lambda, API Gateway and DynamoDB</a> &mdash; Completes Section 17. Section 18 &mdash; Databases in AWS &mdash; is next.</footer>
+
+<nav class="pagenav">
+<a class="back" href="AWS16b_dynamodb.html"><span class="dir">&larr; Back</span><span class="lbl">DynamoDB &amp; DAX</span></a>
+<a class="next" href="AWS18_database-comparison.html"><span class="dir">Next &rarr;</span><span class="lbl">Choosing the Right Database</span></a>
+</nav>
+</div>
+</body>
+</html>

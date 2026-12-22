@@ -1,16 +1,18 @@
-<!-- V1 · 2026-12-21 18:08 CST -->
+<!-- V2 · 2026-12-22 09:06 CST -->
 # aws/ : the inputs folder for the AWS Atlas
 
 Everything we hold about learning AWS and system design on AWS, in one place, so it can be ported later. The Atlas built from it is in `../aws-atlas-2.0/`.
 
-## What is in git, and what is not
+## What is in git
 
-This repository is public. So this folder has two parts:
+This repository is public. On 2026-12-22 at 09:04 the owner decided, in chat, that his plans and course material go into it. He had been told that the repository is public, that a push cannot be fully undone and that the course-companion pages come from a third-party course. So everything in this folder is in git and public:
 
-- **In git (public):** this file and `INPUTS.csv`, the index of every input, its owner and where it lives. Public AWS pages (exam guide, post-event summaries, Builders' Library, pillars) are referenced by link in `../aws-atlas-2.0/data/sources.csv`, never copied.
-- **Not in git:** `keep-local/`. It holds the owner's own writing, a set of course-companion pages derived from a third-party course, a personal plan note and a small starter kit. This clone keeps it out of git with a local exclude rule, and the owner receives it as a zip. It goes to a private repository when there is one, and only then.
+- this file and `INPUTS.csv`, the index of every input, its owner and where it lives;
+- `keep-local/` (the name is kept so old notes still match; it is no longer local only): the owner's own writing (`series/`), course-companion pages derived from a third-party course plus a personal plan note (`course-companion/`), and a small starter kit (`hands-on-starter/`).
 
-Rule: private material never enters a public file. What the Atlas learns from an input is rewritten in our own words, with a source row, and that rewrite is what goes into `../aws-atlas-2.0/`.
+Public AWS pages (exam guide, post-event summaries, Builders' Library, pillars) are still referenced by link in `../aws-atlas-2.0/data/sources.csv`, never copied. The rights to the course-companion pages are the owner's to weigh. He may later make the repository private or ask for the folder to be removed; a later removal does not remove copies already taken.
+
+Rule for the Atlas: its own pages stay in our own words. What the Atlas learns from an input is rewritten, with a source row, and that rewrite is what goes into `../aws-atlas-2.0/`. A job reads `keep-local/` only if its card says so, and never copies text from it into `../aws-atlas-2.0/`. The personal plan note feeds schedules only, never the Atlas.
 
 ## Registering a new input (same four steps as the algorithm Atlas)
 

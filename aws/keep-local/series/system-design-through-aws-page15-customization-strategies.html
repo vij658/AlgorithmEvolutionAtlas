@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>System Design Through AWS — Page 15: Customization Strategies</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0e17; --panel:#111827; --panel2:#151f33; --line:#26314a; --line-soft:#1b2438;
+    --text:#e7ecf5; --dim:#8b96ac; --faint:#5b6478;
+    --case:#f2b84b; --paper:#5b9dff; --official:#2fd98a; --original:#c39bff; --video:#ff7d8f; --ai:#ff8fd8;
+    --disp:'Space Grotesk',sans-serif; --body:'IBM Plex Sans',sans-serif; --mono:'IBM Plex Mono',monospace;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:var(--body);line-height:1.6;
+    background-image:radial-gradient(circle at 1px 1px, var(--line-soft) 1px, transparent 0); background-size:28px 28px;}
+  a{color:inherit;}
+  .shell{display:grid;grid-template-columns:290px 1fr;min-height:100vh;}
+  .sidebar{position:sticky;top:0;align-self:start;height:100vh;overflow-y:auto;border-right:1px solid var(--line);
+    padding:28px 22px;background:rgba(10,14,23,0.9);backdrop-filter:blur(6px);}
+  .sidebar .kicker{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--faint);text-transform:uppercase;}
+  .sidebar h1{font-family:var(--disp);font-size:19px;line-height:1.3;margin:6px 0 2px;}
+  .sidebar .part{font-family:var(--mono);font-size:12px;color:var(--ai);margin-bottom:20px;}
+  .key{display:flex;flex-direction:column;gap:8px;margin:14px 0 24px;padding:14px;background:var(--panel);border:1px solid var(--line);border-radius:6px;}
+  .key .kt{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--faint);text-transform:uppercase;margin-bottom:2px;}
+  .kswatch{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--dim);}
+  .kdot{width:9px;height:9px;border-radius:2px;flex-shrink:0;}
+  nav.toc{display:flex;flex-direction:column;gap:1px;}
+  nav.toc a{display:block;font-size:13px;color:var(--dim);text-decoration:none;padding:7px 9px;border-radius:5px;border-left:2px solid transparent;}
+  nav.toc a:hover{color:var(--text);background:var(--panel);}
+  nav.toc a.cur{color:var(--text);border-left-color:var(--ai);background:var(--panel);}
+  .pagenote{margin-top:20px;padding-top:16px;border-top:1px solid var(--line);font-size:11.5px;color:var(--faint);}
+  .volumebadge{display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ai);
+    border:1px solid var(--ai);border-radius:3px;padding:3px 9px;margin-bottom:14px;background:rgba(255,143,216,.08);}
+  .content{padding:56px 64px 100px;max-width:980px;}
+  header.hero{margin-bottom:48px;}
+  header.hero .eyebrow{font-family:var(--mono);font-size:12px;color:var(--ai);letter-spacing:.1em;text-transform:uppercase;}
+  header.hero h1{font-family:var(--disp);font-size:36px;line-height:1.18;margin:10px 0 14px;font-weight:600;}
+  header.hero p.lede{color:var(--dim);font-size:16px;max-width:700px;}
+  section{margin-bottom:56px;scroll-margin-top:24px;}
+  section > .stag{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+    padding:3px 9px;border-radius:3px;margin-bottom:12px;}
+  h2{font-family:var(--disp);font-size:26px;margin:0 0 6px;font-weight:600;}
+  h3{font-family:var(--disp);font-size:18px;margin:30px 0 10px;font-weight:600;}
+  p{color:#c7cede;margin:0 0 14px;}
+  .sub{color:var(--dim);font-size:15px;margin-bottom:24px;}
+  strong{color:var(--text);font-weight:600;}
+  code{font-family:var(--mono);font-size:.88em;background:var(--panel2);padding:1.5px 6px;border-radius:3px;color:#ffd9a8;}
+
+  .badge{display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-size:11px;text-decoration:none;
+    padding:4px 10px 4px 8px;border-radius:14px;border:1px solid currentColor;margin:3px 6px 3px 0;transition:opacity .15s;}
+  .b-case{color:var(--case);} .b-paper{color:var(--paper);} .b-official{color:var(--official);}
+  .b-original{color:var(--original);} .b-video{color:var(--video);}
+
+  .callout{border:1px solid var(--line);border-left:3px solid var(--ai);background:var(--panel);
+    border-radius:0 6px 6px 0;padding:16px 18px;margin:20px 0;}
+  .callout .cal-label{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ai);margin-bottom:6px;}
+  .callout p{margin:0;color:#d7dceb;font-size:14.5px;}
+
+  .diagram{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px;margin:22px 0;}
+  .diagram .cap{font-family:var(--mono);font-size:11px;color:var(--faint);margin-top:12px;text-align:center;}
+  svg text{font-family:var(--mono);}
+  svg .lbl{fill:var(--text);font-size:12.5px;}
+  svg .lbl-sm{fill:var(--dim);font-size:10.5px;}
+  svg .lbl-tag{fill:var(--faint);font-size:9.5px;letter-spacing:.03em;}
+  svg .edge{stroke:var(--dim);stroke-width:1.5;fill:none;}
+  svg .edge-yes{stroke:var(--official);stroke-width:1.5;fill:none;}
+  svg .edge-no{stroke:var(--faint);stroke-width:1.3;fill:none;stroke-dasharray:4 3;}
+
+  table{width:100%;border-collapse:collapse;margin:18px 0;font-size:13.5px;}
+  th{text-align:left;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);padding:9px 12px;border-bottom:1px solid var(--line);}
+  td{padding:11px 12px;border-bottom:1px solid var(--line-soft);color:#c7cede;vertical-align:top;}
+  tr:last-child td{border-bottom:none;}
+
+  footer.next{border-top:1px solid var(--line);padding-top:28px;margin-top:60px;}
+  footer.next a.nextlink{display:block;font-family:var(--disp);font-size:20px;color:var(--ai);text-decoration:none;}
+  footer.next .nextsub{color:var(--faint);font-size:13px;margin-top:4px;}
+  footer.next .prevlink{display:block;font-family:var(--mono);font-size:12px;color:var(--faint);margin-bottom:18px;text-decoration:none;}
+
+  @media (max-width:860px){
+    .shell{grid-template-columns:1fr;}
+    .sidebar{position:relative;height:auto;border-right:none;border-bottom:1px solid var(--line);}
+    .content{padding:36px 22px 80px;}
+  }
+</style>
+<style id="navbar-css">
+.sdnav{position:fixed;left:0;right:0;bottom:0;z-index:9999;display:flex;gap:8px;justify-content:center;align-items:center;padding:8px 12px;background:rgba(10,14,22,.94);border-top:1px solid #2a3344;font:12px 'IBM Plex Mono',monospace;backdrop-filter:blur(6px)}
+.sdnav a{color:#e6ebf5;text-decoration:none;padding:6px 12px;border:1px solid #2a3344;border-radius:6px;white-space:nowrap}
+.sdnav a:hover{border-color:#6ea8ff;color:#6ea8ff}
+.sdnav .dis{opacity:.3;padding:6px 12px;border:1px solid #2a3344;border-radius:6px}
+.sdnav .pg{color:#8b95a8}
+body{padding-bottom:56px}
+@media(max-width:600px){.sdnav .pg{display:none}}
+</style></head>
+<body>
+<div class="shell">
+
+<nav class="sidebar">
+  <div class="kicker">System Design Through AWS</div>
+  <h1>Customization Strategies</h1>
+  <div class="part">Page 15 — Volume 2, Ch. 1</div>
+
+  <div class="key">
+    <div class="kt">Sourcing key</div>
+    <div class="kswatch"><span class="kdot" style="background:var(--case)"></span>Real case study</div>
+    <div class="kswatch"><span class="kdot" style="background:var(--paper)"></span>Academic / primary paper</div>
+    <div class="kswatch"><span class="kdot" style="background:var(--official)"></span>AWS official doc</div>
+    <div class="kswatch"><span class="kdot" style="background:var(--original)"></span>Original design</div>
+    <div class="kswatch"><span class="kdot" style="background:var(--video)"></span>Video explainer</div>
+  </div>
+
+  <nav class="toc">
+    <a href="#threeways" class="cur">Three ways to customize</a>
+    <a href="#framework">The decision framework</a>
+    <a href="#mistake">The common mistake</a>
+  </nav>
+
+  <div class="pagenote"><a href="system-design-through-aws-page14-ai-ml-systems.html" style="color:var(--faint);">← Page 14 — AI/ML Systems (core spine)</a></div>
+  <div class="pagenote">Page 16 is Volume 2, Chapter 2: Guardrails &amp; Evaluation.</div>
+</nav>
+
+<main class="content">
+
+  <div class="volumebadge">Volume 2 — The AI Extension</div>
+
+  <header class="hero">
+    <div class="eyebrow">Page 15 — Chapter 1 of Volume 2</div>
+    <h1>The decision that gets made before any architecture diagram, and gets made wrong more often than any other one here</h1>
+    <p class="lede">A model can be customized three genuinely different ways, and the most common failure in production AI systems isn't a scaling problem or a security hole — it's picking the wrong one of these three for the actual problem, usually because all three feel like "make the model do X" from the outside, and only one of them actually addresses why it isn't doing X already.</p>
+  </header>
+
+  <section id="threeways">
+    <span class="stag" style="color:var(--ai);border:1px solid var(--ai);background:rgba(255,143,216,.08)">Three tools</span>
+    <h2>Prompt engineering, RAG, and fine-tuning solve different problems</h2>
+    <table>
+      <tr><th></th><th>Prompt engineering</th><th>RAG</th><th>Fine-tuning</th></tr>
+      <tr><td>What it changes</td><td>The instructions and examples given at request time</td><td>What information is available at request time</td><td>The model's weights themselves</td></tr>
+      <tr><td>Fixes</td><td>Ambiguous instructions, missing examples of the desired pattern</td><td>Missing knowledge — current, private, or too-large-for-context data</td><td>Wrong behavior, format, or tone that persists no matter how the prompt is written</td></tr>
+      <tr><td>Iteration speed</td><td>Seconds</td><td>Minutes to hours — reindex, not retrain</td><td>Hours to days, plus a real training pipeline</td></tr>
+      <tr><td>Cost</td><td>~Free</td><td>Storage + retrieval infra</td><td>Real compute cost, recurring per model version</td></tr>
+      <tr><td>AWS path</td><td>Just the prompt</td><td>Bedrock Knowledge Bases</td><td>Bedrock model customization / SageMaker training</td></tr>
+    </table>
+  </section>
+
+  <section id="framework">
+    <span class="stag" style="color:var(--original);border:1px solid var(--original);background:rgba(195,155,255,.08)">Framework</span>
+    <h2>The actual decision tree</h2>
+
+    <div class="diagram">
+      <svg viewBox="0 0 1120 320" width="100%" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="var(--dim)"/>
+          </marker>
+        </defs>
+        <rect x="410" y="16" width="300" height="50" rx="6" fill="var(--panel2)" stroke="var(--dim)"/>
+        <text x="560" y="46" text-anchor="middle" class="lbl">What's actually wrong with the output?</text>
+
+        <path d="M480,66 L220,120" class="edge" marker-end="url(#ar)"/>
+        <path d="M560,66 L560,120" class="edge" marker-end="url(#ar)"/>
+        <path d="M640,66 L900,120" class="edge" marker-end="url(#ar)"/>
+
+        <rect x="60" y="120" width="320" height="60" rx="6" fill="rgba(255,143,216,.1)" stroke="var(--ai)"/>
+        <text x="220" y="146" text-anchor="middle" class="lbl-sm">It doesn't know a fact —</text>
+        <text x="220" y="162" text-anchor="middle" class="lbl-sm">current, private, or too large for context</text>
+        <path d="M220,180 L220,214" class="edge-yes" marker-end="url(#ar)"/>
+        <rect x="130" y="214" width="180" height="50" rx="6" fill="rgba(47,217,138,.14)" stroke="var(--official)"/>
+        <text x="220" y="244" text-anchor="middle" class="lbl">RAG</text>
+
+        <rect x="400" y="120" width="320" height="60" rx="6" fill="rgba(255,143,216,.1)" stroke="var(--ai)"/>
+        <text x="560" y="146" text-anchor="middle" class="lbl-sm">It knows the fact, but the</text>
+        <text x="560" y="162" text-anchor="middle" class="lbl-sm">instructions weren't specific enough</text>
+        <path d="M560,180 L560,214" class="edge-yes" marker-end="url(#ar)"/>
+        <rect x="470" y="214" width="180" height="50" rx="6" fill="rgba(47,217,138,.14)" stroke="var(--official)"/>
+        <text x="560" y="244" text-anchor="middle" class="lbl">Prompt engineering</text>
+
+        <rect x="740" y="120" width="320" height="60" rx="6" fill="rgba(255,143,216,.1)" stroke="var(--ai)"/>
+        <text x="900" y="146" text-anchor="middle" class="lbl-sm">Format/tone/behavior is wrong,</text>
+        <text x="900" y="162" text-anchor="middle" class="lbl-sm">consistently, no prompt fixes it</text>
+        <path d="M900,180 L900,214" class="edge-yes" marker-end="url(#ar)"/>
+        <rect x="810" y="214" width="180" height="50" rx="6" fill="rgba(47,217,138,.14)" stroke="var(--official)"/>
+        <text x="900" y="244" text-anchor="middle" class="lbl">Fine-tuning</text>
+
+        <text x="560" y="300" text-anchor="middle" class="lbl-tag">not mutually exclusive — a production system commonly runs all three at once, each solving its own layer</text>
+      </svg>
+      <div class="cap">Fig. 1 — start with what's actually broken, not with which technique sounds most advanced</div>
+    </div>
+  </section>
+
+  <section id="mistake">
+    <span class="stag" style="color:var(--ai);border:1px solid var(--ai);background:rgba(255,143,216,.08)">The failure mode</span>
+    <h2>The mistake this framework exists to prevent</h2>
+    <div class="callout">
+      <div class="cal-label">Fine-tuning to teach facts is the single most common misuse</div>
+      <p>Fine-tuning adjusts weights across the whole model in a diffuse way — it's genuinely effective at teaching consistent format, tone, or task behavior, and genuinely unreliable at reliably injecting new specific facts the way a direct lookup does. A team that fine-tunes a model on a product catalog to "teach it the products" usually gets a model that still hallucinates product details, because the facts were never stored anywhere retrievable — they were smeared across millions of weights with no guarantee any specific one survived training intact. The same catalog, put behind RAG instead, is retrieved and quoted directly, correct by construction rather than by hope. The rule of thumb this collapses to: facts belong in a retrieval system, behavior belongs in fine-tuning, and instructions belong in the prompt — using the wrong one for the job doesn't just underperform, it can fail in ways that look like success until someone checks.</p>
+    </div>
+  </section>
+
+  <footer class="next">
+    <a class="prevlink" href="system-design-through-aws-page14-ai-ml-systems.html">← Page 14 — AI/ML Systems (core spine)</a>
+    <a class="nextlink" href="system-design-through-aws-page16-guardrails-responsible-ai.html">Page 16 — Volume 2, Ch. 2: Guardrails &amp; Evaluation →</a>
+    <div class="nextsub">How you know an AI system's output is actually good — automated eval, human review, and what Bedrock Guardrails checks for.</div>
+  </footer>
+
+</main>
+</div>
+<nav class="sdnav" aria-label="Series navigation"><a href="system-design-through-aws-page14-ai-ml-systems.html" rel="prev">← Prev</a><a href="index.html">☰ Index</a><span class="pg">Page 15 of 25</span><a href="system-design-through-aws-page16-guardrails-responsible-ai.html" rel="next">Next →</a></nav><script>document.addEventListener("keydown",function(e){if(e.target.tagName==="INPUT"||e.altKey||e.ctrlKey||e.metaKey)return;var l=document.querySelector(e.key==="ArrowLeft"?'.sdnav a[rel=prev]':e.key==="ArrowRight"?'.sdnav a[rel=next]':null);if(l)location.href=l.href;});</script></body>
+</html>

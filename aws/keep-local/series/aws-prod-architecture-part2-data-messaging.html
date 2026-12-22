@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AWS Production Architecture — Part 2: Data, Storage &amp; Messaging</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0e17; --panel:#111827; --panel2:#151f33; --line:#26314a; --line-soft:#1b2438;
+    --text:#e7ecf5; --dim:#8b96ac; --faint:#5b6478;
+    --compute:#4c8dff; --network:#b490ff; --data:#2fd98a; --messaging:#fbbf3d; --security:#ff6b6b; --observability:#33d6e8; --neutral:#9aa5bd;
+    --disp:'Space Grotesk',sans-serif; --body:'IBM Plex Sans',sans-serif; --mono:'IBM Plex Mono',monospace;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:var(--body);line-height:1.6;
+    background-image:radial-gradient(circle at 1px 1px, var(--line-soft) 1px, transparent 0);
+    background-size:28px 28px;}
+  a{color:inherit;}
+  .shell{display:grid;grid-template-columns:280px 1fr;min-height:100vh;}
+  .sidebar{position:sticky;top:0;align-self:start;height:100vh;overflow-y:auto;border-right:1px solid var(--line);
+    padding:28px 22px;background:rgba(10,14,23,0.9);backdrop-filter:blur(6px);}
+  .sidebar .kicker{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--faint);text-transform:uppercase;}
+  .sidebar h1{font-family:var(--disp);font-size:19px;line-height:1.3;margin:6px 0 2px;}
+  .sidebar .part{font-family:var(--mono);font-size:12px;color:var(--data);margin-bottom:22px;}
+  .legend{display:flex;flex-direction:column;gap:7px;margin:14px 0 24px;padding:14px;background:var(--panel);border:1px solid var(--line);border-radius:6px;}
+  .legend .lg-title{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--faint);text-transform:uppercase;margin-bottom:4px;}
+  .swatch{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--dim);}
+  .dot{width:9px;height:9px;border-radius:2px;flex-shrink:0;}
+  nav.toc{display:flex;flex-direction:column;gap:2px;}
+  nav.toc a{display:block;font-size:13px;color:var(--dim);text-decoration:none;padding:7px 9px;border-radius:5px;border-left:2px solid transparent;}
+  nav.toc a:hover{color:var(--text);background:var(--panel);}
+  nav.toc a.cur{color:var(--text);border-left-color:var(--data);background:var(--panel);}
+  .seriesnav{margin-top:22px;padding-top:16px;border-top:1px solid var(--line);font-size:12px;}
+  .seriesnav .doc{display:block;padding:6px 0;color:var(--faint);}
+  .seriesnav .doc.here{color:var(--data);font-family:var(--mono);}
+  .content{padding:56px 64px 100px;max-width:960px;}
+  header.hero{margin-bottom:56px;}
+  header.hero .eyebrow{font-family:var(--mono);font-size:12px;color:var(--data);letter-spacing:.1em;text-transform:uppercase;}
+  header.hero h1{font-family:var(--disp);font-size:40px;line-height:1.15;margin:10px 0 14px;font-weight:600;}
+  header.hero p.lede{color:var(--dim);font-size:16px;max-width:680px;}
+  section{margin-bottom:64px;scroll-margin-top:24px;}
+  section > .tag{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+    padding:3px 9px;border-radius:3px;margin-bottom:12px;}
+  h2{font-family:var(--disp);font-size:28px;margin:0 0 6px;font-weight:600;}
+  h3{font-family:var(--disp);font-size:19px;margin:34px 0 10px;font-weight:600;}
+  h4{font-family:var(--body);font-size:14.5px;margin:22px 0 8px;color:var(--text);font-weight:600;}
+  p{color:#c7cede;margin:0 0 14px;}
+  .sub{color:var(--dim);font-size:15px;margin-bottom:26px;}
+  strong{color:var(--text);font-weight:600;}
+  code{font-family:var(--mono);font-size:.88em;background:var(--panel2);padding:1.5px 6px;border-radius:3px;color:#ffd9a8;}
+  pre{background:#0d1320;border:1px solid var(--line);border-radius:8px;padding:18px 20px;overflow-x:auto;margin:16px 0;}
+  pre code{background:none;padding:0;color:#d7dceb;font-size:13px;line-height:1.65;}
+  .cmt{color:var(--faint);}
+  .str{color:#8fd6a8;}
+  .kw{color:#7fb2ff;}
+
+  .callout{border:1px solid var(--line);border-left:3px solid var(--messaging);background:var(--panel);
+    border-radius:0 6px 6px 0;padding:16px 18px;margin:20px 0;}
+  .callout .cal-label{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--messaging);margin-bottom:6px;}
+  .callout p{margin:0;color:#d7dceb;font-size:14.5px;}
+
+  .correction{border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:22px 0;background:var(--panel);}
+  .correction .cor-head{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);
+    padding:9px 18px;border-bottom:1px solid var(--line);background:var(--panel2);}
+  .correction .cor-body{display:grid;grid-template-columns:1fr 1fr;gap:0;}
+  .correction .said{padding:16px 18px;border-right:1px solid var(--line);}
+  .correction .said .k{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);display:block;margin-bottom:6px;}
+  .correction .said p{color:var(--faint);text-decoration:line-through;text-decoration-color:#4a3a3a;font-size:14px;margin:0;}
+  .correction .reality{padding:16px 18px;}
+  .correction .reality .k{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--data);display:block;margin-bottom:6px;}
+  .correction .reality p{color:var(--text);font-size:14px;margin:0;}
+  @media (max-width:700px){.correction .cor-body{grid-template-columns:1fr;} .correction .said{border-right:none;border-bottom:1px solid var(--line);}}
+
+  .diagram{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px;margin:22px 0;}
+  .diagram .cap{font-family:var(--mono);font-size:11px;color:var(--faint);margin-top:12px;text-align:center;}
+  svg text{font-family:var(--mono);}
+  svg .lbl{fill:var(--text);font-size:12.5px;}
+  svg .lbl-sm{fill:var(--dim);font-size:10.5px;}
+  svg .lbl-tag{fill:var(--faint);font-size:9.5px;letter-spacing:.05em;}
+  svg .edge{stroke:var(--dim);stroke-width:1.5;fill:none;}
+  svg .edge-dash{stroke:var(--faint);stroke-width:1.3;fill:none;stroke-dasharray:4 3;}
+
+  table{width:100%;border-collapse:collapse;margin:18px 0;font-size:13.5px;}
+  th{text-align:left;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);
+    padding:9px 12px;border-bottom:1px solid var(--line);}
+  td{padding:11px 12px;border-bottom:1px solid var(--line-soft);color:#c7cede;vertical-align:top;}
+  tr:last-child td{border-bottom:none;}
+
+  .badge{display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;
+    padding:2px 8px;border-radius:3px;border:1px solid currentColor;}
+
+  footer.next{border-top:1px solid var(--line);padding-top:28px;margin-top:60px;}
+  footer.next a.nextlink{display:block;font-family:var(--disp);font-size:20px;color:var(--data);text-decoration:none;}
+  footer.next .nextsub{color:var(--faint);font-size:13px;margin-top:4px;}
+  footer.next .prevlink{display:block;font-family:var(--mono);font-size:12px;color:var(--faint);margin-bottom:18px;}
+
+  @media (max-width:860px){
+    .shell{grid-template-columns:1fr;}
+    .sidebar{position:relative;height:auto;border-right:none;border-bottom:1px solid var(--line);}
+    .content{padding:36px 22px 80px;}
+    .correction .cor-body{grid-template-columns:1fr;}
+  }
+  @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important;}}
+</style>
+<style id="navbar-css">
+.sdnav{position:fixed;left:0;right:0;bottom:0;z-index:9999;display:flex;gap:8px;justify-content:center;align-items:center;padding:8px 12px;background:rgba(10,14,22,.94);border-top:1px solid #2a3344;font:12px 'IBM Plex Mono',monospace;backdrop-filter:blur(6px)}
+.sdnav a{color:#e6ebf5;text-decoration:none;padding:6px 12px;border:1px solid #2a3344;border-radius:6px;white-space:nowrap}
+.sdnav a:hover{border-color:#6ea8ff;color:#6ea8ff}
+.sdnav .dis{opacity:.3;padding:6px 12px;border:1px solid #2a3344;border-radius:6px}
+.sdnav .pg{color:#8b95a8}
+body{padding-bottom:56px}
+@media(max-width:600px){.sdnav .pg{display:none}}
+</style></head>
+<body>
+<div class="shell">
+
+<nav class="sidebar">
+  <div class="kicker">Reference · 3 parts</div>
+  <h1>AWS Production Architecture</h1>
+  <div class="part">Part 2 — Data &amp; Messaging</div>
+
+  <div class="legend">
+    <div class="lg-title">Category key</div>
+    <div class="swatch"><span class="dot" style="background:var(--compute)"></span>Compute</div>
+    <div class="swatch"><span class="dot" style="background:var(--network)"></span>Networking &amp; Edge</div>
+    <div class="swatch"><span class="dot" style="background:var(--data)"></span>Data &amp; Storage</div>
+    <div class="swatch"><span class="dot" style="background:var(--messaging)"></span>Messaging &amp; Async</div>
+    <div class="swatch"><span class="dot" style="background:var(--security)"></span>Security &amp; Governance</div>
+    <div class="swatch"><span class="dot" style="background:var(--observability)"></span>Observability</div>
+  </div>
+
+  <nav class="toc">
+    <a href="#rds" class="cur">RDS &amp; Aurora</a>
+    <a href="#proxy">RDS Proxy</a>
+    <a href="#cache">ElastiCache</a>
+    <a href="#s3">S3</a>
+    <a href="#sqs">SQS</a>
+    <a href="#sns">SNS fan-out</a>
+    <a href="#websocket">Real-time / WebSocket</a>
+    <a href="#appendix">JSON appendix</a>
+  </nav>
+
+  <div class="seriesnav">
+    <span class="doc">Part 1 — Foundation</span>
+    <span class="doc here">Part 2 — Data &amp; Messaging</span>
+    <span class="doc">Part 3 — Security, Observability &amp; Ops</span>
+  </div>
+</nav>
+
+<main class="content">
+
+  <header class="hero">
+    <div class="eyebrow">Corrected &amp; expanded from a services walkthrough</div>
+    <h1>Where state lives, and how events move without anyone polling</h1>
+    <p class="lede">The transcript covers RDS, ElastiCache, S3, SQS, SNS, and WebSockets as separate bullet points. The failure modes that actually show up in production live in how they connect — a connection pool that exhausts under load, a fan-out pattern described backwards, a broadcast architecture that skips the one piece that makes it work.</p>
+  </header>
+
+  <section id="rds">
+    <span class="tag" style="color:var(--data);border:1px solid var(--data);background:rgba(47,217,138,.08)">Data &amp; Storage</span>
+    <h2>RDS &amp; Aurora</h2>
+    <p>The transcript's pricing instinct is roughly right for the smallest burstable instance class, but incomplete: that figure is compute only. Storage, IOPS above the baseline, and backup storage beyond the free allotment are billed separately, and <strong>Multi-AZ roughly doubles the compute cost</strong> since you're paying for a synchronously-replicated standby that sits idle until failover. None of that is a reason to skip Multi-AZ in production — it's the reason to budget for it deliberately instead of being surprised by it.</p>
+
+    <h3>Aurora Serverless v2 — when fixed instance sizing is the wrong call</h3>
+    <p>Standard RDS means picking an instance size and living with it until you manually resize (briefly disruptive). Aurora Serverless v2 scales compute capacity up and down continuously based on load, in fractional ACUs, without a resize event — a better fit for workloads with genuine peaks and troughs (business-hours traffic, spiky batch reporting) than for a flat, predictable load where a fixed instance is simpler to reason about and often cheaper.</p>
+
+    <h3>Automated backups &amp; version upgrades</h3>
+    <p>Point-in-time recovery via automated backups is on by default with a retention window you set (1–35 days); minor version upgrades can be applied automatically in a maintenance window, major version upgrades cannot — those need an explicit, tested upgrade path. Worth stating plainly since it's easy to assume "automated updates" covers both.</p>
+  </section>
+
+  <section id="proxy">
+    <span class="tag" style="color:var(--data);border:1px solid var(--data);background:rgba(47,217,138,.08)">Data &amp; Storage</span>
+    <h2>RDS Proxy — the gap the transcript never mentions</h2>
+
+    <div class="callout">
+      <div class="cal-label">Gotcha — connection pool exhaustion under horizontal scaling</div>
+      <p>Every ECS task in your service holds its own DB connection pool. Scale from 3 tasks to 15 during a traffic spike, and if each pool is sized for 10 connections, you just asked Postgres for 150 connections — and default <code>max_connections</code> on a small RDS instance is often in the low hundreds, shared with your own admin sessions and any batch jobs. Autoscaling that looks perfectly healthy at the ECS layer can take the database down by exhausting its connection ceiling. This is not a hypothetical — it's one of the most common "why did prod fall over during a traffic spike" postmortems for exactly this architecture.</p>
+    </div>
+
+    <p><strong>RDS Proxy</strong> sits between your compute and RDS, pooling and multiplexing connections so that a large number of application-side connections share a much smaller number of actual database connections. It also holds connections warm through a failover, which shortens the application-visible interruption during a Multi-AZ failover from the connection-reset delay you'd otherwise see. It supports IAM authentication as an alternative to a static DB password, which pairs naturally with the Secrets Manager pattern in Part 3.</p>
+
+    <div class="diagram">
+      <svg viewBox="0 0 1000 280" width="100%" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="var(--dim)"/>
+          </marker>
+        </defs>
+        <text x="30" y="30" class="lbl-sm">N ECS tasks, each holding its own small pool</text>
+        <rect x="30" y="46" width="130" height="50" rx="6" fill="rgba(76,141,255,.12)" stroke="var(--compute)"/>
+        <text x="95" y="76" text-anchor="middle" class="lbl-sm">task · pool(10)</text>
+        <rect x="180" y="46" width="130" height="50" rx="6" fill="rgba(76,141,255,.12)" stroke="var(--compute)"/>
+        <text x="245" y="76" text-anchor="middle" class="lbl-sm">task · pool(10)</text>
+        <rect x="330" y="46" width="130" height="50" rx="6" fill="rgba(76,141,255,.12)" stroke="var(--compute)"/>
+        <text x="395" y="76" text-anchor="middle" class="lbl-sm">task · pool(10)</text>
+        <text x="490" y="76" class="lbl-tag">... × N tasks under autoscale</text>
+
+        <path d="M95,96 L95,150 L470,150" class="edge"/>
+        <path d="M245,96 L245,150" class="edge"/>
+        <path d="M395,96 L395,150" class="edge"/>
+        <path d="M470,150 L470,176" class="edge" marker-end="url(#a1)"/>
+
+        <rect x="380" y="176" width="180" height="56" rx="6" fill="rgba(47,217,138,.14)" stroke="var(--data)"/>
+        <text x="470" y="207" text-anchor="middle" class="lbl">RDS Proxy</text>
+        <text x="470" y="222" text-anchor="middle" class="lbl-tag">multiplexes → few real connections</text>
+        <path d="M470,232 L470,258" class="edge" marker-end="url(#a1)"/>
+
+        <rect x="380" y="256" width="180" height="0" fill="none"/>
+        <text x="470" y="268" text-anchor="middle" class="lbl-sm">RDS — max_connections stays flat</text>
+
+        <text x="700" y="70" class="lbl-sm" fill="var(--security)">without the proxy:</text>
+        <text x="700" y="90" class="lbl-tag">10 × N connections hit Postgres directly</text>
+        <text x="700" y="106" class="lbl-tag">scale-out during a spike can exhaust</text>
+        <text x="700" y="122" class="lbl-tag">max_connections and take prod down</text>
+      </svg>
+      <div class="cap">Fig. 3 — connection funneling: what RDS Proxy is actually for.</div>
+    </div>
+  </section>
+
+  <section id="cache">
+    <span class="tag" style="color:var(--data);border:1px solid var(--data);background:rgba(47,217,138,.08)">Data &amp; Storage</span>
+    <h2>ElastiCache</h2>
+
+    <div class="correction">
+      <div class="cor-head">correction — "Reddius" is Redis, and engine choice isn't cosmetic</div>
+      <div class="cor-body">
+        <div class="said"><span class="k">Transcript said</span><p>"...if you imagine Reddius, if you imagine Active MQ or Rabbit MQ, you can get a queue..."</p></div>
+        <div class="reality"><span class="k">Production reality</span><p>ElastiCache runs either <strong>Redis</strong> or <strong>Memcached</strong> — pick per workload, not by default. Memcached is simpler and multithreaded but has no persistence, no pub/sub, and no data structures beyond key-value. Redis has all three, plus the pub/sub feature that later shows up as one legitimate way to broadcast events across ECS tasks. If pub/sub or persistence matters anywhere in your design, that decision alone rules out Memcached.</p></div>
+      </div>
+    </div>
+
+    <p>Typical production roles beyond caching: <strong>session storage</strong> for a horizontally-scaled service (so a user's session survives their request landing on a different task than last time), <strong>rate limiting</strong> (atomic increment-with-expiry is a natural fit), and — covered in depth below — <strong>cross-instance pub/sub</strong> for real-time features.</p>
+  </section>
+
+  <section id="s3">
+    <span class="tag" style="color:var(--data);border:1px solid var(--data);background:rgba(47,217,138,.08)">Data &amp; Storage</span>
+    <h2>S3</h2>
+    <p>The transcript's "pre-signed gits and pre-signed posts" is presigned <strong>GET</strong> and <strong>PUT</strong> URLs — a time-limited, signed URL that lets a browser upload or download directly against S3 without the request ever routing through your ECS tasks. For anything upload-heavy (user avatars, document uploads, video), this is the difference between your compute layer proxying gigabytes of traffic and your compute layer just issuing a signature.</p>
+    <p><strong>Event notifications</strong> (S3 → Lambda, or S3 → SQS/SNS) turn "a file landed in this bucket" into a trigger — the standard shape for a thumbnail generator, a virus scan, or a data-processing pipeline kickoff.</p>
+    <p><strong>Lifecycle rules</strong> automate the storage-class cost curve: transition objects to Infrequent Access after 30 days, Glacier after 90, delete after a retention period — configured once, applied forever, no cron job required.</p>
+
+    <table>
+      <tr><th>Storage class</th><th>Retrieval</th><th>Typical use</th></tr>
+      <tr><td>Standard</td><td>Immediate</td><td>Actively served files</td></tr>
+      <tr><td>Infrequent Access</td><td>Immediate, higher per-request fee</td><td>Backups, older uploads</td></tr>
+      <tr><td>Glacier Instant Retrieval</td><td>Immediate</td><td>Archives you rarely but might need instantly</td></tr>
+      <tr><td>Glacier Flexible / Deep Archive</td><td>Minutes to hours</td><td>Compliance retention, cold archives</td></tr>
+    </table>
+  </section>
+
+  <section id="sqs">
+    <span class="tag" style="color:var(--messaging);border:1px solid var(--messaging);background:rgba(251,191,61,.08)">Messaging &amp; Async</span>
+    <h2>SQS</h2>
+    <p>The transcript's Lambda-consumes-a-queue picture is directionally right and skips the three settings that determine whether it's production-safe.</p>
+
+    <h3>Visibility timeout</h3>
+    <p>When a consumer picks up a message, SQS hides it from other consumers for the visibility timeout window rather than deleting it immediately — the message only actually deletes once the consumer explicitly acknowledges success. Set this too short relative to how long processing actually takes, and a still-in-progress message becomes visible again and gets picked up a second time by another worker: duplicate processing, not a queue bug.</p>
+
+    <h3>Dead-letter queue (DLQ)</h3>
+    <p>A redrive policy routes a message to a separate DLQ after it's been received and failed to process some number of times (<code>maxReceiveCount</code>), instead of retrying it forever or silently dropping it. Without one, a single malformed message can loop indefinitely, burning invocations and hiding the fact that something is actually broken.</p>
+
+    <h3>Standard vs. FIFO</h3>
+    <p>Standard queues are higher throughput with at-least-once delivery and no ordering guarantee. FIFO queues guarantee order and exactly-once processing within a message group, at lower throughput. Default to standard unless ordering is a correctness requirement, not just a nice-to-have — most workloads (email sending, thumbnail generation, notification fan-out) don't actually need it.</p>
+
+    <h3>Lambda concurrency vs. the downstream</h3>
+    <p>Lambda's SQS event source mapping will happily scale consumers up with queue depth — which is exactly the problem if the downstream (your RDS instance, a rate-limited third-party API) can't absorb that concurrency. Reserved concurrency on the function caps how many instances run at once, protecting whatever's on the other end.</p>
+  </section>
+
+  <section id="sns">
+    <span class="tag" style="color:var(--messaging);border:1px solid var(--messaging);background:rgba(251,191,61,.08)">Messaging &amp; Async</span>
+    <h2>SNS fan-out</h2>
+
+    <div class="correction">
+      <div class="cor-head">correction — SNS doesn't "use a queue," it fans out to subscribers</div>
+      <div class="cor-body">
+        <div class="said"><span class="k">Transcript said</span><p>"You could broadcast a message to SNS and then behind the scenes that's going to use a queue. Your ECS instances will consume that queue..."</p></div>
+        <div class="reality"><span class="k">Production reality</span><p>SNS publishes one message to a topic, and the topic delivers an <strong>independent copy</strong> to every current subscriber — SQS queues, Lambda functions, HTTPS endpoints, email, all as first-class subscriber types, not a single hidden queue underneath. The pattern people actually mean is "SNS topic with several SQS queues subscribed" — each queue gets its own full copy of every message, decoupled from every other subscriber's processing speed.</p></div>
+      </div>
+    </div>
+
+    <div class="diagram">
+      <svg viewBox="0 0 1000 260" width="100%" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="var(--dim)"/>
+          </marker>
+        </defs>
+        <rect x="30" y="90" width="180" height="60" rx="6" fill="rgba(251,191,61,.5)" fill-opacity="0.12" stroke="var(--messaging)"/>
+        <text x="120" y="122" text-anchor="middle" class="lbl">Publisher</text>
+        <path d="M210,120 L260,120" class="edge" marker-end="url(#a2)"/>
+
+        <rect x="260" y="90" width="170" height="60" rx="6" fill="rgba(251,191,61,.14)" stroke="var(--messaging)"/>
+        <text x="345" y="115" text-anchor="middle" class="lbl">SNS topic</text>
+        <text x="345" y="132" text-anchor="middle" class="lbl-tag">one publish → N copies</text>
+
+        <path d="M430,110 L500,50" class="edge" marker-end="url(#a2)"/>
+        <path d="M430,120 L500,120" class="edge" marker-end="url(#a2)"/>
+        <path d="M430,130 L500,190" class="edge" marker-end="url(#a2)"/>
+
+        <rect x="500" y="20" width="180" height="56" rx="6" fill="rgba(47,217,138,.12)" stroke="var(--data)"/>
+        <text x="590" y="45" text-anchor="middle" class="lbl-sm">SQS — billing worker</text>
+        <text x="590" y="62" text-anchor="middle" class="lbl-tag">own copy, own pace</text>
+
+        <rect x="500" y="92" width="180" height="56" rx="6" fill="rgba(47,217,138,.12)" stroke="var(--data)"/>
+        <text x="590" y="117" text-anchor="middle" class="lbl-sm">SQS — email worker</text>
+        <text x="590" y="134" text-anchor="middle" class="lbl-tag">own copy, own pace</text>
+
+        <rect x="500" y="164" width="180" height="56" rx="6" fill="rgba(47,217,138,.12)" stroke="var(--data)"/>
+        <text x="590" y="189" text-anchor="middle" class="lbl-sm">SQS — analytics worker</text>
+        <text x="590" y="206" text-anchor="middle" class="lbl-tag">own copy, own pace</text>
+
+        <text x="740" y="48" class="lbl-tag">each queue independently</text>
+        <text x="740" y="62" class="lbl-tag">consumed — a slow analytics</text>
+        <text x="740" y="76" class="lbl-tag">worker never blocks billing</text>
+      </svg>
+      <div class="cap">Fig. 4 — one publish, three independent subscriber queues. Not one shared queue.</div>
+    </div>
+  </section>
+
+  <section id="websocket">
+    <span class="tag" style="color:var(--messaging);border:1px solid var(--messaging);background:rgba(251,191,61,.08)">Messaging &amp; Async</span>
+    <h2>Real-time / WebSocket architecture</h2>
+
+    <div class="correction">
+      <div class="cor-head">correction — the video names the right problem, skips the actual fix</div>
+      <div class="cor-body">
+        <div class="said"><span class="k">Transcript said</span><p>"...I'd probably use websocket API. It's pretty cheap and it's pretty easy to get set up."</p></div>
+        <div class="reality"><span class="k">Production reality</span><p>Correct that API Gateway WebSockets sidesteps the ECS-instance-affinity problem — but it introduces its own requirement the transcript never states: you still need to know <em>which connection ID</em> belongs to which user, so you can push a targeted message to exactly them. That mapping doesn't exist automatically; you build and maintain it yourself, conventionally in DynamoDB.</p></div>
+      </div>
+    </div>
+
+    <p>Two legitimate architectures, genuinely different tradeoffs — not a single obvious answer:</p>
+
+    <h3>Pattern A — API Gateway WebSocket + DynamoDB</h3>
+    <p>API Gateway owns the socket layer entirely. On <code>$connect</code>, a Lambda writes the connection ID to a DynamoDB table keyed by user or room ID; on <code>$disconnect</code>, it deletes the row. To push a message, any backend process looks up the relevant connection ID(s) in DynamoDB and calls the API Gateway <strong>Management API</strong>'s <code>PostToConnection</code> — which routes the payload down that specific socket, wherever API Gateway is holding it. Your ECS tasks never hold a live socket at all.</p>
+
+    <h3>Pattern B — In-container WebSocket + ElastiCache Redis pub/sub</h3>
+    <p>The socket lives inside your ECS task using a normal WebSocket library. The cross-instance problem the transcript identifies is real: an update for User B might need to reach a task that isn't the one holding User B's connection. Every task subscribes to a Redis pub/sub channel; when any task needs to broadcast, it publishes once, and every subscribed task receives it and pushes down any local socket that matches. This is why Memcached was ruled out earlier — pub/sub is the mechanism this pattern depends on.</p>
+
+    <div class="diagram">
+      <svg viewBox="0 0 1080 300" width="100%" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="var(--dim)"/>
+          </marker>
+        </defs>
+        <text x="20" y="24" class="lbl-sm" fill="var(--messaging)">Pattern A — API Gateway + DynamoDB</text>
+        <rect x="20" y="40" width="150" height="50" rx="6" fill="rgba(251,191,61,.12)" stroke="var(--messaging)"/>
+        <text x="95" y="70" text-anchor="middle" class="lbl-sm">API GW WebSocket</text>
+        <path d="M170,65 L210,65" class="edge" marker-end="url(#a3)"/>
+        <rect x="210" y="40" width="150" height="50" rx="6" fill="rgba(76,141,255,.12)" stroke="var(--compute)"/>
+        <text x="285" y="60" text-anchor="middle" class="lbl-sm">Lambda</text>
+        <text x="285" y="76" text-anchor="middle" class="lbl-tag">$connect / $disconnect</text>
+        <path d="M285,90 L285,120" class="edge" marker-end="url(#a3)"/>
+        <rect x="200" y="120" width="170" height="50" rx="6" fill="rgba(47,217,138,.12)" stroke="var(--data)"/>
+        <text x="285" y="150" text-anchor="middle" class="lbl-sm">DynamoDB — connections</text>
+        <path d="M370,145 L420,145" class="edge-dash"/>
+        <text x="425" y="132" class="lbl-tag">any backend looks up conn ID,</text>
+        <text x="425" y="148" class="lbl-tag">calls PostToConnection to push</text>
+
+        <line x1="0" y1="210" x2="1080" y2="210" stroke="var(--line)"/>
+
+        <text x="20" y="232" class="lbl-sm" fill="var(--messaging)">Pattern B — in-container + Redis pub/sub</text>
+        <rect x="20" y="246" width="140" height="46" rx="6" fill="rgba(76,141,255,.12)" stroke="var(--compute)"/>
+        <text x="90" y="274" text-anchor="middle" class="lbl-sm">ECS task A</text>
+        <rect x="180" y="246" width="140" height="46" rx="6" fill="rgba(76,141,255,.12)" stroke="var(--compute)"/>
+        <text x="250" y="274" text-anchor="middle" class="lbl-sm">ECS task B</text>
+        <rect x="340" y="246" width="140" height="46" rx="6" fill="rgba(76,141,255,.12)" stroke="var(--compute)"/>
+        <text x="410" y="274" text-anchor="middle" class="lbl-sm">ECS task C</text>
+        <path d="M90,246 L90,220 L520,220 L520,246" class="edge"/>
+        <path d="M250,246 L250,220" class="edge"/>
+        <path d="M410,246 L410,220" class="edge"/>
+        <rect x="450" y="246" width="160" height="46" rx="6" fill="rgba(47,217,138,.12)" stroke="var(--data)"/>
+        <text x="530" y="268" text-anchor="middle" class="lbl-sm">ElastiCache Redis</text>
+        <text x="530" y="283" text-anchor="middle" class="lbl-tag">pub/sub channel</text>
+        <text x="650" y="264" class="lbl-tag">publish once → every task gets it,</text>
+        <text x="650" y="280" class="lbl-tag">pushes to any local socket that matches</text>
+      </svg>
+      <div class="cap">Fig. 5 — both real-time patterns, side by side.</div>
+    </div>
+
+    <table>
+      <tr><th></th><th>Pattern A — API Gateway</th><th>Pattern B — in-container + Redis</th></tr>
+      <tr><td>Ops surface</td><td>No socket code on your servers</td><td>You own the WebSocket server lifecycle</td></tr>
+      <tr><td>Connection limit</td><td>Scales with API Gateway, not your fleet</td><td>Bounded by task memory / OS file descriptors</td></tr>
+      <tr><td>Latency</td><td>Extra hop through Management API to push</td><td>Direct socket write once the right task is found</td></tr>
+      <tr><td>Cost shape</td><td>Per-connection-minute + per-message</td><td>Folded into existing ECS + ElastiCache spend</td></tr>
+      <tr><td>Best fit</td><td>Notification-style, infrequent pushes</td><td>Chat/collab, frequent bidirectional traffic</td></tr>
+    </table>
+  </section>
+
+  <section id="appendix">
+    <span class="tag" style="color:var(--neutral);border:1px solid var(--neutral);background:rgba(154,165,189,.08)">Appendix</span>
+    <h2>Config snippets</h2>
+    <p class="sub">Illustrative shapes, not run or schema-validated here — Part 3's IAM section shows the policy documents these resources need attached.</p>
+
+    <h4>SQS redrive policy (DLQ)</h4>
+    <pre><code>{
+  <span class="str">"RedrivePolicy"</span>: <span class="str">"{\"deadLetterTargetArn\":\"arn:aws:sqs:us-east-1:123456789012:orders-dlq\",\"maxReceiveCount\":5}"</span>,
+  <span class="str">"VisibilityTimeout"</span>: <span class="str">"90"</span>
+}</code></pre>
+
+    <h4>DynamoDB connection table (Pattern A)</h4>
+    <pre><code><span class="kw">resource</span> <span class="str">"aws_dynamodb_table"</span> <span class="str">"ws_connections"</span> {
+  name         = <span class="str">"ws-connections"</span>
+  billing_mode = <span class="str">"PAY_PER_REQUEST"</span>
+  hash_key     = <span class="str">"connectionId"</span>
+
+  attribute {
+    name = <span class="str">"connectionId"</span>
+    type = <span class="str">"S"</span>
+  }
+  <span class="cmt">// add a GSI on userId if you need "push to all of this user's tabs"</span>
+}</code></pre>
+
+    <h4>RDS Proxy, sketch</h4>
+    <pre><code><span class="kw">resource</span> <span class="str">"aws_db_proxy"</span> <span class="str">"main"</span> {
+  name                   = <span class="str">"prod-db-proxy"</span>
+  engine_family          = <span class="str">"POSTGRESQL"</span>
+  role_arn               = aws_iam_role.rds_proxy.arn
+  vpc_subnet_ids         = [for s <span class="kw">in</span> aws_subnet.private : s.id]
+
+  auth {
+    auth_scheme = <span class="str">"SECRETS"</span>
+    secret_arn  = aws_secretsmanager_secret.db.arn   <span class="cmt">// see Part 3</span>
+  }
+}</code></pre>
+  </section>
+
+  <footer class="next">
+    <a class="prevlink" href="aws-prod-architecture-part1-foundation.html">← Part 1 — Foundation</a>
+    <a class="nextlink" href="aws-prod-architecture-part3-security-ops.html">Part 3 — Security, Observability &amp; Operations →</a>
+    <div class="nextsub">IAM role precision, Secrets Manager vs. Parameter Store, multi-account governance, CI/CD, cost controls, and Bedrock.</div>
+  </footer>
+
+</main>
+</div>
+<nav class="sdnav" aria-label="Series navigation"><a href="aws-prod-architecture-part1-foundation.html" rel="prev">← Prev</a><a href="index.html">☰ Index</a><span class="pg">Companion 2 of 3</span><a href="aws-prod-architecture-part3-security-ops.html" rel="next">Next →</a></nav><script>document.addEventListener("keydown",function(e){if(e.target.tagName==="INPUT"||e.altKey||e.ctrlKey||e.metaKey)return;var l=document.querySelector(e.key==="ArrowLeft"?'.sdnav a[rel=prev]':e.key==="ArrowRight"?'.sdnav a[rel=next]':null);if(l)location.href=l.href;});</script></body>
+</html>

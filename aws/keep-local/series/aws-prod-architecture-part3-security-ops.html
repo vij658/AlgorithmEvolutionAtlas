@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AWS Production Architecture — Part 3: Security, Observability &amp; Operations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0e17; --panel:#111827; --panel2:#151f33; --line:#26314a; --line-soft:#1b2438;
+    --text:#e7ecf5; --dim:#8b96ac; --faint:#5b6478;
+    --compute:#4c8dff; --network:#b490ff; --data:#2fd98a; --messaging:#fbbf3d; --security:#ff6b6b; --observability:#33d6e8; --neutral:#9aa5bd; --ai:#ff8fd8;
+    --disp:'Space Grotesk',sans-serif; --body:'IBM Plex Sans',sans-serif; --mono:'IBM Plex Mono',monospace;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:var(--body);line-height:1.6;
+    background-image:radial-gradient(circle at 1px 1px, var(--line-soft) 1px, transparent 0);
+    background-size:28px 28px;}
+  a{color:inherit;}
+  .shell{display:grid;grid-template-columns:280px 1fr;min-height:100vh;}
+  .sidebar{position:sticky;top:0;align-self:start;height:100vh;overflow-y:auto;border-right:1px solid var(--line);
+    padding:28px 22px;background:rgba(10,14,23,0.9);backdrop-filter:blur(6px);}
+  .sidebar .kicker{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--faint);text-transform:uppercase;}
+  .sidebar h1{font-family:var(--disp);font-size:19px;line-height:1.3;margin:6px 0 2px;}
+  .sidebar .part{font-family:var(--mono);font-size:12px;color:var(--security);margin-bottom:22px;}
+  .legend{display:flex;flex-direction:column;gap:7px;margin:14px 0 24px;padding:14px;background:var(--panel);border:1px solid var(--line);border-radius:6px;}
+  .legend .lg-title{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--faint);text-transform:uppercase;margin-bottom:4px;}
+  .swatch{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--dim);}
+  .dot{width:9px;height:9px;border-radius:2px;flex-shrink:0;}
+  nav.toc{display:flex;flex-direction:column;gap:2px;}
+  nav.toc a{display:block;font-size:13px;color:var(--dim);text-decoration:none;padding:7px 9px;border-radius:5px;border-left:2px solid transparent;}
+  nav.toc a:hover{color:var(--text);background:var(--panel);}
+  nav.toc a.cur{color:var(--text);border-left-color:var(--security);background:var(--panel);}
+  .seriesnav{margin-top:22px;padding-top:16px;border-top:1px solid var(--line);font-size:12px;}
+  .seriesnav .doc{display:block;padding:6px 0;color:var(--faint);}
+  .seriesnav .doc.here{color:var(--security);font-family:var(--mono);}
+  .content{padding:56px 64px 100px;max-width:960px;}
+  header.hero{margin-bottom:56px;}
+  header.hero .eyebrow{font-family:var(--mono);font-size:12px;color:var(--security);letter-spacing:.1em;text-transform:uppercase;}
+  header.hero h1{font-family:var(--disp);font-size:40px;line-height:1.15;margin:10px 0 14px;font-weight:600;}
+  header.hero p.lede{color:var(--dim);font-size:16px;max-width:680px;}
+  section{margin-bottom:64px;scroll-margin-top:24px;}
+  section > .tag{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+    padding:3px 9px;border-radius:3px;margin-bottom:12px;}
+  h2{font-family:var(--disp);font-size:28px;margin:0 0 6px;font-weight:600;}
+  h3{font-family:var(--disp);font-size:19px;margin:34px 0 10px;font-weight:600;}
+  h4{font-family:var(--body);font-size:14.5px;margin:22px 0 8px;color:var(--text);font-weight:600;}
+  p{color:#c7cede;margin:0 0 14px;}
+  .sub{color:var(--dim);font-size:15px;margin-bottom:26px;}
+  strong{color:var(--text);font-weight:600;}
+  code{font-family:var(--mono);font-size:.88em;background:var(--panel2);padding:1.5px 6px;border-radius:3px;color:#ffd9a8;}
+  pre{background:#0d1320;border:1px solid var(--line);border-radius:8px;padding:18px 20px;overflow-x:auto;margin:16px 0;}
+  pre code{background:none;padding:0;color:#d7dceb;font-size:13px;line-height:1.65;}
+  .cmt{color:var(--faint);}
+  .str{color:#8fd6a8;}
+  .kw{color:#7fb2ff;}
+
+  .callout{border:1px solid var(--line);border-left:3px solid var(--messaging);background:var(--panel);
+    border-radius:0 6px 6px 0;padding:16px 18px;margin:20px 0;}
+  .callout .cal-label{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--messaging);margin-bottom:6px;}
+  .callout p{margin:0;color:#d7dceb;font-size:14.5px;}
+  .callout.sec{border-left-color:var(--security);}
+  .callout.sec .cal-label{color:var(--security);}
+
+  .correction{border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:22px 0;background:var(--panel);}
+  .correction .cor-head{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);
+    padding:9px 18px;border-bottom:1px solid var(--line);background:var(--panel2);}
+  .correction .cor-body{display:grid;grid-template-columns:1fr 1fr;gap:0;}
+  .correction .said{padding:16px 18px;border-right:1px solid var(--line);}
+  .correction .said .k{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);display:block;margin-bottom:6px;}
+  .correction .said p{color:var(--faint);text-decoration:line-through;text-decoration-color:#4a3a3a;font-size:14px;margin:0;}
+  .correction .reality{padding:16px 18px;}
+  .correction .reality .k{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--data);display:block;margin-bottom:6px;}
+  .correction .reality p{color:var(--text);font-size:14px;margin:0;}
+  @media (max-width:700px){.correction .cor-body{grid-template-columns:1fr;} .correction .said{border-right:none;border-bottom:1px solid var(--line);}}
+
+  .diagram{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px;margin:22px 0;}
+  .diagram .cap{font-family:var(--mono);font-size:11px;color:var(--faint);margin-top:12px;text-align:center;}
+  svg text{font-family:var(--mono);}
+  svg .lbl{fill:var(--text);font-size:12.5px;}
+  svg .lbl-sm{fill:var(--dim);font-size:10.5px;}
+  svg .lbl-tag{fill:var(--faint);font-size:9.5px;letter-spacing:.05em;}
+  svg .edge{stroke:var(--dim);stroke-width:1.5;fill:none;}
+  svg .edge-dash{stroke:var(--faint);stroke-width:1.3;fill:none;stroke-dasharray:4 3;}
+
+  table{width:100%;border-collapse:collapse;margin:18px 0;font-size:13.5px;}
+  th{text-align:left;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);
+    padding:9px 12px;border-bottom:1px solid var(--line);}
+  td{padding:11px 12px;border-bottom:1px solid var(--line-soft);color:#c7cede;vertical-align:top;}
+  tr:last-child td{border-bottom:none;}
+
+  .badge{display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;
+    padding:2px 8px;border-radius:3px;border:1px solid currentColor;}
+
+  footer.next{border-top:1px solid var(--line);padding-top:28px;margin-top:60px;}
+  footer.next a.nextlink{display:block;font-family:var(--disp);font-size:20px;color:var(--security);text-decoration:none;}
+  footer.next .nextsub{color:var(--faint);font-size:13px;margin-top:4px;}
+  footer.next .prevlink{display:block;font-family:var(--mono);font-size:12px;color:var(--faint);margin-bottom:18px;}
+
+  @media (max-width:860px){
+    .shell{grid-template-columns:1fr;}
+    .sidebar{position:relative;height:auto;border-right:none;border-bottom:1px solid var(--line);}
+    .content{padding:36px 22px 80px;}
+    .correction .cor-body{grid-template-columns:1fr;}
+  }
+  @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important;}}
+</style>
+<style id="navbar-css">
+.sdnav{position:fixed;left:0;right:0;bottom:0;z-index:9999;display:flex;gap:8px;justify-content:center;align-items:center;padding:8px 12px;background:rgba(10,14,22,.94);border-top:1px solid #2a3344;font:12px 'IBM Plex Mono',monospace;backdrop-filter:blur(6px)}
+.sdnav a{color:#e6ebf5;text-decoration:none;padding:6px 12px;border:1px solid #2a3344;border-radius:6px;white-space:nowrap}
+.sdnav a:hover{border-color:#6ea8ff;color:#6ea8ff}
+.sdnav .dis{opacity:.3;padding:6px 12px;border:1px solid #2a3344;border-radius:6px}
+.sdnav .pg{color:#8b95a8}
+body{padding-bottom:56px}
+@media(max-width:600px){.sdnav .pg{display:none}}
+</style></head>
+<body>
+<div class="shell">
+
+<nav class="sidebar">
+  <div class="kicker">Reference · 3 parts</div>
+  <h1>AWS Production Architecture</h1>
+  <div class="part">Part 3 — Security &amp; Ops</div>
+
+  <div class="legend">
+    <div class="lg-title">Category key</div>
+    <div class="swatch"><span class="dot" style="background:var(--compute)"></span>Compute</div>
+    <div class="swatch"><span class="dot" style="background:var(--network)"></span>Networking &amp; Edge</div>
+    <div class="swatch"><span class="dot" style="background:var(--data)"></span>Data &amp; Storage</div>
+    <div class="swatch"><span class="dot" style="background:var(--messaging)"></span>Messaging &amp; Async</div>
+    <div class="swatch"><span class="dot" style="background:var(--security)"></span>Security &amp; Governance</div>
+    <div class="swatch"><span class="dot" style="background:var(--observability)"></span>Observability</div>
+  </div>
+
+  <nav class="toc">
+    <a href="#iam" class="cur">IAM roles</a>
+    <a href="#secrets">Secrets &amp; KMS</a>
+    <a href="#accounts">Multi-account governance</a>
+    <a href="#observability">CloudWatch &amp; OpenSearch</a>
+    <a href="#xray">X-Ray tracing</a>
+    <a href="#cicd">CI/CD &amp; deploy safety</a>
+    <a href="#cost">Cost governance</a>
+    <a href="#bedrock">Bedrock</a>
+    <a href="#appendix">Appendix</a>
+  </nav>
+
+  <div class="seriesnav">
+    <span class="doc">Part 1 — Foundation</span>
+    <span class="doc">Part 2 — Data &amp; Messaging</span>
+    <span class="doc here">Part 3 — Security &amp; Ops</span>
+  </div>
+</nav>
+
+<main class="content">
+
+  <header class="hero">
+    <div class="eyebrow">Corrected &amp; expanded from a services walkthrough</div>
+    <h1>Who's allowed to do what, who's watching, and how a deploy ships without downtime</h1>
+    <p class="lede">The transcript treats IAM as a formality and skips deployment, multi-account governance, and cost control almost entirely — despite its own presenter running Terraform against exactly this stack. This closes those gaps: precise role boundaries, real account structure, and the operational machinery that turns a working demo into something you can deploy on a Tuesday without thinking twice.</p>
+  </header>
+
+  <section id="iam">
+    <span class="tag" style="color:var(--security);border:1px solid var(--security);background:rgba(255,107,107,.08)">Security &amp; Governance</span>
+    <h2>IAM — two roles, not one</h2>
+
+    <div class="correction">
+      <div class="cor-head">correction — "assumed role" collapses two distinct roles into one</div>
+      <div class="cor-body">
+        <div class="said"><span class="k">Transcript said</span><p>"...you have to then set up a role and have this have an assumed role. So when it spins up, it can actually access these services."</p></div>
+        <div class="reality"><span class="k">Production reality</span><p>An ECS task definition takes <strong>two separate role ARNs</strong> with genuinely different jobs. Confusing them is one of the most common ECS misconfigurations — usually surfacing as "my container can't even start" (execution role problem) mistaken for "my app can't call this API" (task role problem), or vice versa.</p></div>
+      </div>
+    </div>
+
+    <table>
+      <tr><th></th><th>Task execution role</th><th>Task role</th></tr>
+      <tr><td>Used by</td><td>The ECS agent itself, before your code runs</td><td>Your application code, at runtime</td></tr>
+      <tr><td>Typical permissions</td><td>ECR pull, CloudWatch Logs write, Secrets Manager read (for the secrets your container needs injected)</td><td>S3, SES, DynamoDB, SQS — whatever your app actually calls</td></tr>
+      <tr><td>If missing/wrong</td><td>Task fails to even start — image pull or log setup fails</td><td>Task starts fine, specific API calls from your code fail with AccessDenied</td></tr>
+    </table>
+
+    <h3>Execution role policy</h3>
+    <pre><code>{
+  <span class="str">"Version"</span>: <span class="str">"2012-10-17"</span>,
+  <span class="str">"Statement"</span>: [
+    {
+      <span class="str">"Effect"</span>: <span class="str">"Allow"</span>,
+      <span class="str">"Action"</span>: [<span class="str">"ecr:GetAuthorizationToken"</span>, <span class="str">"ecr:BatchGetImage"</span>, <span class="str">"ecr:GetDownloadUrlForLayer"</span>],
+      <span class="str">"Resource"</span>: <span class="str">"*"</span>
+    },
+    {
+      <span class="str">"Effect"</span>: <span class="str">"Allow"</span>,
+      <span class="str">"Action"</span>: [<span class="str">"logs:CreateLogStream"</span>, <span class="str">"logs:PutLogEvents"</span>],
+      <span class="str">"Resource"</span>: <span class="str">"arn:aws:logs:us-east-1:123456789012:log-group:/ecs/prod-service:*"</span>
+    },
+    {
+      <span class="str">"Effect"</span>: <span class="str">"Allow"</span>,
+      <span class="str">"Action"</span>: <span class="str">"secretsmanager:GetSecretValue"</span>,
+      <span class="str">"Resource"</span>: <span class="str">"arn:aws:secretsmanager:us-east-1:123456789012:secret:prod/db-*"</span>
+    }
+  ]
+}</code></pre>
+
+    <h3>Task role policy — scoped to what the app actually does</h3>
+    <pre><code>{
+  <span class="str">"Version"</span>: <span class="str">"2012-10-17"</span>,
+  <span class="str">"Statement"</span>: [
+    {
+      <span class="str">"Effect"</span>: <span class="str">"Allow"</span>,
+      <span class="str">"Action"</span>: [<span class="str">"s3:GetObject"</span>, <span class="str">"s3:PutObject"</span>],
+      <span class="str">"Resource"</span>: <span class="str">"arn:aws:s3:::prod-uploads/*"</span>
+    },
+    {
+      <span class="str">"Effect"</span>: <span class="str">"Allow"</span>,
+      <span class="str">"Action"</span>: [<span class="str">"ses:SendEmail"</span>, <span class="str">"ses:SendRawEmail"</span>],
+      <span class="str">"Resource"</span>: <span class="str">"*"</span>
+    }
+  ]
+}</code></pre>
+    <p>Least privilege in practice: scope <code>Resource</code> to the specific bucket/table/queue ARN, never <code>"*"</code>, unless the action genuinely has no resource-level permission support (a handful of legacy actions, SES send among them, are like this). For cross-account CI/CD, the deploying pipeline assumes a role in the target account rather than holding long-lived credentials for it — same underlying mechanism, applied at the account boundary instead of the task boundary.</p>
+  </section>
+
+  <section id="secrets">
+    <span class="tag" style="color:var(--security);border:1px solid var(--security);background:rgba(255,107,107,.08)">Security &amp; Governance</span>
+    <h2>Secrets Manager, Parameter Store &amp; KMS</h2>
+
+    <div class="correction">
+      <div class="cor-head">correction — not interchangeable</div>
+      <div class="cor-body">
+        <div class="said"><span class="k">Transcript said</span><p>"You can do AWS secrets manager. There's also one called SSM... parameter store where you can store secret strings in there as well."</p></div>
+        <div class="reality"><span class="k">Production reality</span><p>Presented as two options for the same job. They're not equivalent once rotation and cost enter the picture.</p></div>
+      </div>
+    </div>
+
+    <table>
+      <tr><th></th><th>Secrets Manager</th><th>SSM Parameter Store (standard)</th></tr>
+      <tr><td>Cost</td><td>Per secret / month + API calls</td><td>Free</td></tr>
+      <tr><td>Rotation</td><td>Built-in, native for RDS/Redshift/DocumentDB</td><td>None built-in — DIY via EventBridge + Lambda</td></tr>
+      <tr><td>Best for</td><td>DB credentials, anything that should rotate</td><td>Config values, feature flags, non-rotating secrets</td></tr>
+    </table>
+
+    <p>Both plug into an ECS task definition the same way — a <code>secrets</code> block with a <code>valueFrom</code> ARN, resolved and injected as an environment variable at container start, never baked into the image or the task definition in plaintext:</p>
+    <pre><code>{
+  <span class="str">"name"</span>: <span class="str">"app"</span>,
+  <span class="str">"image"</span>: <span class="str">"123456789012.dkr.ecr.us-east-1.amazonaws.com/prod-service:latest"</span>,
+  <span class="str">"secrets"</span>: [
+    { <span class="str">"name"</span>: <span class="str">"DB_PASSWORD"</span>, <span class="str">"valueFrom"</span>: <span class="str">"arn:aws:secretsmanager:us-east-1:123456789012:secret:prod/db-Ab12Cd"</span> },
+    { <span class="str">"name"</span>: <span class="str">"FEATURE_FLAGS"</span>, <span class="str">"valueFrom"</span>: <span class="str">"arn:aws:ssm:us-east-1:123456789012:parameter/prod/flags"</span> }
+  ]
+}</code></pre>
+
+    <h3>KMS, briefly</h3>
+    <p>Both services encrypt at rest via KMS by default; RDS storage, S3 buckets (SSE-KMS), and EBS volumes all take a KMS key the same way. The default AWS-managed key works with zero setup; a customer-managed key costs a small monthly fee but gives you rotation control and a usable audit trail of exactly which principal decrypted what, when — worth it the moment compliance asks the question, not worth the overhead before that.</p>
+  </section>
+
+  <section id="accounts">
+    <span class="tag" style="color:var(--security);border:1px solid var(--security);background:rgba(255,107,107,.08)">Security &amp; Governance</span>
+    <h2>Multi-account governance</h2>
+    <p class="sub">The transcript closes with "you could have separate AWS accounts for staging, prod, and sandbox" — accurate instinct, no structure. This is the structure.</p>
+
+    <div class="diagram">
+      <svg viewBox="0 0 1040 340" width="100%" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="var(--dim)"/>
+          </marker>
+        </defs>
+        <rect x="410" y="16" width="220" height="50" rx="6" fill="rgba(255,107,107,.12)" stroke="var(--security)"/>
+        <text x="520" y="46" text-anchor="middle" class="lbl">Management account</text>
+        <path d="M470,66 L300,110" class="edge"/>
+        <path d="M570,66 L740,110" class="edge"/>
+
+        <rect x="180" y="110" width="240" height="42" rx="6" fill="var(--panel2)" stroke="var(--line)"/>
+        <text x="300" y="136" text-anchor="middle" class="lbl-sm">Security OU</text>
+        <rect x="620" y="110" width="240" height="42" rx="6" fill="var(--panel2)" stroke="var(--line)"/>
+        <text x="740" y="136" text-anchor="middle" class="lbl-sm">Workloads OU</text>
+
+        <path d="M240,152 L240,190" class="edge"/>
+        <path d="M360,152 L360,190" class="edge"/>
+        <rect x="150" y="190" width="180" height="46" rx="6" fill="rgba(255,107,107,.08)" stroke="var(--security)"/>
+        <text x="240" y="217" text-anchor="middle" class="lbl-sm">Log Archive acct</text>
+        <rect x="330" y="190" width="180" height="46" rx="6" fill="rgba(255,107,107,.08)" stroke="var(--security)"/>
+        <text x="420" y="217" text-anchor="middle" class="lbl-sm">Audit acct</text>
+
+        <path d="M680,152 L680,190" class="edge"/>
+        <path d="M760,152 L800,190" class="edge"/>
+        <path d="M800,152 L920,190" class="edge"/>
+        <path d="M680,152 L620,190" class="edge"/>
+        <rect x="580" y="190" width="150" height="46" rx="6" fill="rgba(76,141,255,.08)" stroke="var(--compute)"/>
+        <text x="655" y="217" text-anchor="middle" class="lbl-sm">Prod acct</text>
+        <rect x="750" y="190" width="150" height="46" rx="6" fill="rgba(76,141,255,.08)" stroke="var(--compute)"/>
+        <text x="825" y="217" text-anchor="middle" class="lbl-sm">Staging acct</text>
+        <rect x="580" y="250" width="150" height="46" rx="6" fill="rgba(76,141,255,.08)" stroke="var(--compute)"/>
+        <text x="655" y="277" text-anchor="middle" class="lbl-sm">Dev acct</text>
+        <rect x="750" y="250" width="150" height="46" rx="6" fill="rgba(76,141,255,.08)" stroke="var(--compute)"/>
+        <text x="825" y="277" text-anchor="middle" class="lbl-sm">Sandbox acct(s)</text>
+        <path d="M680,236 L680,250" class="edge"/>
+        <path d="M825,236 L825,250" class="edge"/>
+
+        <text x="60" y="310" class="lbl-tag" fill="var(--security)">SCPs attach at the OU level — e.g. "deny leaving us-east-1", "deny disabling CloudTrail" — enforced org-wide, no per-account opt-out.</text>
+      </svg>
+      <div class="cap">Fig. 6 — landing-zone shape: management account, org units, isolated per-environment accounts.</div>
+    </div>
+
+    <p><strong>Service Control Policies (SCPs)</strong> are the enforcement layer — they set the ceiling on what's possible in an account, even for that account's own administrators. A common baseline: deny operating outside approved regions, deny disabling CloudTrail or GuardDuty, deny leaving the Organization. Individual accounts can still grant narrower IAM permissions underneath, but they can never exceed what the SCP allows.</p>
+
+    <p>Isolation is the actual payoff: a staging misconfiguration, a runaway dev script, a compromised sandbox credential — none of it can reach prod, because there's no network path or IAM path between accounts unless you explicitly build a cross-account role for it. The transcript's presenter running Terraform via Claude Code maps cleanly onto this: one workspace (or one state file) per environment, same modules, different <code>tfvars</code> and a different assumed-role target per account.</p>
+
+    <pre><code><span class="cmt"># terraform/environments/prod/backend.tf</span>
+<span class="kw">terraform</span> {
+  backend <span class="str">"s3"</span> {
+    bucket  = <span class="str">"tfstate-prod-987654321098"</span>
+    key     = <span class="str">"core-stack/terraform.tfstate"</span>
+    region  = <span class="str">"us-east-1"</span>
+    role_arn = <span class="str">"arn:aws:iam::987654321098:role/terraform-deploy"</span>   <span class="cmt"># assumed into the prod account</span>
+  }
+}</code></pre>
+  </section>
+
+  <section id="observability">
+    <span class="tag" style="color:var(--observability);border:1px solid var(--observability);background:rgba(51,214,232,.08)">Observability</span>
+    <h2>CloudWatch &amp; OpenSearch</h2>
+
+    <h3>CloudWatch</h3>
+    <p>The transcript's picture is accurate as far as it goes: logs, alarms, and <strong>Logs Insights</strong> (a purpose-built query language for ad-hoc log search — closer to a scoped SQL-for-logs than <code>grep</code>) are the core loop. What it's missing is the shape of the actual alerting chain most teams run: <strong>CloudWatch Alarm → SNS topic → subscribed Lambda (or Chatbot integration) → Slack</strong>. The alarm itself only defines the threshold; SNS is the fan-out mechanism connecting it to wherever a human actually needs to see it, same fan-out pattern as Part 2, different payload.</p>
+
+    <div class="correction">
+      <div class="cor-head">correction — "cabana" support is OpenSearch Dashboards</div>
+      <div class="cor-body">
+        <div class="said"><span class="k">Transcript said</span><p>"...I do believe there's a built-in cabana support..."</p></div>
+        <div class="reality"><span class="k">Production reality</span><p>OpenSearch is AWS's fork of Elasticsearch, and its dashboarding layer is <strong>OpenSearch Dashboards</strong> — a fork of Kibana, born when Elastic changed Elasticsearch's license in 2021 and AWS forked the last open-source version. Functionally similar to Kibana, distinct project and name today.</p></div>
+      </div>
+    </div>
+
+    <p>Standard ingestion path: CloudWatch Logs → a <strong>subscription filter</strong> → either a Lambda (transform + ship) or Kinesis Data Firehose (buffered, no code) → OpenSearch domain. The inverted-index structure is what makes free-text log search across millions of lines fast — the thing CloudWatch Logs Insights approximates but OpenSearch is purpose-built for, especially once you're correlating across many services' logs in one place.</p>
+  </section>
+
+  <section id="xray">
+    <span class="tag" style="color:var(--observability);border:1px solid var(--observability);background:rgba(51,214,232,.08)">Observability</span>
+    <h2>X-Ray — not in the transcript at all</h2>
+    <p>Metrics tell you <em>that</em> latency spiked; distributed tracing tells you <em>where</em> in the request it happened. X-Ray instruments a request as it crosses ALB → ECS task → RDS/downstream calls, and stitches those spans into one trace with a visual service map — the tool for "this endpoint is slow" when the slowness could be in your code, the database, or a third-party call, and you don't yet know which.</p>
+    <p>If Micrometer/CloudWatch metrics are already wired up for your JVM service, X-Ray is the complementary half, not a replacement: metrics answer "is something wrong," tracing answers "what, specifically." The AWS X-Ray SDK auto-instruments common Java frameworks including Spring; correlating a trace ID with the corresponding CloudWatch log lines is what turns "P99 latency jumped" into a specific slow query.</p>
+  </section>
+
+  <section id="cicd">
+    <span class="tag" style="color:var(--neutral);border:1px solid var(--neutral);background:rgba(154,165,189,.08)">Cross-cutting</span>
+    <h2>CI/CD &amp; deployment safety</h2>
+    <div class="callout sec">
+      <div class="cal-label">Gotcha — the transcript never comes back to this</div>
+      <p>The presenter opens by running Terraform through an AI coding agent to stand up this exact stack, then never revisits how code actually gets from a commit to a running task. For a checklist titled "everything you need," shipping the thing you built is not optional.</p>
+    </div>
+
+    <h3>The pipeline shape</h3>
+    <p>Source (a push or merge to main) → build (CodeBuild, or GitHub Actions if the source lives outside AWS) compiles, tests, builds the container image, pushes to ECR → deploy action updates the ECS service to the new task definition revision. CodePipeline orchestrates the stages; nothing about this requires CodePipeline specifically if the team already has GitHub Actions or another CI system wired to call the AWS API directly.</p>
+
+    <h3>Zero-downtime deploys — the actual mechanics</h3>
+    <p><strong>Rolling update</strong> (ECS-native): governed by <code>minimumHealthyPercent</code> and <code>maximumPercent</code> on the service. <code>100/200</code> means ECS never drops below full capacity and can burst to double it while replacing tasks — genuinely zero-downtime, at the cost of running 2x task count briefly during every deploy. <code>50/100</code> is cheaper but tolerates reduced capacity mid-deploy.</p>
+    <p><strong>Deployment circuit breaker</strong>: if new tasks keep failing their health check after a configurable number of attempts, ECS automatically halts the deployment and rolls back to the last known-good task definition, instead of grinding forward replacing healthy tasks with broken ones until the whole service is down.</p>
+    <p><strong>Blue/green</strong> (via CodeDeploy): stands up the new task set entirely alongside the old one, shifts the ALB target group over (all at once or linearly over a window), and keeps the old set running briefly for instant rollback. More moving parts than a rolling update, but rollback is a target-group swap instead of a redeploy — worth it once a bad deploy reaching real users for even 60 seconds is unacceptable.</p>
+  </section>
+
+  <section id="cost">
+    <span class="tag" style="color:var(--neutral);border:1px solid var(--neutral);background:rgba(154,165,189,.08)">Cross-cutting</span>
+    <h2>Cost governance</h2>
+    <p class="sub">The transcript says AWS "isn't cheap" three times and stops there. Here's where the actual levers are.</p>
+    <table>
+      <tr><th>Lever</th><th>What it does</th><th>Where it fits</th></tr>
+      <tr><td>Fargate Spot</td><td>Spare capacity at a steep discount, reclaimed with a 2-minute warning</td><td>Batch jobs, async workers, anything that tolerates interruption — mix with on-demand via a capacity provider strategy, not for your only API replica</td></tr>
+      <tr><td>Savings Plans</td><td>1- or 3-year compute commitment, applied automatically to matching usage</td><td>The steady-state floor of your Fargate/EC2 spend, once you know what that floor is</td></tr>
+      <tr><td>S3 lifecycle rules</td><td>Auto-transition to IA / Glacier on a schedule</td><td>Covered in Part 2 — set once, no ongoing effort</td></tr>
+      <tr><td>AWS Budgets + Cost Anomaly Detection</td><td>Threshold alerts and ML-driven "this doesn't look like normal spend" flags</td><td>The tripwire that catches a runaway Lambda loop or an oversized RDS instance before the monthly bill does</td></tr>
+    </table>
+  </section>
+
+  <section id="bedrock">
+    <span class="tag" style="color:var(--ai);border:1px solid var(--ai);background:rgba(255,143,216,.08)">AI Integration</span>
+    <h2>Bedrock</h2>
+    <p>Bedrock is a managed access layer, not a model of its own: it exposes foundation models from Anthropic, Meta, Mistral, Cohere, AI21, Stability, and Amazon's own Nova/Titan lines behind one unified API, billed and governed through your existing AWS account instead of a separate vendor relationship. The actual argument for it over calling a provider's API directly is integration, not model access: it carries deep, native ties into IAM, KMS, VPC endpoints, CloudWatch, and CloudTrail — the same governance surface as everything else in this document. One IAM boundary, one audit trail, model traffic that never has to leave your VPC if you're calling it through an interface endpoint.</p>
+
+    <p>Three features worth knowing beyond raw inference:</p>
+    <ul>
+      <li><strong>Knowledge Bases</strong> — managed RAG. Point it at S3 (or a few other sources), it handles chunking, embedding, and retrieval without you standing up a vector store yourself.</li>
+      <li><strong>Agents</strong> — tool-calling orchestration where your own Lambda functions are the tools the model can invoke.</li>
+      <li><strong>Guardrails</strong> — a standalone enforcement layer sitting between any foundation model and your users, evaluating input and output against policies you define, independent of which model is behind it. Notably, it works against third-party models outside Bedrock too, via a separate ApplyGuardrail call — usable even if part of your stack calls a model elsewhere.</li>
+    </ul>
+
+    <p><strong>Pricing shape:</strong> on-demand (pay per token, no commitment) or provisioned throughput (reserved capacity, hourly commitment, meaningfully cheaper at real volume). Provisioned only pays off if your usage estimate lands within roughly 25% of actual — the standard advice is to run on-demand through the first month of real token-volume data before committing to provisioned, not before.</p>
+  </section>
+
+  <section id="appendix">
+    <span class="tag" style="color:var(--neutral);border:1px solid var(--neutral);background:rgba(154,165,189,.08)">Appendix</span>
+    <h2>Tying it together</h2>
+    <p class="sub">One task definition, referencing resources introduced across all three parts — the capstone of the series.</p>
+    <pre><code>{
+  <span class="str">"family"</span>: <span class="str">"prod-service"</span>,
+  <span class="str">"networkMode"</span>: <span class="str">"awsvpc"</span>,
+  <span class="str">"requiresCompatibilities"</span>: [<span class="str">"FARGATE"</span>],
+  <span class="str">"cpu"</span>: <span class="str">"512"</span>,
+  <span class="str">"memory"</span>: <span class="str">"1024"</span>,
+  <span class="str">"executionRoleArn"</span>: <span class="str">"arn:aws:iam::123456789012:role/prod-service-execution-role"</span>,
+  <span class="str">"taskRoleArn"</span>: <span class="str">"arn:aws:iam::123456789012:role/prod-service-task-role"</span>,
+  <span class="str">"containerDefinitions"</span>: [
+    {
+      <span class="str">"name"</span>: <span class="str">"app"</span>,
+      <span class="str">"image"</span>: <span class="str">"123456789012.dkr.ecr.us-east-1.amazonaws.com/prod-service:latest"</span>,
+      <span class="str">"portMappings"</span>: [{ <span class="str">"containerPort"</span>: 8080, <span class="str">"protocol"</span>: <span class="str">"tcp"</span> }],
+      <span class="str">"secrets"</span>: [
+        { <span class="str">"name"</span>: <span class="str">"DB_PASSWORD"</span>, <span class="str">"valueFrom"</span>: <span class="str">"arn:aws:secretsmanager:us-east-1:123456789012:secret:prod/db-Ab12Cd"</span> }
+      ],
+      <span class="str">"logConfiguration"</span>: {
+        <span class="str">"logDriver"</span>: <span class="str">"awslogs"</span>,
+        <span class="str">"options"</span>: {
+          <span class="str">"awslogs-group"</span>: <span class="str">"/ecs/prod-service"</span>,
+          <span class="str">"awslogs-region"</span>: <span class="str">"us-east-1"</span>,
+          <span class="str">"awslogs-stream-prefix"</span>: <span class="str">"app"</span>
+        }
+      }
+    }
+  ]
+}</code></pre>
+    <p>Execution role pulls the image and injects the secret. Task role governs whatever the app calls afterward. ALB (Part 1) health-checks it, RDS Proxy (Part 2) pools its DB connections, CloudWatch and X-Ray (this part) watch it, and an SCP three OU levels up quietly guarantees it can never run outside the approved region no matter what the task definition says.</p>
+  </section>
+
+  <footer class="next">
+    <a class="prevlink" href="aws-prod-architecture-part2-data-messaging.html">← Part 2 — Data, Storage &amp; Messaging</a>
+    <div style="font-family:var(--disp);font-size:20px;color:var(--text);">Series complete.</div>
+    <div class="nextsub">Foundation (networking/compute) → Data &amp; messaging → Security &amp; ops. Read in that order, or jump to whichever piece you're building this week.</div>
+  </footer>
+
+</main>
+</div>
+<nav class="sdnav" aria-label="Series navigation"><a href="aws-prod-architecture-part2-data-messaging.html" rel="prev">← Prev</a><a href="index.html">☰ Index</a><span class="pg">Companion 3 of 3</span><a href="index.html" rel="next">Next →</a></nav><script>document.addEventListener("keydown",function(e){if(e.target.tagName==="INPUT"||e.altKey||e.ctrlKey||e.metaKey)return;var l=document.querySelector(e.key==="ArrowLeft"?'.sdnav a[rel=prev]':e.key==="ArrowRight"?'.sdnav a[rel=next]':null);if(l)location.href=l.href;});</script></body>
+</html>

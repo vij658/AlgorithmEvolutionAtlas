@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AWS Production Architecture — Part 1: Foundation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0e17; --panel:#111827; --panel2:#151f33; --line:#26314a; --line-soft:#1b2438;
+    --text:#e7ecf5; --dim:#8b96ac; --faint:#5b6478;
+    --compute:#4c8dff; --network:#b490ff; --data:#2fd98a; --messaging:#fbbf3d; --security:#ff6b6b; --observability:#33d6e8; --neutral:#9aa5bd;
+    --disp:'Space Grotesk',sans-serif; --body:'IBM Plex Sans',sans-serif; --mono:'IBM Plex Mono',monospace;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:var(--body);line-height:1.6;
+    background-image:radial-gradient(circle at 1px 1px, var(--line-soft) 1px, transparent 0);
+    background-size:28px 28px;}
+  a{color:inherit;}
+  .shell{display:grid;grid-template-columns:280px 1fr;min-height:100vh;}
+  .sidebar{position:sticky;top:0;align-self:start;height:100vh;overflow-y:auto;border-right:1px solid var(--line);
+    padding:28px 22px;background:rgba(10,14,23,0.9);backdrop-filter:blur(6px);}
+  .sidebar .kicker{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--faint);text-transform:uppercase;}
+  .sidebar h1{font-family:var(--disp);font-size:19px;line-height:1.3;margin:6px 0 2px;}
+  .sidebar .part{font-family:var(--mono);font-size:12px;color:var(--network);margin-bottom:22px;}
+  .legend{display:flex;flex-direction:column;gap:7px;margin:14px 0 24px;padding:14px;background:var(--panel);border:1px solid var(--line);border-radius:6px;}
+  .legend .lg-title{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--faint);text-transform:uppercase;margin-bottom:4px;}
+  .swatch{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--dim);}
+  .dot{width:9px;height:9px;border-radius:2px;flex-shrink:0;}
+  nav.toc{display:flex;flex-direction:column;gap:2px;}
+  nav.toc a{display:block;font-size:13px;color:var(--dim);text-decoration:none;padding:7px 9px;border-radius:5px;border-left:2px solid transparent;}
+  nav.toc a:hover{color:var(--text);background:var(--panel);}
+  nav.toc a.cur{color:var(--text);border-left-color:var(--network);background:var(--panel);}
+  .seriesnav{margin-top:22px;padding-top:16px;border-top:1px solid var(--line);font-size:12px;}
+  .seriesnav .doc{display:block;padding:6px 0;color:var(--faint);}
+  .seriesnav .doc.here{color:var(--network);font-family:var(--mono);}
+  .content{padding:56px 64px 100px;max-width:960px;}
+  header.hero{margin-bottom:56px;}
+  header.hero .eyebrow{font-family:var(--mono);font-size:12px;color:var(--network);letter-spacing:.1em;text-transform:uppercase;}
+  header.hero h1{font-family:var(--disp);font-size:40px;line-height:1.15;margin:10px 0 14px;font-weight:600;}
+  header.hero p.lede{color:var(--dim);font-size:16px;max-width:680px;}
+  section{margin-bottom:64px;scroll-margin-top:24px;}
+  section > .tag{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+    padding:3px 9px;border-radius:3px;margin-bottom:12px;}
+  h2{font-family:var(--disp);font-size:28px;margin:0 0 6px;font-weight:600;}
+  h3{font-family:var(--disp);font-size:19px;margin:34px 0 10px;font-weight:600;}
+  h4{font-family:var(--body);font-size:14.5px;margin:22px 0 8px;color:var(--text);font-weight:600;}
+  p{color:#c7cede;margin:0 0 14px;}
+  .sub{color:var(--dim);font-size:15px;margin-bottom:26px;}
+  strong{color:var(--text);font-weight:600;}
+  code{font-family:var(--mono);font-size:.88em;background:var(--panel2);padding:1.5px 6px;border-radius:3px;color:#ffd9a8;}
+  pre{background:#0d1320;border:1px solid var(--line);border-radius:8px;padding:18px 20px;overflow-x:auto;margin:16px 0;}
+  pre code{background:none;padding:0;color:#d7dceb;font-size:13px;line-height:1.65;}
+  .cmt{color:var(--faint);}
+  .str{color:#8fd6a8;}
+  .kw{color:#7fb2ff;}
+
+  .callout{border:1px solid var(--line);border-left:3px solid var(--messaging);background:var(--panel);
+    border-radius:0 6px 6px 0;padding:16px 18px;margin:20px 0;}
+  .callout .cal-label{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--messaging);margin-bottom:6px;}
+  .callout p{margin:0;color:#d7dceb;font-size:14.5px;}
+
+  .correction{border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:22px 0;background:var(--panel);}
+  .correction .cor-head{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);
+    padding:9px 18px;border-bottom:1px solid var(--line);background:var(--panel2);}
+  .correction .cor-body{display:grid;grid-template-columns:1fr 1fr;gap:0;}
+  .correction .said{padding:16px 18px;border-right:1px solid var(--line);}
+  .correction .said .k{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);display:block;margin-bottom:6px;}
+  .correction .said p{color:var(--faint);text-decoration:line-through;text-decoration-color:#4a3a3a;font-size:14px;margin:0;}
+  .correction .reality{padding:16px 18px;}
+  .correction .reality .k{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--data);display:block;margin-bottom:6px;}
+  .correction .reality p{color:var(--text);font-size:14px;margin:0;}
+  @media (max-width:700px){.correction .cor-body{grid-template-columns:1fr;} .correction .said{border-right:none;border-bottom:1px solid var(--line);}}
+
+  .diagram{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px;margin:22px 0;}
+  .diagram .cap{font-family:var(--mono);font-size:11px;color:var(--faint);margin-top:12px;text-align:center;}
+  svg text{font-family:var(--mono);}
+  svg .lbl{fill:var(--text);font-size:12.5px;}
+  svg .lbl-sm{fill:var(--dim);font-size:10.5px;}
+  svg .lbl-tag{fill:var(--faint);font-size:9.5px;letter-spacing:.05em;}
+  svg .edge{stroke:var(--dim);stroke-width:1.5;fill:none;}
+  svg .edge-dash{stroke:var(--faint);stroke-width:1.3;fill:none;stroke-dasharray:4 3;}
+
+  table{width:100%;border-collapse:collapse;margin:18px 0;font-size:13.5px;}
+  th{text-align:left;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);
+    padding:9px 12px;border-bottom:1px solid var(--line);}
+  td{padding:11px 12px;border-bottom:1px solid var(--line-soft);color:#c7cede;vertical-align:top;}
+  tr:last-child td{border-bottom:none;}
+
+  .badge{display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;
+    padding:2px 8px;border-radius:3px;border:1px solid currentColor;}
+
+  footer.next{border-top:1px solid var(--line);padding-top:28px;margin-top:60px;}
+  footer.next a.nextlink{display:block;font-family:var(--disp);font-size:20px;color:var(--network);text-decoration:none;}
+  footer.next .nextsub{color:var(--faint);font-size:13px;margin-top:4px;}
+
+  @media (max-width:860px){
+    .shell{grid-template-columns:1fr;}
+    .sidebar{position:relative;height:auto;border-right:none;border-bottom:1px solid var(--line);}
+    .content{padding:36px 22px 80px;}
+    .correction .cor-body{grid-template-columns:1fr;}
+  }
+  @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important;}}
+</style>
+<style id="navbar-css">
+.sdnav{position:fixed;left:0;right:0;bottom:0;z-index:9999;display:flex;gap:8px;justify-content:center;align-items:center;padding:8px 12px;background:rgba(10,14,22,.94);border-top:1px solid #2a3344;font:12px 'IBM Plex Mono',monospace;backdrop-filter:blur(6px)}
+.sdnav a{color:#e6ebf5;text-decoration:none;padding:6px 12px;border:1px solid #2a3344;border-radius:6px;white-space:nowrap}
+.sdnav a:hover{border-color:#6ea8ff;color:#6ea8ff}
+.sdnav .dis{opacity:.3;padding:6px 12px;border:1px solid #2a3344;border-radius:6px}
+.sdnav .pg{color:#8b95a8}
+body{padding-bottom:56px}
+@media(max-width:600px){.sdnav .pg{display:none}}
+</style></head>
+<body>
+<div class="shell">
+
+<nav class="sidebar">
+  <div class="kicker">Reference · 3 parts</div>
+  <h1>AWS Production Architecture</h1>
+  <div class="part">Part 1 — Foundation</div>
+
+  <div class="legend">
+    <div class="lg-title">Category key</div>
+    <div class="swatch"><span class="dot" style="background:var(--compute)"></span>Compute</div>
+    <div class="swatch"><span class="dot" style="background:var(--network)"></span>Networking &amp; Edge</div>
+    <div class="swatch"><span class="dot" style="background:var(--data)"></span>Data &amp; Storage</div>
+    <div class="swatch"><span class="dot" style="background:var(--messaging)"></span>Messaging &amp; Async</div>
+    <div class="swatch"><span class="dot" style="background:var(--security)"></span>Security &amp; Governance</div>
+    <div class="swatch"><span class="dot" style="background:var(--observability)"></span>Observability</div>
+  </div>
+
+  <nav class="toc">
+    <a href="#overview" class="cur">System overview</a>
+    <a href="#compute">Compute layer</a>
+    <a href="#vpc">VPC &amp; networking</a>
+    <a href="#alb">Load balancing (ALB)</a>
+    <a href="#cdn">CDN &amp; edge security</a>
+    <a href="#dns">DNS &amp; TLS</a>
+    <a href="#terraform">Terraform sketch</a>
+  </nav>
+
+  <div class="seriesnav">
+    <span class="doc here">Part 1 — Foundation</span>
+    <span class="doc">Part 2 — Data, Storage &amp; Messaging</span>
+    <span class="doc">Part 3 — Security, Observability &amp; Ops</span>
+  </div>
+</nav>
+
+<main class="content">
+
+  <header class="hero">
+    <div class="eyebrow">Corrected &amp; expanded from a services walkthrough</div>
+    <h1>The shape of the system: compute, edge, and the network underneath it</h1>
+    <p class="lede">Base source is a spoken AWS-services walkthrough for SaaS builders — useful as a checklist, thin as an architecture. This rebuilds it with the missing structure: what's technically imprecise gets corrected inline, what's missing gets added, and the whole thing is organized around request flow instead of stream-of-consciousness.</p>
+  </header>
+
+  <section id="overview">
+    <span class="tag" style="color:var(--network);border:1px solid var(--network);background:rgba(180,144,255,.08)">System overview</span>
+    <h2>One request, end to end</h2>
+    <p class="sub">The source material treats every service as an island. In production they're one graph. This is the synchronous request path — the thing that happens when a user hits your API.</p>
+
+    <div class="diagram">
+      <svg viewBox="0 0 1160 900" width="100%" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="var(--dim)"/>
+          </marker>
+        </defs>
+
+        <!-- Client -->
+        <rect x="470" y="16" width="220" height="46" rx="6" fill="var(--panel2)" stroke="var(--dim)"/>
+        <text x="580" y="44" text-anchor="middle" class="lbl">Client / Browser</text>
+        <path d="M580,62 L580,96" class="edge" marker-end="url(#arrow)"/>
+
+        <!-- Route53 -->
+        <rect x="470" y="96" width="220" height="46" rx="6" fill="rgba(180,144,255,.10)" stroke="var(--network)"/>
+        <text x="580" y="124" text-anchor="middle" class="lbl">Route 53 — DNS</text>
+        <path d="M580,142 L580,176" class="edge" marker-end="url(#arrow)"/>
+
+        <!-- CloudFront + WAF -->
+        <rect x="410" y="176" width="340" height="54" rx="6" fill="rgba(180,144,255,.10)" stroke="var(--network)"/>
+        <text x="580" y="208" text-anchor="middle" class="lbl">CloudFront — CDN</text>
+        <path d="M750,196 L800,196" class="edge"/>
+        <rect x="800" y="176" width="120" height="54" rx="6" fill="rgba(255,107,107,.10)" stroke="var(--security)"/>
+        <text x="860" y="199" text-anchor="middle" class="lbl-sm" fill="var(--security)">WAF</text>
+        <text x="860" y="214" text-anchor="middle" class="lbl-tag">rules attach here</text>
+        <path d="M580,230 L580,264" class="edge" marker-end="url(#arrow)"/>
+
+        <!-- VPC boundary -->
+        <rect x="60" y="264" width="1040" height="580" rx="10" fill="none" stroke="var(--network)" stroke-width="1.4" stroke-dasharray="2 4"/>
+        <text x="80" y="288" class="lbl-sm" fill="var(--network)">VPC — 10.0.0.0/16</text>
+
+        <!-- Public subnet -->
+        <rect x="90" y="302" width="980" height="110" rx="6" fill="var(--panel)" stroke="var(--line)"/>
+        <text x="108" y="320" class="lbl-tag">PUBLIC SUBNET · one per AZ</text>
+        <rect x="470" y="336" width="220" height="60" rx="6" fill="rgba(180,144,255,.12)" stroke="var(--network)"/>
+        <text x="580" y="360" text-anchor="middle" class="lbl">ALB</text>
+        <text x="580" y="378" text-anchor="middle" class="lbl-sm">TLS terminates here (ACM cert)</text>
+        <rect x="800" y="336" width="200" height="60" rx="6" fill="rgba(180,144,255,.06)" stroke="var(--network)" stroke-dasharray="3 3"/>
+        <text x="900" y="360" text-anchor="middle" class="lbl-sm">NAT Gateway</text>
+        <text x="900" y="378" text-anchor="middle" class="lbl-tag">$/hr + $/GB — see below</text>
+        <path d="M580,396 L580,432" class="edge" marker-end="url(#arrow)"/>
+
+        <!-- Private app subnet -->
+        <rect x="90" y="432" width="980" height="150" rx="6" fill="var(--panel)" stroke="var(--line)"/>
+        <text x="108" y="450" class="lbl-tag">PRIVATE SUBNET — APP TIER · one per AZ</text>
+        <rect x="130" y="470" width="180" height="80" rx="6" fill="rgba(76,141,255,.12)" stroke="var(--compute)"/>
+        <text x="220" y="504" text-anchor="middle" class="lbl">ECS Fargate</text>
+        <text x="220" y="520" text-anchor="middle" class="lbl-sm">task · AZ-a</text>
+        <rect x="370" y="470" width="180" height="80" rx="6" fill="rgba(76,141,255,.12)" stroke="var(--compute)"/>
+        <text x="460" y="504" text-anchor="middle" class="lbl">ECS Fargate</text>
+        <text x="460" y="520" text-anchor="middle" class="lbl-sm">task · AZ-b</text>
+        <rect x="610" y="470" width="180" height="80" rx="6" fill="rgba(76,141,255,.12)" stroke="var(--compute)"/>
+        <text x="700" y="504" text-anchor="middle" class="lbl">ECS Fargate</text>
+        <text x="700" y="520" text-anchor="middle" class="lbl-sm">task · AZ-c</text>
+
+        <rect x="855" y="466" width="195" height="36" rx="4" fill="rgba(255,107,107,.08)" stroke="var(--security)"/>
+        <text x="952" y="488" text-anchor="middle" class="lbl-sm" fill="var(--security)">execution role → ECR/logs/secrets</text>
+        <rect x="855" y="508" width="195" height="36" rx="4" fill="rgba(255,107,107,.08)" stroke="var(--security)"/>
+        <text x="952" y="530" text-anchor="middle" class="lbl-sm" fill="var(--security)">task role → S3/SES/etc</text>
+        <path d="M790,490 L855,484" class="edge-dash"/>
+
+        <path d="M220,550 L220,592 L580,592" class="edge"/>
+        <path d="M460,550 L460,592" class="edge"/>
+        <path d="M700,550 L700,592 L580,592" class="edge"/>
+        <path d="M580,592 L580,618" class="edge" marker-end="url(#arrow)"/>
+
+        <!-- Private data subnet -->
+        <rect x="90" y="618" width="980" height="200" rx="6" fill="var(--panel)" stroke="var(--line)"/>
+        <text x="108" y="636" class="lbl-tag">PRIVATE SUBNET — DATA TIER · one per AZ</text>
+
+        <rect x="490" y="654" width="180" height="54" rx="6" fill="rgba(47,217,138,.12)" stroke="var(--data)"/>
+        <text x="580" y="686" text-anchor="middle" class="lbl">RDS Proxy</text>
+        <path d="M580,708 L580,736" class="edge" marker-end="url(#arrow)"/>
+
+        <rect x="400" y="736" width="180" height="60" rx="6" fill="rgba(47,217,138,.14)" stroke="var(--data)"/>
+        <text x="490" y="761" text-anchor="middle" class="lbl">RDS Primary</text>
+        <text x="490" y="778" text-anchor="middle" class="lbl-sm">AZ-a</text>
+
+        <path d="M580,766 L660,766" class="edge-dash"/>
+        <rect x="660" y="736" width="180" height="60" rx="6" fill="rgba(47,217,138,.05)" stroke="var(--data)" stroke-dasharray="3 3"/>
+        <text x="750" y="761" text-anchor="middle" class="lbl">RDS Standby</text>
+        <text x="750" y="778" text-anchor="middle" class="lbl-sm">AZ-b · sync replica</text>
+
+        <path d="M700,592 L900,592 L900,654" class="edge" marker-end="url(#arrow)"/>
+        <rect x="810" y="654" width="180" height="60" rx="6" fill="rgba(47,217,138,.12)" stroke="var(--data)"/>
+        <text x="900" y="679" text-anchor="middle" class="lbl">ElastiCache</text>
+        <text x="900" y="696" text-anchor="middle" class="lbl-sm">Redis engine</text>
+
+        <path d="M300,592 L300,850" class="edge-dash"/>
+        <path d="M900,714 L900,850" class="edge-dash"/>
+        <text x="580" y="874" text-anchor="middle" class="lbl-sm" fill="var(--observability)">↳ every compute node ships logs / metrics / traces to CloudWatch + X-Ray — Part 3</text>
+      </svg>
+      <div class="cap">Fig. 1 — synchronous request path, single region, three AZs. Async and real-time flows are Part 2.</div>
+    </div>
+
+    <p>Read it as four bands: <strong>edge</strong> (Route 53 → CloudFront/WAF), <strong>load balancing</strong> (ALB terminating TLS in a public subnet), <strong>compute</strong> (ECS Fargate tasks in private subnets, spread across AZs, each with two separate IAM roles), and <strong>data</strong> (RDS behind RDS Proxy, Multi-AZ standby, ElastiCache alongside). Nothing in the app or data tier has a public IP — the only door in is the ALB, and the only door out to the internet from private subnets is the NAT Gateway, which is expensive enough to get its own callout below.</p>
+  </section>
+
+  <section id="compute">
+    <span class="tag" style="color:var(--compute);border:1px solid var(--compute);background:rgba(76,141,255,.08)">Compute</span>
+    <h2>ECS, Fargate, ECR, Lambda</h2>
+    <p class="sub">Kept deliberately brief — if you've already got the Spring Boot / ECS Fargate deployment reference, the deep material (task definitions, ALB target group wiring, Tomcat thread pool sizing, Micrometer → CloudWatch) lives there. This section only fixes what the transcript gets wrong and adds what changed since.</p>
+
+    <div class="correction">
+      <div class="cor-head">correction — service vs. task, not "simple" vs. "heavy"</div>
+      <div class="cor-body">
+        <div class="said"><span class="k">Transcript said</span><p>"You can use Fargate for simple tasks. You can use Fargate instances for doing one-off tasks like heavy compute."</p></div>
+        <div class="reality"><span class="k">Production reality</span><p>That's not a Fargate-vs-EC2 distinction — it's <strong>ECS Service</strong> (a desired-count of tasks ECS keeps alive forever, restarting on failure) vs. <strong>ECS Task</strong> (a single run-to-completion invocation, triggered manually, on a schedule via EventBridge, or from a queue). Both run on the Fargate launch type. "Heavy compute" isn't tied to which of these you pick — it's tied to the CPU/memory you assign, and how long the container needs.</p></div>
+      </div>
+    </div>
+
+    <div class="callout">
+      <div class="cal-label">Updated since the transcript</div>
+      <p>Fargate task sizes now scale to <strong>32 vCPU with up to 244 GiB of memory</strong> (both x86 and Graviton/ARM), a mid-2026 increase from the previous ceiling. A one-off batch job that used to force you onto the EC2 launch type for the CPU/RAM headroom can often just stay on Fargate now — simpler ops, no capacity planning, at the cost of Fargate's per-vCPU-hour premium over raw EC2.</p>
+    </div>
+
+    <h3>ECR — the registry, not the runtime</h3>
+    <p>ECR stores container images; ECS pulls from it. The two-role split matters here already: it's the <strong>task execution role</strong>, not the task role, that needs <code>ecr:GetAuthorizationToken</code> and <code>ecr:BatchGetImage</code> — your application code never touches ECR directly, only the ECS agent does, at container start. Full IAM breakdown is in Part 3.</p>
+
+    <h3>Lambda — where it fits next to ECS</h3>
+    <p>Lambda is the right default for short, bursty, event-triggered work: an S3 upload that needs a thumbnail, an SQS message that needs processing, a scheduled cleanup job. Execution caps at 15 minutes; anything you expect to regularly run longer belongs on an ECS Task, not Lambda. You can containerize a Lambda (package it as an OCI image up to 10 GB instead of a zip) — useful for reusing the same base image as your ECS service, but it does not turn Lambda into a long-running process host; the 15-minute ceiling and cold-start-per-concurrent-instance model are unchanged.</p>
+    <p>One thing worth flagging if your compute is a JVM service rather than something that starts in milliseconds: Lambda's cold start includes full JVM + framework initialization on every new execution environment. A Spring Boot app on Lambda pays that tax far more often than the same app on an always-warm ECS task. This is why a stateful Spring Boot service is usually a poor Lambda fit — it's a compute-model mismatch, not a Lambda limitation.</p>
+
+    <table>
+      <tr><th>Signal</th><th>Points to ECS Fargate</th><th>Points to Lambda</th></tr>
+      <tr><td>Duration</td><td>Long-running, always-on process</td><td>Seconds to low minutes, hard cap 15 min</td></tr>
+      <tr><td>Traffic shape</td><td>Steady or predictable</td><td>Spiky, event-driven, idle most of the time</td></tr>
+      <tr><td>State</td><td>In-memory caches, connection pools, JVM warm-up amortized</td><td>Stateless, no assumption of warm memory between invocations</td></tr>
+      <tr><td>Billing</td><td>Per-task vCPU/memory-hour, running or not</td><td>Per-invocation + duration, zero when idle</td></tr>
+    </table>
+  </section>
+
+  <section id="vpc">
+    <span class="tag" style="color:var(--network);border:1px solid var(--network);background:rgba(180,144,255,.08)">Networking &amp; Edge</span>
+    <h2>VPC foundation</h2>
+    <p class="sub">Not in the source material at all — and the single biggest gap for "production." Every other service in this doc lives inside what gets built here.</p>
+
+    <h3>Public vs. private subnets</h3>
+    <p>Minimum viable production layout: one public and one private subnet per Availability Zone, three AZs. Public subnets hold only the ALB and the NAT Gateway — nothing that runs your code should have a public IP. Private subnets hold ECS tasks, RDS, ElastiCache. A route table on the private subnets sends <code>0.0.0.0/0</code> traffic to the NAT Gateway; the public subnets route the same default to an Internet Gateway.</p>
+
+    <div class="callout">
+      <div class="cal-label">Gotcha — the NAT Gateway bill</div>
+      <p>NAT Gateway charges an hourly fee <em>and</em> a per-GB data processing fee, on top of standard data transfer — and every outbound call from a private-subnet task (pulling a base image update, calling a third-party API, hitting an AWS service without a VPC endpoint) routes through it. One NAT Gateway per AZ for resilience means paying that hourly fee three times over. This is consistently the line item that surprises people moving off a flat-rate VPS, and it's completely absent from the transcript's cost discussion.</p>
+    </div>
+
+    <h3>VPC endpoints — the NAT bill's actual fix</h3>
+    <p>Two kinds. <strong>Gateway endpoints</strong> (S3, DynamoDB only) are free and route via the VPC route table — turn these on unconditionally, there's no reason not to. <strong>Interface endpoints</strong> (ECR, Secrets Manager, CloudWatch Logs, SQS, SNS, and most other services) provision an ENI with a private IP inside your subnet and cost an hourly fee plus per-GB, but that's still usually cheaper than routing the same traffic through NAT — and it never leaves AWS's network. For an ECS-on-Fargate service, the practical minimum set is: <code>ecr.api</code>, <code>ecr.dkr</code>, <code>logs</code>, <code>secretsmanager</code>, plus the S3 gateway endpoint (ECR stores image layers in S3 behind the scenes, so pulling images needs both ECR endpoints <em>and</em> the S3 route).</p>
+
+    <h3>Security groups — the real access control layer</h3>
+    <p>Stateful, and best chained by reference rather than by CIDR: the ALB's security group allows inbound 443 from <code>0.0.0.0/0</code>; the ECS task security group allows inbound only from the ALB's security group, on the container port; the RDS security group allows inbound 5432 only from the ECS task's security group. No layer needs to know another layer's IP range — everything is expressed as "traffic from this other security group," which keeps the rules correct even as tasks scale up, down, or move across AZs.</p>
+
+    <div class="diagram">
+      <svg viewBox="0 0 1100 360" width="100%" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arrow2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="var(--network)"/>
+          </marker>
+        </defs>
+        <rect x="20" y="20" width="1060" height="320" rx="10" fill="none" stroke="var(--network)" stroke-dasharray="2 4"/>
+        <text x="38" y="44" class="lbl-sm" fill="var(--network)">VPC</text>
+
+        <rect x="50" y="60" width="460" height="120" rx="6" fill="var(--panel)" stroke="var(--line)"/>
+        <text x="66" y="80" class="lbl-tag">AZ-a</text>
+        <rect x="66" y="92" width="190" height="70" rx="5" fill="rgba(180,144,255,.1)" stroke="var(--network)"/>
+        <text x="161" y="122" text-anchor="middle" class="lbl-sm">Public subnet</text>
+        <text x="161" y="140" text-anchor="middle" class="lbl-tag">ALB · NAT-a</text>
+        <rect x="280" y="92" width="240" height="70" rx="5" fill="rgba(76,141,255,.1)" stroke="var(--compute)"/>
+        <text x="400" y="122" text-anchor="middle" class="lbl-sm">Private subnet</text>
+        <text x="400" y="140" text-anchor="middle" class="lbl-tag">ECS tasks · RDS · cache</text>
+
+        <rect x="590" y="60" width="460" height="120" rx="6" fill="var(--panel)" stroke="var(--line)"/>
+        <text x="606" y="80" class="lbl-tag">AZ-b</text>
+        <rect x="606" y="92" width="190" height="70" rx="5" fill="rgba(180,144,255,.1)" stroke="var(--network)"/>
+        <text x="701" y="122" text-anchor="middle" class="lbl-sm">Public subnet</text>
+        <text x="701" y="140" text-anchor="middle" class="lbl-tag">ALB · NAT-b</text>
+        <rect x="820" y="92" width="210" height="70" rx="5" fill="rgba(76,141,255,.1)" stroke="var(--compute)"/>
+        <text x="925" y="122" text-anchor="middle" class="lbl-sm">Private subnet</text>
+        <text x="925" y="140" text-anchor="middle" class="lbl-tag">ECS tasks · RDS standby</text>
+
+        <rect x="290" y="230" width="520" height="100" rx="6" fill="var(--panel2)" stroke="var(--security)" stroke-dasharray="3 3"/>
+        <text x="550" y="252" text-anchor="middle" class="lbl-sm" fill="var(--security)">Security groups (by reference, not CIDR)</text>
+        <text x="550" y="276" text-anchor="middle" class="lbl-tag">ALB-sg: 443 from 0.0.0.0/0</text>
+        <text x="550" y="294" text-anchor="middle" class="lbl-tag">ECS-sg: container port from ALB-sg only</text>
+        <text x="550" y="312" text-anchor="middle" class="lbl-tag">RDS-sg: 5432 from ECS-sg only</text>
+      </svg>
+      <div class="cap">Fig. 2 — two-AZ slice: subnet split and the security-group reference chain.</div>
+    </div>
+  </section>
+
+  <section id="alb">
+    <span class="tag" style="color:var(--network);border:1px solid var(--network);background:rgba(180,144,255,.08)">Networking &amp; Edge</span>
+    <h2>Load balancing — ALB</h2>
+    <p>The transcript's description holds up: ALB sits in front of ECS, the ACM certificate attaches to the HTTPS listener, and it routes to target groups. Worth making explicit since it's the piece everything downstream depends on:</p>
+    <ul>
+      <li><strong>Target group health checks</strong> decide which tasks receive traffic. A task that's running but failing its health check path gets pulled from rotation automatically — this is the mechanism zero-downtime deploys lean on (Part 3 covers the deployment side).</li>
+      <li><strong>Listener rules</strong> can route by host header or path — one ALB can front multiple services (<code>/api/*</code> → service A, <code>/admin/*</code> → service B) instead of provisioning one ALB per service.</li>
+      <li><strong>Connection draining</strong> (deregistration delay) gives in-flight requests time to finish before a task is killed during a deploy or scale-in — default is 300 seconds, often worth shortening for fast-responding APIs so scale-in isn't needlessly slow.</li>
+    </ul>
+  </section>
+
+  <section id="cdn">
+    <span class="tag" style="color:var(--network);border:1px solid var(--network);background:rgba(180,144,255,.08)">Networking &amp; Edge</span>
+    <h2>CDN &amp; edge security — CloudFront + WAF</h2>
+
+    <div class="correction">
+      <div class="cor-head">correction — "W rules" is a mis-transcription of WAF</div>
+      <div class="cor-body">
+        <div class="said"><span class="k">Transcript said</span><p>"You can, you know, set up W rules. You can put different routing rules in your distribution..."</p></div>
+        <div class="reality"><span class="k">Production reality</span><p><strong>WAF</strong> (Web Application Firewall) is its own service, not a CloudFront routing feature. You attach a WAF Web ACL to a CloudFront distribution (or an ALB, or API Gateway) and it filters requests <em>before</em> they reach your routing rules — AWS Managed Rule Groups (common exploits, known bad IPs), rate-based rules (crude but effective anti-abuse), and geo-match rules (block or allow by country) are the three you'll reach for first.</p></div>
+      </div>
+    </div>
+
+    <p>CloudFront's actual routing feature is <strong>cache behaviors</strong> — path-pattern rules that decide, per-origin, what gets cached and for how long. A typical split: static assets (<code>/static/*</code>) cached aggressively at the edge, API paths (<code>/api/*</code>) passed straight through to the ALB origin with caching disabled, since API responses are usually per-user.</p>
+
+    <pre><code><span class="cmt">// Illustrative WAF rule shape — AWS::WAFv2::WebACL, JSON view</span>
+{
+  <span class="str">"Name"</span>: <span class="str">"api-edge-protection"</span>,
+  <span class="str">"Scope"</span>: <span class="str">"CLOUDFRONT"</span>,
+  <span class="str">"DefaultAction"</span>: { <span class="str">"Allow"</span>: {} },
+  <span class="str">"Rules"</span>: [
+    {
+      <span class="str">"Name"</span>: <span class="str">"aws-managed-common"</span>,
+      <span class="str">"Priority"</span>: 0,
+      <span class="str">"Statement"</span>: { <span class="str">"ManagedRuleGroupStatement"</span>: {
+        <span class="str">"VendorName"</span>: <span class="str">"AWS"</span>, <span class="str">"Name"</span>: <span class="str">"AWSManagedRulesCommonRuleSet"</span> } },
+      <span class="str">"OverrideAction"</span>: { <span class="str">"None"</span>: {} }
+    },
+    {
+      <span class="str">"Name"</span>: <span class="str">"rate-limit-per-ip"</span>,
+      <span class="str">"Priority"</span>: 1,
+      <span class="str">"Statement"</span>: { <span class="str">"RateBasedStatement"</span>: {
+        <span class="str">"Limit"</span>: 2000, <span class="str">"AggregateKeyType"</span>: <span class="str">"IP"</span> } },
+      <span class="str">"Action"</span>: { <span class="str">"Block"</span>: {} }
+    }
+  ]
+}</code></pre>
+  </section>
+
+  <section id="dns">
+    <span class="tag" style="color:var(--network);border:1px solid var(--network);background:rgba(180,144,255,.08)">Networking &amp; Edge</span>
+    <h2>DNS &amp; TLS — Route 53 + ACM</h2>
+    <p>Route 53 can be your registrar, your DNS host, or both — the transcript's own workflow (registering elsewhere, pointing an NS record at a Route 53 hosted zone) is a completely standard pattern, not a workaround. What it leaves out: Route 53 <strong>health checks</strong> can drive failover routing policies — if your primary region's ALB stops responding, Route 53 can automatically shift traffic to a standby, which matters the moment you have more than one region.</p>
+    <p>ACM issues the certificate; validation is DNS-based by default, and if the hosted zone is already in Route 53, ACM can insert the validation CNAME record for you automatically rather than you copying it over by hand. Certificates auto-renew as long as that validation record stays in place — the main way people break this is deleting the validation record after issuance, thinking it was only needed once.</p>
+  </section>
+
+  <section id="terraform">
+    <span class="tag" style="color:var(--neutral);border:1px solid var(--neutral);background:rgba(154,165,189,.08)">Appendix</span>
+    <h2>Terraform sketch — VPC + ALB core</h2>
+    <p class="sub">The transcript's presenter opens by running Terraform against everything in this doc via Claude Code. This is the shape of that stack's foundation layer — illustrative for AWS provider ~5.x conventions, not run or plan-validated here. RDS and IAM resources referenced below are defined in Parts 2 and 3.</p>
+
+    <pre><code><span class="kw">resource</span> <span class="str">"aws_vpc"</span> <span class="str">"main"</span> {
+  cidr_block           = <span class="str">"10.0.0.0/16"</span>
+  enable_dns_support   = <span class="kw">true</span>
+  enable_dns_hostnames = <span class="kw">true</span>
+  tags = { Name = <span class="str">"prod-vpc"</span> }
+}
+
+<span class="kw">resource</span> <span class="str">"aws_subnet"</span> <span class="str">"public"</span> {
+  for_each                = <span class="kw">toset</span>(var.azs)
+  vpc_id                  = aws_vpc.main.id
+  cidr_block              = <span class="kw">cidrsubnet</span>(aws_vpc.main.cidr_block, 4, <span class="kw">index</span>(var.azs, each.key))
+  availability_zone       = each.key
+  map_public_ip_on_launch = <span class="kw">true</span>
+}
+
+<span class="kw">resource</span> <span class="str">"aws_subnet"</span> <span class="str">"private"</span> {
+  for_each          = <span class="kw">toset</span>(var.azs)
+  vpc_id            = aws_vpc.main.id
+  cidr_block        = <span class="kw">cidrsubnet</span>(aws_vpc.main.cidr_block, 4, <span class="kw">index</span>(var.azs, each.key) + 8)
+  availability_zone = each.key
+}
+
+<span class="kw">resource</span> <span class="str">"aws_nat_gateway"</span> <span class="str">"this"</span> {
+  <span class="cmt">// one per AZ for resilience — this is the line item from the callout above</span>
+  for_each      = aws_subnet.public
+  allocation_id = aws_eip.nat[each.key].id
+  subnet_id     = each.value.id
+}
+
+<span class="kw">resource</span> <span class="str">"aws_vpc_endpoint"</span> <span class="str">"s3"</span> {
+  vpc_id            = aws_vpc.main.id
+  service_name      = <span class="str">"com.amazonaws.${var.region}.s3"</span>
+  vpc_endpoint_type = <span class="str">"Gateway"</span>
+  route_table_ids   = [for rt <span class="kw">in</span> aws_route_table.private : rt.id]
+}
+
+<span class="kw">resource</span> <span class="str">"aws_lb"</span> <span class="str">"app"</span> {
+  name               = <span class="str">"prod-alb"</span>
+  load_balancer_type = <span class="str">"application"</span>
+  security_groups    = [aws_security_group.alb.id]
+  subnets            = [for s <span class="kw">in</span> aws_subnet.public : s.id]
+}
+
+<span class="kw">resource</span> <span class="str">"aws_lb_listener"</span> <span class="str">"https"</span> {
+  load_balancer_arn = aws_lb.app.arn
+  port              = 443
+  protocol          = <span class="str">"HTTPS"</span>
+  certificate_arn   = aws_acm_certificate.main.arn
+  default_action {
+    type             = <span class="str">"forward"</span>
+    target_group_arn = aws_lb_target_group.app.arn
+  }
+}
+
+<span class="kw">resource</span> <span class="str">"aws_security_group"</span> <span class="str">"ecs_task"</span> {
+  vpc_id = aws_vpc.main.id
+  ingress {
+    from_port       = var.container_port
+    to_port         = var.container_port
+    protocol        = <span class="str">"tcp"</span>
+    security_groups = [aws_security_group.alb.id]   <span class="cmt">// by reference, not CIDR</span>
+  }
+}</code></pre>
+  </section>
+
+  <footer class="next">
+    <a class="nextlink" href="aws-prod-architecture-part2-data-messaging.html">Part 2 — Data, Storage &amp; Real-Time Messaging →</a>
+    <div class="nextsub">RDS + RDS Proxy, ElastiCache, S3, SQS/SNS fan-out, and both WebSocket patterns done properly.</div>
+  </footer>
+
+</main>
+</div>
+<nav class="sdnav" aria-label="Series navigation"><a href="index.html" rel="prev">← Prev</a><a href="index.html">☰ Index</a><span class="pg">Companion 1 of 3</span><a href="aws-prod-architecture-part2-data-messaging.html" rel="next">Next →</a></nav><script>document.addEventListener("keydown",function(e){if(e.target.tagName==="INPUT"||e.altKey||e.ctrlKey||e.metaKey)return;var l=document.querySelector(e.key==="ArrowLeft"?'.sdnav a[rel=prev]':e.key==="ArrowRight"?'.sdnav a[rel=next]':null);if(l)location.href=l.href;});</script></body>
+</html>

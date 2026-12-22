@@ -1,9 +1,9 @@
-# V1 · 2026-12-21 18:08 CST
+# V2 · 2026-12-22 09:06 CST
 input_id,name,owner,form,where,public_ok,feeds
-IN-01,Series on system design through AWS (25 pages plus production-architecture parts),owner's own writing,29 HTML files,keep-local/series,no (owner decides),topic list; sources; stories; classic design list
-IN-02,Course-companion pages for the AWS associate exam,derived from a third-party course,about 54 HTML pages plus notes,keep-local/course-companion,no,exam crosswalk; service list
-IN-03,Personal plan note for the AWS track,owner,1 markdown file inside IN-02's folder,keep-local/course-companion,no,schedule only; never the Atlas
-IN-04,Hands-on starter kit (Mac setup for the later tracks),owner,small folder,keep-local/hands-on-starter,no,later hands-on work
+IN-01,Series on system design through AWS (25 pages plus production-architecture parts),owner's own writing,29 HTML files,keep-local/series,"yes (owner's decision 2026-12-22 09:04, public repository)",topic list; sources; stories; classic design list
+IN-02,Course-companion pages for the AWS associate exam,derived from a third-party course,about 54 HTML pages plus notes,keep-local/course-companion,"yes (owner's decision 2026-12-22 09:04, public repository)",exam crosswalk; service list
+IN-03,Personal plan note for the AWS track,owner,1 markdown file inside IN-02's folder,keep-local/course-companion,"yes (owner's decision 2026-12-22 09:04, public repository)",schedule only; never the Atlas
+IN-04,Hands-on starter kit (Mac setup for the later tracks),owner,small folder,keep-local/hands-on-starter,"yes (owner's decision 2026-12-22 09:04, public repository)",later hands-on work
 IN-05,AWS notes in the owner's Claude project (not a file),owner,project memory,Claude project,no,plan and ways of working
 IN-06,Exam guide for the associate exam,AWS,public PDF,link in aws-atlas-2.0/data/sources.csv,yes (link only),exam-tasks.csv
 IN-07,AWS post-event summaries,AWS,public pages,link in aws-atlas-2.0/data/outages.csv,yes (link only),outages.csv

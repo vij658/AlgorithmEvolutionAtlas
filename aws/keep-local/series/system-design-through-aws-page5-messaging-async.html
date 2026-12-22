@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>System Design Through AWS — Page 5: Messaging &amp; Async</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0e17; --panel:#111827; --panel2:#151f33; --line:#26314a; --line-soft:#1b2438;
+    --text:#e7ecf5; --dim:#8b96ac; --faint:#5b6478;
+    --case:#f2b84b; --paper:#5b9dff; --official:#2fd98a; --original:#c39bff; --video:#ff7d8f;
+    --disp:'Space Grotesk',sans-serif; --body:'IBM Plex Sans',sans-serif; --mono:'IBM Plex Mono',monospace;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:var(--body);line-height:1.6;
+    background-image:radial-gradient(circle at 1px 1px, var(--line-soft) 1px, transparent 0); background-size:28px 28px;}
+  a{color:inherit;}
+  .shell{display:grid;grid-template-columns:290px 1fr;min-height:100vh;}
+  .sidebar{position:sticky;top:0;align-self:start;height:100vh;overflow-y:auto;border-right:1px solid var(--line);
+    padding:28px 22px;background:rgba(10,14,23,0.9);backdrop-filter:blur(6px);}
+  .sidebar .kicker{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--faint);text-transform:uppercase;}
+  .sidebar h1{font-family:var(--disp);font-size:19px;line-height:1.3;margin:6px 0 2px;}
+  .sidebar .part{font-family:var(--mono);font-size:12px;color:#fbbf3d;margin-bottom:20px;}
+  .key{display:flex;flex-direction:column;gap:8px;margin:14px 0 24px;padding:14px;background:var(--panel);border:1px solid var(--line);border-radius:6px;}
+  .key .kt{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--faint);text-transform:uppercase;margin-bottom:2px;}
+  .kswatch{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--dim);}
+  .kdot{width:9px;height:9px;border-radius:2px;flex-shrink:0;}
+  nav.toc{display:flex;flex-direction:column;gap:1px;}
+  nav.toc a{display:block;font-size:13px;color:var(--dim);text-decoration:none;padding:7px 9px;border-radius:5px;border-left:2px solid transparent;}
+  nav.toc a:hover{color:var(--text);background:var(--panel);}
+  nav.toc a.cur{color:var(--text);border-left-color:#fbbf3d;background:var(--panel);}
+  .pagenote{margin-top:20px;padding-top:16px;border-top:1px solid var(--line);font-size:11.5px;color:var(--faint);}
+  .content{padding:56px 64px 100px;max-width:980px;}
+  header.hero{margin-bottom:48px;}
+  header.hero .eyebrow{font-family:var(--mono);font-size:12px;color:#fbbf3d;letter-spacing:.1em;text-transform:uppercase;}
+  header.hero h1{font-family:var(--disp);font-size:36px;line-height:1.18;margin:10px 0 14px;font-weight:600;}
+  header.hero p.lede{color:var(--dim);font-size:16px;max-width:700px;}
+  section{margin-bottom:56px;scroll-margin-top:24px;}
+  section > .stag{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+    padding:3px 9px;border-radius:3px;margin-bottom:12px;}
+  h2{font-family:var(--disp);font-size:26px;margin:0 0 6px;font-weight:600;}
+  h3{font-family:var(--disp);font-size:18px;margin:30px 0 10px;font-weight:600;}
+  p{color:#c7cede;margin:0 0 14px;}
+  .sub{color:var(--dim);font-size:15px;margin-bottom:24px;}
+  strong{color:var(--text);font-weight:600;}
+  code{font-family:var(--mono);font-size:.88em;background:var(--panel2);padding:1.5px 6px;border-radius:3px;color:#ffd9a8;}
+
+  .badge{display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-size:11px;text-decoration:none;
+    padding:4px 10px 4px 8px;border-radius:14px;border:1px solid currentColor;margin:3px 6px 3px 0;transition:opacity .15s;}
+  .badge:hover{opacity:.75;}
+  .badge .bdot{width:6px;height:6px;border-radius:50%;background:currentColor;flex-shrink:0;}
+  .b-case{color:var(--case);} .b-paper{color:var(--paper);} .b-official{color:var(--official);}
+  .b-original{color:var(--original);} .b-video{color:var(--video);}
+
+  .callout{border:1px solid var(--line);border-left:3px solid var(--case);background:var(--panel);
+    border-radius:0 6px 6px 0;padding:16px 18px;margin:20px 0;}
+  .callout .cal-label{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--case);margin-bottom:6px;}
+  .callout p{margin:0;color:#d7dceb;font-size:14.5px;}
+
+  .diagram{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px;margin:22px 0;}
+  .diagram .cap{font-family:var(--mono);font-size:11px;color:var(--faint);margin-top:12px;text-align:center;}
+  svg text{font-family:var(--mono);}
+  svg .lbl{fill:var(--text);font-size:12.5px;}
+  svg .lbl-sm{fill:var(--dim);font-size:10.5px;}
+  svg .lbl-tag{fill:var(--faint);font-size:9.5px;letter-spacing:.03em;}
+  svg .edge{stroke:var(--dim);stroke-width:1.5;fill:none;}
+
+  table{width:100%;border-collapse:collapse;margin:18px 0;font-size:13.5px;}
+  th{text-align:left;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);padding:9px 12px;border-bottom:1px solid var(--line);}
+  td{padding:11px 12px;border-bottom:1px solid var(--line-soft);color:#c7cede;vertical-align:top;}
+  tr:last-child td{border-bottom:none;}
+
+  footer.next{border-top:1px solid var(--line);padding-top:28px;margin-top:60px;}
+  footer.next a.nextlink{display:block;font-family:var(--disp);font-size:20px;color:#ff6b6b;text-decoration:none;}
+  footer.next .nextsub{color:var(--faint);font-size:13px;margin-top:4px;}
+  footer.next .prevlink{display:block;font-family:var(--mono);font-size:12px;color:var(--faint);margin-bottom:18px;text-decoration:none;}
+
+  @media (max-width:860px){
+    .shell{grid-template-columns:1fr;}
+    .sidebar{position:relative;height:auto;border-right:none;border-bottom:1px solid var(--line);}
+    .content{padding:36px 22px 80px;}
+  }
+</style>
+<style id="navbar-css">
+.sdnav{position:fixed;left:0;right:0;bottom:0;z-index:9999;display:flex;gap:8px;justify-content:center;align-items:center;padding:8px 12px;background:rgba(10,14,22,.94);border-top:1px solid #2a3344;font:12px 'IBM Plex Mono',monospace;backdrop-filter:blur(6px)}
+.sdnav a{color:#e6ebf5;text-decoration:none;padding:6px 12px;border:1px solid #2a3344;border-radius:6px;white-space:nowrap}
+.sdnav a:hover{border-color:#6ea8ff;color:#6ea8ff}
+.sdnav .dis{opacity:.3;padding:6px 12px;border:1px solid #2a3344;border-radius:6px}
+.sdnav .pg{color:#8b95a8}
+body{padding-bottom:56px}
+@media(max-width:600px){.sdnav .pg{display:none}}
+</style></head>
+<body>
+<div class="shell">
+
+<nav class="sidebar">
+  <div class="kicker">System Design Through AWS</div>
+  <h1>Messaging &amp; Async</h1>
+  <div class="part">Page 5 — Chapter 4</div>
+
+  <div class="key">
+    <div class="kt">Sourcing key</div>
+    <div class="kswatch"><span class="kdot" style="background:var(--case)"></span>Real case study</div>
+    <div class="kswatch"><span class="kdot" style="background:var(--paper)"></span>Academic / primary paper</div>
+    <div class="kswatch"><span class="kdot" style="background:var(--official)"></span>AWS official doc</div>
+    <div class="kswatch"><span class="kdot" style="background:var(--original)"></span>Original design</div>
+    <div class="kswatch"><span class="kdot" style="background:var(--video)"></span>Video explainer</div>
+  </div>
+
+  <nav class="toc">
+    <a href="#shapes" class="cur">Queue vs. pub/sub vs. stream</a>
+    <a href="#guarantees">Delivery guarantees</a>
+    <a href="#eventsourcing">Event sourcing &amp; CQRS</a>
+    <a href="#saga">The saga pattern</a>
+    <a href="#stripe">Stripe at streaming scale</a>
+  </nav>
+
+  <div class="pagenote"><a href="system-design-through-aws-page4-caching-performance.html" style="color:var(--faint);">← Page 4 — Caching &amp; Performance</a></div>
+  <div class="pagenote">Page 6 is Chapter 5: Reliability &amp; Resilience — cell-based architecture and Fetch's Super Bowl burst.</div>
+</nav>
+
+<main class="content">
+
+  <header class="hero">
+    <div class="eyebrow">Page 5 — Chapter 4</div>
+    <h1>Decoupling in time, and the transaction that spans machines pretending it doesn't</h1>
+    <p class="lede">Every pattern in this chapter exists to answer one question: what do you do when a single synchronous call isn't good enough — because the consumer might be slow, might be down, or might not even exist yet when the producer sends the message? And its harder sibling: what replaces a database transaction once the data it touches lives on more than one machine?</p>
+  </header>
+
+  <section id="shapes">
+    <span class="stag" style="color:#fbbf3d;border:1px solid #fbbf3d;background:rgba(251,191,61,.08)">Shapes</span>
+    <h2>Queue, pub/sub, and stream are not the same thing</h2>
+    <p>All three move a message from a producer to a consumer without a direct synchronous call. They differ in exactly who gets the message, and for how long it's available:</p>
+
+    <div class="diagram">
+      <svg viewBox="0 0 1100 260" width="100%" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="var(--dim)"/>
+          </marker>
+        </defs>
+
+        <text x="170" y="24" text-anchor="middle" class="lbl-sm" fill="#fbbf3d">SQS — queue</text>
+        <rect x="80" y="40" width="180" height="44" rx="6" fill="rgba(251,191,61,.12)" stroke="#fbbf3d"/>
+        <text x="170" y="66" text-anchor="middle" class="lbl-sm">one message, one queue</text>
+        <path d="M170,84 L110,120" class="edge" marker-end="url(#ar)"/>
+        <path d="M170,84 L230,120" class="edge" stroke="var(--faint)" stroke-dasharray="3 3"/>
+        <rect x="60" y="120" width="100" height="40" rx="6" fill="var(--panel2)" stroke="var(--official)"/>
+        <text x="110" y="145" text-anchor="middle" class="lbl-sm">worker A</text>
+        <text x="110" y="180" text-anchor="middle" class="lbl-tag" fill="var(--official)">gets it</text>
+        <rect x="180" y="120" width="100" height="40" rx="6" fill="var(--panel2)" stroke="var(--line)" opacity="0.4"/>
+        <text x="230" y="145" text-anchor="middle" class="lbl-sm">worker B</text>
+        <text x="230" y="180" text-anchor="middle" class="lbl-tag">doesn't</text>
+        <text x="170" y="215" text-anchor="middle" class="lbl-tag">exactly one consumer per message —</text>
+        <text x="170" y="229" text-anchor="middle" class="lbl-tag">competing consumers share the load</text>
+
+        <text x="530" y="24" text-anchor="middle" class="lbl-sm" fill="var(--case)">SNS — pub/sub</text>
+        <rect x="440" y="40" width="180" height="44" rx="6" fill="rgba(242,184,75,.12)" stroke="var(--case)"/>
+        <text x="530" y="66" text-anchor="middle" class="lbl-sm">one message, N subscribers</text>
+        <path d="M500,84 L440,120" class="edge" marker-end="url(#ar)"/>
+        <path d="M530,84 L530,120" class="edge" marker-end="url(#ar)"/>
+        <path d="M560,84 L620,120" class="edge" marker-end="url(#ar)"/>
+        <rect x="400" y="120" width="90" height="40" rx="6" fill="var(--panel2)" stroke="var(--official)"/>
+        <text x="445" y="145" text-anchor="middle" class="lbl-sm">sub A</text>
+        <rect x="500" y="120" width="90" height="40" rx="6" fill="var(--panel2)" stroke="var(--official)"/>
+        <text x="545" y="145" text-anchor="middle" class="lbl-sm">sub B</text>
+        <rect x="600" y="120" width="90" height="40" rx="6" fill="var(--panel2)" stroke="var(--official)"/>
+        <text x="645" y="145" text-anchor="middle" class="lbl-sm">sub C</text>
+        <text x="545" y="180" text-anchor="middle" class="lbl-tag" fill="var(--official)">everyone subscribed gets a copy</text>
+        <text x="530" y="215" text-anchor="middle" class="lbl-tag">must be subscribed before publish —</text>
+        <text x="530" y="229" text-anchor="middle" class="lbl-tag">no replay after the fact</text>
+
+        <text x="900" y="24" text-anchor="middle" class="lbl-sm" fill="var(--paper)">Kinesis/MSK — stream</text>
+        <rect x="800" y="40" width="200" height="44" rx="6" fill="rgba(91,157,255,.12)" stroke="var(--paper)"/>
+        <text x="900" y="66" text-anchor="middle" class="lbl-sm">ordered, retained log</text>
+        <path d="M860,84 L860,120" class="edge" marker-end="url(#ar)"/>
+        <path d="M940,84 L940,120" class="edge" marker-end="url(#ar)"/>
+        <rect x="800" y="120" width="110" height="40" rx="6" fill="var(--panel2)" stroke="var(--official)"/>
+        <text x="855" y="145" text-anchor="middle" class="lbl-sm">consumer group 1</text>
+        <rect x="920" y="120" width="110" height="40" rx="6" fill="var(--panel2)" stroke="var(--official)"/>
+        <text x="975" y="145" text-anchor="middle" class="lbl-sm">consumer group 2</text>
+        <text x="900" y="180" text-anchor="middle" class="lbl-tag" fill="var(--official)">each reads independently, own pace</text>
+        <text x="900" y="215" text-anchor="middle" class="lbl-tag">retained for a window —</text>
+        <text x="900" y="229" text-anchor="middle" class="lbl-tag">rewind and replay is the whole point</text>
+      </svg>
+      <div class="cap">Fig. 1 — same job, three different contracts about who reads what, and whether you can go back</div>
+    </div>
+
+    <p>The choice isn't about throughput — it's about the question "does a message get consumed once, by everyone who's listening, or by anyone who wants to replay it later?" A queue is for distributing <em>work</em>. Pub/sub is for distributing <em>notification</em> of something that happened. A stream is for distributing a <em>fact</em> that multiple independent systems each need to process at their own pace, potentially reprocessing history when a new consumer comes online later.</p>
+  </section>
+
+  <section id="guarantees">
+    <span class="stag" style="color:#fbbf3d;border:1px solid #fbbf3d;background:rgba(251,191,61,.08)">Delivery</span>
+    <h2>Delivery guarantees, and the one that's mostly a lie</h2>
+    <table>
+      <tr><th>Guarantee</th><th>What actually happens</th><th>When it's fine</th></tr>
+      <tr><td>At-most-once</td><td>Message might be lost, never duplicated</td><td>Metrics, telemetry — losing one sample doesn't matter</td></tr>
+      <tr><td>At-least-once</td><td>Message might be delivered twice, never lost</td><td>Almost everything — this is the default nearly every real queue actually gives you</td></tr>
+      <tr><td>"Exactly-once"</td><td>In practice: at-least-once delivery, made safe by an idempotent consumer</td><td>Payments, anything where a duplicate would be a real bug — solved at the application layer, not the transport layer</td></tr>
+    </table>
+    <p>True exactly-once delivery across an unreliable network is not achievable in the general case — a producer can never fully distinguish "the consumer processed this and the acknowledgment got lost" from "the consumer never got this at all," so it has no choice but to retry, which reintroduces duplication. What's actually achievable, and what "exactly-once" means in every real system, is <strong>at-least-once delivery plus an idempotency key</strong>: the consumer records which keys it has already processed and no-ops on a repeat. A payment API that accepts a client-generated idempotency key is applying exactly this — the guarantee lives in the application, not the queue.</p>
+  </section>
+
+  <section id="eventsourcing">
+    <span class="stag" style="color:var(--original);border:1px solid var(--original);background:rgba(195,155,255,.08)">Pattern</span>
+    <h2>Event sourcing &amp; CQRS, briefly</h2>
+    <p><strong>Event sourcing</strong> stores the sequence of things that happened — <code>ItemAddedToCart</code>, <code>ItemRemoved</code>, <code>OrderPlaced</code> — as the source of truth, instead of only storing the current state. Current state becomes a derived value, replayable from the event log at any point. The practical payoff: a full audit trail for free, and the ability to answer "what did this look like last Tuesday" without a separate history table bolted on afterward.</p>
+    <p><strong>CQRS</strong> (Command Query Responsibility Segregation) splits the write path from the read path — writes go through a model that enforces invariants, reads come from a separately optimized, often denormalized projection. The two frequently live in genuinely different data stores: write to a relational engine for transactional integrity, project into DynamoDB or OpenSearch for the read side. This is Chapter 1's "purpose-built database" idea applied within a single feature rather than across an application — the write model and the read model are, correctly, not the same model.</p>
+  </section>
+
+  <section id="saga">
+    <span class="stag" style="color:#fbbf3d;border:1px solid #fbbf3d;background:rgba(251,191,61,.08)">The hard part</span>
+    <h2>The saga pattern — what replaces a transaction that spans services</h2>
+
+    <p><a href="https://www.youtube.com/watch?v=DOFflggE_0Q" class="badge b-video" target="_blank" rel="noopener"><span class="bdot"></span>video</a> A relational database transaction gives you all-or-nothing across multiple rows. Once "the data" lives across three separate services — inventory, payments, shipping, each with its own database — that guarantee doesn't exist anymore, and <strong>two-phase commit</strong> is the classic but usually wrong answer: a coordinator asks every participant to prepare, then commits only if all agreed. It works, but it blocks every participant holding locks until the slowest one responds, the coordinator itself is a single point of failure, and it doesn't cross technology boundaries cleanly — you can't easily 2PC a call to a third-party payment API.</p>
+
+    <p>The <strong>saga pattern</strong> replaces one big transaction with a sequence of small local transactions, each paired with a <strong>compensating transaction</strong> that undoes it if a later step fails. Nothing is ever locked across the whole sequence — each step commits for real, and failure is handled by moving <em>forward</em> through cleanup steps rather than rolling backward through a lock.</p>
+
+    <div class="diagram">
+      <svg viewBox="0 0 1100 260" width="100%" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="var(--dim)"/>
+          </marker>
+          <marker id="ar4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="#ff6b6b"/>
+          </marker>
+        </defs>
+        <text x="60" y="30" class="lbl-sm" fill="var(--official)">forward path →</text>
+        <rect x="60" y="46" width="200" height="50" rx="6" fill="rgba(47,217,138,.12)" stroke="var(--official)"/>
+        <text x="160" y="76" text-anchor="middle" class="lbl-sm">Reserve inventory</text>
+        <path d="M260,71 L340,71" class="edge" marker-end="url(#ar3)"/>
+
+        <rect x="340" y="46" width="200" height="50" rx="6" fill="rgba(47,217,138,.12)" stroke="var(--official)"/>
+        <text x="440" y="76" text-anchor="middle" class="lbl-sm">Charge payment</text>
+        <path d="M540,71 L620,71" class="edge" stroke="#ff6b6b" marker-end="url(#ar4)"/>
+        <text x="580" y="60" text-anchor="middle" class="lbl-tag" fill="#ff6b6b">fails</text>
+
+        <rect x="620" y="46" width="200" height="50" rx="6" fill="var(--panel2)" stroke="var(--line)" opacity="0.5"/>
+        <text x="720" y="76" text-anchor="middle" class="lbl-sm">Ship order</text>
+        <text x="720" y="30" text-anchor="middle" class="lbl-tag">never reached</text>
+
+        <text x="60" y="170" class="lbl-sm" fill="#ff6b6b">← compensating path, runs backward from the failure</text>
+        <rect x="340" y="186" width="200" height="50" rx="6" fill="rgba(255,107,107,.12)" stroke="#ff6b6b"/>
+        <text x="440" y="216" text-anchor="middle" class="lbl-sm">Payment never charged</text>
+        <path d="M340,211 L260,211" class="edge" stroke="#ff6b6b" marker-end="url(#ar4)"/>
+        <rect x="60" y="186" width="200" height="50" rx="6" fill="rgba(255,107,107,.12)" stroke="#ff6b6b"/>
+        <text x="160" y="216" text-anchor="middle" class="lbl-sm">Release inventory hold</text>
+      </svg>
+      <div class="cap">Fig. 2 — an order saga, and the compensating steps that fire when payment fails</div>
+    </div>
+
+    <p>Two ways to coordinate the sequence. <strong>Choreography</strong>: each service publishes an event when it finishes, the next service reacts to it — fully decentralized, no single coordinator, but the overall flow only exists implicitly, spread across every service's event handlers, which gets hard to reason about past four or five steps. <strong>Orchestration</strong>: a central coordinator explicitly calls each step and decides what runs next, including which compensations fire on failure — <strong>AWS Step Functions</strong> is the real, managed version of this, defining the saga as an explicit state machine rather than implicit event-reaction logic scattered across services.</p>
+  </section>
+
+  <section id="stripe">
+    <span class="stag" style="color:var(--case);border:1px solid var(--case);background:rgba(242,184,75,.08)">Case study</span>
+    <h2>Stripe — streaming at a scale most systems never reach</h2>
+    <p><a href="https://aws.amazon.com/video/watch/b01572e0a22" class="badge b-case" target="_blank" rel="noopener"><span class="bdot"></span>case study</a> Stripe's observability platform ingests on the order of <strong>half a billion metrics every 10 seconds</strong> — which is itself a messaging and streaming problem before it's anything else. The shape: metrics are <strong>sharded</strong> across ingestion nodes to parallelize the write volume, <strong>aggregated</strong> in stages rather than in one pass, pushed through <strong>tiered storage</strong> so recent high-resolution data and older rolled-up data don't cost the same, with <strong>streaming alert evaluation</strong> running continuously against the live data rather than polling a database on an interval. Every pattern earlier in this chapter shows up here at extreme volume — this is what "queue vs. stream" looks like when the answer has to be stream, because polling half a billion data points every 10 seconds isn't a real option.</p>
+  </section>
+
+  <footer class="next">
+    <a class="prevlink" href="system-design-through-aws-page4-caching-performance.html">← Page 4 — Caching &amp; Performance</a>
+    <a class="nextlink" href="system-design-through-aws-page6-reliability-resilience.html">Page 6 — Chapter 5: Reliability &amp; Resilience →</a>
+    <div class="nextsub">Circuit breakers, the four named DR patterns, cell-based architecture, and what Fetch built for a single Super Bowl.</div>
+  </footer>
+
+</main>
+</div>
+<nav class="sdnav" aria-label="Series navigation"><a href="system-design-through-aws-page4-caching-performance.html" rel="prev">← Prev</a><a href="index.html">☰ Index</a><span class="pg">Page 5 of 25</span><a href="system-design-through-aws-page6-reliability-resilience.html" rel="next">Next →</a></nav><script>document.addEventListener("keydown",function(e){if(e.target.tagName==="INPUT"||e.altKey||e.ctrlKey||e.metaKey)return;var l=document.querySelector(e.key==="ArrowLeft"?'.sdnav a[rel=prev]':e.key==="ArrowRight"?'.sdnav a[rel=next]':null);if(l)location.href=l.href;});</script></body>
+</html>

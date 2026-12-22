@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>System Design Through AWS — Page 1: Index &amp; Sourcing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0e17; --panel:#111827; --panel2:#151f33; --line:#26314a; --line-soft:#1b2438;
+    --text:#e7ecf5; --dim:#8b96ac; --faint:#5b6478;
+    --case:#f2b84b; --paper:#5b9dff; --official:#2fd98a; --original:#c39bff; --video:#ff7d8f;
+    --disp:'Space Grotesk',sans-serif; --body:'IBM Plex Sans',sans-serif; --mono:'IBM Plex Mono',monospace;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:var(--body);line-height:1.6;
+    background-image:radial-gradient(circle at 1px 1px, var(--line-soft) 1px, transparent 0); background-size:28px 28px;}
+  a{color:inherit;}
+  .shell{display:grid;grid-template-columns:290px 1fr;min-height:100vh;}
+  .sidebar{position:sticky;top:0;align-self:start;height:100vh;overflow-y:auto;border-right:1px solid var(--line);
+    padding:28px 22px;background:rgba(10,14,23,0.9);backdrop-filter:blur(6px);}
+  .sidebar .kicker{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--faint);text-transform:uppercase;}
+  .sidebar h1{font-family:var(--disp);font-size:19px;line-height:1.3;margin:6px 0 2px;}
+  .sidebar .part{font-family:var(--mono);font-size:12px;color:var(--original);margin-bottom:20px;}
+  .key{display:flex;flex-direction:column;gap:8px;margin:14px 0 24px;padding:14px;background:var(--panel);border:1px solid var(--line);border-radius:6px;}
+  .key .kt{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--faint);text-transform:uppercase;margin-bottom:2px;}
+  .kswatch{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--dim);}
+  .kdot{width:9px;height:9px;border-radius:2px;flex-shrink:0;}
+  nav.toc{display:flex;flex-direction:column;gap:1px;max-height:38vh;overflow-y:auto;}
+  nav.toc a{display:block;font-size:12.5px;color:var(--dim);text-decoration:none;padding:6px 9px;border-radius:5px;border-left:2px solid transparent;}
+  nav.toc a:hover{color:var(--text);background:var(--panel);}
+  .pagenote{margin-top:20px;padding-top:16px;border-top:1px solid var(--line);font-size:11.5px;color:var(--faint);}
+  .content{padding:56px 64px 100px;max-width:980px;}
+  header.hero{margin-bottom:48px;}
+  header.hero .eyebrow{font-family:var(--mono);font-size:12px;color:var(--original);letter-spacing:.1em;text-transform:uppercase;}
+  header.hero h1{font-family:var(--disp);font-size:38px;line-height:1.15;margin:10px 0 14px;font-weight:600;}
+  header.hero p.lede{color:var(--dim);font-size:16px;max-width:700px;}
+  section{margin-bottom:56px;scroll-margin-top:24px;}
+  section > .stag{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+    padding:3px 9px;border-radius:3px;margin-bottom:12px;color:var(--original);border:1px solid var(--original);background:rgba(195,155,255,.08);}
+  h2{font-family:var(--disp);font-size:26px;margin:0 0 6px;font-weight:600;}
+  h3{font-family:var(--disp);font-size:17px;margin:0 0 6px;font-weight:600;}
+  p{color:#c7cede;margin:0 0 14px;}
+  .sub{color:var(--dim);font-size:15px;margin-bottom:24px;}
+  strong{color:var(--text);font-weight:600;}
+  code{font-family:var(--mono);font-size:.88em;background:var(--panel2);padding:1.5px 6px;border-radius:3px;color:#ffd9a8;}
+
+  .keyrow{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 8px;}
+  .keychip{display:flex;align-items:center;gap:7px;font-family:var(--mono);font-size:11.5px;padding:6px 12px;border-radius:20px;border:1px solid var(--line);background:var(--panel);color:var(--dim);}
+  .keychip .kdot{width:8px;height:8px;border-radius:50%;}
+
+  .badge{display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-size:11px;text-decoration:none;
+    padding:4px 10px 4px 8px;border-radius:14px;border:1px solid currentColor;margin:3px 6px 3px 0;transition:opacity .15s;}
+  .badge:hover{opacity:.75;}
+  .badge .bdot{width:6px;height:6px;border-radius:50%;background:currentColor;flex-shrink:0;}
+  .b-case{color:var(--case);}
+  .b-paper{color:var(--paper);}
+  .b-official{color:var(--official);}
+  .b-original{color:var(--original);}
+  .b-video{color:var(--video);}
+
+  .gapcard{border:1px solid var(--line);border-left:3px solid var(--original);background:var(--panel);border-radius:0 8px 8px 0;padding:18px 20px;margin:16px 0;}
+  .gapcard h4{font-family:var(--disp);font-size:16px;margin:0 0 8px;font-weight:600;}
+  .lands{display:inline-block;font-family:var(--mono);font-size:10px;color:var(--faint);border:1px solid var(--line);border-radius:3px;padding:2px 8px;margin-left:8px;vertical-align:middle;}
+  .readnote{border:1px solid var(--line);border-left:3px solid var(--dim);background:var(--panel2);border-radius:0 8px 8px 0;padding:16px 20px;margin:0 0 22px;}
+  .readnote .rn-label{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-bottom:6px;}
+  .readnote p{margin:0;color:#c7cede;font-size:14px;}
+  .gapcard .coh{font-size:13px;color:var(--dim);margin-top:8px;padding-top:8px;border-top:1px solid var(--line-soft);}
+  .gapcard .coh b{color:var(--original);font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:4px;font-weight:600;}
+
+  .chgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px;}
+  @media (max-width:780px){.chgrid{grid-template-columns:1fr;}}
+  .chcard{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:18px 20px;}
+  .chcard .chnum{font-family:var(--mono);font-size:11px;color:var(--faint);letter-spacing:.08em;}
+  .chcard h4{font-family:var(--disp);font-size:16.5px;margin:4px 0 8px;font-weight:600;}
+  .chcard .scope{font-size:13px;color:var(--dim);margin-bottom:12px;}
+  .chcard .badges{display:flex;flex-wrap:wrap;}
+  .chcard.next{border-color:var(--paper);background:rgba(91,157,255,.05);}
+
+  table{width:100%;border-collapse:collapse;margin:18px 0;font-size:13px;}
+  th{text-align:left;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);padding:8px 10px;border-bottom:1px solid var(--line);}
+  td{padding:9px 10px;border-bottom:1px solid var(--line-soft);color:#c7cede;vertical-align:top;}
+  tr:last-child td{border-bottom:none;}
+
+  footer.next{border-top:1px solid var(--line);padding-top:28px;margin-top:60px;}
+  footer.next a.nextlink{display:block;font-family:var(--disp);font-size:20px;color:var(--paper);text-decoration:none;}
+  footer.next .nextsub{color:var(--faint);font-size:13px;margin-top:4px;}
+
+  @media (max-width:860px){
+    .shell{grid-template-columns:1fr;}
+    .sidebar{position:relative;height:auto;border-right:none;border-bottom:1px solid var(--line);}
+    .content{padding:36px 22px 80px;}
+  }
+</style>
+<style id="navbar-css">
+.sdnav{position:fixed;left:0;right:0;bottom:0;z-index:9999;display:flex;gap:8px;justify-content:center;align-items:center;padding:8px 12px;background:rgba(10,14,22,.94);border-top:1px solid #2a3344;font:12px 'IBM Plex Mono',monospace;backdrop-filter:blur(6px)}
+.sdnav a{color:#e6ebf5;text-decoration:none;padding:6px 12px;border:1px solid #2a3344;border-radius:6px;white-space:nowrap}
+.sdnav a:hover{border-color:#6ea8ff;color:#6ea8ff}
+.sdnav .dis{opacity:.3;padding:6px 12px;border:1px solid #2a3344;border-radius:6px}
+.sdnav .pg{color:#8b95a8}
+body{padding-bottom:56px}
+@media(max-width:600px){.sdnav .pg{display:none}}
+</style></head>
+<body>
+<div class="shell">
+
+<nav class="sidebar">
+  <div class="kicker">System Design Through AWS</div>
+  <h1>Index &amp; Sourcing</h1>
+  <div class="part">Page 1 of the series</div>
+
+  <div class="key">
+    <div class="kt">Sourcing key</div>
+    <div class="kswatch"><span class="kdot" style="background:var(--case)"></span>Real case study — company/re:Invent</div>
+    <div class="kswatch"><span class="kdot" style="background:var(--paper)"></span>Academic / primary paper</div>
+    <div class="kswatch"><span class="kdot" style="background:var(--official)"></span>AWS official doc / whitepaper</div>
+    <div class="kswatch"><span class="kdot" style="background:var(--original)"></span>Original design — no single real source</div>
+    <div class="kswatch"><span class="kdot" style="background:var(--video)"></span>Video explainer — third-party, verified good</div>
+  </div>
+
+  <nav class="toc">
+    <a href="#how">How this works</a>
+    <a href="#gaps">Gaps closed this round</a>
+    <a href="#chapters">The 13 chapters</a>
+    <a href="#roster">Full source roster</a>
+  </nav>
+
+  <div class="pagenote">Use the ← Prev / Next → bar at the bottom of every page (or the ← → arrow keys), or return to the <a href="index.html" style="color:var(--faint);">series index</a> at any time.</div>
+</nav>
+
+<main class="content">
+
+  <header class="hero">
+    <div class="eyebrow">Page 1 — Index &amp; Sourcing</div>
+    <h1>Every concept traced to something real. Where nothing real exists, it says so.</h1>
+    <p class="lede">Thirteen chapters, each built around a system design concept a principal architect actually carries in their head — not a scaling fable, not a certification checklist. AWS is the lens the concepts get taught through. Real case studies, real papers, and real AWS documentation are the material; original designs fill in only where no single published source teaches the concept cleanly, and every one of those is marked, not disguised.</p>
+  </header>
+
+  <section id="how">
+    <span class="stag">Method</span>
+    <h2>How this works</h2>
+    <p>Every claim in this series carries a source badge. Click it, it goes to the real thing — a re:Invent recording, a published paper, an AWS doc page, a company's own case study. Four badge colors, no fifth category:</p>
+    <div class="keyrow">
+      <span class="keychip"><span class="kdot" style="background:var(--case)"></span>case study</span>
+      <span class="keychip"><span class="kdot" style="background:var(--paper)"></span>paper</span>
+      <span class="keychip"><span class="kdot" style="background:var(--official)"></span>AWS official</span>
+      <span class="keychip"><span class="kdot" style="background:var(--original)"></span>original</span>
+      <span class="keychip"><span class="kdot" style="background:var(--video)"></span>video</span>
+    </div>
+    <p><strong>Added on request:</strong> video explainers, as a fifth, distinct category — not merged into "case study" even though both are often video, because the epistemic claim is different. A re:Invent talk is a primary record of what a real system does. A third-party explainer is someone else's judgment that an explanation works well. Kept separate on purpose, and added only where a specific video's URL and the channel's reputation are both independently verifiable — not one per chapter as a checklist.</p>
+    <p>Chapters are concept-first. A chapter doesn't exist because a company happened to publish a talk that fits — the concept comes first, and then the best available real teacher for it gets attached. Some chapters have three or four strong real anchors. A few (API design specifics, the classic "design X" problems) have none worth forcing, and stay original by deliberate choice — nobody presents a re:Invent talk on their URL shortener.</p>
+  </section>
+
+  <section id="gaps">
+    <span class="stag">Gap analysis</span>
+    <h2>Architectures added this round</h2>
+    <p class="sub">Eight additions, each closing a specific hole in the roster rather than padding it.</p>
+
+    <div class="readnote">
+      <div class="rn-label">Read this as an audit trail, not a reading list</div>
+      <p>Everything below is real, and every link works — but this section exists to show what got added and why, not to be worked through before Chapter 1. Each source is properly introduced, explained, and cited again inside its actual chapter, with the context that makes it worth reading. Go through the series in page order — <code>→ lands in ...</code> on each card below tells you exactly where you'll meet it — rather than opening these links cold first.</p>
+    </div>
+
+    <div class="gapcard">
+      <h4><a href="https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf" class="badge b-paper" target="_blank" rel="noopener"><span class="bdot"></span>paper</a> Dynamo: Amazon's Highly Available Key-value Store (2007)<span class="lands">→ lands in Ch.2, Page 3</span></h4>
+      <p>The primary source for leaderless, quorum-based storage — consistent hashing, vector clocks, gossip-based failure detection, sloppy quorums. DynamoDB is its direct commercial descendant.</p>
+      <div class="coh"><b>Coherence</b>Data &amp; Consistency had AWS's product docs but no primal source explaining <em>why</em> the product works this way. This is that source.</div>
+    </div>
+
+    <div class="gapcard">
+      <h4><a href="https://www.amazon.science/publications/amazon-aurora-design-considerations-for-high-throughput-cloud-native-relational-databases" class="badge b-paper" target="_blank" rel="noopener"><span class="bdot"></span>paper</a> Amazon Aurora: Design Considerations for High Throughput Cloud-Native Relational Databases (SIGMOD 2017)<span class="lands">→ lands in Ch.2, Page 3</span></h4>
+      <p>AWS's own engineers on how Aurora gets consensus and durability by pushing redo-log processing into a quorum-replicated, multi-tenant storage layer instead of a traditional monolithic engine.</p>
+      <div class="coh"><b>Coherence</b>Pairs directly with the Dynamo paper in the same chapter — same underlying primitive (quorum writes across replicas), one applied to a key-value store, one applied to a relational database. Reading them back to back is the fastest way to see that CAP tradeoffs are an engineering choice, not a law of nature that only NoSQL obeys.</div>
+    </div>
+
+    <div class="gapcard">
+      <h4><a href="https://aws.amazon.com/solutions/case-studies/capital-one-all-in-on-aws/" class="badge b-case" target="_blank" rel="noopener"><span class="bdot"></span>case study</a> Capital One — All In on AWS<span class="lands">→ lands in Ch.6, Page 7</span></h4>
+      <p>A regulated bank's own account of closing all 8 datacenters and rebuilding on a multi-region, largely serverless stack — real named systems (Eno, the in-app assistant; Capital One Shopping).</p>
+      <div class="coh"><b>Coherence</b>Security &amp; Governance had no named-company anchor before this — only AWS grading its own Well-Architected homework. This is a company that had to satisfy a federal bank regulator, not just an AWS best-practices doc.</div>
+    </div>
+
+    <div class="gapcard">
+      <h4><a href="https://web.mit.edu/smadnick/www/wp/2020-16.pdf" class="badge b-paper" target="_blank" rel="noopener"><span class="bdot"></span>paper</a> Capital One's 2019 breach — a real, published post-mortem<span class="lands">→ lands in Ch.6, Page 7</span></h4>
+      <p>A misconfigured WAF combined with an over-privileged IAM role let a server-side request forgery reach instance metadata and pull customer data. Publicly disclosed; an $80M regulatory fine followed.</p>
+      <div class="coh"><b>Coherence</b>The failure case from the <em>same company</em> as the success case above. Success and failure from one architecture family teaches least-privilege IAM and defense-in-depth far more vividly than either half alone — and it's the only failure case in the whole roster, which a security chapter genuinely needs.</div>
+    </div>
+
+    <div class="gapcard">
+      <h4><a href="https://aws.amazon.com/solutions/case-studies/fetch-case-study" class="badge b-case" target="_blank" rel="noopener"><span class="bdot"></span>case study</a> Fetch Rewards — Super Bowl 2025 live giveaway<span class="lands">→ lands in Ch.5, Page 6</span></h4>
+      <p>3.2 million viewers, 2.67 million requests/second at peak, 103 days to design and build it. A live, unrepeatable, single-day event, not a system that grew into its scale over years.</p>
+      <div class="coh"><b>Coherence</b>Every other case study in the roster is a company that scaled gradually and could tune as it went. This is the counter-case for the Reliability chapter's capacity-planning section: what you design differently when you get exactly one shot and no ramp-up period.</div>
+    </div>
+
+    <div class="gapcard">
+      <h4><a href="https://sre.google/sre-book/table-of-contents/" class="badge b-paper" target="_blank" rel="noopener"><span class="bdot"></span>paper</a> Google — Site Reliability Engineering (the SRE book)<span class="lands">→ lands in Ch.7, Page 8</span></h4>
+      <p>Not AWS — the actual origin of "SLO" and "error budget" as working vocabulary, free and official online.</p>
+      <div class="coh"><b>Coherence</b>AWS's own docs use this vocabulary without defining where it came from. The Observability chapter needs the origin, not just the CloudWatch alarm you eventually configure around it.</div>
+    </div>
+
+    <div class="gapcard" style="border-left-color:var(--video)">
+      <h4><a href="https://www.youtube.com/watch?v=DOFflggE_0Q" class="badge b-video" target="_blank" rel="noopener"><span class="bdot"></span>video</a> Distributed Transactions Explained: 2 Phase Commit vs. Saga Pattern — Hello Interview<span class="lands">→ lands in Ch.4, Page 5</span></h4>
+      <p>A direct, recent (2026) walkthrough of exactly the gap flagged for Chapter 4 — why 2PC doesn't survive contact with real distributed systems, and how the saga pattern's compensating-transaction approach replaces it.</p>
+      <div class="coh"><b>Coherence</b>Messaging &amp; Async was the one chapter where the saga pattern was marked pure original design. This doesn't remove that marker — it's still not a real company's public post-mortem — but it's a well-corroborated explanation that earns its place beside the original design rather than instead of it.</div>
+    </div>
+
+    <div class="gapcard" style="border-left-color:var(--video)">
+      <h4><a href="https://www.youtube.com/watch?v=rjVHhMCvNJY" class="badge b-video" target="_blank" rel="noopener"><span class="bdot"></span>video</a> Monolith vs. Microservices — Dave Farley, GOTO 2024<span class="lands">→ lands in Ch.8, Page 9</span></h4>
+      <p>Dave Farley (author of <em>Continuous Delivery</em>) on the actual decision criteria, not the popular "microservices are modern, monoliths are legacy" framing.</p>
+      <div class="coh"><b>Coherence</b>Architectural Styles had one real anchor (Nintendo's migration) but nothing that isolates the decision framework itself from one company's specific circumstances. GOTO is already on your own resource list — this is a named, credentialed speaker on a channel you'd already trust.</div>
+    </div>
+  </section>
+
+  <section id="chapters">
+    <span class="stag">Structure</span>
+    <h2>The 13 chapters</h2>
+    <p class="sub">Numbered order below is teaching order — each chapter assumes the ones before it, not narrative chronology.</p>
+
+    <div class="chgrid">
+      <div class="chcard next">
+        <div class="chnum">CH. 01</div>
+        <h4>Foundational Choices</h4>
+        <div class="scope">Compute model tradeoffs (VM/container/serverless); picking a data model before anything else can be decided.</div>
+        <div class="badges">
+          <a href="https://aws.amazon.com/architecture/" class="badge b-official" target="_blank" rel="noopener"><span class="bdot"></span>Architecture Center</a>
+        </div>
+      </div>
+
+      <div class="chcard next">
+        <div class="chnum">CH. 02</div>
+        <h4>Data &amp; Consistency</h4>
+        <div class="scope">ACID vs. BASE, CAP/PACELC, replication topologies, consensus, sharding, LSM vs. B-tree.</div>
+        <div class="badges">
+          <a href="https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf" class="badge b-paper" target="_blank" rel="noopener"><span class="bdot"></span>Dynamo paper</a>
+          <a href="https://www.amazon.science/publications/amazon-aurora-design-considerations-for-high-throughput-cloud-native-relational-databases" class="badge b-paper" target="_blank" rel="noopener"><span class="bdot"></span>Aurora paper</a>
+          <a href="https://aws.amazon.com/video/watch/1fea86faf67" class="badge b-case" target="_blank" rel="noopener"><span class="bdot"></span>DynamoDB @ 300M</a>
+        </div>
+      </div>
+
+      <div class="chcard">
+        <div class="chnum">CH. 03</div>
+        <h4>Caching &amp; Performance</h4>
+        <div class="scope">Cache-aside/write-through/write-behind, edge caching, tail latency, Little's Law.</div>
+        <div class="badges">
+          <a href="https://aws.amazon.com/awstv/watch/dc20cfe385b" class="badge b-case" target="_blank" rel="noopener"><span class="bdot"></span>Netflix EVCache</a>
+          <a href="https://aws.amazon.com/blogs/architecture/tag/this-is-my-architecture/" class="badge b-case" target="_blank" rel="noopener"><span class="bdot"></span>Dream11</a>
+        </div>
+      </div>
+
+      <div class="chcard">
+        <div class="chnum">CH. 04</div>
+        <h4>Messaging &amp; Event-Driven Design</h4>
+        <div class="scope">Sync vs. async, queue vs. pub/sub vs. streaming, delivery guarantees, saga pattern.</div>
+        <div class="badges">
+          <a href="https://aws.amazon.com/video/watch/b01572e0a22" class="badge b-case" target="_blank" rel="noopener"><span class="bdot"></span>Stripe observability</a>
+          <a href="https://www.youtube.com/watch?v=DOFflggE_0Q" class="badge b-video" target="_blank" rel="noopener"><span class="bdot"></span>2PC vs. Saga</a>
+          <span class="badge b-original"><span class="bdot"></span>saga — original</span>
+        </div>
+      </div>
+
+      <div class="chcard">
+        <div class="chnum">CH. 05</div>
+        <h4>Reliability &amp; Resilience</h4>
+        <div class="scope">Circuit breakers, bulkheads, blast radius, the 4 named DR patterns, chaos engineering.</div>
+        <div class="badges">
+          <a href="https://docs.aws.amazon.com/wellarchitected/latest/reducing-scope-of-impact-with-cell-based-architecture/reducing-scope-of-impact-with-cell-based-architecture.html" class="badge b-official" target="_blank" rel="noopener"><span class="bdot"></span>Cell-based whitepaper</a>
+          <a href="https://aws.amazon.com/solutions/case-studies/fetch-case-study" class="badge b-case" target="_blank" rel="noopener"><span class="bdot"></span>Fetch Super Bowl</a>
+          <a href="https://www.youtube.com/watch?v=F4N8XiAhXKk" class="badge b-case" target="_blank" rel="noopener"><span class="bdot"></span>Skyscanner</a>
+        </div>
+      </div>
+
+      <div class="chcard">
+        <div class="chnum">CH. 06</div>
+        <h4>Security Architecture</h4>
+        <div class="scope">Defense in depth, IAM models, encryption/KMS, network segmentation, threat modeling.</div>
+        <div class="badges">
+          <a href="https://aws.amazon.com/solutions/case-studies/capital-one-all-in-on-aws/" class="badge b-case" target="_blank" rel="noopener"><span class="bdot"></span>Capital One (success)</a>
+          <a href="https://web.mit.edu/smadnick/www/wp/2020-16.pdf" class="badge b-paper" target="_blank" rel="noopener"><span class="bdot"></span>Capital One (breach)</a>
+        </div>
+      </div>
+
+      <div class="chcard">
+        <div class="chnum">CH. 07</div>
+        <h4>Observability</h4>
+        <div class="scope">Logs/metrics/traces, SLIs/SLOs, error budgets.</div>
+        <div class="badges">
+          <a href="https://sre.google/sre-book/table-of-contents/" class="badge b-paper" target="_blank" rel="noopener"><span class="bdot"></span>Google SRE book</a>
+          <a href="https://aws.amazon.com/video/watch/b01572e0a22" class="badge b-case" target="_blank" rel="noopener"><span class="bdot"></span>Stripe observability</a>
+        </div>
+      </div>
+
+      <div class="chcard">
+        <div class="chnum">CH. 08</div>
+        <h4>Architectural Styles</h4>
+        <div class="scope">Monolith vs. microservices vs. modular monolith, event-driven, serverless, service mesh.</div>
+        <div class="badges">
+          <a href="https://aws.amazon.com/video/watch/34fbecfb62e" class="badge b-case" target="_blank" rel="noopener"><span class="bdot"></span>Nintendo eShop</a>
+          <a href="https://www.youtube.com/watch?v=rjVHhMCvNJY" class="badge b-video" target="_blank" rel="noopener"><span class="bdot"></span>Dave Farley, GOTO</a>
+        </div>
+      </div>
+
+      <div class="chcard">
+        <div class="chnum">CH. 09</div>
+        <h4>API &amp; Interface Design</h4>
+        <div class="scope">REST vs. GraphQL vs. gRPC, rate limiting, idempotency keys, pagination.</div>
+        <div class="badges">
+          <span class="badge b-original"><span class="bdot"></span>mostly original</span>
+        </div>
+      </div>
+
+      <div class="chcard">
+        <div class="chnum">CH. 10</div>
+        <h4>Global &amp; Multi-Region Design</h4>
+        <div class="scope">Active-active vs. active-passive, geo-routing, data residency, conflict resolution.</div>
+        <div class="badges">
+          <a href="https://www.youtube.com/watch?v=F4N8XiAhXKk" class="badge b-case" target="_blank" rel="noopener"><span class="bdot"></span>Skyscanner</a>
+        </div>
+      </div>
+
+      <div class="chcard">
+        <div class="chnum">CH. 11</div>
+        <h4>The Classic Design Problems</h4>
+        <div class="scope">URL shortener, rate limiter, news feed fan-out, chat/presence, Snowflake-style IDs.</div>
+        <div class="badges">
+          <span class="badge b-original"><span class="bdot"></span>original, by design</span>
+        </div>
+      </div>
+
+      <div class="chcard">
+        <div class="chnum">CH. 12</div>
+        <h4>Cost as a Design Constraint</h4>
+        <div class="scope">Reserved vs. Spot, right-sizing, storage tiering, the CPS-style cost metric.</div>
+        <div class="badges">
+          <a href="https://www.youtube.com/watch?v=F4N8XiAhXKk" class="badge b-case" target="_blank" rel="noopener"><span class="bdot"></span>Skyscanner (CPS metric)</a>
+        </div>
+      </div>
+
+      <div class="chcard">
+        <div class="chnum">CH. 13</div>
+        <h4>AI/ML Systems</h4>
+        <div class="scope">Vector search/RAG, model-serving patterns, feature stores, MLOps governance.</div>
+        <div class="badges">
+          <a href="https://aws.amazon.com/blogs/machine-learning/streamline-ai-operations-with-the-multi-provider-generative-ai-gateway-reference-architecture/" class="badge b-official" target="_blank" rel="noopener"><span class="bdot"></span>Multi-Provider Gateway</a>
+          <a href="https://aws.amazon.com/blogs/machine-learning/automate-aiops-with-amazon-sagemaker-unified-studio-projects-part-1-solution-architecture/" class="badge b-official" target="_blank" rel="noopener"><span class="bdot"></span>SageMaker Unified Studio</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="roster">
+    <span class="stag">Reference</span>
+    <h2>Full source roster</h2>
+    <table>
+      <tr><th>Source</th><th>Type</th><th>Link</th></tr>
+      <tr><td>AWS Architecture Center</td><td>Official</td><td><a href="https://aws.amazon.com/architecture/" target="_blank" rel="noopener">aws.amazon.com/architecture</a></td></tr>
+      <tr><td><em>This Is My Architecture</em> series</td><td>Official</td><td><a href="https://aws.amazon.com/architecture/this-is-my-architecture/" target="_blank" rel="noopener">aws.amazon.com/architecture/this-is-my-architecture</a></td></tr>
+      <tr><td>Scaling on AWS, Parts 1–4</td><td>Official</td><td><a href="https://aws.amazon.com/blogs/startups/scaling-on-aws-part-1-a-primer/" target="_blank" rel="noopener">Part 1</a> · <a href="https://aws.amazon.com/blogs/startups/scaling-on-aws-part-2-10k-users/" target="_blank" rel="noopener">2</a> · <a href="https://aws.amazon.com/blogs/startups/scaling-on-aws-part-3-500k-users/" target="_blank" rel="noopener">3</a> · <a href="https://aws.amazon.com/blogs/startups/scaling-on-aws-part-4-one-million-users/" target="_blank" rel="noopener">4</a></td></tr>
+      <tr><td>Nintendo eShop, re:Invent 2023</td><td>Case study</td><td><a href="https://aws.amazon.com/video/watch/34fbecfb62e" target="_blank" rel="noopener">aws.amazon.com/video/watch/34fbecfb62e</a></td></tr>
+      <tr><td>DynamoDB, 30M → 300M customers, re:Invent 2022</td><td>Case study</td><td><a href="https://aws.amazon.com/video/watch/1fea86faf67" target="_blank" rel="noopener">aws.amazon.com/video/watch/1fea86faf67</a></td></tr>
+      <tr><td>Stripe observability, re:Invent 2023</td><td>Case study</td><td><a href="https://aws.amazon.com/video/watch/b01572e0a22" target="_blank" rel="noopener">aws.amazon.com/video/watch/b01572e0a22</a></td></tr>
+      <tr><td>Netflix EVCache, re:Invent 2023</td><td>Case study</td><td><a href="https://aws.amazon.com/awstv/watch/dc20cfe385b" target="_blank" rel="noopener">aws.amazon.com/awstv/watch/dc20cfe385b</a></td></tr>
+      <tr><td>Skyscanner, re:Invent 2025</td><td>Case study</td><td><a href="https://www.youtube.com/watch?v=F4N8XiAhXKk" target="_blank" rel="noopener">youtube.com/watch?v=F4N8XiAhXKk</a></td></tr>
+      <tr><td>Cell-Based Architecture whitepaper</td><td>Official</td><td><a href="https://docs.aws.amazon.com/wellarchitected/latest/reducing-scope-of-impact-with-cell-based-architecture/reducing-scope-of-impact-with-cell-based-architecture.html" target="_blank" rel="noopener">docs.aws.amazon.com — cell-based-architecture</a></td></tr>
+      <tr><td>Multi-Provider GenAI Gateway reference architecture</td><td>Official</td><td><a href="https://aws.amazon.com/blogs/machine-learning/streamline-ai-operations-with-the-multi-provider-generative-ai-gateway-reference-architecture/" target="_blank" rel="noopener">aws.amazon.com/blogs/machine-learning</a></td></tr>
+      <tr><td>SageMaker Unified Studio — AIOps reference</td><td>Official</td><td><a href="https://aws.amazon.com/blogs/machine-learning/automate-aiops-with-amazon-sagemaker-unified-studio-projects-part-1-solution-architecture/" target="_blank" rel="noopener">aws.amazon.com/blogs/machine-learning</a></td></tr>
+      <tr><td>Dynamo (DeCandia et al., SOSP 2007)</td><td>Paper</td><td><a href="https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf" target="_blank" rel="noopener">allthingsdistributed.com</a></td></tr>
+      <tr><td>Aurora (Verbitski et al., SIGMOD 2017)</td><td>Paper</td><td><a href="https://www.amazon.science/publications/amazon-aurora-design-considerations-for-high-throughput-cloud-native-relational-databases" target="_blank" rel="noopener">amazon.science</a></td></tr>
+      <tr><td>Capital One — All In on AWS</td><td>Case study</td><td><a href="https://aws.amazon.com/solutions/case-studies/capital-one-all-in-on-aws/" target="_blank" rel="noopener">aws.amazon.com/solutions/case-studies</a></td></tr>
+      <tr><td>Capital One 2019 breach, academic post-mortem</td><td>Paper</td><td><a href="https://web.mit.edu/smadnick/www/wp/2020-16.pdf" target="_blank" rel="noopener">web.mit.edu</a></td></tr>
+      <tr><td>Fetch Rewards, Super Bowl 2025</td><td>Case study</td><td><a href="https://aws.amazon.com/solutions/case-studies/fetch-case-study" target="_blank" rel="noopener">aws.amazon.com/solutions/case-studies</a></td></tr>
+      <tr><td>Google SRE Book</td><td>Paper</td><td><a href="https://sre.google/sre-book/table-of-contents/" target="_blank" rel="noopener">sre.google</a></td></tr>
+      <tr><td>2PC vs. Saga Pattern — Hello Interview</td><td>Video</td><td><a href="https://www.youtube.com/watch?v=DOFflggE_0Q" target="_blank" rel="noopener">youtube.com/watch?v=DOFflggE_0Q</a></td></tr>
+      <tr><td>Monolith vs. Microservices — Dave Farley, GOTO 2024</td><td>Video</td><td><a href="https://www.youtube.com/watch?v=rjVHhMCvNJY" target="_blank" rel="noopener">youtube.com/watch?v=rjVHhMCvNJY</a></td></tr>
+    </table>
+    <p style="font-size:12.5px;color:var(--faint);">Two items still need a firmer link before Chapter 5/6 ship: the exact current URL for the AWS Disaster Recovery whitepaper's four named patterns, and the Well-Architected Reliability Pillar's specific page. Both exist and are real — pinning the precise current doc URL happens when that chapter is built, not guessed here.</p>
+    <p style="font-size:12.5px;color:var(--faint);">On video specifically: Gaurav Sen's and ByteByteGo's channels are confirmed real and well-regarded (718K and similarly large subscriber bases, independently recommended across several 2026 rankings) and will supply more video badges in later chapters — but I could only confidently pin the two exact video URLs above through search. Channel-level links aren't added as chapter badges until the specific video is verified, not the channel in general.</p>
+  </section>
+
+  <footer class="next">
+    <a class="nextlink" href="system-design-through-aws-page2-foundational-choices.html">Page 2 — Chapter 1: Foundational Choices →</a>
+    <div class="nextsub">Compute model tradeoffs, then data model selection — the two decisions that make every later chapter's decisions make sense.</div>
+  </footer>
+
+</main>
+</div>
+<nav class="sdnav" aria-label="Series navigation"><span class="dis">← Prev</span><a href="index.html">☰ Index</a><span class="pg">Page 1 of 25</span><a href="system-design-through-aws-page2-foundational-choices.html" rel="next">Next →</a></nav><script>document.addEventListener("keydown",function(e){if(e.target.tagName==="INPUT"||e.altKey||e.ctrlKey||e.metaKey)return;var l=document.querySelector(e.key==="ArrowLeft"?'.sdnav a[rel=prev]':e.key==="ArrowRight"?'.sdnav a[rel=next]':null);if(l)location.href=l.href;});</script></body>
+</html>

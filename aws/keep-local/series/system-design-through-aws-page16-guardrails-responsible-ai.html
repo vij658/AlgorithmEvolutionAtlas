@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>System Design Through AWS — Page 16: Guardrails &amp; Responsible AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0e17; --panel:#111827; --panel2:#151f33; --line:#26314a; --line-soft:#1b2438;
+    --text:#e7ecf5; --dim:#8b96ac; --faint:#5b6478;
+    --case:#f2b84b; --paper:#5b9dff; --official:#2fd98a; --original:#c39bff; --video:#ff7d8f; --ai:#ff8fd8;
+    --disp:'Space Grotesk',sans-serif; --body:'IBM Plex Sans',sans-serif; --mono:'IBM Plex Mono',monospace;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:var(--body);line-height:1.6;
+    background-image:radial-gradient(circle at 1px 1px, var(--line-soft) 1px, transparent 0); background-size:28px 28px;}
+  a{color:inherit;}
+  .shell{display:grid;grid-template-columns:290px 1fr;min-height:100vh;}
+  .sidebar{position:sticky;top:0;align-self:start;height:100vh;overflow-y:auto;border-right:1px solid var(--line);
+    padding:28px 22px;background:rgba(10,14,23,0.9);backdrop-filter:blur(6px);}
+  .sidebar .kicker{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--faint);text-transform:uppercase;}
+  .sidebar h1{font-family:var(--disp);font-size:19px;line-height:1.3;margin:6px 0 2px;}
+  .sidebar .part{font-family:var(--mono);font-size:12px;color:var(--ai);margin-bottom:20px;}
+  .key{display:flex;flex-direction:column;gap:8px;margin:14px 0 24px;padding:14px;background:var(--panel);border:1px solid var(--line);border-radius:6px;}
+  .key .kt{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--faint);text-transform:uppercase;margin-bottom:2px;}
+  .kswatch{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--dim);}
+  .kdot{width:9px;height:9px;border-radius:2px;flex-shrink:0;}
+  nav.toc{display:flex;flex-direction:column;gap:1px;}
+  nav.toc a{display:block;font-size:13px;color:var(--dim);text-decoration:none;padding:7px 9px;border-radius:5px;border-left:2px solid transparent;}
+  nav.toc a:hover{color:var(--text);background:var(--panel);}
+  nav.toc a.cur{color:var(--text);border-left-color:var(--ai);background:var(--panel);}
+  .pagenote{margin-top:20px;padding-top:16px;border-top:1px solid var(--line);font-size:11.5px;color:var(--faint);}
+  .volumebadge{display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ai);
+    border:1px solid var(--ai);border-radius:3px;padding:3px 9px;margin-bottom:14px;background:rgba(255,143,216,.08);}
+  .content{padding:56px 64px 100px;max-width:980px;}
+  header.hero{margin-bottom:48px;}
+  header.hero .eyebrow{font-family:var(--mono);font-size:12px;color:var(--ai);letter-spacing:.1em;text-transform:uppercase;}
+  header.hero h1{font-family:var(--disp);font-size:36px;line-height:1.18;margin:10px 0 14px;font-weight:600;}
+  header.hero p.lede{color:var(--dim);font-size:16px;max-width:700px;}
+  section{margin-bottom:56px;scroll-margin-top:24px;}
+  section > .stag{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+    padding:3px 9px;border-radius:3px;margin-bottom:12px;}
+  h2{font-family:var(--disp);font-size:26px;margin:0 0 6px;font-weight:600;}
+  h3{font-family:var(--disp);font-size:18px;margin:30px 0 10px;font-weight:600;}
+  p{color:#c7cede;margin:0 0 14px;}
+  .sub{color:var(--dim);font-size:15px;margin-bottom:24px;}
+  strong{color:var(--text);font-weight:600;}
+  code{font-family:var(--mono);font-size:.88em;background:var(--panel2);padding:1.5px 6px;border-radius:3px;color:#ffd9a8;}
+
+  .badge{display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-size:11px;text-decoration:none;
+    padding:4px 10px 4px 8px;border-radius:14px;border:1px solid currentColor;margin:3px 6px 3px 0;transition:opacity .15s;}
+  .b-case{color:var(--case);} .b-paper{color:var(--paper);} .b-official{color:var(--official);}
+  .b-original{color:var(--original);} .b-video{color:var(--video);}
+
+  .callout{border:1px solid var(--line);border-left:3px solid var(--ai);background:var(--panel);
+    border-radius:0 6px 6px 0;padding:16px 18px;margin:20px 0;}
+  .callout .cal-label{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ai);margin-bottom:6px;}
+  .callout p{margin:0;color:#d7dceb;font-size:14.5px;}
+
+  .dimgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px 0;}
+  @media (max-width:780px){.dimgrid{grid-template-columns:1fr;}}
+  .dimcard{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:16px 18px;}
+  .dimcard .dn{font-family:var(--mono);font-size:10px;color:var(--ai);letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px;}
+  .dimcard h4{font-family:var(--disp);font-size:15px;margin:0 0 6px;font-weight:600;}
+  .dimcard p{font-size:13px;margin:0;color:var(--dim);}
+
+  table{width:100%;border-collapse:collapse;margin:18px 0;font-size:13.5px;}
+  th{text-align:left;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);padding:9px 12px;border-bottom:1px solid var(--line);}
+  td{padding:11px 12px;border-bottom:1px solid var(--line-soft);color:#c7cede;vertical-align:top;}
+  tr:last-child td{border-bottom:none;}
+
+  footer.next{border-top:1px solid var(--line);padding-top:28px;margin-top:60px;}
+  footer.next a.nextlink{display:block;font-family:var(--disp);font-size:20px;color:var(--ai);text-decoration:none;}
+  footer.next .nextsub{color:var(--faint);font-size:13px;margin-top:4px;}
+  footer.next .prevlink{display:block;font-family:var(--mono);font-size:12px;color:var(--faint);margin-bottom:18px;text-decoration:none;}
+
+  @media (max-width:860px){
+    .shell{grid-template-columns:1fr;}
+    .sidebar{position:relative;height:auto;border-right:none;border-bottom:1px solid var(--line);}
+    .content{padding:36px 22px 80px;}
+  }
+</style>
+<style id="navbar-css">
+.sdnav{position:fixed;left:0;right:0;bottom:0;z-index:9999;display:flex;gap:8px;justify-content:center;align-items:center;padding:8px 12px;background:rgba(10,14,22,.94);border-top:1px solid #2a3344;font:12px 'IBM Plex Mono',monospace;backdrop-filter:blur(6px)}
+.sdnav a{color:#e6ebf5;text-decoration:none;padding:6px 12px;border:1px solid #2a3344;border-radius:6px;white-space:nowrap}
+.sdnav a:hover{border-color:#6ea8ff;color:#6ea8ff}
+.sdnav .dis{opacity:.3;padding:6px 12px;border:1px solid #2a3344;border-radius:6px}
+.sdnav .pg{color:#8b95a8}
+body{padding-bottom:56px}
+@media(max-width:600px){.sdnav .pg{display:none}}
+</style></head>
+<body>
+<div class="shell">
+
+<nav class="sidebar">
+  <div class="kicker">System Design Through AWS</div>
+  <h1>Guardrails &amp; Responsible AI</h1>
+  <div class="part">Page 16 — Volume 2, Ch. 2</div>
+
+  <div class="key">
+    <div class="kt">Sourcing key</div>
+    <div class="kswatch"><span class="kdot" style="background:var(--case)"></span>Real case study</div>
+    <div class="kswatch"><span class="kdot" style="background:var(--paper)"></span>Academic / primary paper</div>
+    <div class="kswatch"><span class="kdot" style="background:var(--official)"></span>AWS official doc</div>
+    <div class="kswatch"><span class="kdot" style="background:var(--original)"></span>Original design</div>
+    <div class="kswatch"><span class="kdot" style="background:var(--video)"></span>Video explainer</div>
+  </div>
+
+  <nav class="toc">
+    <a href="#dimensions" class="cur">The 8 dimensions</a>
+    <a href="#guardrails">Guardrails, mechanically</a>
+    <a href="#eval">Evaluation — automated &amp; human</a>
+    <a href="#cert">Cert alignment</a>
+  </nav>
+
+  <div class="pagenote"><a href="system-design-through-aws-page15-customization-strategies.html" style="color:var(--faint);">← Page 15 — Customization Strategies</a></div>
+  <div class="pagenote">Next: Page 17 — Well-Architected Framework (a cross-cutting page), then Page 18 — Twelve-Factor, then Page 19 — the AWS AI Service Landscape.</div>
+</nav>
+
+<main class="content">
+
+  <div class="volumebadge">Volume 2 — The AI Extension</div>
+
+  <header class="hero">
+    <div class="eyebrow">Page 16 — Chapter 2 of Volume 2</div>
+    <h1>"Be careful with AI" isn't a design principle. This is what AWS actually means by it</h1>
+    <p class="lede">Responsible AI gets treated as a values statement more often than an engineering checklist, which is exactly backwards — AWS names eight specific, checkable dimensions, and Bedrock Guardrails implements enforcement for most of them directly. This chapter is the checklist, not the sentiment.</p>
+  </header>
+
+  <section id="dimensions">
+    <span class="stag" style="color:var(--ai);border:1px solid var(--ai);background:rgba(255,143,216,.08)">Framework</span>
+    <h2>AWS's eight dimensions of responsible AI</h2>
+    <p><a href="https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/responsible-ai.html" class="badge b-official" target="_blank" rel="noopener"><span class="bdot"></span>AWS official</a> Named explicitly in the Well-Architected Generative AI Lens, and restated in AWS's own Bedrock guidance — not a marketing list, a working taxonomy every one of these eight shows up on the AI Practitioner exam by name.</p>
+
+    <div class="dimgrid">
+      <div class="dimcard"><div class="dn">01 · Fairness</div><h4>Impact across groups</h4><p>Does the system perform equitably across demographics, or does it quietly encode a skew from its training data?</p></div>
+      <div class="dimcard"><div class="dn">02 · Explainability</div><h4>Why, not just what</h4><p>Can you say why the system produced this output — not just point at the output and assert it's correct?</p></div>
+      <div class="dimcard"><div class="dn">03 · Privacy &amp; security</div><h4>Data handling</h4><p>How data is obtained, used, and protected — including whether user input trains the model further.</p></div>
+      <div class="dimcard"><div class="dn">04 · Safety</div><h4>Harmful output</h4><p>Preventing generation of harmful content and misuse of the system for harmful ends.</p></div>
+      <div class="dimcard"><div class="dn">05 · Controllability</div><h4>Steerable behavior</h4><p>Mechanisms to monitor and actively steer the system's behavior, not just observe it after the fact.</p></div>
+      <div class="dimcard"><div class="dn">06 · Veracity &amp; robustness</div><h4>Correct under stress</h4><p>Correct outputs even under unexpected or deliberately adversarial input — this is where hallucination lives.</p></div>
+      <div class="dimcard"><div class="dn">07 · Governance</div><h4>Supply-chain discipline</h4><p>Best practices carried through the whole chain, from the model provider to the application built on it.</p></div>
+      <div class="dimcard"><div class="dn">08 · Transparency</div><h4>Informed engagement</h4><p>Letting the people using the system make informed choices about how they engage with it.</p></div>
+    </div>
+  </section>
+
+  <section id="guardrails">
+    <span class="stag" style="color:var(--official);border:1px solid var(--official);background:rgba(47,217,138,.08)">Enforcement</span>
+    <h2>Guardrails, mechanically</h2>
+    <p>Chapter 13 introduced <strong>Bedrock Guardrails</strong> as a standalone enforcement layer usable against any model, Bedrock-hosted or not. Mapped against the eight dimensions above, Guardrails directly implements enforcement for several of them without any custom code: content filters address <strong>safety</strong> (blocking harmful categories of output), PII redaction addresses <strong>privacy and security</strong>, denied-topic rules address <strong>controllability</strong>, and contextual grounding checks — verifying an output is actually supported by the retrieved context rather than invented — directly address <strong>veracity and robustness</strong>. What Guardrails doesn't cover mechanically — fairness, explainability, governance, transparency — is the harder half, and it stays a process and evaluation problem rather than a configuration setting.</p>
+  </section>
+
+  <section id="eval">
+    <span class="stag" style="color:var(--original);border:1px solid var(--original);background:rgba(195,155,255,.08)">Measurement</span>
+    <h2>Evaluation — automated and human, and why you need both</h2>
+    <table>
+      <tr><th></th><th>Automated eval (LLM-as-judge, benchmark sets)</th><th>Human-in-the-loop review</th></tr>
+      <tr><td>Speed</td><td>Fast enough to run on every deploy</td><td>Slow — a real bottleneck at volume</td></tr>
+      <tr><td>Catches</td><td>Regressions against known-good examples, consistent formatting errors</td><td>Subtle harms, context a rubric didn't anticipate, genuinely novel failure modes</td></tr>
+      <tr><td>Misses</td><td>Anything the eval set didn't think to test for</td><td>Scale — can't review every production request</td></tr>
+    </table>
+    <p>Neither replaces the other. Automated eval is the CI test suite from a conventional deploy pipeline — necessary, fast, and blind to exactly the things nobody thought to write a test for. Human review is what catches those blind spots, sampled rather than exhaustive, feeding back into the automated eval set so today's human-caught failure becomes tomorrow's automated regression test — the same "shift left" instinct that makes any test suite more valuable the longer a system runs.</p>
+  </section>
+
+  <section id="cert">
+    <span class="stag" style="color:var(--case);border:1px solid var(--case);background:rgba(242,184,75,.08)">Certification path</span>
+    <h2>Where this fits in the current AWS AI credentials</h2>
+    <p><a href="https://aws.amazon.com/certification/" class="badge b-official" target="_blank" rel="noopener"><span class="bdot"></span>AWS official</a> AWS restructured its AI/ML certifications this year — <strong>AWS Certified Machine Learning – Specialty retired for good on March 31, 2026</strong>. The current path is three credentials, roughly in this order: <strong>AI Practitioner</strong> (foundational — AI/ML literacy, generative AI fundamentals, and this chapter's eight dimensions by name), <strong>Machine Learning Engineer – Associate</strong> (hands-on — the full ML lifecycle, Pages 18–19 of this volume), and <strong>Generative AI Developer – Professional</strong>, new this year, aimed squarely at Bedrock application-building — Pages 15, 20, and 21. This chapter's content sits almost entirely inside the AI Practitioner exam's scope; if the goal is the credential rather than just the knowledge, this is the page to study from directly.</p>
+  </section>
+
+  <footer class="next">
+    <a class="prevlink" href="system-design-through-aws-page15-customization-strategies.html">← Page 15 — Customization Strategies</a>
+    <a class="nextlink" href="system-design-through-aws-page17-well-architected.html">Page 17 — Cross-Cutting Frameworks: Well-Architected &amp; Twelve-Factor →</a>
+    <div class="nextsub">Two pages on how everything in this series maps onto AWS's own framework and the classic app-portability rules — Volume 2 resumes at Page 19.</div>
+  </footer>
+
+</main>
+</div>
+<nav class="sdnav" aria-label="Series navigation"><a href="system-design-through-aws-page15-customization-strategies.html" rel="prev">← Prev</a><a href="index.html">☰ Index</a><span class="pg">Page 16 of 25</span><a href="system-design-through-aws-page17-well-architected.html" rel="next">Next →</a></nav><script>document.addEventListener("keydown",function(e){if(e.target.tagName==="INPUT"||e.altKey||e.ctrlKey||e.metaKey)return;var l=document.querySelector(e.key==="ArrowLeft"?'.sdnav a[rel=prev]':e.key==="ArrowRight"?'.sdnav a[rel=next]':null);if(l)location.href=l.href;});</script></body>
+</html>

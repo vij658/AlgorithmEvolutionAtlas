@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exam Day, Study Strategy &amp; Where AWS Certification Goes From Here | Meridian on AWS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0a0e17;--panel:#111827;--panel2:#151f33;--line:#26314a;--text:#e7ecf5;--dim:#8b96ac;--faint:#5b6478;--accent:#ff9900;--accent-soft:rgba(255,153,0,.09);--disp:'Space Grotesk',sans-serif;--body:'IBM Plex Sans',sans-serif;--mono:'IBM Plex Mono',monospace;}
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:var(--body);line-height:1.6;}
+  .wrap{max-width:920px;margin:0 auto;padding:56px 32px 90px;}
+  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);}
+  h1{font-family:var(--disp);font-size:36px;font-weight:600;margin:10px 0 8px;}
+  .slide{padding:44px 0;border-bottom:1px solid var(--line);}
+  .slide:last-of-type{border-bottom:none;}
+  .slide-num{font-family:var(--mono);font-size:11px;color:var(--faint);letter-spacing:.08em;margin-bottom:10px;}
+  .big-statement{font-family:var(--disp);font-size:28px;font-weight:600;line-height:1.3;max-width:760px;margin:0 0 18px;}
+  .big-statement em{color:var(--accent);font-style:normal;}
+  p{color:#c7cede;font-size:15.5px;margin:0 0 12px;max-width:720px;}
+  .factrow{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0 6px;}
+  .fact{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:9px 15px;font-size:13px;color:var(--dim);}
+  .fact strong{color:var(--text);}
+  ul{margin:0 0 14px;padding-left:20px;color:#c7cede;font-size:15px;max-width:700px;}
+  li{margin-bottom:6px;}
+  .diagram{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:24px;margin:22px 0;}
+  .diagram-title{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin-bottom:14px;}
+  .scenario{background:var(--panel);border:1px solid var(--accent);border-left-width:4px;border-radius:0 12px 12px 0;padding:20px 24px;margin:14px 0;}
+  .scenario .tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);margin-bottom:8px;}
+  .numbers{display:flex;gap:14px;flex-wrap:wrap;margin:16px 0;}
+  .num{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:10px 16px;flex:1;min-width:130px;}
+  .num .n{font-family:var(--disp);font-size:22px;font-weight:600;color:var(--accent);}
+  .num .l{font-size:11.5px;color:var(--dim);}
+  .callout{border-left:3px solid var(--accent);background:var(--accent-soft);border-radius:0 8px 8px 0;padding:12px 16px;margin:14px 0;max-width:720px;}
+  .callout.real{border-left-color:#5cc2ff;background:rgba(92,194,255,.08);}
+  .callout .lbl{font-family:var(--mono);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);margin-bottom:4px;}
+  .callout.real .lbl{color:#5cc2ff;}
+  .callout p{margin:0;color:#e7ecf5;font-size:14px;max-width:none;}
+  table{width:100%;border-collapse:collapse;margin:16px 0;font-size:13.5px;max-width:720px;}
+  th{text-align:left;font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--faint);padding:8px 10px;border-bottom:1px solid var(--line);}
+  td{padding:10px;border-bottom:1px solid var(--panel2);color:#c7cede;vertical-align:top;}
+  footer{border-top:1px solid var(--line);padding-top:24px;margin-top:20px;font-family:var(--mono);font-size:12.5px;color:var(--faint);}
+  footer a{color:var(--accent);}
+
+  .pagenav{display:flex;align-items:stretch;gap:14px;margin-top:40px;padding-top:26px;border-top:1px solid var(--line);flex-wrap:wrap;}
+  .pagenav a{flex:0 1 360px;display:block;text-decoration:none;border:1px solid var(--line);background:var(--panel2);border-radius:10px;padding:13px 18px;transition:border-color .15s,background .15s;}
+  .pagenav a:hover{border-color:var(--accent);background:var(--panel);}
+  .pagenav .dir{font-family:var(--mono);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:5px;}
+  .pagenav .lbl{font-family:var(--disp);font-size:14.5px;font-weight:600;color:var(--text);line-height:1.35;}
+  .pagenav .next{margin-left:auto;text-align:right;}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="eyebrow">Meridian on AWS &middot; Section 29 &middot; Topic: Exam Preparation</div>
+<h1>Exam Day, Study Strategy &amp; Where AWS Certification Goes From Here</h1>
+
+
+<div class="slide">
+  <div class="slide-num">01 &mdash; STUDY STRATEGY</div>
+  <p class="big-statement">Everything in the first 28 sections was the material. This section is what to do with it in the three weeks before the exam.</p>
+  <p>AWS itself recommends a year or more of hands-on experience designing cloud solutions before sitting this exam &mdash; not as a hard gate, but because the exam is scenario-based, and scenarios read differently once you've actually broken something in a console and fixed it. If the sheer volume of the last 28 sections feels like too much to hold at once, going through it a second time is normal, not a sign of falling behind. Past the content itself, four habits compound: <strong>skim the AWS whitepapers</strong> &mdash; Architecting for the Cloud: AWS Best Practices, the Well-Architected Framework, and AWS Disaster Recovery are the three most directly relevant to this exam. <strong>Read each service's FAQ page</strong> (the VPC FAQ is a good example) &mdash; FAQs cover an outsized share of what the exam actually asks, and they're a fast way to confirm understanding is solid rather than approximate. <strong>Get into the AWS community</strong> &mdash; a course's own Q&amp;A, public forums, blogs, local meetups, and re:Invent session recordings on YouTube all surface the edge cases a single course can't cover alone. And take practice tests seriously as a diagnostic, not just a confidence check &mdash; a weak domain on a practice exam is exactly the domain worth re-reading before the real one.</p>
+  <div class="factrow">
+    <div class="fact"><strong>Whitepapers</strong> &mdash; Best Practices, Well-Architected, DR</div>
+    <div class="fact"><strong>FAQs</strong> &mdash; fast, high-yield, confirms real understanding</div>
+    <div class="fact"><strong>Community</strong> &mdash; forums, meetups, re:Invent on YouTube</div>
+    <div class="fact"><strong>Practice tests</strong> &mdash; a diagnostic, not just a rehearsal</div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="callout">
+    <div class="lbl">The elimination strategy, for the exam itself</div>
+    <p>Most questions are scenario-based, describing a real situation and asking for the best fit among four or five options. Work it like a filter, not a lookup: rule out every answer you know for certain is wrong first, then reason carefully about what's left. There are very few genuine trick questions on this exam &mdash; if a solution seems technically feasible but unusually complicated for what's being asked, that complexity is itself a signal it's probably not the intended answer. Don't over-think a question that seems to have an obvious answer; AWS generally isn't hiding a trap behind the obvious choice.</p>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-num">02 &mdash; EXAM DAY, THE ACTUAL LOGISTICS</div>
+  <p class="big-statement">Verified directly against AWS's own certification page, not just carried over from prep material that might have gone stale.</p>
+  <table>
+    <tr><th>Detail</th><th>What to expect</th></tr>
+    <tr><td>Registration</td><td>Through AWS's own certification account (aws.amazon.com/certification) &mdash; check there directly rather than an old bookmark, since the registration portal has moved before</td></tr>
+    <tr><td>Fee</td><td>150 USD</td></tr>
+    <tr><td>Format</td><td>65 questions (50 scored, 15 unscored and indistinguishable from scored ones) in 130 minutes &mdash; multiple choice (1 correct, 3 distractors) or multiple response (2+ correct out of 5+ options)</td></tr>
+    <tr><td>Identification</td><td>One government-issued photo ID required; no notes, no pen, no talking during the exam</td></tr>
+    <tr><td>Scoring</td><td>Scaled 100&ndash;1000, pass at 720. <strong>Compensatory scoring</strong> &mdash; no need to pass every domain individually, only the overall scaled score</td></tr>
+    <tr><td>Guessing</td><td>An unanswered question scores as incorrect &mdash; there's no penalty for a wrong guess versus a blank, so always answer something</td></tr>
+    <tr><td>In-exam tools</td><td>A "Flag" feature marks a question to revisit; an optional full review of every question and answer is available before final submission</td></tr>
+    <tr><td>Results</td><td>Pass/fail typically within 5 days (often faster); the exact scaled score follows by email a few days after that. Individual question results are never disclosed</td></tr>
+    <tr><td>Retake policy</td><td>A failed attempt can be retaken 14 days later</td></tr>
+  </table>
+</div>
+
+<div class="slide">
+  <div class="callout real">
+    <div class="lbl">Real source &mdash; Verified against AWS's own certification page</div>
+    <p>The domain weightings at the top of this whole plan &mdash; Secure 30%, Resilient 26%, High-Performing 24%, Cost-Optimized 20% &mdash; and the scoring details above are both confirmed directly against AWS's live SAA-C03 exam guide and certification page as of this course companion's last review, not carried over unchecked from course material that might have drifted. That's worth doing for any exam-logistics detail before booking &mdash; fees, formats, and even domain weightings do change between exam versions, and the one place that's always current is AWS's own page, not a course recorded months or years earlier.</p>
+    <p style="margin-top:10px;">Read: <a href="https://aws.amazon.com/certification/certified-solutions-architect-associate/" style="color:#5cc2ff;">AWS Certified Solutions Architect – Associate (official)</a> &middot; <a href="https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03.html" style="color:#5cc2ff;">SAA-C03 exam guide (official)</a> &rarr;</p>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-num">THE CERTIFICATION JOURNEY, PAST THIS ONE</div>
+  <p class="big-statement">SAA-C03 sits at the Associate level of one track among several &mdash; worth knowing what's above it before deciding what's next.</p>
+  <p>AWS organizes its certifications into four tiers: <strong>Foundational</strong> (no prior experience needed), <strong>Associate</strong> (this exam's level &mdash; prior cloud or strong on-premises IT experience recommended), <strong>Professional</strong> (validates advanced skill at designing, securing, and automating at scale; around two years of AWS experience recommended), and <strong>Specialty</strong> (deep, narrow expertise in one strategic area). Within that, AWS maps out several role-based tracks &mdash; Architecture, Operations, DevOps, Security, Development &amp; Networking, Data Analytics, and AI/ML &mdash; each running from an optional entry point through to a "dive deep" Professional or Specialty credential.</p>
+  <table>
+    <tr><th>Track</th><th>Roles it's built for</th><th>Where it leads</th></tr>
+    <tr><td>Architecture (this exam's track)</td><td>Solutions Architect, Application Architect</td><td>AWS Certified Solutions Architect &ndash; Professional</td></tr>
+    <tr><td>Operations</td><td>Systems Administrator, Cloud Engineer</td><td>SysOps Administrator &ndash; Associate, then Professional-level operations paths</td></tr>
+    <tr><td>DevOps</td><td>Test Engineer, Cloud DevOps Engineer, DevSecOps Engineer</td><td>AWS Certified DevOps Engineer &ndash; Professional</td></tr>
+    <tr><td>Security</td><td>Cloud Security Engineer, Cloud Security Architect</td><td>AWS Certified Security &ndash; Specialty</td></tr>
+    <tr><td>Development &amp; Networking</td><td>Software Development Engineer, Network Engineer</td><td>Developer &ndash; Associate, Advanced Networking &ndash; Specialty</td></tr>
+    <tr><td>Data Analytics &amp; AI/ML</td><td>Cloud Data Engineer, ML Engineer, Data Scientist, MLOps Engineer, Prompt Engineer</td><td>AWS Certified Machine Learning &ndash; Specialty</td></tr>
+  </table>
+</div>
+
+<div class="slide">
+  <div class="scenario">
+    <div class="tag">Meridian, looking back</div>
+    <p>Meridian started this course as a small outdoor-gear storefront on a handful of EC2 instances with a hand-managed IAM policy. Twenty-nine sections later, it's running Aurora Global Database across two Regions with a tested warm-standby DR plan, a Network Firewall inspecting a quarter-billion-scale traffic pattern's worth of lessons borrowed from AWS's own case studies, a newly acquired brand migrated in through DMS and MGN, an Outposts rack on its warehouse floor, and a cost-governance stack that catches a forgotten RDS instance before finance has to ask about it. None of that happened in one leap &mdash; every section added one more piece that the next section's story depended on, which is the same way the real system gets built, one architecture decision compounding on the last.</p>
+    </div>
+</div>
+
+<div class="slide">
+  <div class="slide-num">03 &mdash; LAST REMINDERS</div>
+  <table>
+    <tr><th>Instinct under pressure</th><th>Better instinct</th></tr>
+    <tr><td>Leave a hard question blank to come back to it</td><td>Answer it now with your best guess, flag it, then revisit &mdash; a blank scores exactly as wrong as a bad guess</td></tr>
+    <tr><td>A domain you're weaker in must be passed on its own</td><td>Scoring is compensatory &mdash; a strong domain can offset a weaker one in the overall scaled score</td></tr>
+    <tr><td>The most complex-sounding answer is the thorough, correct one</td><td>AWS rarely hides the right answer behind unnecessary complexity &mdash; simple and direct is usually right</td></tr>
+    <tr><td>Trust prep material's exam logistics without checking</td><td>Fees, formats, and domain weights can drift between when material was written and when the exam is booked &mdash; AWS's own certification page is always the current source</td></tr>
+  </table>
+  <div class="callout"><div class="lbl">What's after this</div><p>This companion's own plan treats SAA-C03 as Phase 1 of three: system design using AWS next, deeper and more open-ended than any single exam; then an AI-focused cert once that ground is covered. None of that starts until this one is passed &mdash; but the habits built across these 30 sections, sourcing a real number instead of assuming one, drawing the architecture before trusting it, checking whether AWS has already changed since the material was written, are the same habits the next phase runs on.</p></div>
+</div>
+
+<footer>Section 29 complete. <strong>All 30 sections of the SAA-C03 course companion are now built.</strong> Good luck on the exam.</footer>
+
+<nav class="pagenav">
+<a class="back" href="AWS28_wellarchitected-trustedadvisor.html"><span class="dir">&larr; Back</span><span class="lbl">Judging Your Own Architecture: Well-Architected, Trusted Advisor &amp; Where to Look Next</span></a>
+</nav>
+</div>
+</body>
+</html>

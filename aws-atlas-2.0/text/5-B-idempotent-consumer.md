@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-21 20:46 CST -->
+<!-- V4 · 2026-12-21 21:14 CST -->
 # B-idempotent-consumer · Idempotent consumer
 
 Layer 5 · level 2 · lenses: rel · keep or derive: KEEP
@@ -27,7 +27,7 @@ A queue delivers at least once (F007), so now and then the same message arrives 
 
 **Logic** (holds on any cloud, whatever the vendor). Delivery at least once plus an operation that has the same effect when repeated behaves as if delivery were exactly once (D07). The guarantee lives in the consumer, not in the wire.
 
-**Fact** (AWS, dated). F007: standard SQS queues guarantee at-least-once delivery and best-effort ordering, so consumers must handle duplicate and out-of-order messages.
+**Fact** (AWS, dated). F007: standard SQS queues guarantee at-least-once delivery and best-effort ordering, so consumers must handle duplicate and out-of-order messages. F104: AWS mutating APIs accept a caller-supplied request identifier (ClientToken in EC2). A repeat with the same identifier gets a reply equivalent to the first success, and the AWS SDK and CLI create one and reuse it on retries when the caller gives none. F105: When a known request identifier arrives with different parameters, the service returns a validation error. It stores the original parameters with the identifier, records the identifier and the change atomically, and keeps the record only for a limited time.
 
 **Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
 
@@ -41,4 +41,4 @@ DR-140: duplicate charges a day = 2,000 × 0.001 × 86,400 = 172,800. DR-141: id
 
 ## Referee
 
-none: cited. The page rests on D07, which has no checker class yet.
+D07Idempotency lets clients retry payments through a lossy channel with a server that can crash after applying, and checks that the effect stays single only when the record is stored with the effect (D07).

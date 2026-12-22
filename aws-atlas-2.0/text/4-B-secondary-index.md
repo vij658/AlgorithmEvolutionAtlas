@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-21 20:46 CST -->
+<!-- V3 · 2026-12-21 21:12 CST -->
 # B-secondary-index · Secondary index
 
 Layer 4 · level 4 · lenses: perf · keep or derive: DERIVE
@@ -41,4 +41,4 @@ DR-129: writes a second = inserts × (1 + k) = 12,000 × (1 + 3) = 48,000.
 
 ## Referee
 
-none: cited. The page rests on D04, which has no checker class yet.
+D04SameOrder replays one command log into three replicas built differently, one of them crashing and replaying from a snapshot, and checks that they end in the same state (D04).

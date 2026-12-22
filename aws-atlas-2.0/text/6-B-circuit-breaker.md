@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-21 20:46 CST -->
+<!-- V3 · 2026-12-21 21:12 CST -->
 # B-circuit-breaker · Circuit breaker
 
 Layer 6 · level 2 · lenses: rel · keep or derive: DERIVE
@@ -41,4 +41,4 @@ DR-149: workers tied up by a failing dependency = rate × timeout = 2,000 × 1 =
 
 ## Referee
 
-Q03Little checks the rate times time rule behind the number of workers tied up.
+Q03Little checks the rate times time rule behind the number of workers tied up. D01Failures weights every failure pattern of small fleets exactly and simulates a fleet of 1000, to show that some machine failing is the normal case (D01).

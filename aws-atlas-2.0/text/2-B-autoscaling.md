@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-21 20:46 CST -->
+<!-- V4 · 2026-12-21 21:14 CST -->
 # B-autoscaling · Autoscaling
 
 Layer 2 · level 4 · lenses: perf, cost · keep or derive: DERIVE
@@ -27,7 +27,7 @@ Load follows the day: 2,000 requests a second at night and 6,000 at the peak. Pa
 
 **Logic** (holds on any cloud, whatever the vendor). A control loop with delay overshoots or lags. The delay is the start-up time, and headroom is what pays for it. Pool size follows Little's law (Q03).
 
-**Fact** (AWS, dated). none yet.
+**Fact** (AWS, dated). F020: Amazon tries first to stay ahead of load by forecasting demand and scaling early, with spare room to lose a zone. Load shedding and rate limits are the fallback for spikes that outrun scaling. F111: Amazon keeps shed requests out of latency metrics, alarms on rejections per client and operation, and notes that shedding can hide CPU-based autoscaling signals and reduce the headroom kept for zone failover.
 
 **Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
 
@@ -41,4 +41,4 @@ DR-103: machines wanted = 10 × 80 ÷ 50 = 16. DR-104: load growth over the lag 
 
 ## Referee
 
-Q03Little checks the rule that sizes a pool from rate and time.
+Q03Little checks the rule that sizes a pool from rate and time. Q04Queue runs a one-server queue customer by customer against the formula, and also shows the counter-case of a fixed service time (Q04).

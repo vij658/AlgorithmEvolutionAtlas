@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 20:26 CST -->
+<!-- V2 · 2026-12-21 21:14 CST -->
 # B-multi-az-service · Service across zones
 
 Layer 6 · level 5 · lenses: rel · keep or derive: KEEP
@@ -27,7 +27,7 @@ A service that lives in one zone is exactly as available as that zone. At 99.9 p
 
 **Logic** (holds on any cloud, whatever the vendor). Redundancy buys availability only where the copies fail for different reasons. Independence is the whole claim, and it must be built, not assumed.
 
-**Fact** (AWS, dated). F001: an Availability Zone is one or more data centres with independent power, networking and connectivity inside a Region, placed up to about 100 km apart so that one flood or power loss does not reach another zone.
+**Fact** (AWS, dated). F001: an Availability Zone is one or more data centres with independent power, networking and connectivity inside a Region, placed up to about 100 km apart so that one flood or power loss does not reach another zone. F410: The Builders' Library article on correlated failures says redundancy only pays when failures are independent. Its example gives one server a 0.01 percent chance of failing on a day and two independent servers a 0.000001 percent chance of both failing that day; a shared cause erodes that benefit.
 
 **Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
 

@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 20:32 CST -->
+<!-- V2 · 2026-12-21 21:12 CST -->
 # B-hash-partition · Hash partitioning
 
 Layer 4 · level 3 · lenses: perf · keep or derive: KEEP
@@ -41,4 +41,4 @@ DR-019: shards for a write peak of 12,000 with 1,000 per shard planned at 70 per
 
 ## Referee
 
-none: cited. The page rests on D08, which has no checker class yet.
+D08Hashing sends a million keys to buckets with two hash functions, evenly and with a skewed mix, and checks that hashing spreads keys but not one hot key (D08).

@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-21 20:46 CST -->
+<!-- V3 · 2026-12-21 21:12 CST -->
 # B-append-only-log · Append-only log
 
 Layer 5 · level 1 · lenses: rel, perf · keep or derive: KEEP
@@ -42,4 +42,4 @@ Bytes a day = 1,000 × 1,000 × 86,400 = 86.4 GB. DR-134: seven days = 604.8 GB.
 
 ## Referee
 
-none: cited. The sizes follow Q01; the order argument rests on D04, which has no checker class yet.
+D03Clocks runs four processes with drifting clocks and checks that logical and vector clocks respect cause and effect, found from messages and not from clocks, while raw timestamps misorder events (D03). D04SameOrder replays one command log into three replicas built differently, one of them crashing and replaying from a snapshot, and checks that they end in the same state (D04).

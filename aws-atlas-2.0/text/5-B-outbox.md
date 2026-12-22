@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-21 20:46 CST -->
+<!-- V3 · 2026-12-21 21:12 CST -->
 # B-outbox · Outbox
 
 Layer 5 · level 3 · lenses: rel · keep or derive: KEEP
@@ -41,4 +41,4 @@ DR-143: half-done orders a day = 1,000,000 × 0.001 = 1,000 without an outbox, a
 
 ## Referee
 
-none: cited. The page rests on D07, which has no checker class yet.
+D07Idempotency lets clients retry payments through a lossy channel with a server that can crash after applying, and checks that the effect stays single only when the record is stored with the effect (D07).

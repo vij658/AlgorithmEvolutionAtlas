@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-21 20:46 CST -->
+<!-- V4 · 2026-12-21 21:14 CST -->
 # B-bulkhead · Bulkhead
 
 Layer 6 · level 3 · lenses: rel · keep or derive: DERIVE
@@ -27,7 +27,7 @@ One service has 100 workers and calls three dependencies, A, B and C, at 700 cal
 
 **Logic** (holds on any cloud, whatever the vendor). Shared capacity means shared fate. Separate what can fail separately and the damage from one fault is limited to its own compartment, at a price paid every day in spare room.
 
-**Fact** (AWS, dated). none yet.
+**Fact** (AWS, dated). F022: A slow dependency raises the number of requests in flight, so shared threads, memory or connections can run out and break calls that never touch it. Separate limits per dependency (bulkheads) keep the rest working; timeouts and retries alone do not.
 
 **Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
 
@@ -41,4 +41,4 @@ DR-148: per-dependency workers = rate × time = 700 × 0.05 = 35, so pools of 40
 
 ## Referee
 
-Q03Little checks the rate times time rule that sizes each pool.
+Q03Little checks the rate times time rule that sizes each pool. D01Failures weights every failure pattern of small fleets exactly and simulates a fleet of 1000, to show that some machine failing is the normal case (D01).

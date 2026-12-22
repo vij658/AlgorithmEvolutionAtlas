@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-21 20:46 CST -->
+<!-- V3 · 2026-12-21 21:12 CST -->
 # B-atomic-commit · Atomic commit across stores
 
 Layer 7 · level 4 · lenses: rel · keep or derive: KEEP
@@ -41,4 +41,4 @@ DR-153: transactions in doubt = rate × window = 1,000 × 0.005 = 5, by the same
 
 ## Referee
 
-Q03Little checks the rate times time rule behind the count of transactions in the window.
+Q03Little checks the rate times time rule behind the count of transactions in the window. D02Silence lists every world of a lossy call (request lost or slow, callee crashing, reply lost) and checks that a caller who hears nothing cannot tell them apart (D02). D04SameOrder replays one command log into three replicas built differently, one of them crashing and replaying from a snapshot, and checks that they end in the same state (D04).

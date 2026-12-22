@@ -1,4 +1,4 @@
-<!-- V2 路 2026-12-21 20:46 CST -->
+<!-- V6 路 2026-12-21 21:15 CST -->
 # B-quota-throttle 路 Quotas and throttling
 
 Layer 2 路 level 1 路 lenses: ops, rel 路 keep or derive: KEEP
@@ -28,7 +28,7 @@ Every API has a limit, and a caller above it is slowed or refused (M05). A batch
 
 **Logic** (holds on any cloud, whatever the vendor). A shared resource with a limit must have a rule for who waits, and the rule is usually a rate with a burst. Respecting it is cheaper than finding out what the platform does to a caller that ignores it (Q04).
 
-**Fact** (AWS, dated). none yet. Never guess a limit; look up the one for the call and the Region at the moment of the decision.
+**Fact** (AWS, dated). F014: A service quota is the most resources or operations a service allows; some apply to a whole account, some to each Region. Every service sets defaults, and an adjustable quota can be raised on request, which AWS may approve, deny or partly approve. F015: EC2 throttles API requests for each account in each Region with a token bucket; a call over the limit fails with RequestLimitExceeded. The EC2 guide advises retrying throttling and server errors with exponential backoff, a maximum delay, a maximum number of tries and jitter, and fixing client errors before any retry. F406: The Builders' Library article on fairness in multi-tenant systems says calls over a rate limit are generally answered with status code 429, though some AWS services return 503 instead. It describes load shedding as rejecting work cheaply so that the server keeps consistent performance for the requests it does accept. Never guess a limit; look up the one for the call and the Region at the moment of the decision.
 
 **Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
 
@@ -42,4 +42,4 @@ DR-109: time to push 1,000 items at 100 a second with a burst of 200 = (1,000 鈭
 
 ## Referee
 
-none: cited. The page rests on M05, which has no checker class yet.
+Q04Queue runs a one-server queue customer by customer against the formula, and also shows the counter-case of a fixed service time (Q04). The page also rests on M05, which has no checker class.

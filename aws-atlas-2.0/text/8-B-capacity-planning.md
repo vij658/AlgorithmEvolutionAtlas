@@ -1,4 +1,4 @@
-<!-- V3 · 2026-12-21 20:46 CST -->
+<!-- V4 · 2026-12-21 21:14 CST -->
 # B-capacity-planning · Quotas and capacity planning
 
 Layer 8 · level 2 · lenses: ops · keep or derive: DERIVE
@@ -27,7 +27,7 @@ A design sized for ten times today's load can stop at a limit nobody sized: a se
 
 **Logic** (holds on any cloud, whatever the vendor). A limit is a constant of the machine, like a clock speed. Growth is exponential, a limit is fixed, and so the day they meet can be computed and put on a calendar.
 
-**Fact** (AWS, dated). none yet. Never guess a limit: look it up in the service's own list at the moment of the decision. The numbers above are invented.
+**Fact** (AWS, dated). F020: Amazon tries first to stay ahead of load by forecasting demand and scaling early, with spare room to lose a zone. Load shedding and rate limits are the fallback for spikes that outrun scaling. Never guess a limit: look it up in the service's own list at the moment of the decision. The numbers above are invented.
 
 **Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
 

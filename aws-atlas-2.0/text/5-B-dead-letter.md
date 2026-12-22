@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-21 20:46 CST -->
+<!-- V4 · 2026-12-21 21:14 CST -->
 # B-dead-letter · Dead-letter queue
 
 Layer 5 · level 2 · lenses: ops, rel · keep or derive: DERIVE
@@ -28,7 +28,7 @@ One message in the queue can never succeed: its format is wrong. The consumer fa
 
 **Logic** (holds on any cloud, whatever the vendor). A line that cannot tell a bad message from a bad moment stops on every bad message. Counting tries and setting aside the repeat failures is the cheap way to tell the two apart.
 
-**Fact** (AWS, dated). none yet.
+**Fact** (AWS, dated). F113: Amazon teams alarm on the age of queued messages and on dead-letter queue volume, and a consumer heartbeats or stops before the SQS visibility timeout ends, because otherwise a second consumer can process the same message in parallel.
 
 **Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
 
@@ -42,4 +42,4 @@ DR-138: wasted attempts a day = 86,400 ÷ 30 = 2,880 for one poison message; wit
 
 ## Referee
 
-none: cited. The page rests on D02, which has no checker class yet.
+D02Silence lists every world of a lossy call (request lost or slow, callee crashing, reply lost) and checks that a caller who hears nothing cannot tell them apart (D02).

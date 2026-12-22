@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-21 20:46 CST -->
+<!-- V3 · 2026-12-21 21:12 CST -->
 # B-dns · Names and addresses
 
 Layer 2 · level 2 · lenses: perf, rel · keep or derive: DERIVE
@@ -42,4 +42,4 @@ Worst-case age of an answer = the TTL, so 60 s against 3,600 s. DR-105: owner lo
 
 ## Referee
 
-none: cited. The page rests on Q02, which has no checker class yet.
+Q02Distance sends packets over fibre links in an event simulation and checks that no round trip beats the distance floor (Q02).

@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 20:26 CST -->
+<!-- V2 · 2026-12-21 21:12 CST -->
 # B-recovery-objectives · Recovery time and recovery point
 
 Layer 6 · level 1 · lenses: rel · keep or derive: KEEP
@@ -41,4 +41,4 @@ DR-009: downtime a year at 99.95 percent = (1 − 0.9995) × 365 × 24 × 60 = 2
 
 ## Referee
 
-Q05Q06Availability checks the availability arithmetic that gives the downtime allowance.
+Q05Q06Availability checks the availability arithmetic that gives the downtime allowance. D01Failures weights every failure pattern of small fleets exactly and simulates a fleet of 1000, to show that some machine failing is the normal case (D01).

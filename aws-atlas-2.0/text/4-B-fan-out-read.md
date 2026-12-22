@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-21 20:46 CST -->
+<!-- V3 · 2026-12-21 21:12 CST -->
 # B-fan-out-read · Fan-out on read
 
 Layer 4 · level 4 · lenses: perf · keep or derive: DERIVE
@@ -41,4 +41,4 @@ DR-122: lookups a second = views × accounts followed = 100,000 × 200 = 20,000,
 
 ## Referee
 
-none: cited. The tail argument is Q07, which has no checker class yet.
+Q07FanOut lists every slow and fast pattern of small fan-outs exactly and simulates fan-outs of 10 and 100 against the formula (Q07).

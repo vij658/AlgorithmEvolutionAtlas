@@ -1,4 +1,4 @@
-<!-- V3 · 2026-12-21 20:51 CST -->
+<!-- V4 · 2026-12-21 21:12 CST -->
 # B-record-store · Record store on one machine
 
 Layer 1 · level 2 · lenses: perf · keep or derive: KEEP
@@ -41,4 +41,4 @@ DR-102: reads = ⌈log(n) ÷ log(f)⌉, with n = 100,000,000 and f = 100, gives 
 
 ## Referee
 
-none: cited. The page leans on D08 for the hash, and that axiom has no referee class yet.
+Q01Units counts one seeded event log three ways (per-second buckets, per-hour buckets, size times count) and checks that the totals agree exactly (Q01). D08Hashing sends a million keys to buckets with two hash functions, evenly and with a skewed mix, and checks that hashing spreads keys but not one hot key (D08).

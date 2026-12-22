@@ -1,4 +1,4 @@
-<!-- V3 · 2026-12-21 20:51 CST -->
+<!-- V4 · 2026-12-21 21:14 CST -->
 # B-identity-permission · Identity and permission
 
 Layer 1 · level 1 · lenses: sec · keep or derive: KEEP
@@ -27,7 +27,7 @@ Many people and many programs touch one account. One program may read a bucket a
 
 **Logic** (holds on any cloud, whatever the vendor). A rule set where a deny always wins is easy to audit: to prove an action is impossible you need one deny that applies, not a search through every allow. That is why the strongest "never" statements are written as denies.
 
-**Fact** (AWS, dated). F004: in IAM policy evaluation an explicit deny overrides any allow. F003: AWS is responsible for the security of the cloud, and the customer for security in the cloud, which depends on the services chosen. The other half of the evaluation, that a request nothing allows is refused, is not yet a checked Fact, so this page does not lean on it.
+**Fact** (AWS, dated). F004: in IAM policy evaluation an explicit deny overrides any allow. F003: AWS is responsible for the security of the cloud, and the customer for security in the cloud, which depends on the services chosen. F005: A request is denied unless a policy allows it (implicit deny).
 
 **Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
 

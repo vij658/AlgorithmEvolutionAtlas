@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-21 20:46 CST -->
+<!-- V4 · 2026-12-21 21:14 CST -->
 # B-lease-fencing · Lease and fencing token
 
 Layer 7 · level 2 · lenses: rel · keep or derive: KEEP
@@ -27,7 +27,7 @@ The leader is chosen, then stops for 15 seconds: a long pause in its runtime, a 
 
 **Logic** (holds on any cloud, whatever the vendor). Time cannot stop a stale leader, because the stale leader cannot see the time that passed. An ordered number can: the store sees it, and the leader cannot argue with it.
 
-**Fact** (AWS, dated). none yet.
+**Fact** (AWS, dated). F400: The Builders' Library article on leader election says leases in Amazon's leader election depend only on elapsed time measured on the holder's own clock, not on wall-clock time synchronised between machines. It adds that Amazon avoids depending on time for ordering events in distributed systems. F402: The Builders' Library article on leader election tells a leader to check how much lease time remains often, especially before an operation with side effects, and to avoid renewing the lease from a background heartbeat thread. It notes that slow networks, timeouts, retries and garbage-collection pauses can expire a lease earlier than the code expects. F403: The Builders' Library article on leader election says idempotent systems can often tolerate two leaders at the same time with minimal loss of efficiency. It adds that a system might rely on an underlying database so that two leaders holding a lease do not interfere with each other.
 
 **Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
 
@@ -41,4 +41,4 @@ DR-158: time a stale leader could act alone = pause − lease = 15 − 10 = 5 s;
 
 ## Referee
 
-none: cited. The page rests on D03, which has no checker class yet.
+D03Clocks runs four processes with drifting clocks and checks that logical and vector clocks respect cause and effect, found from messages and not from clocks, while raw timestamps misorder events (D03).

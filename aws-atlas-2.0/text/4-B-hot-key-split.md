@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-21 20:46 CST -->
+<!-- V3 · 2026-12-21 21:12 CST -->
 # B-hot-key-split · Splitting a hot key
 
 Layer 4 · level 4 · lenses: perf · keep or derive: DERIVE
@@ -41,4 +41,4 @@ DR-126: sub-keys = ceil(10,000 ÷ (1,000 × 0.7)) = 15. DR-127: speed-up cap wit
 
 ## Referee
 
-none: cited. The cap is Q08 and the placement is D08; neither has a checker class yet.
+D08Hashing sends a million keys to buckets with two hash functions, evenly and with a skewed mix, and checks that hashing spreads keys but not one hot key (D08). Q08SpeedUp runs a job of dependent tasks on n workers and checks that the speed-up never passes the serial limit (Q08).

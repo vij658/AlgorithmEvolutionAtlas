@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-21 20:46 CST -->
+<!-- V3 · 2026-12-21 21:14 CST -->
 # B-least-privilege · Least privilege and audit
 
 Layer 8 · level 2 · lenses: sec · keep or derive: KEEP
@@ -28,7 +28,7 @@ On layer 1 the question was who may do what, and the answer was a list of statem
 
 **Logic** (holds on any cloud, whatever the vendor). Every permission is a possible path for a mistake or an attacker. Fewer permissions means fewer paths, and a record of use turns an unknown breach into a bounded one.
 
-**Fact** (AWS, dated). F004: in IAM policy evaluation an explicit deny overrides any allow. F003: security of the cloud is AWS's side, and security in the cloud, which depends on the services chosen, is the customer's.
+**Fact** (AWS, dated). F004: in IAM policy evaluation an explicit deny overrides any allow. F003: security of the cloud is AWS's side, and security in the cloud, which depends on the services chosen, is the customer's. F005: A request is denied unless a policy allows it (implicit deny).
 
 **Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
 

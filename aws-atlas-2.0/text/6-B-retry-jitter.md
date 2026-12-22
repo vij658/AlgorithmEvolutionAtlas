@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 20:26 CST -->
+<!-- V4 · 2026-12-21 21:15 CST -->
 # B-retry-jitter · Retry with backoff and jitter
 
 Layer 6 · level 2 · lenses: rel · keep or derive: KEEP
@@ -27,7 +27,7 @@ Silence is answered with a retry, since a lost request is lost for good unless s
 
 **Logic** (holds on any cloud, whatever the vendor). Randomness is how many independent callers avoid acting as one. Growing waits reduce the load on a sick part in the time it needs to recover, and the cap and budget keep the total bounded.
 
-**Fact** (AWS, dated). none yet.
+**Fact** (AWS, dated). F101: Amazon prefers to retry at a single point in a call stack, because retries at every layer multiply: the Builders' Library article on timeouts and retries gives a five-layer stack with three tries per layer that puts 243 times the load on the database. F102: Amazon caps retries locally with a token bucket: a client retries freely while tokens last and then only at a fixed rate. The Builders' Library article on timeouts and retries says this behaviour was added to the AWS SDK in 2016. F103: Amazon adds jitter to backoff and to periodic timers and delayed work, and prefers a fixed per-host jitter value to a fresh random one so that overload repeats in a pattern that can be diagnosed.
 
 **Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
 
@@ -41,4 +41,4 @@ DR-021: three tries over three layers = 3 to the power 3 = 27 times the load at 
 
 ## Referee
 
-none: cited. The 27 times is the drill's arithmetic; no class in referee/ checks it.
+D07Idempotency lets clients retry payments through a lossy channel with a server that can crash after applying, and checks that the effect stays single only when the record is stored with the effect (D07). Q04Queue runs a one-server queue customer by customer against the formula, and also shows the counter-case of a fixed service time (Q04).

@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-21 20:51 CST -->
+<!-- V4 · 2026-12-21 21:12 CST -->
 # B-object-storage · Object storage
 
 Layer 1 · level 1 · lenses: cost, rel · keep or derive: KEEP
@@ -41,4 +41,4 @@ DR-015: 10,000,000,000 objects × 10⁻¹¹ = 0.1 object lost a year if the desi
 
 ## Referee
 
-none: cited. The durability number is a design target stated by AWS, not something a checker can prove.
+Q01Units counts one seeded event log three ways (per-second buckets, per-hour buckets, size times count) and checks that the totals agree exactly (Q01). The page also rests on M02, which has no checker class.

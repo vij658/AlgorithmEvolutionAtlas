@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 20:22 CST -->
+<!-- V3 · 2026-12-21 21:14 CST -->
 # B-replicated-log · Replicated log by consensus
 
 Layer 7 · level 2 · lenses: rel · keep or derive: KEEP
@@ -27,9 +27,9 @@ Three copies of one database must stay equal. Two clients write at the same mome
 
 **Logic** (holds on any cloud, whatever the vendor). Agreeing on the order is agreeing on the state (D04). A replicated log swaps the hard question, what is the value, for a plainer one, what is the next entry, and answers it by counting votes.
 
-**Fact** (AWS, dated). none yet.
+**Fact** (AWS, dated). F317: DynamoDB splits a table into partitions by key range and replicates each across Availability Zones, with Multi-Paxos electing a leader. Only the leader takes writes and strongly consistent reads, and a write is acknowledged once a quorum of replicas has stored its log record.
 
-**Story** `[label: folklore]`. Keeping copies equal by agreeing on a log is usually taught through the Paxos and Raft protocols, and the Raft authors describe their version as built to be easy to follow. We have not read either paper here.
+**Story** `[label: documented]` `[src: src-lamport-1978, src-paxos-simple, src-raft-2014]`. Lamport (1978) showed that if every copy applies the same commands in the same order, the copies stay in step (F304). Paxos runs one agreement per command slot to give every server that order (F306); Raft keeps the order in a log whose entries are committed once a majority holds them (F308).
 
 ## On AWS
 
@@ -41,4 +41,4 @@ proposed: with 5 copies the commit time is the reply of the second-fastest follo
 
 ## Referee
 
-D05Quorum checks the overlap that keeps committed entries alive across a change of leader.
+D05Quorum checks the overlap that keeps committed entries alive across a change of leader. D04SameOrder replays one command log into three replicas built differently, one of them crashing and replaying from a snapshot, and checks that they end in the same state (D04).

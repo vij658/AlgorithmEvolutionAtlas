@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 20:01 CST -->
+<!-- V4 · 2026-12-21 21:14 CST -->
 # B-metered-bill · The bill as a function of the design
 
 Layer 1 · level 1 · lenses: cost · keep or derive: DERIVE
@@ -26,7 +26,7 @@ Owning a data centre means buying machines once and paying little for each extra
 
 **Logic** (holds on any cloud, whatever the vendor). A total that is a sum of price times quantity is linear in each quantity. Halving the biggest quantity helps more than halving a small one, so the first job is to find the biggest line.
 
-**Fact** (AWS, dated). none yet. Prices are the kind of fact that goes stale fastest, so this page keeps none and the prices above are invented.
+**Fact** (AWS, dated). F018: AWS prices each service on its own and on demand, so a customer pays only for what is used and pays nothing for resources that are not running. F019: The pricing whitepaper names three basic drivers of AWS cost: compute, storage and outbound data transfer. In most cases inbound transfer and transfer between AWS services in the same Region cost nothing, with exceptions to check. Prices are the kind of fact that goes stale fastest, so this page keeps none and the prices above are invented.
 
 **Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
 
@@ -40,4 +40,4 @@ DR-016: 0.10 × 730 × 12 = 876 dollars. DR-017: 0.09 × 5 × 1,000 × 30 = 13,5
 
 ## Referee
 
-none: cited. The sum is checked by the drills; the prices are not checkable by a program here.
+Q01Units counts one seeded event log three ways (per-second buckets, per-hour buckets, size times count) and checks that the totals agree exactly (Q01). The page also rests on M06, which has no checker class.

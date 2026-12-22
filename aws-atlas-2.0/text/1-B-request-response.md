@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-21 20:51 CST -->
+<!-- V4 · 2026-12-21 21:14 CST -->
 # B-request-response · Request and response
 
 Layer 1 · level 1 · lenses: perf · keep or derive: KEEP
@@ -27,7 +27,7 @@ One program on one machine needs something from another program on another machi
 
 **Logic** (holds on any cloud, whatever the vendor). Over a network that can lose or delay messages, a deadline turns silence into a decision, not into knowledge. With four outcomes and one visible, silence leaves three possibilities open, and no amount of cleverness on the caller's side removes them.
 
-**Fact** (AWS, dated). none yet.
+**Fact** (AWS, dated). F207: One request and its reply pass through eight steps that can each fail on their own; when no reply arrives, the caller cannot tell whether the work was done, not done, or received and not processed.
 
 **Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
 
@@ -41,4 +41,4 @@ DR-004: a round trip over 4,000 km cannot take less than 4,000 ÷ 100 = 40 ms; t
 
 ## Referee
 
-none: cited. The two rules it leans on, Q02 and D02, have no referee class yet.
+Q01Units counts one seeded event log three ways (per-second buckets, per-hour buckets, size times count) and checks that the totals agree exactly (Q01). Q02Distance sends packets over fibre links in an event simulation and checks that no round trip beats the distance floor (Q02). D02Silence lists every world of a lossy call (request lost or slow, callee crashing, reply lost) and checks that a caller who hears nothing cannot tell them apart (D02).

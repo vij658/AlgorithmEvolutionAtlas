@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-21 20:46 CST -->
+<!-- V3 · 2026-12-21 21:12 CST -->
 # B-time-window · Time windows
 
 Layer 5 · level 2 · lenses: perf · keep or derive: DERIVE
@@ -41,4 +41,4 @@ DR-146: window memory = keys × windows per event × bytes = 1,000,000 × 6 × 1
 
 ## Referee
 
-none: cited. The sums follow Q01; the clock argument rests on D03.
+Q01Units counts one seeded event log three ways (per-second buckets, per-hour buckets, size times count) and checks that the totals agree exactly (Q01). D03Clocks runs four processes with drifting clocks and checks that logical and vector clocks respect cause and effect, found from messages and not from clocks, while raw timestamps misorder events (D03).

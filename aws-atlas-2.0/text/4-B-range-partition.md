@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 20:32 CST -->
+<!-- V3 · 2026-12-21 21:14 CST -->
 # B-range-partition · Range partitioning
 
 Layer 4 · level 3 · lenses: perf · keep or derive: DERIVE
@@ -27,7 +27,7 @@ A report asks for all orders from one week. Cut by hash, those orders are spread
 
 **Logic** (holds on any cloud, whatever the vendor). Locality and balance pull against each other. Hashing buys balance and loses the neighbourhood; ranges keep the neighbourhood and risk a hot end. A design picks which the questions it must answer need most.
 
-**Fact** (AWS, dated). none yet.
+**Fact** (AWS, dated). F317: DynamoDB splits a table into partitions by key range and replicates each across Availability Zones, with Multi-Paxos electing a leader. Only the leader takes writes and strongly consistent reads, and a write is acknowledged once a quorum of replicas has stored its log record.
 
 **Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
 
@@ -41,4 +41,4 @@ proposed: stores visited by a one-week query = 1 with ranges by week, against 52
 
 ## Referee
 
-none: cited. The page rests on D08 and Q08, which have no checker class yet.
+D08Hashing sends a million keys to buckets with two hash functions, evenly and with a skewed mix, and checks that hashing spreads keys but not one hot key (D08).

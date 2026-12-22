@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 19:36 CST -->
+<!-- V2 · 2026-12-21 21:12 CST -->
 # B-sizing · Back-of-envelope sizing
 
 Layer 1 · level 1 · lenses: cost, perf · keep or derive: KEEP
@@ -41,4 +41,4 @@ DR-001: 10,000,000 users × 20 actions ÷ 86,400 s = 2,314.81 requests a second;
 
 ## Referee
 
-Q03Little tests Little's law, the rule behind the in-flight count above.
+Q03Little tests Little's law, the rule behind the in-flight count above. Q01Units counts one seeded event log three ways (per-second buckets, per-hour buckets, size times count) and checks that the totals agree exactly (Q01). Q02Distance sends packets over fibre links in an event simulation and checks that no round trip beats the distance floor (Q02).

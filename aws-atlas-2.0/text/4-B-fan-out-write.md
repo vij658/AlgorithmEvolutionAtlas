@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-21 20:46 CST -->
+<!-- V3 · 2026-12-21 21:12 CST -->
 # B-fan-out-write · Fan-out on write
 
 Layer 4 · level 4 · lenses: perf · keep or derive: KEEP
@@ -41,4 +41,4 @@ DR-124: list writes a second = 10,000 × 200 = 2,000,000. DR-125: delivery of on
 
 ## Referee
 
-none: cited. The tail argument is Q07, which has no checker class yet.
+Q07FanOut lists every slow and fast pattern of small fan-outs exactly and simulates fan-outs of 10 and 100 against the formula (Q07).

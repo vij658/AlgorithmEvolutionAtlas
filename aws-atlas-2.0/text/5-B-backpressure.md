@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-21 20:46 CST -->
+<!-- V4 · 2026-12-21 21:14 CST -->
 # B-backpressure · Backpressure
 
 Layer 5 · level 2 · lenses: rel · keep or derive: DERIVE
@@ -28,7 +28,7 @@ Producers send 150 a second and the consumers do 100. The line grows by 50 a sec
 
 **Logic** (holds on any cloud, whatever the vendor). Every buffer is finite. The design choice is where it fills and who is told. A buffer that fills somewhere nobody looks fails later and harder.
 
-**Fact** (AWS, dated). none yet.
+**Fact** (AWS, dated). F115: Some Amazon consumers move traffic above a customer's rate to spillover queues and move messages past a set age to a backlog queue that is worked only once the live queue has caught up. F021: Queues should be bounded or served newest first so the system does not spend work on requests whose clients have already given up. A cache that goes cold can overload what sits behind it, so warm it first or limit concurrency.
 
 **Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
 
@@ -42,4 +42,4 @@ Surplus 150 − 100 = 50 a second. DR-136: backlog after an hour 50 × 3,600 = 1
 
 ## Referee
 
-Q03Little checks the rule that turns a backlog and a rate into a waiting time.
+Q03Little checks the rule that turns a backlog and a rate into a waiting time. Q04Queue runs a one-server queue customer by customer against the formula, and also shows the counter-case of a fixed service time (Q04).

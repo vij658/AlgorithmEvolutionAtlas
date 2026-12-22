@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-21 20:46 CST -->
+<!-- V5 · 2026-12-21 21:15 CST -->
 # B-timeout · Timeout
 
 Layer 6 · level 1 · lenses: rel · keep or derive: KEEP
@@ -27,7 +27,7 @@ A caller sends a request and no reply comes. It cannot tell whether the request 
 
 **Logic** (holds on any cloud, whatever the vendor). A timeout turns waiting without end into a failure of a size you chose. It does not remove the doubt of D02; it only decides when to stop waiting for an answer that may never come.
 
-**Fact** (AWS, dated). none yet.
+**Fact** (AWS, dated). F100: Amazon sets the timeout on a call to another service from the downstream latency percentile that matches the false-timeout rate it will accept; the Builders' Library article on timeouts and retries takes, in its in-Region example, the 99.9th percentile to accept 0.1 percent false timeouts.
 
 **Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
 
@@ -41,4 +41,4 @@ DR-006: workers needed = rate × time = 2,000 × 50 ÷ 1,000 = 100. DR-152: work
 
 ## Referee
 
-Q03Little checks the rate times time rule that sizes the pool.
+Q03Little checks the rate times time rule that sizes the pool. D02Silence lists every world of a lossy call (request lost or slow, callee crashing, reply lost) and checks that a caller who hears nothing cannot tell them apart (D02). Q07FanOut lists every slow and fast pattern of small fan-outs exactly and simulates fan-outs of 10 and 100 against the formula (Q07).

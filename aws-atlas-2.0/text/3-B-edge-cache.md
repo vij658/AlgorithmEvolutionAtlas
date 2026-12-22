@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-21 20:46 CST -->
+<!-- V3 · 2026-12-21 21:12 CST -->
 # B-edge-cache · Edge cache
 
 Layer 3 · level 4 · lenses: perf, cost · keep or derive: DERIVE
@@ -41,4 +41,4 @@ DR-114: round trip = 2 × 16,000 ÷ 200,000 = 0.16 s; at 1,000 km 2 × 1,000 ÷ 
 
 ## Referee
 
-none: cited. The page rests on Q02, which has no checker class yet.
+Q02Distance sends packets over fibre links in an event simulation and checks that no round trip beats the distance floor (Q02).

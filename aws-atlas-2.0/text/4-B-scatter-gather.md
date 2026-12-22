@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-21 20:46 CST -->
+<!-- V4 · 2026-12-21 21:14 CST -->
 # B-scatter-gather · Scatter and gather
 
 Layer 4 · level 4 · lenses: perf · keep or derive: DERIVE
@@ -29,7 +29,7 @@ A search over 50 shards has no single store that can answer. The only way is to 
 
 **Fact** (AWS, dated). none yet.
 
-**Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
+**Story** `[label: documented]` `[src: src-tail-at-scale]`. In 2013 Jeff Dean and Luiz Barroso showed that rare slowness becomes common when a request waits for many servers: with servers slow one time in a hundred, 63 percent of requests that touch 100 of them take over a second (F310). They also described sending a second copy of a request to another replica after a wait, and taking whichever answer comes first (F311).
 
 ## On AWS
 
@@ -41,4 +41,4 @@ DR-128: slow searches = 1 − 0.99 to the power 50 = 0.395. Requests a second = 
 
 ## Referee
 
-none: cited. The tail argument is Q07, which has no checker class yet.
+Q07FanOut lists every slow and fast pattern of small fan-outs exactly and simulates fan-outs of 10 and 100 against the formula (Q07).

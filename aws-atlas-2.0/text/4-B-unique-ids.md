@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-21 20:46 CST -->
+<!-- V3 · 2026-12-21 21:12 CST -->
 # B-unique-ids · Unique ids
 
 Layer 4 · level 1 · lenses: perf · keep or derive: DERIVE
@@ -41,4 +41,4 @@ DR-132: ids a millisecond per machine = 2 to the power 12 = 4,096. DR-133: time 
 
 ## Referee
 
-none: cited. The page rests on D03 and D08, which have no checker class yet.
+D03Clocks runs four processes with drifting clocks and checks that logical and vector clocks respect cause and effect, found from messages and not from clocks, while raw timestamps misorder events (D03). D08Hashing sends a million keys to buckets with two hash functions, evenly and with a skewed mix, and checks that hashing spreads keys but not one hot key (D08).

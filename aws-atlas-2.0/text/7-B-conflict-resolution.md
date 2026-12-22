@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-21 20:46 CST -->
+<!-- V4 · 2026-12-21 21:14 CST -->
 # B-conflict-resolution · Conflict resolution
 
 Layer 7 · level 1 · lenses: rel · keep or derive: DERIVE
@@ -29,7 +29,7 @@ Two Regions both accept writes to one item, a profile's display name or a counte
 
 **Fact** (AWS, dated). none yet. Look up the rule the service uses; do not assume it.
 
-**Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
+**Story** `[label: documented]` `[src: src-dynamo-2007]`. The Dynamo paper reasoned that a shopping cart must accept updates even while servers fail, so it let writes succeed anywhere and merged divergent versions when they were read, using vector clocks to see which versions descend from which (F302, F422).
 
 ## On AWS
 
@@ -41,4 +41,4 @@ DR-154: with the other Region writing the item at 0.1 a second and a copy lag of
 
 ## Referee
 
-none: cited. The page rests on D03, D04 and D06, which have no checker class yet.
+D03Clocks runs four processes with drifting clocks and checks that logical and vector clocks respect cause and effect, found from messages and not from clocks, while raw timestamps misorder events (D03). D04SameOrder replays one command log into three replicas built differently, one of them crashing and replaying from a snapshot, and checks that they end in the same state (D04). D06Partition tries every read and write policy of a two-copy register, partitioned and not, and checks that none is both consistent and available during the split (D06).

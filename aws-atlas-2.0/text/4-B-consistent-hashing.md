@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-21 20:46 CST -->
+<!-- V4 · 2026-12-21 21:14 CST -->
 # B-consistent-hashing · Consistent hashing
 
 Layer 4 · level 4 · lenses: perf, rel · keep or derive: KEEP
@@ -29,7 +29,7 @@ With hash mod n, going from 9 stores to 10 changes the home of 90 percent of the
 
 **Fact** (AWS, dated). none yet.
 
-**Story** `[label: folklore]`. The ring was described in a 1997 paper by Karger and others about spreading load over web caches, and it is the idea behind many stores that followed. We have not read it here.
+**Story** `[label: documented]` `[src: src-karger-1997]`. The 1997 paper began with hot spots on the web: a suddenly popular site is swamped. Its answer spreads items over caches roughly evenly and, when the set of caches changes, moves only a small share of the items instead of nearly all of them (F420, F309).
 
 ## On AWS
 
@@ -41,4 +41,4 @@ DR-022: from 9 to 10 stores hash-mod moves 100 × 9 ÷ 10 = 90 percent of the ke
 
 ## Referee
 
-none: cited. The page rests on D08, which has no checker class yet.
+D08Hashing sends a million keys to buckets with two hash functions, evenly and with a skewed mix, and checks that hashing spreads keys but not one hot key (D08).

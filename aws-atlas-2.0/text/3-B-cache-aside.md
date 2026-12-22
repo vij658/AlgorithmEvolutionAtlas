@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 20:34 CST -->
+<!-- V3 · 2026-12-21 21:14 CST -->
 # B-cache-aside · Cache-aside
 
 Layer 3 · level 3 · lenses: perf · keep or derive: KEEP
@@ -27,7 +27,7 @@ A hundred popular records are read 10,000 times a second and each read of the st
 
 **Logic** (holds on any cloud, whatever the vendor). A copy near the use turns a slow read into a fast one, at the price of a second place where the truth can be out of date. Everything that follows is about how stale is acceptable and how to keep it so.
 
-**Fact** (AWS, dated). none yet.
+**Fact** (AWS, dated). F021: Queues should be bounded or served newest first so the system does not spend work on requests whose clients have already given up. A cache that goes cold can overload what sits behind it, so warm it first or limit concurrency.
 
 **Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
 
@@ -41,4 +41,4 @@ DR-018: database reads left after a cache = 10,000 × (1 − 0.95) = 500 a secon
 
 ## Referee
 
-none: cited. The page rests on Q02 and D04, which have no checker class yet.
+Q02Distance sends packets over fibre links in an event simulation and checks that no round trip beats the distance floor (Q02). D04SameOrder replays one command log into three replicas built differently, one of them crashing and replaying from a snapshot, and checks that they end in the same state (D04).

@@ -1,4 +1,4 @@
-<!-- V3 · 2026-12-21 20:46 CST -->
+<!-- V4 · 2026-12-21 21:14 CST -->
 # B-tenant-isolation · Tenant isolation
 
 Layer 8 · level 4 · lenses: sec, rel · keep or derive: DERIVE
@@ -26,7 +26,7 @@ One pool of capacity serves 100 customers. Ninety-nine use 8 requests a second e
 
 **Logic** (holds on any cloud, whatever the vendor). It is the bulkhead of layer 6 applied to customers instead of to calls: a fault, a burst or a breach is kept inside a compartment by a limit on load, a limit on placement and a limit on access.
 
-**Fact** (AWS, dated). none yet.
+**Fact** (AWS, dated). F408: The fairness article frames fairness as the answer to the abrupt load increase that a single tenant usually causes, which would otherwise fail requests across all tenants. F025: Shuffle sharding gives each customer its own combination of a few workers, so a poison request or flood from one customer harms that combination while any other customer loses at most part of its own. Clients must retry around a failed worker. F112: AWS Lambda hashes each customer to a small subset of a fixed set of queues and adds work to the least full of them (shuffle sharding), so one customer's backlog does not hold up the others.
 
 **Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
 

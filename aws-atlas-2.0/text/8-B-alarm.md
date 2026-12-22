@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-21 20:46 CST -->
+<!-- V3 · 2026-12-21 21:14 CST -->
 # B-alarm · Alarms that page a person
 
 Layer 8 · level 3 · lenses: ops · keep or derive: DERIVE
@@ -27,7 +27,7 @@ With a budget of 43.2 minutes a month, a service can be down for one long outage
 
 **Logic** (holds on any cloud, whatever the vendor). Detection takes time and a human takes time. An alarm is useful only if the time left on the budget is longer than the time both need. That turns the alarm threshold into a sum, not a taste.
 
-**Fact** (AWS, dated). none yet.
+**Fact** (AWS, dated). F204: Dashboards help people judge customer impact, find causes and follow recovery, but detecting problems is left to automated alarms because people cannot watch screens reliably. Each dashboard is built for a named audience and purpose.
 
 **Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
 

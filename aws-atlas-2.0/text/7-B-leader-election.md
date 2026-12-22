@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-21 20:46 CST -->
+<!-- V7 · 2026-12-21 21:14 CST -->
 # B-leader-election · Leader election
 
 Layer 7 · level 1 · lenses: rel · keep or derive: KEEP
@@ -27,13 +27,13 @@ Some jobs must be done by exactly one machine: handing out work, writing a share
 
 **Logic** (holds on any cloud, whatever the vendor). Voting by majority turns "at most one leader per term" from a hope into a counting fact: it follows from the overlap of D05, so it needs no clock and no trust in the network.
 
-**Fact** (AWS, dated). none yet.
+**Fact** (AWS, dated). F401: The Builders' Library article on leader election says a system cannot guarantee exactly one leader: during failures there can be none or two. A system that needs at most one leader must depose the outgoing leader before a new one is elected. F404: The same article lists the costs of a single leader as a single point of failure, a single point of scaling, a single point of trust with a high blast radius, and harder partial deployments. It says Amazon considers other options first, such as idempotent APIs, optimistic locking and Step Functions.
 
-**Story** `[label: folklore]`. The election taught most often today is the one in the Raft protocol: a term number, one vote per term, a majority wins. We have not read the paper here.
+**Story** `[label: documented]` `[src: src-raft-2014, src-paxos-simple]`. Paxos makes progress only with one distinguished proposer, and electing one needs timeouts or randomness (F306). Raft built the election into the protocol: numbered terms, at most one leader in each, and randomised timeouts that make split votes rare (F307).
 
 ## On AWS
 
-Pointers only: you rarely write an election yourself. A managed database picks its own primary; for a job of your own, a lease kept in a DynamoDB item and changed with a conditional write is one small way to do it (B-lease-fencing). Look up what each service promises while its leader changes.
+Pointers only: you rarely write an election yourself. A managed database picks its own primary; for a job of your own, a lease kept in a DynamoDB item and changed with a conditional write is one small way to do it (B-lease-fencing).
 
 ## In numbers
 
@@ -41,4 +41,4 @@ DR-156: failures tolerated = voters − majority: 5 − 3 = 2 for five voters, 4
 
 ## Referee
 
-D05Quorum checks that two majorities of one group share a member, which is the fact this page rests on.
+D05Quorum checks that two majorities of one group share a member, which is the fact this page rests on. D02Silence checks that a caller who hears nothing cannot tell a lost request from a slow reply (D02). D06Partition checks that no policy of a two-copy register is both consistent and available during a split (D06).

@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-21 20:46 CST -->
+<!-- V4 · 2026-12-21 21:14 CST -->
 # B-queue · Queue
 
 Layer 5 · level 1 · lenses: rel, perf · keep or derive: KEEP
@@ -27,7 +27,7 @@ For a minute 2,000 requests a second arrive and the workers can do 1,200. A dire
 
 **Logic** (holds on any cloud, whatever the vendor). A queue turns a mismatch of rates in time into a length in space. It smooths bursts at the price of waiting, and it cannot fix a mismatch that lasts.
 
-**Fact** (AWS, dated). F007: standard SQS queues guarantee at-least-once delivery and best-effort ordering, so consumers must handle duplicate and out-of-order messages.
+**Fact** (AWS, dated). F007: standard SQS queues guarantee at-least-once delivery and best-effort ordering, so consumers must handle duplicate and out-of-order messages. F113: Amazon teams alarm on the age of queued messages and on dead-letter queue volume, and a consumer heartbeats or stops before the SQS visibility timeout ends, because otherwise a second consumer can process the same message in parallel.
 
 **Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
 
@@ -41,4 +41,4 @@ DR-020: a backlog of 3,600,000 drained at 2,000 a second against 1,200 arriving 
 
 ## Referee
 
-Q03Little checks the rule that ties backlog, rate and waiting time together.
+Q03Little checks the rule that ties backlog, rate and waiting time together. Q04Queue runs a one-server queue customer by customer against the formula, and also shows the counter-case of a fixed service time (Q04). D02Silence lists every world of a lossy call (request lost or slow, callee crashing, reply lost) and checks that a caller who hears nothing cannot tell them apart (D02).

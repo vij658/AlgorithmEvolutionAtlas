@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-21 20:46 CST -->
+<!-- V3 · 2026-12-21 21:12 CST -->
 # B-read-replica · Read replica
 
 Layer 3 · level 3 · lenses: perf, rel · keep or derive: KEEP
@@ -41,4 +41,4 @@ Reads per machine = 10,000 ÷ 4 = 2,500. DR-116: writes lost on promotion = writ
 
 ## Referee
 
-D05Quorum checks the overlap that makes a majority-acknowledged write survive a change of primary.
+D05Quorum checks the overlap that makes a majority-acknowledged write survive a change of primary. D04SameOrder replays one command log into three replicas built differently, one of them crashing and replaying from a snapshot, and checks that they end in the same state (D04).

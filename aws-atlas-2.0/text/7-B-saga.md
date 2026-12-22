@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-21 20:46 CST -->
+<!-- V3 · 2026-12-21 21:12 CST -->
 # B-saga · Saga
 
 Layer 7 · level 3 · lenses: rel · keep or derive: DERIVE
@@ -41,4 +41,4 @@ DR-160: with each step succeeding 99 times in 100, five steps all succeed with 0
 
 ## Referee
 
-Q05Q06Availability tests the same product rule, probabilities of independent steps multiplied.
+Q05Q06Availability tests the same product rule, probabilities of independent steps multiplied. D07Idempotency lets clients retry payments through a lossy channel with a server that can crash after applying, and checks that the effect stays single only when the record is stored with the effect (D07).

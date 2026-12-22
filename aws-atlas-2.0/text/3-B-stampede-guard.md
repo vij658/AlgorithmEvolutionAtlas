@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-21 20:46 CST -->
+<!-- V4 · 2026-12-21 21:14 CST -->
 # B-stampede-guard · Stampede guard
 
 Layer 3 · level 4 · lenses: rel, perf · keep or derive: KEEP
@@ -27,7 +27,7 @@ A hot entry is read 5,000 times a second and takes 200 ms to rebuild. It expires
 
 **Logic** (holds on any cloud, whatever the vendor). Many callers asking the same expensive question are one question, not many. Make the system answer it once. The tail after an expiry is a product of rate and rebuild time (Q03), so shorten either.
 
-**Fact** (AWS, dated). none yet.
+**Fact** (AWS, dated). F021: Queues should be bounded or served newest first so the system does not spend work on requests whose clients have already given up. A cache that goes cold can overload what sits behind it, so warm it first or limit concurrency.
 
 **Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
 
@@ -41,4 +41,4 @@ DR-119: callers that miss during a rebuild = rate × rebuild time = 5,000 × 0.2
 
 ## Referee
 
-Q03Little checks the rate times time rule behind the count of callers in the rebuild window.
+Q03Little checks the rate times time rule behind the count of callers in the rebuild window. Q04Queue runs a one-server queue customer by customer against the formula, and also shows the counter-case of a fixed service time (Q04). Q07FanOut lists every slow and fast pattern of small fan-outs exactly and simulates fan-outs of 10 and 100 against the formula (Q07).

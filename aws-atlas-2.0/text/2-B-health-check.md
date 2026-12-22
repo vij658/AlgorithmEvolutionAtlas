@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-21 20:46 CST -->
+<!-- V4 · 2026-12-21 21:14 CST -->
 # B-health-check · Health check
 
 Layer 2 · level 3 · lenses: rel, ops · keep or derive: DERIVE
@@ -27,7 +27,7 @@ The balancer must stop sending requests to a machine that is dead, and it cannot
 
 **Logic** (holds on any cloud, whatever the vendor). Silence cannot say why it is silent (D02). A health check turns it into a decision by a rule, and every rule is wrong sometimes. The design question is which wrong is cheaper.
 
-**Fact** (AWS, dated). none yet.
+**Fact** (AWS, dated). F205: Health checks come in levels: liveness (the server answers), local health (its own disk and processes) and dependency health. A dependency check can mark every server unhealthy when a shared dependency fails, so fast load-balancer checks are usually kept local. F206: A load balancer can fail open: when every server fails its check it keeps sending traffic to all of them. Automation that takes servers out of service needs rate limits and thresholds so a partial problem does not become a full outage.
 
 **Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
 
@@ -41,4 +41,4 @@ DR-106: requests lost before a dead machine is dropped = (6,000 ÷ 9) × (3 × 1
 
 ## Referee
 
-none: cited. The page rests on D02, which has no checker class yet.
+D02Silence lists every world of a lossy call (request lost or slow, callee crashing, reply lost) and checks that a caller who hears nothing cannot tell them apart (D02).

@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-21 20:46 CST -->
+<!-- V4 · 2026-12-21 21:14 CST -->
 # B-load-balancer · Load balancer
 
 Layer 2 · level 2 · lenses: perf, rel · keep or derive: KEEP
@@ -27,7 +27,7 @@ One machine takes 1,000 requests a second and the service needs 6,000. Clients k
 
 **Logic** (holds on any cloud, whatever the vendor). Spreading is counting. For it to work the machines behind the balancer must be interchangeable, which is the next block's job.
 
-**Fact** (AWS, dated). none yet.
+**Fact** (AWS, dated). F206: A load balancer can fail open: when every server fails its check it keeps sending traffic to all of them. Automation that takes servers out of service needs rate limits and thresholds so a partial problem does not become a full outage. F109: Amazon services reject excess requests early so that the requests they accept keep low latency, and they give load-balancer health pings the highest priority so that an overloaded fleet is not shrunk further.
 
 **Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
 
@@ -41,4 +41,4 @@ DR-107: machines = ceil(6,000 ÷ (1,000 × 0.7)) = 9, by the same sum as DR-019.
 
 ## Referee
 
-none: cited. The page rests on D08, which has no checker class yet.
+D08Hashing sends a million keys to buckets with two hash functions, evenly and with a skewed mix, and checks that hashing spreads keys but not one hot key (D08).

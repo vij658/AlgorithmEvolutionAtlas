@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-21 20:51 CST -->
+<!-- V4 · 2026-12-21 21:14 CST -->
 # B-worker-pool · Worker pool
 
 Layer 1 · level 2 · lenses: perf · keep or derive: DERIVE
@@ -28,7 +28,7 @@ Requests arrive at 2,000 a second and each one holds a worker for 0.2 s. If ever
 
 **Fact** (AWS, dated). none yet.
 
-**Story** `[label: unknown]`. We have not read a documented origin for fixed-size pools, so we do not claim one.
+**Story** `[label: documented]` `[src: src-little-1961]`. In 1961 John Little proved that the average number of items in a system equals the arrival rate times the average time each one stays, whatever the pattern of arrivals or the number of servers (F316). A worker pool is that rule read the other way: choose the crew from the rate and the time.
 
 ## On AWS
 
@@ -40,4 +40,4 @@ DR-006: 2,000 requests a second at 50 ms each need 2,000 × 50 ÷ 1,000 = 100 wo
 
 ## Referee
 
-Q03Little checks the rule that fixes the pool size.
+Q03Little checks the rule that fixes the pool size. Q04Queue runs a one-server queue customer by customer against the formula, and also shows the counter-case of a fixed service time (Q04).

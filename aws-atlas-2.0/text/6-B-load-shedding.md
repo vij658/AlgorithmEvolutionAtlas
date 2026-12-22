@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-21 20:46 CST -->
+<!-- V4 · 2026-12-21 21:14 CST -->
 # B-load-shedding · Load shedding
 
 Layer 6 · level 3 · lenses: rel · keep or derive: KEEP
@@ -27,7 +27,7 @@ A server can do 100 requests a second. As the arrivals approach that, the wait g
 
 **Logic** (holds on any cloud, whatever the vendor). Past the knee of the curve extra load lowers the useful work done. Giving up some work early is what keeps the rest inside its time.
 
-**Fact** (AWS, dated). none yet.
+**Fact** (AWS, dated). F109: Amazon services reject excess requests early so that the requests they accept keep low latency, and they give load-balancer health pings the highest priority so that an overloaded fleet is not shrunk further. F110: Amazon measures goodput, the requests answered without error and fast enough to be useful, beside throughput, and load-tests services well past their breaking point, aiming for goodput that stays flat as offered load keeps rising. F111: Amazon keeps shed requests out of latency metrics, alarms on rejections per client and operation, and notes that shedding can hide CPU-based autoscaling signals and reduce the headroom kept for zone failover.
 
 **Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
 
@@ -41,4 +41,4 @@ DR-150: limit in flight = service rate × target time = 100 × 0.2 = 20. Backlog
 
 ## Referee
 
-Q03Little checks the rate times time rule that gives the limit.
+Q03Little checks the rate times time rule that gives the limit. Q04Queue runs a one-server queue customer by customer against the formula, and also shows the counter-case of a fixed service time (Q04).

@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-21 20:46 CST -->
+<!-- V4 · 2026-12-21 21:14 CST -->
 # B-three-signals · Metrics, logs and traces
 
 Layer 8 · level 1 · lenses: ops · keep or derive: KEEP
@@ -27,7 +27,7 @@ A design that is right on paper fails at three in the morning, and the first que
 
 **Logic** (holds on any cloud, whatever the vendor). A system can be observed only through what it emits. The questions you will need to answer are not all known in advance, so a record must be rich enough to answer a new one, and a number must be cheap enough to watch all the time.
 
-**Fact** (AWS, dated). none yet.
+**Fact** (AWS, dated). F202: Each unit of work, such as a request or a queue message, gets one structured log entry with its request id, counters and the timing and result of every dependency call; a trace id passed between services lets logs from different systems be lined up. F203: Amazon logs first and computes aggregate metrics from the logs later, and it watches high percentiles of latency rather than averages, because slow outliers hurt users and spread through call chains. F204: Dashboards help people judge customer impact, find causes and follow recovery, but detecting problems is left to automated alarms because people cannot watch screens reliably. Each dashboard is built for a named audience and purpose.
 
 **Story** `[label: unknown]`. We have not read a documented origin for the three-signals split, so we do not claim one.
 
@@ -41,4 +41,4 @@ DR-135: log bytes a day = rate × bytes per line × 86,400 = 2,000 × 500 × 86,
 
 ## Referee
 
-none: cited. The sizes follow from Q01 and the ordering problem from D03; neither has a checker class for this page.
+Q03Little checks the rule that the number inside equals the rate times the time (Q03). D03Clocks runs four processes with drifting clocks and checks that logical and vector clocks respect cause and effect, found from messages and not from clocks, while raw timestamps misorder events (D03).

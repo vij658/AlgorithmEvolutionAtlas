@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-21 20:46 CST -->
+<!-- V5 · 2026-12-21 21:15 CST -->
 # B-ordering-keys · Ordering keys
 
 Layer 5 · level 4 · lenses: rel · keep or derive: KEEP
@@ -28,7 +28,7 @@ An account sees two events: deposit 100, then withdraw 80. In the other order th
 
 **Logic** (holds on any cloud, whatever the vendor). Order is costly. Buy it only where it is needed, for one key at a time, and let everything else run in parallel.
 
-**Fact** (AWS, dated). F007: standard SQS queues guarantee at-least-once delivery and best-effort ordering, so consumers must handle duplicate and out-of-order messages. Per-key order needs a queue or stream built to give it.
+**Fact** (AWS, dated). F007: standard SQS queues guarantee at-least-once delivery and best-effort ordering, so consumers must handle duplicate and out-of-order messages. Per-key order needs a queue or stream built to give it. F114: The Builders' Library article on queue backlogs states that SQS FIFO looks only at the most recent 20,000 unprocessed messages, so one message group with a larger backlog can starve the others.
 
 **Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
 
@@ -42,4 +42,4 @@ DR-022: hash-mod from 9 lanes to 10 moves 100 × 9 ÷ 10 = 90 percent of the key
 
 ## Referee
 
-none: cited. The page rests on D04 and D08, which have no checker class yet.
+D04SameOrder replays one command log into three replicas built differently, one of them crashing and replaying from a snapshot, and checks that they end in the same state (D04).

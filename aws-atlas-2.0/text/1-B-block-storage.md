@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 20:01 CST -->
+<!-- V2 · 2026-12-21 21:12 CST -->
 # B-block-storage · Block storage on a disk
 
 Layer 1 · level 1 · lenses: perf, rel · keep or derive: KEEP
@@ -41,4 +41,4 @@ DR-003: 2,000,000 uploads a day at 3 MB for 365 days add 2,000,000 × 3 × 365 �
 
 ## Referee
 
-none: cited. The disk numbers above are made up for the sum and are not measurements.
+Q01Units counts one seeded event log three ways (per-second buckets, per-hour buckets, size times count) and checks that the totals agree exactly (Q01). Q02Distance sends packets over fibre links in an event simulation and checks that no round trip beats the distance floor (Q02).

@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-21 20:46 CST -->
+<!-- V4 · 2026-12-21 21:14 CST -->
 # B-delayed-work · Delayed and scheduled work
 
 Layer 5 · level 2 · lenses: ops · keep or derive: DERIVE
@@ -27,7 +27,7 @@ Close an unpaid order after 30 minutes. Send a reminder in a day. Run the report
 
 **Logic** (holds on any cloud, whatever the vendor). Turn a wait into data. The due time is a row; no thread sleeps while it waits, so nothing is lost when a machine is.
 
-**Fact** (AWS, dated). none yet.
+**Fact** (AWS, dated). F103: Amazon adds jitter to backoff and to periodic timers and delayed work, and prefers a fixed per-host jitter value to a fresh random one so that overload repeats in a pattern that can be diagnosed.
 
 **Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
 
@@ -41,4 +41,4 @@ Drain time at once = 1,000,000 ÷ 2,000 = 500 s. DR-139: spread over 10 minutes 
 
 ## Referee
 
-none: cited. The sums follow Q01; the clock argument rests on D03.
+D03Clocks runs four processes with drifting clocks and checks that logical and vector clocks respect cause and effect, found from messages and not from clocks, while raw timestamps misorder events (D03).

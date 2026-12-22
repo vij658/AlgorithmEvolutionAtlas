@@ -1,4 +1,4 @@
-# V10 · 2026-12-21 21:39 CST
+# V11 · 2026-12-21 21:40 CST
 source_id,kind,title,by,year,url,checked,as_of
 src-az-whitepaper,aws-official,AWS Fault Isolation Boundaries whitepaper: Availability Zones,AWS,,https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/availability-zones.html,yes,2026-12-15
 src-fault-iso-cp,aws-official,AWS Fault Isolation Boundaries whitepaper: Control planes and data planes,AWS,,https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/control-planes-and-data-planes.html,yes,2026-12-17
@@ -103,3 +103,9 @@ src-r53-routing,aws-official,Amazon Route 53 Developer Guide: choosing a routing
 src-r53-hc-simple,aws-official,Amazon Route 53 Developer Guide: how health checks work in simple configurations,AWS,,https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover-simple-configs.html,yes,2026-12-21
 src-ddb-ondemand,aws-official,DynamoDB Developer Guide: on-demand capacity mode,AWS,,https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/on-demand-capacity-mode.html,yes,2026-12-21
 src-ddb-provisioned,aws-official,DynamoDB Developer Guide: provisioned capacity mode,AWS,,https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/provisioned-capacity-mode.html,yes,2026-12-21
+src-lambda-scaling,aws-official,AWS Lambda Developer Guide: function scaling behavior,AWS,,https://docs.aws.amazon.com/lambda/latest/dg/scaling-behavior.html,yes,2026-12-21
+src-iam-root,aws-official,IAM User Guide: AWS account root user,AWS,,https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html,yes,2026-12-21
+src-cloudtrail-concepts,aws-official,AWS CloudTrail User Guide: CloudTrail concepts,AWS,,https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-concepts.html,yes,2026-12-21
+src-cloudtrail-history,aws-official,AWS CloudTrail User Guide: working with event history,AWS,,https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events.html,yes,2026-12-21
+src-kds-concepts,aws-official,Amazon Kinesis Data Streams Developer Guide: terminology and concepts,AWS,,https://docs.aws.amazon.com/streams/latest/dev/key-concepts.html,yes,2026-12-21
+src-kds-retention,aws-official,Amazon Kinesis Data Streams Developer Guide: changing the data retention period,AWS,,https://docs.aws.amazon.com/streams/latest/dev/kinesis-extended-retention.html,yes,2026-12-21

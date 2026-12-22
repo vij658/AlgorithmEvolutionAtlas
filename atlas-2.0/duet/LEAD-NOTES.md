@@ -1,4 +1,4 @@
-<!-- V34 · 2026-12-22 08:21 CST -->
+<!-- V35 · 2026-12-22 08:27 CST -->
 # Notes from the lead
 
 The lead (the supervising Claude session) writes here. Duet reads it; Duet never edits it.
@@ -266,6 +266,7 @@ Nine helper agents worked for six minutes in their own worktrees. Kept: four Roa
 - Single flight: one rebuild whatever k is; the 1,000 callers that arrive meanwhile wait 0.1 s on average and 0.2 s at most (the old Cost line said "up to the rebuild time"). The marker's time to live: with exponential rebuild times of mean 0.2 s a marker of 0.2 s is outlasted by 36.8 percent of rebuilds (a second caller starts another), 0.5 s by 8.2 percent, 1 s by 0.67 percent and 2 s by 1 in 22,000 (matched by two million seeded draws); after a crash of the holder the entry is blocked for the time to live and comes back that time plus 0.2 s later. The page's Breaks when now gives both sides of that trade.
 - B-stampede-guard is V6, 699 words. The old Referee part named Q04Queue and Q07FanOut, which do not check this rule; they are replaced by BkStampedeGuard (Q03Little stays: it checks rate times time, the 1,000).
 - Pushed as a460294; reading edition V31 (18 referees) was updated at 08:17.
+- Check 38 ran inline at 08:15; the stored wake of that check was read at 08:20 and needed nothing more.
 
 ## 2026-12-22 08:21: the timeout referee; the page's own pool was already full
 
@@ -273,4 +274,12 @@ Nine helper agents worked for six minutes in their own worktrees. Kept: four Roa
 - The mistake: the Pressure paragraph said that with 100 workers, each busy 50 ms, at 2,000 calls a second "the whole pool is stuck in 100 ÷ 2,000 = 0.05 s" once the other side stops answering. But 2,000 × 0.05 = 100 workers are busy at a time (DR-006), so a pool of 100 is the load itself: in a seeded run it was full in 588 of 590 samples with about 1,000 calls waiting on average, and its time to stuck was about nothing, since it was jammed before the dependency failed. The busy workers hang at once and the idle ones as calls arrive, so a pool of c is stuck after (c − 100) ÷ 2,000 s on average: 0.05 s for 200 workers (measured 0.0503), 0.025 s for 150 (0.0250), 0.01 s for 120 (0.0102). The page now says 200 workers with 100 idle, and that a pool of 100 is full already.
 - The limit under load: a dependency that takes 20 ms on average, one call at a time, random arrivals, answers in a time that is exponential with rate 50 minus the arrivals, so a limit of 300 ms times out exp(−(50 − arrivals) × 0.3) of the calls (worked out before the run): 0.055 percent at half busy (where 99.5 percent of calls take under 0.21 s, the page's "slowest normal calls take 200 ms"), 5.0 percent at 80 percent busy (run 4.8), 22 percent at 90 (22.4), 47 percent at 95 (46.9). The old sentence said only that waits grow without bound near full load; it now gives the 0.06 and 22 percent figures.
 - B-timeout is V7, 699 words. The old Referee part named Q07FanOut, which checks fan-out and not this rule; it is replaced by BkTimeout (Q03Little and D02Silence stay).
-- The wake of Duet check 38 fired at 08:15 while the turn was running and was read at 08:20; the check itself had run inline at 08:15 (205 names, none new, no notifications). Check 39 is due 08:30. Next by the lead: other blocks whose pages may be wrong (B-hash-partition, B-fan-out-write, B-fan-out-read, B-read-replica), then reading edition V32.
+- The wake of Duet check 38 fired at 08:15 while the turn was running and was read at 08:20; the check itself had run inline at 08:15 (205 names, none new, no notifications). Check 39 is due 08:30. Next by the lead: the hot-key-split page (below), then B-hash-partition, B-fan-out-write, B-fan-out-read, B-read-replica.
+
+## 2026-12-22 08:27: the hot-key-split referee; sub-keys left to the hash collide
+
+- Written, indexed and passing: `BkHotKeySplit` (44 checks, about 5 s); `referee/INDEX-blocks.csv` V16 has 20 rows and the `referee` command runs 35 classes, 0 failing.
+- The page said each sub-key of a split key is "a key of its own and so each in its own store". Sub-keys are hashed to stores like any key, so two can land in one store (k balls in n bins). The exact chance that two or more share a store, from a count of the ways to place the sub-keys and matched to a million seeded splits for each case (within six standard errors): 15 sub-keys in 100 stores 66.9 percent, in 20 stores 99.9, in 1,000 stores 10.0. By hand the chance that all 15 are apart in 100 stores is e to the −1.105 = 0.331 (my first mental figure, 0.342, was wrong and the referee caught it). A store with two takes 2 × 667 = 1,333 writes a second against its 1,000, so with k = 15 some store is over its capacity in the same 66.9 splits of 100.
+- Fifty sub-keys of 200 a second in 100 stores: some store over the 70 percent plan in 15.0 splits of 100 and over 1,000 in 0.11. A hundred sub-keys: over plan 0.1 percent, over 1,000 almost never, but each read of the whole then costs 100 lookups. Placing sub-key i on store h + i never puts two together while k ≤ n.
+- B-hot-key-split is V7 (697 words): 15 is "at least", one to a store; the collision numbers are in Breaks when; the Referee part names BkHotKeySplit beside D08Hashing and Q08SpeedUp. DR-126's title now says "Fewest sub-keys" (drills V17).
+- Not modelled, and the page does not claim it: the other half of the traffic (10,000 a second) also lands on these stores, 100 a second each in 100 stores, which would move the 70 percent plan.

@@ -1,4 +1,4 @@
-# V16 · 2026-12-22 07:57 CST
+# V17 · 2026-12-22 08:27 CST
 drill_id,title,givens,expr,answer,unit,tolerance,axiom,note
 DR-001,Average requests per second,users=10000000;actions=20,users*actions/86400,2314.814815,req/s,0.0001,Q01,Twenty actions per user per day.
 DR-002,Peak requests per second,users=10000000;actions=20;peak=3,users*actions/86400*peak,6944.444444,req/s,0.0001,Q01,Peak is three times the average.
@@ -49,7 +49,7 @@ DR-122,Lookups a second when each view reads 200 followed accounts,views=100000;
 DR-123,Chance a view meets a slow call among 200,p=0.99;n=200,100*(1-p**n),86.60203251,percent,0.0001,Q07,"Each call is fast 99 times in 100, yet all 200 are fast together less than 14 times in 100."
 DR-124,List writes a second when each post goes to 200 lists,posts=10000;lists=200,posts*lists,2000000,writes/s,0.0001,Q01,Pushing on write moves the multiplication from reading to writing: every post is copied into every follower's list.
 DR-125,Seconds to deliver one post to ten million followers,followers=10000000;speed=100000,followers/speed,100,seconds,0.0001,Q01,"At 100,000 list writes a second the last follower sees the post 100 seconds after the first."
-DR-126,Sub-keys that spread a hot key at seventy percent load,rate=10000;per_key=1000;target=0.7,ceil(rate/(per_key*target)),15,sub-keys,0.0001,D08,Cut the hot key's traffic into pieces that each stay under 700 a second.
+DR-126,Fewest sub-keys that spread a hot key at seventy percent load,rate=10000;per_key=1000;target=0.7,ceil(rate/(per_key*target)),15,sub-keys,0.0001,D08,Cut the hot key's traffic into pieces that each stay under 700 a second.
 DR-127,Speed-up limit when half the work must stay serial,serial=0.5,1/serial,2,times,0.0001,Q08,More sub-keys or machines cannot beat the serial share; the ceiling is its reciprocal.
 DR-128,Chance a search over 50 shards waits for a slow one,p=0.99;n=50,100*(1-p**n),39.49939329,percent,0.0001,Q07,"Each shard is fast 99 times in 100, yet about 40 searches in 100 wait for a slow shard."
 DR-129,Writes a second when every insert also updates 3 indexes,inserts=12000;indexes=3,inserts*(1+indexes),48000,writes/s,0.0001,Q01,Each insert writes the row plus one entry per index: reads get cheaper by making writes dearer.

@@ -1,4 +1,4 @@
-# V15 · 2026-12-22 08:21 CST
+# V16 · 2026-12-22 08:27 CST
 block_id,class,checks,status
 B-eviction-ttl,BkEvictionTtl,21,ok
 B-consistent-hashing,BkConsistentHashing,1977470,ok
@@ -19,3 +19,4 @@ B-backpressure,BkBackpressure,51,ok
 B-retry-jitter,BkRetryJitter,65,ok
 B-stampede-guard,BkStampedeGuard,42,ok
 B-timeout,BkTimeout,21,ok
+B-hot-key-split,BkHotKeySplit,44,ok

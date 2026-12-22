@@ -1,4 +1,4 @@
-<!-- V6 · 2026-12-22 03:30 CST -->
+<!-- V7 · 2026-12-22 08:26 CST -->
 # B-hot-key-split · Splitting a hot key
 
 Layer 4 · level 4 · lenses: perf · keep or derive: DERIVE
@@ -12,14 +12,14 @@ One counter, a like count or a seats-left count, draws half of all the writes: 1
 **Picture.** One shop assistant with one very popular product. Hiring more assistants for the other aisles does nothing. The product has to be put on several shelves, and a customer who wants the full count looks at all of them.
 
 **Rule.**
-- split the hot key into k sub-keys, key#0 to key#(k−1), each a key of its own and so each in its own store
+- split the hot key into k sub-keys, key#0 to key#(k−1), each a key of its own, stored wherever its hash sends it
 - a write goes to one sub-key chosen at random; a read of the whole must read all k and merge them
-- choose k from the load: 10,000 ÷ (1,000 × 0.7) = 14.3, so k = 15 sub-keys at 70 percent each
+- choose k from the load: 10,000 ÷ (1,000 × 0.7) = 14.3, so at least 15, one to a store
 - split only the keys known to be hot; a list of them is kept and updated from the metrics
 
-**Cost.** Every read of the whole key costs k lookups, 15 times as many, and a write that must be read back at once needs the merge. The list of hot keys has to be kept up to date.
+**Cost.** Every read of the whole key costs k lookups, 15 times as many, and a write that must be read back at once needs the merge. The hot list needs upkeep.
 
-**Breaks when.** The hot set moves faster than it is detected: a new celebrity every hour. Or an operation must be atomic across the sub-keys, which brings back the cost of B-atomic-commit. When reads are the problem and the value changes rarely, a cache or a copy (B-cache-aside, B-read-replica) is cheaper than a split.
+**Breaks when.** The hot set moves faster than it is detected: a new celebrity every hour. Or the sub-keys collide: hashed into 100 stores, 15 put two in one store 67 times in 100, and that store takes 2 × 667 = 1,333 a second against its 1,000. Fifty sub-keys break the 70 percent plan 15 times in 100 (a store over 1,000 1 time in 1,000), at 50 lookups a read. Or an operation must be atomic across the sub-keys, which brings back the cost of B-atomic-commit. When reads are the problem and the value changes rarely, a cache or a copy (B-cache-aside, B-read-replica) is cheaper than a split.
 
 **Unlocks.** Nothing stands on it in the tree yet.
 
@@ -41,4 +41,4 @@ DR-126: sub-keys = ceil(10,000 ÷ (1,000 × 0.7)) = 15. DR-127: speed-up cap wit
 
 ## Referee
 
-D08Hashing sends a million keys to buckets with two hash functions, evenly and with a skewed mix, and checks that hashing spreads keys but not one hot key (D08). Q08SpeedUp runs a job of dependent tasks on n workers and checks that the speed-up never passes the serial limit (Q08).
+D08Hashing: hashing spreads many keys but not one hot key (D08). Q08SpeedUp: the speed-up never passes the serial limit (Q08). BkHotKeySplit: 15 to 100 sub-keys hashed into 20 to 1,000 stores, exactly and in a million seeded runs; how often two share a store and a store runs over its plan or its 1,000.

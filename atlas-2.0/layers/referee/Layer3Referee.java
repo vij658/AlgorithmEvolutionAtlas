@@ -3704,5 +3704,221 @@ public class Layer3Referee {
     static Layer2.TreeNode merge617(Layer2.TreeNode a, Layer2.TreeNode b) { if (a == null && b == null) return null; Layer2.TreeNode n = new Layer2.TreeNode((a == null ? 0 : a.val) + (b == null ? 0 : b.val)); n.left = merge617(a == null ? null : a.left, b == null ? null : b.left); n.right = merge617(a == null ? null : a.right, b == null ? null : b.right); return n; }
     static void p617() { for (int t = 0; t < 500; t++) { Layer2.TreeNode a = rtree(ri(0, 15), -50, 50), b = rtree(ri(0, 15), -50, 50); same(levels(merge617(a, b)), levels(Layer3Problems.lc617MergeTwoBinaryTrees(copyTree(a), copyTree(b))), levels(a), levels(b)); } }
 
+    // ---- chunk 15: 25 problems, Layer3Problems.java from line 4173 (problem 641) to problem 1410
+    // 641 Design Circular Deque: random operations against a list with a size limit
+    static void p641() {
+        for (int t = 0; t < 200; t++) {
+            int k = ri(1, 6); Layer3Problems.lc641MyCircularDeque d = new Layer3Problems.lc641MyCircularDeque(k); List<Integer> ref = new ArrayList<>(); List<String> log = new ArrayList<>(); log.add("k " + k);
+            for (int s = 0; s < 80; s++) {
+                int op = ri(0, 6), x = ri(0, 99); boolean e;
+                switch (op) {
+                    case 0: e = ref.size() < k; if (e) ref.add(0, x); log.add("front+" + x); same(e, d.insertFront(x), log); break;
+                    case 1: e = ref.size() < k; if (e) ref.add(x); log.add("last+" + x); same(e, d.insertLast(x), log); break;
+                    case 2: e = !ref.isEmpty(); if (e) ref.remove(0); log.add("front-"); same(e, d.deleteFront(), log); break;
+                    case 3: e = !ref.isEmpty(); if (e) ref.remove(ref.size() - 1); log.add("last-"); same(e, d.deleteLast(), log); break;
+                    case 4: log.add("getFront"); same(ref.isEmpty() ? -1 : ref.get(0), d.getFront(), log); break;
+                    case 5: log.add("getRear"); same(ref.isEmpty() ? -1 : ref.get(ref.size() - 1), d.getRear(), log); break;
+                    default: log.add("full"); same(ref.size() == k, d.isFull(), log);
+                }
+                if (log.size() > 15) log.remove(1);
+            }
+        }
+    }
+
+    // 650 2 Keys Keyboard: a breadth-first search over (letters on screen, letters copied)
+    static void p650() {
+        for (int n = 1; n <= 120; n++) {
+            Map<Long, Integer> dist = new HashMap<>(); ArrayDeque<int[]> q = new ArrayDeque<>(); q.add(new int[]{1, 0}); dist.put(1L << 20, 0); int e = -1;
+            while (!q.isEmpty()) { int[] s = q.poll(); int d = dist.get(((long) s[0] << 20) | s[1]); if (s[0] == n) { e = d; break; } int[][] nx = {{s[0], s[0]}, {s[0] + s[1], s[1]}}; for (int[] x : nx) if (x[0] <= n && (x[1] > 0 || x == nx[0]) && dist.putIfAbsent(((long) x[0] << 20) | x[1], d + 1) == null) q.add(x); }
+            same((long) e, Layer3Problems.lc650TwoKeysKeyboard(n), n);
+        }
+    }
+
+    // 662 Maximum Width of Binary Tree: number every node as in a heap with BigInteger, widest level from its end numbers
+    static void num662(Layer2.TreeNode t, int d, java.math.BigInteger i, List<java.math.BigInteger[]> lv) { if (t == null) return; if (lv.size() == d) lv.add(new java.math.BigInteger[]{i, i}); else { if (i.compareTo(lv.get(d)[0]) < 0) lv.get(d)[0] = i; if (i.compareTo(lv.get(d)[1]) > 0) lv.get(d)[1] = i; } num662(t.left, d + 1, i.shiftLeft(1), lv); num662(t.right, d + 1, i.shiftLeft(1).add(java.math.BigInteger.ONE), lv); }
+    static void p662() {
+        for (int t = 0; t < 400; t++) {
+            Layer2.TreeNode r = rtree(ri(1, 25), 0, 9); if (t % 10 == 0) { r = new Layer2.TreeNode(1); Layer2.TreeNode a = r, b = r; for (int i = 0; i < 40; i++) { a.left = new Layer2.TreeNode(1); a = a.left; b.right = new Layer2.TreeNode(1); b = b.right; } }
+            List<java.math.BigInteger[]> lv = new ArrayList<>(); num662(r, 0, java.math.BigInteger.ONE, lv); java.math.BigInteger e = java.math.BigInteger.ZERO; for (java.math.BigInteger[] x : lv) e = e.max(x[1].subtract(x[0]).add(java.math.BigInteger.ONE));
+            check(e.bitLength() < 63, "reference width too wide"); same(e.longValue(), Layer3Problems.lc662MaximumWidthOfBinaryTree(copyTree(r)), levels(r));
+        }
+    }
+
+    // 677 Map Sum Pairs: a plain map, summed over every key with the prefix
+    static void p677() {
+        for (int t = 0; t < 200; t++) {
+            Layer3Problems.lc677MapSum m = new Layer3Problems.lc677MapSum(); Map<String, Integer> ref = new HashMap<>();
+            for (int k = 0; k < 40; k++) { if (rb()) { String key = rs(ri(1, 4), "ab"); int v = ri(1, 1000); m.insert(key, v); ref.put(key, v); } else { String p = rs(ri(1, 3), "ab"); int e = 0; for (Map.Entry<String, Integer> x : ref.entrySet()) if (x.getKey().startsWith(p)) e += x.getValue(); same(e, m.sum(p), ref, p); } }
+        }
+    }
+
+    // 768 Max Chunks To Make Sorted II: every way to cut; sorting each piece must sort the whole
+    static void p768() {
+        for (int t = 0; t < 300; t++) {
+            int[] a = ia(ri(1, 11), 0, t % 2 == 0 ? 3 : 20); int[] s = sorted(a); int e = 0;
+            for (int m = 0; m < (1 << (a.length - 1)); m++) { int[] b = a.clone(); int st = 0; for (int i = 0; i < a.length; i++) if (i == a.length - 1 || (m >> i & 1) == 1) { Arrays.sort(b, st, i + 1); st = i + 1; } if (Arrays.equals(b, s)) e = Math.max(e, Integer.bitCount(m) + 1); }
+            same(e, Layer3Problems.lc768MaxChunksToMakeSortedII(copy(a)), a);
+        }
+    }
+
+    // 791 Custom Sort String: the answer must be a rearrangement of s that keeps every pair of ordered letters in the given order
+    static void p791() {
+        for (int t = 0; t < 400; t++) {
+            String order; List<Character> l = new ArrayList<>(Arrays.asList('a', 'b', 'c', 'd', 'e')); Collections.shuffle(l, rnd); StringBuilder ob = new StringBuilder(); for (int i = 0; i < ri(1, 4); i++) ob.append(l.get(i)); order = ob.toString();
+            String s = rs(ri(1, 15), "abcdef"); String got = Layer3Problems.lc791CustomSortString(order, s);
+            char[] x = got.toCharArray(), y = s.toCharArray(); Arrays.sort(x); Arrays.sort(y); boolean ok = Arrays.equals(x, y);
+            for (int i = 0; i < got.length() && ok; i++) for (int j = i + 1; j < got.length(); j++) { int a = order.indexOf(got.charAt(i)), b = order.indexOf(got.charAt(j)); if (a >= 0 && b >= 0 && a > b) ok = false; }
+            check(ok, "order", order, "s", s, "got", got);
+        }
+    }
+
+    // 842 Split Array into Fibonacci Sequence: search every split for whether one exists; an answer must be a valid split, else empty
+    static boolean any842(String s, int at, List<Long> seq) {
+        if (at == s.length()) return seq.size() >= 3;
+        for (int end = at + 1; end <= s.length(); end++) { if (end - at > 1 && s.charAt(at) == '0') break; long v = Long.parseLong(s.substring(at, Math.min(end, at + 11))); if (end - at > 10 || v > Integer.MAX_VALUE) break; int k = seq.size(); if (k < 2 || v == seq.get(k - 1) + seq.get(k - 2)) { seq.add(v); if (any842(s, end, seq)) return true; seq.remove(k); } }
+        return false;
+    }
+    static void p842() {
+        String[] fixed = {"1101111", "112358130", "0123", "11235813", "000", "539834657215398346785398346991079669377161950407626991734534318677529701785098211336528511", "214748364721474836422147483641"};
+        for (int t = 0; t < 300 + fixed.length; t++) {
+            String s; if (t < fixed.length) s = fixed[t]; else if (t % 2 == 0) { long a = rl(0, t % 4 == 0 ? 9 : 2000000000), b = rl(0, 9); StringBuilder sb = new StringBuilder().append(a).append(b); for (int k = ri(1, 4); k > 0; k--) { long c = a + b; sb.append(c); a = b; b = c; } s = sb.toString(); if (t % 6 == 0) s = s.substring(0, s.length() - 1); } else s = rs(ri(1, 10), "0112");
+            if (s.length() > 40 && t >= fixed.length) continue;
+            boolean exists = any842(s, 0, new ArrayList<>()); List<Integer> g = Layer3Problems.lc842SplitArrayIntoFibonacciSequence(s);
+            boolean ok;
+            if (!exists) ok = g.isEmpty();
+            else { StringBuilder sb = new StringBuilder(); for (int x : g) sb.append(x); ok = g.size() >= 3 && sb.toString().equals(s); for (int i = 2; i < g.size() && ok; i++) if ((long) g.get(i) != (long) g.get(i - 1) + g.get(i - 2)) ok = false; for (int x : g) if (x < 0) ok = false; }
+            check(ok, "input", s, "a split exists", exists, "got", g);
+        }
+    }
+
+    // 872 Leaf-Similar Trees: leaves by recursion, left to right
+    static void leaves872(Layer2.TreeNode t, List<Integer> out) { if (t == null) return; if (t.left == null && t.right == null) out.add(t.val); leaves872(t.left, out); leaves872(t.right, out); }
+    static void p872() { for (int t = 0; t < 500; t++) { Layer2.TreeNode a = rtree(ri(1, 12), 0, 3), b = t % 3 == 0 ? copyTree(a) : rtree(ri(1, 12), 0, 3); List<Integer> x = new ArrayList<>(), y = new ArrayList<>(); leaves872(a, x); leaves872(b, y); same(x.equals(y), Layer3Problems.lc872LeafSimilarTrees(copyTree(a), copyTree(b)), levels(a), levels(b)); } }
+
+    // 919 Complete Binary Tree Inserter: the tree as a row in level order; a new node's parent is at place k/2
+    static void p919() {
+        for (int t = 0; t < 200; t++) {
+            int n = ri(1, 15); List<Integer> row = new ArrayList<>(); for (int i = 0; i < n; i++) row.add(ri(0, 100)); Layer2.TreeNode r = Layer2.tree(row.toArray(new Integer[0]));
+            Layer3Problems.lc919CbtInserter ins = new Layer3Problems.lc919CbtInserter(r);
+            for (int k = 0; k < 10; k++) { int v = ri(0, 100); row.add(v); same(row.get(row.size() / 2 - 1), ins.insert(v), row); }
+            same(row, levels(ins.root()), row);
+        }
+    }
+
+    // 935 Knight Dialer: walk every knight path of the given length (small n), plus known answers
+    static long walk935(int d, int left) { int[][] mv = {{4, 6}, {6, 8}, {7, 9}, {4, 8}, {0, 3, 9}, {}, {0, 1, 7}, {2, 6}, {1, 3}, {2, 4}}; if (left == 0) return 1; long c = 0; for (int x : mv[d]) c += walk935(x, left - 1); return c; }
+    static void p935() { for (int n = 1; n <= 10; n++) { long e = 0; for (int d = 0; d < 10; d++) e += walk935(d, n - 1); same(e, Layer3Problems.lc935KnightDialer(n), n); } same(136006598L, Layer3Problems.lc935KnightDialer(3131), 3131); }
+
+    // 939 Minimum Area Rectangle: every pair of x values and pair of y values, all four corners looked up
+    static void p939() {
+        for (int t = 0; t < 400; t++) {
+            Set<String> s = new LinkedHashSet<>(); int n = ri(1, 25); for (int i = 0; i < n; i++) s.add(ri(0, 6) + "," + ri(0, 6)); int[][] p = new int[s.size()][]; int k = 0; for (String x : s) { String[] q = x.split(","); p[k++] = new int[]{Integer.parseInt(q[0]), Integer.parseInt(q[1])}; }
+            long e = Long.MAX_VALUE; for (int x1 = 0; x1 <= 6; x1++) for (int x2 = x1 + 1; x2 <= 6; x2++) for (int y1 = 0; y1 <= 6; y1++) for (int y2 = y1 + 1; y2 <= 6; y2++) if (s.contains(x1 + "," + y1) && s.contains(x1 + "," + y2) && s.contains(x2 + "," + y1) && s.contains(x2 + "," + y2)) e = Math.min(e, (long) (x2 - x1) * (y2 - y1));
+            same(e == Long.MAX_VALUE ? 0 : e, Layer3Problems.lc939MinimumAreaRectangle(copy(p)), p);
+        }
+    }
+
+    // 988 Smallest String Starting From Leaf: every leaf-to-root text, the smallest
+    static void all988(Layer2.TreeNode t, String up, List<String> out) { if (t == null) return; String s = (char) ('a' + t.val) + up; if (t.left == null && t.right == null) out.add(s); all988(t.left, s, out); all988(t.right, s, out); }
+    static void p988() { for (int t = 0; t < 500; t++) { Layer2.TreeNode r = rtree(ri(1, 20), 0, t % 2 == 0 ? 2 : 25); List<String> all = new ArrayList<>(); all988(r, "", all); same(Collections.min(all), Layer3Problems.lc988SmallestStringStartingFromLeaf(copyTree(r)), levels(r)); } }
+
+    // 1001 Grid Illumination: for each query check every lamp, then switch off the lamps around it
+    static void p1001() {
+        for (int t = 0; t < 300; t++) {
+            int n = ri(1, 8); int[][] lamps = new int[ri(0, 10)][]; for (int i = 0; i < lamps.length; i++) lamps[i] = new int[]{ri(0, n - 1), ri(0, n - 1)}; int[][] q = new int[ri(1, 10)][]; for (int i = 0; i < q.length; i++) q[i] = new int[]{ri(0, n - 1), ri(0, n - 1)};
+            Set<String> on = new HashSet<>(); for (int[] l : lamps) on.add(l[0] + "," + l[1]); int[] e = new int[q.length];
+            for (int i = 0; i < q.length; i++) { int r = q[i][0], c = q[i][1]; for (String x : on) { String[] p = x.split(","); int a = Integer.parseInt(p[0]), b = Integer.parseInt(p[1]); if (a == r || b == c || a - b == r - c || a + b == r + c) e[i] = 1; } for (int dr = -1; dr <= 1; dr++) for (int dc = -1; dc <= 1; dc++) on.remove((r + dr) + "," + (c + dc)); }
+            same(e, Layer3Problems.lc1001GridIllumination(n, copy(lamps), copy(q)), n, lamps, q);
+        }
+    }
+
+    // 1003 Check If Word Is Valid After Substitutions: delete "abc" anywhere until nothing changes
+    static void p1003() {
+        for (int t = 0; t < 500; t++) {
+            String s; if (t % 2 == 0) { StringBuilder sb = new StringBuilder(); for (int k = ri(1, 5); k > 0; k--) sb.insert(ri(0, sb.length()), "abc"); s = sb.toString(); if (t % 4 == 0) { char[] c = s.toCharArray(); int i = ri(0, c.length - 1); c[i] = "abc".charAt(ri(0, 2)); s = new String(c); } } else s = rs(ri(1, 12), "abc");
+            String r = s, prev; do { prev = r; r = r.replace("abc", ""); } while (!r.equals(prev));
+            same(r.isEmpty(), Layer3Problems.lc1003CheckIfWordIsValidAfterSubstitutions(s), s);
+        }
+    }
+
+    // 1019 Next Greater Node In Linked List: scan right from each node
+    static void p1019() { for (int t = 0; t < 400; t++) { int[] a = ia(ri(1, 25), 1, 10); int[] e = new int[a.length]; for (int i = 0; i < a.length; i++) for (int j = i + 1; j < a.length; j++) if (a[j] > a[i]) { e[i] = a[j]; break; } same(e, Layer3Problems.lc1019NextGreaterNodeInLinkedList(node(a)), a); } }
+
+    // 1026 Maximum Difference Between Node and Ancestor: every node against every ancestor on its path
+    static void anc1026(Layer2.TreeNode t, List<Integer> path, long[] best) { if (t == null) return; for (int a : path) best[0] = Math.max(best[0], Math.abs(a - t.val)); path.add(t.val); anc1026(t.left, path, best); anc1026(t.right, path, best); path.remove(path.size() - 1); }
+    static void p1026() { for (int t = 0; t < 500; t++) { Layer2.TreeNode r = rtree(ri(2, 25), 0, 100000); long[] b = {0}; anc1026(r, new ArrayList<>(), b); same(b[0], Layer3Problems.lc1026MaximumDifferenceBetweenNodeAndAncestor(copyTree(r)), levels(r)); } }
+
+    // 1032 Stream of Characters: after each letter, check every word as an ending of the stream
+    static void p1032() {
+        for (int t = 0; t < 200; t++) {
+            String[] w = rsa(ri(1, 6), 1, 4, "ab"); Layer3Problems.lc1032StreamChecker sc = new Layer3Problems.lc1032StreamChecker(copy(w)); StringBuilder seen = new StringBuilder();
+            for (int k = 0; k < 30; k++) { char c = "abc".charAt(ri(0, 2)); seen.append(c); boolean e = false; for (String x : w) if (seen.toString().endsWith(x)) e = true; same(e, sc.query(c), w, seen.toString()); }
+        }
+    }
+
+    // 1079 Letter Tile Possibilities: every ordering of every subset of tiles, collected in a set
+    static void perm1079(String rest, String cur, Set<String> out) { if (!cur.isEmpty()) out.add(cur); for (int i = 0; i < rest.length(); i++) perm1079(rest.substring(0, i) + rest.substring(i + 1), cur + rest.charAt(i), out); }
+    static void p1079() { for (int t = 0; t < 150; t++) { String s = rs(ri(1, 7), "AAB" + (t % 2 == 0 ? "C" : "")); Set<String> all = new HashSet<>(); perm1079(s, "", all); same((long) all.size(), Layer3Problems.lc1079LetterTilePossibilities(s.toLowerCase()), s); } }
+
+    // 1145 Binary Tree Coloring Game: the pieces left after removing x, found by a search; the second player wins when one piece is more than half
+    static void p1145() {
+        for (int t = 0; t < 400; t++) {
+            int n = 2 * ri(0, 10) + 1; Layer2.TreeNode r = rtree(n, 0, 0); int[] k = {0}; List<Layer2.TreeNode> all = new ArrayList<>(); preorder(r, q -> { q.val = ++k[0]; all.add(q); }); int x = ri(1, n);
+            Map<Integer, List<Integer>> adj = new HashMap<>(); for (Layer2.TreeNode q : all) { adj.computeIfAbsent(q.val, z -> new ArrayList<>()); for (Layer2.TreeNode c : new Layer2.TreeNode[]{q.left, q.right}) if (c != null) { adj.get(q.val).add(c.val); adj.computeIfAbsent(c.val, z -> new ArrayList<>()).add(q.val); } }
+            int best = 0; Set<Integer> seen = new HashSet<>(); seen.add(x);
+            for (int s : adj.get(x)) { if (seen.contains(s)) continue; int size = 0; ArrayDeque<Integer> q = new ArrayDeque<>(); q.add(s); seen.add(s); while (!q.isEmpty()) { int u = q.poll(); size++; for (int v : adj.get(u)) if (seen.add(v)) q.add(v); } best = Math.max(best, size); }
+            same(best * 2 > n, Layer3Problems.lc1145BinaryTreeColoringGame(copyTree(r), n, x), levels(r), n, x);
+        }
+    }
+
+    // 1267 Count Servers that Communicate: for each server, look along its row and column
+    static void p1267() { for (int t = 0; t < 400; t++) { int R = ri(1, 8), C = ri(1, 8); int[][] g = grid(R, C, 0, ri(0, 3) == 0 ? 1 : 0); for (int i = 0; i < R; i++) for (int j = 0; j < C; j++) if (ri(0, 3) == 0) g[i][j] = 1; int e = 0; for (int i = 0; i < R; i++) for (int j = 0; j < C; j++) if (g[i][j] == 1) { boolean ok = false; for (int q = 0; q < R; q++) if (q != i && g[q][j] == 1) ok = true; for (int q = 0; q < C; q++) if (q != j && g[i][q] == 1) ok = true; if (ok) e++; } same(e, Layer3Problems.lc1267CountServersThatCommunicate(copy(g)), g); } }
+
+    // 1315 Sum of Nodes with Even-Valued Grandparent: carry the parent and grandparent values down
+    static long gp1315(Layer2.TreeNode t, int p, int g) { if (t == null) return 0; return (g % 2 == 0 && g >= 0 ? t.val : 0) + gp1315(t.left, t.val, p) + gp1315(t.right, t.val, p); }
+    static void p1315() { for (int t = 0; t < 500; t++) { Layer2.TreeNode r = rtree(ri(1, 30), 1, 100); same(gp1315(r, -1, -1), Layer3Problems.lc1315SumOfNodesWithEvenValuedGrandparent(copyTree(r)), levels(r)); } }
+
+    // 1352 Product of the Last K Numbers: keep every number, multiply the last k directly
+    static void p1352() {
+        for (int t = 0; t < 200; t++) {
+            Layer3Problems.lc1352ProductOfNumbers p = new Layer3Problems.lc1352ProductOfNumbers(); List<Integer> all = new ArrayList<>();
+            for (int s = 0; s < 40; s++) { if (all.isEmpty() || rb()) { int x = ri(0, 4) == 0 ? 0 : ri(1, 3); p.add(x); all.add(x); } else { int k = ri(1, Math.min(all.size(), 12)); long e = 1; for (int i = all.size() - k; i < all.size(); i++) e *= all.get(i); same(e, p.getProduct(k), all, k); } }
+        }
+    }
+
+    // 1370 Increasing Decreasing String: follow the steps literally with a list of the letters left
+    static void p1370() {
+        for (int t = 0; t < 400; t++) {
+            String s = rs(ri(1, 20), "abcz"); List<Character> left = new ArrayList<>(); for (char c : s.toCharArray()) left.add(c); StringBuilder e = new StringBuilder();
+            while (!left.isEmpty()) {
+                char last = 0; while (true) { Character pick = null; for (char c : left) if (c > last && (pick == null || c < pick)) pick = c; if (pick == null) break; e.append(pick); left.remove(pick); last = pick; }
+                last = Character.MAX_VALUE; while (true) { Character pick = null; for (char c : left) if (c < last && (pick == null || c > pick)) pick = c; if (pick == null) break; e.append(pick); left.remove(pick); last = pick; }
+            }
+            same(e.toString(), Layer3Problems.lc1370IncreasingDecreasingString(s), s);
+        }
+    }
+
+    // 1379 Find a Corresponding Node of a Binary Tree in a Clone of That Tree: record the left/right path to the target and follow it in the clone
+    static boolean path1379(Layer2.TreeNode t, Layer2.TreeNode target, StringBuilder p) { if (t == null) return false; if (t == target) return true; p.append('L'); if (path1379(t.left, target, p)) return true; p.setLength(p.length() - 1); p.append('R'); if (path1379(t.right, target, p)) return true; p.setLength(p.length() - 1); return false; }
+    static void p1379() {
+        for (int t = 0; t < 400; t++) {
+            Layer2.TreeNode r = rtree(ri(1, 25), 0, 2); List<Layer2.TreeNode> all = new ArrayList<>(); preorder(r, all::add); Layer2.TreeNode target = all.get(ri(0, all.size() - 1)), c = copyTree(r);
+            StringBuilder p = new StringBuilder(); path1379(r, target, p); Layer2.TreeNode e = c; for (char ch : p.toString().toCharArray()) e = ch == 'L' ? e.left : e.right;
+            check(Layer3Problems.lc1379FindACorrespondingNodeOfABinaryTreeInACloneOfThatTree(r, c, target) == e, "tree", levels(r), "path", p.toString());
+        }
+    }
+
+    // 1410 HTML Entity Parser: one left-to-right pass with a regular expression
+    static void p1410() {
+        String[] parts = {"&quot;", "&apos;", "&amp;", "&gt;", "&lt;", "&frasl;", "&", ";", "x", " ", "&amp", "gt;", "&ampgt;"};
+        for (int t = 0; t < 500; t++) {
+            StringBuilder sb = new StringBuilder(); for (int k = ri(1, 8); k > 0; k--) sb.append(parts[ri(0, parts.length - 1)]); String s = sb.toString();
+            java.util.regex.Matcher m = java.util.regex.Pattern.compile("&(quot|apos|amp|gt|lt|frasl);").matcher(s); StringBuffer e = new StringBuffer();
+            while (m.find()) { String g = m.group(1); String rep = g.equals("quot") ? "\"" : g.equals("apos") ? "'" : g.equals("amp") ? "&" : g.equals("gt") ? ">" : g.equals("lt") ? "<" : "/"; m.appendReplacement(e, java.util.regex.Matcher.quoteReplacement(rep)); }
+            m.appendTail(e);
+            same(e.toString(), Layer3Problems.lc1410HtmlEntityParser(s), s);
+        }
+    }
+
     // ==== END PROBLEMS
 }

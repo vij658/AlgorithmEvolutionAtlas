@@ -1,0 +1,44 @@
+<!-- V1 · 2026-12-21 21:15 CST -->
+# B-resource-pool · Pool of reusable resources
+
+Layer 1 · level 3 · lenses: cost, perf · keep or derive: DERIVE
+
+## The pressure
+
+A service makes 3,000 database queries a second. If each query opens a fresh connection and throws it away, the database spends its time shaking hands instead of answering. Seats, phone numbers, parking spaces and memory blocks have the same shape: there is a fixed set, and each one must be handed out, used and given back. Kept in a record store (B-record-store), the question is how many the set must hold.
+
+## The block
+
+**Picture.** A rack of numbered keys at a front desk. A guest takes the lowest free key and hangs it back when leaving. An empty rack means the next guest waits or is turned away.
+
+**Rule.**
+- items held at once = rate × holding time (Q03): 3,000 a second × 0.02 s = 60 connections
+- size the pool for the peak rate and the slow holding time, then add a margin
+- hand out from a free list or a min-heap of free ids (LC-1845, LC-0379); a returned item goes back on it
+- the count of rooms needed for a list of meetings is the largest number that overlap at one moment (LC-0253)
+
+**Cost.** Idle items still cost money or memory, and every item has a state that must be reset before the next user gets it. The pool is DERIVE: its size follows from Q03 in one line.
+
+**Breaks when.** The holding time grows. If a slow dependency stretches each query from 0.02 s to 0.5 s, the same 3,000 a second needs 1,500 connections; a pool of 60 is empty within a moment and every caller waits. Or an item is never given back: the pool shrinks by one each time until nothing is left.
+
+**Unlocks.** Nothing stands on it in the tree yet; LC-0253, LC-0379, LC-1603, LC-1845 and LC-2502 stand on it.
+
+## Logic, Fact and Story
+
+**Logic** (holds on any cloud, whatever the vendor). A pool turns an unbounded demand into a bounded one; Little's law says where the bound must sit.
+
+**Fact** (AWS, dated). none yet.
+
+**Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
+
+## On AWS
+
+Pointers only: Amazon RDS Proxy (a shared pool of database connections in front of a database) and Elastic IP addresses (a small set of addresses handed out to instances).
+
+## In numbers
+
+DR-032: connections = rate × ms ÷ 1,000 = 3,000 × 20 ÷ 1,000 = 60.
+
+## Referee
+
+Q03Little checks on random traces, by two routes, that the average number inside equals the arrival rate times the average time inside; that is the sizing rule above.

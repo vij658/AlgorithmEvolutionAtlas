@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 21:38 CST -->
+<!-- V2 · 2026-12-21 21:59 CST -->
 # B-inverted-index · Inverted index
 
 Layer 3 · level 4 · lenses: perf · keep or derive: KEEP
@@ -29,7 +29,7 @@ A search engine (DS-049) holds a billion documents of about 10 KB each: 10 TB of
 
 **Fact** (AWS, dated). none yet.
 
-**Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
+**Story** `[label: documented]` `[src: src-brin-page-1998]`. In 1998 Brin and Page described the Google prototype at Stanford: the indexer turned pages into word hits held in barrels, and a sorter regrouped each barrel by word id, turning the forward index into an inverted one (F606). A query fetched each word's list of documents and scanned for the documents holding them all (F607).
 
 ## On AWS
 

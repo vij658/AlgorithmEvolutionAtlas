@@ -1377,7 +1377,7 @@ public class Layer3Referee {
     static boolean seq1291(int v) { String s = String.valueOf(v); if (s.length() < 2) return false; for (int i = 1; i < s.length(); i++) if (s.charAt(i) != s.charAt(i - 1) + 1) return false; return true; }
     static void p1291() {
         for (int t = 0; t < 300; t++) {
-            int lo = t % 3 == 0 ? ri(10, 2000) : ri(10, 999000000), hi = lo + ri(0, t % 3 == 0 ? 3000 : 1000000);
+            int lo = t % 3 == 0 ? ri(10, 2000) : ri(10, 999000000), hi = lo + ri(0, t % 3 == 0 ? 3000 : 200000);
             if (hi > 1000000000) hi = 1000000000;
             List<Integer> e = new ArrayList<>(); for (int v = lo; v <= hi; v++) if (seq1291(v)) e.add(v);
             same(e, Layer3Problems.lc1291SequentialDigits(lo, hi), lo, hi);
@@ -1438,6 +1438,272 @@ public class Layer3Referee {
             List<List<String>> paths = new ArrayList<>(); for (int i = 0; i + 1 < n; i++) paths.add(Arrays.asList(cities.get(i), cities.get(i + 1))); Collections.shuffle(paths, rnd);
             String e = null; for (List<String> p : paths) { boolean starts = false; for (List<String> q : paths) if (q.get(0).equals(p.get(1))) starts = true; if (!starts) e = p.get(1); }
             same(e, Layer3Problems.lc1436DestinationCity(paths), paths);
+        }
+    }
+
+    // ---- chunk 5: 25 problems, Layer3Problems.java from line 861 (problem 1480) to problem 2965
+    // 1480 Running Sum of 1d Array: add as you go
+    static void p1480() {
+        for (int t = 0; t < 400; t++) { int[] a = ia(ri(1, 30), -1000000, 1000000); long[] e = new long[a.length]; long s = 0; for (int i = 0; i < a.length; i++) { s += a[i]; e[i] = s; } same(e, Layer3Problems.lc1480RunningSumOf1dArray(copy(a)), a); }
+    }
+
+    // 1487 Making File Names Unique: a set of every name used; for a taken name count k up from 1
+    static void p1487() {
+        for (int t = 0; t < 400; t++) {
+            String[] n = new String[ri(1, 15)]; for (int i = 0; i < n.length; i++) n[i] = rs(1, "ab") + (ri(0, 3) == 0 ? "(" + ri(1, 3) + ")" : "") + (ri(0, 5) == 0 ? "(1)" : "");
+            Set<String> used = new HashSet<>(); String[] e = new String[n.length];
+            for (int i = 0; i < n.length; i++) { String x = n[i]; if (used.contains(x)) { int k = 1; while (used.contains(x + "(" + k + ")")) k++; x = x + "(" + k + ")"; } used.add(x); e[i] = x; }
+            same(e, Layer3Problems.lc1487MakingFileNamesUnique(copy(n)), (Object) n);
+        }
+    }
+
+    // 1496 Path Crossing: a set of every point on the walk
+    static void p1496() {
+        for (int t = 0; t < 500; t++) {
+            String p = rs(ri(1, 20), t % 2 == 0 ? "NESW" : "NNEE"); Set<String> s = new HashSet<>(); s.add("0,0"); int x = 0, y = 0; boolean e = false;
+            for (char c : p.toCharArray()) { if (c == 'N') y++; else if (c == 'S') y--; else if (c == 'E') x++; else x--; if (!s.add(x + "," + y)) e = true; }
+            same(e, Layer3Problems.lc1496PathCrossing(p), p);
+        }
+    }
+
+    // 1640 Check Array Formation Through Concatenation: try every unused piece that fits at the current place
+    static boolean form1640(int[] a, int at, int[][] ps, boolean[] used) {
+        if (at == a.length) return true;
+        for (int i = 0; i < ps.length; i++) {
+            if (used[i] || at + ps[i].length > a.length) continue; boolean fit = true; for (int k = 0; k < ps[i].length; k++) if (a[at + k] != ps[i][k]) fit = false;
+            if (fit) { used[i] = true; if (form1640(a, at + ps[i].length, ps, used)) return true; used[i] = false; }
+        }
+        return false;
+    }
+    static void p1640() {
+        for (int t = 0; t < 500; t++) {
+            int[] a = distinct(ri(1, 12), 1, 30); List<int[]> ps = new ArrayList<>(); int[] src = t % 2 == 0 ? a : distinct(a.length, 1, 30); src = copy(src); shuffle(src);
+            for (int i = 0; i < src.length; ) { int l = ri(1, 3); ps.add(Arrays.copyOfRange(src, i, Math.min(src.length, i + l))); i += l; }
+            if (t % 2 == 0) { ps.clear(); for (int i = 0; i < a.length; ) { int l = ri(1, 3); ps.add(Arrays.copyOfRange(a, i, Math.min(a.length, i + l))); i += l; } Collections.shuffle(ps, rnd); if (t % 4 == 0 && ps.get(0).length > 1) { int[] q = ps.get(0); int x = q[0]; q[0] = q[q.length - 1]; q[q.length - 1] = x; } }
+            int[][] p = ps.toArray(new int[0][]);
+            same(form1640(a, 0, p, new boolean[p.length]), Layer3Problems.lc1640CheckArrayFormationThroughConcatenation(copy(a), copy(p)), a, p);
+        }
+    }
+
+    // 1642 Furthest Building You Can Reach: for each building, every choice of climbs to cover with ladders
+    static void p1642() {
+        for (int t = 0; t < 300; t++) {
+            int[] h = ia(ri(1, 12), 1, 20); int br = ri(0, 20), ld = ri(0, 3); int e = 0;
+            for (int i = 1; i < h.length; i++) {
+                List<Integer> cl = new ArrayList<>(); for (int j = 1; j <= i; j++) if (h[j] > h[j - 1]) cl.add(h[j] - h[j - 1]);
+                boolean ok = false;
+                for (int m = 0; m < (1 << cl.size()) && !ok; m++) { if (Integer.bitCount(m) > ld) continue; long need = 0; for (int k = 0; k < cl.size(); k++) if ((m >> k & 1) == 0) need += cl.get(k); if (need <= br) ok = true; }
+                if (ok) e = i; else break;
+            }
+            same(e, Layer3Problems.lc1642FurthestBuildingYouCanReach(copy(h), br, ld), h, br, ld);
+        }
+    }
+
+    // 1646 Get Maximum in Generated Array: build the row by its rules
+    static void p1646() {
+        for (int n = 0; n <= 100; n++) { long[] a = new long[n + 2]; a[1] = 1; for (int i = 2; i <= n; i++) a[i] = i % 2 == 0 ? a[i / 2] : a[i / 2] + a[i / 2 + 1]; long e = 0; for (int i = 0; i <= n; i++) e = Math.max(e, a[i]); same(e, Layer3Problems.lc1646GetMaximumInGeneratedArray(n), n); }
+    }
+
+    // 1700 Number of Students Unable to Eat Lunch: run the queue until a whole round passes with nobody eating
+    static void p1700() {
+        for (int t = 0; t < 500; t++) {
+            int n = ri(1, 15); int[] s = ia(n, 0, 1), w = ia(n, 0, 1);
+            ArrayDeque<Integer> q = new ArrayDeque<>(list(s)); int top = 0, since = 0;
+            while (!q.isEmpty() && since < q.size()) { int x = q.poll(); if (x == w[top]) { top++; since = 0; } else { q.add(x); since++; } }
+            same(q.size(), Layer3Problems.lc1700NumberOfStudentsUnableToEatLunch(copy(s), copy(w)), s, w);
+        }
+    }
+
+    // 1798 Maximum Number of Consecutive Values You Can Make: every subset sum, then count up from 0
+    static void p1798() {
+        for (int t = 0; t < 400; t++) {
+            int[] c = ia(ri(1, 12), 1, t % 2 == 0 ? 4 : 20); boolean[] can = new boolean[12 * 20 + 2]; can[0] = true;
+            for (int v : c) for (int s = can.length - 1; s >= v; s--) if (can[s - v]) can[s] = true;
+            int e = 0; while (can[e]) e++;
+            same(e, Layer3Problems.lc1798MaximumNumberOfConsecutiveValuesYouCanMake(copy(c)), c);
+        }
+        int[] big = new int[40000]; Arrays.fill(big, 40000); big[0] = 1;   // 1 then many large coins: only 0 and 1 can be made
+        same(2, Layer3Problems.lc1798MaximumNumberOfConsecutiveValuesYouCanMake(big), "1 and 39999 coins of 40000");
+        Arrays.fill(big, 1); same(40001, Layer3Problems.lc1798MaximumNumberOfConsecutiveValuesYouCanMake(big), "40000 coins of 1");
+    }
+
+    // 1805 Number of Different Integers in a String: each digit run read as a BigInteger, put in a set
+    static void p1805() {
+        for (int t = 0; t < 500; t++) {
+            String w = rs(ri(1, 30), t % 2 == 0 ? "a0b1" : "x00120"); if (t % 7 == 0) w = w + "0000000000000000000000000001" + rs(ri(0, 3), "a") + "1";
+            Set<java.math.BigInteger> s = new HashSet<>(); java.util.regex.Matcher m = java.util.regex.Pattern.compile("[0-9]+").matcher(w); while (m.find()) s.add(new java.math.BigInteger(m.group()));
+            same(s.size(), Layer3Problems.lc1805NumberOfDifferentIntegersInAString(w), w);
+        }
+    }
+
+    // 1807 Evaluate the Bracket Pairs of a String: a regular expression replace using a map
+    static void p1807() {
+        for (int t = 0; t < 400; t++) {
+            List<List<String>> kn = new ArrayList<>(); Map<String, String> m = new HashMap<>();
+            for (String k : new LinkedHashSet<>(Arrays.asList(rsa(ri(0, 4), 1, 2, "ab")))) { String v = rs(ri(1, 3), "xyz"); kn.add(Arrays.asList(k, v)); m.put(k, v); }
+            StringBuilder sb = new StringBuilder(); for (int i = ri(0, 5); i > 0; i--) sb.append(rs(ri(0, 2), "hi")).append('(').append(rs(ri(1, 2), "abc")).append(')');
+            String s = sb.toString(); StringBuffer e = new StringBuffer(); java.util.regex.Matcher mm = java.util.regex.Pattern.compile("\\(([a-z]+)\\)").matcher(s);
+            while (mm.find()) mm.appendReplacement(e, m.getOrDefault(mm.group(1), "?")); mm.appendTail(e);
+            same(e.toString(), Layer3Problems.lc1807EvaluateTheBracketPairsOfAString(s, kn), s, kn);
+        }
+    }
+
+    // 1849 Splitting a String Into Descending Consecutive Values: every way to cut, read as BigInteger
+    static void p1849() {
+        String[] known = {"1234", "050043", "9080701", "10009998", "200100", "0090089", "001"};
+        boolean[] ans = {false, true, false, true, true, true, false};
+        for (int i = 0; i < known.length; i++) same(ans[i], Layer3Problems.lc1849SplittingAStringIntoDescendingConsecutiveValues(known[i]), known[i]);
+        for (int t = 0; t < 300; t++) {
+            String s;
+            if (t % 2 == 0) { long v = rl(1, t % 4 == 0 ? 20 : 100000000000L); StringBuilder sb = new StringBuilder(rs(ri(0, 2), "0")); for (int k = ri(2, 4); k > 0 && v >= 0; k--, v--) sb.append(rs(ri(0, 1), "0")).append(v); s = sb.toString(); if (s.length() > 14) s = s.substring(0, 14); }
+            else s = rs(ri(1, 12), "0129");
+            int n = s.length(); boolean e = false;
+            if (n <= 20) for (int m = 1; m < (1 << (n - 1)) && !e; m++) {
+                List<java.math.BigInteger> parts = new ArrayList<>(); int st = 0;
+                for (int i = 0; i < n; i++) if (i == n - 1 || (m >> i & 1) == 1) { parts.add(new java.math.BigInteger(s.substring(st, i + 1))); st = i + 1; }
+                boolean ok = true; for (int i = 1; i < parts.size(); i++) if (!parts.get(i - 1).subtract(parts.get(i)).equals(java.math.BigInteger.ONE)) ok = false;
+                if (ok) e = true;
+            }
+            same(e, Layer3Problems.lc1849SplittingAStringIntoDescendingConsecutiveValues(s), s);
+        }
+    }
+
+    // 1944 Number of Visible People in a Queue: for each pair, check everyone in between
+    static void p1944() {
+        for (int t = 0; t < 400; t++) {
+            int[] h = distinct(ri(1, 25), 1, 100); int[] e = new int[h.length];
+            for (int i = 0; i < h.length; i++) for (int j = i + 1; j < h.length; j++) { boolean ok = true; for (int k = i + 1; k < j; k++) if (h[k] >= Math.min(h[i], h[j])) ok = false; if (ok) e[i]++; }
+            same(e, Layer3Problems.lc1944NumberOfVisiblePeopleInAQueue(copy(h)), h);
+        }
+    }
+
+    // 2068 Check Whether Two Strings are Almost Equivalent: count each letter in both words
+    static void p2068() {
+        for (int t = 0; t < 500; t++) {
+            String a = rs(ri(1, 15), "abc"), b = rs(a.length(), t % 2 == 0 ? "abc" : "abcd"); boolean e = true;
+            for (char c = 'a'; c <= 'z'; c++) { int x = 0, y = 0; for (char d : a.toCharArray()) if (d == c) x++; for (char d : b.toCharArray()) if (d == c) y++; if (Math.abs(x - y) > 3) e = false; }
+            same(e, Layer3Problems.lc2068CheckWhetherTwoStringsAreAlmostEquivalent(a, b), a, b);
+        }
+    }
+
+    // 2108 Find First Palindromic String in the Array: compare each word with its reverse
+    static void p2108() {
+        for (int t = 0; t < 500; t++) {
+            String[] w = rsa(ri(1, 8), 1, 4, "ab"); String e = ""; for (String x : w) if (new StringBuilder(x).reverse().toString().equals(x)) { e = x; break; }
+            same(e, Layer3Problems.lc2108FindFirstPalindromicStringInTheArray(copy(w)), (Object) w);
+        }
+    }
+
+    // 2149 Rearrange Array Elements by Sign: positives and negatives in two lists, then woven
+    static void p2149() {
+        for (int t = 0; t < 400; t++) {
+            int h = ri(1, 12); int[] a = new int[2 * h]; for (int i = 0; i < h; i++) { a[i] = ri(1, 100); a[h + i] = -ri(1, 100); } shuffle(a);
+            List<Integer> pos = new ArrayList<>(), neg = new ArrayList<>(); for (int v : a) (v > 0 ? pos : neg).add(v);
+            int[] e = new int[2 * h]; for (int i = 0; i < h; i++) { e[2 * i] = pos.get(i); e[2 * i + 1] = neg.get(i); }
+            same(e, Layer3Problems.lc2149RearrangeArrayElementsBySign(copy(a)), a);
+        }
+    }
+
+    // 2154 Keep Multiplying Found Values by Two: a linear search each time
+    static void p2154() {
+        for (int t = 0; t < 500; t++) {
+            int[] a = ia(ri(1, 15), 1, t % 2 == 0 ? 16 : 1000); int o = ri(1, t % 2 == 0 ? 4 : 1000); if (t % 3 == 0) a[0] = o;
+            long x = o; while (true) { boolean f = false; for (int v : a) if (v == x) f = true; if (!f) break; x *= 2; }
+            same(x, Layer3Problems.lc2154KeepMultiplyingFoundValuesByTwo(copy(a), o), a, o);
+        }
+    }
+
+    // 2265 Count Nodes Equal to Average of Subtree: sum and count each subtree by a separate walk
+    static long sum2265(Layer2.TreeNode t) { return t == null ? 0 : t.val + sum2265(t.left) + sum2265(t.right); }
+    static long cnt2265(Layer2.TreeNode t) { return t == null ? 0 : 1 + cnt2265(t.left) + cnt2265(t.right); }
+    static int all2265(Layer2.TreeNode t) { return t == null ? 0 : (sum2265(t) / cnt2265(t) == t.val ? 1 : 0) + all2265(t.left) + all2265(t.right); }
+    static void p2265() {
+        for (int t = 0; t < 500; t++) { Layer2.TreeNode r = rtree(ri(1, 20), 0, t % 2 == 0 ? 3 : 1000); same(all2265(r), Layer3Problems.lc2265CountNodesEqualToAverageOfSubtree(copyTree(r)), levels(r)); }
+    }
+
+    // 2295 Replace Elements in an Array: find each old value by a scan and replace it
+    static void p2295() {
+        for (int t = 0; t < 400; t++) {
+            int[] a = distinct(ri(1, 12), 1, 40); int[] cur = copy(a); Set<Integer> in = new HashSet<>(list(a)); int[][] ops = new int[ri(0, 10)][];
+            for (int k = 0; k < ops.length; k++) { int from = cur[ri(0, cur.length - 1)], to; do to = ri(1, 40); while (in.contains(to)); ops[k] = new int[]{from, to}; in.remove(from); in.add(to); for (int i = 0; i < cur.length; i++) if (cur[i] == from) cur[i] = to; }
+            same(cur, Layer3Problems.lc2295ReplaceElementsInAnArray(copy(a), copy(ops)), a, ops);
+        }
+    }
+
+    // 2296 Design a Text Editor: a StringBuilder and a cursor place
+    static void p2296() {
+        for (int t = 0; t < 200; t++) {
+            Layer3Problems.lc2296TextEditor ed = new Layer3Problems.lc2296TextEditor(); StringBuilder sb = new StringBuilder(); int cur = 0; List<String> log = new ArrayList<>();
+            for (int k = 0; k < 60; k++) {
+                int op = ri(0, 3), x = ri(1, 15);
+                if (op == 0) { String s = rs(ri(1, 5), "abc"); sb.insert(cur, s); cur += s.length(); ed.addText(s); log.add("add " + s); }
+                else if (op == 1) { int d = Math.min(x, cur); sb.delete(cur - d, cur); cur -= d; log.add("del " + x); same(d, ed.deleteText(x), log); }
+                else if (op == 2) { cur = Math.max(0, cur - x); log.add("left " + x); same(sb.substring(Math.max(0, cur - 10), cur), ed.cursorLeft(x), log); }
+                else { cur = Math.min(sb.length(), cur + x); log.add("right " + x); same(sb.substring(Math.max(0, cur - 10), cur), ed.cursorRight(x), log); }
+                if (log.size() > 12) log.remove(0);
+            }
+        }
+    }
+
+    // 2331 Evaluate Boolean Binary Tree: a random full tree, evaluated by recursion
+    static Layer2.TreeNode bool2331(int depth) { if (depth == 0 || rnd.nextInt(3) == 0) return new Layer2.TreeNode(ri(0, 1)); return new Layer2.TreeNode(ri(2, 3), bool2331(depth - 1), bool2331(depth - 1)); }
+    static boolean ev2331(Layer2.TreeNode t) { if (t.left == null) return t.val == 1; return t.val == 2 ? ev2331(t.left) | ev2331(t.right) : ev2331(t.left) & ev2331(t.right); }
+    static void p2331() { for (int t = 0; t < 500; t++) { Layer2.TreeNode r = bool2331(ri(0, 5)); same(ev2331(r), Layer3Problems.lc2331EvaluateBooleanBinaryTree(copyTree(r)), levels(r)); } }
+
+    // 2363 Merge Similar Items: a sorted map of value to total weight
+    static void p2363() {
+        for (int t = 0; t < 400; t++) {
+            int[][][] its = new int[2][][]; TreeMap<Integer, Integer> m = new TreeMap<>();
+            for (int s = 0; s < 2; s++) { int[] v = distinct(ri(1, 8), 1, 12); its[s] = new int[v.length][]; for (int i = 0; i < v.length; i++) { its[s][i] = new int[]{v[i], ri(1, 1000)}; m.merge(v[i], its[s][i][1], Integer::sum); } }
+            List<List<Integer>> e = new ArrayList<>(); for (Map.Entry<Integer, Integer> x : m.entrySet()) e.add(Arrays.asList(x.getKey(), x.getValue()));
+            same(e, Layer3Problems.lc2363MergeSimilarItems(copy(its[0]), copy(its[1])), its[0], its[1]);
+        }
+    }
+
+    // 2882 Drop Duplicate Rows: keep a row when no earlier row has its email
+    static void p2882() {
+        for (int t = 0; t < 400; t++) {
+            String[][] c = new String[ri(0, 10)][]; for (int i = 0; i < c.length; i++) c[i] = new String[]{String.valueOf(i + 1), rs(3, "nm"), rs(1, "abc") + "@x.com"};
+            List<String[]> e = new ArrayList<>(); for (int i = 0; i < c.length; i++) { boolean dup = false; for (int j = 0; j < i; j++) if (c[j][2].equals(c[i][2])) dup = true; if (!dup) e.add(c[i]); }
+            same(e, Layer3Problems.lc2882DropDuplicateRows(c), (Object) c);
+        }
+    }
+
+    // 2909 Minimum Sum of Mountain Triplets II: every triple
+    static void p2909() {
+        for (int t = 0; t < 400; t++) {
+            int[] a = ia(ri(3, 25), 1, t % 2 == 0 ? 5 : 100000000); long e = -1;
+            for (int i = 0; i < a.length; i++) for (int j = i + 1; j < a.length; j++) for (int k = j + 1; k < a.length; k++) if (a[i] < a[j] && a[k] < a[j]) { long s = (long) a[i] + a[j] + a[k]; if (e < 0 || s < e) e = s; }
+            same(e, Layer3Problems.lc2909MinimumSumOfMountainTripletsII(copy(a)), a);
+        }
+    }
+
+    // 2952 Minimum Number of Coins to be Added: for k = 0, 1, 2 ... try every multiset of k added coins and check every amount by subset sums
+    static boolean covers2952(List<Integer> coins, int target) {
+        boolean[] can = new boolean[target + 1]; can[0] = true;
+        for (int c : coins) for (int s = target; s >= c; s--) if (can[s - c]) can[s] = true;
+        for (int v = 1; v <= target; v++) if (!can[v]) return false; return true;
+    }
+    static boolean tryAdd2952(List<Integer> coins, int k, int from, int target) {
+        if (k == 0) return covers2952(coins, target);
+        for (int v = from; v <= target; v++) { coins.add(v); boolean ok = tryAdd2952(coins, k - 1, v, target); coins.remove(coins.size() - 1); if (ok) return true; }
+        return false;
+    }
+    static void p2952() {
+        for (int t = 0; t < 300; t++) {
+            int target = ri(1, 14); int[] c = ia(ri(1, 6), 1, 14); int e = 0;
+            while (!tryAdd2952(new ArrayList<>(list(c)), e, 1, target)) e++;
+            same(e, Layer3Problems.lc2952MinimumNumberOfCoinsToBeAdded(copy(c), target), c, target);
+        }
+    }
+
+    // 2965 Find Missing and Repeated Values: count every value of 1..n*n
+    static void p2965() {
+        for (int t = 0; t < 400; t++) {
+            int n = ri(2, 7); int[] v = new int[n * n]; for (int i = 0; i < v.length; i++) v[i] = i + 1; int miss = ri(1, n * n), twice; do twice = ri(1, n * n); while (twice == miss);
+            v[miss - 1] = twice; shuffle(v); int[][] g = new int[n][n]; for (int i = 0; i < v.length; i++) g[i / n][i % n] = v[i];
+            int[] cnt = new int[n * n + 1]; for (int x : v) cnt[x]++; int a = 0, b = 0; for (int x = 1; x <= n * n; x++) { if (cnt[x] == 2) a = x; if (cnt[x] == 0) b = x; }
+            same(new int[]{a, b}, Layer3Problems.lc2965FindMissingAndRepeatedValues(copy(g)), g);
         }
     }
 

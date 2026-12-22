@@ -6033,5 +6033,148 @@ public class Layer3Referee {
     // 2130 Maximum Twin Sum of a Linked List: pair the values from both ends
     static void p2130() { for (int t = 0; t < 300; t++) { int[] a = ia(2 * ri(1, 7), 1, 100); long e = 0; for (int i = 0; i < a.length / 2; i++) e = Math.max(e, a[i] + a[a.length - 1 - i]); same(e, Layer3Problems.lc2130MaximumTwinSumOfALinkedList(node(a)), a); } }
 
+    // ---- chunk 28: 25 problems, Layer3Problems.java from line 9719 (problem 2145) to problem 2434
+    // 2145 Count the Hidden Sequences: try every first value and walk the row
+    static void p2145() { for (int t = 0; t < 300; t++) { int[] d = ia(ri(1, 8), -4, 4); int lo = ri(-10, 5), hi = lo + ri(0, 15); long e = 0; for (int s = lo; s <= hi; s++) { long x = s; boolean ok = true; for (int v : d) { x += v; if (x < lo || x > hi) ok = false; } if (ok) e++; } same(e, Layer3Problems.lc2145CountTheHiddenSequences(copy(d), lo, hi), d, lo, hi); } }
+
+    // 2157 Groups of Strings: link every pair of words by the three rules on letter sets, then search
+    static void p2157() {
+        for (int t = 0; t < 200; t++) {
+            String[] w = new String[ri(1, 8)]; for (int i = 0; i < w.length; i++) { List<Character> l = new ArrayList<>(Arrays.asList('a', 'b', 'c', 'd', 'e')); Collections.shuffle(l, rnd); StringBuilder b = new StringBuilder(); for (int k = 0; k < ri(1, 3); k++) b.append(l.get(k)); w[i] = b.toString(); }
+            int n = w.length; int[] m = new int[n]; for (int i = 0; i < n; i++) for (char c : w[i].toCharArray()) m[i] |= 1 << (c - 'a');
+            int[] comp = new int[n]; Arrays.fill(comp, -1); int groups = 0, largest = 0;
+            for (int s = 0; s < n; s++) if (comp[s] < 0) { groups++; int size = 0; ArrayDeque<Integer> q = new ArrayDeque<>(); q.add(s); comp[s] = s; while (!q.isEmpty()) { int u = q.poll(); size++; for (int v = 0; v < n; v++) if (comp[v] < 0) { int x = m[u] ^ m[v]; boolean link = Integer.bitCount(x) == 1 || (Integer.bitCount(m[u]) == Integer.bitCount(m[v]) && Integer.bitCount(x) <= 2); if (link) { comp[v] = s; q.add(v); } } } largest = Math.max(largest, size); }
+            same(new int[]{groups, largest}, Layer3Problems.lc2157GroupsOfStrings(w.clone()), w);
+        }
+    }
+
+    // 2163 Minimum Difference in Sums After Removal of Elements: every choice of n values to remove
+    static void p2163() { for (int t = 0; t < 200; t++) { int n = ri(1, 3); int[] a = ia(3 * n, 1, 20); long e = Long.MAX_VALUE; for (int m = 0; m < (1 << (3 * n)); m++) { if (Integer.bitCount(m) != n) continue; List<Integer> k = new ArrayList<>(); for (int i = 0; i < 3 * n; i++) if ((m >> i & 1) == 0) k.add(a[i]); long s1 = 0, s2 = 0; for (int i = 0; i < n; i++) { s1 += k.get(i); s2 += k.get(n + i); } e = Math.min(e, s1 - s2); } same(e, Layer3Problems.lc2163MinimumDifferenceInSumsAfterRemovalOfElements(copy(a)), a); } }
+
+    // 2196 Create Binary Tree From Descriptions: describe a random tree in shuffled triples and expect the same tree back
+    static void p2196() {
+        for (int t = 0; t < 300; t++) {
+            int n = ri(2, 12); int[] vals = distinct(n, 1, 100); Layer2.TreeNode[] nd = new Layer2.TreeNode[n]; for (int i = 0; i < n; i++) nd[i] = new Layer2.TreeNode(vals[i]); List<int[]> desc = new ArrayList<>();
+            for (int i = 1; i < n; i++) { while (true) { int p = ri(0, i - 1); boolean left = rb(); if (left && nd[p].left == null) { nd[p].left = nd[i]; desc.add(new int[]{vals[p], vals[i], 1}); break; } if (!left && nd[p].right == null) { nd[p].right = nd[i]; desc.add(new int[]{vals[p], vals[i], 0}); break; } } }
+            Collections.shuffle(desc, rnd); int[][] d = desc.toArray(new int[0][]);
+            same(levels(nd[0]), levels(Layer3Problems.lc2196CreateBinaryTreeFromDescriptions(copy(d))), d);
+        }
+    }
+
+    // 2222 Number of Ways to Select Buildings: every triple
+    static void p2222() { for (int t = 0; t < 300; t++) { String s = rs(ri(3, 16), "01"); long e = 0; int n = s.length(); for (int i = 0; i < n; i++) for (int j = i + 1; j < n; j++) for (int k = j + 1; k < n; k++) if (s.charAt(i) != s.charAt(j) && s.charAt(j) != s.charAt(k)) e++; same(e, Layer3Problems.lc2222NumberOfWaysToSelectBuildings(s), s); } }
+
+    // 2234 Maximum Total Beauty of the Gardens: every way to hand out at most the new flowers
+    static long beauty2234(int[] a, int i, long left, int target, int full, int partial) {
+        if (i == a.length) { long fullCnt = 0, mn = Long.MAX_VALUE; for (int x : a) if (x >= target) fullCnt++; else mn = Math.min(mn, x); return fullCnt * full + (mn == Long.MAX_VALUE ? 0 : mn * partial); }
+        long b = 0; for (int add = 0; add <= left; add++) { a[i] += add; b = Math.max(b, beauty2234(a, i + 1, left - add, target, full, partial)); a[i] -= add; } return b;
+    }
+    static void p2234() { for (int t = 0; t < 300; t++) { int[] f = ia(ri(1, 4), 0, 6); int nf = ri(0, 6), target = ri(1, 6), full = ri(1, 10), partial = ri(1, 10); same(beauty2234(copy(f), 0, nf, target, full, partial), Layer3Problems.lc2234MaximumTotalBeautyOfTheGardens(copy(f), nf, target, full, partial), f, nf, target, full, partial); } }
+
+    // 2244 Minimum Rounds to Complete All Tasks: for each count, every mix of twos and threes
+    static void p2244() { for (int t = 0; t < 400; t++) { int[] a = ia(ri(1, 20), 1, 4); Map<Integer, Integer> f = new HashMap<>(); for (int x : a) f.merge(x, 1, Integer::sum); long e = 0; for (int c : f.values()) { long best = -1; for (int th = 0; 3 * th <= c; th++) if ((c - 3 * th) % 2 == 0) { long r = th + (c - 3 * th) / 2; if (best < 0 || r < best) best = r; } if (best < 0) { e = -1; break; } e += best; } same(e, Layer3Problems.lc2244MinimumRoundsToCompleteAllTasks(copy(a)), a); } }
+
+    // 2250 Count Number of Rectangles Containing Each Point: test every rectangle for every point
+    static void p2250() { for (int t = 0; t < 300; t++) { int[][] r = new int[ri(1, 10)][]; for (int i = 0; i < r.length; i++) r[i] = new int[]{ri(1, 30), ri(1, 100)}; int[][] p = new int[ri(1, 6)][]; for (int i = 0; i < p.length; i++) p[i] = new int[]{ri(1, 30), ri(1, 100)}; int[] e = new int[p.length]; for (int i = 0; i < p.length; i++) for (int[] x : r) if (p[i][0] <= x[0] && p[i][1] <= x[1]) e[i]++; same(e, Layer3Problems.lc2250CountNumberOfRectanglesContainingEachPoint(copy(r), copy(p)), r, p); } }
+
+    // 2251 Number of Flowers in Full Bloom: test every flower for every person
+    static void p2251() { for (int t = 0; t < 300; t++) { int[][] f = new int[ri(1, 10)][]; for (int i = 0; i < f.length; i++) { int s = ri(1, 20); f[i] = new int[]{s, ri(s, 25)}; } int[] p = ia(ri(1, 6), 1, 26); int[] e = new int[p.length]; for (int i = 0; i < p.length; i++) for (int[] x : f) if (x[0] <= p[i] && p[i] <= x[1]) e[i]++; same(e, Layer3Problems.lc2251NumberOfFlowersInFullBloom(copy(f), copy(p)), f, p); } }
+
+    // 2276 Count Integers in Intervals: a set of every covered number
+    static void p2276() { for (int t = 0; t < 200; t++) { Layer3Problems.lc2276CountIntervals c = new Layer3Problems.lc2276CountIntervals(); Set<Integer> s = new HashSet<>(); for (int step = 0; step < 20; step++) { if (rb()) { int l = ri(1, 40), r = ri(l, Math.min(50, l + 10)); c.add(l, r); for (int x = l; x <= r; x++) s.add(x); } else same((long) s.size(), c.count(), "count"); } } }
+
+    // 2286 Booking Concert Tickets in Groups: a plain count of taken seats per row
+    static void p2286() {
+        for (int t = 0; t < 200; t++) {
+            int n = ri(1, 5), m = ri(1, 8); Layer3Problems.lc2286BookMyShow b = new Layer3Problems.lc2286BookMyShow(n, m); int[] used = new int[n];
+            for (int step = 0; step < 20; step++) {
+                int k = ri(1, m + 2), maxRow = ri(0, n - 1);
+                if (rb()) { int[] e = new int[0]; for (int r = 0; r <= maxRow; r++) if (m - used[r] >= k) { e = new int[]{r, used[r]}; used[r] += k; break; } same(e, b.gather(k, maxRow), "gather", k, maxRow); }
+                else { long free = 0; for (int r = 0; r <= maxRow; r++) free += m - used[r]; boolean e = free >= k; if (e) { int left = k; for (int r = 0; r <= maxRow && left > 0; r++) { int take = Math.min(left, m - used[r]); used[r] += take; left -= take; } } same(e, b.scatter(k, maxRow), "scatter", k, maxRow); }
+            }
+        }
+    }
+
+    // 2287 Rearrange Characters to Make Target String: take copies one at a time until the letters run out
+    static void p2287() { for (int t = 0; t < 300; t++) { String s = rs(ri(1, 20), "abcd"), tg = rs(ri(1, 4), "abc"); StringBuilder left = new StringBuilder(s); long e = 0; outer: while (true) { for (char c : tg.toCharArray()) { int at = left.indexOf("" + c); if (at < 0) break outer; left.deleteCharAt(at); } e++; } same(e, Layer3Problems.lc2287RearrangeCharactersToMakeTargetString(s, tg), s, tg); } }
+
+    // 2289 Steps to Make Array Non-decreasing: play out the rounds of deletions
+    static void p2289() { for (int t = 0; t < 300; t++) { int[] a = ia(ri(1, 14), 1, 8); List<Integer> l = list(a); int e = 0; while (true) { List<Integer> nx = new ArrayList<>(); nx.add(l.get(0)); for (int i = 1; i < l.size(); i++) if (l.get(i) >= l.get(i - 1)) nx.add(l.get(i)); if (nx.size() == l.size()) break; l = nx; e++; } same(e, Layer3Problems.lc2289StepsToMakeArrayNonDecreasing(copy(a)), a); } }
+
+    // 2305 Fair Distribution of Cookies: every way to give each bag to a child
+    static void p2305() { for (int t = 0; t < 200; t++) { int[] c = ia(ri(2, 7), 1, 20); int k = ri(2, c.length); long e = Long.MAX_VALUE; int total = 1; for (int i = 0; i < c.length; i++) total *= k; for (int x = 0; x < total; x++) { long[] s = new long[k]; int xx = x; for (int v : c) { s[xx % k] += v; xx /= k; } long mx = 0; for (long y : s) mx = Math.max(mx, y); e = Math.min(e, mx); } same(e, Layer3Problems.lc2305FairDistributionOfCookies(copy(c), k), c, k); } }
+
+    // 2322 Minimum Score After Removals on a Tree: cut every pair of edges and XOR each part found by search
+    static void p2322() {
+        for (int t = 0; t < 200; t++) {
+            int n = ri(3, 9); int[] v = ia(n, 1, 30); int[][] ed = treeEdges(n); int best = Integer.MAX_VALUE;
+            for (int a = 0; a < ed.length; a++) for (int b = a + 1; b < ed.length; b++) { int[] comp = new int[n]; Arrays.fill(comp, -1); List<Integer> xs = new ArrayList<>(); for (int s = 0; s < n; s++) if (comp[s] < 0) { int x = 0; ArrayDeque<Integer> q = new ArrayDeque<>(); q.add(s); comp[s] = s; while (!q.isEmpty()) { int u = q.poll(); x ^= v[u]; for (int i = 0; i < ed.length; i++) if (i != a && i != b) { int w = ed[i][0] == u ? ed[i][1] : ed[i][1] == u ? ed[i][0] : -1; if (w >= 0 && comp[w] < 0) { comp[w] = s; q.add(w); } } } xs.add(x); } best = Math.min(best, Collections.max(xs) - Collections.min(xs)); }
+            same(best, Layer3Problems.lc2322MinimumScoreAfterRemovalsOnATree(copy(v), copy(ed)), v, ed);
+        }
+    }
+
+    // 2327 Number of People Aware of a Secret: keep every person's learning day and play the days out
+    static void p2327() {
+        for (int n = 2; n <= 18; n++) for (int f = 2; f <= 8; f++) for (int d = 1; d < f; d++) {
+            List<Integer> learned = new ArrayList<>(); learned.add(1);
+            for (int day = 2; day <= n; day++) { int tell = 0; for (int x : learned) if (day - x >= d && day - x < f) tell++; for (int i = 0; i < tell; i++) learned.add(day); }
+            long e = 0; for (int x : learned) if (n - x < f) e++;
+            same(e % 1000000007L, Layer3Problems.lc2327NumberOfPeopleAwareOfASecret(n, d, f), n, d, f);
+        }
+    }
+
+    // 2332 The Latest Time to Catch a Bus: try every free arrival time and run the buses
+    static void p2332() {
+        for (int t = 0; t < 300; t++) {
+            int[] b = distinct(ri(1, 4), 2, 20), p = distinct(ri(1, 8), 2, 20); int cap = ri(1, 3); int e = -1;
+            Set<Integer> taken = new HashSet<>(list(p));
+            for (int x = 1; x <= 20; x++) { if (taken.contains(x)) continue; List<Integer> all = new ArrayList<>(list(p)); all.add(x); Collections.sort(all); int[] bs = sorted(b.clone()); int j = 0; boolean got = false; for (int bus : bs) { int on = 0; while (j < all.size() && all.get(j) <= bus && on < cap) { if (all.get(j) == x) got = true; j++; on++; } } if (got) e = x; }
+            same(e, Layer3Problems.lc2332TheLatestTimeToCatchABus(copy(b), copy(p), cap), b, p, cap);
+        }
+    }
+
+    // 2341 Maximum Number of Pairs in Array: remove equal pairs one by one
+    static void p2341() { for (int t = 0; t < 300; t++) { int[] a = ia(ri(1, 14), 0, 5); List<Integer> l = list(a); int pairs = 0; boolean moved = true; while (moved) { moved = false; for (int i = 0; i < l.size() && !moved; i++) for (int j = i + 1; j < l.size(); j++) if (l.get(i).equals(l.get(j))) { l.remove(j); l.remove(i); pairs++; moved = true; break; } } same(new int[]{pairs, l.size()}, Layer3Problems.lc2341MaximumNumberOfPairsInArray(copy(a)), a); } }
+
+    // 2349 Design a Number Container System: a plain map from index to number, scanned on each find
+    static void p2349() { for (int t = 0; t < 200; t++) { Layer3Problems.lc2349NumberContainers c = new Layer3Problems.lc2349NumberContainers(); Map<Integer, Integer> m = new HashMap<>(); for (int s = 0; s < 30; s++) { if (rb()) { int i = ri(1, 8), x = ri(1, 4); c.change(i, x); m.put(i, x); } else { int x = ri(1, 5); int e = -1; for (int i : new TreeSet<>(m.keySet())) if (m.get(i) == x) { e = i; break; } same(e, c.find(x), "find", x, m); } } } }
+
+    // 2353 Design a Food Rating System: scan all foods of the cuisine on each ask
+    static void p2353() {
+        for (int t = 0; t < 200; t++) {
+            int n = ri(1, 6); String[] f = new String[n], cu = new String[n]; int[] r = ia(n, 1, 5); for (int i = 0; i < n; i++) { f[i] = "f" + (char) ('a' + i) + rs(ri(0, 2), "xy"); cu[i] = "c" + ri(0, 1); }
+            Layer3Problems.lc2353FoodRatings fr = new Layer3Problems.lc2353FoodRatings(f.clone(), cu.clone(), copy(r));
+            for (int s = 0; s < 20; s++) { if (rb()) { int i = ri(0, n - 1), nr = ri(1, 5); fr.changeRating(f[i], nr); r[i] = nr; } else { String c = cu[ri(0, n - 1)]; String e = null; int er = -1; for (int i = 0; i < n; i++) if (cu[i].equals(c) && (r[i] > er || (r[i] == er && f[i].compareTo(e) < 0))) { e = f[i]; er = r[i]; } same(e, fr.highestRated(c), c, f, r); } }
+        }
+    }
+
+    // 2354 Number of Excellent Pairs: every ordered pair of distinct values
+    static void p2354() { for (int t = 0; t < 300; t++) { int[] a = ia(ri(1, 12), 1, 64); int k = ri(1, 12); Set<Integer> s = new HashSet<>(list(a)); long e = 0; for (int x : s) for (int y : s) if (Integer.bitCount(x | y) + Integer.bitCount(x & y) >= k) e++; same(e, Layer3Problems.lc2354NumberOfExcellentPairs(copy(a), k), a, k); } }
+
+    // 2365 Task Scheduler II: step day by day, waiting when needed
+    static void p2365() { for (int t = 0; t < 300; t++) { int[] a = ia(ri(1, 12), 1, 3); int sp = ri(1, 4); Map<Integer, Long> last = new HashMap<>(); long day = 0; for (int x : a) { day++; while (last.containsKey(x) && day - last.get(x) <= sp) day++; last.put(x, day); } same(day, Layer3Problems.lc2365TaskSchedulerII(copy(a), sp), a, sp); } }
+
+    // 2409 Count Days Spent Together: walk the calendar of a non-leap year day by day
+    static void p2409() {
+        for (int t = 0; t < 300; t++) {
+            java.time.LocalDate base = java.time.LocalDate.of(2023, 1, 1); String[] d = new String[4]; int[] doy = new int[4];
+            for (int i = 0; i < 4; i += 2) { int a = ri(0, 364), b = ri(a, 364); doy[i] = a; doy[i + 1] = b; }
+            for (int i = 0; i < 4; i++) { java.time.LocalDate x = base.plusDays(doy[i]); d[i] = String.format("%02d-%02d", x.getMonthValue(), x.getDayOfMonth()); }
+            long e = 0; for (int x = 0; x < 365; x++) if (x >= doy[0] && x <= doy[1] && x >= doy[2] && x <= doy[3]) e++;
+            same(e, Layer3Problems.lc2409CountDaysSpentTogether(d[0], d[1], d[2], d[3]), (Object[]) d);
+        }
+    }
+
+    // 2423 Remove Letter To Equalize Frequency: delete each place in turn and count
+    static void p2423() { for (int t = 0; t < 400; t++) { String w = rs(ri(2, 10), "abc"); boolean e = false; for (int i = 0; i < w.length(); i++) { String x = w.substring(0, i) + w.substring(i + 1); Map<Character, Integer> f = new HashMap<>(); for (char c : x.toCharArray()) f.merge(c, 1, Integer::sum); if (new HashSet<>(f.values()).size() <= 1) e = true; } same(e, Layer3Problems.lc2423RemoveLetterToEqualizeFrequency(w), w); } }
+
+    // 2434 Using a Robot to Print the Lexicographically Smallest String: every sequence of push and write
+    static void robot2434(String s, int i, StringBuilder stack, StringBuilder out, String[] best) {
+        if (i == s.length() && stack.length() == 0) { String o = out.toString(); if (best[0] == null || o.compareTo(best[0]) < 0) best[0] = o; return; }
+        if (i < s.length()) { stack.append(s.charAt(i)); robot2434(s, i + 1, stack, out, best); stack.deleteCharAt(stack.length() - 1); }
+        if (stack.length() > 0) { char c = stack.charAt(stack.length() - 1); stack.deleteCharAt(stack.length() - 1); out.append(c); robot2434(s, i, stack, out, best); out.deleteCharAt(out.length() - 1); stack.append(c); }
+    }
+    static void p2434() { for (int t = 0; t < 200; t++) { String s = rs(ri(1, 8), "abc"); String[] b = {null}; robot2434(s, 0, new StringBuilder(), new StringBuilder(), b); same(b[0], Layer3Problems.lc2434UsingARobotToPrintTheLexicographicallySmallestString(s), s); } }
+
     // ==== END PROBLEMS
 }

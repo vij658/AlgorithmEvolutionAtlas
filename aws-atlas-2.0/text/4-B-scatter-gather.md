@@ -1,4 +1,4 @@
-<!-- V6 · 2026-12-21 23:06 CST -->
+<!-- V7 · 2026-12-22 11:56 CST -->
 # B-scatter-gather · Scatter and gather
 
 Layer 4 · level 4 · lenses: perf · keep or derive: DERIVE
@@ -41,4 +41,4 @@ DR-128: slow searches = 1 − 0.99 to the power 50 = 0.395. Requests a second = 
 
 ## Referee
 
-Q07FanOut lists every slow and fast pattern of small fan-outs exactly and simulates fan-outs of 10 and 100 against the formula (Q07).
+BkScatterGather confirms 39.5 percent at 50 shards. With exponential call times, a hedge after the 95th percentile adds 5 percent load and cuts the searches slower than a call's 99th percentile from 39.5 to 9.5 percent; a deadline at that point gives a partial answer 39.5 percent of the time, one shard missing in 77 of 100 partial answers. Q07FanOut lists every slow and fast pattern of small fan-outs exactly and simulates fan-outs of 10 and 100 against the formula (Q07).

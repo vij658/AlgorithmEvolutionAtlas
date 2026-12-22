@@ -1,4 +1,4 @@
-# V23 · 2026-12-22 11:54 CST
+# V24 · 2026-12-22 11:58 CST
 block_id,class,checks,status
 B-eviction-ttl,BkEvictionTtl,21,ok
 B-consistent-hashing,BkConsistentHashing,1977470,ok
@@ -26,3 +26,4 @@ B-worker-pool,BkWorkerPool,19,ok
 B-unique-ids,BkUniqueIds,33,ok
 B-quota-throttle,BkQuotaThrottle,25,ok
 B-resource-pool,BkResourcePool,24,ok
+B-scatter-gather,BkScatterGather,20,ok

@@ -466,5 +466,268 @@ public class Layer7Referee {
         }
     }
 
+    // ---- 15 problems, Layer7Problems.java lines 130 to 463
+    // 1388 Pizza With 3n Slices: every set of a third of the slices with no two neighbours on the circle
+    static void p1388() {
+        for (int t = 0; t < 300; t++) {
+            int n = 3 * ri(1, 4); int[] a = ia(n, 1, t % 2 == 0 ? 4 : 1000); int pick = n / 3; long best = 0;
+            for (int mask = 0; mask < (1 << n); mask++) {
+                if (Integer.bitCount(mask) != pick) continue; boolean ok = true;
+                for (int i = 0; i < n && ok; i++) if ((mask >> i & 1) == 1 && (mask >> ((i + 1) % n) & 1) == 1) ok = false;
+                if (!ok) continue; long s = 0; for (int i = 0; i < n; i++) if ((mask >> i & 1) == 1) s += a[i]; best = Math.max(best, s);
+            }
+            same(best, Layer7Problems.lc1388PizzaWith3nSlices(copy(a)), a);
+        }
+    }
+
+    // 1514 Path with Maximum Probability: every simple path from start, the best product at the end
+    static double best1514;
+    static void walk1514(List<List<double[]>> adj, int v, int end, double p, boolean[] used) {
+        if (v == end) { best1514 = Math.max(best1514, p); return; }
+        used[v] = true; for (double[] e : adj.get(v)) if (!used[(int) e[0]]) walk1514(adj, (int) e[0], end, p * e[1], used); used[v] = false;
+    }
+    static void p1514() {
+        for (int t = 0; t < 300; t++) {
+            int n = ri(2, 7); List<int[]> es = new ArrayList<>(); Set<Long> pairs = new HashSet<>();
+            for (int i = 0, m = ri(0, 2 * n); i < m; i++) { int u = ri(0, n - 1), v = ri(0, n - 1); if (u != v && pairs.add((long) Math.min(u, v) * 100 + Math.max(u, v))) es.add(new int[]{u, v}); }
+            int[][] edges = es.toArray(new int[0][]); double[] prob = new double[edges.length]; for (int i = 0; i < prob.length; i++) prob[i] = ri(0, 100) / 100.0;
+            int s = ri(0, n - 1), e = ri(0, n - 1); while (e == s) e = ri(0, n - 1);
+            List<List<double[]>> adj = new ArrayList<>(); for (int i = 0; i < n; i++) adj.add(new ArrayList<>());
+            for (int i = 0; i < edges.length; i++) { adj.get(edges[i][0]).add(new double[]{edges[i][1], prob[i]}); adj.get(edges[i][1]).add(new double[]{edges[i][0], prob[i]}); }
+            best1514 = 0; walk1514(adj, s, e, 1, new boolean[n]);
+            same(best1514, Layer7Problems.lc1514PathWithMaximumProbability(n, copy(edges), prob.clone(), s, e), n, edges, prob, s, e);
+        }
+    }
+
+    // 1728 Cat and Mouse II: the literal game with a move limit, solved backward one move at a time until the mouse's winning set stops growing
+    static List<Integer> jumps1728(String[] g, int v, int jump) {
+        int R = g.length, C = g[0].length(), r = v / C, c = v % C; List<Integer> out = new ArrayList<>(); out.add(v);
+        for (int[] d : new int[][]{{1, 0}, {-1, 0}, {0, 1}, {0, -1}}) for (int s = 1; s <= jump; s++) {
+            int a = r + d[0] * s, b = c + d[1] * s; if (a < 0 || b < 0 || a >= R || b >= C || g[a].charAt(b) == '#') break; out.add(a * C + b); }
+        return out;
+    }
+    static boolean ref1728(String[] g, int catJump, int mouseJump) {
+        int R = g.length, C = g[0].length(), N = R * C, M = 0, K = 0, F = 0;
+        for (int i = 0; i < N; i++) { char ch = g[i / C].charAt(i % C); if (ch == 'M') M = i; if (ch == 'C') K = i; if (ch == 'F') F = i; }
+        List<List<Integer>> mm = new ArrayList<>(), cm = new ArrayList<>();
+        for (int v = 0; v < N; v++) { mm.add(jumps1728(g, v, mouseJump)); cm.add(jumps1728(g, v, catJump)); }
+        boolean[][][] win = new boolean[N][N][2];        // the mouse wins from here within the moves counted so far
+        for (int h = 1; h <= 2000; h++) {
+            boolean[][][] nx = new boolean[N][N][2]; boolean grew = false;
+            for (int m = 0; m < N; m++) for (int k = 0; k < N; k++) {
+                if (m == k || m == F || k == F) continue;
+                boolean w0 = false;
+                for (int y : mm.get(m)) if (y != k && (y == F || win[y][k][1])) { w0 = true; break; }
+                boolean w1 = true;
+                for (int y : cm.get(k)) if (y == m || y == F || !win[m][y][0]) { w1 = false; break; }
+                nx[m][k][0] = w0; nx[m][k][1] = w1;
+                if (w0 != win[m][k][0] || w1 != win[m][k][1]) grew = true;
+            }
+            win = nx; if (!grew) break;
+        }
+        return win[M][K][0];
+    }
+    static void p1728() {
+        for (int t = 0; t < 250; t++) {
+            int R = ri(1, 4), C = ri(1, 4); if (R * C < 3) { R = 2; C = 2; }
+            char[][] g = new char[R][C]; for (char[] row : g) for (int j = 0; j < C; j++) row[j] = ri(0, 9) < 3 ? '#' : '.';
+            List<int[]> cells = new ArrayList<>(); for (int i = 0; i < R; i++) for (int j = 0; j < C; j++) cells.add(new int[]{i, j});
+            Collections.shuffle(cells, rnd); g[cells.get(0)[0]][cells.get(0)[1]] = 'C'; g[cells.get(1)[0]][cells.get(1)[1]] = 'M'; g[cells.get(2)[0]][cells.get(2)[1]] = 'F';
+            String[] in = new String[R]; for (int i = 0; i < R; i++) in[i] = new String(g[i]);
+            int cj = ri(1, 3), mj = ri(1, 3);
+            same(ref1728(in, cj, mj), Layer7Problems.lc1728CatAndMouseII(in.clone(), cj, mj), in, cj, mj);
+        }
+    }
+
+    // 2304 Minimum Path Cost in a Grid: every choice of one column per row
+    static long walk2304(int[][] g, int[][] mc, int r, int c) {
+        if (r == g.length - 1) return g[r][c]; long best = Long.MAX_VALUE;
+        for (int k = 0; k < g[0].length; k++) best = Math.min(best, mc[g[r][c]][k] + walk2304(g, mc, r + 1, k));
+        return best + g[r][c];
+    }
+    static void p2304() {
+        for (int t = 0; t < 300; t++) {
+            int R = ri(2, 4), C = ri(2, 4); int[] p = perm(R * C); int[][] g = new int[R][C]; for (int i = 0; i < R * C; i++) g[i / C][i % C] = p[i];
+            int[][] mc = grid(R * C, C, 1, 100); long best = Long.MAX_VALUE;
+            for (int c = 0; c < C; c++) best = Math.min(best, walk2304(g, mc, 0, c));
+            same(best, Layer7Problems.lc2304MinimumPathCostInAGrid(copy(g), copy(mc)), g, mc);
+        }
+    }
+
+    // 2435 Paths in Matrix Whose Sum Is Divisible by K: every right-and-down path
+    static long cnt2435(int[][] g, int r, int c, int sum, int k) {
+        sum += g[r][c]; if (r == g.length - 1 && c == g[0].length - 1) return sum % k == 0 ? 1 : 0;
+        return (r + 1 < g.length ? cnt2435(g, r + 1, c, sum, k) : 0) + (c + 1 < g[0].length ? cnt2435(g, r, c + 1, sum, k) : 0);
+    }
+    static void p2435() {
+        for (int t = 0; t < 300; t++) { int[][] g = grid(ri(1, 6), ri(1, 6), 0, 100); int k = ri(1, 50); same(cnt2435(g, 0, 0, 0, k) % 1_000_000_007L, Layer7Problems.lc2435PathsInMatrixWhoseSumIsDivisibleByK(copy(g), k), g, k); }
+    }
+
+    // 2699 Modify Graph Edge Weights: tries every weight from 1 to target+1 for each unknown edge to see whether an answer exists, then checks the method's answer
+    static long spath(int n, int[][] es, int s, int d) {
+        long INF = Long.MAX_VALUE / 4; long[][] dist = new long[n][n];
+        for (long[] row : dist) Arrays.fill(row, INF); for (int i = 0; i < n; i++) dist[i][i] = 0;
+        for (int[] e : es) { dist[e[0]][e[1]] = Math.min(dist[e[0]][e[1]], e[2]); dist[e[1]][e[0]] = Math.min(dist[e[1]][e[0]], e[2]); }
+        for (int m = 0; m < n; m++) for (int i = 0; i < n; i++) for (int j = 0; j < n; j++) dist[i][j] = Math.min(dist[i][j], dist[i][m] + dist[m][j]);
+        return dist[s][d];
+    }
+    static void p2699() {
+        for (int t = 0; t < 300; t++) {
+            int n = ri(2, 6); List<int[]> es = new ArrayList<>(); Set<Long> pairs = new HashSet<>();
+            for (int i = 1; i < n; i++) { int u = ri(0, i - 1); pairs.add((long) u * 100 + i); es.add(new int[]{u, i, 0}); }
+            for (int i = 0, m = ri(0, n); i < m; i++) { int u = ri(0, n - 1), v = ri(0, n - 1); if (u == v) continue; long key = (long) Math.min(u, v) * 100 + Math.max(u, v); if (pairs.add(key)) es.add(new int[]{u, v, 0}); }
+            int unknown = 0;
+            for (int[] e : es) { if (unknown < 3 && ri(0, 9) < 4) { e[2] = -1; unknown++; } else e[2] = ri(1, 5); }
+            int[][] edges = es.toArray(new int[0][]); int s = ri(0, n - 1), d = ri(0, n - 1); while (d == s) d = ri(0, n - 1); int target = ri(1, 10);
+            List<Integer> idx = new ArrayList<>(); for (int i = 0; i < edges.length; i++) if (edges[i][2] == -1) idx.add(i);
+            boolean exists = false; int total = 1; for (int i = 0; i < idx.size(); i++) total *= target + 1;
+            for (int code = 0; code < total && !exists; code++) { int[][] tr = copy(edges); int x = code; for (int i : idx) { tr[i][2] = 1 + x % (target + 1); x /= target + 1; } exists = spath(n, tr, s, d) == target; }
+            int[][] got = Layer7Problems.lc2699ModifyGraphEdgeWeights(n, copy(edges), s, d, target);
+            boolean valid = got != null && got.length == edges.length;
+            if (valid) for (int i = 0; i < edges.length && valid; i++) valid = got[i][0] == edges[i][0] && got[i][1] == edges[i][1] && got[i][2] >= 1 && got[i][2] <= 2_000_000_000 && (edges[i][2] == -1 || got[i][2] == edges[i][2]);
+            if (valid) valid = spath(n, got, s, d) == target;
+            check(exists ? valid : got != null && got.length == 0, "input", n, edges, s, d, target, "answer exists", exists, "got", got);
+        }
+    }
+
+    // 3112 Minimum Time to Visit Disappearing Nodes: Bellman-Ford rounds, an arrival counting only before the node vanishes
+    static void p3112() {
+        for (int t = 0; t < 400; t++) {
+            int n = ri(1, 7); int[][] edges = edges(n, ri(0, 2 * n), true); for (int i = 0; i < edges.length; i++) edges[i] = new int[]{edges[i][0], edges[i][1], ri(1, 6)};
+            int[] dis = ia(n, 1, 20); long INF = Long.MAX_VALUE; long[] d = new long[n]; Arrays.fill(d, INF); d[0] = 0;
+            for (boolean ch = true; ch; ) { ch = false; for (int[] e : edges) for (int s = 0; s < 2; s++) { int u = e[s], v = e[1 - s];
+                if (d[u] == INF) continue; long nd = d[u] + e[2]; if (nd < dis[v] && nd < d[v]) { d[v] = nd; ch = true; } } }
+            int[] exp = new int[n]; for (int i = 0; i < n; i++) exp[i] = d[i] == INF ? -1 : (int) d[i];
+            same(exp, Layer7Problems.lc3112MinimumTimeToVisitDisappearingNodes(n, copy(edges), copy(dis)), n, edges, dis);
+        }
+    }
+
+    // 3203 Find Minimum Diameter After Merging Two Trees: tries every joining edge and measures the merged tree by all-pairs search
+    static int diameter(int n, List<int[]> es) {
+        List<List<Integer>> adj = new ArrayList<>(); for (int i = 0; i < n; i++) adj.add(new ArrayList<>());
+        for (int[] e : es) { adj.get(e[0]).add(e[1]); adj.get(e[1]).add(e[0]); }
+        int best = 0;
+        for (int s = 0; s < n; s++) { int[] d = new int[n]; Arrays.fill(d, -1); d[s] = 0; ArrayDeque<Integer> q = new ArrayDeque<>(); q.add(s);
+            while (!q.isEmpty()) { int x = q.poll(); for (int y : adj.get(x)) if (d[y] < 0) { d[y] = d[x] + 1; q.add(y); } } for (int v : d) best = Math.max(best, v); }
+        return best;
+    }
+    static void p3203() {
+        for (int t = 0; t < 300; t++) {
+            int a = ri(1, 8), b = ri(1, 8); int[][] e1 = treeEdges(a), e2 = treeEdges(b); int best = Integer.MAX_VALUE;
+            for (int u = 0; u < a; u++) for (int v = 0; v < b; v++) {
+                List<int[]> es = new ArrayList<>(); for (int[] e : e1) es.add(e); for (int[] e : e2) es.add(new int[]{e[0] + a, e[1] + a}); es.add(new int[]{u, v + a});
+                best = Math.min(best, diameter(a + b, es));
+            }
+            same(best, Layer7Problems.lc3203FindMinimumDiameterAfterMergingTwoTrees(copy(e1), copy(e2)), e1, e2);
+        }
+    }
+
+    // 3286 Find a Safe Walk Through a Grid: breadth-first search over (cell, health left)
+    static void p3286() {
+        for (int t = 0; t < 400; t++) {
+            int R = ri(1, 5), C = ri(1, 5); if (R * C < 2) C = 2; int[][] g = grid(R, C, 0, 1); int health = ri(1, R + C);
+            boolean[][][] seen = new boolean[R][C][health + 1]; ArrayDeque<int[]> q = new ArrayDeque<>(); boolean exp = false;
+            int h0 = health - g[0][0]; if (h0 >= 1) { seen[0][0][h0] = true; q.add(new int[]{0, 0, h0}); }
+            while (!q.isEmpty()) { int[] p = q.poll(); if (p[0] == R - 1 && p[1] == C - 1) exp = true;
+                for (int[] m : new int[][]{{1, 0}, {-1, 0}, {0, 1}, {0, -1}}) { int a = p[0] + m[0], b = p[1] + m[1]; if (a < 0 || b < 0 || a >= R || b >= C) continue;
+                    int h = p[2] - g[a][b]; if (h >= 1 && !seen[a][b][h]) { seen[a][b][h] = true; q.add(new int[]{a, b, h}); } } }
+            List<List<Integer>> in = lists(g);
+            same(exp, Layer7Problems.lc3286FindASafeWalkThroughAGrid(in, health), in, health);
+        }
+    }
+
+    // 3316 Find Maximum Removals From Source String: tries every set of marked places to delete
+    static void p3316() {
+        for (int t = 0; t < 300; t++) {
+            String src = rs(ri(1, 11), t % 2 == 0 ? "ab" : "abc"); StringBuilder pb = new StringBuilder(); for (char c : src.toCharArray()) if (ri(0, 2) == 0) pb.append(c);
+            if (pb.length() == 0) pb.append(src.charAt(ri(0, src.length() - 1)));
+            String pat = pb.toString(); int[] tgt = distinct(ri(1, src.length()), 0, src.length() - 1); Arrays.sort(tgt); int best = 0;
+            for (int mask = 0; mask < (1 << tgt.length); mask++) {
+                if (Integer.bitCount(mask) <= best) continue; boolean[] gone = new boolean[src.length()]; for (int i = 0; i < tgt.length; i++) if ((mask >> i & 1) == 1) gone[tgt[i]] = true;
+                StringBuilder rest = new StringBuilder(); for (int i = 0; i < src.length(); i++) if (!gone[i]) rest.append(src.charAt(i));
+                if (isSub(pat, rest.toString())) best = Integer.bitCount(mask);
+            }
+            same(best, Layer7Problems.lc3316FindMaximumRemovalsFromSourceString(src, pat, copy(tgt)), src, pat, tgt);
+        }
+    }
+    static boolean isSub(String small, String big) { int j = 0; for (int i = 0; i < big.length() && j < small.length(); i++) if (big.charAt(i) == small.charAt(j)) j++; return j == small.length(); }
+
+    // 3418 Maximum Amount of Money Robot Can Earn: every right-and-down path, cancelling its two worst robber cells
+    static long best3418;
+    static void walk3418(int[][] g, int r, int c, List<Integer> vals) {
+        vals.add(g[r][c]);
+        if (r == g.length - 1 && c == g[0].length - 1) {
+            List<Integer> s = new ArrayList<>(vals); Collections.sort(s); long sum = 0; for (int v : s) sum += v;
+            for (int i = 0; i < 2 && i < s.size(); i++) if (s.get(i) < 0) sum -= s.get(i);
+            best3418 = Math.max(best3418, sum);
+        } else { if (r + 1 < g.length) walk3418(g, r + 1, c, vals); if (c + 1 < g[0].length) walk3418(g, r, c + 1, vals); }
+        vals.remove(vals.size() - 1);
+    }
+    static void p3418() {
+        for (int t = 0; t < 300; t++) { int[][] g = grid(ri(1, 6), ri(1, 6), -1000, 1000); best3418 = Long.MIN_VALUE; walk3418(g, 0, 0, new ArrayList<>()); same(best3418, Layer7Problems.lc3418MaximumAmountOfMoneyRobotCanEarn(copy(g)), g); }
+    }
+
+    // 3552 Grid Teleportation Traversal: search over (cell, letters already used), each letter's jump usable once, jumps free
+    static void p3552() {
+        for (int t = 0; t < 400; t++) {
+            int R = ri(1, 5), C = ri(1, 5); char[][] g = new char[R][C];
+            for (char[] row : g) for (int j = 0; j < C; j++) { int x = ri(0, 9); row[j] = x < 2 ? '#' : x < 5 ? (char) ('A' + ri(0, 2)) : '.'; }
+            if (g[0][0] == '#') g[0][0] = '.';
+            int N = R * C; int[] best = new int[N * 8]; Arrays.fill(best, Integer.MAX_VALUE); best[0] = 0; ArrayDeque<int[]> dq = new ArrayDeque<>(); dq.add(new int[]{0, 0, 0});
+            while (!dq.isEmpty()) {
+                int[] s = dq.pollFirst(); int v = s[0], mask = s[1], d = s[2]; if (d > best[v * 8 + mask]) continue;
+                int r = v / C, c = v % C; char ch = g[r][c];
+                if (ch >= 'A' && ch <= 'C' && (mask >> (ch - 'A') & 1) == 0) for (int u = 0; u < N; u++) if (u != v && g[u / C][u % C] == ch) {
+                    int nm = mask | 1 << (ch - 'A'); if (d < best[u * 8 + nm]) { best[u * 8 + nm] = d; dq.addFirst(new int[]{u, nm, d}); } }
+                for (int[] m : new int[][]{{1, 0}, {-1, 0}, {0, 1}, {0, -1}}) { int a = r + m[0], b = c + m[1]; if (a < 0 || b < 0 || a >= R || b >= C || g[a][b] == '#') continue;
+                    int u = a * C + b; if (d + 1 < best[u * 8 + mask]) { best[u * 8 + mask] = d + 1; dq.addLast(new int[]{u, mask, d + 1}); } }
+            }
+            int exp = Integer.MAX_VALUE; for (int m = 0; m < 8; m++) exp = Math.min(exp, best[(N - 1) * 8 + m]); if (exp == Integer.MAX_VALUE) exp = -1;
+            String[] in = new String[R]; for (int i = 0; i < R; i++) in[i] = new String(g[i]);
+            same(exp, Layer7Problems.lc3552GridTeleportationTraversal(in.clone()), (Object) in);
+        }
+    }
+
+    // 3603 Minimum Cost Path with Alternating Directions II: every right-and-down path, played out second by second (enter, then wait unless at the end)
+    static long best3603;
+    static void walk3603(int m, int n, int[][] w, int r, int c, long cost) {
+        if (r == m - 1 && c == n - 1) { best3603 = Math.min(best3603, cost); return; }
+        if (r > 0 || c > 0) cost += w[r][c];                     // the wait after a move
+        if (r + 1 < m) walk3603(m, n, w, r + 1, c, cost + (long) (r + 2) * (c + 1));
+        if (c + 1 < n) walk3603(m, n, w, r, c + 1, cost + (long) (r + 1) * (c + 2));
+    }
+    static void p3603() {
+        for (int t = 0; t < 300; t++) {
+            int m = ri(1, 6), n = ri(1, 6); int[][] w = grid(m, n, 1, t % 2 == 0 ? 3 : 100000);
+            best3603 = Long.MAX_VALUE; walk3603(m, n, w, 0, 0, 1);
+            same(best3603, Layer7Problems.lc3603MinimumCostPathWithAlternatingDirectionsII(m, n, copy(w)), m, n, w);
+        }
+    }
+
+    // 3604 Minimum Time to Reach Destination in Directed Graph: a clock simulation, waiting allowed at every node
+    static void p3604() {
+        for (int t = 0; t < 400; t++) {
+            int n = ri(1, 7); int[][] es = edges(n, ri(0, 3 * n), true);
+            int[][] edges = new int[es.length][]; for (int i = 0; i < es.length; i++) { int a = ri(0, 15); edges[i] = new int[]{es[i][0], es[i][1], a, a + ri(0, 6)}; }
+            boolean[] at = new boolean[n]; at[0] = true; int exp = -1;
+            for (int time = 0; time <= 40; time++) {
+                if (at[n - 1]) { exp = time; break; }
+                boolean[] nx = at.clone(); for (int[] e : edges) if (at[e[0]] && e[2] <= time && time <= e[3]) nx[e[1]] = true; at = nx;
+            }
+            same(exp, Layer7Problems.lc3604MinimumTimeToReachDestinationInDirectedGraph(n, copy(edges)), n, edges);
+        }
+    }
+
+    // 3742 Maximum Path Score in a Grid: every right-and-down path, kept when its cost fits
+    static int best3742;
+    static void walk3742(int[][] g, int r, int c, int score, int cost, int k) {
+        score += g[r][c]; cost += g[r][c] == 0 ? 0 : 1; if (cost > k) return;
+        if (r == g.length - 1 && c == g[0].length - 1) { best3742 = Math.max(best3742, score); return; }
+        if (r + 1 < g.length) walk3742(g, r + 1, c, score, cost, k); if (c + 1 < g[0].length) walk3742(g, r, c + 1, score, cost, k);
+    }
+    static void p3742() {
+        for (int t = 0; t < 300; t++) { int[][] g = grid(ri(1, 6), ri(1, 6), 0, 2); int k = ri(0, 8); best3742 = -1; walk3742(g, 0, 0, 0, 0, k); same(best3742, Layer7Problems.lc3742MaximumPathScoreInAGrid(copy(g), k), g, k); }
+    }
+
     // ==== END PROBLEMS
 }

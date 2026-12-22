@@ -1,0 +1,44 @@
+<!-- V1 · 2026-12-21 20:16 CST -->
+# B-slo-error-budget · Objectives and error budget
+
+Layer 8 · level 2 · lenses: ops, rel · keep or derive: KEEP
+
+## The pressure
+
+With the three signals in hand there is now a number for how the service is doing, and an argument waiting to happen. One side wants to ship every day; the other wants nothing to break. Without a target both are guessing. A target such as 99.95 percent turns the argument into arithmetic: it says exactly how much failure is allowed, and what has been spent so far.
+
+## The block
+
+**Picture.** A monthly allowance. At the start of the month you hold a fixed amount of permitted failure. Bad deploys, outages and slow days all spend from it, and when it is empty the rule is to stop changing things and fix them.
+
+**Rule.**
+- error budget = 1 − objective, as a fraction of time or of requests
+- objective 99.95 percent over a year allows (1 − 0.9995) × 365 × 24 × 60 = 262.8 minutes
+- the same objective over 30 days allows (1 − 0.9995) × 43,200 = 21.6 minutes
+- budget left = budget − failure so far; a service that needs every part of a request to be up has the product of their availabilities (Q05), so the objective cannot be better than that product
+
+**Cost.** Every extra nine cuts the budget by 10 and usually costs far more than 10 times as much. An objective set above what the users need is paid for in money and in slow change.
+
+**Breaks when.** The objective is measured where it is easy and not where the user is. A service that is up 99.99 percent of the time on its own health check but returns errors to 1 request in 100 has an availability of 99 percent for the users, and the budget is gone while the dashboard stays green.
+
+**Unlocks.** B-alarm: an alarm is a rule about how fast the budget is being spent.
+
+## Logic, Fact and Story
+
+**Logic** (holds on any cloud, whatever the vendor). A budget is a way to price change. If failure has a fixed allowance, then each risky change can be compared with what is left, instead of with a feeling.
+
+**Fact** (AWS, dated). none yet.
+
+**Story** `[label: folklore]`. The habit of writing a reliability target and spending the gap as an error budget is usually credited to Google's site reliability engineers, who described it publicly in their 2016 book. We have not read it here.
+
+## On AWS
+
+Pointers only: Amazon CloudWatch (the metrics an objective is computed from, and its composite and metric-math features for a ratio of errors to requests).
+
+## In numbers
+
+DR-009: at 99.95 percent the year allows (1 − 0.9995) × 365 × 24 × 60 = 262.8 minutes; the checker recomputes it.
+
+## Referee
+
+Q05Q06Availability tests the availability arithmetic that sets the best objective a design can reach.

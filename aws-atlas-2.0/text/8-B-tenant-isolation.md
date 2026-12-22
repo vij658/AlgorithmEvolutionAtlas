@@ -1,0 +1,43 @@
+<!-- V2 · 2026-12-21 20:18 CST -->
+# B-tenant-isolation · Tenant isolation
+
+Layer 8 · level 4 · lenses: sec, rel · keep or derive: DERIVE
+
+## The pressure
+
+One pool of capacity serves 100 customers. Ninety-nine use 8 requests a second each, 792 together, and one starts a batch job at 800. Demand is now 1,592 against a capacity of 1,000, so every customer gets 62.8 percent of what they ask for: the 99 quiet ones lose 37.2 percent of their requests because of a neighbour they never see. The same sharing can leak data, not only capacity.
+
+## The block
+
+**Picture.** An apartment block against a shared dormitory. Walls, separate meters and separate keys: one tenant's party or one tenant's lost key does not reach the next flat.
+
+**Rule.**
+- limit each tenant's rate: with a cap of 20 a second the demand is at most 792 + 20 = 812, under the capacity of 1,000, so nobody else loses anything
+- limit where tenants live: put each tenant in one of k cells by a hash of its id; a cell that fails takes out 1 ÷ k of the tenants, 10 percent for k = 10
+- limit who can reach what: a tenant's data is reachable only by that tenant's own identity (B-least-privilege)
+
+**Cost.** Caps leave capacity idle when one tenant bursts, cells cost overhead because each one needs its own copy of the machinery, and per-tenant identities mean more to manage. The stronger the wall, the more it costs.
+
+**Breaks when.** The isolation is applied at the front and not at the bottom. Every tenant is capped at 20 a second, but all of them share one database with no limit: the noisy tenant moves the harm into the shared part. An isolation is only as strong as the weakest layer that is still shared.
+
+**Unlocks.** Nothing stands on it in the tree yet; multi-tenant designs walk through it.
+
+## Logic, Fact and Story
+
+**Logic** (holds on any cloud, whatever the vendor). It is the bulkhead of layer 6 applied to customers instead of to calls: a fault, a burst or a breach is kept inside a compartment by a limit on load, a limit on placement and a limit on access.
+
+**Fact** (AWS, dated). none yet.
+
+**Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
+
+## On AWS
+
+Pointers only: separate AWS accounts for a tenant or a group of tenants (the hardest boundary), IAM policies scoped by tenant, and the throttling features of the API front door. Look up the current guidance for multi-tenant designs in the AWS documentation.
+
+## In numbers
+
+proposed: loss without a cap = 1 − capacity ÷ demand = 1 − 1,000 ÷ 1,592 = 37.2 percent; with a cap of 20 a second the demand is 812 and the loss is 0.
+
+## Referee
+
+none: cited. The page rests on B-bulkhead and Q03; Q03Little checks only the rate times time rule.

@@ -1,0 +1,44 @@
+<!-- V1 · 2026-12-21 20:16 CST -->
+# B-safe-deploy · Safe deployment
+
+Layer 8 · level 6 · lenses: ops, rel · keep or derive: KEEP
+
+## The pressure
+
+A fleet that spans zones survives a lost machine and does not survive a bad build that goes to every machine at once. A bug that fails 10 percent of requests is 10 percent of all traffic the moment it reaches 100 percent of the fleet. Failures of code are not independent copies of one another (Q06 does not help): every copy has the same bug.
+
+## The block
+
+**Picture.** A staircase with a rail. Take one step, look down, take the next. If the step is bad you are one step from the bottom, not at the top of the building.
+
+**Rule.**
+- overall error = share of traffic on the new version × error rate of the new version
+- a bug that fails 10 percent of requests costs 0.01 × 0.1 = 0.1 percent of all requests at a 1 percent share, 1 percent at 10 percent, and 10 percent at 100
+- roll out in steps (a small share first, then more, then all), each step held until the signals look healthy for long enough to see the bug
+- roll back automatically on a signal, and keep the old version able to read what the new one wrote
+
+**Cost.** Steps take time: four steps held for 15 minutes each is an hour. The slower rollout buys a blast radius that is a hundred times smaller on the first step.
+
+**Breaks when.** The new version writes data the old version cannot read. A rollback then turns one problem into two, because the old code meets records in a shape it does not know. The cure is two releases: first one that can read both shapes, then one that writes the new shape.
+
+**Unlocks.** Nothing stands on it in the tree yet; it is where B-multi-az-service and B-three-signals meet.
+
+## Logic, Fact and Story
+
+**Logic** (holds on any cloud, whatever the vendor). A change is a bet on its own correctness. A rollout in steps limits what a lost bet costs, and an automatic rollback limits how long it lasts. Copies of one build fail together, so only time and traffic share can separate them.
+
+**Fact** (AWS, dated). none yet.
+
+**Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
+
+## On AWS
+
+Pointers only: AWS CodeDeploy (deployment in steps with rollback on alarms) and AWS CloudFormation (changes to the infrastructure itself, with its own rollback). Look up each service's current deployment options in its documentation.
+
+## In numbers
+
+proposed: overall error = share × bug rate = 0.01 × 0.1 = 0.001, that is 0.1 percent of all requests at a 1 percent share.
+
+## Referee
+
+none: cited. The page uses Q06 to explain why copies of one build are not independent; Q05Q06Availability tests the independent case only.

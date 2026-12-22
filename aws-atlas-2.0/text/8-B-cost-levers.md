@@ -1,0 +1,44 @@
+<!-- V2 · 2026-12-21 20:18 CST -->
+# B-cost-levers · Cost levers
+
+Layer 8 · level 2 · lenses: cost, sus · keep or derive: DERIVE
+
+## The pressure
+
+The bill from B-metered-bill has several lines, and with made-up prices two of them are 876 dollars of compute and 13,500 dollars of data moved out. A team with a free afternoon will usually cut the line it understands. The question is which cut saves the most, and the answer is a product, not a feeling.
+
+## The block
+
+**Picture.** A household budget. The rent is not the place to find 50 dollars; the biggest line is, even if it is the one nobody likes to look at.
+
+**Rule.**
+- saving = share cut × the line it is cut from
+- 30 percent off compute: 0.3 × 876 = 262.8 dollars; only 10 percent off the data moved out: 0.1 × 13,500 = 1,350 dollars, five times more
+- the five levers: match capacity to the peak (B-sizing), commit for the steady floor of the load, move cold data to cheaper storage, send less data out, and delete what nobody uses
+- commit only for the load that is always there: if the fleet swings between 4 and 12 machines, commit to 4, not to 12
+
+**Cost.** Each lever buys a saving with flexibility. A commitment cannot be undone; cold storage is slower or dearer to read; a fleet cut to the average fails at the peak.
+
+**Breaks when.** The commitment is sized to the peak and the load later falls: the unused part is paid for anyway. With 12 machines committed and a floor of 4, two thirds of the commitment sits idle.
+
+**Unlocks.** Nothing stands on it in the tree yet; every design review on cost starts here.
+
+## Logic, Fact and Story
+
+**Logic** (holds on any cloud, whatever the vendor). A total that is a sum of price times quantity is changed most by changing the biggest term. Resources that nobody uses cost money and use energy, so the cost lens and the sustainability lens usually point the same way.
+
+**Fact** (AWS, dated). none yet. Prices go stale fastest, so this page holds none; the prices above are invented.
+
+**Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
+
+## On AWS
+
+Pointers only: AWS Cost Explorer (what was spent, by service and by tag), Savings Plans (a discount for a spending commitment), and the storage-class and lifecycle features of Amazon S3 (cold data to cheaper tiers). Read the price tables there, not here.
+
+## In numbers
+
+DR-016: 0.10 × 730 × 12 = 876 dollars. DR-017: 0.09 × 5 × 1,000 × 30 = 13,500 dollars. Both prices are invented for the drills.
+
+## Referee
+
+none: cited. The sums are checked by the drills; the prices cannot be checked by a program here.

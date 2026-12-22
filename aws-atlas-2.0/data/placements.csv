@@ -1,5 +1,6 @@
 # V8 · 2026-12-21 18:42 CST
 # V7 · 2026-12-21 20:02 CST
+# V5 · 2026-12-21 20:04 CST
 problem_id,block_id
 LC-0146,B-eviction-ttl
 LC-0146,B-cache-aside
@@ -409,3 +410,39 @@ DS-055,B-recovery-objectives
 DS-055,B-global-routing
 DS-055,B-static-stability
 DS-055,B-three-signals
+DR-002,B-sizing
+DR-002,B-autoscaling
+DR-003,B-sizing
+DR-003,B-object-storage
+DR-004,B-request-response
+DR-004,B-multi-region
+DR-005,B-request-response
+DR-006,B-worker-pool
+DR-006,B-sizing
+DR-007,B-request-response
+DR-007,B-slo-error-budget
+DR-008,B-multi-az-service
+DR-009,B-slo-error-budget
+DR-010,B-scatter-gather
+DR-010,B-fan-out-read
+DR-011,B-worker-pool
+DR-011,B-hot-key-split
+DR-012,B-quorum-store
+DR-013,B-stateless-fleet
+DR-014,B-stateless-fleet
+DR-014,B-health-check
+DR-015,B-object-storage
+DR-016,B-cost-levers
+DR-017,B-metered-bill
+DR-018,B-cache-aside
+DR-018,B-record-store
+DR-019,B-hash-partition
+DR-019,B-capacity-planning
+DR-020,B-queue
+DR-021,B-retry-jitter
+DR-022,B-consistent-hashing
+DR-022,B-hash-partition
+DR-023,B-edge-cache
+DR-023,B-sizing
+DR-024,B-worker-pool
+DR-024,B-queue

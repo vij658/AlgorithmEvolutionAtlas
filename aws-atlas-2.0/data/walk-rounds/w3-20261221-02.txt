@@ -1,0 +1,14 @@
+# V1 · 2026-12-21 20:04 CST
+# W3 round 2: drills DR-013 to DR-024, the last of the 24.
+PLACE DR-013 | B-stateless-fleet
+PLACE DR-014 | B-stateless-fleet,B-health-check
+PLACE DR-015 | B-object-storage
+PLACE DR-016 | B-metered-bill,B-cost-levers
+PLACE DR-017 | B-metered-bill
+PLACE DR-018 | B-cache-aside,B-record-store
+PLACE DR-019 | B-hash-partition,B-capacity-planning
+PLACE DR-020 | B-queue
+PLACE DR-021 | B-retry-jitter
+PLACE DR-022 | B-consistent-hashing,B-hash-partition
+PLACE DR-023 | B-edge-cache,B-sizing
+PLACE DR-024 | B-worker-pool,B-queue

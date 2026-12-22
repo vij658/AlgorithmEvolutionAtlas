@@ -1,0 +1,14 @@
+# V1 · 2026-12-21 20:03 CST
+# W3 round 1: drills DR-001 to DR-012.
+PLACE DR-001 | B-sizing
+PLACE DR-002 | B-sizing,B-autoscaling
+PLACE DR-003 | B-sizing,B-object-storage
+PLACE DR-004 | B-request-response,B-multi-region
+PLACE DR-005 | B-worker-pool,B-request-response
+PLACE DR-006 | B-worker-pool,B-sizing
+PLACE DR-007 | B-request-response,B-slo-error-budget
+PLACE DR-008 | B-zone-spread,B-multi-az-service
+PLACE DR-009 | B-slo-error-budget
+PLACE DR-010 | B-scatter-gather,B-fan-out-read
+PLACE DR-011 | B-worker-pool,B-hot-key-split
+PLACE DR-012 | B-quorum-store

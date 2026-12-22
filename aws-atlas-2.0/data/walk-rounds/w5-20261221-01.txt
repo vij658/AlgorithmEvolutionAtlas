@@ -1,0 +1,12 @@
+# V1 · 2026-12-21 21:14 CST
+# W5 round 1: LC-0281 to LC-1136, ten of the forty rows Q1 added. No new blocks.
+PLACE LC-0281 | B-load-balancer
+PLACE LC-0284 | B-append-only-log
+PLACE LC-0352 | B-range-partition
+PLACE LC-0358 | B-quota-throttle,B-delayed-work
+PLACE LC-0382 | B-three-signals
+PLACE LC-0710 | B-load-balancer,B-health-check
+PLACE LC-0715 | B-range-partition
+PLACE LC-0900 | B-serialization-framing
+PLACE LC-1094 | B-resource-pool,B-sizing
+PLACE LC-1136 | B-dependency-order

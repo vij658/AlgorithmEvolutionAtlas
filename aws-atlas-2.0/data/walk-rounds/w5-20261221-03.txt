@@ -1,0 +1,12 @@
+# V1 · 2026-12-21 21:15 CST
+# W5 round 3: LC-2034 to LC-2622. No new blocks.
+PLACE LC-2034 | B-conflict-resolution,B-ranked-index
+PLACE LC-2043 | B-conditional-write,B-atomic-commit
+PLACE LC-2102 | B-ranked-index
+PLACE LC-2276 | B-range-partition
+PLACE LC-2336 | B-resource-pool
+PLACE LC-2365 | B-quota-throttle,B-delayed-work
+PLACE LC-2402 | B-resource-pool,B-queue
+PLACE LC-2424 | B-append-only-log
+PLACE LC-2526 | B-alarm,B-time-window
+PLACE LC-2622 | B-eviction-ttl,B-cache-aside

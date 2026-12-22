@@ -1,10 +1,11 @@
-# V1 · 2026-12-21 18:15 CST
+# V2 · 2026-12-22 13:28 CST
 """apply: check a walk round against the tree, then write blocks.csv and placements.csv, or write nothing.
 
 Round file (text, one operation per line, lists separated by commas, fields by |):
   NEW B-id | Name | layer | needs | aws services | lenses | note
   PLACE LC-0146 | B-id,B-id
   REVISE B-id | field | value        (lead only: needs --lead)
+  UNPLACE LC-0146 | B-id             (lead only: needs --lead; takes one existing placement away)
 """
 import pathlib
 import re
@@ -55,7 +56,7 @@ def apply(path, lead=False):
     places = [(r['problem_id'], r['block_id']) for r in (d.load('placements.csv', optional=True) or [])]
     pset = set(places)
     pids = problem_ids()
-    errors, nb, npl, nrev = [], 0, 0, 0
+    errors, nb, npl, nrev, nun = [], 0, 0, 0, 0
 
     def bad(no, msg):
         errors.append('line %d: %s' % (no, msg))
@@ -131,8 +132,18 @@ def apply(path, lead=False):
             val = commas(p[2]) if p[1] in ('needs', 'aws', 'lens') else p[2]
             blocks[p[0]][p[1]] = val
             nrev += 1
+        elif verb == 'UNPLACE':
+            if not lead:
+                bad(no, 'UNPLACE is for the lead (run with --lead)')
+                continue
+            if len(p) != 2 or (p[0], p[1]) not in pset:
+                bad(no, 'UNPLACE needs: a problem | one block that it is placed on now')
+                continue
+            pset.discard((p[0], p[1]))
+            places.remove((p[0], p[1]))
+            nun += 1
         else:
-            bad(no, 'unknown operation %s (NEW, PLACE or REVISE)' % verb)
+            bad(no, 'unknown operation %s (NEW, PLACE, REVISE or UNPLACE)' % verb)
     if errors:
         print('NOT APPLIED: nothing was written.')
         for e in errors:
@@ -163,5 +174,5 @@ def apply(path, lead=False):
         for e in mine:
             print('  ' + e)
         return 1
-    print('APPLIED %s: %d new blocks, %d new placements, %d revised' % (path.name, nb, npl, nrev))
+    print('APPLIED %s: %d new blocks, %d new placements, %d revised, %d placements removed' % (path.name, nb, npl, nrev, nun))
     return 0

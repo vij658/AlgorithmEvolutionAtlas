@@ -1,11 +1,11 @@
-# V10 · 2026-12-22 09:46 CST
+# V11 · 2026-12-22 13:28 CST
 """AWS Atlas command line. Run from inside aws-atlas-2.0 with: python3 -I tools/awsatlas.py COMMAND
 
   check            validate every data file (must print CHECK PASSED)
   status           counts by file and layer
   show ID          one axiom, fact, source, block, problem, design, drill, outage, exam task, rung (AR-NN) or architecture type (AF-NN)
   referee          compile referee/*.java, run the classes listed in referee/INDEX*.csv, write checks and status back
-  apply FILE       apply a walk round from data/walk-rounds/ (blocks and placements); --lead allows REVISE
+  apply FILE       apply a walk round from data/walk-rounds/ (blocks and placements); --lead allows REVISE and UNPLACE
   start KEY        begin a Duet job: makes your own branch and prints the job card
   finish KEY       end a Duet job: checks, scope-checks, writes the report, commits and pushes your own branch
 """

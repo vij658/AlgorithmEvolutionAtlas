@@ -1,0 +1,4 @@
+# V1 · 2026-12-22 13:29 CST
+# Lead round 3: two placements that did not fit their pages are taken away. DS-019 (ticket booking) has no interval search, and DS-089 (the retrieval step before a language model) does not place its passages by coordinates.
+UNPLACE DS-019 | B-interval-index
+UNPLACE DS-089 | B-location-index

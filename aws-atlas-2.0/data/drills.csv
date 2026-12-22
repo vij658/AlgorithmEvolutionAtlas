@@ -1,4 +1,4 @@
-# V4 · 2026-12-21 21:16 CST
+# V6 · 2026-12-21 21:16 CST
 # V2 · 2026-12-21 18:42 CST
 drill_id,title,givens,expr,answer,unit,tolerance,axiom,note
 DR-001,Average requests per second,users=10000000;actions=20,users*actions/86400,2314.814815,req/s,0.0001,Q01,Twenty actions per user per day.
@@ -140,3 +140,11 @@ DR-067,How far over its limit the newest range is when keys are dates,writes=520
 DR-068,Weekly ranges an unaligned one-week query touches,days=7;range=7,ceil(days/range)+1,2,ranges,0.0001,D08,"A week that starts mid-range spans two weekly ranges, not one; hashing over 52 stores would make the same query ask all 52."
 DR-069,"Commit time when four followers answer in 2, 3, 4 and 40 ms",a=2;b=3;c=4;d=40,"min(max(a,b),max(a,c),max(a,d),max(b,c),max(b,d),max(c,d))",3,ms,0.0001,D05,"With five copies the leader needs two followers, so the second-fastest reply decides; the 40 ms copy does not slow the commit."
 DR-070,"Failures a six-copy log can survive, against five",n=6,n-(floor(n/2)+1),2,copies,0.0001,D05,"Six copies need four to agree, so they survive two failures, the same as five. An even count adds work, not tolerance."
+DR-071,Operations in flight to reach 3000 a second at 1 ms each,ops=3000;latency=0.001,ops*latency,3,operations,0.0001,Q03,A disk that answers in 1 ms serves only 1000 a second to a caller that waits for each; keep three in flight.
+DR-072,Operations a second before 64 KB blocks hit a throughput cap,cap=250;block=64,cap*1000/block,3906.25,ops/s,0.0001,Q01,Invented cap of 250 MB a second; large blocks run into the byte limit long before any limit on the number of operations.
+DR-073,Load on the survivors when one of six machines at 60 percent fails,util=60;n=6,util*n/(n-1),72,percent,0.0001,D01,"The same traffic now spreads over five machines, so each one climbs from 60 to 72 percent."
+DR-074,Highest safe load for nine machines to survive losing one,target=80;n=9,target*(n-1)/n,71.11111111,percent,0.0001,Q04,"After a loss the eight survivors should stay under 80 percent, since waits climb fast near full load; so run the nine below this."
+DR-075,Share of clients on the old address 120 s into a 300 s TTL,ttl=300;elapsed=120,"max(0,1-elapsed/ttl)*100",60,percent,0.0001,Q01,"Assumes resolvers last asked at an even spread over the TTL; some clients hold answers longer than the TTL, so the tail is worse."
+DR-076,Time spent on eight cold name lookups to a resolver 1500 km away,names=8;km=1500,names*km/100,120,ms,0.0001,Q02,Each lookup is a round trip of at least D over 100 ms; done one after another they add up before any content loads.
+DR-077,Allow rules when each of four tiers admits only the tier in front,tiers=4;ports=2,(tiers-1)*ports,6,rules,0.0001,M04,"Six narrow rules; letting every tier reach every other on both ports needs 24, and each extra rule is a path an attacker can use."
+DR-078,Addresses in each of 16 equal subnets carved from 4096,hostbits=12;subnets=16,2**hostbits/subnets,256,addresses,0.0001,M03,Twelve host bits give 4096 addresses; sixteen equal subnets leave 256 each. Ranges that overlap another network cannot be joined to it later.

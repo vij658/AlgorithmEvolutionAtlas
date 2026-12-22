@@ -1,4 +1,4 @@
-# V9 · 2026-12-21 21:37 CST
+# V10 · 2026-12-21 21:39 CST
 source_id,kind,title,by,year,url,checked,as_of
 src-az-whitepaper,aws-official,AWS Fault Isolation Boundaries whitepaper: Availability Zones,AWS,,https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/availability-zones.html,yes,2026-12-15
 src-fault-iso-cp,aws-official,AWS Fault Isolation Boundaries whitepaper: Control planes and data planes,AWS,,https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/control-planes-and-data-planes.html,yes,2026-12-17
@@ -95,3 +95,11 @@ src-sqs-fifo-terms,aws-official,Amazon SQS Developer Guide: FIFO queue key terms
 src-sqs-fifo-backlog,aws-official,Amazon SQS Developer Guide: avoiding large backlogs with the same message group ID,AWS,,https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/avoid-backlog-with-the-same-message-group-id.html,yes,2026-12-21
 src-sqs-fifo-quotas,aws-official,Amazon SQS Developer Guide: FIFO queue quotas,AWS,,https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/quotas-fifo.html,yes,2026-12-21
 src-sqs-queue-types,aws-official,Amazon SQS Developer Guide: queue types,AWS,,https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-queue-types.html,yes,2026-12-21
+src-ec2-purchase-guide,aws-official,AWS Decision Guides: choosing a purchasing option for Amazon EC2,AWS,,https://docs.aws.amazon.com/decision-guides/latest/decision-guides/ec2-purchasing-options-aws-how-to-choose.html,yes,2026-12-21
+src-ec2-spot-notices,aws-official,Amazon EC2 User Guide: Spot Instance interruption notices,AWS,,https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-instance-termination-notices.html,yes,2026-12-21
+src-elb-what-is,aws-official,Elastic Load Balancing User Guide: what is Elastic Load Balancing,AWS,,https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/what-is-load-balancing.html,yes,2026-12-21
+src-asg-elb,aws-official,Amazon EC2 Auto Scaling User Guide: using Elastic Load Balancing with an Auto Scaling group,AWS,,https://docs.aws.amazon.com/autoscaling/ec2/userguide/autoscaling-load-balancer.html,yes,2026-12-21
+src-r53-routing,aws-official,Amazon Route 53 Developer Guide: choosing a routing policy,AWS,,https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html,yes,2026-12-21
+src-r53-hc-simple,aws-official,Amazon Route 53 Developer Guide: how health checks work in simple configurations,AWS,,https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover-simple-configs.html,yes,2026-12-21
+src-ddb-ondemand,aws-official,DynamoDB Developer Guide: on-demand capacity mode,AWS,,https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/on-demand-capacity-mode.html,yes,2026-12-21
+src-ddb-provisioned,aws-official,DynamoDB Developer Guide: provisioned capacity mode,AWS,,https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/provisioned-capacity-mode.html,yes,2026-12-21

@@ -1,4 +1,4 @@
-<!-- V4 · 2026-12-21 22:29 CST -->
+<!-- V5 · 2026-12-21 23:22 CST -->
 # B-atomic-commit · Atomic commit across stores
 
 Layer 7 · level 4 · lenses: rel · keep or derive: KEEP
@@ -29,7 +29,7 @@ Move 100 from an account in one store to an account in another. Either both chan
 
 **Fact** (AWS, dated). F440: DynamoDB's TransactWriteItems groups up to 100 write actions on up to 100 distinct items, in one or more tables of one account and Region, into a single all-or-nothing request of at most 4 MB. No two actions may target the same item. A client token makes a repeat idempotent for 10 minutes after the request finishes. Each item costs two underlying writes, prepare and commit, even if the transaction is cancelled. The page rates single-item operations and transactions as serializable against each other.
 
-**Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
+**Story** `[label: documented]` `[src: src-gray-lamport-2004]`. When one transaction touches several machines, either all must commit or none. Gray and Lamport describe the classic answer, Two-Phase Commit: a coordinator asks everyone to prepare, then tells them to commit, and they cite Jim Gray's 1978 notes for it (F480). Its known flaw is that if the coordinator fails after everyone has prepared, the rest cannot tell the outcome and wait; they proposed Paxos Commit to avoid that wait (F481).
 
 ## On AWS
 

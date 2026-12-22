@@ -1,4 +1,4 @@
-<!-- V4 · 2026-12-21 23:00 CST -->
+<!-- V5 · 2026-12-21 23:22 CST -->
 # B-cache-aside · Cache-aside
 
 Layer 3 · level 3 · lenses: perf · keep or derive: KEEP
@@ -29,7 +29,7 @@ A hundred popular records are read 10,000 times a second and each read of the st
 
 **Fact** (AWS, dated). F021: Queues should be bounded or served newest first so the system does not spend work on requests whose clients have already given up. A cache that goes cold can overload what sits behind it, so warm it first or limit concurrency.
 
-**Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
+**Story** `[label: documented]` `[src: src-fb-memcache-blog-2013, src-memcache-nsdi-2013]`. Facebook began using memcached in August 2005, when each page load ran ever larger database queries and load times were climbing (F476). Its engineers later described the pattern, in a 2013 paper, as a look-aside cache that lightens the read load on the databases: ask the cache, fill it from the backend on a miss, and on a write change the database and delete the key (F477).
 
 ## On AWS
 

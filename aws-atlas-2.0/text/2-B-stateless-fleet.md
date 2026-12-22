@@ -1,4 +1,4 @@
-<!-- V3 · 2026-12-21 21:38 CST -->
+<!-- V4 · 2026-12-21 23:22 CST -->
 # B-stateless-fleet · Stateless fleet
 
 Layer 2 · level 3 · lenses: rel, perf · keep or derive: KEEP
@@ -29,7 +29,7 @@ At scale machines fail every day (D01). A machine that keeps something between r
 
 **Fact** (AWS, dated). F421: The Dynamo paper of 2007 says that with tens of thousands of servers and network parts, small and large parts fail all the time. Failure handling must therefore be the normal case and must not cost availability, and how persistent state behaves during failures decides reliability and scalability.
 
-**Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
+**Story** `[label: documented]` `[src: src-12factor]`. Adam Wiggins wrote the Twelve-Factor App from what his colleagues saw on the Heroku platform: they had built hundreds of apps and watched hundreds of thousands more grow, and wanted names for the problems that recur as an app grows (F474). One rule says a process shares nothing and must not count on its memory or disk for a later request, because the next request often reaches another process (F474).
 
 ## On AWS
 

@@ -1,4 +1,4 @@
-<!-- V4 · 2026-12-21 23:00 CST -->
+<!-- V5 · 2026-12-21 23:22 CST -->
 # B-range-partition · Range partitioning
 
 Layer 4 · level 3 · lenses: perf · keep or derive: DERIVE
@@ -29,7 +29,7 @@ A report asks for all orders from one week. Cut by hash, those orders are spread
 
 **Fact** (AWS, dated). F317: DynamoDB splits a table into partitions by key range and replicates each across Availability Zones, with Multi-Paxos electing a leader. Only the leader takes writes and strongly consistent reads, and a write is acknowledged once a quorum of replicas has stored its log record.
 
-**Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
+**Story** `[label: documented]` `[src: src-bigtable-2006]`. After two and a half years of work Google described Bigtable in 2006; more than sixty of its products and projects were using it. Its answer to a table too big for one machine was to cut the table by row range into pieces called tablets: a table starts as one tablet and splits by itself as it grows, to about 100 to 200 MB by default (F478).
 
 ## On AWS
 

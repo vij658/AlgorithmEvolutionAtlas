@@ -1,4 +1,4 @@
-<!-- V3 · 2026-12-22 02:03 CST -->
+<!-- V4 · 2026-12-22 17:50 CST -->
 # B-multi-region · Two-Region service
 
 Layer 7 · level 7 · lenses: rel · keep or derive: KEEP
@@ -42,4 +42,4 @@ DR-159: writes at risk = rate × lag = 500 a second × 1 s = 500 writes.
 
 ## Referee
 
-Q03Little checks the rate times time rule behind the count of writes at risk.
+Q03Little checks the rate times time rule behind the count of writes at risk. BkMultiRegion: at 500 writes a second and a 1 s lag, 500 are lost; with bursts that average 500 but peak at 1,000 the loss runs from 0 to 1,000, so the worst case is the peak rate times the lag. Waiting for the copy loses no acknowledged write. Two Regions writing one item conflict; a home Region avoids it.

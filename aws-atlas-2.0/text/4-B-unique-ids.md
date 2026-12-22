@@ -1,4 +1,4 @@
-<!-- V5 · 2026-12-21 22:44 CST -->
+<!-- V6 · 2026-12-21 22:57 CST -->
 # B-unique-ids · Unique ids
 
 Layer 4 · level 1 · lenses: perf · keep or derive: DERIVE
@@ -27,13 +27,13 @@ Many machines create records at once and every record needs an id. Two machines 
 
 **Logic** (holds on any cloud, whatever the vendor). Uniqueness comes from partitioning the space of ids among machines in advance, not from asking each time. Order comes only roughly, from a clock that is only roughly right.
 
-**Fact** (AWS, dated). none yet.
+**Fact** (AWS, dated). F465: An AWS X-Ray trace ID has three parts: the version, 1; the original request's Unix time in seconds, as 8 hex digits; and a globally unique 96-bit identifier, as 24 hex digits. The guide's sample scripts build one from the current time and 12 random bytes. It gives no collision probability.
 
 **Story** `[label: documented]` `[src: src-rfc9562-2024]`. RFC 9562 of May 2024 replaced RFC 4122 because UUIDs had become common database keys: random version 4 values scatter inserts across B-tree indexes, and many projects, Snowflake among them, had invented time-sortable ids (F523). Its version 7 puts a millisecond Unix timestamp in the top 48 bits and random bits below, so ids sort by creation time (F524).
 
 ## On AWS
 
-Pointers only: the block row names no AWS service. Check whether the store you use hands out its own ids before you build a generator.
+Pointers only: the block row names no AWS service. Check whether the store you use hands out its own ids before you build a generator. The X-Ray trace id (F465) has this block's shape: a time part and random bits.
 
 ## In numbers
 

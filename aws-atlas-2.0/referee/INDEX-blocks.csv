@@ -1,4 +1,4 @@
-# V27 · 2026-12-22 12:16 CST
+# V28 · 2026-12-22 12:21 CST
 block_id,class,checks,status
 B-eviction-ttl,BkEvictionTtl,21,ok
 B-consistent-hashing,BkConsistentHashing,1977470,ok
@@ -30,3 +30,4 @@ B-scatter-gather,BkScatterGather,20,ok
 B-delayed-work,BkDelayedWork,34,ok
 B-bulkhead,BkBulkhead,14,ok
 B-read-replica,BkReadReplica,12,ok
+B-random-choice,BkRandomChoice,17,ok

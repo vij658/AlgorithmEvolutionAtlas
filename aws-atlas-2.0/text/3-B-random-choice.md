@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 22:56 CST -->
+<!-- V2 · 2026-12-22 12:19 CST -->
 # B-random-choice · Random choice
 
 Layer 3 · level 4 · lenses: perf, rel · keep or derive: KEEP
@@ -43,4 +43,4 @@ proposed: looks a second = 50,000 × 1,000 = 50,000,000 for a scan, against 50,0
 
 ## Referee
 
-D08Hashing checks that keys spread almost evenly and that one hot key stays in one bucket (D08). A random draw spreads the same way and is uneven at small counts. The array trick, the weighted pick and the sample go untested.
+BkRandomChoice: of 1,000 targets, 36.8 percent stay idle after 1,000 requests with one look, 23.8 with two; the fullest holds 5.5 requests, or 3.0 with two looks, above the formulas' 3.6 and 2.8. Array trick, weighted pick (9 or 10 steps) and stream sample draw evenly. D08Hashing checks that keys spread evenly (D08).

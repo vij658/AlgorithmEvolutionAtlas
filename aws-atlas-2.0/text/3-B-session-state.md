@@ -1,4 +1,4 @@
-<!-- V5 · 2026-12-22 00:03 CST -->
+<!-- V6 · 2026-12-22 13:23 CST -->
 # B-session-state · Session state
 
 Layer 3 · level 4 · lenses: rel · keep or derive: DERIVE
@@ -14,13 +14,14 @@ A fleet of identical machines (B-stateless-fleet) is useful because any machine 
 **Rule.**
 - the browser holds only a session id in a cookie
 - a shared store maps the id to the session data, with an expiry equal to the idle timeout, say 30 minutes
-- every request starts with one lookup, about a millisecond inside a zone (Q02); the data is read from the store, not from the machine's memory
+- every request starts with one lookup, about a millisecond inside a zone (Q02), not a read of the machine's memory
 - the store itself keeps copies, so that losing one machine of its own does not lose sessions
 - 2,000,000 sessions of 2 KB each is 4 GB; at 20,000 requests a second that is 20,000 lookups a second
+- every request also renews the expiry, a write; renewing only when the last renewal is at least 5 minutes old (one request per session every 100 s) cuts 20,000 writes a second to 5,000, and a session ends up to 5 minutes early, never late
 
-**Cost.** A part in every request's path: a session store at 99.9 percent with an application at 99.99 percent gives 0.999 × 0.9999 = 99.89 percent (Q05). Plus memory for the sessions and a lookup per request.
+**Cost.** A part in every request's path: a session store at 99.9 percent with an application at 99.99 percent gives 0.999 × 0.9999 = 99.89 percent (Q05). Plus memory for the sessions.
 
-**Breaks when.** The store is down and nobody can sign in or stay signed in; plan for public pages to keep working. Or the session data grows large. Or the cookie holds the data itself without a signature and a user changes it. (A signed token in the cookie needs no store but cannot be taken back and is small.)
+**Breaks when.** The store is down and nobody can sign in or stay signed in; plan for public pages to keep working. Or the session data grows large. Or the cookie holds the data itself without a signature and a user changes it. (A signed token in the cookie needs no store, but cannot be taken back.)
 
 **Unlocks.** Nothing stands on it in the tree yet.
 
@@ -30,7 +31,7 @@ A fleet of identical machines (B-stateless-fleet) is useful because any machine 
 
 **Fact** (AWS, dated). F434: DynamoDB's Time to Live removes an item some time after its expiry time, typically within a few days, not at the moment it passes. Until it is removed, an expired item can still appear in Scan and Query results, so the guide tells readers to filter such items out. The TTL attribute must be a number holding Unix time in seconds. The first delete uses no write capacity; deletes copied to global-table replicas do. F437: In the default ElastiCache parameter groups for Valkey and Redis OSS, maxmemory-policy is volatile-lru: when memory is full, only keys that carry a TTL are evicted, least recently used first. With noeviction, a write fails with an out-of-memory error once the node is full. Other policies, such as allkeys-lru, may evict any key.
 
-**Story** `[label: documented]` `[src: src-12factor]`. The Twelve-Factor App, written from experience of running a great many apps on one platform, calls a login kept in one process's memory, with a router that sends the visitor back to it, a breach of its rules (F475). Its remedy is to keep session state in a datastore that expires entries, such as Memcached or Redis, and to assume that no process remembers the previous request (F474, F475).
+**Story** `[label: documented]` `[src: src-12factor]`. The Twelve-Factor App calls a login kept in one process's memory, with a router that sends the visitor back to it, a breach of its rules (F475). Its remedy is to keep session state in a datastore that expires entries, such as Memcached or Redis, and to assume that no process remembers the previous request (F474, F475).
 
 ## On AWS
 
@@ -42,4 +43,4 @@ DR-117: availability with the store in series = 0.999 × 0.9999 = 0.9989. DR-118
 
 ## Referee
 
-Q05Q06Availability checks the series product used above.
+Q05Q06Availability checks the series product used above. BkSessionState checks the renewal rate by simulation and the early ending schedule by schedule.

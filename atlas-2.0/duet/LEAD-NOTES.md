@@ -1,4 +1,4 @@
-<!-- V53 · 2026-12-22 12:44 CST -->
+<!-- V54 · 2026-12-22 12:45 CST -->
 # Notes from the lead
 
 The lead (the supervising Claude session) writes here. Duet reads it; Duet never edits it.
@@ -415,3 +415,10 @@ Nine helper agents worked for six minutes in their own worktrees. Kept: four Roa
 - Lost signal, the waiter checks a flag and then sleeps, the signaler sets the flag and then notifies: 5 schedules, 1 sleeps for good (the notify falls between the check and the sleep), 1 run in 8 with equal chances; with the check and the sleep as one step under the lock: 2 schedules, none stuck.
 - One lock for n threads, hold share s, first come first served, an unloaded cycle of 1: s = 0.5 gives speed-ups 1.00 / 2.00 / 2.00 / 2.00 for 1 / 2 / 4 / 8 threads; s = 0.1 gives 5 / 10 / 10 for 5 / 10 / 20; for 1 to 64 threads the speed-up never passes 1 / s (largest ratio 1.0000); the time spent waiting is 75 percent (8 threads, s = 0.5) and 50 percent (20 threads, s = 0.1). The page now carries the 4 of 6, the 2 of 6 and the 1 in 5, and the 75 percent.
 - Not modelled: more than two threads or two locks, a lock held across a slow call (the page names it, with no number), real timing (the schedules are counted, not timed, and "equally likely to move" is a convention, not a measurement), priority inversion, other kinds of fairness.
+
+## 2026-12-22 12:45: wrap-up of the noon round, state for the 13:00 refill
+
+- The branch `atlas-2-0` is at c4ecae8 and equal to the remote. A clean clone of it passed `check` and `referee` (51 classes, 0 failing once the thread-coordination referee was in; the clone was taken at bc1a904 and showed 50, 0 failing).
+- Reading edition V38 is live in the artifact (the version id after the update is in hand-off V5). 35 of the 90 blocks have a referee; seven candidates are left.
+- Hand-off V5 (`LEAD-HANDOFF_2026-12-22_V5.md`) replaces V4 as a whole. Wakes for 13:05 (new week launch) and 13:10 (Duet check 42) are stored; the owner presses the free usage reset, never the lead, and not before 13:00.
+- No new work is started after 12:50, as the stored wrap-up rule says.

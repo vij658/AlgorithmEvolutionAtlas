@@ -1,4 +1,4 @@
-# V1 · 2026-12-21 18:11 CST
+# V3 · 2026-12-21 20:00 CST
 source_id,kind,title,by,year,url,checked,as_of
 src-az-whitepaper,aws-official,AWS Fault Isolation Boundaries whitepaper: Availability Zones,AWS,,https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/availability-zones.html,yes,2026-12-15
 src-fault-iso-cp,aws-official,AWS Fault Isolation Boundaries whitepaper: Control planes and data planes,AWS,,https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/control-planes-and-data-planes.html,yes,2026-12-17
@@ -27,14 +27,14 @@ src-bloom-1970,paper,Space/Time Trade-offs in Hash Coding with Allowable Errors,
 src-metastable-2021,paper,Metastable Failures in Distributed Systems,Bronson et al.,2021,,no,
 src-formal-methods,paper,How Amazon Web Services Uses Formal Methods,Newcombe et al.,2015,,no,
 bl-01,aws-official,Fairness in multi-tenant systems,AWS,,https://builder.aws.com/content/3Eupj3d2bo4fEvlzYbICMZNhQ3B/fairness-in-multi-tenant-systems,listed,2026-12-11
-bl-02,aws-official,Resilience lessons from the lunch rush,AWS,,https://builder.aws.com/content/3Ev17ZWA9QX88MmoaULAKevIR8H/resilience-lessons-from-the-lunch-rush,listed,2026-12-11
-bl-03,aws-official,Using dependency isolation to contain concurrency overload,AWS,,https://builder.aws.com/content/3EuxuD6bWtQ6gEp9FaKQfd3Z2AM/using-dependency-isolation-to-contain-concurrency-overload,listed,2026-12-11
-bl-04,aws-official,My CI/CD pipeline is my release captain,AWS,,https://builder.aws.com/content/3Ev3XnnYuuBhlgnywbbVFzwibm1/my-cicd-pipeline-is-my-release-captain,listed,2026-12-11
-bl-05,aws-official,Going faster with continuous delivery,AWS,,https://builder.aws.com/content/3F08Mhh186qOa4VhG19egs06NJa/going-faster-with-continuous-delivery,listed,2026-12-11
-bl-06,aws-official,"Reliability, constant work, and a good cup of coffee",AWS,,https://builder.aws.com/content/3F05oqNtNUWxHJ5r6L6I2HrH4rI/reliability-constant-work-and-a-good-cup-of-coffee,listed,2026-12-11
+bl-02,aws-official,Resilience lessons from the lunch rush,AWS,,https://builder.aws.com/content/3Ev17ZWA9QX88MmoaULAKevIR8H/resilience-lessons-from-the-lunch-rush,yes,2026-12-21
+bl-03,aws-official,Using dependency isolation to contain concurrency overload,AWS,,https://builder.aws.com/content/3EuxuD6bWtQ6gEp9FaKQfd3Z2AM/using-dependency-isolation-to-contain-concurrency-overload,yes,2026-12-21
+bl-04,aws-official,My CI/CD pipeline is my release captain,AWS,,https://builder.aws.com/content/3Ev3XnnYuuBhlgnywbbVFzwibm1/my-cicd-pipeline-is-my-release-captain,yes,2026-12-21
+bl-05,aws-official,Going faster with continuous delivery,AWS,,https://builder.aws.com/content/3F08Mhh186qOa4VhG19egs06NJa/going-faster-with-continuous-delivery,yes,2026-12-21
+bl-06,aws-official,"Reliability, constant work, and a good cup of coffee",AWS,,https://builder.aws.com/content/3F05oqNtNUWxHJ5r6L6I2HrH4rI/reliability-constant-work-and-a-good-cup-of-coffee,yes,2026-12-21
 bl-07,aws-official,Amazon's approach to failing successfully,AWS,,https://builder.aws.com/content/3F05J4fjklUZCE7kjuIp6LaTacl/amazons-approach-to-failing-successfully,listed,2026-12-11
 bl-08,aws-official,Amazon's approach to building resilient services,AWS,,https://builder.aws.com/content/3Ev4sNuZLsnpwl9CZAOOO8hkZyf/amazons-approach-to-building-resilient-services,listed,2026-12-11
-bl-09,aws-official,Workload isolation using shuffle-sharding,AWS,,https://builder.aws.com/content/3F06NpJ8YeoIGP8VHTw4n81pFn8/workload-isolation-using-shuffle-sharding,listed,2026-12-11
+bl-09,aws-official,Workload isolation using shuffle-sharding,AWS,,https://builder.aws.com/content/3F06NpJ8YeoIGP8VHTw4n81pFn8/workload-isolation-using-shuffle-sharding,yes,2026-12-21
 bl-10,aws-official,Minimizing correlated failures in distributed systems,AWS,,https://builder.aws.com/content/3Ev2H7t3l2eZa9xBXiZcAjz12JK/minimizing-correlated-failures-in-distributed-systems,listed,2026-12-11
 bl-11,aws-official,Beyond five 9s: Lessons from our highest available data planes,AWS,,https://builder.aws.com/content/3F073j4jJOsSRTDlQM3eiZxkFLm/beyond-five-9s-lessons-from-our-highest-available-data-planes,listed,2026-12-11
 bl-12,aws-official,"Timeouts, retries, and backoff with jitter",AWS,,https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter,listed,2026-12-11
@@ -56,3 +56,8 @@ bl-27,aws-official,Implementing health checks,AWS,,https://builder.aws.com/conte
 bl-28,aws-official,Operational Excellence at Amazon,AWS,,https://builder.aws.com/content/3Ev4irLmkHOBR3BhODX2vuE0Syf/operational-excellence-at-amazon,listed,2026-12-11
 bl-29,aws-official,Challenges with distributed systems,AWS,,https://builder.aws.com/content/3F08f7GPFiZMCgXD8gny6OjxR0Z/challenges-with-distributed-systems,listed,2026-12-11
 bl-30,aws-official,Leader Election in Distributed Systems,AWS,,https://builder.aws.com/content/3Ev0vH0hfkcUizISUWYTvHibtcp/leader-election-in-distributed-systems,listed,2026-12-11
+src-iam-denyallow,aws-official,IAM User Guide: how enforcement code decides allow or deny,AWS,,https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic_policy-eval-denyallow.html,yes,2026-12-21
+src-quotas-intro,aws-official,Service Quotas User Guide: what is Service Quotas,AWS,,https://docs.aws.amazon.com/servicequotas/latest/userguide/intro.html,yes,2026-12-21
+src-ec2-throttling,aws-official,EC2 Developer Guide: request throttling for the EC2 API,AWS,,https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-throttling.html,yes,2026-12-21
+src-lambda-quotas,aws-official,Lambda Developer Guide: Lambda quotas,AWS,,https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html,yes,2026-12-21
+src-pricing-principles,aws-official,How AWS Pricing Works whitepaper: key principles,AWS,,https://docs.aws.amazon.com/whitepapers/latest/how-aws-pricing-works/key-principles.html,yes,2026-12-21

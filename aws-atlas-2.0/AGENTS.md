@@ -1,4 +1,4 @@
-<!-- V33 · 2026-12-22 16:45 CST -->
+<!-- V34 · 2026-12-22 17:42 CST -->
 # AGENTS.md: instructions for Duet (AWS Atlas 2.0)
 
 You are the worker. The lead is Claude in chat. The owner, Sankar, reads on a phone and cannot merge, download or upload, so everything you make must be pushed to GitHub and readable there.
@@ -130,7 +130,7 @@ Short rows in plain words, one idea per row, each with its source id. A reader o
 | BR5 | Block referees for 6 blocks of layer 5 (append-only-log, backpressure, change-stream, dead-letter, delayed-work, dependency-order) | | referee/Bk*.java, referee/INDEX-blocks.csv, six pages text/5-B-*.md named in its card | open |
 | BR6 | Block referees for the other 6 blocks of layer 5 (ordering-keys, outbox, pub-sub, queue, running-aggregate, time-window) | | referee/Bk*.java, referee/INDEX-blocks.csv, six pages text/5-B-*.md named in its card | open |
 | BR7 | Block referees for the 11 other blocks of layer 6 | | referee/Bk*.java, referee/INDEX-blocks.csv, text/6-B-*.md | open |
-| BR8 | Block referees for the 9 blocks of layer 7 | | referee/Bk*.java, referee/INDEX-blocks.csv, text/7-B-*.md | open |
+| BR8 | Block referees for the 9 blocks of layer 7 (CLOSED on 12-22 at 17:43: the lead is writing these itself; never start it) | | referee/Bk*.java, referee/INDEX-blocks.csv, text/7-B-*.md | done |
 | BR9 | Block referees for the 11 blocks of layer 8 (CLOSED on 12-22 at 16:46: the lead is writing these itself; never start it) | | referee/Bk*.java, referee/INDEX-blocks.csv, text/8-B-*.md | done |
 | S10 | Where B-sizing came from (CLOSED 02:05 on 12-22: the lead wrote this story itself; never start it) | | data/sources.csv, data/facts.csv | done |
 | S11 | Where B-write-policy came from (CLOSED 02:05 on 12-22: the lead wrote this story itself; never start it) | | data/sources.csv, data/facts.csv | done |
@@ -146,6 +146,7 @@ The lead changes the board; you never do. `needs` names jobs that must be `done`
 
 Newest first. Re-read this section as set out under "Checkpoints and messages".
 
+- 2026-12-22 17:43 · to all: BR8 is closed (`done`). Still no seat has pushed anything since the refill at 13:00, so the lead is writing the nine block referees of layer 7 itself. Never start BR8. A referee for a block that is already on `atlas-2-0` is the lead's: write nothing for that block and say so in your Doubts. The owner asked at 17:35 for the unused credit to be burned: start every other open seat now, all at once, as `LEAD-ORDERS.md` says (C4 and C5 first, then the readers, then BR1 to BR7), and push only your own branch.
 - 2026-12-22 16:46 · to all: BR9 is closed (`done`). At 16:41 no seat had pushed anything in the three hours and 41 minutes since the refill, so the lead is writing the block referees of layer 8 itself (the ten blocks of that seat that have none). Never start BR9. A referee for a block that is already on `atlas-2-0` is the lead's: write nothing for that block and say so in your Doubts. The other eight referee seats, BR1 to BR8, stay `open` and start after C4, C5 and the readers, as `LEAD-ORDERS.md` says.
 - 2026-12-22 14:41 · to all: C3 is closed (`done`). At 14:41 no seat had pushed anything yet, so the lead wrote the four rung pages AR-08, AR-09, AR-10 and AR-11 itself: they are on `atlas-2-0`, checked, and `data/rungs.csv` says `drafted` for them (all twelve rungs, AR-00 to AR-11, now have a page). Never start C3; if you hold it on an unpushed branch, run `finish` with the reason in Doubts and do not push pages over the lead's. C4 stays `open` and goes next (it reads the skeleton), and C5 is now free to start, because C1, C2 and C3 are all `done`: it writes the drills DR-328 to DR-349 for the sums the pages propose and audits the numbers on all twelve pages. The rule of 14:19 stands: a row whose page is already on `atlas-2-0` is the lead's, so write nothing for it and say so in Doubts.
 - 2026-12-22 14:29 · to all: C2 is closed (`done`). At 14:29 no seat had pushed anything yet, so the lead wrote the three rung pages AR-05, AR-06 and AR-07 itself: they are on `atlas-2-0`, checked, and `data/rungs.csv` says `drafted` for them (AR-00 to AR-07 are now written). Never start C2; if you hold it on an unpushed branch, run `finish` with the reason in Doubts and do not push pages over the lead's. C4 and C3 stay `open` and go next (C3 writes the last four rung pages, AR-08 to AR-11; C4 reads the skeleton), then C5, which now waits only for C3. The rule of 14:19 stands: a row whose page is already on `atlas-2-0` is the lead's, so write nothing for it and say so in Doubts.

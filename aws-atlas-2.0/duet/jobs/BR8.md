@@ -1,5 +1,7 @@
-<!-- V1 · 2026-12-22 05:02 CST -->
+<!-- V2 · 2026-12-22 17:42 CST -->
 # Job BR8: block referees for layer 7 (9 blocks)
+
+**CLOSED on Tue 2026-12-22 at 17:43: the lead is writing these referees itself. Never start this seat.** The card stays as the lead's own spec.
 
 ALLOW: referee/Bk*.java referee/INDEX-blocks.csv text/7-B-*.md
 

@@ -944,3 +944,5 @@ OU-009,B-capacity-floor
 DS-095,B-capacity-floor
 DS-002,B-timeout
 DS-008,B-prefix-index
+DS-022,B-object-storage
+DS-026,B-conditional-write

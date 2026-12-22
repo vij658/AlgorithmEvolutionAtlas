@@ -1,4 +1,4 @@
-<!-- V3 · 2026-12-21 21:12 CST -->
+<!-- V4 · 2026-12-21 22:19 CST -->
 # B-write-policy · Write policy
 
 Layer 3 · level 4 · lenses: perf · keep or derive: DERIVE
@@ -28,13 +28,13 @@ Cache-aside says to write the store and drop the cache entry. There are other ch
 
 **Logic** (holds on any cloud, whatever the vendor). Where there are two copies, a write is two operations, and the order and the failure between them decide what a reader can see. The policy is a choice of which failure to accept.
 
-**Fact** (AWS, dated). none yet.
+**Fact** (AWS, dated). F436: DAX is a write-through cache: for PutItem, UpdateItem, DeleteItem and BatchWriteItem the data goes to the DynamoDB table first and then to the DAX cluster, and the call succeeds only if both writes do. Eventually consistent reads are answered from DAX on a hit; strongly consistent reads pass through to DynamoDB and are not cached. An item stays in the item cache for 5 minutes by default.
 
 **Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
 
 ## On AWS
 
-Pointers only: DAX (a cache for DynamoDB that can pass writes through to it) and Amazon ElastiCache. Look up which write modes each supports.
+Pointers only: DAX (a cache for DynamoDB that writes through to it: F436) and Amazon ElastiCache. Look up which write modes ElastiCache supports.
 
 ## In numbers
 

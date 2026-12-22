@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-21 20:46 CST -->
+<!-- V3 · 2026-12-21 22:19 CST -->
 # B-session-state · Session state
 
 Layer 3 · level 4 · lenses: rel · keep or derive: DERIVE
@@ -28,13 +28,13 @@ A fleet of identical machines (B-stateless-fleet) is useful because any machine 
 
 **Logic** (holds on any cloud, whatever the vendor). State has to live somewhere. Moving it out of the machines that can be lost into a place built to keep it lets the machines stay identical and replaceable.
 
-**Fact** (AWS, dated). none yet.
+**Fact** (AWS, dated). F434: DynamoDB's Time to Live removes an item some time after its expiry time, typically within a few days, not at the moment it passes. Until it is removed, an expired item can still appear in reads, queries and scans, so the guide tells readers to filter such items out. The TTL attribute must be a number holding Unix time in seconds. The first delete uses no write capacity; deletes copied to global-table replicas do. F437: In the default ElastiCache parameter groups for Valkey and Redis OSS, maxmemory-policy is volatile-lru: when memory is full, only keys that carry a TTL are evicted, least recently used first. With noeviction, a write fails with an out-of-memory error once the node is full. Other policies, such as allkeys-lru, may evict any key.
 
 **Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
 
 ## On AWS
 
-Pointers only: Amazon ElastiCache or Amazon DynamoDB as the shared store, each with an expiry feature. Look up how each replicates and what happens to entries when a node is lost.
+Pointers only: Amazon ElastiCache or Amazon DynamoDB as the shared store, each with an expiry feature (DynamoDB: F434; ElastiCache: F437). Our reading of F437: sessions usually carry a TTL, so under that default they are the keys that can be evicted first. Look up how each replicates and what happens to entries when a node is lost.
 
 ## In numbers
 

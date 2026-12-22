@@ -1,4 +1,4 @@
-# V12 · 2026-12-21 22:17 CST
+# V13 · 2026-12-21 22:19 CST
 source_id,kind,title,by,year,url,checked,as_of
 src-az-whitepaper,aws-official,AWS Fault Isolation Boundaries whitepaper: Availability Zones,AWS,,https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/availability-zones.html,yes,2026-12-15
 src-fault-iso-cp,aws-official,AWS Fault Isolation Boundaries whitepaper: Control planes and data planes,AWS,,https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/control-planes-and-data-planes.html,yes,2026-12-17
@@ -134,3 +134,7 @@ src-wa-region-cost,aws-official,Well-Architected Framework (2025-02-25 edition):
 src-sigv4-iam,aws-official,IAM User Guide: AWS Signature Version 4 for API requests,AWS,,https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_sigv.html,yes,2026-12-21
 src-lambda-concurrency,aws-official,AWS Lambda Developer Guide: understanding function scaling and concurrency,AWS,,https://docs.aws.amazon.com/lambda/latest/dg/lambda-concurrency.html,yes,2026-12-21
 src-lambda-mi-node,aws-official,AWS Lambda Developer Guide: Node.js runtime for Lambda Managed Instances,AWS,,https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-nodejs-runtime.html,yes,2026-12-21
+src-ddb-ttl,aws-official,DynamoDB Developer Guide: Time to Live (TTL),AWS,,https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/TTL.html,yes,2026-12-21
+src-cloudfront-expiration,aws-official,CloudFront Developer Guide: managing how long content stays in the cache (expiration),AWS,,https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Expiration.html,yes,2026-12-21
+src-dax-concepts,aws-official,DynamoDB Developer Guide: DAX concepts,AWS,,https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.concepts.html,yes,2026-12-21
+src-elasticache-params,aws-official,ElastiCache User Guide: engine specific parameters,AWS,,https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/ParameterGroups.Engine.html,yes,2026-12-21

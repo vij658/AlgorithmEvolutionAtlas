@@ -1,4 +1,4 @@
-<!-- V4 · 2026-12-21 22:30 CST -->
+<!-- V5 · 2026-12-22 00:07 CST -->
 # B-hot-key-split · Splitting a hot key
 
 Layer 4 · level 4 · lenses: perf · keep or derive: DERIVE
@@ -29,7 +29,7 @@ One account draws half of all the reads: 10,000 of 20,000 a second, and a store 
 
 **Fact** (AWS, dated). F443: Each DynamoDB partition is designed for at most 3,000 read units and 1,000 write units a second, where a read unit is one strongly consistent read, or two eventually consistent reads, of an item up to 4 KB, and a write unit is one write of an item up to 1 KB. The guide asks for uniform read and write activity across all partition keys of a table and its indexes, and says adaptive capacity applies to both on-demand and provisioned tables.
 
-**Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
+**Story** `[label: documented]` `[src: src-dynamodb-2022]`. DynamoDB's own paper tells this story. It first divided a table's throughput equally among its partitions and found that access is not uniform, so a table could be throttled although its total provisioned throughput was enough, and customers provisioned more than they needed (F498). It then split partitions for consumption, but traffic aimed at a single item gains nothing from a split, and the system detects that pattern and does not split (F499).
 
 ## On AWS
 

@@ -1,4 +1,4 @@
-<!-- V6 · 2026-12-21 21:15 CST -->
+<!-- V7 · 2026-12-22 00:07 CST -->
 # B-quota-throttle · Quotas and throttling
 
 Layer 2 · level 1 · lenses: ops, rel · keep or derive: KEEP
@@ -30,7 +30,7 @@ Every API has a limit, and a caller above it is slowed or refused (M05). A batch
 
 **Fact** (AWS, dated). F014: A service quota is the most resources or operations a service allows; some apply to a whole account, some to each Region. Every service sets defaults, and an adjustable quota can be raised on request, which AWS may approve, deny or partly approve. F015: EC2 throttles API requests for each account in each Region with a token bucket; a call over the limit fails with RequestLimitExceeded. The EC2 guide advises retrying throttling and server errors with exponential backoff, a maximum delay, a maximum number of tries and jitter, and fixing client errors before any retry. F406: The Builders' Library article on fairness in multi-tenant systems says calls over a rate limit are generally answered with status code 429, though some AWS services return 503 instead. It describes load shedding as rejecting work cheaply so that the server keeps consistent performance for the requests it does accept. Never guess a limit; look up the one for the call and the Region at the moment of the decision.
 
-**Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
+**Story** `[label: documented]` `[src: src-dynamodb-2022]`. DynamoDB's engineers first split a table's allowance equally among its partitions, which throttled skewed tables with spare capacity; they replaced it with token buckets refilled from a central count (F498, F319).
 
 ## On AWS
 

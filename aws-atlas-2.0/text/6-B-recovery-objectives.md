@@ -1,4 +1,4 @@
-<!-- V3 · 2026-12-21 21:58 CST -->
+<!-- V4 · 2026-12-22 00:07 CST -->
 # B-recovery-objectives · Recovery time and recovery point
 
 Layer 6 · level 1 · lenses: rel · keep or derive: KEEP
@@ -29,7 +29,7 @@ Layer 6 · level 1 · lenses: rel · keep or derive: KEEP
 
 **Fact** (AWS, dated). F734: RDS fails a Multi-AZ instance over to its standby on its own when the primary host is unhealthy or unreachable, its storage fails, it is patched offline, or it is busy and unresponsive. Failover repoints the instance DNS record to the standby; the guide says it typically takes 60 to 120 seconds, longer with large transactions, and clients must reconnect. It advises a Java DNS cache of at most 60 seconds.
 
-**Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
+**Story** `[label: documented]` `[src: src-aws-dr-bcp]`. The AWS disaster recovery paper defines both numbers and says the business decides the largest values it will accept: the recovery time objective is the longest acceptable outage, the recovery point objective the longest acceptable gap since the last copy (F980). It grounds them in a business impact analysis, where an outage can cost more on some days than others, such as just before payday, and says not to build a recovery that costs more than the loss it prevents unless a rule requires it (F981).
 
 ## On AWS
 

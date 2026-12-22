@@ -1,4 +1,4 @@
-# V32 · 2026-12-22 00:03 CST
+# V33 · 2026-12-22 00:07 CST
 source_id,kind,title,by,year,url,checked,as_of
 src-az-whitepaper,aws-official,AWS Fault Isolation Boundaries whitepaper: Availability Zones,AWS,,https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/availability-zones.html,yes,2026-12-15
 src-fault-iso-cp,aws-official,AWS Fault Isolation Boundaries whitepaper: Control planes and data planes,AWS,,https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/control-planes-and-data-planes.html,yes,2026-12-17
@@ -181,3 +181,4 @@ src-richardson-outbox,case-study,Pattern: Transactional outbox (microservices ca
 src-ddb-version-control,aws-official,DynamoDB Developer Guide: best practices for implementing version control,AWS,,https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/BestPractices_ImplementingVersionControl.html,yes,2026-12-21
 src-s3-cond-write-2024,aws-official,"Amazon S3 now supports conditional writes (What's New, 20 August 2024)",AWS,2024,https://aws.amazon.com/about-aws/whats-new/2024/08/amazon-s3-conditional-writes,yes,2026-12-21
 src-rds-readrep-2010,case-study,Amazon RDS: announcing Read Replicas (AWS News Blog),AWS,2010,https://aws.amazon.com/blogs/aws/amazon-rds-announcing-read-replicas/,yes,2026-12-21
+src-aws-dr-bcp,aws-official,"AWS whitepaper: Disaster recovery of workloads on AWS, business continuity plan and recovery objectives",AWS,,https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/business-continuity-plan-bcp.html,yes,2026-12-21

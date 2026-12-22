@@ -1,4 +1,4 @@
-<!-- V4 · 2026-12-21 23:00 CST -->
+<!-- V5 · 2026-12-22 00:07 CST -->
 # B-recovery-ladder · The recovery ladder
 
 Layer 6 · level 6 · lenses: rel, cost · keep or derive: KEEP
@@ -30,7 +30,7 @@ With the objectives written down, the question is how much to spend. There is no
 
 **Fact** (AWS, dated). F438: AWS's disaster recovery paper describes four strategies. Backup and restore holds backups and rebuilds infrastructure after the event. Pilot light replicates data continuously and has core infrastructure in place, but application servers are off until failover. Warm standby runs a scaled-down working copy that takes reduced traffic at once and is then scaled up. Multi-site active/active serves traffic from several Regions, so there is no failover step. For the loss of one data center, backup and restore may be enough; for a Region, consider the other three. F439: The same paper says that for the strongest resilience a failover should use only data plane operations, because data planes usually carry higher availability goals than control planes. It counts Route 53 health checks and Application Recovery Controller routing controls as data plane, and changing weighted routing, Global Accelerator traffic dials, Auto Scaling or restoring from AWS Backup as control plane. It stresses regular tests of the recovery plan, backups included.
 
-**Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
+**Story** `[label: documented]` `[src: src-aws-dr-options]`. AWS's disaster recovery paper lays out these four strategies and says to choose by the recovery objectives: losing one data center may need only backup and restore, losing a Region calls for one of the other three (F438). It adds that rebuilding must be quick, so deploy with infrastructure as code (F497), and that failover itself should use only data plane actions (F439).
 
 ## On AWS
 

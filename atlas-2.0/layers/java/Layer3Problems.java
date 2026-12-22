@@ -1,4 +1,4 @@
-// V2 · 2026-12-20 17:28 CST
+// V3 · 2026-12-21 21:11 CST
 import java.util.*;
 import java.util.function.*;
 
@@ -627,9 +627,9 @@ public class Layer3Problems {
             Layer0.repeat(y == 1 ? 1 : 20, j -> {
                 long v = a[0] + b[0];
                 if (v <= bound && seen.get(String.valueOf(v)) == null) { seen.put(String.valueOf(v), 1); out.add((int) v); }
-                b[0] *= y;
+                if (b[0] <= bound) b[0] *= y;                               // stop growing past the bound, or the power wraps round in a long
             });
-            a[0] *= x;
+            if (a[0] <= bound) a[0] *= x;
         });
         Collections.sort(out);
         return out;

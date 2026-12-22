@@ -1,4 +1,4 @@
-<!-- V4 · 2026-12-21 22:13 CST -->
+<!-- V5 · 2026-12-21 22:14 CST -->
 # V1: second reader for the origin facts F500 to F526 and F600 to F626
 
 Each row was checked against the page named by its source_id in data/sources.csv, read on 2026-12-21 (Chicago date). No Fact row was changed.
@@ -45,5 +45,19 @@ Each row was checked against the page named by its source_id in data/sources.csv
 | F610 | ok | | Brodsky, Uber marketplace team, June 2018, open-sourced that year, millions of events a day, surge pricing in hexagons, postal codes and hand-drawn zones |
 | F611 | ok | | one neighbour distance against two and three, movement error, 16 resolutions, one seventh per level, 64-bit index, cells within k steps |
 | F612 | ok | | specialised systems needing transaction-consistent capture, built 2005, open-sourced 2013, relays, commit order by transaction, bootstrap then catch-up |
+| F613 | ok | | milliseconds end to end, thousands of events per second per server, in production since 2011, bootstrap spares the primary |
+| F614 | ok | | December 2013, append-only totally ordered numbered records, same log gives same state, many specialised systems, N squared pipelines against one central log |
+| F615 | ok | | readers at their own pace with their own position, reads checked against a write's position, crash catch-up, new readers with no source change, over 60 billion writes a day |
+| F616 | ok | | 10 November 2014 preview, time-ordered item changes, 24 hours, duplicates removed, cross-Region replication, Redshift analytics, notifications |
+| F617 | ok | | create, update and delete records with key and optional images, exactly once, per-item order only, 24 hours, no record for a no-op write |
+| F618 | ok | | Chan, Golub, LeVeque; two-pass accurate but two reads; textbook one-pass loses digits and can go negative; Welford, West and Hanson updating formulas |
+| F619 | ok | | pairwise merge of batches, order log N storage in one pass, error like log N instead of N |
+| F620 | ok | | 4 December 2015, endless sensor stream with no final sum, rolling sum hides change, tumbling, sliding and count windows, memory held until purged |
+| F621 | ok | | bulkheads, complete workload copy with no shared state serving a subset, thin router on a key such as customer id, 10 cells leave 90 percent unaffected |
+| F622 | ok | | scale out, capped and regularly tested size, largest per-cell load simulated, problems found in one cell, a canary cell, n times the events at one n-th the impact |
+| F623 | ok | | the index subsystem split into smaller cells, already planned, moved up to start at once |
+| F624 | ok | | 28 February 2017, 9:37 AM PST, billing slowness, playbook command, wrong input, index and placement subsystems, full restarts, 12:26 PM reads, 1:54 PM normal |
+| F625 | ok | | slower removal, refusal below minimum required capacity, audit of other tools, no full restart in larger Regions for many years |
+| F626 | ok | | protected instances not ended on scale-in, desired count still drops, no protection against health replacement, Spot, Capacity Block end or manual termination, EC2 termination protection separate |
 
-counts so far (rows F500 to F526, F600 to F612): ok 28, weak 6, wrong 1, unread 5
+counts: ok 42, weak 6, wrong 1, unread 5

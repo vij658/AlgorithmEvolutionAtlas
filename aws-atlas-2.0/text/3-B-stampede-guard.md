@@ -1,11 +1,11 @@
-<!-- V5 · 2026-12-21 21:39 CST -->
+<!-- V6 · 2026-12-22 08:14 CST -->
 # B-stampede-guard · Stampede guard
 
 Layer 3 · level 4 · lenses: rel, perf · keep or derive: KEEP
 
 ## The pressure
 
-A hot entry is read 5,000 times a second and takes 200 ms to rebuild. It expires. While one caller rebuilds it, 5,000 × 0.2 = 1,000 more arrive, find nothing, and all start the same costly rebuild (Q03). The store slows under the sudden load (Q04), the rebuilds take longer, more callers pile in, and a small expiry becomes an outage.
+A hot entry is read 5,000 times a second and takes 200 ms to rebuild. It expires. While one caller rebuilds it, 5,000 × 0.2 = 1,000 more arrive, find nothing, and all start the same costly rebuild (Q03). The store slows under the sudden load (Q04), the rebuilds take longer, more callers pile in, and a small expiry becomes an outage. Take a store that shares its speed equally among running rebuilds and can run 200 at full speed: the first rebuild ends after 2.2 s, not 0.2, by when about 11,000 callers have started one, and the store stays busy with the copies for 11 s in all. At 100 it ends after 164 s; only a store that can run 1,001 keeps to 0.2 s.
 
 ## The block
 
@@ -17,9 +17,9 @@ A hot entry is read 5,000 times a second and takes 200 ms to rebuild. It expires
 - refresh early: when an entry is near the end of its life, one request renews it in the background before it expires
 - spread the expiry times by a random amount, and remember "not found" for a short while so that a missing key does not reach the store every time
 
-**Cost.** More logic, and a waiting caller may add up to the rebuild time. The marker itself must expire, in case the one holding it dies.
+**Cost.** More logic, and the 1,000 waiting callers wait 0.1 s on average and 0.2 s at most. The marker itself must expire, in case the one holding it dies.
 
-**Breaks when.** The marker never expires because its holder crashed, so the entry is never rebuilt. Or the old value is kept past the point where anyone should trust it. Or every entry was created at the same moment and they all fall due together.
+**Breaks when.** The marker never expires because its holder crashed, so the entry is never rebuilt. A marker that is too short lets a second caller rebuild (rebuild times random with mean 0.2 s, exponential: 0.5 s is outlasted by 8 percent, 2 s by 1 in 22,000); one that is too long blocks the entry that long after a crash. Or the old value is kept past the point where anyone should trust it. Or every entry was created at the same moment and they all fall due together.
 
 **Unlocks.** Nothing stands on it in the tree yet.
 
@@ -39,6 +39,8 @@ Pointers only: Amazon ElastiCache gives the store for the marker and the values.
 
 DR-119: callers that miss during a rebuild = rate × rebuild time = 5,000 × 0.2 = 1,000, reduced to 1 rebuild with a guard.
 
+proposed: the first rebuild ends at (k × e^((1,001 − k) ÷ k) − 1) ÷ 5,000 s, 2.2 s at k = 200.
+
 ## Referee
 
-Q03Little checks the rate times time rule behind the count of callers in the rebuild window. Q04Queue runs a one-server queue customer by customer against the formula, and also shows the counter-case of a fixed service time (Q04). Q07FanOut lists every slow and fast pattern of small fan-outs exactly and simulates fan-outs of 10 and 100 against the formula (Q07).
+Q03Little checks the rate times time rule behind the count of callers in the rebuild window. BkStampedeGuard runs the storm one rebuild at a time against the formula, for stores that run 2,000 down to 100 at full speed, then single flight and the marker's time to live.

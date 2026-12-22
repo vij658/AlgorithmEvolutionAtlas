@@ -716,5 +716,281 @@ public class Layer4Referee {
     // 386 Lexicographical Numbers: sort 1..n as texts
     static void p386() { for (int n : new int[]{1, 9, 10, 13, 99, 100, 101, 1000, 5000}) { List<String> s = new ArrayList<>(); for (int i = 1; i <= n; i++) s.add(String.valueOf(i)); Collections.sort(s); List<Integer> e = new ArrayList<>(); for (String x : s) e.add(Integer.parseInt(x)); same(e, Layer4Problems.lc386LexicographicalNumbers(n), n); } }
 
+    // ---- problems 387 to 841 (chunk 3)
+    // 387 First Unique Character: count each letter over the whole text for every place
+    static void p387() {
+        for (int t = 0; t < 400; t++) {
+            String s = rs(ri(1, 15), t % 2 == 0 ? "abc" : "abcdefghij"); int e = -1;
+            for (int i = 0; i < s.length() && e < 0; i++) { int c = 0; for (int j = 0; j < s.length(); j++) if (s.charAt(j) == s.charAt(i)) c++; if (c == 1) e = i; }
+            same(e, Layer4Problems.lc387FirstUniqueCharacterInAString(s), s);
+        }
+    }
+    // 394 Decode String: build a random encoded text together with its expansion
+    static String[] gen394(int depth) {
+        StringBuilder enc = new StringBuilder(), dec = new StringBuilder(); int parts = ri(1, 3);
+        for (int p = 0; p < parts; p++) {
+            if (depth > 0 && rb()) { int k = ri(1, 12); String[] in = gen394(depth - 1); enc.append(k).append('[').append(in[0]).append(']'); for (int i = 0; i < k; i++) dec.append(in[1]); }
+            else { String w = rs(ri(1, 3), "abxy"); enc.append(w); dec.append(w); }
+        }
+        return new String[]{enc.toString(), dec.toString()};
+    }
+    static void p394() { for (int t = 0; t < 400; t++) { String[] x = gen394(ri(0, 3)); if (x[1].length() > 100000) continue; same(x[1], Layer4Problems.lc394DecodeString(x[0]), x[0]); } same("aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", Layer4Problems.lc394DecodeString("100[a]"), "100[a]"); }
+    // 435 Non-overlapping Intervals: the largest set that can stay, by trying every subset (touching ends do not overlap)
+    static boolean fits(int[][] iv, int m) { for (int i = 0; i < iv.length; i++) if ((m >> i & 1) == 1) for (int j = i + 1; j < iv.length; j++) if ((m >> j & 1) == 1 && Math.max(iv[i][0], iv[j][0]) < Math.min(iv[i][1], iv[j][1])) return false; return true; }
+    static int[][] intervals(int n, int lo, int hi) { int[][] a = new int[n][]; for (int i = 0; i < n; i++) { int x = ri(lo, hi - 1); a[i] = new int[]{x, ri(x + 1, hi)}; } return a; }
+    static void p435() {
+        for (int t = 0; t < 300; t++) {
+            int[][] iv = intervals(ri(1, 10), -10, 10); int best = 0;
+            for (int m = 0; m < (1 << iv.length); m++) if (fits(iv, m)) best = Math.max(best, Integer.bitCount(m));
+            same(iv.length - best, Layer4Problems.lc435NonOverlappingIntervals(copy(iv)), (Object) iv);
+        }
+    }
+    // 452 Minimum Number of Arrows: the smallest set of right ends that hits every balloon, by trying every subset
+    static void p452() {
+        for (int t = 0; t < 300; t++) {
+            int n = ri(1, 9); int[][] b = new int[n][]; for (int i = 0; i < n; i++) { int x = ri(-10, 10); b[i] = new int[]{x, ri(x, 12)}; }
+            if (t % 10 == 0) for (int i = 0; i < n; i++) { b[i][0] = rb() ? Integer.MIN_VALUE : b[i][0]; b[i][1] = rb() ? Integer.MAX_VALUE : b[i][1]; }
+            int best = n;
+            for (int m = 1; m < (1 << n); m++) { if (Integer.bitCount(m) >= best) continue; boolean all = true; for (int[] q : b) { boolean hit = false; for (int i = 0; i < n; i++) if ((m >> i & 1) == 1 && b[i][1] >= q[0] && b[i][1] <= q[1]) hit = true; if (!hit) { all = false; break; } } if (all) best = Integer.bitCount(m); }
+            same(best, Layer4Problems.lc452MinimumNumberOfArrowsToBurstBalloons(copy(b)), (Object) b);
+        }
+    }
+    // 454 4Sum II: four loops
+    static void p454() {
+        for (int t = 0; t < 300; t++) {
+            int n = ri(1, 6); int[] a = ia(n, -4, 4), b = ia(n, -4, 4), c = ia(n, -4, 4), d = ia(n, -4, 4); long e = 0;
+            for (int x : a) for (int y : b) for (int z : c) for (int w : d) if (x + y + z + w == 0) e++;
+            same(e, Layer4Problems.lc454FourSumII(copy(a), copy(b), copy(c), copy(d)), a, b, c, d);
+        }
+    }
+    // 456 132 Pattern: every triple of places
+    static void p456() {
+        for (int t = 0; t < 400; t++) {
+            int[] a = ia(ri(1, 12), t % 2 == 0 ? -3 : -1000000000, t % 2 == 0 ? 3 : 1000000000); boolean e = false;
+            for (int i = 0; i < a.length; i++) for (int j = i + 1; j < a.length; j++) for (int k = j + 1; k < a.length; k++) if (a[i] < a[k] && a[k] < a[j]) e = true;
+            same(e, Layer4Problems.lc456OneThreeTwoPattern(copy(a)), a);
+        }
+    }
+    // 462 Minimum Moves II: try every value between the least and the greatest as the meeting value
+    static void p462() {
+        for (int t = 0; t < 400; t++) {
+            int[] a = ia(ri(1, 12), -30, 30); long best = Long.MAX_VALUE;
+            for (int v = -30; v <= 30; v++) { long s = 0; for (int x : a) s += Math.abs(x - v); best = Math.min(best, s); }
+            same(best, Layer4Problems.lc462MinimumMovesToEqualArrayElementsII(copy(a)), a);
+        }
+        same(4000000000L, Layer4Problems.lc462MinimumMovesToEqualArrayElementsII(new int[]{-1000000000, 1000000000, 1000000000, -1000000000}), "four extremes");
+    }
+    // 480 Sliding Window Median: sort each window
+    static void p480() {
+        for (int t = 0; t < 400; t++) {
+            int[] a = t % 5 == 0 ? new int[]{Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MIN_VALUE, Integer.MAX_VALUE} : ia(ri(1, 15), -10, 10); int k = ri(1, a.length);
+            double[] e = new double[a.length - k + 1];
+            for (int i = 0; i + k <= a.length; i++) { int[] w = sorted(Arrays.copyOfRange(a, i, i + k)); e[i] = k % 2 == 1 ? w[k / 2] : ((double) w[k / 2 - 1] + (double) w[k / 2]) / 2.0; }
+            same(e, Layer4Problems.lc480SlidingWindowMedian(copy(a), k), a, k);
+        }
+    }
+    // 509 Fibonacci Number: add up from the start
+    static void p509() { long a = 0, b = 1; for (int n = 0; n <= 90; n++) { same(a, Layer4Problems.lc509FibonacciNumber(n), n); long c = a + b; a = b; b = c; } }
+    // 543 Diameter of Binary Tree: the longest shortest path, by a search from every node
+    static void p543() {
+        for (int t = 0; t < 300; t++) {
+            Layer2.TreeNode r = rtree(ri(1, 15), 0, 9); List<Layer2.TreeNode> ns = nodes(r); int n = ns.size();
+            Map<Layer2.TreeNode, Integer> at = new IdentityHashMap<>(); for (int i = 0; i < n; i++) at.put(ns.get(i), i);
+            List<List<Integer>> adj = new ArrayList<>(); for (int i = 0; i < n; i++) adj.add(new ArrayList<>());
+            for (Layer2.TreeNode p : ns) for (Layer2.TreeNode c : new Layer2.TreeNode[]{p.left, p.right}) if (c != null) { adj.get(at.get(p)).add(at.get(c)); adj.get(at.get(c)).add(at.get(p)); }
+            int best = 0;
+            for (int s = 0; s < n; s++) { int[] d = new int[n]; Arrays.fill(d, -1); d[s] = 0; ArrayDeque<Integer> q = new ArrayDeque<>(); q.add(s); while (!q.isEmpty()) { int u = q.poll(); best = Math.max(best, d[u]); for (int v : adj.get(u)) if (d[v] < 0) { d[v] = d[u] + 1; q.add(v); } } }
+            same(best, Layer4Problems.lc543DiameterOfBinaryTree(copyTree(r)), levels(r));
+        }
+    }
+    // 554 Brick Wall: for every inner line position, count the rows whose bricks it cuts through
+    static void p554() {
+        for (int t = 0; t < 300; t++) {
+            int w = ri(2, 12), rows = ri(1, 8); int[][] wall = new int[rows][];
+            for (int i = 0; i < rows; i++) { List<Integer> b = new ArrayList<>(); int left = w; while (left > 0) { int x = ri(1, Math.min(left, 4)); b.add(x); left -= x; } wall[i] = arr(b); }
+            int best = rows;
+            for (int x = 1; x < w; x++) { int cut = 0; for (int[] row : wall) { int s = 0; boolean edge = false; for (int v : row) { s += v; if (s == x) edge = true; } if (!edge) cut++; } best = Math.min(best, cut); }
+            same(best, Layer4Problems.lc554BrickWall(copy(wall)), (Object) wall);
+        }
+    }
+    // 572 Subtree of Another Tree: compare the small tree with the subtree under every node
+    static void p572() {
+        for (int t = 0; t < 400; t++) {
+            Layer2.TreeNode r = rtree(ri(1, 12), 1, 2); List<Layer2.TreeNode> ns = nodes(r);
+            Layer2.TreeNode s = t % 2 == 0 ? copyTree(ns.get(ri(0, ns.size() - 1))) : rtree(ri(1, 4), 1, 2);
+            if (t % 4 == 0) { List<Layer2.TreeNode> sn = nodes(s); sn.get(ri(0, sn.size() - 1)).val = ri(1, 2); }
+            boolean e = false; for (Layer2.TreeNode x : ns) if (sameTree(x, s)) e = true;
+            same(e, Layer4Problems.lc572SubtreeOfAnotherTree(copyTree(r), copyTree(s)), levels(r), levels(s));
+        }
+    }
+    // 621 Task Scheduler: simulate, each slot running the ready task with the most copies left (or idling)
+    static void p621() {
+        for (int t = 0; t < 400; t++) {
+            String s = rs(ri(1, 20), t % 2 == 0 ? "AB" : "ABCDEF"); int n = ri(0, 5);
+            int[] left = new int[26], ready = new int[26]; for (char c : s.toCharArray()) left[c - 'A']++;
+            long time = 0; int rem = s.length();
+            while (rem > 0) { int pick = -1; for (int c = 0; c < 26; c++) if (left[c] > 0 && ready[c] <= time && (pick < 0 || left[c] > left[pick])) pick = c; if (pick >= 0) { left[pick]--; rem--; ready[pick] = (int) time + n + 1; } time++; }
+            same(time, Layer4Problems.lc621TaskScheduler(s.toCharArray(), n), s, n);
+        }
+    }
+    // 652 Find Duplicate Subtrees: write every subtree as (value left right) and keep the texts seen twice or more
+    static String code652(Layer2.TreeNode t, Map<String, Integer> c) { if (t == null) return "()"; String s = "(" + t.val + code652(t.left, c) + code652(t.right, c) + ")"; c.merge(s, 1, Integer::sum); return s; }
+    static void p652() {
+        for (int t = 0; t < 400; t++) {
+            Layer2.TreeNode r = rtree(ri(1, 15), t % 2 == 0 ? 0 : -1, 1); Map<String, Integer> c = new HashMap<>(); code652(r, c);
+            List<String> e = new ArrayList<>(); for (Map.Entry<String, Integer> x : c.entrySet()) if (x.getValue() > 1) e.add(x.getKey()); Collections.sort(e);
+            same(e, Layer4Problems.lc652FindDuplicateSubtrees(copyTree(r)), levels(r));
+        }
+    }
+    // 654 Maximum Binary Tree: the plain recursive build at the largest value
+    static Layer2.TreeNode max654(int[] a, int l, int r) { if (l > r) return null; int m = l; for (int i = l; i <= r; i++) if (a[i] > a[m]) m = i; return new Layer2.TreeNode(a[m], max654(a, l, m - 1), max654(a, m + 1, r)); }
+    static void p654() { for (int t = 0; t < 400; t++) { int[] a = distinct(ri(1, 15), 0, 1000); Layer2.TreeNode g = Layer4Problems.lc654MaximumBinaryTree(copy(a)); Layer2.TreeNode e = max654(a, 0, a.length - 1); check(sameTree(e, g), "input", a, "expected", levels(e), "got", levels(g)); } }
+    // 658 Find K Closest Elements: sort by distance, then value, take k, sort
+    static void p658() {
+        for (int t = 0; t < 400; t++) {
+            int[] a = sortedArr(ri(1, 15), -20, 20); int k = ri(1, a.length), x = ri(-25, 25);
+            List<Integer> l = list(a); l.sort((p, q) -> Math.abs(p - x) != Math.abs(q - x) ? Integer.compare(Math.abs(p - x), Math.abs(q - x)) : Integer.compare(p, q));
+            List<Integer> e = new ArrayList<>(l.subList(0, k)); Collections.sort(e);
+            same(e, Layer4Problems.lc658FindKClosestElements(copy(a), k, x), a, k, x);
+        }
+    }
+    // 669 Trim a BST: rebuild by inserting the kept keys in the original preorder (relative structure kept), then its postorder
+    static Layer2.TreeNode ins(Layer2.TreeNode t, int v) { if (t == null) return new Layer2.TreeNode(v); if (v < t.val) t.left = ins(t.left, v); else t.right = ins(t.right, v); return t; }
+    static void p669() {
+        for (int t = 0; t < 400; t++) {
+            Layer2.TreeNode r = rbstN(ri(1, 15), 0, 30); int lo = ri(0, 30), hi = ri(lo, 30); Layer2.TreeNode e = null;
+            for (int v : pre(r)) if (v >= lo && v <= hi) e = ins(e, v);
+            same(post(e), Layer4Problems.lc669TrimABinarySearchTree(copyTree(r), lo, hi), levels(r), lo, hi);
+        }
+    }
+    // 670 Maximum Swap: try every pair of digits
+    static void p670() {
+        for (int t = 0; t < 400; t++) {
+            int num = t % 3 == 0 ? ri(0, 99) : t % 3 == 1 ? ri(0, 99999999) : ri(0, 99) * 1000000 + ri(0, 9);
+            char[] d = String.valueOf(num).toCharArray(); long best = num;
+            for (int i = 0; i < d.length; i++) for (int j = i + 1; j < d.length; j++) { char[] c = d.clone(); char x = c[i]; c[i] = c[j]; c[j] = x; best = Math.max(best, Long.parseLong(new String(c))); }
+            same((int) best, Layer4Problems.lc670MaximumSwap(num), num);
+        }
+    }
+    // 690 Employee Importance: a random tree of employees, add up a search from the id
+    static void p690() {
+        for (int t = 0; t < 300; t++) {
+            int n = ri(1, 12); int[] ids = distinct(n, 1, 2000); int[] imp = ia(n, -100, 100); int[] boss = new int[n];
+            for (int i = 1; i < n; i++) boss[i] = ri(0, i - 1);
+            int[][] emp = new int[n][]; for (int i = 0; i < n; i++) { List<Integer> r = new ArrayList<>(); r.add(ids[i]); r.add(imp[i]); for (int j = 1; j < n; j++) if (boss[j] == i) r.add(ids[j]); emp[i] = arr(r); }
+            List<int[]> sh = new ArrayList<>(Arrays.asList(emp)); Collections.shuffle(sh, rnd); int[][] input = sh.toArray(new int[0][]);
+            int s = ri(0, n - 1); long e = 0; for (int j = 0; j < n; j++) { int x = j; while (x != s && x != 0) x = boss[x]; if (x == s) e += imp[j]; }
+            same(e, Layer4Problems.lc690EmployeeImportance(copy(input), ids[s]), input, ids[s]);
+        }
+    }
+    // 703 Kth Largest in a Stream: keep everything, sort after each add
+    static void p703() {
+        for (int t = 0; t < 200; t++) {
+            int k = ri(1, 5); int[] st = ia(ri(k - 1, 8), -10, 10); Layer4.KthLargestStream o = Layer4Problems.lc703KthLargestElementInAStream(k, copy(st)); List<Integer> all = list(st);
+            for (int s = 0; s < 20; s++) { int v = ri(-10, 10); all.add(v); List<Integer> c = new ArrayList<>(all); c.sort(Collections.reverseOrder()); same(c.get(k - 1), o.add(v), st, k, "add", v); }
+        }
+    }
+    // 705 Design HashSet: java.util.HashSet
+    static void p705() {
+        for (int t = 0; t < 100; t++) {
+            Layer4Problems.lc705MyHashSet o = new Layer4Problems.lc705MyHashSet(); Set<Integer> s = new HashSet<>();
+            for (int k = 0; k < 80; k++) { int v = t % 2 == 0 ? ri(0, 10) : ri(0, 1000000); int op = ri(0, 2); if (op == 0) { s.add(v); o.add(v); } else if (op == 1) { s.remove(v); o.remove(v); } else same(s.contains(v), o.contains(v), "contains", v); }
+        }
+    }
+    // 735 Asteroid Collision: repeat single crashes of a right mover meeting a left mover until none is left
+    static void p735() {
+        for (int t = 0; t < 400; t++) {
+            int[] a = ia(ri(2, 12), 1, 5); for (int i = 0; i < a.length; i++) if (rb()) a[i] = -a[i];
+            List<Integer> l = list(a); boolean ch = true;
+            while (ch) { ch = false; for (int i = 0; i + 1 < l.size(); i++) if (l.get(i) > 0 && l.get(i + 1) < 0) { int x = l.get(i), y = -l.get(i + 1); if (x > y) l.remove(i + 1); else if (x < y) l.remove(i); else { l.remove(i + 1); l.remove(i); } ch = true; break; } }
+            same(l, list(Layer4Problems.lc735AsteroidCollision(copy(a))), a);
+        }
+    }
+    // 739 Daily Temperatures: look ahead from each day
+    static void p739() {
+        for (int t = 0; t < 400; t++) {
+            int[] a = ia(ri(1, 20), 30, t % 2 == 0 ? 33 : 100); int[] e = new int[a.length];
+            for (int i = 0; i < a.length; i++) for (int j = i + 1; j < a.length; j++) if (a[j] > a[i]) { e[i] = j - i; break; }
+            same(e, Layer4Problems.lc739DailyTemperatures(copy(a)), a);
+        }
+    }
+    // 744 Smallest Letter Greater Than Target: scan for the first letter above the target, else the first letter
+    static void p744() {
+        for (int t = 0; t < 400; t++) {
+            char[] l = rs(ri(2, 10), "acegxyz").toCharArray(); Arrays.sort(l); if (l[0] == l[l.length - 1]) { t--; continue; }
+            char x = (char) ('a' + ri(0, 25)); char e = l[0]; for (char c : l) if (c > x) { e = c; break; }
+            same(e, Layer4Problems.lc744FindSmallestLetterGreaterThanTarget(copy(l), x), new String(l), x);
+        }
+    }
+    // 745 Prefix and Suffix Search: scan the words from the back
+    static void p745() {
+        for (int t = 0; t < 200; t++) {
+            String[] w = rsa(ri(1, 8), 1, 5, "ab"); Layer4.WordFilter o = Layer4Problems.lc745PrefixAndSuffixSearch(copy(w));
+            for (int s = 0; s < 15; s++) {
+                String p = rs(ri(1, 3), "ab"), q = rs(ri(1, 3), "ab"); int e = -1;
+                for (int i = w.length - 1; i >= 0; i--) if (w[i].startsWith(p) && w[i].endsWith(q)) { e = i; break; }
+                same(e, o.find(p, q), w, p, q);
+            }
+        }
+    }
+    // 767 Reorganize String: possible exactly when no letter fills more than half (rounded up); then any valid answer
+    static void p767() {
+        for (int t = 0; t < 400; t++) {
+            String s = rs(ri(1, 15), t % 2 == 0 ? "aab" : "abc"); int[] c = new int[26]; int mx = 0; for (char ch : s.toCharArray()) mx = Math.max(mx, ++c[ch - 'a']);
+            String g = Layer4Problems.lc767ReorganizeString(s); boolean can = mx <= (s.length() + 1) / 2;
+            boolean ok = can ? g != null && srt(g).equals(srt(s)) : "".equals(g);
+            if (ok && can) for (int i = 0; i + 1 < g.length(); i++) if (g.charAt(i) == g.charAt(i + 1)) ok = false;
+            check(ok, "input", s, "possible", can, "got", g);
+        }
+    }
+    // 787 Cheapest Flights: search every path with at most k stops
+    static long best787;
+    static void dfs787(List<int[]>[] out, int u, int dst, int left, long cost) { if (u == dst) { best787 = Math.min(best787, cost); return; } if (left < 0) return; for (int[] e : out[u]) dfs787(out, e[1], dst, left - 1, cost + e[2]); }
+    static void p787() {
+        for (int t = 0; t < 300; t++) {
+            int n = ri(2, 6); Set<Long> used = new HashSet<>(); List<int[]> fl = new ArrayList<>();
+            for (int i = ri(0, n * (n - 1)); i > 0; i--) { int u = ri(0, n - 1), v = ri(0, n - 1); if (u == v || !used.add((long) u * 10 + v)) continue; fl.add(new int[]{u, v, ri(1, 50)}); }
+            int[][] f = fl.toArray(new int[0][]); int s = ri(0, n - 1), d = ri(0, n - 1); if (s == d) { t--; continue; } int k = ri(0, n - 1);
+            List<int[]>[] out = new List[n]; for (int i = 0; i < n; i++) out[i] = new ArrayList<>(); for (int[] e : f) out[e[0]].add(e);
+            best787 = Long.MAX_VALUE; dfs787(out, s, d, k, 0);
+            same(best787 == Long.MAX_VALUE ? -1L : best787, Layer4Problems.lc787CheapestFlightsWithinKStops(n, copy(f), s, d, k), n, f, s, d, k);
+        }
+    }
+    // 823 Binary Trees With Factors: count trees under each value by recursion over factor pairs
+    static long trees823(long v, Set<Long> in, Map<Long, Long> memo) {
+        Long m = memo.get(v); if (m != null) return m; long w = 1;
+        for (long a : in) if (v % a == 0 && in.contains(v / a)) w = (w + trees823(a, in, memo) * trees823(v / a, in, memo)) % 1_000_000_007L;
+        memo.put(v, w); return w;
+    }
+    static void p823() {
+        for (int t = 0; t < 300; t++) {
+            int[] a = distinct(ri(1, 10), 2, t % 2 == 0 ? 20 : 200); Set<Long> in = new HashSet<>(); for (int v : a) in.add((long) v); Map<Long, Long> memo = new HashMap<>(); long e = 0;
+            for (long v : in) e = (e + trees823(v, in, memo)) % 1_000_000_007L;
+            same(e, Layer4Problems.lc823BinaryTreesWithFactors(copy(a)), a);
+        }
+        int[] pw = new int[30]; for (int i = 0; i < 30; i++) pw[i] = 2 << i; Set<Long> in = new HashSet<>(); for (int v : pw) in.add((long) v); Map<Long, Long> memo = new HashMap<>(); long e = 0; for (long v : in) e = (e + trees823(v, in, memo)) % 1_000_000_007L;
+        same(e, Layer4Problems.lc823BinaryTreesWithFactors(pw.clone()), "powers of two from 2 to 2^30");
+    }
+    // 834 Sum of Distances in Tree: a search from every node
+    static void p834() {
+        for (int t = 0; t < 300; t++) {
+            int n = ri(1, 15); int[][] e = treeEdges(n); List<List<Integer>> adj = new ArrayList<>(); for (int i = 0; i < n; i++) adj.add(new ArrayList<>());
+            for (int[] x : e) { adj.get(x[0]).add(x[1]); adj.get(x[1]).add(x[0]); }
+            long[] ans = new long[n];
+            for (int s = 0; s < n; s++) { int[] d = new int[n]; Arrays.fill(d, -1); d[s] = 0; ArrayDeque<Integer> q = new ArrayDeque<>(); q.add(s); while (!q.isEmpty()) { int u = q.poll(); ans[s] += d[u]; for (int v : adj.get(u)) if (d[v] < 0) { d[v] = d[u] + 1; q.add(v); } } }
+            same(ans, Layer4Problems.lc834SumOfDistancesInTree(n, copy(e)), n, e);
+        }
+    }
+    // 841 Keys and Rooms: repeat opening every room whose key is held until nothing changes
+    static void p841() {
+        for (int t = 0; t < 400; t++) {
+            int n = ri(1, 10); List<List<Integer>> rooms = new ArrayList<>(); for (int i = 0; i < n; i++) { List<Integer> k = new ArrayList<>(); for (int j = ri(0, 2); j > 0; j--) k.add(ri(0, n - 1)); rooms.add(k); }
+            boolean[] open = new boolean[n]; open[0] = true; boolean ch = true;
+            while (ch) { ch = false; for (int i = 0; i < n; i++) if (open[i]) for (int k : rooms.get(i)) if (!open[k]) { open[k] = true; ch = true; } }
+            boolean e = true; for (boolean b : open) e &= b;
+            same(e, Layer4Problems.lc841KeysAndRooms(rooms), rooms);
+        }
+    }
+
     // ==== END PROBLEMS
 }

@@ -1,4 +1,4 @@
-<!-- V9 · 2026-12-21 21:09 CST -->
+<!-- V10 · 2026-12-21 21:25 CST -->
 # AGENTS.md: instructions for Duet (AWS Atlas 2.0)
 
 You are the worker. The lead is Claude in chat. The owner, Sankar, reads on a phone and cannot merge, download or upload, so everything you make must be pushed to GitHub and readable there.
@@ -74,14 +74,22 @@ Short rows in plain words, one idea per row, each with its source id. A reader o
 | T3 | Block pages for layers 6, 7 and 8 | | text/ | done |
 | W2 | Walk the 55 design prompts onto the blocks (placements only) | | data/blocks.csv, data/placements.csv, data/walk-rounds/ | done |
 | W3 | Walk the 24 sizing drills onto the blocks (placements only) | | data/blocks.csv, data/placements.csv, data/walk-rounds/ | done |
-| W4 | Walk the 18 post-event summaries onto the blocks (placements only) | S2 | data/blocks.csv, data/placements.csv, data/walk-rounds/ | open |
+| W4 | Walk the 18 post-event summaries onto the blocks (placements only) | S2 | data/blocks.csv, data/placements.csv, data/walk-rounds/ | done |
 | Q1 | 25 to 40 more LeetCode rows for the AWS list | | data/problems-leetcode.csv | done |
-| T4 | Block pages for the eight blocks W1 proposed (B-serialization-framing, B-resource-pool, B-thread-coordination, B-conditional-write, B-prefix-index, B-ranked-index, B-versioned-store, B-dependency-order) | | text/ | open |
-| D1 | Napkin drills DR-051 to DR-099 for blocks that have none | | data/drills.csv | open |
-| W5 | Walk the 40 LeetCode rows Q1 added onto the blocks (placements only) | | data/blocks.csv, data/placements.csv, data/walk-rounds/ | open |
-| W6 | Walk the new designs DS-056 to DS-100 and drills DR-025 to DR-050 onto the blocks (placements only) | | data/blocks.csv, data/placements.csv, data/walk-rounds/ | open |
-| E1 | Map the 14 exam tasks onto the blocks | | data/exam-tasks.csv | open |
+| T4 | Block pages for the eight blocks W1 proposed (B-serialization-framing, B-resource-pool, B-thread-coordination, B-conditional-write, B-prefix-index, B-ranked-index, B-versioned-store, B-dependency-order) | | text/ | done |
+| D1 | Napkin drills DR-051 to DR-099 for blocks that have none | | data/drills.csv | done |
+| W5 | Walk the 40 LeetCode rows Q1 added onto the blocks (placements only) | | data/blocks.csv, data/placements.csv, data/walk-rounds/ | done |
+| W6 | Walk the new designs DS-056 to DS-100 and drills DR-025 to DR-050 onto the blocks (placements only) | | data/blocks.csv, data/placements.csv, data/walk-rounds/ | done |
+| E1 | Map the 14 exam tasks onto the blocks | | data/exam-tasks.csv | done |
 | S7 | Where each idea came from: read the origin of each block's idea; sources and Fact rows F500 to F599 | | data/sources.csv, data/facts.csv | open |
+| T5 | Block pages for the eight blocks the lead added from the walk's gaps (B-content-dedup, B-inverted-index, B-interval-index, B-location-index, B-change-stream, B-running-aggregate, B-cell, B-capacity-floor) |  | text/ | open |
+| D2 | Napkin drills DR-079 to DR-099, mainly for the eight new blocks |  | data/drills.csv | open |
+| W7 | Place problems, designs, outages and drills on the eight new blocks (placements only) |  | data/blocks.csv, data/placements.csv, data/walk-rounds/ | open |
+| S9 | Where the eight new blocks came from: sources and Fact rows F600 to F699 |  | data/sources.csv, data/facts.csv | open |
+| S8 | Dated AWS service facts for the open claims on the pages: sources and Fact rows F700 to F799 |  | data/sources.csv, data/facts.csv | open |
+| P1 | Wire Fact rows and sourced Stories into the pages of layers 1 to 3 |  | text/1-B-*.md, text/2-B-*.md, text/3-B-*.md | open |
+| P2 | Wire Fact rows and sourced Stories into the pages of layers 4 and 5 |  | text/4-B-*.md, text/5-B-*.md | open |
+| P3 | Wire Fact rows and sourced Stories into the pages of layers 6 to 8 |  | text/6-B-*.md, text/7-B-*.md, text/8-B-*.md | open |
 
 HOLD: no
 CHAIN: yes
@@ -93,6 +101,7 @@ The lead changes the board; you never do. `needs` names jobs that must be `done`
 
 Newest first. Re-read this section as set out under "Checkpoints and messages".
 
+- 2026-12-21 21:25 · to all: the lead folded T4, D1, W4, W5, W6 and E1 and the first S7 chunks (checked, 0 errors): 8 block pages, 28 drills, 18 outages and 40 LeetCode rows and all 100 designs placed, 26 origin facts. Thank you: that was fast. New: the lead added eight blocks from the walk's gaps (B-content-dedup, B-inverted-index, B-interval-index, B-location-index, B-change-stream, B-running-aggregate, B-cell, B-capacity-floor) and B-lease-fencing now needs B-conditional-write. The new jobs are T5, D2, W7, S9, S8 and P1 to P3 (open on the board). S7 is still running: never start a second S7 session. Answers to your Doubts: the T4 doubt about the two Referee lines is already fixed on `atlas-2-0`; the doubt about B-lease-fencing needing B-conditional-write is done; the E1 service-choice gaps are kept for a later job.
 - 2026-12-21 21:06 · to all: the lead has folded every first-wave branch: S1, S2, S3, S4, S5, S6, R1, W1, W2, W3 and Q1 are `done` on the board (checked, 0 errors; the 15 referee classes compile and pass). Until 21:00 the lead could not see your branches, because its copy of the repository fetched only `duet-job-*` branches; that is fixed. Your work is good and is on `atlas-2-0` now. Notes: the eight blocks that W1 proposed are accepted and in `blocks.csv`; `facts.csv` holds 89 rows (yours, and F400 to F412 from the lead); T1, T2 and T3 stay `done` because the lead's pages are on `atlas-2-0`. Six new jobs are open: T4 (pages for the eight new blocks), D1 (drills DR-051 to DR-099), S7 (read where each block's idea came from; Fact rows F500 to F599), W5 (walk the 40 rows Q1 added), W6 (walk DS-056 to DS-100 and DR-025 to DR-050) and E1 (exam tasks onto blocks). W4 can start now, because S2 is done. Take them by "Choosing a job" and by `LEAD-ORDERS.md`. If credit runs short, T4, D1, S7 and W4 matter most.
 - 2026-12-21 20:54 · to all: the owner no longer pastes prompts. `LEAD-ORDERS.md` at the repository root is now how the lead steers you: it lists the seats (which job to start next), the credit rule and STOP and HOLD. Read it every 10 minutes. A session that is idle is not waiting for the lead: push your own branch if it has unpushed commits, then take the next free seat.
 - 2026-12-21 20:48 · to S3 and all: the lead has added 69 drills, `DR-101` to `DR-169`, to `data/drills.csv` and wired 57 block pages to them. S3 keeps `DR-025` to `DR-050` and never uses `DR-101` or above. A drill expression may now also use `ln`, `log10` and `exp` (tools/awsdata.py V2). The reading edition has a practice section that shows every drill with its answer behind a tap.

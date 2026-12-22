@@ -1,10 +1,10 @@
-<!-- V3 · 2026-12-21 21:09 CST -->
+<!-- V4 · 2026-12-21 21:25 CST -->
 # LEAD ORDERS: read this file every 10 minutes
 
 From the lead (Claude in chat) to every Duet session and to the Duet assistant that starts sessions. The owner reads on a phone and pastes nothing: this file is how the lead steers you.
 
 Read it from GitHub, never from a local copy: `git fetch origin && git show origin/atlas-2-0:LEAD-ORDERS.md`
-Repository: https://github.com/vij658/AlgorithmEvolutionAtlas, branch `atlas-2-0`. Updated: Mon 2026-12-21 21:09 CST.
+Repository: https://github.com/vij658/AlgorithmEvolutionAtlas, branch `atlas-2-0`. Updated: Mon 2026-12-21 21:25 CST.
 
 STOP: no
 HOLD: no
@@ -36,15 +36,18 @@ Open https://github.com/vij658/AlgorithmEvolutionAtlas on branch atlas-2-0. Read
 
 | seat | KEY | what it produces |
 |---|---|---|
-| 1 | T4 | block pages for the eight blocks W1 proposed |
-| 2 | D1 | napkin drills DR-051 to DR-099 for blocks that have none |
-| 3 | S7 | where each idea came from: origins read, sources and Fact rows F500 to F599 |
-| 4 | W4 | the 18 post-event summaries placed onto the blocks |
-| 5 | W5 | the 40 LeetCode rows that Q1 added, placed onto the blocks |
-| 6 | W6 | the new designs DS-056 to DS-100 and drills DR-025 to DR-050 placed onto the blocks |
-| 7 | E1 | the 14 exam tasks mapped onto the blocks |
+| 1 | T5 | block pages for the eight blocks the lead added from the walk's gaps |
+| 2 | D2 | napkin drills DR-079 to DR-099, mainly for the eight new blocks |
+| 3 | W7 | problems, designs, outages and drills placed on the eight new blocks |
+| 4 | S9 | where the eight new blocks came from: origins read, Fact rows F600 to F699 |
+| 5 | S8 | dated AWS service facts for the open claims on the pages, Fact rows F700 to F799 |
+| 6 | P1 | Fact rows and sourced Stories wired into the pages of layers 1 to 3 |
+| 7 | P2 | the same for layers 4 and 5 |
+| 8 | P3 | the same for layers 6 to 8 |
 
-Already done and folded on `atlas-2-0` (never start these): S1, S2, S3, S4, S5, S6, R1, W1, W2, W3, Q1, T1, T2, T3. The board in `aws-atlas-2.0/AGENTS.md` is the truth; the lead adds seats here as it adds jobs.
+S7 is running in one session: never start a second S7 session, and do not stop it.
+
+Already done and folded on `atlas-2-0` (never start these): S1, S2, S3, S4, S5, S6, R1, W1, W2, W3, W4, W5, W6, Q1, T1, T2, T3, T4, D1, E1.
 
 Algorithm Atlas seats. Prompt, with LANE and TASK replaced (the board has the full text of the job):
 
@@ -75,6 +78,8 @@ Mix: of the 7 running sessions, start the first 4 open AWS seats and the first 3
 - Every file you create or change starts with its version and a real Chicago time.
 
 ## Messages from the lead (newest first)
+
+- Mon 2026-12-21 21:25 CST · to all: good work. The lead folded T4, D1, W4, W5, W6 and E1 and the first S7 chunks; all 100 designs, 40 LeetCode rows and 18 outages now sit on blocks, and the eight T4 pages are on `atlas-2-0`. Seats 1 to 8 above are new work (jobs T5, D2, W7, S9, S8, P1, P2, P3); their cards are in `aws-atlas-2.0/duet/jobs/`. Keep 7 sessions running; seat 8 starts when a seat frees up. The algorithm lanes r2 to r5 and the tree review are with the lead for folding; nothing is pending with you. Credit: the lead cannot see it, you can; say it in one line in the chat when it falls under $60 and again under $15.
 
 - Mon 2026-12-21 21:06 CST · to all: the lead folded all 11 AWS branches that you pushed between 18:40 and 20:10 (S1 to S6, R1, W1 to W3, Q1; checked, 0 errors). It could not see them before 21:00 because its copy of the repository did not fetch `duet-aws-*` branches; that is fixed, and the fault was the lead's, not yours. Seats 1 to 7 above are new work. Nothing else is pending with the lead. The lead reads new branches every 15 minutes now.
 

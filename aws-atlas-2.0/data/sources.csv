@@ -1,4 +1,5 @@
 # V10 · 2026-12-21 21:42 CST
+# V12 · 2026-12-21 21:41 CST
 source_id,kind,title,by,year,url,checked,as_of
 src-az-whitepaper,aws-official,AWS Fault Isolation Boundaries whitepaper: Availability Zones,AWS,,https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/availability-zones.html,yes,2026-12-15
 src-fault-iso-cp,aws-official,AWS Fault Isolation Boundaries whitepaper: Control planes and data planes,AWS,,https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/control-planes-and-data-planes.html,yes,2026-12-17
@@ -105,3 +106,29 @@ src-cell-what,aws-official,Reducing the Scope of Impact with Cell-Based Architec
 src-cell-why,aws-official,Reducing the Scope of Impact with Cell-Based Architecture: why use a cell-based architecture,AWS,,https://docs.aws.amazon.com/wellarchitected/latest/reducing-scope-of-impact-with-cell-based-architecture/why-to-use-a-cell-based-architecture.html,yes,2026-12-21
 src-s3-pes-2017,case-study,Summary of the Amazon S3 Service Disruption in the Northern Virginia (US-EAST-1) Region,AWS,2017,https://aws.amazon.com/message/41926/,yes,2026-12-21
 src-asg-scalein,aws-official,EC2 Auto Scaling User Guide: instance scale-in protection,AWS,,https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-instance-protection.html,yes,2026-12-21
+src-s3-conditional-writes,aws-official,Amazon S3 User Guide: preventing object overwrites with conditional writes,AWS,,https://docs.aws.amazon.com/AmazonS3/latest/userguide/conditional-writes.html,yes,2026-12-21
+src-ddb-items,aws-official,DynamoDB Developer Guide: working with items and attributes,AWS,,https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/WorkingWithItems.html,yes,2026-12-21
+src-sqs-fifo-terms,aws-official,Amazon SQS Developer Guide: FIFO queue key terms,AWS,,https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-key-terms.html,yes,2026-12-21
+src-sqs-fifo-backlog,aws-official,Amazon SQS Developer Guide: avoiding large backlogs with the same message group ID,AWS,,https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/avoid-backlog-with-the-same-message-group-id.html,yes,2026-12-21
+src-sqs-fifo-quotas,aws-official,Amazon SQS Developer Guide: FIFO queue quotas,AWS,,https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/quotas-fifo.html,yes,2026-12-21
+src-sqs-queue-types,aws-official,Amazon SQS Developer Guide: queue types,AWS,,https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-queue-types.html,yes,2026-12-21
+src-ec2-purchase-guide,aws-official,AWS Decision Guides: choosing a purchasing option for Amazon EC2,AWS,,https://docs.aws.amazon.com/decision-guides/latest/decision-guides/ec2-purchasing-options-aws-how-to-choose.html,yes,2026-12-21
+src-ec2-spot-notices,aws-official,Amazon EC2 User Guide: Spot Instance interruption notices,AWS,,https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-instance-termination-notices.html,yes,2026-12-21
+src-elb-what-is,aws-official,Elastic Load Balancing User Guide: what is Elastic Load Balancing,AWS,,https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/what-is-load-balancing.html,yes,2026-12-21
+src-asg-elb,aws-official,Amazon EC2 Auto Scaling User Guide: using Elastic Load Balancing with an Auto Scaling group,AWS,,https://docs.aws.amazon.com/autoscaling/ec2/userguide/autoscaling-load-balancer.html,yes,2026-12-21
+src-r53-routing,aws-official,Amazon Route 53 Developer Guide: choosing a routing policy,AWS,,https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html,yes,2026-12-21
+src-r53-hc-simple,aws-official,Amazon Route 53 Developer Guide: how health checks work in simple configurations,AWS,,https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover-simple-configs.html,yes,2026-12-21
+src-ddb-ondemand,aws-official,DynamoDB Developer Guide: on-demand capacity mode,AWS,,https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/on-demand-capacity-mode.html,yes,2026-12-21
+src-ddb-provisioned,aws-official,DynamoDB Developer Guide: provisioned capacity mode,AWS,,https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/provisioned-capacity-mode.html,yes,2026-12-21
+src-lambda-scaling,aws-official,AWS Lambda Developer Guide: function scaling behavior,AWS,,https://docs.aws.amazon.com/lambda/latest/dg/scaling-behavior.html,yes,2026-12-21
+src-iam-root,aws-official,IAM User Guide: AWS account root user,AWS,,https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html,yes,2026-12-21
+src-cloudtrail-concepts,aws-official,AWS CloudTrail User Guide: CloudTrail concepts,AWS,,https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-concepts.html,yes,2026-12-21
+src-cloudtrail-history,aws-official,AWS CloudTrail User Guide: working with event history,AWS,,https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events.html,yes,2026-12-21
+src-kds-concepts,aws-official,Amazon Kinesis Data Streams Developer Guide: terminology and concepts,AWS,,https://docs.aws.amazon.com/streams/latest/dev/key-concepts.html,yes,2026-12-21
+src-kds-retention,aws-official,Amazon Kinesis Data Streams Developer Guide: changing the data retention period,AWS,,https://docs.aws.amazon.com/streams/latest/dev/kinesis-extended-retention.html,yes,2026-12-21
+src-s3-storage-classes,aws-official,Amazon S3 User Guide: understanding and managing storage classes,AWS,,https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html,yes,2026-12-21
+src-rds-multiaz-instance,aws-official,Amazon RDS User Guide: Multi-AZ DB instance deployments,AWS,,https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZSingleStandby.html,yes,2026-12-21
+src-rds-multiaz-failover,aws-official,Amazon RDS User Guide: failing over a Multi-AZ DB instance,AWS,,https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.Failover.html,yes,2026-12-21
+src-vpc-what-is,aws-official,Amazon VPC User Guide: what is Amazon VPC,AWS,,https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html,yes,2026-12-21
+src-vpc-nat-gateway,aws-official,Amazon VPC User Guide: NAT gateways,AWS,,https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html,yes,2026-12-21
+src-wa-region-cost,aws-official,Well-Architected Framework (2025-02-25 edition): COST07-BP02 choose Regions based on cost,AWS,2025,https://docs.aws.amazon.com/wellarchitected/2025-02-25/framework/cost_pricing_model_region_cost.html,yes,2026-12-21

@@ -1,0 +1,17 @@
+# V1 · 2026-12-21 18:42 CST
+# W1 round 3: LC-1117 to LC-1756. No new blocks.
+PLACE LC-1117 | B-thread-coordination
+PLACE LC-1146 | B-versioned-store
+PLACE LC-1166 | B-prefix-index
+PLACE LC-1195 | B-thread-coordination
+PLACE LC-1206 | B-ranked-index
+PLACE LC-1226 | B-thread-coordination
+PLACE LC-1236 | B-queue,B-idempotent-consumer
+PLACE LC-1242 | B-queue,B-worker-pool,B-idempotent-consumer
+PLACE LC-1244 | B-ranked-index
+PLACE LC-1279 | B-thread-coordination
+PLACE LC-1348 | B-time-window
+PLACE LC-1396 | B-ordering-keys
+PLACE LC-1603 | B-resource-pool
+PLACE LC-1656 | B-append-only-log
+# Left unplaced in this round (reasons in the report): LC-1381, LC-1472, LC-1500, LC-1628, LC-1670, LC-1756.

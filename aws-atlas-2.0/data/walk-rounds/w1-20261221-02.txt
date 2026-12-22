@@ -1,0 +1,25 @@
+# V1 · 2026-12-21 18:42 CST
+# W1 round 2: LC-0528 to LC-1116. Three new blocks.
+NEW B-conditional-write | Conditional write | 2 | D04,B-record-store,B-stateless-fleet | DynamoDB | rel | Change a record only if it still holds what you last read, so two callers racing for the same seat or time slot cannot both win.
+NEW B-versioned-store | Versions read at a point in time | 3 | D03,D04,B-record-store | S3 | rel | Keep every version of a value with its time or snapshot number, and answer a read as of any earlier point.
+NEW B-thread-coordination | Locks and turn-taking between threads | 1 | Q08,D04,B-worker-pool | | rel,perf | Workers on one machine that share state take a lock or wait for a signal, so steps run in a safe order and no worker waits forever.
+PLACE LC-0528 | B-load-balancer
+PLACE LC-0588 | B-prefix-index
+PLACE LC-0604 | B-serialization-framing
+PLACE LC-0609 | B-hash-partition
+PLACE LC-0621 | B-quota-throttle,B-delayed-work
+PLACE LC-0631 | B-dependency-order
+PLACE LC-0635 | B-range-partition
+PLACE LC-0641 | B-queue
+PLACE LC-0642 | B-prefix-index,B-ranked-index
+PLACE LC-0703 | B-ranked-index
+PLACE LC-0705 | B-record-store
+PLACE LC-0706 | B-record-store
+PLACE LC-0729 | B-conditional-write
+PLACE LC-0731 | B-conditional-write
+PLACE LC-0732 | B-sizing
+PLACE LC-0981 | B-versioned-store
+PLACE LC-1114 | B-thread-coordination
+PLACE LC-1115 | B-thread-coordination
+PLACE LC-1116 | B-thread-coordination
+# Left unplaced in this round (reason in the report): LC-0707.

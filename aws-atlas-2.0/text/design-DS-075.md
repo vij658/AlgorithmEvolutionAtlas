@@ -1,12 +1,12 @@
-<!-- V1 · 2026-12-21 21:51 CST -->
+<!-- V2 · 2026-12-21 22:13 CST -->
 # DS-075 · Poisoned message in a queue
 
 ## The ask
 
-One malformed message crashes every consumer that reads it and goes back to the queue each time. 10,000 good messages a minute are now stuck behind it. Recover, then prevent a repeat. The figures are invented and each is worked out.
+One malformed message crashes every consumer that reads it, and the queue hands it out again each time. Each crash takes that consumer's whole batch down with it and the restart takes minutes, so the fleet falls behind and 10,000 good messages a minute pile up. Recover, then prevent a repeat. The figures are invented and each is worked out.
 
 - 10,000 a minute is 10,000 / 60 = 166.7 messages a second arriving.
-- Stuck for 30 minutes: 10,000 × 30 = 300,000 messages waiting.
+- Nothing gets through for 30 minutes: 10,000 × 30 = 300,000 messages waiting.
 - Healthy consumers handle 500 a second, so the backlog drains in 300,000 / (500 − 166.7) = 900 seconds, 15 minutes (B-queue).
 - No good message may be lost, and none may be applied twice.
 
@@ -20,7 +20,7 @@ This is the version that failed: consumers take a message, crash on the bad one,
 
 ### Step 1 · Set the bad message aside
 
-**Pressure.** 300,000 good messages wait behind one that will never succeed.
+**Pressure.** 300,000 good messages wait while the fleet keeps crashing on one that will never succeed.
 **Block.** B-dead-letter: count the deliveries of each message, and after 5 move it to a second queue with the reason kept beside it.
 **Cost.** A good message can also land there during an outage; the tray must be read and redriven.
 **Next.** The backlog drains in 15 minutes, but the consumers should never have crashed.

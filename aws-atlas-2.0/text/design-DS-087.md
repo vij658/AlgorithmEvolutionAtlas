@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 21:47 CST -->
+<!-- V2 · 2026-12-21 22:14 CST -->
 # DS-087 · Serving a model under load
 
 ## The ask
@@ -34,7 +34,7 @@ One machine with one accelerator runs the model behind a small web server. It se
 
 ### Step 3 · A short line, watched by age
 
-**Pressure.** 215 machines serve 215 / 0.03 = 7,167 a second; a 2-second burst at 8,000 leaves (8,000 − 7,167) × 2 = 1,667 waiting, and the last of them waits 1,667 ÷ 7,167 = 0.23 s, already past 100 ms.
+**Pressure.** 215 machines serve 215 / 0.03 = 7,167 a second; a 2-second burst at 8,000 leaves (8,000 − 7,167) × 2 ≈ 1,667 waiting, and the last of them waits 1,667 ÷ 7,167 = 0.23 s, already past 100 ms.
 **Block.** B-queue: a short line in front of the pool absorbs small bursts; the number to watch is the age of the oldest request, not the length, and it must stay well under 70 ms.
 **Cost.** A line hides overload until the age jumps; on its own it only delays the failure.
 **Next.** Beyond a short line, extra requests must be turned away.

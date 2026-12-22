@@ -1,4 +1,4 @@
-<!-- V12 · 2026-12-21 21:39 CST -->
+<!-- V13 · 2026-12-21 21:46 CST -->
 # AGENTS.md: instructions for Duet (AWS Atlas 2.0)
 
 You are the worker. The lead is Claude in chat. The owner, Sankar, reads on a phone and cannot merge, download or upload, so everything you make must be pushed to GitHub and readable there.
@@ -83,7 +83,7 @@ Short rows in plain words, one idea per row, each with its source id. A reader o
 | E1 | Map the 14 exam tasks onto the blocks | | data/exam-tasks.csv | done |
 | S7 | Where each idea came from: read the origin of each block's idea; sources and Fact rows F500 to F599 | | data/sources.csv, data/facts.csv | done |
 | T5 | Block pages for the eight blocks the lead added from the walk's gaps (B-content-dedup, B-inverted-index, B-interval-index, B-location-index, B-change-stream, B-running-aggregate, B-cell, B-capacity-floor) |  | text/ | open |
-| DP1 | Design walkthroughs DS-002 to DS-021, one page each (model: text/design-DS-001.md) |  | text/design-DS-00[2-9].md, text/design-DS-01[0-9].md, text/design-DS-02[01].md, data/walk-rounds/dp1-*.txt, data/placements.csv, data/blocks.csv | open |
+| DP1 | Design walkthroughs DS-003 to DS-021, one page each (models: text/design-DS-001.md and text/design-DS-002.md) |  | text/design-DS-00[3-9].md, text/design-DS-01[0-9].md, text/design-DS-02[01].md, data/walk-rounds/dp1-*.txt, data/placements.csv, data/blocks.csv | open |
 | S8 | Dated AWS service facts for the open claims on the pages: sources and Fact rows F700 to F799 |  | data/sources.csv, data/facts.csv | open |
 | DP2 | Design walkthroughs DS-022 to DS-041 |  | text/design-DS-02[2-9].md, text/design-DS-03[0-9].md, text/design-DS-04[01].md, data/walk-rounds/dp2-*.txt, data/placements.csv, data/blocks.csv | open |
 | S9 | Where the eight new blocks came from: sources and Fact rows F600 to F699 |  | data/sources.csv, data/facts.csv | open |

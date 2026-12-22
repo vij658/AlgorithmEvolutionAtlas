@@ -1,5 +1,5 @@
-<!-- V2 · 2026-12-21 21:39 CST -->
-<!-- Template for one design walkthrough (text/design-<id>.md). A design is built the way the layers are: one machine first, then each pressure in turn. The checker holds every page to this shape. Delete these notes. Model page: text/design-DS-001.md. 500 to 1300 words, aim for 900 to 1100. -->
+<!-- V3 · 2026-12-21 21:46 CST -->
+<!-- Template for one design walkthrough (text/design-<id>.md). A design is built the way the layers are: one machine first, then each pressure in turn. The checker holds every page to this shape. Delete these notes. Model pages: text/design-DS-001.md and text/design-DS-002.md. 500 to 1500 words, aim for 1000 to 1300. -->
 # DS-id · Title of the design
 
 ## The ask

@@ -1,11 +1,11 @@
-<!-- V1 · 2026-12-21 21:39 CST -->
+<!-- V2 · 2026-12-21 21:46 CST -->
 # Job DP5: design walkthroughs DS-082 to DS-100
 
 ALLOW: text/design-DS-08[2-9].md text/design-DS-09[0-9].md text/design-DS-100.md data/walk-rounds/dp5-*.txt data/placements.csv data/blocks.csv
 
 ## Why
 
-A design is the capstone of the book: a whole system walked up from one machine, one pressure at a time, every step standing on a block that already exists. The checker holds a design page to a fixed shape (`tools/awscheck.py`, function `check_design_pages`), and the reading edition shows the pages in its own section, "The designs". One finished model exists: `text/design-DS-001.md`. Read it twice before you start: the shape, how every number is worked out in the line, how short a step is, how each "Next" hands the thread to the next step. The template is `templates/design.md`. The owner reads these on a phone and wants a story that is enjoyable to follow, not a list of patterns: each step must feel forced by the one before it.
+A design is the capstone of the book: a whole system walked up from one machine, one pressure at a time, every step standing on a block that already exists. The checker holds a design page to a fixed shape (`tools/awscheck.py`, function `check_design_pages`), and the reading edition shows the pages in its own section, "The designs". Two finished models exist: `text/design-DS-001.md` (five steps, a read-heavy design) and `text/design-DS-002.md` (six steps, a coordination design). Read both before you start: the shape, how every number is worked out in the line, how short a step is, how each "Next" hands the thread to the next step. The template is `templates/design.md`. The owner reads these on a phone and wants a story that is enjoyable to follow, not a list of patterns: each step must feel forced by the one before it.
 
 ## The pages
 
@@ -24,7 +24,7 @@ One file per design, `text/design-DS-NNN.md`, for DS-082 to DS-100, in id order.
 8. Story: leave it out unless an outage is placed on the design, its row in `data/outages.csv` has status `read`, and its source row has `checked=yes`. Then one or two sentences, `[label: documented]`, with the outage id.
 9. Own words. No URL, no quotation of 16 words or more, nothing copied from AWS pages, courses or books.
 10. If a step needs a block the walk did not place on the design, add one `PLACE DS-NNN | B-id,B-id` line in your own round file `data/walk-rounds/dp5-<date>-NN.txt` (first line `# V1 · <date> <time> CST`) and run `python3 -I tools/awsatlas.py apply` on it; PLACE lines only, never NEW or REVISE. If no block fits a pressure, write in the page that the pressure is left open, and list it in /tmp/unsure.txt; never invent a block.
-11. After each page run `python3 -I tools/awsatlas.py check` and fix every error and every warning. Length: aim for 900 to 1,100 words; the checker accepts 500 to 1,300.
+11. After each page run `python3 -I tools/awsatlas.py check` and fix every error and every warning. Length: aim for 1,000 to 1,300 words (a design with six or more steps runs longer); the checker accepts 500 to 1,500.
 
 ## Done when
 

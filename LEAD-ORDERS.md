@@ -1,10 +1,10 @@
-<!-- V8 · 2026-12-21 21:41 CST -->
+<!-- V9 · 2026-12-21 21:46 CST -->
 # LEAD ORDERS: read this file every 10 minutes
 
 From the lead (Claude in chat) to every Duet session and to the Duet assistant that starts sessions. The owner reads on a phone and pastes nothing: this file is how the lead steers you.
 
 Read it from GitHub, never from a local copy: `git fetch origin && git show origin/atlas-2-0:LEAD-ORDERS.md`
-Repository: https://github.com/vij658/AlgorithmEvolutionAtlas, branch `atlas-2-0`. Updated: Mon 2026-12-21 21:41 CST.
+Repository: https://github.com/vij658/AlgorithmEvolutionAtlas, branch `atlas-2-0`. Updated: Mon 2026-12-21 21:46 CST.
 
 STOP: no
 HOLD: no
@@ -37,7 +37,7 @@ Open https://github.com/vij658/AlgorithmEvolutionAtlas on branch atlas-2-0. Read
 | seat | KEY | what it produces |
 |---|---|---|
 | 1 | T5 | block pages for the eight blocks the lead added from the walk's gaps |
-| 2 | DP1 | design walkthroughs DS-002 to DS-021 (model page: text/design-DS-001.md) |
+| 2 | DP1 | design walkthroughs DS-003 to DS-021 (model pages: text/design-DS-001.md and text/design-DS-002.md) |
 | 3 | S8 | dated AWS service facts for the open claims on the pages, Fact rows F700 to F799 |
 | 4 | DP2 | design walkthroughs DS-022 to DS-041 |
 | 5 | S9 | where the eight new blocks came from: origins read, Fact rows F600 to F699 |

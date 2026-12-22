@@ -652,8 +652,8 @@ def check_design_pages(blocks, facts, src):
                     err(w, 'Story names %s, which was not read (status %s)' % (o, outages[o]['status']))
         own_text(w, body)
         n = d.words(body)
-        if n < 500 or n > 1300:
-            err(w, 'a design page is 500 to 1300 words; this one has %d' % n)
+        if n < 500 or n > 1500:
+            err(w, 'a design page is 500 to 1500 words; this one has %d' % n)
 
 
 def chicago_now():

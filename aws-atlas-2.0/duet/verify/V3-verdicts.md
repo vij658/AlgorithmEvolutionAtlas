@@ -1,4 +1,4 @@
-<!-- V3 · 2026-12-21 23:01 CST -->
+<!-- V4 · 2026-12-21 23:01 CST -->
 # V3: second reader for the lead's own facts F438 to F461, F432 to F437, F400 to F412, F420 to F422
 
 Each source page was read through the fetch tool's stored copy. No Fact row was changed. Rows are in the card's order.
@@ -23,5 +23,11 @@ Each source page was read through the fetch tool's stored copy. No Fact row was 
 | F453 | ok | nothing | Drift definitions for resource and stack, deleted properties and resources, only explicitly set properties compared, NOT_CHECKED for unsupported types, nested stacks checked on their own, and advice to bring resources back in line all match. |
 | F454 | ok | nothing | M of N breaching points not necessarily consecutive, evaluated every minute on a sliding window for periods of a minute or more, three states, and 10, 20 or 30 second high-resolution periods evaluated every 10 seconds all match. |
 | F455 | ok | nothing | Event source mapping polls and invokes once per batch, default up to 10 messages, deletes on success, whole batch reappears after the visibility timeout, duplicates possible, and batch item failures can be reported. |
+| F456 | ok | nothing | SLI as a metric with a threshold (200 ms example), attainment goal as a share of periods or requests over hours to a year, calendar or rolling, error budget in time or requests, and burn-rate alarms all match. |
+| F457 | ok | nothing | Valkey and Redis OSS sorted sets keep elements unique and ordered, re-rank each addition at once into numeric order, move the work to the cluster, and the ZADD overwrite, ZREVRANGEBYSCORE and zero-based ZREVRANK example all match. |
+| F458 | ok | nothing | 400 KB items counting names and values, keys of 1 to 2,048 and 1 to 1,024 bytes, 32 nesting levels, 1 MB per Query or Scan with LastEvaluatedKey, 100 items and 25 requests per batch within 16 MB all match. |
+| F459 | ok | nothing | Duplicated portions stored once, compression on by default after dedup, a continual background process transparent to users, savings of 50 to 60, 30 to 50 and 70 to 80 percent, and the resource warning all match. |
+| F460 | ok | nothing | Multiple variants with version IDs, overwrite makes a new restorable version, delete marker becomes current, no return to unversioned only suspend, and every version a whole object charged normally all match. |
+| F461 | weak | "a restore creates a new table and does not overwrite the source" | Continuous backups, per-second restore, 35-day default and 1 to 35 range, independent table from a global replica, cross-Region restore and its charges match; the page never says a restore makes a new table and leaves the source alone, it only mentions restoring to a new table in the cross-Region pricing line. |
 
-counts: ok 17, weak 1, wrong 0, unread 0
+counts: ok 22, weak 2, wrong 0, unread 0

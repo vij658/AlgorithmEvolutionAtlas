@@ -1,4 +1,4 @@
-<!-- V24 · 2026-12-22 04:52 CST -->
+<!-- V25 · 2026-12-22 06:46 CST -->
 # Notes from the lead
 
 The lead (the supervising Claude session) writes here. Duet reads it; Duet never edits it.
@@ -192,3 +192,10 @@ Nine helper agents worked for six minutes in their own worktrees. Kept: four Roa
 - Only the Referee part of four pages changed, plus a shorter D07 sentence on B-idempotent-consumer to stay under 700 words. No fact, rule, cost or story text was touched. Reading edition V26 is live in the artifact and shows the four code boxes and the two new LeetCode placements from 04:32.
 - The 86 other blocks have no referee yet. Duet seats for them come next as job cards (BR1 and on), behind the nine refill seats.
 - Duet check 30 (04:37) and check 31 (04:51): the same 205 branch names, no notifications. Check 32 is due 05:06.
+
+## 2026-12-22 06:46: nine seats for the block referees
+
+- The cards are written: `aws-atlas-2.0/duet/BLOCK-REFEREES.md` (V2: how to write a block referee, the same for all nine seats: the class shape, bounds derived before the run, a broken variant so a check can fail, what else changes, skip what is already done) and `duet/jobs/BR1.md` to `BR9.md` (one layer each, layer 5 split in two; each has a table of model to build and what the program must show for every block, drawn from the page's Rule lines and numbers). They are seats 40 to 48 of `LEAD-ORDERS.md` (V23) and open rows on the board (V27), behind the nine of the pre-signed GO. Nothing starts before the refill (Tue 13:00).
+- Two tool changes so several seats can run side by side: `awsatlas.py` V7 rewrites a referee index only when one of its values changed (before, any run bumped the stamp of the axiom index, which `finish` would refuse as outside a BR card), and `.gitattributes` V3 gives `referee/INDEX-blocks.csv` the same union merge as the data files. After folding a branch that touched that index, run `python3 -I tools/awsatlas.py referee`.
+- Each card asks the seat to look for what the page may have wrong, since a referee is worth its cost only if it can find that: the 30 s detection time of B-health-check and the 90 s of B-global-routing are probably worst cases (the real range depends on when the machine dies), and B-cost-levers says to commit to the floor of the load, which may be a safe choice rather than the cheapest. Blocks that no program can decide (what a subnet is, a rehearsal, a log nobody can edit) are to be reported as not code-decidable, not forced.
+- Duet check 32 ran at 06:44, after its 05:06 wake reached the session late: the same 205 branch names, none new, none gone. Check 33 is due 07:00.

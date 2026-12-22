@@ -1,4 +1,4 @@
-# V6 · 2026-12-22 04:36 CST
+# V7 · 2026-12-22 04:55 CST
 """AWS Atlas command line. Run from inside aws-atlas-2.0 with: python3 -I tools/awsatlas.py COMMAND
 
   check            validate every data file (must print CHECK PASSED)
@@ -97,11 +97,14 @@ def cmd_referee():
             print('%-24s %s' % (c, line or (r.stderr.strip()[:200] or 'no output')))
     finally:
         shutil.rmtree(out, ignore_errors=True)
+    before = {id(r): ((r.get('status') or ''), (r.get('checks') or '')) for r in idx + bidx}
     for r in idx + bidx:
         st, n = result[r['class']]
         r['status'], r['checks'] = st, str(n)
-    d.save('INDEX.csv', ['axiom_id', 'class', 'checks', 'status'], idx, folder=d.ROOT / 'referee')
-    if bidx:
+    # write an index back only when one of its values changed: a job that adds block referees must not rewrite the axiom index
+    if any(before[id(r)] != (r['status'], r['checks']) for r in idx):
+        d.save('INDEX.csv', ['axiom_id', 'class', 'checks', 'status'], idx, folder=d.ROOT / 'referee')
+    if any(before[id(r)] != (r['status'], r['checks']) for r in bidx):
         d.save('INDEX-blocks.csv', ['block_id', 'class', 'checks', 'status'], bidx, folder=d.ROOT / 'referee')
     bad = [c for c, (st, _) in result.items() if st != 'ok']
     print('REFEREES: %d classes, %d failing' % (len(result), len(bad)))

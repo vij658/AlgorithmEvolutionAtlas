@@ -1,4 +1,4 @@
-# V2 · 2026-12-21 19:45 CST
+# V3 · 2026-12-22 05:04 CST
 # Two branches that each add rows at the end of these files merge without a conflict; the check then finds any duplicate id.
 # sources.csv: jobs S1, S4, S5 and S6 each own their own rows, with an untouched row between the lanes, so only the stamp line can collide; union keeps both stamp lines and the loader skips them.
 data/blocks.csv merge=union
@@ -7,3 +7,5 @@ data/designs.csv merge=union
 data/drills.csv merge=union
 data/facts.csv merge=union
 data/sources.csv merge=union
+# referee/INDEX-blocks.csv: the BR jobs each add rows at the end; union keeps both, and a duplicate stamp line is skipped by the loader. After a merge run: python3 -I tools/awsatlas.py referee
+referee/INDEX-blocks.csv merge=union

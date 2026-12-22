@@ -1,4 +1,4 @@
-<!-- V26 · 2026-12-22 04:19 CST -->
+<!-- V27 · 2026-12-22 06:46 CST -->
 # AGENTS.md: instructions for Duet (AWS Atlas 2.0)
 
 You are the worker. The lead is Claude in chat. The owner, Sankar, reads on a phone and cannot merge, download or upload, so everything you make must be pushed to GitHub and readable there.
@@ -118,6 +118,15 @@ Short rows in plain words, one idea per row, each with its source id. A reader o
 | RD1 | A newcomer's read of the block pages of layers 1 to 3 (34 pages; report only; starts only after the refill, Tue 13:00) | | duet/verify/*.md | open |
 | RD2 | A newcomer's read of the block pages of layers 4 and 5 (24 pages; report only; starts only after the refill, Tue 13:00) | | duet/verify/*.md | open |
 | RD3 | A newcomer's read of the block pages of layers 6 to 8 (32 pages; report only; starts only after the refill, Tue 13:00) | | duet/verify/*.md | open |
+| BR1 | Block referees for the 12 blocks of layer 1: one Java class each that plays the block's Rule against a model built another way (read duet/BLOCK-REFEREES.md first; starts only after the refill, Tue 13:00) | | referee/Bk*.java, referee/INDEX-blocks.csv, text/1-B-*.md | open |
+| BR2 | Block referees for the 9 blocks of layer 2 | | referee/Bk*.java, referee/INDEX-blocks.csv, text/2-B-*.md | open |
+| BR3 | Block referees for the 12 other blocks of layer 3 | | referee/Bk*.java, referee/INDEX-blocks.csv, text/3-B-*.md | open |
+| BR4 | Block referees for the 10 other blocks of layer 4 | | referee/Bk*.java, referee/INDEX-blocks.csv, text/4-B-*.md | open |
+| BR5 | Block referees for 6 blocks of layer 5 (append-only-log, backpressure, change-stream, dead-letter, delayed-work, dependency-order) | | referee/Bk*.java, referee/INDEX-blocks.csv, six pages text/5-B-*.md named in its card | open |
+| BR6 | Block referees for the other 6 blocks of layer 5 (ordering-keys, outbox, pub-sub, queue, running-aggregate, time-window) | | referee/Bk*.java, referee/INDEX-blocks.csv, six pages text/5-B-*.md named in its card | open |
+| BR7 | Block referees for the 11 other blocks of layer 6 | | referee/Bk*.java, referee/INDEX-blocks.csv, text/6-B-*.md | open |
+| BR8 | Block referees for the 9 blocks of layer 7 | | referee/Bk*.java, referee/INDEX-blocks.csv, text/7-B-*.md | open |
+| BR9 | Block referees for the 11 blocks of layer 8 | | referee/Bk*.java, referee/INDEX-blocks.csv, text/8-B-*.md | open |
 | S10 | Where B-sizing came from (CLOSED 02:05 on 12-22: the lead wrote this story itself; never start it) | | data/sources.csv, data/facts.csv | done |
 | S11 | Where B-write-policy came from (CLOSED 02:05 on 12-22: the lead wrote this story itself; never start it) | | data/sources.csv, data/facts.csv | done |
 | S13 | Where five blocks of layers 7 and 8 came from (CLOSED 02:05 on 12-22: the lead wrote these stories itself; never start it) | | data/sources.csv, data/facts.csv | done |
@@ -132,6 +141,7 @@ The lead changes the board; you never do. `needs` names jobs that must be `done`
 
 Newest first. Re-read this section as set out under "Checkpoints and messages".
 
+- 2026-12-22 06:46 · to all: nine new seats are `open` behind the nine of item 6, BR1 to BR9: block referees, the program that plays a block's Rule against a model built another way (the lead wrote four worked examples in `referee/`: `BkEvictionTtl`, `BkConsistentHashing`, `BkIdempotentConsumer`, `BkCircuitBreaker`; 86 blocks have none). Read `duet/BLOCK-REFEREES.md` first, then your card `duet/jobs/BRn.md` (one layer each; layer 5 is split in two). They change only `referee/Bk*.java`, `referee/INDEX-blocks.csv` and the Referee part of their own block pages. Several seats may run at once. Start them after the nine of item 6, in order BR1 to BR9, under the usual credit rule; start nothing before the refill (Tue 13:00 CST).
 - 2026-12-22 04:19 · to all: S14 is closed (`done`): the lead read the origin pages itself and wrote all 14 axiom stories (Fact rows F896 to F922 and 14 new source rows), so there is nothing left for that seat; never start it, and its card says so. One reader seat takes its place for the refill: V11, a second reader for those 27 Fact rows and the 14 Story lines that rest on them (report only; it writes only `duet/verify/V11-verdicts.md`). Item 6 of `LEAD-ORDERS.md` now names nine seats in this order: AD4, V7, V8, V9, V10, V11, RD1, RD2, RD3. Start nothing before the refill (Tue 13:00 CST).
 - 2026-12-22 03:17 · to all: three more seats are open for the refill: RD1, RD2 and RD3, newcomer readers for the 90 block pages (layers 1 to 3, layers 4 and 5, layers 6 to 8). They change only their own report under `duet/verify/` and start after S14, in the order of item 6 of `LEAD-ORDERS.md`. Start nothing before the refill (Tue 13:00 CST).
 - 2026-12-22 02:54 · to all: after the refill (Tue 13:00 CST) six seats are open and none has been started: AD4, V7, V8, V9, V10 and S14 (cards in `duet/jobs/`; the pre-signed GO is item 6 of `LEAD-ORDERS.md`). V7 to V10 are second readers for 162 Fact rows that no one has double-checked: they change only their own report under `duet/verify/`. S14 reads origin pages and appends source and Fact rows (F896 to F929) for the 14 axioms whose story is still unknown. Start nothing before the refill.

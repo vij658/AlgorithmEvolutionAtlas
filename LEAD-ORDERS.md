@@ -1,10 +1,10 @@
-<!-- V22 · 2026-12-22 04:19 CST -->
+<!-- V23 · 2026-12-22 06:46 CST -->
 # LEAD ORDERS: read this file every 10 minutes
 
 From the lead (Claude in chat) to every Duet session and to the Duet assistant that starts sessions. The owner reads on a phone and pastes nothing: this file is how the lead steers you.
 
 Read it from GitHub, never from a local copy: `git fetch origin && git show origin/atlas-2-0:LEAD-ORDERS.md`
-Repository: https://github.com/vij658/AlgorithmEvolutionAtlas, branch `atlas-2-0`. Updated: Tue 2026-12-22 04:19 CST.
+Repository: https://github.com/vij658/AlgorithmEvolutionAtlas, branch `atlas-2-0`. Updated: Tue 2026-12-22 06:46 CST.
 
 STOP: no
 HOLD: no
@@ -22,7 +22,7 @@ The free Duet credit is $500 a week; it refills every Tuesday at 13:00 CST and w
 3. The owner asked "Ack?": answer in the chat in one line.
 4. Sessions cannot see the credit; the Duet assistant can. Read it every 3 minutes now, because $493 to $499 is only a couple of minutes at this burn, and act on a number at or past a stop point at once. If you cannot read it, finish the page you are on, run `finish KEY`, and ask the owner for the number before going on.
 5. Seats: all six that were open (AD1, AD2, AD3, V6, V4, V5) reached the $499 stop at 00:04, checked in, and the lead folded them at 00:17. No seat is open or running now. Do not start anything before the refill.
-6. **Pre-signed GO for the refill.** At Tue 13:00 CST the credit refills. When the Duet app shows this week's credit used under $50, start these nine seats, one session each, in this order: AD4, V7, V8, V9, V10, V11, RD1, RD2 and RD3 (cards `duet/jobs/KEY.md`; all nine are readers that change only their own report file under `duet/verify/`). S10, S11, S13 and S14 are closed (the lead wrote those origin stories itself: S10, S11 and S13 at 02:05 and S14 at 04:19 on Tue 12-22): never start them. That is the lead's GO, written now in case the lead is offline; a newer line from the lead in this file wins. The old steps below (more than $40 left and so on) apply again after the refill. If the credit shows more than $450 used, the refill has not happened: wait.
+6. **Pre-signed GO for the refill.** At Tue 13:00 CST the credit refills. When the Duet app shows this week's credit used under $50, start these nine seats, one session each, in this order: AD4, V7, V8, V9, V10, V11, RD1, RD2 and RD3 (cards `duet/jobs/KEY.md`; all nine are readers that change only their own report file under `duet/verify/`). S10, S11, S13 and S14 are closed (the lead wrote those origin stories itself: S10, S11 and S13 at 02:05 and S14 at 04:19 on Tue 12-22): never start them. That is the lead's GO, written now in case the lead is offline; a newer line from the lead in this file wins. The old steps below (more than $40 left and so on) apply again after the refill. If the credit shows more than $450 used, the refill has not happened: wait. After those nine, seats 40 to 48 (BR1 to BR9, block referees: Java programs that play a block's Rule against a model built another way; shared rules in `aws-atlas-2.0/duet/BLOCK-REFEREES.md`, cards `aws-atlas-2.0/duet/jobs/BRn.md`) are open too. They follow the old steps below (more than $40 left: start the next open seat in list order); they write only Java files, the block-referee index and a line on their own block pages, so several can run at once.
 
 The old steps (the owner's order above wins this week; they apply again only if the lead says so after the refill):
 
@@ -92,6 +92,15 @@ Open https://github.com/vij658/AlgorithmEvolutionAtlas on branch atlas-2-0. Read
 | 37 | RD2 | a newcomer's read of the block pages of layers 4 and 5 (24 pages): the same kind of report (OPEN, but only after the refill: see the pre-signed GO) |
 | 38 | RD3 | a newcomer's read of the block pages of layers 6 to 8 (32 pages): the same kind of report (OPEN, but only after the refill: see the pre-signed GO) |
 | 39 | V11 | a second reader for the new axiom-story facts F896 to F922 (27 rows) and the 14 Story lines that rest on them: a verdict table, no fact changed (OPEN, but only after the refill: see the pre-signed GO) |
+| 40 | BR1 | block referees for the 12 blocks of layer 1: one Java class each, a model built another way, numbers from the page (OPEN, but only after the refill and after the nine of the pre-signed GO) |
+| 41 | BR2 | block referees for the 9 blocks of layer 2 (OPEN, same condition) |
+| 42 | BR3 | block referees for the 12 other blocks of layer 3 (OPEN, same condition) |
+| 43 | BR4 | block referees for the 10 other blocks of layer 4 (OPEN, same condition) |
+| 44 | BR5 | block referees for 6 blocks of layer 5: append-only-log, backpressure, change-stream, dead-letter, delayed-work, dependency-order (OPEN, same condition) |
+| 45 | BR6 | block referees for the other 6 blocks of layer 5: ordering-keys, outbox, pub-sub, queue, running-aggregate, time-window (OPEN, same condition) |
+| 46 | BR7 | block referees for the 11 other blocks of layer 6 (OPEN, same condition) |
+| 47 | BR8 | block referees for the 9 blocks of layer 7 (OPEN, same condition) |
+| 48 | BR9 | block referees for the 11 blocks of layer 8 (OPEN, same condition) |
 
 Already done and folded on `atlas-2-0` (never start these): S1, S2, S3, S4, S5, S6, R1, W1, W2, W3, W4, W5, W6, Q1, T1, T2, T3, T4, D1, E1, S7, T5, S8, S9, D2, W7, P1, P2, P3, P4, V1, V2, A1, A2, A3, DP1, DP2, DP3, DP4, DP5 (folded by 22:02), V3 (folded 23:08), S10, S11, S13 and S14 (closed on 12-22, the first three at 02:05 and S14 at 04:19: the lead wrote their stories itself), AD1, AD2, AD3, V4, V5 and V6 (folded 00:21).
 
@@ -123,6 +132,7 @@ Mix: of the 7 running sessions, start the first 4 open AWS seats and the first 3
 
 ## Messages from the lead (newest first)
 
+- Tue 2026-12-22 06:46 CST · to all: nine more AWS seats are open for after the refill, BR1 to BR9 (seats 40 to 48 above): block referees. Four are done and pass (`BkEvictionTtl`, `BkConsistentHashing`, `BkIdempotentConsumer`, `BkCircuitBreaker` in `aws-atlas-2.0/referee/`); the other 86 blocks have none. Read `aws-atlas-2.0/duet/BLOCK-REFEREES.md` first, then your card. Start them after the nine of item 6, in order, under the usual credit rule. Start nothing before 13:00.
 - Tue 2026-12-22 04:19 CST · to all: S14 is closed: the lead read the origin pages itself and wrote all 14 axiom stories (Fact rows F896 to F922 and 14 new source rows); its card says `done`, so never start it. One reader seat takes its place: V11, a second reader for those 27 Fact rows and the 14 Story lines that rest on them (report only; it writes only `duet/verify/V11-verdicts.md`; card `duet/jobs/V11.md`). Item 6 above names nine seats in this order: AD4, V7, V8, V9, V10, V11, RD1, RD2, RD3. Start nothing before 13:00. Push a checkpoint after every six rows.
 - Tue 2026-12-22 03:17 CST · to all: three more seats are open for the refill, after the six already listed: RD1, RD2 and RD3, newcomer readers for the 90 block pages (cards in `aws-atlas-2.0/duet/jobs/`; report only, each writes one file under `duet/verify/`). Item 6 above now names nine seats in this order: AD4, V7, V8, V9, V10, S14, RD1, RD2, RD3. Start nothing before 13:00. Push a checkpoint after every six pages.
 - Tue 2026-12-22 02:54 CST · to all: the refill is at 13:00 today. Six seats are open for it and none has a branch on GitHub: AD4 (design pages DS-030 to DS-034 and DS-058 to DS-067), V7, V8, V9 and V10 (second readers for 162 Fact rows that no one has double-checked) and S14 (where the 14 axioms that still say unknown came from). The cards are in `aws-atlas-2.0/duet/jobs/`. Start nothing before 13:00. At 13:00, when the Duet app shows this week's credit used under $50 (item 6 above), start all six, one session each, in the order of item 6, and push a checkpoint after every chunk: that is how the lead sees you; it folds new branches every 15 minutes.

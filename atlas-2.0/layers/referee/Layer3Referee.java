@@ -6701,5 +6701,124 @@ public class Layer3Referee {
     // 3471 Find the Largest Almost Missing Integer: count the windows that hold each value
     static void p3471() { for (int t = 0; t < 300; t++) { int[] a = ia(ri(1, 12), 0, 8); int k = ri(1, a.length); long e = -1; for (int v : new HashSet<>(list(a))) { int w = 0; for (int i = 0; i + k <= a.length; i++) { boolean has = false; for (int j = i; j < i + k; j++) if (a[j] == v) has = true; if (has) w++; } if (w == 1) e = Math.max(e, v); } same(e, Layer3Problems.lc3471FindTheLargestAlmostMissingInteger(copy(a), k), a, k); } }
 
+    // ---- chunk 33: 25 problems, Layer3Problems.java from line 12134 (problem 3473) to problem 3700
+    // 3473 Sum of K Subarrays With Length at Least M: from each place, skip it or start a stretch of any allowed length
+    static long best3473(int[] a, int i, int k, int m, Map<String, Long> memo) {
+        if (k == 0) return 0; if (a.length - i < k * m) return Long.MIN_VALUE / 4; String key = i + "," + k; Long c = memo.get(key); if (c != null) return c;
+        long b = best3473(a, i + 1, k, m, memo); long s = 0; for (int j = i; j < a.length; j++) { s += a[j]; if (j - i + 1 >= m) { long r = best3473(a, j + 1, k - 1, m, memo); if (r > Long.MIN_VALUE / 4) b = Math.max(b, s + r); } }
+        memo.put(key, b); return b;
+    }
+    static void p3473() { for (int t = 0; t < 300; t++) { int[] a = ia(ri(1, 12), -10, 10); int m = ri(1, 3), k = ri(1, Math.max(1, a.length / m)); if (k * m > a.length) continue; same(best3473(a, 0, k, m, new HashMap<>()), Layer3Problems.lc3473SumOfKSubarraysWithLengthAtLeastM(copy(a), k, m), a, k, m); } }
+
+    // 3485 Longest Common Prefix of K Strings After Removal: count every prefix of the words left
+    static void p3485() {
+        for (int t = 0; t < 300; t++) {
+            String[] w = new String[ri(1, 8)]; for (int i = 0; i < w.length; i++) w[i] = rs(ri(1, 4), "ab"); int k = ri(1, w.length); int[] e = new int[w.length];
+            for (int i = 0; i < w.length; i++) { Map<String, Integer> f = new HashMap<>(); int left = 0; for (int j = 0; j < w.length; j++) if (j != i) { left++; for (int L = 1; L <= w[j].length(); L++) f.merge(w[j].substring(0, L), 1, Integer::sum); } if (left < k) continue; for (String p : f.keySet()) if (f.get(p) >= k) e[i] = Math.max(e[i], p.length()); }
+            same(e, Layer3Problems.lc3485LongestCommonPrefixOfKStringsAfterRemoval(w.clone(), k), w, k);
+        }
+    }
+
+    // 3488 Closest Equal Element Queries: every other place, distance taken both ways round
+    static void p3488() { for (int t = 0; t < 300; t++) { int[] a = ia(ri(1, 12), 1, 4); int n = a.length; int[] q = ia(ri(1, 5), 0, n - 1); int[] e = new int[q.length]; for (int i = 0; i < q.length; i++) { e[i] = -1; for (int j = 0; j < n; j++) if (j != q[i] && a[j] == a[q[i]]) { int d = Math.abs(j - q[i]); d = Math.min(d, n - d); if (e[i] < 0 || d < e[i]) e[i] = d; } } same(e, Layer3Problems.lc3488ClosestEqualElementQueries(copy(a), copy(q)), a, q); } }
+
+    // 3503 Longest Palindrome After Substring Concatenation I: every piece of each, joined and reversed
+    static void p3503() { for (int t = 0; t < 200; t++) { String s = rs(ri(1, 6), "abc"), u = rs(ri(1, 6), "abc"); int e = 0; for (int i = 0; i <= s.length(); i++) for (int j = i; j <= s.length(); j++) for (int a = 0; a <= u.length(); a++) for (int b = a; b <= u.length(); b++) { String c = s.substring(i, j) + u.substring(a, b); if (c.equals(new StringBuilder(c).reverse().toString())) e = Math.max(e, c.length()); } same(e, Layer3Problems.lc3503LongestPalindromeAfterSubstringConcatenationI(s, u), s, u); } }
+
+    // 3510 Minimum Pair Removal to Sort Array II: merge the leftmost smallest-sum pair until the row never falls
+    static void p3510() { for (int t = 0; t < 300; t++) { int[] a = ia(ri(1, 12), -5, 5); List<Long> l = new ArrayList<>(); for (int x : a) l.add((long) x); int e = 0; while (true) { boolean ok = true; for (int i = 1; i < l.size(); i++) if (l.get(i) < l.get(i - 1)) ok = false; if (ok) break; int b = 0; for (int i = 1; i + 1 < l.size(); i++) if (l.get(i) + l.get(i + 1) < l.get(b) + l.get(b + 1)) b = i; l.set(b, l.get(b) + l.get(b + 1)); l.remove(b + 1); e++; } same(e, Layer3Problems.lc3510MinimumPairRemovalToSortArrayII(copy(a)), a); } }
+
+    // 3524 Find X Value of Array I: every stretch's product remainder
+    static void p3524() { for (int t = 0; t < 300; t++) { int[] a = ia(ri(1, 12), 1, 1000000000); int k = ri(1, 5); long[] e = new long[k]; for (int i = 0; i < a.length; i++) { long p = 1; for (int j = i; j < a.length; j++) { p = p * (a[j] % k) % k; e[(int) p]++; } } same(e, Layer3Problems.lc3524FindXValueOfArrayI(copy(a), k), a, k); } }
+
+    // 3530 Maximum Profit from Valid Topological Order in DAG: every order that keeps the edges
+    static void p3530() {
+        for (int t = 0; t < 150; t++) {
+            int n = ri(1, 7); int[] sc = ia(n, 1, 20); int[] rank = perm(n); List<int[]> ed = new ArrayList<>(); for (int i = 0; i < n; i++) for (int j = 0; j < n; j++) if (rank[i] < rank[j] && ri(0, 3) == 0) ed.add(new int[]{i, j});
+            long e = Long.MIN_VALUE; for (int[] p : perms(n)) { int[] pos = new int[n]; for (int i = 0; i < n; i++) pos[p[i]] = i; boolean ok = true; for (int[] x : ed) if (pos[x[0]] > pos[x[1]]) ok = false; if (!ok) continue; long s = 0; for (int i = 0; i < n; i++) s += (long) sc[p[i]] * (i + 1); e = Math.max(e, s); }
+            same(e, Layer3Problems.lc3530MaximumProfitFromValidTopologicalOrderInDag(n, ed.toArray(new int[0][]), copy(sc)), n, ed, sc);
+        }
+    }
+
+    // 3531 Count Covered Buildings: look in all four directions for another building
+    static void p3531() { for (int t = 0; t < 300; t++) { int n = ri(1, 5); Set<String> seen = new HashSet<>(); List<int[]> b = new ArrayList<>(); int cnt = ri(1, n * n); for (int i = 0; i < cnt; i++) { int x = ri(1, n), y = ri(1, n); if (seen.add(x + "," + y)) b.add(new int[]{x, y}); } int e = 0; for (int[] p : b) { boolean l = false, r = false, u = false, d = false; for (int[] q : b) { if (q[1] == p[1] && q[0] < p[0]) l = true; if (q[1] == p[1] && q[0] > p[0]) r = true; if (q[0] == p[0] && q[1] < p[1]) d = true; if (q[0] == p[0] && q[1] > p[1]) u = true; } if (l && r && u && d) e++; } same(e, Layer3Problems.lc3531CountCoveredBuildings(n, b.toArray(new int[0][])), n, b); } }
+
+    // 3533 Concatenated Divisibility: every order, joined as a BigInteger, smallest list kept
+    static void p3533() { for (int t = 0; t < 200; t++) { int[] a = ia(ri(1, 6), 1, 120); int k = ri(1, 12); int[] best = null; for (int[] p : perms(a.length)) { int[] o = new int[a.length]; StringBuilder b = new StringBuilder(); for (int i = 0; i < a.length; i++) { o[i] = a[p[i]]; b.append(o[i]); } if (new java.math.BigInteger(b.toString()).mod(java.math.BigInteger.valueOf(k)).signum() == 0 && (best == null || Arrays.compare(o, best) < 0)) best = o; } same(best == null ? new int[0] : best, Layer3Problems.lc3533ConcatenatedDivisibility(copy(a), k), a, k); } }
+
+    // 3548 Equal Sum Grid Partition II: every cut, every single cell left out, the part checked for staying connected
+    static boolean conn3548(boolean[][] in) { int R = in.length, C = in[0].length, total = 0, sr = -1, sc = -1; for (int r = 0; r < R; r++) for (int c = 0; c < C; c++) if (in[r][c]) { total++; sr = r; sc = c; } if (total == 0) return true; boolean[][] seen = new boolean[R][C]; ArrayDeque<int[]> q = new ArrayDeque<>(); q.add(new int[]{sr, sc}); seen[sr][sc] = true; int got = 0; while (!q.isEmpty()) { int[] x = q.poll(); got++; for (int[] d : new int[][]{{1, 0}, {-1, 0}, {0, 1}, {0, -1}}) { int r = x[0] + d[0], c = x[1] + d[1]; if (r >= 0 && r < R && c >= 0 && c < C && in[r][c] && !seen[r][c]) { seen[r][c] = true; q.add(new int[]{r, c}); } } } return got == total; }
+    static void p3548() {
+        for (int t = 0; t < 300; t++) {
+            int R = ri(1, 4), C = ri(1, 4); if (R * C < 2) { C = 2; } int[][] g = grid(R, C, 1, 4); boolean e = false;
+            for (int dir = 0; dir < 2; dir++) { int lim = dir == 0 ? R : C; for (int cut = 1; cut < lim; cut++) { boolean[][] a = new boolean[R][C]; long sa = 0, sb = 0; for (int r = 0; r < R; r++) for (int c = 0; c < C; c++) { a[r][c] = dir == 0 ? r < cut : c < cut; if (a[r][c]) sa += g[r][c]; else sb += g[r][c]; } if (sa == sb) e = true; for (int r = 0; r < R; r++) for (int c = 0; c < C; c++) { boolean side = a[r][c]; long mine = side ? sa : sb, other = side ? sb : sa; if (mine - g[r][c] != other) continue; boolean[][] part = new boolean[R][C]; for (int y = 0; y < R; y++) for (int x = 0; x < C; x++) part[y][x] = a[y][x] == side && !(y == r && x == c); if (conn3548(part)) e = true; } } }
+            same(e, Layer3Problems.lc3548EqualSumGridPartitionII(copy(g)), g);
+        }
+    }
+
+    // 3557 Find Maximum Number of Non Intersecting Substrings: from each place, skip it or take any fitting stretch
+    static void p3557() { for (int t = 0; t < 300; t++) { String w = rs(ri(1, 16), "abc"); int n = w.length(); int[] f = new int[n + 1]; for (int i = n - 1; i >= 0; i--) { f[i] = f[i + 1]; for (int j = i + 3; j < n; j++) if (w.charAt(i) == w.charAt(j)) f[i] = Math.max(f[i], 1 + f[j + 1]); } same(f[0], Layer3Problems.lc3557FindMaximumNumberOfNonIntersectingSubstrings(w), w); } }
+
+    // 3569 Maximize Count of Distinct Primes After Split: after each change try every cut with sets
+    static void p3569() {
+        for (int t = 0; t < 200; t++) {
+            int[] a = ia(ri(2, 9), 1, 12); int[][] q = new int[ri(1, 5)][]; for (int i = 0; i < q.length; i++) q[i] = new int[]{ri(0, a.length - 1), ri(1, 12)}; int[] cur = copy(a); int[] e = new int[q.length];
+            for (int i = 0; i < q.length; i++) { cur[q[i][0]] = q[i][1]; for (int k = 1; k < cur.length; k++) { Set<Integer> l = new HashSet<>(), r = new HashSet<>(); for (int x = 0; x < cur.length; x++) if (isPrime1175(cur[x])) (x < k ? l : r).add(cur[x]); e[i] = Math.max(e[i], l.size() + r.size()); } }
+            same(e, Layer3Problems.lc3569MaximizeCountOfDistinctPrimesAfterSplit(copy(a), copy(q)), a, q);
+        }
+    }
+
+    // 3572 Maximize Y-Sum by Picking a Triplet of Distinct X-Values: every triple
+    static void p3572() { for (int t = 0; t < 300; t++) { int n = ri(1, 10); int[] x = ia(n, 1, 4), y = ia(n, 1, 20); long e = -1; for (int i = 0; i < n; i++) for (int j = i + 1; j < n; j++) for (int k = j + 1; k < n; k++) if (x[i] != x[j] && x[j] != x[k] && x[i] != x[k]) e = Math.max(e, (long) y[i] + y[j] + y[k]); same(e, Layer3Problems.lc3572MaximizeYSumByPickingATripletOfDistinctXValues(copy(x), copy(y)), x, y); } }
+
+    // 3583 Count Special Triplets: every triple
+    static void p3583() { for (int t = 0; t < 300; t++) { int[] a = ia(ri(3, 14), 0, 4); long e = 0; for (int i = 0; i < a.length; i++) for (int j = i + 1; j < a.length; j++) for (int k = j + 1; k < a.length; k++) if (a[i] == 2 * a[j] && a[k] == 2 * a[j]) e++; same(e, Layer3Problems.lc3583CountSpecialTriplets(copy(a)), a); } }
+
+    // 3588 Find Maximum Area of a Triangle: every triple with a side along an axis, twice the area by the cross product
+    static void p3588() { for (int t = 0; t < 300; t++) { int[][] p = new int[ri(1, 9)][]; for (int i = 0; i < p.length; i++) p[i] = new int[]{ri(0, 6), ri(0, 6)}; long e = 0; for (int i = 0; i < p.length; i++) for (int j = 0; j < p.length; j++) for (int k = 0; k < p.length; k++) { if (i == j || j == k || i == k) continue; if (p[i][0] != p[j][0] && p[i][1] != p[j][1]) continue; long cr = Math.abs((long) (p[j][0] - p[i][0]) * (p[k][1] - p[i][1]) - (long) (p[j][1] - p[i][1]) * (p[k][0] - p[i][0])); e = Math.max(e, cr); } same(e == 0 ? -1L : e, Layer3Problems.lc3588FindMaximumAreaOfATriangle(copy(p)), p); } }
+
+    // 3591 Check if Any Element Has Prime Frequency: count and test each count
+    static void p3591() { for (int t = 0; t < 400; t++) { int[] a = ia(ri(1, 14), 1, 4); Map<Integer, Integer> f = new HashMap<>(); for (int x : a) f.merge(x, 1, Integer::sum); boolean e = false; for (int c : f.values()) if (isPrime1175(c)) e = true; same(e, Layer3Problems.lc3591CheckIfAnyElementHasPrimeFrequency(copy(a)), a); } }
+
+    // 3598 Longest Common Prefix Between Adjacent Strings After Removals: remove each word and compare the new neighbours
+    static void p3598() { for (int t = 0; t < 300; t++) { String[] w = new String[ri(1, 8)]; for (int i = 0; i < w.length; i++) w[i] = rs(ri(1, 4), "ab"); int[] e = new int[w.length]; for (int i = 0; i < w.length; i++) { List<String> l = new ArrayList<>(); for (int j = 0; j < w.length; j++) if (j != i) l.add(w[j]); for (int j = 0; j + 1 < l.size(); j++) { int c = 0; while (c < l.get(j).length() && c < l.get(j + 1).length() && l.get(j).charAt(c) == l.get(j + 1).charAt(c)) c++; e[i] = Math.max(e[i], c); } } same(e, Layer3Problems.lc3598LongestCommonPrefixBetweenAdjacentStringsAfterRemovals(w.clone()), w); } }
+
+    // 3599 Partition Array to Minimize XOR: every way to cut into exactly k pieces
+    static void p3599() { for (int t = 0; t < 300; t++) { int[] a = ia(ri(1, 10), 0, 15); int n = a.length, k = ri(1, n); long e = Long.MAX_VALUE; for (int m = 0; m < (1 << (n - 1)); m++) { if (Integer.bitCount(m) != k - 1) continue; long worst = 0; int x = 0; for (int i = 0; i < n; i++) { x ^= a[i]; if (i == n - 1 || (m >> i & 1) == 1) { worst = Math.max(worst, x); x = 0; } } e = Math.min(e, worst); } same(e, Layer3Problems.lc3599PartitionArrayToMinimizeXor(copy(a), k), a, k); } }
+
+    // 3628 Maximum Number of Subsequences After One Inserting: insert each letter at each place (or nothing) and count every LCT
+    static long lct3628(String s) { long c = 0; for (int i = 0; i < s.length(); i++) if (s.charAt(i) == 'L') for (int j = i + 1; j < s.length(); j++) if (s.charAt(j) == 'C') for (int k = j + 1; k < s.length(); k++) if (s.charAt(k) == 'T') c++; return c; }
+    static void p3628() { for (int t = 0; t < 300; t++) { String s = rs(ri(1, 10), "LCTX"); long e = lct3628(s); for (int i = 0; i <= s.length(); i++) for (char c : "LCT".toCharArray()) e = Math.max(e, lct3628(s.substring(0, i) + c + s.substring(i))); same(e, Layer3Problems.lc3628MaximumNumberOfSubsequencesAfterOneInserting(s), s); } }
+
+    // 3640 Trionic Array II: every stretch and every pair of turning points
+    static void p3640() {
+        for (int t = 0; t < 300; t++) {
+            int[] a = ia(ri(4, 10), -6, 6); int n = a.length; long e = Long.MIN_VALUE;
+            for (int l = 0; l < n; l++) for (int p = l + 1; p < n; p++) for (int q = p + 1; q < n; q++) for (int r = q + 1; r < n; r++) { boolean ok = true; for (int i = l; i < p; i++) if (a[i] >= a[i + 1]) ok = false; for (int i = p; i < q; i++) if (a[i] <= a[i + 1]) ok = false; for (int i = q; i < r; i++) if (a[i] >= a[i + 1]) ok = false; if (!ok) continue; long s = 0; for (int i = l; i <= r; i++) s += a[i]; e = Math.max(e, s); }
+            if (e == Long.MIN_VALUE) continue; same(e, Layer3Problems.lc3640TrionicArrayII(copy(a)), a);
+        }
+    }
+
+    // 3652 Best Time to Buy and Sell Stock using Strategy: rewrite each window for real and add up
+    static void p3652() { for (int t = 0; t < 300; t++) { int n = ri(2, 10); int[] p = ia(n, 1, 20), s = ia(n, -1, 1); int k = 2 * ri(1, n / 2); long e = Long.MIN_VALUE; for (int l = -1; l + k <= n; l++) { int[] st = s.clone(); if (l >= 0) for (int i = 0; i < k; i++) st[l + i] = i < k / 2 ? 0 : 1; long v = 0; for (int i = 0; i < n; i++) v += (long) st[i] * p[i]; e = Math.max(e, v); } same(e, Layer3Problems.lc3652BestTimeToBuyAndSellStockUsingStrategy(copy(p), copy(s), k), p, s, k); } }
+
+    // 3663 Find The Least Frequent Digit: count the digits of the text
+    static void p3663() { for (int t = 0; t < 400; t++) { int n = t < 50 ? t + 1 : ri(1, 2000000000); String s = "" + n; int e = -1, ec = 99; for (int d = 0; d <= 9; d++) { int c = 0; for (char ch : s.toCharArray()) if (ch - '0' == d) c++; if (c > 0 && c < ec) { e = d; ec = c; } } same(e, Layer3Problems.lc3663FindTheLeastFrequentDigit(n), n); } }
+
+    // 3679 Minimum Discards to Balance Inventory: every set of arrivals to throw away, every window checked
+    static void p3679() { for (int t = 0; t < 300; t++) { int[] a = ia(ri(1, 10), 1, 3); int w = ri(1, a.length), m = ri(1, 3); int e = a.length; for (int mask = 0; mask < (1 << a.length); mask++) { if (Integer.bitCount(mask) >= e) continue; boolean ok = true; for (int i = 0; i < a.length && ok; i++) { Map<Integer, Integer> c = new HashMap<>(); for (int j = Math.max(0, i - w + 1); j <= i; j++) if ((mask >> j & 1) == 0 && c.merge(a[j], 1, Integer::sum) > m) ok = false; } if (ok) e = Integer.bitCount(mask); } same(e, Layer3Problems.lc3679MinimumDiscardsToBalanceInventory(copy(a), w, m), a, w, m); } }
+
+    // 3698 Split Array With Minimum Difference: every split, both parts checked
+    static void p3698() { for (int t = 0; t < 400; t++) { int[] a = ia(ri(2, 10), 1, 10); if (t % 3 == 0) { a = sorted(distinct(ri(2, 9), 1, 30)); int peak = ri(0, a.length - 1); List<Integer> l = new ArrayList<>(); for (int i = 0; i <= peak; i++) l.add(a[i]); for (int i = a.length - 1; i > peak; i--) l.add(a[i]); a = arr(l); } long e = Long.MAX_VALUE; for (int i = 0; i + 1 < a.length; i++) { boolean ok = true; for (int j = 1; j <= i; j++) if (a[j - 1] >= a[j]) ok = false; for (int j = i + 2; j < a.length; j++) if (a[j - 1] <= a[j]) ok = false; if (!ok) continue; long s1 = 0, s2 = 0; for (int j = 0; j < a.length; j++) if (j <= i) s1 += a[j]; else s2 += a[j]; e = Math.min(e, Math.abs(s1 - s2)); } same(e == Long.MAX_VALUE ? -1L : e, Layer3Problems.lc3698SplitArrayWithMinimumDifference(copy(a)), a); } }
+
+    // 3700 Number of ZigZag Arrays II: list every array for small sizes
+    static void p3700() {
+        for (int n = 1; n <= 7; n++) for (int l = 1; l <= 3; l++) for (int r = l; r <= l + 3; r++) {
+            int m = r - l + 1; int total = 1; for (int i = 0; i < n; i++) total *= m; long e = 0;
+            for (int x = 0; x < total; x++) { int[] v = new int[n]; int xx = x; for (int i = 0; i < n; i++) { v[i] = xx % m; xx /= m; } boolean ok = true; for (int i = 1; i < n; i++) if (v[i] == v[i - 1]) ok = false; for (int i = 2; i < n; i++) if ((v[i - 2] < v[i - 1]) == (v[i - 1] < v[i])) ok = false; if (ok) e++; }
+            same(e, Layer3Problems.lc3700NumberOfZigzagArraysII(n, l, r), n, l, r);
+        }
+    }
+
     // ==== END PROBLEMS
 }

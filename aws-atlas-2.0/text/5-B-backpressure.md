@@ -1,0 +1,45 @@
+<!-- V1 · 2026-12-21 20:29 CST -->
+# B-backpressure · Backpressure
+
+Layer 5 · level 2 · lenses: rel · keep or derive: DERIVE
+
+## The pressure
+
+Producers send 150 a second and the consumers do 100. The line grows by 50 a second. After an hour it holds 180,000 messages and the oldest has waited 180,000 ÷ 100 = 1,800 s, half an hour (Q04). Nothing has failed and everything is useless. The line has to be able to say "full", and somebody has to listen.
+
+## The block
+
+**Picture.** A tap over a sink. When the sink fills, the tap must be turned down; a bigger sink only delays the overflow.
+
+**Rule.**
+- bound the buffer, by length or by age, so that "full" is a visible event and not a slow disaster
+- tell the producer when it is full: refuse with a busy answer, make it wait, or have it slow down
+- let consumers pull work at their own pace, so that the fast side cannot push the slow one over
+- the earliest warning is the age of the oldest message
+- a bound of 3,000 messages with 50 a second of surplus fills in 3,000 ÷ 50 = 60 s: the problem shows in a minute instead of in an hour
+
+**Cost.** The producer is refused and must do something about it: retry with backoff (B-retry-jitter), drop the work, or park it elsewhere. Someone must choose which.
+
+**Breaks when.** The bound is so large that nobody can wait for it: 1,000,000 messages at 100 a second is 10,000 s, nearly three hours, and the line looks healthy until then. Or the producer never hears the signal because it sends and forgets.
+
+**Unlocks.** B-load-shedding.
+
+## Logic, Fact and Story
+
+**Logic** (holds on any cloud, whatever the vendor). Every buffer is finite. The design choice is where it fills and who is told. A buffer that fills somewhere nobody looks fails later and harder.
+
+**Fact** (AWS, dated). none yet.
+
+**Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
+
+## On AWS
+
+Pointers only: there is no single service for it. Use the queue's own depth and age metrics in CloudWatch, alarms on them, and limits on how many producers or how much concurrency you allow. Look up which metrics your queue publishes.
+
+## In numbers
+
+proposed: surplus 150 − 100 = 50 a second; backlog after an hour 50 × 3,600 = 180,000; age of the oldest 180,000 ÷ 100 = 1,800 s.
+
+## Referee
+
+Q03Little checks the rule that turns a backlog and a rate into a waiting time.

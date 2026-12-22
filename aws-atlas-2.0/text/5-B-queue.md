@@ -1,0 +1,44 @@
+<!-- V1 · 2026-12-21 20:29 CST -->
+# B-queue · Queue
+
+Layer 5 · level 1 · lenses: rel, perf · keep or derive: KEEP
+
+## The pressure
+
+For a minute 2,000 requests a second arrive and the workers can do 1,200. A direct call has nowhere to put the difference: the caller waits, times out, or fails. A line between them takes it up. The cost is hidden: the system looks fast to the sender while the work gets later and later.
+
+## The block
+
+**Picture.** A line at a ticket window. People arrive in bursts and are served at a steady pace; the line is what lets the window work at its own speed.
+
+**Rule.**
+- producers add to the back, consumers take from the front, and the line has a length
+- the backlog changes by (arrivals − service) each second, and it drains only if service is the larger: time to drain = backlog ÷ (service − arrival) (Q01)
+- the age of the oldest message = backlog ÷ service rate (Q03); age is the number to watch, not length
+- a message can be delayed, lost or repeated on its way (D02), so a consumer must expect to see one twice
+
+**Cost.** The line adds waiting time and must itself be run or paid for. Worst of all it hides slowness: nothing fails while the backlog grows, until the messages are too old to matter.
+
+**Breaks when.** Arrivals stay above service. Near full load the wait grows without bound (Q04), at 99 percent busy it is 100 times the service time, and the backlog never drains. It also breaks when work is stale by the time it is reached.
+
+**Unlocks.** B-pub-sub, B-idempotent-consumer, B-dead-letter, B-backpressure, B-delayed-work, B-outbox and B-saga all stand on a queue.
+
+## Logic, Fact and Story
+
+**Logic** (holds on any cloud, whatever the vendor). A queue turns a mismatch of rates in time into a length in space. It smooths bursts at the price of waiting, and it cannot fix a mismatch that lasts.
+
+**Fact** (AWS, dated). F007: standard SQS queues guarantee at-least-once delivery and best-effort ordering, so consumers must handle duplicate and out-of-order messages.
+
+**Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
+
+## On AWS
+
+Pointers only: Amazon SQS. Look up the visibility timeout, the retention, and how standard and FIFO queues differ before relying on any of them.
+
+## In numbers
+
+DR-020: a backlog of 3,600,000 drained at 2,000 a second against 1,200 arriving takes 3,600,000 ÷ (2,000 − 1,200) ÷ 60 = 75 minutes. proposed: the oldest message waits 3,600,000 ÷ 2,000 = 1,800 s = 30 minutes.
+
+## Referee
+
+Q03Little checks the rule that ties backlog, rate and waiting time together.

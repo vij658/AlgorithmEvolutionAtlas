@@ -1,0 +1,45 @@
+<!-- V1 · 2026-12-21 20:29 CST -->
+# B-append-only-log · Append-only log
+
+Layer 5 · level 1 · lenses: rel, perf · keep or derive: KEEP
+
+## The pressure
+
+A queue forgets a message once it is taken. That is a problem when billing and search both need the same events, when a consumer crashes and must go back, or when a new consumer should start from the beginning. Keep the records instead, in order, and let every reader remember where it got to.
+
+## The block
+
+**Picture.** A diary with numbered lines. Writers add only at the end. Each reader keeps a bookmark and can move it back to re-read.
+
+**Rule.**
+- append: a record gets the next position, 0, 1, 2 and so on, and is never changed
+- read: by position; the reader stores the last position it handled, and after a crash it resumes from the next one
+- every reader sees the same order, and that order comes from the positions, not from any clock (D03, D04)
+- records are kept for a time or a size and then dropped from the front; a reader further behind than that loses records
+- 1,000 records a second of 1 KB each is 1 MB a second, 86.4 GB a day, and 604.8 GB for seven days of retention
+
+**Cost.** Storage for the whole retention, where a queue frees space as it is read. A single log is one serial lane (Q08), so its throughput has a ceiling and big streams are split into several.
+
+**Breaks when.** A reader saves its position before it handles the record, and a crash loses it, or after, and a crash repeats it; either way the consumer must cope with repeats (D07). Order holds inside one lane only, never across lanes.
+
+**Unlocks.** B-ordering-keys, B-time-window and B-replicated-log.
+
+## Logic, Fact and Story
+
+**Logic** (holds on any cloud, whatever the vendor). A log makes order a stored fact. The position is the time on which all readers and copies agree, which is what D03 says clocks cannot give.
+
+**Fact** (AWS, dated). none yet.
+
+**Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
+
+## On AWS
+
+Pointers only: Amazon Kinesis Data Streams and Amazon MSK. Look up the retention each offers and the throughput of one shard or partition.
+
+## In numbers
+
+proposed: bytes a day = 1,000 × 1,000 × 86,400 = 86.4 GB; seven days = 604.8 GB.
+
+## Referee
+
+none: cited. The sizes follow Q01; the order argument rests on D04, which has no checker class yet.

@@ -1,0 +1,45 @@
+<!-- V1 · 2026-12-21 20:29 CST -->
+# B-dead-letter · Dead-letter queue
+
+Layer 5 · level 2 · lenses: ops, rel · keep or derive: DERIVE
+
+## The pressure
+
+One message in the queue can never succeed: its format is wrong. The consumer fails, puts it back, takes it again. Either it blocks the line, or it goes round for ever, and a message retried every 30 s wastes 86,400 ÷ 30 = 2,880 attempts a day. A hundred such messages would waste 288,000. Failing because of the message is different from failing because of the world (D02), and the two need different treatment.
+
+## The block
+
+**Picture.** The undeliverable-mail tray in a post office. A letter with no valid address does not stop the van; it goes to the tray, where a person looks at it.
+
+**Rule.**
+- count how many times each message has been delivered
+- after N tries (5, say) move it to a second queue, with the reason for the failure kept beside it
+- watch the size and age of that second queue and alarm on it (B-alarm)
+- someone or something examines it, fixes the cause, and sends the messages back
+- the second queue keeps its messages longer than the first, so they do not vanish while you investigate
+
+**Cost.** Somebody has to look. Messages in the tray are late or never done, and sending them back repeats their earlier effects unless the consumer is idempotent (B-idempotent-consumer).
+
+**Breaks when.** The tray is never watched: that is silent data loss with a polite name. Or N is too small and a short outage sends good messages to it in thousands: with 5 tries during a ten-minute outage, every message in the window ends up there.
+
+**Unlocks.** Nothing stands on it in the tree yet.
+
+## Logic, Fact and Story
+
+**Logic** (holds on any cloud, whatever the vendor). A line that cannot tell a bad message from a bad moment stops on every bad message. Counting tries and setting aside the repeat failures is the cheap way to tell the two apart.
+
+**Fact** (AWS, dated). none yet.
+
+**Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
+
+## On AWS
+
+Pointers only: Amazon SQS dead-letter queues and their redrive. Look up how the delivery count is set and how long messages are kept.
+
+## In numbers
+
+proposed: wasted attempts a day = 86,400 ÷ 30 = 2,880 for one poison message; with N = 5 it costs at most 5.
+
+## Referee
+
+none: cited. The page rests on D02, which has no checker class yet.

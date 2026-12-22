@@ -1,4 +1,4 @@
-<!-- V4 · 2026-12-21 21:15 CST -->
+<!-- V5 · 2026-12-21 21:58 CST -->
 # B-retry-jitter · Retry with backoff and jitter
 
 Layer 6 · level 2 · lenses: rel · keep or derive: KEEP
@@ -29,7 +29,7 @@ Silence is answered with a retry, since a lost request is lost for good unless s
 
 **Fact** (AWS, dated). F101: Amazon prefers to retry at a single point in a call stack, because retries at every layer multiply: the Builders' Library article on timeouts and retries gives a five-layer stack with three tries per layer that puts 243 times the load on the database. F102: Amazon caps retries locally with a token bucket: a client retries freely while tokens last and then only at a fixed rate. The Builders' Library article on timeouts and retries says this behaviour was added to the AWS SDK in 2016. F103: Amazon adds jitter to backoff and to periodic timers and delayed work, and prefers a fixed per-host jitter value to a fresh random one so that overload repeats in a pattern that can be diagnosed.
 
-**Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
+**Story** `[label: documented]` `[src: src-jacobson-1988]`. Exponential backoff between retransmissions goes back at least to Jacobson and Karels' 1988 SIGCOMM paper on TCP congestion, which argued that stability needs it (F522).
 
 ## On AWS
 

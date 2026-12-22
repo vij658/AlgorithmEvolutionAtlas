@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 21:40 CST -->
+<!-- V2 · 2026-12-21 21:58 CST -->
 # B-cell · Cell
 
 Layer 6 · level 6 · lenses: rel, ops · keep or derive: KEEP
@@ -33,7 +33,7 @@ One fleet serves every customer. A small addition of capacity pushes every serve
 - Amazon deploys in waves, and early waves touch one Availability Zone or one cell at a time to limit the blast radius, F200, as of 2026-12-21.
 - Shuffle sharding gives each customer its own few workers, so one bad customer harms only those, F025, as of 2026-12-21.
 
-**Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
+**Story** `[label: documented]` `[src: src-cell-what, src-cell-why, src-s3-pes-2017]`. AWS's cell whitepaper takes the idea from a ship's bulkheads: each cell is a full copy of the workload that shares no state, reached through a thin router by partition key (F621). Each cell has a capped size that is tested often (F622). After the February 2017 outage, AWS split the S3 index subsystem into cells (F623).
 
 ## On AWS
 

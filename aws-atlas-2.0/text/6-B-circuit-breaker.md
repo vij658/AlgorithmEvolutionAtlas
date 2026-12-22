@@ -1,4 +1,4 @@
-<!-- V3 · 2026-12-21 21:12 CST -->
+<!-- V4 · 2026-12-21 21:58 CST -->
 # B-circuit-breaker · Circuit breaker
 
 Layer 6 · level 2 · lenses: rel · keep or derive: DERIVE
@@ -29,7 +29,7 @@ A dependency has failed. Each call to it still waits the full timeout before giv
 
 **Fact** (AWS, dated). none yet.
 
-**Story** `[label: folklore]`. The name is borrowed from the electrical device, and the pattern is usually credited to Michael Nygard's book Release It!. We have not read it here.
+**Story** `[label: documented]` `[src: src-fowler-breaker-2014]`. In a 2014 article Martin Fowler credits Michael Nygard's book Release It! with making the circuit breaker popular (F540). He describes a breaker that counts failures, opens past a threshold so calls fail at once, and after an interval lets one trial call through, closing again if it succeeds (F540).
 
 ## On AWS
 

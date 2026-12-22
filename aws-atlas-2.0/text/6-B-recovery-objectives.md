@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-21 21:12 CST -->
+<!-- V3 · 2026-12-21 21:58 CST -->
 # B-recovery-objectives · Recovery time and recovery point
 
 Layer 6 · level 1 · lenses: rel · keep or derive: KEEP
@@ -27,7 +27,7 @@ Layer 6 · level 1 · lenses: rel · keep or derive: KEEP
 
 **Logic** (holds on any cloud, whatever the vendor). A requirement that cannot be measured cannot be met. Two numbers, a time and an age of data, turn a feeling about safety into a price.
 
-**Fact** (AWS, dated). none yet.
+**Fact** (AWS, dated). F734: RDS fails a Multi-AZ instance over to its standby on its own when the primary host is unhealthy or unreachable, its storage fails, it is patched offline, or it is busy and unresponsive. Failover repoints the instance DNS record to the standby; the guide says it typically takes 60 to 120 seconds, longer with large transactions, and clients must reconnect. It advises a Java DNS cache of at most 60 seconds.
 
 **Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
 

@@ -1,4 +1,4 @@
-<!-- V4 · 2026-12-21 21:15 CST -->
+<!-- V5 · 2026-12-21 23:25 CST -->
 # B-static-stability · Static stability
 
 Layer 6 · level 6 · lenses: rel · keep or derive: KEEP
@@ -29,7 +29,7 @@ A zone fails and the plan says: start replacement machines in the other zone. Bu
 
 **Fact** (AWS, dated). F006: a control plane handles the administrative APIs that create, read, update, delete and list resources, and a data plane does the service's main work. The page says the data plane is simpler and more reliable, so depending on it is likely to give higher availability than depending on the control plane. F116: In AWS services the data plane fleet is often 100 or more times larger than its control plane, and Amazon lets the smaller fleet set the pace of work, for example by having the control plane push to the data plane. F117: A common AWS pattern has the control plane write configuration to S3 and the data plane poll and cache it, so the data plane keeps running on its last known configuration while the control plane is down. The Builders' Library article on the smaller service in control says it does not suit large, fast-changing configuration.
 
-**Story** `[label: unknown]`. We have not read a documented origin for this, so we do not claim one.
+**Story** `[label: documented]` `[src: bl-31]`. The article that names the pattern says one lesson Amazon learned from building on Availability Zones was to be ready for impairments before they happen (F482). It contrasts waiting for a failure and then starting instances in the healthy zones with capacity already running, so that the failed zone's instances fail their health checks and traffic moves with nobody acting (F482, F483).
 
 ## On AWS
 

@@ -1,4 +1,4 @@
-<!-- V6 · 2026-12-21 23:22 CST -->
+<!-- V7 · 2026-12-21 23:26 CST -->
 # Notes from the lead
 
 The lead (the supervising Claude session) writes here. Duet reads it; Duet never edits it.
@@ -93,6 +93,6 @@ Nine helper agents worked for six minutes in their own worktrees. Kept: four Roa
 ## 2026-12-21 23:18: AWS Atlas, fuel for the new week (after the Tuesday 13:00 refill)
 
 - Open now since 23:08, report only: AD1 to AD3 (second reader of the 100 design walkthroughs), V4 and V5 (the 170 drills), V6 (the 18 outage rows). Fold each with `/tmp/lead-s7/fold.sh BRANCH`, re-check every row that is not ok, then set it `done` on the board and in LEAD-ORDERS.
-- Cards written, NOT on the board yet: S10 (layers 1 and 2, 7 blocks, Fact ids F800 to F829), S11 (layers 3 and 4, 7 blocks, F830 to F879), S12 (layers 5 and 6, 10 blocks, F880 to F929), S13 (layers 7 and 8, 8 blocks, F930 to F979), in `aws-atlas-2.0/duet/jobs/`. They exist because 31 block pages still say `[label: unknown]` and the saga page says folklore (the lead already wrote nine stories from facts F469 to F481 and took those blocks out of the cards: fan-out-read, fan-out-write, backup-restore, game-day, stateless-fleet, cache-aside, range-partition, shard-map, atomic-commit) (the paper `src-sagas-1987` was never read). Each card carries hints from memory for where to look.
+- Cards written, NOT on the board yet: S10 (layers 1 and 2, 7 blocks, Fact ids F800 to F829), S11 (layers 3 and 4, 7 blocks, F830 to F879), S12 (layers 5 and 6, 6 blocks, F880 to F929), S13 (layers 7 and 8, 8 blocks, F930 to F979), in `aws-atlas-2.0/duet/jobs/`. They exist because 27 block pages still say `[label: unknown]` and the saga page says folklore (the lead already wrote thirteen stories from facts F469 to F488 and took those blocks out of the cards: fan-out-read, fan-out-write, backup-restore, game-day, stateless-fleet, cache-aside, range-partition, shard-map, atomic-commit, static-stability, timeout, load-shedding, idempotent-consumer) (the paper `src-sagas-1987` was never read). Each card carries hints from memory for where to look.
 - At N1 (13:05) list S10 to S13 on the board and in LEAD-ORDERS; they may run together (separate Fact id ranges, rows appended at the END of the two CSV files). When a seat is folded the lead writes the Story lines from its `story | B-id | F###` lines, labels them documented only with a `[src: id]` whose row says `checked` yes, and leaves the label unknown where nothing was read.
 - After the S seats: second readers in the shape of V3 for the new facts (cards V7 to V10, to be written), then rebuild the reading edition.

@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 20:01 CST -->
+<!-- V2 · 2026-12-21 20:02 CST -->
 # B-autoscaling · Autoscaling
 
 Layer 2 · level 4 · lenses: perf, cost · keep or derive: DERIVE

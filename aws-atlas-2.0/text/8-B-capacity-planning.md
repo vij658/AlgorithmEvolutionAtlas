@@ -1,4 +1,4 @@
-<!-- V5 · 2026-12-22 02:03 CST -->
+<!-- V6 · 2026-12-22 17:00 CST -->
 # B-capacity-planning · Quotas and capacity planning
 
 Layer 8 · level 2 · lenses: ops · keep or derive: DERIVE
@@ -14,7 +14,7 @@ A design sized for ten times today's load can stop at a limit nobody sized: a se
 **Rule.**
 - headroom = limit ÷ peak load now
 - time to the limit = ln(limit ÷ load now) ÷ ln(1 + growth per month); with an invented limit of 1,000 a second, a load of 80 a second and 20 percent growth a month: ln(12.5) ÷ ln(1.2) = 13.9 months
-- ask for a change when the time left is shorter than the time a change takes; that time is unknown until you ask once, so ask once early to learn it
+- ask for a change before the time left becomes shorter than the time a change takes, with room for the gap between two looks at the numbers; that time is unknown until you ask once, so ask once early to learn it
 - plan at ten times today's load (B-sizing) and list every limit it meets, in the order it is met
 
 **Cost.** Asking costs nothing and a higher limit usually costs only what is used. Some limits are a safety against runaway bills or loops; raise them on purpose and keep an alarm.
@@ -41,4 +41,4 @@ DR-163: months to the limit = ln(limit ÷ load) ÷ ln(1 + g) = ln(1,000 ÷ 80) �
 
 ## Referee
 
-none: cited. The page rests on M05, which has no checker class yet.
+BkCapacityPlanning steps a growing load month by month in exact whole numbers and checks the closed form (13.9 months), when to ask given the time a change takes plus the month between two looks, which limits a plan at ten times meets and in what order, and how a call per item brings the limit months sooner.

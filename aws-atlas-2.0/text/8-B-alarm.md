@@ -1,4 +1,4 @@
-<!-- V4 · 2026-12-22 02:03 CST -->
+<!-- V5 · 2026-12-22 16:50 CST -->
 # B-alarm · Alarms that page a person
 
 Layer 8 · level 3 · lenses: ops · keep or derive: DERIVE
@@ -41,4 +41,4 @@ DR-162: days to empty = period × budget fraction ÷ error ratio = 30 × 0.001 �
 
 ## Referee
 
-none: cited. The page follows from B-slo-error-budget, whose arithmetic is checked by Q05Q06Availability.
+BkAlarm steps the budget down minute by minute and runs the Story's three alert rules over sliding windows. It checks when each fires, the 2, 5 and 10 percent of the budget spent first, the fast reset the short window buys, that fifty blips wake nobody, and the sum of detection time and a person's time. The availability arithmetic under the objective stays with Q05Q06Availability.

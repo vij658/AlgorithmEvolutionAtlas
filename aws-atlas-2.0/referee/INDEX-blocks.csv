@@ -1,4 +1,4 @@
-# V34 · 2026-12-22 13:25 CST
+# V37 · 2026-12-22 17:08 CST
 block_id,class,checks,status
 B-eviction-ttl,BkEvictionTtl,21,ok
 B-consistent-hashing,BkConsistentHashing,1977470,ok
@@ -37,3 +37,7 @@ B-ordering-keys,BkOrderingKeys,10,ok
 B-thread-coordination,BkThreadCoordination,11,ok
 B-versioned-store,BkVersionedStore,15,ok
 B-session-state,BkSessionState,49,ok
+B-alarm,BkAlarm,43011,ok
+B-safe-deploy,BkSafeDeploy,325,ok
+B-capacity-planning,BkCapacityPlanning,7065,ok
+B-infra-as-code,BkInfraAsCode,124305,ok

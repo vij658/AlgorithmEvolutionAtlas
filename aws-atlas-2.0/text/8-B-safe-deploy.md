@@ -1,4 +1,4 @@
-<!-- V5 · 2026-12-21 22:00 CST -->
+<!-- V6 · 2026-12-22 16:56 CST -->
 # B-safe-deploy · Safe deployment
 
 Layer 8 · level 6 · lenses: ops, rel · keep or derive: KEEP
@@ -41,4 +41,4 @@ DR-168: overall error = share × bug rate = 0.01 × 0.1 = 0.001, that is 0.1 per
 
 ## Referee
 
-none: cited. The page uses Q06 to explain why copies of one build are not independent; Q05Q06Availability tests the independent case only.
+BkSafeDeploy checks share times bug rate for every whole percent of traffic, the failures of a staged rollout against one release to everyone (about a hundred times fewer), how often a step held too short lets the bug through, and a format change in one release against two. Q05Q06Availability covers the independent case that this page contrasts with.

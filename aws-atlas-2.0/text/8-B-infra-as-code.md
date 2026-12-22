@@ -1,4 +1,4 @@
-<!-- V4 · 2026-12-21 22:33 CST -->
+<!-- V5 · 2026-12-22 17:06 CST -->
 # B-infra-as-code · Infrastructure as code
 
 Layer 8 · level 1 · lenses: ops · keep or derive: KEEP
@@ -41,4 +41,4 @@ DR-166: chance that at least one of n manual settings is wrong = 100 × (1 − (
 
 ## Referee
 
-none: cited. The page rests on M05 and D07, which have no checker class yet.
+BkInfraAsCode applies a wanted state to every world of three small resources: the result is the file, a second apply changes nothing, the plan names exactly the differing settings, a hand fix is reverted unless copied into the file, and creation follows dependencies. A seeded estate reproduces the 2 slips and the 86.5 percent.

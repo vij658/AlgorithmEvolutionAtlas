@@ -1,4 +1,4 @@
-// V4 · 2026-12-21 21:38 CST
+// V5 · 2026-12-21 21:43 CST
 import java.util.*;
 import java.util.function.*;
 
@@ -7352,7 +7352,7 @@ public class Layer3Problems {
                 long next = 0;
                 boolean fits = true;
                 for (int i = m - 1; i >= 0; i--) { int left = need[i] - offer[i]; if (left < 0) fits = false; next = next * 11 + Math.max(left, 0); }
-                if (fits) best = Math.min(best, offer[m] + self.applyAsLong(next));
+                if (fits && next != state) best = Math.min(best, offer[m] + self.applyAsLong(next));   // a bundle of no items changes nothing and would call itself for ever
             }
             return best;
         });

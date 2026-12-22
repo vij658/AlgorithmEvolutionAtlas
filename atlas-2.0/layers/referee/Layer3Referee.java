@@ -5006,5 +5006,198 @@ public class Layer3Referee {
         }
     }
 
+    // ---- chunk 22: 25 problems, Layer3Problems.java from line 7121 (problem 466) to problem 781
+    // 466 Count The Repetitions: write out s1 n1 times and match s2 greedily
+    static void p466() {
+        for (int t = 0; t < 300; t++) {
+            String s1 = rs(ri(1, 6), "abc"), s2 = rs(ri(1, 4), "abc"); int n1 = ri(1, t % 3 == 0 ? 300 : 20), n2 = ri(1, 4); String big = s1.repeat(n1); int at = 0; long done = 0;
+            for (char c : big.toCharArray()) if (c == s2.charAt(at)) { at++; if (at == s2.length()) { at = 0; done++; } }
+            same(done / n2, Layer3Problems.lc466CountTheRepetitions(s1, n1, s2, n2), s1, n1, s2, n2);
+        }
+    }
+
+    // 475 Heaters: for each house the nearest heater by a plain scan
+    static void p475() { for (int t = 0; t < 400; t++) { int[] h = ia(ri(1, 10), 1, t % 3 == 0 ? 1000000000 : 30), he = ia(ri(1, 6), 1, t % 3 == 0 ? 1000000000 : 30); long e = 0; for (int x : h) { long near = Long.MAX_VALUE; for (int y : he) near = Math.min(near, Math.abs((long) x - y)); e = Math.max(e, near); } same(e, Layer3Problems.lc475Heaters(copy(h), copy(he)), h, he); } }
+
+    // 497 Random Point in Non-overlapping Rectangles: every pick is inside a rectangle, and each whole point turns up about equally often
+    static void p497() {
+        for (int t = 0; t < 30; t++) {
+            List<int[]> rs = new ArrayList<>(); boolean[][] used = new boolean[12][12]; int tries = 0;
+            while (rs.size() < ri(1, 4) && tries++ < 50) { int x = ri(0, 9), y = ri(0, 9), x2 = x + ri(0, 2), y2 = y + ri(0, 2); boolean ok = true; for (int a = x; a <= x2; a++) for (int b = y; b <= y2; b++) if (used[a][b]) ok = false; if (!ok) continue; for (int a = x; a <= x2; a++) for (int b = y; b <= y2; b++) used[a][b] = true; rs.add(new int[]{x - 3, y - 3, x2 - 3, y2 - 3}); }
+            if (rs.isEmpty()) rs.add(new int[]{0, 0, 1, 1});
+            int[][] r = rs.toArray(new int[0][]); Map<String, Integer> cnt = new HashMap<>(); int pts = 0; for (int[] q : r) pts += (q[2] - q[0] + 1) * (q[3] - q[1] + 1);
+            Random g = new Random(t); int draws = pts * 400;
+            for (int d = 0; d < draws; d++) { int[] p = Layer3Problems.lc497RandomPointInNonOverlappingRectangles(r, g); boolean in = false; for (int[] q : r) if (p[0] >= q[0] && p[0] <= q[2] && p[1] >= q[1] && p[1] <= q[3]) in = true; if (!in) { check(false, "point outside", p, r); break; } cnt.merge(p[0] + "," + p[1], 1, Integer::sum); }
+            check(cnt.size() == pts, "every point reached", cnt.size(), pts, r);
+            for (int c : cnt.values()) check(Math.abs(c - 400) < 5 * Math.sqrt(400), "about equal", c, r);
+        }
+    }
+
+    // 501 Find Mode in Binary Search Tree: build a search tree that keeps repeats, count its values
+    static Layer2.TreeNode put501(Layer2.TreeNode n, int v) { if (n == null) return new Layer2.TreeNode(v); if (v <= n.val) n.left = put501(n.left, v); else n.right = put501(n.right, v); return n; }
+    static void p501() {
+        for (int t = 0; t < 300; t++) {
+            int[] a = ia(ri(1, 14), -3, 3); Layer2.TreeNode root = null; for (int v : a) root = put501(root, v); Map<Integer, Integer> f = new TreeMap<>(); for (int v : a) f.merge(v, 1, Integer::sum); int top = Collections.max(f.values()); List<Integer> e = new ArrayList<>(); for (int v : f.keySet()) if (f.get(v) == top) e.add(v);
+            same(e, sorted(Layer3Problems.lc501FindModeInBinarySearchTree(root)), a);
+        }
+    }
+
+    // 508 Most Frequent Subtree Sum: count every subtree's sum by recursion
+    static int sum508(Layer2.TreeNode n, Map<Integer, Integer> f) { if (n == null) return 0; int s = n.val + sum508(n.left, f) + sum508(n.right, f); f.merge(s, 1, Integer::sum); return s; }
+    static void p508() { for (int t = 0; t < 300; t++) { Layer2.TreeNode r = rtree(ri(1, 12), -3, 3); Map<Integer, Integer> f = new TreeMap<>(); sum508(r, f); int top = Collections.max(f.values()); List<Integer> e = new ArrayList<>(); for (int s : f.keySet()) if (f.get(s) == top) e.add(s); same(e, sorted(Layer3Problems.lc508MostFrequentSubtreeSum(copyTree(r))), levels(r)); } }
+
+    // 514 Freedom Trail: a search over (ring place, letters spelled), one step per turn or press
+    static void p514() {
+        for (int t = 0; t < 300; t++) {
+            String ring = rs(ri(1, 8), "abcd"); String key = ""; int kl = ri(1, 5); for (int i = 0; i < kl; i++) key += ring.charAt(ri(0, ring.length() - 1));
+            int n = ring.length(); int[][] d = new int[n][kl + 1]; for (int[] row : d) Arrays.fill(row, -1); ArrayDeque<int[]> q = new ArrayDeque<>(); q.add(new int[]{0, 0}); d[0][0] = 0; long e = -1;
+            while (!q.isEmpty()) { int[] s = q.poll(); int p = s[0], k = s[1], dd = d[p][k]; if (k == kl) { e = dd; break; } int[][] nx = {{(p + 1) % n, k}, {(p + n - 1) % n, k}, {p, ring.charAt(p) == key.charAt(k) ? k + 1 : -1}}; for (int[] x : nx) if (x[1] >= 0 && d[x[0]][x[1]] < 0) { d[x[0]][x[1]] = dd + 1; q.add(x); } }
+            same(e, Layer3Problems.lc514FreedomTrail(ring, key), ring, key);
+        }
+    }
+
+    // 517 Super Washing Machines: a search over states where any machines each pass one dress to a neighbour at once
+    static void p517() {
+        for (int t = 0; t < 200; t++) {
+            int[] m = ia(ri(1, 4), 0, 4); int n = m.length; long tot = 0; for (int v : m) tot += v; long e = -1;
+            if (tot % n == 0) { Map<String, Integer> d = new HashMap<>(); ArrayDeque<int[]> q = new ArrayDeque<>(); q.add(m.clone()); d.put(Arrays.toString(m), 0);
+                while (!q.isEmpty()) { int[] x = q.poll(); int dd = d.get(Arrays.toString(x)); boolean even = true; for (int v : x) if (v != tot / n) even = false; if (even) { e = dd; break; } int pw = 1; for (int i = 0; i < n; i++) pw *= 3;
+                    for (int c = 1; c < pw; c++) { int[] y = x.clone(); boolean ok = true; int cc = c; for (int i = 0; i < n; i++) { int o = cc % 3; cc /= 3; if (o == 0) continue; int to = o == 1 ? i - 1 : i + 1; if (to < 0 || to >= n || x[i] == 0) { ok = false; break; } y[i]--; y[to]++; } if (ok && d.putIfAbsent(Arrays.toString(y), dd + 1) == null) q.add(y); } } }
+            same(e, Layer3Problems.lc517SuperWashingMachines(copy(m)), m);
+        }
+    }
+
+    // 528 Random Pick with Weight: every pick is a valid place and each place turns up close to its share
+    static void p528() {
+        for (int t = 0; t < 40; t++) {
+            int[] w = ia(ri(1, 6), 1, 10); long tot = 0; for (int x : w) tot += x; int draws = 20000; int[] c = new int[w.length]; Random g = new Random(t);
+            for (int d = 0; d < draws; d++) { int i = Layer3Problems.lc528RandomPickWithWeight(w, g); if (i < 0 || i >= w.length) { check(false, "place out of range", i, w); break; } c[i]++; }
+            for (int i = 0; i < w.length; i++) { double exp = draws * (double) w[i] / tot, sd = Math.sqrt(exp); check(Math.abs(c[i] - exp) < 5 * sd + 1, "share", i, c[i], exp, w); }
+        }
+    }
+
+    // 530 Minimum Absolute Difference in BST: every pair of values
+    static void p530() { for (int t = 0; t < 300; t++) { int[] sv = sorted(distinct(ri(2, 12), -50, 50)); Layer2.TreeNode r = rbst(sv, 0, sv.length - 1); List<Integer> v = new ArrayList<>(); preorder(r, x -> v.add(x.val)); long e = Long.MAX_VALUE; for (int i = 0; i < v.size(); i++) for (int j = i + 1; j < v.size(); j++) e = Math.min(e, Math.abs((long) v.get(i) - v.get(j))); same(e, Layer3Problems.lc530MinimumAbsoluteDifferenceInBst(copyTree(r)), levels(r)); } }
+
+    // 532 K-diff Pairs in an Array: every pair, kept as a set of value pairs
+    static void p532() { for (int t = 0; t < 400; t++) { int[] a = ia(ri(1, 12), -5, 5); int k = ri(0, 4); Set<String> s = new HashSet<>(); for (int i = 0; i < a.length; i++) for (int j = 0; j < a.length; j++) if (i != j && a[j] - a[i] == k) s.add(a[i] + "," + a[j]); same(s.size(), Layer3Problems.lc532KDiffPairsInAnArray(copy(a), k), a, k); } }
+
+    // 551 Student Attendance Record I: count absences and look for LLL
+    static void p551() { for (int t = 0; t < 400; t++) { String s = rs(ri(1, 10), "PAL"); int a = 0; for (char c : s.toCharArray()) if (c == 'A') a++; same(a < 2 && !s.contains("LLL"), Layer3Problems.lc551StudentAttendanceRecordI(s), s); } }
+
+    // 558 Logical OR of Two Quad-Trees: OR the grids cell by cell and build the expected tree from that
+    static void p558() {
+        for (int t = 0; t < 300; t++) {
+            int sz = 1 << ri(0, 3); int[][] a = grid(sz, sz, 0, 1), b = grid(sz, sz, 0, 1); if (rb()) for (int[] r : a) Arrays.fill(r, ri(0, 1)); int[][] o = new int[sz][sz]; for (int i = 0; i < sz; i++) for (int j = 0; j < sz; j++) o[i][j] = a[i][j] | b[i][j];
+            same(quad427(o, 0, 0, sz), show427(Layer3Problems.lc558LogicalOrOfTwoBinaryGridsRepresentedAsQuadTrees(Layer3.quadtree(a, 0, 0, sz), Layer3.quadtree(b, 0, 0, sz))), a, b);
+        }
+    }
+
+    // 594 Longest Harmonious Subsequence: every subset
+    static void p594() { for (int t = 0; t < 300; t++) { int[] a = ia(ri(1, 11), -3, 3); long e = 0; for (int m = 1; m < (1 << a.length); m++) { int lo = 99, hi = -99; for (int i = 0; i < a.length; i++) if ((m >> i & 1) == 1) { lo = Math.min(lo, a[i]); hi = Math.max(hi, a[i]); } if (hi - lo == 1) e = Math.max(e, Integer.bitCount(m)); } same(e, Layer3Problems.lc594LongestHarmoniousSubsequence(copy(a)), a); } }
+
+    // 629 K Inverse Pairs Array: count inversions of every permutation
+    static void p629() {
+        for (int n = 1; n <= 7; n++) { long[] c = new long[30]; for (int[] p : perms(n)) { int inv = 0; for (int i = 0; i < n; i++) for (int j = i + 1; j < n; j++) if (p[i] > p[j]) inv++; c[inv]++; } for (int k = 0; k <= 25; k++) same(c[k], Layer3Problems.lc629KInversePairsArray(n, k), n, k); }
+        same(663677020L, Layer3Problems.lc629KInversePairsArray(1000, 1000), "n 1000 k 1000, known answer");
+    }
+    static List<int[]> perms(int n) { List<int[]> out = new ArrayList<>(); int[] p = new int[n]; for (int i = 0; i < n; i++) p[i] = i; permsRec(p, 0, out); return out; }
+    static void permsRec(int[] p, int i, List<int[]> out) { if (i == p.length) { out.add(p.clone()); return; } for (int j = i; j < p.length; j++) { int x = p[i]; p[i] = p[j]; p[j] = x; permsRec(p, i + 1, out); x = p[i]; p[i] = p[j]; p[j] = x; } }
+
+    // 638 Shopping Offers: plain recursion over every bundle, no memo
+    static long shop638(int[] price, int[][] sp, int[] need) { long b = 0; for (int i = 0; i < need.length; i++) b += (long) need[i] * price[i]; for (int[] o : sp) { int[] r = need.clone(); boolean ok = true; for (int i = 0; i < need.length; i++) { r[i] -= o[i]; if (r[i] < 0) ok = false; } boolean empty = true; for (int i = 0; i < need.length; i++) if (o[i] > 0) empty = false; if (ok && !empty) b = Math.min(b, o[need.length] + shop638(price, sp, r)); } return b; }
+    static void p638() { for (int t = 0; t < 300; t++) { int m = ri(1, 3); int[] price = ia(m, 1, 10), need = ia(m, 0, 4); int[][] sp = new int[ri(0, 4)][]; for (int i = 0; i < sp.length; i++) { sp[i] = new int[m + 1]; for (int j = 0; j < m; j++) sp[i][j] = ri(0, 3); sp[i][m] = ri(1, 25); } if (t % 10 == 0 && sp.length > 0) { Arrays.fill(sp[0], 0, m, 0); } same(shop638(price, sp, need), Layer3Problems.lc638ShoppingOffers(copy(price), copy(sp), copy(need)), price, sp, need); } }   // every tenth case holds a bundle of no items, which the limits allow
+
+    // 659 Split Array into Consecutive Subsequences: try every way to hand each value to an open run or a new one
+    static boolean split659(int[] a, int i, List<int[]> runs) {           // run = {last, length}
+        if (i == a.length) { for (int[] r : runs) if (r[1] < 3) return false; return true; }
+        for (int g = 0; g < runs.size(); g++) { int[] r = runs.get(g); if (r[0] == a[i] - 1) { r[0]++; r[1]++; boolean ok = split659(a, i + 1, runs); r[0]--; r[1]--; if (ok) return true; } }
+        runs.add(new int[]{a[i], 1}); boolean ok = split659(a, i + 1, runs); runs.remove(runs.size() - 1); return ok;
+    }
+    static void p659() { for (int t = 0; t < 300; t++) { int[] a = sortedArr(ri(1, 10), 0, 5); same(split659(a, 0, new ArrayList<>()), Layer3Problems.lc659SplitArrayIntoConsecutiveSubsequences(copy(a)), a); } }
+
+    // 689 Maximum Sum of 3 Non-Overlapping Subarrays: every three starts, earliest on a tie
+    static void p689() {
+        for (int t = 0; t < 300; t++) {
+            int k = ri(1, 3); int[] a = ia(ri(3 * k, 12), 1, 5); int n = a.length; long best = -1; int[] e = null;
+            for (int i = 0; i + k <= n; i++) for (int j = i + k; j + k <= n; j++) for (int l = j + k; l + k <= n; l++) { long s = 0; for (int x = 0; x < k; x++) s += a[i + x] + a[j + x] + a[l + x]; if (s > best) { best = s; e = new int[]{i, j, l}; } }
+            same(e, Layer3Problems.lc689MaximumSumOf3NonOverlappingSubarrays(copy(a), k), a, k);
+        }
+    }
+
+    // 691 Stickers to Spell Word: a search over the letters still missing
+    static void p691() {
+        for (int t = 0; t < 200; t++) {
+            String[] st = new String[ri(1, 4)]; for (int i = 0; i < st.length; i++) st[i] = rs(ri(1, 4), "abcde"); String target = rs(ri(1, 7), "abcdef");
+            Map<String, Integer> d = new HashMap<>(); ArrayDeque<String> q = new ArrayDeque<>(); String s0 = sortStr(target); q.add(s0); d.put(s0, 0); int e = -1;
+            while (!q.isEmpty()) { String x = q.poll(); int dd = d.get(x); if (x.isEmpty()) { e = dd; break; } for (String s : st) { StringBuilder left = new StringBuilder(x); for (char c : s.toCharArray()) { int at = left.indexOf("" + c); if (at >= 0) left.deleteCharAt(at); } String y = left.toString(); if (d.putIfAbsent(y, dd + 1) == null) q.add(y); } }
+            same(e, Layer3Problems.lc691StickersToSpellWord(st.clone(), target), st, target);
+        }
+    }
+    static String sortStr(String s) { char[] c = s.toCharArray(); Arrays.sort(c); return new String(c); }
+
+    // 692 Top K Frequent Words: count with a map and sort by count, then by word
+    static void p692() { for (int t = 0; t < 300; t++) { String[] w = new String[ri(1, 12)]; for (int i = 0; i < w.length; i++) w[i] = rs(ri(1, 2), "ab"); Map<String, Integer> f = new HashMap<>(); for (String x : w) f.merge(x, 1, Integer::sum); List<String> keys = new ArrayList<>(f.keySet()); keys.sort((a, b) -> !f.get(a).equals(f.get(b)) ? f.get(b) - f.get(a) : a.compareTo(b)); int k = ri(1, keys.size()); same(new ArrayList<>(keys.subList(0, k)), Layer3Problems.lc692TopKFrequentWords(w.clone(), k), w, k); } }
+
+    // 697 Degree of an Array: every stretch measured against the whole row's degree
+    static void p697() { for (int t = 0; t < 300; t++) { int[] a = ia(ri(1, 12), 0, 4); int deg = 0; Map<Integer, Integer> f = new HashMap<>(); for (int v : a) deg = Math.max(deg, f.merge(v, 1, Integer::sum)); long e = Long.MAX_VALUE; for (int i = 0; i < a.length; i++) { Map<Integer, Integer> g = new HashMap<>(); int dg = 0; for (int j = i; j < a.length; j++) { dg = Math.max(dg, g.merge(a[j], 1, Integer::sum)); if (dg == deg) e = Math.min(e, j - i + 1); } } same(e, Layer3Problems.lc697DegreeOfAnArray(copy(a)), a); } }
+
+    // 710 Random Pick with Blacklist: picks avoid the blacklist, stay in range, and spread about evenly
+    static void p710() {
+        for (int t = 0; t < 40; t++) {
+            int n = ri(1, 20); List<Integer> all = new ArrayList<>(); for (int i = 0; i < n; i++) all.add(i); Collections.shuffle(all, rnd); int b = ri(0, n - 1); int[] black = arr(all.subList(0, b)); Set<Integer> bs = new HashSet<>(all.subList(0, b));
+            Layer3Problems.lc710Solution s = new Layer3Problems.lc710Solution(n, copy(black), new Random(t)); int[] c = new int[n]; int draws = (n - b) * 500;
+            for (int d = 0; d < draws; d++) { int x = s.pick(); if (x < 0 || x >= n || bs.contains(x)) { check(false, "bad pick", x, n, black); break; } c[x]++; }
+            for (int i = 0; i < n; i++) if (!bs.contains(i)) check(Math.abs(c[i] - 500) < 5 * Math.sqrt(500), "about even", i, c[i], n, black);
+        }
+    }
+
+    // 736 Parse Lisp Expression: build random programs together with their values, with scopes tracked as the program is written
+    static String[] names736 = {"a", "b", "x1", "add1", "letx"};
+    static long gen736(int depth, Deque<Map<String, Long>> env, StringBuilder out) {
+        List<String> bound = new ArrayList<>(); for (Map<String, Long> m : env) bound.addAll(m.keySet());
+        int kind = depth <= 0 ? ri(0, 1) : ri(0, 4);
+        if (kind == 1 && !bound.isEmpty()) { String v = bound.get(ri(0, bound.size() - 1)); out.append(v); for (Map<String, Long> m : env) if (m.containsKey(v)) return m.get(v); }
+        if (kind <= 1) { long v = ri(-9, 9); out.append(v); return v; }
+        if (kind == 2 || kind == 3) { out.append(kind == 2 ? "(add " : "(mult "); long x = gen736(depth - 1, env, out); out.append(' '); long y = gen736(depth - 1, env, out); out.append(')'); return kind == 2 ? x + y : x * y; }
+        out.append("(let"); env.push(new HashMap<>()); int pairs = ri(1, 3);
+        for (int i = 0; i < pairs; i++) { String v = names736[ri(0, names736.length - 1)]; out.append(' ').append(v).append(' '); long x = gen736(depth - 1, env, out); env.peek().put(v, x); }
+        out.append(' '); long r = gen736(depth - 1, env, out); env.pop(); out.append(')'); return r;
+    }
+    static void p736() {
+        same(14L, Layer3Problems.lc736ParseLispExpression("(let x 2 (mult x (let x 3 y 4 (add x y))))"), "known 14");
+        same(2L, Layer3Problems.lc736ParseLispExpression("(let x 3 x 2 x)"), "known 2");
+        same(5L, Layer3Problems.lc736ParseLispExpression("(let x 1 y 2 x (add x y) (add x y))"), "known 5");
+        for (int t = 0; t < 400; t++) { StringBuilder sb = new StringBuilder(); long v = gen736(ri(1, 4), new ArrayDeque<>(), sb); if (sb.charAt(0) != '(') continue; same(v, Layer3Problems.lc736ParseLispExpression(sb.toString()), sb.toString()); }
+    }
+
+    // 741 Cherry Pickup: every pair of down-right paths, cherries on shared cells counted once
+    static void paths741(int[][] g, int r, int c, List<Integer> cur, List<List<Integer>> out) { int n = g.length; if (r >= n || c >= n || g[r][c] < 0) return; cur.add(r * n + c); if (r == n - 1 && c == n - 1) out.add(new ArrayList<>(cur)); else { paths741(g, r + 1, c, cur, out); paths741(g, r, c + 1, cur, out); } cur.remove(cur.size() - 1); }
+    static void p741() {
+        for (int t = 0; t < 200; t++) {
+            int n = ri(1, 4); int[][] g = grid(n, n, -1, 1); g[0][0] = Math.max(g[0][0], 0); g[n - 1][n - 1] = Math.max(g[n - 1][n - 1], 0); List<List<Integer>> ps = new ArrayList<>(); paths741(g, 0, 0, new ArrayList<>(), ps); long e = 0;
+            for (List<Integer> p : ps) for (List<Integer> q : ps) { Set<Integer> cells = new HashSet<>(p); cells.addAll(q); long s = 0; for (int x : cells) s += g[x / n][x % n]; e = Math.max(e, s); }
+            same(e, Layer3Problems.lc741CherryPickup(copy(g)), g);
+        }
+    }
+
+    // 764 Largest Plus Sign: try every centre and grow the arms one step at a time
+    static void p764() {
+        for (int t = 0; t < 300; t++) {
+            int n = ri(1, 8); List<int[]> ms = new ArrayList<>(); Set<String> seen = new HashSet<>(); int cnt = ri(0, n * n); for (int i = 0; i < cnt; i++) { int r = ri(0, n - 1), c = ri(0, n - 1); if (seen.add(r + "," + c)) ms.add(new int[]{r, c}); } int[][] mines = ms.toArray(new int[0][]);
+            int e = 0; for (int r = 0; r < n; r++) for (int c = 0; c < n; c++) for (int k = 1; ; k++) { boolean ok = r - k + 1 >= 0 && r + k - 1 < n && c - k + 1 >= 0 && c + k - 1 < n; for (int d = 0; d < k && ok; d++) for (String s : new String[]{(r + d) + "," + c, (r - d) + "," + c, r + "," + (c + d), r + "," + (c - d)}) if (seen.contains(s)) ok = false; if (!ok) break; e = Math.max(e, k); }
+            same(e, Layer3Problems.lc764LargestPlusSign(n, copy(mines)), n, mines);
+        }
+    }
+
+    // 781 Rabbits in Forest: try every way to put the asked rabbits into colour groups
+    static long group781(int[] a, int i, List<int[]> groups) {   // group = {answer, members}
+        if (i == a.length) { long s = 0; for (int[] g : groups) s += g[0] + 1; return s; }
+        long b = Long.MAX_VALUE;
+        for (int x = 0; x < groups.size(); x++) { int[] g = groups.get(x); if (g[0] == a[i] && g[1] < g[0] + 1) { g[1]++; b = Math.min(b, group781(a, i + 1, groups)); g[1]--; } }
+        groups.add(new int[]{a[i], 1}); b = Math.min(b, group781(a, i + 1, groups)); groups.remove(groups.size() - 1); return b;
+    }
+    static void p781() { for (int t = 0; t < 300; t++) { int[] a = ia(ri(1, 8), 0, 3); same(group781(a, 0, new ArrayList<>()), Layer3Problems.lc781RabbitsInForest(copy(a)), a); } }
+
     // ==== END PROBLEMS
 }

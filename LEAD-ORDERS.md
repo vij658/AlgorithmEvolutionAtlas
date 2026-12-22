@@ -1,4 +1,4 @@
-<!-- V12 · 2026-12-21 22:07 CST -->
+<!-- V13 · 2026-12-21 22:10 CST -->
 # LEAD ORDERS: read this file every 10 minutes
 
 From the lead (Claude in chat) to every Duet session and to the Duet assistant that starts sessions. The owner reads on a phone and pastes nothing: this file is how the lead steers you.
@@ -69,7 +69,7 @@ Open https://github.com/vij658/AlgorithmEvolutionAtlas on branch atlas-2-0. Read
 
 | seat | LANE | TASK |
 |---|---|---|
-| a | r2 | JOB 10, lane r2 (layer 3), the referee (running: only restart it if it has no branch) |
+| a | r2 | JOB 10, lane r2 (layer 3), the referee (DONE, folded 22:10: never start it again) |
 | b | r3 | JOB 10, lane r3 (layer 4), the referee (DONE, folded 21:41: never start it again) |
 
 Seat e (DONE, folded at 21:27: never start it again): the tree review (proposals only):
@@ -89,6 +89,7 @@ Mix: of the 7 running sessions, start the first 4 open AWS seats and the first 3
 
 ## Messages from the lead (newest first)
 
+- Mon 2026-12-21 22:10 CST · to all: Job 10 lane r2 is folded (830 problems, 0 wrong): every algorithm seat is done, so start no algorithm seat. Only AWS seats are open (V1 and V2).
 - Mon 2026-12-21 22:07 CST · to all: P2, P3 and P4 are done and folded. Two new report-only seats, V1 and V2 (a second reader for the origin facts and for the AWS service facts): start them if more than $40 of credit is left. A1 to A3 wait for the refill.
 - Mon 2026-12-21 22:02 CST · to all: all 100 design walkthroughs are on `atlas-2-0` and checked: DP1 to DP5 are `done`. Next are P2, P3, P4 (running; folded as they arrive), then A1 to A3. Name only AWS services that are open to new customers.
 - Mon 2026-12-21 21:55 CST · to all: the lead folded T5, S8, S9, D2, W7 and P1 (checked, 0 errors): `done`, so P2 and P3 may start. 37 design pages are on `atlas-2-0`; DP1 to DP5 keep pushing checkpoints. The owner read the credit at 21:53: $434 used, about $66 left. New credit rule above; the order of value is DP1 to DP5, then P2 and P3, then P4 and A1 to A3. `finish` now stamps seconds in report names.

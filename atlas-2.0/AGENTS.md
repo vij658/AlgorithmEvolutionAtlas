@@ -1,4 +1,4 @@
-<!-- V3 · 2026-12-21 21:41 CST -->
+<!-- V4 · 2026-12-21 22:10 CST -->
 # AGENTS.md: instructions for Duet (and any agent) working on Atlas 2.0
 
 You are working in the `atlas-2.0/` folder of https://github.com/vij658/AlgorithmEvolutionAtlas, on the branch `atlas-2-0`. The repository is the memory; you hold one piece of work at a time; the tools count and check. This file is everything you need to run a Duet job. `CLAUDE.md` in this folder holds the shorter rules for ordinary sessions.
@@ -6,7 +6,7 @@ You are working in the `atlas-2.0/` folder of https://github.com/vij658/Algorith
 <!-- BOARD -->
 ## 0. Board: orders from the lead (read this first)
 
-ORDERS: the owner no longer pastes prompts. Read `LEAD-ORDERS.md` at the repository root of `atlas-2-0` every 10 minutes (`git show origin/atlas-2-0:LEAD-ORDERS.md`): it lists the seats to start, the credit rule, STOP and HOLD. LEAD NOTE 2026-12-21 21:41 CST: the lead folded Job 10 lanes r3, r4 and r5 and Job 11 into `atlas-2-0` (gate passes; every referee class runs with 0 wrong); only lane r2 (layer 3) is still open (its branch is pushed; the lead folds it when its report arrives); do not start Job 11 or lane r3 again.
+ORDERS: the owner no longer pastes prompts. Read `LEAD-ORDERS.md` at the repository root of `atlas-2-0` every 10 minutes (`git show origin/atlas-2-0:LEAD-ORDERS.md`): it lists the seats to start, the credit rule, STOP and HOLD. LEAD NOTE 2026-12-21 22:10 CST: the lead folded every lane of Job 10 (r1 to r5, so layers 0 to 9) and Job 11 into `atlas-2-0`: the gate passes and every referee class runs with 0 wrong (layer 3: 830 problems, 511,125 checks). Job 10 and Job 11 are done: do not start either again. No algorithm seat is open; the lead decides what comes next.
 
 The lead is the supervising Claude session. You work for the lead. Re-read this board every 10 minutes and act on the task it names. Updated 2026-12-15 08:49 UTC.
 

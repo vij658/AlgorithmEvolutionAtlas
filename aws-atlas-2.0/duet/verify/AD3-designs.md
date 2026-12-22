@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-22 00:01 CST -->
+<!-- V3 · 2026-12-22 00:02 CST -->
 # AD3: second reader for the design walkthroughs DS-068 to DS-100
 
 Each page read, every worked number recomputed with python3 -c, each block's use held against the Rule on its block page. Fact lines were not checked (other seats do that). No page was changed.
@@ -14,5 +14,11 @@ Each page read, every worked number recomputed with python3 -c, each block's use
 | DS-074 | 4: 150,000 entries at risk, 43.2 million on a nightly copy, 5.6 hours to restore, 300 s point | ok | none | python3 -c "print(500*300, 500*86400, 2000000/100/3600)" gives 150000, 43200000, 5.56 |
 | DS-075 | 3: 166.7 a second arriving, 300,000 waiting, 900 s to drain | ok | none | python3 -c "print(10000/60, 10000*30, 300000/(500-10000/60))" gives 166.67, 300000, 900.0 |
 | DS-076 | 5: 89,700 pairs, 60-day renewal, 1,217 and 1,825 renewals a year, 5 a day | ok | none | python3 -c "print(300*299, 300*365/90, 300*365/60, 300*365/60/365)" gives 89700, 1216.7, 1825.0, 5.0 |
+| DS-077 | 5: 280 GB free, 7 days to full, 71.8 GB a day in a year, 18.8 months for a 100 GB log volume | ok | none | python3 -c "import math; print((500-220)/40, 40*1.05**12, math.log(100/40)/math.log(1.05))" gives 7.0, 71.83, 18.78 |
+| DS-078 | 3: 36,000 writes each side, 72,000 in two histories, 2 of 3 and 2 + 2 > 3 | ok | none | python3 -c "print(300/2*240, 300*240, 2+2>3)" gives 36000.0, 72000, True |
+| DS-079 | 5: 66.7 minutes to restore, 90,000 changes in 15 minutes, 8.64 million a day, 28.8 minutes of replay, 95.5 minutes in all | ok | none | python3 -c "print(200000/50/60, 100*900, 100*86400, 8640000/5000/60, 200000/50/60+8640000/5000/60)" gives 66.67, 90000, 8640000, 28.8, 95.47 |
+| DS-080 | 3: 250 tenants a database, 100 large tenants, 4,999 others in one shared database | ok | none | python3 -c "print(5000/20, 0.02*5000, 5000-1)" gives 250.0, 100.0, 4999 |
+| DS-081 | 2: 2,433 rotations a year, 6.7 a day | ok | none | python3 -c "print(200*365/30, 200/30)" gives 2433.3, 6.67 |
+| DS-082 | 8: 10 million records a day, 115.7 and 347 a second, 25,550 GB, 3,066,000 files, 61,320 an account, 98 MB to re-wrap, 200,000 permissions | ok | none | python3 -c "print(50*200000/86400, 3*50*200000/86400, 10*365*7, 50*24*365*7, 24*365*7, 3066000*32/1e6, 200*1000)" gives 115.74, 347.2, 25550, 3066000, 61320, 98.1, 200000 |
 
-counts: ok 7, fix 1, misuse 0, weak 1, unread 0
+counts: ok 13, fix 1, misuse 0, weak 1, unread 0

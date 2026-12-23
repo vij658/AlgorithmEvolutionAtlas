@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 14:49 CST -->
+<!-- V2 · 2026-12-23 14:59 CST -->
 # B-token-embedding · One learned vector per token
 
 Layer 1 · level 4 · keep or derive: KEEP
@@ -60,4 +60,4 @@ public class TokenEmbedding {
 
 ## Referee
 
-none: cited
+`BkTokenEmbedding`: the lookup equals a one-hot matrix times the table, row for row, with a second encoder; page numbers and missing rows.

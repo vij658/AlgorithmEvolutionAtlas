@@ -1,4 +1,4 @@
-# V19 · 2026-12-23 09:45 CST
+# V20 · 2026-12-23 09:48 CST
 """awsbuild.py: the reading edition of AWS Atlas 2.0 as one full-width page: the axioms, every layer, the designs, chapter 2 (the ladder of rungs with a small picture of each, and the map of architecture types, a picture of each) and the drills.
 
   python3 -I tools/awsbuild.py                 write build/aws-atlas-reading-edition_<date>_V<n>.html (n counts up)
@@ -763,6 +763,7 @@ def memo_html(c):
                        % (esc(i), esc(h), esc(i), esc(n), esc(m)) for i, n, m, h, _ in lst)
     return ('<details class="memo" data-scope><summary><b>What to keep in memory, and what to derive</b> <small id="memocount">%d keep · %d derive</small></summary>'
             '<p class="meta">Tick what you can say from memory (the ticks stay in this browser only). <b>Keep</b> means hold it as it is. <b>Derive</b> means you should be able to work it out again from the lines above it.</p>'
+            '<p><button type="button" class="gb" id="memocover">Cover the rules</button> <small>Test yourself: cover the rules, say each one aloud, tap its grey bar to check it, then tick it.</small></p>'
             '<div class="memogrid"><div><h3 class="mk">Keep</h3>%s</div><div><h3 class="md">Derive</h3>%s</div></div></details>'
             % (len(keep), len(der), col(keep), col(der)))
 
@@ -997,6 +998,8 @@ main{width:100%;max-width:none;margin:0;padding:.5rem .6rem 3rem}
 .memogrid h3{margin:.3rem 0;font:800 1rem system-ui,sans-serif;padding:.2rem .5rem;border-radius:.35rem}.mk{background:#d6f3dc;color:#17582a}.md{background:#e8dcf7;color:#3d2468}
 html[data-theme=dark] .mk{background:#173a22;color:#bff0c9}html[data-theme=dark] .md{background:#2a1f3d;color:#dccdf4}
 .mi{display:flex;gap:.5rem;align-items:flex-start;padding:.3rem .2rem;border-bottom:1px solid var(--line);font:14px/1.35 system-ui,sans-serif}.mi input{margin-top:.3rem;width:1.1rem;height:1.1rem;flex:none}.mi span{min-width:0}.mi code{display:block;margin-top:.1rem;font-size:12.5px;color:var(--mut);overflow-wrap:anywhere}
+.memogrid.cover .mi code{color:transparent;background:var(--line);border-radius:.3rem;cursor:pointer;-webkit-user-select:none;user-select:none}
+.memogrid.cover .mi code.rev{color:var(--mut);background:none;-webkit-user-select:text;user-select:text}
 .map{margin:.5rem 0;background:var(--card);border:1.5px solid #6f9fdc;border-radius:.55rem;padding:.4rem .7rem}
 .map>summary{font:14px system-ui,sans-serif;color:var(--fg)}.map>summary b{color:#163050}html[data-theme=dark] .map>summary b{color:#a9cdf6}
 .mrow{margin:.5rem 0}.mrow h4{display:inline-block;margin:.1rem 0 .3rem;padding:.12rem .55rem;border-radius:.3rem;font:700 12.5px system-ui,sans-serif;background:hsl(var(--h) 90% 91%);color:hsl(var(--h) 75% 20%)}
@@ -1184,6 +1187,19 @@ window.addEventListener('hashchange',openHash);openHash();
     boxes[i].addEventListener('change',function(){if(this.checked)known[this.getAttribute('data-k')]=1;else delete known[this.getAttribute('data-k')];
       try{localStorage.setItem(KEY,JSON.stringify(known));}catch(err){}show();});}
   show();
+})();
+(function(){
+  var cv=document.getElementById('memocover'),mg=document.querySelector('.memogrid');
+  if(!cv||!mg)return;
+  cv.addEventListener('click',function(){
+    var on=mg.classList.toggle('cover'),cs=mg.querySelectorAll('code.rev'),i;
+    for(i=0;i<cs.length;i++){cs[i].classList.remove('rev');}
+    cv.textContent=on?'Show the rules':'Cover the rules';
+  });
+  mg.addEventListener('click',function(e){
+    var t=e.target;
+    if(mg.classList.contains('cover')&&t&&t.tagName==='CODE'){e.preventDefault();t.classList.toggle('rev');}
+  });
 })();
 (function(){
   var mp=document.getElementById('depmap');if(!mp)return;

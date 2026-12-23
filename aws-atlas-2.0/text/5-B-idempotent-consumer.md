@@ -1,4 +1,4 @@
-<!-- V8 · 2026-12-23 03:54 CST -->
+<!-- V9 · 2026-12-23 05:01 CST -->
 # B-idempotent-consumer · Idempotent consumer
 
 Layer 5 · level 2 · lenses: rel · keep or derive: KEEP
@@ -29,7 +29,7 @@ A queue delivers at least once (F007), so now and then the same message arrives 
 
 **Fact** (AWS, dated). F007: standard SQS queues guarantee at-least-once delivery and best-effort ordering, so messages may repeat or reorder. F104: Many AWS APIs accept a caller-supplied request identifier (ClientToken in EC2). A repeat with the same identifier gets a reply with the same meaning as the first success, and the AWS SDK and CLI create an identifier when the caller gives none and reuse it on retries. F105: When a known request identifier arrives with different parameters, the service returns a validation error. It stores the original parameters with the identifier, records the identifier and the change atomically, and keeps the record only for a limited time. F705: SQS FIFO drops a message as a duplicate when it arrives with the same deduplication ID within the 5-minute deduplication interval. The sender can set the ID, or turn on content-based deduplication so SQS hashes the body to make it. SQS keeps tracking the ID even after the message is received and deleted.
 
-**Story** `[label: documented]` `[src: bl-13, src-sqs-standard]`. AWS's article on idempotent APIs begins with a caller that times out and cannot tell whether its singleton workload is running; a blind retry might start a second one, and finding out first is costly and still uncertain (F488). A queue puts the same doubt on the receiving end: a standard SQS queue promises delivery at least once, so a message may arrive twice (F007). The cure the article gives is to record an identifier with the work, so that a repeat with the same identifier changes nothing more (F104, F105).
+**Story** `[label: documented]` `[src: bl-13, src-sqs-standard]`. AWS's article on idempotent APIs imagines a singleton workload whose launch gets no reply, perhaps from a network timeout: whether it is running is unclear, a blind retry might start a second one, and finding out first is costly and still uncertain (F488). A queue puts the same doubt on the receiving end: a standard SQS queue promises delivery at least once, so a message may arrive twice (F007). The cure the article gives is to record an identifier with the work, so that a repeat with the same identifier changes nothing more (F104, F105).
 
 ## On AWS
 

@@ -1,0 +1,24 @@
+# V1 · 2026-12-23 14:59 CST
+item_id,item,why,about,recheck,source_id
+RA-M1-001,Model Context Protocol specification revisions,The specification is revised by date and its consent and transport rules can change,B-tool-protocol|B-approval-gate,2027-01-20,src-mcp-2026
+RA-M1-002,OWASP list of risks for language model applications,A yearly list whose advice and numbering change with each edition,B-prompt-injection|B-narrow-permissions|B-approval-gate|B-permission-filtered-retrieval,2027-02-10,src-owasp-2026
+RA-M1-003,Idempotency key header Internet-Draft,A draft expires or is replaced by a new version or a standard,B-repeat-safe-action,2027-01-20,src-ietf-idempotency-2026
+RA-M1-004,"Serving engine prefix caching, preemption and tuning behaviour",The pages read are tied to old releases and defaults move between releases,B-prefix-cache|B-serving-admission,2027-01-13,src-vllm-optimization
+RA-M1-005,Framework mixed precision and attention APIs,"Function names, defaults and supported backends change with each release",B-mixed-precision|B-loss-scaling|B-scaled-dot-product,2027-02-10,src-pytorch-amp
+RA-M1-006,Data loader resume support,A young library feature whose interface may still change,B-training-stream|B-run-checkpointing,2027-02-17,src-pytorch-stateful
+RA-M1-007,Tuning and adapter library interfaces,Trainer options and merge calls change between releases,B-supervised-tuning|B-adapter-merging,2027-02-03,src-hf-trl-sft
+RA-M1-008,Chat templates and reserved tokens of current models,Each new model family may mark roles and special tokens differently,B-chat-template|B-special-tokens,2027-02-03,src-hf-templates
+RA-M1-009,Streaming response format of hosted model APIs,Event names and fields of hosted APIs change without a new paper,B-response-streaming,2027-01-27,src-openai-streaming
+RA-M1-010,Gateway model fallback behaviour,A vendor product setting that can change at any time,B-model-fallback,2027-01-27,src-vercel-fallbacks-2026
+RA-M1-011,Definitions of serving latency and throughput measures,"Tools differ and vendor pages are revised, which shifts what a figure means",B-token-latency|B-throughput-latency,2027-02-17,src-nvidia-metrics
+RA-M1-012,"Accelerator memory size, bandwidth and rental price",New hardware and price changes move every sizing and cost example,A-traffic-floor|A-unit-cost|B-cost-per-token|B-token-capacity-plan,2027-01-13,src-nvidia-cost
+RA-M1-013,"Hosted model prices, context lengths and retirements",Providers change these often; choices and cascades depend on them,B-model-choice|B-model-cascade|B-context-or-retrieval|B-model-fallback,2027-01-13,
+RA-M1-014,Attention variants and weight formats in open models,"New releases change head grouping, window use and number formats",B-grouped-query-attention|B-window-attention|B-weight-quantisation|B-mixture-of-experts,2027-02-10,
+RA-M1-015,Reinforcement learning methods for reasoning,New methods and results appear every few months,B-checkable-reward|B-answer-reinforcement|B-worked-steps,2027-02-03,src-deepseek-2025
+RA-M1-016,Speculative and parallel decoding methods,Active research whose reported speedups depend on hardware and models,B-speculative-decoding,2027-02-17,src-leviathan-2022
+RA-M1-017,Agent practice: context handling and multi-agent patterns,Guidance comes from recent engineering articles and shifts quickly,B-agent-loop|B-context-compaction|B-external-memory|B-delegated-agents,2027-02-03,src-anthropic-context-2025
+RA-M1-018,Agent benchmarks and reliability results,Scores are overtaken within weeks and suites are revised,B-multi-step-success|B-trajectory-evaluation,2027-01-27,src-yao-2024
+RA-M1-019,"Benchmark saturation, contamination and judge models",Test sets leak into training data and judges are replaced,B-evaluation-set|B-test-contamination|B-model-judge|B-judge-bias,2027-02-03,
+RA-M1-020,Answer caching with similarity thresholds,A recent method with few independent results so far,B-answer-cache,2027-02-17,src-schroeder-2025
+RA-M1-021,"Image, video and speech generation methods",Model families and samplers change several times a year,B-diffusion-transformer|B-flow-matching|B-text-to-speech|B-video-patches,2027-02-17,
+RA-M1-022,Course schedule used as a syllabus source,A new offering may add or drop topics of the map,,2027-02-19,src-cs336-2026

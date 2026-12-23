@@ -1,4 +1,4 @@
-<!-- V3 · 2026-12-23 14:28 CST -->
+<!-- V4 · 2026-12-23 14:29 CST -->
 # RD3: a newcomer's read of the block pages of layers 6 to 8
 
 Reader: a programmer who knows arithmetic and web applications, has read the 24 axiom statements once and the Rule bullets of layers 1 to 5, and then reads these pages in the card's order. No page was changed. Quotes are at most 12 words. This is a Duet seat's read, done without first looking at the lead's own read of the same pages.
@@ -23,6 +23,15 @@ Verdicts, in reading order (page | verdict):
 7-B-quorum-store | small
 7-B-atomic-commit | small
 7-B-saga | small
+7-B-conflict-resolution | small
+7-B-global-routing | small
+7-B-multi-region | small
+8-B-three-signals | small
+8-B-slo-error-budget | small
+8-B-alarm | small
+8-B-safe-deploy | small
+8-B-infra-as-code | small
+8-B-least-privilege | small
 
 | page | kind | where | quote | why a newcomer stops | a fix in your own words (40 words at most) |
 |---|---|---|---|---|---|
@@ -74,5 +83,21 @@ Verdicts, in reading order (page | verdict):
 | 7-B-atomic-commit | TERM | Fact | "transactions as serializable against each other" | Serializable is new and nothing says it means as if run one after another. | Add "(as if run one at a time, in some order)". |
 | 7-B-saga | LEAP | Rule | "it goes out and is then rolled back in 3.9" | The bullet is about a step that cannot be undone, yet says it is rolled back; the reader cannot tell whether that means a compensating new action or a real undo. | Say: if it goes first, a later failure leaves it done with no undo in 3.9 percent of runs (1 − 0.99 to the power 4); last, never. |
 | 7-B-saga | TERM | Cost | "A saga gives up isolation to keep availability" | Isolation, in the database sense, is never defined; the previous sentence describes it, but the word itself lands without its meaning. | Say "gives up isolation (others seeing only finished work)". |
+| 7-B-conflict-resolution | LEAP | Rule | "keep one count per Region and take the larger of each" | Taking the larger of each Region's count gives the merged per-Region counts, but the Rule never says the counter's value is their sum, so the reader cannot see how 12 comes out of two 11s. | Add: each Region adds only to its own count; the value is the sum of all Regions' counts, and a merge keeps the larger of each. |
+| 7-B-conflict-resolution | LEAP | In numbers | "1 − e to the power −0.1 = 9.5 percent" | The chance of at least one random write within a window (Poisson arrivals) has not been given anywhere, and "a proposed drill" leaves its status unclear. | Say once: writes arriving at random at rate r leave a gap longer than t with chance e to the minus r × t, so at least one falls inside with 1 minus that. |
+| 7-B-conflict-resolution | TERM | Story | "a merge takes the least upper bound" | Least upper bound is new to the reader; the Story's whole convergence test rests on it. | Say "a merge takes the smallest state that is at or above both, as max does for numbers or union for sets". |
+| 7-B-global-routing | TERM | Rule | "a front door with fixed addresses, behind which the route changes" | The reader does not know what such a front door is or why its addresses can stay fixed while users move; only On AWS names Global Accelerator. | Say what it does: users connect to a few fixed addresses of an edge network, and that network, not DNS, picks the Region, so no cached answer must expire. |
+| 7-B-global-routing | VAGUE | Rule | "detection + TTL = 30 + 60 = 90 s" | The 60 s TTL appears from nowhere; B-dns used 3,600 s and 60 s as examples, and the reader does not know this page chose 60. | Say "with a TTL of 60 s" before the sum, and that the TTL is set short for exactly this reason. |
+| 7-B-multi-region | TERM | Rule | "if the home Region is lost" | Home Region is never defined: the reader does not know it means the one Region that takes writes while the other only receives copies. The Referee also leans on it. | Define it on first use: the home Region takes all writes; the other holds a copy that lags. |
+| 7-B-multi-region | MATCH | Rule | "Writes lost = rate × lag" | The Referee says the worst case is the peak rate times the lag, up to 1,000 here, while the Rule and DR-159 use the average 500. The reader takes 500 as the worst. | Say "writes lost = rate × lag, at the peak rate for the worst case: 1,000 a second × 1 s". |
+| 8-B-three-signals | TERM | Cost | "puts a user id in a label" | Label and series are used as if known; the Rule says number of series but never what makes one series, so the millions do not follow. | Add to the Rule: a series is one metric name with one set of labels (such as zone=a); each new label value makes a new series. |
+| 8-B-slo-error-budget | VAGUE | Cost | "Every extra nine cuts the budget by 10" | By 10 can be read as 10 minutes; it means ten times smaller. | Say "cuts the budget to a tenth: 262.8 minutes a year at 99.95 percent, 26.3 at 99.995". |
+| 8-B-alarm | LEAP | Rule | "(the Story gives the figures)" | The Rule's key line, when to page, leans on the Story, and the Rule's own example says burn 14.4 empties the budget in 2.1 days, which does not sound like a reason to wake anyone. | Bring the figure into the Rule: burn 14.4 for one hour spends 2 percent of the month's budget, which is the line for a page. |
+| 8-B-alarm | TERM | Story | "judges an alert by precision, recall, detection time and reset time" | Precision and recall are new; the reader does not know they mean the share of pages that were real and the share of real problems that paged. | Add those two meanings in a clause. |
+| 8-B-safe-deploy | VAGUE | Rule | "for long enough to see the bug" | No figure says how long that is, though the page gives the bug rate and step size from which one follows. | Give an example: at 2,000 requests a second, a 1 percent step sees 2 errors a second from a 10 percent bug, plain within minutes; rarer bugs need longer. |
+| 8-B-safe-deploy | TERM | Fact | "each wave starts with a one-box stage" | One-box is never explained; the reader guesses it is a single machine but cannot be sure. | Say "a one-box stage (a single machine taking real traffic)". |
+| 8-B-infra-as-code | LEAP | Rule | "the slip is made once, in a review, and then repeated" | A slip in the file is repeated in every environment, so the file does not remove slips; it makes them the same everywhere and visible. Repeated correctly reads as if the slip vanished. | Say: a slip in the file is made once and repeated everywhere, where a review or a test can catch it, instead of 2 hidden slips in different places. |
+| 8-B-infra-as-code | TERM | Fact | "A reference through Ref, GetAtt or Sub makes an implicit" | Ref, GetAtt, Sub and nested stacks are template keywords the reader has never met; the Fact reads as a manual. | Say "a reference from one resource to another in the template" and drop the three keywords. |
+| 8-B-least-privilege | TERM | Referee | "a hash-chained log shows edits only against a head" | Hash chain and head are new; the reader does not see how they make the record one the holder cannot edit, which is the Rule's last bullet. | Add to the Rule: each log entry carries a hash of the one before, and the latest hash is kept elsewhere, so any edit shows. |
 
-counts: ok 0, small 18, big 0, issues 48
+counts: ok 0, small 27, big 0, issues 64

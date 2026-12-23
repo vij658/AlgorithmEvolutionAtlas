@@ -1,4 +1,4 @@
-# V20 · 2026-12-23 15:40 CST
+# V21 · 2026-12-23 15:40 CST
 drill_id,title,givens,expr,answer,unit,tolerance,about,note
 DR-A0-001,Memory for a set of weights,params=7000000000;bytes=2,params*bytes,14000000000,bytes,1e-9,A-bytes-from-bits,seed
 DR-A0-002,Requests in flight,rate=20;seconds=3,rate*seconds,60,requests,1e-9,A-littles-law,seed
@@ -166,3 +166,11 @@ DR-L9b-003,Context positions used by one picture,side=336;patch=14,(side/patch)*
 DR-L9b-006,Model calls for ten seconds of speech,rate=24000;hop=320;books=8;secs=10,rate/hop*books*secs,6000,calls,1e-9,B-text-to-speech,one id per call
 DR-L9b-007,Attention pairs for a short clip,frames=16;pt=2;side=256;p=16,(frames/pt*(side/p)**2)**2,4194304,pairs,1e-9,B-video-patches,one head in one layer
 DR-L9b-008,Encoder positions for a clip,secs=30;step=10;stack=2,secs*1000/step/stack,1500,positions,1e-9,B-speech-to-text,step is in milliseconds
+DR-L4a-001,Ids of one opened user turn,bytes=2;marks=2;open=1,bytes+marks+open,5,ids,1e-9,B-chat-template,role and end mark plus the open mark
+DR-L4a-002,Prompt length after dropping one example,total=28;pair=8,total-pair,20,ids,1e-9,B-prompting,oldest pair dropped
+DR-L4a-003,Loss before tuning,p=0.1,0-ln(p),2.302585092994046,nats,1e-9,B-supervised-tuning,one graded pair
+DR-L4a-004,Graded pairs of one short conversation,answer=1;end=1,answer+end,2,pairs,1e-9,B-answer-only-loss,the answer byte and its end mark
+DR-L4a-005,Adapter weights as a share of one matrix,width=4096;rank=8,2*rank/width,0.00390625,share,1e-9,B-low-rank-adapter,square matrix
+DR-L4a-006,Tokens of side path that equal one merge,width=4096;rank=8,width*width*rank/(rank*(width+width)),2048,tokens,1e-9,B-adapter-merging,multiply-adds
+DR-L4a-007,Largest teacher chance at temperature two,a=8;b=4;c=1,sqrt(a)/(sqrt(a)+sqrt(b)+sqrt(c)),0.48528137423857,probability,1e-9,B-distillation,square roots rescaled
+DR-L4a-008,Passes for an answer with worked steps,first=10;second=8;third=11;last=11;end=1,first+second+third+last+end,41,passes,1e-9,B-worked-steps,one byte per id and the end mark

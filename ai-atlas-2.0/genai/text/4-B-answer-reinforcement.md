@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:44 CST -->
+<!-- V2 · 2026-12-23 16:07 CST -->
 # B-answer-reinforcement · Reinforcing whole answers
 
 Layer 4 · level 15 · keep or derive: KEEP
@@ -98,4 +98,4 @@ public class AnswerReinforcement {
 
 ## Referee
 
-none: cited (the referee class of this block is still to be written).
+`referee/BkAnswerReinforcement.java`: the exact gradient against differences of the expected reward; the page numbers 0.2 and (−0.10, −0.06, 0.16); sampled estimates within six standard deviations of the exact one; equal rewards give no exact pull but every batch of 8 still moves a score; the third answer ends near 0.99.

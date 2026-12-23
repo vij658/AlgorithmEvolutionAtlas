@@ -1,4 +1,4 @@
-# V3 · 2026-12-23 14:51 CST
+# V4 · 2026-12-23 14:54 CST
 problem_id,block_id
 PR-A0-001,B-activation-functions
 PR-A0-001,B-linear-layer
@@ -47,3 +47,13 @@ DR-L1-005,B-finite-differences
 DR-L1-006,B-finite-differences
 DR-L1-007,B-finite-differences
 DR-L1-008,B-finite-differences
+DR-L1-009,B-gradient-descent
+DR-L1-010,B-gradient-descent
+DR-L1-011,B-gradient-descent
+DR-L1-012,B-mean-squared-error
+DR-L1-013,B-mean-squared-error
+DR-L1-014,B-mean-squared-error
+DR-L1-015,B-best-constant
+DR-L1-016,B-best-constant
+DR-L1-017,B-best-constant
+DR-L1-018,B-best-constant

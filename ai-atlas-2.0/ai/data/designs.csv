@@ -1,0 +1,7 @@
+# V1 · 2026-12-23 00:22 CST
+design_id,title,prompt,layers,source_id,note
+DS-A0-001,A spam filter,"From word counts to a decision: choose the model, the loss, the splits, the metrics and a threshold from the costs of the two mistakes.",2,,seed row
+DS-A0-002,Search by meaning,"Store documents as vectors and answer a query by exact and by approximate search, with the cost of each.",4,,seed row
+DS-A0-003,A timetable solver,"Turn rooms, teachers and clashes into constraints or clauses and search for a timetable that breaks none.",7,,seed row
+DS-A0-004,A news feed that explores,"Choose among articles with unknown click rates, balancing exploring and exploiting, and measure what exploring cost.",6,,seed row
+DS-A0-005,Watching a model after launch,"Keep a model honest in use: calibration, drift, late labels and the rule that triggers retraining.",10,,seed row

@@ -8,6 +8,7 @@ whose code must equal the compiled class, and the seat table of ORDERS.md.
 import pathlib
 import re
 import sys
+import tempfile
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import aidata as d  # noqa: E402
@@ -641,6 +642,7 @@ def check_pages(ax, blocks, levels, facts, src, ids, placements, needs):
     placed = {}
     for r in placements:
         placed.setdefault(r['problem_id'], set()).add(r['block_id'])
+    problem_pages = []
     for p in sorted(tdir.glob('*')):
         n = p.name
         if n in ('README.md', '.gitkeep'):
@@ -653,10 +655,44 @@ def check_pages(ax, blocks, levels, facts, src, ids, placements, needs):
             check_chapter(p, blocks)
         elif re.match(r'^problem-PR-.*\.md$', n):
             check_problem_page(p, ids, blocks, placed, facts, drills, design=False)
+            problem_pages.append(p)
         elif re.match(r'^design-DS-.*\.md$', n):
             check_problem_page(p, ids, blocks, placed, facts, drills, design=True)
         else:
             err('text/' + n, 'unknown page name (0-A-slug.md, N-B-slug.md, N-chapter.md, problem-PR-....md, design-DS-....md)')
+    check_problem_code(problem_pages, placed, needs)
+
+
+def check_problem_code(pages, placed, needs):
+    """Java on a problem page compiles with only what the problem is placed on (and what those need).
+    A build problem must carry such Java: the reader sees which earlier methods are reused."""
+    kinds = {r['problem_id']: r['kind'] for r in d.rows('problems.csv')}
+    sets, where = [], {}
+    with tempfile.TemporaryDirectory(prefix='aiprob-') as tmp:
+        for i, p in enumerate(pages):
+            w = 'text/' + p.name
+            pid = p.stem[len('problem-'):]
+            fences = java_fences(p.read_text(encoding='utf-8'))
+            if kinds.get(pid) == 'build' and not fences:
+                err(w, 'a build problem shows its Java in a ```java block that calls earlier blocks')
+            sources = []
+            for b in sorted(placed.get(pid, set())):
+                sources += [s for s in aijava.sources_of(b, needs) if s not in sources]
+            for j, code in enumerate(fences):
+                m = re.search(r'^\s*(?:public\s+)?(?:final\s+)?class\s+(\w+)', strip_comments(code), re.M)
+                if not m:
+                    err(w, 'every ```java block on a problem page is a whole class')
+                    continue
+                folder = pathlib.Path(tmp) / ('p%d_%d' % (i, j))
+                folder.mkdir()
+                src = folder / (m.group(1) + '.java')
+                src.write_text(code + '\n', encoding='utf-8')
+                name = '%s#%d' % (pid, j + 1)
+                sets.append((name, [src] + sources))
+                where[name] = w
+        for name, (ok, msg, _) in sorted(aijava.compile_sets(sets).items()) if sets else []:
+            if not ok:
+                err(where[name], 'the Java block does not compile with only the classes of the blocks it is placed on: ' + msg[:300])
 
 
 # ------------------------------------------------------------------ code and referees

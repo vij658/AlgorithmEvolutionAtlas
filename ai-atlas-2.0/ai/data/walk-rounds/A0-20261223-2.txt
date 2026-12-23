@@ -1,0 +1,22 @@
+# V1 · 2026-12-23 00:18 CST
+# A0 round 3: place the seed problems, drills and designs.
+PLACE PR-A0-001 | B-activation-functions,B-linear-layer
+PLACE PR-A0-002 | B-best-constant,B-mean-squared-error
+PLACE PR-A0-003 | B-softmax,B-log-sum-exp
+PLACE PR-A0-004 | B-training-loop,B-closed-form-line,B-gradient-descent
+PLACE PR-A0-005 | B-nearest-neighbour,B-cosine-similarity
+PLACE PR-A0-006 | B-evaluation-metrics,B-decision-threshold
+PLACE DR-A0-001 | B-linear-layer
+PLACE DR-A0-003 | B-curvature
+PLACE DR-A0-004 | B-softmax
+PLACE DR-A0-005 | B-mlp
+PLACE DR-A0-006 | B-convolution
+PLACE DR-A0-008 | B-monte-carlo-estimate
+PLACE DR-A0-010 | B-cross-entropy
+PLACE DR-A0-011 | B-weight-decay
+PLACE DR-A0-012 | B-evaluation-metrics
+PLACE DS-A0-001 | B-logistic-regression,B-train-val-test,B-evaluation-metrics,B-decision-threshold
+PLACE DS-A0-002 | B-embedding-lookup,B-cosine-similarity,B-nearest-neighbour,B-approximate-nearest-neighbour
+PLACE DS-A0-003 | B-constraint-satisfaction,B-sat-encoding,B-dpll
+PLACE DS-A0-004 | B-bandit,B-upper-confidence-bound,B-thompson-sampling
+PLACE DS-A0-005 | B-calibration,B-distribution-shift,B-monitoring-drift

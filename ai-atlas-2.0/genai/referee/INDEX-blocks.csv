@@ -1,4 +1,4 @@
-# V14 · 2026-12-23 15:18 CST
+# V16 · 2026-12-23 15:19 CST
 block_id,class,checks,status
 B-byte-tokens,BkByteTokens,2709,ok
 B-character-tokens,BkCharacterTokens,250022,ok
@@ -17,3 +17,5 @@ B-bigram-model,BkBigramModel,11616,ok
 B-ngram-model,BkNgramModel,148711,ok
 B-top-k-sampling,BkTopKSampling,134778,ok
 B-add-k-smoothing,BkAddKSmoothing,10909,ok
+B-top-p-sampling,BkTopPSampling,183952,ok
+B-neural-language-model,BkNeuralLanguageModel,2481,ok

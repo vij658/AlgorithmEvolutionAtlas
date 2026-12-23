@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 14:59 CST -->
+<!-- V2 · 2026-12-23 15:19 CST -->
 # B-top-p-sampling · Sampling the smallest set holding p
 
 Layer 1 · level 4 · keep or derive: KEEP
@@ -15,7 +15,7 @@ A fixed k is wrong both ways. When the model is sure, k = 10 lets in nine bad to
 
 **Cost.** A sort of V numbers and a running sum, per token.
 
-**Breaks when.** m is not above 0 or is above 1. m near 0 is greedy; m = 1 cuts only tokens of probability 0.
+**Breaks when.** m is not above 0 or is above 1. m near 0 is greedy; m = 1 cuts only tokens of probability 0, or below the class rounding allowance of 1e-12.
 
 **Unlocks.** none yet.
 
@@ -69,4 +69,4 @@ public class TopPSampling {
 
 ## Referee
 
-none: cited
+BkTopPSampling: every small weight vector and twentieth mass against the fewest members over all subsets, draws against an exact integer draw, refused masses and the page numbers.

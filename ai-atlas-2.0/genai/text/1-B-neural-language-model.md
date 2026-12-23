@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 14:59 CST -->
+<!-- V2 · 2026-12-23 15:19 CST -->
 # B-neural-language-model · A network that predicts the next token
 
 Layer 1 · level 5 · keep or derive: DERIVE
@@ -29,7 +29,7 @@ A count table learns nothing about `dog` from sentences about `cat`, and most lo
 
 ## In numbers
 
-Take V = 261, d = 3, c = 2, h = 4. The parameters are 783 + 24 + 4 + 1044 + 261 = 2116 (drill DR-L1b-006). With every weight and bias at zero all 261 tokens are equally likely, so the loss is ln 261 ≈ 5.565 (drill DR-L1b-007): where training starts from.
+Take V = 261, d = 3, c = 2, h = 4. The parameters are 783 + 24 + 4 + 1044 + 261 = 2116 (drill DR-L1b-006). With every weight and bias at zero all 261 tokens are equally likely, so the loss is ln 261 ≈ 5.565 (drill DR-L1b-007): about where training starts when the first weights are small. They cannot start at exactly zero: then only b2 gets a gradient.
 
 ## In code
 
@@ -105,4 +105,4 @@ public class NeuralLanguageModel {
 
 ## Referee
 
-none: cited
+BkNeuralLanguageModel: predict and the mean loss against explicit sums with log-sum-exp on seeded nets, the parameter count, ln 261 and no gradient except b2 at all zero, and refused inputs.

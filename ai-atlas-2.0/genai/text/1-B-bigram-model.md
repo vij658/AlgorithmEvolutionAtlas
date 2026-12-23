@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 14:59 CST -->
+<!-- V2 · 2026-12-23 15:17 CST -->
 # B-bigram-model · Next token from the one before
 
 Layer 1 · level 2 · keep or derive: DERIVE
@@ -90,4 +90,4 @@ public class BigramModel {
 
 ## Referee
 
-none: cited
+BkBigramModel: every short string cell by cell against a direct pair count, unseen rows zero, the shares against a grid for maximum likelihood, a zero product and the page number.

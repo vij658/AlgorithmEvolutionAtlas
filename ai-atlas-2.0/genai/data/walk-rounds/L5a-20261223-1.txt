@@ -1,0 +1,5 @@
+# V1 · 2026-12-23 15:26 CST
+# Shelf names checked by search; past_key_values belongs to another library, so it moves to the page.
+REVISE B-kv-cache | shelf | no NumPy or PyTorch name
+REVISE B-weight-quantisation | shelf | torchao.quantization.quantize_
+NEW B-best-of-samples | Best of many samples, picked by a checker | 5a | B-temperature-sampling,B-kv-cache | no NumPy or PyTorch name | DERIVE | One sample is often wrong although the model can produce a right one. Draw several and let a checker choose.

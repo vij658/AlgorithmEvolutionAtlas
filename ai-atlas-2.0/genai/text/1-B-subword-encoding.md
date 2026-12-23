@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-23 14:59 CST -->
+<!-- V3 · 2026-12-23 15:16 CST -->
 # B-subword-encoding · Encoding text with learned merges
 
 Layer 1 · level 3 · keep or derive: KEEP
@@ -21,7 +21,7 @@ The merges were learned on one sample. A new text must be cut the same way every
 
 ## Logic, Fact and Story
 
-**Logic** A later merge may use the result of an earlier one, so the order is part of the code. In the reversed order the later pairs find nothing to join, because their parts do not exist yet. Decoding is exact because every id stands for a fixed byte string, so the round trip of A-tokens-are-a-code holds for every well formed text.
+**Logic** A later merge may use the result of an earlier one, so the order is part of the code. In the example under In numbers, the reversed order leaves the later pairs nothing to join at their turn, because their parts do not exist yet; other merge lists can behave differently. Decoding is exact because every id stands for a fixed byte string, so the round trip of A-tokens-are-a-code holds for every well formed text.
 
 **Fact** none.
 

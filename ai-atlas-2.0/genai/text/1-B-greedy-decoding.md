@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 14:59 CST -->
+<!-- V2 · 2026-12-23 15:16 CST -->
 # B-greedy-decoding · Always take the likeliest token
 
 Layer 1 · level 1 · keep or derive: DERIVE
@@ -73,4 +73,4 @@ public class GreedyDecoding {
 
 ## Referee
 
-none: cited
+BkGreedyDecoding: every small weight vector with its ties, every 3-token one-step table walked and seen to cycle, the page numbers, and a case where greedy misses the likeliest text.

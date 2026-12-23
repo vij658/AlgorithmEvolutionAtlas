@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 14:59 CST -->
+<!-- V2 · 2026-12-23 15:18 CST -->
 # B-top-k-sampling · Sampling among the k likeliest
 
 Layer 1 · level 3 · keep or derive: DERIVE
@@ -80,4 +80,4 @@ public class TopKSampling {
 
 ## Referee
 
-none: cited
+BkTopKSampling: every small weight vector slot by slot against an exact integer draw at two temperatures, k = 1 as greedy, a large k cutting nothing, and the page numbers.

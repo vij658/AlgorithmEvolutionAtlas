@@ -1,11 +1,11 @@
-<!-- V1 · 2026-12-23 15:02 CST -->
+<!-- V3 · 2026-12-23 15:27 CST -->
 # B-scaled-dot-product · Scaled dot-product attention
 
 Layer 2 · level 2 · keep or derive: KEEP
 
 ## The pressure
 
-Queries and keys give no weights yet. Using raw dot products fails as vectors get long: at width dk = 64, with parts of unit size, a typical score is several units from zero, and the softmax puts nearly all its mass on one key.
+Queries and keys give no weights yet. Using raw dot products fails as vectors get long: at width dk = 64, with parts of unit size, a typical score is several units from zero, and the softmax puts most of its mass on one key.
 
 ## The block
 
@@ -93,4 +93,4 @@ public class ScaledDotProduct {
 
 ## Referee
 
-none: cited
+`BkScaledDotProduct`: weights and outputs match a second softmax formula; hidden keys weigh 0; variance dk over every sign vector up to width 6 and by binomial counts at 64; the page weights. Normal parts are only measured.

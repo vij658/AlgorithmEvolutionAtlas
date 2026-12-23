@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:02 CST -->
+<!-- V2 · 2026-12-23 15:17 CST -->
 # B-causal-mask · Hiding the future
 
 Layer 2 · level 3 · keep or derive: KEEP
@@ -62,4 +62,4 @@ public class CausalMask {
 
 ## Referee
 
-none: cited
+`BkCausalMask`: the staircase and its open pairs up to 40 tokens; outputs match adding minus infinity; changing a later token leaves earlier rows bit for bit, though not without the mask; the page numbers.

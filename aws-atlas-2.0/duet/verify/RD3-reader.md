@@ -1,4 +1,4 @@
-<!-- V4 · 2026-12-23 14:29 CST -->
+<!-- V5 · 2026-12-23 14:30 CST -->
 # RD3: a newcomer's read of the block pages of layers 6 to 8
 
 Reader: a programmer who knows arithmetic and web applications, has read the 24 axiom statements once and the Rule bullets of layers 1 to 5, and then reads these pages in the card's order. No page was changed. Quotes are at most 12 words. This is a Duet seat's read, done without first looking at the lead's own read of the same pages.
@@ -32,6 +32,11 @@ Verdicts, in reading order (page | verdict):
 8-B-safe-deploy | small
 8-B-infra-as-code | small
 8-B-least-privilege | small
+8-B-encryption-keys | small
+8-B-cost-levers | small
+8-B-capacity-planning | small
+8-B-game-day | small
+8-B-tenant-isolation | small
 
 | page | kind | where | quote | why a newcomer stops | a fix in your own words (40 words at most) |
 |---|---|---|---|---|---|
@@ -99,5 +104,13 @@ Verdicts, in reading order (page | verdict):
 | 8-B-infra-as-code | LEAP | Rule | "the slip is made once, in a review, and then repeated" | A slip in the file is repeated in every environment, so the file does not remove slips; it makes them the same everywhere and visible. Repeated correctly reads as if the slip vanished. | Say: a slip in the file is made once and repeated everywhere, where a review or a test can catch it, instead of 2 hidden slips in different places. |
 | 8-B-infra-as-code | TERM | Fact | "A reference through Ref, GetAtt or Sub makes an implicit" | Ref, GetAtt, Sub and nested stacks are template keywords the reader has never met; the Fact reads as a manual. | Say "a reference from one resource to another in the template" and drop the three keywords. |
 | 8-B-least-privilege | TERM | Referee | "a hash-chained log shows edits only against a head" | Hash chain and head are new; the reader does not see how they make the record one the holder cannot edit, which is the Rule's last bullet. | Add to the Rule: each log entry carries a hash of the one before, and the latest hash is kept elsewhere, so any edit shows. |
+| 8-B-encryption-keys | CLASH | Cost | "data keys are held for a short time and reused" | The Rule gives each object its own data key; reused reads as one data key serving many objects, which would undo the rotation sum of 320 MB. The reader cannot tell which is meant. | Say what is reused: the unwrapped data key is kept in memory for a short time so repeated reads of the same object skip the master-key call. |
+| 8-B-encryption-keys | FLOW | Fact | "The fact does not name keys" | The only dated Fact admits it says nothing about keys, so the AWS side of the block rests on the Story alone; the reader looks for how keys are kept on AWS and finds no dated line. | Add a dated Fact on envelope encryption or key rotation from the KMS guide, or drop the Fact paragraph's claim to cover keys. |
+| 8-B-cost-levers | LEAP | Rule | "the floor (4 busy every hour) is the safe start" | No load shape appears on the page, so the reader does not know where 4 machines busy every hour comes from, nor the 12 committed machines in Breaks when (only DR-016's sum shows 12). | Give the load once: 12 machines at the peak, never fewer than 4 in any hour, and say the 70 percent test follows from paying (1 − discount) for every hour. |
+| 8-B-capacity-planning | VAGUE | Breaks when | "the limit sits on a call you never make yourself" | No example shows such a call, and the reader cannot picture a limit on a call they do not make. | Give an example: a function reading a secret on each start, or a service that calls a key service once per read on your behalf. |
+| 8-B-game-day | CLASH | The pressure | "Layer 6 ended on a recovery ladder with a target" | In the reading order layer 6 ends with B-cell and B-capacity-floor; the ladder was page 10 of 12, so the reader goes back looking for an end that is not there. | Say "Layer 6 built a recovery ladder with a target". |
+| 8-B-game-day | TERM | Rule | "a hypothesis (losing one zone keeps errors under 1 percent" | The same bullet lists a blast radius as a part of the plan; the term has appeared only inside Fact paragraphs and is never defined, yet here it is a thing to write down. | Say "a blast radius (which users and resources the test may touch)". |
+| 8-B-game-day | CLASH | Unlocks | "it is the last block of the layers" | One more page, B-tenant-isolation, follows in the reading order, and B-multi-region also called itself the last block of the reliability layers. | Say "the last block of the operations layer to test the others", or drop the claim. |
+| 8-B-tenant-isolation | CLASH | Rule | "put each tenant in one of k cells by a hash of" | B-cell's Rule routes tenants by a shard map, and its Referee showed that adding a 21st cell moves 95 percent of tenants by hash modulo and none with a map. This page goes back to a hash with no word on that. | Say "by a hash or a map from tenant to cell (B-cell)", and warn that a plain hash modulo k moves most tenants when k changes. |
 
-counts: ok 0, small 27, big 0, issues 64
+counts: ok 0, small 32, big 0, issues 72

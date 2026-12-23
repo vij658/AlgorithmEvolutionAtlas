@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 14:21 CST -->
+<!-- V2 · 2026-12-23 14:22 CST -->
 # V10: second reader for the newest facts (F980 to F997, then F880 to F895)
 
 Each source was fetched again by this reader and compared part by part with the claim. Nothing in data/ was changed. A row that rests on a part of the source this reader could not read is marked unread, and the line says which part.
@@ -16,3 +16,10 @@ Each source was fetched again by this reader and compared part by part with the 
 | F988 | ok | nothing | The RFC of February 1996 gives both concerns, calls routing overhead the more pressing one, and sorts hosts into the three kinds with only the third needing unique addresses. |
 | F989 | ok | nothing | The three blocks, the mediating gateways and both renumbering costs are as the row says. |
 | F990 | ok | nothing | The post of 30 June 2020 names the re:Invent 2019 preview, the serverless services, the connection problem and the return of idle connections to the pool. |
+| F991 | ok | nothing | The RFC of September 1993 gives the three problems with 254 and 65534 hosts, and aims the plan mainly at the first two as a short-term step. |
+| F992 | ok | nothing | Topological allocation through providers, one aggregate route, network number plus mask with longest match, and the two failures of aggregation (several providers, a provider change that punches a hole) are all in the RFC. |
+| F993 | ok | nothing | The post of 12 December 2013 has primary-key queries, local indexes since April 2013, the two workarounds and every property of a global index in the row; the note is right that it says nothing of when index updates happen. |
+| F994 | ok | nothing | Delay queues with the 120-second example, per-message timers through both send calls and the 0, 60, 120, 180 second stagger are all in the post; the page this reader saw is dated 20 October 2011 and signed by Jeff Barr. |
+| F995 | ok | nothing | The post of 12 November 2014 names the four services and the two RDS engines with AWS-managed master keys, and every control in the row, CloudTrail logging included. |
+| F996 | ok | nothing | The post of 13 December 2009 gives the three ways to buy as the row says, capacity in the chosen zone included. |
+| F997 | ok | nothing | Price per type per Region from supply and demand, paying the Spot Price not the bid, termination above the bid, the three workloads and saving state to EBS or S3 all match. |

@@ -1,4 +1,4 @@
-# V7 · 2026-12-23 15:17 CST
+# V8 · 2026-12-23 15:18 CST
 drill_id,title,givens,expr,answer,unit,tolerance,about,note
 DR-A0-001,Parameters of a linear layer from 784 inputs to 10 outputs,n=784;m=10,n*m+m,7850,parameters,0,B-linear-layer,seed row
 DR-A0-002,Multiply-adds of a 64 by 128 times 128 by 32 product,m=64;n=128;p=32,m*n*p,262144,multiply-adds,0,A-matmul-cost,seed row
@@ -62,3 +62,12 @@ DR-L2b-013,Cross-entropy for scores 2 1 0 when the true class has score 2,a=2;b=
 DR-L2b-014,Slope of cross-entropy on the true score 0 of the scores 2 1 0,a=2;b=1;c=0,exp(c)/(exp(a)+exp(b)+exp(c))-1,-0.9099694268296196,nats per unit of score,1e-12,B-cross-entropy,q minus 1: a strong push up.
 DR-L2b-015,Slope of squared error on the true score when its chance is 0.01,q=0.01,-2*q*(1-q)**2,-0.019602,loss per unit of score,1e-12,B-cross-entropy,Squared error on the chance: about fifty times weaker than q minus 1.
 DR-L2b-016,Slope of cross-entropy on the true score when its chance is 0.01,q=0.01,q-1,-0.99,nats per unit of score,1e-12,B-cross-entropy,Almost minus 1 however wrong the model is.
+DR-L2b-017,Chance of yes from logistic regression with w 2 b -1 at x 1,w=2;b=-1;x=1,1/(1+exp(-(w*x+b))),0.7310585786300049,probability,1e-12,B-logistic-regression,The score 1 becomes a chance of about 0.73.
+DR-L2b-018,Cross-entropy of that example when the answer is yes,w=2;b=-1;x=1,ln(1+exp(-(w*x+b))),0.31326168751822286,nats,1e-12,B-logistic-regression,The same as minus ln of DR-L2b-017.
+DR-L2b-019,Slope of that loss on the weight w,w=2;b=-1;x=1;y=1,(1/(1+exp(-(w*x+b)))-y)*x,-0.2689414213699951,nats per unit of w,1e-12,B-logistic-regression,"p minus y times x: negative, so w goes up."
+DR-L2b-020,Maximum-likelihood chance of heads after 7 heads in 10 tosses,k=7;n=10,k/n,0.7,probability,1e-12,B-maximum-likelihood,The share seen.
+DR-L2b-021,Average negative log-likelihood of those tosses at a chance of 0.7,k=7;n=10;t=0.7,-(k*ln(t)+(n-k)*ln(1-t))/n,0.6108643020548935,nats per toss,1e-12,B-maximum-likelihood,The lowest possible for this data.
+DR-L2b-022,The same at a chance of 0.5,k=7;n=10;t=0.5,-(k*ln(t)+(n-k)*ln(1-t))/n,0.6931471805599452,nats per toss,1e-12,B-maximum-likelihood,Higher than DR-L2b-021: a worse fit.
+DR-L2b-023,Negative log density of 3 under a bell with centre 1 and spread 2,x=3;mu=1;s=2;pi=3.141592653589793,(x-mu)**2/(2*s**2)+ln(s*sqrt(2*pi)),2.1120857137646176,nats,1e-12,B-gaussian,"Half the squared error over the variance, plus a constant."
+DR-L2b-024,Maximum-likelihood centre of the data 1 2 3 6,a=1;b=2;c=3;d=6,(a+b+c+d)/4,3.0,value,1e-12,B-gaussian,The mean.
+DR-L2b-025,Maximum-likelihood variance of the data 1 2 3 6,a=1;b=2;c=3;d=6;m=3,((a-m)**2+(b-m)**2+(c-m)**2+(d-m)**2)/4,3.5,squared value,1e-12,B-gaussian,"Divided by n, not n minus 1."

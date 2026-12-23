@@ -1,0 +1,11 @@
+# V1 · 2026-12-23 15:19 CST
+# The drills of logistic regression, maximum likelihood and the Gaussian stand on them.
+PLACE DR-L2b-017 | B-logistic-regression
+PLACE DR-L2b-018 | B-logistic-regression
+PLACE DR-L2b-019 | B-logistic-regression
+PLACE DR-L2b-020 | B-maximum-likelihood
+PLACE DR-L2b-021 | B-maximum-likelihood
+PLACE DR-L2b-022 | B-maximum-likelihood
+PLACE DR-L2b-023 | B-gaussian
+PLACE DR-L2b-024 | B-gaussian
+PLACE DR-L2b-025 | B-gaussian

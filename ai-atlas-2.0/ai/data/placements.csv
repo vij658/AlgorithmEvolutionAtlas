@@ -1,4 +1,4 @@
-# V8 · 2026-12-23 15:17 CST
+# V9 · 2026-12-23 15:19 CST
 problem_id,block_id
 PR-A0-001,B-activation-functions
 PR-A0-001,B-linear-layer
@@ -89,3 +89,12 @@ DR-L2b-013,B-cross-entropy
 DR-L2b-014,B-cross-entropy
 DR-L2b-015,B-cross-entropy
 DR-L2b-016,B-cross-entropy
+DR-L2b-017,B-logistic-regression
+DR-L2b-018,B-logistic-regression
+DR-L2b-019,B-logistic-regression
+DR-L2b-020,B-maximum-likelihood
+DR-L2b-021,B-maximum-likelihood
+DR-L2b-022,B-maximum-likelihood
+DR-L2b-023,B-gaussian
+DR-L2b-024,B-gaussian
+DR-L2b-025,B-gaussian

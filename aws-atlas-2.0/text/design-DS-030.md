@@ -1,4 +1,4 @@
-<!-- V3 · 2026-12-22 03:51 CST -->
+<!-- V4 · 2026-12-23 03:24 CST -->
 # DS-030 · Time-series database
 
 ## The ask
@@ -75,8 +75,8 @@ When one of the 16 stores for today fails, one sixteenth of the series lose rece
 
 - Operational excellence: alarm on the gap between the log's head and the writer's position.
 - Security: only the agents' role may write; series names hold no secrets.
-- Reliability: the log keeps points until their blocks are written, so a lost writer loses nothing.
-- Performance efficiency: hour queries read one block; year charts read summaries.
+- Reliability: the log keeps the last 24 hours of points, about 138 GB, even after their blocks are written, so a lost writer loses nothing and a lost store of today is rebuilt from it.
+- Performance efficiency: an hour query reads six ten-minute blocks from one partition; year charts read summaries.
 - Cost optimization: 15 days on fast storage instead of 50 TB.
 - Sustainability: delete raw data nobody has asked for after its retention.
 

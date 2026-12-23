@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-22 03:54 CST -->
+<!-- V3 · 2026-12-23 03:24 CST -->
 # DS-064 · Clickstream collection
 
 ## The ask
@@ -34,9 +34,9 @@ One web server receives the clicks and adds one to a counter per page in its mem
 
 ### Step 3 · Split the log
 
-**Pressure.** 40 MB a second on one log; if one partition takes 5,000 events a second, the log needs 16, and the home page alone, with a fifth of all clicks, is 16,000 a second.
-**Block.** B-hash-partition: spread events by a hash of the browser id, not the page, so the home page spreads over every partition. Each partition's counter keeps a running partial count per page (B-running-aggregate), and a last small step adds the 16 partials together.
-**Cost.** A count per page now has 16 parts to add. Changing the number of partitions moves browsers between them mid-hour.
+**Pressure.** 40 MB a second on one log; if one partition takes 5,000 events a second, 16 would run every partition at its limit at the peak, so the log is planned at 70 percent: 80,000 / 3,500 = 23. The home page alone, with a fifth of all clicks, is 16,000 a second.
+**Block.** B-hash-partition: spread events by a hash of the browser id, not the page, so the home page spreads over every partition. Each partition's counter keeps a running partial count per page (B-running-aggregate), and a last small step adds the 23 partials together.
+**Cost.** A count per page now has 23 parts to add. Changing the number of partitions moves browsers between them mid-hour.
 **Next.** The counts are per hour, and an event can reach the log after its hour ends.
 
 ### Step 4 · Close each hour on event time
@@ -76,7 +76,7 @@ When a counter fails, another takes its partitions and replays from the last sav
 - Operational excellence: alarm when the newest published hour is more than 10 minutes late, which is what users feel.
 - Security: events carry no personal data beyond a random browser id; the raw files are encrypted and readable only by the analytics role.
 - Reliability: the log keeps several days, so a broken counter is fixed and replayed without loss.
-- Performance efficiency: hashing by browser keeps every partition near 5,000 a second, so no partition runs hot.
+- Performance efficiency: hashing by browser keeps every partition near 3,500 a second, 70 percent of its limit, so no partition runs hot.
 - Cost optimization: raw clicks live in large files in object storage, and old ones move to a colder class.
 - Sustainability: collectors scale down at night, when traffic is a fraction of the peak.
 

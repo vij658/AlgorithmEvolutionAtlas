@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 22:00 CST -->
+<!-- V2 · 2026-12-23 03:24 CST -->
 # DS-061 · Breaking-news alert to every phone
 
 ## The ask
@@ -29,14 +29,14 @@ One server reads the list of phones and sends to each in turn. At perhaps 1,000 
 
 **Pressure.** 291,667 sends a second at 20 ms each.
 **Block.** B-worker-pool: senders in flight = rate × time = 291,667 × 0.02 = 5,833 at once, spread over many machines, each taking batches from the queue.
-**Cost.** 5,833 senders for two minutes, idle the rest of the day; they must be started ahead or run on a service that starts quickly.
+**Cost.** At least 5,833 senders for two minutes, idle the rest of the day; they must be started ahead or run on a service that starts quickly.
 **Next.** Those senders share the push service's limit with everything else the app sends.
 
 ### Step 3 · Stay inside the push service's limit
 
 **Pressure.** The limit of 500,000 a second is shared with everyday notifications; if both run at once and exceed it, sends are refused and retried, adding load.
 **Block.** B-quota-throttle: a token bucket in front of the senders holds breaking news to 400,000 a second and leaves the rest for everything else; a sender without a token waits instead of sending.
-**Cost.** At 400,000 a second the 35,000,000 still go in 35,000,000 / 400,000 = 88 s, inside the two minutes, but the margin is not large; a second big alert at once would queue behind the first.
+**Cost.** At 400,000 a second the 35,000,000 go in 35,000,000 / 400,000 = 88 s, inside the two minutes, but the margin is not large. Filling the bucket takes 400,000 × 0.02 = 8,000 senders in flight, so the pool of step 2 grows from 5,833 to 8,000; 5,833 alone would use the whole 120 s. A second big alert at once would queue behind the first.
 **Next.** A batch handed out twice would send 1,000 alerts twice.
 
 ### Step 4 · Never send one alert twice
@@ -65,13 +65,13 @@ One server reads the list of phones and sends to each in turn. At perhaps 1,000 
 | requirement | block | AWS pointer |
 |---|---|---|
 | one publish, split into batches | B-pub-sub, B-queue | SNS, SQS |
-| 5,833 sends in flight | B-worker-pool | Lambda or ECS consumers of the queue |
+| 8,000 sends in flight | B-worker-pool | Lambda or ECS consumers of the queue |
 | inside the push service's limit | B-quota-throttle | the senders' shared token bucket |
 | never twice | B-idempotent-consumer | DynamoDB conditional writes, with item expiry after a day |
 | busy answers retried with jitter | B-retry-jitter | the AWS SDK retry settings, or the senders' own code |
 | morning delivery for quiet hours | B-delayed-work | EventBridge Scheduler |
 
-If half the senders fail, the queue hands their batches to the others and marks stop any repeat; at 2,917 in flight, 145,833 sends a second, the alert reaches everyone awake in about 35,000,000 / 145,833 = 240 s, four minutes instead of two.
+If half the senders fail, the queue hands their batches to the others and marks stop any repeat; at 4,000 in flight, 200,000 sends a second, the alert reaches everyone awake in about 35,000,000 / 200,000 = 175 s, three minutes instead of 88 seconds.
 
 ## Alternatives not taken
 
@@ -84,10 +84,10 @@ If half the senders fail, the queue hands their batches to the others and marks 
 - Operational excellence: watch sends a second, queue age, refusals and marks written.
 - Security: only editors may publish; the phone list is never sent out of the app's own systems.
 - Reliability: at-least-once batches plus a per-phone mark give at most one alert per phone.
-- Performance efficiency: 88 s to reach 35,000,000 phones at 400,000 a second.
+- Performance efficiency: 88 s to reach 35,000,000 phones at 400,000 a second, with 8,000 senders in flight.
 - Cost optimization: senders exist for two minutes per alert.
 - Sustainability: drop morning alerts that are already stale.
 
 ## Referee
 
-D07Idempotency checks that retries through a lossy channel are safe only when the effect is recorded so a repeat does nothing, which is the per-phone mark. Q03Little checks that the number inside equals rate times time, which gives the 5,833 senders. The send, retry and wake-up rates are proposed: sums.
+D07Idempotency checks that retries through a lossy channel are safe only when the effect is recorded so a repeat does nothing, which is the per-phone mark. Q03Little checks that the number inside equals rate times time, which gives the 5,833 senders and the 8,000 at the bucket's rate. The send, retry and wake-up rates are proposed: sums.

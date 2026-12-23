@@ -1,0 +1,17 @@
+# V1 · 2026-12-23 14:56 CST
+PLACE DR-L1-019 | B-squared-error-gradient
+PLACE DR-L1-020 | B-squared-error-gradient
+PLACE DR-L1-021 | B-squared-error-gradient
+PLACE DR-L1-022 | B-squared-error-gradient
+PLACE DR-L1-023 | B-closed-form-line
+PLACE DR-L1-024 | B-closed-form-line
+PLACE DR-L1-025 | B-closed-form-line
+PLACE DR-L1-026 | B-training-loop
+PLACE DR-L1-027 | B-training-loop
+PLACE DR-L1-028 | B-training-loop
+PLACE DR-L1-029 | B-training-loop
+PLACE DR-L1-030 | B-training-loop
+PLACE DR-L1-031 | B-training-loop
+PLACE DR-L1-032 | B-training-loop
+PLACE DR-L1-033 | B-training-loop
+PLACE DR-L1-034 | B-training-loop

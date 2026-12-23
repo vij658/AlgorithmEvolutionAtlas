@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 14:59 CST -->
+<!-- V2 · 2026-12-23 15:16 CST -->
 # B-temperature-sampling · Sampling with temperature
 
 Layer 1 · level 2 · keep or derive: KEEP
@@ -76,4 +76,4 @@ public class TemperatureSampling {
 
 ## Referee
 
-none: cited
+BkTemperatureSampling: every small weight vector at T = 1, 1/2, 1/3 against an exact integer draw slot by slot, T = 0 as greedy, T below 0 refused, the page numbers and a seeded very large T.

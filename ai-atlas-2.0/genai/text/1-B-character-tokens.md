@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-23 14:58 CST -->
+<!-- V3 · 2026-12-23 15:16 CST -->
 # B-character-tokens · Characters as tokens
 
 Layer 1 · level 1 · keep or derive: DERIVE
@@ -21,7 +21,7 @@ A model computes with numbers, and a text is not numbers. The first code that co
 
 ## Logic, Fact and Story
 
-**Logic** From A-tokens-are-a-code: the code loses nothing on a set of strings only if every character of those strings is a piece. Here every piece is one character, so there is no choice to make and no greedy trap. The price is length: the model must take one step for every character, and it learns the spelling of each word again and again.
+**Logic** From A-tokens-are-a-code: the code loses nothing on all strings over an alphabet only if every character of that alphabet is a piece. Here every piece is one character, so there is no choice to make and no greedy trap. The price is length: the model must take one step for every character, and it learns the spelling of each word again and again. "Sorted" in the class means Java string order, which is not code point order for some characters above U+DFFF.
 
 **Fact** none.
 

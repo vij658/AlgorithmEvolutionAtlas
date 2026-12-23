@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 14:59 CST -->
+<!-- V2 · 2026-12-23 15:18 CST -->
 # B-add-k-smoothing · Smoothing unseen continuations
 
 Layer 1 · level 4 · keep or derive: DERIVE
@@ -15,7 +15,7 @@ One unseen continuation gets probability 0. The product for the whole text is th
 
 **Cost.** V additions and divisions per row asked for; nothing extra is stored.
 
-**Breaks when.** V is large next to C(h): then k·V outweighs the real counts and every row looks nearly flat.
+**Breaks when.** k·V is large next to C(h): then it outweighs the real counts and every row looks nearly flat.
 
 **Unlocks.** none yet.
 
@@ -68,4 +68,4 @@ no NumPy or PyTorch name.
 
 ## Referee
 
-none: cited
+BkAddKSmoothing: every small row against exact mark counts and the blend formula, unseen histories uniform, small k with large V not flat, k not above 0 refused, and the page numbers.

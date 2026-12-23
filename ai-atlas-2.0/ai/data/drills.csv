@@ -1,4 +1,4 @@
-# V21 · 2026-12-23 16:19 CST
+# V22 · 2026-12-23 16:22 CST
 drill_id,title,givens,expr,answer,unit,tolerance,about,note
 DR-A0-001,Parameters of a linear layer from 784 inputs to 10 outputs,n=784;m=10,n*m+m,7850,parameters,0,B-linear-layer,seed row
 DR-A0-002,Multiply-adds of a 64 by 128 times 128 by 32 product,m=64;n=128;p=32,m*n*p,262144,multiply-adds,0,A-matmul-cost,seed row
@@ -385,3 +385,18 @@ DR-L8-008,First coordinate of (3 4) put back onto the ball of radius 1,x=3;y=4;r
 DR-L8-009,Steps of size 1/L for a millionfold drop with curvature from 1 to 10,m=1;L=10;ratio=0.000001,ceil(ln(ratio)/ln(1-m/L)),132.0,steps,1e-12,B-smoothness-convergence,Each step keeps at most 1 - m/L of the error.
 DR-L8-010,Convex error bound after 100 steps of size 1/L with L = 10,L=10;d=1;k=100,L*d**2/(2*k),0.05,value of the goal above its best,1e-12,B-smoothness-convergence,No lower bound on the curvature: the error falls like 1/k.
 DR-L8-011,Error share left per step of 1/10 on (x squared + 10 y squared)/2,m=1;L=10,(1-m/L)**2,0.81,share,1e-12,B-smoothness-convergence,The distance keeps 0.9; the error is a square of it.
+DR-L8-012,Condition number of the curvature matrix 2 1 over 1 2,p=2;q=1;r=2,((p+r)/2+sqrt(((p-r)/2)**2+q**2))/((p+r)/2-sqrt(((p-r)/2)**2+q**2)),3.0,ratio,1e-12,B-condition-number,The bends are 3 and 1.
+DR-L8-013,Steps of size 1/L for one more digit when kappa is 100,k=100,ln(10)/-ln(1-1/k),229.10528827669427,steps,1e-12,B-condition-number,About kappa times ln 10.
+DR-L8-014,Steps of size 1/L for one more digit when kappa is 10000,k=10000,ln(10)/-ln(1-1/k),23024.699618207327,steps,1e-12,B-condition-number,A hundred times the bend ratio costs a hundred times the steps.
+DR-L8-015,Floor from the price 0.5 under the best value of x² + y²,lam=0.5;b=1;s=1,lam*b-lam**2*s/2,0.375,value of the goal,1e-12,B-duality,s is the sum of a squared over c; the best value is 0.5.
+DR-L8-016,"Floor from the best price, which meets the best value",b=1;s=1,b**2/(2*s),0.5,value of the goal,1e-12,B-duality,The best price is b over s.
+DR-L8-017,Regret guarantee of online projected gradient for 100 rounds,G=2;D=1;T=100,1.5*G*D*sqrt(T),30.0,total loss,1e-12,B-online-learning-regret,G is the largest slope and D the width of the allowed set.
+DR-L8-018,Regret per round guaranteed after 10000 rounds,G=2;D=1;T=10000,1.5*G*D/sqrt(T),0.03,loss per round,1e-12,B-online-learning-regret,The guarantee per round falls like one over the square root of T.
+DR-L8-019,Corner value where x + y = 4 meets x + 3y = 6,b1=4;b2=6;c1=2;c2=3,c1*(3*b1-b2)/2+c2*(b2-b1)/2,9.0,value of the goal,1e-12,B-linear-programming,The corner is x = 3 and y = 1; the goal is 2x + 3y.
+DR-L8-020,Ceiling from the prices 1.5 and 0.5 on the two limits,b1=4;b2=6;y1=1.5;y2=0.5,b1*y1+b2*y2,9.0,value of the goal,1e-12,B-linear-programming,The prices cover both columns: 1.5 + 0.5 = 2 and 1.5 + 1.5 = 3.
+DR-L8-021,Value at the corner x = 4 and y = 0,b1=4;c1=2,c1*b1,8.0,value of the goal,1e-12,B-linear-programming,A worse corner of the same problem.
+DR-L8-022,Tuned step of multiplicative weights for 10 experts and 1000 rounds,n=10;T=1000,sqrt(8*ln(n)/T),0.13572280848830223,step,1e-12,B-multiplicative-weights,Losses lie between 0 and 1.
+DR-L8-023,Regret guarantee of multiplicative weights for 10 experts and 1000 rounds,n=10;T=1000,sqrt(T*ln(n)/2),33.93070212207556,total loss,1e-12,B-multiplicative-weights,Grows like the square root of T and only like the root of ln n.
+DR-L8-024,Regret of follow the leader on the fooling losses over 100 rounds,T=100,(T-1)/2,49.5,total loss,1e-12,B-multiplicative-weights,The leader loses every round after the first; the best loses half of them.
+DR-L8-025,Long-run spread of a fixed step 0.1 when the noise has spread 0.5,eta=0.1;s=0.5,sqrt(eta*s**2/(2-eta)),0.11470786693528089,spread,1e-12,B-stochastic-approximation,The spread stays however long the walk runs.
+DR-L8-026,Spread after 10000 steps of size 1/t with noise spread 0.5,s=0.5;n=10000,s/sqrt(n),0.005,spread,1e-12,B-stochastic-approximation,Steps 1/t give the running average.

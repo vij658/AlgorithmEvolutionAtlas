@@ -1,4 +1,4 @@
-# V4 · 2026-12-23 15:31 CST
+# V5 · 2026-12-23 15:35 CST
 block_id,name,layer,lane,needs,shelf,keep,see_also,note
 B-character-tokens,Characters as tokens,1,1a,A-tokens-are-a-code,no NumPy or PyTorch name,DERIVE,,Text must become ids. One id per character needs a tiny vocabulary and makes very long sequences.
 B-byte-tokens,Bytes as tokens,1,1a,A-tokens-are-a-code,str.encode in Python,DERIVE,,"A character list never covers every script. Bytes cover any string with 256 ids, at more steps per word."
@@ -87,7 +87,7 @@ B-constrained-decoding,Allowing only valid next tokens,5,5a,B-temperature-sampli
 B-tiled-attention,Attention in blocks that stay near the processor,5,5a,B-self-attention|A-traffic-floor,torch.nn.functional.scaled_dot_product_attention,DERIVE,,Writing the full score matrix to memory costs more time than the arithmetic. Compute it in tiles.
 B-window-attention,Looking back only a fixed distance,5,5a,B-kv-cache,no NumPy or PyTorch name,DERIVE,,The cache grows without end with the conversation. Keep a moving window and accept what falls out.
 B-paged-cache,Cache in small pages,5,5a,B-kv-cache-size,no NumPy or PyTorch name,DERIVE,,Reserving the longest length for every request wastes most of the memory. Allocate pages as tokens arrive.
-B-static-batching,Serving requests in a fixed batch,5,5b,B-kv-cache|A-shared-fixed-cost,torch.stack,DERIVE,,"One request leaves the machine mostly idle. Batch them, and the whole batch waits for the longest."
+B-static-batching,Serving requests in a fixed batch,5,5b,B-kv-cache|A-shared-fixed-cost,torch.nn.utils.rnn.pad_sequence,DERIVE,,"One request leaves the machine mostly idle. Batch them, and the whole batch waits for the longest."
 B-continuous-batching,Joining and leaving at every step,5,5b,B-static-batching,no NumPy or PyTorch name,KEEP,,Finished requests hold their places while others run. Refill the batch after each token.
 B-prefix-cache,Reusing the work of a shared prompt,5,5b,B-kv-cache,no NumPy or PyTorch name,KEEP,aws/B-cache-aside,Many requests start with the same long instructions. Compute that part once and keep it.
 B-serving-admission,Admitting only what fits,5,5b,B-continuous-batching|B-kv-cache-size,no NumPy or PyTorch name,DERIVE,aws/B-backpressure|aws/B-load-shedding,Too many requests exhaust the cache mid-answer. Admit by the memory each may need and queue or refuse the rest.

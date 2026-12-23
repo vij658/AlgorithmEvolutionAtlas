@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-23 15:27 CST -->
+<!-- V3 · 2026-12-23 15:53 CST -->
 # B-gated-feed-forward · Gated feed-forward
 
 Layer 2 · level 7 · keep or derive: DERIVE
@@ -29,7 +29,7 @@ A plain nonlinearity decides what passes from one number alone: the same map tha
 
 ## In numbers
 
-For d = 512 and dff = 2048 the equal-weight hidden width is about 1365.3 (drill DR-L2b-003). Rounding to 1365 gives 3 × 512 × 1365 = 2096640 weights against 2097152. A toy with up = (1, 0) and gate = (0, 1) gives 0 for the input (2, 0), where the gate is shut, and 1.762 for (2, 1).
+For d = 512 and dff = 2048 the equal-weight hidden width is about 1365.3 (drill DR-L2b-003). Rounding to 1365 gives 3 × 512 × 1365 = 2096640 weights against 2097152. A toy with up = (1, 0), gate = (0, 1) and down the column (1, 1) gives (0, 0) for the input (2, 0), where the gate is shut, and (1.762, 1.762) for (2, 1).
 
 ## In code
 

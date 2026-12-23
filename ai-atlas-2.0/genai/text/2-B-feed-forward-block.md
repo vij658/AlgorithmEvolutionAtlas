@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-23 15:27 CST -->
+<!-- V3 · 2026-12-23 15:53 CST -->
 # B-feed-forward-block · A small network at each position
 
 Layer 2 · level 6 · keep or derive: KEEP
@@ -29,7 +29,7 @@ Attention only averages values from other positions. An average passed through m
 
 ## In numbers
 
-With d = 512 and dff = 2048 the two maps hold 2 × 512 × 2048 = 2097152 weights (drill DR-L2b-002), twice as many as the 4 × 512² = 1048576 of the four attention maps of the same width. A toy of width 2 and hidden width 3 sends the rows (2, −1) and (−1, −1) to (2, 0) and (2, 2), each on its own.
+With d = 512 and dff = 2048 the two maps hold 2 × 512 × 2048 = 2097152 weights (drill DR-L2b-002), twice as many as the 4 × 512² = 1048576 of the four attention maps of the same width. A toy of width 2 and hidden width 3 has W1 with rows (1, 0), (0, 1), (−1, 0), W2 with rows (1, 0, 2), (0, 1, 2) and zero biases. It sends the rows (2, −1) and (−1, −1) to (2, 0) and (2, 2), each on its own.
 
 ## In code
 
@@ -65,4 +65,4 @@ public class FeedForwardBlock {
 
 ## Referee
 
-`BkFeedForwardBlock`: the Rule in exact integers; positions never see each other; the maps collapse without the maximum; weight and work counts. The toy of width 2 is not checked.
+`BkFeedForwardBlock`: the Rule in exact integers; positions never see each other; the maps collapse without the maximum; weight and work counts; the page toy.

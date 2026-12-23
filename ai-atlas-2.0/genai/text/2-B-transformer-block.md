@@ -1,4 +1,4 @@
-<!-- V3 · 2026-12-23 15:28 CST -->
+<!-- V4 · 2026-12-23 15:53 CST -->
 # B-transformer-block · The transformer block
 
 Layer 2 · level 7 · keep or derive: KEEP
@@ -29,7 +29,7 @@ Stacked layers of attention and small networks stop learning when the gradient h
 
 ## In numbers
 
-With d = 512 and dff = 2048 one block holds 3150336 weights (drill DR-L2b-005). If both output maps Wo and W2 are zero, the block returns its input unchanged, which the class does exactly.
+With d = 512 and dff = 2048 one block holds 3150336 weights (drill DR-L2b-005). If both output maps Wo and W2 and the bias b2 are zero, the block returns its input unchanged, which the class does exactly.
 
 ## In code
 
@@ -110,4 +110,4 @@ public class TransformerBlock {
 
 ## Referee
 
-`BkTransformerBlock`: outputs match a second block within a rounding bound; the mask; zero Wo and W2 give x + b2, so x only if b2 = 0; weight count.
+`BkTransformerBlock`: outputs match a second block within a rounding bound; the mask; zero Wo and W2 give x + b2, and x itself when b2 is zero too; weight count.

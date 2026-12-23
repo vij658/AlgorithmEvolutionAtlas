@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:44 CST -->
+<!-- V2 · 2026-12-23 16:07 CST -->
 # B-reward-model · A score learned from comparisons
 
 Layer 4 · level 14 · keep or derive: KEEP
@@ -87,4 +87,4 @@ public class RewardModel {
 
 ## Referee
 
-none: cited (the referee class of this block is still to be written).
+`referee/BkRewardModel.java`: the loss against the exponential form and its gradient against differences; a shift shared by all answers changes neither; a 3 to 1 record fits to ln 3, as Newton finds; with one answer always chosen the gap keeps rising (2.97, 6.38) and the loss never reaches zero.

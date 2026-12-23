@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:45 CST -->
+<!-- V2 · 2026-12-23 16:09 CST -->
 # B-clipped-update · Clipped policy updates with a baseline
 
 Layer 4 · level 17 · keep or derive: DERIVE
@@ -81,4 +81,4 @@ public class ClippedUpdate {
 
 ## Referee
 
-none: cited (the referee class of this block is still to be written).
+`referee/BkClippedUpdate.java`: the surrogate against its two one-sided forms; a baseline leaves the expected gradient unchanged; each pass equals the gradient of the clipped objective; 0.405 and 1.216 after 10 passes, unchanged at 100, the last step overshooting 1.2; 0.97 with no clip; one large step goes far past the band.

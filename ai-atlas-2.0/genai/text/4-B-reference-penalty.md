@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:45 CST -->
+<!-- V2 · 2026-12-23 16:08 CST -->
 # B-reference-penalty · Staying near the starting model
 
 Layer 4 · level 16 · keep or derive: KEEP
@@ -97,4 +97,4 @@ public class ReferencePenalty {
 
 ## Referee
 
-none: cited (the referee class of this block is still to be written).
+`referee/BkReferencePenalty.java`: KL against a second form; the penalty folds into the reward; the closed form beats random distributions and every point of a 0.01 grid, with its penalised reward level; the chances 0.12, 0.451 and 0.9996; training reaches the closed form, and a huge β keeps the start.

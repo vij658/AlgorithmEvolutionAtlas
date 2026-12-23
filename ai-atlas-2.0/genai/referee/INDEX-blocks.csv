@@ -1,4 +1,4 @@
-# V50 · 2026-12-23 16:10 CST
+# V51 · 2026-12-23 16:10 CST
 block_id,class,checks,status
 B-byte-tokens,BkByteTokens,2709,ok
 B-character-tokens,BkCharacterTokens,250022,ok
@@ -116,3 +116,8 @@ B-image-text-contrast,BkImageTextContrast,8483,ok
 B-images-in-language-models,BkImagesInLanguageModels,1658,ok
 B-text-conditioning,BkTextConditioning,5092,ok
 B-video-patches,BkVideoPatches,34263,ok
+B-preference-pairs,BkPreferencePairs,174658,ok
+B-reward-model,BkRewardModel,1800,ok
+B-answer-reinforcement,BkAnswerReinforcement,4196,ok
+B-reference-penalty,BkReferencePenalty,44917,ok
+B-clipped-update,BkClippedUpdate,21526,ok

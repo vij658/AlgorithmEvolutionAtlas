@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:44 CST -->
+<!-- V2 · 2026-12-23 16:06 CST -->
 # B-preference-pairs · Choosing between two answers
 
 Layer 4 · level 13 · keep or derive: KEEP
@@ -77,4 +77,4 @@ No NumPy or PyTorch name. AWS pointer: the human review and evaluation features 
 
 ## Referee
 
-none: cited (the referee class of this block is still to be written).
+`referee/BkPreferencePairs.java`: the chances against the exponential form; a shift of every score changes none; no set of scores makes a circle, while a hand table does; seeded draws within six standard deviations of the chance; wins counted once; 0.881 for both gaps and about one in eight.

@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:37 CST -->
+<!-- V2 · 2026-12-23 15:47 CST -->
 # B-divergence-recovery · Watching a run and rolling back
 
 Layer 3 · level 13 · keep or derive: DERIVE
@@ -89,4 +89,4 @@ no NumPy or PyTorch name.
 
 ## Referee
 
-none: cited
+`BkDivergenceRecovery` (identity): 500 runs with bad batches end bit for bit like runs without them, replays counted, the page case, and two break cases: a poisoned save and slow drift.

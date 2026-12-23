@@ -1,4 +1,4 @@
-# V3 · 2026-12-23 14:19 CST
+# V4 · 2026-12-23 14:26 CST
 source_id,kind,title,by,year,url,checked,as_of
 src-ut-catalog-requirements,official,Artificial Intelligence: degree requirements (Graduate Catalog),The University of Texas at Austin,,https://catalog.utexas.edu/graduate/areas-of-study/natural-sciences/artificial-intelligence/degree-requirements/,yes,2026-12-22
 src-ut-msai-page,official,Master of Science in Artificial Intelligence: program page,The University of Texas at Austin,,https://cdso.utexas.edu/msai,yes,2026-12-22
@@ -103,3 +103,52 @@ src-rabiner-1989,paper,A Tutorial on Hidden Markov Models and Selected Applicati
 src-kalman-1960,paper,A New Approach to Linear Filtering and Prediction Problems,R. E. Kalman,1960,https://www.cs.yale.edu/homes/yry/readings/general/Kalman1960.pdf,yes,2026-12-23
 src-bayes-1763,paper,An Essay towards solving a Problem in the Doctrine of Chances,"Thomas Bayes, Richard Price",1763,https://www2.isye.gatech.edu/isyebayes/bank/Essay.pdf,yes,2026-12-23
 src-mackay-1991,paper,Bayesian Model Comparison and Backprop Nets,David J. C. MacKay,1991,https://proceedings.neurips.cc/paper_files/paper/1991/file/c3c59e5f8b3e9753913f4d435b53c308-Paper.pdf,yes,2026-12-23
+src-kahan-interview-1998,article,"An Interview with the Old Man of Floating-Point (abridged in IEEE Computer, March 1998)","Charles Severance, William Kahan",1998,https://people.eecs.berkeley.edu/~wkahan/ieee754status/754story.html,yes,2026-12-23
+src-roofline-2009,paper,Roofline: An Insightful Visual Performance Model for Multicore Architectures,"Samuel Williams, Andrew Waterman, David Patterson",2009,https://www.cs.colostate.edu/~cs475/f19/more_assignments/Labs/L10/RooflineCACM2009.pdf,yes,2026-12-23
+src-taussky-todd-nbs,official,Generation and Testing of Pseudo-random Numbers (National Bureau of Standards Report 3370),"Olga Taussky, John Todd",,https://nvlpubs.nist.gov/nistpubs/Legacy/RPT/nbsreport3370.pdf,yes,2026-12-23
+src-stone-1974,paper,Cross-Validatory Choice and Assessment of Statistical Predictions,M. Stone,1974,https://sites.stat.washington.edu/courses/stat527/s13/readings/Stone1974.pdf,yes,2026-12-23
+src-wolpert-1996,paper,The Lack of A Priori Distinctions Between Learning Algorithms,David H. Wolpert,1996,https://mlanthology.org/neco/1996/wolpert1996neco-lack,yes,2026-12-23
+src-mccarthy-lighthill,article,Review of Artificial Intelligence: A General Survey by Professor Sir James Lighthill,John McCarthy,,https://www-formal.stanford.edu/jmc/reviews/lighthill/lighthill.html,yes,2026-12-23
+src-bellman-1954,paper,The Theory of Dynamic Programming,Richard Bellman,1954,https://www.ams.org/bull/1954-60-06/S0002-9904-1954-09848-8/S0002-9904-1954-09848-8.pdf,yes,2026-12-23
+src-post-1921,paper,Introduction to a General Theory of Elementary Propositions,Emil L. Post,1921,https://aalok-thakkar.github.io/teaching/spring2026/toc/papers/post.pdf,yes,2026-12-23
+src-hoerl-kennard-1970,paper,Ridge Regression: Biased Estimation for Nonorthogonal Problems,"Arthur E. Hoerl, Robert W. Kennard",1970,https://www.stat.cmu.edu/technometrics/70-79/VOL-12-01/v1201055.pdf,yes,2026-12-23
+src-krogh-hertz-1991,paper,A Simple Weight Decay Can Improve Generalization,"Anders Krogh, John A. Hertz",1991,https://papers.nips.cc/paper/1991/hash/8eefcfdf5990e441f0fb6f3fad709e21-Abstract.html,yes,2026-12-23
+src-hanson-pratt-1988,paper,Comparing Biases for Minimal Network Construction with Back-Propagation,"Stephen Jose Hanson, Lorien Y. Pratt",1988,https://papers.neurips.cc/paper_files/paper/1988/file/1c9ac0159c94d8d0cbedc973445af2da-Paper.pdf,yes,2026-12-23
+src-geman-1992,paper,Neural Networks and the Bias/Variance Dilemma,"Stuart Geman, Elie Bienenstock, Rene Doursat",1992,https://www.ics.uci.edu/~smyth/courses/cs274/readings/bias_variance.pdf,yes,2026-12-23
+src-blanchard-2019,paper,Accurate Computation of the Log-Sum-Exp and Softmax Functions,"Pierre Blanchard, Desmond J. Higham, Nicholas J. Higham",2019,https://arxiv.org/pdf/1909.03469,yes,2026-12-23
+src-bridle-1990,paper,Training Stochastic Model Recognition Algorithms as Networks can Lead to Maximum Mutual Information Estimation of Parameters,John S. Bridle,1990,https://proceedings.nips.cc/paper_files/paper/1989/file/0336dcbab05b9d5ad24f4333c7658a0e-Paper.pdf,yes,2026-12-23
+src-fisher-1922,paper,On the Mathematical Foundations of Theoretical Statistics,R. A. Fisher,1922,https://lies.mat.uc.cl/wp-content/uploads/2020/12/Fisher1922.pdf,yes,2026-12-23
+src-cox-1958,paper,The Regression Analysis of Binary Sequences,D. R. Cox,1958,https://academic.oup.com/jrsssb/article/20/2/215/7027376,yes,2026-12-23
+src-white-2022,article,"A history of enterprise search 1938-2022, chapter 2: 1949-1959 The dawn of computers",Martin White,2022,https://sheffield.pressbooks.pub/eshistory1/chapter/1948-1959-the-dawn-of-computers/,yes,2026-12-23
+src-elkan-2001,paper,The Foundations of Cost-Sensitive Learning,Charles Elkan,2001,https://ijcai.org/proceedings/2001/0133.pdf,yes,2026-12-23
+src-de-moivre-1733,paper,A Method of approximating the Sum of the Terms of the Binomial (transcription by Helen M. Walker),Abraham de Moivre,1733,https://www.york.ac.uk/depts/maths/histstat/demoivre.htm,yes,2026-12-23
+src-hochreiter-1991,paper,Untersuchungen zu dynamischen neuronalen Netzen (Diplomarbeit),Josef Hochreiter,1991,https://www.bioinf.jku.at/publications/older/3804.pdf,yes,2026-12-23
+src-santurkar-2018,paper,How Does Batch Normalization Help Optimization?,"Shibani Santurkar, Dimitris Tsipras, Andrew Ilyas, Aleksander Madry",2018,https://papers.nips.cc/paper/2018/hash/905056c1ac1dad141560467e0a99e1cf-Abstract.html,yes,2026-12-23
+src-santurkar-2018-arxiv,paper,How Does Batch Normalization Help Optimization? (arXiv abstract),"Shibani Santurkar, Dimitris Tsipras, Andrew Ilyas, Aleksander Madry",2018,https://arxiv.org/abs/1805.11604,yes,2026-12-23
+src-polyak-1964,paper,Some methods of speeding up the convergence of iteration methods,B. T. Polyak,1964,https://mathnet.ru/eng/zvmmf7713,yes,2026-12-23
+src-nesterov-1983,paper,A method of solving a convex programming problem with convergence rate O(1/k^2),Yu. E. Nesterov,1983,https://mathnet.ru/eng/dan46009,yes,2026-12-23
+src-sutskever-2013,paper,On the importance of initialization and momentum in deep learning,"Ilya Sutskever, James Martens, George Dahl, Geoffrey Hinton",2013,https://www.cs.utoronto.ca/~ilya/pubs/2013/1051_2.pdf,yes,2026-12-23
+src-goyal-2017,paper,"Accurate, Large Minibatch SGD: Training ImageNet in 1 Hour","Priya Goyal, Piotr Dollár, Ross Girshick, Pieter Noordhuis, Lukasz Wesolowski, Aapo Kyrola, Andrew Tulloch, Yangqing Jia, Kaiming He",2017,https://arxiv.org/pdf/1706.02677,yes,2026-12-23
+src-sgdr-2016,paper,SGDR: Stochastic Gradient Descent with Warm Restarts,"Ilya Loshchilov, Frank Hutter",2016,https://arxiv.org/pdf/1608.03983v4,yes,2026-12-23
+src-prechelt-2012,paper,"Early Stopping - But When? (in Neural Networks: Tricks of the Trade, 2nd edition; first published 1998)",Lutz Prechelt,2012,https://link.springer.com/chapter/10.1007/978-3-642-35289-8_5,yes,2026-12-23
+src-valiant-1984,paper,A Theory of the Learnable,L. G. Valiant,1984,https://homepages.math.uic.edu/~lreyzin/papers/valiant84.pdf,yes,2026-12-23
+src-vc-1971,paper,On the Uniform Convergence of Relative Frequencies of Events to Their Probabilities,"V. N. Vapnik, A. Ya. Chervonenkis",1971,https://courses.grainger.illinois.edu/ece544na/fa2014/vapnik71.pdf,yes,2026-12-23
+src-salton-1975,paper,A Vector Space Model for Automatic Indexing,"G. Salton, A. Wong, C. S. Yang",1975,https://www.cs.umd.edu/class/fall2009/cmsc828r/PAPERS/VSM_salton-2.pdf,yes,2026-12-23
+src-fix-hodges-1951,official,Discriminatory Analysis: Nonparametric Discrimination: Consistency Properties,"Evelyn Fix, J. L. Hodges, Jr.",1951,https://apps.dtic.mil/sti/pdfs/ADA800276.pdf,yes,2026-12-23
+src-indyk-motwani-1998,paper,Approximate Nearest Neighbors: Towards Removing the Curse of Dimensionality,"Piotr Indyk, Rajeev Motwani",1998,https://www.cs.princeton.edu/courses/archive/spr05/cos598E/bib/IndykM-curse.pdf,yes,2026-12-23
+src-har-peled-2012,paper,Approximate Nearest Neighbor: Towards Removing the Curse of Dimensionality,"Sariel Har-Peled, Piotr Indyk, Rajeev Motwani",2012,https://zesty2.cs.uchicago.edu/articles/v008a014,yes,2026-12-23
+src-lloyd-1982,paper,Least Squares Quantization in PCM,Stuart P. Lloyd,1982,https://www.stat.cmu.edu/~rnugent/PCMI2016/papers/LloydKMeans.pdf,yes,2026-12-23
+src-eckart-young-1936,paper,The Approximation of One Matrix by Another of Lower Rank,"Carl Eckart, Gale Young",1936,https://www.cambridge.org/core/journals/psychometrika/article/abs/approximation-of-one-matrix-by-another-of-lower-rank/B29672E1EDD0FA1B7611D4DFAFC321B3,yes,2026-12-23
+src-eom-hotelling,article,"Hotelling, Harold",Allan R. Sampson (adapted),n.d.,"https://encyclopediaofmath.org/wiki/Hotelling,_Harold",yes,2026-12-23
+src-hinton-salakhutdinov-2006,paper,Reducing the Dimensionality of Data with Neural Networks,"G. E. Hinton, R. R. Salakhutdinov",2006,https://sites.socsci.uci.edu/~lpearl/courses/readings/HintonSalakhudinov2006_DeepBeliefScience.pdf,yes,2026-12-23
+src-hadsell-2006,paper,Dimensionality Reduction by Learning an Invariant Mapping,"Raia Hadsell, Sumit Chopra, Yann LeCun",2006,https://cs.nyu.edu/~sumit/publications/assets/cvpr06.pdf,yes,2026-12-23
+src-fienberg-raiffa-2008,article,The Early Statistical Years: 1947-1967. A Conversation with Howard Raiffa,Stephen E. Fienberg,2008,https://arxiv.org/pdf/0808.0781,yes,2026-12-23
+src-maron-1961,paper,Automatic Indexing: An Experimental Inquiry,M. E. Maron,1961,https://sci2s.ugr.es/keel/pdf/algorithm/articulo/Maron1961.pdf,yes,2026-12-23
+src-pearl-1985,paper,Bayesian Networks: A Model of Self-Activated Memory for Evidential Reasoning,Judea Pearl,1985,https://escholarship.org/content/qt0vr7830n/qt0vr7830n.pdf?t=sgpwxm,yes,2026-12-23
+src-pearl-1986,paper,"Fusion, Propagation, and Structuring in Belief Networks",Judea Pearl,1986,https://ftp.cs.ucla.edu/pub/stat_ser/r42-reprint.pdf,yes,2026-12-23
+src-zhang-poole-1994,paper,A simple approach to Bayesian network computations,"Nevin Lianwen Zhang, David Poole",1994,https://www.cs.ubc.ca/~poole/papers/canai94.pdf,yes,2026-12-23
+src-dechter-1996,paper,Bucket Elimination: A Unifying Framework for Probabilistic Inference,Rina Dechter,1996,https://mlanthology.org/uai/1996/dechter1996uai-bucket,yes,2026-12-23
+src-mcmaster-pearson-crabs,article,Karl Pearson's crab data,"MIX demonstration examples, McMaster University",,https://ms.mcmaster.ca/peter/mix/demex/excrabs.html,yes,2026-12-23
+src-dempster-1977,paper,Maximum Likelihood from Incomplete Data via the EM Algorithm,"A. P. Dempster, N. M. Laird, D. B. Rubin",1977,https://cs.brown.edu/courses/csci1820/spring-2022/resources/Dempster_Laird_Rubin_1977.pdf,yes,2026-12-23
+src-jordan-variational-1999,paper,An Introduction to Variational Methods for Graphical Models,"Michael I. Jordan, Zoubin Ghahramani, Tommi S. Jaakkola, Lawrence K. Saul",1999,https://www2.cs.arizona.edu/~pachecoj/courses/csc665-1/papers/Jordan_VIintro_1999.pdf,yes,2026-12-23
+src-rezende-2014,paper,Stochastic Backpropagation and Approximate Inference in Deep Generative Models,"Danilo Jimenez Rezende, Shakir Mohamed, Daan Wierstra",2014,https://proceedings.mlr.press/v32/rezende14.html,yes,2026-12-23

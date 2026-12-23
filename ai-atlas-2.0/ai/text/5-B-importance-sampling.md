@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:40 CST -->
+<!-- V2 · 2026-12-23 16:19 CST -->
 # B-importance-sampling · Importance sampling
 
 Layer 5 · level 2 · keep or derive: DERIVE
@@ -80,4 +80,4 @@ No single NumPy or PyTorch function: draw from q, compute the weights `p / q` as
 
 ## Referee
 
-none: cited
+`BkImportanceSampling`: on small spaces in exact fractions, the estimate against the same draws, unbiased with spread Var_q/n over 1500 seeded runs; the best q gives no error; a thin q blows up the variance; a q of 0 where f·p is not is biased; 200 tail runs against e^−10; the worked 0.0000454, 0.635, 0.000204, 0.0001 and 0.0000468.

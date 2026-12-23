@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:40 CST -->
+<!-- V2 · 2026-12-23 16:21 CST -->
 # B-markov-chain-monte-carlo · Markov chain Monte Carlo
 
 Layer 5 · level 2 · keep or derive: DERIVE
@@ -94,4 +94,4 @@ No NumPy or PyTorch function: the walk is a loop. Dedicated libraries for probab
 
 ## Referee
 
-none: cited
+`BkMarkovChainMonteCarlo`: on rings with exact fractions, the matrix and its balanced flows (a lopsided proposal breaks them); longRun within a bound from the contraction of T^2k; the walk replayed step by step with the JDK generator; weights times 1024 change nothing; shares within six long-run deviations of w / Σ w; the worked 0.4, 0.25 and seed-1 shares.

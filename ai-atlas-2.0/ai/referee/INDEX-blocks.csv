@@ -1,4 +1,4 @@
-# V19 · 2026-12-23 16:17 CST
+# V22 · 2026-12-23 16:23 CST
 block_id,class,checks,status
 B-curvature,BkCurvature,55597,ok
 B-finite-differences,BkFiniteDifferences,13275,ok
@@ -32,3 +32,6 @@ B-ridge-regression,BkRidgeRegression,26579,ok
 B-markov-chain,BkMarkovChain,8069,ok
 B-monte-carlo-estimate,BkMonteCarloEstimate,191,ok
 B-discrete-sampling,BkDiscreteSampling,606497,ok
+B-importance-sampling,BkImportanceSampling,200636,ok
+B-markov-chain-monte-carlo,BkMarkovChainMonteCarlo,3735,ok
+B-hidden-markov-model,BkHiddenMarkovModel,2375,ok

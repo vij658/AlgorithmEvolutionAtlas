@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:40 CST -->
+<!-- V2 · 2026-12-23 16:23 CST -->
 # B-hidden-markov-model · Hidden Markov models
 
 Layer 5 · level 2 · keep or derive: DERIVE
@@ -108,4 +108,4 @@ No NumPy or PyTorch function: the forward pass is a loop of matrix-vector produc
 
 ## Referee
 
-none: cited
+`BkHiddenMarkovModel`: ln P and the last belief against the exact sum over every hidden path, in fractions; bruteForce too; a pass without the predict step fails; over 2000 signals (no umbrella every third day) the plain product is exactly 0 while the class matches a 40-digit forward pass at −1544.78; the worked 0.3515, 0.8834, 5^20 paths and 500 products.

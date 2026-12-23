@@ -1,4 +1,4 @@
-<!-- V4 · 2026-12-21 23:12 CST -->
+<!-- V5 · 2026-12-22 22:14 CST -->
 # B-interval-index · Interval index
 
 Layer 3 · level 5 · lenses: rel, perf · keep or derive: KEEP
@@ -43,4 +43,4 @@ More drills: DR-083, DR-084.
 
 ## Referee
 
-D04SameOrder checks that copies applying the same operations in the same order end equal (D04). It tests the order that the conditional write gives, not the overlap test itself.
+BkIntervalIndex checks the two-neighbour test against a scan on every set of disjoint stays over 12 days and on 100,000 bookings, within 17 probes. A lookup by start day misses clashes; two requests reading together both pass without the version check. With a count above one the test never double-books but refuses stays that fit. D04SameOrder checks write order.

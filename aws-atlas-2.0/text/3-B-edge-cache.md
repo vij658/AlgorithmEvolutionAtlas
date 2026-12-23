@@ -1,4 +1,4 @@
-<!-- V6 · 2026-12-21 22:24 CST -->
+<!-- V7 · 2026-12-22 22:03 CST -->
 # B-edge-cache · Edge cache
 
 Layer 3 · level 4 · lenses: perf, cost · keep or derive: DERIVE
@@ -41,4 +41,4 @@ DR-114: round trip = 2 × 16,000 ÷ 200,000 = 0.16 s; at 1,000 km 2 × 1,000 ÷ 
 
 ## Referee
 
-Q02Distance sends packets over fibre links in an event simulation and checks that no round trip beats the distance floor (Q02).
+Q02Distance sends packets over fibre links in an event simulation and checks that no round trip beats the distance floor (Q02). BkEdgeCache plays the fresh-or-fetch rule request by request: for steady traffic the lifetime fixes the hit ratio, 95 percent and 1,000 origin requests a second in the page's case. Staleness stays below the lifetime, a drop leaves a short window, a new file name none, and a key without the language or user serves one person's answer to others.

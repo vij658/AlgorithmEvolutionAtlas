@@ -1,4 +1,4 @@
-<!-- V5 · 2026-12-21 23:00 CST -->
+<!-- V6 · 2026-12-22 22:22 CST -->
 # B-inverted-index · Inverted index
 
 Layer 3 · level 4 · lenses: perf · keep or derive: KEEP
@@ -43,4 +43,4 @@ More drills: DR-081, DR-082.
 
 ## Referee
 
-Q07FanOut checks the formula for the tail of a fan-out against a seeded simulation (Q07): a query that must hear from every shard is slow as often as that formula says.
+Q07FanOut checks the formula for the tail of a fan-out against a seeded simulation (Q07): a query that must hear from every shard is slow as often as that formula says. BkInvertedIndex checks the walk over posting lists against a scan of every document. Starting from the rare list costs about 100 times less than reading whole lists. A new document shows up only after the next refresh; a merge that clears the delete marks brings deleted documents back; splitting by word makes one shard hot.

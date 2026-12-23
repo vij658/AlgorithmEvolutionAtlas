@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:43 CST -->
+<!-- V2 · 2026-12-23 16:05 CST -->
 # B-initialisation · Weight initialisation
 
 Layer 3 · level 5 · keep or derive: KEEP
@@ -116,4 +116,4 @@ PyTorch: the functions of `torch.nn.init`.
 
 ## Referee
 
-none: cited
+`BkInitialisation`: weights stay in [−a, a] with mean 0 and variance gain / n, to six standard deviations; one layer gives E z² = gain; ReLU keeps half of a symmetric mean square, exactly; over 50 seeds each layer's measured mean square is gain / 2 times the one below, for gains 1, 2 and 4; the worked numbers.

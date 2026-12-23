@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:43 CST -->
+<!-- V2 · 2026-12-23 16:03 CST -->
 # B-backprop · Backpropagation
 
 Layer 3 · level 5 · keep or derive: KEEP
@@ -181,4 +181,4 @@ PyTorch: `loss.backward()` fills `.grad` of every tensor that asked for slopes.
 
 ## Referee
 
-none: cited
+`BkBackprop`: every slope in W, b and x against exact forward mode, one run per knob, on whole-number ReLU and straight networks; tanh networks within a derived rounding bound; the tape slopes of a one-layer network; the backward cost counted, 80400 for 784 to 100 to 10; at the XOR kink the one-sided slopes differ; the worked slopes.

@@ -1,4 +1,4 @@
-# V20 · 2026-12-23 16:02 CST
+# V25 · 2026-12-23 16:07 CST
 block_id,class,checks,status
 B-curvature,BkCurvature,55597,ok
 B-finite-differences,BkFiniteDifferences,13275,ok
@@ -32,3 +32,6 @@ B-ridge-regression,BkRidgeRegression,26579,ok
 B-activation-functions,BkActivationFunctions,1636713,ok
 B-autodiff,BkAutodiff,175096,ok
 B-mlp,BkMlp,979332,ok
+B-backprop,BkBackprop,395248,ok
+B-initialisation,BkInitialisation,3508978,ok
+B-batch-norm,BkBatchNorm,1698109,ok

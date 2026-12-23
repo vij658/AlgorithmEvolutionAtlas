@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:46 CST -->
+<!-- V2 · 2026-12-23 16:07 CST -->
 # B-batch-norm · Batch normalisation
 
 Layer 3 · level 6 · keep or derive: DERIVE
@@ -154,4 +154,4 @@ PyTorch: `torch.nn.BatchNorm1d`.
 
 ## Referee
 
-none: cited
+`BkBatchNorm`: scaled values against exact whole-number sums; γ = s and β = μ give the batch back; `backward` against the explicit Jacobian with a derived bound, its columns summing to 0; a one-row batch gives β for any input; running averages close in geometrically; test time matches the batch's own scaling; the worked 3, 3.5 and 1.604.

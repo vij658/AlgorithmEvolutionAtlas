@@ -1,4 +1,4 @@
-# V9 · 2026-12-23 15:22 CST
+# V10 · 2026-12-23 15:22 CST
 drill_id,title,givens,expr,answer,unit,tolerance,about,note
 DR-A0-001,Memory for a set of weights,params=7000000000;bytes=2,params*bytes,14000000000,bytes,1e-9,A-bytes-from-bits,seed
 DR-A0-002,Requests in flight,rate=20;seconds=3,rate*seconds,60,requests,1e-9,A-littles-law,seed
@@ -51,3 +51,13 @@ DR-P1-009,Memory of only the pairs seen,pairs=2000000;bytes=12,pairs*bytes,24000
 DR-P1-010,Weight of real counts after adding one,total=20;v=10000;k=1,total/(total+k*v),0.001996007984031936,share,1e-9,B-add-k-smoothing,a row seen twenty times
 DR-P1-011,Weight of real counts with a small addition,total=20;v=10000;k=0.01,total/(total+k*v),0.16666666666666666,share,1e-9,B-add-k-smoothing,the same row
 DR-P1-012,Cells of a full word triple table,v=10000,v*v*v,1000000000000,cells,1e-9,B-ngram-model,two words of history
+DR-L2b-001,First entry after scaling by the root mean square,a=3;b=4,a/sqrt((a*a+b*b)/2),0.848528137423857,ratio,1e-9,B-rms-norm,gain 1
+DR-L2b-002,Weights of the two maps of a feed-forward block,d=512;dff=2048,2*d*dff,2097152,weights,1e-9,B-feed-forward-block,biases left out
+DR-L2b-003,Gated hidden width of equal weight,d=512;dff=2048,2*dff/3,1365.3333333333333,units,1e-9,B-gated-feed-forward,three maps cost the same as two
+DR-L2b-004,Weights stored by eight experts,experts=8;d=512;dff=2048,experts*2*d*dff,16777216,weights,1e-9,B-mixture-of-experts,biases and gate left out
+DR-L2b-005,Weights of one transformer block,d=512;dff=2048,4*d*d+2*d*dff+dff+5*d,3150336,weights,1e-9,B-transformer-block,norms and feed-forward biases included
+DR-L2b-006,Probability of the best of three tokens,a=1;b=-1;c=0,exp(a)/(exp(a)+exp(b)+exp(c)),0.6652409557748219,probability,1e-9,B-output-head,softmax of three scores
+DR-L2b-007,Loss of a model that rates every token the same,vocab=20,ln(vocab),2.995732273553991,nats,1e-9,B-decoder-language-model,per predicted token
+DR-L2b-008,Encoder pairs for a source,n=100,n*n,10000,pairs,1e-9,B-encoder-decoder,one head in one layer
+DR-L2b-009,Weights of a decoder model,v=50000;d=512;layers=6;dff=2048,v*d+layers*(4*d*d+2*d*dff+dff+5*d)+2*d,44503040,weights,1e-9,B-parameter-count,tied output table
+DR-L2b-010,Multiply-adds of one pass over a text,n=1000;v=50000;d=512;layers=6;dff=2048,layers*(n*4*d*d+n*(n+1)*d+n*2*d*dff)+n*v*d,47549440000,multiply-adds,1e-9,B-forward-operation-count,causal attention

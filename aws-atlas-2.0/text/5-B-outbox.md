@@ -1,4 +1,4 @@
-<!-- V6 · 2026-12-22 19:16 CST -->
+<!-- V7 · 2026-12-23 05:29 CST -->
 # B-outbox · Outbox
 
 Layer 5 · level 3 · lenses: rel · keep or derive: KEEP
@@ -29,7 +29,7 @@ An order service must save the order in its database and send an "order placed" 
 
 **Fact** (AWS, dated). F442: AWS Prescriptive Guidance presents the transactional outbox as the fix for dual writes, where a service updates its database and also sends a message, and the two can disagree. The event is written to an outbox table in the same database transaction; a separate process reads committed rows, sends them to a queue and deletes them once accepted. Standard SQS delivers at least once, so consumers should be idempotent. Change data capture, such as DynamoDB Streams, can replace the outbox table.
 
-**Story** `[label: documented]` `[src: src-richardson-outbox, src-outbox-pg]`. Chris Richardson's pattern entry states the need plainly: a service must change its own database and tell a broker, both or neither, because sagas and domain events rest on it, and a distributed transaction across the two is not an option (F490). His way out is to write the message into the database in the same local transaction and let a relay send it, accepting that the relay may send twice (F491). AWS's own guidance presents the same fix for dual writes (F442).
+**Story** `[label: documented]` `[src: src-richardson-outbox, src-outbox-pg]`. Chris Richardson's pattern entry states the need plainly: a service must change its own database and tell a broker, both or neither, as when it takes part in a saga or publishes a domain event, and a distributed transaction across the two is not an option (F490). His way out is to write the message into the database in the same local transaction and let a relay send it, accepting that the relay may send twice (F491). AWS's own guidance presents the same fix for dual writes (F442).
 
 ## On AWS
 

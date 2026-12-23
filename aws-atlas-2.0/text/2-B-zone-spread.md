@@ -1,4 +1,4 @@
-<!-- V6 · 2026-12-22 22:53 CST -->
+<!-- V7 · 2026-12-23 05:29 CST -->
 # B-zone-spread · Spreading a fleet over zones
 
 Layer 2 · level 4 · lenses: rel · keep or derive: KEEP
@@ -29,7 +29,7 @@ A fleet of nine machines in one zone has the availability of that zone: when the
 
 **Fact** (AWS, dated). F001: an Availability Zone is one or more data centres with independent power, networking and connectivity inside a Region, placed up to about 100 km apart so that one flood or power loss does not reach another zone. F410: The Builders' Library article on correlated failures says redundancy only pays when failures are independent. Its example gives one server a 0.01 percent chance of failing on a day and two independent servers a 0.000001 percent chance of both failing that day; a shared cause erodes that benefit. F411: The correlated-failures article names these sources of correlation: shared power, network and cooling; common dependencies such as DNS; operator actions and tools that touch many servers; hardware from one defective batch or of one age; identical software on every server; and clients that change behaviour together.
 
-**Story** `[label: documented]` `[src: bl-10]`. Amazon's article on correlated failures says the company found Availability Zones so powerful at reducing the risk of correlated infrastructure failures that they were a core feature when EC2 went public in 2008 (F489). Its reasoning is the Logic above in numbers: redundancy pays only while failures are independent (F410). It lists the shared causes of failure (F411), and says the answer is separate zones with stacks of their own and changes that never reach two zones at once (F489).
+**Story** `[label: documented]` `[src: bl-10]`. Amazon's article on correlated failures says the company found Availability Zones so powerful at reducing the risk of correlated infrastructure failures that they were a core feature when EC2 went public in 2008 (F489). Its reasoning is the Logic above in numbers: redundancy pays only while failures are independent (F410). It lists the shared causes of failure (F411), and says the answer is separate zones with stacks of their own and deployments configured to avoid reaching two zones at once (F489).
 
 ## On AWS
 

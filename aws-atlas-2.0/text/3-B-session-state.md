@@ -1,4 +1,4 @@
-<!-- V6 · 2026-12-22 13:23 CST -->
+<!-- V7 · 2026-12-23 05:29 CST -->
 # B-session-state · Session state
 
 Layer 3 · level 4 · lenses: rel · keep or derive: DERIVE
@@ -31,7 +31,7 @@ A fleet of identical machines (B-stateless-fleet) is useful because any machine 
 
 **Fact** (AWS, dated). F434: DynamoDB's Time to Live removes an item some time after its expiry time, typically within a few days, not at the moment it passes. Until it is removed, an expired item can still appear in Scan and Query results, so the guide tells readers to filter such items out. The TTL attribute must be a number holding Unix time in seconds. The first delete uses no write capacity; deletes copied to global-table replicas do. F437: In the default ElastiCache parameter groups for Valkey and Redis OSS, maxmemory-policy is volatile-lru: when memory is full, only keys that carry a TTL are evicted, least recently used first. With noeviction, a write fails with an out-of-memory error once the node is full. Other policies, such as allkeys-lru, may evict any key.
 
-**Story** `[label: documented]` `[src: src-12factor]`. The Twelve-Factor App calls a login kept in one process's memory, with a router that sends the visitor back to it, a breach of its rules (F475). Its remedy is to keep session state in a datastore that expires entries, such as Memcached or Redis, and to assume that no process remembers the previous request (F474, F475).
+**Story** `[label: documented]` `[src: src-12factor]`. The Twelve-Factor App calls a login kept in one process's memory, with a router that sends the visitor back to it, a breach of its rules (F475). Its advice is that session state is a good candidate for a datastore that expires entries, such as Memcached or Redis, and that no process should be assumed to remember the previous request (F474, F475).
 
 ## On AWS
 

@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:46 CST -->
+<!-- V2 · 2026-12-23 16:12 CST -->
 # B-residual-connection · Residual connections
 
 Layer 3 · level 7 · keep or derive: KEEP
@@ -141,4 +141,4 @@ PyTorch has no module for it: it is written as `x + f(x)` inside the `forward` m
 
 ## Referee
 
-none: cited
+`BkResidualConnection`: the block against x plus an exact whole-number F(x); a size change is refused; F at zero gives the identity; each step's Jacobian against nudging, and the skip adds the identity; the product of (I + J) equals the exact sum over every subset of blocks; the worked chains; the plain and skip slopes of seeds 1 to 3.

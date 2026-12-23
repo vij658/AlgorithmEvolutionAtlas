@@ -1,4 +1,4 @@
-# V28 · 2026-12-23 16:10 CST
+# V30 · 2026-12-23 16:12 CST
 block_id,class,checks,status
 B-curvature,BkCurvature,55597,ok
 B-finite-differences,BkFiniteDifferences,13275,ok
@@ -37,3 +37,5 @@ B-initialisation,BkInitialisation,3508978,ok
 B-batch-norm,BkBatchNorm,1698109,ok
 B-vanishing-gradient,BkVanishingGradient,33340,ok
 B-dropout,BkDropout,758355,ok
+B-layer-norm,BkLayerNorm,2485357,ok
+B-residual-connection,BkResidualConnection,224025,ok

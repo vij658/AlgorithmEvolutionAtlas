@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:46 CST -->
+<!-- V2 · 2026-12-23 16:11 CST -->
 # B-layer-norm · Layer normalisation
 
 Layer 3 · level 7 · keep or derive: DERIVE
@@ -71,4 +71,4 @@ PyTorch: `torch.nn.LayerNorm`.
 
 ## Referee
 
-none: cited
+`BkLayerNorm`: each example's scaled features against exact whole-number sums over its own features; γ and β applied; with ε = 0 scaling by 10 or shifting changes nothing, while ε = 1 shows the difference; other examples never matter; one feature gives β; the worked 1.225, −1.225 and 0.

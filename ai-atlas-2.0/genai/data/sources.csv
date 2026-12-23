@@ -71,3 +71,42 @@ src-gao-2022,paper,Scaling Laws for Reward Model Overoptimization,"Gao, Schulman
 src-smith-winkler-2006,paper,The Optimizer's Curse: Skepticism and Postdecision Surprise in Decision Analysis,"Smith, Winkler",2006,https://ideas.repec.org/a/inm/ormnsc/v52y2006i3p311-322.html,yes,2026-12-23
 src-williams-1992,paper,Simple Statistical Gradient-Following Algorithms for Connectionist Reinforcement Learning,Williams,1992,https://mlanthology.org/mlj/1992/williams1992mlj-simple,yes,2026-12-23
 src-deepseek-2025,paper,DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning,DeepSeek-AI,2025,https://arxiv.org/pdf/2501.12948,yes,2026-12-23
+src-cobbe-2021,paper,Training Verifiers to Solve Math Word Problems,Cobbe and others,2021,https://arxiv.org/abs/2110.14168v1,yes,2026-12-23
+src-stiennon-2020,paper,Learning to summarize from human feedback,Stiennon and others,2020,https://arxiv.org/pdf/2009.01325,yes,2026-12-23
+src-kim-rush-2016,paper,Sequence-Level Knowledge Distillation,"Kim, Rush",2016,https://arxiv.org/abs/1606.07947v1,yes,2026-12-23
+src-willard-louf-2023,paper,Efficient Guided Generation for Large Language Models,"Willard, Louf",2023,https://arxiv.org/abs/2307.09702,yes,2026-12-23
+src-yu-2022,paper,Orca: A Distributed Serving System for Transformer-Based Generative Models,Yu and others,2022,https://www.usenix.org/conference/osdi22/presentation/yu,yes,2026-12-23
+src-zhong-2024,paper,DistServe: Disaggregating Prefill and Decoding for Goodput-optimized Large Language Model Serving,Zhong and others,2024,https://arxiv.org/abs/2401.09670v3,yes,2026-12-23
+src-zheng-sglang-2023,paper,SGLang: Efficient Execution of Structured Language Model Programs,Zheng and others,2023,https://arxiv.org/abs/2312.07104v2,yes,2026-12-23
+src-jacob-2017,paper,Quantization and Training of Neural Networks for Efficient Integer-Arithmetic-Only Inference,Jacob and others,2017,https://arxiv.org/abs/1712.05877v1,yes,2026-12-23
+src-beltagy-2020,paper,Longformer: The Long-Document Transformer,"Beltagy, Peters, Cohan",2020,https://arxiv.org/abs/2004.05150v2,yes,2026-12-23
+src-little-1961,paper,A Proof for the Queuing Formula L = lambda W,Little,1961,https://ideas.repec.org/a/inm/oropre/v9y1961i3p383-387.html,yes,2026-12-23
+src-amdahl-1967,paper,Validity of the single processor approach to achieving large scale computing capabilities,Amdahl,1967,https://www3.cs.stonybrook.edu/~rezaul/Spring-2019/CSE613/reading/Amdahl-1967.pdf,yes,2026-12-23
+src-williams-roofline-2009,paper,Roofline: An Insightful Visual Performance Model for Multicore Architectures,"Williams, Waterman, Patterson",2009,https://www.cs.colostate.edu/~cs475/f19/more_assignments/Labs/L10/RooflineCACM2009.pdf,yes,2026-12-23
+src-nist-binary,official,Prefixes for binary multiples,NIST,1998,https://www.physics.nist.gov/cgi-bin/cuu/Info/Units/binary.html,yes,2026-12-23
+src-shannon-1948,paper,A Mathematical Theory of Communication,Shannon,1948,https://people.csail.mit.edu/dmoshkov/courses/codes/shannon1948.pdf,yes,2026-12-23
+src-witten-1987,paper,Arithmetic Coding for Data Compression,"Witten, Neal, Cleary",1987,https://www.csd.uoc.gr/~hy474/bibliography/Witten.pdf,yes,2026-12-23
+src-deletang-2023,paper,Language Modeling Is Compression,Deletang and others,2023,https://arxiv.org/abs/2309.10668,yes,2026-12-23
+src-gage-1994,paper,A New Algorithm for Data Compression,Gage,1994,https://jacobfilipp.com/DrDobbs/articles/CUJ/1994/9402/gage/gage.htm,yes,2026-12-23
+src-kudo-2018,paper,SentencePiece: A simple and language independent subword tokenizer and detokenizer,"Kudo, Richardson",2018,https://arxiv.org/pdf/1808.06226,yes,2026-12-23
+src-tiktoken-core,official,tiktoken core.py,OpenAI,2023,https://github.com/openai/tiktoken/blob/095924e02c85617df6889698d94515f91666c7ea/tiktoken/core.py,yes,2026-12-23
+src-pope-2022,paper,Efficiently Scaling Transformer Inference,Pope and others,2022,https://arxiv.org/pdf/2211.05102,yes,2026-12-23
+src-sutskever-2014,paper,Sequence to Sequence Learning with Neural Networks,"Sutskever, Vinyals, Le",2014,https://arxiv.org/pdf/1409.3215,yes,2026-12-23
+src-sutskever-2011,paper,Generating Text with Recurrent Neural Networks,"Sutskever, Martens, Hinton",2011,https://www.cs.utoronto.ca/%7Eilya/pubs/2011/LANG-RNN.pdf,yes,2026-12-23
+src-jurafsky-martin-3,course,"Speech and Language Processing, chapter 3: N-gram Language Models","Jurafsky, Martin",2026,https://web.stanford.edu/%7Ejurafsky/slp3/3.pdf,yes,2026-12-23
+src-pytorch-amp,official,Automatic Mixed Precision examples (version 2.14 documentation),PyTorch documentation,2026,https://docs.pytorch.org/docs/2.14/notes/amp_examples.html,yes,2026-12-23
+src-pytorch-stateful,official,StatefulDataLoader tutorial (torchdata 0.9),PyTorch documentation,2024,https://meta-pytorch.org/data/0.9/stateful_dataloader_tutorial.html,yes,2026-12-23
+src-chowdhery-2022,paper,PaLM: Scaling Language Modeling with Pathways,Chowdhery and others,2022,https://arxiv.org/pdf/2204.02311,yes,2026-12-23
+src-li-2020,paper,PyTorch Distributed: Experiences on Accelerating Data Parallel Training,Li and others,2020,https://arxiv.org/abs/2006.15704v1,yes,2026-12-23
+src-xiao-2022,paper,SmoothQuant: Accurate and Efficient Post-Training Quantization for Large Language Models,Xiao and others,2022,https://arxiv.org/pdf/2211.10438,yes,2026-12-23
+src-jiang-2023,paper,Mistral 7B,Jiang and others,2023,https://arxiv.org/pdf/2310.06825,yes,2026-12-23
+src-vllm-prefix,official,Automatic Prefix Caching (version 0.8.5 documentation),vLLM documentation,2025,https://docs.vllm.ai/en/v0.8.5/design/v1/prefix_caching.html,yes,2026-12-23
+src-vllm-optimization,official,Optimization and Tuning (version 0.10.1.1 documentation),vLLM documentation,2025,https://docs.vllm.ai/en/v0.10.1.1/configuration/optimization.html,yes,2026-12-23
+src-openai-streaming,official,Streaming API responses,OpenAI documentation,2026,https://developers.openai.com/api/docs/guides/streaming-responses.md,yes,2026-12-23
+src-nvidia-metrics,official,LLM benchmarking metrics,NVIDIA documentation,2026,https://docs.nvidia.com/nim/benchmarking/llm/metrics.md,yes,2026-12-23
+src-nvidia-cost-2025,official,LLM Inference Benchmarking: How Much Does Your LLM Inference Cost?,NVIDIA developer blog,2025,https://developer.nvidia.com/blog/llm-inference-benchmarking-how-much-does-your-llm-inference-cost,yes,2026-12-23
+src-srivatsa-2024,paper,Preble: Efficient Distributed Prompt Scheduling for LLM Serving,Srivatsa and others,2024,https://arxiv.org/abs/2407.00023v1,yes,2026-12-23
+src-hf-peft-lora,official,PEFT developer guide: LoRA,Hugging Face documentation,2026,https://huggingface.co/docs/peft/developer_guides/lora,yes,2026-12-23
+src-anyscale-batching,official,How continuous batching enables 23x throughput in LLM inference,Anyscale blog,2023,https://anyscale.com/blog/continuous-batching-llm-inference,yes,2026-12-23
+src-hf-trl-sft,official,SFT Trainer (TRL documentation),Hugging Face documentation,2026,https://huggingface.co/docs/trl/sft_trainer.md,yes,2026-12-23
+src-zhang-fixup-2019,paper,Fixup Initialization: Residual Learning Without Normalization,"Zhang, Dauphin, Ma",2019,https://arxiv.org/pdf/1901.09321,yes,2026-12-23

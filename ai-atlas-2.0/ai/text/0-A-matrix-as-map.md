@@ -1,4 +1,4 @@
-<!-- V3 · 2026-12-23 14:29 CST -->
+<!-- V4 · 2026-12-23 14:30 CST -->
 # A-matrix-as-map · A matrix is a linear map
 
 Axiom · family vectors · keep or derive: KEEP
@@ -34,7 +34,7 @@ It is only multiplying and adding numbers laid out in a table.
 
 So the single matrix that does both has entry (i, j) equal to Σ_k a_ik b_kj: row i of A against column j of B. The row-by-column rule is not a habit to memorise; "first B, then A" forces it.
 
-**The other direction.** Every rule f that keeps sums and scaling is a matrix. Write x as x_1 e_1 + ... + x_n e_n, where e_j has a 1 in place j. Then f(x) = x_1 f(e_1) + ... + x_n f(e_n), so column j of the matrix is f(e_j). A shift x + b, with b not zero, is not such a rule: a matrix always sends zero to zero.
+**The other direction.** Every rule f that keeps sums and scaling is a matrix. Write x as x_1 e_1 + ... + x_n e_n, where e_j has a 1 in place j and 0 elsewhere. Then f(x) = x_1 f(e_1) + ... + x_n f(e_n), so column j of the matrix is f(e_j). A shift x + b, with b not zero, is not such a rule: a matrix always sends zero to zero.
 
 Worked: A = [[1, 1], [0, 1]] and B = [[1, 0], [1, 1]] give AB = [[2, 1], [1, 1]] but BA = [[1, 1], [1, 2]]. Order matters.
 

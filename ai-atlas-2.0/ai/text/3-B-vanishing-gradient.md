@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:43 CST -->
+<!-- V2 · 2026-12-23 16:09 CST -->
 # B-vanishing-gradient · Vanishing and exploding gradients
 
 Layer 3 · level 6 · keep or derive: DERIVE
@@ -95,4 +95,4 @@ PyTorch: the lengths of each parameter's `.grad`; `torch.nn.utils.clip_grad_norm
 
 ## Referee
 
-none: cited
+`BkVanishingGradient`: each layer's measured length against a walk back written from the Rule on the same network; doubling every weight scales delta k layers down by exactly 2^k; sigmoid chains shrink the slope at least fourfold per layer, tanh chains need not; `chain` gives the worked powers; seeds 1 to 6 give 0.001 to 0.002 with gain 1.

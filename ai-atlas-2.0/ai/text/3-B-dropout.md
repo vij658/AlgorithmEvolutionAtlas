@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:46 CST -->
+<!-- V2 · 2026-12-23 16:10 CST -->
 # B-dropout · Dropout
 
 Layer 3 · level 7 · keep or derive: DERIVE
@@ -106,4 +106,4 @@ PyTorch: `torch.nn.Dropout`; `model.train()` and `model.eval()` switch between t
 
 ## Referee
 
-none: cited
+`BkDropout`: test time changes nothing; each training output is 0 or h / (1 − p) as a replayed draw says; seeded counts match p and keep each mean at h; over all 2ⁿ masks the next sum keeps its mean exactly, which dropping without scaling breaks; the network with and without dropout; the worked numbers.

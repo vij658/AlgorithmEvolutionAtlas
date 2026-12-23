@@ -1,4 +1,4 @@
-# V25 · 2026-12-23 16:07 CST
+# V28 · 2026-12-23 16:10 CST
 block_id,class,checks,status
 B-curvature,BkCurvature,55597,ok
 B-finite-differences,BkFiniteDifferences,13275,ok
@@ -35,3 +35,5 @@ B-mlp,BkMlp,979332,ok
 B-backprop,BkBackprop,395248,ok
 B-initialisation,BkInitialisation,3508978,ok
 B-batch-norm,BkBatchNorm,1698109,ok
+B-vanishing-gradient,BkVanishingGradient,33340,ok
+B-dropout,BkDropout,758355,ok

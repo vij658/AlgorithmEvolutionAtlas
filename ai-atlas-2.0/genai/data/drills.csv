@@ -1,4 +1,4 @@
-# V11 · 2026-12-23 15:27 CST
+# V12 · 2026-12-23 15:27 CST
 drill_id,title,givens,expr,answer,unit,tolerance,about,note
 DR-A0-001,Memory for a set of weights,params=7000000000;bytes=2,params*bytes,14000000000,bytes,1e-9,A-bytes-from-bits,seed
 DR-A0-002,Requests in flight,rate=20;seconds=3,rate*seconds,60,requests,1e-9,A-littles-law,seed
@@ -64,3 +64,7 @@ DR-L2b-010,Multiply-adds of one pass over a text,n=1000;v=50000;d=512;layers=6;d
 DR-L3a-001,Loss per token over two documents,a=4;la=1;b=8;lb=3,(a*la+b*lb)/(a+b),2.3333333333333335,nats,1e-9,B-pretraining-objective,weighted by tokens
 DR-L3a-002,Padding share with one piece per window,used=20;windows=5;width=10,1-used/(windows*width),0.6,ratio,1e-9,B-document-packing,no packing
 DR-L3a-003,Similarity of two texts with one changed last word,shared=7;a=8;b=8,shared/(a+b-shared),0.7777777777777778,ratio,1e-9,B-corpus-cleaning,three-word runs
+DR-L3a-005,First Adam step of one weight,w=1;g=0.002;rate=0.001;decay=0.1,w-rate*decay*w-rate*g/(abs(g)+0.00000001),0.998900004999975,value,1e-9,B-training-step,decoupled decay
+DR-L3a-006,Joint gradient of two unequal slices,n1=3;g1=2;n2=1;g2=6,(n1*g1+n2*g2)/(n1+n2),3,value,1e-9,B-gradient-accumulation,by token count
+DR-L3a-007,Clip factor of a long gradient,limit=1;a=3;b=4;c=12,limit/sqrt(a*a+b*b+c*c),0.07692307692307693,ratio,1e-9,B-gradient-clipping,global norm
+DR-L3a-008,Steps for one spike in the second moment to halve,beta=0.999,ln(0.5)/ln(beta),692.8005491785002,steps,1e-9,B-gradient-clipping,nothing added after

@@ -1,4 +1,4 @@
-# V25 · 2026-12-23 15:50 CST
+# V26 · 2026-12-23 15:50 CST
 drill_id,title,givens,expr,answer,unit,tolerance,about,note
 DR-A0-001,Memory for a set of weights,params=7000000000;bytes=2,params*bytes,14000000000,bytes,1e-9,A-bytes-from-bits,seed
 DR-A0-002,Requests in flight,rate=20;seconds=3,rate*seconds,60,requests,1e-9,A-littles-law,seed
@@ -202,3 +202,40 @@ DR-L7a-005,Second effects from blind retries,actions=10000;lost=0.01,actions*los
 DR-L7a-006,Questions a person answers in a day,actions=500;share=0.04,actions*share,20,questions,1e-9,B-approval-gate,made-up load
 DR-L7a-007,Twenty steps that each rarely fail,p=0.99;n=20,p**n,0.8179069375972307,probability,1e-9,B-multi-step-success,independent equal steps
 DR-L7a-008,What each of twenty steps must reach,target=0.9;inv=0.05,target**inv,0.9947458259305311,probability,1e-9,B-multi-step-success,inv is 1 over 20
+DR-P3-001,Documents left after cleaning six,all=6;copies=1;scraps=1,all-copies-scraps,4,documents,1e-9,B-corpus-cleaning,"one near copy, one scrap"
+DR-P3-002,Similarity of two lines that differ in the last word,runs=9;shared=8,shared/(2*runs-shared),0.8,ratio,1e-9,B-corpus-cleaning,"eleven words, runs of three"
+DR-P3-003,Ids of four documents with end marks,a=44;b=27;c=35;d=40;marks=4,a+b+c+d+marks,150,ids,1e-9,B-document-packing,one byte per character
+DR-P3-004,Padding share of three windows of 64,ids=150;windows=3;width=64,1-ids/(windows*width),0.21875,ratio,1e-9,B-document-packing,longest first
+DR-P3-005,Items of the first of two workers,items=3;workers=2,ceil(items/workers),2,windows,1e-9,B-training-stream,every second item of the order
+DR-P3-006,Rate of the first warmup step,peak=0.05;warmup=10;t=0,peak*(t+1)/warmup,0.005,rate,1e-9,B-warmup-and-decay,step counted from zero
+DR-P3-007,Rate halfway down the cosine,peak=0.05;floor=0.005,(peak+floor)/2,0.0275,rate,1e-9,B-warmup-and-decay,step 25 of 40 after 10 of warmup
+DR-P3-008,Activation numbers of a batch of 32,B=32;layers=8;n=1024;d=512;h=8;dff=2048,B*layers*(8*n*d+h*n*n+n*dff),3758096384,numbers,1e-9,B-training-memory,attention tables stored
+DR-P3-009,Bytes of the full step for a batch of 32,P=41587712;A=3758096384;b=4,(4*P+A)*b,15697788928,bytes,1e-9,B-training-memory,everything at 32 bits
+DR-P3-010,Activation bytes with segments of two layers,B=32;n=1024;d=512;h=8;dff=2048;L=8;k=2;b=4,B*(L/k*n*d+k*(8*n*d+h*n*n+n*dff))*b,4026531840,bytes,1e-9,B-activation-recomputation,four kept inputs and one segment
+DR-P3-011,Full state of the model on one device,P=41587712;b=4,4*P*b,665403392,bytes,1e-9,B-training-memory,"weights, gradients and two averages"
+DR-P3-012,State and recomputed activations together,state=665403392;act=4026531840,state+act,4691935232,bytes,1e-9,B-activation-recomputation,still one full copy of the state
+DR-P3-013,Share of state plus recomputed activations,share=83175424;act=4026531840,share+act,4109707264,bytes,1e-9,B-sharded-optimiser-state,eight workers
+DR-P3-014,Sharded total with the token table gathered,base=4109707264;v=32000;d=512;b=4,base+v*d*b,4175243264,bytes,1e-9,B-sharded-optimiser-state,"the largest array, gathered while used"
+DR-P3-015,Largest number of the short format,low=-10;top=15,(2-2**low)*2**top,65504,value,1e-9,B-loss-scaling,11 significant bits
+DR-P3-016,The large gradient at the lower scale,g=100;S=512,g*S,51200,value,1e-9,B-loss-scaling,below the largest number
+DR-P3-017,A tiny gradient held at scale 512 and divided back,units=86;e=-24;S=512,units*2**e/S,1.0011717677116394e-08,value,1e-9,B-loss-scaling,86 steps of the smallest spacing
+DR-P3-018,A wide weight after a hundred small additions,w=1;step=0.0001;n=100,w+n*step,1.01,value,1e-9,B-mixed-precision,up to float rounding
+DR-P3-019,Numbers each of eight workers sends,P=1000000;p=8,2*P*(p-1)/p,1750000,numbers,1e-9,B-data-parallel-training,reduce and gather by parts
+DR-P3-020,Slowest stage with two stages,a=3;b=3;c=2;d=2;e=2,"max(a+b,c+d+e)",6,cost units,1e-9,B-pipeline-parallel,best cut of five layers
+DR-P3-021,Slowest stage with three stages,a=3;b=3;c=2;d=2;e=2,"max(a,b+c,d+e)",5,cost units,1e-9,B-pipeline-parallel,best cut of five layers
+DR-P3-022,Updates made by a run that skips one batch,batches=10;skipped=1,batches-skipped,9,updates,1e-9,B-divergence-recovery,"replayed updates are restored, not added"
+DR-P3-023,Best size with four times the budget,C=24000000000000000000;k=6,(C/k)**0.5,2000000000,parameters,1e-9,B-compute-budget,"equal a, b and exponents"
+DR-P3-024,Excess loss at the best split,a=200;N=1000000000;e=-0.4,2*a*N**e,0.10047545726038316,nats,1e-9,B-compute-budget,made-up curve
+DR-P3-025,Excess loss with ten times the size,a=200;N=10000000000;D=100000000;e=-0.4,a*N**e+a*D**e,0.1461914688960386,nats,1e-9,B-compute-budget,"same budget, less data"
+DR-P3-026,Multiply-adds per token and weight in training,P=41587712;passes=3,passes*(8*(1024*4*512*512+1024*(1024+1)*512+1024*2*512*2048)+1024*32000*512)/1024/P,3.3001255755546253,multiply-adds,1e-9,B-compute-budget,context 1024
+DR-P3-027,Variance after 24 unscaled branches,a=1;b=1;N=24,a+N*b,25,variance,1e-9,B-depth-scaled-initialisation,independent branches
+DR-P3-028,Variance after 24 scaled branches,a=1;b=1;N=24,a+N*b/N,2,variance,1e-9,B-depth-scaled-initialisation,each scaled by one over root 24
+DR-P3-029,Tokens in one step on eight workers,workers=8;seqs=8;n=1024,workers*seqs*n,65536,tokens,1e-9,B-data-parallel-training,global batch
+DR-P3-030,Steps to read two billion tokens once,D=2000000000;batch=65536,ceil(D/batch),30518,steps,1e-9,B-training-stream,one pass
+DR-P3-031,Activation bytes per worker in 16 bits,A=939524096;b=2,A*b,1879048192,bytes,1e-9,B-mixed-precision,8 sequences of 1024
+DR-P3-032,Peak bytes per worker of the planned step,act=1879048192;share=83175424;P=41587712,act+share+2*P+4*P,2211749888,bytes,1e-9,B-training-memory,gathered 16-bit weights and 32-bit gradient
+DR-P3-033,Multiply-adds of one training step,passes=3;seqs=64,passes*seqs*(8*(1024*4*512*512+1024*(1024+1)*512+1024*2*512*2048)+1024*32000*512),8994466824192,multiply-adds,1e-9,B-compute-budget,all workers together
+DR-P3-034,Multiply-adds of the whole run,steps=30518;per=8994466824192,steps*per,274493138540691456,multiply-adds,1e-9,B-compute-budget,one pass over the text
+DR-P3-035,Bytes of one checkpoint,P=41587712;b=4,3*P*b,499052544,bytes,1e-9,B-run-checkpointing,weights and two averages
+DR-P3-036,Share of time lost to saving and replay,c=60;tau=3219.937887599697;m=86400,c/tau+tau/(2*m),0.037267799624996496,ratio,1e-9,B-run-checkpointing,first-order estimate
+DR-P3-037,Best size the made-up curve gives this run,C=274493138540691456;k=3.3001255755546253,(C/k)**0.5,288403491.33993053,parameters,1e-9,B-compute-budget,"equal a, b and exponents"

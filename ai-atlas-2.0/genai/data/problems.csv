@@ -1,4 +1,4 @@
-# V6 · 2026-12-23 15:31 CST
+# V8 · 2026-12-23 15:50 CST
 problem_id,kind,title,prompt,layer,note
 PR-A0-001,derivation,Why a text probability is a product,Show why the probability of a sequence equals the product of each next-token probability given the earlier ones.,1,seed
 PR-A0-002,build,A bigram model that never says zero,"Count adjacent token pairs in a tiny text, smooth the counts, and print the probability of an unseen pair.",1,seed
@@ -16,3 +16,11 @@ PR-P2-003,build,Which word came first,"Show that attention alone cannot tell two
 PR-P2-004,build,Four choices inside one position,"Norm, plain, gated and expert layers: run each on a tiny vector and count the weights.",2,
 PR-P2-005,build,A whole decoder small enough to check,"Assemble a two-block decoder over five tokens and check its weight count, its loss at zero and its work.",2,
 PR-P2-006,build,Reading all of one text while writing another,Show which changes in the source and in the target can reach an output of an encoder and decoder.,2,
+PR-P3-001,build,From raw text to a stream that can be resumed,"Clean six short texts, pack the survivors into windows and deal them in a shuffled order that a second run can rebuild.",3,
+PR-P3-002,build,One update from two uneven slices,"Join the gradients of a three-token and a one-token slice, clip, schedule and update, and check the joint gradient against the whole batch.",3,
+PR-P3-003,build,Will the run start,"A step for a batch of 32 does not fit a device of 4500000000 bytes. Count it, then make it fit across eight workers.",3,
+PR-P3-004,build,The gradient that became zero,Store three gradients of very different sizes in a short format without losing the smallest or overflowing on the largest.,3,
+PR-P3-005,build,Three ways to cut one step,"Split a step by batch, inside a layer and by layers, and say what each cut moves between devices.",3,
+PR-P3-006,case,One batch wrecks the loss,"A run of ten batches meets one poisoned batch. Detect it, roll back, leave it out and show the result equals a run that never saw it.",3,
+PR-P3-007,build,Spend a budget between size and text,Fit a curve on four small runs and choose model size and token count for a fixed number of multiply-adds.,3,
+PR-P3-008,derivation,Why deep stacks start their outputs small,"Find the variance after many residual branches and the scale that keeps it fixed, then apply it to twelve blocks.",3,

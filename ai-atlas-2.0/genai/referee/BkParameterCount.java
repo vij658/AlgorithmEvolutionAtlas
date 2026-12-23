@@ -1,11 +1,11 @@
-// V1 · 2026-12-23 15:27 CST
+// V2 · 2026-12-23 15:53 CST
 import atlas.ParameterCount;
 import atlas.TransformerBlock;
 import java.util.Random;
 
 // Model: list every array of the model by its shape and add the sizes one entry at a time.
 // 1. Every small shape: formula, walk over real arrays and the list agree, so the head count does not matter.
-// 2. 4 d d + 8 d d = 12 d d at dff = 4 d.  3. Page numbers; the toy of 1856 is V 20, d 8, L 2, dff 32 (chosen here).
+// 2. 4 d d + 8 d d = 12 d d at dff = 4 d.  3. Page numbers; the toy of 1856 is V 20, d 8, L 2, dff 32 (the page toy).
 public class BkParameterCount {
     static int checks = 0;
     static final double EPS = Math.ulp(1.0);

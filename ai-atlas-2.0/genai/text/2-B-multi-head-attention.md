@@ -1,4 +1,4 @@
-<!-- V3 · 2026-12-23 15:27 CST -->
+<!-- V4 · 2026-12-23 15:53 CST -->
 # B-multi-head-attention · Several attention heads side by side
 
 Layer 2 · level 6 · keep or derive: KEEP
@@ -29,7 +29,7 @@ One head gives one set of weights, so one average per position. A verb that must
 
 ## In numbers
 
-With d = 512 and h = 8 each head is 64 wide and the four maps hold 4 × 512 × 512 = 1048576 weights (drill DR-L2a-006). A toy with two heads of width 1, one reading the first coordinate and one the second, turns the rows (1, 0), (0, 1), (1, 1) into (1, 0), (0.5, 0.7311) and (0.8446, 0.8446).
+With d = 512 and h = 8 each head is 64 wide and the four maps hold 4 × 512 × 512 = 1048576 weights (drill DR-L2a-006). A toy with two heads of width 1, one reading the first coordinate and one the second, with Wo the identity, turns the rows (1, 0), (0, 1), (1, 1) into (1, 0), (0.5, 0.7311) and (0.8446, 0.8446).
 
 ## In code
 

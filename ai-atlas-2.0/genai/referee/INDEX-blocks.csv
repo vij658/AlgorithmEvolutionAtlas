@@ -1,4 +1,4 @@
-# V44 · 2026-12-23 15:50 CST
+# V45 · 2026-12-23 15:53 CST
 block_id,class,checks,status
 B-byte-tokens,BkByteTokens,2709,ok
 B-character-tokens,BkCharacterTokens,250022,ok
@@ -29,8 +29,8 @@ B-learned-positions,BkLearnedPositions,3455,ok
 B-rotary-position,BkRotaryPosition,4660,ok
 B-grouped-query-attention,BkGroupedQueryAttention,2302,ok
 B-cross-attention,BkCrossAttention,3980,ok
-B-feed-forward-block,BkFeedForwardBlock,5687,ok
-B-gated-feed-forward,BkGatedFeedForward,6617,ok
+B-feed-forward-block,BkFeedForwardBlock,5688,ok
+B-gated-feed-forward,BkGatedFeedForward,6618,ok
 B-rms-norm,BkRmsNorm,11242,ok
 B-decoder-language-model,BkDecoderLanguageModel,849,ok
 B-encoder-decoder,BkEncoderDecoder,969,ok

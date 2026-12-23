@@ -1,4 +1,4 @@
-// V1 · 2026-12-23 15:27 CST
+// V2 · 2026-12-23 15:53 CST
 import atlas.GatedFeedForward;
 import java.util.Random;
 
@@ -71,8 +71,10 @@ public class BkGatedFeedForward {
         check(3L * 512 * 1365 == 2096640L && 2L * 512 * 2048 == 2097152L, "page weights");
         check(2 * (3L * 512 * 2048) == 3 * 2097152L, "same width costs half as much again");
         double[][] toy = GatedFeedForward.gatedFeedForward(new double[][] {{2, 0}, {2, 1}},
-                new double[][] {{1, 0}}, new double[][] {{0, 1}}, new double[][] {{1}, {0}});
-        check(toy[0][0] == 0 && Math.abs(toy[1][0] - 1.762) <= 5e-4, "page toy");
+                new double[][] {{1, 0}}, new double[][] {{0, 1}}, new double[][] {{1}, {1}});
+        for (int c = 0; c < 2; c++) {
+            check(toy[0][c] == 0 && Math.abs(toy[1][c] - 1.762) <= 5e-4, "page toy");
+        }
         System.out.println("OK B-gated-feed-forward checks=" + checks);
     }
 }

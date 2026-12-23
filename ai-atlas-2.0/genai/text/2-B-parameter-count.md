@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-23 15:28 CST -->
+<!-- V3 · 2026-12-23 15:53 CST -->
 # B-parameter-count · Counting the weights of a model
 
 Layer 2 · level 10 · keep or derive: KEEP
@@ -29,7 +29,7 @@ Before a model is built or bought one needs the memory it takes. That starts fro
 
 ## In numbers
 
-V = 50000, d = 512, L = 6 and dff = 2048 give 44503040 weights (drill DR-L2b-009), of which the table is 25600000. At 16 bits that is 89006080 bytes. On a toy model the formula and the walk over the arrays both give 1856.
+V = 50000, d = 512, L = 6 and dff = 2048 give 44503040 weights (drill DR-L2b-009), of which the table is 25600000. At 16 bits that is 89006080 bytes. On a toy model with V = 20, d = 8, L = 2 and dff = 32 the formula and the walk over the arrays both give 1856.
 
 ## In code
 
@@ -78,4 +78,4 @@ The sum of `numel` over `parameters()` of a `torch.nn.Module`.
 
 ## Referee
 
-`BkParameterCount`: formula, a walk over real arrays and a list of shapes agree on every small model; the page counts; the toy taken as V = 20, d = 8, L = 2, dff = 32.
+`BkParameterCount`: formula, a walk over real arrays and a list of shapes agree on every small model; the page counts; the page toy.

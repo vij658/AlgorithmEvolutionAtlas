@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 16:06 CST -->
+<!-- V2 · 2026-12-23 16:33 CST -->
 # B-red-teaming · Attacking your own system
 
 Layer 8 · level 15 · keep or derive: DERIVE
@@ -103,4 +103,4 @@ No NumPy or PyTorch name. On AWS: model evaluation jobs in Amazon Bedrock can sc
 
 ## Referee
 
-none: cited
+`BkRedTeaming`: the search against every input within depth, found by plain recursion; each judged once and the budget kept; grow adds each new failure once; the unseen bound against a seeded run of clean tries; the page example with all capitals, a space inside the word and a polite opening: 6 slip, 4 grow to 10, 0.030.

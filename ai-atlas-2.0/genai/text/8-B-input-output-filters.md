@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 16:06 CST -->
+<!-- V2 · 2026-12-23 16:32 CST -->
 # B-input-output-filters · Screening what goes in and out
 
 Layer 8 · level 15 · keep or derive: DERIVE
@@ -89,4 +89,4 @@ No NumPy or PyTorch name. On AWS: Amazon Bedrock Guardrails screens inputs and r
 
 ## Referee
 
-none: cited
+`BkInputOutputFilters`: the guarded system against a hand rule on 5000 seeded inputs, skipped when the input check refuses; both rates counted by hand on 2000 sets; precision against a counted population of a billion requests, falling as bad requests get rarer; the page numbers 0.087 and 0.5 and 0.5.

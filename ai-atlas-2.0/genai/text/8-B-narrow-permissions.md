@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 16:06 CST -->
+<!-- V2 · 2026-12-23 16:32 CST -->
 # B-narrow-permissions · Giving tools no more power than needed
 
 Layer 8 · level 15 · keep or derive: KEEP
@@ -75,4 +75,4 @@ No NumPy or PyTorch name. On AWS: AWS IAM policies limit what a tool's role may 
 
 ## Referee
 
-none: cited
+`BkNarrowPermissions`: every set of granted tools, allowed addresses and answer of the person, each request judged by hand; an address off the list is refused before anyone is asked; an address hidden in another argument leaks; a steered toy agent asks for the send and nothing leaves; 150 and 2 paths counted pair by pair.

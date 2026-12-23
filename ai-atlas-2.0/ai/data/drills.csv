@@ -1,4 +1,4 @@
-# V5 · 2026-12-23 15:01 CST
+# V6 · 2026-12-23 15:12 CST
 drill_id,title,givens,expr,answer,unit,tolerance,about,note
 DR-A0-001,Parameters of a linear layer from 784 inputs to 10 outputs,n=784;m=10,n*m+m,7850,parameters,0,B-linear-layer,seed row
 DR-A0-002,Multiply-adds of a 64 by 128 times 128 by 32 product,m=64;n=128;p=32,m*n*p,262144,multiply-adds,0,A-matmul-cost,seed row
@@ -46,3 +46,6 @@ DR-L1-031,Shift after the second step,w=1.175;b=0.4;eta=0.05,b-eta*2*((w*1+b-2)+
 DR-L1-032,Error after two steps of 0.05,w=1.36875;b=0.46625,((w*1+b-2)**2+(w*2+b-3)**2+(w*3+b-5)**2+(w*4+b-6)**2)/4,0.06373671875,squared error,1e-9,B-training-loop,Two steps bring the error close to the best possible 0.05.
 DR-L1-033,Largest step that still converges on these points,a=15;d=2;c=5,4/(a+d+sqrt((a-d)**2+4*c**2)),0.11975610662865495,step size,1e-9,B-training-loop,"Two over the sharpest curvature of the error; its second derivatives are a=15, d=2, c=5."
 DR-L1-034,Error after one step of 0.13 from zero,w=3.055;b=1.04,((w*1+b-2)**2+(w*2+b-3)**2+(w*3+b-5)**2+(w*4+b-6)**2)/4,25.3527875,squared error,1e-9,B-training-loop,Above the step limit: the error has gone up from 18.5.
+DR-L2a-001,Standard error of a 0.2 error rate on 150 test rows,p=0.2;n=150,sqrt(p*(1-p)/n),0.032659863237109045,error rate,1e-9,B-train-val-test,"A model whose error on new rows is 0.2, scored on 150 rows."
+DR-L2a-002,The same standard error with four times the rows,p=0.2;n=600,sqrt(p*(1-p)/n),0.016329931618554522,error rate,1e-9,B-train-val-test,Four times the rows halve the standard error.
+DR-L2a-003,Expected score when 30 of 150 test rows are copies,p=0.2;n=150;d=30,(n-d)*p/n,0.16,error rate,1e-12,B-train-val-test,Assumes the copied training rows are memorised and never missed; the other 120 rows err at 0.2.

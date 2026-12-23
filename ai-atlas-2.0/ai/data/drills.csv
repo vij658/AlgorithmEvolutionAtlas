@@ -1,4 +1,4 @@
-# V13 · 2026-12-23 15:44 CST
+# V14 · 2026-12-23 15:42 CST
 drill_id,title,givens,expr,answer,unit,tolerance,about,note
 DR-A0-001,Parameters of a linear layer from 784 inputs to 10 outputs,n=784;m=10,n*m+m,7850,parameters,0,B-linear-layer,seed row
 DR-A0-002,Multiply-adds of a 64 by 128 times 128 by 32 product,m=64;n=128;p=32,m*n*p,262144,multiply-adds,0,A-matmul-cost,seed row
@@ -163,3 +163,14 @@ DR-L3b-008,"The same knobs with the bends taken out, at (0, 0)",x=0;y=0,(x+y)-2*
 DR-L3b-009,Knobs of a network 784 to 100 to 10,a=784;h=100;c=10,a*h+h+h*c+c,79510,parameters,0,B-mlp,
 DR-L3b-010,"Multiply-adds of one forward pass, 784 to 100 to 10",a=784;h=100;c=10,a*h+h*c,79400,multiply-adds,0,B-mlp,For one input.
 DR-L3b-011,Knobs of the two-hinge XOR network,n=2;h=2;c=1,n*h+h+h*c+c,9,parameters,0,B-mlp,
+DR-L3b-012,"Backprop: slope of the loss in W1 row 2, column 1",x1=2;x2=1;t=0,"2*(max(0,x1+x2)-2*max(0,x1+x2-1)-t)*(-2)*x1",8,slope,1e-12,B-backprop,"The two-hinge XOR network at input (2, 1), target 0, loss (y - t) squared."
+DR-L3b-013,Backprop: slope of the loss in the first weight of W2,x1=2;x2=1;t=0,"2*(max(0,x1+x2)-2*max(0,x1+x2-1)-t)*max(0,x1+x2)",-6,slope,1e-12,B-backprop,delta 2(y - t) = -2 times h1 = 3.
+DR-L3b-014,"Backward multiply-adds, 784 to 100 to 10",a=784;h=100;c=10,a*h+2*h*c,80400,multiply-adds,0,B-backprop,Every W needs delta times its input; only the second layer passes a slope down.
+DR-L3b-015,"Backward cost over forward cost, 784 to 100 to 10",a=784;h=100;c=10,(a*h+2*h*c)/(a*h+h*c),1.0125944584382871,ratio,1e-12,B-backprop,
+DR-L3b-016,"Bound of the even draw, 256 inputs, gain 2",n=256;g=2,sqrt(3*g/n),0.1530931089239486,weight,1e-12,B-initialisation,"An even draw on [-a, a] has variance a squared over 3."
+DR-L3b-017,"Mean square after 20 ReLU layers, gain 1",g=1;k=20,(g/2)**k,9.5367431640625e-07,mean square,1e-12,B-initialisation,Each ReLU layer multiplies the mean square by gain over 2; inputs have mean square 1.
+DR-L3b-018,"Mean square after 20 ReLU layers, gain 4",g=4;k=20,(g/2)**k,1048576,mean square,1e-12,B-initialisation,
+DR-L3b-019,"Slope at layer 1 over slope at layer 20, ReLU, gain 1",g=1;k=9.5,(g/2)**k,0.0013810679320049757,ratio,1e-12,B-vanishing-gradient,"Nineteen steps back, each scaling the squared length by gain over 2: k is 19 over 2."
+DR-L3b-020,"Ten sigmoid layers, unit weights, at the steepest point",s=0.25;k=10,s**k,9.5367431640625e-07,ratio,1e-12,B-vanishing-gradient,The best case: every sum sits at zero.
+DR-L3b-021,Twenty layers that each scale the slope by 1.5,f=1.5;k=20,f**k,3325.256730079651,ratio,1e-12,B-vanishing-gradient,
+DR-L3b-022,"Forward passes to nudge every knob of 784 to 100 to 10",a=784;h=100;c=10,2*(a*h+h+h*c+c),159020,passes,0,B-backprop,Two passes per knob for a centred difference.

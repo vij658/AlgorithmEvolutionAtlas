@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-23 14:27 CST -->
+<!-- V3 · 2026-12-23 14:28 CST -->
 # RD2: a newcomer's read of the block pages of layers 4 and 5
 
 The reader knows ordinary arithmetic and web applications, has read the 24 axiom statements once and the Rule bullets of layers 1 to 3, and reads the 24 pages below in order. No page was changed. Quotes are at most 12 words.
@@ -17,8 +17,14 @@ text/4-B-scatter-gather.md | small
 text/4-B-unique-ids.md | small
 text/4-B-location-index.md | small
 text/5-B-queue.md | small
+text/5-B-append-only-log.md | small
+text/5-B-pub-sub.md | small
+text/5-B-idempotent-consumer.md | small
+text/5-B-dead-letter.md | small
+text/5-B-backpressure.md | small
+text/5-B-ordering-keys.md | small
 
-not read yet: 12 pages, from text/5-B-append-only-log.md on (this is a checkpoint)
+not read yet: 6 pages, from text/5-B-time-window.md on (this is a checkpoint)
 
 ## Issues
 
@@ -69,5 +75,21 @@ not read yet: 12 pages, from text/5-B-append-only-log.md on (this is a checkpoin
 | 5-B-queue | TERM | Fact | "before the SQS visibility timeout ends" | Visibility timeout, dead-letter queue, heartbeat, message group and in-flight arrive together; the reason a second consumer can take the same message rests on the first. | One clause: a received message is hidden for a set time and comes back if not deleted by then, which is how a slow consumer causes a repeat. |
 | 5-B-queue | LEAP | Rule | "the oldest has waited backlog ÷ arrival rate" | The new message's wait is tied to Q03, but the oldest's age has no reason given, and the reader cannot see why one divides by service and the other by arrivals. | Say that the backlog built up at the arrival rate, so the time it took to arrive is backlog ÷ arrival rate, and that is the oldest's age. |
 | 5-B-queue | TERM | In numbers | "proposed: backlog after the pressure's minute" | The word proposed: is not explained, and DR-020 then switches to a backlog of 3,600,000 and 2,000 workers that the page never set up. | Turn the line into a drill row, and say where DR-020's backlog comes from, for example an outage of 50 minutes at 1,200 a second. |
+| 5-B-append-only-log | CLASH | Fact | "generally rising over time for one key" | The Rule says each record gets the next position, 0, 1, 2, and every reader sees one order; the Fact gives Kinesis numbers that are only generally rising, so the reader cannot tell whether the AWS log keeps the Rule. | Add that within one shard the numbers do rise in write order, but leave gaps, so they work as positions without being 0, 1, 2. |
+| 5-B-append-only-log | TERM | Story | "Each partition of a topic is a log" | Topic is the next page's word, and there it means a fan-out to queues with no replay; here it means a set of logs that readers rewind. Offset is also new; it is the Rule's position. | Say that offset is Kafka's word for the position, and that a Kafka topic is a named group of logs, not the topic of the next page. |
+| 5-B-append-only-log | TERM | Cost | "A single log is one serial lane (one shard or partition" | Lane is a new word for the same thing as a shard or partition, and the page then uses lane alone in Breaks when. | Pick one of the three words for the page and say once that the others mean the same. |
+| 5-B-pub-sub | LEAP | The pressure | "Four calls that must all succeed at 99.9 percent each" | The comparison suggests the work becomes more available, but billing and shipping must still succeed later; only the order service's own call improves, and the page says so only in Breaks when. | Say in the pressure that the publish succeeds at 99.9 percent and the four pieces of work still each fail on their own, now off the order's path. |
+| 5-B-pub-sub | VAGUE | Referee | "counts deliveries with and without filters (25,000 against 40,000)" | Neither figure, nor the 28 of 100 reordered pairs that follow, appears on the page, so the reader cannot tell what setup they come from. | Give the Referee's setup in In numbers: how many events, how many subscribers, and what share each filter passes, so 40,000 and 25,000 can be checked. |
+| 5-B-idempotent-consumer | LEAP | Rule | "record it in the same atomic write as the effect" | The pressure's effect is charging a card, which happens at a payment service outside the consumer's store, so no single write can hold both; the Rule does not say what to do then. | Add the case: when the effect is another service's, pass the message id to that service as its request id (F104) and let it reject the repeat. |
+| 5-B-idempotent-consumer | VAGUE | Rule | "2,000 a second for one day is 172.8 million ids" | Why one day? The page never says how long the queue can redeliver, and the Fact gives 5 minutes for a FIFO queue. | Tie the window to a given: the longest time a message can stay in the queue, and say that a day is an assumed figure. |
+| 5-B-idempotent-consumer | TERM | Story | "imagines a singleton workload whose launch gets no reply" | Singleton workload is not explained, and the point of the example rests on it: there must be exactly one. | Say a job that must run on exactly one machine. |
+| 5-B-dead-letter | TERM | Fact | "to find message groups it can serve" | Message group is first explained on the page after next, under On AWS of B-ordering-keys; here the reader cannot follow why one group's backlog holds back others. | One clause: a message group is the key that a FIFO queue keeps in order, and messages of one group are handed out one at a time. |
+| 5-B-dead-letter | LEAP | Breaks when | "sends every message that arrives in its first eight minutes there" | Why eight of ten? The reader must work out that 5 tries 30 s apart span 2 minutes, which the page does not say. | Add the step: 5 tries 30 s apart take 2 minutes, so a message is set aside if it arrived more than 2 minutes before the outage ends. |
+| 5-B-backpressure | TERM | In numbers | "Age of the oldest (proposed): 50 × 3,600 ÷ 150" | The word proposed is not explained, and the same figure is stated as fact in the pressure. | Turn it into a drill row like DR-136 and DR-137, or say what proposed means. |
+| 5-B-backpressure | FLOW | Story | "put a new packet into the network only when" | The Story stops at the principle and never ties it to the Rule; the reader does not see that the sender slowing down on a signal from the network is backpressure. | Add one clause: the sender treats lost packets as the network saying full and slows down, which is the Rule's busy answer. |
+| 5-B-backpressure | MATCH | Fact | "Queues should be bounded or served newest first" | Newest first is a second cure the Rule never mentions; the reader cannot tell whether it is part of the block or a different one. | Either add a Rule bullet on serving newest first when old requests are worthless, or say the Fact names a cure outside this block. |
+| 5-B-ordering-keys | CLASH | Rule | "the busiest of 20 lanes gets about 1,270 a second" | Earlier pages plan each store at 70 percent (Q04), but here lanes are planned at their full 1,000 a second, and the step to 27 lanes is not shown. | Say whether lanes are planned at 70 percent like stores, and show the step: the lane count at which the busiest lane stays under its plan. |
+| 5-B-ordering-keys | VAGUE | Rule | "(50 a lane on average, spread about 7)" | Spread is not defined; the reader may not know that 7 is the usual gap from the mean, about the square root of 50. | Say the usual gap from 50 is about 7, the square root of 50, so the busiest of 20 lanes, 63 or 64 keys, sits about 2 such gaps above. |
+| 5-B-ordering-keys | FLOW | Story | "a topic is split into partitions and each partition is a log" | The Story never says how a message picks its partition, which is the whole block; the reader gains nothing new from it. | Add, from a source that was read, how a Kafka message picks its partition (by a key, if the paper says so), so the Story shows the block. |
 
-counts: ok 0, small 12, big 0, issues 45
+counts: ok 0, small 18, big 0, issues 61

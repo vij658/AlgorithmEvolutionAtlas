@@ -1,4 +1,4 @@
-<!-- V5 · 2026-12-23 10:07 CST -->
+<!-- V6 · 2026-12-23 14:49 CST -->
 # AR-09 · Services and cells
 
 ## How we got here
@@ -19,7 +19,7 @@ These figures are assumptions of the walk, not facts about AWS.
 
 - One bad release reaches 100 / 10 = 10 percent of the users with ten cells (DR-325), and 100 percent with one pool.
 
-The price of cells. Each cell holds 1,000,000 users: ceil(1,000,000 / 311,913) = 4 shards of 3 copies and ceil(1,000,000 / 69,120) = 15 program servers, 12 + 15 = 27 machines; ten cells are 270 (DR-348), against 244 in one fleet, 26 more, 10.7 percent (DR-349).
+The price of cells. Each cell holds 1,000,000 users: ceil(1,000,000 / 306,382) = 4 shards of 3 copies and ceil(1,000,000 / 69,120) = 15 program servers, 12 + 15 = 27 machines; ten cells are 270 (DR-348), against 244 in one fleet, 26 more, 10.7 percent (DR-349).
 
 One bad release. A bug that fails 10 percent of requests, in one cell of ten, fails 0.1 × 0.1 = 1 percent of all requests. The 99.99 percent target allows an error ratio of 0.0001 (52.56 minutes a year, 4.32 in 30 days), so the burn rate is 0.01 / 0.0001 = 100 and a 30-day budget empties in 30 / 100 = 0.3 days, 7.2 hours (DR-350). In all cells at once it is 1,000, and 43.2 minutes (DR-351).
 

@@ -1,4 +1,4 @@
-// V4 · 2026-12-23 03:04 CST
+// V5 · 2026-12-23 14:49 CST
 import java.util.*;
 
 /**
@@ -36,10 +36,11 @@ import java.util.*;
  *    and the smallest whole percent is 67 (66 gives 139.6 ms, over).
  *  - Tail. A call is slow with chance 0.01; a feed load that waits for S calls is slow with 1 - 0.99^S: 0.01, 0.0199, 0.029701,
  *    0.039404 for 1 to 4, 0.0772553 for 8, 0.1485422 for 16 (0.99^16 = 0.9227447^2 = 0.8514578). The most that keeps it at or under 2 percent: S = 2.
- *  - Feeds filled on write. A post is 200 inserts at 1 ms, 3 reactions at 4 ms, and 10 percent of 96 reads miss at 1 ms:
- *    200 + 12 + 9.6 = 221.6 ms. 207,360,000 / 664.8 = 311,913.36, so 311,913 users a shard. 10,000,000 / 311,913 = 32.06: 33 shards.
+ *  - Feeds filled on write. A post is 200 inserts at 1 ms, the post itself and 3 reactions are 4 writes at 4 ms, and 10 percent of 96 reads
+ *    miss at 1 ms: 200 + 16 + 9.6 = 225.6 ms. 207,360,000 / 676.8 = 306,382.98, so 306,382 users a shard. 10,000,000 / 306,382 = 32.64: 33
+ *    shards. Feeds of 200 entries at 40 bytes: 306,382 x 200 x 40 = 2,451,056,000 bytes, 2.45 GB, under 1 percent of the 800 GB disk.
  *    10,000,000 / 69,120 = 144.68: 145 program servers. With a standby for every shard: 145 + 66 = 211 machines; one failure in 1,000
- *    days each is 1,000 / 211 = 4.74 days between failures. 33 shards, one failover a year each: 365 / 33 = 11.06 days.
+ *    days each is 1,000 / 211 = 4.74 days between failures. 33 shards, a primary failing once in 1,000 days each: 1,000 / 33 = 30.30 days.
  *  - Cells and distance. One release to one of 10 cells reaches 100 / 10 = 10 percent. 8,000 km each way at 200 km a millisecond: 80 ms
  *    there and back, 320 ms for 4 trips one after the other.
  *  - Order. The limits, in users: disk 3,645; target 99.9 percent from 10,000; database processor 183,829; target 99.99 percent from
@@ -52,7 +53,7 @@ import java.util.*;
  *    Majorities: floor(n / 2) + 1, so 2 of 3 and 3 of 5; any two groups of that size from the same voters share one; one fewer does not
  *    (2 + 2 - 3 = 1, 3 + 3 - 5 = 1). A write to 2 and a read from 2 of 3 copies meet; 2 and 1 do not. 145 + 33 x 3 = 244 machines,
  *    1,000 / 244 = 4.10 days between failures. A 10 s lease is 10 / 3,153.6 = 0.317 percent of the 3,153.6 s a year that 99.99 percent
- *    allows. Cells: 1,000,000 users a cell need ceil(1,000,000 / 311,913) = 4 shards of 3 copies and ceil(1,000,000 / 69,120) = 15
+ *    allows. Cells: 1,000,000 users a cell need ceil(1,000,000 / 306,382) = 4 shards of 3 copies and ceil(1,000,000 / 69,120) = 15
  *    program servers, 12 + 15 = 27 machines, 270 for ten cells, 26 more than 244 (10.66 percent). A bug that fails 10 percent of requests
  *    in one cell of ten fails 1 percent of all; burn rate 0.01 / 0.0001 = 100 empties a 30-day budget (259.2 s of full outage) in 25,920 s,
  *    7.2 hours, and in all cells (burn 1,000) in 2,592 s, 43.2 minutes. A cell as up as the zone design (0.9999947152) behind a router
@@ -357,15 +358,16 @@ public class ArLadder {
         need(twoShards == 3_371_970 && twoShards == 2 * rowsUsers, "two shards hold 3,371,970 users, but " + twoShards);
 
         // ---------- AR-06: feeds filled on write ----------
-        long push = 200 * 10 + 3 * 40 + 96 * 10 * 10 / 100;
-        need(push == 2_216, "feeds filled on write cost 221.6 ms a user-day, but " + push / 10.0);
+        long push = 200 * 10 + 4 * 40 + 96 * 10 * 10 / 100;
+        need(push == 2_256, "feeds filled on write cost 225.6 ms a user-day, but " + push / 10.0);
         long perShard = mostUsers(push);
-        need(perShard == 311_913 && !fits(311_914, push), "one shard carries 311,913, but " + perShard);
+        need(perShard == 306_382 && !fits(306_383, push), "one shard carries 306,382, but " + perShard);
         int shards = smallest(10_000_000, perShard), servers = smallest(10_000_000, appUsers);
         need(shards == 33 && servers == 145, "ten million users need 33 shards and 145 program servers, but " + shards + " and " + servers);
         int machines = servers + 2 * shards;
         need(machines == 211 && Math.abs(1000.0 / machines - 4.74) < 0.01, "211 machines fail every 4.74 days, but " + machines + ", " + 1000.0 / machines);
-        need(perShard > diskUsers && perShard < rowsUsers, "the write side limits a shard before its disk does");
+        need(perShard > diskUsers && perShard < rowsUsers && perShard * 200L * 40 == 2_451_056_000L && perShard * 200L * 40 < 800_000_000_000L / 100,
+                "the write side limits a shard before its disk does, and feeds of 200 entries at 40 bytes are 2.45 GB, under 1 percent of the disk");
 
         // ---------- AR-07: guarded calls; a retry storm replayed, the one retry listed ----------
         long loadsDay = 10_000_000L * 24 * PEAK;                          // feed loads a day at the busiest rate; a second is 1 / 86,400 of it
@@ -386,7 +388,7 @@ public class ArLadder {
                 loadsSec, storm(new int[]{3}, 0), storm(new int[]{3, 3}, 0), (double) sentBudget / originals));
 
         // ---------- AR-08: agree; majorities and quorums by listing every pair of groups ----------
-        need(Math.abs(365.0 / 33 - 11.06) < 0.01, "33 shards, one failover a year each: one every 11.06 days");
+        need(Math.abs(1000.0 / 33 - 30.30) < 0.01, "33 shards, a primary failing once in 1,000 days each: one failover every 30.30 days");
         int[] voters = {2, 3, 4, 5, 6, 7}, survive = {0, 1, 1, 2, 2, 3};
         for (int i = 0; i < voters.length; i++) {
             int n = voters[i], maj = n / 2 + 1;

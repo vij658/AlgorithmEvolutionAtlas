@@ -1,4 +1,4 @@
-<!-- V4 · 2026-12-23 10:07 CST -->
+<!-- V5 · 2026-12-23 14:49 CST -->
 # AR-06 · Precompute what readers want
 
 ## How we got here
@@ -17,11 +17,11 @@ One kind of author loses. A post by someone with a million followers is a millio
 
 ## The numbers
 
-These figures are assumptions of the walk, not facts about AWS. A user's day is one post, 3 reactions and 96 reads: an insert costs a shard 1 ms, a reaction 4 ms, and one read in ten misses the cache at 1 ms.
+These figures are assumptions of the walk, not facts about AWS. A user's day is one post, 3 reactions and 96 reads: an insert costs a shard 1 ms, a write 4 ms, and one read in ten misses the cache at 1 ms.
 
-- One user-day costs a shard (200 × 1 + 3 × 4 + 0.1 × 96 × 1) / 1,000 = 0.2216 core-seconds, 221.6 ms (DR-319).
-- One shard (4 cores at 60 percent, peak 3 times the average) carries 4 × 0.6 × 86,400 / (3 × 0.2216) = 311,913.4, so 311,913 users (DR-320); the copying processor now limits it, before the rows fill the disk at 1,685,985.
-- For ten million users, ceil(10,000,000 / 311,913) = ceil(32.06) = 33 shards (DR-321).
+- One user-day costs a shard (200 × 1 + 4 × 4 + 0.1 × 96 × 1) / 1,000 = 0.2256 core-seconds, 225.6 ms (DR-319).
+- One shard (4 cores at 60 percent, peak 3 times the average) carries 4 × 0.6 × 86,400 / (3 × 0.2256) = 306,382.98, so 306,382 users (DR-320); the copying processor now limits it, before the rows fill the disk at 1,685,985 (feeds add 2.45 GB, DR-380).
+- For ten million users, ceil(10,000,000 / 306,382) = ceil(32.64) = 33 shards (DR-321).
 - Each machine fails once in 1,000 days, invented, so with 211 machines something fails every 1,000 / 211 = 4.74 days (DR-322).
 
 Machines. Program servers still carry 69,120 users each, so 10,000,000 / 69,120 = 144.7 gives 145 (DR-338); 33 shards with a standby each add 66; 145 + 66 = 211 (DR-339), with no spare for a lost zone.
@@ -44,4 +44,4 @@ D01 says that with enough parts something is always broken. At 211 machines a fa
 
 ## Referee
 
-ArLadder checks 221.6 ms a user-day, finds 311,913 by search (311,914 does not fit), then 33 shards, 145 program servers, 211 machines, one failure every 4.74 days, and that the write side limits a shard before its disk. DR-338 to DR-340 are the same sums as drills.
+ArLadder checks 225.6 ms a user-day, finds 306,382 by search (306,383 does not fit), then 33 shards, 145 program servers, 211 machines, one failure every 4.74 days, and that the write side limits a shard before its disk.

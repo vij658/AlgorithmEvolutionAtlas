@@ -1,4 +1,4 @@
-<!-- V9 · 2026-12-23 08:03 CST -->
+<!-- V10 · 2026-12-23 14:39 CST -->
 # B-dead-letter · Dead-letter queue
 
 Layer 5 · level 2 · lenses: ops, rel · keep or derive: DERIVE
@@ -28,7 +28,7 @@ One message in the queue can never succeed: its format is wrong. The consumer fa
 
 **Logic** (holds on any cloud, whatever the vendor). A line that cannot tell a bad message from a bad moment stops on every bad message. Counting tries and setting aside the repeat failures is the cheap way to tell the two apart.
 
-**Fact** (AWS, dated). F113: Amazon teams track the age of queued messages as an early warning, alarm on dead-letter queue contents, and have a consumer heartbeat or stop before the SQS visibility timeout ends, because otherwise a second consumer can process the same message in parallel. F706: The SQS Developer Guide states that a FIFO queue scans the first 120,000 messages to find message groups it can serve, so a large backlog in one group keeps later messages of other groups waiting until it clears. Its advice is a dead-letter queue, so a message that keeps failing moves aside. The guide figure is 120,000; an older article gave 20,000.
+**Fact** (AWS, dated). F113: Amazon teams watch message age for systems falling behind, alarm on dead-letter queue contents, and have a consumer heartbeat or stop before the SQS visibility timeout ends, because otherwise a second consumer can process the same message in parallel. F706: The SQS Developer Guide states that a FIFO queue scans the first 120,000 messages to find message groups it can serve, so a large backlog in one group keeps later messages of other groups waiting until it clears. Its advice is a dead-letter queue, so a message that keeps failing moves aside. The guide figure is 120,000; an older article gave 20,000.
 
 **Story** `[label: documented]` `[src: bl-17]`. Amazon's article on queue backlogs shows how one message that can never be processed hurts a whole queue: code that fails without deleting it leaves it in flight until the visibility timeout ends, and then it comes back again (F492). The remedy it describes is a limit on retries and a dead-letter queue where such messages are set aside, looked at, and reprocessed after a fix, with an alarm on anything that lands there (F492, F113).
 

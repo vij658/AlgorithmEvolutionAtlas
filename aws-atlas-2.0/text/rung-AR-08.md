@@ -1,9 +1,9 @@
-<!-- V4 · 2026-12-23 10:07 CST -->
+<!-- V5 · 2026-12-23 14:49 CST -->
 # AR-08 · Agree
 
 ## How we got here
 
-The model gives each of the 33 shards one failover a year, invented, so a leader changes somewhere every 365 / 33 = 11.06 days. A timeout never says whether the old leader is dead or only slow (D02), and if two leaders both take writes there are two histories. So the question "who leads?" must have one answer even when machines and the network misbehave.
+A shard's primary is a machine that fails once in 1,000 days (DR-322, invented), so a leader changes somewhere every 1,000 / 33 = 30.3 days. A timeout never says whether the old leader is dead or only slow (D02), and if two leaders both take writes there are two histories. So the question "who leads?" must have one answer even when machines and the network misbehave.
 
 ## The design
 
@@ -13,15 +13,15 @@ Some operations span stores. A user's handle must be unique, and it is kept in t
 
 ## The numbers
 
-These figures are assumptions of the walk, not facts about AWS. Each shard fails over once a year, invented.
+These figures are assumptions of the walk, not facts about AWS. A shard's primary fails once in 1,000 days, invented.
 
-- 33 shards give a failover every 365 / 33 = 11.06 days (DR-324).
+- 33 shards give a failover every 1,000 / 33 = 30.3 days (DR-324).
 
-Majorities. A majority of n is floor(n / 2) + 1: 2 of 3 and 3 of 5, so three voters survive one failure and five survive two. Two majorities of one group share a voter (DR-344: 2 + 2 − 3 = 1 and 3 + 3 − 5 = 1). A pair needs 2 and survives none; four voters need 3, survive one as three do, and can split 2 and 2.
+Majorities. A majority of n is floor(n / 2) + 1: 2 of 3 and 3 of 5, so three voters survive one failure and five survive two. Two majorities of one group share a voter (DR-379: 2 + 2 − 3 = 1; DR-344: 3 + 3 − 5 = 1). A pair needs 2 and survives none; four voters need 3, survive one as three do, and can split 2 and 2.
 
 The third copy. 145 program servers + 33 × 3 database copies = 244 machines (DR-345) before the small coordination group; at one failure in 1,000 days each, something fails every 1,000 / 244 = 4.10 days (DR-346), against 4.74 at AR-06.
 
-A failover costs at least one lease, 10 s here. Once a year for one shard that is 10 s of the 3,153.6 s a year that 99.99 percent allows, 0.3 percent (DR-347). The lasting price is that every write waits for a round trip to a majority.
+A failover costs at least one lease, 10 s here: 10 s of the 3,153.6 s a year that 99.99 percent allows, 0.3 percent (DR-347); a lease of 30 s uses 0.95 percent (DR-378). The lasting price is that every write waits for a round trip to a majority.
 
 No breaking point is stated: this rung adds safety, and its cost is not a user count.
 
@@ -37,4 +37,4 @@ D06 says that when two parts cannot talk, one side must refuse or answer stale. 
 
 ## Referee
 
-ArLadder checks the failover figure, 365 / 33 = 11.06 days. It lists every pair of groups to show that two majorities of 2 of 3 or 3 of 5 voters share a voter and one voter fewer does not, and that a write to 2 and a read from 2 of 3 copies meet; it re-adds 244 machines, 4.10 days and the lease share of 0.317 percent. All seven blocks have a block referee of their own; the sums of DR-344 to DR-347 are drills that the check recomputes.
+ArLadder checks the failover figure, 1,000 / 33 = 30.30 days. It lists every pair of groups to show that two majorities of 2 of 3 or 3 of 5 voters share a voter and one voter fewer does not, and that a write to 2 and a read from 2 of 3 copies meet; it re-adds 244 machines, 4.10 days and the lease share of 0.317 percent. All seven blocks have a block referee of their own; the sums of DR-344 to DR-347 and DR-379 are drills that the check recomputes.

@@ -1,4 +1,4 @@
-<!-- V9 · 2026-12-23 08:03 CST -->
+<!-- V10 · 2026-12-23 14:39 CST -->
 # B-write-policy · Write policy
 
 Layer 3 · level 4 · lenses: perf · keep or derive: DERIVE
@@ -30,7 +30,7 @@ Cache-aside says to write the store and drop the cache entry. There are other ch
 
 **Fact** (AWS, dated). F436: DAX is a write-through cache: for PutItem, UpdateItem, DeleteItem and BatchWriteItem the data goes to the DynamoDB table first and then to the DAX cluster, and the call succeeds only if both writes do. Eventually consistent reads are answered from DAX on a hit; strongly consistent reads pass through to DynamoDB and are not cached. An item stays in the item cache for 5 minutes by default.
 
-**Story** `[label: documented]` `[src: src-smith-cache-1982, src-dax-writethrough-blog-2017]`. The choice is older than AWS. Alan Jay Smith's 1982 survey of cache memories already named store-through against copy-back updating of main memory among its design questions, and headed its section on the subject write-through against copy-back (F894). AWS lays the same choice out for DynamoDB users in a June 2017 post on its Database Blog about DAX, the in-line cache: a side cache leaves the look-up, the fill and the invalidation to the application, while a cache in line takes the application's calls itself (F882). In its write-through order the table is written first and the cache second, so a failed write leaves the cache untouched; the post also names write-around and write-back, and says DAX is not a write-back cache (F883).
+**Story** `[label: documented]` `[src: src-smith-cache-1982, src-dax-writethrough-blog-2017]`. The choice is older than AWS. Alan Jay Smith's 1982 survey of cache memories already named store-through against copy-back updating of main memory among its design questions, and headed its section on the subject write-through against copy-back (F894). AWS lays the same choice out for DynamoDB users in a June 2017 post on its Database Blog about DAX, the in-line cache: a side cache leaves the look-up, the fill and the invalidation to the application, while a cache in line takes the application's calls itself (F882). In its write-through order the table is written first and the cache second, so a failed write leaves the cache untouched; the post also names write-around and write-back, and says DAX is currently not a write-back cache (F883).
 
 ## On AWS
 

@@ -1,4 +1,4 @@
-<!-- V5 · 2026-12-23 08:41 CST -->
+<!-- V6 · 2026-12-23 14:39 CST -->
 # DS-040 · Event-driven backend
 
 ## The ask
@@ -56,7 +56,7 @@ The upload server does everything inside the request: resize, tag, notify, then 
 ### Step 6 · Set aside what keeps failing
 
 **Pressure.** A corrupt photo fails every time; retried forever, it wastes handlers and hides real errors.
-**Block.** B-dead-letter: after 5 tries a message moves to a second queue with the reason kept; an alarm watches its size, and its age is read as an early warning (F113), and someone fixes the cause and sends it back.
+**Block.** B-dead-letter: after 5 tries a message moves to a second queue with the reason kept; an alarm watches what lands in it (F113), and someone fixes the cause and sends it back.
 **Cost.** A dead-letter queue nobody watches is silent loss with a polite name.
 **Next.** Nothing more of our own: each upload is independent, so no ordering or agreement is needed, and the ask names no second Region.
 

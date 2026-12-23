@@ -1,4 +1,4 @@
-<!-- V5 · 2026-12-23 10:07 CST -->
+<!-- V6 · 2026-12-23 14:49 CST -->
 # AR-07 · Survive partial failure
 
 ## How we got here
@@ -23,7 +23,7 @@ No breaking point is stated: this rung hardens the type and does not move its li
 
 ## What breaks next
 
-D02 says silence is ambiguous. A deadline that passes does not say whether the post was saved, so a retry may save it twice, and a caller may report a failure for work that was done. The same doubt hits the 33 shards: at one failover a year each, one comes every 365 / 33 = 11.06 days, and a standby that takes over while the old primary is merely slow leaves two that both take writes. D01 makes this routine, not rare. AR-08 makes the parts agree on who leads and what happened.
+D02 says silence is ambiguous. A deadline that passes does not say whether the post was saved, so a retry may save it twice, and a caller may report a failure for work that was done. The same doubt hits the 33 shards: at one failover in 1,000 days each, one comes every 1,000 / 33 = 30.3 days, and a standby that takes over while the old primary is merely slow leaves two that both take writes. D01 makes this routine, not rare. AR-08 makes the parts agree on who leads and what happened.
 
 ## Alternatives and skips
 

@@ -1,4 +1,4 @@
-<!-- V7 · 2026-12-23 03:06 CST -->
+<!-- V8 · 2026-12-23 14:49 CST -->
 # DESIGN-CH2: chapter 2, the architecture ladder
 
 Plan for the second chapter of the AWS Atlas. Written by the lead on 2026-12-22 at the owner's request. Read `DESIGN.md` first: this chapter stands on its axioms, blocks, layers and designs and changes none of them.
@@ -53,8 +53,12 @@ Every figure below is an assumption of the walk, not a fact about AWS, and not a
 | Targets | 99.9 percent a month from 10,000 DAU; 99.99 percent a year from 500,000 DAU; at most 2 percent of feed loads slow |
 | Slow calls | each call to a store is slow 1 percent of the time (Q07) |
 | Cache | 90 percent hits once a cache exists |
+| Failures | each machine fails once in 1,000 days and takes about a day to repair, which is the 99.9 percent above (invented); a shard's primary is a machine |
+| Feeds filled on write (from AR-06) | an insert into a feed costs 1 ms; a feed keeps 200 entries of about 40 bytes, 8 KB a reader (invented); a feed load is then a one-row read of 1 ms, and the post itself is still a write of 4 ms |
 
 From these: a DAU makes 100 × 3 ÷ 86,400 = 0.003472 calls a second at the peak; the application costs 1.000 core-seconds per DAU-day and the database 0.376.
+
+The zone figure enters the availability sums from AR-03, where zones first matter; AR-00 to AR-02 count machines and volumes only (with the zone factor the series of AR-01 would be 0.9967). The two 200s of the model are one number in a closed follow graph, the average accounts followed and the average followers; a what-if that changes one (DR-370, DR-372) leaves the other at 200.
 
 ## 5. The ladder: twelve rungs
 
@@ -63,19 +67,19 @@ Each row is a design. "Breaks at" is the most daily users the design carries, ro
 | Rung | Design (type) | Breaks at | Force and the number | Axioms |
 |---|---|---|---|---|
 | AR-00 | One box: the client talks to one machine that holds the program, the database and the files | 3,645 | data: 800 GB ÷ (219 + 0.4745) MB a year | Q01, M02 |
-| AR-01 | Two tiers and an object store: the database on its own machine with backups; photos in object storage; the database off the public network | 10,000 | availability: two machines in series give 0.997; 99.9 percent needs copies | Q05, D01 |
+| AR-01 | Two tiers and an object store: the database on its own machine with backups; photos in object storage; the database off the public network | 10,000 | availability: two machines and a volume in series give 0.997; 99.9 percent needs copies | Q05, D01 |
 | AR-02 | A pair behind a balancer, one zone: stateless application servers, health checks, a standby database | 183,829 | load: the database needs 0.376 core-seconds per DAU-day, 2.4 × 86,400 ÷ (0.376 × 3) = 183,829.8 | Q03, Q04, Q08 |
 | AR-03 | Copies nearby: cache, read replicas, an edge cache for media | 500,000 | availability: a pair of each tier in one zone is 0.999695, 2.67 hours a year, against 52.6 minutes allowed | Q06, M01 |
 | AR-04 | Several zones | 1,685,985 | data: rows fill the primary's 800 GB disk, and every copy holds the same rows | Q01, D04 |
 | AR-05 | Split the data: shards, a shard map, secondary indexes | 3,371,970 | load, the tail: a feed load asks every shard, so it is slow with chance 1 − 0.99^S; two shards give 1.99 percent, three 2.97 | Q07, D08 |
-| AR-06 | Precompute what readers want: a queue, workers, feeds filled on write | none from users; the force becomes failure | write cost 200 inserts a post: 311,913 DAU a shard, 33 shards and 145 program servers at 10 million, 211 machines with a standby each, one failure every 4.7 days | Q04, D07 |
+| AR-06 | Precompute what readers want: a queue, workers, feeds filled on write | none from users; the force becomes failure | write cost 200 inserts a post: 306,382 DAU a shard, 33 shards and 145 program servers at 10 million, 211 machines with a standby each, one failure every 4.7 days | Q04, D07 |
 | AR-07 | Survive partial failure: deadlines, retries with jitter, breakers, bulkheads, shedding | n/a | failure: 8 dependencies per feed load, each 1 percent slow, give 7.7 percent slow | Q07, D01, D02 |
 | AR-08 | Agree: leaders, leases, quorums, sagas, an outbox | n/a | failure: with dozens of shards a failover is routine, and two leaders must never both write | D02, D05, D06, D07 |
 | AR-09 | Services and cells: split by owner; copies of the whole stack, each serving a slice of users | n/a | change: one bad release reaches 100 percent of users, with 10 cells at most 10 | Q05, D01 |
 | AR-10 | A second Region | n/a | distance and availability: 8,000 km is 80 ms there and back at best; a Region can be lost | Q02, D06, M01 |
 | AR-11 | Run it: objectives, capacity and quotas, cost, game days | n/a | cost and change: the bill and the limits become design inputs | M05, M06 |
 
-Every figure for rungs 00 to 11 is recomputed by `referee/ArLadder.java` (268 checks, run at 03:07 on 2026-12-23) and, for rungs 00 to 11, by the drills `DR-300` to `DR-372`. Zones: with the program servers in three zones and the database pair in two, availability is 0.999995, 2.78 minutes a year, failover time not counted. Rungs 07 to 11 are triggered by counts and risks, not by users, so "breaks at" is `n/a` and the number sits in the page and its drills (8 stores: 7.73 percent slow; 33 shards: a failover every 11.06 days; 10 cells: a bad release reaches 10 percent; 8,000 km: 80 ms, four trips 320 ms).
+Every figure for rungs 00 to 11 is recomputed by `referee/ArLadder.java` (268 checks, run at 03:07 on 2026-12-23) and, for rungs 00 to 11, by the drills `DR-300` to `DR-380`. Zones: with the program servers in three zones and the database pair in two, availability is 0.999995, 2.78 minutes a year, failover time not counted. Rungs 07 to 11 are triggered by counts and risks, not by users, so "breaks at" is `n/a` and the number sits in the page and its drills (8 stores: 7.73 percent slow; 33 shards: a failover every 30.3 days; 10 cells: a bad release reaches 10 percent; 8,000 km: 80 ms, four trips 320 ms).
 
 `adds` per rung (every block is added once, by the rung where the system first needs it): rung 0 has 11 blocks, 1 has 6, 2 has 5, 3 has 7, 4 has 5, 5 has 8, 6 has 11, 7 has 6, 8 has 7, 9 has 7, 10 has 4, 11 has 3. That is 80 of the 90 blocks. The rule of need holds for all 80: every block a block needs is added on the same rung or an earlier one (tested at 09:22).
 

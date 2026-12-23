@@ -1,4 +1,4 @@
-<!-- V3 · 2026-12-23 08:52 CST -->
+<!-- V4 · 2026-12-23 14:39 CST -->
 # DS-063 · Image thumbnail service
 
 ## The ask
@@ -81,7 +81,7 @@ If the workers fail entirely, uploads still succeed and the queue holds the work
 
 ## The six lenses, one line each
 
-- Operational excellence: alarm on the age of the oldest message, not on queue length alone (message age is an early warning, F113).
+- Operational excellence: alarm on the age of the oldest message, not on queue length alone (message age quickly shows consumers are behind, F113).
 - Security: uploads go to a private store; viewers read only through the edge; workers can read originals and write thumbnails, nothing else.
 - Reliability: a failed resize retries, and a message that fails every time goes aside for a person to look at.
 - Performance efficiency: the edge answers 95 percent of views; the store sees 10,000 a second.

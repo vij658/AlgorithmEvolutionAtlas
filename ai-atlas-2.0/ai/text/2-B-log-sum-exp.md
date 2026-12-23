@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:15 CST -->
+<!-- V2 · 2026-12-23 15:37 CST -->
 # B-log-sum-exp · Log of a sum of exponentials
 
 Layer 2 · level 1 · keep or derive: DERIVE
@@ -73,4 +73,4 @@ PyTorch: `torch.logsumexp`. NumPy: `numpy.logaddexp`, for two inputs at a time.
 
 ## Referee
 
-none: cited
+`BkLogSumExp`: the class against the same sum worked in 80-digit decimals, within a bound derived from the roundings; one score comes back exactly; the answer lies between the largest score and that plus ln k; 710, 1000 and 1e308 stay finite where the plain form overflows; minus infinity and no scores; the worked 1000.6931.

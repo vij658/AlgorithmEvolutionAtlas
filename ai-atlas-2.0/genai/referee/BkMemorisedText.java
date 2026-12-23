@@ -1,4 +1,4 @@
-// V1 · 2026-12-23 16:29 CST
+// V2 · 2026-12-23 16:27 CST
 import atlas.MemorisedText;
 import java.util.Random;
 import java.util.function.Function;

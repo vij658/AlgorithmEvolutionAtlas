@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 16:06 CST -->
+<!-- V2 · 2026-12-23 16:29 CST -->
 # B-quality-monitoring · Watching quality in use
 
 Layer 8 · level 15 · keep or derive: KEEP
@@ -75,4 +75,4 @@ No NumPy or PyTorch name. On AWS: Amazon CloudWatch can hold the pass rate as a 
 
 ## Referee
 
-none: cited
+`BkQualityMonitoring`: the Wilson high end written by hand for every window up to 60 cases; more passes never raise an alarm; the alarm chance against every window up to 14 cases and an exact 60-digit sum at 200; the page numbers 0.897, 0.901, 0.027, 0.61 and 0.98.

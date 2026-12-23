@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 16:06 CST -->
+<!-- V2 · 2026-12-23 16:29 CST -->
 # B-lineage-record · Recording data, prompt and model versions
 
 Layer 8 · level 14 · keep or derive: DERIVE
@@ -101,4 +101,4 @@ Python's hashlib.sha256 computes the same hash, as a pointer. On AWS: Amazon Sag
 
 ## Referee
 
-none: cited
+`BkLineageRecord`: SHA-256 written out by hand from its definition judges the digest on 2000 inputs; every field and the release rebuilt; one changed input changes exactly its field and the release; lengths keep ("ab","c") and ("a","bc") apart; 77163 releases share a 32-bit fingerprint with chance 0.5.

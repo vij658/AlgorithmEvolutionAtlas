@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 16:06 CST -->
+<!-- V2 · 2026-12-23 16:30 CST -->
 # B-abstention · Saying that it does not know
 
 Layer 8 · level 15 · keep or derive: DERIVE
@@ -81,4 +81,4 @@ No NumPy or PyTorch name. On AWS: Amazon Bedrock Guardrails can block a reply th
 
 ## Referee
 
-none: cited
+`BkAbstention`: the choice worked in whole numbers for every p in hundredths and 40 costs; a failed claim always declines; no other bar beats w/(1+w) on 2000 seeded sets; a seeded exam gains as promised when p is calibrated and loses when it is not; the page numbers 0.8, −0.55, +0.25.

@@ -1,4 +1,6 @@
-# V1 · 2026-12-23 14:38 CST
+# V2 · 2026-12-23 14:38 CST
 axiom_id,class,checks,status
 A-bytes-from-bits,AxBytesFromBits,83291,ok
 A-traffic-floor,AxTrafficFloor,12008,ok
+A-littles-law,AxLittlesLaw,1113891,ok
+A-shared-fixed-cost,AxSharedFixedCost,69620,ok

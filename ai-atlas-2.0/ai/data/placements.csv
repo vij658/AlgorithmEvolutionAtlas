@@ -1,4 +1,4 @@
-# V13 · 2026-12-23 15:54 CST
+# V14 · 2026-12-23 16:11 CST
 problem_id,block_id
 PR-A0-001,B-activation-functions
 PR-A0-001,B-linear-layer
@@ -359,3 +359,35 @@ DR-L3a-038,B-kernel-trick
 DR-L3a-039,B-kernel-trick
 DR-L3a-040,B-kernel-trick
 DR-L3a-041,B-kernel-trick
+PR-P3-001,B-backprop
+PR-P3-001,B-autodiff
+PR-P3-001,B-mlp
+PR-P3-002,B-vanishing-gradient
+PR-P3-002,B-initialisation
+PR-P3-002,B-residual-connection
+PR-P3-002,B-activation-functions
+PR-P3-003,B-momentum
+PR-P3-003,B-adam
+PR-P3-004,B-learning-rate-schedule
+PR-P3-004,B-minibatch-sgd
+DR-P3-001,B-mlp
+DR-P3-002,B-mlp
+DR-P3-003,B-backprop
+DR-P3-004,B-autodiff
+DR-P3-005,B-backprop
+DR-P3-006,B-backprop
+DR-P3-007,B-vanishing-gradient
+DR-P3-008,B-initialisation
+DR-P3-009,B-initialisation
+DR-P3-010,B-residual-connection
+DR-P3-011,B-momentum
+DR-P3-012,B-momentum
+DR-P3-013,B-momentum
+DR-P3-014,B-momentum
+DR-P3-015,B-momentum
+DR-P3-016,B-adam
+DR-P3-017,B-learning-rate-schedule
+DR-P3-018,B-learning-rate-schedule
+DR-P3-019,B-learning-rate-schedule
+DR-P3-020,B-learning-rate-schedule
+DR-P3-021,B-learning-rate-schedule

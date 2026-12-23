@@ -1,4 +1,4 @@
-# V20 · 2026-12-23 15:54 CST
+# V21 · 2026-12-23 16:11 CST
 drill_id,title,givens,expr,answer,unit,tolerance,about,note
 DR-A0-001,Parameters of a linear layer from 784 inputs to 10 outputs,n=784;m=10,n*m+m,7850,parameters,0,B-linear-layer,seed row
 DR-A0-002,Multiply-adds of a 64 by 128 times 128 by 32 product,m=64;n=128;p=32,m*n*p,262144,multiply-adds,0,A-matmul-cost,seed row
@@ -374,3 +374,24 @@ DR-L3a-038,The same value from six features each,x1=1;x2=2;z1=3;z2=4,1+2*x1*z1+2
 DR-L3a-039,"Features up to degree 3 of 100 inputs, constant included",d=100,(d+1)*(d+2)*(d+3)/6,176851,features,0,B-kernel-trick,A kernel reads the 100 inputs instead.
 DR-L3a-040,A radial kernel between two points,x1=1;x2=2;z1=3;z2=4;g=0.5,exp(-g*((x1-z1)**2+(x2-z2)**2)),0.01831563888873418,kernel value,1e-9,B-kernel-trick,Squared distance 8.
 DR-L3a-041,Entries of the kernel table for a million rows,n=1000000,n**2,1000000000000,numbers,0,B-kernel-trick,The table grows with the square of the rows.
+DR-P3-001,"Knobs of a network of 2, 3 and 1",n=2;h=3;c=1,n*h+h+h*c+c,13,parameters,0,B-mlp,Weights plus shifts of both layers.
+DR-P3-002,"Forward multiply-adds of 784 to 128 to 10, one input",a=784;h=128;c=10,a*h+h*c,101632,multiply-adds,0,B-mlp,One per weight.
+DR-P3-003,"Backward multiply-adds of the same network, one input",a=784;h=128;c=10,a*h+2*h*c,102912,multiply-adds,0,B-backprop,Delta times input for every W; W transpose delta for the top layer only.
+DR-P3-004,Forward passes to nudge every knob of 784 to 128 to 10 both ways,a=784;h=128;c=10,2*(a*h+h+h*c+c),203540,forward passes,0,B-autodiff,Two passes per knob for a centred difference.
+DR-P3-005,"Nudging cost over backprop cost, in multiply-adds",a=784;h=128;c=10,2*(a*h+h+h*c+c)*(a*h+h*c)/((a*h+h*c)+(a*h+2*h*c)),101133.14142678348,times,1e-9,B-backprop,Backprop counted as one forward and one backward pass.
+DR-P3-006,Backprop cost in forward passes for that network,a=784;h=128;c=10,((a*h+h*c)+(a*h+2*h*c))/(a*h+h*c),2.0125944584382873,forward passes,1e-9,B-backprop,A small multiple of one forward pass.
+DR-P3-007,Slope factor through 19 sigmoid layers at their steepest,s=0.25;k=19,s**k,3.637978807091713e-12,ratio,1e-9,B-vanishing-gradient,The sigmoid slope is at most 0.25.
+DR-P3-008,Mean square after 20 ReLU layers with gain 1,g=1;k=20,(g/2)**k,9.5367431640625e-07,ratio,1e-9,B-initialisation,ReLU keeps half the signal power per layer.
+DR-P3-009,Mean square after 20 ReLU layers with gain 2,g=2;k=20,(g/2)**k,1,ratio,1e-12,B-initialisation,Gain 2 puts back the half that ReLU removes.
+DR-P3-010,Nineteen skip blocks whose inner slope is 0.25,f=0.25;k=19,(1+f)**k,69.38893903907228,ratio,1e-9,B-residual-connection,Each block passes 1 plus its own slope.
+DR-P3-011,Best plain step for curvatures 1 and 100,m=1;M=100,2/(m+M),0.019801980198019802,step size,1e-12,B-momentum,It makes the shrink equal along both ends.
+DR-P3-012,Plain steps from distance root 2 to one millionth at that step,k=100;tol=0.000001,ln(tol/sqrt(2))/ln((k-1)/(k+1)),708.0806033091724,steps,1e-9,B-momentum,The class counts 709.
+DR-P3-013,Best momentum step for curvatures 1 and 100,m=1;M=100,4/(sqrt(M)+sqrt(m))**2,0.03305785123966942,step size,1e-12,B-momentum,Pairs with the best mu.
+DR-P3-014,Best momentum mu for curvatures 1 and 100,k=100,((sqrt(k)-1)/(sqrt(k)+1))**2,0.6694214876033059,fraction,1e-12,B-momentum,The square of the shrink per step.
+DR-P3-015,Momentum steps from root 2 to one millionth by the rate alone,k=100;tol=0.000001,ln(tol/sqrt(2))/ln((sqrt(k)-1)/(sqrt(k)+1)),70.57375326092587,steps,1e-9,B-momentum,The class counts 95.
+DR-P3-016,Adam first step on a knob whose slope is 100,g=100;eta=0.1;eps=0.00000001,eta*g/(sqrt(g**2)+eps),0.09999999999,step,1e-9,B-adam,The same size as on a knob whose slope is 1.
+DR-P3-017,Slope noise variance of a batch of four rows,v=4;b=4,v/b,1,variance,0,B-learning-rate-schedule,Each row has variance 4 at the answer.
+DR-P3-018,"Settled spread with step 0.1, curvature 2, noise 1",c=2;s2=1;eta=0.1,eta*s2/(c*(2-eta*c)),0.02777777777777778,squared knob units,1e-12,B-learning-rate-schedule,The floor of the fixed step.
+DR-P3-019,"Settled spread with step 0.01, curvature 2, noise 1",c=2;s2=1;eta=0.01,eta*s2/(c*(2-eta*c)),0.0025252525252525255,squared knob units,1e-12,B-learning-rate-schedule,"Ten times smaller step, about eleven times lower floor."
+DR-P3-020,Steps to shrink the start gap a thousand times at step 0.01,c=2;eta=0.01,ln(0.001)/ln(1-eta*c),341.9222567755482,steps,1e-9,B-learning-rate-schedule,The cost of the small step.
+DR-P3-021,Steps to shrink the start gap a thousand times at step 0.1,c=2;eta=0.1,ln(0.001)/ln(1-eta*c),30.956553475548514,steps,1e-9,B-learning-rate-schedule,The big step is fast to arrive.

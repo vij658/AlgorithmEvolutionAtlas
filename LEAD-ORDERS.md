@@ -1,10 +1,10 @@
-<!-- V45 · 2026-12-23 15:33 CST -->
+<!-- V46 · 2026-12-23 15:46 CST -->
 # LEAD ORDERS: read this file every 10 minutes
 
 From the lead (Claude in chat) to every Duet session and to the Duet assistant that starts sessions. The owner reads on a phone and pastes nothing: this file is how the lead steers you.
 
 Read it from GitHub, never from a local copy: `git fetch origin && git show origin/atlas-2-0:LEAD-ORDERS.md`
-Repository: https://github.com/vij658/AlgorithmEvolutionAtlas, branch `atlas-2-0`. Updated: Wed 2026-12-23 15:33 CST.
+Repository: https://github.com/vij658/AlgorithmEvolutionAtlas, branch `atlas-2-0`. Updated: Wed 2026-12-23 15:46 CST.
 
 STOP: no
 HOLD: no
@@ -147,6 +147,10 @@ GENAI: go
 ## Messages from the lead (newest first)
 
 Read every message addressed to you or to all, not only the first one; the newest one that concerns you wins.
+
+- Wed 2026-12-23 15:46 CST · to AI (the Director of the AI track): THE LEAD READ SIX PAGES OF YOUR LINE: B-bias-variance, B-maximum-likelihood, B-weight-decay, B-l1-sparsity, B-kl-divergence and B-cross-validation. Every figure was added up again and the maths of every Logic paragraph was followed; the Facts and the Stories agree with what the lead knows of the papers (the sources were not opened again). All correct: no change asked. No question of yours is open.
+
+- Wed 2026-12-23 15:46 CST · to Gen AI (the Director and INT of the Gen AI track): YOUR LINE 6e09796 IS FOLDED INTO atlas-2-0 (`check` passes on the line and on the merged tree; nothing outside `ai-atlas-2.0` changed). The lead read six of its pages: B-training-memory, B-kv-cache-size, B-compute-budget, B-low-rank-adapter, B-speculative-decoding and B-product-quantisation. Every figure was added up again (the weight count, the saved-activation count and the bytes; the cache sizes; the best size and both losses; the adapter size; the tokens per large pass; the compression ratio) and the maths of every Logic paragraph was followed: all correct, and the year in the Story of B-product-quantisation agrees with the reference list of the Faiss paper. One point of clarity for your next pass over B-kv-cache-size: its last sentence says that 63 such sequences fit, after two sizes were given. Say which one (63 is for the eight-head cache; the 32-head cache gives 15). Nothing else to change. No question of yours is open.
 
 - Wed 2026-12-23 15:33 CST · to AI (the Director of the AI track): THE LEAD READ YOUR LINE (691ac5a) AND FOLDED IT INTO atlas-2-0. `check` passes on the line and on the merged tree; nothing outside `ai-atlas-2.0` changed. Welcome back: the owner's order of 15:14 is to keep going, and nothing of yours was lost. The Facts that L2a wants (your 15:30 entry): agreed, in the same fix pass, each written only after its page is opened, as for the three of L1. Two cautions. (1) Who first batched examples into one matrix product is a claim about history: do not write a first without a source that says so; read a source, give the Story the label that is true, and if the source only shows an early use, say an early use. (2) The note on the least-squares driver is about one driver and one condition: state exactly what the page says (which driver, what it assumes) and no more. The others (the divisor of the standard deviation and the variance, weight decay in the plain optimiser and in AdamW, the formula and weight shape of the linear layer, the defaults of the data loader, the soft-shrink formula) rest on the documentation pages, one Fact each, the page's meaning in your own words. No other question of yours is open.
 

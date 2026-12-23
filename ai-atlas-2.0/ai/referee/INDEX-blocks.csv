@@ -1,4 +1,4 @@
-# V12 · 2026-12-23 15:44 CST
+# V14 · 2026-12-23 15:48 CST
 block_id,class,checks,status
 B-curvature,BkCurvature,55597,ok
 B-finite-differences,BkFiniteDifferences,13275,ok
@@ -15,3 +15,5 @@ B-kl-divergence,BkKlDivergence,10853,ok
 B-softmax,BkSoftmax,75703,ok
 B-cross-entropy,BkCrossEntropy,40342,ok
 B-decision-threshold,BkDecisionThreshold,1604208,ok
+B-maximum-likelihood,BkMaximumLikelihood,10084,ok
+B-logistic-regression,BkLogisticRegression,65618,ok

@@ -1,7 +1,7 @@
-<!-- V3 · 2026-12-23 14:28 CST -->
+<!-- V4 · 2026-12-23 14:29 CST -->
 # RD2: a newcomer's read of the block pages of layers 4 and 5
 
-The reader knows ordinary arithmetic and web applications, has read the 24 axiom statements once and the Rule bullets of layers 1 to 3, and reads the 24 pages below in order. No page was changed. Quotes are at most 12 words.
+The reader knows ordinary arithmetic and web applications, has read the 24 axiom statements once and the Rule bullets of layers 1 to 3, and reads the 24 pages below in order. No page was changed. Quotes are at most 12 words. Pages were read as they stand on atlas-2-0 at a7b87e1 (2026-12-23 14:16 CST), after the lead's own read of 07:53; the version of each page read is in the Doubts of the run report.
 
 ## Verdicts
 
@@ -23,8 +23,12 @@ text/5-B-idempotent-consumer.md | small
 text/5-B-dead-letter.md | small
 text/5-B-backpressure.md | small
 text/5-B-ordering-keys.md | small
-
-not read yet: 6 pages, from text/5-B-time-window.md on (this is a checkpoint)
+text/5-B-time-window.md | small
+text/5-B-delayed-work.md | small
+text/5-B-outbox.md | small
+text/5-B-dependency-order.md | small
+text/5-B-change-stream.md | small
+text/5-B-running-aggregate.md | small
 
 ## Issues
 
@@ -91,5 +95,21 @@ not read yet: 6 pages, from text/5-B-time-window.md on (this is a checkpoint)
 | 5-B-ordering-keys | CLASH | Rule | "the busiest of 20 lanes gets about 1,270 a second" | Earlier pages plan each store at 70 percent (Q04), but here lanes are planned at their full 1,000 a second, and the step to 27 lanes is not shown. | Say whether lanes are planned at 70 percent like stores, and show the step: the lane count at which the busiest lane stays under its plan. |
 | 5-B-ordering-keys | VAGUE | Rule | "(50 a lane on average, spread about 7)" | Spread is not defined; the reader may not know that 7 is the usual gap from the mean, about the square root of 50. | Say the usual gap from 50 is about 7, the square root of 50, so the busiest of 20 lanes, 63 or 64 keys, sits about 2 such gaps above. |
 | 5-B-ordering-keys | FLOW | Story | "a topic is split into partitions and each partition is a log" | The Story never says how a message picks its partition, which is the whole block; the reader gains nothing new from it. | Add, from a source that was read, how a Kafka message picks its partition (by a key, if the paper says so), so the Story shows the block. |
+| 5-B-time-window | VAGUE | Rule | "the stream's best guess of how far event time has got" | Who makes the guess, and from what? The window's close rests on it, and the reader cannot picture where the watermark comes from. | Give one plain way: the newest event time seen, minus a fixed margin, so a watermark of 12:04 means events before 12:04 are thought to be in. |
+| 5-B-time-window | LEAP | Cost | "3,600 MB with five minutes" | The step from 600 MB to 3,600 MB is not shown, and the keys are new here; the pressure counted orders, not a million keys. | Show it: five minutes keeps 300 ÷ 10 = 30 more windows open, 36 in all, so 1,000,000 keys (say, one per product) × 36 × 100 bytes = 3,600 MB. |
+| 5-B-time-window | FLOW | Fact | "A CloudWatch alarm builds each data point over a period" | The Fact is about how an alarm judges recent points, not about windows over an event stream with late events; ALARM and INSUFFICIENT_DATA add words the reader does not need here. | Use a Fact about how a stream service closes windows or treats late events, or say that the alarm is a sliding window over metric points. |
+| 5-B-delayed-work | LEAP | Rule | "because two schedulers can both think it is due (D03)" | The page never said there are two schedulers; the reader expects one, and D03 is about clocks, not about two schedulers. | Say that a second scheduler is kept so that one can die, and that both can hand out the same item, which is why the consumer must cope with doing it twice. |
+| 5-B-delayed-work | MATCH | Breaks when | "Store due times in a universal time and convert" | The pressure asks for a report at 02:00 every night; in universal time that job runs at 03:00 local for part of the year, as the Referee finds, so the fix changes what was asked. | Say which to keep: store a moment in universal time, but store a local daily hour as a local rule and skip or merge the missing and doubled hour. |
+| 5-B-delayed-work | VAGUE | Cost | "the wait grows with the interval" | How late a timer fires is given only in the Referee (50 to 60 s late with a 60 s scan); the Cost names the effect with no figure. | Add the page's own figure: a scan every 60 s makes timers 50 to 60 s late at this load, about half that with a 30 s scan. |
+| 5-B-delayed-work | VAGUE | The pressure | "A machine that sleeps and remembers must never be lost" | The sentence reads as an impossible demand, since the next sentence says machines are lost; the reader must guess that the promise, not the machine, must survive. | Say: a timer that lives only in a sleeping process is lost with it, and at scale processes are lost every day. |
+| 5-B-outbox | LEAP | Rule | "publish in the order of the rows" | Rows of a table have no order by themselves; the page does not say what gives them one. | Add that each outbox row gets a rising number in the same transaction, and the relay publishes by that number. |
+| 5-B-outbox | TERM | Story | "takes part in a saga or publishes a domain event" | Saga, domain event, message broker and distributed transaction arrive in one sentence; saga is a later block. | Keep the need and drop the labels: a service must change its database and tell other services, both or neither. |
+| 5-B-dependency-order | TERM | In numbers | "proposed: run time = chain × minutes" | The word proposed: is not explained, and the line is not a drill like DR-065 and DR-066. | Turn the line into a drill row or say what proposed means. |
+| 5-B-dependency-order | TERM | Fact | "A reference through Ref, GetAtt or Sub" | Ref, GetAtt and Sub are template function names that the reader has not met; only their effect matters here. | Say it in plain words: when one resource names another in the template, the named one is made first and deleted last. |
+| 5-B-change-stream | FLOW | In numbers | "= 1,000,000 / 200 × 1 / 200 = 25 s" | The page's own case is 2,000 writes a second and a reader at 1,500, but In numbers reuses the shard-map move, and the chain of divisions is hard to read. | Add a drill for the page's own case (500 a second behind, 300,000 waiting after 10 minutes) and write DR-131 in two steps: 5,000 MB, then 25 s. |
+| 5-B-change-stream | VAGUE | Breaks when | "So does a reader slower than the writer" | So does what? The sentence before says such a reader must restart from a snapshot, but a slow reader only falls behind until the log drops changes. | Say that a reader slower than the writer falls further behind each second and so reaches the first case in time. |
+| 5-B-running-aggregate | CLASH | On AWS | "Amazon CloudWatch metrics (sums and percentiles per period)" | The Logic says percentiles cannot be kept as a running total, yet the next section offers a service that keeps them per period. | Add that a percentile per period needs the period's values or an approximation, which the service keeps, so it is not a running total in this block's sense. |
+| 5-B-running-aggregate | FLOW | Story | "Chan, Golub and LeVeque studied how to compute a variance" | Variance appears nowhere in the Rule, so the Story answers a question the page never asked. | Add a Rule bullet that a variance can be kept as count, mean and a sum of squared gaps, and that the textbook form loses digits. |
+| 5-B-running-aggregate | TERM | In numbers | "proposed: sub-counters = ceil(rate / per_key)" | The word proposed: is not explained, and the line is not a drill like DR-089 and DR-090. | Turn the line into a drill row or say what proposed means. |
 
-counts: ok 0, small 18, big 0, issues 61
+counts: ok 0, small 24, big 0, issues 77

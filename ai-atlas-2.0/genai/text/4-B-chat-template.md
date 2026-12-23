@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:35 CST -->
+<!-- V2 · 2026-12-23 15:36 CST -->
 # B-chat-template · Turning a conversation into tokens
 
 Layer 4 · level 5 · keep or derive: KEEP
@@ -73,7 +73,7 @@ public class ChatTemplate {
 
 ## On the shelf
 
-No NumPy or PyTorch name. A chat model's tokenizer library carries its own template; use that one, not a copy written by hand.
+No NumPy or PyTorch name. Use the template the model was trained with, not a copy written from memory.
 
 ## Referee
 

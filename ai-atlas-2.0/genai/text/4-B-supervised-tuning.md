@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:35 CST -->
+<!-- V2 · 2026-12-23 15:36 CST -->
 # B-supervised-tuning · Tuning on examples of good answers
 
 Layer 4 · level 12 · keep or derive: KEEP

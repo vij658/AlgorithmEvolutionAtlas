@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:35 CST -->
+<!-- V2 · 2026-12-23 15:36 CST -->
 # B-prompting · Instructions and examples in the input
 
 Layer 4 · level 6 · keep or derive: KEEP
@@ -95,7 +95,7 @@ public class Prompting {
 
 ## On the shelf
 
-No NumPy or PyTorch name. Hosted model services take the instruction and the turns as separate fields and apply the template themselves.
+No NumPy or PyTorch name.
 
 ## Referee
 

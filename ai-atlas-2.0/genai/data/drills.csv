@@ -1,4 +1,4 @@
-# V26 · 2026-12-23 15:50 CST
+# V27 · 2026-12-23 15:50 CST
 drill_id,title,givens,expr,answer,unit,tolerance,about,note
 DR-A0-001,Memory for a set of weights,params=7000000000;bytes=2,params*bytes,14000000000,bytes,1e-9,A-bytes-from-bits,seed
 DR-A0-002,Requests in flight,rate=20;seconds=3,rate*seconds,60,requests,1e-9,A-littles-law,seed
@@ -239,3 +239,11 @@ DR-P3-034,Multiply-adds of the whole run,steps=30518;per=8994466824192,steps*per
 DR-P3-035,Bytes of one checkpoint,P=41587712;b=4,3*P*b,499052544,bytes,1e-9,B-run-checkpointing,weights and two averages
 DR-P3-036,Share of time lost to saving and replay,c=60;tau=3219.937887599697;m=86400,c/tau+tau/(2*m),0.037267799624996496,ratio,1e-9,B-run-checkpointing,first-order estimate
 DR-P3-037,Best size the made-up curve gives this run,C=274493138540691456;k=3.3001255755546253,(C/k)**0.5,288403491.33993053,parameters,1e-9,B-compute-budget,"equal a, b and exponents"
+DR-L6b-001,Fused score of one passage,r1=3;r2=1;k=60,1/(k+r1)+1/(k+r2),0.032266458495966696,score,1e-9,B-hybrid-retrieval,third and first
+DR-L6b-002,Runs saved by reranking a short list,N=1000000;n=50,N/n,20000,times,1e-9,B-reranking,runs of the block
+DR-L6b-003,Ids of a prompt with two passages,ins=39;p1=24;p2=23;mark=5;q=34;marks=5,ins+(p1+mark)+(p2+mark)+q+marks,135,ids,1e-9,B-retrieval-augmented-generation,one id per byte
+DR-L6b-004,Word share of a false sentence,found=6;said=7,found/said,0.8571428571428571,share,1e-9,B-citation-grounding,passes at 0.8
+DR-L6b-005,Mean reciprocal rank of two questions,a=2;b=1,(1/a+1/b)/2,0.75,score,1e-9,B-retrieval-measures,first relevant ranks
+DR-L6b-006,Corpus size where search and long input cost the same,calls=1000;k=5;p=400;t=1;s=200;changed=50000;i=0.1,k*p+(calls*s+changed*i)/(calls*t),2205,tokens,1e-9,B-context-or-retrieval,made-up prices
+DR-L6b-007,Chunks of one changed document,S=1000;z=400;o=50,ceil((S-o)/(z-o)),3,chunks,1e-9,B-index-freshness,size and overlap in tokens
+DR-L6b-008,Results left when filtering after the top ten,k=10;seen=100;all=1000,k*seen/all,1,passages,1e-9,B-permission-filtered-retrieval,on average

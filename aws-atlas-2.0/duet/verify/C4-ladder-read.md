@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 14:12 CST -->
+<!-- V2 · 2026-12-23 14:14 CST -->
 # C4: a second reader for the skeleton of chapter 2 (report only)
 
 Seat C4, branch `duet-aws-C4-20261223-1410`. I read `DESIGN-CH2.md` sections 4 and 5 first and worked every figure below with `python3 -c` from the model's inputs, before I opened `data/rungs.csv` (limit and note), the drills `DR-300` to `DR-327` or the header of `referee/ArLadder.java`. Nothing in the repository was changed except this file.
@@ -49,3 +49,74 @@ Findings from Part 1:
 - F4 `differs`: DR-319 counts 200 feed inserts, 3 reactions and the read misses, but not the 4 ms write of the post itself, which the model's day still contains (4 writes: 1 post, 3 reactions). With it: 0.2256 core-s, 306,383 DAU a shard; 33 shards, 211 machines and 4.74 days stay as they are.
 - F5 `missing input`: section 4 gives each part's availability (99.9 percent) but no failure rate or repair time. One failure in 1,000 days (DR-322) fits 99.9 percent only if a repair takes about a day; that link is not written anywhere.
 - F6 `differs, inside the model`: DR-322 says each machine fails once in 1,000 days; DR-324 says each shard fails over once a year. A shard fails over when its primary fails, so the first rate gives about 0.37 failovers a shard-year and one somewhere every 30.3 days, not 11.06. Either number makes failover routine, so the force of AR-08 stands; the lead should pick one rate and use it in both drills.
+
+## 2. The order
+
+| step | forced by the one before? | note |
+|---|---|---|
+| AR-00 to AR-01 | no | The full disk at 3,645 forces the photos out to object storage, and the single copy forces backups. It does not force the second tier: one box with object storage carries 50,232 by processor and 1,685,985 by rows, and the split makes availability worse (0.998001 to 0.997003). The split is chosen for AR-01's target, which AR-00 does not end on. |
+| AR-01 to AR-02 | yes | The 99.9 percent target at 10,000 is missed by the series design (131 against 43.8 minutes a month); pairs in one zone give 0.999695, about 13.4 minutes a month, so copies are the forced answer. |
+| AR-02 to AR-03 | yes | The database processor ends it at 183,829; a cache with 90 percent hits moves that to 1,329,230 and replicas to 4,320,000. A bigger database machine would be an equal answer that the model rules out by fixing one machine size. |
+| AR-03 to AR-04 | yes | The 99.99 percent target at 500,000 is missed by one zone (2.67 hours against 52.6 minutes); three zones give 2.78 minutes. |
+| AR-04 to AR-05 | yes | The rows fill the primary at 1,685,985 and replicas add no room. Moving old notes to object storage, or a larger volume (the what-if drills show 2 TB carries 4,214,963), would delay the split; the model's fixed 800 GB is what makes sharding forced. |
+| AR-05 to AR-06 | yes, with an equal alternative | Three shards make 2.97 percent of feed loads slow. Filling feeds on write is one answer; hedged calls (the second try the AR-07 rung adds) are another: with one hedge a call is slow 0.0001 of the time and 8 shards give 0.08 percent. So AR-07's retry tools before AR-06 would be just as forced by the tail number alone; the write path is chosen for read cost, which the rung does not state as its force. |
+| AR-06 to AR-07 | yes | 211 machines with a failure every 4.7 days make partial failure routine. But the 8 stores per feed load that AR-07 counts are not derived from the AR-06 design, which brings a feed load back to one shard; the 8 is asserted. |
+| AR-07 to AR-08 | no | The need for one leader per shard comes from the 33 shards of AR-06, and the danger of two primaries already exists at AR-02's standby and AR-04's zone failover. Nothing in AR-07's number (slow calls) forces agreement; AR-08 could sit before AR-07. |
+| AR-08 to AR-09 | no | A bad release reaching all users is true from AR-00 on. Cells are forced by fleet size and blast radius, not by anything AR-08 ends on. |
+| AR-09 to AR-10 | no | The 8,000 km user and the lost Region are new inputs, absent from section 4 (no share of far users, no Region failure rate). The step is driven by a product decision, not by AR-09's number. |
+| AR-10 to AR-11 | yes | A second live Region doubles the machines (540 against 244 in the referee), so the bill and the per-Region quotas become design inputs. |
+
+| block | rung it is on | where I think it belongs | why |
+|---|---|---|---|
+| B-least-privilege | AR-01 | AR-09, or off the ladder | Its rule counts permissions per role to shrink a leak's reach; no number of the walk forces it, and many roles first appear when services split by owner. |
+| B-encryption-keys | AR-01 | off the ladder, or AR-09 | Its page is about wrapped keys and a lost master key; nothing in the ladder's pressures (disk, availability, load, tail) calls for it. |
+| B-autoscaling | AR-02 | AR-06 | Its page breaks on load that jumps faster than machines start; at AR-02 three program servers carry the database's limit, while at AR-06 there are 145. |
+| B-recovery-objectives | AR-04 | AR-01 | Its rule says the recovery point equals the gap between backups, and AR-01 already sets that gap with B-backup-restore. |
+| B-range-partition | AR-05 | off the ladder, or with the time features | Notes are placed by author by hash; its page breaks on keys that grow in order, a time-ordered feature the walk does not have. |
+| B-fan-out-read | AR-06 | AR-05 | Asking every followed account's store and merging is the AR-05 design itself (the feed load that asks every shard); AR-06 is where it is replaced. |
+| B-hot-key-split | AR-05 | AR-06 | Its page's pressure is a celebrity key; in the walk that first bites with fan-out on write (a 1,000,000-follower post is 5,000 times an average one). |
+| B-change-stream | AR-06 | AR-05 | B-secondary-index, added on AR-05, is fed from the change feed by its own rule. |
+| B-delayed-work | AR-06 | off the ladder | Its rule stores work with a due time; nothing in the product is due later, and the delayed retries of AR-07 use B-retry-jitter instead. |
+| B-outbox | AR-08 | AR-06 | The post saved and its event put on the queue is the two-write problem its page solves, and that pair first exists on AR-06. |
+| B-lease-fencing | AR-08 | AR-04 | Its page guards against an old leader still writing; the standby that the zone failover promotes on AR-04 is the first place two primaries can both write. |
+
+## 3. The types
+
+| type | verdict | what is wrong or unfair |
+|---|---|---|
+| AF-01 Single server | small | `instead` says two tiers once the data outgrows the disk; the ladder fixes that disk with object storage, and a second tier is not what the disk asks for. |
+| AF-02 Two-tier client and server | small | `costs` says two machines in series; the ladder's 0.997 is three parts (two machines and a volume). B-least-privilege and B-encryption-keys sit in every type, not inside this one. |
+| AF-03 Three-tier with a stateless tier | small | `pressure` says one program server is too small, but in the model it carries 69,120 and the step to this rung is forced by the availability target at 10,000. |
+| AF-04 Read-scaled | ok | |
+| AF-05 Edge-served | ok | |
+| AF-06 Multi-zone | small | `shape` says every tier runs in three zones; the ladder's figure puts the database pair in two. |
+| AF-07 Shared-nothing shards | ok | |
+| AF-08 Cell-based | ok | |
+| AF-09 Multi-Region with a standby | ok | |
+| AF-10 Multi-Region active in both | ok | |
+| AF-11 Monolith | ok | |
+| AF-12 Services | ok | |
+| AF-13 Serverless | ok | |
+| AF-14 Request and response | ok | |
+| AF-15 Queue and workers | ok | |
+| AF-16 Publish and subscribe | ok | |
+| AF-17 Log-centred | ok | |
+| AF-18 Separate read model | small | B-fan-out-read is listed inside it, but computing the feed at read time is this type's `instead`, not part of it. |
+| AF-19 Batch and stream pipelines | ok | |
+| AF-20 Leader and followers | small | `enters_at` AR-02, but at AR-02 the standby serves no reads and B-leader-election and B-lease-fencing arrive only on AR-08; the shape is complete only from AR-03 (replicas) and its safety from AR-08. |
+| AF-21 Quorum store without a leader | ok | |
+| AF-22 Consensus-replicated log | ok | |
+| AF-23 Merge-based multi-writer | small | B-versioned-store is one of its blocks and is one of the ten blocks off the ladder, though the type enters at AR-10. |
+| AF-24 Peer to peer | ok | |
+
+Missing types:
+
+1. Workflow orchestrator (flow): one coordinator runs a long multi-step process, keeps its state and drives retries and compensations, instead of services reacting to each other's events. Pressure: a business process that spans several stores and must finish or undo cleanly. First shows up at AR-08, beside the saga.
+2. Gateway and backend for frontend (topology): one front door, or one per client kind, that handles sign-in, limits and the shape of answers before calls reach the services. Pressure: many services and many kinds of client. AR-09.
+3. Sidecar and service mesh (topology): a proxy beside every service instance applies timeouts, retries, encryption and signals the same way everywhere. Pressure: dozens of services each re-implementing the AR-07 tools. AR-09.
+4. Pooled or siloed tenancy (split): tenants share one stack, or each gets its own, or a mix. Pressure: isolation, per-tenant cost and noisy neighbours. AR-09, beside B-tenant-isolation (cells cover only part of it).
+5. Purpose-built stores (state): each access pattern gets its own kind of store (search index, key-value, graph, time series), fed from the system of record. Pressure: search, trending and nearby, the features the ten off-ladder blocks serve. None on the ladder; the branches of phase 2.
+6. Stateful partitioned actors (state): each entity is owned by one live process that holds its state in memory and is moved on failure. Pressure: chatty per-entity state, such as live sessions or counters, where a store round trip per change is too slow. None.
+7. Offline-first client sync (state): the device holds a copy and works without the network, and changes merge on reconnect. Pressure: a notes product used on phones with poor signal. AR-10 at the earliest (it reuses B-conflict-resolution), or none.
+
+counts: figures 27 agree, 3 differ, 1 cannot tell; steps 7 forced, 4 not; blocks 11 flagged; types ok 17, small 7, big 0; missing 7

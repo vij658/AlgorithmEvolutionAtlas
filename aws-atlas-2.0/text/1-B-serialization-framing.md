@@ -1,4 +1,4 @@
-<!-- V4 · 2026-12-21 23:00 CST -->
+<!-- V5 · 2026-12-23 00:34 CST -->
 # B-serialization-framing · Serialization and framing
 
 Layer 1 · level 2 · lenses: perf, rel · keep or derive: KEEP
@@ -43,4 +43,4 @@ More drills: DR-051, DR-052.
 
 ## Referee
 
-D02Silence lists every way a request and its reply can be lost, slowed or duplicated; it backs the pressure above, not the framing rule itself.
+D02Silence lists every way a request and its reply can be lost, slowed or duplicated; it backs the pressure above, not the framing rule itself. BkSerializationFraming frames seeded bodies and records, reads them back from random chunks and from every way of cutting a short stream, checks the largest body each header width allows, replays DR-051 and DR-052, and shows that an unescaped marker breaks exactly the bodies that hold it.

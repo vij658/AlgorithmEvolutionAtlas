@@ -1,4 +1,4 @@
-<!-- V5 · 2026-12-21 23:00 CST -->
+<!-- V6 · 2026-12-23 00:39 CST -->
 # B-content-dedup · Content-addressed storage
 
 Layer 1 · level 2 · lenses: cost, perf · keep or derive: KEEP
@@ -44,4 +44,4 @@ More drills: DR-079, DR-080.
 
 ## Referee
 
-D08Hashing checks that a hash spreads keys almost evenly over buckets and that one hot key stays in one bucket (D08). It does not test chunking or collisions of content hashes.
+D08Hashing checks that a hash spreads keys almost evenly over buckets and that one hot key stays in one bucket (D08). BkContentDedup builds a chunk store and checks exact rebuilds, shared storage, counted deletes, content-defined against fixed chunk edges, a weak one-byte hash, the savings formula and the collision odds.

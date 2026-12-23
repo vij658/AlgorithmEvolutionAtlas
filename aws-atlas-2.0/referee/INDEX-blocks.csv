@@ -1,4 +1,4 @@
-# V55 · 2026-12-23 00:21 CST
+# V56 · 2026-12-23 00:42 CST
 block_id,class,checks,status
 B-eviction-ttl,BkEvictionTtl,21,ok
 B-consistent-hashing,BkConsistentHashing,1977470,ok
@@ -87,3 +87,6 @@ B-block-storage,BkBlockStorage,31,ok
 B-object-storage,BkObjectStorage,13,ok
 B-record-store,BkRecordStore,10,ok
 B-identity-permission,BkIdentityPermission,8,ok
+B-metered-bill,BkMeteredBill,9,ok
+B-serialization-framing,BkSerializationFraming,10,ok
+B-content-dedup,BkContentDedup,11,ok

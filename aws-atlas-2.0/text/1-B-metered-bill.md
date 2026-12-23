@@ -1,4 +1,4 @@
-<!-- V6 · 2026-12-21 22:09 CST -->
+<!-- V7 · 2026-12-23 00:28 CST -->
 # B-metered-bill · The bill as a function of the design
 
 Layer 1 · level 1 · lenses: cost · keep or derive: DERIVE
@@ -24,7 +24,7 @@ Owning a data centre means buying machines once and paying little for each extra
 
 ## Logic, Fact and Story
 
-**Logic** (holds on any cloud, whatever the vendor). A total that is a sum of price times quantity is linear in each quantity. Halving the biggest quantity helps more than halving a small one, so the first job is to find the biggest line.
+**Logic** (holds on any cloud, whatever the vendor). A total that is a sum of price times quantity is linear in each quantity. Halving the quantity behind the biggest line helps more than halving one behind a small line, so the first job is to find the biggest line.
 
 **Fact** (AWS, dated). F018: AWS prices each service on its own and on demand, so a customer pays only for what is used and pays nothing for resources that are not running. F019: The pricing whitepaper names three basic drivers of AWS cost: compute, storage and outbound data transfer. In most cases inbound transfer and transfer between AWS services in the same Region cost nothing, with exceptions to check. Prices are the kind of fact that goes stale fastest, so this page keeps none and the prices above are invented. F710: AWS describes On-Demand EC2 as pay as you go: no long commitment and nothing up front, start and stop at will. Its decision guide says billing can be as fine as per second for Linux, RHEL and Windows, and its comparison table lists a 60-second minimum.
 
@@ -40,4 +40,4 @@ DR-016: 0.10 × 730 × 12 = 876 dollars. DR-017: 0.09 × 5 × 1,000 × 30 = 13,5
 
 ## Referee
 
-Q01Units counts one seeded event log three ways (per-second buckets, per-hour buckets, size times count) and checks that the totals agree exactly (Q01). The page also rests on M06, which has no checker class.
+Q01Units counts one seeded event log three ways (per-second buckets, per-hour buckets, size times count) and checks that the totals agree exactly (Q01). BkMeteredBill replays DR-016 and DR-017 (whose checker M06 has no class) one metered event at a time, bills four designs on the same prices with a different largest line each, finds where transfer overtakes machines, and tries every order of seven lines: integer totals never change, floating-point totals do.

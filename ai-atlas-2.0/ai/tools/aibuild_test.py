@@ -1,4 +1,4 @@
-# V2 · 2026-12-23 14:21 CST
+# V3 · 2026-12-23 14:34 CST
 """aibuild_test.py: the tests of the reading edition (METHOD section 9, job card E1). Run them with
 
   python3 -I tools/aibuild.py test         (or: python3 -I tools/aibuild_test.py)
@@ -377,7 +377,13 @@ var tg=document.getElementById(id);R.tocOpens=!!(tg&&tg.open);R.tocTarget=id}els
 R.copyButtons=document.querySelectorAll("button.cp").length;R.codeBoxes=document.querySelectorAll(".cd").length;
 R.openAxiomCode=document.querySelectorAll("article.ax .cd.open").length;
 }catch(err){R.harness=String(err)}R.errors=window.__e1.errors;
-var p=document.createElement("pre");p.id="e1-result";p.textContent="E1RESULT"+JSON.stringify(R)+"E1END";document.body.appendChild(p)});</script>'''
+window.parent.postMessage("E1RESULT"+JSON.stringify(R)+"E1END","*")});</script>'''
+
+# Headless Chrome makes no window narrower than 500 pixels, so the phone is a frame of the phone's width inside a page.
+FRAME = ('<!DOCTYPE html><meta charset="utf-8"><body style="margin:0"><script>window.addEventListener("message",function(e){'
+         'if(typeof e.data==="string"&&e.data.indexOf("E1RESULT")===0){var p=document.createElement("pre");'
+         'p.id="e1-result";p.textContent=e.data;document.body.appendChild(p)}});</script>'
+         '<iframe src="phone.html" width="%d" height="932" style="border:0;display:block"></iframe></body>')
 
 
 def find_chrome():
@@ -408,12 +414,16 @@ def phone_test(text, tmp):
     if i < 0 or j < 0:
         return ['the edition has no script or no </body>; cannot add the test harness'], []
     page = text[:i] + HARNESS_BEFORE + text[i:j] + HARNESS_AFTER + text[j:]
-    f = pathlib.Path(tmp) / 'phone.html'
-    f.write_text(page, encoding='utf-8')
+    (pathlib.Path(tmp) / 'phone.html').write_text(page, encoding='utf-8')
+    f = pathlib.Path(tmp) / 'frame.html'
+    f.write_text(FRAME % PHONE_WIDTH, encoding='utf-8')
     prof = pathlib.Path(tmp) / 'chrome-profile'
     base = ['--no-sandbox', '--disable-gpu', '--hide-scrollbars', '--no-first-run', '--disable-extensions',
+            '--disable-component-update', '--disable-background-networking',
             '--user-data-dir=%s' % prof, '--window-size=%d,932' % PHONE_WIDTH, '--virtual-time-budget=15000', '--dump-dom',
             f.resolve().as_uri()]
+    # The harness script's own source holds the two markers too, so only the element it writes counts as a result.
+    result = re.compile(r'<pre id="e1-result">E1RESULT(.*?)E1END</pre>', re.S)
     out, last = '', ''
     for mode in ('--headless=new', '--headless'):
         try:
@@ -422,10 +432,10 @@ def phone_test(text, tmp):
             last = 'Chrome did not run: %s' % e
             continue
         out = p.stdout
-        if 'E1RESULT' in out:
+        if result.search(out):
             break
         last = 'Chrome gave no result (exit %s): %s' % (p.returncode, (p.stderr or '').strip().splitlines()[-1:] or '')
-    m = re.search(r'E1RESULT(.*?)E1END', out, re.S)
+    m = result.search(out)
     if not m:
         return [last or 'Chrome gave no result'], []
     import html as h

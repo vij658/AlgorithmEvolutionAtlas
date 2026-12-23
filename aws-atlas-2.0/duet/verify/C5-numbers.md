@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 14:16 CST -->
+<!-- V2 · 2026-12-23 14:17 CST -->
 # C5: an independent number audit of chapter 2 (rung pages AR-00 to AR-11, drills DR-328 to DR-372)
 
 Every sum below was recomputed with python3 from the page text and the model in `DESIGN-CH2.md` section 4 (100 calls a user-day, 96 reads and 4 writes, peak 3 times, 4 cores at 60 percent, 800 GB disk, 12/1/4 ms database costs, 10 ms program cost, parts up 0.999, a zone down 0.0003), not from the drills' own expressions. AR-04's availability was also recomputed by listing every up and down state of three zones, three program servers and the database pair with the zone shared between the tiers, which the page's product leaves out. No page and no existing drill was changed.
@@ -99,3 +99,70 @@ Every sum below was recomputed with python3 from the page text and the model in 
 counts: sums 88, agree 86, differ 2, rounded 0
 
 No sum is rounded in a way that misleads. The two that differ are one modelling choice on AR-06, the missing write of the post itself; the lead decides which is meant.
+
+## Part 2: the 45 new drills against the pages
+
+| drill | figure on the page | drill answer | verdict |
+|---|---|---|---|
+| DR-328 | AR-02: 6,383 calls at worst | 6,382.951389 | agrees |
+| DR-329 | AR-02: 0.22 minutes a month | 0.2188246688 | agrees |
+| DR-330 | AR-02: 0.26 minutes a month | 0.2624497314 | agrees |
+| DR-331 | AR-03: hits ≥ 66.04, so 67 percent | 66.04444444 | agrees (the note says the page rounds up to 67) |
+| DR-332 | AR-04: 38 servers | 38 | agrees |
+| DR-333 | AR-04: over four zones 34 | 34 | agrees; the title does not say that the 25 servers are those of 1,685,985 users, the givens and note do |
+| DR-334 | AR-04: 49.78 minutes left | 49.78228841 | agrees |
+| DR-335 | AR-04: 24 failovers fit | 24 | agrees |
+| DR-336 | AR-05: 5,620 calls a second | 5,619.95 | agrees |
+| DR-337 | AR-05: 4 of 6 keys move | 0.6666666667 | agrees; the formula 1 − min/(old × new) holds only for counts with no common factor, as the note says (2 to 4 would move 3/4 by it but 1/2 in fact) |
+| DR-338 | AR-06: 145 program servers | 145 | agrees |
+| DR-339 | AR-06: 211 machines | 211 | agrees |
+| DR-340 | AR-06: 5,000 times | 5,000 | agrees |
+| DR-341 | AR-07: 75,000 calls a second | 75,000 | agrees (the one-layer 25,000 beside it has no drill, a one-step sum) |
+| DR-342 | AR-07: 9,167 | 9,166.666667 | agrees |
+| DR-343 | AR-07: 0.0008 | 0.000799720056 | agrees |
+| DR-344 | AR-08: 2 + 2 − 3 = 1 and 3 + 3 − 5 = 1 | 1 (n = 5 only) | differs in scope: the page cites DR-344 for both groups, the drill computes only the group of five; the group of three has no drill |
+| DR-345 | AR-08: 244 machines | 244 | agrees |
+| DR-346 | AR-08: 4.10 days | 4.098360656 | agrees |
+| DR-347 | AR-08: 0.3 percent | 0.3170979198 | agrees |
+| DR-348 | AR-09: 270 machines | 270 | agrees |
+| DR-349 | AR-09: 26 more, 10.7 percent | 10.6557377 | differs in the note: it says cells repeat "the fixed parts" of a fleet, but the model has no fixed parts; the 26 come from rounding each cell up, 40 shards against 33 (21 more machines) and 150 program servers against 145 (5 more) |
+| DR-350 | AR-09: 7.2 hours | 7.2 | differs in the title only: "when 1 of 10 cells fails" reads as a whole cell failing (which would be 43.2 minutes); the sum is for a cell failing a tenth of its requests, as the note says |
+| DR-351 | AR-09: 43.2 minutes | 43.2 | agrees |
+| DR-352 | AR-09: 8.03 minutes a year | 8.033663103 | agrees; the cell's 0.9999947152 is AR-04's figure for three servers and a pair, while a cell has 15 servers and shards of three copies (the page says it reuses AR-04; see Doubts) |
+| DR-353 | AR-10: 40 ms | 40 | agrees |
+| DR-354 | AR-10: 1,389 writes | 1,388.888889 | agrees |
+| DR-355 | AR-10: 50 percent | 50 | agrees |
+| DR-356 | AR-10: 540 machines | 540 | agrees |
+| DR-357 | AR-10: 405 machines | 405 | agrees |
+| DR-358 | AR-11: 39,420 dollars a month | 39,420 | agrees |
+| DR-359 | AR-11: 17,812 | 17,812 | agrees |
+| DR-360 | AR-11: 5,256 saved | 5,256 | agrees |
+| DR-361 | AR-11: 2.2 months | 2.159462208 | agrees |
+| DR-362 | AR-11: 57 percent | 57.07762557 | agrees; tagged M06 (the bill), though the sum is about the downtime budget (see Doubts) |
+| DR-363 | AR-11: 89 percent | 89.42161339 | agrees; same axiom remark as DR-362 |
+| DR-364 | AR-00 what-if: 1 MB photos | 7,274.413614 | agrees |
+| DR-365 | AR-00 what-if: one post in ten with a photo | 10,888.13126 | agrees |
+| DR-366 | AR-04 what-if: 2 TB disk; two shards 8,429,926 | 4,214,963.119 | agrees; 4,214,963 is only 2.4 percent under the writes-only cap of 4,320,000 (DR-312), so the order holds narrowly |
+| DR-367 | AR-03 what-if: 80 percent hits | 785,454.5455 | agrees |
+| DR-368 | AR-04 what-if: 99.95 percent target; 160 of 263 minutes | 102.4948917 | agrees |
+| DR-369 | AR-02 what-if: peak twice the average | 275,744.6809 | agrees |
+| DR-370 | AR-02 what-if: 400 followed accounts | 104,096.3855 | agrees; the note does not say whether the order holds (it does: 10,000 < 104,096 < 500,000) |
+| DR-371 | AR-05 what-if: calls slow 0.5 percent, four shards | 6,743,940.991 | agrees (1 − 0.995⁴ = 0.01985); the note does not say whether the order holds |
+| DR-372 | AR-06 what-if: 400 followers; 61 shards | 163,946.8691 | agrees (10,000,000 / 163,946 = 61.0, so 61); the note does not say whether the order holds |
+
+drill counts: drills 45, agree 42, differ 3 (DR-344 scope, DR-349 note, DR-350 title); every stored answer matches my own sum.
+
+## Part 3: six more what-if drills, DR-373 to DR-378
+
+Each changes one input that the lead's nine do not, in the expression of the drill it varies. No page names them yet; the lead may add them to a page and to the `drills` cell of `data/rungs.csv`, which this card may not change.
+
+| drill | varies | input changed | answer | what moves |
+|---|---|---|---|---|
+| DR-373 | DR-307 | database machine of 16 cores, not 4 | 735,319.1489 | AR-02's limit passes AR-03's 500,000: the availability break comes first, so AR-02 and AR-03 swap (the swap starts at 11 cores, 10.88) |
+| DR-374 | DR-312 | a write costs 12 ms, not 4 | 1,440,000 | the writes-only cap falls under AR-04's 1,685,985, so AR-04 ends on writes, not rows |
+| DR-375 | DR-322 | a machine fails once in 500 days, not 1,000 | 2.369668246 | AR-06 sees a failure every 2.37 days; no user limit moves |
+| DR-376 | DR-310 | a zone is down 0.01 percent, not 0.03 | 0.9197605573 | AR-03's one zone is still over the 0.876 hours of 99.99 percent, so AR-03 still breaks |
+| DR-377 | DR-307 | machines planned 70 percent busy, not 60 | 214,468.0851 | AR-02's limit moves up and the order holds |
+| DR-378 | DR-347 | a lease of 30 s, not 10 | 0.9512937595 | AR-08's failover share triples; no user limit moves |
+
+`python3 -I tools/awsatlas.py check` prints CHECK PASSED with the six rows in place.

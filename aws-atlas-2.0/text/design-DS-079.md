@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 21:53 CST -->
+<!-- V2 · 2026-12-23 09:05 CST -->
 # DS-079 · Restoring a deleted production table
 
 ## The ask
@@ -35,7 +35,7 @@ One database, nightly copies, and operators who can run any command. The nightly
 ### Step 3 · Keep every change
 
 **Pressure.** The 15-minute point needs every change since the snapshot.
-**Block.** B-append-only-log: the database's change log is archived continuously, in pieces of 5 minutes, so the restore is the snapshot plus a replay of the log.
+**Block.** B-append-only-log: the database's change log is archived continuously, in pieces of 5 minutes, so at most 5 minutes of changes wait unarchived, 100 × 300 = 30,000, inside the 90,000 allowed, and the restore is the snapshot plus a replay of the log.
 **Cost.** Log storage for the retention period; a broken archive is found only by a restore drill.
 **Next.** The replay must stop just before the delete, not after it.
 

@@ -1,4 +1,4 @@
-<!-- V3 · 2026-12-22 03:51 CST -->
+<!-- V4 · 2026-12-23 09:05 CST -->
 # DS-084 · Deleting a customer's data everywhere
 
 ## The ask
@@ -48,7 +48,7 @@ One database holds everything, and a script deletes the customer's rows by hand 
 
 ### Step 5 · Backups by forgetting the key
 
-**Pressure.** 35 nightly copies are kept, each locked against deletion, and each holds the customer's data.
+**Pressure.** 35 nightly copies (an invented retention) are kept, each locked against deletion, and each holds the customer's data.
 **Block.** B-backup-restore and B-encryption-keys: copies stay locked and apart, but each customer's data is sealed with that customer's own key, and deleting the key makes every copy of their data unreadable. Records under a legal hold are sealed under a second key of the customer's, which goes only when the hold ends (the due time of Step 4); the first key goes within the 30 days. At most 20,000,000 customers × 2 keys × 32 bytes = 1.28 GB of keys.
 **Cost.** The key store is now the most important table: losing it loses all customers, so it has its own copies and its own restore drill. A restore must replay the list of deleted customers before the restored data is used.
 **Next.** The deletion workers can delete; that power must not leak.

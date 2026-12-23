@@ -1,4 +1,4 @@
-<!-- V3 · 2026-12-22 03:54 CST -->
+<!-- V4 · 2026-12-23 09:05 CST -->
 # DS-095 · Scaling a web tier with least effort
 
 ## The ask
@@ -50,7 +50,7 @@ The app runs on one server, which keeps sessions in its own memory; a second ser
 ### Step 5 · Let the count follow the load
 
 **Pressure.** The load grows from 400 to 2,000 in an hour, about 2.7 percent a minute; a new server takes 4 minutes to start, by which time the load is 1.027⁴ = 1.11 times larger.
-**Block.** B-autoscaling and B-capacity-floor: keep each server near 60 percent busy (machines wanted = machines now × measure ÷ target), scale out quickly and in slowly, a floor of one per zone, 3 in all (the load needs 2, but a group over three zones cannot hold fewer than 3), and a ceiling of 12; and because Monday is known, schedule six servers from 7:45.
+**Block.** B-autoscaling and B-capacity-floor: keep each server near 60 percent busy, a little under the 70 percent used to size the fleet, so that the 11 percent growth while a server starts still ends below 70 (60 × 1.11 = 66.6); machines wanted = machines now × measure ÷ target. Scale out quickly and in slowly, with a floor of one per zone, 3 in all (the load needs 2, but a group over three zones cannot hold fewer than 3), and a ceiling of 12; and because Monday is known, schedule six servers from 7:45.
 **Cost.** The ceiling must fit the account's quotas; a slow dependency makes servers look idle, and adding servers then adds load to it.
 **Next.** Nothing more: the ask is the web tier, so the database, caches and other Regions stay outside this design.
 
@@ -77,7 +77,7 @@ If a zone fails at 8:30 on Monday, two of six servers go; four carry 2,000 a sec
 - Operational excellence: one template and one group, changed through reviewed files.
 - Security: servers in private subnets; only the balancer faces the internet.
 - Reliability: three zones, shallow health checks, sessions in a store with copies.
-- Performance efficiency: about 60 percent busy per server at all hours.
+- Performance efficiency: about 60 percent busy per server once the load passes 900 a second (3 × 500 × 0.6); below that the floor of three servers runs the quiet week at 400 ÷ 1,500 = 27 percent.
 - Cost optimization: three servers most of the week, six for a few hours on Monday.
 - Sustainability: idle servers are removed instead of left running.
 

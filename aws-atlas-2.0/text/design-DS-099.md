@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 21:55 CST -->
+<!-- V2 · 2026-12-23 09:05 CST -->
 # DS-099 · Private path to object storage
 
 ## The ask
@@ -76,7 +76,7 @@ If the endpoint is removed by mistake, the servers lose their path to storage an
 - Security: no internet route, a fenced endpoint, buckets that refuse any other path.
 - Reliability: the endpoint is a route, not a machine, so there is no single gateway box to fail.
 - Performance efficiency: parallel and ranged reads to reach 174 MB a second.
-- Cost optimization: the per-GB gateway line of 6,750 a month removed.
+- Cost optimization: the per-GB gateway line of 6,750 a month removed, if the endpoint type carries no per-GB charge (still to be checked).
 - Sustainability: no gateway processing every byte for no reason.
 
 ## Referee

@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-22 03:51 CST -->
+<!-- V3 · 2026-12-23 09:05 CST -->
 # DS-091 · Nightly retraining with a safety gate
 
 ## The ask
@@ -22,12 +22,12 @@ A script on one machine runs at midnight: read the data, train, copy the model o
 
 **Pressure.** A clock start at midnight runs on yesterday's half-landed data, and on the night the clocks change, 02:30 either never happens or happens twice.
 **Block.** B-delayed-work: the run is stored as data with a due time in universal time, and it starts only when the marker for yesterday's complete data exists; the scheduler hands it to a queue and the run is safe to start twice.
-**Cost.** A late data marker eats into the window; the last start that still finishes by 06:00 is 01:45, the 75 minutes of spare after 00:30, so with no data by then the run is skipped and yesterday's model stays.
+**Cost.** A late data marker eats into the window; the last start that still finishes by 06:00 is 01:45, the 75 minutes of spare after 00:30 (the 255-minute chain is worked out in Step 4), so with no data by then the run is skipped and yesterday's model stays.
 **Next.** A run is many steps, each needing others.
 
 ### Step 2 · Steps in the order of their needs
 
-**Pressure.** Extract (40 minutes), features (60), training, evaluation (20) and a canary (30) must run in order, and a check of data quality can run beside the features.
+**Pressure.** Extract (40 minutes), features (60), training, evaluation (20) and a canary (30, a small trial on live traffic, Step 6) must run in order, and a check of data quality can run beside the features.
 **Block.** B-dependency-order: each step counts its unfinished needs and starts at zero; the run takes as long as its longest chain, and a plan with a cycle is refused before anything starts. With one worker, 40 + 60 + 960 + 20 + 30 = 1,110 minutes.
 **Cost.** A step that fails halfway must stop everything after it, and a rerun must not double what was done.
 **Next.** Steps need somewhere to leave their results that survives a crash.
@@ -49,7 +49,7 @@ A script on one machine runs at midnight: read the data, train, copy the model o
 ### Step 5 · Every model a version
 
 **Pressure.** Comparing "new" with "current" means nothing if either can be overwritten, or if nobody knows which 30 days trained which model.
-**Block.** B-versioned-store: each model is appended with a rising version from one counter, together with the version of the data that trained it; the current model is a pointer to a version. Both models are scored on the same held-out last day.
+**Block.** B-versioned-store: each model is appended with a rising version from one counter, together with the version of the data that trained it; the current model is a pointer to a version. Both models are scored on the same held-out day, the newest of the 30, which neither model has trained on: the new model trains on the other 29, and the current one was trained a night earlier.
 **Cost.** A held-out day that is unusual, such as a holiday, can make a worse model look better; the gate also checks a second, ordinary day.
 **Next.** A better score offline is not proof online.
 
@@ -85,7 +85,7 @@ If a step fails at 04:00, the pointer still names yesterday's model, users see n
 - Security: the training role reads the data and writes models, nothing else.
 - Reliability: yesterday's model keeps serving whenever any step fails.
 - Performance efficiency: 16 workers is where extra workers stop paying.
-- Cost optimization: training workers run about 105 minutes a night on spot capacity.
+- Cost optimization: training workers run about 105 minutes a night on spot capacity (spare machines sold cheaper that can be taken back, so progress is saved often).
 - Sustainability: keep a week of features, not thirty days of copies.
 
 ## Referee

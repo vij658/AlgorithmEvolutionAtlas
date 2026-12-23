@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 21:45 CST -->
+<!-- V2 · 2026-12-23 09:05 CST -->
 # DS-083 · The bill that doubled
 
 ## The ask
@@ -41,7 +41,7 @@ For a small team the bill is one page and one person reads it monthly, and that 
 
 ### Step 4 · Alarm on spend, daily
 
-**Pressure.** A budget of 44,000 for the month allows 1,467 a day; spending 2,667 a day is a burn rate of 2,667 ÷ 1,467 = 1.82, which empties the month's budget in 30 ÷ 1.82 = 16.5 days.
+**Pressure.** A budget of 44,000 for the month (the old 40,000 plus 10 percent, invented) allows 1,467 a day; spending 2,667 a day is a burn rate of 2,667 ÷ 1,467 = 1.82, which empties the month's budget in 30 ÷ 1.82 = 16.5 days.
 **Block.** B-alarm: page a person when the burn rate says the budget will be gone before the month ends, and open a ticket when a single line grows faster than its own trend; alarm on the spend the business feels, not on a machine count.
 **Cost.** Billing data arrives with a delay of hours, so the alarm sees a mistake a day late at best; a threshold too tight cries wolf every busy Monday.
 **Next.** A day's delay is acceptable, but the same switch can be flipped again by hand.

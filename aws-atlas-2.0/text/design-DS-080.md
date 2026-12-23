@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-22 03:51 CST -->
+<!-- V3 · 2026-12-23 09:05 CST -->
 # DS-080 · Keeping tenants apart in shared databases
 
 ## The ask
@@ -49,7 +49,7 @@ One database, every table with a tenant column, and the application adding "wher
 ### Step 5 · A key per tenant
 
 **Pressure.** A copied backup holds 250 tenants' rows in readable form.
-**Block.** B-encryption-keys: each tenant's sensitive fields are encrypted with that tenant's own data key, wrapped by a master key; reading needs permission to use that tenant's key, and every use is logged.
+**Block.** B-encryption-keys: each tenant's sensitive fields are encrypted with that tenant's own data key, which is itself kept encrypted (wrapped) under a master key; reading needs permission to use that tenant's key, and every use is logged.
 **Cost.** A key lookup per tenant per session, cached for a few minutes; a deleted key makes that tenant's data unreadable for good, which is also how a departing customer's data is erased.
 **Next.** Nothing more of our own: no Region, ordering or agreement is asked for.
 

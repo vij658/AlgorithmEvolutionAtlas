@@ -1,4 +1,4 @@
-<!-- V3 · 2026-12-22 03:54 CST -->
+<!-- V4 · 2026-12-23 09:05 CST -->
 # DS-090 · Embedding index outgrows one machine
 
 ## The ask
@@ -28,7 +28,7 @@ One large machine keeps every vector in memory with a search graph over them, an
 ### Step 2 · Spread vectors by a hash of their id
 
 **Pressure.** Placing vectors by topic would make some shards far fuller and busier than others.
-**Block.** B-hash-partition: shard = hash of the vector's id mod 12; a good hash puts 500 million ids almost evenly, about 41.7 million each (D08).
+**Block.** B-hash-partition: shard = hash of the vector's id mod 12 (the remainder after dividing by 12); a good hash puts 500 million ids almost evenly, about 41.7 million each (D08).
 **Cost.** Neighbours of a query can sit on any shard, so no query can be sent to just one; and changing 12 to 16 by plain mod would move three quarters of the vectors.
 **Next.** Every search must ask every shard.
 
@@ -36,7 +36,7 @@ One large machine keeps every vector in memory with a search graph over them, an
 
 **Pressure.** The ten nearest could be anywhere among 12 shards; if each shard is slow 1 percent of the time, 1 − 0.99¹² = 11.4 percent of searches wait on a slow one (Q07).
 **Block.** B-scatter-gather and B-ranked-index: send the query to all 12 shards in parallel, each returns its own ten, and a heap keeps the best ten of 120. If a shard has not answered by its 95th percentile time, ask its copy too and take whichever comes first.
-**Cost.** The hedge adds about 5 percent load, and the whole cluster can take only as many searches a second as one shard can.
+**Cost.** The hedge adds about 5 percent load, and the whole cluster can take only as many searches a second as one shard can. The hedge shortens the slow end but does not remove it, so the 50 ms at the 99th percentile must be measured on a real slice before it is promised.
 **Next.** One shard takes about 1,500 searches a second; the peak is 3,000.
 
 ### Step 4 · Copies for the read rate
@@ -66,7 +66,7 @@ When one machine fails, its shard is still served by two other copies, and searc
 
 ## Alternatives not taken
 
-- Compress each number to one byte: a quarter of the memory, 4 shards instead of 12, a little less accurate. It wins when recall can drop slightly; it can also be added to this design.
+- Compress each number to one byte: the vectors fall from 1,536 GB to 384 GB, and with the graph taken as unchanged at 768 GB the total is 1,152 GB, so ⌈1,152 ÷ 200⌉ = 6 shards instead of 12, a little less accurate. It wins when recall (the share of the true ten nearest that a search finds) can drop slightly; it can also be added to this design.
 - Place vectors by topic, in cells as B-location-index cuts a map, so a query asks a few shards: less fan-out, but busy topics make hot shards. It wins when queries carry a clear topic filter.
 - Keep the graph on fast disks: far less memory, slower walks. It wins with a budget of hundreds of milliseconds.
 

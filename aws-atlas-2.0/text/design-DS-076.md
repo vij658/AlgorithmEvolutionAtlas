@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 21:51 CST -->
+<!-- V2 · 2026-12-23 09:05 CST -->
 # DS-076 · Expired certificate between services
 
 ## The ask
@@ -42,14 +42,14 @@ One certificate, made by hand two years ago, sits on every service and is the th
 ### Step 4 · Roll out like any change
 
 **Pressure.** A new authority or a new trust list pushed to 300 services at once repeats the original outage.
-**Block.** B-safe-deploy: a new trust anchor ships in two steps, first trusted beside the old one, then used; services pick up new certificates one zone at a time.
+**Block.** B-safe-deploy: a new trust anchor, the authority's own certificate that every service is told to trust, ships in two steps, first trusted beside the old one, then used; services pick up new certificates one zone at a time.
 **Cost.** For weeks both anchors are trusted, which widens trust a little; the old one is removed on a fixed date.
 **Next.** Something must notice before 30 days become zero.
 
 ### Step 5 · Watch expiry and failure
 
 **Pressure.** The original outage gave no warning; the first sign was every call failing.
-**Block.** B-alarm: page when any certificate in use has fewer than 14 days left, and on the symptom itself, a rise in failed handshakes between services.
+**Block.** B-alarm: page when any certificate in use has fewer than 14 days left, and on the symptom itself, a rise in failed handshakes between services, the opening exchange in which two services check each other's certificates.
 **Cost.** The inventory of certificates in use must be complete, or the alarm misses the one that matters.
 **Next.** The setup must not drift back to hand-made certificates.
 

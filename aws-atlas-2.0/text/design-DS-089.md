@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-22 03:54 CST -->
+<!-- V3 · 2026-12-23 09:05 CST -->
 # DS-089 · Retrieval step before a language model
 
 ## The ask
@@ -37,7 +37,7 @@ One machine holds every passage in memory and compares the question with each of
 
 **Pressure.** 123 GB of vectors against machines with about 40 GB of memory to spare: ⌈123 ÷ 40⌉ = 4 shards at the least.
 **Block.** B-scatter-gather: send each question to all 4 shards in parallel, take the best ten from each, and merge 40 into 10. Set a deadline; if one shard is slow past its 95th percentile, ask its copy as well.
-**Cost.** Every question touches every shard: if each is slow 5 percent of the time, 1 − 0.95⁴ = 18.5 percent of questions wait on a slow one (Q07). At 2 questions a second this is fine; at thousands it would not be.
+**Cost.** Every question touches every shard: if each is slow 5 percent of the time, 1 − 0.95⁴ = 18.5 percent of questions wait on a slow one (Q07). At 2 questions a second this is fine for staff; at thousands a second, one question in five waiting on a slow shard would be a steady stream of slow answers.
 **Next.** Search works; new documents must get in within the hour.
 
 ### Step 4 · A line for new documents

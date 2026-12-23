@@ -1,4 +1,4 @@
-<!-- V4 · 2026-12-22 03:54 CST -->
+<!-- V5 · 2026-12-23 09:05 CST -->
 # DS-088 · Feature store kept fresh
 
 ## The ask
@@ -42,7 +42,7 @@ One database holds a row per user with the features, and a nightly job recompute
 ### Step 4 · A cache for slow features
 
 **Pressure.** Of 50 features, about 45 change at most daily (country, 30-day spend), yet each read fetches them again; a busy store's slow end threatens the 10 ms.
-**Block.** B-cache-aside: slow features are read from a cache in front of the store with a 5-minute lifetime; at 90 percent hits, 1 ms and 5 ms, the mean is 0.9 × 1 + 0.1 × 5 = 1.4 ms. The last-hour buckets bypass the cache.
+**Block.** B-cache-aside: slow features are read from a cache in front of the store with a 5-minute lifetime; at 90 percent hits, 1 ms for a hit and 5 ms for a miss, the mean is 0.9 × 1 + 0.1 × 5 = 1.4 ms. The last-hour buckets bypass the cache.
 **Cost.** A slow feature can be up to 5 minutes old; the model must be trained with the same staleness, or it learns from fresher values than it will see live.
 **Next.** Live is solved; training needs the past.
 

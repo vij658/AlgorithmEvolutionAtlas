@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-21 21:53 CST -->
+<!-- V3 · 2026-12-23 09:05 CST -->
 # DS-092 · Shadow testing a new model
 
 ## The ask
@@ -41,7 +41,7 @@ The live server calls the current model, then calls the new one, and logs both a
 
 ### Step 4 · Keep every pair
 
-**Pressure.** 2.4 TB of pairs in a week, 345.6 GB a day, too much for any one machine's disk.
+**Pressure.** 2.4 TB of pairs in a week, 345.6 GB a day, which must survive a failed machine and be read by several people at once.
 **Block.** B-object-storage: pairs are gathered into one file a minute, 7 × 24 × 60 = 10,080 files for the week, each put once as a whole object, with the request id in every row.
 **Cost.** Requests can hold personal data, so the files are encrypted, access is narrow and they are deleted when the week's report is done.
 **Next.** Files exist; someone must read what they say.

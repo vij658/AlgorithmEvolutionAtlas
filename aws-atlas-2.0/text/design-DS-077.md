@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 21:51 CST -->
+<!-- V2 · 2026-12-23 09:05 CST -->
 # DS-077 · Database disk full at night
 
 ## The ask
@@ -56,7 +56,7 @@ One server, one disk, the database and its logs side by side, and a cleanup scri
 ### Step 6 · Plan the growth
 
 **Pressure.** At 5 percent a month, a day of local logs grows from 40 to 71.8 GB in a year.
-**Block.** B-capacity-planning: time to a limit is the log of the ratio over the log of growth; a 100 GB log volume holding one day lasts ln(100 / 40) / ln(1.05) = 18.8 months.
+**Block.** B-capacity-planning: time to a limit is the log of the ratio over the log of growth; a 100 GB log volume (an invented size) holding one day lasts ln(100 / 40) / ln(1.05) = 18.8 months.
 **Cost.** A review each quarter, and a volume resize planned months before it is needed.
 **Next.** Nothing more of our own: no splitting, copies or Regions are asked for.
 

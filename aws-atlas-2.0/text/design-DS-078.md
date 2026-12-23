@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 21:53 CST -->
+<!-- V2 · 2026-12-23 09:05 CST -->
 # DS-078 · Two primaries after a network split
 
 ## The ask
@@ -70,7 +70,7 @@ Two nodes, a primary and a standby, each watching the other. When the standby he
 | reads meet the latest write | B-quorum-store | consistent reads |
 | clients reach the leader | B-health-check | Network Load Balancer health checks |
 
-When the network splits again, the side with two voters keeps writing; the lone node refuses writes, its lease runs out, and no acknowledged write is lost (F401 warns that even so there can briefly be no leader).
+When the network splits again, the side with two voters keeps writing; the lone node refuses writes, its lease runs out, and no acknowledged write is lost; even so, there can briefly be no leader (F401).
 
 ## Alternatives not taken
 

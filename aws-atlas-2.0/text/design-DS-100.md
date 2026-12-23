@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 21:55 CST -->
+<!-- V2 · 2026-12-23 09:05 CST -->
 # DS-100 · Fast reads worldwide with one write Region
 
 ## The ask
@@ -22,7 +22,7 @@ Everything runs in one Region near the company. Nearby users get answers in tens
 
 **Pressure.** 60 percent of reads, 11,400 a second, ask for the same public pages from 16,000 km away.
 **Block.** B-edge-cache and B-dns: a name lookup sends each user to a nearby cache location, which answers from its copy while fresh and fetches from the Region on a miss; new versions get new names, so nothing needs removing.
-**Cost.** A page meant for one user must never be stored there, or it leaks; the cache key must include language and device where the page changes with them.
+**Cost.** A page meant for one user must never be stored there, or it leaks; the cache key must include language and device where the page changes with them. A miss from a far user pays up to 160 ms, and misses are 0.6 × (1 − hit rate) of all reads; the 99th percentile allows 1 percent, so the hit rate on public pages must be above 98.3 percent even if nothing else is slow, and it must be measured.
 **Next.** The other 40 percent, 7,600 personal reads a second, still cross the world.
 
 ### Step 2 · Read copies on each continent
@@ -42,14 +42,14 @@ Everything runs in one Region near the company. Nearby users get answers in tens
 ### Step 4 · See your own write
 
 **Pressure.** A user saves a change in Sydney, the write goes to the home Region in 160 ms, and the next read hits a Sydney copy a second behind: the change seems lost.
-**Block.** B-read-replica: after a write, the reply carries the write's version; that user's reads for the next few seconds go to the home Region unless the local copy has reached that version. Only the 5 percent who just wrote pay the long trip.
+**Block.** B-read-replica: after a write, the reply carries the write's version; that user's reads for the next few seconds go to the home Region unless the local copy has reached that version. Only the 5 percent who just wrote pay the long trip; their reads can pass 100 ms and count against the same 1 percent, so the share of reads right after a write must be measured too.
 **Cost.** The version token must travel with the user; a device that loses it falls back to the long read for a few seconds.
 **Next.** Each regional copy takes 1,900 reads a second, mostly repeats.
 
 ### Step 5 · A cache beside each copy
 
 **Pressure.** 1,900 personal reads a second per Region, many of the same few hot accounts, all on the copy's disk.
-**Block.** B-cache-aside: look in an in-Region cache first, read the copy on a miss and fill the cache; at 90 percent hits with 1 ms and 5 ms the mean is 0.9 × 1 + 0.1 × 5 = 1.4 ms, and each copy sees 190 reads a second. A write deletes the entry in every Region's cache.
+**Block.** B-cache-aside: look in an in-Region cache first, read the copy on a miss and fill the cache; at 90 percent hits, with 1 ms for a hit and 5 ms for a miss, the mean is 0.9 × 1 + 0.1 × 5 = 1.4 ms, and each copy sees 190 reads a second. A write deletes the entry in every Region's cache.
 **Cost.** A missed delete leaves a stale entry until its lifetime ends, so entries live 60 s at most.
 **Next.** Nothing more: one write Region needs no conflict resolution, and 1,000 writes a second fit one database, so no splitting.
 

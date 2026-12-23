@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-22 03:51 CST -->
+<!-- V3 · 2026-12-23 09:05 CST -->
 # DS-082 · Tamper-proof audit trail
 
 ## The ask
@@ -42,7 +42,7 @@ Each account writes its trail into its own bucket, and its admins can read it. T
 ### Step 4 · Seal the contents, keep the key alive
 
 **Pressure.** 25.6 TB of sensitive records in plain form; every read is a chance to leak.
-**Block.** B-encryption-keys: each file has its own data key, wrapped by a master key in the archive account; reading needs the data permission and the key permission, both recorded. A new master key re-wraps 3,066,000 × 32 bytes = 98 MB, not 25.6 TB.
+**Block.** B-encryption-keys: each file has its own data key, kept encrypted (wrapped) under a master key in the archive account; reading needs the data permission and the key permission, both recorded. A new master key re-wraps 3,066,000 × 32 bytes = 98 MB, not 25.6 TB.
 **Cost.** A deleted master key makes seven years unreadable, so deleting the key is denied like deleting the trail, and no role holds both data and key.
 **Next.** The auditor must get in without becoming one more way to change things.
 

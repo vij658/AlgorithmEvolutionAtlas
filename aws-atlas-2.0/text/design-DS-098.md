@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-22 03:51 CST -->
+<!-- V3 · 2026-12-23 09:05 CST -->
 # DS-098 · Meeting recovery targets at least cost
 
 ## The ask
@@ -42,7 +42,7 @@ Everything runs in one Region with nightly backups copied to a second. That is t
 ### Step 4 · Move users in 90 seconds
 
 **Pressure.** The 1.5-minute budget for moving users; a name cached for an hour would leave users on the dead Region for an hour.
-**Block.** B-global-routing: health checks every 10 s, three misses drop the Region after 30 s, and a 60 s lifetime on the name: 30 + 60 = 90 s to move.
+**Block.** B-global-routing: health checks every 10 s, three misses drop the Region after 30 s, and a 60 s lifetime on the name: 30 + 60 = 90 s to move. The standby's own check passes only once its database takes writes and its fleet has grown, so the 90 s are the last stretch of the chain, not the first.
 **Cost.** A check on a shared dependency can fail in both Regions at once; the check tests the app's own path, and failing back waits for a person.
 **Next.** The standby must look like the home Region when it is needed.
 

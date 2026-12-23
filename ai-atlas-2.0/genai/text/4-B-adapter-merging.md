@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:36 CST -->
+<!-- V2 · 2026-12-23 15:45 CST -->
 # B-adapter-merging · Folding an adapter into the weights
 
 Layer 4 · level 14 · keep or derive: DERIVE
@@ -75,4 +75,4 @@ public class AdapterMerging {
 
 ## Referee
 
-none: cited (the referee class of this block is still to be written).
+`referee/BkAdapterMerging.java`: merged and two-path outputs equal exactly on integers, within a derived bound on doubles; removal restores W; rounded weights and a second adapter break equality; multiply-adds counted; the page numbers.

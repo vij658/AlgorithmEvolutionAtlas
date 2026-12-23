@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-23 15:36 CST -->
+<!-- V3 · 2026-12-23 15:44 CST -->
 # B-prompting · Instructions and examples in the input
 
 Layer 4 · level 6 · keep or derive: KEEP
@@ -99,4 +99,4 @@ No NumPy or PyTorch name.
 
 ## Referee
 
-none: cited (the referee class of this block is still to be written).
+`referee/BkPrompting.java`: every window size against a hand-built prompt, oldest example dropped or refusal; seeded answer writing against its own temperature draw; broken cuts differ; the page numbers. The window check covers the prompt, not the written answer.

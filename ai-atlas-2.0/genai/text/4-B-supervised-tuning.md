@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-23 15:36 CST -->
+<!-- V3 · 2026-12-23 15:44 CST -->
 # B-supervised-tuning · Tuning on examples of good answers
 
 Layer 4 · level 12 · keep or derive: KEEP
@@ -97,4 +97,4 @@ public class SupervisedTuning {
 
 ## Referee
 
-none: cited (the referee class of this block is still to be written).
+`referee/BkSupervisedTuning.java`: loss and gradient against central differences; tuning against a second Adam; pretrained weights and unseen rows unchanged; each row adds to 1; the page numbers. Drift of other skills is not tested.

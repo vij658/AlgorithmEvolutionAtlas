@@ -1,4 +1,4 @@
-<!-- V6 · 2026-12-22 00:27 CST -->
+<!-- V7 · 2026-12-22 23:06 CST -->
 # B-autoscaling · Autoscaling
 
 Layer 2 · level 4 · lenses: perf, cost · keep or derive: DERIVE
@@ -41,4 +41,4 @@ DR-103: machines wanted = 10 × 80 ÷ 50 = 16. DR-104: load growth over the lag 
 
 ## Referee
 
-Q03Little checks the rule that sizes a pool from rate and time. Q04Queue runs a one-server queue customer by customer against the formula, and also shows the counter-case of a fixed service time (Q04).
+Q03Little checks the rule that sizes a pool from rate and time. Q04Queue runs a one-server queue customer by customer against the formula, and also shows the counter-case of a fixed service time (Q04). BkAutoscaling steps the controller minute by minute: with a 6-minute lag and load growing 10 percent a minute, a target above 56 percent overloads the fleet. A controller that ignores machines still starting orders 520 where 120 do. A 10-minute scale-in cooldown cuts four hours of flapping from about 160 changes of direction to at most 48.

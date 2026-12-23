@@ -1,4 +1,4 @@
-<!-- V4 · 2026-12-21 23:22 CST -->
+<!-- V5 · 2026-12-22 22:57 CST -->
 # B-stateless-fleet · Stateless fleet
 
 Layer 2 · level 3 · lenses: rel, perf · keep or derive: KEEP
@@ -41,4 +41,4 @@ DR-110: at least 8 of 10 machines up at 99 percent each = 0.99989, that is 99.98
 
 ## Referee
 
-Q05Q06Availability checks the series and parallel rules this sum extends.
+BkStatelessFleet adds up every up-and-down pattern: 8 of 10 up gives 99.989 percent, 8 of 8 gives 92.3. Two spares reach 99.98 percent for 2 to 9 needed machines; 64 needed take 5 and 128 take 7. A flaw shared by every machine, at 0.1 percent, caps the fleet at 99.9 percent however many spares there are. Q05Q06Availability checks the series and parallel rules this sum extends.

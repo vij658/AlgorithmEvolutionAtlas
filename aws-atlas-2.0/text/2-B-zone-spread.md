@@ -1,4 +1,4 @@
-<!-- V5 · 2026-12-22 00:00 CST -->
+<!-- V6 · 2026-12-22 22:53 CST -->
 # B-zone-spread · Spreading a fleet over zones
 
 Layer 2 · level 4 · lenses: rel · keep or derive: KEEP
@@ -13,7 +13,7 @@ A fleet of nine machines in one zone has the availability of that zone: when the
 
 **Rule.**
 - the balancer has a node in every zone, and the machines are spread over the zones in equal numbers: 9 machines over 3 zones is 3 each
-- when a zone is lost, 6 of 9 machines are left, 67 percent of the capacity, so the fleet must run at no more than 67 percent in ordinary times for the other two to cope (B-static-stability)
+- when a zone is lost, 6 of 9 machines are left, two thirds of the capacity, so the fleet must run at no more than two thirds in ordinary times for the other two to cope: 66 percent is safe, 67 is not (B-static-stability)
 - an uneven spread is worse: with 5, 2 and 2, losing the big zone leaves 4 of 9, 44 percent
 - the zones fail independently only for faults of the place, not for faults of your own code or settings that reach all of them at once (Q06)
 
@@ -41,4 +41,4 @@ DR-112: capacity after losing one of three zones = 6 ÷ 9 = 67 percent. DR-113: 
 
 ## Referee
 
-Q05Q06Availability checks the parallel rule that makes a second zone worth having.
+BkZoneSpread fails each zone of every placement of up to 14 machines: the even spread is best, and a store in one zone caps the service at that zone. Q05Q06Availability checks the parallel rule that makes a second zone worth having.

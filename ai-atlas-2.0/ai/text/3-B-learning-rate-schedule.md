@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:42 CST -->
+<!-- V2 · 2026-12-23 16:05 CST -->
 # B-learning-rate-schedule · Warmup and decay of the step
 
 Layer 3 · level 5 · keep or derive: DERIVE
@@ -98,4 +98,4 @@ PyTorch: `torch.optim.lr_scheduler.LinearLR` for the ramp and `CosineAnnealingLR
 
 ## Referee
 
-none: cited
+`BkLearningRateSchedule`: the ramp against η_max (t + 1) / W and the decay against the same curve by the half-angle identity; the scheduled walk replayed by hand; the jitter 0.111 and 0.053 from the variance recursion and a seeded run; the knob shrinks whenever η_max c < 2 and grows at the peak when it is above 2.

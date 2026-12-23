@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:42 CST -->
+<!-- V2 · 2026-12-23 16:07 CST -->
 # B-momentum · Momentum
 
 Layer 3 · level 5 · keep or derive: DERIVE
@@ -125,4 +125,4 @@ PyTorch: `torch.optim.SGD` with its `momentum` argument. Some texts put the step
 
 ## Referee
 
-none: cited
+`BkMomentum`: both forms of the step agree exactly; the best settings shrink every curvature by √μ and no random setting beats them; 0.980, 0.818, 691, 69; growth past ηc = 2 (1 + μ).

@@ -1,4 +1,4 @@
-# V19 · 2026-12-23 16:03 CST
+# V21 · 2026-12-23 16:07 CST
 block_id,class,checks,status
 B-curvature,BkCurvature,55597,ok
 B-finite-differences,BkFiniteDifferences,13275,ok
@@ -32,3 +32,5 @@ B-ridge-regression,BkRidgeRegression,26579,ok
 B-hyperparameter-search,BkHyperparameterSearch,291739,ok
 B-early-stopping,BkEarlyStopping,677777,ok
 B-gradient-clipping,BkGradientClipping,893117,ok
+B-learning-rate-schedule,BkLearningRateSchedule,9881905,ok
+B-momentum,BkMomentum,406051,ok

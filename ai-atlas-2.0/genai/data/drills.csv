@@ -1,4 +1,4 @@
-# V17 · 2026-12-23 15:31 CST
+# V18 · 2026-12-23 15:36 CST
 drill_id,title,givens,expr,answer,unit,tolerance,about,note
 DR-A0-001,Memory for a set of weights,params=7000000000;bytes=2,params*bytes,14000000000,bytes,1e-9,A-bytes-from-bits,seed
 DR-A0-002,Requests in flight,rate=20;seconds=3,rate*seconds,60,requests,1e-9,A-littles-law,seed
@@ -138,3 +138,7 @@ DR-L5a-018,Share of reserved slots in use,used=3050;reserved=16384,used/reserved
 DR-L5a-019,Share of paged slots in use,used=3050;slots=3088,used/slots,0.9876943005181347,fraction,1e-9,B-paged-cache,pages of 16
 DR-L5a-020,At least one right sample in 16,p=0.3;k=16,1-(1-p)**k,0.9966767069430399,probability,1e-9,B-best-of-samples,independent samples
 DR-L5a-021,Ceiling with a noisy checker,p=0.3;a=0.8;b=0.2,p*a/(p*a+(1-p)*b),0.631578947368421,probability,1e-9,B-best-of-samples,as samples grow without end
+DR-L3b-001,Bytes for one training step,P=41587712;act=939524096;b=4,(4*P+act)*b,4423499776,bytes,1e-9,B-training-memory,32 bits each
+DR-L3b-002,Spacing of short floats just above one,e=-10,2**e,0.0009765625,value,1e-9,B-mixed-precision,11 significant bits
+DR-L3b-003,A tiny gradient after scaling up,g=0.00000001;S=1024,g*S,1.024e-05,value,1e-9,B-loss-scaling,scale of 1024
+DR-L3b-004,Stored layer inputs with recomputation,L=100;k=10,L/k+k-1,19,vectors,1e-9,B-activation-recomputation,k divides L

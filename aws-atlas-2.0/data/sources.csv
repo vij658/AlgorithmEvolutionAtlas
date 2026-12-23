@@ -1,4 +1,4 @@
-# V39 · 2026-12-22 04:14 CST
+# V40 · 2026-12-23 09:24 CST
 source_id,kind,title,by,year,url,checked,as_of
 src-az-whitepaper,aws-official,AWS Fault Isolation Boundaries whitepaper: Availability Zones,AWS,,https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/availability-zones.html,yes,2026-12-15
 src-fault-iso-cp,aws-official,AWS Fault Isolation Boundaries whitepaper: Control planes and data planes,AWS,,https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/control-planes-and-data-planes.html,yes,2026-12-17
@@ -215,3 +215,4 @@ src-yegge-platforms-2011,case-study,Steve Yegge's 2011 platforms post (a univers
 src-ebs-event-2011,case-study,Summary of the Amazon EC2 and Amazon RDS Service Disruption in the US East Region,AWS,2011,https://aws.amazon.com/message/65648/,yes,2026-12-22
 src-aws-security-2008,paper,"Amazon Web Services: Overview of Security Processes, September 2008 (copy read on SlideShare)",AWS,2008,https://www.slideshare.net/slideshow/amazon-web-services-overview-of-security-processes/1795625,yes,2026-12-22
 src-darkreading-2008,case-study,Amazon Pitches The Security Of Its Cloud (Dark Reading),Thomas Claburn,2008,https://darkreading.com/cyber-risk/amazon-pitches-the-security-of-its-cloud,yes,2026-12-22
+src-amdahl-1967,paper,Validity of the Single Processor Approach to Achieving Large Scale Computing Capabilities (a university course copy),Amdahl,1967,https://jeewhanchoi.github.io/uocis531f23/Amdahl.pdf,yes,2026-12-23

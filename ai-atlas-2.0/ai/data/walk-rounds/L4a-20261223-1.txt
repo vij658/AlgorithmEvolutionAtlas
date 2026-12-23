@@ -1,0 +1,6 @@
+# V1 · 2026-12-23 16:21 CST
+# Shelf cells of lane 4a, checked against the PyTorch documentation pages of Conv2d, RNNCell, torch.roll and torch.sparse.mm on 2026-12-23.
+REVISE B-pooling | shelf | torch.nn.MaxPool2d and torch.nn.AvgPool2d
+REVISE B-receptive-field | shelf | no NumPy or PyTorch name: arithmetic on the kernel_size and stride of each torch.nn.Conv2d and pooling layer
+REVISE B-transfer-learning | shelf | requires_grad set to False on the kept parameters of a torch.nn.Module
+REVISE B-gated-recurrence | shelf | torch.nn.LSTM (torch.nn.GRU is a lighter gated cell)

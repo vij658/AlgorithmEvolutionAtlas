@@ -1,4 +1,4 @@
-<!-- V20 · 2026-12-23 15:01 CST -->
+<!-- V21 · 2026-12-23 15:01 CST -->
 # ORDERS: the board of the AI track
 
 Only the integrator (seat INT) changes this file. A0 (the skeleton) is done. A seat is free when its status is `open`, every key in its needs is `done`, and it has no branch `duet-ai-<KEY>-*` on GitHub. The table is in order of priority: the Director starts free seats from the top.
@@ -39,7 +39,7 @@ RELEASE: 0
 | P3 | problems of layer 3: Bending the line | L3a L3b L3c | `data/problems.csv` `data/drills.csv` `data/designs.csv` `data/placements.csv` `data/walk-rounds/P3-*` `text/problem-*.md` `text/design-*.md` | open |
 | RD1 | newcomer reader, layers 1 to 3 and the axiom pages | L1 L2a L2b L3a L3b L3c | `duet/verify/RD1-*` | open |
 | A1 | number audit, layers 1 to 3 and the axiom pages | R1 R2a R2b R3a R3b R3c | `duet/verify/A1-*` | open |
-| V1 | second reader of Facts | S1 S2 | `duet/verify/V1-*` | open |
+| V1 | second reader of Facts | S1 S2 | `duet/verify/V1-*` | done |
 | V2 | second reader of Facts | S1 S2 | `duet/verify/V2-*` | done |
 | V5 | second reader of Facts | S1 S2 | `duet/verify/V5-*` | done |
 | V6 | second reader of story lines | S1 S2 | `duet/verify/V6-*` | done |

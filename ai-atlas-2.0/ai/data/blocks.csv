@@ -1,4 +1,4 @@
-# V13 · 2026-12-23 16:25 CST
+# V14 · 2026-12-23 16:26 CST
 block_id,name,layer,lane,needs,shelf,keep,note
 B-linear-model,A line with knobs,1,1,A-dot-product,torch.nn.Linear with one output,KEEP,A guess cannot get better. A model is a formula whose numbers can be turned; the simplest is a weighted sum plus a shift.
 B-mean-squared-error,Mean squared error,1,1,B-linear-model|A-expectation-linear,torch.nn.MSELoss,KEEP,Turning knobs needs one number that says how wrong the model is over all the examples.
@@ -131,7 +131,7 @@ B-linear-programming,Linear programming,8,8,B-duality,no NumPy or PyTorch name,D
 B-projected-gradient,Projected gradient descent,8,8,B-gradient-descent|B-convex-function,torch.clamp as a projection onto a box,DERIVE,A step can leave the allowed set. Put the point back onto it.
 B-stochastic-approximation,Step sizes for noisy gradients,8,8,B-minibatch-sgd|A-large-numbers,torch.optim.lr_scheduler,DERIVE,"With noisy gradients a fixed step never settles. Steps must shrink, but not too fast."
 B-online-learning-regret,Online learning and regret,8,8,B-projected-gradient,no NumPy or PyTorch name,KEEP,Examples come one at a time and may be chosen against you. Compare with the best fixed choice in hindsight.
-B-multiplicative-weights,Multiplicative weights,8,8,B-online-learning-regret|B-softmax,torch.softmax of negative total losses,DERIVE,Following the best expert so far can be fooled forever. Weigh them all and shrink those that err.
+B-multiplicative-weights,Multiplicative weights,8,8,B-online-learning-regret|B-softmax,torch.nn.functional.softmax of the negative total losses,DERIVE,Following the best expert so far can be fooled forever. Weigh them all and shrink those that err.
 B-tokenisation,Cutting text into tokens,9,9,A-counting-sequences,no NumPy or PyTorch name,DERIVE,Unseen words break a fixed word list. Cut text into pieces from a fixed vocabulary.
 B-bag-of-words,Bag of words and TF-IDF,9,9,B-tokenisation|B-cosine-similarity,count vectors in torch,DERIVE,A document of any length needs a fixed vector. Count its words and discount the common ones.
 B-n-gram-model,N-gram language models,9,9,B-tokenisation|B-markov-chain|B-maximum-likelihood,tables of counts,KEEP,The next word given every earlier word cannot be counted. Look back only a few words.
@@ -158,3 +158,5 @@ B-monitoring-drift,Watching a model in production,10,10,B-distribution-shift|B-c
 B-reproducible-experiment,Reproducible experiments,10,10,A-seeded-randomness|A-float-precision|B-train-val-test,torch.manual_seed,DERIVE,"A result that cannot be run again cannot be trusted. Fix seeds, data versions and settings."
 B-sample-complexity,How many examples are enough,3,3a,A-hoeffding-bound|A-generalisation-gap|A-counting-sequences|A-probability-rules,no NumPy or PyTorch name,DERIVE,A model that fits the sample can still fail outside it. Count the hypotheses and bound the chance of being fooled (PAC).
 B-partially-observable-process,Acting when the state is hidden,6,6b,B-markov-decision-process|B-hidden-markov-model|A-probability-rules,no NumPy or PyTorch name,DERIVE,"A robot rarely sees the true state. Keep a probability for every state, update it, and decide from it (POMDP)."
+B-frank-wolfe,Frank-Wolfe steps,8,8,B-linear-programming|B-smoothness-convergence,no NumPy or PyTorch name,DERIVE,"Putting a point back onto some allowed sets costs as much as the problem itself. Solve a straight-line problem over the set instead, and step toward its best corner."
+B-coordinate-descent,Coordinate descent,8,8,B-smoothness-convergence,no NumPy or PyTorch name,DERIVE,"A full gradient over many knobs is costly when one knob alone is cheap to set. Hold all but one fixed, settle that one, and go round the knobs."

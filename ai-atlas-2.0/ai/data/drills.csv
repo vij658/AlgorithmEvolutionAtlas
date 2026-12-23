@@ -1,4 +1,4 @@
-# V23 · 2026-12-23 16:24 CST
+# V24 · 2026-12-23 16:26 CST
 drill_id,title,givens,expr,answer,unit,tolerance,about,note
 DR-A0-001,Parameters of a linear layer from 784 inputs to 10 outputs,n=784;m=10,n*m+m,7850,parameters,0,B-linear-layer,seed row
 DR-A0-002,Multiply-adds of a 64 by 128 times 128 by 32 product,m=64;n=128;p=32,m*n*p,262144,multiply-adds,0,A-matmul-cost,seed row
@@ -408,3 +408,8 @@ DR-L8-031,First Newton step on e to the x minus 2x from x = 0,x=0,x-(exp(x)-2)/e
 DR-L8-032,"Second Newton step on e to the x minus 2x, from x = 1",x=1,x-(exp(x)-2)/exp(x),0.7357588823428847,position,1e-12,B-newton-step,Already within 0.05 of ln 2.
 DR-L8-033,Distance to ln 2 after the third Newton step,x=0.7357588823428847,x-(exp(x)-2)/exp(x)-ln(2),0.0008951193589700202,distance,1e-12,B-newton-step,The start is the second step's answer.
 DR-L8-034,Distance to ln 2 after the fourth Newton step,x=0.6940422999189153,x-(exp(x)-2)/exp(x)-ln(2),4.004998260809245e-07,distance,1e-12,B-newton-step,The start is the third step's answer; the distance is roughly squared each step.
+DR-L8-035,Frank-Wolfe error bound after 100 steps on the simplex with L = 2,L=2;D2=2;k=100,2*L*D2/(k+2),0.0784313725490196,value of the goal above its best,1e-12,B-frank-wolfe,"D2 is the squared width of the simplex, from one corner to another."
+DR-L8-036,Error after the first Frank-Wolfe step toward the corner (0 1 0),p1=0.2;p2=0.5;p3=0.3,p1**2+(1-p2)**2+p3**2,0.38,value of the goal above its best,1e-12,B-frank-wolfe,"The goal is the squared distance to p, which lies on the simplex."
+DR-L8-037,Second knob after three sweeps on x² + xy + y² from (1 1),k=3,0.25**k,0.015625,position,1e-12,B-coordinate-descent,Each sweep multiplies both knobs by one quarter.
+DR-L8-038,Error share kept by two random coordinate moves on x² + xy + y²,m=1;n=2;Li=2,(1-m/(n*Li))**n,0.5625,share,1e-12,B-coordinate-descent,The guarantee on average; the bowl is x² + xy + y².
+DR-L8-039,Error share kept by one full step of 1/3 on that bowl,m=1;L=3,1-m/L,0.6666666666666667,share,1e-12,B-coordinate-descent,"The bowl x² + xy + y², for comparison; two coordinate moves cost about one full gradient."

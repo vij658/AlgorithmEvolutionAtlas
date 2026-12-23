@@ -1,0 +1,4 @@
+# V1 · 2026-12-23 16:26 CST
+NEW B-frank-wolfe | Frank-Wolfe steps | 8 | B-linear-programming,B-smoothness-convergence | no NumPy or PyTorch name | DERIVE | Putting a point back onto some allowed sets costs as much as the problem itself. Solve a straight-line problem over the set instead, and step toward its best corner.
+NEW B-coordinate-descent | Coordinate descent | 8 | B-smoothness-convergence | no NumPy or PyTorch name | DERIVE | A full gradient over many knobs is costly when one knob alone is cheap to set. Hold all but one fixed, settle that one, and go round the knobs.
+REVISE B-multiplicative-weights | shelf | torch.nn.functional.softmax of the negative total losses

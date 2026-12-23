@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 16:23 CST -->
+<!-- V2 · 2026-12-23 16:27 CST -->
 # B-multiplicative-weights · Multiplicative weights
 
 Layer 8 · level 5 · keep or derive: DERIVE
@@ -130,7 +130,7 @@ public class MultiplicativeWeights {
 
 ## On the shelf
 
-PyTorch: `torch.softmax` of the negative total losses times η gives the weights; there is no optimiser of this name.
+PyTorch: `torch.nn.functional.softmax` of the negative total losses times η gives the weights; there is no optimiser of this name.
 
 ## Referee
 

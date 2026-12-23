@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 14:49 CST -->
+<!-- V2 · 2026-12-23 14:59 CST -->
 # B-subword-encoding · Encoding text with learned merges
 
 Layer 1 · level 3 · keep or derive: KEEP
@@ -76,4 +76,4 @@ no NumPy or PyTorch name.
 
 ## Referee
 
-none: cited
+`BkSubwordEncoding`: seeded merge lists against a lowest-rank-first encoder; decoding returns the text; the page numbers, and reversed order differs.

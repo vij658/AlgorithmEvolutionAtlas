@@ -1,5 +1,8 @@
-# V1 · 2026-12-23 14:58 CST
+# V2 · 2026-12-23 14:59 CST
 block_id,class,checks,status
 B-byte-tokens,BkByteTokens,2709,ok
 B-character-tokens,BkCharacterTokens,250022,ok
 B-word-vocabulary,BkWordVocabulary,12004,ok
+B-byte-pair-merges,BkBytePairMerges,531424,ok
+B-special-tokens,BkSpecialTokens,70435,ok
+B-subword-encoding,BkSubwordEncoding,15003,ok

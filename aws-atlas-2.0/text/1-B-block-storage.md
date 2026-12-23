@@ -1,4 +1,4 @@
-<!-- V5 · 2026-12-22 00:12 CST -->
+<!-- V6 · 2026-12-23 00:07 CST -->
 # B-block-storage · Block storage on a disk
 
 Layer 1 · level 1 · lenses: perf, rel · keep or derive: KEEP
@@ -43,4 +43,4 @@ More drills: DR-071, DR-072.
 
 ## Referee
 
-Q01Units counts one seeded event log three ways (per-second buckets, per-hour buckets, size times count) and checks that the totals agree exactly (Q01). Q02Distance sends packets over fibre links in an event simulation and checks that no round trip beats the distance floor (Q02).
+Q01Units counts one seeded event log three ways (per-second buckets, per-hour buckets, size times count) and checks that the totals agree exactly (Q01). Q02Distance sends packets over fibre links in an event simulation and checks that no round trip beats the distance floor (Q02). BkBlockStorage replays reads on a disk model from 1 KB to 1 GB, finds the size where transfer time equals access time, shows the same 10,000,000,000 bytes costing 51 times more as 4 KB reads than as 1 GB reads, tallies the year by day, and tests which placements of two copies survive one failure.

@@ -1,4 +1,4 @@
-<!-- V5 · 2026-12-21 21:37 CST -->
+<!-- V6 · 2026-12-23 00:00 CST -->
 # B-request-response · Request and response
 
 Layer 1 · level 1 · lenses: perf · keep or derive: KEEP
@@ -41,4 +41,4 @@ DR-004: a round trip over 4,000 km cannot take less than 4,000 ÷ 100 = 40 ms; t
 
 ## Referee
 
-Q01Units counts one seeded event log three ways (per-second buckets, per-hour buckets, size times count) and checks that the totals agree exactly (Q01). Q02Distance sends packets over fibre links in an event simulation and checks that no round trip beats the distance floor (Q02). D02Silence lists every world of a lossy call (request lost or slow, callee crashing, reply lost) and checks that a caller who hears nothing cannot tell them apart (D02).
+Q01Units counts one seeded event log three ways (per-second buckets, per-hour buckets, size times count) and checks that the totals agree exactly (Q01). Q02Distance sends packets over fibre links in an event simulation and checks that no round trip beats the distance floor (Q02). D02Silence lists every world of a lossy call (request lost or slow, callee crashing, reply lost) and checks that a caller who hears nothing cannot tell them apart (D02). BkRequestResponse plays 24 worlds at a deadline (12 request lost, 4 lost reply, 4 still running, 4 worked): a blind retry runs the work twice in 8 of the 20 silent worlds, and on 1 call in 100 when 1 in 100 is slow; a keyed retry never.

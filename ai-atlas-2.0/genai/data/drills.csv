@@ -1,4 +1,4 @@
-# V27 · 2026-12-23 15:50 CST
+# V28 · 2026-12-23 16:00 CST
 drill_id,title,givens,expr,answer,unit,tolerance,about,note
 DR-A0-001,Memory for a set of weights,params=7000000000;bytes=2,params*bytes,14000000000,bytes,1e-9,A-bytes-from-bits,seed
 DR-A0-002,Requests in flight,rate=20;seconds=3,rate*seconds,60,requests,1e-9,A-littles-law,seed
@@ -247,3 +247,59 @@ DR-L6b-005,Mean reciprocal rank of two questions,a=2;b=1,(1/a+1/b)/2,0.75,score,
 DR-L6b-006,Corpus size where search and long input cost the same,calls=1000;k=5;p=400;t=1;s=200;changed=50000;i=0.1,k*p+(calls*s+changed*i)/(calls*t),2205,tokens,1e-9,B-context-or-retrieval,made-up prices
 DR-L6b-007,Chunks of one changed document,S=1000;z=400;o=50,ceil((S-o)/(z-o)),3,chunks,1e-9,B-index-freshness,size and overlap in tokens
 DR-L6b-008,Results left when filtering after the top ten,k=10;seen=100;all=1000,k*seen/all,1,passages,1e-9,B-permission-filtered-retrieval,on average
+DR-P5-001,Positions without a cache for 300 new tokens,n=2000;m=300,m*n+m*(m-1)//2,644850,positions,1e-9,B-kv-cache,per layer
+DR-P5-002,Positions with a cache for 300 new tokens,n=2000;m=300,n+m-1,2299,positions,1e-9,B-kv-cache,per layer
+DR-P5-003,Cache bytes of one 2300-token sequence,layers=32;heads=8;width=128;tokens=2300;bits=16,2*layers*heads*width*tokens*bits//8,301465600,bytes,1e-9,B-kv-cache-size,eight key-value heads
+DR-P5-004,Least time to read a 2000-token prompt,n=2000;p=7000000000;b=2;r=1e14;bw=1e12,"max(2*p*n/r, p*b/bw)",0.28,seconds,1e-9,B-prefill-and-decode,assumed machine; arithmetic sets it
+DR-P5-005,Decode ceiling for one sequence,p=7000000000;b=2;r=1e14;bw=1e12,"1/max(2*p/r, p*b/bw)",71.42857142857143,tokens per second,1e-9,B-decode-bandwidth-limit,reading sets it
+DR-P5-006,Decode ceiling for 64 sequences,k=64;p=7000000000;b=2;r=1e14;bw=1e12,"k/max(2*p*k/r, p*b/bw)",4571.428571428572,tokens per second,1e-9,B-decode-bandwidth-limit,still reading-bound
+DR-P5-007,Decode ceiling for 200 sequences,k=200;p=7000000000;b=2;r=1e14;bw=1e12,"k/max(2*p*k/r, p*b/bw)",7142.857142857143,tokens per second,1e-9,B-decode-bandwidth-limit,arithmetic-bound past the balance of 100
+DR-P5-008,Numbers held by a three-token cache of width 2,layers=1;heads=1;width=2;tokens=3,2*layers*heads*width*tokens,12,numbers,1e-9,B-kv-cache-size,the program counts the same
+DR-P5-009,Scale that keeps the outlier of 8,most=8;bits=4,most/(2**bits/2-1),1.1428571428571428,per level,1e-9,B-weight-quantisation,"symmetric, top level 7"
+DR-P5-010,Scale with the limit at 2,limit=2;bits=4,limit/(2**bits/2-1),0.2857142857142857,per level,1e-9,B-quantisation-calibration,the outlier is clipped
+DR-P5-011,Share of the error from clipping the outlier alone,x=8;limit=2;n=1000,(x-limit)**2/n,0.036,squared units,1e-9,B-quantisation-calibration,one value of a thousand
+DR-P5-012,Bytes of 7e9 weights in 16 bits,p=7000000000;bits=16,p*bits//8,14000000000,bytes,1e-9,B-weight-quantisation,no scales
+DR-P5-013,Bytes of 7e9 weights in 4 bits with a scale per 64,p=7000000000;bits=4;group=64,p*bits//8+p//group*32//8,3937500000,bytes,1e-9,B-weight-quantisation,one 32-bit scale per group
+DR-P5-014,How many times smaller the 4-bit weights are,wide=14000000000;narrow=3937500000,wide/narrow,3.5555555555555554,times,1e-9,B-weight-quantisation,scales included
+DR-P5-015,Chance a draft survives the check,a=0.5;b=0.2;c=0.2,a+b+c,0.9,probability,1e-9,B-speculative-decoding,sum of the smaller of the two chances per token
+DR-P5-016,Tokens per large pass with three drafts,a=0.9;n=4,(1-a**n)/(1-a),3.439,tokens,1e-9,B-speculative-decoding,three drafts and the closing token; equal independent acceptance
+DR-P5-017,At least one right answer in 8 samples,p=0.2;k=8,1-(1-p)**k,0.83222784,probability,1e-9,B-best-of-samples,independent samples
+DR-P5-018,"Ceiling with a checker right 9 in 10, fooled 1 in 10",p=0.2;a=0.9;b=0.1,p*a/(p*a+(1-p)*b),0.6923076923076923,probability,1e-9,B-best-of-samples,as samples grow without end
+DR-P5-019,Positions for 8 samples sharing one prompt,n=500;m=200;k=8,n+k*(m-1),2092,positions,1e-9,B-best-of-samples,prompt read once
+DR-P5-020,Positions for 8 separate requests,n=500;m=200;k=8,k*(n+m-1),5592,positions,1e-9,B-best-of-samples,prompt read 8 times
+DR-P5-021,Chance of true once only true and false are allowed,t=0.15;f=0.05,t/(t+f),0.75,probability,1e-9,B-constrained-decoding,renormalised
+DR-P5-022,Mass the format keeps at the value step,t=0.15;f=0.05,t+f,0.2,probability,1e-9,B-constrained-decoding,before renormalising
+DR-P5-023,"Slow-memory bytes with the scores stored, 8192 tokens",n=8192;d=128;b=2,(4*n*d+2*n*n)*b,276824064,bytes,1e-9,B-tiled-attention,model of traffic
+DR-P5-024,Slow-memory bytes with tiles of 256,n=8192;d=128;b=2;r=256,(2*n*d+ceil(n/r)*2*n*d)*b,138412032,bytes,1e-9,B-tiled-attention,model of traffic
+DR-P5-025,Least time with the scores stored,n=8192;d=128;q=276824064;r=1e14;bw=1e12,"max(2*n*n*d/r, q/bw)",0.000276824064,seconds,1e-9,B-tiled-attention,reading sets it
+DR-P5-026,Least time with tiles,n=8192;d=128;q=138412032;r=1e14;bw=1e12,"max(2*n*n*d/r, q/bw)",0.000171798691840,seconds,1e-9,B-tiled-attention,arithmetic sets it
+DR-P5-027,How far back 32 layers with a window of 1024 reach,layers=32;w=1024,layers*(w-1),32736,positions,1e-9,B-window-attention,through relayed states
+DR-P5-028,Cache of one sequence with a window of 1024,layers=32;heads=8;width=128;tokens=1024;bits=16,2*layers*heads*width*tokens*bits//8,134217728,bytes,1e-9,B-window-attention,stops growing
+DR-P5-029,Cache of a 32768-token conversation without a window,layers=32;heads=8;width=128;tokens=32768;bits=16,2*layers*heads*width*tokens*bits//8,4294967296,bytes,1e-9,B-kv-cache-size,grows with the talk
+DR-P5-030,Steps of two fixed batches of four,first=300;second=290,first+second,590,steps,1e-9,B-static-batching,longest answer of each group
+DR-P5-031,Useful share of the fixed batches,wanted=800;steps=590;b=4,wanted/(steps*b),0.3389830508474576,share,1e-9,B-static-batching,wanted slot-steps over paid ones
+DR-P5-032,Useful share with refill after every step,wanted=800;steps=350;b=4,wanted/(steps*b),0.5714285714285714,share,1e-9,B-continuous-batching,same eight answers
+DR-P5-033,Slots taken by pages of 16 for four requests,a=1300;b=1020;c=1040;d=1060;page=16,(ceil(a/page)+ceil(b/page)+ceil(c/page)+ceil(d/page))*page,4448,slots,1e-9,B-paged-cache,at most 15 wasted each
+DR-P5-034,Slots reserved at the longest length,requests=4;longest=4096,requests*longest,16384,slots,1e-9,B-paged-cache,reserved up front
+DR-P5-035,Cache bytes of one token,layers=32;heads=8;width=128;bytes=2,2*layers*heads*width*bytes,131072,bytes,1e-9,B-serving-admission,"keys and values, every layer"
+DR-P5-036,Worst case of a request of 1000 plus 1000 tokens,each=131072;tokens=2000,each*tokens,262144000,bytes,1e-9,B-serving-admission,prompt plus longest answer
+DR-P5-037,Requests that enter a budget of a billion bytes,budget=1000000000;worst=262144000,floor(budget/worst),3,requests,1e-9,B-serving-admission,the rest wait
+DR-P5-038,Largest batch within 50 milliseconds a token,limit=0.05;f=0.03;c=0.0004,floor((limit-f)/c),50,requests,1e-9,B-throughput-latency,model step time
+DR-P5-039,Tokens a second at that batch,b=50;f=0.03;c=0.0004,b/(f+c*b),1000,tokens/s,1e-9,B-throughput-latency,model step time
+DR-P5-040,Batch that carries 2 requests a second of 400 tokens,rate=2;m=400;f=0.03;c=0.0004,rate*m*f/(1-rate*m*c),35.294117647058826,requests,1e-9,B-throughput-latency,from the law of items in flight
+DR-P5-041,"Cost of a million tokens, always busy",price=0.002;b=50;f=0.03;c=0.0004;million=1000000,million*price/(b/(f+c*b)),2,cost units,1e-9,B-cost-per-token,made-up price unit
+DR-P5-042,"Cost of a million tokens, busy 40 percent of the time",full=2;busy=0.4,full/busy,5,cost units,1e-9,B-cost-per-token,idle time is paid for
+DR-P5-043,First-token wait,arrival=10;first=10.6,first-arrival,0.6,s,1e-9,B-token-latency,one request
+DR-P5-044,Time per later token,first=10.6;last=10.8;m=5,(last-first)/(m-1),0.05,s,1e-9,B-token-latency,mean gap
+DR-P5-045,Whole time of a 400-token answer,first=0.6;gap=0.05;m=400,first+(m-1)*gap,20.55,s,1e-9,B-response-streaming,what a user waits without streaming
+DR-P5-046,Positions without a prefix hit,n=1250;m=200,n+m-1,1449,positions,1e-9,B-prefix-cache,per layer
+DR-P5-047,Positions after reusing 1200 tokens,n=1250;m=200;reused=1200,n+m-1-reused,249,positions,1e-9,B-prefix-cache,whole blocks of 16
+DR-P5-048,Prompt positions for six requests routed by prefix,requests=6;n=1250;hits=4;reused=1200,requests*n-hits*reused,2700,positions,1e-9,B-cache-aware-routing,"three replicas, slack 2"
+DR-P5-049,Prompt positions for six requests and no reuse,requests=6;n=1250,requests*n,7500,positions,1e-9,B-cache-aware-routing,every replica cold
+DR-P5-050,Gap a writer sees when a 4000-token prompt is read in front,step=0.02;n=4000;p=8000000000;b=2;r=2e15;bw=3e12,"step+max(2*p*n/r, p*b/bw)",0.052,s,1e-9,B-split-prefill-serving,shared machine
+DR-P5-051,"First-token wait on split machines, no queue",n=4000;p=8000000000;b=2;r=2e15;bw=3e12;each=131072;link=25000000000,"max(2*p*n/r, p*b/bw)+n*each/link",0.05297152,s,1e-9,B-split-prefill-serving,"read, then ship the cache"
+DR-P5-052,Memory left beside 4-bit weights,memory=48000000000;weights=3937500000,memory-weights,44062500000,bytes,1e-9,B-weight-quantisation,assumed 48 GB machine
+DR-P5-053,Requests whose worst case fits beside 4-bit weights,free=44062500000;worst=262144000,floor(free/worst),168,requests,1e-9,B-serving-admission,2000 tokens each
+DR-P5-054,Requests whose worst case fits beside 16-bit weights,memory=48000000000;weights=14000000000;worst=262144000,floor((memory-weights)/worst),129,requests,1e-9,B-serving-admission,2000 tokens each
+DR-P5-055,Worst case of a request when the instructions are shared,each=131072;own=800,each*own,104857600,bytes,1e-9,B-prefix-cache,300 typed plus 500 answer
+DR-P5-056,Requests that fit with one shared copy of the instructions,free=44062500000;shared=1200;each=131072;own=104857600,floor((free-shared*each)/own),418,requests,1e-9,B-prefix-cache,instructions stored once

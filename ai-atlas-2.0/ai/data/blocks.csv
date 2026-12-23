@@ -1,4 +1,4 @@
-# V5 · 2026-12-23 15:01 CST
+# V6 · 2026-12-23 15:15 CST
 block_id,name,layer,lane,needs,shelf,keep,note
 B-linear-model,A line with knobs,1,1,A-dot-product,torch.nn.Linear with one output,KEEP,A guess cannot get better. A model is a formula whose numbers can be turned; the simplest is a weighted sum plus a shift.
 B-mean-squared-error,Mean squared error,1,1,B-linear-model|A-expectation-linear,torch.nn.MSELoss,KEEP,Turning knobs needs one number that says how wrong the model is over all the examples.
@@ -22,12 +22,12 @@ B-l1-sparsity,The L1 penalty makes zeros,2,2a,B-weight-decay|B-gradient-descent,
 B-bias-variance,"Bias, variance and noise",2,2a,A-expectation-linear|B-mean-squared-error,numpy.var,KEEP,"Why does more capacity stop helping? Expected squared error splits exactly into bias squared, variance and noise."
 B-cross-validation,Cross-validation,2,2a,B-train-val-test,numpy.array_split,DERIVE,With little data one held-out set is too small to trust. Rotate it and average.
 B-log-sum-exp,Log of a sum of exponentials,2,2b,A-float-precision,torch.logsumexp,DERIVE,Large scores make exp overflow to infinity. Take the largest term out first.
-B-softmax,Softmax,2,2b,B-log-sum-exp|A-probability-rules,torch.softmax,KEEP,One threshold cannot rank many classes. Turn scores into probabilities that add to one.
+B-softmax,Softmax,2,2b,B-log-sum-exp|A-probability-rules,torch.nn.functional.softmax,KEEP,One threshold cannot rank many classes. Turn scores into probabilities that add to one.
 B-kl-divergence,Kullback-Leibler divergence,2,2b,A-entropy|A-gibbs-inequality,torch.nn.functional.kl_div,KEEP,Believing the wrong distribution costs extra surprise; measure it. It is never negative and not symmetric.
 B-cross-entropy,Cross-entropy loss,2,2b,B-kl-divergence|B-softmax|A-entropy,torch.nn.CrossEntropyLoss,KEEP,Squared error learns slowly from confident wrong classes. Score a classifier by its surprise at the true answer.
 B-maximum-likelihood,Maximum likelihood,2,2b,B-cross-entropy|A-probability-rules,torch.nn.NLLLoss,KEEP,Why square errors here and take logs there? Choose the knobs that make the data most probable.
 B-logistic-regression,Logistic regression,2,2b,B-linear-model|B-softmax|B-cross-entropy|B-gradient-descent,torch.nn.BCEWithLogitsLoss,DERIVE,A line used as a probability leaves the range from zero to one. Squash the score and fit it by gradient.
-B-evaluation-metrics,"Accuracy, precision, recall and ROC",2,2b,A-probability-rules|A-generalisation-gap,counting with numpy,KEEP,Saying no every time is very accurate for a rare event. Count the two kinds of error apart.
+B-evaluation-metrics,"Accuracy, precision, recall and ROC",2,2b,A-probability-rules|A-generalisation-gap,no NumPy or PyTorch name,KEEP,Saying no every time is very accurate for a rare event. Count the two kinds of error apart.
 B-decision-threshold,Choosing the threshold by cost,2,2b,B-evaluation-metrics|A-expectation-linear,numpy.where,DERIVE,A probability is not yet a decision. The costs of the two mistakes say where to cut.
 B-feature-maps,New features let a line bend,3,3a,B-linear-model|B-overfitting-regularisation,torch.stack of powers and products,DERIVE,No straight line splits XOR. Add squares and products as inputs and the line bends in the old space.
 B-kernel-trick,The kernel trick,3,3a,B-feature-maps|B-ridge-regression|A-dot-product,torch.cdist for a radial kernel,DERIVE,Product features explode in number. Their dot product can be computed without building them.

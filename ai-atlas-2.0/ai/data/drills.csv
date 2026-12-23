@@ -1,4 +1,4 @@
-# V5 · 2026-12-23 15:01 CST
+# V6 · 2026-12-23 15:14 CST
 drill_id,title,givens,expr,answer,unit,tolerance,about,note
 DR-A0-001,Parameters of a linear layer from 784 inputs to 10 outputs,n=784;m=10,n*m+m,7850,parameters,0,B-linear-layer,seed row
 DR-A0-002,Multiply-adds of a 64 by 128 times 128 by 32 product,m=64;n=128;p=32,m*n*p,262144,multiply-adds,0,A-matmul-cost,seed row
@@ -46,3 +46,9 @@ DR-L1-031,Shift after the second step,w=1.175;b=0.4;eta=0.05,b-eta*2*((w*1+b-2)+
 DR-L1-032,Error after two steps of 0.05,w=1.36875;b=0.46625,((w*1+b-2)**2+(w*2+b-3)**2+(w*3+b-5)**2+(w*4+b-6)**2)/4,0.06373671875,squared error,1e-9,B-training-loop,Two steps bring the error close to the best possible 0.05.
 DR-L1-033,Largest step that still converges on these points,a=15;d=2;c=5,4/(a+d+sqrt((a-d)**2+4*c**2)),0.11975610662865495,step size,1e-9,B-training-loop,"Two over the sharpest curvature of the error; its second derivatives are a=15, d=2, c=5."
 DR-L1-034,Error after one step of 0.13 from zero,w=3.055;b=1.04,((w*1+b-2)**2+(w*2+b-3)**2+(w*3+b-5)**2+(w*4+b-6)**2)/4,25.3527875,squared error,1e-9,B-training-loop,Above the step limit: the error has gone up from 18.5.
+DR-L2b-001,Accuracy of always saying no when 10 of 1000 cases are yes,tn=990;n=1000,tn/n,0.99,share right,1e-12,B-evaluation-metrics,The model finds none of the 10 real yeses and still scores 99 percent.
+DR-L2b-002,Precision of a model with 8 right yeses and 40 false alarms,tp=8;fp=40,tp/(tp+fp),0.16666666666666666,share of yeses that are right,1e-12,B-evaluation-metrics,One yes in six is right.
+DR-L2b-003,Recall of the same model: 8 of the 10 real yeses found,tp=8;fn=2,tp/(tp+fn),0.8,share of real yeses found,1e-12,B-evaluation-metrics,It finds 8 of 10.
+DR-L2b-004,KL(p ‖ q): a fair coin believed to land heads 9 times in 10,p1=0.5;p2=0.5;q1=0.9;q2=0.1,p1*ln(p1/q1)+p2*ln(p2/q2),0.5108256237659907,nats,1e-12,B-kl-divergence,Coding the fair coin with the 9-to-1 belief.
+DR-L2b-005,KL the other way: the 9-to-1 coin believed fair,p1=0.9;p2=0.1;q1=0.5;q2=0.5,p1*ln(p1/q1)+p2*ln(p2/q2),0.3680642071684971,nats,1e-12,B-kl-divergence,Smaller than DR-L2b-004: the divergence is not symmetric.
+DR-L2b-006,Log of exp(1000) + exp(1000) with the largest taken out first,a=1000;b=1000;m=1000,m+ln(exp(a-m)+exp(b-m)),1000.6931471805599,nats,1e-12,B-log-sum-exp,1000 plus ln 2; the plain sum of exps overflows.

@@ -1,4 +1,4 @@
-# V6 · 2026-12-23 15:01 CST
+# V7 · 2026-12-23 15:15 CST
 problem_id,block_id
 PR-A0-001,B-activation-functions
 PR-A0-001,B-linear-layer
@@ -73,3 +73,9 @@ DR-L1-031,B-training-loop
 DR-L1-032,B-training-loop
 DR-L1-033,B-training-loop
 DR-L1-034,B-training-loop
+DR-L2b-001,B-evaluation-metrics
+DR-L2b-002,B-evaluation-metrics
+DR-L2b-003,B-evaluation-metrics
+DR-L2b-004,B-kl-divergence
+DR-L2b-005,B-kl-divergence
+DR-L2b-006,B-log-sum-exp

@@ -1,4 +1,4 @@
-# V28 · 2026-12-23 15:34 CST
+# V30 · 2026-12-23 15:35 CST
 block_id,class,checks,status
 B-byte-tokens,BkByteTokens,2709,ok
 B-character-tokens,BkCharacterTokens,250022,ok
@@ -45,3 +45,5 @@ B-contrastive-training,BkContrastiveTraining,4272,ok
 B-brute-force-search,BkBruteForceSearch,16888,ok
 B-chunking,BkChunking,625022,ok
 B-cluster-probe-index,BkClusterProbeIndex,17296,ok
+B-graph-search-index,BkGraphSearchIndex,70452,ok
+B-product-quantisation,BkProductQuantisation,14723,ok

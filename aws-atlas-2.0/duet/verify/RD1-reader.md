@@ -1,9 +1,9 @@
-<!-- V2 · 2026-12-23 14:25 CST -->
+<!-- V3 · 2026-12-23 14:26 CST -->
 # RD1: a newcomer read of the block pages of layers 1 to 3
 
 A fresh reader (Duet seat RD1) who knows the 24 axiom statements and the earlier pages in the card order, and nothing else. No page was changed. Read on branch atlas-2-0 at a7b87e1. This read was made without first reading the lead's own read of these pages.
 
-Progress: 6 of 34 pages read.
+Progress: 12 of 34 pages read.
 
 ## Verdicts, in reading order
 
@@ -13,6 +13,12 @@ Progress: 6 of 34 pages read.
 1-B-block-storage | small
 1-B-object-storage | small
 1-B-record-store | small
+1-B-identity-permission | small
+1-B-metered-bill | small
+1-B-serialization-framing | small
+1-B-resource-pool | small
+1-B-thread-coordination | small
+1-B-content-dedup | small
 
 ## Issues
 
@@ -36,5 +42,22 @@ Progress: 6 of 34 pages read.
 | 1-B-record-store | TERM | Fact | "A partition key value can be 1 to 2,048 bytes" | partition key, sort key, Query, Scan and LastEvaluatedKey are new words, and the Fact does not say which of them is the keyed index the Rule is about | Add one line: in DynamoDB the partition key finds the item by hash and the sort key keeps items of one partition key in order; or move the limits to a later page. |
 | 1-B-record-store | PICTURE | Picture | "open near the middle, see whether the name comes before or after" | the picture is a halving search, which takes about 27 looks for 100,000,000, but the Rule reads 4 pages because each page splits a hundred ways | Keep the phone book but say each page turn picks one of a hundred tabbed sections, so four turns cover a hundred million names. |
 | 1-B-record-store | VAGUE | Referee | "1,000 neighbouring keys sit in 12 or 13 pages" | at 100 entries a page 1,000 keys would fill 10 pages, and the page never says why the index pages are part full | Say the pages are kept partly empty so inserts fit (for example about 80 percent full), which gives 12 or 13 pages. |
+| 1-B-identity-permission | LEAP | Breaks when | "statements on the person and the resource both apply" | the Rule never says that a statement can sit on the resource as well as on the person, so this break rests on a fact the reader has not met | Add a Rule line: statements can be attached to the one asking or to the thing asked for, and all that apply are read together. |
+| 1-B-identity-permission | MATCH | Rule | "allowed = (some statement allows it) AND NOT (any statement denies it)" | axiom M04 and Fact F430 say the root user starts with complete access, which the formula does not show, so the reader sees a rule with an unstated exception | Add one line under the formula: the account's first identity, the root user, is outside it; keep it for the few jobs F723 lists. |
+| 1-B-identity-permission | TERM | Fact | "fixing an S3 or SQS policy that denies every principal" | principal, management account and delegated administrator are new here; the Rule says "who" and never says that principal is the same idea | Say once that AWS calls the who a principal, or write "every caller" in the Fact. |
+| 1-B-metered-bill | VAGUE | Breaks when | "12 machines for 730 hours at 0.10 dollars" | 730 hours a month appears with no working, and the reader may stop to check it | Write 730 hours (24 × 365 ÷ 12) the first time it is used. |
+| 1-B-serialization-framing | TERM | Breaks when | "A marker can occur in the body and is not escaped" | escaping is not explained; the Rule says only that a marker must not appear inside the body | Add to the Rule: if a marker is used, any copy of it inside the body is written in a changed form (escaped) and turned back on reading. |
+| 1-B-serialization-framing | FLOW | The pressure | "Messages can also arrive late, twice or not at all (D02)" | framing does not answer late, double or lost messages, so the pressure promises more than the block gives; the Referee admits D02 backs only the pressure | Drop that sentence or add: framing does not help with those; they are answered on layers 5 and 6. |
+| 1-B-serialization-framing | VAGUE | In numbers | "proposed: overhead = 100 × h ÷ (h + m)" | the word proposed is not explained, and other pages give a drill number that the checker recomputes; here the reader cannot tell if the sum was checked | Turn the sum into a numbered drill as on the other pages, or say that it is not yet checked. |
+| 1-B-resource-pool | FLOW | The pressure | "Kept in a record store (B-record-store), the question is how many" | the Rule never uses a record store, so the reader cannot see why the set has to live in one or what that changes | Say what the record store holds (which ids are free and who holds the rest), or drop the clause. |
+| 1-B-resource-pool | VAGUE | Rule | "the slow holding time, then add a margin" | the page gives no size for the margin, while the Referee says 60 is short 47 moments in 100 and about 85 is enough | Bring the Referee's figure up: for 60 held on average, about 85 keeps the shortfall to 1 moment in 1,000, the square-root margin from B-worker-pool. |
+| 1-B-resource-pool | TERM | Fact | "pins the session to one connection" | pinning and session are new, and the reader cannot tell why pinning undoes the pool | Add: a pinned session keeps its own real connection until it ends, so it is no longer shared. |
+| 1-B-thread-coordination | LEAP | Breaks when | "2 of their 6 possible schedules but half of all runs" | the reader cannot follow why two schedules of six make half of all runs; the bracket about short runs being likelier does not show the sum | Give the sum in one line (each stuck schedule is reached with chance one in four), or keep only "2 of the 6 schedules" and leave the odds to the Referee. |
+| 1-B-thread-coordination | VAGUE | Breaks when | "1 schedule in 5 when checking and sleeping are separate steps" | the five schedules are never listed, so the figure cannot be checked | Name the steps (check, sleep, set, signal) and say which order loses the signal; or leave the count to the Referee. |
+| 1-B-thread-coordination | LEAP | Cost | "At s = 0.5, 8 threads spend 75 percent waiting" | the 75 percent is not worked out from the rule above it, which gives only the 2 times speed-up | Show it: 8 threads do 8 units of work, 4 of them one at a time under the lock, so each thread is busy 1 unit of 4 and waits 3. |
+| 1-B-thread-coordination | TERM | Story | "whose P operation waits while the value is zero" | a semaphore's value, and what raises it again, are not explained | Add: a semaphore holds a count; P takes one and waits at zero, V gives one back and wakes a waiter. |
+| 1-B-content-dedup | CLASH | The pressure | "names each object by where it lives" | B-object-storage says the caller hands over an object under a name of its own choice (a key), not a place | Say: object storage names each object by the key the caller picks, so a million users store a million copies under a million keys. |
+| 1-B-content-dedup | LEAP | Breaks when | "chunk edges must follow the content, not the position" | the page never says how an edge can follow the content, so the fix is named but not shown | Add one line: slide a small hash over the bytes and cut wherever it hits a chosen pattern, so an inserted byte moves only the nearby edge. |
+| 1-B-content-dedup | VAGUE | In numbers | "proposed: storage saved = 100 × (1 − 1 / copies)" | as on B-serialization-framing, proposed is not explained and no drill number says the sum was checked | Turn it into a numbered drill or say it is unchecked. |
 
-counts: ok 0, small 6, big 0, issues 18
+counts: ok 0, small 12, big 0, issues 35

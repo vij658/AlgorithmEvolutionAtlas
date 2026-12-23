@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:45 CST -->
+<!-- V2 · 2026-12-23 16:10 CST -->
 # B-checkable-reward · Rewards a program can compute
 
 Layer 4 · level 16 · keep or derive: DERIVE
@@ -65,4 +65,4 @@ No NumPy or PyTorch name. AWS pointer: AWS Lambda can run a checker.
 
 ## Referee
 
-none: cited (the referee class of this block is still to be written).
+`referee/BkCheckableReward.java`: the reward against a second reader of the marked result on seeded strings; the page rewards 1, 0, 0, P(pass) 0.2 and the gradient (0.16, −0.10, −0.06); wrong steps with a right end pass; every passing answer rises; nothing passing moves nothing; each batch keeps or raises the pass chance.

@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:45 CST -->
+<!-- V2 · 2026-12-23 16:10 CST -->
 # B-direct-preference-loss · Learning preferences without a reward model
 
 Layer 4 · level 14 · keep or derive: DERIVE
@@ -91,4 +91,4 @@ public class DirectPreferenceLoss {
 
 ## Referee
 
-none: cited (the referee class of this block is still to be written).
+`referee/BkDirectPreferenceLoss.java`: the loss against its logistic form; at the best penalised model it equals the Bradley-Terry loss of the true reward, so the constant cancels; a 3 to 1 record fits to ln 3; the first step follows the gradient; log probabilities add; ln 2, 0.223 and 0.118 while the chosen chance fell.

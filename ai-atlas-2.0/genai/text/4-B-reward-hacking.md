@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:45 CST -->
+<!-- V2 · 2026-12-23 16:11 CST -->
 # B-reward-hacking · When the score is gamed
 
 Layer 4 · level 15 · keep or derive: KEEP
@@ -68,4 +68,4 @@ No NumPy or PyTorch name. AWS pointer: Amazon SageMaker evaluation jobs for the 
 
 ## Referee
 
-none: cited (the referee class of this block is still to be written).
+`referee/BkRewardHacking.java`: the overrating of the best of k against 1 − 2^(1−k), rising with k, and the page values 0, 0.5, 0.875 and 0.992; the pick against a full listing of scores; a score fitted where right answers were longer picks the right answer from 3 candidates and a wrong, longer one from 4 on, its learned score still rising.

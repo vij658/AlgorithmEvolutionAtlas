@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-23 14:58 CST -->
+<!-- V3 · 2026-12-23 15:14 CST -->
 # B-finite-differences · Slope by finite differences
 
 Layer 1 · level 1 · keep or derive: DERIVE
@@ -88,4 +88,4 @@ PyTorch: `torch.autograd.gradcheck`.
 
 ## Referee
 
-none: cited
+`BkFiniteDifferences`: the exact error of the central difference on cubics, where a one-sided difference fails; the cube-root nudge against one 100 times larger; the three worked slopes of x³; right slopes pass and a slope off by one millionth is caught; the count of calls; the vanished nudge, the kink and the swamping constant.

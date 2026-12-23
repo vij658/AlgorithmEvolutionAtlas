@@ -1,0 +1,5 @@
+# V5 · 2026-12-23 15:15 CST
+block_id,class,checks,status
+B-curvature,BkCurvature,55597,ok
+B-finite-differences,BkFiniteDifferences,13275,ok
+B-linear-model,BkLinearModel,163903,ok

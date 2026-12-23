@@ -1,4 +1,4 @@
-# V15 · 2026-12-23 15:31 CST
+# V16 · 2026-12-23 15:31 CST
 drill_id,title,givens,expr,answer,unit,tolerance,about,note
 DR-A0-001,Memory for a set of weights,params=7000000000;bytes=2,params*bytes,14000000000,bytes,1e-9,A-bytes-from-bits,seed
 DR-A0-002,Requests in flight,rate=20;seconds=3,rate*seconds,60,requests,1e-9,A-littles-law,seed
@@ -107,3 +107,13 @@ DR-L9a-008,Times fewer numbers when denoising the code,h=512;w=512;c=3;k=8;m=4,(
 DR-L9a-009,Patches in a square picture,h=224;w=224;p=16,(h/p)*(w/p),196,patches,1e-9,B-image-patches,example sizes chosen for the page
 DR-L9a-010,Growth in attention pairs when the patch side halves,s=224;a=16;b=8,((s/b)**2)**2/((s/a)**2)**2,16,times,1e-9,B-patch-transformer,example sizes chosen for the page
 DR-L9a-011,Patches in a latent code,s=32;p=2,(s/p)**2,256,patches,1e-9,B-diffusion-transformer,example sizes chosen for the page
+DR-L3a-001,Loss per token over two documents,a=4;la=1;b=8;lb=3,(a*la+b*lb)/(a+b),2.3333333333333335,nats,1e-9,B-pretraining-objective,weighted by tokens
+DR-L3a-002,Padding share with one piece per window,used=20;windows=5;width=10,1-used/(windows*width),0.6,ratio,1e-9,B-document-packing,no packing
+DR-L3a-003,Similarity of two texts with one changed last word,shared=7;a=8;b=8,shared/(a+b-shared),0.7777777777777778,ratio,1e-9,B-corpus-cleaning,three-word runs
+DR-L3a-005,First Adam step of one weight,w=1;g=0.002;rate=0.001;decay=0.1,w-rate*decay*w-rate*g/(abs(g)+0.00000001),0.998900004999975,value,1e-9,B-training-step,decoupled decay
+DR-L3a-006,Joint gradient of two unequal slices,n1=3;g1=2;n2=1;g2=6,(n1*g1+n2*g2)/(n1+n2),3,value,1e-9,B-gradient-accumulation,by token count
+DR-L3a-007,Clip factor of a long gradient,limit=1;a=3;b=4;c=12,limit/sqrt(a*a+b*b+c*c),0.07692307692307693,ratio,1e-9,B-gradient-clipping,global norm
+DR-L3a-008,Steps for one spike in the second moment to halve,beta=0.999,ln(0.5)/ln(beta),692.8005491785002,steps,1e-9,B-gradient-clipping,nothing added after
+DR-L3a-004,Spread of the share of one source in a batch,p=0.5;n=64,sqrt(p*(1-p)/n),0.0625,ratio,1e-9,B-training-stream,independent windows
+DR-L3a-009,Rate halfway through the cosine decay,peak=0.0003;floor=0.00003,(peak+floor)/2,0.000165,rate,1e-9,B-warmup-and-decay,middle step
+DR-L3a-010,Start scale for twelve layers,layers=12,1/sqrt(2*layers),0.20412414523193154,ratio,1e-9,B-depth-scaled-initialisation,two branches per layer

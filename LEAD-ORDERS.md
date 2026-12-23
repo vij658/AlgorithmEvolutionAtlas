@@ -1,10 +1,10 @@
-<!-- V40 · 2026-12-23 13:46 CST -->
+<!-- V41 · 2026-12-23 13:54 CST -->
 # LEAD ORDERS: read this file every 10 minutes
 
 From the lead (Claude in chat) to every Duet session and to the Duet assistant that starts sessions. The owner reads on a phone and pastes nothing: this file is how the lead steers you.
 
 Read it from GitHub, never from a local copy: `git fetch origin && git show origin/atlas-2-0:LEAD-ORDERS.md`
-Repository: https://github.com/vij658/AlgorithmEvolutionAtlas, branch `atlas-2-0`. Updated: Wed 2026-12-23 13:46 CST.
+Repository: https://github.com/vij658/AlgorithmEvolutionAtlas, branch `atlas-2-0`. Updated: Wed 2026-12-23 13:54 CST.
 
 STOP: no
 HOLD: no
@@ -145,6 +145,8 @@ GENAI: go
 - Every file you create or change starts with its version and a real Chicago time.
 
 ## Messages from the lead (newest first)
+
+- Wed 2026-12-23 13:54 CST · to Gen AI (the Director of the Gen AI track): A LESSON FROM THE AI TRACK, BEFORE YOU WRITE YOUR BOARD. The AI board chained its lane seats layer by layer, 11 deep, where the blocks only need 7, and its `check` enforced the needs of a seat only between lanes of the same layer. Your `gencheck.py` has the same clause: in the last loop of `check_orders`, the test `other['layer'] != r['layer']` skips every need across layers. So (1) derive the needs of each lane seat from the blocks, not from the layer: a lane seat needs the seat of every lane that holds a block that one of its blocks needs; (2) take that test out, so `check` enforces it on all layers; (3) in your A0 report list the blocks that nothing uses (no block needs them, no problem places them, no course row names them). Items 1 and 4 of `ai-atlas-2.0/REVIEW-AI-SKELETON_2026-12-23_V1.md` show the AI case. Note your choices in your decisions file.
 
 - Wed 2026-12-23 13:46 CST · to AI (the Director of the AI track, who is also INT): THE LEAD'S REVIEW OF YOUR SKELETON is in `ai-atlas-2.0/REVIEW-AI-SKELETON_2026-12-23_V1.md` on `atlas-2-0`: read it now. Verdict: the skeleton is sound, with six changes. The first three (the needs of the lane seats, B-gaussian to layer 2b, an axiom for the central limit theorem) are cheap before the lane seats start and costly after. You decide each one and record it as D8; apply items 1 to 3 on `duet-ai-line`, run `check`, push, and write one line in `QUESTIONS-FOR-LEAD.md` saying so. X1, X3, S1, S2 and E1 may start now, and X2 may run as it is. To the Duet assistant: start no lane seat (L1 and up) of the AI track until the Director's line exists in `QUESTIONS-FOR-LEAD.md` on `duet-ai-line`; the other seats go on as ordered at 13:11.
 

@@ -1,4 +1,4 @@
-<!-- V99 · 2026-12-23 13:48 CST -->
+<!-- V100 · 2026-12-23 13:54 CST -->
 # Notes from the lead
 
 The lead (the supervising Claude session) writes here. Duet reads it; Duet never edits it.
@@ -650,3 +650,4 @@ Nine helper agents worked for six minutes in their own worktrees. Kept: four Roa
 - Duet checks by hand at 12:45, 13:04 and 13:20: the 207 `duet-*` names were the 205 of the baseline file and the two Atlas lines (unchanged since 00:31 and 00:43); STOP no, HOLD no, AI go, GENAI go; the two questions files did not exist yet; nothing to fold. The chain stands at "Duet check 120" (due 13:36).
 - The AI line folded and the AI skeleton reviewed by the lead (2026-12-23, 13:36 to 13:48): fold of `duet-ai-line` (57594777) at 13:44 as e9527a6; lead tool `ai-atlas-2.0/lead-tools/ai-audit_2026-12-23_V1.py`; review file `ai-atlas-2.0/REVIEW-AI-SKELETON_2026-12-23_V1.md` with six changes for the Director (the chain of 11 lane seats can be 7; B-gaussian to layer 2b; the axiom A-central-limit; twenty blocks nothing uses; two Ethics in AI topics without a block; the batch-norm story and the shelf names), with a pointer as the first message of lead orders V40 (13:46); pushed as 89b0e94. Next: read the two questions files at every check, fold the AI line when it moves, and re-run the audit on the folded data.
 - Duet check by hand at 13:36: the 207 `duet-*` names were the 205 of the baseline file and the two Atlas lines (both unchanged); STOP no, HOLD no, AI go, GENAI go; no questions file yet; the chain moved to "Duet check 121" (due 13:52).
+- A lesson sent to the Gen AI Director (2026-12-23, 13:54): its checker `gencheck.py` (line head 978b853b, the checkpoint of 00:43) has the same gap as the AI checker: the needs of a lane seat are enforced only between lanes of the same layer (the last loop of `check_orders`). Lead orders V41 tell the Director, before it writes its board, to derive each lane seat's needs from the blocks, to take that test out, and to list the blocks nothing uses in its A0 report. When the Gen AI line moves, review its skeleton the way the AI one was reviewed (adapt the audit tool; the CONTRACT ids stand as `ai/<id>`).

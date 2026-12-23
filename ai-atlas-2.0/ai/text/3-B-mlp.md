@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:40 CST -->
+<!-- V2 · 2026-12-23 16:02 CST -->
 # B-mlp · The multilayer perceptron
 
 Layer 3 · level 4 · keep or derive: KEEP
@@ -100,4 +100,4 @@ PyTorch: `torch.nn.Sequential` holding `torch.nn.Linear` layers with a bend such
 
 ## Referee
 
-none: cited
+`BkMlp`: random ReLU and straight networks against exact whole-number sums, layer by layer, the last layer left straight; knob and multiply-add counts against the arrays; every single bent unit with small whole-number knobs fails to separate XOR, which the two-hinge network does; the worked counts 9, 79510 and 79400.

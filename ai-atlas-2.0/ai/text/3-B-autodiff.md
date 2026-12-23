@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:40 CST -->
+<!-- V2 · 2026-12-23 16:01 CST -->
 # B-autodiff · Automatic differentiation
 
 Layer 3 · level 2 · keep or derive: KEEP
@@ -133,4 +133,4 @@ PyTorch: `torch.autograd` records the steps of tensors that ask for slopes; `los
 
 ## Referee
 
-none: cited
+`BkAutodiff`: on random graphs of whole-number sums and products, the tape equals exact forward-mode slopes; with tanh steps, within a derived bound; a walk that drops a shared input is caught; one entry per step; forward mode equals the Jacobian product; the worked slopes 64 and 32.

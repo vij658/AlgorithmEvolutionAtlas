@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:40 CST -->
+<!-- V2 · 2026-12-23 15:59 CST -->
 # B-activation-functions · Activation functions
 
 Layer 3 · level 3 · keep or derive: KEEP
@@ -104,4 +104,4 @@ PyTorch: `torch.nn.ReLU`, `torch.nn.Sigmoid` and `torch.nn.Tanh`. NumPy: `np.max
 
 ## Referee
 
-none: cited
+`BkActivationFunctions`: relu, sigmoid and tanh against other formulas; each slope against a central difference with a derived bound; the sigmoid slope is 0.25 at zero, largest there and fades like e^(−|z|); dead units counted by a sign test; the bent layer and the collapse against exact whole-number sums; relu breaks the midpoint rule; the XOR numbers.

@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:28 CST -->
+<!-- V2 · 2026-12-23 15:35 CST -->
 # B-kv-cache · Keeping keys and values
 
 Layer 5 · level 11 · keep or derive: KEEP
@@ -93,4 +93,4 @@ No NumPy or PyTorch name. Model code often passes the stored pairs around as `pa
 
 ## Referee
 
-none: cited
+`BkKvCache`: attention rebuilt without a cache at every step; full causal attention bit for bit; stored rows never change; positions counted by running both loops; an edited earlier token breaks it; the page numbers.

@@ -1,4 +1,4 @@
-# V17 · 2026-12-23 15:31 CST
+# V18 · 2026-12-23 15:35 CST
 drill_id,title,givens,expr,answer,unit,tolerance,about,note
 DR-A0-001,Memory for a set of weights,params=7000000000;bytes=2,params*bytes,14000000000,bytes,1e-9,A-bytes-from-bits,seed
 DR-A0-002,Requests in flight,rate=20;seconds=3,rate*seconds,60,requests,1e-9,A-littles-law,seed
@@ -138,3 +138,6 @@ DR-L5a-018,Share of reserved slots in use,used=3050;reserved=16384,used/reserved
 DR-L5a-019,Share of paged slots in use,used=3050;slots=3088,used/slots,0.9876943005181347,fraction,1e-9,B-paged-cache,pages of 16
 DR-L5a-020,At least one right sample in 16,p=0.3;k=16,1-(1-p)**k,0.9966767069430399,probability,1e-9,B-best-of-samples,independent samples
 DR-L5a-021,Ceiling with a noisy checker,p=0.3;a=0.8;b=0.2,p*a/(p*a+(1-p)*b),0.631578947368421,probability,1e-9,B-best-of-samples,as samples grow without end
+DR-L4a-001,Ids of one opened user turn,bytes=2;marks=2;open=1,bytes+marks+open,5,ids,1e-9,B-chat-template,role and end mark plus the open mark
+DR-L4a-002,Prompt length after dropping one example,total=28;pair=8,total-pair,20,ids,1e-9,B-prompting,oldest pair dropped
+DR-L4a-003,Loss before tuning,p=0.1,0-ln(p),2.302585092994046,nats,1e-9,B-supervised-tuning,one graded pair

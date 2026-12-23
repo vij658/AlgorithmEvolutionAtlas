@@ -1,4 +1,4 @@
-# V10 · 2026-12-23 15:22 CST
+# V11 · 2026-12-23 15:27 CST
 drill_id,title,givens,expr,answer,unit,tolerance,about,note
 DR-A0-001,Memory for a set of weights,params=7000000000;bytes=2,params*bytes,14000000000,bytes,1e-9,A-bytes-from-bits,seed
 DR-A0-002,Requests in flight,rate=20;seconds=3,rate*seconds,60,requests,1e-9,A-littles-law,seed
@@ -61,3 +61,6 @@ DR-L2b-007,Loss of a model that rates every token the same,vocab=20,ln(vocab),2.
 DR-L2b-008,Encoder pairs for a source,n=100,n*n,10000,pairs,1e-9,B-encoder-decoder,one head in one layer
 DR-L2b-009,Weights of a decoder model,v=50000;d=512;layers=6;dff=2048,v*d+layers*(4*d*d+2*d*dff+dff+5*d)+2*d,44503040,weights,1e-9,B-parameter-count,tied output table
 DR-L2b-010,Multiply-adds of one pass over a text,n=1000;v=50000;d=512;layers=6;dff=2048,layers*(n*4*d*d+n*(n+1)*d+n*2*d*dff)+n*v*d,47549440000,multiply-adds,1e-9,B-forward-operation-count,causal attention
+DR-L3a-001,Loss per token over two documents,a=4;la=1;b=8;lb=3,(a*la+b*lb)/(a+b),2.3333333333333335,nats,1e-9,B-pretraining-objective,weighted by tokens
+DR-L3a-002,Padding share with one piece per window,used=20;windows=5;width=10,1-used/(windows*width),0.6,ratio,1e-9,B-document-packing,no packing
+DR-L3a-003,Similarity of two texts with one changed last word,shared=7;a=8;b=8,shared/(a+b-shared),0.7777777777777778,ratio,1e-9,B-corpus-cleaning,three-word runs

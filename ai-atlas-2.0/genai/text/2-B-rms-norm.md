@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:17 CST -->
+<!-- V2 · 2026-12-23 15:27 CST -->
 # B-rms-norm · Scaling by the root mean square
 
 Layer 2 · level 1 · keep or derive: DERIVE
@@ -67,4 +67,4 @@ public class RmsNorm {
 
 ## Referee
 
-none: cited
+`BkRmsNorm`: outputs match the vector length over √d; rescaling changes nothing at ε = 0; the mean stays; a large ε shrinks; the page rows.

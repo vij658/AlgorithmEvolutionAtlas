@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:17 CST -->
+<!-- V2 · 2026-12-23 15:28 CST -->
 # B-encoder-decoder · Encoder and decoder
 
 Layer 2 · level 10 · keep or derive: DERIVE
@@ -88,4 +88,4 @@ public class EncoderDecoder {
 
 ## Referee
 
-none: cited
+`BkEncoderDecoder`: outputs match a second encoder and decoder within a rounding bound; no mask on the source, a mask on the target; pair counts.

@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:17 CST -->
+<!-- V2 · 2026-12-23 15:27 CST -->
 # B-gated-feed-forward · Gated feed-forward
 
 Layer 2 · level 7 · keep or derive: DERIVE
@@ -65,4 +65,4 @@ public class GatedFeedForward {
 
 ## Referee
 
-none: cited
+`BkGatedFeedForward`: outputs match a tanh form of silu; a shut gate gives 0; weight and work counts; the hidden widths and the toy.

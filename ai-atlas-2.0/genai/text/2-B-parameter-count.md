@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:17 CST -->
+<!-- V2 · 2026-12-23 15:28 CST -->
 # B-parameter-count · Counting the weights of a model
 
 Layer 2 · level 10 · keep or derive: KEEP
@@ -78,4 +78,4 @@ The sum of `numel` over `parameters()` of a `torch.nn.Module`.
 
 ## Referee
 
-none: cited
+`BkParameterCount`: formula, a walk over real arrays and a list of shapes agree on every small model; the page counts; the toy taken as V = 20, d = 8, L = 2, dff = 32.

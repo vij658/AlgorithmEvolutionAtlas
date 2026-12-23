@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:26 CST -->
+<!-- V2 · 2026-12-23 15:34 CST -->
 # B-passage-embedding · One vector for a passage
 
 Layer 6 · level 8 · keep or derive: KEEP
@@ -94,4 +94,4 @@ public class PassageEmbedding {
 
 ## Referee
 
-none: cited
+`referee/BkPassageEmbedding.java` rebuilds 400 vectors by hand: table rows, transformer block, average, length 1. It checks unit length, the cosine identity, that dividing by n leaves the direction, that later tokens never reach earlier outputs, refusal of empty text, and (0.7071, 0.7071). Meaning after training is not decided.

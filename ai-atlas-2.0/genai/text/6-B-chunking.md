@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:27 CST -->
+<!-- V2 · 2026-12-23 15:35 CST -->
 # B-chunking · Cutting documents into passages
 
 Layer 6 · level 9 · keep or derive: KEEP
@@ -70,4 +70,4 @@ No NumPy or PyTorch name. A piece is a slice of a list of ids.
 
 ## Referee
 
-none: cited
+`referee/BkChunking.java` tries every n to 60 with every size and overlap: pieces rebuilt start by start, the piece count and token total formulas, short runs always whole in one piece, some longer run split everywhere when n exceeds s, bad sizes refused, and 7 pieces holding 1300 tokens.

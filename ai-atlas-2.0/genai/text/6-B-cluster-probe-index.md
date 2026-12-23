@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:27 CST -->
+<!-- V2 · 2026-12-23 15:35 CST -->
 # B-cluster-probe-index · Search only nearby clusters
 
 Layer 6 · level 10 · keep or derive: KEEP
@@ -134,4 +134,4 @@ No NumPy or PyTorch name.
 
 ## Referee
 
-none: cited
+`referee/BkClusterProbeIndex.java` rebuilds the k-means steps, lists and probed search on random vectors, checks that probing every list equals exact search, the integer minimum of c + probes·N/c, 11,000 scores, and the miss at 40.5° with one probe. How even real lists are is not decided.

@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:27 CST -->
+<!-- V2 · 2026-12-23 15:36 CST -->
 # B-product-quantisation · Short codes for vectors
 
 Layer 6 · level 11 · keep or derive: DERIVE
@@ -106,4 +106,4 @@ No NumPy or PyTorch name.
 
 ## Referee
 
-none: cited
+`referee/BkProductQuantisation.java` finds each nearest sample and each score again from the rebuilt vector, checks code bytes against packed bits, equal scores for equal codes, K to the M combinations from M·K samples, 3072 to 96 bytes, and the run scoring 1.95 against true 2 and 1.9.

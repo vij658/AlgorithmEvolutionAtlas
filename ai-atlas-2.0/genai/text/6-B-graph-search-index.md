@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:27 CST -->
+<!-- V2 · 2026-12-23 15:36 CST -->
 # B-graph-search-index · Walking a graph of neighbours
 
 Layer 6 · level 10 · keep or derive: DERIVE
@@ -108,4 +108,4 @@ No NumPy or PyTorch name.
 
 ## Referee
 
-none: cited
+`referee/BkGraphSearchIndex.java` replays the walk with a second priority list on random graphs, checks greedy stopping at width 1, exact answers when every point of a connected graph is kept, 251 points opened on the ring (250 hops), and the unreachable bunch. Logarithmic growth of layered graphs is not decided.

@@ -1,4 +1,4 @@
-# V17 · 2026-12-23 15:43 CST
+# V18 · 2026-12-23 15:44 CST
 drill_id,title,givens,expr,answer,unit,tolerance,about,note
 DR-A0-001,Parameters of a linear layer from 784 inputs to 10 outputs,n=784;m=10,n*m+m,7850,parameters,0,B-linear-layer,seed row
 DR-A0-002,Multiply-adds of a 64 by 128 times 128 by 32 product,m=64;n=128;p=32,m*n*p,262144,multiply-adds,0,A-matmul-cost,seed row
@@ -171,3 +171,7 @@ DR-L3a-016,Squared error after two stumps,y1=2;y2=3;y3=5;y4=6;a=2.875;b=5.125,((
 DR-L3a-017,Squared error after three stumps,y1=2;y2=3;y3=5;y4=6;a=2.875;b=5.125;r=0.5,((y1-(a-r*0.875))**2+(y2-(a+r*7/24))**2+(y3-(b+r*7/24))**2+(y4-(b+r*7/24))**2)/4,0.19921875,squared error,1e-9,B-boosting,The third stump cuts at 1.5.
 DR-L3a-018,Best squared error of a single stump,y1=2;y2=3;y3=5;y4=6,((y1-(y1+y2)/2)**2+(y2-(y1+y2)/2)**2+(y3-(y3+y4)/2)**2+(y4-(y3+y4)/2)**2)/4,0.25,squared error,1e-12,B-boosting,Two answers cannot fit four values.
 DR-L3a-019,Boosted answer far outside the data,b=5.125;r=0.5,b+r*7/24,5.270833333333333,predicted value,1e-9,B-boosting,The same answer as at x = 4: trees do not extrapolate.
+DR-L3a-020,Chance a resample leaves a row out,n=1000,(1-1/n)**n,0.36769542477096373,probability,1e-9,B-bagging,About 0.37 for any large n.
+DR-L3a-021,Variance of the average of 10 trees,s=1;rho=0.3;b=10,rho*s+(1-rho)*s/b,0.37,variance,1e-9,B-bagging,Correlated trees: the floor is rho times s.
+DR-L3a-022,Variance of the average of 100 trees,s=1;rho=0.3;b=100,rho*s+(1-rho)*s/b,0.307,variance,1e-9,B-bagging,Ten times the trees gains very little now.
+DR-L3a-023,Chance that three independent voters are wrong together,p=0.3,3*p**2*(1-p)+p**3,0.216,probability,1e-9,B-bagging,Two or three must err for the vote to err.

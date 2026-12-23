@@ -1,4 +1,4 @@
-# V1 · 2026-12-22 19:31 CST
+# V2 · 2026-12-23 00:16 CST
 block_id,name,layer,lane,needs,shelf,keep,note
 B-linear-model,A line with knobs,1,1,A-dot-product,torch.nn.Linear with one output,KEEP,A guess cannot get better. A model is a formula whose numbers can be turned; the simplest is a weighted sum plus a shift.
 B-mean-squared-error,Mean squared error,1,1,B-linear-model|A-expectation-linear,torch.nn.MSELoss,KEEP,Turning knobs needs one number that says how wrong the model is over all the examples.
@@ -156,3 +156,5 @@ B-feature-attribution,Which inputs mattered,10,10,B-backprop|B-train-val-test,in
 B-causal-effect,"Cause, confounding and intervention",10,10,B-bayesian-network,no NumPy or PyTorch name,KEEP,"A good predictor can give bad advice. Seeing is not doing, and random assignment breaks a common cause."
 B-monitoring-drift,Watching a model in production,10,10,B-distribution-shift|B-calibration,histograms per time window,DERIVE,"Live traffic is not labelled at once. Watch inputs, scores and late labels for drift."
 B-reproducible-experiment,Reproducible experiments,10,10,A-seeded-randomness|A-float-precision|B-train-val-test,torch.manual_seed,DERIVE,"A result that cannot be run again cannot be trusted. Fix seeds, data versions and settings."
+B-sample-complexity,How many examples are enough,3,3a,A-hoeffding-bound|A-generalisation-gap|A-counting-sequences|A-probability-rules,no NumPy or PyTorch name,DERIVE,A model that fits the sample can still fail outside it. Count the hypotheses and bound the chance of being fooled (PAC).
+B-partially-observable-process,Acting when the state is hidden,6,6b,B-markov-decision-process|B-hidden-markov-model|A-probability-rules,no NumPy or PyTorch name,DERIVE,"A robot rarely sees the true state. Keep a probability for every state, update it, and decide from it (POMDP)."

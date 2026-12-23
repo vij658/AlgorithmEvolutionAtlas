@@ -1,0 +1,52 @@
+# V1 · 2026-12-23 00:17 CST
+source_id,kind,title,by,year,url,checked,as_of
+src-ut-catalog-requirements,official,Artificial Intelligence: degree requirements (Graduate Catalog),The University of Texas at Austin,,https://catalog.utexas.edu/graduate/areas-of-study/natural-sciences/artificial-intelligence/degree-requirements/,yes,2026-12-22
+src-ut-msai-page,official,Master of Science in Artificial Intelligence: program page,The University of Texas at Austin,,https://cdso.utexas.edu/msai,yes,2026-12-22
+src-ut-catalog-area,official,Artificial Intelligence: area of study (Graduate Catalog),The University of Texas at Austin,,https://catalog.utexas.edu/graduate/areas-of-study/natural-sciences/artificial-intelligence/,yes,2026-12-22
+src-ut-catalog-courses,official,A I: course list (General Information catalog),The University of Texas at Austin,,https://catalog.utexas.edu/general-information/coursesatoz/a-i,yes,2026-12-22
+src-shannon-1948,paper,A Mathematical Theory of Communication,C. E. Shannon,1948,https://people.csail.mit.edu/dmoshkov/courses/codes/shannon1948.pdf,yes,2026-12-23
+src-hoeffding-1963,paper,Probability Inequalities for Sums of Bounded Random Variables,Wassily Hoeffding,1963,https://cs.utexas.edu/~shivaram/readings/b2hd-Hoeffding1963.html,yes,2026-12-23
+src-nfl-1997,paper,No free lunch theorems for optimization,"David H. Wolpert, William G. Macready",1997,https://www.cs.utexas.edu/~shivaram/readings/b2hd-WolpertMacready1997.html,yes,2026-12-23
+src-goldberg-1991,article,What Every Computer Scientist Should Know About Floating-Point Arithmetic,David Goldberg,1991,https://docs.oracle.com/cd/E19957-01/806-3568/ncg_goldberg.html,yes,2026-12-23
+src-jls11-types,spec,"The Java Language Specification, Java SE 11, chapter 4: types, values and variables",Oracle,,https://docs.oracle.com/javase/specs/jls/se11/html/jls-4.html,yes,2026-12-23
+src-java11-random,spec,"Class Random, Java SE 11 API specification",Oracle,,https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/util/Random.html,yes,2026-12-23
+src-robbins-monro-1951,paper,A Stochastic Approximation Method,"Herbert Robbins, Sutton Monro",1951,https://projecteuclid.org/euclid.aoms/1177729586,yes,2026-12-23
+src-backprop-1986,paper,Learning representations by back-propagating errors,"D. Rumelhart, G. Hinton, R. Williams",1986,https://link.springer.com/article/10.1038/323533a0,yes,2026-12-23
+src-autodiff-survey-2015,paper,Automatic differentiation in machine learning: a survey,"Atilim Gunes Baydin, Barak A. Pearlmutter, Alexey Andreyevich Radul, Jeffrey Mark Siskind",2015,https://arxiv.org/abs/1502.05767,yes,2026-12-23
+src-glorot-2010,paper,Understanding the difficulty of training deep feedforward neural networks,"Xavier Glorot, Yoshua Bengio",2010,https://proceedings.mlr.press/v9/glorot10a.html,yes,2026-12-23
+src-he-init-2015,paper,Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification,"Kaiming He, Xiangyu Zhang, Shaoqing Ren, Jian Sun",2015,https://arxiv.org/abs/1502.01852,yes,2026-12-23
+src-batch-norm-2015,paper,Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift,"Sergey Ioffe, Christian Szegedy",2015,https://arxiv.org/abs/1502.03167,yes,2026-12-23
+src-layer-norm-2016,paper,Layer Normalization,"Jimmy Lei Ba, Jamie Ryan Kiros, Geoffrey E. Hinton",2016,https://arxiv.org/abs/1607.06450,yes,2026-12-23
+src-resnet-2015,paper,Deep Residual Learning for Image Recognition,"Kaiming He, Xiangyu Zhang, Shaoqing Ren, Jian Sun",2015,https://arxiv.org/abs/1512.03385,yes,2026-12-23
+src-dropout-2014,paper,Dropout: A Simple Way to Prevent Neural Networks from Overfitting,"Nitish Srivastava, Geoffrey Hinton, Alex Krizhevsky, Ilya Sutskever, Ruslan Salakhutdinov",2014,https://jmlr.org/papers/v15/srivastava14a.html,yes,2026-12-23
+src-adam-2014,paper,Adam: A Method for Stochastic Optimization,"Diederik P. Kingma, Jimmy Ba",2014,https://arxiv.org/abs/1412.6980,yes,2026-12-23
+src-adamw-2017,paper,Decoupled Weight Decay Regularization,"Ilya Loshchilov, Frank Hutter",2017,https://arxiv.org/abs/1711.05101,yes,2026-12-23
+src-clipping-2012,paper,On the difficulty of training Recurrent Neural Networks,"Razvan Pascanu, Tomas Mikolov, Yoshua Bengio",2012,https://arxiv.org/abs/1211.5063,yes,2026-12-23
+src-long-dependencies-1994,paper,Learning Long-Term Dependencies with Gradient Descent is Difficult,"Yoshua Bengio, Patrice Simard, Paolo Frasconi",1994,https://cs.nyu.edu/~yann/2006s-G22-3033-013/diglib/ayse_mkg_bengio_recurrent.pdf,yes,2026-12-23
+src-lstm-1997,paper,Long Short-Term Memory,"Sepp Hochreiter, Juergen Schmidhuber",1997,https://deeplearning.cs.cmu.edu/S20/document/readings/LSTM.pdf,yes,2026-12-23
+src-random-search-2012,paper,Random Search for Hyper-Parameter Optimization,"James Bergstra, Yoshua Bengio",2012,https://jmlr.org/papers/v13/bergstra12a.html,yes,2026-12-23
+src-lasso-1996,paper,Regression Shrinkage and Selection via the Lasso,Robert Tibshirani,1996,https://sites.stat.washington.edu/courses/stat527/s13/readings/j_royal_stat_soc_b1996.pdf,yes,2026-12-23
+src-svm-1995,paper,Support-vector networks,"Corinna Cortes, Vladimir Vapnik",1995,https://link.springer.com/article/10.1007/BF00994018,yes,2026-12-23
+src-word2vec-2013,paper,Efficient Estimation of Word Representations in Vector Space,"Tomas Mikolov, Kai Chen, Greg Corrado, Jeffrey Dean",2013,https://arxiv.org/abs/1301.3781,yes,2026-12-23
+src-rnn-encoder-decoder-2014,paper,Learning Phrase Representations using RNN Encoder-Decoder for Statistical Machine Translation,"Kyunghyun Cho, Bart van Merrienboer, Caglar Gulcehre, Dzmitry Bahdanau, Fethi Bougares, Holger Schwenk, Yoshua Bengio",2014,https://arxiv.org/abs/1406.1078,yes,2026-12-23
+src-seq2seq-2014,paper,Sequence to Sequence Learning with Neural Networks,"Ilya Sutskever, Oriol Vinyals, Quoc V. Le",2014,https://arxiv.org/abs/1409.3215,yes,2026-12-23
+src-vae-2013,paper,Auto-Encoding Variational Bayes,"Diederik P. Kingma, Max Welling",2013,https://arxiv.org/abs/1312.6114,yes,2026-12-23
+src-simclr-2020,paper,A Simple Framework for Contrastive Learning of Visual Representations,"Ting Chen, Simon Kornblith, Mohammad Norouzi, Geoffrey Hinton",2020,https://arxiv.org/abs/2002.05709,yes,2026-12-23
+src-hnsw-2016,paper,Efficient and robust approximate nearest neighbor search using Hierarchical Navigable Small World graphs,"Yu. A. Malkov, D. A. Yashunin",2016,https://arxiv.org/abs/1603.09320,yes,2026-12-23
+src-astar-1968,paper,A Formal Basis for the Heuristic Determination of Minimum Cost Paths,"Peter E. Hart, Nils J. Nilsson, Bertram Raphael",1968,https://people.stfx.ca/jdelamer/courses/csci-564/_downloads/b2220c66675ddde471ca1795147b8e86/A_Formal_Basis_for_the_Heuristic_Determination_of_Minimum_Cost_Paths.pdf,yes,2026-12-23
+src-dpll-1962,paper,A Machine Program for Theorem-Proving,"Martin Davis, George Logemann, Donald Loveland",1962,https://web.stanford.edu/class/cs357/DPLL62.pdf,yes,2026-12-23
+src-ucb-2002,paper,Finite-time Analysis of the Multiarmed Bandit Problem,"Peter Auer, Nicolo Cesa-Bianchi, Paul Fischer",2002,https://homes.di.unimi.it/%7Ecesabian/Pubblicazioni/ml-02.pdf,yes,2026-12-23
+src-q-learning-1992,paper,Q-Learning,"Christopher J.C.H. Watkins, Peter Dayan",1992,https://www.gatsby.ucl.ac.uk/~dayan/papers/cjch.pdf,yes,2026-12-23
+src-reinforce-1992,paper,Simple statistical gradient-following algorithms for connectionist reinforcement learning,Ronald J. Williams,1992,https://link.springer.com/article/10.1007/BF00992696,yes,2026-12-23
+src-dqn-2013,paper,Playing Atari with Deep Reinforcement Learning,"Volodymyr Mnih, Koray Kavukcuoglu, David Silver, Alex Graves, Ioannis Antonoglou, Daan Wierstra, Martin Riedmiller",2013,https://arxiv.org/abs/1312.5602,yes,2026-12-23
+src-calibration-2017,paper,On Calibration of Modern Neural Networks,"Chuan Guo, Geoff Pleiss, Yu Sun, Kilian Q. Weinberger",2017,https://arxiv.org/abs/1706.04599,yes,2026-12-23
+src-fairness-tradeoffs-2016,paper,Inherent Trade-Offs in the Fair Determination of Risk Scores,"Jon Kleinberg, Sendhil Mullainathan, Manish Raghavan",2016,https://arxiv.org/abs/1609.05807,yes,2026-12-23
+src-adversarial-2014,paper,Explaining and Harnessing Adversarial Examples,"Ian J. Goodfellow, Jonathon Shlens, Christian Szegedy",2014,https://arxiv.org/abs/1412.6572,yes,2026-12-23
+src-robust-training-2017,paper,Towards Deep Learning Models Resistant to Adversarial Attacks,"Aleksander Madry, Aleksandar Makelov, Ludwig Schmidt, Dimitris Tsipras, Adrian Vladu",2017,https://arxiv.org/abs/1706.06083,yes,2026-12-23
+src-sensitivity-privacy,paper,Calibrating Noise to Sensitivity in Private Data Analysis,"Cynthia Dwork, Frank McSherry, Kobbi Nissim, Adam Smith",,https://people.csail.mit.edu/asmith/PS/sensitivity-tcc-final.pdf,yes,2026-12-23
+src-book-deep-learning,book,Deep Learning,"Ian Goodfellow, Yoshua Bengio, Aaron Courville",,,listed,
+src-book-reinforcement-learning,book,Reinforcement Learning: An Introduction,"Richard S. Sutton, Andrew G. Barto",,,listed,
+src-book-aima,book,Artificial Intelligence: A Modern Approach,"Stuart Russell, Peter Norvig",,,listed,
+src-book-prml,book,Pattern Recognition and Machine Learning,Christopher M. Bishop,,,listed,
+src-book-convex-optimization,book,Convex Optimization,"Stephen Boyd, Lieven Vandenberghe",,,listed,
+src-book-understanding-ml,book,Understanding Machine Learning: From Theory to Algorithms,"Shai Shalev-Shwartz, Shai Ben-David",,,listed,

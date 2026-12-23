@@ -67,12 +67,34 @@ def prefix():
 
 
 def fetch():
-    code, _, errtext = git('fetch', 'origin', ok=True)
+    """Bring the base branch and this track's branches up to GitHub. The refspecs are written out because a
+    single-branch clone is configured to fetch one branch only, and a plain `git fetch origin` then leaves
+    origin/atlas-2-0 (the lead orders) and the seat branches stale without saying so."""
+    args = ('fetch', 'origin', '+refs/heads/%s:refs/remotes/origin/%s' % (BASE, BASE),
+            '+refs/heads/%s*:refs/remotes/origin/%s*' % (SEAT_PREFIX, SEAT_PREFIX))
+    code, _, errtext = git(*args, ok=True)
     if code and ('429' in errtext):
         time.sleep(7)
-        code, _, errtext = git('fetch', 'origin', ok=True)
+        code, _, errtext = git(*args, ok=True)
     if code:
         raise SystemExit('git fetch failed: ' + errtext)
+
+
+def lead_orders():
+    """(stop, hold, track) lines of LEAD-ORDERS.md on the base branch as last fetched, e.g. ('no', 'no', 'go')."""
+    code, text, _ = git('show', 'origin/%s:LEAD-ORDERS.md' % BASE, ok=True)
+    out = []
+    for word in ('STOP', 'HOLD', d.TRACK.upper()):
+        m = re.search(r'^%s:[ \t]*(\S+)' % word, text if code == 0 else '', re.M)
+        out.append(m.group(1).lower() if m else 'unknown')
+    return tuple(out)
+
+
+def print_lead_orders():
+    stop, hold, track = lead_orders()
+    print('LEAD-ORDERS  STOP: %s  HOLD: %s  %s: %s  (origin/%s; read it again about every 10 minutes and before each push)'
+          % (stop, hold, d.TRACK.upper(), track, BASE))
+    return stop == 'no' and hold == 'no' and track == 'go'
 
 
 def push(branch):
@@ -86,6 +108,7 @@ def push(branch):
         code, out, errtext = git('push', 'origin', 'HEAD:refs/heads/%s' % branch, ok=True)
     if code:
         raise SystemExit('PUSH FAILED (your commit is kept): %s' % errtext)
+    git('update-ref', 'refs/remotes/origin/%s' % branch, 'HEAD', ok=True)     # a single-branch clone would not
 
 
 def show_file(ref, rel):
@@ -370,6 +393,8 @@ def cmd_start(key):
         raise SystemExit('the working tree is not clean; commit or stash first')
     fetch()
     cur = git('branch', '--show-current')
+    if not print_lead_orders() and not cur.startswith('%s%s-' % (SEAT_PREFIX, key)):
+        raise SystemExit('the lead says do not start anything new now; nothing was changed')
     if key in ('A0', 'INT'):
         if key == 'INT':
             on_line()
@@ -455,6 +480,7 @@ def cmd_finish(key, done):
     git('commit', '-q', '-m', 'finish %s: %s, %d files changed (duet/reports/%s)' % (key, 'done' if done else 'checkpoint', len(paths), rep.name))
     push(cur)
     unsure.unlink()
+    print_lead_orders()
     print('FINISHED  seat %s (%s), branch %s, pushed at %s' % (key, 'done' if done else 'checkpoint', cur, git('rev-parse', '--short', 'HEAD')))
     print('CHECK     ' + check_tail[-1])
     print('REPORT    %sduet/reports/%s' % (pre, rep.name))

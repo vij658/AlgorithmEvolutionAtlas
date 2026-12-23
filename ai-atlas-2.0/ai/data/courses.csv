@@ -1,0 +1,59 @@
+# V1 · 2026-12-23 00:17 CST
+course_id,title,kind,topic,blocks,source_id,note
+msai-machine-learning,Machine Learning,foundation,pattern recognition and supervised learning,B-linear-model|B-logistic-regression|B-margin-classifier,src-ut-msai-page,catalog A I X91L
+msai-machine-learning,Machine Learning,foundation,PAC learning and sample complexity,B-sample-complexity|B-inductive-bias,src-ut-msai-page,catalog A I X91L
+msai-machine-learning,Machine Learning,foundation,overfitting,B-overfitting-regularisation|B-train-val-test|B-bias-variance,src-ut-msai-page,catalog A I X91L
+msai-machine-learning,Machine Learning,foundation,decision trees,B-decision-tree|B-bagging|B-boosting,src-ut-msai-page,catalog A I X91L
+msai-machine-learning,Machine Learning,foundation,regression,B-least-squares|B-ridge-regression|B-linear-model,src-ut-msai-page,catalog A I X91L
+msai-machine-learning,Machine Learning,foundation,gradient descent,B-gradient-descent|B-minibatch-sgd,src-ut-msai-page,catalog A I X91L
+msai-machine-learning,Machine Learning,foundation,PCA and SVD,B-principal-components|B-low-rank-factorisation,src-ut-msai-page,catalog A I X91L
+msai-machine-learning,Machine Learning,foundation,Bayesian methods,B-bayes-update|B-naive-bayes|B-maximum-a-posteriori,src-ut-msai-page,catalog A I X91L
+msai-machine-learning,Machine Learning,foundation,neural networks,B-mlp|B-activation-functions|B-backprop,src-ut-msai-page,catalog A I X91L
+msai-machine-learning,Machine Learning,foundation,generative adversarial networks,,src-ut-msai-page,catalog A I X91L
+msai-deep-learning,Deep Learning,foundation,optimisation of deep networks,B-momentum|B-adam|B-learning-rate-schedule|B-initialisation,src-ut-msai-page,catalog A I X94D
+msai-deep-learning,Deep Learning,foundation,computer vision,B-convolution|B-pooling|B-data-augmentation|B-transfer-learning,src-ut-msai-page,catalog A I X94D
+msai-deep-learning,Deep Learning,foundation,computer graphics,,src-ut-msai-page,catalog A I X94D
+msai-deep-learning,Deep Learning,foundation,unsupervised feature learning,B-autoencoder|B-contrastive-learning,src-ut-msai-page,catalog A I X94D
+msai-deep-learning,Deep Learning,foundation,deep language models,B-word-embedding|B-recurrent-network|B-encoder-decoder,src-ut-msai-page,catalog A I X94D
+msai-deep-learning,Deep Learning,foundation,deep learning for games,B-deep-q-network|B-imitation-learning,src-ut-msai-page,catalog A I X94D
+msai-reinforcement-learning,Reinforcement Learning,foundation,multi-armed bandits,B-bandit|B-upper-confidence-bound|B-thompson-sampling,src-ut-msai-page,catalog A I X94R
+msai-reinforcement-learning,Reinforcement Learning,foundation,Markov decision processes and dynamic programming,B-markov-decision-process|B-value-function|B-value-iteration|B-policy-iteration,src-ut-msai-page,catalog A I X94R
+msai-reinforcement-learning,Reinforcement Learning,foundation,Monte Carlo and temporal-difference methods,B-monte-carlo-estimate|B-temporal-difference|B-q-learning,src-ut-msai-page,catalog A I X94R
+msai-reinforcement-learning,Reinforcement Learning,foundation,policy gradients,B-policy-gradient|B-actor-critic,src-ut-msai-page,catalog A I X94R
+msai-reinforcement-learning,Reinforcement Learning,foundation,model-based against model-free methods,B-value-iteration|B-q-learning,src-ut-msai-page,catalog A I X94R
+msai-planning-search-reasoning,"Planning, Search, and Reasoning Under Uncertainty",foundation,planning domains,B-planning-as-search|B-relaxation-heuristic,src-ut-msai-page,catalog A I X88U
+msai-planning-search-reasoning,"Planning, Search, and Reasoning Under Uncertainty",foundation,search-based and adversarial planning,B-state-space-search|B-heuristic-search|B-minimax|B-alpha-beta-pruning,src-ut-msai-page,catalog A I X88U
+msai-planning-search-reasoning,"Planning, Search, and Reasoning Under Uncertainty",foundation,sample-based planning,B-monte-carlo-tree-search|B-local-search,src-ut-msai-page,catalog A I X88U
+msai-planning-search-reasoning,"Planning, Search, and Reasoning Under Uncertainty",foundation,Bayesian state estimation,B-hidden-markov-model|B-state-filtering,src-ut-msai-page,catalog A I X88U
+msai-planning-search-reasoning,"Planning, Search, and Reasoning Under Uncertainty",foundation,MDPs and partially observable MDPs,B-markov-decision-process|B-partially-observable-process,src-ut-msai-page,catalog A I X88U
+msai-ethics,Ethics in AI,required,"history of ethics and AI, ethical theories",,src-ut-msai-page,catalog A I X80E
+msai-ethics,Ethics in AI,required,fairness,B-fairness-criteria,src-ut-msai-page,catalog A I X80E
+msai-ethics,Ethics in AI,required,accountability and transparency,B-feature-attribution|B-monitoring-drift,src-ut-msai-page,catalog A I X80E
+msai-ethics,Ethics in AI,required,power and agency,,src-ut-msai-page,catalog A I X80E
+msai-natural-language-processing,Natural Language Processing,elective,syntax and semantics,B-tokenisation|B-word-embedding|B-sequence-labelling,src-ut-msai-page,catalog A I X88
+msai-natural-language-processing,Natural Language Processing,elective,sentiment analysis,B-bag-of-words|B-logistic-regression,src-ut-msai-page,catalog A I X88
+msai-natural-language-processing,Natural Language Processing,elective,parsing,,src-ut-msai-page,catalog A I X88
+msai-natural-language-processing,Natural Language Processing,elective,question answering,,src-ut-msai-page,catalog A I X88
+msai-natural-language-processing,Natural Language Processing,elective,machine translation,B-encoder-decoder|B-beam-search|B-translation-overlap-score,src-ut-msai-page,catalog A I X88
+msai-natural-language-processing,Natural Language Processing,elective,BERT and pretrained encoders,,src-ut-msai-page,catalog A I X88
+msai-optimization,Optimization,elective,linear programming and convex duality,B-linear-programming|B-duality|B-lagrange-multipliers,src-ut-msai-page,catalog A I X88J
+msai-optimization,Optimization,elective,semidefinite and second-order cone programming,,src-ut-msai-page,catalog A I X88J
+msai-optimization,Optimization,elective,gradient and Newton methods,B-accelerated-gradient|B-newton-step|B-condition-number,src-ut-msai-page,catalog A I X88J
+msai-optimization,Optimization,elective,stochastic gradient descent,B-stochastic-approximation|B-minibatch-sgd,src-ut-msai-page,catalog A I X88J
+msai-online-learning-optimization,Online Learning and Optimization,elective,convex optimisation and gradient methods,B-convex-function|B-smoothness-convergence|B-projected-gradient,src-ut-msai-page,catalog A I X88K
+msai-online-learning-optimization,Online Learning and Optimization,elective,online learning,B-online-learning-regret|B-multiplicative-weights,src-ut-msai-page,catalog A I X88K
+msai-online-learning-optimization,Online Learning and Optimization,elective,bandits and Thompson sampling,B-bandit|B-thompson-sampling,src-ut-msai-page,catalog A I X88K
+msai-automated-logical-reasoning,Automated Logical Reasoning,elective,propositional and first-order logic,B-propositional-logic|B-first-order-logic|B-resolution|B-unification,src-ut-msai-page,catalog A I X89L
+msai-automated-logical-reasoning,Automated Logical Reasoning,elective,SAT and SMT solvers,B-dpll|B-conflict-driven-learning|B-sat-encoding,src-ut-msai-page,catalog A I X89L
+msai-automated-logical-reasoning,Automated Logical Reasoning,elective,theorem proving and software verification,B-resolution,src-ut-msai-page,catalog A I X89L
+msai-case-studies,Case Studies in Machine Learning,elective,supervised and unsupervised learning on real data,B-logistic-regression|B-decision-tree|B-k-means,src-ut-msai-page,catalog A I X91M
+msai-case-studies,Case Studies in Machine Learning,elective,dataset preparation and applied projects,B-feature-scaling|B-cross-validation|B-reproducible-experiment,src-ut-msai-page,catalog A I X91M
+msai-ai-healthcare,AI in Healthcare,elective,health data systems and clinical decision support,B-decision-threshold|B-calibration,src-ut-msai-page,catalog A I X80H
+msai-ai-healthcare,AI in Healthcare,elective,drug discovery and medical imaging,B-message-passing|B-convolution,src-ut-msai-page,catalog A I X80H
+msai-ai-healthcare,AI in Healthcare,elective,explainable AI and healthcare ethics,B-feature-attribution|B-fairness-criteria,src-ut-msai-page,catalog A I X80H
+msai-generative-models,Advances in Deep Generative Models,elective,autoencoders,B-autoencoder|B-variational-autoencoder,src-ut-msai-page,not in the A I course list by this name
+msai-generative-models,Advances in Deep Generative Models,elective,autoregressive language models,B-n-gram-model|B-encoder-decoder,src-ut-msai-page,not in the A I course list by this name
+msai-generative-models,Advances in Deep Generative Models,elective,"energy-based, flow-based and diffusion models, GANs",,src-ut-msai-page,not in the A I course list by this name
+msai-advances-deep-learning,Advances in Deep Learning,elective,"diffusion models, advanced language and vision models",,src-ut-msai-page,not in the A I course list by this name
+msai-ai-astrophysics,AI in Astrophysics,elective,deep learning on astronomy data and explainable AI,B-convolution|B-feature-attribution,src-ut-msai-page,not in the A I course list by this name
+msai-ai-astrophysics,AI in Astrophysics,elective,simulation-based inference and unsupervised data exploration,B-monte-carlo-estimate|B-k-means|B-principal-components,src-ut-msai-page,not in the A I course list by this name

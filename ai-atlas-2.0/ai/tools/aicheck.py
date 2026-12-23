@@ -22,7 +22,7 @@ SRC_KINDS = ('paper', 'official', 'spec', 'article', 'book', 'course')
 CHECKED = ('yes', 'listed', 'no')
 STORY_LABELS = ('documented', 'independent', 'folklore', 'unknown')
 PROBLEM_KINDS = ('derivation', 'build', 'case')
-COURSE_KINDS = ('foundation', 'elective')
+COURSE_KINDS = ('foundation', 'required', 'elective')
 
 FACT_ID = r'F-%s-\d{3}' % d.SEAT
 FACT_REF_RE = re.compile(r'\bF-[A-Za-z0-9]+-\d{3}\b')
@@ -267,7 +267,7 @@ def check_courses(src, blocks):
         if not r['course_id']:
             err(w, 'a row needs a course_id')
         if r['kind'] not in COURSE_KINDS:
-            err(w, 'kind must be foundation or elective')
+            err(w, 'kind must be one of ' + ', '.join(COURSE_KINDS))
         m = meta.setdefault(r['course_id'], (r['title'], r['kind']))
         if m != (r['title'], r['kind']):
             err(w, 'the same course id has another title or kind elsewhere')

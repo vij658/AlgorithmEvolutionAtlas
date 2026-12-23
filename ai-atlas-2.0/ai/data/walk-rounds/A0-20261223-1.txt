@@ -1,0 +1,4 @@
+# V1 · 2026-12-23 00:16 CST
+# A0 round 2: two topics of the curriculum that the first draft left out.
+NEW B-sample-complexity | How many examples are enough | 3a | A-hoeffding-bound,A-generalisation-gap,A-counting-sequences,A-probability-rules | no NumPy or PyTorch name | DERIVE | A model that fits the sample can still fail outside it. Count the hypotheses and bound the chance of being fooled (PAC).
+NEW B-partially-observable-process | Acting when the state is hidden | 6b | B-markov-decision-process,B-hidden-markov-model,A-probability-rules | no NumPy or PyTorch name | DERIVE | A robot rarely sees the true state. Keep a probability for every state, update it, and decide from it (POMDP).

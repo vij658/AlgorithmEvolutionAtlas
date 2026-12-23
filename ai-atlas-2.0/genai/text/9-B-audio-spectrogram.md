@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:35 CST -->
+<!-- V2 · 2026-12-23 15:51 CST -->
 # B-audio-spectrogram · Sound as a picture of frequencies
 
 Layer 9 · level 1 · keep or derive: KEEP
@@ -96,4 +96,4 @@ public class AudioSpectrogram {
 
 ## Referee
 
-none: cited
+`BkAudioSpectrogram`: every value against the windowed sum written out directly; the frame and column counts; the same strength for a tone whatever its phase, where a cosine-only variant fails; column spacing rate/n; 7000 cycles folding onto 1000 at 8000 samples a second; the log; the page numbers 98 and 201.

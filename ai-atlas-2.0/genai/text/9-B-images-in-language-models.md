@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:36 CST -->
+<!-- V2 · 2026-12-23 15:58 CST -->
 # B-images-in-language-models · Pictures as extra tokens
 
 Layer 9 · level 10 · keep or derive: DERIVE
@@ -69,4 +69,4 @@ public class ImagesInLanguageModels {
 
 ## Referee
 
-none: cited
+`BkImagesInLanguageModels`: the sequence and decoder written again from the Rule; rows and distributions agree on random small models; a new picture moves the word rows while a later word leaves earlier rows exact, and a picture-last variant leaves words blind; the mask allows (n+T)(n+T+1)/2 pairs; 576 positions; five rows.

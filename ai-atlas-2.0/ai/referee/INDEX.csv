@@ -1,4 +1,6 @@
-# V2 · 2026-12-23 14:15 CST
+# V4 · 2026-12-23 14:17 CST
 axiom_id,class,checks,status
 A-float-precision,AxFloatPrecision,40014,ok
 A-data-movement,AxDataMovement,28232,ok
+A-seeded-randomness,AxSeededRandomness,216,ok
+A-generalisation-gap,AxGeneralisationGap,12,ok

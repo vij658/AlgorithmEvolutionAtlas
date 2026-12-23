@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 14:59 CST -->
+<!-- V2 · 2026-12-23 15:16 CST -->
 # B-perplexity · Perplexity of held-out text
 
 Layer 1 · level 2 · keep or derive: KEEP
@@ -58,4 +58,4 @@ public class Perplexity {
 
 ## Referee
 
-none: cited
+BkPerplexity: the class against 1/m cases and the root of the product, bits against the code length, the page numbers, and two cuts of one text with equal bits but unequal perplexity.

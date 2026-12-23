@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:27 CST -->
+<!-- V2 · 2026-12-23 15:51 CST -->
 # B-guidance-strength · Following the request more strongly
 
 Layer 9 · level 4 · keep or derive: KEEP
@@ -68,4 +68,4 @@ public class GuidanceStrength {
 
 ## Referee
 
-none: cited
+`referee/BkGuidanceStrength.java` checks that g = 0 and g = 1 give the two guesses, that the line equals the (1 + w) form and leaves the interval when g is above 1, that each sampling step runs both models once, and that sampling equals a loop written by hand. It computes 1.1. The trade of variety for fit needs a trained model and is not decided.

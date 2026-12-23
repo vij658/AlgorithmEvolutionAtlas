@@ -1,0 +1,4 @@
+# V3 · 2026-12-23 14:16 CST
+axiom_id,class,checks,status
+A-probability-rules,AxProbabilityRules,90640,ok
+A-expectation-linear,AxExpectationLinear,103802,ok

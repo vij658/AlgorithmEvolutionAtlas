@@ -1,4 +1,4 @@
-# V12 · 2026-12-23 15:30 CST
+# V13 · 2026-12-23 15:37 CST
 drill_id,title,givens,expr,answer,unit,tolerance,about,note
 DR-A0-001,Parameters of a linear layer from 784 inputs to 10 outputs,n=784;m=10,n*m+m,7850,parameters,0,B-linear-layer,seed row
 DR-A0-002,Multiply-adds of a 64 by 128 times 128 by 32 product,m=64;n=128;p=32,m*n*p,262144,multiply-adds,0,A-matmul-cost,seed row
@@ -152,3 +152,7 @@ DR-L2a-057,Second weight of the plain fit after one label moves,change=0.01;gap=
 DR-L2a-058,First weight of that plain fit,y1=2;change=0.01;gap=0.001,y1-change/gap,-8,weight,1e-9,B-ridge-regression,The two weights still add to the first label.
 DR-L2a-059,Second weight of the ridge fit before the label moves,y1=2;y2=2;gap=0.001;lam=0.01,((2+lam)*(y1+(1+gap)*y2)-(2+gap)*(y1+y2))/((2+lam)*(1+(1+gap)*(1+gap)+lam)-(2+gap)*(2+gap)),0.9974823664708158,weight,1e-9,B-ridge-regression,The same two rows with lam added to the diagonal.
 DR-L2a-060,Second weight of the ridge fit after the label moves,y1=2;y2=2.01;gap=0.001;lam=0.01,((2+lam)*(y1+(1+gap)*y2)-(2+gap)*(y1+y2))/((2+lam)*(1+(1+gap)*(1+gap)+lam)-(2+gap)*(2+gap)),1.0002265645855277,weight,1e-9,B-ridge-regression,Compare with the jump of the plain fit.
+DR-L5a-001,"Long-run share of state 0, leaving 0 at 0.1 and 1 at 0.5",a=0.1;b=0.5,b/(a+b),0.8333333333333334,share of time,1e-12,B-markov-chain,The flow out of 0 equals the flow into it: pi0 times a equals pi1 times b.
+DR-L5a-002,Chance of state 0 after three steps from state 0 in the same chain,a=0.1;b=0.5;n=3,b/(a+b)+(1-b/(a+b))*(1-a-b)**n,0.8440000000000001,chance,1e-12,B-markov-chain,The gap to the long run shrinks by the factor 1-a-b = 0.4 at each step.
+DR-L5a-003,Standard error of a Monte Carlo share near pi/4 from 10000 samples,p=0.7853981633974483;n=10000,sqrt(p*(1-p)/n),0.00410545841934081,share,1e-12,B-monte-carlo-estimate,Each sample is 1 inside the quarter circle and 0 outside.
+DR-L5a-004,The same standard error with four times the samples,p=0.7853981633974483;n=40000,sqrt(p*(1-p)/n),0.002052729209670405,share,1e-12,B-monte-carlo-estimate,Four times the work halves the error.

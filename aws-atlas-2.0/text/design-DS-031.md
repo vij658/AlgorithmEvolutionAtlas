@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-22 03:51 CST -->
+<!-- V3 · 2026-12-23 03:59 CST -->
 # DS-031 · Recommendation serving
 
 ## The ask
@@ -56,7 +56,7 @@ One server loads the model and scores the user on each request. It works for a h
 ### Step 6 · A deadline, and a default list
 
 **Pressure.** One store node stalls; one request in eight waits, and the page waits with it.
-**Block.** B-timeout: the server gives the store 30 ms; past that it returns the popular-items list it already holds in memory. F106 warns that fallback paths are rarely tested and can make outages worse; F108 adds that a fallback must then run all the time. So the default list is served to a small share of requests every minute, and its use is measured.
+**Block.** B-timeout: the server gives the store 30 ms; past that it returns the popular-items list it already holds in memory. F106 warns that fallback paths are rarely tested and can make outages worse; F108 adds that a fallback that must exist should be exercised as often as possible. So the default list is served to a small share of requests every minute, and its use is measured.
 **Cost.** Users behind a slow node see generic suggestions; that is a quality loss, not an error.
 **Next.** Nothing more of our own: lists are rebuilt nightly, so no copies need to agree and the ask names no second Region.
 

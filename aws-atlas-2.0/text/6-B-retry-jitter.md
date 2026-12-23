@@ -1,4 +1,4 @@
-<!-- V7 · 2026-12-22 08:09 CST -->
+<!-- V8 · 2026-12-23 03:54 CST -->
 # B-retry-jitter · Retry with backoff and jitter
 
 Layer 6 · level 2 · lenses: rel · keep or derive: KEEP
@@ -27,7 +27,7 @@ Silence is answered with a retry, since a lost request is lost for good unless s
 
 **Logic** (holds on any cloud, whatever the vendor). Randomness is how many independent callers avoid acting as one. Growing waits give a sick part time to recover; only the cap and the budget bound the total load.
 
-**Fact** (AWS, dated). F101: Amazon prefers to retry at a single point in a call stack, because retries at every layer multiply: the Builders' Library article on timeouts and retries gives a five-layer stack with three tries per layer that puts 243 times the load on the database. F102: Amazon caps retries locally with a token bucket: a client retries freely while tokens last and then only at a fixed rate. The Builders' Library article on timeouts and retries says this behaviour was added to the AWS SDK in 2016. F103: Amazon adds jitter to backoff and to periodic timers and delayed work, and prefers a fixed per-host jitter value to a fresh random one so that overload repeats in a pattern that can be diagnosed.
+**Fact** (AWS, dated). F101: For low-cost control-plane and data-plane calls Amazon prefers to retry at a single point in a call stack, because retries at every layer multiply: the Builders' Library article on timeouts and retries gives five layers of three tries, 243 times the load on the database. F102: Amazon caps retries locally with a token bucket: a client retries freely while tokens last and then only at a fixed rate. The Builders' Library article on timeouts and retries says this behaviour was added to the AWS SDK in 2016. F103: Amazon adds random jitter to retry backoff and considers it for timers and delayed work; for scheduled work each host gets the same jitter value every time, so that overload repeats in a pattern that can be diagnosed.
 
 **Story** `[label: documented]` `[src: src-jacobson-1988]`. Exponential backoff between retransmissions goes back at least to Jacobson and Karels' 1988 SIGCOMM paper on TCP congestion, which argued that stability needs it (F522). That row does not cover jitter itself.
 

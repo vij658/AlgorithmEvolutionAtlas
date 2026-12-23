@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-21 22:13 CST -->
+<!-- V3 · 2026-12-23 03:54 CST -->
 # DS-075 · Poisoned message in a queue
 
 ## The ask
@@ -49,7 +49,7 @@ This is the version that failed: consumers take a message, crash on the bad one,
 ### Step 5 · Watch the tray
 
 **Pressure.** A dead-letter queue nobody watches loses data quietly.
-**Block.** B-alarm: page on the age of the oldest message in the main queue and on any message in the dead-letter queue (F113).
+**Block.** B-alarm: page on the age of the oldest message in the main queue (F113 treats message age as an early warning) and on any message in the dead-letter queue (F113).
 **Cost.** A page for every bad message, until the producer is fixed; group pages by reason.
 **Next.** Nothing more of our own: the ask has no ordering, agreement or Region failure in it.
 

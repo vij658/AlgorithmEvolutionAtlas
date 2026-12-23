@@ -1,4 +1,4 @@
-<!-- V6 · 2026-12-22 16:56 CST -->
+<!-- V7 · 2026-12-23 03:54 CST -->
 # B-safe-deploy · Safe deployment
 
 Layer 8 · level 6 · lenses: ops, rel · keep or derive: KEEP
@@ -27,7 +27,7 @@ A fleet that spans zones survives a lost machine and does not survive a bad buil
 
 **Logic** (holds on any cloud, whatever the vendor). A change is a bet on its own correctness. A rollout in steps limits what a lost bet costs, and an automatic rollback limits how long it lasts. Copies of one build fail together, so only time and traffic share can separate them.
 
-**Fact** (AWS, dated). F200: Amazon deploys a change to one box first, then to production in waves of growing size; early waves touch one Availability Zone or cell at a time in a Region, which limits the blast radius of a bad change. F201: Between deployment steps the pipeline waits a bake time and watches for slow-burning problems; it rolls back on its own to the last deployed version when high-severity alarms fire, so no developer has to watch. F118: Amazon keeps each deployment backward compatible so it can be rolled back. A format change ships in two deployments: prepare, which can read the new format, then activate, which writes it, with a bake period of usually a few days between.
+**Fact** (AWS, dated). F200: Amazon deploys a change to one box first, then to production in waves of growing size; early waves touch one Availability Zone or cell at a time in a Region, which limits the blast radius of a bad change. F201: Between deployment steps the pipeline waits a bake time and watches for slow-burning problems; it rolls back on its own to the last deployed version when high-severity alarms fire, so no developer has to watch. F118: Amazon plans for rollback before every deployment and checks compatibility at each revision. One way to ship a format change is two deployments: prepare, which can read the new format, then activate, which writes it, with a bake period of usually a few days between.
 
 **Story** `[label: documented]` `[src: src-sre-embracing-risk]`. Google's SRE book ties releases to an error budget: while budget remains they go ahead, and when failures spend it they pause while effort turns to testing (F538). That row says when to release, not how to roll out; we have not read where staged rollout began.
 

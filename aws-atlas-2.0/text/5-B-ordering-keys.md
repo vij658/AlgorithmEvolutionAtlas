@@ -1,4 +1,4 @@
-<!-- V8 · 2026-12-22 12:35 CST -->
+<!-- V9 · 2026-12-23 03:54 CST -->
 # B-ordering-keys · Ordering keys
 
 Layer 5 · level 4 · lenses: rel · keep or derive: KEEP
@@ -28,7 +28,7 @@ An account sees two events: deposit 100, then withdraw 80. In the other order th
 
 **Logic** (holds on any cloud, whatever the vendor). Order is costly. Buy it only where it is needed, for one key at a time, and let everything else run in parallel.
 
-**Fact** (AWS, dated). F007: standard SQS queues guarantee at-least-once delivery and best-effort ordering, so consumers must handle duplicate and out-of-order messages. Per-key order needs a queue or stream built to give it. F706: The SQS Developer Guide states that a FIFO queue scans the first 120,000 messages to find message groups it can serve, so a large backlog in one group keeps later messages of other groups waiting until it clears. An older article gave 20,000 (F114); the guide is the current figure.
+**Fact** (AWS, dated). F007: standard SQS queues guarantee at-least-once delivery and best-effort ordering, so a message can arrive more than once or out of order; the guide says they suit applications that can handle that. Per-key order needs a queue or stream built to give it. F706: The SQS Developer Guide states that a FIFO queue scans the first 120,000 messages to find message groups it can serve, so a large backlog in one group keeps later messages of other groups waiting until it clears. An older article gave 20,000 (F114); the guide is the current figure.
 
 **Story** `[label: documented]` `[src: src-kafka-2011]`. In Kafka, presented by LinkedIn in 2011, a topic is split into partitions and each partition is a log to which messages are appended and from which consumers read by offset (F520).
 

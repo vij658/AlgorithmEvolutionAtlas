@@ -1,4 +1,4 @@
-<!-- V7 · 2026-12-23 00:28 CST -->
+<!-- V8 · 2026-12-23 03:54 CST -->
 # B-metered-bill · The bill as a function of the design
 
 Layer 1 · level 1 · lenses: cost · keep or derive: DERIVE
@@ -26,7 +26,7 @@ Owning a data centre means buying machines once and paying little for each extra
 
 **Logic** (holds on any cloud, whatever the vendor). A total that is a sum of price times quantity is linear in each quantity. Halving the quantity behind the biggest line helps more than halving one behind a small line, so the first job is to find the biggest line.
 
-**Fact** (AWS, dated). F018: AWS prices each service on its own and on demand, so a customer pays only for what is used and pays nothing for resources that are not running. F019: The pricing whitepaper names three basic drivers of AWS cost: compute, storage and outbound data transfer. In most cases inbound transfer and transfer between AWS services in the same Region cost nothing, with exceptions to check. Prices are the kind of fact that goes stale fastest, so this page keeps none and the prices above are invented. F710: AWS describes On-Demand EC2 as pay as you go: no long commitment and nothing up front, start and stop at will. Its decision guide says billing can be as fine as per second for Linux, RHEL and Windows, and its comparison table lists a 60-second minimum.
+**Fact** (AWS, dated). F018: AWS prices each service on its own and on demand. The pricing whitepaper says you do not pay for cloud resources while they are not running, taking instances as its example, with compute billed from launch until stop or terminate; it does not say what happens to storage that a stopped resource keeps. F019: The pricing whitepaper names three basic drivers of AWS cost: compute, storage and outbound data transfer. In most cases inbound transfer and transfer between AWS services in the same Region cost nothing, with exceptions to check. Prices are the kind of fact that goes stale fastest, so this page keeps none and the prices above are invented. F710: AWS describes On-Demand EC2 as pay as you go: no long commitment and nothing up front, start and stop at will. Its decision guide says billing can be as fine as per second for Linux, RHEL and Windows, and its comparison table lists a 60-second minimum.
 
 **Story** `[label: documented]` `[src: src-s3-launch-2006]`. When AWS announced Amazon S3 on 14 March 2006, the release priced it per gigabyte stored each month and per gigabyte transferred, with no minimum fee (F504).
 

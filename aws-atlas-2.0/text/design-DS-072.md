@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 21:49 CST -->
+<!-- V2 · 2026-12-23 03:54 CST -->
 # DS-072 · Catching a bad release early
 
 ## The ask
@@ -43,7 +43,7 @@ The release is copied to every server at once and restarted. Within a minute 1,2
 
 **Pressure.** A person paged at night takes minutes to decide; meanwhile the bad server keeps failing 4 requests in 100.
 **Block.** B-safe-deploy again: on the alarm the pipeline stops and redeploys the last known good build, not a hand-made revert (F023, F201). Between waves it waits a bake time, watching the same alarm.
-**Cost.** A change that alters stored data must ship in two releases, read first and write second, or the rollback meets data it cannot read (F118).
+**Cost.** A change that alters stored data must ship in two releases, read first and write second, or the rollback meets data it cannot read (F118 describes this two-step way).
 **Next.** The load balancer must also stop sending to a server that is plainly broken.
 
 ### Step 5 · Health checks that do not lie

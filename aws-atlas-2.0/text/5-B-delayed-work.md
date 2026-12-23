@@ -1,4 +1,4 @@
-<!-- V6 · 2026-12-22 12:05 CST -->
+<!-- V7 · 2026-12-23 03:54 CST -->
 # B-delayed-work · Delayed and scheduled work
 
 Layer 5 · level 2 · lenses: ops · keep or derive: DERIVE
@@ -27,7 +27,7 @@ Close an unpaid order after 30 minutes. Send a reminder in a day. Run the report
 
 **Logic** (holds on any cloud, whatever the vendor). Turn a wait into data. The due time is a row; no thread sleeps while it waits, so nothing is lost when a machine is.
 
-**Fact** (AWS, dated). F103: Amazon adds jitter to backoff and to periodic timers and delayed work, and prefers a fixed per-host jitter value to a fresh random one so that overload repeats in a pattern that can be diagnosed.
+**Fact** (AWS, dated). F103: Amazon uses random jitter on retry backoff and considers jitter for timers and delayed work; for scheduled work it gives each host a jitter value that is the same every time, not a fresh random one, so that overload and races repeat in a pattern that can be diagnosed.
 
 **Story** `[label: documented]` `[src: src-sqs-delay-blog-2011]`. SQS gained delay queues and message timers, so that a message stays hidden for a set time after it is posted, the same delay for a whole queue or its own delay for each message; the announcement's own example spaces four messages one minute apart (F994).
 

@@ -1,4 +1,4 @@
-<!-- V7 · 2026-12-23 14:32 CST -->
+<!-- V8 · 2026-12-23 14:32 CST -->
 # ORDERS: the board of the AI track
 
 Only the integrator (seat INT) changes this file. A0 (the skeleton) is done. A seat is free when its status is `open`, every key in its needs is `done`, and it has no branch `duet-ai-<KEY>-*` on GitHub. The table is in order of priority: the Director starts free seats from the top.
@@ -14,7 +14,7 @@ RELEASE: 0
 | key | what | needs | ALLOW | status |
 |---|---|---|---|---|
 | INT | the integrator | A0 | `ORDERS.md` `referee/INDEX.csv` `referee/INDEX-blocks.csv` | running |
-| X1 | axioms of vectors, matrices and calculus | A0 | `text/0-A-*.md` `code/atlas/*.java` `referee/Ax*.java` `referee/INDEX.csv` `data/axioms.csv` `data/walk-rounds/X1-*` | running |
+| X1 | axioms of vectors, matrices and calculus | A0 | `text/0-A-*.md` `code/atlas/*.java` `referee/Ax*.java` `referee/INDEX.csv` `data/axioms.csv` `data/walk-rounds/X1-*` | done |
 | X2 | axioms of probability, statistics and information | A0 | `text/0-A-*.md` `code/atlas/*.java` `referee/Ax*.java` `referee/INDEX.csv` `data/axioms.csv` `data/walk-rounds/X2-*` | done |
 | X3 | axioms of learning and of the machine | A0 | `text/0-A-*.md` `code/atlas/*.java` `referee/Ax*.java` `referee/INDEX.csv` `data/axioms.csv` `data/walk-rounds/X3-*` | done |
 | S1 | sources, Facts and origin stories, axioms and layers 1 to 5 | A0 | `data/sources.csv` `data/facts.csv` | open |

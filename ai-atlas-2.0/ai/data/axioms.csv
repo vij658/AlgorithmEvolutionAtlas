@@ -1,9 +1,9 @@
-# V2 · 2026-12-23 14:10 CST
+# V4 · 2026-12-23 14:32 CST
 axiom_id,family,name,kind,statement,referee_kind,note
 A-dot-product,vectors,Dot product,Logic,"The dot product of x and y is the sum of x_i times y_i. The length of x is the square root of x·x. The angle θ obeys x·y = ‖x‖‖y‖ cos θ, and |x·y| is never more than ‖x‖‖y‖.",identity,Exact integer checks of the bound and of the angle identity.
 A-matrix-as-map,vectors,A matrix is a linear map,Logic,"An (m × n) matrix turns n numbers into m numbers and keeps sums and scaling. The product AB means first B then A, so the inner sizes must match.",identity,(AB)x equals A(Bx) on integer matrices.
 A-matmul-cost,vectors,Cost of a matrix product,Logic,Multiplying (m × n) by (n × p) the direct way takes m·n·p multiply-adds and touches m·n + n·p + m·p numbers.,identity,Count the operations of the triple loop.
-A-gradient,vectors,Gradient,Logic,"Near x a smooth function obeys f(x + d) ≈ f(x) + ∇f(x)·d, with an error that shrinks faster than d. The gradient points where f rises fastest and its opposite where f falls fastest.",numeric,Finite differences with a derived tolerance.
+A-gradient,vectors,Gradient,Logic,"Near x a smooth function obeys f(x + d) ≈ f(x) + ∇f(x)·d, with an error that shrinks faster than d. Where ∇f(x) is not zero it points where f rises fastest, and its opposite where f falls fastest.",numeric,Finite differences with a derived tolerance.
 A-chain-rule,vectors,Chain rule,Logic,The derivative of a composition is the product of the derivatives taken at the matching points. For vectors the Jacobian matrices multiply in the order of the composition.,numeric,Composed function against finite differences.
 A-probability-rules,chance,Rules of probability,Logic,"Probabilities are never negative and total one. P(A or B) = P(A) + P(B) − P(A and B), and P(A and B) = P(A | B)·P(B). Hence Bayes rule, and any sequence factors into a chain of conditionals.",exhaustive,Every event of a small joint table.
 A-expectation-linear,chance,Expectation is linear,Logic,E[aX + bY] = a·E[X] + b·E[Y] even when X and Y depend on each other. When they are independent their variances add.,identity,Exact rationals over a small joint table.

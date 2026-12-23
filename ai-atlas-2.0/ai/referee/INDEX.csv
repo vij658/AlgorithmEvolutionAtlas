@@ -1,4 +1,4 @@
-# V7 · 2026-12-23 14:20 CST
+# V8 · 2026-12-23 14:21 CST
 axiom_id,class,checks,status
 A-probability-rules,AxProbabilityRules,90640,ok
 A-expectation-linear,AxExpectationLinear,103802,ok
@@ -6,3 +6,4 @@ A-large-numbers,AxLargeNumbers,49,ok
 A-hoeffding-bound,AxHoeffdingBound,445161,ok
 A-entropy,AxEntropy,21916,ok
 A-gibbs-inequality,AxGibbsInequality,39051,ok
+A-central-limit,AxCentralLimit,190503,ok

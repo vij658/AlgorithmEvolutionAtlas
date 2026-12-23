@@ -1,4 +1,4 @@
-# V1 · 2026-12-22 19:27 CST
+# V2 · 2026-12-23 00:29 CST
 """AI Atlas command line. Run from inside ai-atlas-2.0/ai with: python3 -I tools/aiatlas.py COMMAND
 
   check               validate everything (must print CHECK PASSED)
@@ -388,9 +388,14 @@ def on_line():
     git('merge', '-q', '--ff-only', 'origin/' + LINE)
 
 
+def clean_or_stop(advice):
+    dirty = git('status', '--porcelain').splitlines()
+    if dirty:
+        raise SystemExit('the working tree is not clean; %s:\n  %s' % (advice, '\n  '.join(dirty[:8])))
+
+
 def cmd_start(key):
-    if git('status', '--porcelain'):
-        raise SystemExit('the working tree is not clean; commit or stash first')
+    clean_or_stop('commit or stash these first')
     fetch()
     cur = git('branch', '--show-current')
     if not print_lead_orders() and not cur.startswith('%s%s-' % (SEAT_PREFIX, key)):
@@ -554,8 +559,7 @@ def set_needs_fix(entries):
 
 
 def cmd_merge():
-    if git('status', '--porcelain'):
-        raise SystemExit('the working tree is not clean; finish INT first')
+    clean_or_stop('finish INT, or delete what you did not mean to keep (a build/ folder too)')
     fetch()
     if git('branch', '--show-current') != LINE:
         on_line()

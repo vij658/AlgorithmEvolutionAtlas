@@ -1,13 +1,13 @@
-<!-- V54 · 2026-12-23 16:01 CST -->
+<!-- V29 · 2026-12-23 16:02 CST -->
 # ORDERS: the board of the Gen AI track
 
 Only the integrator (seat INT) changes this file. A0 (the skeleton) makes it. A seat is free when its status is `open`, every key in its needs is `done`, and it has no branch `duet-genai-<KEY>-*` on GitHub. The table is in order of priority: the Director starts free seats from the top.
 
 Phases: 1 is the axioms (gate 1), 2 is layers 1 to 3 (gate 4, the release), 3 is the rest.
 
-PHASE: 2
+PHASE: 3
 PARALLEL: 8
-RELEASE: 0
+RELEASE: 1
 
 ## Seats
 
@@ -91,3 +91,4 @@ none
 ## Gate results
 
 - 2026-12-23 15:22 CST · gate 1: PASS at fc2f7f1d. PHASE set to 2.
+- 2026-12-23 16:02 CST · gate 4: PASS at f06e03ff (gate 2 and gate 3 pass for layers 1, 2 and 3; edition tests 4 of 4 on this line). PHASE 3, RELEASE 1. Before publishing: the committed file in build/ is older than the pages; rebuild it (seat ED, waits on E1) or run the build on this line.

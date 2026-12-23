@@ -1,4 +1,4 @@
-<!-- V5 · 2026-12-21 23:25 CST -->
+<!-- V6 · 2026-12-22 18:19 CST -->
 # B-static-stability · Static stability
 
 Layer 6 · level 6 · lenses: rel · keep or derive: KEEP
@@ -13,7 +13,7 @@ A zone fails and the plan says: start replacement machines in the other zone. Bu
 
 **Rule.**
 - run enough spare capacity in advance that losing a zone needs no new resource: the survivors already hold the load
-- with z zones each at utilisation u, losing one raises the others to u × z ÷ (z − 1); they cope if u ≤ (z − 1) ÷ z: 50 percent for two zones, 67 percent for three, 75 percent for four
+- with z zones each at utilisation u, losing one raises the others to u × z ÷ (z − 1); they cope if u ≤ (z − 1) ÷ z: 50 percent for two zones, 66.7 percent for three, 75 percent for four
 - failover uses only what already runs: the balancer moves traffic away from the failed zone, nobody calls a create or change API during the outage
 - a fleet that needs 12 machines at peak holds 12 × 2 = 24 over two zones, 12 × 3 ÷ 2 = 18 over three, 12 × 4 ÷ 3 = 16 over four
 
@@ -41,4 +41,4 @@ DR-151: spare for the loss of one of z zones: u ≤ (z − 1) ÷ z, so 12 machin
 
 ## Referee
 
-none: cited. The page rests on M07, which has no checker class yet.
+BkStaticStability fails each zone in turn: 18 machines hold a peak of 12, 17 do not.

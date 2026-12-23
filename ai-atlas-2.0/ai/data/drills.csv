@@ -1,4 +1,4 @@
-# V12 · 2026-12-23 15:30 CST
+# V13 · 2026-12-23 15:44 CST
 drill_id,title,givens,expr,answer,unit,tolerance,about,note
 DR-A0-001,Parameters of a linear layer from 784 inputs to 10 outputs,n=784;m=10,n*m+m,7850,parameters,0,B-linear-layer,seed row
 DR-A0-002,Multiply-adds of a 64 by 128 times 128 by 32 product,m=64;n=128;p=32,m*n*p,262144,multiply-adds,0,A-matmul-cost,seed row
@@ -152,3 +152,14 @@ DR-L2a-057,Second weight of the plain fit after one label moves,change=0.01;gap=
 DR-L2a-058,First weight of that plain fit,y1=2;change=0.01;gap=0.001,y1-change/gap,-8,weight,1e-9,B-ridge-regression,The two weights still add to the first label.
 DR-L2a-059,Second weight of the ridge fit before the label moves,y1=2;y2=2;gap=0.001;lam=0.01,((2+lam)*(y1+(1+gap)*y2)-(2+gap)*(y1+y2))/((2+lam)*(1+(1+gap)*(1+gap)+lam)-(2+gap)*(2+gap)),0.9974823664708158,weight,1e-9,B-ridge-regression,The same two rows with lam added to the diagonal.
 DR-L2a-060,Second weight of the ridge fit after the label moves,y1=2;y2=2.01;gap=0.001;lam=0.01,((2+lam)*(y1+(1+gap)*y2)-(2+gap)*(y1+y2))/((2+lam)*(1+(1+gap)*(1+gap)+lam)-(2+gap)*(2+gap)),1.0002265645855277,weight,1e-9,B-ridge-regression,Compare with the jump of the plain fit.
+DR-L3b-001,"Slope in x of (x y + x) squared at (2, 3)",x=2;y=3,2*(x*y+x)*(y+1),64,slope,1e-12,B-autodiff,The tape's backward walk gives the same number.
+DR-L3b-002,"Slope in y of (x y + x) squared at (2, 3)",x=2;y=3,2*(x*y+x)*x,32,slope,1e-12,B-autodiff,
+DR-L3b-003,Slope of the sigmoid at zero,z=0,exp(-z)/(1+exp(-z))**2,0.25,slope,1e-12,B-activation-functions,Its largest value.
+DR-L3b-004,"Two-hinge XOR net at (0, 0)",x=0;y=0,"max(0,x+y)-2*max(0,x+y-1)",0,output,0,B-activation-functions,"h1 = relu(x + y), h2 = relu(x + y - 1), out = h1 - 2 h2."
+DR-L3b-005,"Two-hinge XOR net at (0, 1)",x=0;y=1,"max(0,x+y)-2*max(0,x+y-1)",1,output,0,B-activation-functions,
+DR-L3b-006,"Two-hinge XOR net at (1, 0)",x=1;y=0,"max(0,x+y)-2*max(0,x+y-1)",1,output,0,B-activation-functions,
+DR-L3b-007,"Two-hinge XOR net at (1, 1)",x=1;y=1,"max(0,x+y)-2*max(0,x+y-1)",0,output,0,B-activation-functions,
+DR-L3b-008,"The same knobs with the bends taken out, at (0, 0)",x=0;y=0,(x+y)-2*(x+y-1),2,output,0,B-activation-functions,Without bends the net is the plane 2 - x - y.
+DR-L3b-009,Knobs of a network 784 to 100 to 10,a=784;h=100;c=10,a*h+h+h*c+c,79510,parameters,0,B-mlp,
+DR-L3b-010,"Multiply-adds of one forward pass, 784 to 100 to 10",a=784;h=100;c=10,a*h+h*c,79400,multiply-adds,0,B-mlp,For one input.
+DR-L3b-011,Knobs of the two-hinge XOR network,n=2;h=2;c=1,n*h+h+h*c+c,9,parameters,0,B-mlp,

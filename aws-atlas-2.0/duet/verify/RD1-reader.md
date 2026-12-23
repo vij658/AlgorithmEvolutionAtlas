@@ -1,9 +1,9 @@
-<!-- V6 · 2026-12-23 14:30 CST -->
+<!-- V7 · 2026-12-23 14:31 CST -->
 # RD1: a newcomer read of the block pages of layers 1 to 3
 
 A fresh reader (Duet seat RD1) who knows the 24 axiom statements and the earlier pages in the card order, and nothing else. No page was changed. Read on branch atlas-2-0 at a7b87e1. This read was made without first reading the lead's own read of these pages.
 
-Progress: 30 of 34 pages read.
+All 34 pages read.
 
 ## Verdicts, in reading order
 
@@ -37,6 +37,17 @@ Progress: 30 of 34 pages read.
 3-B-session-state | small
 3-B-prefix-index | small
 3-B-ranked-index | small
+3-B-versioned-store | small
+3-B-inverted-index | small
+3-B-interval-index | small
+3-B-random-choice | small
+
+## Notes that apply to many pages
+
+1. The codes LC-nnnn (a LeetCode problem that practises the block), DS-nnn (a design walkthrough), DR-nnn (a napkin drill) and the F numbers (a dated Fact row) are used on every page but never explained in the pages themselves; a newcomer who meets LC-0158 on page 9 cannot tell what it is. One line at the start of the book fixes all 34 pages.
+2. The Referee sections name code classes (Q01Units, BkSizing, D08Hashing) and say that a checker "has no class" (B-object-storage, B-metered-bill, B-quota-throttle). A newcomer does not know what a referee class is; one line saying that each is a small Java program that replays the page's claims would carry all of them.
+3. Eight of the 34 pages carry a sum on a line that starts with "proposed:" (B-serialization-framing, B-content-dedup, B-conditional-write, B-stampede-guard, B-ranked-index, B-versioned-store, B-interval-index, B-random-choice). The rung pages lost these lines on 2026-12-23; on the block pages they remain, and the reader cannot tell a proposed sum from a checked drill.
+4. Several Fact sections are long lists of AWS limits or options (for example on B-record-store, B-object-storage, B-identity-permission, B-dns) that do not feed the page's argument; a newcomer reads them as something to learn. Where a Fact is context only, one opening clause saying so would help.
 
 ## Issues
 
@@ -79,7 +90,7 @@ Progress: 30 of 34 pages read.
 | 1-B-content-dedup | VAGUE | In numbers | "proposed: storage saved = 100 × (1 − 1 / copies)" | as on B-serialization-framing, proposed is not explained and no drill number says the sum was checked | Turn it into a numbered drill or say it is unchecked. |
 | 2-B-load-balancer | TERM | Cost | "Balancing by connection is cheap and coarse" | the page never says that one connection can carry many requests, so the reader cannot see why balancing by connection is coarser | Add to the Rule: a client may keep one connection open and send many requests down it; by connection, all of them go to one machine. |
 | 2-B-load-balancer | TERM | Fact | "when every server fails its check it keeps sending traffic" | F206 leans on health checks and fail open, which the next page, B-health-check, introduces | Move F206 to B-health-check, where it already appears, or add "(see B-health-check, next)" here. |
-| 2-B-load-balancer | VAGUE | Rule | "0.7 plans each machine at 70 percent busy (Q04)" | Q04 says waits grow near full load but gives no reason for 70 rather than 60 or 80 | Say 70 percent is a planning choice, and give the one-server wait at 70 percent from Q04 (about 3.3 times the service time) so the reader sees the price. |
+| 2-B-load-balancer | VAGUE | Rule | "0.7 plans each machine at 70 percent busy (Q04)" | Q04 says waits grow near full load but gives no reason for 70 rather than 60 or 80 | Say 70 percent is a planning choice, and give the one-server time in the system at 70 percent from Q04 (about 3.3 times the service time) so the reader sees the price. |
 | 2-B-stateless-fleet | LEAP | Rule | "10 machines with 8 needed are up 99.989 percent" | Q05 covers all needed and Q06 any one needed; at least 8 of 10 is neither, and the counting of patterns behind 99.989 is not shown | Add one line: add up the chance of 0, 1 or 2 machines down (the binomial sum); the Referee counts every pattern. |
 | 2-B-stateless-fleet | TERM | Rule | "built from the same image" | image (a saved copy of a machine's disk to start from) is not explained before | Add in brackets: a saved disk that every new machine starts from. |
 | 2-B-stateless-fleet | VAGUE | Referee | "64 needed take 5 and 128 take 7" | take 5 what, for what target: the reader must guess that it means spares for 99.98 percent | Say: to stay at 99.98 percent, 64 needed machines need 5 spares and 128 need 7. |
@@ -123,5 +134,15 @@ Progress: 30 of 34 pages read.
 | 3-B-ranked-index | PICTURE | Picture | "the tenth place is ten rungs down" | with one rung per score, empty rungs and shared scores mean tenth place is not ten rungs down, so the picture hides the count the Rule needs | Make each rung hold the players at that score and count players, not rungs, walking down from the top. |
 | 3-B-ranked-index | LEAP | Breaks when | "50,000 updates a second × 24 steps = 1,200,000 steps a second" | the page never says why 1,200,000 steps a second is too many for one structure; a reader may think one machine does that easily | Say what limits it (each step is a memory or network touch on one serial structure, Q08), or give the rate one structure can take. |
 | 3-B-ranked-index | TERM | Breaks when | "Split it over m shards" | shard is used here first and never explained before | Add in brackets: a shard is one part of the data kept on its own machine. |
+| 3-B-versioned-store | VAGUE | Rule | "6 steps for 50 versions (51 answers)" | the reader is not told why 50 versions give 51 answers | Add: the 51st answer is "no version yet", for a v older than the first write. |
+| 3-B-versioned-store | LEAP | Rule | "4.9 percent of latest reads are old" | the sum behind 4.9 and 51 percent is not shown, so the reader cannot check it | Show it: a key is among the 50 missing writes with chance 1 − (999 ÷ 1,000)^50, about 4.9 percent. |
+| 3-B-versioned-store | VAGUE | In numbers | "proposed: storage = keys × versions × kb ÷ 1,000,000" | as on earlier pages, proposed is not explained and the sum has no drill number | Turn it into a numbered drill or say it is unchecked. |
+| 3-B-inverted-index | MATCH | Referee | "Starting from the rare list costs about 100 times less" | the Rule walks the two lists side by side and never says to start from the shorter one, so the Referee checks a step the page does not teach | Add to the Rule: start from the shortest list and look up each of its ids in the longer ones. |
+| 3-B-inverted-index | CLASH | Referee | "a merge that clears the delete marks brings deleted documents back" | Cost says a later merge cleans up the delete marks, as if that were safe; the Referee says clearing them brings deleted documents back, and the page never says how both hold | Say in Cost: the merge must drop the documents and their marks together; clearing only the marks brings the documents back. |
+| 3-B-inverted-index | TERM | Story | "turning the forward index into an inverted one" | forward index (document to words) is not explained, so the turn the Story describes is unclear | Add in brackets: a forward index lists, for each document, its words; the inverted one lists, for each word, its documents. |
+| 3-B-interval-index | VAGUE | In numbers | "proposed: steps to find the neighbours = ceil(log2(bookings))" | as on earlier pages, proposed is not explained and the sum has no drill number | Turn it into a numbered drill or say it is unchecked. |
+| 3-B-random-choice | FLOW | Rule | "ids to avoid: map each excluded id in the range" | the pressure asks for even, weighted and load-aware picks; the stream sample and the excluded ids answer needs it never raised, and the excluded-ids line is too short to follow | Give the two lines a sentence of their own need (a sample from a log too long to hold; ids that must never be drawn), or move them to the problems that use them. |
+| 3-B-random-choice | VAGUE | Breaks when | "from about ln n ÷ ln ln n" | the Referee finds 5.5 and 3.0 at 1,000 targets where these give 3.6 and 2.8, so the formulas read as exact when they are only the growth | Say the formulas give the trend as n grows, and quote the measured 5.5 and 3.0 for the page's own case. |
+| 3-B-random-choice | VAGUE | In numbers | "proposed: looks a second = 50,000 × 1,000" | as on earlier pages, proposed is not explained; DR-170 and DR-171 beside it are checked drills | Turn the first sum into a numbered drill or say it is unchecked. |
 
-counts: ok 0, small 30, big 0, issues 81
+counts: ok 0, small 34, big 0, issues 91

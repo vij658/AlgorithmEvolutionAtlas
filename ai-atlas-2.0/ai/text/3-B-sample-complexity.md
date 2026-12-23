@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-23 15:52 CST -->
+<!-- V3 · 2026-12-23 16:06 CST -->
 # B-sample-complexity · How many examples are enough
 
 Layer 3 · level 1 · keep or derive: DERIVE
@@ -158,4 +158,4 @@ No NumPy or PyTorch name.
 
 ## Referee
 
-none: cited
+`BkSampleComplexity`: exact tails and searches; contest replayed.

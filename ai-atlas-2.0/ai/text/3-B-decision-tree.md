@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:42 CST -->
+<!-- V2 · 2026-12-23 16:07 CST -->
 # B-decision-tree · Decision trees
 
 Layer 3 · level 2 · keep or derive: DERIVE
@@ -267,4 +267,4 @@ No NumPy or PyTorch name.
 
 ## Referee
 
-none: cited
+`BkDecisionTree`: at every node the question has the largest gain (compared in whole numbers) and a leaf appears only at the limit or where nothing gains; gain is never negative; XOR asks nothing; unweighted gain does worse; one node reads about p·n² labels; the depth choice; memorised coin labels fail on fresh ones; the nine rows.

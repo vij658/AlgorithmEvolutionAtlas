@@ -1,4 +1,4 @@
-# V9 · 2026-12-23 15:30 CST
+# V10 · 2026-12-23 15:41 CST
 problem_id,block_id
 PR-A0-001,B-activation-functions
 PR-A0-001,B-linear-layer
@@ -147,3 +147,10 @@ DR-L2b-022,B-maximum-likelihood
 DR-L2b-023,B-gaussian
 DR-L2b-024,B-gaussian
 DR-L2b-025,B-gaussian
+DR-L3a-001,B-sample-complexity
+DR-L3a-002,B-sample-complexity
+DR-L3a-003,B-sample-complexity
+DR-L3a-004,B-sample-complexity
+DR-L3a-005,B-sample-complexity
+DR-L3a-006,B-sample-complexity
+DR-L3a-007,B-sample-complexity

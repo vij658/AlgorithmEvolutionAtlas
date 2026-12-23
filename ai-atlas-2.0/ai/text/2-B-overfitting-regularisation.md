@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:23 CST -->
+<!-- V2 · 2026-12-23 15:29 CST -->
 # B-overfitting-regularisation · Overfitting and its cures
 
 Layer 2 · level 6 · keep or derive: KEEP
@@ -35,7 +35,7 @@ Choose capacity and `λ` on the validation rows.
 
 ## In numbers
 
-Fit the four points on the first three and keep `x = 4` for validation.
+Of the four points, fit on the first three and keep `x = 4` for validation.
 
 - A line: training error 0.056 (DR-L2a-047), squared miss at 4 of 0.11 (DR-L2a-046).
 - Add `x²` as a feature: the curve passes through all three points, training error 0, and says 8 at `x = 4` (DR-L2a-048), a squared miss of 4 (DR-L2a-049).

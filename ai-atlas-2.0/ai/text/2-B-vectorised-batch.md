@@ -1,11 +1,11 @@
-<!-- V1 · 2026-12-23 15:20 CST -->
+<!-- V2 · 2026-12-23 15:29 CST -->
 # B-vectorised-batch · A batch as one matrix
 
 Layer 2 · level 3 · keep or derive: DERIVE
 
 ## The pressure
 
-A loop that sends one example at a time through a layer does the arithmetic right and the moving wrong: with large weights, they are fetched from memory again for every single example.
+A loop that sends one example at a time through a layer does the arithmetic right and the moving wrong: when the weight matrix is large, it is fetched from memory again for every single example.
 
 ## The block
 

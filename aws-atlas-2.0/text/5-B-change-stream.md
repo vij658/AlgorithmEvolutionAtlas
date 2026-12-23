@@ -1,4 +1,4 @@
-<!-- V4 · 2026-12-21 23:00 CST -->
+<!-- V5 · 2026-12-22 18:57 CST -->
 # B-change-stream · Change stream
 
 Layer 5 · level 3 · lenses: rel, ops · keep or derive: KEEP
@@ -44,4 +44,4 @@ More drills: DR-087, DR-088.
 
 ## Referee
 
-D07Idempotency injects crashes between applying and acknowledging and checks that a repeated delivery has one effect only when the applied mark is stored with the effect (D07), which is what a stream reader must do.
+D07Idempotency injects crashes between applying and acknowledging and checks that a repeated delivery has one effect only when the applied mark is stored with the effect (D07), which is what a stream reader must do. BkChangeStream logs each change in the same step as the write, so a copy never misses one that a two-step send loses, and shows the guard stops a repeated batch doubling rows. Order holds per key, not across partitions. Replaying 5,000 MB at 200 MB a second takes 25 s, 25.13 s with changes still arriving.

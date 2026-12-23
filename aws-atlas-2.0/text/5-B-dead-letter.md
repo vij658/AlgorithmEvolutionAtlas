@@ -1,4 +1,4 @@
-<!-- V6 · 2026-12-22 00:00 CST -->
+<!-- V7 · 2026-12-22 18:51 CST -->
 # B-dead-letter · Dead-letter queue
 
 Layer 5 · level 2 · lenses: ops, rel · keep or derive: DERIVE
@@ -20,7 +20,7 @@ One message in the queue can never succeed: its format is wrong. The consumer fa
 
 **Cost.** Somebody has to look. Messages in the tray are late or never done, and sending them back repeats their earlier effects unless the consumer is idempotent (B-idempotent-consumer).
 
-**Breaks when.** The tray is never watched: that is silent data loss with a polite name. Or N is too small and a short outage sends good messages to it in thousands: with 5 tries during a ten-minute outage, every message in the window ends up there.
+**Breaks when.** The tray is never watched: that is silent data loss with a polite name. Or N is too small and a short outage sends good messages to it in thousands: with 5 tries 30 s apart, a ten-minute outage sends every message that arrives in its first eight minutes there.
 
 **Unlocks.** Nothing stands on it in the tree yet.
 
@@ -42,4 +42,4 @@ DR-138: wasted attempts a day = 86,400 ÷ 30 = 2,880 for one poison message; wit
 
 ## Referee
 
-D02Silence lists every world of a lossy call (request lost or slow, callee crashing, reply lost) and checks that a caller who hears nothing cannot tell them apart (D02).
+D02Silence lists every world of a lossy call (request lost or slow, callee crashing, reply lost) and checks that a caller who hears nothing cannot tell them apart (D02). BkDeadLetter replays a day of retries: one message that never succeeds costs 2,880 attempts, 100 cost 288,000, a limit of 5 caps them at 500. It shows a poison head blocking its lane, 480 of 600 good messages sent to the tray in a ten-minute outage, and an unwatched tray losing everything.

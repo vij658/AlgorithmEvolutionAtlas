@@ -1,4 +1,4 @@
-<!-- V6 · 2026-12-22 03:30 CST -->
+<!-- V7 · 2026-12-22 18:45 CST -->
 # B-append-only-log · Append-only log
 
 Layer 5 · level 1 · lenses: rel, perf · keep or derive: KEEP
@@ -42,4 +42,4 @@ Bytes a day = 1,000 × 1,000 × 86,400 = 86.4 GB. DR-134: seven days = 604.8 GB.
 
 ## Referee
 
-D03Clocks runs four processes with drifting clocks and checks that logical and vector clocks respect cause and effect, found from messages and not from clocks, while raw timestamps misorder events (D03). D04SameOrder replays one command log into three replicas built differently, one of them crashing and replaying from a snapshot, and checks that they end in the same state (D04).
+D03Clocks runs four processes with drifting clocks and checks that logical and vector clocks respect cause and effect, found from messages and not from clocks, while raw timestamps misorder events (D03). D04SameOrder replays one command log into three replicas built differently, one of them crashing and replaying from a snapshot, and checks that they end in the same state (D04). BkAppendOnlyLog keeps a position naming the same record after the front is dropped, shows three readers see one order, and crashes a reader before every step: saving after handling repeats at most one record and loses none, saving first loses one and repeats none. A reader stalled s ticks behind a log keeping R records loses max(0, s - R).

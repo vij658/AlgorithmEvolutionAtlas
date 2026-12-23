@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-23 14:22 CST -->
+<!-- V3 · 2026-12-23 14:23 CST -->
 # V10: second reader for the newest facts (F980 to F997, then F880 to F895)
 
 Each source was fetched again by this reader and compared part by part with the claim. Nothing in data/ was changed. A row that rests on a part of the source this reader could not read is marked unread, and the line says which part.
@@ -23,3 +23,10 @@ Each source was fetched again by this reader and compared part by part with the 
 | F995 | ok | nothing | The post of 12 November 2014 names the four services and the two RDS engines with AWS-managed master keys, and every control in the row, CloudTrail logging included. |
 | F996 | ok | nothing | The post of 13 December 2009 gives the three ways to buy as the row says, capacity in the chosen zone included. |
 | F997 | ok | nothing | Price per type per Region from supply and demand, paying the Spot Price not the bid, termination above the bid, the three workloads and saving state to EBS or S3 all match. |
+| F880 | ok | nothing | The March 1984 column opens with Martin's question in a conversation on software engineering, reaches about half a cubic mile, has the almanac's 0.4 in a footnote, and tells the 120-second minute story. |
+| F881 | ok | nothing | Vyssotsky's factors of two, four or six and two or four, Roebling's six-fold bridge, the two closing principles and the advice to double-check quick sums and do them early are all in the column. |
+| F882 | ok | nothing | The post of 28 June 2017 by Joseph Idziorek contrasts the side cache, including the two-step dance phrase, with an in-line read-through/write-through cache that needs no cache code. |
+| F883 | weak | "the cache is left alone"; "DAX is not a write-back cache" | The post says DAX updates its cache only after DynamoDB succeeds and returns the error on failure, but never says in words that the cache stays unchanged; and it says DAX is not a write-back cache currently, which the row states as permanent. |
+| F884 | ok | nothing | The post of 21 March 2012 has lowest-latency Region routing, the CloudFront technology, anonymous measurements kept in RDS and tables to almost every network. |
+| F885 | weak | "does not mention health checks or failover" | The weighted 1 percent start, raised over time, is in the post's example; it has no health checks, but it does remark that other records remain for clients when a zone is unavailable, which touches failover. |
+| F886 | ok | nothing | The post of 24 March 2015 has new objects copied to another Region, the four reasons, versioning on both buckets, existing objects not copied and no stated time for a copy. |

@@ -1,4 +1,4 @@
-<!-- V17 · 2026-12-23 15:01 CST -->
+<!-- V18 · 2026-12-23 15:01 CST -->
 # ORDERS: the board of the AI track
 
 Only the integrator (seat INT) changes this file. A0 (the skeleton) is done. A seat is free when its status is `open`, every key in its needs is `done`, and it has no branch `duet-ai-<KEY>-*` on GitHub. The table is in order of priority: the Director starts free seats from the top.
@@ -42,7 +42,7 @@ RELEASE: 0
 | V1 | second reader of Facts | S1 S2 | `duet/verify/V1-*` | open |
 | V2 | second reader of Facts | S1 S2 | `duet/verify/V2-*` | open |
 | V5 | second reader of Facts | S1 S2 | `duet/verify/V5-*` | done |
-| V6 | second reader of story lines | S1 S2 | `duet/verify/V6-*` | open |
+| V6 | second reader of story lines | S1 S2 | `duet/verify/V6-*` | done |
 | L4a | blocks of layer 4, lane a: Structure in data | X1 X2 X3 L2a L3b | `text/4-*.md` `code/atlas/*.java` `data/walk-rounds/L4a-*` `data/blocks.csv` `data/placements.csv` `data/drills.csv` | open |
 | L4b | blocks of layer 4, lane b: Structure in data | X1 X2 X3 L1 L2a L2b L3b | `text/4-*.md` `code/atlas/*.java` `data/walk-rounds/L4b-*` `data/blocks.csv` `data/placements.csv` `data/drills.csv` | open |
 | R4a | block referees of layer 4, lane a | L4a | `referee/Bk*.java` `referee/INDEX-blocks.csv` `text/4-B-*.md` | open |

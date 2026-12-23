@@ -1,4 +1,4 @@
-# V2 · 2026-12-23 14:10 CST
+# V3 · 2026-12-23 14:19 CST
 source_id,kind,title,by,year,url,checked,as_of
 src-ut-catalog-requirements,official,Artificial Intelligence: degree requirements (Graduate Catalog),The University of Texas at Austin,,https://catalog.utexas.edu/graduate/areas-of-study/natural-sciences/artificial-intelligence/degree-requirements/,yes,2026-12-22
 src-ut-msai-page,official,Master of Science in Artificial Intelligence: program page,The University of Texas at Austin,,https://cdso.utexas.edu/msai,yes,2026-12-22
@@ -51,3 +51,55 @@ src-book-prml,book,Pattern Recognition and Machine Learning,Christopher M. Bisho
 src-book-convex-optimization,book,Convex Optimization,"Stephen Boyd, Lieven Vandenberghe",,,listed,
 src-book-understanding-ml,book,Understanding Machine Learning: From Theory to Algorithms,"Shai Shalev-Shwartz, Shai Ben-David",,,listed,
 src-ut-msai-handbook,official,MSAI Online Handbook for 2027-2028 (held by the owner; not in this repository),The University of Texas at Austin,2027,,no,
+src-miller-words-v,article,Earliest Known Uses of Some of the Words of Mathematics (V),"Jeff Miller (MacTutor, University of St Andrews)",,https://mathshistory.st-andrews.ac.uk/Miller/mathword/v/,yes,2026-12-23
+src-cayley-1858,paper,"A Memoir on the Theory of Matrices (The Collected Mathematical Papers of Arthur Cayley, vol. 2)",Arthur Cayley,1858,https://goobi.tib.eu/viewer/fulltext/1025199235/492,yes,2026-12-23
+src-strassen-1969,paper,Gaussian elimination is not optimal,Volker Strassen,1969,https://lgreco.github.io/cdp/_downloads/e83dfd833e55fc25f4f3c76e7390aceb/Strassen_1969.pdf,yes,2026-12-23
+src-lemarechal-2012,article,"Cauchy and the Gradient Method (Documenta Mathematica, Extra Volume: Optimization Stories)",Claude Lemaréchal,2012,https://ems.press/content/book-chapter-files/27368?nt=1,yes,2026-12-23
+src-chain-rule-history-2010,article,A Semiotic Reflection on the Didactics of the Chain Rule (The Mathematics Enthusiast 7(2)),"Omar Hernández Rodríguez, Jorge M. López Fernández",2010,https://core.ac.uk/download/267583037.pdf,yes,2026-12-23
+src-shafer-vovk-2018,paper,The origins and legacy of Kolmogorov's Grundbegriffe,"Glenn Shafer, Vladimir Vovk",2018,https://arxiv.org/pdf/1802.06071,yes,2026-12-23
+src-miller-words-e,article,Earliest Known Uses of Some of the Words of Mathematics (E),"Jeff Miller (MacTutor, University of St Andrews)",,https://mathshistory.st-andrews.ac.uk/Miller/mathword/e/,yes,2026-12-23
+src-seneta-2013,paper,A Tricentenary history of the Law of Large Numbers (Bernoulli 19(4)),Eugene Seneta,2013,https://arxiv.org/pdf/1309.6488,yes,2026-12-23
+src-chebyshev-1867,paper,"Des valeurs moyennes (Journal de mathématiques pures et appliquées, 2e série, 12)",P. L. Tchébychef,1867,https://www.numdam.org/item/JMPA_1867_2_12__177_0.pdf,yes,2026-12-23
+src-hoeffding-works-1994,paper,Probability Inequalities for Sums of Bounded Random Variables (The Collected Works of Wassily Hoeffding),Wassily Hoeffding,1994,https://rd.springer.com/chapter/10.1007/978-1-4612-0865-5_26,yes,2026-12-23
+src-berry-1941,paper,The accuracy of the Gaussian approximation to the sum of independent variates,Andrew C. Berry,1941,https://www.ams.org/tran/1941-049-01/S0002-9947-1941-0003498-3/,yes,2026-12-23
+src-shevtsova-2011,paper,On the absolute constants in the Berry-Esseen type inequalities for identically distributed summands,Irina Shevtsova,2011,https://arxiv.org/pdf/1111.6554,yes,2026-12-23
+src-shevtsova-2013,paper,On the absolute constants in the Berry-Esseen inequality and its structural and nonuniform improvements (Informatika i ee Primeneniya 7(1)),I. G. Shevtsova,2013,https://mathnet.ru/eng/ia252,yes,2026-12-23
+src-he-cheng-2026,paper,The Berry-Esseen Constant Conjecture is Eventually True,"Hengzhi He, Guang Cheng",2026,https://arxiv.org/abs/2609.06358,yes,2026-12-23
+src-legendre-1805,paper,"On the Method of Least Squares (appendix to Nouvelles methodes pour la determination des orbites des cometes), English translation by H. A. Ruger and H. M. Walker",Adrien-Marie Legendre,1805,https://www.york.ac.uk/depts/maths/histstat/legendre.pdf,yes,2026-12-23
+src-pulskamp-gauss,article,Carl Friedrich Gauss: writings on least squares and the priority controversy,Richard Pulskamp,,https://gtfp.cs.rhul.ac.uk/pulskamp/Gauss/Gauss.html,yes,2026-12-23
+src-galton-1886,paper,Regression towards Mediocrity in Hereditary Stature,Francis Galton,1886,https://www.york.ac.uk/depts/maths/histstat/galton_reg.htm,yes,2026-12-23
+src-widrow-lehr-1990,paper,"30 Years of Adaptive Neural Networks: Perceptron, Madaline, and Backpropagation","Bernard Widrow, Michael A. Lehr",1990,https://isl.stanford.edu/people/widrow/papers/j199030years.pdf,yes,2026-12-23
+src-taylor-mactutor,article,Brook Taylor (MacTutor biography),"J J O'Connor, E F Robertson",2000,https://mathshistory.st-andrews.ac.uk/Biographies/Taylor/,yes,2026-12-23
+src-raphson-mactutor,article,Joseph Raphson (MacTutor biography),"J J O'Connor, E F Robertson",2017,https://mathshistory.st-andrews.ac.uk/Biographies/Raphson/,yes,2026-12-23
+src-lecun-kanter-solla-1990,paper,Second Order Properties of Error Surfaces: Learning Time and Generalization,"Yann LeCun, Ido Kanter, Sara A. Solla",1990,https://proceedings.nips.cc/paper_files/paper/1990/file/758874998f5bd0c393da094e1967a72b-Paper.pdf,yes,2026-12-23
+src-bottou-curtis-nocedal-2016,paper,Optimization Methods for Large-Scale Machine Learning,"Leon Bottou, Frank E. Curtis, Jorge Nocedal",2016,https://arxiv.org/pdf/1606.04838,yes,2026-12-23
+src-arlot-celisse-2009,paper,A survey of cross-validation procedures for model selection,"Sylvain Arlot, Alain Celisse",2009,https://arxiv.org/pdf/0907.4728,yes,2026-12-23
+src-cover-1964,paper,Classification and Generalization Capabilities of Linear Threshold Units (RADC-TDR-64-32),Thomas M. Cover,1964,https://apps.dtic.mil/sti/pdfs/AD0436347.pdf,yes,2026-12-23
+src-boser-1992,paper,A Training Algorithm for Optimal Margin Classifiers,"Bernhard E. Boser, Isabelle Guyon, Vladimir Vapnik",1992,https://mlanthology.org/colt/1992/boser1992colt-training,yes,2026-12-23
+src-boser-1992-text,paper,A Training Algorithm for Optimal Margin Classifiers (full text copy),"Bernhard E. Boser, Isabelle M. Guyon, Vladimir N. Vapnik",1992,https://classes.engr.oregonstate.edu/eecs/fall2023/ai534-400/extra/boser-1992.pdf,yes,2026-12-23
+src-quinlan-1986,paper,Induction of decision trees,J. R. Quinlan,1986,https://link.springer.com/doi/10.1007/bf00116251,yes,2026-12-23
+src-breiman-1996,paper,Bagging predictors,Leo Breiman,1996,https://link.springer.com/doi/10.1007/BF00058655,yes,2026-12-23
+src-friedman-2001,paper,Greedy Function Approximation: A Gradient Boosting Machine,Jerome H. Friedman,2001,https://www.doi.org/10.1214/AOS/1013203451,yes,2026-12-23
+src-utgoff-mitchell-1982,paper,Acquisition of Appropriate Bias for Inductive Concept Learning,"Paul E. Utgoff, Tom M. Mitchell",1982,https://cdn.aaai.org/AAAI/1982/AAAI82-099.pdf,yes,2026-12-23
+src-glorot-2011,paper,Deep Sparse Rectifier Neural Networks,"Xavier Glorot, Antoine Bordes, Yoshua Bengio",2011,https://proceedings.mlr.press/v15/glorot11a.html,yes,2026-12-23
+src-hornik-1989,paper,Multilayer feedforward networks are universal approximators,"Kurt Hornik, Maxwell Stinchcombe, Halbert White",1989,https://deeplearning.cs.cmu.edu/S22/document/readings/Hornik_Stinchcombe_White.pdf,yes,2026-12-23
+src-wengert-1964,paper,A Simple Automatic Derivative Evaluation Program,R. E. Wengert,1964,https://www.cs.princeton.edu/courses/archive/fall19/cos597C/files/wengert1964.pdf,yes,2026-12-23
+src-lecun-1989,paper,Handwritten Digit Recognition with a Back-Propagation Network,"Yann LeCun, Bernhard E. Boser, John S. Denker, Donnie Henderson, R. E. Howard, Wayne E. Hubbard, Lawrence D. Jackel",1989,https://proceedings.neurips.cc/paper_files/paper/1989/file/53c3bce66e43be4f209556518c2fcb54-Paper.pdf,yes,2026-12-23
+src-fukushima-1980,paper,Neocognitron: A self-organizing neural network model for a mechanism of pattern recognition unaffected by shift in position,Kunihiko Fukushima,1980,https://link.springer.com/doi/10.1007/bf00344251,yes,2026-12-23
+src-hubel-obituary-2014,article,David Hubel (1926-2013): the man who developed our understanding of vision,"Andrzej Grzybowski, Krzysztof Pietrzak",2014,https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4033802/,yes,2026-12-23
+src-simard-2003,paper,Best Practices for Convolutional Neural Networks Applied to Visual Document Analysis,"Patrice Y. Simard, Dave Steinkraus, John Platt",2003,https://www.microsoft.com/en-us/research/publication/best-practices-for-convolutional-neural-networks-applied-to-visual-document-analysis/,yes,2026-12-23
+src-yosinski-2014,paper,How transferable are features in deep neural networks?,"Jason Yosinski, Jeff Clune, Yoshua Bengio, Hod Lipson",2014,https://nips.cc/virtual/2014/poster/4346,yes,2026-12-23
+src-elman-1988,official,TR: Finding structure in time (Connectionists mailing list announcement),Jeffrey Elman,1988,https://mailman.srv.cs.cmu.edu/pipermail/connectionists/1988-April/011227.html,yes,2026-12-23
+src-gilmer-2017,paper,Neural Message Passing for Quantum Chemistry,"Justin Gilmer, Samuel S. Schoenholz, Patrick F. Riley, Oriol Vinyals, George E. Dahl",2017,https://arxiv.org/abs/1704.01212v1,yes,2026-12-23
+src-nplm-2003,paper,A Neural Probabilistic Language Model,"Yoshua Bengio, Rejean Ducharme, Pascal Vincent, Christian Jauvin",2003,https://www.jmlr.org/papers/v3/bengio03a.html,yes,2026-12-23
+src-von-neumann-1951,paper,Various Techniques Used in Connection With Random Digits,John von Neumann,1951,https://mcnpx.lanl.gov/pdf_files/InBook_Computing_1961_Neumann_JohnVonNeumannCollectedWorks_VariousTechniquesUsedinConnectionwithRandomDigits.pdf,yes,2026-12-23
+src-metropolis-ulam-1949,paper,The Monte Carlo Method,"Nicholas Metropolis, S. Ulam",1949,https://wucj.lab.westlake.edu.cn/Others/MetropolisUlam49.pdf,yes,2026-12-23
+src-andral-2022,paper,An attempt to trace the birth of importance sampling,Charly Andral,2022,https://arxiv.org/pdf/2206.12286,yes,2026-12-23
+src-hayes-2013,article,First Links in the Markov Chain,Brian Hayes,2013,https://www.americanscientist.org/sites/americanscientist.org/files/201321152149545-2013-03Hayes.pdf,yes,2026-12-23
+src-jorgensen-2000,article,Perspective on 'Equation of state calculations by fast computing machines',William L. Jorgensen,2000,https://cs.brown.edu/courses/csci2840/spring-2025/resources/ch3/metropolis_perspective.pdf,yes,2026-12-23
+src-hastings-1970,paper,Monte Carlo sampling methods using Markov chains and their applications,W. K. Hastings,1970,https://linode.probability.ca/hastings/hastings.pdf,yes,2026-12-23
+src-baum-petrie-1966,paper,Statistical Inference for Probabilistic Functions of Finite State Markov Chains,"Leonard E. Baum, Ted Petrie",1966,https://projecteuclid.org/euclid.aoms/1177699147,listed,
+src-rabiner-1989,paper,A Tutorial on Hidden Markov Models and Selected Applications in Speech Recognition,Lawrence R. Rabiner,1989,https://people.engr.tamu.edu/rgutier/web_courses/cpsc689_s07/rabiner1989tutorialHMM.pdf,yes,2026-12-23
+src-kalman-1960,paper,A New Approach to Linear Filtering and Prediction Problems,R. E. Kalman,1960,https://www.cs.yale.edu/homes/yry/readings/general/Kalman1960.pdf,yes,2026-12-23
+src-bayes-1763,paper,An Essay towards solving a Problem in the Doctrine of Chances,"Thomas Bayes, Richard Price",1763,https://www2.isye.gatech.edu/isyebayes/bank/Essay.pdf,yes,2026-12-23
+src-mackay-1991,paper,Bayesian Model Comparison and Backprop Nets,David J. C. MacKay,1991,https://proceedings.neurips.cc/paper_files/paper/1991/file/c3c59e5f8b3e9753913f4d435b53c308-Paper.pdf,yes,2026-12-23

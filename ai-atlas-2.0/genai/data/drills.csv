@@ -1,4 +1,4 @@
-# V19 · 2026-12-23 15:40 CST
+# V20 · 2026-12-23 15:40 CST
 drill_id,title,givens,expr,answer,unit,tolerance,about,note
 DR-A0-001,Memory for a set of weights,params=7000000000;bytes=2,params*bytes,14000000000,bytes,1e-9,A-bytes-from-bits,seed
 DR-A0-002,Requests in flight,rate=20;seconds=3,rate*seconds,60,requests,1e-9,A-littles-law,seed
@@ -158,3 +158,11 @@ DR-L5b-017,Prompt positions with balanced load,requests=8;n=1050;hits=4;reused=9
 DR-L5b-018,Prompt positions with one hot replica,requests=8;n=1050;hits=7;reused=992,requests*n-hits*reused,1456,positions,1e-9,B-cache-aware-routing,all on one replica
 DR-L5b-019,Time to read a long prompt,weights=8000000000;n=4000;rate=2000000000000000;bytes=2;bandwidth=3000000000000,"max(2*weights*n/rate, weights*bytes/bandwidth)",0.032,s,1e-9,B-split-prefill-serving,made-up machine
 DR-L5b-020,Time to move the cache,n=4000;each=131072;link=25000000000,n*each/link,0.02097152,s,1e-9,B-split-prefill-serving,one transfer per request
+DR-L9b-001,Frames in one second of speech,samples=16000;n=400;hop=160,1+floor((samples-n)/hop),98,frames,1e-9,B-audio-spectrogram,computed by the class AudioSpectrogram
+DR-L9b-002,Loss of a batch the model cannot tell apart,pairs=256,ln(pairs),5.545177444479562,nats,1e-9,B-image-text-contrast,computed by the class ImageTextContrast
+DR-L9b-004,Bits a second of codec ids,rate=24000;hop=320;books=8;bits=10,rate/hop*books*bits,6000,bits per second,1e-9,B-audio-codec-tokens,example sizes chosen for the page
+DR-L9b-005,Cross attention scores over one generation,cells=4096;words=20;steps=50,cells*words*steps,4096000,scores,1e-9,B-text-conditioning,one head in one layer
+DR-L9b-003,Context positions used by one picture,side=336;patch=14,(side/patch)**2,576,positions,1e-9,B-images-in-language-models,example sizes chosen for the page
+DR-L9b-006,Model calls for ten seconds of speech,rate=24000;hop=320;books=8;secs=10,rate/hop*books*secs,6000,calls,1e-9,B-text-to-speech,one id per call
+DR-L9b-007,Attention pairs for a short clip,frames=16;pt=2;side=256;p=16,(frames/pt*(side/p)**2)**2,4194304,pairs,1e-9,B-video-patches,one head in one layer
+DR-L9b-008,Encoder positions for a clip,secs=30;step=10;stack=2,secs*1000/step/stack,1500,positions,1e-9,B-speech-to-text,step is in milliseconds

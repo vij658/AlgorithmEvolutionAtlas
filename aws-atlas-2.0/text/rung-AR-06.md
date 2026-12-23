@@ -1,4 +1,4 @@
-<!-- V3 · 2026-12-23 02:56 CST -->
+<!-- V4 · 2026-12-23 10:07 CST -->
 # AR-06 · Precompute what readers want
 
 ## How we got here
@@ -20,7 +20,7 @@ One kind of author loses. A post by someone with a million followers is a millio
 These figures are assumptions of the walk, not facts about AWS. A user's day is one post, 3 reactions and 96 reads: an insert costs a shard 1 ms, a reaction 4 ms, and one read in ten misses the cache at 1 ms.
 
 - One user-day costs a shard (200 × 1 + 3 × 4 + 0.1 × 96 × 1) / 1,000 = 0.2216 core-seconds, 221.6 ms (DR-319).
-- One shard carries 4 × 0.6 × 86,400 / (3 × 0.2216) = 311,913.4, so 311,913 users (DR-320); the copying processor now limits it, before the rows fill the disk at 1,685,985.
+- One shard (4 cores at 60 percent, peak 3 times the average) carries 4 × 0.6 × 86,400 / (3 × 0.2216) = 311,913.4, so 311,913 users (DR-320); the copying processor now limits it, before the rows fill the disk at 1,685,985.
 - For ten million users, ceil(10,000,000 / 311,913) = ceil(32.06) = 33 shards (DR-321).
 - Each machine fails once in 1,000 days, invented, so with 211 machines something fails every 1,000 / 211 = 4.74 days (DR-322).
 
@@ -30,7 +30,7 @@ The famous author. 1,000,000 followers / 200 on average = 5,000 times the work o
 
 No breaking point is stated: this rung ends where failure, not load, is the trouble.
 
-What if: 400 followers (DR-372).
+What if: 400 followers, not 200 (DR-372).
 
 ## What breaks next
 
@@ -44,4 +44,4 @@ D01 says that with enough parts something is always broken. At 211 machines a fa
 
 ## Referee
 
-ArLadder checks 221.6 ms a user-day, finds 311,913 by search (311,914 does not fit), then 33 shards, 145 program servers, 211 machines, one failure every 4.74 days, and that the write side limits a shard before its disk. The sums of DR-338 to DR-340 are drills that the check recomputes.
+ArLadder checks 221.6 ms a user-day, finds 311,913 by search (311,914 does not fit), then 33 shards, 145 program servers, 211 machines, one failure every 4.74 days, and that the write side limits a shard before its disk. DR-338 to DR-340 are the same sums as drills.

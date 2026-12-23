@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-22 09:43 CST -->
+<!-- V2 · 2026-12-23 10:07 CST -->
 # AR-01 · Two tiers and an object store
 
 ## How we got here
@@ -7,7 +7,7 @@ At 3,645 users the disk of the one box fills, and that disk is also the only cop
 
 ## The design
 
-Photos go to an object store (**B-object-storage**): whole objects, stored and fetched by name, with the program keeping only the name in a row. On AWS this is S3, whose stated design targets are eleven nines of durability and four nines of availability (F002). The two numbers answer different questions: the photo is almost never lost, yet there are hours in a year when it cannot be reached. When users repost the same picture, naming each photo by a hash of its bytes (**B-content-dedup**) stores an identical photo once. The price is a hash on every upload and a rule for deleting something that two users share.
+Photos go to an object store (**B-object-storage**): whole objects, stored and fetched by name, with the program keeping only the name in a row. On AWS this is S3, whose stated design targets are eleven nines of durability and four nines of availability (F002). The two numbers answer different questions: the photo is almost never lost, yet four nines of availability still allow 0.0001 × 525,600 = 52.56 minutes a year when it cannot be reached. When users repost the same picture, naming each photo by a hash of its bytes (**B-content-dedup**) stores an identical photo once. The price is a hash on every upload and a rule for deleting something that two users share.
 
 The database moves to its own machine, so it can be sized for its job and kept apart from the program. Its data is copied on a schedule and the copies are proved by restoring one (**B-backup-restore**): a backup that was never restored is a guess. A backup protects durability. It does nothing for availability, because restoring takes time.
 

@@ -1,4 +1,4 @@
-<!-- V4 · 2026-12-23 02:46 CST -->
+<!-- V5 · 2026-12-23 10:07 CST -->
 # AR-11 · Run it
 
 ## How we got here
@@ -19,7 +19,7 @@ These figures are assumptions of the walk: the machine counts come from the mode
 
 The bill as a sum. Both Regions live at ten million users run 2 × 270 = 540 machines. At an invented 0.10 dollars a machine-hour (unverified) and 8,760 / 12 = 730 hours a month, a machine costs 73 dollars: 540 × 73 = 39,420 dollars a month (DR-358), against 244 × 73 = 17,812 (DR-359) for the one fleet of AR-08. Storage and data sent out are further lines that the model does not count.
 
-A lever. 2 × 10 × 12 = 240 of the 540 hold data and run every hour; at an invented 30 percent off for a commitment (unverified), 0.3 × 240 × 73 = 5,256 dollars a month is saved (DR-360). The other 2 × 10 × 15 = 300 are sized for three times the average and their floor is unknown, so nothing is committed for them: unknown is not zero.
+A lever. 2 × 10 × 12 database machines = 240 of the 540 hold data and run every hour; at an invented 30 percent off for a commitment (unverified), 0.3 × 240 × 73 = 5,256 dollars a month is saved (DR-360). The other 2 × 10 × 15 program servers = 300 are sized for three times the average and their floor is unknown, so nothing is committed for them: unknown is not zero.
 
 A quota. At an invented limit of 300 machines in one Region (unverified), each Region's 270 leaves headroom 300 / 270 = 1.11; at an invented growth of 5 percent a month the limit arrives in ln(300 / 270) / ln(1.05) = 2.2 months (DR-361). A second Region has its own limit, so each is counted alone.
 
@@ -39,4 +39,4 @@ M06 says a bill is a function of the shape of the design, so each added feature 
 
 ## Referee
 
-ArLadder re-adds the bill, the lever, the quota month and the game day; every price and quota is invented. DR-358 to DR-363 are the same sums as drills. The row stays drafted until a second reader has read it. All three blocks have a block referee.
+ArLadder re-adds the bill, the lever, the quota month and the game day; every price and quota is invented. DR-358 to DR-363 are the same sums as drills. This rung's row stays drafted until a second reader has read it. All three blocks have a block referee.

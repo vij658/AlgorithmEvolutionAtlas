@@ -1,4 +1,4 @@
-<!-- V4 · 2026-12-23 02:46 CST -->
+<!-- V5 · 2026-12-23 10:07 CST -->
 # AR-09 · Services and cells
 
 ## How we got here
@@ -23,7 +23,7 @@ The price of cells. Each cell holds 1,000,000 users: ceil(1,000,000 / 311,913) =
 
 One bad release. A bug that fails 10 percent of requests, in one cell of ten, fails 0.1 × 0.1 = 1 percent of all requests. The 99.99 percent target allows an error ratio of 0.0001 (52.56 minutes a year, 4.32 in 30 days), so the burn rate is 0.01 / 0.0001 = 100 and a 30-day budget empties in 30 / 100 = 0.3 days, 7.2 hours (DR-350). In all cells at once it is 1,000, and 43.2 minutes (DR-351).
 
-The router in series. A cell taken as up 0.9999947152 (DR-314), with a router up 0.99999 (invented) in front of it, gives 0.9999947152 × 0.99999 = 0.9999847152, down 0.0000152848 × 525,600 = 8.03 minutes a year (DR-352), so the router must be more reliable than the cells.
+The router in series. A cell spread over zones as at AR-04 is up 0.9999947152 (DR-314); with a router up 0.99999 (invented) in front of it, the two give 0.9999947152 × 0.99999 = 0.9999847152, down 0.0000152848 × 525,600 = 8.03 minutes a year (DR-352), so the router must be more reliable than the cells.
 
 No breaking point is stated: this rung limits the damage of a change and does not move a load limit.
 

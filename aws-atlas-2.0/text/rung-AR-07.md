@@ -1,4 +1,4 @@
-<!-- V4 · 2026-12-23 02:46 CST -->
+<!-- V5 · 2026-12-23 10:07 CST -->
 # AR-07 · Survive partial failure
 
 ## How we got here
@@ -33,4 +33,4 @@ D02 says silence is ambiguous. A deadline that passes does not say whether the p
 
 ## Referee
 
-ArLadder lists every pattern of slow and quick calls for 1 to 16 stores and matches 1 − 0.99^S, with 0.0772553 at 8. It replays the retry storm, counting 3 calls for each original in one layer, 9 in two and 1.1 with a budget of 10 percent, and lists the one-retry chance of 0.0008. The same sums are the drills DR-341 to DR-343, which the check recomputes.
+ArLadder lists every pattern of slow and quick calls for S = 1 to 16 stores and matches 1 − 0.99^S, with 0.0772553 at 8. It replays the retry storm, counting 3 calls for each original in one layer, 9 in two and 1.1 with a budget of 10 percent, and lists the one-retry chance of 0.0008. The same sums are the drills DR-341 to DR-343, which the check recomputes.

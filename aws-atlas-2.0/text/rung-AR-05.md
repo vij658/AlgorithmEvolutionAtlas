@@ -1,4 +1,4 @@
-<!-- V3 · 2026-12-23 02:56 CST -->
+<!-- V4 · 2026-12-23 10:07 CST -->
 # AR-05 · Split the data
 
 ## How we got here
@@ -16,8 +16,8 @@ Placing by author has two costs. A note asked for by anything but its author, su
 These figures are assumptions of the walk, not facts about AWS. A call to a shard is slow one time in a hundred, which is invented.
 
 - Rows: each shard holds 800 GB, so two hold 2 × 800,000 / 0.4745 = 3,371,970.5, the rows of 3,371,970 users (DR-318).
-- Tail: a feed load is slow if any of its S calls is, so it is slow with chance 1 − 0.99^S: 1 − 0.99² = 0.0199 at 2 shards (DR-316) and 1 − 0.99³ = 0.029701 at 3, against the 2 percent allowed.
-- The most shards that keep it within 2 percent: floor(ln 0.98 / ln 0.99) = floor(2.01) = 2 (DR-317).
+- Tail: a feed load calls each of S shards and is slow if any call is, so it is slow with chance 1 − 0.99^S: 1 − 0.99² = 0.0199 at 2 shards (DR-316) and 1 − 0.99³ = 0.029701 at 3, against the 2 percent allowed.
+- The most shards that keep it within 2 percent, 0.99 to the power S ≥ 0.98: floor(ln 0.98 / ln 0.99) = floor(2.01) = 2 (DR-317).
 
 So a third shard gives the rows room and breaks the tail. The breaking point is 3,371,970 users.
 

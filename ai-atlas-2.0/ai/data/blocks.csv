@@ -1,4 +1,4 @@
-# V12 · 2026-12-23 15:53 CST
+# V13 · 2026-12-23 16:25 CST
 block_id,name,layer,lane,needs,shelf,keep,note
 B-linear-model,A line with knobs,1,1,A-dot-product,torch.nn.Linear with one output,KEEP,A guess cannot get better. A model is a formula whose numbers can be turned; the simplest is a weighted sum plus a shift.
 B-mean-squared-error,Mean squared error,1,1,B-linear-model|A-expectation-linear,torch.nn.MSELoss,KEEP,Turning knobs needs one number that says how wrong the model is over all the examples.
@@ -123,8 +123,8 @@ B-knowledge-graph,Knowledge graphs,7,7,B-horn-forward-chaining|B-unification,no 
 B-convex-function,Convex functions,8,8,A-gradient|B-curvature,no NumPy or PyTorch name,KEEP,When does going downhill find the best point? When the function lies above all of its tangents.
 B-smoothness-convergence,Convergence rates from curvature bounds,8,8,B-convex-function|B-gradient-descent,no NumPy or PyTorch name,DERIVE,How many steps are enough? Bounds on the curvature from above and below give a rate.
 B-condition-number,The condition number,8,8,B-smoothness-convergence|B-curvature,torch.linalg.cond,DERIVE,A narrow valley makes gradient descent crawl. The ratio of largest to smallest curvature says how slowly.
-B-accelerated-gradient,Nesterov acceleration,8,8,B-momentum|B-smoothness-convergence,torch.optim.SGD with nesterov,DERIVE,Plain descent is not the fastest way down a smooth convex function. Look ahead before taking the gradient.
-B-newton-step,Newton step,8,8,B-curvature|B-least-squares,torch.linalg.solve with a Hessian,DERIVE,Slopes alone ignore the shape. Use the curvature to jump to the bottom of the local bowl.
+B-accelerated-gradient,Nesterov acceleration,8,8,B-momentum|B-smoothness-convergence,torch.optim.SGD with its nesterov argument,DERIVE,Plain descent is not the fastest way down a smooth convex function. Look ahead before taking the gradient.
+B-newton-step,Newton step,8,8,B-curvature|B-least-squares,torch.linalg.solve with torch.autograd.functional.hessian,DERIVE,Slopes alone ignore the shape. Use the curvature to jump to the bottom of the local bowl.
 B-lagrange-multipliers,Lagrange multipliers,8,8,B-convex-function|A-gradient,no NumPy or PyTorch name,DERIVE,A constraint forbids plain descent. Give it a price and solve both together.
 B-duality,Duality and the KKT conditions,8,8,B-lagrange-multipliers,no NumPy or PyTorch name,DERIVE,"A second problem over the prices bounds the first from below, and often equals it."
 B-linear-programming,Linear programming,8,8,B-duality,no NumPy or PyTorch name,DERIVE,A linear goal with linear limits is best at a corner. Walk the corners or price them.

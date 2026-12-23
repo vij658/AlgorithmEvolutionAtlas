@@ -1,4 +1,4 @@
-# V32 · 2026-12-23 16:10 CST
+# V33 · 2026-12-23 16:30 CST
 drill_id,title,givens,expr,answer,unit,tolerance,about,note
 DR-A0-001,Memory for a set of weights,params=7000000000;bytes=2,params*bytes,14000000000,bytes,1e-9,A-bytes-from-bits,seed
 DR-A0-002,Requests in flight,rate=20;seconds=3,rate*seconds,60,requests,1e-9,A-littles-law,seed
@@ -394,3 +394,31 @@ DR-L8b-013,Identifiers a 98 percent detector leaves behind,n=10000;recall=0.98,n
 DR-L8b-014,High end of the interval when 171 of 200 pass,k=171;n=200;z=1.96,(k/n+z**2/(2*n)+z*sqrt(k/n*(1-k/n)/n+z**2/(4*n**2)))/(1+z**2/n),0.897107148646936,ratio,1e-9,B-quality-monitoring,below a floor of 0.9
 DR-L8b-015,High end of the interval when 172 of 200 pass,k=172;n=200;z=1.96,(k/n+z**2/(2*n)+z*sqrt(k/n*(1-k/n)/n+z**2/(4*n**2)))/(1+z**2/n),0.9013308137472852,ratio,1e-9,B-quality-monitoring,above the floor
 DR-L8b-016,Chance of a shared 32 bit fingerprint among 77163 releases,n=77163;bits=32,1-exp(0-n*(n-1)/2/2**bits),0.4999978150170551,probability,1e-9,B-lineage-record,why a short hash is not enough
+DR-P8-001,Half width of one score at 75 percent on 200 cases,p=0.75;n=200;z=1.96,z*sqrt(p*(1-p)/n),0.06001249869818786,ratio,1e-9,B-score-uncertainty,normal approximation
+DR-P8-002,Paired gain from 14 gained and 6 lost on 200 cases,g=14;l=6;n=200,(g-l)/n,0.04,ratio,1e-9,B-paired-comparison-eval,same cases for both
+DR-P8-003,Standard error of that paired gain,g=14;l=6;n=200,sqrt((g+l-(g-l)**2/n)/(n-1)/n),0.02223673451316639,ratio,1e-9,B-paired-comparison-eval,sample variance of the per-case values
+DR-P8-004,Sign test for 14 gained and 6 lost,m=20,2*(1+20+190+1140+4845+15504+38760)/2**m,0.11531829833984375,probability,1e-9,B-paired-comparison-eval,two sided; the sum counts splits of 6 or fewer
+DR-P8-005,Cases for a half width of two points at 75 percent,p=0.75;w=0.02;z=1.96,ceil(z**2*p*(1-p)/w**2),1801,cases,1e-9,B-score-uncertainty,"normal approximation, rounded up"
+DR-P8-006,Reported score when 60 of 500 cases were seen,n=500;s=60;a=0.95;b=0.62,(s*a+(n-s)*b)/n,0.6596000000000001,ratio,1e-9,B-test-contamination,made-up rates
+DR-P8-007,Five-word runs in a 17-word question,w=17;k=5,w-k+1,13,runs,1e-9,B-test-contamination,runs may overlap
+DR-P8-008,Agreement by chance when both say yes 8 of 10,a=0.8;b=0.8,a*b+(1-a)*(1-b),0.6800000000000002,ratio,1e-9,B-rater-agreement,two labels
+DR-P8-009,Kappa when 8 of 10 labels agree,po=0.8;pe=0.68,(po-pe)/(1-pe),0.37500000000000006,kappa,1e-9,B-rater-agreement,chance from DR-P8-008
+DR-P8-010,Kappa of a judge that agrees on 9 of 10,po=0.9;pe=0.74,(po-pe)/(1-pe),0.6153846153846155,kappa,1e-9,B-model-judge,its own yes share is 9 of 10
+DR-P8-011,Position bias when the first answer wins 6 of 8 asks,first=6;asks=8,first/asks-0.5,0.25,share,1e-9,B-judge-bias,"four pairs, both orders"
+DR-P8-012,Judge calls to ask 300 pairs both ways,pairs=300,2*pairs,600,calls,1e-9,B-judge-bias,one call per order
+DR-P8-013,Runs that pass the end check and the path check,n=100;final=80;skipped=12,(final-skipped)/n,0.68,ratio,1e-9,B-trajectory-evaluation,made-up counts
+DR-P8-014,Standard error for 3 gained and 9 lost on 200,g=3;l=9;n=200,sqrt((g+l-(g-l)**2/n)/(n-1)/n),0.01723325055301859,ratio,1e-9,B-release-gate,sample variance of the per-case values
+DR-P8-015,Inputs tried by a search two changes deep,c=3,1+c+c**2,13,inputs,1e-9,B-red-teaming,"one seed and three changes, no repeats"
+DR-P8-016,Failure rate still possible after 300 clean tries,a=0.05;n=300,1-exp(ln(a)/n),0.00993608194445772,probability,1e-9,B-red-teaming,95 percent confidence
+DR-P8-017,Chance that two of a million people share a 64 bit tag,n=1000000;bits=64,1-exp(0-n*(n-1)/2/2**bits),2.7105026889628903e-08,probability,1e-9,B-personal-data-handling,birthday bound
+DR-P8-018,Word share of the claim with the wrong number,found=7;said=8,found/said,0.875,ratio,1e-9,B-claim-checking,passes a bar of 0.7 on words alone
+DR-P8-019,Requests sampled at one in 50 out of 10000,n=10000;k=50,n/k,200,requests,1e-9,B-quality-monitoring,expected count
+DR-P8-020,Shared 256 bit fingerprint among a billion releases,n=1000000000;bits=256,n*(n-1)/2/2**bits,4.318084273229138e-60,probability,1e-9,B-lineage-record,"the union bound, an upper limit"
+DR-P8-021,Judge calls for 200 judged cases asked both ways,c=200,2*c,400,calls,1e-9,B-judge-bias,one call per order
+DR-P8-022,Live requests sampled each day at one in 50,n=20000;k=50,n/k,400,requests,1e-9,B-quality-monitoring,expected count
+DR-P8-023,Hours to fill a window of 200 sampled requests,w=200;day=400,w/day*24,12,hours,1e-9,B-quality-monitoring,even traffic assumed
+DR-P8-024,Half width at 80 percent on 500 cases,p=0.8;n=500;z=1.96,z*sqrt(p*(1-p)/n),0.0350615458871967,ratio,1e-9,B-score-uncertainty,normal approximation
+DR-P8-025,Paired gain from 20 gained and 8 lost on 500 cases,g=20;l=8;n=500,(g-l)/n,0.024,ratio,1e-9,B-paired-comparison-eval,same cases for both
+DR-P8-026,Standard error of the gain on 500 cases,g=20;l=8;n=500,sqrt((g+l-(g-l)**2/n)/(n-1)/n),0.010538981937576377,ratio,1e-9,B-paired-comparison-eval,sample variance of the per-case values
+DR-P8-027,Low end of the gain on 500 cases,g=20;l=8;n=500;z=1.96,(g-l)/n-z*sqrt((g+l-(g-l)**2/n)/(n-1)/n),0.0033435954023503037,ratio,1e-9,B-release-gate,ships at margin 0
+DR-P8-028,Share of the set that code can score,p=300;n=500,p/n,0.6,ratio,1e-9,B-program-scoring,the rest goes to the judge

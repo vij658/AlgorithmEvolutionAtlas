@@ -1,4 +1,4 @@
-# V10 · 2026-12-23 16:10 CST
+# V11 · 2026-12-23 16:30 CST
 problem_id,kind,title,prompt,layer,note
 PR-A0-001,derivation,Why a text probability is a product,Show why the probability of a sequence equals the product of each next-token probability given the earlier ones.,1,seed
 PR-A0-002,build,A bigram model that never says zero,"Count adjacent token pairs in a tiny text, smooth the counts, and print the probability of an unseen pair.",1,seed
@@ -42,3 +42,14 @@ PR-P9-007,derivation,Room left for the words,Three pictures share one context wi
 PR-P9-008,build,How long is a voice note,"Turn 30 seconds of speech into spectrogram frames and encoder positions, and count the attention the encoder pays.",9,
 PR-P9-009,build,Speak as fast as it plays,"Name chunks of sound by code book ids, rebuild them, and find how fast the speaking model must write ids.",9,
 PR-P9-010,build,Boxes across frames,"Cut a clip into boxes that reach across two frames, check the round trip, and compare full and factored attention.",9,
+PR-P8-001,build,Is the new prompt really better?,"A new prompt scores 79 percent where the old one scored 75, on the same 200 cases. Score both by program, count the cases that changed, and say whether the gain is real.",8,
+PR-P8-002,build,The question was in the practice sheet,One test question appears word for word in a sheet the model trained on. Find it by its five-word runs and show how much a few seen cases lift the score.,8,
+PR-P8-003,build,May the judge replace the raters?,"A model judge agrees with people on 8 of 10 answers. Measure that agreement beyond chance, decide whether to use the judge, and correct the pass rate it reports.",8,
+PR-P8-004,build,Swap the order and see who wins,"A judge compares two answers. Ask it in both orders, count how often the first place wins, and see what it does with answers of equal worth and unequal length.",8,
+PR-P8-005,build,The refund went out without a yes,"Three agent runs leave the same end state. Grade each by its end state and by its steps, and estimate how often three tries in a row succeed.",8,
+PR-P8-006,build,Ship it or hold it,"Two changes are run against the same 200 cases as the current release. Let the gate decide for each, with a margin of two points and two cases that must pass.",8,
+PR-P8-007,build,Break the guard before someone else does,"A guard refuses one phrase, but only as typed in small letters. Search changes of a harmless request for one that slips through, add it to the set, and bound what clean tries prove.",8,
+PR-P8-008,build,It learned the line by heart,"A model repeats a training line from its first three tokens. Show it, measure the loss that forces it, then show a person only their own records with mail addresses and long numbers cut out.",8,
+PR-P8-009,build,Say it with a source or say you do not know,"Check three cited sentences against their passages, then let the system answer only when the claims pass and its chance of being right pays for the cost of a wrong answer.",8,
+PR-P8-010,build,The score fell after the supplier changed,"Sample one in 50 live requests the same way every time, score a window of 200, and raise an alarm only when even the high end of the interval is below 90 percent.",8,
+PR-P8-011,build,Which release gave that answer?,"Fingerprint every input of two releases, find what changed between them, and show why a long fingerprint is needed.",8,

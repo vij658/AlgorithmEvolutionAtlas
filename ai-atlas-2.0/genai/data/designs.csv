@@ -1,4 +1,4 @@
-# V10 · 2026-12-23 16:10 CST
+# V11 · 2026-12-23 16:30 CST
 design_id,title,prompt,layers,see_also,note
 DS-A0-001,Answer questions over private documents,Design a service that answers from a company document store and shows where each answer came from.,6|8,,seed
 DS-A0-002,Serve one model to many people,Design serving for many users at once within a memory limit and a waiting-time target.,4|5,,seed
@@ -7,3 +7,4 @@ DS-P2-001,Fit a writing model into a memory budget,"Choose the shape of a small 
 DS-P3-001,Plan a pretraining run on eight workers,"Turn a pile of raw text into a trained decoder of about 42 million weights on eight devices, with a memory limit and failures.",3,,
 DS-P5-001,Serve a support assistant to many users at once,"Size the memory, batch, admission, prefix reuse, streaming and cost of one machine serving a chat assistant to many users.",5,aws/B-backpressure,
 DS-P9-001,Draw what was asked aloud,Turn a spoken request of a few seconds into four candidate pictures of 256 by 256 pixels and return the one that fits the words best.,9,,
+DS-P8-001,A weekly prompt release for a support assistant,"A support assistant answers 20000 questions a day and its prompt changes every week. Judge each change on 500 fixed cases, ship it only through a gate, trace every release, and watch live quality.",8,aws/B-safe-deploy,

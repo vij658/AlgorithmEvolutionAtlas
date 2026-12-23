@@ -1,4 +1,4 @@
-# V16 · 2026-12-23 15:53 CST
+# V19 · 2026-12-23 16:03 CST
 block_id,class,checks,status
 B-curvature,BkCurvature,55597,ok
 B-finite-differences,BkFiniteDifferences,13275,ok
@@ -29,3 +29,6 @@ B-overfitting-regularisation,BkOverfittingRegularisation,9605,ok
 B-weight-decay,BkWeightDecay,187693,ok
 B-l1-sparsity,BkL1Sparsity,13214986,ok
 B-ridge-regression,BkRidgeRegression,26579,ok
+B-hyperparameter-search,BkHyperparameterSearch,291739,ok
+B-early-stopping,BkEarlyStopping,677777,ok
+B-gradient-clipping,BkGradientClipping,893117,ok

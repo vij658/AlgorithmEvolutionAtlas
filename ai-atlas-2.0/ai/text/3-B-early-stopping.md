@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:41 CST -->
+<!-- V2 · 2026-12-23 16:02 CST -->
 # B-early-stopping · Early stopping
 
 Layer 3 · level 5 · keep or derive: DERIVE
@@ -101,4 +101,4 @@ No NumPy or PyTorch name: the check is a few lines in your own training loop, sa
 
 ## Referee
 
-none: cited
+`BkEarlyStopping`: the Rule written as a scan and run on every loss sequence of up to seven epochs, patience 1 to 4; the page's {7, 5} and 0.65; patience 1 misses a later lower loss far more often than 3; the training loop replayed epoch by epoch; plain steps covering 1 − (1 − ηc)^t of the way, exactly.

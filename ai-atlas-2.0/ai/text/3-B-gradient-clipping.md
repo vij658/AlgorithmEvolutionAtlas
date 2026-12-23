@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:41 CST -->
+<!-- V2 · 2026-12-23 16:03 CST -->
 # B-gradient-clipping · Gradient clipping
 
 Layer 3 · level 5 · keep or derive: DERIVE
@@ -77,4 +77,4 @@ PyTorch: `torch.nn.utils.clip_grad_norm_(parameters, max_norm)`, one length over
 
 ## Referee
 
-none: cited
+`BkGradientClipping`: each clipped entry against a 34-digit decimal model of g · c / ‖g‖; short slopes returned bit for bit; signs kept and still downhill; (30, 40) to (3, 4); a per-entry cap turns the direction, the length cap does not; no SGD step longer than η c; the share clipped matches theory; infinities stay unrepaired.

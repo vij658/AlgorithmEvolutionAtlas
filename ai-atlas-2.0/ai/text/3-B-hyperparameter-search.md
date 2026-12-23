@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:41 CST -->
+<!-- V2 · 2026-12-23 16:03 CST -->
 # B-hyperparameter-search · Searching the hyperparameters
 
 Layer 3 · level 2 · keep or derive: DERIVE
@@ -122,4 +122,4 @@ public class HyperparameterSearch {
 
 ## Referee
 
-none: cited
+`BkHyperparameterSearch`: grid counts multiplied out (125, 216); the search replayed by hand from its seed; log draws put half of 0.001 to 0.1 below 0.01, plain ones an eleventh; 60 trials hit 5 percent of the box at 0.954 in 1, 3 and 6 knobs; a winner over useless knobs flattered on validation but not on test.

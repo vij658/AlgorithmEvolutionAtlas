@@ -1,4 +1,4 @@
-# V16 · 2026-12-23 15:53 CST
+# V17 · 2026-12-23 15:53 CST
 drill_id,title,givens,expr,answer,unit,tolerance,about,note
 DR-A0-001,Parameters of a linear layer from 784 inputs to 10 outputs,n=784;m=10,n*m+m,7850,parameters,0,B-linear-layer,seed row
 DR-A0-002,Multiply-adds of a 64 by 128 times 128 by 32 product,m=64;n=128;p=32,m*n*p,262144,multiply-adds,0,A-matmul-cost,seed row
@@ -171,3 +171,20 @@ DR-L5a-016,Kalman gain with predicted variance 4 and measurement variance 1,v=4;
 DR-L5a-017,New mean after measuring 12 when the belief was 10,m=10;z=12;v=4;r=1,m+v/(v+r)*(z-m),11.6,value,1e-12,B-state-filtering,The mean moves 0.8 of the way to the measurement.
 DR-L5a-018,New variance after that measurement,v=4;r=1,v*r/(v+r),0.8,variance,1e-12,B-state-filtering,Smaller than both 4 and 1.
 DR-L5a-019,Settled predicted variance with drift 0.01 and noise 0.25,q=0.01;r=0.25,(q+sqrt(q*q+4*q*r))/2,0.05524937810560445,variance,1e-12,B-state-filtering,The root of P*P - q*P - q*r = 0: the belief stops sharpening.
+DR-L3c-001,Trials of a full grid: five values for each of three knobs,v=5;k=3,v**k,125,trials,0,B-hyperparameter-search,A sixth value for each knob would need 216.
+DR-L3c-002,Chance that one of 60 random trials lands in the best 5 percent,q=0.05;n=60,1-(1-q)**n,0.953930201013048,probability,1e-12,B-hyperparameter-search,Each trial misses with chance 0.95.
+DR-L3c-003,Epoch training stops at: best at epoch 5 and patience 2,best=5;p=2,best+p,7,epoch,0,B-early-stopping,The knobs kept are those of epoch 5.
+DR-L3c-004,Share of a 20-epoch budget not spent,stop=7;budget=20,1-stop/budget,0.65,fraction,1e-12,B-early-stopping,Training stopped at epoch 7.
+DR-L3c-005,Length of the gradient (30; 40),g1=30;g2=40,sqrt(g1**2+g2**2),50.0,length,1e-12,B-gradient-clipping,Ten times the cap of 5.
+DR-L3c-006,First entry of (30; 40) clipped to length 5,g1=30;g2=40;cap=5,g1*cap/sqrt(g1**2+g2**2),3.0,slope,1e-12,B-gradient-clipping,The second becomes 4; the direction is kept.
+DR-L3c-007,Step size at step 50 of a 100-step ramp to 0.1,peak=0.1;t=49;warm=100,peak*(t+1)/warm,0.05,step size,1e-12,B-learning-rate-schedule,Steps count from 0 in code.
+DR-L3c-008,Settled spread of the knob with step 0.1,c=2;s2=4;eta=0.1,eta*s2/(c*(2-eta*c)),0.11111111111111112,squared knob,1e-12,B-learning-rate-schedule,Curvature 2 and slope noise of variance 4.
+DR-L3c-009,Settled spread of the knob with step 0.05,c=2;s2=4;eta=0.05,eta*s2/(c*(2-eta*c)),0.052631578947368425,squared knob,1e-12,B-learning-rate-schedule,Halving the step roughly halves the spread.
+DR-L3c-010,Shrink per plain step at its best size; curvatures 1 to 100,k=100,(k-1)/(k+1),0.9801980198019802,factor,1e-12,B-momentum,k is the largest curvature over the smallest.
+DR-L3c-011,Shrink per momentum step at its best settings; curvatures 1 to 100,k=100,(sqrt(k)-1)/(sqrt(k)+1),0.8181818181818182,factor,1e-12,B-momentum,The square root of k replaces k.
+DR-L3c-012,Plain steps to shrink the error a million times by that rate,k=100,ln(1e-6)/ln((k-1)/(k+1)),690.7525014332282,steps,1e-12,B-momentum,From the rate alone.
+DR-L3c-013,Momentum steps to shrink the error a million times by that rate,k=100,ln(1e-6)/ln((sqrt(k)-1)/(sqrt(k)+1)),68.84667702051216,steps,1e-12,B-momentum,From the rate alone.
+DR-L3c-014,How many times longer the step under a steady slope with mu 0.9,mu=0.9,1/(1-mu),10.000000000000002,times,1e-12,B-momentum,The velocity settles at g/(1 - mu).
+DR-L3c-015,Running average of a steady slope after 10 steps from 0; beta 0.9,b1=0.9;t=10,1-b1**t,0.6513215599,fraction of g,1e-12,B-adam,Dividing by this undoes the pull toward 0.
+DR-L3c-016,First Adam step of a knob whose slope is 1000,eta=0.01;g=1000;eps=1e-8,eta*g/(sqrt(g**2)+eps),0.0099999999999,step,1e-12,B-adam,Plain SGD would step 10.
+DR-L3c-017,First Adam step of a knob whose slope is 0.001,eta=0.01;g=0.001;eps=1e-8,eta*g/(sqrt(g**2)+eps),0.00999990000099999,step,1e-12,B-adam,Plain SGD would step 0.00001.

@@ -1,4 +1,4 @@
-<!-- V25 · 2026-12-23 15:14 CST -->
+<!-- V26 · 2026-12-23 15:14 CST -->
 # ORDERS: the board of the AI track
 
 Only the integrator (seat INT) changes this file. A0 (the skeleton) is done. A seat is free when its status is `open`, every key in its needs is `done`, and it has no branch `duet-ai-<KEY>-*` on GitHub. The table is in order of priority: the Director starts free seats from the top.
@@ -25,7 +25,7 @@ RELEASE: 0
 | L2a | blocks of layer 2, lane a: Many features and many examples | X1 X2 X3 L1 | `text/2-*.md` `code/atlas/*.java` `data/walk-rounds/L2a-*` `data/blocks.csv` `data/placements.csv` `data/drills.csv` | running |
 | L2b | blocks of layer 2, lane b: Many features and many examples | X1 X2 X3 L1 | `text/2-*.md` `code/atlas/*.java` `data/walk-rounds/L2b-*` `data/blocks.csv` `data/placements.csv` `data/drills.csv` | open |
 | R1 | block referees of layer 1 | L1 | `referee/Bk*.java` `referee/INDEX-blocks.csv` `text/1-B-*.md` | running |
-| P1 | problems of layer 1: One number to predict | L1 | `data/problems.csv` `data/drills.csv` `data/designs.csv` `data/placements.csv` `data/walk-rounds/P1-*` `text/problem-*.md` `text/design-*.md` | open |
+| P1 | problems of layer 1: One number to predict | L1 | `data/problems.csv` `data/drills.csv` `data/designs.csv` `data/placements.csv` `data/walk-rounds/P1-*` `text/problem-*.md` `text/design-*.md` | running |
 | L3a | blocks of layer 3, lane a: Bending the line | X1 X2 X3 L1 L2a | `text/3-*.md` `code/atlas/*.java` `data/walk-rounds/L3a-*` `data/blocks.csv` `data/placements.csv` `data/drills.csv` | open |
 | L3b | blocks of layer 3, lane b: Bending the line | X1 X2 X3 L1 L2a | `text/3-*.md` `code/atlas/*.java` `data/walk-rounds/L3b-*` `data/blocks.csv` `data/placements.csv` `data/drills.csv` | open |
 | L3c | blocks of layer 3, lane c: Bending the line | X1 X2 X3 L1 L2a | `text/3-*.md` `code/atlas/*.java` `data/walk-rounds/L3c-*` `data/blocks.csv` `data/placements.csv` `data/drills.csv` | open |

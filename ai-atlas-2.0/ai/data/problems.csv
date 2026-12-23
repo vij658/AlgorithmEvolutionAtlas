@@ -1,4 +1,4 @@
-# V1 · 2026-12-23 00:18 CST
+# V3 · 2026-12-23 15:14 CST
 problem_id,kind,title,prompt,layer,note
 PR-A0-001,derivation,Why a nonlinearity is needed,"Show that two linear layers with shifts and no nonlinearity compute one linear layer, and give its weights and shift.",3,seed row
 PR-A0-002,derivation,The mean minimises squared error,"Show that the constant with the smallest mean squared error over a list of numbers is their mean, and that the error left is the variance.",1,seed row
@@ -6,3 +6,10 @@ PR-A0-003,derivation,Softmax and shifted scores,"Show that adding one number to 
 PR-A0-004,build,Fit a line two ways,"Fit a line to points by gradient descent and by the closed form, calling only earlier blocks, and compare the two.",1,seed row
 PR-A0-005,build,Nearest neighbours by brute force,"Return the k stored vectors most similar to a query by cosine, calling earlier blocks only, and count the multiply-adds.",4,seed row
 PR-A0-006,case,A detector for a rare event,A detector that always says no is right 99 times in 100. Say what to measure instead and how to set the threshold from the costs.,2,seed row
+PR-P1-001,derivation,Why a line needs a shift,"Fit the four points with a line held through zero, find its best weight from the slope of the error, and compare its error with the best line that has a shift.",1,Stands on the four points of the layer.
+PR-P1-002,build,Check a hand slope with nudges,"Compute the slopes of the squared error by the formula and by nudging, show they agree, then plant a known mistake in the formula and watch the check catch it.",1,The gradient check that every later layer relies on.
+PR-P1-003,derivation,The largest safe step on a bowl,"On a bowl of curvature c, show that each step multiplies the distance to the bottom by the absolute value of 1 minus eta times c, and find the steps that converge, the fastest, and the one that never settles.",1,Uses f(x) = 4 (x - 3) squared with curvature 8.
+PR-P1-004,derivation,The best line runs through the averages,"Set both slopes of the squared error to zero and show that the best shift puts the line through the point of the two averages, and that the misses then average zero.",1,Explains the closed form from the gradient.
+PR-P1-005,case,One mistyped target drags the line,"One target of the four points, a 6, was typed as 16. Say what the best line does, how to spot the bad row, and what to change.",1,Squared error lets one point outvote the rest.
+PR-P1-006,case,Training blew up after a change of units,A training loop worked with distances in kilometres. With the same step it diverges once the distances are logged in metres. Explain why and fix it.,1,Curvature grows with the square of the input scale.
+PR-P1-007,build,How much better than the mean,"Fit the best line, score it and the best constant on the same points, report the share of the spread the line explains, and predict a new point.",1,The baseline every model must beat.

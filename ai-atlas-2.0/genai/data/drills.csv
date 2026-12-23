@@ -1,4 +1,4 @@
-# V22 · 2026-12-23 15:40 CST
+# V23 · 2026-12-23 15:44 CST
 drill_id,title,givens,expr,answer,unit,tolerance,about,note
 DR-A0-001,Memory for a set of weights,params=7000000000;bytes=2,params*bytes,14000000000,bytes,1e-9,A-bytes-from-bits,seed
 DR-A0-002,Requests in flight,rate=20;seconds=3,rate*seconds,60,requests,1e-9,A-littles-law,seed
@@ -186,3 +186,11 @@ DR-L3b-009,Time between saves,c=60;m=86400,sqrt(2*c*m),3219.937887599697,seconds
 DR-L3b-010,Batches replayed after a rollback,at=6;every=4,at-4*(at//every),2,batches,1e-9,B-divergence-recovery,positions count from zero
 DR-L3b-011,Loss predicted far beyond the measured sizes,E=1.5;a=200;N=1000000000,E+a*N**(-0.4),1.5502377286301916,nats,1e-9,B-scaling-law-fit,made-up curve
 DR-L3b-012,Best size when both terms fall equally fast,C=6000000000000000000;k=6,(C/k)**0.5,1000000000,parameters,1e-9,B-compute-budget,"equal a, b and exponents"
+DR-L4b-001,Chance that the better answer is chosen,gap=2,1/(1+exp(0-gap)),0.880797077977882,probability,1e-9,B-preference-pairs,logistic in the score gap
+DR-L4b-002,Best score gap for a three to one record,wins=3;losses=1,ln(wins/losses),1.09861228866811,score,1e-9,B-reward-model,maximum likelihood
+DR-L4b-003,Exact gradient for the only rewarded answer,p=0.2;r=1,p*(r-p*r),0.16,score per unit rate,1e-9,B-answer-reinforcement,expected reward is p times r
+DR-L4b-004,Best chance under a KL penalty of weight one,q1=0.7;q2=0.2;q3=0.1;r=2,q3*exp(r)/(q1+q2+q3*exp(r)),0.4508530604,probability,1e-9,B-reference-penalty,closed form
+DR-L4b-005,Ratio at which a clipped update stopped,new=0.405172;old=0.333333,new/old,1.215517,ratio,1e-5,B-clipped-update,chance from the class
+DR-L4b-006,Preference loss after the gap opens,c=2;r=0.5,ln(1+r/c),0.22314355131421,nats,1e-9,B-direct-preference-loss,beta is one
+DR-L4b-007,Gradient for the one passing answer,p=0.2,p*(1-p),0.16,score per unit rate,1e-9,B-checkable-reward,reward is one only if it passes
+DR-L4b-008,Overrating of the best of four noisy scores,k=4,1-2*(1/2)**k,0.875,score,1e-9,B-reward-hacking,true values equal

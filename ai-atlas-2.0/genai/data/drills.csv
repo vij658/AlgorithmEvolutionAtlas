@@ -1,4 +1,4 @@
-# V2 · 2026-12-23 14:33 CST
+# V4 · 2026-12-23 14:56 CST
 drill_id,title,givens,expr,answer,unit,tolerance,about,note
 DR-A0-001,Memory for a set of weights,params=7000000000;bytes=2,params*bytes,14000000000,bytes,1e-9,A-bytes-from-bits,seed
 DR-A0-002,Requests in flight,rate=20;seconds=3,rate*seconds,60,requests,1e-9,A-littles-law,seed
@@ -6,3 +6,11 @@ DR-A0-003,Key and value cache for one sequence,layers=32;heads=8;headdim=128;tok
 DR-A0-004,Scores in one full attention head,tokens=1024,tokens*tokens,1048576,scores,1e-9,B-self-attention,seed
 DR-A0-005,Extra parameters of a low-rank adapter on one square matrix,width=4096;rank=8,2*width*rank,65536,parameters,1e-9,B-low-rank-adapter,seed
 DR-A0-006,Add-one estimate of a pair,count=3;total=10;vocab=5,(count+1)/(total+vocab),0.26666666666666666,probability,1e-9,B-add-k-smoothing,seed
+DR-L1a-001,Character ids of a short sentence,letters=17;spaces=5,letters+spaces,22,ids,1e-9,B-character-tokens,one id per character
+DR-L1a-002,Byte ids of a word with an accent,onebyte=4;twobyte=1,onebyte+2*twobyte,6,ids,1e-9,B-byte-tokens,the accented letter takes two bytes
+DR-L1a-003,Share of words that become unknown,unknown=2;words=6,unknown/words,0.3333333333333333,share,1e-9,B-word-vocabulary,two of six words are not in the list
+DR-L1a-004,Length after four learned merges,start=24;first=5;second=5;third=4;fourth=2,start-first-second-third-fourth,8,ids,1e-9,B-byte-pair-merges,each replaced pair removes one id
+DR-L1a-005,Length of new text after replaying merges,bytes=10;lo=2;low=2;spacelow=1,bytes-lo-low-spacelow,5,ids,1e-9,B-subword-encoding,replacements counted per merge
+DR-L1a-006,First reserved id,bytes=256;merges=4,bytes+merges,260,id,1e-9,B-special-tokens,one past the last merged id
+DR-L1a-007,Numbers in a small embedding table,vocab=261;width=3,vocab*width,783,numbers,1e-9,B-token-embedding,one row per id
+DR-L1a-008,Tokens cut by a window,tokens=8;window=4,tokens-window,4,ids,1e-9,B-context-window,newest four are kept

@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 14:33 CST -->
+<!-- V9 · 2026-12-23 14:56 CST -->
 # ORDERS: the board of the Gen AI track
 
 Only the integrator (seat INT) changes this file. A0 (the skeleton) makes it. A seat is free when its status is `open`, every key in its needs is `done`, and it has no branch `duet-genai-<KEY>-*` on GitHub. The table is in order of priority: the Director starts free seats from the top.
@@ -14,14 +14,14 @@ RELEASE: 0
 | key | what | needs | ALLOW | status |
 |---|---|---|---|---|
 | INT | the integrator | A0 | `ORDERS.md` `referee/INDEX.csv` `referee/INDEX-blocks.csv` | open |
-| X1 | axioms of accounting | A0 | `text/0-A-*.md` `code/atlas/*.java` `referee/Ax*.java` `referee/INDEX.csv` `data/axioms.csv` `data/walk-rounds/X1-*` | open |
-| X2 | axioms of language modelling | A0 | `text/0-A-*.md` `code/atlas/*.java` `referee/Ax*.java` `referee/INDEX.csv` `data/axioms.csv` `data/walk-rounds/X2-*` | open |
-| X3 | axioms of scale and shaping | A0 | `text/0-A-*.md` `code/atlas/*.java` `referee/Ax*.java` `referee/INDEX.csv` `data/axioms.csv` `data/walk-rounds/X3-*` | open |
-| S1 | sources, Facts and origin stories: axioms and layers 1 to 5 | A0 | `data/sources.csv` `data/facts.csv` | open |
-| S2 | sources, Facts and origin stories: layers 6 to 10 | A0 | `data/sources.csv` `data/facts.csv` | open |
+| X1 | axioms of accounting | A0 | `text/0-A-*.md` `code/atlas/*.java` `referee/Ax*.java` `referee/INDEX.csv` `data/axioms.csv` `data/walk-rounds/X1-*` | done |
+| X2 | axioms of language modelling | A0 | `text/0-A-*.md` `code/atlas/*.java` `referee/Ax*.java` `referee/INDEX.csv` `data/axioms.csv` `data/walk-rounds/X2-*` | done |
+| X3 | axioms of scale and shaping | A0 | `text/0-A-*.md` `code/atlas/*.java` `referee/Ax*.java` `referee/INDEX.csv` `data/axioms.csv` `data/walk-rounds/X3-*` | done |
+| S1 | sources, Facts and origin stories: axioms and layers 1 to 5 | A0 | `data/sources.csv` `data/facts.csv` | running |
+| S2 | sources, Facts and origin stories: layers 6 to 10 | A0 | `data/sources.csv` `data/facts.csv` | done |
 | M1 | the landscape map and the radar | S1 | `data/landscape.csv` `data/radar.csv` | open |
-| E1 | the reading edition builder | A0 | `tools/genbuild*` `build/*` | open |
-| L1a | blocks of layer 1: Text as numbers (lane 1a) | X1 X2 X3 | `text/1-*.md` `code/atlas/*.java` `data/walk-rounds/L1a-*` `data/blocks.csv` `data/placements.csv` `data/drills.csv` | open |
+| E1 | the reading edition builder | A0 | `tools/genbuild*` `build/*` | running |
+| L1a | blocks of layer 1: Text as numbers (lane 1a) | X1 X2 X3 | `text/1-*.md` `code/atlas/*.java` `data/walk-rounds/L1a-*` `data/blocks.csv` `data/placements.csv` `data/drills.csv` | done |
 | L1b | blocks of layer 1: Text as numbers (lane 1b) | X1 X2 X3 L1a | `text/1-*.md` `code/atlas/*.java` `data/walk-rounds/L1b-*` `data/blocks.csv` `data/placements.csv` `data/drills.csv` | open |
 | R1a | block referees of lane 1a | L1a | `referee/Bk*.java` `referee/INDEX-blocks.csv` `text/1-B-*.md` | open |
 | R1b | block referees of lane 1b | L1b | `referee/Bk*.java` `referee/INDEX-blocks.csv` `text/1-B-*.md` | open |
@@ -86,7 +86,7 @@ RELEASE: 0
 
 ## Needs fix
 
-none
+- S1 (duet-genai-S1-20261223-1436): ERROR text/1-B-special-tokens.md: the Story names an unknown source src-chatml-2023
 
 ## Gate results
 

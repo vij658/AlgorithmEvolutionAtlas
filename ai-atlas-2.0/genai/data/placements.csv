@@ -1,4 +1,4 @@
-# V3 · 2026-12-23 15:16 CST
+# V4 · 2026-12-23 15:16 CST
 problem_id,block_id
 PR-A0-001,B-neural-language-model
 PR-A0-002,B-add-k-smoothing
@@ -29,3 +29,8 @@ PR-P1-004,B-temperature-sampling
 PR-P1-004,B-top-k-sampling
 PR-P1-004,B-top-p-sampling
 PR-P1-004,B-beam-search
+DS-P1-001,B-word-vocabulary
+DS-P1-001,B-ngram-model
+DS-P1-001,B-add-k-smoothing
+DS-P1-001,B-top-k-sampling
+DS-P1-001,B-perplexity

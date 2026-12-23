@@ -1,4 +1,4 @@
-# V30 · 2026-12-23 16:10 CST
+# V31 · 2026-12-23 16:10 CST
 drill_id,title,givens,expr,answer,unit,tolerance,about,note
 DR-A0-001,Memory for a set of weights,params=7000000000;bytes=2,params*bytes,14000000000,bytes,1e-9,A-bytes-from-bits,seed
 DR-A0-002,Requests in flight,rate=20;seconds=3,rate*seconds,60,requests,1e-9,A-littles-law,seed
@@ -368,3 +368,13 @@ DR-P9-047,Passes for four guided candidates,cands=4;steps=50;passes=2,cands*step
 DR-P9-048,Cross scores for four candidates,cells=1024;words=20;steps=50;passes=2;cands=4,cells*words*steps*passes*cands,8192000,scores,1e-9,B-text-conditioning,"one head in one layer, 32 by 32 code cells"
 DR-P9-049,Numbers the denoiser passes for four candidates,cands=4;steps=50;passes=2;code=4096,cands*steps*passes*code,1638400,numbers,1e-9,B-latent-diffusion,the design of this layer
 DR-P9-050,The same work on the pixels,cands=4;steps=50;passes=2;h=256;w=256;c=3,cands*steps*passes*h*w*c,78643200,numbers,1e-9,B-latent-diffusion,48 times DR-P9-049
+DR-L7b-001,A right result within three checked tries,p=0.9;c=0.8;t=3,p*(1-((1-p)*c)**t)/(1-(1-p)*c),0.97776,probability,1e-9,B-check-and-retry,independent tries; a right result is never refused
+DR-L7b-002,Input tokens of a ten step loop with its final call,s=2000;g=500;n=10,(n+1)*s+g*n*(n+1)/2,49500,tokens,1e-9,B-plan-then-act,made-up sizes
+DR-L7b-003,Input tokens of a ten step plan and its final call,s=2000;g=500;n=10,2*s+n*g,9000,tokens,1e-9,B-plan-then-act,no surprise on the way
+DR-L7b-004,Ten more calls carrying the whole history,h=40000;s=2000;n=10,n*(h+s),420000,tokens,1e-9,B-context-compaction,made-up sizes
+DR-L7b-005,One summary and ten calls on the short history,h=40000;a=4000;s=2000;n=10,(h+s)+n*(a+s),102000,tokens,1e-9,B-context-compaction,summary output not counted
+DR-L7b-006,Tokens of five recalled notes,k=5;size=200,k*size,1000,tokens,1e-9,B-external-memory,out of a thousand notes
+DR-L7b-007,Connections wired one by one,apps=4;tools=6,apps*tools,24,adapters,1e-9,B-tool-protocol,made-up counts
+DR-L7b-008,Connections through one agreement,apps=4;tools=6,apps+tools,10,adapters,1e-9,B-tool-protocol,made-up counts
+DR-L7b-009,One loop doing forty steps,s=2000;g=500;n=40,n*s+g*n*(n-1)/2,470000,tokens,1e-9,B-delegated-agents,made-up sizes
+DR-L7b-010,Four parts of ten steps with short returns,s=2000;g=500;n=10;k=4;r=200,k*(n*s+g*n*(n-1)/2)+k*s+r*k*(k-1)/2,179200,tokens,1e-9,B-delegated-agents,independent parts; final calls not counted

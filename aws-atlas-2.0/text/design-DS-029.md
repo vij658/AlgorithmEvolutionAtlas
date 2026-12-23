@@ -1,4 +1,4 @@
-<!-- V3 · 2026-12-22 03:51 CST -->
+<!-- V4 · 2026-12-23 08:19 CST -->
 # DS-029 · Global content delivery
 
 ## The ask
@@ -28,7 +28,7 @@ One web server in one Region with the files on its disk. It works for ten users 
 ### Step 2 · Copies near the users
 
 **Pressure.** 10 GB a second from one Region, and 120 ms round trips for the farthest users.
-**Block.** B-edge-cache: many locations around the world keep copies of what their users ask for. At a 95 percent hit rate the origin sees 2,500 requests a second, 0.5 GB a second, and a user's round trip falls to that of the nearest location, about 10 ms at 1,000 km. F512 puts the start of content delivery networks more than a decade before its 2010 paper.
+**Block.** B-edge-cache: many locations around the world keep copies of what their users ask for. At a 95 percent hit rate the origin sees 2,500 requests a second, 0.5 GB a second, and a user's round trip falls to that of the nearest location, about 10 ms at 1,000 km. A 2010 paper on Akamai dates the start of content delivery networks more than a decade earlier (F512).
 **Cost.** A copy can be out of date, and a response meant for one user must never be stored for others.
 **Next.** Each user must be sent to a nearby location.
 

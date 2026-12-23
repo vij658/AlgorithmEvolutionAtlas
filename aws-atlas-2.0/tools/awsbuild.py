@@ -1,4 +1,4 @@
-# V16 · 2026-12-23 08:03 CST
+# V17 · 2026-12-23 08:19 CST
 """awsbuild.py: the reading edition of AWS Atlas 2.0 as one full-width page: the axioms, every layer, the designs, chapter 2 (the ladder of rungs with a small picture of each, and the map of architecture types, a picture of each) and the drills.
 
   python3 -I tools/awsbuild.py                 write build/aws-atlas-reading-edition_<date>_V<n>.html (n counts up)
@@ -892,7 +892,7 @@ HEAD = '''<section class="hero"><div class="rb"></div><h1>AWS Atlas 2.0 · the a
 <p><span class="tag" style="background:#e4effc;border-color:#6f9fdc;color:#163050">Logic</span> is true on any cloud, and a machine can check it.
 <span class="tag" style="background:#fff4d1;border-color:#e0b020;color:#4a3600">Fact</span> is about AWS, with a source and a date; it can go stale.
 <span class="tag" style="background:#efe6fb;border-color:#9b7bd0;color:#3d2468">Story</span> says how people came to need the rule, labelled documented, independent, folklore or unknown. <b>KEEP</b> means hold it in memory; <b>DERIVE</b> means work it out again from what it stands on. A small <sup class="fwd">layer 6</sup> after a block name marks a block that comes later: you do not need it yet.</p>
-<p class="meta">Codes you will meet: LC-nnnn is a LeetCode problem that practises the block; DS-nnn is a design walkthrough and DR-nnn a napkin drill (both are links); OU-nnn is an outage record from the Atlas data; Q, D and M codes are axioms. ⌈x⌉ and ceil(x) both mean x rounded up. A shard, also called a partition (a lane on the log pages), is one piece of split-up data with a machine of its own.</p>
+<p class="meta">Codes you will meet: LC-nnnn is a LeetCode problem that practises the block; DS-nnn is a design walkthrough and DR-nnn a napkin drill (both are links); OU-nnn is an outage record from the Atlas data; Q, D and M codes are axioms. A line that starts with proposed: is a sum worked out on that page that is not yet one of the numbered drills. ⌈x⌉ and ceil(x) both mean x rounded up. A shard, also called a partition (a lane on the log pages), is one piece of split-up data with a machine of its own.</p>
 <p>Tap a heading to fold it. Expand all opens everything under that heading; Collapse all folds it. Every code box has a Copy button. After the layers come the designs, whole systems walked up from one machine. Then comes chapter 2, the ladder: one product that grows from one machine to ten million users a rung at a time, with a map of the major architecture types. The last section holds napkin drills: work the sum out first, then tap to check.</p></section>
 %MEMO%
 <details class="toc"><summary>Contents</summary><ol>%TOC%</ol></details>

@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-22 03:54 CST -->
+<!-- V3 · 2026-12-23 08:19 CST -->
 # DS-039 · Multi-tenant platform
 
 ## The ask
@@ -28,14 +28,14 @@ One fleet and one database serve every tenant; tenant id is a column. It works f
 ### Step 2 · Separate pools for heavy work
 
 **Pressure.** 200 report calls a second at 100 times the work fill every worker, and normal calls queue behind them.
-**Block.** B-bulkhead: heavy reports run in their own pool of 40 workers, with their own queue; normal calls never wait for that pool. F409 notes that services may give expensive calls a lower quota or count them as larger.
+**Block.** B-bulkhead: heavy reports run in their own pool of 40 workers, with their own queue; normal calls never wait for that pool. Services may give expensive calls a lower quota or count them as larger (F409).
 **Cost.** Report users wait in their own line; the walls must hold down to the database, or a shared connection pool is a hole in the wall.
 **Next.** A request that crashes servers ignores every limit.
 
 ### Step 3 · Tenants placed in cells
 
 **Pressure.** One tenant's poison request crashes each server it reaches; as clients retry, it spreads through the whole fleet.
-**Block.** B-tenant-isolation with B-hash-partition and B-cell: the service is built as 10 identical cells, each with its own servers and database, and a tenant lives in the cell given by a hash of its id (D08). A poison request takes down one cell: 10 percent of tenants. F025 goes further: give each tenant its own pair of workers out of a cell's ten, 45 pairs in all, so another tenant shares the exact pair with odds of 1 in 45.
+**Block.** B-tenant-isolation with B-hash-partition and B-cell: the service is built as 10 identical cells, each with its own servers and database, and a tenant lives in the cell given by a hash of its id (D08). A poison request takes down one cell: 10 percent of tenants. Shuffle sharding goes further (F025): give each tenant its own pair of workers out of a cell's ten, 45 pairs in all, so another tenant shares the exact pair with odds of 1 in 45.
 **Cost.** Ten of everything to deploy and watch, and a router in front that knows each tenant's cell; one huge tenant may need a cell of its own.
 **Next.** A breach is a different kind of spread.
 

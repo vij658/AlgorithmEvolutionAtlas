@@ -1,4 +1,4 @@
-<!-- V3 · 2026-12-22 03:51 CST -->
+<!-- V4 · 2026-12-23 08:19 CST -->
 # DS-026 · Distributed lock service
 
 ## The ask
@@ -28,7 +28,7 @@ One server keeps a table in memory: lock name, holder. A worker asks for a lock,
 ### Step 2 · A number that rises with every grant
 
 **Pressure.** A holder freezes for 15 seconds on a 10-second lock. A second worker takes the lock at second 10; the first wakes at second 15 and writes, still sure it holds it: 5 seconds of two holders.
-**Block.** B-lease-fencing with B-conditional-write: every grant carries a token one higher than the last, 41 and then 42. Every write to the protected data carries the token, and the data store keeps the highest token it has seen and refuses anything lower. The woken worker's write with 41 is refused. F532 describes exactly this late write, and fencing as its guard.
+**Block.** B-lease-fencing with B-conditional-write: every grant carries a token one higher than the last, 41 and then 42. Every write to the protected data carries the token, and the data store keeps the highest token it has seen and refuses anything lower. The woken worker's write with 41 is refused. The Chubby paper describes exactly this late write, and fencing as its guard (F532).
 **Cost.** The protected store must check tokens; a plain file share or an outside service that cannot check makes the lock only a hint (F401).
 **Next.** The lock table itself still lives on one machine.
 

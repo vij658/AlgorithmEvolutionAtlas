@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 21:43 CST -->
+<!-- V2 · 2026-12-23 08:19 CST -->
 # DS-022 · Feature flags
 
 ## The ask
@@ -35,14 +35,14 @@ One flag server holds the rules, and every application server asks it over the n
 ### Step 3 · Keep the last good set
 
 **Pressure.** The flag service is down for ten minutes; 2,000 servers each see their copies expire inside 30 seconds and have nothing to answer with.
-**Block.** B-static-stability: a failed refresh never empties the copy. The server keeps its last set; a server that starts with none uses defaults built into its release. F117 describes the shape: the control plane writes configuration, the data plane polls and caches it and runs on the last known version when the control plane is impaired.
+**Block.** B-static-stability: a failed refresh never empties the copy. The server keeps its last set; a server that starts with none uses defaults built into its release. This is a common AWS shape (F117): the control plane writes configuration, the data plane polls and caches it and runs on the last known version when the control plane is impaired.
 **Cost.** During the outage nobody can change a flag, and only an alarm on the age of the copies will say so.
 **Next.** The full set travels on every refresh.
 
 ### Step 4 · Publish the set as one object
 
 **Pressure.** 66.7 refreshes a second of the full 1 MB set is 66.7 MB a second leaving the flag service, mostly to say nothing has changed.
-**Block.** B-object-storage: each new version of the set is one object with its version in the name, plus a tiny pointer to the newest. Servers read the pointer every 30 seconds and fetch the 1 MB only when it moves. F024 notes that the same work every cycle keeps a system steady under stress; the pointer keeps that work small.
+**Block.** B-object-storage: each new version of the set is one object with its version in the name, plus a tiny pointer to the newest. Servers read the pointer every 30 seconds and fetch the 1 MB only when it moves. Doing the same work every cycle keeps a system steady under stress (F024); the pointer keeps that work small.
 **Cost.** A version written but not yet pointed at is invisible; the writer must write the set first, then the pointer.
 **Next.** Thirty seconds is too slow for a switch that stops a fire.
 

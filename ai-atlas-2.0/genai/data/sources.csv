@@ -1,4 +1,4 @@
-# V4 · 2026-12-23 14:50 CST
+# V5 · 2026-12-23 14:51 CST
 source_id,kind,title,by,year,url,checked,as_of
 src-vaswani-2017,paper,Attention Is All You Need,Vaswani and others,2017,https://arxiv.org/abs/1706.03762,yes,2026-12-23
 src-sennrich-2015,paper,Neural Machine Translation of Rare Words with Subword Units,"Sennrich, Haddow, Birch",2015,https://arxiv.org/abs/1508.07909,yes,2026-12-23
@@ -65,3 +65,11 @@ src-perez-2022,paper,Red Teaming Language Models with Language Models,Perez and 
 src-lukas-2023,paper,Analyzing Leakage of Personally Identifiable Information in Language Models,Lukas and others,2023,https://arxiv.org/abs/2302.00539,yes,2026-12-23
 src-chen-zaharia-2023,paper,How is ChatGPT's behavior changing over time?,"Chen, Zaharia, Zou",2023,https://arxiv.org/abs/2307.09009,yes,2026-12-23
 src-mitchell-2018,paper,Model Cards for Model Reporting,Mitchell and others,2018,https://arxiv.org/abs/1810.03993,yes,2026-12-23
+src-sohl-dickstein-2015,paper,Deep Unsupervised Learning using Nonequilibrium Thermodynamics,Sohl-Dickstein and others,2015,https://arxiv.org/abs/1503.03585,yes,2026-12-23
+src-song-2020,paper,Denoising Diffusion Implicit Models,"Song, Meng, Ermon",2020,https://arxiv.org/abs/2010.02502,yes,2026-12-23
+src-rombach-2021,paper,High-Resolution Image Synthesis with Latent Diffusion Models,Rombach and others,2021,https://arxiv.org/abs/2112.10752,yes,2026-12-23
+src-peebles-2022,paper,Scalable Diffusion Models with Transformers,"Peebles, Xie",2022,https://arxiv.org/abs/2212.09748,yes,2026-12-23
+src-liu-llava-2023,paper,Visual Instruction Tuning,"Liu, Li, Wu, Lee",2023,https://arxiv.org/abs/2304.08485,yes,2026-12-23
+src-defossez-2022,paper,High Fidelity Neural Audio Compression,"Defossez, Copet, Synnaeve, Adi",2022,https://arxiv.org/abs/2210.13438,yes,2026-12-23
+src-wang-valle-2023,paper,Neural Codec Language Models are Zero-Shot Text to Speech Synthesizers,Wang and others,2023,https://arxiv.org/abs/2301.02111,yes,2026-12-23
+src-arnab-2021,paper,ViViT: A Video Vision Transformer,Arnab and others,2021,https://arxiv.org/abs/2103.15691,yes,2026-12-23

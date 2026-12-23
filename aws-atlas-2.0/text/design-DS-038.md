@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-22 03:51 CST -->
+<!-- V3 · 2026-12-23 08:41 CST -->
 # DS-038 · Secrets and key management
 
 ## The ask
@@ -35,7 +35,7 @@ The secrets sit in a settings file kept with the code and copied onto every serv
 ### Step 3 · Encrypt under a key that never leaves
 
 **Pressure.** Anyone with access to the store's disks or backups reads every secret.
-**Block.** B-encryption-keys: each secret is encrypted with its own data key, and the data key is stored wrapped by a master key held in a key service that never releases it. Reading needs permission to the secret and permission to use the master key, and both uses are recorded. Changing the master key re-wraps 5,000 data keys of 32 bytes, 160 KB.
+**Block.** B-encryption-keys: each secret is encrypted with its own data key, and the data key is stored wrapped (encrypted) by a master key held in a key service that never releases it. Reading needs permission to the secret and permission to use the master key, and both uses are recorded. Changing the master key re-wraps 5,000 data keys of 32 bytes, 160 KB.
 **Cost.** Deleting or disabling the master key makes every secret unreadable for ever, so deletion must wait out a period and need a second person.
 **Next.** Secrets must change without breaking callers.
 
@@ -48,9 +48,9 @@ The secrets sit in a settings file kept with the code and copied onto every serv
 
 ### Step 5 · Cache in each server, shorter than the overlap
 
-**Pressure.** Reading the store on every request would be millions of reads a second, and a store outage would stop every service.
+**Pressure.** Reading the store on every request would be millions of reads a second (at an assumed 100 requests a second on each of 20,000 servers, 2,000,000), and a store outage would stop every service.
 **Block.** B-cache-aside: each server keeps its 10 secrets in memory for an hour, 56 reads a second for the fleet, 333 during a full restart. The cache lifetime, one hour, is shorter than the rotation overlap, 24 hours, so no server ever holds a value that has been retired.
-**Cost.** A leaked secret stays usable on servers for up to an hour after an emergency change, unless they are told to refresh.
+**Cost.** An emergency change after a leak skips the 24-hour overlap and retires the old value at once; servers still holding it in memory fail their calls for up to an hour, unless they are told to refresh.
 **Next.** Nothing more of our own: the ask needs no partitioning at this size, and the store is a managed service with its own copies.
 
 ## The finished picture

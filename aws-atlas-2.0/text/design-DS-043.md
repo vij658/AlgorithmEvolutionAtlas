@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 21:45 CST -->
+<!-- V2 · 2026-12-23 08:41 CST -->
 # DS-043 · Traffic routing between Regions
 
 ## The ask
@@ -20,7 +20,7 @@ One server in one Region answers every request under one name. It works for ten 
 
 ### Step 1 · A second Region, both live
 
-**Pressure.** One Region is one failure for 20,000,000 users, and the far half pays 120 ms a call.
+**Pressure.** One Region is one failure for 20,000,000 users, and the farthest users pay 120 ms a call.
 **Block.** B-multi-region: run the whole service in two Regions, each with its own copy of the data, copied without waiting. Each user's writes go to one home Region at a time.
 **Cost.** Twice the machines and a bill for the copying. The copy lags: at a 1 s lag and 500 writes a second, 500 × 1 = 500 writes vanish when a Region is lost (DR-159).
 **Next.** Two Regions exist, but nothing yet knows which one is healthy.

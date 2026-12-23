@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 21:53 CST -->
+<!-- V2 · 2026-12-23 08:41 CST -->
 # DS-050 · Presence
 
 ## The ask
@@ -42,8 +42,8 @@ One server keeps a table of person and last signal time; a person is online if t
 
 ### Step 4 · Tell friends when a dot changes
 
-**Pressure.** If each opened friend list asked for 200 statuses, 50,000 list opens a second would make 50,000 × 200 = 10,000,000 lookups a second, mostly for unchanged dots.
-**Block.** B-pub-sub: each change of status, online or offline, is published once; the connection servers that hold that person's online friends subscribe, and pass it on. 11,574 changes a second × about 40 online friends = 462,963 deliveries a second, a twentieth of polling.
+**Pressure.** If each opened friend list asked for 200 statuses, say 50,000 list opens a second (invented) would make 50,000 × 200 = 10,000,000 lookups a second, mostly for unchanged dots.
+**Block.** B-pub-sub: each change of status, online or offline, is published once; the servers that keep open connections to that person's online friends subscribe, and pass it on. A person fetches their 200 friends' statuses once, on coming online, not at every list open: half of the 11,574 changes are people coming online, 5,787 a second × 200 = 1,157,400 lookups a second. After that the pushes keep the dots current: 11,574 changes a second × about 40 online friends = 462,960 deliveries a second. Together that is 1,620,360 operations a second, about a sixth of the 10,000,000 lookups.
 **Cost.** A person on a bad network flickers online and offline; announce "online" at once but "offline" only when the entry expires, so short drops never reach friends. Deliveries arrive at least once and out of order, so each carries the time of the change and an older one is ignored.
 **Next.** Nothing more: presence is a hint, so the design needs no agreement, no copies beyond the store's own, and no queue that would make an old dot arrive late.
 
@@ -61,7 +61,7 @@ When one memory node fails, a tenth of online people vanish from it; their apps'
 ## Alternatives not taken
 
 - Status in a durable database: survives every failure, but 666,667 durable writes a second for data that is out of date in 90 s anyway. It wins when "last seen" must be kept for a year.
-- Friend lists poll every 30 s: no fan-out, but 10,000,000 lookups a second when lists are open. It wins for a small network.
+- Friend lists poll every 30 s: no fan-out, but asking at every open already costs the 10,000,000 lookups a second above, and polling open lists adds more. It wins for a small network.
 - Status kept by the connection server only: no store at all, but a friend on another server cannot see it without asking every server. It wins when everyone connects to one server.
 
 ## The six lenses, one line each

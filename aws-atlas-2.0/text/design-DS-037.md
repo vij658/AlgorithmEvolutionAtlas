@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-22 03:51 CST -->
+<!-- V3 · 2026-12-23 08:41 CST -->
 # DS-037 · Object storage
 
 ## The ask
@@ -35,7 +35,7 @@ One server with a large file system; an object is a file and its name is the pat
 ### Step 3 · A map of where bytes can go
 
 **Pressure.** 1,500 disks come and go: 30 fail a year, new ones are added as data grows, and writers must know where to put copies.
-**Block.** B-shard-map: storage nodes and their free space are listed in a small, strongly consistent map with a version. A writer picks three nodes from the current map and records them in the object's metadata; moving copies off a full or dying disk is a copy, then a metadata update, then a delete.
+**Block.** B-shard-map: storage nodes and their free space are listed in a small, strongly consistent map with a version. A writer picks three nodes from the current map and records them in the object's metadata; moving copies off a full or dying disk is a copy, then a metadata update, then a delete. The bytes fit the 1,500 disks: 50,000 reads × 1 MB = 50,000 MB a second out and 5,000 writes × 3 copies × 1 MB = 15,000 MB a second in, 65,000 ÷ 1,500 = 43 MB a second for each disk, well under the 200 MB a second a disk gives (invented).
 **Cost.** A writer with an old map may choose a node that has just left; it gets "not here" and retries with the new version.
 **Next.** Three copies must agree on what was written.
 

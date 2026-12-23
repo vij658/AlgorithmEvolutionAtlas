@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-22 00:27 CST -->
+<!-- V3 · 2026-12-23 08:41 CST -->
 # DS-049 · Search engine
 
 ## The ask
@@ -27,14 +27,14 @@ One server stores every document and, for a query, reads them all. It works for 
 
 ### Step 2 · Split the index by document
 
-**Pressure.** 15 TB against, say, 300 GB of fast storage per machine (invented): 15,000 / 300 = 50 machines' worth.
+**Pressure.** 15 TB against, say, 400 GB of fast storage per machine, filled to 75 percent (invented), which is 300 GB: 15,000 / 300 = 50 machines' worth.
 **Block.** B-hash-partition: hash each document's id to one of 50 shards, so each shard holds the full word index for its own 1 TB of documents (50 TB ÷ 50), which is 300 GB of index (15 TB ÷ 50), and the load spreads evenly (D08).
 **Cost.** Every query now concerns every shard, because any shard may hold a match. Cutting by word instead would send a query to few shards, but common words would make a few shards enormous and hot.
 **Next.** A query must ask all 50.
 
 ### Step 3 · Ask every shard, merge the best
 
-**Pressure.** 1,736 searches a second × 50 shards = 86,805 shard requests a second, and the slowest shard sets each answer's time: 39.5 percent of searches meet one.
+**Pressure.** 1,736 searches a second × 50 shards = 86,800 shard requests a second, and the slowest shard sets each answer's time: 39.5 percent of searches meet one.
 **Block.** B-scatter-gather: send the query to all 50 shards in parallel, take the top 10 from each, merge the 500 candidates into a final 10. Set a deadline of 300 ms; if a shard has not answered by its 95th percentile time, send the same query to a second copy and take the first answer (F311).
 **Cost.** About 5 percent more load for hedging, and an answer that may say it is partial when a shard is very late.
 **Next.** Hedging needs a second copy of each shard, and the load needs more.

@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 21:44 CST -->
+<!-- V2 · 2026-12-23 08:41 CST -->
 # DS-042 · Product catalogue
 
 ## The ask
@@ -21,16 +21,16 @@ One server holds the program and the product table. Each view reads one record a
 ### Step 1 · Many machines behind one name
 
 **Pressure.** If one machine renders 1,000 pages a second (an invented figure), the peak needs ceil(6,944 / 700) = 10 machines run at 70 percent, and one machine cannot survive a zone.
-**Block.** B-stateless-fleet and B-load-balancer: identical servers that keep nothing of their own, ten or more over two zones behind one balancer name.
-**Cost.** A balancer to run, and every server now asks the same table for every view.
+**Block.** B-stateless-fleet and B-load-balancer: identical servers that keep nothing of their own, ten in each of two zones (20 in all) so that one zone alone carries the peak if the other is lost, behind one balancer name.
+**Cost.** A balancer to run, twice the machines that the peak needs, and every server now asks the same table for every view.
 **Next.** The fleet scales, but one table now takes 6,944 reads a second.
 
 ### Step 2 · Copies of the table for reading
 
-**Pressure.** Say one store answers 2,000 reads a second (invented). 6,944 is more than three times that.
+**Pressure.** Say one store answers 2,000 operations a second, reads or writes (invented). The 1,389 price writes alone take 1,389 / 2,000 = 69 percent of one, and 6,944 reads are more than three times its whole 2,000.
 **Block.** B-read-replica: the primary takes the 1,389 price writes and ships its log; four replicas apply it in the same order, so 6,944 reads become 6,944 / 4 = 1,736 each. B-record-store stays the one place a price is decided.
 **Cost.** Each replica lags, so a page can show the old price for the lag. Checkout reads the primary, never a replica.
-**Next.** Most views ask for the same few thousand products.
+**Next.** Most views ask for the same small set of products, say 20,000 of the 5,000,000.
 
 ### Step 3 · Keep the popular products in memory
 
@@ -50,7 +50,7 @@ One server holds the program and the product table. Each view reads one record a
 
 **Pressure.** 1,389 price changes a second, and two layers of copies that would keep the old price for up to 90 s.
 **Block.** B-pub-sub: the job publishes one "product changed" event per write. One subscriber deletes the cache entry so the next read refills it; others, such as the search index, take the same event without the job knowing. The edge keeps its 30 s life, since dropping 1,389 pages a second at every location would be slow and costly.
-**Cost.** Three subscribers make 1,389 × 3 = 4,167 deliveries a second. Delivery is at least once, and a second delete does no harm; a late one is covered by the 60 s lifetime.
+**Cost.** Say three subscribers, the cache delete, the search index and one more, make 1,389 × 3 = 4,167 deliveries a second. Delivery is at least once, and a second delete does no harm. A shown price is now at most the edge's 30 s plus the event's delay old, inside the minute; a lost event falls back to 30 + 60 = 90 s, so the age of the oldest event is alarmed.
 **Next.** Nothing more of our own: 20 GB needs no split, the ask names no second Region, and the one store with replicas carries agreement.
 
 ## The finished picture
@@ -69,7 +69,7 @@ When a zone fails, the balancer stops sending to its servers, the other zone's r
 ## Alternatives not taken
 
 - Static pages rebuilt every hour: cheap to serve, but 5,000,000 pages an hour is a big rebuild. It wins when prices change daily.
-- Replicas and no cache: fewer parts, more replicas. It wins below about 2,000 views a second.
+- Replicas and no cache: fewer parts, more replicas. It wins when views spread over so many products that a cache would miss most of the time.
 - A cache written by the pricing job: fresher, but the job then needs the cache up. It wins when staleness must be near zero.
 
 ## The six lenses, one line each
@@ -78,7 +78,7 @@ When a zone fails, the balancer stops sending to its servers, the other zone's r
 - Security: only the pricing job may write prices; the edge stores no page that carries a shopper's data.
 - Reliability: two zones for the fleet, replicas that can carry a cold cache, and a checkout that reads the primary.
 - Performance efficiency: the edge and the cache answer nearly every view; the store sees about 35 a second.
-- Cost optimization: replicas are sized for the cold-cache day; check whether three would do.
+- Cost optimization: replicas are sized for the cold-cache day: 6,944 / 2,000 = 3.5, so four, and three would not do.
 - Sustainability: stop rendering products nobody viewed in a month.
 
 ## Referee

@@ -1,4 +1,4 @@
-<!-- V3 · 2026-12-22 03:54 CST -->
+<!-- V4 · 2026-12-23 08:41 CST -->
 # DS-036 · Web analytics
 
 ## The ask
@@ -35,14 +35,14 @@ One database takes each event as a row, and a report runs "count by page and min
 ### Step 3 · Split by page
 
 **Pressure.** The log and its counters must share the work so that each page's events meet in one place.
-**Block.** B-hash-partition: the log is split into shards by a hash of the page address, so all events of one page land on one shard and one counter (D08).
-**Cost.** The home page may carry a tenth of all traffic, which hashing cannot spread; collectors pre-count it for a second before sending, which keeps its shard within bounds.
+**Block.** B-hash-partition: the log is split into shards by a hash of the page address, so all events of one page land on one shard and one counter (D08). At an invented 1 MB a second per shard, planned at 70 percent, the peak of 173,611 × 500 bytes = 86.8 MB a second needs ceil(86.8 ÷ 0.7) = 124 shards.
+**Cost.** The home page may carry a tenth of all traffic, 17,361 events and 8.7 MB a second, about twelve times what one shard takes (0.7 MB); hashing cannot spread it, so collectors pre-count it for a second before sending, which keeps its shard within bounds.
 **Next.** A count per minute needs a rule for when a minute is over.
 
 ### Step 4 · Count by minute, close each minute late
 
 **Pressure.** Events for 12:00 keep arriving at 12:03 from slow phones, and some carry a browser clock an hour out.
-**Block.** B-time-window and B-running-aggregate: one-minute windows per page, each holding a running count, by the event's own time, closed when the watermark passes the minute's end plus a five-minute allowance. At about six windows open per page, the open counts take 200,000 × 6 × 50 bytes = 60 MB of memory per full set. Events later than the allowance go to a nightly correction.
+**Block.** B-time-window and B-running-aggregate: one-minute windows per page, each holding a running count, by the event's own time, closed when the watermark passes the minute's end plus a five-minute allowance. With six windows open per page (the current minute and five waiting out the allowance) and an assumed 50 bytes for each open count, which holds its key as well as the 20-byte count, the open counts take 200,000 × 6 × 50 bytes = 60 MB of memory. Events later than the allowance go to a nightly correction.
 **Cost.** A minute's count is final only after five minutes, and an event with a wild clock lands in the wrong minute (D03); the collector stamps its own receive time beside it, so the worst can be caught.
 **Next.** Someone will ask a question the counts cannot answer.
 

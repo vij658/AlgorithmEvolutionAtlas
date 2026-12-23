@@ -1,4 +1,4 @@
-<!-- V3 · 2026-12-22 03:54 CST -->
+<!-- V4 · 2026-12-23 08:41 CST -->
 # DS-034 · Hotel reservations
 
 ## The ask
@@ -21,7 +21,7 @@ One database with a bookings table. To book, the program asks whether any bookin
 ### Step 1 · Count rooms per night
 
 **Pressure.** Asking "does any booking overlap these dates?" scans bookings and checks ranges, and two such checks can run side by side.
-**Block.** B-record-store: one record per hotel, room type and night, holding how many rooms are left. A stay of 3 nights touches exactly 3 records, found by key; a search for a week reads a short ordered range.
+**Block.** B-record-store: one record per hotel, room type and night, holding how many rooms are left. A stay of 3 nights touches exactly 3 records, found by key; a search for a week reads a short ordered range of 7 records, so 2,000 searches a second are 14,000 small reads a second, about 2.8 a second for each of 5,000 hotels.
 **Cost.** 18 million small records to keep in step with the hotel's own changes, such as rooms closed for repair.
 **Next.** Two guests can still read "1 left" at once.
 

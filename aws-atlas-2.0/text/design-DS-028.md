@@ -1,4 +1,4 @@
-<!-- V3 · 2026-12-22 03:51 CST -->
+<!-- V4 · 2026-12-23 08:41 CST -->
 # DS-028 · Distributed cache
 
 ## The ask
@@ -21,7 +21,7 @@ One cache server in front of the database, read by cache-aside: look in the cach
 ### Step 1 · Cut the keys by hash
 
 **Pressure.** 100 GB and 200,000 reads a second need about 20 nodes.
-**Block.** B-hash-partition: node = hash of the key mod 20, so each node holds about 5 million keys and takes 10,000 reads a second (D08), under its 14,000.
+**Block.** B-hash-partition: node = hash of the key mod 20 (the remainder after dividing the hash by 20), so each node holds about 5 million keys and takes 10,000 reads a second (D08), under its 14,000.
 **Cost.** Adding a 21st node changes the answer for 20 ÷ 21 = 95 percent of keys. Almost the whole cache turns cold at once and the database gets about 190,000 misses a second.
 **Next.** The cluster must be able to grow without forgetting.
 

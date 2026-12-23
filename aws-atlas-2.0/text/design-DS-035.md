@@ -1,4 +1,4 @@
-<!-- V4 · 2026-12-22 03:54 CST -->
+<!-- V5 · 2026-12-23 08:41 CST -->
 # DS-035 · Distributed counter
 
 ## The ask
@@ -35,7 +35,7 @@ One record holds the total, and each event adds one to it. It works at a few hun
 ### Step 3 · Add up before writing
 
 **Pressure.** 100,000 tiny writes a second when the total changes only once a second for the reader.
-**Block.** B-write-policy, write-behind, with B-running-aggregate: each of 20 ingest servers keeps a running sum of its own events in memory and writes it once a second, 20 writes a second instead of 100,000, and the split is no longer needed for load.
+**Block.** B-write-policy, write-behind, with B-running-aggregate: each of 20 ingest servers (an invented fleet, 100,000 ÷ 20 = 5,000 events a second each) keeps a running sum of its own events in memory and writes it once a second, 20 writes a second instead of 100,000, and the split is no longer needed for load.
 **Cost.** Anything not yet written is lost with its server: up to 100,000 ÷ 20 = 5,000 events per crash, which breaks "no event lost".
 **Next.** Keep the events safe without writing each one to the counter.
 

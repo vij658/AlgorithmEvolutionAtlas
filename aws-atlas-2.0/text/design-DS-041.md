@@ -1,4 +1,4 @@
-<!-- V3 · 2026-12-22 03:54 CST -->
+<!-- V4 · 2026-12-23 08:41 CST -->
 # DS-041 · Data lake
 
 ## The ask
@@ -21,7 +21,7 @@ One large database loads every source each night and answers every question. It 
 ### Step 1 · Land everything as objects
 
 **Pressure.** 2 PB, growing, kept for years, in many formats, and never to be lost.
-**Block.** B-object-storage: every source writes its raw files to a raw area of an object store, never changed after they land (F002). Storage and query are now separate, so either can grow alone.
+**Block.** B-object-storage: every source writes its raw files to a raw area of an object store, whose standard class is designed for 99.999999999 percent durability across at least three zones (F002), and nothing changes them after they land. Storage and query are now separate, so either can grow alone.
 **Cost.** An object store has no tables; something must say what each file holds.
 **Next.** App events arrive one by one, not as files.
 
@@ -49,7 +49,7 @@ One large database loads every source each night and answers every question. It 
 ### Step 5 · Pay less for what is rarely read
 
 **Pressure.** Raw files from three years ago cost as much to keep as yesterday's, and nobody reads them.
-**Block.** B-cost-levers: lifecycle rules move raw files older than 90 days to colder storage classes and delete them when their retention ends; clean tables stay in the standard class. The saving is the share moved times the storage line.
+**Block.** B-cost-levers: lifecycle rules move raw files older than 90 days to colder storage classes and delete them when their retention ends; clean tables stay in the standard class. Of today's 2 PB, the last 90 days hold 90 × 5 TB = 450 TB, so about 1,550 TB, 78 percent, is old enough to move; the saving is that share of the bytes times the price drop between the classes, read from the current price tables.
 **Cost.** A rare question about old raw data waits hours for a restore.
 **Next.** The lake now holds everything, including what most people must not see.
 

@@ -1,4 +1,4 @@
-<!-- V4 · 2026-12-23 08:19 CST -->
+<!-- V5 · 2026-12-23 08:41 CST -->
 # DS-029 · Global content delivery
 
 ## The ask
@@ -43,7 +43,7 @@ One web server in one Region with the files on its disk. It works for ten users 
 
 **Pressure.** A changed page must show within a minute; a deleted image within an hour.
 **Block.** B-eviction-ttl: images, which never change under a name, live a year at the edge; pages live 60 seconds. A deleted image is also removed from every location on request, which meets the hour. The refresh load from pages is bounded: 2,000 hot pages refreshed every 60 seconds by each of, say, 100 locations is 2,000 × 100 ÷ 60 = 3,333 requests a second at the origin.
-**Cost.** 3,333 page renders a second at the origin, on top of the 2,500 misses.
+**Cost.** 3,333 page renders a second at the origin, on top of the 2,500 misses: 5,833 requests a second in all, so the hit rate over all requests is 1 − 5,833 ÷ 50,000 = 88 percent, not the 95 percent assumed above.
 **Next.** The origin must not render the same page 100 times a minute.
 
 ### Step 5 · A cache at the origin
@@ -76,7 +76,7 @@ When one location fails, its name stops pointing there and its users go to the n
 - Operational excellence: alarm on the edge hit rate and the origin error rate.
 - Security: only the edge may read the bucket; personal pages are marked never to be stored.
 - Reliability: images outlive an origin failure at the edge.
-- Performance efficiency: 95 percent of bytes come from a nearby location.
+- Performance efficiency: 88 percent of requests come from a nearby location, and the origin's own cache holds the renderer to 167 a second.
 - Cost optimization: data out of the origin is the big line, and the hit rate cuts it.
 - Sustainability: bytes travel 1,000 km instead of 12,000.
 

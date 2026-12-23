@@ -1,4 +1,4 @@
-<!-- V4 · 2026-12-23 03:24 CST -->
+<!-- V5 · 2026-12-23 08:41 CST -->
 # DS-030 · Time-series database
 
 ## The ask
@@ -35,7 +35,7 @@ One relational table with three columns, series, time and value, and an index on
 ### Step 3 · Spread today by series
 
 **Pressure.** The whole write load sits on today's single partition.
-**Block.** B-hash-partition: inside each day the key is the day and a hash of the series mod 16, so today's writes spread over 16 stores, about 104 block writes a second each, and one series' day is still in one place.
+**Block.** B-hash-partition: inside each day the key is the day and a hash of the series mod 16 (the remainder after dividing by 16), so today's writes spread over 16 stores, about 104 block writes a second each, and one series' day is still in one place.
 **Cost.** A dashboard of 100 series reads up to 16 stores in parallel and merges; its time is that of the slowest.
 **Next.** Long ranges still read too many points.
 

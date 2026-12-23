@@ -1,9 +1,9 @@
-<!-- V1 · 2026-12-21 21:46 CST -->
+<!-- V2 · 2026-12-23 08:41 CST -->
 # DS-044 · Safe deployment pipeline
 
 ## The ask
 
-Sixty teams ship about 300 deployments a day to live services. Each change must reach users in steps and roll back on its own when the numbers get worse. The figures are invented and each is worked out.
+Sixty teams, one service each, ship about 300 deployments a day to live services. Each change must reach users in steps and roll back on its own when the numbers get worse. The figures are invented and each is worked out.
 
 - 300 deployments over 60 services is 300 / 60 = 5 a day per service.
 - One service takes 5,000 requests a second. Its objective is 99.9 percent of requests answered well over 30 days, a budget of 0.001 × 30 × 86,400 × 5,000 = 12,960,000 failed requests, or 0.001 × 43,200 = 43.2 minutes.

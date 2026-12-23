@@ -1,11 +1,11 @@
-<!-- V3 · 2026-12-23 08:19 CST -->
+<!-- V4 · 2026-12-23 08:41 CST -->
 # DS-039 · Multi-tenant platform
 
 ## The ask
 
 Run one service for thousands of customer companies, so that one noisy customer cannot slow the others and one breach cannot reach the others' data. The figures are invented and each is worked out.
 
-- 5,000 tenants; the service takes 10,000 requests a second and normally carries 6,000.
+- 5,000 tenants; the service can take 10,000 requests a second and normally carries 6,000.
 - One tenant's runaway script sends 8,000 a second: 6,000 + 8,000 = 14,000, far over 10,000.
 - Some requests are heavy reports, about 100 times the work of a normal call.
 - A poison request that crashes servers must hurt a small share of tenants, and a leaked credential must expose one tenant at most.
@@ -27,7 +27,7 @@ One fleet and one database serve every tenant; tenant id is a column. It works f
 
 ### Step 2 · Separate pools for heavy work
 
-**Pressure.** 200 report calls a second at 100 times the work fill every worker, and normal calls queue behind them.
+**Pressure.** 200 report calls a second at 100 times the work are 200 × 100 = 20,000 normal calls' worth of work a second, twice the 10,000 the service can take, so they fill every worker and normal calls queue behind them.
 **Block.** B-bulkhead: heavy reports run in their own pool of 40 workers, with their own queue; normal calls never wait for that pool. Services may give expensive calls a lower quota or count them as larger (F409).
 **Cost.** Report users wait in their own line; the walls must hold down to the database, or a shared connection pool is a hole in the wall.
 **Next.** A request that crashes servers ignores every limit.
@@ -35,7 +35,7 @@ One fleet and one database serve every tenant; tenant id is a column. It works f
 ### Step 3 · Tenants placed in cells
 
 **Pressure.** One tenant's poison request crashes each server it reaches; as clients retry, it spreads through the whole fleet.
-**Block.** B-tenant-isolation with B-hash-partition and B-cell: the service is built as 10 identical cells, each with its own servers and database, and a tenant lives in the cell given by a hash of its id (D08). A poison request takes down one cell: 10 percent of tenants. Shuffle sharding goes further (F025): give each tenant its own pair of workers out of a cell's ten, 45 pairs in all, so another tenant shares the exact pair with odds of 1 in 45.
+**Block.** B-tenant-isolation with B-hash-partition and B-cell: the service is built as 10 identical cells, each with its own servers and database, and a tenant lives in the cell given by a hash of its id (D08). A poison request takes down one cell: 10 percent of tenants. Shuffle sharding goes further (F025): give each tenant a pair of workers, picked by a hash of its id, out of a cell's ten (an assumed number): 45 different pairs in all, so any one other tenant shares its exact pair with odds of 1 in 45, and a poison request hurts only the tenants on that pair, about 500 ÷ 45 = 11 of the cell's 500 tenants (5,000 ÷ 10).
 **Cost.** Ten of everything to deploy and watch, and a router in front that knows each tenant's cell; one huge tenant may need a cell of its own.
 **Next.** A breach is a different kind of spread.
 

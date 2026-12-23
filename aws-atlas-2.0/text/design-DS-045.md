@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 21:47 CST -->
+<!-- V2 · 2026-12-23 08:41 CST -->
 # DS-045 · Analytics cost reduction
 
 ## The ask
@@ -36,7 +36,7 @@ The platform began as one big cluster that is always on, with all its data on it
 ### Step 3 · Let the cluster follow the load
 
 **Pressure.** 640 machine-hours a day sit idle: 960 − 320.
-**Block.** B-autoscaling: scale out on a schedule before the 1 a.m. reports, since machines start slower than that jump, and in again by measured load; keep a floor of 8. Compute falls to 320 × 30 × 1.50 = 14,400 dollars, saving 29,400.
+**Block.** B-autoscaling: scale out on a schedule before the 1 a.m. reports, since machines start slower than that jump, and in again by measured load; keep a floor of 8. Compute falls to a third of 43,800, since 320 / 960 = 1/3, which is 14,600 dollars, saving 29,200.
 **Cost.** A start-up delay each night and a fleet that must be built automatically; a report that runs early finds too few machines.
 **Next.** The data still sits on disks that are paid for every hour of the month.
 
@@ -63,7 +63,7 @@ The platform began as one big cluster that is always on, with all its data on it
 | data kept apart from the machines | B-object-storage | S3, read by Athena or EMR |
 | cold data in a cheaper class, a commitment for the floor | B-cost-levers | S3 lifecycle rules, Savings Plans |
 
-The new bill is about 11,772 + 3,900 + 4,860 + 7,560 = 28,092 dollars, a cut of 72 percent at these invented prices. The answers stay the same because the data and the queries are unchanged; run last month's reports on the old and the new platform and compare every number before the old one is switched off. The worst expected failure is a night when the scale-out fails: the reports then run late on 8 machines, not wrong.
+The new bill is about 11,972 + 3,900 + 4,860 + 7,560 = 28,292 dollars, a cut of 72 percent at these invented prices. The answers stay the same because the data and the queries are unchanged; run last month's reports on the old and the new platform and compare every number before the old one is switched off. The worst expected failure is a night when the scale-out fails: the reports then run late on 8 machines, not wrong.
 
 ## Alternatives not taken
 
@@ -77,7 +77,7 @@ The new bill is about 11,772 + 3,900 + 4,860 + 7,560 = 28,092 dollars, a cut of 
 - Security: moving data to object storage keeps its encryption and its access rules; check both before the move.
 - Reliability: the old platform stays until the new one gives the same answers on a month of reports.
 - Performance efficiency: machines exist only for the hours the reports run.
-- Cost optimization: the two largest lines, compute and storage, give 65,500 of the savings.
+- Cost optimization: the two largest levers, scaling to the load and moving data off the disks, give 29,200 + 36,100 = 65,300 of the 71,708 saved.
 - Sustainability: two thirds fewer machine-hours and cold data on cheaper storage.
 
 ## Referee

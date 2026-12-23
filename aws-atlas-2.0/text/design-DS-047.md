@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-22 14:51 CST -->
+<!-- V3 · 2026-12-23 08:41 CST -->
 # DS-047 · Live updates to browsers
 
 ## The ask
@@ -42,14 +42,14 @@ One server keeps every browser's connection open and, when a score arrives, writ
 ### Step 4 · Write the update to every follower
 
 **Pressure.** One goal in the final means 200,000 messages within a second, about 200,000 / 29 = 6,897 a server.
-**Block.** B-fan-out-write: each server keeps a local index from match to its open connections and writes the update to each. If a server writes 100,000 messages a second, its share takes 6,897 / 100,000 = 0.069 s, 69 ms.
+**Block.** B-fan-out-write: each server keeps a local index from match to its open connections and writes the update to each. If a server writes 100,000 messages a second (an invented speed), its share takes 6,897 / 100,000 = 0.069 s, 69 ms.
 **Cost.** The work is paid on each update, multiplied by followers, and a fan who never looks at the tab still gets every message.
 **Next.** The server writes fast; some browsers read slowly.
 
 ### Step 5 · Slow browsers must not sink a server
 
-**Pressure.** A phone on a weak signal takes 5 messages a second fewer than it is sent. Without a limit its queue grows for ever, and a server with thousands of such phones runs out of memory.
-**Block.** B-backpressure: bound each connection's buffer at 100 messages, which a 5-a-second shortfall fills in 100 / 5 = 20 s; then drop the queued scores and send only the latest one, since an old score has no value. The worst case per server is 34,483 × 100 × 500 bytes = 1.7 GB, known in advance.
+**Pressure.** A phone on a weak signal stops taking messages for a while, and in the busiest minute of the final say 5 a second are sent to each fan (an invented worst case; the average is 50,000 / 1,000,000 = 0.05 a second). Without a limit its queue grows for ever, and a server with thousands of such phones runs out of memory.
+**Block.** B-backpressure: bound each connection's buffer at 100 messages, which 5 a second fills in 100 / 5 = 20 s; then drop the queued scores and send only the latest one, since an old score has no value. The worst case per server is 34,483 × 100 × 500 bytes = 1.7 GB, known in advance.
 **Cost.** A slow fan skips intermediate scores, and the server must track each buffer's length.
 **Next.** Nothing more: there is no data to split, and the order of scores holds per match through the sequence number, so no agreement is needed.
 
@@ -82,4 +82,4 @@ When a connection server fails, its 34,483 fans reconnect over 10 s, resume from
 
 ## Referee
 
-Q07FanOut checks that a request waiting for n parallel calls, each slow with probability p, is slow with probability one minus (1 − p) to the n; a goal must reach all 29 servers, so with a 1 percent chance each, 1 − 0.99^29 = 25 percent of goals meet one slow server. The server count, the buffer bound and the fan-out times are proposed: sums.
+Q07FanOut checks that a request waiting for n parallel calls, each slow with probability p, is slow with probability one minus (1 − p) to the n; a goal must reach all 29 servers, so with a 1 percent chance each, 1 − 0.99^29 = 25 percent of goals meet one slow server, and then only that server's 1 in 29 of the fans see the update late. The server count, the buffer bound and the fan-out times are proposed: sums.

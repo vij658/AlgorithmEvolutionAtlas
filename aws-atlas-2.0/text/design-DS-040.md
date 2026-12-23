@@ -1,4 +1,4 @@
-<!-- V4 · 2026-12-23 08:19 CST -->
+<!-- V5 · 2026-12-23 08:41 CST -->
 # DS-040 · Event-driven backend
 
 ## The ask
@@ -75,7 +75,7 @@ When the tagging service fails for ten minutes, tag messages wait and retry whil
 
 ## Alternatives not taken
 
-- A fixed fleet sized for the burst: no scaling, 3,000 handlers idle most of the day. It wins when bursts are constant.
+- A fixed fleet at the same 3,000 ceiling: no scaling, but at the usual 50 uploads a second only 50 × 2 = 100 handlers are busy and 2,900 sit idle. It wins when bursts are constant.
 - Process inside the request: simplest, but users wait and bursts fail. It wins when the work takes milliseconds.
 - One queue for all three jobs: fewer parts, but one slow job holds up the rest. It wins for a single job.
 

@@ -1,5 +1,8 @@
-# V4 · 2026-12-23 15:14 CST
+# V7 · 2026-12-23 15:17 CST
 block_id,class,checks,status
 B-curvature,BkCurvature,55597,ok
 B-finite-differences,BkFiniteDifferences,13275,ok
 B-linear-model,BkLinearModel,163903,ok
+B-best-constant,BkBestConstant,408610,ok
+B-mean-squared-error,BkMeanSquaredError,23221,ok
+B-gradient-descent,BkGradientDescent,36264,ok

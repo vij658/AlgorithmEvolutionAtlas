@@ -1,4 +1,4 @@
-<!-- V4 · 2026-12-23 14:20 CST -->
+<!-- V5 · 2026-12-23 14:21 CST -->
 # V9: second reader for the lead's own facts F462 to F499
 
 Each source page was read through the fetch tool (mostly its stored copy). No Fact row was changed. Rows are in id order. This read was made without opening the lead's own re-read of these rows.
@@ -29,5 +29,11 @@ Each source page was read through the fetch tool (mostly its stored copy). No Fa
 | F483 | ok | nothing | Three zones over-provisioned by 50 percent, each at 66 percent of its load-tested level; impaired instances fail health checks and the balancer moves traffic with no action required. Any two zones carrying the load follows from those figures. |
 | F484 | ok | nothing | The list of failure sources (servers, networks, load balancers, software, operating systems, operators), the aim of stopping a small failure rate becoming an outage, and the roles of timeouts, retries, backoff and jitter all match. |
 | F485 | ok | nothing | Timeouts right after deployments, a timeout of about 20 ms whose timer included setting up a new secure connection, raising the timeout as the first workaround, and opening connections at process start as the lasting fix. |
+| F486 | ok | nothing | The author was on the Service Frameworks team and tried to set default connection limits: too low rejected requests with capacity left, too high made servers slow and unresponsive, and a value tuned for one workload went wrong when it changed, leading to needless outages or overloads. |
+| F487 | ok | nothing | Overloaded servers keep taking work, spend more time context switching and grow too slow to be useful; past the client's timeout requests fail, retries multiply the load and cascade in deep call chains, late work is wasted, and queued requests can grow too old. |
+| F488 | ok | nothing | A controlling process calls many smaller services; the EC2 launch touches placement, EBS volumes, network interfaces and a virtual machine; a singleton workload's RunInstances call times out, so a retry could make duplicates and reconciling state first is heavy and still uncertain. |
+| F489 | ok | nothing | Zones were so effective against correlated failures that they were a core feature when EC2 went public in 2008; Regions are isolated and hold several zones; EC2, EBS, ELB and VPC run per-zone stacks sharing little to nothing; deployments avoid several zones at once. |
+| F490 | ok | nothing | The entry states the need to update the database and send a message atomically (sagas, domain events), rules out a distributed transaction because one side may not support it, and names the risks of sending before the commit and of crashing after it. |
+| F491 | ok | nothing | Outbox table written in the same local transaction, a separate relay publishing, messages sent only if the transaction commits and in the order produced, possible duplicate publishing so consumers must be idempotent, for example by tracking processed ids. |
 
-counts: ok 23, weak 1, wrong 0, unread 0
+counts: ok 29, weak 1, wrong 0, unread 0

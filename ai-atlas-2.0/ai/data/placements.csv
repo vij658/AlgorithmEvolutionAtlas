@@ -1,4 +1,4 @@
-# V13 · 2026-12-23 15:44 CST
+# V14 · 2026-12-23 15:45 CST
 problem_id,block_id
 PR-A0-001,B-activation-functions
 PR-A0-001,B-linear-layer
@@ -170,3 +170,7 @@ DR-L3a-020,B-bagging
 DR-L3a-021,B-bagging
 DR-L3a-022,B-bagging
 DR-L3a-023,B-bagging
+DR-L3a-024,B-feature-maps
+DR-L3a-025,B-feature-maps
+DR-L3a-026,B-feature-maps
+DR-L3a-027,B-feature-maps

@@ -1,4 +1,4 @@
-# V18 · 2026-12-23 15:44 CST
+# V19 · 2026-12-23 15:45 CST
 drill_id,title,givens,expr,answer,unit,tolerance,about,note
 DR-A0-001,Parameters of a linear layer from 784 inputs to 10 outputs,n=784;m=10,n*m+m,7850,parameters,0,B-linear-layer,seed row
 DR-A0-002,Multiply-adds of a 64 by 128 times 128 by 32 product,m=64;n=128;p=32,m*n*p,262144,multiply-adds,0,A-matmul-cost,seed row
@@ -175,3 +175,7 @@ DR-L3a-020,Chance a resample leaves a row out,n=1000,(1-1/n)**n,0.36769542477096
 DR-L3a-021,Variance of the average of 10 trees,s=1;rho=0.3;b=10,rho*s+(1-rho)*s/b,0.37,variance,1e-9,B-bagging,Correlated trees: the floor is rho times s.
 DR-L3a-022,Variance of the average of 100 trees,s=1;rho=0.3;b=100,rho*s+(1-rho)*s/b,0.307,variance,1e-9,B-bagging,Ten times the trees gains very little now.
 DR-L3a-023,Chance that three independent voters are wrong together,p=0.3,3*p**2*(1-p)+p**3,0.216,probability,1e-9,B-bagging,Two or three must err for the vote to err.
+DR-L3a-024,Squared error on XOR with the product feature,w1=1;w2=1;w3=-2;b=0,(b**2+(w1+b-1)**2+(w2+b-1)**2+(w1+w2+w3+b)**2)/4,0,squared error,0,B-feature-maps,All four points are exact.
+DR-L3a-025,Best straight fit on XOR,c=0.5,(c**2+(c-1)**2+(c-1)**2+c**2)/4,0.25,squared error,1e-12,B-feature-maps,Weights 0 and shift one half.
+DR-L3a-026,Features up to degree 2 of two inputs,d=2,(d+1)*(d+2)/2-1,5,features,0,B-feature-maps,"x1, x2, x1 squared, x1 x2, x2 squared."
+DR-L3a-027,Features up to degree 3 of 100 inputs,d=100,(d+1)*(d+2)*(d+3)/6-1,176850,features,0,B-feature-maps,The count explodes with inputs and degree.

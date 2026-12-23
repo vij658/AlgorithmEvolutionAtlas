@@ -1,4 +1,4 @@
-# V17 · 2026-12-23 15:31 CST
+# V19 · 2026-12-23 15:40 CST
 drill_id,title,givens,expr,answer,unit,tolerance,about,note
 DR-A0-001,Memory for a set of weights,params=7000000000;bytes=2,params*bytes,14000000000,bytes,1e-9,A-bytes-from-bits,seed
 DR-A0-002,Requests in flight,rate=20;seconds=3,rate*seconds,60,requests,1e-9,A-littles-law,seed
@@ -138,3 +138,23 @@ DR-L5a-018,Share of reserved slots in use,used=3050;reserved=16384,used/reserved
 DR-L5a-019,Share of paged slots in use,used=3050;slots=3088,used/slots,0.9876943005181347,fraction,1e-9,B-paged-cache,pages of 16
 DR-L5a-020,At least one right sample in 16,p=0.3;k=16,1-(1-p)**k,0.9966767069430399,probability,1e-9,B-best-of-samples,independent samples
 DR-L5a-021,Ceiling with a noisy checker,p=0.3;a=0.8;b=0.2,p*a/(p*a+(1-p)*b),0.631578947368421,probability,1e-9,B-best-of-samples,as samples grow without end
+DR-L5b-001,Steps of two fixed batches,first=200;second=40,first+second,240,steps,1e-9,B-static-batching,longest answer of each group
+DR-L5b-002,Useful share of a fixed batch,wanted=375;steps=240;b=4,wanted/(steps*b),0.390625,share,1e-9,B-static-batching,wanted slot-steps over paid ones
+DR-L5b-003,Finish of the longest answer with refill,start=0;longest=200,start+longest,200,steps,1e-9,B-continuous-batching,the long request starts in the first round
+DR-L5b-004,Useful share with refill,wanted=375;steps=200;b=4,wanted/(steps*b),0.46875,share,1e-9,B-continuous-batching,same eight answers
+DR-L5b-005,Tokens reused from whole blocks,shared=1000;block=16,floor(shared/block)*block,992,tokens,1e-9,B-prefix-cache,only full blocks match
+DR-L5b-006,Positions left after a prefix hit,n=1050;m=100;reused=992,n+m-1-reused,157,positions,1e-9,B-prefix-cache,second request of the pair
+DR-L5b-007,Worst-case cache of one request,layers=32;heads=8;width=128;bytes=2;tokens=2000,2*layers*heads*width*bytes*tokens,262144000,bytes,1e-9,B-serving-admission,prompt plus longest answer
+DR-L5b-008,Requests admitted on the worst case,budget=16000000000;worst=262144000,floor(budget/worst),61,requests,1e-9,B-serving-admission,reserve for 2000 tokens
+DR-L5b-009,Requests admitted on the real length,budget=16000000000;each=157286400,floor(budget/each),101,requests,1e-9,B-serving-admission,reserve for 1200 tokens
+DR-L5b-010,Time per later token,last=2.8;first=0.8;m=101,(last-first)/(m-1),0.02,s,1e-9,B-token-latency,gap between tokens
+DR-L5b-011,Mean of ten first-token waits,sum=8.0;count=10,sum/count,0.8,s,1e-9,B-token-latency,one slow request pulls the mean
+DR-L5b-012,Tokens a second at batch 32,f=0.02;c=0.0005;b=32,b/(f+c*b),888.8888888888889,tokens/s,1e-9,B-throughput-latency,model step time
+DR-L5b-013,Batch that carries the arrivals,rate=5;m=200;f=0.02;c=0.0005,rate*m*f/(1-rate*m*c),40,requests,1e-9,B-throughput-latency,from the law of items in flight
+DR-L5b-014,"Cost of a million tokens, always busy",price=0.001;f=0.02;c=0.0005;b=32;million=1000000,million*price/(b/(f+c*b)),1.125,cost units,1e-9,B-cost-per-token,made-up price unit
+DR-L5b-015,"Cost of a million tokens, a quarter busy",full=1.125;busy=0.25,full/busy,4.5,cost units,1e-9,B-cost-per-token,idle time is paid for
+DR-L5b-016,Whole time of a long answer,first=0.5;gap=0.02;m=501,first+(m-1)*gap,10.5,s,1e-9,B-response-streaming,what a user waits without streaming
+DR-L5b-017,Prompt positions with balanced load,requests=8;n=1050;hits=4;reused=992,requests*n-hits*reused,4432,positions,1e-9,B-cache-aware-routing,"four replicas, slack 0"
+DR-L5b-018,Prompt positions with one hot replica,requests=8;n=1050;hits=7;reused=992,requests*n-hits*reused,1456,positions,1e-9,B-cache-aware-routing,all on one replica
+DR-L5b-019,Time to read a long prompt,weights=8000000000;n=4000;rate=2000000000000000;bytes=2;bandwidth=3000000000000,"max(2*weights*n/rate, weights*bytes/bandwidth)",0.032,s,1e-9,B-split-prefill-serving,made-up machine
+DR-L5b-020,Time to move the cache,n=4000;each=131072;link=25000000000,n*each/link,0.02097152,s,1e-9,B-split-prefill-serving,one transfer per request

@@ -1,4 +1,4 @@
-<!-- V7 · 2026-12-21 22:26 CST -->
+<!-- V8 · 2026-12-23 00:18 CST -->
 # B-identity-permission · Identity and permission
 
 Layer 1 · level 1 · lenses: sec · keep or derive: KEEP
@@ -41,4 +41,4 @@ DR-101: combinations = people × actions × resources = 50 × 200 × 1,000 = 10,
 
 ## Referee
 
-none: cited. The evaluation rule is checked against the AWS documentation, not by a program here.
+BkIdentityPermission evaluates every request of a small universe against wildcard statements, checks that a deny wins whatever their order, and that four patterns cover 10,000,000 combinations. AWS's own rule comes from its documentation.

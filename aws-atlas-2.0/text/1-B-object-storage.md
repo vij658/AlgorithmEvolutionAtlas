@@ -1,4 +1,4 @@
-<!-- V7 · 2026-12-21 23:00 CST -->
+<!-- V8 · 2026-12-23 00:11 CST -->
 # B-object-storage · Object storage
 
 Layer 1 · level 1 · lenses: cost, rel · keep or derive: KEEP
@@ -43,4 +43,4 @@ More drills: DR-099.
 
 ## Referee
 
-Q01Units counts one seeded event log three ways (per-second buckets, per-hour buckets, size times count) and checks that the totals agree exactly (Q01). The page also rests on M02, which has no checker class.
+Q01Units counts one seeded event log three ways (per-second buckets, per-hour buckets, size times count) and checks that the totals agree exactly (Q01). BkObjectStorage replays DR-015 and DR-099 (whose checker M02 has no class) in exact fractions, runs every interleaving of one put and one get on a copy-then-publish store (never a mix) and on an in-place store (mixes), and tests loss and outage arithmetic with seeded runs.

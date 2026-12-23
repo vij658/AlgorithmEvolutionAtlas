@@ -1,4 +1,4 @@
-<!-- V7 · 2026-12-21 22:34 CST -->
+<!-- V8 · 2026-12-23 00:16 CST -->
 # B-record-store · Record store on one machine
 
 Layer 1 · level 2 · lenses: perf · keep or derive: KEEP
@@ -41,4 +41,4 @@ DR-102: reads = ⌈log(n) ÷ log(f)⌉, with n = 100,000,000 and f = 100, gives 
 
 ## Referee
 
-Q01Units counts one seeded event log three ways (per-second buckets, per-hour buckets, size times count) and checks that the totals agree exactly (Q01). D08Hashing sends a million keys to buckets with two hash functions, evenly and with a skewed mix, and checks that hashing spreads keys but not one hot key (D08).
+Q01Units counts one seeded event log three ways (per-second buckets, per-hour buckets, size times count) and checks that the totals agree exactly (Q01). D08Hashing sends a million keys to buckets with two hash functions, evenly and with a skewed mix, and checks that hashing spreads keys but not one hot key (D08). BkRecordStore builds paged indexes and checks every lookup reads the formula's page count, 4 for 100,000,000 records; 1,000 neighbouring keys sit in 12 or 13 pages but spread over the whole hash table.

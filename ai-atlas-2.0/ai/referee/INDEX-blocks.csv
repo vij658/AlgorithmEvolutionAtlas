@@ -1,4 +1,4 @@
-# V6 · 2026-12-23 15:30 CST
+# V9 · 2026-12-23 15:38 CST
 block_id,class,checks,status
 B-curvature,BkCurvature,55597,ok
 B-finite-differences,BkFiniteDifferences,13275,ok
@@ -9,3 +9,6 @@ B-gradient-descent,BkGradientDescent,36264,ok
 B-closed-form-line,BkClosedFormLine,69990,ok
 B-squared-error-gradient,BkSquaredErrorGradient,46420,ok
 B-training-loop,BkTrainingLoop,29631,ok
+B-train-val-test,BkTrainValTest,302935,ok
+B-linear-layer,BkLinearLayer,530724,ok
+B-bias-variance,BkBiasVariance,120007,ok

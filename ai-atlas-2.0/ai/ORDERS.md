@@ -1,4 +1,4 @@
-<!-- V10 · 2026-12-23 14:32 CST -->
+<!-- V11 · 2026-12-23 14:32 CST -->
 # ORDERS: the board of the AI track
 
 Only the integrator (seat INT) changes this file. A0 (the skeleton) is done. A seat is free when its status is `open`, every key in its needs is `done`, and it has no branch `duet-ai-<KEY>-*` on GitHub. The table is in order of priority: the Director starts free seats from the top.
@@ -17,7 +17,7 @@ RELEASE: 0
 | X1 | axioms of vectors, matrices and calculus | A0 | `text/0-A-*.md` `code/atlas/*.java` `referee/Ax*.java` `referee/INDEX.csv` `data/axioms.csv` `data/walk-rounds/X1-*` | done |
 | X2 | axioms of probability, statistics and information | A0 | `text/0-A-*.md` `code/atlas/*.java` `referee/Ax*.java` `referee/INDEX.csv` `data/axioms.csv` `data/walk-rounds/X2-*` | done |
 | X3 | axioms of learning and of the machine | A0 | `text/0-A-*.md` `code/atlas/*.java` `referee/Ax*.java` `referee/INDEX.csv` `data/axioms.csv` `data/walk-rounds/X3-*` | done |
-| S1 | sources, Facts and origin stories, axioms and layers 1 to 5 | A0 | `data/sources.csv` `data/facts.csv` | running |
+| S1 | sources, Facts and origin stories, axioms and layers 1 to 5 | A0 | `data/sources.csv` `data/facts.csv` | done |
 | S2 | sources, Facts and origin stories, layers 6 to 10 | A0 | `data/sources.csv` `data/facts.csv` | done |
 | M1 | the curriculum map and the PREP list | S1 | `data/courses.csv` `PREP_*.md` | open |
 | E1 | the reading edition builder | A0 | `tools/aibuild*` `build/*` | running |

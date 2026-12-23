@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:27 CST -->
+<!-- V2 · 2026-12-23 15:36 CST -->
 # B-document-packing · Packing documents into windows
 
 Layer 3 · level 11 · keep or derive: DERIVE
@@ -128,4 +128,4 @@ no NumPy or PyTorch name.
 
 ## Referee
 
-none: cited
+`BkDocumentPacking` (exhaustive): a second first fit on random documents, every token once, mask and targets inside one document, a case where longest first misses the fewest windows, and the page numbers.

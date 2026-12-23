@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:27 CST -->
+<!-- V2 · 2026-12-23 15:36 CST -->
 # B-corpus-cleaning · Cleaning and deduplicating text
 
 Layer 3 · level 11 · keep or derive: DERIVE
@@ -108,4 +108,4 @@ no NumPy or PyTorch name. The same idea for stored content: aws/B-content-dedup.
 
 ## Referee
 
-none: cited
+`BkCorpusCleaning` (exhaustive): a second cleaner with exact fractions on random word lists, at most k runs spoiled by one changed word, order deciding which copy stays, and the values 0.7778 and 0.4545.

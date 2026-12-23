@@ -1,4 +1,4 @@
-# V22 · 2026-12-23 15:31 CST
+# V26 · 2026-12-23 15:34 CST
 block_id,class,checks,status
 B-byte-tokens,BkByteTokens,2709,ok
 B-character-tokens,BkCharacterTokens,250022,ok
@@ -39,3 +39,6 @@ B-mixture-of-experts,BkMixtureOfExperts,1506,ok
 B-output-head,BkOutputHead,2587,ok
 B-parameter-count,BkParameterCount,4100,ok
 B-transformer-block,BkTransformerBlock,4440,ok
+B-pretraining-objective,BkPretrainingObjective,364,ok
+B-document-packing,BkDocumentPacking,435206,ok
+B-corpus-cleaning,BkCorpusCleaning,5006,ok

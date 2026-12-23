@@ -1,4 +1,4 @@
-# V7 · 2026-12-23 15:14 CST
+# V8 · 2026-12-23 15:14 CST
 drill_id,title,givens,expr,answer,unit,tolerance,about,note
 DR-A0-001,Parameters of a linear layer from 784 inputs to 10 outputs,n=784;m=10,n*m+m,7850,parameters,0,B-linear-layer,seed row
 DR-A0-002,Multiply-adds of a 64 by 128 times 128 by 32 product,m=64;n=128;p=32,m*n*p,262144,multiply-adds,0,A-matmul-cost,seed row
@@ -67,3 +67,11 @@ DR-P1-018,Error of always answering the average trip time,c=15.2,((c-9)**2+(c-12
 DR-P1-019,Largest step that converges on the delivery data,a=22;d=2;c=6,4/(a+d+sqrt((a-d)**2+4*c**2)),0.08452405257734977,step size,1e-9,B-curvature,"a is twice the average of x squared, c twice the average of x."
 DR-P1-020,Predicted minutes for a 7 km trip,w=3;b=6.2;x=7,w*x+b,27.2,minutes,1e-12,B-linear-model,"Outside the trips seen, which ran 1 to 5 km."
 DR-P1-021,Largest step that converges with distances in metres,a=22000000;d=2;c=6000,4/(a+d+sqrt((a-d)**2+4*c**2)),9.090908414725809e-08,step size,1e-9,B-training-loop,The same trips with every distance a thousand times larger.
+DR-L2a-001,Standard error of a 0.2 error rate on 150 test rows,p=0.2;n=150,sqrt(p*(1-p)/n),0.032659863237109045,error rate,1e-9,B-train-val-test,"A model whose error on new rows is 0.2, scored on 150 rows."
+DR-L2a-002,The same standard error with four times the rows,p=0.2;n=600,sqrt(p*(1-p)/n),0.016329931618554522,error rate,1e-9,B-train-val-test,Four times the rows halve the standard error.
+DR-L2a-003,Expected score when 30 of 150 test rows are copies,p=0.2;n=150;d=30,(n-d)*p/n,0.16,error rate,1e-12,B-train-val-test,Assumes the copied training rows are memorised and never missed; the other 120 rows err at 0.2.
+DR-L2a-004,"Leave-one-out error of answering the mean, four targets",a=2;b=3;c=5;d=6,((a-(b+c+d)/3)**2+(b-(a+c+d)/3)**2+(c-(a+b+d)/3)**2+(d-(a+b+c)/3)**2)/4,4.444444444444445,squared error,1e-12,B-cross-validation,Each target in turn is predicted by the mean of the other three.
+DR-L2a-005,Error when the target 2 is the one held out,a=2;b=3;c=5;d=6,(a-(b+c+d)/3)**2,7.1111111111111125,squared error,1e-12,B-cross-validation,The other three have mean 14/3.
+DR-L2a-006,Error when the target 3 is the one held out,a=2;b=3;c=5;d=6,(b-(a+c+d)/3)**2,1.777777777777777,squared error,1e-12,B-cross-validation,The other three have mean 13/3.
+DR-L2a-007,"Rows each model trains on, 5 folds of 100 rows",n=100;k=5,n-n/k,80,rows,0,B-cross-validation,One fifth of the rows is held out in each turn.
+DR-L2a-008,Fits needed to try 10 settings with 5 folds,k=5;m=10,k*m,50,fits,0,B-cross-validation,Every setting is fitted once per fold.

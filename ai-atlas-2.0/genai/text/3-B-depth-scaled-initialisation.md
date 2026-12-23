@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:28 CST -->
+<!-- V2 · 2026-12-23 15:36 CST -->
 # B-depth-scaled-initialisation · Starting weights scaled by depth
 
 Layer 3 · level 10 · keep or derive: DERIVE
@@ -77,4 +77,4 @@ public class DepthScaledInitialisation {
 
 ## Referee
 
-none: cited
+`BkDepthScaledInitialisation` (exhaustive): only the output maps change, each real branch shrinks by 1/√(2L), every sign pattern gives a + b scaled, aligned branches do not add so, and 0.2041, 25, 2.

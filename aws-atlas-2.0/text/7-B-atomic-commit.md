@@ -1,4 +1,4 @@
-<!-- V6 · 2026-12-22 07:29 CST -->
+<!-- V7 · 2026-12-23 08:03 CST -->
 # B-atomic-commit · Atomic commit across stores
 
 Layer 7 · level 4 · lenses: rel · keep or derive: KEEP
@@ -17,9 +17,9 @@ Move 100 between accounts in two stores. Either both change or neither does. Eac
 - the decision exists the moment the coordinator writes it; no store may change its mind after saying yes
 - a coordinator that dies between the phases leaves every store that said yes waiting, in doubt, with its locks held
 
-**Cost.** Two round trips, two disk writes at every store and one at the coordinator, and locks held across both. At 1,000 transactions a second and 5 ms between prepare and decision, 5 are in the window on average (10 or more in 3 windows in 100); a coordinator crash strands them all.
+**Cost.** Two round trips, two disk writes at every store and one at the coordinator, and locks held across both. At 1,000 transactions a second and 5 ms between prepare and decision, 5 are in the window on average (10 or more in 3 windows in 100: the count swings by about 2); a coordinator crash strands them all.
 
-**Breaks when.** The coordinator is lost for longer than the stores can hold locks: the stores block rather than guess, so one machine can stall many (D06 chosen as consistency). It also breaks with a store that has no prepare step, such as a plain web API that only commits at once: one splits the outcome if the coordinator dies right after it commits, two whenever the second says no.
+**Breaks when.** The coordinator is lost for longer than the stores can hold locks: the stores block rather than guess, so one machine can stall many (D06 chosen as consistency). It also breaks with a store that has no prepare step, such as a plain web API that only commits at once: with one such store the outcome splits if the coordinator dies right after it commits, with two whenever the second says no.
 
 **Unlocks.** Nothing stands on it in the tree yet; B-saga is the way around it when a lock across all the stores is too dear.
 

@@ -1,4 +1,4 @@
-<!-- V5 · 2026-12-22 17:06 CST -->
+<!-- V6 · 2026-12-23 08:03 CST -->
 # B-infra-as-code · Infrastructure as code
 
 Layer 8 · level 1 · lenses: ops · keep or derive: KEEP
@@ -14,7 +14,7 @@ A real system has ten environments and about 200 settings in each: 2,000 setting
 **Rule.**
 - every resource and setting is written in a file the team reviews, as it reviews code
 - the same file applied twice gives the same result (it is idempotent, D07)
-- a change is a change to the file, and the tool works out the difference
+- a change is a change to the file, and the tool works out the difference and the order
 - the expected number of slips by hand is n × p = 2,000 × 0.001 = 2; with a file the slip is made once, in a review, and then repeated correctly
 
 **Cost.** The files become a system of their own that needs reading, testing and versioning. Something changed by hand outside the files makes the files wrong, and the tool may undo the change at the next run.

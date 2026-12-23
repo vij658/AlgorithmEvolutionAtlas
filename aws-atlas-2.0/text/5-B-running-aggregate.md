@@ -1,4 +1,4 @@
-<!-- V5 · 2026-12-23 04:26 CST -->
+<!-- V6 · 2026-12-23 08:03 CST -->
 # B-running-aggregate · Running aggregate
 
 Layer 5 · level 3 · lenses: perf · keep or derive: KEEP
@@ -20,7 +20,7 @@ Web analytics (DS-036) counts page views per page per minute from billions of ev
 
 **Cost.** The state must survive a crash, so it is checkpointed. An event delivered twice is counted twice unless the counter remembers what it has applied. An event that arrives after its window closed must be dropped or used to correct a published number.
 
-**Breaks when.** The answer is not built from parts: a median, a high percentile or a distinct count needs all the values, or an approximation. It also breaks on one hot key. If one record takes 1,000 updates a second (a given here, not a measured limit), a single counter cannot take 100,000; split it into 100 sub-counters and add them up on read.
+**Breaks when.** The answer is not built from parts: a median, a high percentile or a distinct count needs all the values, or an approximation. It also breaks on one hot key. If one record takes 1,000 updates a second (a given here, not a measured limit), a single counter cannot take 100,000; split it into 100 sub-counters (as in B-hot-key-split) and add them up on read.
 
 **Unlocks.** Nothing stands on it in the tree yet. It is kept because LC-0295, LC-0346, LC-1396, DS-035 and DS-036 need it.
 
@@ -28,7 +28,7 @@ Web analytics (DS-036) counts page views per page per minute from billions of ev
 
 **Logic** (holds on any cloud, whatever the vendor). If an answer can be updated from the previous answer and one new event, the events need not be kept. Count, sum, minimum and maximum can; median and percentiles cannot.
 
-**Fact** (AWS, dated). Amazon logs first and computes aggregate metrics from the logs later, and it watches high percentiles of latency, not just averages, F203, as of 2026-12-21.
+**Fact** (AWS, dated). Amazon logs first and computes aggregate metrics from the logs later, and it watches high percentiles of latency, not just averages, F203, as of 2026-12-21. In plain words: a running total cannot give a high percentile, which needs the values, so the logs are kept and the aggregates recomputed from them.
 
 **Story** `[label: documented]` `[src: src-chan-variance]`. Chan, Golub and LeVeque studied how to compute a variance: the textbook one-pass formula subtracts two large, nearly equal sums and can lose most of its digits, while updating formulas adjust a running mean instead (F618). Two batches kept as count, mean and sum of squared deviations can be merged with a correction term (F619).
 
@@ -44,4 +44,4 @@ More drills: DR-089, DR-090.
 
 ## Referee
 
-BkRunningAggregate checks kept counts, sums and extremes against a recount, a restart from a saved state with its offset (an offset saved apart from the state loses or doubles events), the mean of two windows (10.89108911, not 55), that a median needs every value, 100 sub-counters for a hot key, and a textbook variance losing its digits against the updating form.
+BkRunningAggregate checks kept counts, sums and extremes against a recount, a restart from a saved state with its offset (an offset saved apart from the state loses or doubles events), the mean of two windows (10.89108911 from the sum and the count, not 55 from averaging the two means), that a median needs every value, 100 sub-counters for a hot key, and a textbook variance losing its digits against the updating form.

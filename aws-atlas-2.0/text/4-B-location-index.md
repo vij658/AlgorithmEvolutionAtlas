@@ -1,4 +1,4 @@
-<!-- V8 · 2026-12-23 05:29 CST -->
+<!-- V9 · 2026-12-23 08:03 CST -->
 # B-location-index · Location index
 
 Layer 4 · level 5 · lenses: perf · keep or derive: KEEP
@@ -12,7 +12,7 @@ Ride matching (DS-012) has 300,000 drivers reporting a position every 4 seconds:
 **Picture.** A map cut into squares, each with a code like "9q8yy"; close squares share the start of their code. To find drivers near you, look in your square and the eight around it.
 
 **Rule.**
-- interleave the bits of latitude and longitude into one code; every 5 bits make one character, and a longer prefix names a smaller rectangle
+- interleave the bits of latitude and longitude into one code (a geohash); every 5 bits make one character, and a longer prefix names a smaller rectangle
 - five characters give 13 bits of longitude and 12 of latitude; on an Earth about 40,075 km round, a cell is 4.9 km on a side at the equator (a six-character cell is 1.2 km wide but only 0.6 km tall)
 - choose the length so that the smaller side of a cell is at least the search radius; then the rider's cell and its 8 neighbours cover the whole circle (east-west a cell is only 4.9 cos(latitude) km wide, 2 km at 65.9 degrees)
 - a search reads the rider's cell and its 8 neighbours, then measures the true distance to the drivers it found

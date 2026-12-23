@@ -1,4 +1,4 @@
-<!-- V8 · 2026-12-23 05:29 CST -->
+<!-- V9 · 2026-12-23 08:07 CST -->
 # B-timeout · Timeout
 
 Layer 6 · level 1 · lenses: rel · keep or derive: KEEP
@@ -19,7 +19,7 @@ A caller sends a request and no reply comes. It cannot tell whether the request 
 
 **Cost.** A limit that is too short makes good calls fail, and with retries adds load. One that is too long ties up workers in proportion to its length. Re-choose it when normal changes.
 
-**Breaks when.** The limit was set in a quiet hour and the load rises: a limit that times out 0.06 percent of calls at half load times out 22 percent at 90 percent (Q04), so calls that were fast start to time out together. Also when the caller's limit is shorter than the sum of its callee's tries, and the callee carries on with work nobody waits for.
+**Breaks when.** The limit was set in a quiet hour and the load rises: a 300 ms limit on a 20 ms service times out 0.06 percent of calls at half load, 22 percent at 90 percent (Q04), so fast calls start to time out together. Also when the caller's limit is shorter than the sum of its callee's tries: the callee carries on with work nobody waits for.
 
 **Unlocks.** B-retry-jitter and B-circuit-breaker both start from a timeout.
 
@@ -40,4 +40,4 @@ DR-006: workers needed = rate × time = 2,000 × 50 ÷ 1,000 = 100. DR-152: work
 
 ## Referee
 
-Q03Little checks the rate times time rule that sizes the pool. D02Silence lists every world of a lossy call (request lost or slow, callee crashing, reply lost) and checks that a caller who hears nothing cannot tell them apart (D02). BkTimeout runs the pool when the other side stops answering (stuck after 0.05 s with 200 workers, 0.01 s with 120) and a dependency that takes 20 ms on average, half to 95 percent busy.
+Q03Little checks the rate times time rule that sizes the pool. D02Silence lists every world of a lossy call (request lost or slow, callee crashing, reply lost) and checks that a caller who hears nothing cannot tell them apart. BkTimeout runs the pool when the other side stops answering (stuck after 0.05 s with 200 workers, 0.01 s with 120) and a dependency that takes 20 ms on average, half to 95 percent busy.

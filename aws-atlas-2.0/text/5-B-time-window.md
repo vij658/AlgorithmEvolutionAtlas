@@ -1,4 +1,4 @@
-<!-- V6 · 2026-12-22 19:43 CST -->
+<!-- V7 · 2026-12-23 08:03 CST -->
 # B-time-window · Time windows
 
 Layer 5 · level 2 · lenses: perf · keep or derive: DERIVE
@@ -17,7 +17,7 @@ Count the orders per minute. By whose clock? The time an event happened is stamp
 - watermark: the stream's best guess of how far event time has got; a window closes when the watermark passes its end plus the lateness allowance
 - an event later than the allowance is dropped or corrected in a separate step
 
-**Cost.** Waiting for stragglers delays every answer by the allowance: 5 minutes of allowance means results 5 minutes late. A short allowance drops more events. Windows also need memory: 1,000,000 keys × 6 windows × 100 bytes is 600 MB.
+**Cost.** Waiting for stragglers delays every answer by the allowance: 5 minutes of allowance means results 5 minutes late. A short allowance drops more events. Windows also need memory: 1,000,000 keys × 6 windows × 100 bytes is 600 MB with no allowance, 3,600 MB with five minutes.
 
 **Breaks when.** The event time itself is wrong, as with a phone whose clock is an hour out (D03). Or the watermark is read as a promise; it is a guess, and a later straggler always can come.
 

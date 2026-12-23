@@ -1,4 +1,4 @@
-<!-- V7 · 2026-12-22 11:56 CST -->
+<!-- V8 · 2026-12-23 08:03 CST -->
 # B-scatter-gather · Scatter and gather
 
 Layer 4 · level 4 · lenses: perf · keep or derive: DERIVE
@@ -33,7 +33,7 @@ A search over 50 shards has no single store that can answer. The only way is to 
 
 ## On AWS
 
-Pointers only: the block row names no AWS service. Look up how the search or database service you use fans a query out, and what it offers for a time limit and for partial results.
+Pointers only: no AWS service stands for this block. Look up how the search or database service you use fans a query out, and what it offers for a time limit and for partial results.
 
 ## In numbers
 

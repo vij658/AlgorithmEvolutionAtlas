@@ -1,11 +1,11 @@
-<!-- V7 · 2026-12-23 05:29 CST -->
+<!-- V8 · 2026-12-23 08:07 CST -->
 # B-multi-az-service · Service across zones
 
 Layer 6 · level 5 · lenses: rel · keep or derive: KEEP
 
 ## The pressure
 
-A service that lives in one zone is exactly as available as that zone. At 99.9 percent that is about 8.8 hours a year. Two zones fail independently, so the chance both are down at once is 0.001 × 0.001 = one in a million: 99.9999 percent (DR-008). But that holds only if every layer has a copy in each zone. One single-zone database in the middle of the chain turns the whole service back into one zone.
+A service that lives in one zone is exactly as available as that zone. At 99.9 percent that is about 8.8 hours a year. Two zones fail independently, so the chance both are down at once is 0.001 × 0.001 = one in a million: 99.9999 percent if the switch-over is instant (DR-008). But that holds only if every layer has a copy in each zone. One single-zone database in the middle of the chain turns the whole service back into one zone.
 
 ## The block
 
@@ -17,9 +17,9 @@ A service that lives in one zone is exactly as available as that zone. At 99.9 p
 - parallel copies multiply unavailability only if they are independent (Q06); a bad deploy, a shared setting or a shared dependency fails both at once
 - series layers multiply availability (Q05): three layers each in two zones give 0.999999 to the power 3 = 99.9997 percent; the same chain with one layer in a single zone at 0.999 gives 0.999999 squared × 0.999 = 99.8998 percent
 
-**Cost.** About twice the machines and a data store that copies between zones, a transfer that is billed (M06). Each zone must also carry the other's load when it fails, which is B-static-stability.
+**Cost.** About twice the machines and a data store that copies between zones, a billed transfer (M06). Each zone must also carry the other's load (B-static-stability).
 
-**Breaks when.** The copies are not independent, or the survivor cannot carry the load. Two zones each at 60 percent of capacity face 120 percent when one fails, and the service is down anyway, now for a reason that no availability sum showed.
+**Breaks when.** The copies are not independent, the survivor cannot carry the load, or the switch-over is slow (RDS typically 60 to 120 s; six nines allows 31.5 s a year). Two zones each at 60 percent of capacity face 120 percent when one fails.
 
 **Unlocks.** B-static-stability, B-recovery-ladder and B-safe-deploy.
 

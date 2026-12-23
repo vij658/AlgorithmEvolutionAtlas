@@ -1,4 +1,4 @@
-<!-- V8 · 2026-12-22 07:08 CST -->
+<!-- V9 · 2026-12-23 08:07 CST -->
 # B-lease-fencing · Lease and fencing token
 
 Layer 7 · level 5 · lenses: rel · keep or derive: KEEP
@@ -19,7 +19,7 @@ The leader is chosen, then stops for 15 seconds: a long pause in its runtime, a 
 
 **Cost.** One more number on every write, and a store that compares it. The lease length trades speed for calm: failover takes about one lease, 10 s here; a shorter lease means a faster takeover and more false ones.
 
-**Breaks when.** The store cannot check tokens, as with a plain file share or an outside service you do not control. The lease alone is then a hint, because the holder may be wrong about how much of it is left. The other break is a token that can repeat or go backwards, such as one made from a clock (D03).
+**Breaks when.** The store cannot check tokens, as with a plain file share or an outside service you do not control. The lease alone is then a hint: the holder can check it, pause, and write after it has run out. The other break is a token that can repeat or go backwards, such as one made from a clock (D03).
 
 **Unlocks.** Nothing stands on it in the tree yet; any design with a single writer needs it.
 

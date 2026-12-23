@@ -1,4 +1,4 @@
-<!-- V6 · 2026-12-23 00:07 CST -->
+<!-- V7 · 2026-12-23 08:03 CST -->
 # B-block-storage · Block storage on a disk
 
 Layer 1 · level 1 · lenses: perf, rel · keep or derive: KEEP
@@ -15,7 +15,7 @@ A program needs somewhere to keep data that outlives the process and that it can
 - time to read n bytes = access time + n ÷ throughput
 - small reads are paid for in access time, large reads in throughput
 - stored per year = bytes per event × events a day × 365
-- one disk on one machine is one failure domain
+- one disk on one machine is one failure domain (everything that fails together)
 
 **Cost.** With made-up numbers of 1 ms access time and 200 MB a second, reading 4 KB takes about 1.02 ms and reading 1 GB takes about 5,001 ms. Sizing by capacity alone misses this: the same disk is quick at one job and slow at another.
 

@@ -1,4 +1,4 @@
-<!-- V5 · 2026-12-22 20:31 CST -->
+<!-- V6 · 2026-12-23 08:03 CST -->
 # B-secondary-index · Secondary index
 
 Layer 4 · level 4 · lenses: perf · keep or derive: DERIVE
@@ -13,7 +13,7 @@ Orders are spread over stores by order id. Now someone asks for all the orders o
 
 **Rule.**
 - an index is a second partitioning of the same records by another attribute, with its own stores
-- it is usually updated from the base data's change feed, after the base write, so it lags: a read through it can miss a write that has already been acknowledged
+- it is usually updated from the base data's change feed (the list of changes the base store publishes), after the base write, so it lags: a read through it can miss a write that has already been acknowledged
 - every insert or delete now costs 1 + k writes for k indexes: with 3 indexes, 12,000 inserts a second become 48,000 writes a second; an update of an indexed value costs two more for that index, one to remove the old entry and one to write the new
 - reading the base by key remains the way to see your own latest write
 

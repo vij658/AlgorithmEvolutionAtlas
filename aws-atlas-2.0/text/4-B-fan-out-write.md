@@ -1,4 +1,4 @@
-<!-- V6 · 2026-12-22 20:11 CST -->
+<!-- V8 · 2026-12-23 08:08 CST -->
 # B-fan-out-write · Fan-out on write
 
 Layer 4 · level 4 · lenses: perf · keep or derive: KEEP
@@ -15,7 +15,7 @@ A timeline shows the latest posts of the 200 accounts a user follows. Built at r
 - when a post is made, append its id to the list of every follower, a list kept in a store cut by follower (B-hash-partition) and cached (B-cache-aside)
 - a read fetches the one list and the posts it names: one lookup, not 200
 - the work moves to the write: 10,000 posts a second × 200 followers on average = 2,000,000 list writes a second
-- the other way, with the same traffic, is B-fan-out-read; choose by comparing posts × followers with reads × accounts followed
+- the other way, with the same traffic, is B-fan-out-read; choose by comparing posts × followers with reads × accounts followed: here 2,000,000 list writes a second against 20,000,000 lookups a second (100,000 views of 200 accounts), so writing is cheaper
 
 **Cost.** Write amplification, equal to the number of followers, and the storage of all the lists. A user who never returns still gets a list written.
 
@@ -33,7 +33,7 @@ A timeline shows the latest posts of the 200 accounts a user follows. Built at r
 
 ## On AWS
 
-Pointers only: the block row names no AWS service. A key-value store partitioned by follower and an in-memory cache are the usual parts; look up what each offers for appending to a list.
+Pointers only: no AWS service stands for this block. A key-value store partitioned by follower and an in-memory cache are the usual parts; look up what each offers for appending to a list.
 
 ## In numbers
 

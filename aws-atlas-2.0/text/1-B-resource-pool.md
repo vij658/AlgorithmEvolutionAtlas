@@ -1,4 +1,4 @@
-<!-- V5 · 2026-12-22 11:52 CST -->
+<!-- V6 · 2026-12-23 08:03 CST -->
 # B-resource-pool · Pool of reusable resources
 
 Layer 1 · level 3 · lenses: cost, perf · keep or derive: DERIVE
@@ -15,7 +15,7 @@ A service makes 3,000 database queries a second. If each query opens a fresh con
 - items held at once = rate × holding time (Q03): 3,000 a second × 0.02 s = 60 connections
 - size the pool for the peak rate and the slow holding time, then add a margin
 - hand out from a free list or a min-heap of free ids (LC-1845, LC-0379); a returned item goes back on it
-- the count of rooms needed for a list of meetings is the largest number that overlap at one moment (LC-0253)
+- the same count for meeting rooms: the most meetings that overlap at one moment (LC-0253)
 
 **Cost.** Idle items still cost money or memory, and every item has a state that must be reset before the next user gets it. The pool is DERIVE: its size follows from Q03 in one line.
 

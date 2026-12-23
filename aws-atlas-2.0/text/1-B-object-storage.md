@@ -1,4 +1,4 @@
-<!-- V8 · 2026-12-23 00:11 CST -->
+<!-- V9 · 2026-12-23 08:03 CST -->
 # B-object-storage · Object storage
 
 Layer 1 · level 1 · lenses: cost, rel · keep or derive: KEEP
@@ -19,7 +19,7 @@ Photos, logs, backups and exports: a great deal of data, written once, read whol
 
 **Cost.** The bill is for bytes stored, for requests, and for bytes moved out. There is no charge for idle capacity because there is none to pay for.
 
-**Breaks when.** Durability is read as availability. At 10,000,000,000 objects and a loss chance of 10⁻¹¹ per object a year, the expected loss is 0.1 object a year, so one object per ten years. An availability of 99.99 percent still leaves (1 − 0.9999) × 525,600 = 52.6 minutes a year when objects cannot be fetched at all, with nothing lost. The other break: using it as a file system when the app needs appends or renames.
+**Breaks when.** Durability is read as availability. At 10,000,000,000 objects and a loss chance of 10⁻¹¹ per object a year (eleven nines), the expected loss is 0.1 object a year, so one object per ten years. An availability of 99.99 percent still leaves (1 − 0.9999) × 525,600 = 52.6 minutes a year when objects cannot be fetched at all, with nothing lost. The other break: using it as a file system when the app needs appends or renames.
 
 **Unlocks.** Backups, logs and static content all land here. B-backup-restore on layer 6 stands on it; B-edge-cache on layer 3 is where static content from here is served near the reader, though it rests on other blocks.
 

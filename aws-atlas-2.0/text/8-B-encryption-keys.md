@@ -1,4 +1,4 @@
-<!-- V6 · 2026-12-23 04:43 CST -->
+<!-- V7 · 2026-12-23 08:03 CST -->
 # B-encryption-keys · Encryption and key management
 
 Layer 8 · level 2 · lenses: sec · keep or derive: KEEP
@@ -12,7 +12,7 @@ The store holds 10,000,000 objects of 1 MB each: 10 TB. If a disk, a backup or a
 **Picture.** A safe-deposit room. Every box has its own small key. Those small keys hang in a locked cabinet, and the cabinet's key is held by the bank, which writes down every time it is used.
 
 **Rule.**
-- each object is encrypted with its own data key; the data key is stored next to it only in wrapped form, wrapped by a master key
+- each object is encrypted with its own data key; the data key is stored next to it only in wrapped form (encrypted under another key), wrapped by a master key
 - reading needs two permissions: to the data, and to use the master key; both uses are recorded
 - changing the master key re-wraps the data keys: 10,000,000 × 32 bytes = 320 MB, against 10,000,000 × 1 MB = 10 TB to re-encrypt everything
 - passwords and tokens are secrets too: keep them in a store that hands them out by permission and can change them, never in code or in files

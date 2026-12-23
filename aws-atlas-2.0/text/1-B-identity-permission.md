@@ -1,4 +1,4 @@
-<!-- V8 · 2026-12-23 00:18 CST -->
+<!-- V9 · 2026-12-23 08:03 CST -->
 # B-identity-permission · Identity and permission
 
 Layer 1 · level 1 · lenses: sec · keep or derive: KEEP
@@ -15,11 +15,11 @@ Many people and many programs touch one account. One program may read a bucket a
 - every request names a who, an action and a resource
 - allowed = (some statement allows it) AND NOT (any statement denies it)
 - permissions are written as patterns over many actions and resources, not as one line per combination
-- the person or program holding the badge matters as much as the lists
+- a stolen badge gets in as its owner, so who holds it matters
 
 **Cost.** Every extra place that can say yes or no makes the final answer harder to predict. The cost is not speed: it is the time someone spends finding which statement decided.
 
-**Breaks when.** You believe an allow in one place beats a deny in another, or you forget that more than one kind of statement can apply. The count shows why patterns are needed: 50 people × 200 actions × 1,000 resources is 10,000,000 combinations, and nobody reviews ten million lines.
+**Breaks when.** You believe an allow in one place beats a deny in another, or you forget that statements on the person and the resource both apply. The count shows why patterns are needed: 50 people × 200 actions × 1,000 resources is 10,000,000 combinations, and nobody reviews ten million lines.
 
 **Unlocks.** B-least-privilege on layer 8 is the habit of granting no more than the job needs, and B-encryption-keys asks the same question about who may use a key. B-network-boundary on layer 2 adds a second wall, around where traffic may flow; it stands on the same two axioms rather than on this block. The cost and safety reviews on layer 8 start from who is allowed to do what.
 

@@ -1,4 +1,4 @@
-<!-- V4 · 2026-12-22 18:02 CST -->
+<!-- V5 · 2026-12-23 08:03 CST -->
 # B-capacity-floor · Capacity floor
 
 Layer 6 · level 5 · lenses: rel, ops · keep or derive: KEEP
@@ -13,7 +13,7 @@ An operator runs a command to remove a few servers and mistypes one input; the t
 
 **Rule.**
 - every tool that removes capacity checks a floor first and refuses to go below it
-- the floor is sized for peak load with a zone lost: floor = ceil(ceil(peak / per_host) / (2/3)) for three even zones, the hosts needed rounded up first (DR-112 shows two thirds left)
+- the floor is sized for peak load with a zone lost: floor = ceil(ceil(peak / per_host) / (2/3)) for three even zones, the hosts needed rounded up first (DR-112 shows two thirds left; higher than B-autoscaling's floor, which carries only the quietest hour)
 - removal is rate-limited: at most r hosts per interval, whatever the command asks
 - a missing or unreadable floor setting means "refuse", never "use a default"
 - if health checks (B-health-check) suddenly call most hosts unhealthy, suspect the checker and stop removing (D01 says a few fail, not most)

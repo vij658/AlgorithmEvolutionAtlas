@@ -1,11 +1,11 @@
-<!-- V5 · 2026-12-22 16:50 CST -->
+<!-- V6 · 2026-12-23 08:03 CST -->
 # B-alarm · Alarms that page a person
 
 Layer 8 · level 3 · lenses: ops · keep or derive: DERIVE
 
 ## The pressure
 
-With a budget of 43.2 minutes a month, a service can be down for one long outage or for fifty short blips, and the dashboard looks the same until the budget runs out. An alarm that fires on every blip wakes a person 50 times and teaches them to ignore it. An alarm that fires only when the service is dead wakes them after the budget is gone. The question is when a person must act.
+With a 99.9 percent objective (a budget of 43.2 minutes a month), a service can be down for one long outage or for fifty short blips, and the dashboard looks the same until the budget runs out. An alarm that fires on every blip wakes a person 50 times and teaches them to ignore it. An alarm that fires only when the service is dead wakes them after the budget is gone. The question is when a person must act.
 
 ## The block
 
@@ -14,8 +14,8 @@ With a budget of 43.2 minutes a month, a service can be down for one long outage
 **Rule.**
 - burn rate = error ratio now ÷ error ratio the objective allows
 - time to empty the budget = budget period ÷ burn rate
-- with a 99.9 percent objective over 30 days, an error ratio of 0.01 empties the budget in 30 × 0.001 ÷ 0.01 = 3 days, and 0.0144 in about 2.1 days
-- page a person when the burn rate is high enough that the budget would be gone before they could otherwise notice; open a ticket when it is slow but steady
+- with a 99.9 percent objective over 30 days, an error ratio of 0.01 empties the budget in 30 × 0.001 ÷ 0.01 = 3 days, and 0.0144 (a burn rate of 14.4) in about 2.1 days
+- page a person when the burn rate is high enough that the budget would be gone before they could otherwise notice (the Story gives the figures); open a ticket when it is slow but steady
 
 **Cost.** Each alarm that pages is a person woken. Fewer, better alarms cost less than many cheap ones, and a page with no action to take is a bug in the alarm.
 

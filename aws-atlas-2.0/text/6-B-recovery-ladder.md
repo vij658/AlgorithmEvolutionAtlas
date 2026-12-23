@@ -1,4 +1,4 @@
-<!-- V6 · 2026-12-22 18:14 CST -->
+<!-- V7 · 2026-12-23 08:03 CST -->
 # B-recovery-ladder · The recovery ladder
 
 Layer 6 · level 6 · lenses: rel, cost · keep or derive: KEEP
@@ -9,7 +9,7 @@ With the objectives written down, the question is how much to spend. There is no
 
 ## The block
 
-**Picture.** A set of spare tyres. A repair shop's phone number; a spare in the boot; a spare already mounted and flat; a second set of wheels turning with the first.
+**Picture.** One tyre fix per rung: a repair shop's phone number; a spare in the boot; a spare already mounted and flat; a second set of wheels turning with the first.
 
 **Rule.**
 - rung 1, backup and restore: copies of the data elsewhere and nothing running; recovery is a rebuild plus a restore, hours (6.9 hours for 5 TB, B-backup-restore); cost is storage only
@@ -44,4 +44,4 @@ More drills: DR-096.
 
 ## Referee
 
-BkRecoveryLadder checks the pick over 45 target pairs: 30 minutes rules out rung 1; a standby needing 6 minutes misses 5.
+BkRecoveryLadder checks the pick over 45 target pairs: 30 minutes rules out rung 1; a 6 minute standby misses a 5 minute goal.

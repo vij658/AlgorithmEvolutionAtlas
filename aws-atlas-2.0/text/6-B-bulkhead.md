@@ -1,4 +1,4 @@
-<!-- V7 · 2026-12-22 12:10 CST -->
+<!-- V8 · 2026-12-23 08:03 CST -->
 # B-bulkhead · Bulkhead
 
 Layer 6 · level 3 · lenses: rel · keep or derive: DERIVE
@@ -13,11 +13,11 @@ One service has 120 workers and calls three dependencies, A, B and C, at 700 cal
 
 **Rule.**
 - give each dependency its own pool, sized by Q03 (workers = rate × time) with headroom: 40 for each of the three
-- when B's 40 workers are all busy, further calls to B are refused or queued briefly in B's own lane; A's and C's workers are untouched
-- the loss is bounded by the pool: one third of the traffic fails instead of all of it
+- when B's 40 workers are all busy, further calls to B are refused or queued briefly in B's own pool; A's and C's workers are untouched
+- the loss is bounded by the pool: about a third of the traffic fails instead of nearly all of it
 - the walls must hold all the way down: a shared connection limit, memory or thread scheduler is a hole in the wall
 
-**Cost.** Three pools of 40 reserve 120 workers where one shared pool would do with 105 on average, about 14 percent more; at the same refusal rate it is nearer 21 percent, because some capacity sits idle in each pool while the others are full.
+**Cost.** Three pools of 40 reserve 120 workers where one shared pool would do with 105 on average, about 14 percent more; at the same refusal rate (54 a lane, 162 in all, against 134 shared) it is nearer 21 percent, because some capacity sits idle in each pool while the others are full.
 
 **Breaks when.** The pools look separate and share something under them: one database connection pool, one machine, one network card. The wall exists only on the diagram. It also breaks when a request needs A, B and C all together, since then B's slowness holds back every request.
 

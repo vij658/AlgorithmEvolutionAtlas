@@ -1,11 +1,11 @@
-<!-- V9 · 2026-12-22 23:34 CST -->
+<!-- V10 · 2026-12-23 08:03 CST -->
 # B-load-balancer · Load balancer
 
 Layer 2 · level 2 · lenses: perf, rel · keep or derive: KEEP
 
 ## The pressure
 
-One machine takes 1,000 requests a second and the service needs 6,000. Clients know one address, not nine. Something has to stand at that address and spread the requests over the machines behind it. That something is a part in every request's path, so it can fail like any other (Q05), and it needs copies.
+One machine takes 1,000 requests a second and the service needs 6,000. Clients know one address, not a list of machines. Something has to stand at that address and spread the requests over the machines behind it. That something is a part in every request's path, so it can fail like any other (Q05), and it needs copies.
 
 ## The block
 
@@ -14,7 +14,7 @@ One machine takes 1,000 requests a second and the service needs 6,000. Clients k
 **Rule.**
 - one name for many machines; the balancer picks a machine for each request or each connection
 - round robin gives each machine its turn; least outstanding requests gives the next one to the machine with the fewest in progress; a hash of the client keeps one client on one machine (D08)
-- machines needed = ceil(peak ÷ (capacity of one × 0.7)) = ceil(6,000 ÷ 700) = 9, so 667 requests a second each
+- machines needed = ceil(peak ÷ (capacity of one × 0.7)) = ceil(6,000 ÷ 700) = 9, so 667 requests a second each; 0.7 plans each machine at 70 percent busy (Q04)
 - the balancer is several nodes, at least one per zone, behind one name (B-dns), so that it is not a single point
 
 **Cost.** One more hop in every request and a part that must itself be sized. Balancing by connection is cheap and coarse; by request it can look inside, and costs more.

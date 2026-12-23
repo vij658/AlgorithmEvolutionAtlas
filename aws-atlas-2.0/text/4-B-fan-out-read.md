@@ -1,4 +1,4 @@
-<!-- V8 · 2026-12-23 05:29 CST -->
+<!-- V9 · 2026-12-23 08:03 CST -->
 # B-fan-out-read · Fan-out on read
 
 Layer 4 · level 4 · lenses: perf · keep or derive: DERIVE
@@ -33,7 +33,7 @@ The opposite choice: store each post once under its author, and build a reader's
 
 ## On AWS
 
-Pointers only: the block row names no AWS service. F467 is one case, a DynamoDB batch read; look up how the store you use does parallel reads and what it offers to bound the time of a call.
+Pointers only: no AWS service stands for this block. F467 is one case, a DynamoDB batch read; look up how the store you use does parallel reads and what it offers to bound the time of a call.
 
 ## In numbers
 

@@ -1,4 +1,4 @@
-<!-- V7 · 2026-12-23 04:26 CST -->
+<!-- V8 · 2026-12-23 08:03 CST -->
 # B-worker-pool · Worker pool
 
 Layer 1 · level 2 · lenses: perf · keep or derive: DERIVE
@@ -13,9 +13,9 @@ Requests arrive at 2,000 a second and each one holds a worker for 0.2 s. If ever
 
 **Rule.**
 - workers busy on average = arrival rate × time one request holds a worker: 2,000 × 0.2 = 400
-- a margin on top grows as the square root of that average: exactly 400 never settles; 440 workers leave 3 in 100 requests waiting and 460 about 2 in 1,000; for 1 in 100, 400 busy need 449 (12 percent more) and 4,000 need 4,152 (4 percent)
+- a margin on top grows as the square root of that average: exactly 400 never settles; 440 workers (two margins up) leave 3 in 100 requests waiting; for 1 in 100, 400 busy need 449 (12 percent more) and 4,000 need 4,152 (4 percent)
 - the most the pool can take = workers ÷ time per request: 400 ÷ 0.2 = 2,000 a second
-- for one server, mean time in the system = 1 ÷ (μ − λ), so at 90 percent busy it is 10 times the service time and at 99 percent it is 100 times; 440 workers (91 percent busy) wait 0.15 ms on average
+- for one server, mean time in the system = 1 ÷ (service rate − arrival rate), so at 90 percent busy it is 10 times the service time and at 99 percent it is 100 times; a pool of 440 (91 percent busy) waits 0.15 ms on average
 
 **Cost.** Idle workers cost money and too few cost waiting time. Size for the peak, not the average: the last slice of capacity is the most expensive.
 

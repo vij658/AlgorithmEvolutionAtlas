@@ -1,4 +1,4 @@
-<!-- V7 · 2026-12-22 04:49 CST -->
+<!-- V8 · 2026-12-23 08:03 CST -->
 # B-consistent-hashing · Consistent hashing
 
 Layer 4 · level 4 · lenses: perf, rel · keep or derive: KEEP
@@ -14,7 +14,7 @@ With hash mod n, going from 9 stores to 10 changes the home of 90 percent of the
 **Rule.**
 - hash both keys and stores onto a ring of positions; a key belongs to the first store clockwise from it
 - adding the tenth store takes only the keys between it and its neighbour: about 1 ÷ 10, so 1 TB moves instead of 9 TB; removing one hands its keys to the next store along
-- place each store at many points (virtual nodes), say 100, so that load evens out: with one point each, the largest share at 10 stores is about 2.9 times the average; with 100 points the spread falls to roughly 1 ÷ √100 = 10 percent
+- place each store at many points (virtual nodes), say 100, so that load evens out: with one point each, the largest share at 10 stores is about 2.9 times the average (by simulation); with 100 points the spread falls to roughly 1 ÷ √100 = 10 percent
 - a store with twice the capacity gets twice the points
 
 **Cost.** A lookup needs the sorted list of points, and every client must hold the same ring. The ring is data that has to be shared and changed carefully (B-shard-map).
@@ -33,7 +33,7 @@ With hash mod n, going from 9 stores to 10 changes the home of 90 percent of the
 
 ## On AWS
 
-Pointers only: the block row names no AWS service. Look up how the store you use decides where a key goes when machines join or leave.
+Pointers only: no AWS service stands for this block. Look up how the store you use decides where a key goes when machines join or leave.
 
 ## In numbers
 

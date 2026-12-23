@@ -1,4 +1,4 @@
-<!-- V7 · 2026-12-22 07:18 CST -->
+<!-- V8 · 2026-12-23 08:03 CST -->
 # B-cost-levers · Cost levers
 
 Layer 8 · level 2 · lenses: cost, sus · keep or derive: DERIVE
@@ -15,7 +15,7 @@ The bill from B-metered-bill has several lines, and with made-up prices two of t
 - saving = share cut × the line it is cut from
 - 30 percent off compute: 0.3 × 876 = 262.8 dollars; only 10 percent off the data moved out: 0.1 × 13,500 = 1,350 dollars, five times more
 - the five levers: match capacity to the peak (B-sizing), commit for the steady part of the load, move cold data to cheaper storage, send less data out, and delete what nobody uses
-- commit for load that is busy most of the hours: a committed machine pays when the load stays above it for more than (1 − discount) of them, 70 percent at 30 percent off; the floor of 4 is the safe start
+- commit for load that is busy most of the hours: a committed machine pays when the load stays above it for more than (1 − discount) of them, 70 percent at 30 percent off; the floor (4 busy every hour) is the safe start
 
 **Cost.** Each lever buys a saving with flexibility. A commitment cannot be undone; cold storage is slower or dearer to read; a fleet cut to the average fails at the peak.
 

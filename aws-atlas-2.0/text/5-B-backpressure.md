@@ -1,11 +1,11 @@
-<!-- V6 · 2026-12-22 07:57 CST -->
+<!-- V7 · 2026-12-23 08:03 CST -->
 # B-backpressure · Backpressure
 
 Layer 5 · level 2 · lenses: rel · keep or derive: DERIVE
 
 ## The pressure
 
-Producers send 150 a second and the consumers do 100. The line grows by 50 a second. After an hour it holds 180,000 messages: a new one would wait 180,000 ÷ 100 = 1,800 s, half an hour, and the oldest has waited 1,200 s (Q04). Nothing has failed and everything is useless. The line has to be able to say "full", and somebody has to listen.
+Producers send 150 a second and the consumers do 100. The line grows by 50 a second. After an hour it holds 180,000 messages: a new one would wait 180,000 ÷ 100 = 1,800 s, half an hour, and the oldest has waited 1,200 s (Q03). Nothing has failed and everything is useless. The line has to be able to say "full", and somebody has to listen.
 
 ## The block
 
@@ -15,7 +15,7 @@ Producers send 150 a second and the consumers do 100. The line grows by 50 a sec
 - bound the buffer, by length or by age, so that "full" is a visible event and not a slow disaster
 - tell the producer when it is full: refuse with a busy answer, make it wait, or have it slow down
 - let consumers pull work at their own pace, so that the fast side cannot push the slow one over
-- the age of the oldest message is the number to watch: it needs no rates, but here it reads only two thirds of the wait a new message faces
+- the age of the oldest message is the number to watch: it needs no rates, but here it reads only two thirds (100 ÷ 150) of the wait a new message faces
 - a bound of 3,000 messages with 50 a second of surplus fills in 3,000 ÷ 50 = 60 s: the problem shows in a minute instead of in an hour, and no message then waits over 3,000 ÷ 100 = 30 s
 
 **Cost.** The producer is refused and must do something about it: retry with backoff (B-retry-jitter), drop the work, or park it elsewhere. Someone must choose which.

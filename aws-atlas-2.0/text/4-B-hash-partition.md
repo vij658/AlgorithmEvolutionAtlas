@@ -1,4 +1,4 @@
-<!-- V6 · 2026-12-22 08:35 CST -->
+<!-- V7 · 2026-12-23 08:03 CST -->
 # B-hash-partition · Hash partitioning
 
 Layer 4 · level 3 · lenses: perf · keep or derive: KEEP
@@ -13,7 +13,8 @@ One machine holds 2 TB and takes 1,000 writes a second. The business needs 12,00
 
 **Rule.**
 - store = hash of the key, mod n; a good hash puts m keys into n stores almost evenly (D08): one million keys in 100 stores land near 10,000 each
-- capacity grows with n, if the load is spread: plan each store at 70 percent at most (Q04), so for a peak of 12,000 and 1,000 per store you need ceil(12,000 ÷ 700) = 18 stores (DR-019); the spread is only as even as the keys are many: the busiest store takes 1.25 times the mean at 1,000 equally busy keys (835 a second on 18 stores, over the plan) and 1.007 at a million (671)
+- capacity grows with n, if the load is spread: plan each store at 70 percent at most (Q04), so for a peak of 12,000 and 1,000 per store you need ceil(12,000 ÷ 700) = 18 stores (DR-019)
+- the spread is only as even as the keys are many (random keys fill stores unevenly): the busiest store takes 1.25 times the mean at 1,000 equally busy keys (835 a second on 18 stores, over the plan) and 1.007 at a million (671)
 - an operation on one key goes to one store; an operation across keys, such as a join, a transaction or a range scan, now spans stores
 - changing n changes the answer for most keys
 

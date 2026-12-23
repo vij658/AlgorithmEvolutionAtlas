@@ -1,11 +1,11 @@
-<!-- V7 · 2026-12-22 09:02 CST -->
+<!-- V9 · 2026-12-23 08:08 CST -->
 # B-unique-ids · Unique ids
 
 Layer 4 · level 1 · lenses: perf · keep or derive: DERIVE
 
 ## The pressure
 
-Many machines create records at once and every record needs an id. Two machines must never give the same one. A single central counter would settle it, but it is a serial point that every write waits for (Q08) and a part that fails (D01). Asking the clocks to agree on the order is no better, since they do not (D03). Ids that roughly follow time are wanted, so an index fills at the end instead of scattering.
+Many machines create records at once and every record needs an id. Two machines must never give the same one. A single central counter would settle it, but it is a serial point that every write waits for (Q08) and a part that fails (D01). Asking the clocks to agree on the order is no better, since they do not (D03). Ids that roughly follow time are wanted, so an index fills at the end, not scattered.
 
 ## The block
 
@@ -13,11 +13,11 @@ Many machines create records at once and every record needs an id. Two machines 
 
 **Rule.**
 - build a 64-bit id from three parts and a top bit left at 0: 41 bits of time in milliseconds, 10 bits of machine number, 12 bits of count within the millisecond
-- 41 bits of milliseconds last 2 to the power 41 ms, about 69.7 years; 10 bits allow 1,024 machines; 12 bits allow 4,096 ids a millisecond per machine, 4,096,000 a second
-- ids from one machine increase; across machines they sort wrong by at most the gap between two clocks (D03); in an index of a million ids, 100 to a page, 1,024 inserts (a millisecond of ids from 1,024 machines) touch 11 pages in time order, 62 when that gap is 10 ms, about 970 with random ids
+- 41 bits of milliseconds last 2 to the power 41 ms, about 69.7 years; 10 bits allow 1,024 machines; 12 bits allow 4,096 ids a millisecond per machine
+- ids from one machine increase; across machines they sort wrong by at most the gap between two clocks (D03); in an index of a million ids, 100 to a page, 1,024 inserts (a millisecond of ids from 1,024 machines) touch 11 pages in time order, 62 when that gap is 10 ms (6,144 ids to land among), about 970 of 10,000 pages with random ids
 - or use random bits: no order, and each bit given up doubles the chance of a collision; among a trillion ids, 128 bits give about 1.5 in a thousand trillion, 122 (a version 4 UUID, F998) 64 times that
 
-**Cost.** Machine numbers must be handed out so that no two machines share one, a small step of coordination at start (a lease, B-lease-fencing). A clock that steps back must make the generator wait, not repeat.
+**Cost.** Machine numbers must be handed out so no two machines share one, a small step at start (a lease, B-lease-fencing). A clock that steps back must make the generator wait, not repeat.
 
 **Breaks when.** Two machines get the same number, as when an image is cloned. Or the clock goes back and the generator trusts it: each millisecond it shows twice repeats its ids. Or more than 4,096 ids are asked for in one millisecond, and the generator must wait for the next: 10,000 at once take 3 milliseconds, the last waiting 2.
 
@@ -33,7 +33,7 @@ Many machines create records at once and every record needs an id. Two machines 
 
 ## On AWS
 
-Pointers only: the block row names no AWS service. Check whether the store you use hands out its own ids before you build a generator. The X-Ray trace id (F465) has this block's shape: a time part and random bits.
+Pointers only: no AWS service stands for this block. Check whether the store you use hands out its own ids before you build a generator. The X-Ray trace id (F465) has this block's shape: a time part and random bits.
 
 ## In numbers
 

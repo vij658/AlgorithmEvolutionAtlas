@@ -1,4 +1,4 @@
-<!-- V6 · 2026-12-22 19:16 CST -->
+<!-- V7 · 2026-12-23 08:03 CST -->
 # B-dependency-order · Work in dependency order
 
 Layer 5 · level 2 · lenses: ops, rel · keep or derive: KEEP
@@ -15,7 +15,7 @@ A queue (B-queue) hands out work in the order it arrived, but real work has need
 - for each step count the needs not yet finished; put every step with count 0 on the queue
 - when a step finishes, lower the count of each step that needs it; any that reach 0 join the queue (LC-0207, LC-0210)
 - if the queue empties while steps are left, the plan has a cycle: refuse it before anything runs
-- with enough workers the run takes as long as the longest chain: 4 steps × 5 minutes = 20 minutes, not 60
+- with enough workers the run takes as long as the longest chain: if that is 4 steps of 5 minutes, 20 minutes, not 60
 
 **Cost.** Every need must be written down, and a scheduler must keep the counts. A missing arrow does not show until the day a step runs too early.
 

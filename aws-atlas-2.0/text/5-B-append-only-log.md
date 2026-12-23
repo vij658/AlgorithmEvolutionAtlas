@@ -1,4 +1,4 @@
-<!-- V7 · 2026-12-22 18:45 CST -->
+<!-- V8 · 2026-12-23 08:03 CST -->
 # B-append-only-log · Append-only log
 
 Layer 5 · level 1 · lenses: rel, perf · keep or derive: KEEP
@@ -18,7 +18,7 @@ A queue forgets a message once it is taken. That is a problem when billing and s
 - records are kept for a time or a size and then dropped from the front; a reader further behind than that loses records
 - 1,000 records a second of 1 KB each is 1 MB a second, 86.4 GB a day, and 604.8 GB for seven days of retention
 
-**Cost.** Storage for the whole retention, where a queue frees space as it is read. A single log is one serial lane (Q08), so its throughput has a ceiling and big streams are split into several.
+**Cost.** Storage for the whole retention, where a queue frees space as it is read. A single log is one serial lane (one shard or partition, Q08), so its throughput has a ceiling and big streams are split into several.
 
 **Breaks when.** A reader saves its position before it handles the record, and a crash loses the record; or after, and a crash repeats it. Saving after is the safe order, so the consumer must cope with repeats (D07). Order holds inside one lane only, never across lanes.
 

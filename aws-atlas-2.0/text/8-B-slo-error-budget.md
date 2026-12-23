@@ -1,4 +1,4 @@
-<!-- V4 · 2026-12-22 17:28 CST -->
+<!-- V5 · 2026-12-23 08:03 CST -->
 # B-slo-error-budget · Objectives and error budget
 
 Layer 8 · level 2 · lenses: ops, rel · keep or derive: KEEP
@@ -12,12 +12,12 @@ With the three signals in hand there is now a number for how the service is doin
 **Picture.** A monthly allowance. At the start of the month you hold a fixed amount of permitted failure. Bad deploys, outages and slow days all spend from it, and when it is empty the rule is to stop changing things and fix them.
 
 **Rule.**
-- error budget = 1 − objective, as a fraction of time or of requests
+- error budget = 1 − objective, as a fraction of time or of requests; counted in requests, an outage at the busy hour spends it faster than the same outage at night
 - objective 99.95 percent over a year allows (1 − 0.9995) × 365 × 24 × 60 = 262.8 minutes
 - the same objective over 30 days allows (1 − 0.9995) × 43,200 = 21.6 minutes
 - budget left = budget − failure so far; a service that needs every part of a request to be up has the product of their availabilities (Q05), so the objective cannot be better than that product
 
-**Cost.** Every extra nine cuts the budget by 10 and usually costs far more than 10 times as much. An objective set above what the users need is paid for in money and in slow change.
+**Cost.** Every extra nine cuts the budget by 10 and costs more. An objective set above what the users need is paid for in money and in slow change.
 
 **Breaks when.** The objective is measured where it is easy and not where the user is. A service that is up 99.99 percent of the time on its own health check but returns errors to 1 request in 100 has an availability of 99 percent for the users, and the budget is gone while the dashboard stays green.
 

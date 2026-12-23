@@ -1,11 +1,11 @@
-<!-- V6 · 2026-12-22 08:14 CST -->
+<!-- V7 · 2026-12-23 08:03 CST -->
 # B-stampede-guard · Stampede guard
 
 Layer 3 · level 4 · lenses: rel, perf · keep or derive: KEEP
 
 ## The pressure
 
-A hot entry is read 5,000 times a second and takes 200 ms to rebuild. It expires. While one caller rebuilds it, 5,000 × 0.2 = 1,000 more arrive, find nothing, and all start the same costly rebuild (Q03). The store slows under the sudden load (Q04), the rebuilds take longer, more callers pile in, and a small expiry becomes an outage. Take a store that shares its speed equally among running rebuilds and can run 200 at full speed: the first rebuild ends after 2.2 s, not 0.2, by when about 11,000 callers have started one, and the store stays busy with the copies for 11 s in all. At 100 it ends after 164 s; only a store that can run 1,001 keeps to 0.2 s.
+A hot entry is read 5,000 times a second and takes 200 ms to rebuild. It expires. While one caller rebuilds it, 5,000 × 0.2 = 1,000 more arrive, find nothing, and all start the same costly rebuild (Q03). The store slows under the sudden load (Q04), the rebuilds take longer, more callers pile in, and a small expiry becomes an outage.
 
 ## The block
 
@@ -39,7 +39,7 @@ Pointers only: Amazon ElastiCache gives the store for the marker and the values.
 
 DR-119: callers that miss during a rebuild = rate × rebuild time = 5,000 × 0.2 = 1,000, reduced to 1 rebuild with a guard.
 
-proposed: the first rebuild ends at (k × e^((1,001 − k) ÷ k) − 1) ÷ 5,000 s, 2.2 s at k = 200.
+proposed: for a store that shares its speed equally among running rebuilds and can run k at full speed, the first rebuild ends at (k × e^((1,001 − k) ÷ k) − 1) ÷ 5,000 s: 2.2 s at k = 200, by when about 11,000 callers have started one and the store stays busy for 11 s in all; 164 s at k = 100; only k = 1,001 keeps to 0.2 s.
 
 ## Referee
 

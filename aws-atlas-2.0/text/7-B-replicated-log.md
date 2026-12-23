@@ -1,4 +1,4 @@
-<!-- V6 · 2026-12-23 04:26 CST -->
+<!-- V7 · 2026-12-23 08:03 CST -->
 # B-replicated-log · Replicated log by consensus
 
 Layer 7 · level 2 · lenses: rel · keep or derive: KEEP
@@ -14,7 +14,7 @@ Three copies of one database must stay equal. Two clients write at the same mome
 **Rule.**
 - the leader (B-leader-election) puts each command at the next position of its log and sends it to the followers
 - an entry is committed when a majority of the copies have stored it; only then is the client told and the command applied
-- a new leader may be chosen only if it holds every committed entry; two majorities share a member (D05), so in any election at least one voter holds each committed entry
+- a new leader may be chosen only if it holds every committed entry; two majorities share a member (D05), so in any election at least one voter holds each committed entry and refuses any candidate whose log is behind its own
 - with 5 copies a commit needs 3: the leader and its two fastest followers
 
 **Cost.** Every write waits for a round trip to a majority and a disk write on each, and the leader is the one path all writes go through. Extra copies buy tolerance of failure and cost storage and bandwidth.

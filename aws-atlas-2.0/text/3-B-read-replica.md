@@ -1,4 +1,4 @@
-<!-- V7 · 2026-12-22 12:14 CST -->
+<!-- V8 · 2026-12-23 08:03 CST -->
 # B-read-replica · Read replica
 
 Layer 3 · level 3 · lenses: perf, rel · keep or derive: KEEP
@@ -13,7 +13,7 @@ A database takes 10,000 reads and 500 writes a second, and reads are 95 percent 
 
 **Rule.**
 - the primary takes all writes and ships its log; each replica applies the same operations in the same order (D04), so it ends equal, a little later
-- read capacity grows with the copies: three replicas make four machines, so 10,000 reads become 2,500 each; write capacity does not grow
+- read capacity grows with the copies: three replicas make four machines, so 10,000 reads become 2,500 each before writes (every copy also applies them, so 3.5 times one machine, not 4); write capacity does not grow
 - a read from a replica can be old by the lag; a user who writes and reads back at once may not see the write, so send that user to the primary for a short while
 - if the primary waits until a majority of copies hold each change before it answers (D05), a replica chosen from that majority has every acknowledged write when it is promoted
 

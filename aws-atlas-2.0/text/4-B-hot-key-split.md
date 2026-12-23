@@ -1,4 +1,4 @@
-<!-- V8 · 2026-12-22 14:51 CST -->
+<!-- V9 · 2026-12-23 08:03 CST -->
 # B-hot-key-split · Splitting a hot key
 
 Layer 4 · level 4 · lenses: perf · keep or derive: DERIVE
@@ -14,12 +14,12 @@ One counter, a like count or a seats-left count, draws half of all the writes: 1
 **Rule.**
 - split the hot key into k sub-keys, key#0 to key#(k−1), each a key of its own, stored wherever its hash sends it
 - a write goes to one sub-key chosen at random; a read of the whole must read all k and merge them
-- choose k from the load: 10,000 ÷ (1,000 × 0.7) = 14.3, so at least 15, one to a store
+- choose k from the load: 10,000 ÷ (1,000 × 0.7) = 14.3, so at least 15, about one per store
 - split only the keys known to be hot; a list of them is kept and updated from the metrics
 
 **Cost.** Every read of the whole key costs k lookups, 15 times as many, and a write that must be read back at once needs the merge. The hot list needs upkeep.
 
-**Breaks when.** The hot set moves faster than it is detected: a new celebrity every hour. Or the sub-keys collide: hashed into 100 stores, 15 put two in one store 67 times in 100, and that store takes 2 × 666.7 = 1,333 a second against its 1,000. Fifty sub-keys break the 70 percent plan 15 times in 100 (a store over 1,000 1 time in 1,000), at 50 lookups a read. Or an operation must be atomic across the sub-keys, which brings back the cost of B-atomic-commit. When reads are the problem and the value changes rarely, a cache or a copy (B-cache-aside, B-read-replica) is cheaper than a split.
+**Breaks when.** The hot set moves faster than it is detected: a new celebrity every hour. Or the sub-keys collide: hashed into 100 stores, 15 put two in one store 67 times in 100 (a shared-birthday count), and that store takes 2 × 666.7 = 1,333 a second against its 1,000. Fifty sub-keys break the 70 percent plan 15 times in 100 (a store over 1,000 1 time in 1,000), at 50 lookups a read. Or an operation must be atomic across the sub-keys, which brings back the cost of B-atomic-commit. When reads are the problem and the value changes rarely, a cache or a copy (B-cache-aside, B-read-replica) is cheaper than a split.
 
 **Unlocks.** Nothing stands on it in the tree yet.
 
@@ -33,7 +33,7 @@ One counter, a like count or a seats-left count, draws half of all the writes: 1
 
 ## On AWS
 
-Pointers only: the block row names no AWS service. Look up how the store you use reports a hot key or partition, and what it offers before you split by hand.
+Pointers only: no AWS service stands for this block. Look up how the store you use reports a hot key or partition, and what it offers before you split by hand.
 
 ## In numbers
 

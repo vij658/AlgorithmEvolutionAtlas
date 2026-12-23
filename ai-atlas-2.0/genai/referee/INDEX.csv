@@ -1,4 +1,6 @@
-# V2 · 2026-12-23 14:38 CST
+# V4 · 2026-12-23 14:39 CST
 axiom_id,class,checks,status
 A-sequence-factorisation,AxSequenceFactorisation,31492,ok
 A-tokens-are-a-code,AxTokensAreACode,44195,ok
+A-prediction-is-compression,AxPredictionIsCompression,49056,ok
+A-temperature,AxTemperature,61853,ok

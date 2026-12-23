@@ -1,4 +1,4 @@
-<!-- V35 · 2026-12-22 17:52 CST -->
+<!-- V36 · 2026-12-22 18:38 CST -->
 # AGENTS.md: instructions for Duet (AWS Atlas 2.0)
 
 You are the worker. The lead is Claude in chat. The owner, Sankar, reads on a phone and cannot merge, download or upload, so everything you make must be pushed to GitHub and readable there.
@@ -127,8 +127,8 @@ Short rows in plain words, one idea per row, each with its source id. A reader o
 | BR2 | Block referees for the 9 blocks of layer 2 | | referee/Bk*.java, referee/INDEX-blocks.csv, text/2-B-*.md | open |
 | BR3 | Block referees for the 12 other blocks of layer 3 | | referee/Bk*.java, referee/INDEX-blocks.csv, text/3-B-*.md | open |
 | BR4 | Block referees for the 10 other blocks of layer 4 | | referee/Bk*.java, referee/INDEX-blocks.csv, text/4-B-*.md | open |
-| BR5 | Block referees for 6 blocks of layer 5 (append-only-log, backpressure, change-stream, dead-letter, delayed-work, dependency-order) | | referee/Bk*.java, referee/INDEX-blocks.csv, six pages text/5-B-*.md named in its card | open |
-| BR6 | Block referees for the other 6 blocks of layer 5 (ordering-keys, outbox, pub-sub, queue, running-aggregate, time-window) | | referee/Bk*.java, referee/INDEX-blocks.csv, six pages text/5-B-*.md named in its card | open |
+| BR5 | Block referees for 6 blocks of layer 5 (append-only-log, backpressure, change-stream, dead-letter, delayed-work, dependency-order) (CLOSED on 12-22 at 18:39: the lead is writing these itself; never start it) | | referee/Bk*.java, referee/INDEX-blocks.csv, six pages text/5-B-*.md named in its card | done |
+| BR6 | Block referees for the other 6 blocks of layer 5 (ordering-keys, outbox, pub-sub, queue, running-aggregate, time-window) (CLOSED on 12-22 at 18:39: the lead is writing these itself; never start it) | | referee/Bk*.java, referee/INDEX-blocks.csv, six pages text/5-B-*.md named in its card | done |
 | BR7 | Block referees for the 11 other blocks of layer 6 (CLOSED on 12-22 at 17:53: the lead is writing these itself; never start it) | | referee/Bk*.java, referee/INDEX-blocks.csv, text/6-B-*.md | done |
 | BR8 | Block referees for the 9 blocks of layer 7 (CLOSED on 12-22 at 17:43: the lead is writing these itself; never start it) | | referee/Bk*.java, referee/INDEX-blocks.csv, text/7-B-*.md | done |
 | BR9 | Block referees for the 11 blocks of layer 8 (CLOSED on 12-22 at 16:46: the lead is writing these itself; never start it) | | referee/Bk*.java, referee/INDEX-blocks.csv, text/8-B-*.md | done |
@@ -146,6 +146,7 @@ The lead changes the board; you never do. `needs` names jobs that must be `done`
 
 Newest first. Re-read this section as set out under "Checkpoints and messages".
 
+- 2026-12-22 18:39 · to all: BR5 and BR6 are closed (`done`). The lead is writing the nine block referees of layer 5 that have none itself. Never start BR5 or BR6. A referee for a block that is already on `atlas-2-0` is the lead's: write nothing for that block and say so in your Doubts. The open seats are now C4, C5, AD4, V7 to V11, RD1 to RD3 and BR1 to BR4: start every one of them now, all at once, as `LEAD-ORDERS.md` says, and push only your own branch.
 - 2026-12-22 17:53 · to all: BR7 is closed (`done`). Still no seat has pushed anything since the refill at 13:00, so the lead is writing the seven block referees of layer 6 that have none itself. Never start BR7. A referee for a block that is already on `atlas-2-0` is the lead's: write nothing for that block and say so in your Doubts. The open seats are now C4, C5, AD4, V7 to V11, RD1 to RD3 and BR1 to BR6: start every one of them now, all at once, as `LEAD-ORDERS.md` says, and push only your own branch.
 - 2026-12-22 17:43 · to all: BR8 is closed (`done`). Still no seat has pushed anything since the refill at 13:00, so the lead is writing the nine block referees of layer 7 itself. Never start BR8. A referee for a block that is already on `atlas-2-0` is the lead's: write nothing for that block and say so in your Doubts. The owner asked at 17:35 for the unused credit to be burned: start every other open seat now, all at once, as `LEAD-ORDERS.md` says (C4 and C5 first, then the readers, then BR1 to BR7), and push only your own branch.
 - 2026-12-22 16:46 · to all: BR9 is closed (`done`). At 16:41 no seat had pushed anything in the three hours and 41 minutes since the refill, so the lead is writing the block referees of layer 8 itself (the ten blocks of that seat that have none). Never start BR9. A referee for a block that is already on `atlas-2-0` is the lead's: write nothing for that block and say so in your Doubts. The other eight referee seats, BR1 to BR8, stay `open` and start after C4, C5 and the readers, as `LEAD-ORDERS.md` says.

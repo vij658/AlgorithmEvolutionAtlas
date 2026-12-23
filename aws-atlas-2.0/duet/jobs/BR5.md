@@ -1,5 +1,7 @@
-<!-- V1 · 2026-12-22 05:02 CST -->
+<!-- V2 · 2026-12-22 18:38 CST -->
 # Job BR5: block referees for layer 5, first half (6 blocks)
+
+**CLOSED on Tue 2026-12-22 at 18:39: the lead is writing these referees itself. Never start this seat.** The card stays as the lead's own spec.
 
 ALLOW: referee/Bk*.java referee/INDEX-blocks.csv text/5-B-append-only-log.md text/5-B-backpressure.md text/5-B-change-stream.md text/5-B-dead-letter.md text/5-B-delayed-work.md text/5-B-dependency-order.md
 

@@ -1,4 +1,4 @@
-# V19 · 2026-12-23 15:53 CST
+# V20 · 2026-12-23 15:54 CST
 drill_id,title,givens,expr,answer,unit,tolerance,about,note
 DR-A0-001,Parameters of a linear layer from 784 inputs to 10 outputs,n=784;m=10,n*m+m,7850,parameters,0,B-linear-layer,seed row
 DR-A0-002,Multiply-adds of a 64 by 128 times 128 by 32 product,m=64;n=128;p=32,m*n*p,262144,multiply-adds,0,A-matmul-cost,seed row
@@ -333,3 +333,44 @@ DR-P2-110,Fits to try 8 penalties with 5 folds,k=5;s=8,k*s,40,fits,0,B-cross-val
 DR-P2-111,"Trips each fold trains on, 5 folds of 180000",n=180000;k=5,n-n/k,144000,trips,0,B-cross-validation,Training and validation rows pooled; the test rows stay out.
 DR-P2-112,Bytes to hold the training rows as doubles,m=160000;k=31,8*m*k,39680000,bytes,0,B-vectorised-batch,About 40 million bytes: they fit in memory.
 DR-P2-113,Bytes to hold the normal-equation matrix,k=31,8*k*k,7688,bytes,0,B-least-squares,A 31 by 31 matrix of doubles.
+DR-L3a-001,Rows to trust one model within 0.1,models=1;eps=0.1;delta=0.05,ceil(ln(2*models/delta)/(2*eps**2)),185,rows,0,B-sample-complexity,"Error seen within 0.1 of the truth, except 1 time in 20."
+DR-L3a-002,Rows to trust the best of 100 models,models=100;eps=0.1;delta=0.05,ceil(ln(2*models/delta)/(2*eps**2)),415,rows,0,B-sample-complexity,The union bound charges only the logarithm of the count.
+DR-L3a-003,Rows to trust the best of a million models,models=1000000;eps=0.1;delta=0.05,ceil(ln(2*models/delta)/(2*eps**2)),876,rows,0,B-sample-complexity,"A million times the models, under five times the rows."
+DR-L3a-004,Rows enough when the pick makes no mistake,models=100;eps=0.1;delta=0.05,ceil(ln(models/delta)/eps),77,rows,0,B-sample-complexity,"True error at most 0.1, except 1 time in 20."
+DR-L3a-005,Closeness that 50 rows promise for 100 models,models=100;n=50;delta=0.05,sqrt(ln(2*models/delta)/(2*n)),0.2879939172986476,error,1e-9,B-sample-complexity,The contest of the generalisation-gap axiom.
+DR-L3a-006,Rows for every rule on 10 inputs,d=10;eps=0.1;delta=0.05,ceil((2**d*ln(2)+ln(2/delta))/(2*eps**2)),35674,rows,0,B-sample-complexity,More rows than there are different inputs.
+DR-L3a-007,Different inputs of 10 yes-or-no inputs,d=10,2**d,1024,inputs,0,B-sample-complexity,Far fewer than the rows the worst case asks for.
+DR-L3a-008,Surprise of 3 yes among 9 rows,yes=3;n=9,-(yes/n*log2(yes/n)+(1-yes/n)*log2(1-yes/n)),0.9182958340544896,bits,1e-9,B-decision-tree,Before any question.
+DR-L3a-009,Bits removed by asking about x1,yes=3;n=9;m=5,-(yes/n*log2(yes/n)+(1-yes/n)*log2(1-yes/n))+m/n*(yes/m*log2(yes/m)+(1-yes/m)*log2(1-yes/m)),0.3788788371352292,bits,1e-9,B-decision-tree,Is x1 at most 2.5? The 4 rows on that side are all no.
+DR-L3a-010,Bits removed by asking about x2,yes=3;n=9;m=6,-(yes/n*log2(yes/n)+(1-yes/n)*log2(1-yes/n))+m/n*(yes/m*log2(yes/m)+(1-yes/m)*log2(1-yes/m)),0.2516291673878229,bits,1e-9,B-decision-tree,Is x2 at most 2.5? The 3 rows on that side are all no.
+DR-L3a-011,Surprise left where x1 is above 2.5,yes=3;m=5,-(yes/m*log2(yes/m)+(1-yes/m)*log2(1-yes/m)),0.9709505944546686,bits,1e-9,B-decision-tree,The next question removes all of it.
+DR-L3a-012,Bits removed by any first question on XOR,n=4;side=2,-(0.5*log2(0.5)*2)-side/n*-(0.5*log2(0.5)*2)-side/n*-(0.5*log2(0.5)*2),0,bits,0,B-decision-tree,Each side is still half and half.
+DR-L3a-013,Squared error of guessing the mean,y1=2;y2=3;y3=5;y4=6,((y1-(y1+y2+y3+y4)/4)**2+(y2-(y1+y2+y3+y4)/4)**2+(y3-(y1+y2+y3+y4)/4)**2+(y4-(y1+y2+y3+y4)/4)**2)/4,2.5,squared error,1e-12,B-boosting,The first guess of boosting.
+DR-L3a-014,Answer at x = 1 after one shrunk stump,y1=2;y2=3;y3=5;y4=6;r=0.5,(y1+y2+y3+y4)/4+r*((y1+y2)/2-(y1+y2+y3+y4)/4),3.25,predicted value,1e-12,B-boosting,Mean 4 plus half of the leaf value -1.5.
+DR-L3a-015,Squared error after one stump,y1=2;y2=3;y3=5;y4=6;m=4;d=0.75,((y1-(m-d))**2+(y2-(m-d))**2+(y3-(m+d))**2+(y4-(m+d))**2)/4,0.8125,squared error,1e-12,B-boosting,Answers 3.25 on the left and 4.75 on the right.
+DR-L3a-016,Squared error after two stumps,y1=2;y2=3;y3=5;y4=6;a=2.875;b=5.125,((y1-a)**2+(y2-a)**2+(y3-b)**2+(y4-b)**2)/4,0.390625,squared error,1e-12,B-boosting,The second stump makes the same cut.
+DR-L3a-017,Squared error after three stumps,y1=2;y2=3;y3=5;y4=6;a=2.875;b=5.125;r=0.5,((y1-(a-r*0.875))**2+(y2-(a+r*7/24))**2+(y3-(b+r*7/24))**2+(y4-(b+r*7/24))**2)/4,0.19921875,squared error,1e-9,B-boosting,The third stump cuts at 1.5.
+DR-L3a-018,Best squared error of a single stump,y1=2;y2=3;y3=5;y4=6,((y1-(y1+y2)/2)**2+(y2-(y1+y2)/2)**2+(y3-(y3+y4)/2)**2+(y4-(y3+y4)/2)**2)/4,0.25,squared error,1e-12,B-boosting,Two answers cannot fit four values.
+DR-L3a-019,Boosted answer far outside the data,b=5.125;r=0.5,b+r*7/24,5.270833333333333,predicted value,1e-9,B-boosting,The same answer as at x = 4: trees do not extrapolate.
+DR-L3a-020,Chance a resample leaves a row out,n=1000,(1-1/n)**n,0.36769542477096373,probability,1e-9,B-bagging,About 0.37 for any large n.
+DR-L3a-021,Variance of the average of 10 trees,s=1;rho=0.3;b=10,rho*s+(1-rho)*s/b,0.37,variance,1e-9,B-bagging,Correlated trees: the floor is rho times s.
+DR-L3a-022,Variance of the average of 100 trees,s=1;rho=0.3;b=100,rho*s+(1-rho)*s/b,0.307,variance,1e-9,B-bagging,Ten times the trees gains very little now.
+DR-L3a-023,Chance that three independent voters are wrong together,p=0.3,3*p**2*(1-p)+p**3,0.216,probability,1e-9,B-bagging,Two or three must err for the vote to err.
+DR-L3a-024,Squared error on XOR with the product feature,w1=1;w2=1;w3=-2;b=0,(b**2+(w1+b-1)**2+(w2+b-1)**2+(w1+w2+w3+b)**2)/4,0,squared error,0,B-feature-maps,All four points are exact.
+DR-L3a-025,Best straight fit on XOR,c=0.5,(c**2+(c-1)**2+(c-1)**2+c**2)/4,0.25,squared error,1e-12,B-feature-maps,Weights 0 and shift one half.
+DR-L3a-026,Features up to degree 2 of two inputs,d=2,(d+1)*(d+2)/2-1,5,features,0,B-feature-maps,"x1, x2, x1 squared, x1 x2, x2 squared."
+DR-L3a-027,Features up to degree 3 of 100 inputs,d=100,(d+1)*(d+2)*(d+3)/6-1,176850,features,0,B-feature-maps,The count explodes with inputs and degree.
+DR-L3a-028,A straight line asked far beyond its rows,y1=2;y2=3;y3=5;y4=6;x=10,(-1.5*y1-0.5*y2+0.5*y3+1.5*y4)/5*(x-2.5)+(y1+y2+y3+y4)/4,14.5,predicted value,1e-9,B-inductive-bias,Rows at x = 1 to 4; the line goes on.
+DR-L3a-029,The cubic through the same rows at the same place,y1=2;y2=3;y3=5;y4=6;s=9,y1+s*(y2-y1)+s*(s-1)/2*(y3-2*y2+y1)+s*(s-1)*(s-2)/6*(y4-3*y3+3*y2-y1),-121,predicted value,1e-9,B-inductive-bias,s is the distance from the first row.
+DR-L3a-030,Training error of the straight line,y1=2;y2=3;y3=5;y4=6;w=1.4;b=0.5,((y1-w-b)**2+(y2-2*w-b)**2+(y3-3*w-b)**2+(y4-4*w-b)**2)/4,0.05,squared error,1e-9,B-inductive-bias,"Close on every row, though not exact like the other two."
+DR-L3a-031,Tree guesses in a world of single steps,m=8;t=4,(t*(m-t)+(m-t)*(m-t+1)/2)/((m+1)*(m-t)),0.7222222222222222,share right,1e-9,B-inductive-bias,"Labels are 0 up to some place, then 1."
+DR-L3a-032,Right guesses of any learner over all labellings,m=8;t=4,(m-t)*2**m/2,512,right guesses,0,B-inductive-bias,Exactly half of the 1024 guesses.
+DR-L3a-033,Margin of the line x1 + x2 = 3.5,s=4;c=3.5,(s-c)/sqrt(2),0.35355339059327373,distance,1e-9,B-margin-classifier,"Its nearest row is the yes at (2, 2), where x1 + x2 = 4."
+DR-L3a-034,Margin of the line x1 + x2 = 2.5,s=4;c=2.5,(s-c)/sqrt(2),1.0606601717798212,distance,1e-9,B-margin-classifier,Halfway between x1 + x2 = 1 and x1 + x2 = 4.
+DR-L3a-035,Margin as one over the length of w,a=2;b=3,1/sqrt((a/b)**2+(a/b)**2),1.0606601717798212,distance,1e-9,B-margin-classifier,"w = (2/3, 2/3) with b = -5/3."
+DR-L3a-036,Score of the nearest yes,a=2;b=3;c=5;x1=2;x2=2,a/b*x1+a/b*x2-c/b,1,score,1e-9,B-margin-classifier,Exactly 1: the row stands on the edge of the street.
+DR-L3a-037,A degree-2 polynomial kernel,x1=1;x2=2;z1=3;z2=4,(1+x1*z1+x2*z2)**2,144,kernel value,0,B-kernel-trick,One dot product and a square.
+DR-L3a-038,The same value from six features each,x1=1;x2=2;z1=3;z2=4,1+2*x1*z1+2*x2*z2+(x1*z1)**2+2*x1*z1*x2*z2+(x2*z2)**2,144,kernel value,0,B-kernel-trick,"Constant, both inputs, both squares and the cross term."
+DR-L3a-039,"Features up to degree 3 of 100 inputs, constant included",d=100,(d+1)*(d+2)*(d+3)/6,176851,features,0,B-kernel-trick,A kernel reads the 100 inputs instead.
+DR-L3a-040,A radial kernel between two points,x1=1;x2=2;z1=3;z2=4;g=0.5,exp(-g*((x1-z1)**2+(x2-z2)**2)),0.01831563888873418,kernel value,1e-9,B-kernel-trick,Squared distance 8.
+DR-L3a-041,Entries of the kernel table for a million rows,n=1000000,n**2,1000000000000,numbers,0,B-kernel-trick,The table grows with the square of the rows.

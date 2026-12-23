@@ -1,0 +1,7 @@
+# V1 · 2026-12-23 15:47 CST
+# The drills of inductive bias stand on their block.
+PLACE DR-L3a-028 | B-inductive-bias
+PLACE DR-L3a-029 | B-inductive-bias
+PLACE DR-L3a-030 | B-inductive-bias
+PLACE DR-L3a-031 | B-inductive-bias
+PLACE DR-L3a-032 | B-inductive-bias

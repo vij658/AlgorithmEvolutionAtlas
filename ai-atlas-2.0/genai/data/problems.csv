@@ -1,4 +1,4 @@
-# V8 · 2026-12-23 15:50 CST
+# V9 · 2026-12-23 16:01 CST
 problem_id,kind,title,prompt,layer,note
 PR-A0-001,derivation,Why a text probability is a product,Show why the probability of a sequence equals the product of each next-token probability given the earlier ones.,1,seed
 PR-A0-002,build,A bigram model that never says zero,"Count adjacent token pairs in a tiny text, smooth the counts, and print the probability of an unseen pair.",1,seed
@@ -24,3 +24,13 @@ PR-P3-005,build,Three ways to cut one step,"Split a step by batch, inside a laye
 PR-P3-006,case,One batch wrecks the loss,"A run of ten batches meets one poisoned batch. Detect it, roll back, leave it out and show the result equals a run that never saw it.",3,
 PR-P3-007,build,Spend a budget between size and text,Fit a curve on four small runs and choose model size and token count for a fixed number of multiply-adds.,3,
 PR-P3-008,derivation,Why deep stacks start their outputs small,"Find the variance after many residual branches and the scale that keeps it fixed, then apply it to twelve blocks.",3,
+PR-P9-001,build,Tiles before attention,"Cut a 256 pixel colour picture into patches, count what each size of patch costs, and check that cutting loses nothing.",9,
+PR-P9-002,build,Noise it and take it back,"Noise a clean value in two steps, take it back with the true noise, and find the loss the best guess leaves.",9,
+PR-P9-003,build,Why a straight path needs one step,"Move noise to data along straight lines, first for one data point and then for two, and count the steps each needs.",9,
+PR-P9-004,derivation,Twice the passes for a firmer request,Show what the guidance strength does to two noise guesses and count the passes and scores it adds to a generation.,9,
+PR-P9-005,build,Squeeze first and the denoiser shrinks,"Code a 256 pixel picture into a small grid, cut the code into tokens and price the pull toward a standard shape.",9,
+PR-P9-006,build,Find the caption that belongs,"Score matched and swapped picture-caption pairs, pick the closest caption, and show what two equal captions do to the loss.",9,
+PR-P9-007,derivation,Room left for the words,Three pictures share one context window with a question. Count the positions they take and the attention pairs they add.,9,
+PR-P9-008,build,How long is a voice note,"Turn 30 seconds of speech into spectrogram frames and encoder positions, and count the attention the encoder pays.",9,
+PR-P9-009,build,Speak as fast as it plays,"Name chunks of sound by code book ids, rebuild them, and find how fast the speaking model must write ids.",9,
+PR-P9-010,build,Boxes across frames,"Cut a clip into boxes that reach across two frames, check the round trip, and compare full and factored attention.",9,

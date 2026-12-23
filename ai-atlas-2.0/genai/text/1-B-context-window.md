@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 14:49 CST -->
+<!-- V2 · 2026-12-23 14:59 CST -->
 # B-context-window · The window of tokens a model sees
 
 Layer 1 · level 4 · keep or derive: KEEP
@@ -59,4 +59,4 @@ no NumPy or PyTorch name. The size W of a given model is a dated vendor fact and
 
 ## Referee
 
-none: cited
+`BkContextWindow`: every width from 0 past the length against a keep-from-the-end model, plus the page numbers.

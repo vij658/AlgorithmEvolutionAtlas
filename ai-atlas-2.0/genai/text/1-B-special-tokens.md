@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 14:49 CST -->
+<!-- V2 · 2026-12-23 14:59 CST -->
 # B-special-tokens · Marks that no text can spell
 
 Layer 1 · level 4 · keep or derive: KEEP
@@ -73,4 +73,4 @@ no NumPy or PyTorch name.
 
 ## Referee
 
-none: cited
+`BkSpecialTokens`: seeded documents, typed marks included; no text id reaches the end id and splitting at it recovers each document. A name-matching encoder fails.

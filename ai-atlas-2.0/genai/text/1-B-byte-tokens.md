@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 14:49 CST -->
+<!-- V2 · 2026-12-23 14:58 CST -->
 # B-byte-tokens · Bytes as tokens
 
 Layer 1 · level 1 · keep or derive: DERIVE
@@ -70,4 +70,4 @@ public class ByteTokens {
 
 ## Referee
 
-none: cited
+`BkByteTokens`: every Unicode scalar value against UTF-8 written by hand; lone bytes and half pairs behave as the Rule says.

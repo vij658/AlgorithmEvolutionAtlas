@@ -1,4 +1,4 @@
-<!-- V8 · 2026-12-23 14:49 CST -->
+<!-- V9 · 2026-12-23 15:37 CST -->
 # DESIGN-CH2: chapter 2, the architecture ladder
 
 Plan for the second chapter of the AWS Atlas. Written by the lead on 2026-12-22 at the owner's request. Read `DESIGN.md` first: this chapter stands on its axioms, blocks, layers and designs and changes none of them.
@@ -55,6 +55,7 @@ Every figure below is an assumption of the walk, not a fact about AWS, and not a
 | Cache | 90 percent hits once a cache exists |
 | Failures | each machine fails once in 1,000 days and takes about a day to repair, which is the 99.9 percent above (invented); a shard's primary is a machine |
 | Feeds filled on write (from AR-06) | an insert into a feed costs 1 ms; a feed keeps 200 entries of about 40 bytes, 8 KB a reader (invented); a feed load is then a one-row read of 1 ms, and the post itself is still a write of 4 ms |
+| A far user and a lost Region (AR-10 only) | a user 8,000 km from the Region: at least 80 ms there and back (Q02), so a page of four round trips takes at least 320 ms against a target of 200 ms; no share of far users and no failure rate for a whole Region is assumed, and the rung argues from one Region being one failure domain for every user |
 
 From these: a DAU makes 100 × 3 ÷ 86,400 = 0.003472 calls a second at the peak; the application costs 1.000 core-seconds per DAU-day and the database 0.376.
 
@@ -88,6 +89,8 @@ Ten blocks stand off the ladder because the product's growth never forces them: 
 ## 6. The order depends on the assumptions
 
 Move the 99.99 percent target from 500,000 to 150,000 DAU and AR-03 (the availability break) arrives before AR-02's load break. Make photos 20 percent smaller and AR-00 holds longer. The ladder is a dependency order with numeric triggers, not a fixed script. The referee shows one such swap on purpose, so that a reader sees that the order comes from the numbers and is not memorised. Each design in chapter 1 follows its own path through these rungs: a bank climbs availability first, a game climbs load first.
+
+Not every step is forced by the number that the rung before ended on. Four are forced by a number that comes from elsewhere, and the `limit` of each of those rungs gives it: AR-00 to AR-01 by the availability target from 10,000 DAU (a business input of section 4); AR-07 to AR-08 by a failover about once a month across the 33 shards of AR-06, with two leaders at once as the danger, which the tail number of AR-07 does not state; AR-08 to AR-09 by the blast radius of one release, true from the first rung and binding once there are many users and shards; AR-09 to AR-10 by distance and by the loss of a whole Region, inputs that no earlier rung uses. AR-05 to AR-06 has an equal alternative: a second try started early (a hedged call, the tool of AR-07) cuts a slow call from 1 in 100 to 1 in 10,000, so a feed load over the 3 shards of AR-05 is slow 0.03 percent of the time instead of 2.97 percent, and the write path is chosen for what it does to the cost of a feed load, not because the slow tail forces it.
 
 ## 7. The map of types
 

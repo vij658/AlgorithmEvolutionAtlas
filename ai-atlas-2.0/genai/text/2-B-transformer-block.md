@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:17 CST -->
+<!-- V2 · 2026-12-23 15:18 CST -->
 # B-transformer-block · The transformer block
 
 Layer 2 · level 7 · keep or derive: KEEP
@@ -21,7 +21,7 @@ Stacked layers of attention and small networks stop learning when the gradient h
 
 ## Logic, Fact and Story
 
-**Logic** ai/B-residual-connection gives the gradient a path that skips each step, so a step only has to learn a correction. ai/B-layer-norm puts each input at a known scale. Input and output have one shape, so blocks stack to any depth. Normalising inside the branch, as here, leaves the skip path untouched; the 2017 design normalised after the sum.
+**Logic** ai/B-residual-connection gives the gradient a path that skips each step, so a step only has to learn a correction. ai/B-layer-norm puts each input at a known scale. Input and output have one shape, so blocks stack to any depth. Normalising inside the branch, as here, leaves the skip path untouched; the other order normalises after the sum.
 
 **Fact** F-S1-014: Xiong and others argued that normalisation inside the residual branch keeps early gradients well behaved and lets training do without warm-up, as of 2026-12-23. F-A0-001: the 2017 transformer paper built its network on attention alone, as of 2026-12-23.
 

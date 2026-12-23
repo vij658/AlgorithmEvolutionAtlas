@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:17 CST -->
+<!-- V2 · 2026-12-23 15:18 CST -->
 # B-forward-operation-count · Counting the work of one pass
 
 Layer 2 · level 11 · keep or derive: KEEP
@@ -15,7 +15,7 @@ Time and money follow the arithmetic done. The weight count alone misses the att
 
 **Cost.** the count itself; a multiply-add is often counted as two floating operations.
 
-**Breaks when.** n is small against the width, where the pair term is noise, or large against it, where the pair term leads; also when a model is sparse or the head runs for the last position only.
+**Breaks when.** a model is sparse, has grouped heads or runs the head for the last position only, so that a count of the products it makes differs from the formula.
 
 **Unlocks.** B-compute-budget.
 

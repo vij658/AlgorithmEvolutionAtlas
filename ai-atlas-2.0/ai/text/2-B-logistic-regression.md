@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:19 CST -->
+<!-- V2 · 2026-12-23 15:47 CST -->
 # B-logistic-regression · Logistic regression
 
 Layer 2 · level 4 · keep or derive: DERIVE
@@ -94,4 +94,4 @@ PyTorch: `torch.nn.BCEWithLogitsLoss` is the loss; a `torch.nn.Linear` layer wit
 
 ## Referee
 
-none: cited
+`BkLogisticRegression`: the chance against the plain sigmoid and the loss against the softplus, within derived bounds; the slope (p − y)(x, 1) against nudged knobs; the fit never rises and reaches the Newton minimum at the proved rate of gradient descent; XOR stays at ln 2; a perfect split never settles; the worked numbers.

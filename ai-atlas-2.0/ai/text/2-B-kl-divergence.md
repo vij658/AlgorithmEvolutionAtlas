@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:15 CST -->
+<!-- V2 · 2026-12-23 15:40 CST -->
 # B-kl-divergence · Kullback-Leibler divergence
 
 Layer 2 · level 1 · keep or derive: KEEP
@@ -85,4 +85,4 @@ PyTorch: `torch.nn.functional.kl_div`. Check its argument order before use: see 
 
 ## Referee
 
-none: cited
+`BkKlDivergence`: the class against the same sum worked in 80-digit decimals, within a bound derived from the roundings; never below 0, and 0 when q equals p; the value in bits; for chances that are powers of one half, the extra length of a real Huffman code; the two directions differ; zero chances; the worked coin numbers.

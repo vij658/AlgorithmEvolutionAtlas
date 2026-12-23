@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:17 CST -->
+<!-- V2 · 2026-12-23 15:43 CST -->
 # B-cross-entropy · Cross-entropy loss
 
 Layer 2 · level 3 · keep or derive: KEEP
@@ -90,4 +90,4 @@ PyTorch: `torch.nn.CrossEntropyLoss`. Read its documentation for what it expects
 
 ## Referee
 
-none: cited
+`BkCrossEntropy`: the loss against the same sum worked in 80-digit decimals, within a bound derived from the roundings; the slope q − onehot(y) against the model and against nudged scores; one subtraction stays finite where the two-step log fails; H(p, q) equals H(p) plus KL; squared error's weak slope at 0.01; the worked numbers.

@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:14 CST -->
+<!-- V2 · 2026-12-23 15:38 CST -->
 # B-evaluation-metrics · Accuracy, precision, recall and ROC
 
 Layer 2 · level 1 · keep or derive: KEEP
@@ -125,4 +125,4 @@ No NumPy or PyTorch name: in NumPy the four boxes are sums of boolean masks.
 
 ## Referee
 
-none: cited
+`BkEvaluationMetrics`: the four boxes add up; each rate equals its conditional chance worked through the probability rules; accuracy is the share of yeses times recall plus the rest times one minus the false positive rate; the ROC area equals the trapezoid under the swept curve; a simulated error bar; precision 0 / 0; the worked numbers.

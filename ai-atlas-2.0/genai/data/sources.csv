@@ -63,7 +63,7 @@ src-huang-2018,paper,GPipe: Efficient Training of Giant Neural Networks using Pi
 src-shoeybi-2019,paper,Megatron-LM: Training Multi-Billion Parameter Language Models Using Model Parallelism,Shoeybi and others,2019,https://arxiv.org/abs/1909.08053v4,yes,2026-12-23
 src-wei-2021,paper,Finetuned Language Models Are Zero-Shot Learners,Wei and others,2021,https://arxiv.org/abs/2109.01652v1,yes,2026-12-23
 src-brown-2020,paper,Language Models are Few-Shot Learners,Brown and others,2020,https://arxiv.org/abs/2005.14165,yes,2026-12-23
-src-chatml,official,Chat Markup Language (openai-python v0.28.1),OpenAI,,https://raw.githubusercontent.com/openai/openai-python/v0.28.1/chatml.md,yes,2026-12-23
+src-chatml-2023,official,Chat Markup Language (openai-python v0.28.1),OpenAI,,https://raw.githubusercontent.com/openai/openai-python/v0.28.1/chatml.md,yes,2026-12-23
 src-hf-templates,official,Chat Templates,Hugging Face,,https://huggingface.co/blog/chat-templates,yes,2026-12-23
 src-christiano-2017,paper,Deep reinforcement learning from human preferences,Christiano and others,2017,https://arxiv.org/pdf/1706.03741,yes,2026-12-23
 src-eom-bradley-terry,official,Bradley-Terry model,Encyclopedia of Mathematics,,https://encyclopediaofmath.org/wiki/Bradley-Terry_model,yes,2026-12-23

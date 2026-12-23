@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:27 CST -->
+<!-- V2 · 2026-12-23 15:35 CST -->
 # B-brute-force-search · Score every passage
 
 Layer 6 · level 9 · keep or derive: KEEP
@@ -68,4 +68,4 @@ public class BruteForceSearch {
 
 ## Referee
 
-none: cited
+`referee/BkBruteForceSearch.java` picks the best k again by repeated selection on 2000 random integer libraries, ties to the lower id, checks that equal-length vectors give the same order by distance, that a variant breaking ties upward differs, that each vector is scored once, and 768,000,000 multiply-adds.

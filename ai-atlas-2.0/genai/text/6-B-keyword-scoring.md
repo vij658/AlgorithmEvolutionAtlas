@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:26 CST -->
+<!-- V2 · 2026-12-23 15:34 CST -->
 # B-keyword-scoring · Ranking by rare shared words
 
 Layer 6 · level 3 · keep or derive: DERIVE
@@ -81,4 +81,4 @@ No NumPy or PyTorch name. On AWS: see aws/B-inverted-index and aws/B-ranked-inde
 
 ## Referee
 
-none: cited
+`referee/BkKeywordScoring.java` scores 500 random small libraries again through a map from word to passages, checks that repeats and words in every passage change nothing, that surprises add for independent words on eight built passages, that a repeat-counting variant differs, and the numbers 1.504, 0.405 and 0.

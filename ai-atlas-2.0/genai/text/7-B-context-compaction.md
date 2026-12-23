@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 16:05 CST -->
+<!-- V2 · 2026-12-23 16:25 CST -->
 # B-context-compaction · Shrinking a long history
 
 Layer 7 · level 18 · keep or derive: DERIVE
@@ -94,4 +94,4 @@ No NumPy or PyTorch name. On AWS: Amazon Bedrock AgentCore Memory.
 
 ## Referee
 
-none: cited
+`referee/BkContextCompaction.java` builds seeded histories from known steps and checks the summary line, the kept steps word for word, every needed text kept and the error when still too long. A counting model gives the saving exactly, 420000 against 102000, and it is positive only when n(H − H') exceeds H + s.

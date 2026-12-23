@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 16:05 CST -->
+<!-- V2 · 2026-12-23 16:27 CST -->
 # B-delegated-agents · Handing part of a task to another loop
 
 Layer 7 · level 19 · keep or derive: DERIVE
@@ -71,4 +71,4 @@ No NumPy or PyTorch name. On AWS: multi-agent collaboration in Amazon Bedrock Ag
 
 ## Referee
 
-none: cited
+`referee/BkDelegatedAgents.java` counts what parent and parts read call by call and matches the cost formula, sums 470000 and 179200 for the page, and checks that a part starts with only its task, that the parent sees one call and one answer, that depth stops at one, and that a stopped or long-winded part returns an error.

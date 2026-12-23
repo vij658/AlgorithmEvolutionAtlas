@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 16:05 CST -->
+<!-- V2 · 2026-12-23 16:26 CST -->
 # B-external-memory · Notes that outlive the window
 
 Layer 7 · level 19 · keep or derive: DERIVE
@@ -75,4 +75,4 @@ No NumPy or PyTorch name. On AWS: Amazon Bedrock AgentCore Memory, Amazon Dynamo
 
 ## Referee
 
-none: cited
+`referee/BkExternalMemory.java` checks one note per call with the newest result, that every step is saved even when the shrink drops or fails, and that recall ranks by exact fractions, numbers its notes and skips words every note holds. Five 200-character notes add 1000 from a store of any size; shrinking first loses a step.

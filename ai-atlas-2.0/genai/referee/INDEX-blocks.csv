@@ -1,4 +1,4 @@
-# V54 · 2026-12-23 16:23 CST
+# V57 · 2026-12-23 16:27 CST
 block_id,class,checks,status
 B-byte-tokens,BkByteTokens,2709,ok
 B-character-tokens,BkCharacterTokens,250022,ok
@@ -124,3 +124,6 @@ B-clipped-update,BkClippedUpdate,21526,ok
 B-plan-then-act,BkPlanThenAct,8710,ok
 B-check-and-retry,BkCheckAndRetry,511,ok
 B-tool-protocol,BkToolProtocol,24157,ok
+B-context-compaction,BkContextCompaction,26127,ok
+B-external-memory,BkExternalMemory,20942,ok
+B-delegated-agents,BkDelegatedAgents,970,ok

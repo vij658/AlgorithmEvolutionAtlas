@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:38 CST -->
+<!-- V2 · 2026-12-23 16:16 CST -->
 # B-monte-carlo-estimate · Monte Carlo estimation
 
 Layer 5 · level 1 · keep or derive: KEEP
@@ -84,4 +84,4 @@ NumPy: draw with `numpy.random.default_rng(seed)` and average with `numpy.mean`;
 
 ## Referee
 
-none: cited
+`BkMonteCarloEstimate`: the mean and error against the same darts counted exactly with the JDK generator; one seed, one answer; 4000 seeded die estimates are unbiased, spread as σ²/n and report the right error on average, where an error of s/n fails; the spread is the same in 1 to 50 dimensions; the worked 0.0041, 0.0021, 0.7845 and 3.138.

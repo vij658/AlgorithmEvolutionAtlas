@@ -1,4 +1,4 @@
-# V16 · 2026-12-23 15:53 CST
+# V19 · 2026-12-23 16:17 CST
 block_id,class,checks,status
 B-curvature,BkCurvature,55597,ok
 B-finite-differences,BkFiniteDifferences,13275,ok
@@ -29,3 +29,6 @@ B-overfitting-regularisation,BkOverfittingRegularisation,9605,ok
 B-weight-decay,BkWeightDecay,187693,ok
 B-l1-sparsity,BkL1Sparsity,13214986,ok
 B-ridge-regression,BkRidgeRegression,26579,ok
+B-markov-chain,BkMarkovChain,8069,ok
+B-monte-carlo-estimate,BkMonteCarloEstimate,191,ok
+B-discrete-sampling,BkDiscreteSampling,606497,ok

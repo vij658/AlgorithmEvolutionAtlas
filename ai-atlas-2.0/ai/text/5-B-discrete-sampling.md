@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:41 CST -->
+<!-- V2 · 2026-12-23 16:18 CST -->
 # B-discrete-sampling · Sampling from a discrete distribution
 
 Layer 5 · level 3 · keep or derive: DERIVE
@@ -83,4 +83,4 @@ PyTorch: `torch.multinomial(weights, num_samples)`; it takes weights that need n
 
 ## Referee
 
-none: cited
+`BkDiscreteSampling`: the chances of softmax(s / τ) against 60-digit decimals, within a derived bound; every draw lands in its exact segment, with u from the JDK generator; only gaps count; a falling temperature sharpens toward the top score without overflow; 100000 shares match the model draw for draw and the chances within six deviations; the worked 0.6652, 0.8668, 0.5065.

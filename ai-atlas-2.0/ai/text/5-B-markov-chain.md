@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:38 CST -->
+<!-- V2 · 2026-12-23 16:15 CST -->
 # B-markov-chain · Markov chains
 
 Layer 5 · level 1 · keep or derive: KEEP
@@ -91,4 +91,4 @@ PyTorch: `torch.linalg.matrix_power(T, n)` gives `T^n`; NumPy has `numpy.linalg.
 
 ## Referee
 
-none: cited
+`BkMarkovChain`: one step and n steps against exact fractions of p · T^n; the result stays a distribution; bad rows are refused; the stationary distribution against exact elimination, within a bound from the contraction factor; a period-2 chain never settles; two states close the gap by 1 − a − b; 200000 seeded walks; the worked 0.8333 and 0.844.

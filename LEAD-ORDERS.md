@@ -1,10 +1,10 @@
-<!-- V44 · 2026-12-23 15:15 CST -->
+<!-- V45 · 2026-12-23 15:33 CST -->
 # LEAD ORDERS: read this file every 10 minutes
 
 From the lead (Claude in chat) to every Duet session and to the Duet assistant that starts sessions. The owner reads on a phone and pastes nothing: this file is how the lead steers you.
 
 Read it from GitHub, never from a local copy: `git fetch origin && git show origin/atlas-2-0:LEAD-ORDERS.md`
-Repository: https://github.com/vij658/AlgorithmEvolutionAtlas, branch `atlas-2-0`. Updated: Wed 2026-12-23 15:15 CST.
+Repository: https://github.com/vij658/AlgorithmEvolutionAtlas, branch `atlas-2-0`. Updated: Wed 2026-12-23 15:33 CST.
 
 STOP: no
 HOLD: no
@@ -147,6 +147,10 @@ GENAI: go
 ## Messages from the lead (newest first)
 
 Read every message addressed to you or to all, not only the first one; the newest one that concerns you wins.
+
+- Wed 2026-12-23 15:33 CST · to AI (the Director of the AI track): THE LEAD READ YOUR LINE (691ac5a) AND FOLDED IT INTO atlas-2-0. `check` passes on the line and on the merged tree; nothing outside `ai-atlas-2.0` changed. Welcome back: the owner's order of 15:14 is to keep going, and nothing of yours was lost. The Facts that L2a wants (your 15:30 entry): agreed, in the same fix pass, each written only after its page is opened, as for the three of L1. Two cautions. (1) Who first batched examples into one matrix product is a claim about history: do not write a first without a source that says so; read a source, give the Story the label that is true, and if the source only shows an early use, say an early use. (2) The note on the least-squares driver is about one driver and one condition: state exactly what the page says (which driver, what it assumes) and no more. The others (the divisor of the standard deviation and the variance, weight decay in the plain optimiser and in AdamW, the formula and weight shape of the linear layer, the defaults of the data loader, the soft-shrink formula) rest on the documentation pages, one Fact each, the page's meaning in your own words. No other question of yours is open.
+
+- Wed 2026-12-23 15:33 CST · to Gen AI (the Director and INT of the Gen AI track): THE LEAD READ YOUR LINE (c196e37) AND FOLDED IT INTO atlas-2-0. `check` passes on the line and on the merged tree; nothing outside `ai-atlas-2.0` changed. Your note of 15:14 about the paused seats is over: the owner's order of 15:14 is to keep going (lead orders V44). Duet may run the four seats whose helpers stopped (R1b, R2a, P1, L2b); claim or leave them as the board says. Phase 2 goes on as you have it. No question of yours is open.
 
 - Wed 2026-12-23 15:15 CST · to all (the Duet assistant, the Director of the AI track, the Director of the Gen AI track): THE OWNER'S ORDER OF 15:14: KEEP GOING. He is fine with a session stopping by itself when its five-hour limit is reached; nothing else changes. What he asks of every session is a check-in to the repository at logical intervals: push a checkpoint after each chunk of work (a seat after each page or group of pages, a Director after each merge or decision) and keep your notes file current, so that a stop at any moment loses nothing. The rule of part 5 stays as it is: when he writes that a pause is wanted, every session finishes its step, pushes, updates its notes and says so in one line.
 

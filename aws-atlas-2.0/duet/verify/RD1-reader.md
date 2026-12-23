@@ -1,9 +1,9 @@
-<!-- V5 · 2026-12-23 14:28 CST -->
+<!-- V6 · 2026-12-23 14:30 CST -->
 # RD1: a newcomer read of the block pages of layers 1 to 3
 
 A fresh reader (Duet seat RD1) who knows the 24 axiom statements and the earlier pages in the card order, and nothing else. No page was changed. Read on branch atlas-2-0 at a7b87e1. This read was made without first reading the lead's own read of these pages.
 
-Progress: 24 of 34 pages read.
+Progress: 30 of 34 pages read.
 
 ## Verdicts, in reading order
 
@@ -31,6 +31,12 @@ Progress: 24 of 34 pages read.
 3-B-cache-aside | small
 3-B-eviction-ttl | small
 3-B-stampede-guard | small
+3-B-read-replica | small
+3-B-edge-cache | small
+3-B-write-policy | small
+3-B-session-state | small
+3-B-prefix-index | small
+3-B-ranked-index | small
 
 ## Issues
 
@@ -92,7 +98,7 @@ Progress: 24 of 34 pages read.
 | 2-B-quota-throttle | VAGUE | Breaks when | "because a service makes it for you, once per item" | no example is given, so the reader cannot picture which hidden call runs into the limit | Give one example from the page's own Facts or say it is unverified; otherwise drop the sentence. |
 | 2-B-conditional-write | LEAP | Breaks when | "1 − e^(−10 × 0.05) = 39 percent" | the formula assumes buyers arrive at random times (a Poisson stream), which the page does not say, and e is not explained | Add: if buyers arrive at random, the chance that none comes in a window is e to the power minus rate times window, so the chance of a clash is one minus that. |
 | 2-B-conditional-write | TERM | Fact | "If-Match with an ETag lets it through" | ETag, a versioned bucket and a delete marker are new and unexplained | Add: an ETag is a tag S3 gives each stored version of an object, so it plays the role of the version number in the Rule. |
-| 2-B-conditional-write | VAGUE | In numbers | "proposed: chance of a clash = 100 × (1 − exp(…))" | as on earlier pages, proposed is not explained and the sum has no drill number | Turn it into a numbered drill or say it is unchecked. |
+| 2-B-conditional-write | VAGUE | In numbers | "proposed: chance of a clash" | as on earlier pages, proposed is not explained and the sum has no drill number | Turn it into a numbered drill or say it is unchecked. |
 | 3-B-cache-aside | VAGUE | Breaks when | "Of the 10 ways a read's three steps and a write's two" | the three read steps and two write steps are not named, so the reader cannot find the one bad order or the six | Name them once (read miss, read store, fill cache; update store, delete entry) and give the bad order: the read fetches the store, the write updates and deletes, then the read fills. |
 | 3-B-cache-aside | FLOW | Fact | "Queues should be bounded or served newest first" | half of F021 is about queues, which this page never mentions, so the reader looks for a link that is not there | Keep only the second sentence of F021 here (a cold cache can overload the store), or say why the queue rule matters to a cache. |
 | 3-B-eviction-ttl | CLASH | Rule | "an entry is never older than its TTL" | the page's own Fact F434 says DynamoDB removes expired items only within a few days and they can still be read, so a TTL there is no bound | Say the bound holds only where the store removes or hides an entry at its TTL; F434 is a store where it does not, so the reader must filter by time. |
@@ -101,5 +107,21 @@ Progress: 24 of 34 pages read.
 | 3-B-stampede-guard | LEAP | In numbers | "the first rebuild ends at" | nothing before derives this formula, and proposed is unexplained, so the reader cannot follow or check 2.2 s and 164 s | Keep the result in words (the more rebuilds share the store, the longer the first takes), and leave the formula to the Referee or give its steps. |
 | 3-B-stampede-guard | TERM | Breaks when | "rebuild times random with mean 0.2 s, exponential" | an exponential spread of times is not explained, so 8 percent and 1 in 22,000 cannot be checked | Add: with that spread, the share of rebuilds longer than t is e to the power minus t over 0.2; 0.5 s gives e^-2.5, about 8 percent. |
 | 3-B-stampede-guard | TERM | Rule | "the first caller takes a short-lived marker and rebuilds" | the reader is not told what a marker is or how two callers avoid both taking it; On AWS says set-if-absent only as a pointer | Add: the marker is a cache entry written only if absent, a conditional write (B-conditional-write), so only one caller gets it. |
+| 3-B-read-replica | LEAP | Rule | "so 3.5 times one machine, not 4" | the page says writes are 5 percent of the work, which would leave four machines with almost 4 times the read room, so the reader cannot rebuild 3.5 | Show the sum and its assumption (how much of one machine applying the writes takes), or bring the Referee's model up to the Rule. |
+| 3-B-read-replica | TERM | Rule | "has every acknowledged write when it is promoted" | promote and failover are used before they are explained | Add in brackets: promoted, made the new primary when the old one fails (a failover). |
+| 3-B-read-replica | TERM | Fact | "with Multi-Paxos electing a leader" | Multi-Paxos, leader and quorum belong to later layers; the Fact also uses synchronous, which the Rule never contrasts with the replicas' later apply | Say in a few words: a protocol by which the copies agree on one leader; and add to the Rule that replicas apply changes after the fact (asynchronous), unlike a synchronous standby. |
+| 3-B-edge-cache | TERM | Breaks when | "Or the cache key leaves out something that changes the response" | cache key is used without saying what it is or how it is built from the request | Add to the Rule: the location finds a stored response by a key made from parts of the request, at least the address and anything that changes the answer. |
+| 3-B-edge-cache | VAGUE | Referee | "for steady traffic the lifetime fixes the hit ratio" | the Rule takes 95 percent as a given, and nothing says how a lifetime and a request rate give a hit ratio | Add one line: with r requests a second for one object and a lifetime of T seconds, one request in r × T is a miss. |
+| 3-B-write-policy | LEAP | Rule | "end unequal for good in 4 and the same order in 2" | read plainly, keeping the same order still leaves 2 of 6 interleavings unequal, which seems to undo the advice to use one order; the reader cannot tell what fixes it | Say which interleavings the same order leaves wrong and why, or say the same order ends equal after the second writer finishes and only 2 orders show a brief gap. |
+| 3-B-write-policy | VAGUE | Rule | "on a million keys 2,497" | the reader is not told that the 2,500 writes fall on random keys, so the 2,497 cannot be rebuilt | Add: if the writes land on random keys, almost all of 2,500 are on different keys among a million, so a flush saves only about 3. |
+| 3-B-write-policy | LEAP | Rule | "random arrivals pass 2,500 in about 0.7 percent of crashes" | no step shows where 0.7 percent comes from; the line above gives only 2,500 at most and 1,250 on average | Say this figure comes from the Referee's random crashes, or drop it; the two figures above are enough for the argument. |
+| 3-B-session-state | LEAP | Rule | "cuts 20,000 writes a second to 5,000" | with one request every 100 s, a session whose renewal is 300 s old renews on the request at 300 s, which gives 2,000,000 ÷ 300 = 6,667; 5,000 needs a renewal every 400 s | Show the sum and say which request renews (the first one after the 5 minutes have passed), so the reader can rebuild 5,000. |
+| 3-B-session-state | TERM | Breaks when | "A signed token in the cookie needs no store" | a signature and a signed token are not explained, nor why such a token cannot be taken back | Add: the server signs the data so a change is detected; since no store holds it, the server cannot end it early, only wait for its expiry. |
+| 3-B-session-state | VAGUE | On AWS | "they are the keys that can be evicted first" | the consequence, that a full cache signs users out, is left for the reader to work out in the pointers section | Move it to Breaks when in plain words: if the session store fills up under that default, it drops sessions and those users are signed out. |
+| 3-B-prefix-index | FLOW | The pressure | "in a record store (B-record-store) keyed by a hash" | B-record-store already offers an ordered index that answers ranges, so the reader cannot see what this block adds beyond picking that index | Say what is new: a prefix is turned into a range on the ordered index, and a tree of characters is a second way; the ordered index itself is not new. |
+| 3-B-prefix-index | CLASH | Rule | "4 for n = 100,000,000 keys and f = 100" | the pressure has 10,000,000 names, so the Rule's worked number is for another store than the page's own case | Use the page's own n: 10,000,000 names at 100 a page need ⌈3.5⌉ = 4 page reads, the same answer. |
+| 3-B-ranked-index | PICTURE | Picture | "the tenth place is ten rungs down" | with one rung per score, empty rungs and shared scores mean tenth place is not ten rungs down, so the picture hides the count the Rule needs | Make each rung hold the players at that score and count players, not rungs, walking down from the top. |
+| 3-B-ranked-index | LEAP | Breaks when | "50,000 updates a second × 24 steps = 1,200,000 steps a second" | the page never says why 1,200,000 steps a second is too many for one structure; a reader may think one machine does that easily | Say what limits it (each step is a memory or network touch on one serial structure, Q08), or give the rate one structure can take. |
+| 3-B-ranked-index | TERM | Breaks when | "Split it over m shards" | shard is used here first and never explained before | Add in brackets: a shard is one part of the data kept on its own machine. |
 
-counts: ok 0, small 24, big 0, issues 65
+counts: ok 0, small 30, big 0, issues 81

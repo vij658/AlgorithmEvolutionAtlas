@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 21:45 CST -->
+<!-- V2 · 2026-12-23 08:30 CST -->
 # DS-003 · Key-value store
 
 ## The ask
@@ -21,7 +21,7 @@ One server keeps a record store with a hash index: get a key in one step, put a 
 ### Step 1 · Cut the keys into pieces
 
 **Pressure.** 5 TB of data against 2 TB a node, and 250,000 operations a second against 7,000.
-**Block.** B-record-store on each node and B-hash-partition across them: node = hash of the key, mod n. Every client computes the same node without asking anyone, and a billion keys spread almost evenly (D08).
+**Block.** B-record-store on each node and B-hash-partition across them: node = hash of the key, mod n (the remainder after dividing by the number of nodes, n). Every client computes the same node without asking anyone, and a billion keys spread almost evenly (D08).
 **Cost.** A scan of all keys now visits every node. Each node is its own failure point.
 **Next.** The fleet will grow, and mod n punishes growth.
 

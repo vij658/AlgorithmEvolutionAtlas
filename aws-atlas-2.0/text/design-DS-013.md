@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 21:50 CST -->
+<!-- V2 · 2026-12-23 08:30 CST -->
 # DS-013 · Payment processing
 
 ## The ask
@@ -56,7 +56,7 @@ One server takes a payment request, calls the card network, waits for the answer
 ### Step 6 · Keep card numbers sealed
 
 **Pressure.** 60.5 million payments a day; a copy of the table in the wrong hands must not reveal one card number.
-**Block.** B-encryption-keys: the card number is replaced by a token at the edge; the few services that need the number read it from a separate store, encrypted with a data key wrapped by a master key. Reading needs both the data permission and the key permission, and both uses are recorded.
+**Block.** B-encryption-keys: the card number is replaced by a token at the edge; the few services that need the number read it from a separate store, encrypted with a data key that is itself kept encrypted (wrapped) under a master key. Reading needs both the data permission and the key permission, and both uses are recorded.
 **Cost.** Disabling the master key makes every stored card unreadable, so it is guarded like the money itself.
 **Next.** Nothing more of our own: one Region and no refunds in the ask, so no saga and no copies across Regions.
 

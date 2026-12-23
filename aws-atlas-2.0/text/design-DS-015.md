@@ -1,4 +1,4 @@
-<!-- V3 · 2026-12-22 03:51 CST -->
+<!-- V4 · 2026-12-23 08:30 CST -->
 # DS-015 · Metrics and alerting
 
 ## The ask
@@ -42,7 +42,7 @@ Every machine sends its numbers to one server, which appends them to a file per 
 
 ### Step 4 · Keep metrics as metrics
 
-**Pressure.** A developer adds the customer id as a label on a request counter: 1 million customers turn one series into a million, and the store doubles overnight.
+**Pressure.** A developer adds the customer id as a label on a request counter: with 1 million customers, each machine's one series becomes up to a million, so 50,000 machines could make up to 50 billion series, 5,000 times the 10 million the store was sized for.
 **Block.** B-three-signals: a metric's size depends on the number of series and the rate of points, not on traffic; a per-request detail belongs in a log or a trace. The ingest refuses a new series once a service passes its agreed series budget and reports which label caused it.
 **Cost.** Teams have to send per-customer questions to logs, which are slower to query.
 **Next.** The numbers must now wake someone, but only when it matters.

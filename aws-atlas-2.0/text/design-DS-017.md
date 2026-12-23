@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-22 00:27 CST -->
+<!-- V3 · 2026-12-23 08:30 CST -->
 # DS-017 · Job scheduler
 
 ## The ask
@@ -22,7 +22,7 @@ One server keeps a table of jobs and their due times, wakes every second, starts
 
 **Pressure.** A restart must not forget a job, and 5 million timers cannot live in one process's memory.
 **Block.** B-delayed-work: each job is a row with its due time in universal time, stored where it survives a restart. A scheduler loop finds rows due in the next few seconds.
-**Cost.** The loop reads the store every second; the index by due time is the hottest part of the table. Local clock changes are ignored, which is the point: 01:30 on the night clocks go back happens once.
+**Cost.** The loop reads the store every second; the index by due time is the hottest part of the table. Local clock changes are ignored, which is the point: on the night clocks go back, 01:30 on the wall happens twice, but a stored universal time happens once.
 **Next.** The scheduler should find work, not do it.
 
 ### Step 2 · Hand due jobs to a pool
@@ -58,7 +58,7 @@ One server keeps a table of jobs and their due times, wakes every second, starts
 **Pressure.** A nightly report needs four loading jobs done first; started at a fixed time, it runs on half-loaded data whenever a loader is late.
 **Block.** B-dependency-order: each job keeps a count of the jobs it waits on; when one finishes, the count of each job that needs it drops, and at zero the job is put on the queue. A plan with a cycle is refused before anything runs.
 **Cost.** A failed loader leaves the report waiting forever unless an alarm watches jobs stuck above zero. Four steps of 5 minutes in a chain take 20 minutes, however many workers there are.
-**Next.** Nothing more of our own: one Region, no cron expressions across time zones beyond universal time, so no copies across Regions.
+**Next.** Nothing more of our own: the ask names one Region and universal time only, so no copies across Regions and no time-zone rules.
 
 ## The finished picture
 

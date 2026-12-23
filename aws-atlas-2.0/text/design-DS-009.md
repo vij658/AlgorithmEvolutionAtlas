@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 21:47 CST -->
+<!-- V2 · 2026-12-23 08:30 CST -->
 # DS-009 · Video streaming
 
 ## The ask
@@ -23,7 +23,7 @@ One server keeps each video as one file and sends it to whoever asks. For a trai
 
 **Pressure.** 540 TB will not fit on a server, and one big file at one quality stalls a phone.
 **Block.** B-object-storage: each quality level is cut into 4-second chunks, 3,600 ÷ 4 = 900 per level per hour, and each chunk is an object with a key made of video, level and number. A small index file lists them. The player fetches chunks one by one and picks the level that its measured speed can keep up with.
-**Cost.** Millions of small objects instead of thousands of files. A 4-second chunk at 5 Mbit/s is 2.5 MB, so the player must hold a few chunks ahead to ride out a slow moment.
+**Cost.** Millions of small objects instead of thousands of files. A 4-second chunk at 5 Mbit/s is 2.5 MB, so the player must hold a few chunks ahead to ride out a slow moment. The start is quick because the player begins on the lowest level: with an invented 1 Mbit/s, the first chunk is 4 × 1 ÷ 8 = 0.5 MB, which a 5 Mbit/s line fetches in 0.8 s, inside the 2 s start, and then the player climbs.
 **Next.** Every viewer still pulls from the one origin.
 
 ### Step 2 · Copies near the viewers

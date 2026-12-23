@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-23 08:19 CST -->
+<!-- V3 · 2026-12-23 08:30 CST -->
 # DS-022 · Feature flags
 
 ## The ask
@@ -28,7 +28,7 @@ One flag server holds the rules, and every application server asks it over the n
 ### Step 2 · Bound the staleness
 
 **Pressure.** Without a lifetime a copy stays wrong forever; with 2,000 servers renewing in the same second, the service takes 2,000 requests at once.
-**Block.** B-eviction-ttl: the copy lives 30 seconds, the promise to whoever changes a flag, plus a random few seconds per server, so refreshes spread to 2,000 ÷ 30 = 66.7 a second.
+**Block.** B-eviction-ttl: the copy lives at most 30 seconds, the promise to whoever changes a flag, and each server takes off a random few seconds, so refreshes spread to about 2,000 ÷ 30 = 66.7 a second.
 **Cost.** A change takes up to 30 seconds to land. And a naive cache drops an expired entry, which brings the outage question straight back.
 **Next.** Decide what a server does when the renewal fails.
 

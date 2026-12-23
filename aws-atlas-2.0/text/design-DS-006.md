@@ -1,11 +1,11 @@
-<!-- V2 · 2026-12-21 22:13 CST -->
+<!-- V3 · 2026-12-23 08:30 CST -->
 # DS-006 · Notification service
 
 ## The ask
 
 Send email, push and text messages to millions of people without sending any message twice. The figures are invented and each is worked out.
 
-- 3 million notifications an hour on average is 3,000,000 ÷ 3,600 = 833 a second; a campaign brings ten times that, 8,333 a second.
+- 3 million notifications an hour on average is 3,000,000 ÷ 3,600 = 833 a second; a campaign brings ten times that, 8,333 a second, for ten minutes.
 - At the campaign peak, 60 percent are email (5,000 a second), 35 percent push (2,917) and 5 percent text (417).
 - Suppose the text provider takes 100 a second from us. The rest of the 417 must wait.
 - A notification may be late by minutes, never sent twice, never silently dropped.
@@ -43,7 +43,7 @@ One server takes a request, loops over the recipients and calls the email, push 
 
 **Pressure.** A provider has a bad minute and refuses 20 percent of calls. Instant retries from 50 workers add to its trouble.
 **Block.** B-retry-jitter: retry only refusals that may pass, wait 100 ms, then 200, 400, up to 10 s, each wait chosen at random below that bound, and stop after five tries.
-**Cost.** A message can take a minute longer. Retries must be at most a tenth of all calls, or they become the load.
+**Cost.** A message can take a minute longer if each of the five tries waits on a slow answer; the pauses between tries add at most 1.5 s (0.1 + 0.2 + 0.4 + 0.8). Retries must be at most a tenth of all calls, or they become the load.
 **Next.** A retry is exactly how a message gets sent twice.
 
 ### Step 5 · Never twice

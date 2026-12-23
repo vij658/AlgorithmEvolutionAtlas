@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-22 00:27 CST -->
+<!-- V3 · 2026-12-23 08:30 CST -->
 # DS-008 · Search autocomplete
 
 ## The ask
@@ -21,7 +21,7 @@ One server keeps every past search with its count. For each key press it scans f
 ### Step 1 · Answer from a ready list
 
 **Pressure.** A one-letter prefix matches millions of searches, and the answer must come in a few milliseconds.
-**Block.** B-prefix-index: keep the prefixes in sorted order, and store with each one its top-10 list, computed in advance. A key press is one lookup: about ⌈log 300,000,000 ÷ log 100⌉ = 5 page reads to find the prefix, and the list is right there.
+**Block.** B-prefix-index: keep the prefixes in sorted order, and store with each one its top-10 list, computed in advance. A key press is one lookup: about ⌈log 300,000,000 ÷ log 100⌉ = 5 page reads to find the prefix (a page holds about 100 prefixes, so each read narrows the search a hundredfold), and the list is right there.
 **Cost.** Lists are only as fresh as the last rebuild. 60 GB of lists must be rebuilt as tastes change.
 **Next.** The lists need counts, and the counts need a stream of searches.
 

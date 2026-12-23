@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 21:50 CST -->
+<!-- V2 · 2026-12-23 08:30 CST -->
 # DS-012 · Ride matching
 
 ## The ask
@@ -43,7 +43,7 @@ One server keeps a table of drivers and positions. A ride request computes the d
 
 **Pressure.** The chosen driver's phone holds an open connection on one of many servers, and a driver may be in a tunnel.
 **Block.** B-pub-sub: the offer is published to the topic of the connection server holding that driver, which pushes it to the phone. B-timeout: the driver has 10 s to accept; silence counts as no, and the next driver is asked.
-**Cost.** Silence is ambiguous (D02): the driver may have pressed accept just as the time ran out. Their acceptance must then be refused politely.
+**Cost.** Silence is ambiguous (D02): the driver may have pressed accept just as the time ran out. Their acceptance must then be refused politely. A silent first driver costs the whole 10 s, so the 5 s goal holds only when the first driver answers within about 4 s (5 s less about a second, assumed, to search and push); the share of offers that time out is the number to watch.
 **Next.** Two riders can choose the same driver at the same moment.
 
 ### Step 5 · One driver, one rider

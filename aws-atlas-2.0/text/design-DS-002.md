@@ -1,4 +1,4 @@
-<!-- V4 · 2026-12-22 03:51 CST -->
+<!-- V5 · 2026-12-23 08:30 CST -->
 # DS-002 · API rate limiter
 
 ## The ask
@@ -56,7 +56,7 @@ One server keeps a table in memory: caller, tokens, time of the last refill. A r
 
 ### Step 6 · When the store is slow or gone
 
-**Pressure.** Normally 5,000 a second × 0.08 s of work is 400 requests in flight (Q03). If lookups hang for 2 s it is 5,000 × 2 = 10,000, and the servers drown in waiting calls (Q04).
+**Pressure.** Normally 5,000 a second × 0.08 s of work behind each check (an invented figure) is 400 requests in flight (Q03). If lookups hang for 2 s it is 5,000 × 2 = 10,000, and the servers drown in waiting calls (Q04).
 **Block.** B-timeout: the check gets 5 ms, a little above the slow end of normal; after silence we cannot know whether the update ran (D02), which costs at most one token. B-load-shedding: on a timeout use a local bucket at twice the fair share, 60 a minute; near capacity, refuse background callers first, at the front.
 **Cost.** While it lasts the limit is approximate: a caller spread evenly can reach 20 × 60 = 1,200 a minute, twice the agreement.
 **Next.** Nothing more: no queue, since a refused caller is told to come back, and no second Region, since the ask has none.

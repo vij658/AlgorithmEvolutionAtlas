@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 21:54 CST -->
+<!-- V2 · 2026-12-23 08:30 CST -->
 # DS-020 · Online checkout
 
 ## The ask
@@ -7,7 +7,7 @@ Take an order, reserve the stock, charge the card and confirm, with no step left
 
 - 3,000 orders a minute at the peak is 3,000 ÷ 60 = 50 a second.
 - Four services take part: orders, stock, payments and email; each call takes about 200 ms.
-- A whole checkout takes about 2 s, so 50 × 2 = 100 are in progress at once (Q03).
+- A whole checkout takes about 2 s, more than the four calls at 200 ms because of the waits between steps, so 50 × 2 = 100 are in progress at once (Q03).
 - Never charge without reserving, never reserve for ever without charging, never send a confirmation for an order that failed.
 
 proposed: checkouts in progress = 50 × 2 = 100; with each of three calls hanging for a 3 s limit, 50 × 3 × 3 = 450.

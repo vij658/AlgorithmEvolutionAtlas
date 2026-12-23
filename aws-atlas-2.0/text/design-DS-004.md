@@ -1,4 +1,4 @@
-<!-- V3 · 2026-12-22 03:54 CST -->
+<!-- V4 · 2026-12-23 08:30 CST -->
 # DS-004 · News feed
 
 ## The ask
@@ -15,13 +15,13 @@ proposed: feed writes at the peak = 30000000 × 0.1 ÷ 86400 × 3 × 200 = 20833
 
 ## Version 1: one machine
 
-One database holds posts and a table of who follows whom. A feed is a query: the latest posts of everyone I follow, sorted by time. For a club of a thousand people it is ideal. It breaks on reads: someone who follows 300 accounts makes 300 lookups per view, and at 10,417 views a second that is 10,417 × 300 = 3.1 million reads a second on one machine.
+One database holds posts and a table of who follows whom. A feed is a query: the latest posts of everyone I follow, sorted by time. For a club of a thousand people it is ideal. It breaks on reads: someone who follows 200 accounts (the average, since every follow is one follower of someone) makes 200 lookups per view, and at 10,417 views a second that is 10,417 × 200 = 2.1 million reads a second on one machine.
 
 ## Then, one pressure at a time
 
 ### Step 1 · Build the feed when the post is made
 
-**Pressure.** 3.1 million reads a second at the peak, for a page that changes only when someone posts.
+**Pressure.** 2.1 million reads a second at the peak, for a page that changes only when someone posts.
 **Block.** B-fan-out-write: when a post is made, add its id to the feed list of each follower. A view then reads one list and the posts it names. B-cache-aside keeps the lists and the popular posts in memory.
 **Cost.** The work moves to the write: 104 posts a second × 200 followers = 20,833 list writes a second. A deleted post must be removed from every list.
 **Next.** The person posting should not wait for 200 writes.
@@ -68,7 +68,7 @@ When the fan-out workers fall behind, feeds go stale but still open, and the age
 
 ## Alternatives not taken
 
-- Fan-out on read for everyone: no write storm, but 3.1 million reads a second. It wins when views are rare and following lists are short.
+- Fan-out on read for everyone: no write storm, but 2.1 million reads a second. It wins when views are rare and following lists are short.
 - Fan-out on write for everyone, giants included: one rule, but a single post can take minutes to deliver. It wins when no account has more than tens of thousands of followers.
 - Rebuild each feed in a nightly batch: cheap, but a day late. It wins for a digest email.
 
@@ -83,4 +83,4 @@ When the fan-out workers fall behind, feeds go stale but still open, and the age
 
 ## Referee
 
-Q07FanOut checks that a request waiting on n parallel calls is slow far more often than one call, which is why a view should not wait on 300 reads. Q03Little checks that the backlog equals the arrival rate times the wait, which gives the feed delay. D08Hashing checks that one hot key cannot be spread by hashing, which is why the giants get step 5. The node and copy counts are proposed: sums.
+Q07FanOut checks that a request waiting on n parallel calls is slow far more often than one call, which is why a view should not wait on 200 reads. Q03Little checks that the backlog equals the arrival rate times the wait, which gives the feed delay. D08Hashing checks that one hot key cannot be spread by hashing, which is why the giants get step 5. The node and copy counts are proposed: sums.

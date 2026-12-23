@@ -1,4 +1,4 @@
-<!-- V5 · 2026-12-22 03:51 CST -->
+<!-- V6 · 2026-12-23 08:30 CST -->
 # DS-001 · URL shortener
 
 ## The ask
@@ -52,7 +52,7 @@ One server holds a program and a two-column table, code and address. A request f
 **Pressure.** The table is still one node: its loss loses every link, and ten times the links (600 GB) would all have to fit on it.
 **Block.** B-hash-partition: place each row by a hash of its code, which spreads evenly (D08). B-quorum-store: each row has three copies and a write is acknowledged once two have it, so a saved link survives the loss of one copy (F317).
 **Cost.** Listing one owner's links needs a second index. A viral link is one key on one partition; the cache and the edge absorb it.
-**Next.** Nothing more of our own: the managed store supplies the copies and the agreement, and the ask has no click counts and no second Region, so no queues.
+**Next.** Nothing more of our own: the managed store supplies the copies and the agreement, and the ask has no click counts and no second Region, so no queue for counting and no copies across Regions.
 
 ## The finished picture
 
@@ -65,7 +65,7 @@ One server holds a program and a two-column table, code and address. A request f
 | fast from anywhere | B-edge-cache | CloudFront |
 | growth, node loss, no lost link | B-hash-partition, B-quorum-store | DynamoDB, which keeps copies in several zones (F317) |
 
-When a zone fails, the load balancer stops sending to its machines and the rest carry the load. The weak spot is a cold cache: the table must survive the refill.
+When a zone fails, the load balancer stops sending to its machines and the rest carry the load. The weak spot is a cold cache: the table must survive the refill. For a far visitor the 50 ms goal at the 99th percentile holds only if fewer than 1 percent of redirects miss the edge, a hit rate of 99 percent or more; at 90 percent it is missed, so the edge hit rate is the number to raise.
 
 ## Alternatives not taken
 

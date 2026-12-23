@@ -1,4 +1,4 @@
-<!-- V3 · 2026-12-22 03:54 CST -->
+<!-- V4 · 2026-12-23 08:30 CST -->
 # DS-010 · File sync and sharing
 
 ## The ask
@@ -41,7 +41,7 @@ One server keeps every folder on its own disk. Each device uploads a whole file 
 
 ### Step 4 · Tell the other devices
 
-**Pressure.** Asking every minute from 15 million devices is 15,000,000 ÷ 60 = 250,000 requests a second, nearly all answering "nothing new".
+**Pressure.** Asking every minute from 15 million devices (5 million people with three each) is 15,000,000 ÷ 60 = 250,000 requests a second, nearly all answering "nothing new".
 **Block.** B-pub-sub: each folder is a topic; a device online subscribes to the topics of its folders. A change publishes "folder F is at position n", and the device reads the log from its own position.
 **Cost.** A notice can be lost; the device still checks the log when it reconnects, so a lost notice delays a change, never loses it.
 **Next.** Sharing puts other people in the folder.

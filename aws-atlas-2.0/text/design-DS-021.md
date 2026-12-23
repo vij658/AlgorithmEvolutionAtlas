@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 21:54 CST -->
+<!-- V2 · 2026-12-23 08:30 CST -->
 # DS-021 · Log pipeline
 
 ## The ask
@@ -29,7 +29,7 @@ Every server writes to its own files, and people log in to read them with search
 ### Step 2 · Never stall the server
 
 **Pressure.** The ingest log slows down for ten minutes. An agent that buffers without limit eats the server's memory; one that blocks stops the application.
-**Block.** B-backpressure: each agent keeps a bounded buffer, 100 MB on disk; when it is full, the agent drops debug lines first and counts every line it drops, and reports the age of its oldest unsent line.
+**Block.** B-backpressure: each agent keeps a bounded buffer, 100 MB on disk, about 86 minutes of one server's share (5 TB ÷ 3,000 servers ÷ 86,400 = 19 KB a second); when it is full, the agent drops debug lines first and counts every line it drops, and reports the age of its oldest unsent line.
 **Cost.** In a long outage some lines are lost, but on purpose, counted and of the lowest value. The application never waits on its own logging.
 **Next.** Everything that arrives must be kept for a year.
 

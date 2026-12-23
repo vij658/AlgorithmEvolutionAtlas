@@ -1,4 +1,4 @@
-<!-- V3 · 2026-12-22 00:27 CST -->
+<!-- V4 · 2026-12-23 08:30 CST -->
 # DS-019 · Ticket booking
 
 ## The ask
@@ -28,7 +28,7 @@ One server and one table of seats: a buyer picks a seat, the server marks it sol
 ### Step 2 · Refuse what cannot be served
 
 **Pressure.** Bots and refreshes make 20,000 requests a second, twelve times the real crowd, and each join costs a write.
-**Block.** B-load-shedding: cap work at the front; past the cap, answer "busy, try in a few seconds" at once, before any costly step, and refuse repeat joins from a place that already holds a number.
+**Block.** B-load-shedding: cap work at the front; past the cap, answer "busy, try in a few seconds" at once, before any costly step, and refuse repeat joins from a buyer who already holds a place in the line.
 **Cost.** Some honest buyers are refused and must come back, with a random wait, or they return together.
 **Next.** Inside checkout, two buyers want seat 14C.
 

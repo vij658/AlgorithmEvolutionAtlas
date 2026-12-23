@@ -1,0 +1,36 @@
+<!-- V1 · 2026-12-23 14:25 CST -->
+# RD3: a newcomer's read of the block pages of layers 6 to 8
+
+Reader: a programmer who knows arithmetic and web applications, has read the 24 axiom statements once and the Rule bullets of layers 1 to 5, and then reads these pages in the card's order. No page was changed. Quotes are at most 12 words. This is a Duet seat's read, done without first looking at the lead's own read of the same pages.
+
+Verdicts, in reading order (page | verdict):
+
+6-B-timeout | small
+6-B-retry-jitter | small
+6-B-circuit-breaker | small
+6-B-bulkhead | small
+6-B-load-shedding | small
+6-B-multi-az-service | small
+
+| page | kind | where | quote | why a newcomer stops | a fix in your own words (40 words at most) |
+|---|---|---|---|---|---|
+| 6-B-timeout | LEAP | The pressure | "A pool of 200 is stuck in 100 ÷ 2,000" | The 100 here is the spare workers (200 minus the 100 already busy), but the line never says so, and the same number 100 was just used for the busy ones. | Say: 100 workers are already busy, so the other 100 fill at 2,000 a second in 0.05 s. |
+| 6-B-timeout | LEAP | Breaks when | "times out 0.06 percent of calls at half load" | Q04 gives only the mean time in the system. The 0.06 and 22 percent need the whole spread of times (exponential for one server), which nothing before has said. | Add one clause: for one server with random arrivals the time in the system is spread exponentially around that mean, so the share over the limit is e to the minus limit over mean. |
+| 6-B-timeout | FLOW | Breaks when | "shorter than the sum of its callee's tries" | Tries (retries) are the next page's subject; here the reader has not met a callee that retries, so the second failure has nothing to stand on yet. | Say "if the callee retries its own calls (B-retry-jitter)", or move this sentence to B-retry-jitter's Breaks when. |
+| 6-B-retry-jitter | LEAP | The pressure | "and 2 when half do" | 27 follows from 3 × 3 × 3, but nothing shows how half failing gives 2. A reader who multiplies 1.75 tries per layer gets 5.4, not 2. | Show it: the bottom layer makes 1 + 0.5 + 0.25 = 1.75 tries; its call then fails only 1 time in 8, so the layers above add little: about 2 in all. |
+| 6-B-retry-jitter | VAGUE | Referee | "25,500 calls over 433 s with backoff alone" | The reader cannot tell what the 25,500 and 3,400 count (all tries until every caller is served?) or why one run lasts 433 s and the other 1.5 s, so the comparison does not land. | Name the measure: "every caller served after 25,500 tries and 433 s with backoff alone; after about 3,400 tries and 1.5 s with jitter". |
+| 6-B-retry-jitter | TERM | Cost | "A retry budget adds state" | The Rule speaks of capping the share of calls that may be retries; the name retry budget first appears in Cost and is used again in Breaks when without being tied to that bullet. | Name it in the Rule: "cap the share of calls that may be retries, the retry budget (say 10 percent)". |
+| 6-B-circuit-breaker | MATCH | Breaks when | "every breaker in a large fleet closes at the same moment" | By the Rule, trial calls are sent when a breaker goes half-open after its cooldown, not when it closes, so the failure as worded does not fit the three states just taught. | Say "every breaker in a large fleet goes half-open at the same moment and sends its trial calls together". |
+| 6-B-circuit-breaker | VAGUE | Referee | "the failure share reaches half 5.5 s in" | The reader cannot see where 5.5 s comes from: the Rule's window is 10 s and the timeout 1 s, and no step joins them. | One clause: why half of the calls in the last 10 s have failed only after 5.5 s (failures are counted only once each 1 s timeout runs out). |
+| 6-B-circuit-breaker | FLOW | Referee | "D01Failures weights every failure pattern of small fleets" | This check is about how many machines of a fleet fail, which nothing on the page uses; the reader looks for the link to the breaker and finds none. | Drop the D01Failures sentence here, or say which line of the page it supports. |
+| 6-B-bulkhead | CLASH | Rule | "40 for each of the three" | The Rule calls 40 per pool sized with headroom, but the Referee says three pools of 40 refuse 5.4 percent of calls in a normal hour, and that refusing under 1 in 1,000 needs 54. The reader took 40 as safe. | Size the example at 54 a pool, or say plainly that 40 is thin and refuses about 1 call in 20 even on a good day. |
+| 6-B-bulkhead | LEAP | Cost | "at the same refusal rate (54 a lane, 162 in all" | Which refusal rate is meant (under 1 in 1,000) appears only in the Referee, and why random demand needs spare room in each pool is not said here. | Name the target in the Cost line: "to refuse under 1 call in 1,000, each pool needs 54 because demand swings around its average". |
+| 6-B-bulkhead | VAGUE | The pressure | "the shared pool fills with them within a moment" | The page gives every number needed but not this one: at 5 s a call, B alone would want 700 × 5 = 3,500 workers, and the 15 spare go in about 0.02 s. | Add the figure: B now wants 3,500 workers, so the 15 spare are gone in about 0.02 s. |
+| 6-B-bulkhead | FLOW | Referee | "D01Failures weights every failure pattern of small fleets" | As on B-circuit-breaker, this check has no line on the page to support, so the reader cannot place it. | Drop it here or name the line it checks. |
+| 6-B-load-shedding | LEAP | The pressure | "every answer after about 4 s is too late" | A new request waits backlog ÷ 100 s, so the wait passes 1 s when 100 are queued, at about 3.3 s. The reader computes 3.3, not 4, and doubts the arithmetic. | Say "after about 3.3 s (100 queued)" or show that the 4 s includes something else. |
+| 6-B-load-shedding | VAGUE | Rule | "about 1 answer in 100 takes over 0.3 s" | The reader has no way to get this figure: it needs the spread of times with random service, which no earlier page or axiom gives. The same holds for "a limit of 2 refuses 30 percent". | Say that both figures come from the closed form the Referee uses, or give the formula for the share refused by a queue with room for K. |
+| 6-B-load-shedding | TERM | Logic | "Past the knee of the curve" | The knee is never named before; the reader has seen Q04's wait growing but not a word for where it turns steep. | Say "past the point where the wait starts to climb fast (about 80 to 90 percent busy, Q04)". |
+| 6-B-multi-az-service | CLASH | The pressure | "Two zones fail independently, so the chance both" | The pressure states independence as a fact, while the Rule's third bullet and the Logic say independence must be built and is the whole claim. The opening teaches the very assumption the page later warns against. | Say "If two zones fail independently, the chance…", and keep the warning for the Rule. |
+| 6-B-multi-az-service | LEAP | Rule | "put a copy of every layer in at least two zones" | A stateless machine is copied by starting another; a data store is copied only by shipping every write to the other zone. The Rule lists them together, and how the store copy stays current appears only in Fact F733. | Add to the Rule: the data store's copy must receive every write (synchronously, so a switch loses nothing), unlike the machines. |
+
+counts: ok 0, small 6, big 0, issues 18

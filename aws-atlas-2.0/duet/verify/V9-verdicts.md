@@ -1,4 +1,4 @@
-<!-- V6 · 2026-12-23 14:21 CST -->
+<!-- V7 · 2026-12-23 14:21 CST -->
 # V9: second reader for the lead's own facts F462 to F499
 
 Each source page was read through the fetch tool (mostly its stored copy). No Fact row was changed. Rows are in id order. This read was made without opening the lead's own re-read of these rows.
@@ -41,5 +41,7 @@ Each source page was read through the fetch tool (mostly its stored copy). No Fa
 | F495 | ok | nothing | The 2010 post says read-heavy web workloads can overload one database, replicas apply changes asynchronously and can lag, strict read-after-write reads go to the main instance with the choice made per query, and a source could have up to five replicas. |
 | F496 | ok | nothing | MySQL 5.1.50 or later, billed like standard instances, scaled independently of the source, a complement to Multi-AZ (synchronous, automatic failover) and not a replacement, and business reporting kept off production. |
 | F497 | ok | nothing | The paper says to always deploy with infrastructure as code such as CloudFormation or the CDK, and that without it restoring in the recovery Region can be complex, lengthen recovery and possibly pass the RTO. It says this in its backup and restore section. |
+| F498 | ok | nothing | Read in the paper's PDF: provisioned throughput split evenly over partitions with a per-partition cap, the example of a 1,000 WCU cap and a 3,200 WCU table in four partitions of 800, hot parts left weaker after a split, throttling despite enough total throughput, and over-provisioning. |
+| F499 | ok | nothing | Split for consumption once traffic passes a threshold, the split key taken from the observed key spread rather than the middle, splits usually done in minutes, and no split for a single hot item or a sequentially read key range, both of which DynamoDB detects. |
 
-counts: ok 35, weak 1, wrong 0, unread 0
+counts: ok 37, weak 1, wrong 0, unread 0

@@ -1,4 +1,4 @@
-# V29 · 2026-12-23 16:00 CST
+# V30 · 2026-12-23 16:10 CST
 drill_id,title,givens,expr,answer,unit,tolerance,about,note
 DR-A0-001,Memory for a set of weights,params=7000000000;bytes=2,params*bytes,14000000000,bytes,1e-9,A-bytes-from-bits,seed
 DR-A0-002,Requests in flight,rate=20;seconds=3,rate*seconds,60,requests,1e-9,A-littles-law,seed
@@ -318,3 +318,53 @@ DR-L8a-012,Noise gained by picking the best of four prompts,k=4,1-2*(1/2)**k,0.8
 DR-L8a-013,"All three tries succeed, from 7 of 10",c=7;t=10,c/t*(c-1)/(t-1)*(c-2)/(t-2),0.2916666666666667,probability,1e-9,B-trajectory-evaluation,drawn without replacement
 DR-L8a-014,Low end of the gain for 12 gained and 4 lost,d=0.04;se=0.0198486737402334;z=1.96,d-z*se,0.001096599469142536,ratio,1e-9,B-release-gate,ships at margin 0
 DR-L8a-015,Low end of the gain for 3 gained and 9 lost,d=-0.03;se=0.01723325055301858;z=1.96,d-z*se,-0.06377717108391642,ratio,1e-9,B-release-gate,blocked at margin 0.02
+DR-P9-001,Patches in a 256 pixel square picture,h=256;w=256;p=16,(h/p)*(w/p),256,patches,1e-9,B-image-patches,sizes chosen for the problem
+DR-P9-002,Numbers in one colour patch,p=16;c=3,p*p*c,768,numbers,1e-9,B-image-patches,three colour channels
+DR-P9-003,Weights of the patch map,p=16;c=3;d=768,d*p*p*c+d,590592,weights,1e-9,B-image-patches,the same for any picture size
+DR-P9-004,Scored pairs per head at patch side 16,s=256;p=16,((s/p)**2)**2,65536,pairs,1e-9,B-patch-transformer,one head in one layer
+DR-P9-005,Scored pairs per head at patch side 32,s=256;p=32,((s/p)**2)**2,4096,pairs,1e-9,B-patch-transformer,one head in one layer
+DR-P9-006,Multiply-adds of one block over 256 patches,n=256;d=768;f=3072,4*n*d*d+2*n*n*d+2*n*d*f,1912602624,multiply-adds,1e-9,B-patch-transformer,cost line of the block page
+DR-P9-007,Share of clean variance after two equal steps,b1=0.1;b2=0.1,(1-b1)*(1-b2),0.81,share,1e-9,B-forward-noising,computed by ForwardNoising.keep
+DR-P9-008,A clean 2 after the two-step jump,x0=2;e=-1;k=0.81,sqrt(k)*x0+sqrt(1-k)*e,1.3641101056459328,units,1e-9,B-forward-noising,one fixed noise draw
+DR-P9-009,The clean value when the true noise is known,x0=2;e=-1;k=0.81,(sqrt(k)*x0+sqrt(1-k)*e-sqrt(1-k)*e)/sqrt(k),2,units,1e-9,B-reverse-sampling,the estimate inside one sampling step
+DR-P9-010,Loss left by the best noise guess at share 0.81,s=2;k=0.81,1-(1-k)/(k*s*s+1-k),0.9446064139941691,squared units,1e-9,B-denoising-objective,data normal with spread 2
+DR-P9-011,Velocity toward a single data point,d=3;n=1,d-n,2,units per unit time,1e-9,B-flow-matching,the same at every time
+DR-P9-012,One straight step toward a single point,d=3;n=1,n+(d-n),3,units,1e-9,B-flow-matching,one Euler step of size 1
+DR-P9-013,Landing point of one step between two points,a=-2;b=2;x=0.5,x+((a+b)/2-x),0,units,1e-9,B-flow-matching,the mean of the data
+DR-P9-014,Model passes for guided sampling,steps=50;passes=2,steps*passes,100,passes,1e-9,B-guidance-strength,one pass with the request and one without
+DR-P9-015,Guided guess at strength 4,u=0.2;c=0.5;g=4,u+g*(c-u),1.4,units,1e-9,B-guidance-strength,same two guesses as the block page
+DR-P9-016,The same guess written as a weighted blend,u=0.2;c=0.5;g=4,(1-g)*u+g*c,1.4,units,1e-9,B-guidance-strength,weight 1-g on the guess without the request
+DR-P9-017,Cross attention scores with guidance,cells=4096;words=20;steps=50;passes=2,cells*words*steps*passes,8192000,scores,1e-9,B-text-conditioning,blank request padded to the same 20 positions
+DR-P9-018,Numbers in the code of a 256 pixel picture,h=256;w=256;k=8;m=4,(h/k)*(w/k)*m,4096,numbers,1e-9,B-latent-autoencoder,"tile side 8, four numbers per tile"
+DR-P9-019,How many times the code is smaller,k=8;c=3;m=4,k*k*c/m,48,times,1e-9,B-latent-diffusion,does not depend on the picture size
+DR-P9-020,Tokens of the denoiser at patch side 2,s=32;p=2,(s/p)**2,256,tokens,1e-9,B-diffusion-transformer,code of 32 by 32 cells
+DR-P9-021,Numbers in one token of the code,p=2;m=4,p*p*m,16,numbers,1e-9,B-diffusion-transformer,four code numbers per cell
+DR-P9-022,KL of a code whose means are all one half,n=4096;m=0.5;v=1,n*0.5*(m*m+v-1-ln(v)),512,nats,1e-9,B-variational-latent,every variance at 1
+DR-P9-023,Loss of two well matched pairs,tau=0.1,ln(1+exp(-1/tau)),0.00004539889921682063,nats,1e-9,B-image-text-contrast,similarity 1 for a true pair and 0 otherwise
+DR-P9-024,Loss of the same two pairs swapped,tau=0.1,ln(1+exp(1/tau)),10.000045398899218,nats,1e-9,B-image-text-contrast,each picture closest to the wrong caption
+DR-P9-025,Floor of the loss when two captions are the same,pairs=2,ln(pairs),0.6931471805599453,nats,1e-9,B-image-text-contrast,holds at any temperature
+DR-P9-026,Positions taken by three pictures,pics=3;side=336;patch=14,pics*(side/patch)**2,1728,positions,1e-9,B-images-in-language-models,576 each
+DR-P9-027,Words left in a window of 4096,window=4096;pics=3;side=336;patch=14,window-pics*(side/patch)**2,2368,positions,1e-9,B-images-in-language-models,an assumed window
+DR-P9-028,Attention pairs for one picture and 100 words,n=576;t=100,(n+t)*(n+t+1)/2,228826,pairs,1e-9,B-images-in-language-models,"one head in one layer, with the mask"
+DR-P9-029,Attention pairs for the 100 words alone,t=100,t*(t+1)/2,5050,pairs,1e-9,B-images-in-language-models,one head in one layer
+DR-P9-030,Positions per picture after merging squares of four,side=336;patch=14;merge=2,(side/patch/merge)**2,144,positions,1e-9,B-images-in-language-models,neighbouring patch vectors joined in twos each way
+DR-P9-031,Frames in a 30 second voice note,secs=30;rate=16000;n=400;hop=160,1+floor((secs*rate-n)/hop),2998,frames,1e-9,B-audio-spectrogram,computed by AudioSpectrogram
+DR-P9-032,Numbers in its spectrogram,frames=2998;n=400,frames*(n/2+1),602598,numbers,1e-9,B-audio-spectrogram,more than the 480000 samples
+DR-P9-033,Spacing of the frequency columns,rate=16000;n=400,rate/n,40,cycles per second,1e-9,B-audio-spectrogram,column k stands for k times this
+DR-P9-034,Encoder positions after stacking in twos,frames=2998;stack=2,floor(frames/stack),1499,positions,1e-9,B-speech-to-text,computed by SpeechToText.frames
+DR-P9-035,Encoder pairs per head for the note,m=1499,m*m,2247001,pairs,1e-9,B-speech-to-text,no mask in the encoder
+DR-P9-036,Ids a second with eight books,rate=24000;hop=320;books=8,rate/hop*books,600,ids per second,1e-9,B-text-to-speech,what the model must keep up with
+DR-P9-037,Ids a second with four books,rate=24000;hop=320;books=4,rate/hop*books,300,ids per second,1e-9,B-text-to-speech,half the books
+DR-P9-038,Time a call may take with eight books,ids=600,1000/ids,1.6666666666666667,milliseconds,1e-9,B-text-to-speech,to speak as fast as it plays
+DR-P9-039,Bits a second with four books,rate=24000;hop=320;books=4;bits=10,rate/hop*books*bits,3000,bits per second,1e-9,B-audio-codec-tokens,1024 rows a book
+DR-P9-040,Miss of a chunk the books cannot name,a=6;b=6;x=4;y=4,(a-x)**2+(b-y)**2,8,squared units,1e-9,B-audio-codec-tokens,the toy books of the problem
+DR-P9-041,Numbers in one box of video,pt=2;p=16;c=3,pt*p*p*c,1536,numbers,1e-9,B-video-patches,two frames deep
+DR-P9-042,Pairs in the factored attention of the clip,n=2048;space=256;time=8,n*(space+time),540672,pairs,1e-9,B-video-patches,"within frames, then along time"
+DR-P9-043,How many times fewer pairs when factored,full=4194304;split=540672,full/split,7.757575757575758,times,1e-9,B-video-patches,"16 frames, from DR-L9b-007"
+DR-P9-044,Full pairs for a clip of 32 frames,frames=32;pt=2;side=256;p=16,(frames/pt*(side/p)**2)**2,16777216,pairs,1e-9,B-video-patches,four times the 16 frame clip
+DR-P9-045,Factored pairs for a clip of 32 frames,frames=32;pt=2;side=256;p=16,(frames/pt*(side/p)**2)*((side/p)**2+frames/pt),1114112,pairs,1e-9,B-video-patches,about twice the 16 frame clip
+DR-P9-046,Frames in a five second spoken request,secs=5;rate=16000;n=400;hop=160,1+floor((secs*rate-n)/hop),498,frames,1e-9,B-audio-spectrogram,the design of this layer
+DR-P9-047,Passes for four guided candidates,cands=4;steps=50;passes=2,cands*steps*passes,400,passes,1e-9,B-guidance-strength,the design of this layer
+DR-P9-048,Cross scores for four candidates,cells=1024;words=20;steps=50;passes=2;cands=4,cells*words*steps*passes*cands,8192000,scores,1e-9,B-text-conditioning,"one head in one layer, 32 by 32 code cells"
+DR-P9-049,Numbers the denoiser passes for four candidates,cands=4;steps=50;passes=2;code=4096,cands*steps*passes*code,1638400,numbers,1e-9,B-latent-diffusion,the design of this layer
+DR-P9-050,The same work on the pixels,cands=4;steps=50;passes=2;h=256;w=256;c=3,cands*steps*passes*h*w*c,78643200,numbers,1e-9,B-latent-diffusion,48 times DR-P9-049

@@ -1,4 +1,4 @@
-# V18 · 2026-12-23 15:35 CST
+# V19 · 2026-12-23 15:36 CST
 drill_id,title,givens,expr,answer,unit,tolerance,about,note
 DR-A0-001,Memory for a set of weights,params=7000000000;bytes=2,params*bytes,14000000000,bytes,1e-9,A-bytes-from-bits,seed
 DR-A0-002,Requests in flight,rate=20;seconds=3,rate*seconds,60,requests,1e-9,A-littles-law,seed
@@ -142,3 +142,7 @@ DR-L9b-001,Frames in one second of speech,samples=16000;n=400;hop=160,1+floor((s
 DR-L9b-002,Loss of a batch the model cannot tell apart,pairs=256,ln(pairs),5.545177444479562,nats,1e-9,B-image-text-contrast,computed by the class ImageTextContrast
 DR-L9b-004,Bits a second of codec ids,rate=24000;hop=320;books=8;bits=10,rate/hop*books*bits,6000,bits per second,1e-9,B-audio-codec-tokens,example sizes chosen for the page
 DR-L9b-005,Cross attention scores over one generation,cells=4096;words=20;steps=50,cells*words*steps,4096000,scores,1e-9,B-text-conditioning,one head in one layer
+DR-L9b-003,Context positions used by one picture,side=336;patch=14,(side/patch)**2,576,positions,1e-9,B-images-in-language-models,example sizes chosen for the page
+DR-L9b-006,Model calls for ten seconds of speech,rate=24000;hop=320;books=8;secs=10,rate/hop*books*secs,6000,calls,1e-9,B-text-to-speech,one id per call
+DR-L9b-007,Attention pairs for a short clip,frames=16;pt=2;side=256;p=16,(frames/pt*(side/p)**2)**2,4194304,pairs,1e-9,B-video-patches,one head in one layer
+DR-L9b-008,Encoder positions for a clip,secs=30;step=10;stack=2,secs*1000/step/stack,1500,positions,1e-9,B-speech-to-text,step is in milliseconds

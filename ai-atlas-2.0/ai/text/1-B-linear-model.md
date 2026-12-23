@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-23 14:58 CST -->
+<!-- V3 · 2026-12-23 15:15 CST -->
 # B-linear-model · A line with knobs
 
 Layer 1 · level 1 · keep or derive: KEEP
@@ -69,4 +69,4 @@ PyTorch: `torch.nn.Linear` with one output.
 
 ## Referee
 
-none: cited
+`BkLinearModel`: the prediction against exact whole-number sums; each knob moves the prediction by its nudge times the input; input 0 gives the shift; every bent triple of points is missed by the one line through two of them; the worked numbers.

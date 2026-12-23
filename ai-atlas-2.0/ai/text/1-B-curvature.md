@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-23 14:58 CST -->
+<!-- V3 · 2026-12-23 15:12 CST -->
 # B-curvature · Curvature sets the step
 
 Layer 1 · level 1 · keep or derive: KEEP
@@ -83,4 +83,4 @@ PyTorch: `torch.autograd.functional.hessian`. The full table `H` is called the H
 
 ## Referee
 
-none: cited
+`BkCurvature`: hand-derived tables of quadratics and a cubic, matched exactly; real steps on parabolas for every case of the step size; the tilted bowl whose sharpest bend sets the limit; the count of calls; a nudge that rounds away; the worked numbers.

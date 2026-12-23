@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-23 15:36 CST -->
+<!-- V3 · 2026-12-23 15:44 CST -->
 # B-chat-template · Turning a conversation into tokens
 
 Layer 4 · level 5 · keep or derive: KEEP
@@ -77,4 +77,4 @@ No NumPy or PyTorch name. Use the template the model was trained with, not a cop
 
 ## Referee
 
-none: cited (the referee class of this block is still to be written).
+`referee/BkChatTemplate.java`: seeded conversations, holding role words and typed marks, built a second way and read back exactly; no text id reaches the marks; two extra ids per turn; a flat join is shown ambiguous; the page numbers.

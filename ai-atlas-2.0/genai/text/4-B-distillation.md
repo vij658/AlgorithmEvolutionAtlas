@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:36 CST -->
+<!-- V2 · 2026-12-23 15:45 CST -->
 # B-distillation · Teaching a small model from a large one
 
 Layer 4 · level 13 · keep or derive: DERIVE
@@ -81,4 +81,4 @@ public class Distillation {
 
 ## Referee
 
-none: cited (the referee class of this block is still to be written).
+`referee/BkDistillation.java`: loss against its own softmax and ratios; gradient against central differences; zero only when distributions agree; without T² the gradient fades; a trained student reaches the teacher; the page numbers.

@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:36 CST -->
+<!-- V2 · 2026-12-23 15:45 CST -->
 # B-answer-only-loss · Grading only the answer tokens
 
 Layer 4 · level 13 · keep or derive: DERIVE
@@ -82,4 +82,4 @@ The `ignore_index` argument of `torch.nn.functional.cross_entropy`: targets set 
 
 ## Referee
 
-none: cited (the referee class of this block is still to be written).
+`referee/BkAnswerOnlyLoss.java`: seeded conversations with flags built turn by turn; masked loss against its own formula; no graded place gives no number; masks without the end mark, or over every place, are shown wrong; the page numbers.

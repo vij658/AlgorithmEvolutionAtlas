@@ -1,4 +1,4 @@
-# V11 · 2026-12-23 15:19 CST
+# V12 · 2026-12-23 15:20 CST
 drill_id,title,givens,expr,answer,unit,tolerance,about,note
 DR-A0-001,Parameters of a linear layer from 784 inputs to 10 outputs,n=784;m=10,n*m+m,7850,parameters,0,B-linear-layer,seed row
 DR-A0-002,Multiply-adds of a 64 by 128 times 128 by 32 product,m=64;n=128;p=32,m*n*p,262144,multiply-adds,0,A-matmul-cost,seed row
@@ -94,3 +94,9 @@ DR-L2a-024,Curvature of the room weight after centring,s=0.5,2*s**2,0.5,curvatur
 DR-L2a-025,Share of the way left after 1000 steps on the flat weight,eta=0.0002;c=0.5;n=1000,(1-eta*c)**n,0.9048328935585562,fraction,1e-9,B-feature-scaling,The step 0.0002 suits curvature 5000; the flat weight has curvature 0.5.
 DR-L2a-026,Largest safe step on the raw floor-area weight,c=50000,2/c,4e-05,step size,1e-12,B-feature-scaling,Above this the walk runs away.
 DR-L2a-027,Curvature of a weight on a scaled feature,s=1,2*s**2,2,curvature,1e-12,B-feature-scaling,A scaled feature has variance 1.
+DR-L2a-028,Multiply-adds for 100 rows through a 1000 by 1000 layer,b=100;m=1000;n=1000;f=8;w=16,b*m*n,100000000,multiply-adds,0,B-vectorised-batch,The same whether looped or done as one product.
+DR-L2a-029,Bytes moved when the weights are fetched for every row,b=100;m=1000;n=1000;f=8;w=16,8*b*(m*n+n+m),801600000,bytes,0,B-vectorised-batch,"A hundred fetches of the weights, 8 bytes a number."
+DR-L2a-030,Bytes moved by one matrix product,b=100;m=1000;n=1000;f=8;w=16,8*(b*n+n*m+b*m),9600000,bytes,0,B-vectorised-batch,"Batch, weights once, and the answers."
+DR-L2a-031,Time floor of the loop on a made-up machine,b=100;m=1000;n=1000;f=8;w=16,"max(ceil(b*m*n/f), ceil(8*b*(m*n+n+m)/w))",50100000,ticks,0,B-vectorised-batch,Machine: 8 multiply-adds and 16 bytes a tick. Memory sets the floor.
+DR-L2a-032,Time floor of the one product on the same machine,b=100;m=1000;n=1000;f=8;w=16,"max(ceil(b*m*n/f), ceil(8*(b*n+n*m+b*m)/w))",12500000,ticks,0,B-vectorised-batch,Arithmetic sets the floor.
+DR-L2a-033,How many times faster the one product can be,b=100;m=1000;n=1000;f=8;w=16,"max(ceil(b*m*n/f), ceil(8*b*(m*n+n+m)/w))/max(ceil(b*m*n/f), ceil(8*(b*n+n*m+b*m)/w))",4.008,times,1e-12,B-vectorised-batch,Ratio of the two floors.

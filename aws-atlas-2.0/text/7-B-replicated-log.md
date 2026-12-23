@@ -1,4 +1,4 @@
-<!-- V5 · 2026-12-22 06:58 CST -->
+<!-- V6 · 2026-12-23 04:26 CST -->
 # B-replicated-log · Replicated log by consensus
 
 Layer 7 · level 2 · lenses: rel · keep or derive: KEEP
@@ -29,7 +29,7 @@ Three copies of one database must stay equal. Two clients write at the same mome
 
 **Fact** (AWS, dated). F317: DynamoDB splits a table into partitions by key range and replicates each across Availability Zones, with Multi-Paxos electing a leader. Only the leader takes writes and strongly consistent reads, and a write is acknowledged once a quorum of replicas has stored its log record.
 
-**Story** `[label: documented]` `[src: src-lamport-1978, src-paxos-simple, src-raft-2014]`. Lamport (1978) showed that if every copy applies the same commands in the same order, the copies stay in step (F304). Paxos runs one agreement per command slot to give every server that order (F306); Raft keeps the order in a log whose entries are committed once a majority holds them (F308).
+**Story** `[label: documented]` `[src: src-lamport-1978, src-paxos-simple, src-raft-2014]`. Lamport (1978) described how, if every copy applies the same commands in the same order, the copies stay in step (F304). Paxos runs one agreement per command slot to give every server that order (F306); Raft keeps the order in a log whose entries are committed once a majority holds them (F308).
 
 ## On AWS
 

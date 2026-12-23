@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-22 03:51 CST -->
+<!-- V3 · 2026-12-23 04:26 CST -->
 # DS-053 · Hot partition
 
 ## The ask
@@ -48,7 +48,7 @@ One database holds every post and its count; a like adds one to the post's row. 
 ### Step 5 · A ceiling on any single key
 
 **Pressure.** A new hot key appears before the metrics name it: for those minutes its shard takes 10,000 a second again, and every other post on that shard slows with it.
-**Block.** B-quota-throttle: each shard gives every key a token bucket of 700 writes a second; past it, the write is refused with a clear "slow down". The app keeps the like on the phone and resends it with a random backoff, so the count catches up once the key is split (F319 describes a store that moved away from fixed per-partition limits because they throttled skewed tables; this ceiling is per key, on purpose).
+**Block.** B-quota-throttle: each shard gives every key a token bucket of 700 writes a second; past it, the write is refused with a clear "slow down". The app keeps the like on the phone and resends it with a random backoff, so the count catches up once the key is split (F319 describes a store whose fixed per-partition limits throttled skewed tables, so it added a central count that refills router token buckets; this ceiling is per key, on purpose).
 **Cost.** For a minute or two, some likes are delayed and counts lag; the client must hold and resend them.
 **Next.** Nothing more: the reads are cached, the writes spread, and the ask needs no queue, agreement or second Region.
 

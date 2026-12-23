@@ -1,4 +1,4 @@
-<!-- V6 · 2026-12-22 17:20 CST -->
+<!-- V7 · 2026-12-23 04:26 CST -->
 # B-three-signals · Metrics, logs and traces
 
 Layer 8 · level 1 · lenses: ops · keep or derive: KEEP
@@ -27,7 +27,7 @@ A design that is right on paper fails at three in the morning, and the first que
 
 **Logic** (holds on any cloud, whatever the vendor). A system can be observed only through what it emits. The questions you will need to answer are not all known in advance, so a record must be rich enough to answer a new one, and a number must be cheap enough to watch all the time.
 
-**Fact** (AWS, dated). F202: Each unit of work, such as a request or a queue message, gets one structured log entry with its request id, counters and the timing and result of every dependency call; a trace id passed between services lets logs from different systems be lined up. F203: Amazon logs first and computes aggregate metrics from the logs later, and it watches high percentiles of latency rather than averages, because slow outliers hurt users and spread through call chains. F204: Dashboards help people judge customer impact, find causes and follow recovery, but detecting problems is left to automated alarms because people cannot watch screens reliably. Each dashboard is built for a named audience and purpose.
+**Fact** (AWS, dated). F202: Each unit of work, such as a request or a queue message, gets one structured log entry with its request id, counters and the timing and result of every dependency call; a trace id passed between services lets logs from different systems be lined up. F203: Amazon logs first and computes aggregate metrics from the logs later, and it watches high percentiles of latency, not just averages, because slow outliers hurt users and spread through call chains. F204: Dashboards help people judge customer impact, find causes and follow recovery, but detecting problems is left to automated alarms because people cannot watch screens reliably. Each dashboard is built for a named audience and purpose.
 
 **Story** `[label: documented]` `[src: src-dapper-2010]`. Tracing as one signal is documented in Google's 2010 Dapper paper: one slow request crossed modules from many teams on thousands of machines, so Dapper sampled requests and instrumented a few shared libraries to follow them (F536). We have not read an origin for the three-signals split itself.
 

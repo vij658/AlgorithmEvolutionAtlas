@@ -1,4 +1,4 @@
-# V6 · 2026-12-23 15:40 CST
+# V7 · 2026-12-23 15:43 CST
 block_id,name,layer,lane,needs,shelf,keep,see_also,note
 B-character-tokens,Characters as tokens,1,1a,A-tokens-are-a-code,no NumPy or PyTorch name,DERIVE,,Text must become ids. One id per character needs a tiny vocabulary and makes very long sequences.
 B-byte-tokens,Bytes as tokens,1,1a,A-tokens-are-a-code,str.encode in Python,DERIVE,,"A character list never covers every script. Bytes cover any string with 256 ids, at more steps per word."
@@ -113,9 +113,9 @@ B-retrieval-measures,Recall and rank of the search,6,6b,B-brute-force-search|ai/
 B-context-or-retrieval,Long input against search,6,6b,B-retrieval-augmented-generation|B-cost-per-token,no NumPy or PyTorch name,KEEP,,"Putting everything in the window is simple and costs on every call. Decide by size, change rate and price."
 B-index-freshness,Keeping the index current,6,6b,B-cluster-probe-index|B-chunking,no NumPy or PyTorch name,DERIVE,aws/B-change-stream,Documents change and the index keeps answering from the old ones. Update and delete by source id.
 B-permission-filtered-retrieval,Searching only what the asker may see,6,6b,B-retrieval-augmented-generation,no NumPy or PyTorch name,KEEP,aws/B-tenant-isolation|aws/B-least-privilege,One shared index can put another person's file into an answer. Filter before the model sees anything.
-B-structured-output,Answers a program can read,7,7a,B-constrained-decoding|B-prompting,json.loads with a schema check,KEEP,,"The next step is code, not a person. Ask for a fixed shape and check it."
+B-structured-output,Answers a program can read,7,7a,B-constrained-decoding|B-prompting,no NumPy or PyTorch name,KEEP,,"The next step is code, not a person. Ask for a fixed shape and check it."
 B-tool-call,The model asks a program to act,7,7a,B-structured-output,no NumPy or PyTorch name,KEEP,,"A model cannot add reliably or see today's data. Let it name a function and arguments, and let code run it."
-B-agent-loop,"Act, observe, decide again",7,7a,B-tool-call|A-flat-input,a while loop,KEEP,,One call rarely finishes a task. Feed each result back and repeat until done.
+B-agent-loop,"Act, observe, decide again",7,7a,B-tool-call|A-flat-input,no NumPy or PyTorch name,KEEP,,One call rarely finishes a task. Feed each result back and repeat until done.
 B-step-budget,Limits that stop a loop,7,7a,B-agent-loop|B-cost-per-token,no NumPy or PyTorch name,KEEP,,"A loop can repeat a failing step for ever and spend without end. Cap steps, tokens and time."
 B-repeat-safe-action,Actions that may be retried,7,7a,B-agent-loop,no NumPy or PyTorch name,DERIVE,aws/B-idempotent-consumer,A lost reply leads the loop to act twice. Give each action a key so a repeat has no second effect.
 B-approval-gate,Asking a person before harm,7,7a,B-agent-loop,no NumPy or PyTorch name,KEEP,,"Some steps cannot be undone. Stop and ask before them, showing exactly what will happen."

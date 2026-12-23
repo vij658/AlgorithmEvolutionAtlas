@@ -1,4 +1,4 @@
-# V22 · 2026-12-23 15:40 CST
+# V23 · 2026-12-23 15:45 CST
 drill_id,title,givens,expr,answer,unit,tolerance,about,note
 DR-A0-001,Memory for a set of weights,params=7000000000;bytes=2,params*bytes,14000000000,bytes,1e-9,A-bytes-from-bits,seed
 DR-A0-002,Requests in flight,rate=20;seconds=3,rate*seconds,60,requests,1e-9,A-littles-law,seed
@@ -186,3 +186,11 @@ DR-L3b-009,Time between saves,c=60;m=86400,sqrt(2*c*m),3219.937887599697,seconds
 DR-L3b-010,Batches replayed after a rollback,at=6;every=4,at-4*(at//every),2,batches,1e-9,B-divergence-recovery,positions count from zero
 DR-L3b-011,Loss predicted far beyond the measured sizes,E=1.5;a=200;N=1000000000,E+a*N**(-0.4),1.5502377286301916,nats,1e-9,B-scaling-law-fit,made-up curve
 DR-L3b-012,Best size when both terms fall equally fast,C=6000000000000000000;k=6,(C/k)**0.5,1000000000,parameters,1e-9,B-compute-budget,"equal a, b and exponents"
+DR-L7a-001,A valid record within three tries,p=0.9;tries=3,1-(1-p)**tries,0.999,probability,1e-9,B-structured-output,tries assumed independent
+DR-L7a-002,Tool descriptions read on every call,tools=20;each=150,tools*each,3000,tokens,1e-9,B-tool-call,made-up sizes
+DR-L7a-003,Input tokens read by a ten step loop,s=2000;g=500;n=10,n*s+g*n*(n-1)/2,42500,tokens,1e-9,B-agent-loop,made-up sizes
+DR-L7a-004,Input tokens read by a twenty step loop,s=2000;g=500;n=20,n*s+g*n*(n-1)/2,135000,tokens,1e-9,B-step-budget,made-up sizes
+DR-L7a-005,Second effects from blind retries,actions=10000;lost=0.01,actions*lost,100,effects,1e-9,B-repeat-safe-action,expected number; lost replies only
+DR-L7a-006,Questions a person answers in a day,actions=500;share=0.04,actions*share,20,questions,1e-9,B-approval-gate,made-up load
+DR-L7a-007,Twenty steps that each rarely fail,p=0.99;n=20,p**n,0.8179069375972307,probability,1e-9,B-multi-step-success,independent equal steps
+DR-L7a-008,What each of twenty steps must reach,target=0.9;inv=0.05,target**inv,0.9947458259305311,probability,1e-9,B-multi-step-success,inv is 1 over 20

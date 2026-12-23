@@ -1,0 +1,4 @@
+# V1 · 2026-12-23 15:43 CST
+# Shelf: neither is a NumPy or PyTorch name; the standard library parser is mentioned on the page.
+REVISE B-structured-output | shelf | no NumPy or PyTorch name
+REVISE B-agent-loop | shelf | no NumPy or PyTorch name

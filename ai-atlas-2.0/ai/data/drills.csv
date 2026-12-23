@@ -1,4 +1,4 @@
-# V14 · 2026-12-23 15:44 CST
+# V15 · 2026-12-23 15:46 CST
 drill_id,title,givens,expr,answer,unit,tolerance,about,note
 DR-A0-001,Parameters of a linear layer from 784 inputs to 10 outputs,n=784;m=10,n*m+m,7850,parameters,0,B-linear-layer,seed row
 DR-A0-002,Multiply-adds of a 64 by 128 times 128 by 32 product,m=64;n=128;p=32,m*n*p,262144,multiply-adds,0,A-matmul-cost,seed row
@@ -229,3 +229,39 @@ DR-P2-074,"Entropy of the shares 0.6, 0.3 and 0.1",p1=0.6;p2=0.3;p3=0.1;q1=0.5;q
 DR-P2-075,"Cross-entropy of the shares against 0.5, 0.3 and 0.2",p1=0.6;p2=0.3;p3=0.1;q1=0.5;q2=0.3;q3=0.2,-(p1*ln(q1)+p2*ln(q2)+p3*ln(q3)),0.9380239408771581,nats,1e-12,B-cross-entropy,The average surprise of the ten outcomes under the guess q.
 DR-P2-076,KL divergence of the shares from the guess,p1=0.6;p2=0.3;p3=0.1;q1=0.5;q2=0.3;q3=0.2,p1*ln(p1/q1)+p2*ln(p2/q2)+p3*ln(p3/q3),0.04007821602037823,nats,1e-12,B-kl-divergence,The gap between the two numbers above.
 DR-P2-077,"Average surprise per outcome under the guess, from the counts",c1=6;c2=3;c3=1;q1=0.5;q2=0.3;q3=0.2,-(c1*ln(q1)+c2*ln(q2)+c3*ln(q3))/(c1+c2+c3),0.938023940877158,nats,1e-12,B-maximum-likelihood,The same number as the cross-entropy.
+DR-P2-078,First softmax probability after shifting by the largest score,a=1002;b=1001;c=1000,exp(a-a)/(exp(a-a)+exp(b-a)+exp(c-a)),0.6652409557748218,probability,1e-12,B-softmax,"The same as for the scores 2, 1 and 0."
+DR-P2-079,Second softmax probability after the shift,a=1002;b=1001;c=1000,exp(b-a)/(exp(a-a)+exp(b-a)+exp(c-a)),0.24472847105479764,probability,1e-12,B-softmax,exp(-1) over the shifted total.
+DR-P2-080,Third softmax probability after the shift,a=1002;b=1001;c=1000,exp(c-a)/(exp(a-a)+exp(b-a)+exp(c-a)),0.09003057317038046,probability,1e-12,B-softmax,exp(-2) over the shifted total.
+DR-P2-081,"Log of the sum of exponentials of 1002, 1001 and 1000",a=1002;b=1001;c=1000,a+ln(exp(a-a)+exp(b-a)+exp(c-a)),1002.4076059644444,score,1e-12,B-log-sum-exp,The largest score plus a small correction.
+DR-P2-082,Accuracy of always saying no,n=10000;pos=100;tp=80;fp=400,(n-pos)/n,0.99,fraction,1e-12,B-evaluation-metrics,Every one of the 100 frauds is missed.
+DR-P2-083,Recall of always saying no,n=10000;pos=100;tp=80;fp=400,0/pos,0,fraction,0,B-evaluation-metrics,It finds none of the frauds.
+DR-P2-084,Precision of the detector,n=10000;pos=100;tp=80;fp=400,tp/(tp+fp),0.16666666666666666,fraction,1e-12,B-evaluation-metrics,80 right among 480 flags.
+DR-P2-085,Recall of the detector,n=10000;pos=100;tp=80;fp=400,tp/pos,0.8,fraction,1e-12,B-evaluation-metrics,80 of the 100 frauds found.
+DR-P2-086,False positive rate of the detector,n=10000;pos=100;tp=80;fp=400,fp/(n-pos),0.04040404040404041,fraction,1e-12,B-evaluation-metrics,400 of the 9900 honest cases flagged.
+DR-P2-087,Accuracy of the detector,n=10000;pos=100;tp=80;fp=400,(tp+(n-pos-fp))/n,0.958,fraction,1e-12,B-evaluation-metrics,Lower than always saying no.
+DR-P2-088,Threshold when a miss costs 50 times a false alarm,cfp=1;cfn=50,cfp/(cfp+cfn),0.0196078431372549,probability,1e-12,B-decision-threshold,Flag anything at least this likely to be fraud.
+DR-P2-089,Cost of always saying no,pos=100;cfn=50,pos*cfn,5000,cost units,0,B-decision-threshold,A hundred misses.
+DR-P2-090,Cost of the detector,pos=100;tp=80;fp=400;cfp=1;cfn=50,(pos-tp)*cfn+fp*cfp,1400,cost units,0,B-decision-threshold,Twenty misses and 400 false alarms.
+DR-P2-091,Expected cost of saying no to a payment 0.03 likely fraud,p=0.03;cfn=50,p*cfn,1.5,cost units,1e-12,B-decision-threshold,A miss costs 50.
+DR-P2-092,Expected cost of flagging that payment,p=0.03;cfp=1,(1-p)*cfp,0.97,cost units,1e-12,B-decision-threshold,A false alarm costs 1.
+DR-P2-093,Knobs of a logistic model on 20000 word counts,n=20000;m=1,m*n+m,20001,parameters,0,B-linear-layer,One weight per word and one shift.
+DR-P2-094,"Test emails in an 80, 10, 10 split of 100000",n=100000,n/10,10000,emails,0,B-train-val-test,"The test set is read once, at the end."
+DR-P2-095,Standard error of a 0.02 error rate on 10000 emails,p=0.02;n=10000,sqrt(p*(1-p)/n),0.0014,error rate,1e-12,B-train-val-test,Small enough to tell 0.02 from 0.025.
+DR-P2-096,Threshold when losing a real email costs 20 times a spam,cfp=20;cfn=1,cfp/(cfp+cfn),0.9523809523809523,probability,1e-12,B-decision-threshold,A false alarm here hides a real email.
+DR-P2-097,Expected cost of filing an email that is 0.9 likely spam,p=0.9;cfp=20,(1-p)*cfp,1.9999999999999996,cost units,1e-12,B-decision-threshold,One time in ten it is a real email lost.
+DR-P2-098,Expected cost of letting that email through,p=0.9;cfn=1,p*cfn,0.9,cost units,1e-12,B-decision-threshold,Cheaper: the email goes to the inbox.
+DR-P2-099,Cross-entropy per email before any training,p=0.5,-ln(p),0.6931471805599453,nats,1e-12,B-cross-entropy,All weights 0 give every email the chance one half.
+DR-P2-100,Minibatch steps in one pass over 80000 emails,n=80000;b=256,ceil(n/b),313,steps,0,B-minibatch-sgd,Batches of 256.
+DR-P2-101,Multiply-adds per email when only its words are touched,w=200,w,200,multiply-adds,0,B-linear-layer,An email with 200 distinct words.
+DR-P2-102,Times fewer multiply-adds than a dense pass,w=200;n=20000,n/w,100,times,1e-12,B-linear-layer,"All 20000 counts, most of them 0, against the 200 present."
+DR-P2-103,Knobs of the linear model on 30 features,n=30;m=1,m*n+m,31,parameters,0,B-linear-layer,Thirty weights and one shift.
+DR-P2-104,"Training rows in an 80, 10, 10 split of 200000 trips",n=200000,n*8/10,160000,trips,0,B-train-val-test,The rest is 20000 for validation and 20000 for the test.
+DR-P2-105,Multiply-adds to build the normal equations,m=160000;k=31,m*k*k,153760000,multiply-adds,0,B-least-squares,"A transposed times A, with a column of ones."
+DR-P2-106,Rough multiply-adds to solve them by elimination,k=31,k**3/3,9930.333333333334,multiply-adds,1e-12,B-least-squares,Negligible next to building them.
+DR-P2-107,Multiply-adds for one full pass of the gradient,m=160000;k=31,2*m*k,9920000,multiply-adds,0,B-minibatch-sgd,"One product forward, one back."
+DR-P2-108,Full passes that cost as much as the normal equations,m=160000;k=31,(m*k*k)/(2*m*k),15.5,passes,1e-12,B-least-squares,Half the number of knobs.
+DR-P2-109,Minibatch steps in one pass over the training trips,m=160000;b=512,ceil(m/b),313,steps,0,B-minibatch-sgd,Batches of 512.
+DR-P2-110,Fits to try 8 penalties with 5 folds,k=5;s=8,k*s,40,fits,0,B-cross-validation,Every penalty is fitted once per fold.
+DR-P2-111,"Trips each fold trains on, 5 folds of 180000",n=180000;k=5,n-n/k,144000,trips,0,B-cross-validation,Training and validation rows pooled; the test rows stay out.
+DR-P2-112,Bytes to hold the training rows as doubles,m=160000;k=31,8*m*k,39680000,bytes,0,B-vectorised-batch,About 40 million bytes: they fit in memory.
+DR-P2-113,Bytes to hold the normal-equation matrix,k=31,8*k*k,7688,bytes,0,B-least-squares,A 31 by 31 matrix of doubles.

@@ -1,0 +1,5 @@
+# V1 · 2026-12-23 15:16 CST
+PLACE PR-P1-001 | B-character-tokens,B-word-vocabulary,B-byte-tokens
+PLACE PR-P1-002 | B-subword-encoding,B-special-tokens,B-context-window,B-token-embedding
+PLACE PR-P1-003 | B-bigram-model,B-ngram-model,B-add-k-smoothing,B-next-token-loss
+PLACE PR-P1-004 | B-greedy-decoding,B-temperature-sampling,B-top-k-sampling,B-top-p-sampling,B-beam-search

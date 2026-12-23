@@ -16,7 +16,7 @@ Adaptation,Distillation from a larger model,4,B-distillation,src-hinton-2015,
 Serving,Paged key and value cache,5,B-paged-cache,src-kwon-2023,
 Serving,Exact attention that respects the memory hierarchy,5,B-tiled-attention,src-dao-2022,
 Serving,Speculative decoding,5,B-speculative-decoding,src-leviathan-2022,
-Serving,Grouped-query attention,5,,src-ainslie-2023,no block yet; lane seat L5a decides whether one is needed
+Serving,Grouped-query attention,5,,src-ainslie-2023,none: no block yet; lane seat L5a decides whether one is needed
 Serving,Post-training weight quantisation,5,B-quantisation-calibration,src-frantar-2022,
 Retrieval,Retrieval-augmented generation,6,B-passage-embedding,src-lewis-2020,
 Retrieval,Graph search for nearest neighbours,6,B-graph-search-index,src-malkov-2016,

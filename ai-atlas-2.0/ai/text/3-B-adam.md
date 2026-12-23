@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:42 CST -->
+<!-- V2 · 2026-12-23 16:10 CST -->
 # B-adam · The Adam optimiser
 
 Layer 3 · level 6 · keep or derive: KEEP
@@ -92,4 +92,4 @@ PyTorch: `torch.optim.Adam`; with the decay of the knobs kept apart from the slo
 
 ## Referee
 
-none: cited
+`BkAdam`: the four lines against a 34-digit decimal model; the bias correction restoring a steady slope; slopes scaled by powers of 2 leaving every step unchanged; 0.651 and both first steps; an L2 term pulling a knob with large slopes about 100000 times less.

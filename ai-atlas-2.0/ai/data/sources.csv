@@ -1,4 +1,4 @@
-# V5 · 2026-12-23 14:19 CST
+# V6 · 2026-12-23 14:21 CST
 source_id,kind,title,by,year,url,checked,as_of
 src-ut-catalog-requirements,official,Artificial Intelligence: degree requirements (Graduate Catalog),The University of Texas at Austin,,https://catalog.utexas.edu/graduate/areas-of-study/natural-sciences/artificial-intelligence/degree-requirements/,yes,2026-12-22
 src-ut-msai-page,official,Master of Science in Artificial Intelligence: program page,The University of Texas at Austin,,https://cdso.utexas.edu/msai,yes,2026-12-22
@@ -87,3 +87,13 @@ src-kuhn-tucker-history-2000,paper,A Contextualized Historical Analysis of the K
 src-dantzig-2002,paper,Linear Programming,George B. Dantzig,2002,https://deltadbu.github.io/UCAS_algorithm_course/Lectures/Dantzig2002.pdf,yes,2026-12-23
 src-online-convex-2003,paper,Online Convex Programming and Generalized Infinitesimal Gradient Ascent (CMU-CS-03-110),Martin Zinkevich,2003,https://www.cs.cmu.edu/~maz/publications/techconvex.pdf,yes,2026-12-23
 src-mwu-survey-2012,paper,The Multiplicative Weights Update Method: a Meta-Algorithm and Applications,"Sanjeev Arora, Elad Hazan, Satyen Kale",2012,https://theoryofcomputing.org/articles/v008a006/,yes,2026-12-23
+src-bpe-subwords-2016,paper,Neural Machine Translation of Rare Words with Subword Units,"Rico Sennrich, Barry Haddow, Alexandra Birch",2016,https://aclanthology.org/P16-1162/,yes,2026-12-23
+src-idf-1972,paper,A Statistical Interpretation of Term Specificity and its Application in Retrieval,Karen Sparck Jones,1972,https://www.staff.city.ac.uk/~sb317/idfpapers/ksj_orig.pdf,yes,2026-12-23
+src-smoothing-study-1996,paper,An Empirical Study of Smoothing Techniques for Language Modeling,"Stanley F. Chen, Joshua Goodman",1996,https://arxiv.org/pdf/cmp-lg/9606011,yes,2026-12-23
+src-lm-metrics-2008,paper,Evaluation Metrics For Language Models,"Stanley F. Chen, Douglas Beeferman, Roni Rosenfeld",2008,https://kilthub.cmu.edu/articles/journal_contribution/Evaluation_Metrics_For_Language_Models/6605324/1,yes,2026-12-23
+src-viterbi-history-2005,paper,The Viterbi Algorithm: A Personal History,G. David Forney Jr.,2005,https://arxiv.org/pdf/cs/0504020,yes,2026-12-23
+src-crf-2001,paper,Conditional Random Fields: Probabilistic Models for Segmenting and Labeling Sequence Data,"John Lafferty, Andrew McCallum, Fernando Pereira",2001,https://repository.upenn.edu/cis_papers/159,yes,2026-12-23
+src-bleu-2002,paper,Bleu: a Method for Automatic Evaluation of Machine Translation,"Kishore Papineni, Salim Roukos, Todd Ward, Wei-Jing Zhu",2002,https://aclanthology.org/P02-1040.pdf,yes,2026-12-23
+src-cmu-speech-history,article,"Speech Recognition: Past, Present, and Future (Carnegie Mellon speech pages)",Carnegie Mellon University,,https://www.cs.cmu.edu/afs/cs/user/msiegler/www/ASR/futureofcmu-final.html,yes,2026-12-23
+src-nlp-from-scratch-2011,paper,Natural Language Processing (Almost) from Scratch,"Ronan Collobert, Jason Weston, Leon Bottou, Michael Karlen, Koray Kavukcuoglu, Pavel Kuksa",2011,https://jmlr.org/papers/v12/collobert11a.html,yes,2026-12-23
+src-neural-lm-2003,paper,A Neural Probabilistic Language Model,"Yoshua Bengio, Rejean Ducharme, Pascal Vincent, Christian Jauvin",2003,https://www.jmlr.org/papers/v3/bengio03a.html,yes,2026-12-23

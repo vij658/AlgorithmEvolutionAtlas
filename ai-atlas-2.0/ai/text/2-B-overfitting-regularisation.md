@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-23 15:29 CST -->
+<!-- V3 · 2026-12-23 15:46 CST -->
 # B-overfitting-regularisation · Overfitting and its cures
 
 Layer 2 · level 6 · keep or derive: KEEP
@@ -122,4 +122,4 @@ PyTorch: `weight_decay` in `torch.optim`.
 
 ## Referee
 
-none: cited
+`BkOverfittingRegularisation`: p knobs fit any p independent rows exactly, in fractions; every capacity's training and validation errors against exact ones, training error never rising; the choice is the smallest validation error; more data shrinks the gap between held-out and training error; the worked numbers 0.056, 0.11, 8, 4, 4 and 7.5.

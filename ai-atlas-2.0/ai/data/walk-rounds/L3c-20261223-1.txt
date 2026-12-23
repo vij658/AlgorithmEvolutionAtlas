@@ -1,0 +1,4 @@
+# V1 · 2026-12-23 15:39 CST
+REVISE B-early-stopping | shelf | no NumPy or PyTorch name
+REVISE B-learning-rate-schedule | shelf | torch.optim.lr_scheduler.LinearLR then CosineAnnealingLR, joined by SequentialLR
+REVISE B-momentum | shelf | torch.optim.SGD with its momentum argument

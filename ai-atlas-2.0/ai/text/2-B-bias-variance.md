@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:17 CST -->
+<!-- V2 · 2026-12-23 15:38 CST -->
 # B-bias-variance · Bias, variance and noise
 
 Layer 2 · level 3 · keep or derive: KEEP
@@ -88,4 +88,4 @@ NumPy: `numpy.var` (for the variance term).
 
 ## Referee
 
-none: cited
+`BkBiasVariance`: every training set times a two-point noise, written out; the average squared miss equals bias² plus variance plus noise, exactly in whole numbers; noise that follows the guess breaks the split; a memorised target scores 0 while the parts add to 2σ²; the absolute miss does not split; the worked numbers.

@@ -1,0 +1,6 @@
+# V1 · 2026-12-23 15:45 CST
+# The drills of bagging stand on their block.
+PLACE DR-L3a-020 | B-bagging
+PLACE DR-L3a-021 | B-bagging
+PLACE DR-L3a-022 | B-bagging
+PLACE DR-L3a-023 | B-bagging

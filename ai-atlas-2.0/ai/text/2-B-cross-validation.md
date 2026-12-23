@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-23 15:16 CST -->
+<!-- V3 · 2026-12-23 15:42 CST -->
 # B-cross-validation · Cross-validation
 
 Layer 2 · level 2 · keep or derive: DERIVE
@@ -97,4 +97,4 @@ NumPy: `numpy.array_split` (for the folds).
 
 ## Referee
 
-none: cited
+`BkCrossValidation`: folds cut from the seeded shuffle, every row held out once; leave-one-out of the mean model against its closed form, (n/(n−1))² times the training error, with no refitting; the worked numbers 2.5, 7.11, 1.78 and 4.44; 80 rows a fit and 50 fits; training sets overlap; a group id scan finds a split group.

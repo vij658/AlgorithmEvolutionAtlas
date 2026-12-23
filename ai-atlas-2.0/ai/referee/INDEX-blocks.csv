@@ -1,4 +1,4 @@
-# V6 · 2026-12-23 15:30 CST
+# V16 · 2026-12-23 15:53 CST
 block_id,class,checks,status
 B-curvature,BkCurvature,55597,ok
 B-finite-differences,BkFiniteDifferences,13275,ok
@@ -9,3 +9,23 @@ B-gradient-descent,BkGradientDescent,36264,ok
 B-closed-form-line,BkClosedFormLine,69990,ok
 B-squared-error-gradient,BkSquaredErrorGradient,46420,ok
 B-training-loop,BkTrainingLoop,29631,ok
+B-log-sum-exp,BkLogSumExp,11013,ok
+B-evaluation-metrics,BkEvaluationMetrics,35640,ok
+B-kl-divergence,BkKlDivergence,10853,ok
+B-softmax,BkSoftmax,75703,ok
+B-cross-entropy,BkCrossEntropy,40342,ok
+B-decision-threshold,BkDecisionThreshold,1604208,ok
+B-maximum-likelihood,BkMaximumLikelihood,10084,ok
+B-logistic-regression,BkLogisticRegression,65618,ok
+B-train-val-test,BkTrainValTest,302935,ok
+B-linear-layer,BkLinearLayer,530724,ok
+B-bias-variance,BkBiasVariance,120007,ok
+B-feature-scaling,BkFeatureScaling,199058,ok
+B-cross-validation,BkCrossValidation,2412173,ok
+B-vectorised-batch,BkVectorisedBatch,536372,ok
+B-minibatch-sgd,BkMinibatchSgd,127154,ok
+B-least-squares,BkLeastSquares,30253,ok
+B-overfitting-regularisation,BkOverfittingRegularisation,9605,ok
+B-weight-decay,BkWeightDecay,187693,ok
+B-l1-sparsity,BkL1Sparsity,13214986,ok
+B-ridge-regression,BkRidgeRegression,26579,ok

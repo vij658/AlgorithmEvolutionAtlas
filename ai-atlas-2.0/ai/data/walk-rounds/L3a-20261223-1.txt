@@ -1,0 +1,9 @@
+# V1 · 2026-12-23 15:41 CST
+# The drills of sample complexity stand on their block.
+PLACE DR-L3a-001 | B-sample-complexity
+PLACE DR-L3a-002 | B-sample-complexity
+PLACE DR-L3a-003 | B-sample-complexity
+PLACE DR-L3a-004 | B-sample-complexity
+PLACE DR-L3a-005 | B-sample-complexity
+PLACE DR-L3a-006 | B-sample-complexity
+PLACE DR-L3a-007 | B-sample-complexity

@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:19 CST -->
+<!-- V2 · 2026-12-23 15:45 CST -->
 # B-maximum-likelihood · Maximum likelihood
 
 Layer 2 · level 4 · keep or derive: KEEP
@@ -82,4 +82,4 @@ PyTorch: `torch.nn.NLLLoss` (negative log-likelihood loss).
 
 ## Referee
 
-none: cited
+`BkMaximumLikelihood`: the loss against the likelihood summed one example at a time; a grid of 1001 chances finds its best exactly at the shares seen; any other q costs exactly KL more, and add-one smoothing always fits worse; the product underflows where the log sum does not; an unseen outcome; a q that is no distribution; the worked numbers.

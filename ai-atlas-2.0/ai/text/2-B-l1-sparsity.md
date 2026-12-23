@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:24 CST -->
+<!-- V2 · 2026-12-23 15:49 CST -->
 # B-l1-sparsity · The L1 penalty makes zeros
 
 Layer 2 · level 8 · keep or derive: DERIVE
@@ -84,4 +84,4 @@ PyTorch: `torch.nn.functional.softshrink` is the pull, with threshold `η λ`.
 
 ## Referee
 
-none: cited
+`BkL1Sparsity`: the soft pull against its formula; on the one-weight problem it beats thousands of trial points and meets the Logic's slope conditions exactly, weak pulls giving exactly 0, while the squared penalty gives a/(1 + λ) and no zero; the two-part walk lands there; equal columns split at equal cost; the numbers 0, 0.2, 1.5 and 1.33.

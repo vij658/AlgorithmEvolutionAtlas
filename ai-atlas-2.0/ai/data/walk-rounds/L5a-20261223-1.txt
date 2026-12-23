@@ -1,0 +1,30 @@
+# V1 · 2026-12-23 15:42 CST
+# Shelf names checked against the library documentation pages read on 2026-12-23 (PyTorch 2.14, NumPy stable).
+# torch.linalg.matrix_power and numpy.linalg.matrix_power both raise a square matrix to an integer power.
+REVISE B-markov-chain | shelf | torch.linalg.matrix_power or numpy.linalg.matrix_power
+# Draws from numpy.random.default_rng (the Generator page's example) and a plain mean.
+REVISE B-monte-carlo-estimate | shelf | numpy.random.default_rng draws and numpy.mean
+# There is no single NumPy or PyTorch function for weighting draws by p over q.
+REVISE B-importance-sampling | shelf | no NumPy or PyTorch name
+# torch.multinomial takes non-negative weights; Generator.choice takes chances that add to one.
+REVISE B-discrete-sampling | shelf | torch.multinomial or numpy.random.Generator.choice
+# The drills of the lane stand on their blocks.
+PLACE DR-L5a-001 | B-markov-chain
+PLACE DR-L5a-002 | B-markov-chain
+PLACE DR-L5a-003 | B-monte-carlo-estimate
+PLACE DR-L5a-004 | B-monte-carlo-estimate
+PLACE DR-L5a-005 | B-hidden-markov-model
+PLACE DR-L5a-006 | B-hidden-markov-model
+PLACE DR-L5a-007 | B-hidden-markov-model
+PLACE DR-L5a-008 | B-hidden-markov-model
+PLACE DR-L5a-009 | B-importance-sampling
+PLACE DR-L5a-010 | B-importance-sampling
+PLACE DR-L5a-011 | B-importance-sampling
+PLACE DR-L5a-012 | B-markov-chain-monte-carlo
+PLACE DR-L5a-013 | B-markov-chain-monte-carlo
+PLACE DR-L5a-014 | B-discrete-sampling
+PLACE DR-L5a-015 | B-discrete-sampling
+PLACE DR-L5a-016 | B-state-filtering
+PLACE DR-L5a-017 | B-state-filtering
+PLACE DR-L5a-018 | B-state-filtering
+PLACE DR-L5a-019 | B-state-filtering

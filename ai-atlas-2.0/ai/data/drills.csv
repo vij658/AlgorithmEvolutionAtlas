@@ -1,4 +1,4 @@
-# V12 · 2026-12-23 15:30 CST
+# V20 · 2026-12-23 15:54 CST
 drill_id,title,givens,expr,answer,unit,tolerance,about,note
 DR-A0-001,Parameters of a linear layer from 784 inputs to 10 outputs,n=784;m=10,n*m+m,7850,parameters,0,B-linear-layer,seed row
 DR-A0-002,Multiply-adds of a 64 by 128 times 128 by 32 product,m=64;n=128;p=32,m*n*p,262144,multiply-adds,0,A-matmul-cost,seed row
@@ -152,3 +152,225 @@ DR-L2a-057,Second weight of the plain fit after one label moves,change=0.01;gap=
 DR-L2a-058,First weight of that plain fit,y1=2;change=0.01;gap=0.001,y1-change/gap,-8,weight,1e-9,B-ridge-regression,The two weights still add to the first label.
 DR-L2a-059,Second weight of the ridge fit before the label moves,y1=2;y2=2;gap=0.001;lam=0.01,((2+lam)*(y1+(1+gap)*y2)-(2+gap)*(y1+y2))/((2+lam)*(1+(1+gap)*(1+gap)+lam)-(2+gap)*(2+gap)),0.9974823664708158,weight,1e-9,B-ridge-regression,The same two rows with lam added to the diagonal.
 DR-L2a-060,Second weight of the ridge fit after the label moves,y1=2;y2=2.01;gap=0.001;lam=0.01,((2+lam)*(y1+(1+gap)*y2)-(2+gap)*(y1+y2))/((2+lam)*(1+(1+gap)*(1+gap)+lam)-(2+gap)*(2+gap)),1.0002265645855277,weight,1e-9,B-ridge-regression,Compare with the jump of the plain fit.
+DR-L5a-001,"Long-run share of state 0, leaving 0 at 0.1 and 1 at 0.5",a=0.1;b=0.5,b/(a+b),0.8333333333333334,share of time,1e-12,B-markov-chain,The flow out of 0 equals the flow into it: pi0 times a equals pi1 times b.
+DR-L5a-002,Chance of state 0 after three steps from state 0 in the same chain,a=0.1;b=0.5;n=3,b/(a+b)+(1-b/(a+b))*(1-a-b)**n,0.8440000000000001,chance,1e-12,B-markov-chain,The gap to the long run shrinks by the factor 1-a-b = 0.4 at each step.
+DR-L5a-003,Standard error of a Monte Carlo share near pi/4 from 10000 samples,p=0.7853981633974483;n=10000,sqrt(p*(1-p)/n),0.00410545841934081,share,1e-12,B-monte-carlo-estimate,Each sample is 1 inside the quarter circle and 0 outside.
+DR-L5a-004,The same standard error with four times the samples,p=0.7853981633974483;n=40000,sqrt(p*(1-p)/n),0.002052729209670405,share,1e-12,B-monte-carlo-estimate,Four times the work halves the error.
+DR-L5a-005,Chance of seeing the umbrella two days running,p0=0.5;u=0.9;v=0.2;s=0.7,(p0*u*s+p0*v*(1-s))*u+(p0*u*(1-s)+p0*v*s)*v,0.35150000000000003,chance,1e-12,B-hidden-markov-model,"Rain shows the umbrella with chance u, a dry day with v; the weather stays with chance s."
+DR-L5a-006,Chance it rains on day 2 given both umbrellas,p0=0.5;u=0.9;v=0.2;s=0.7,(p0*u*s+p0*v*(1-s))*u/((p0*u*s+p0*v*(1-s))*u+(p0*u*(1-s)+p0*v*s)*v),0.8833570412517782,chance,1e-12,B-hidden-markov-model,The rain part of the forward sum over the whole sum.
+DR-L5a-007,Hidden paths to list for 5 states and 20 signals,k=5;T=20,k**T,95367431640625,paths,0,B-hidden-markov-model,The brute-force sum adds one product per path.
+DR-L5a-008,Products in the forward pass for 5 states and 20 signals,k=5;T=20,k*k*T,500,products,0,B-hidden-markov-model,Each step mixes every state into every state once.
+DR-L5a-009,Chance an exponential with rate 1 exceeds 10,t=10,exp(-t),4.5399929762484854e-05,chance,1e-15,B-importance-sampling,The tail of the exponential is exp(-t).
+DR-L5a-010,Chance that 10000 plain draws contain no value above 10,t=10;n=10000,(1-exp(-t))**n,0.6350766341280257,chance,1e-9,B-importance-sampling,Plain sampling usually reports a chance of exactly zero.
+DR-L5a-011,Weight p over q at x = 12 with q of rate 0.1,x=12;r=0.1,exp(-x)/(r*exp(-r*x)),0.00020399503411171942,weight,1e-15,B-importance-sampling,Draws far out under q count for little under p.
+DR-L5a-012,Long-run share of the state of weight 4 among weights 1 to 4,a=1;b=2;c=3;d=4,d/(a+b+c+d),0.4,share of time,1e-12,B-markov-chain-monte-carlo,The constant that divides the weights never enters the walk.
+DR-L5a-013,Chance of accepting a move from weight 4 to weight 1,old=4;new=1,"min(1,new/old)",0.25,chance,1e-12,B-markov-chain-monte-carlo,Uphill moves are always taken; downhill ones with the ratio.
+DR-L5a-014,"Chance of the top score among 2, 1 and 0 at temperature 0.5",a=2;b=1;c=0;T=0.5,exp(a/T)/(exp(a/T)+exp(b/T)+exp(c/T)),0.8668133321973348,chance,1e-12,B-discrete-sampling,Dividing by 0.5 doubles every gap between scores.
+DR-L5a-015,The same chance at temperature 2,a=2;b=1;c=0;T=2,exp(a/T)/(exp(a/T)+exp(b/T)+exp(c/T)),0.506480391055654,chance,1e-12,B-discrete-sampling,Dividing by 2 halves every gap.
+DR-L5a-016,Kalman gain with predicted variance 4 and measurement variance 1,v=4;r=1,v/(v+r),0.8,gain,1e-12,B-state-filtering,The share of the surprise that moves the mean.
+DR-L5a-017,New mean after measuring 12 when the belief was 10,m=10;z=12;v=4;r=1,m+v/(v+r)*(z-m),11.6,value,1e-12,B-state-filtering,The mean moves 0.8 of the way to the measurement.
+DR-L5a-018,New variance after that measurement,v=4;r=1,v*r/(v+r),0.8,variance,1e-12,B-state-filtering,Smaller than both 4 and 1.
+DR-L5a-019,Settled predicted variance with drift 0.01 and noise 0.25,q=0.01;r=0.25,(q+sqrt(q*q+4*q*r))/2,0.05524937810560445,variance,1e-12,B-state-filtering,The root of P*P - q*P - q*r = 0: the belief stops sharpening.
+DR-L3c-001,Trials of a full grid: five values for each of three knobs,v=5;k=3,v**k,125,trials,0,B-hyperparameter-search,A sixth value for each knob would need 216.
+DR-L3c-002,Chance that one of 60 random trials lands in the best 5 percent,q=0.05;n=60,1-(1-q)**n,0.953930201013048,probability,1e-12,B-hyperparameter-search,Each trial misses with chance 0.95.
+DR-L3c-003,Epoch training stops at: best at epoch 5 and patience 2,best=5;p=2,best+p,7,epoch,0,B-early-stopping,The knobs kept are those of epoch 5.
+DR-L3c-004,Share of a 20-epoch budget not spent,stop=7;budget=20,1-stop/budget,0.65,fraction,1e-12,B-early-stopping,Training stopped at epoch 7.
+DR-L3c-005,Length of the gradient (30; 40),g1=30;g2=40,sqrt(g1**2+g2**2),50.0,length,1e-12,B-gradient-clipping,Ten times the cap of 5.
+DR-L3c-006,First entry of (30; 40) clipped to length 5,g1=30;g2=40;cap=5,g1*cap/sqrt(g1**2+g2**2),3.0,slope,1e-12,B-gradient-clipping,The second becomes 4; the direction is kept.
+DR-L3c-007,Step size at step 50 of a 100-step ramp to 0.1,peak=0.1;t=49;warm=100,peak*(t+1)/warm,0.05,step size,1e-12,B-learning-rate-schedule,Steps count from 0 in code.
+DR-L3c-008,Settled spread of the knob with step 0.1,c=2;s2=4;eta=0.1,eta*s2/(c*(2-eta*c)),0.11111111111111112,squared knob,1e-12,B-learning-rate-schedule,Curvature 2 and slope noise of variance 4.
+DR-L3c-009,Settled spread of the knob with step 0.05,c=2;s2=4;eta=0.05,eta*s2/(c*(2-eta*c)),0.052631578947368425,squared knob,1e-12,B-learning-rate-schedule,Halving the step roughly halves the spread.
+DR-L3c-010,Shrink per plain step at its best size; curvatures 1 to 100,k=100,(k-1)/(k+1),0.9801980198019802,factor,1e-12,B-momentum,k is the largest curvature over the smallest.
+DR-L3c-011,Shrink per momentum step at its best settings; curvatures 1 to 100,k=100,(sqrt(k)-1)/(sqrt(k)+1),0.8181818181818182,factor,1e-12,B-momentum,The square root of k replaces k.
+DR-L3c-012,Plain steps to shrink the error a million times by that rate,k=100,ln(1e-6)/ln((k-1)/(k+1)),690.7525014332282,steps,1e-12,B-momentum,From the rate alone.
+DR-L3c-013,Momentum steps to shrink the error a million times by that rate,k=100,ln(1e-6)/ln((sqrt(k)-1)/(sqrt(k)+1)),68.84667702051216,steps,1e-12,B-momentum,From the rate alone.
+DR-L3c-014,How many times longer the step under a steady slope with mu 0.9,mu=0.9,1/(1-mu),10.000000000000002,times,1e-12,B-momentum,The velocity settles at g/(1 - mu).
+DR-L3c-015,Running average of a steady slope after 10 steps from 0; beta 0.9,b1=0.9;t=10,1-b1**t,0.6513215599,fraction of g,1e-12,B-adam,Dividing by this undoes the pull toward 0.
+DR-L3c-016,First Adam step of a knob whose slope is 1000,eta=0.01;g=1000;eps=1e-8,eta*g/(sqrt(g**2)+eps),0.0099999999999,step,1e-12,B-adam,Plain SGD would step 10.
+DR-L3c-017,First Adam step of a knob whose slope is 0.001,eta=0.01;g=0.001;eps=1e-8,eta*g/(sqrt(g**2)+eps),0.00999990000099999,step,1e-12,B-adam,Plain SGD would step 0.00001.
+DR-L3b-001,"Slope in x of (x y + x) squared at (2, 3)",x=2;y=3,2*(x*y+x)*(y+1),64,slope,1e-12,B-autodiff,The tape's backward walk gives the same number.
+DR-L3b-002,"Slope in y of (x y + x) squared at (2, 3)",x=2;y=3,2*(x*y+x)*x,32,slope,1e-12,B-autodiff,
+DR-L3b-003,Slope of the sigmoid at zero,z=0,exp(-z)/(1+exp(-z))**2,0.25,slope,1e-12,B-activation-functions,Its largest value.
+DR-L3b-004,"Two-hinge XOR net at (0, 0)",x=0;y=0,"max(0,x+y)-2*max(0,x+y-1)",0,output,0,B-activation-functions,"h1 = relu(x + y), h2 = relu(x + y - 1), out = h1 - 2 h2."
+DR-L3b-005,"Two-hinge XOR net at (0, 1)",x=0;y=1,"max(0,x+y)-2*max(0,x+y-1)",1,output,0,B-activation-functions,
+DR-L3b-006,"Two-hinge XOR net at (1, 0)",x=1;y=0,"max(0,x+y)-2*max(0,x+y-1)",1,output,0,B-activation-functions,
+DR-L3b-007,"Two-hinge XOR net at (1, 1)",x=1;y=1,"max(0,x+y)-2*max(0,x+y-1)",0,output,0,B-activation-functions,
+DR-L3b-008,"The same knobs with the bends taken out, at (0, 0)",x=0;y=0,(x+y)-2*(x+y-1),2,output,0,B-activation-functions,Without bends the net is the plane 2 - x - y.
+DR-L3b-009,Knobs of a network 784 to 100 to 10,a=784;h=100;c=10,a*h+h+h*c+c,79510,parameters,0,B-mlp,
+DR-L3b-010,"Multiply-adds of one forward pass, 784 to 100 to 10",a=784;h=100;c=10,a*h+h*c,79400,multiply-adds,0,B-mlp,For one input.
+DR-L3b-011,Knobs of the two-hinge XOR network,n=2;h=2;c=1,n*h+h+h*c+c,9,parameters,0,B-mlp,
+DR-L3b-012,"Backprop: slope of the loss in W1 row 2, column 1",x1=2;x2=1;t=0,"2*(max(0,x1+x2)-2*max(0,x1+x2-1)-t)*(-2)*x1",8,slope,1e-12,B-backprop,"The two-hinge XOR network at input (2, 1), target 0, loss (y - t) squared."
+DR-L3b-013,Backprop: slope of the loss in the first weight of W2,x1=2;x2=1;t=0,"2*(max(0,x1+x2)-2*max(0,x1+x2-1)-t)*max(0,x1+x2)",-6,slope,1e-12,B-backprop,delta 2(y - t) = -2 times h1 = 3.
+DR-L3b-014,"Backward multiply-adds, 784 to 100 to 10",a=784;h=100;c=10,a*h+2*h*c,80400,multiply-adds,0,B-backprop,Every W needs delta times its input; only the second layer passes a slope down.
+DR-L3b-015,"Backward cost over forward cost, 784 to 100 to 10",a=784;h=100;c=10,(a*h+2*h*c)/(a*h+h*c),1.0125944584382871,ratio,1e-12,B-backprop,
+DR-L3b-016,"Bound of the even draw, 256 inputs, gain 2",n=256;g=2,sqrt(3*g/n),0.1530931089239486,weight,1e-12,B-initialisation,"An even draw on [-a, a] has variance a squared over 3."
+DR-L3b-017,"Mean square after 20 ReLU layers, gain 1",g=1;k=20,(g/2)**k,9.5367431640625e-07,mean square,1e-12,B-initialisation,Each ReLU layer multiplies the mean square by gain over 2; inputs have mean square 1.
+DR-L3b-018,"Mean square after 20 ReLU layers, gain 4",g=4;k=20,(g/2)**k,1048576,mean square,1e-12,B-initialisation,
+DR-L3b-019,"Slope at layer 1 over slope at layer 20, ReLU, gain 1",g=1;k=9.5,(g/2)**k,0.0013810679320049757,ratio,1e-12,B-vanishing-gradient,"Nineteen steps back, each scaling the squared length by gain over 2: k is 19 over 2."
+DR-L3b-020,"Ten sigmoid layers, unit weights, at the steepest point",s=0.25;k=10,s**k,9.5367431640625e-07,ratio,1e-12,B-vanishing-gradient,The best case: every sum sits at zero.
+DR-L3b-021,Twenty layers that each scale the slope by 1.5,f=1.5;k=20,f**k,3325.256730079651,ratio,1e-12,B-vanishing-gradient,
+DR-L3b-022,Forward passes to nudge every knob of 784 to 100 to 10,a=784;h=100;c=10,2*(a*h+h+h*c+c),159020,passes,0,B-backprop,Two passes per knob for a centred difference.
+DR-L3b-023,"Batch norm: mean of the batch 1, 2, 3, 6",a=1;b=2;c=3;d=6,(a+b+c+d)/4,3,value,1e-12,B-batch-norm,
+DR-L3b-024,"Batch norm: variance of the batch 1, 2, 3, 6",a=1;b=2;c=3;d=6,((a-(a+b+c+d)/4)**2+(b-(a+b+c+d)/4)**2+(c-(a+b+c+d)/4)**2+(d-(a+b+c+d)/4)**2)/4,3.5,value squared,1e-12,B-batch-norm,"Divides by the number of rows, 4."
+DR-L3b-025,Batch norm: the scaled value of 6 in that batch,a=1;b=2;c=3;d=6,(d-(a+b+c+d)/4)/sqrt(((a-(a+b+c+d)/4)**2+(b-(a+b+c+d)/4)**2+(c-(a+b+c+d)/4)**2+(d-(a+b+c+d)/4)**2)/4),1.6035674514745464,scaled value,1e-12,B-batch-norm,With epsilon 0.
+DR-L3b-026,Batch norm of a batch of one row,x=5;e=0.00001,(x-x)/sqrt(0+e),0,scaled value,0,B-batch-norm,"Whatever the input, the output is beta."
+DR-L3b-027,"Layer norm: the scaled value of 6 in the example 2, 4, 6",a=2;b=4;c=6,(c-(a+b+c)/3)/sqrt(((a-(a+b+c)/3)**2+(b-(a+b+c)/3)**2+(c-(a+b+c)/3)**2)/3),1.224744871391589,scaled value,1e-12,B-layer-norm,"Mean 4 and variance 8/3 over the three features, epsilon 0."
+DR-L3b-028,Dropout: a kept unit of value 3 with p = 0.5,h=3;p=0.5,h/(1-p),6,value,1e-12,B-dropout,
+DR-L3b-029,Dropout: mean of that unit over the two outcomes,h=3;p=0.5,p*0+(1-p)*h/(1-p),3,value,1e-12,B-dropout,Equal to the unit's value without dropout.
+DR-L3b-030,Dropout masks of 100 units,n=100,2**n,1.2676506002282294e+30,networks,1e-12,B-dropout,Each unit kept or dropped: one thinned network per mask.
+DR-L3b-031,"Ten blocks with slope 0.1 each, no skip",f=0.1;k=10,f**k,1e-10,ratio,1e-12,B-residual-connection,
+DR-L3b-032,"Ten blocks with slope 0.1 each, with the skip",f=0.1;k=10,(1+f)**k,2.5937424601000023,ratio,1e-12,B-residual-connection,Each block's slope is 1 + 0.1.
+DR-P2-001,"First output for the input 1, 0, 2",x1=1;x2=0;x3=2,2*x1+(-1)*x2+0*x3+1,3,output,1e-12,B-linear-layer,"Row (2, -1, 0) with shift 1."
+DR-P2-002,"Second output for the input 1, 0, 2",x1=1;x2=0;x3=2,1*x1+1*x2+1*x3+(-2),1,output,1e-12,B-linear-layer,"Row (1, 1, 1) with shift -2."
+DR-P2-003,"First output for the input 0, 2, 1",x1=0;x2=2;x3=1,2*x1+(-1)*x2+0*x3+1,-1,output,1e-12,B-linear-layer,"Row (2, -1, 0) with shift 1."
+DR-P2-004,"Second output for the input 0, 2, 1",x1=0;x2=2;x3=1,1*x1+1*x2+1*x3+(-2),1,output,1e-12,B-linear-layer,"Row (1, 1, 1) with shift -2."
+DR-P2-005,Multiply-adds for three rows through a 2 by 3 layer,b=3;m=2;n=3,b*m*n,18,multiply-adds,0,B-vectorised-batch,The same count looped or as one product.
+DR-P2-006,Bytes moved when the weights are fetched for each row,b=3;m=2;n=3,8*b*(m*n+n+m),264,bytes,0,B-vectorised-batch,"Weights, one input and one answer per row, 8 bytes a number."
+DR-P2-007,Bytes moved by one product for the three rows,b=3;m=2;n=3,8*(b*n+n*m+b*m),168,bytes,0,B-vectorised-batch,"The batch, the weights once, and the answers."
+DR-P2-008,Spread of the distances round their mean,a1=1;a2=2;a3=3;a4=4;r1=0;r2=1;r3=0;r4=1;y1=3;y2=7;y3=6;y4=11,(a1-(a1+a2+a3+a4)/4)*(a1-(a1+a2+a3+a4)/4)+(a2-(a1+a2+a3+a4)/4)*(a2-(a1+a2+a3+a4)/4)+(a3-(a1+a2+a3+a4)/4)*(a3-(a1+a2+a3+a4)/4)+(a4-(a1+a2+a3+a4)/4)*(a4-(a1+a2+a3+a4)/4),5,km squared,1e-12,B-least-squares,Sum of squared gaps from the mean distance 2.5.
+DR-P2-009,Joint spread of distance and rain,a1=1;a2=2;a3=3;a4=4;r1=0;r2=1;r3=0;r4=1;y1=3;y2=7;y3=6;y4=11,(a1-(a1+a2+a3+a4)/4)*(r1-(r1+r2+r3+r4)/4)+(a2-(a1+a2+a3+a4)/4)*(r2-(r1+r2+r3+r4)/4)+(a3-(a1+a2+a3+a4)/4)*(r3-(r1+r2+r3+r4)/4)+(a4-(a1+a2+a3+a4)/4)*(r4-(r1+r2+r3+r4)/4),1,km,1e-12,B-least-squares,Not zero: the two features move together a little.
+DR-P2-010,Spread of the rain flags round their mean,a1=1;a2=2;a3=3;a4=4;r1=0;r2=1;r3=0;r4=1;y1=3;y2=7;y3=6;y4=11,(r1-(r1+r2+r3+r4)/4)*(r1-(r1+r2+r3+r4)/4)+(r2-(r1+r2+r3+r4)/4)*(r2-(r1+r2+r3+r4)/4)+(r3-(r1+r2+r3+r4)/4)*(r3-(r1+r2+r3+r4)/4)+(r4-(r1+r2+r3+r4)/4)*(r4-(r1+r2+r3+r4)/4),1,flag squared,1e-12,B-least-squares,"Four flags, two of them 1."
+DR-P2-011,Joint spread of distance and minutes,a1=1;a2=2;a3=3;a4=4;r1=0;r2=1;r3=0;r4=1;y1=3;y2=7;y3=6;y4=11,(a1-(a1+a2+a3+a4)/4)*(y1-(y1+y2+y3+y4)/4)+(a2-(a1+a2+a3+a4)/4)*(y2-(y1+y2+y3+y4)/4)+(a3-(a1+a2+a3+a4)/4)*(y3-(y1+y2+y3+y4)/4)+(a4-(a1+a2+a3+a4)/4)*(y4-(y1+y2+y3+y4)/4),11.5,km minutes,1e-12,B-least-squares,Sum over the four trips.
+DR-P2-012,Joint spread of rain and minutes,a1=1;a2=2;a3=3;a4=4;r1=0;r2=1;r3=0;r4=1;y1=3;y2=7;y3=6;y4=11,(r1-(r1+r2+r3+r4)/4)*(y1-(y1+y2+y3+y4)/4)+(r2-(r1+r2+r3+r4)/4)*(y2-(y1+y2+y3+y4)/4)+(r3-(r1+r2+r3+r4)/4)*(y3-(y1+y2+y3+y4)/4)+(r4-(r1+r2+r3+r4)/4)*(y4-(y1+y2+y3+y4)/4),4.5,minutes,1e-12,B-least-squares,Sum over the four trips.
+DR-P2-013,Minutes per km of the two-feature fit,s11=5;s12=1;s22=1;s1y=11.5;s2y=4.5,(s22*s1y-s12*s2y)/(s11*s22-s12**2),1.75,minutes per km,1e-12,B-least-squares,"The two normal equations for centred data, solved by hand."
+DR-P2-014,Minutes added by rain in the two-feature fit,s11=5;s12=1;s22=1;s1y=11.5;s2y=4.5,(s11*s2y-s12*s1y)/(s11*s22-s12**2),2.75,minutes,1e-12,B-least-squares,The same two equations.
+DR-P2-015,Shift of the two-feature fit,w1=1.75;w2=2.75;ma=2.5;mr=0.5;my=6.75,my-w1*ma-w2*mr,1,minutes,1e-12,B-least-squares,The fitted plane passes through the point of the means.
+DR-P2-016,Mean squared error of the two-feature fit,w1=1.75;w2=2.75;b=1;a1=1;a2=2;a3=3;a4=4;r1=0;r2=1;r3=0;r4=1;y1=3;y2=7;y3=6;y4=11,((w1*a1+w2*r1+b-y1)**2+(w1*a2+w2*r2+b-y2)**2+(w1*a3+w2*r3+b-y3)**2+(w1*a4+w2*r4+b-y4)**2)/4,0.0625,minutes squared,1e-12,B-least-squares,Every trip is missed by a quarter of a minute.
+DR-P2-017,Predicted minutes for 5 km in the rain,w1=1.75;w2=2.75;b=1,w1*5+w2*1+b,12.5,minutes,1e-12,B-least-squares,A trip longer than any of the four.
+DR-P2-018,Mean squared error of the distance-only line,a1=1;a2=2;a3=3;a4=4;r1=0;r2=1;r3=0;r4=1;y1=3;y2=7;y3=6;y4=11,((2.3*a1+1-y1)**2+(2.3*a2+1-y2)**2+(2.3*a3+1-y3)**2+(2.3*a4+1-y4)**2)/4,1.5750000000000002,minutes squared,1e-9,B-least-squares,The best line on distance alone is 2.3 minutes per km plus 1.
+DR-P2-019,Raw curvature along the weight on metres,a=1000;b=2000;c=3000;d=4000,2*(a**2+b**2+c**2+d**2)/4,15000000,curvature,1e-12,B-feature-scaling,Twice the average square of the distances in metres.
+DR-P2-020,Raw curvature along the rain weight,a=0;b=1;c=0;d=1,2*(a**2+b**2+c**2+d**2)/4,1,curvature,1e-12,B-feature-scaling,Twice the average square of the flags.
+DR-P2-021,Largest safe step set by the metres weight,c=15000000,2/c,1.3333333333333334e-07,step size,1e-12,B-feature-scaling,Above it the walk along metres runs away.
+DR-P2-022,Share of the rain gap left after a million small steps,eta=0.0000001;c=1;n=1000000,(1-eta*c)**n,0.9048374135593988,fraction,1e-9,B-feature-scaling,"A step just under the safe one, on a weight of curvature 1."
+DR-P2-023,Standard deviation of the distances in metres,a=1000;b=2000;c=3000;d=4000,sqrt(((a-(a+b+c+d)/4)**2+(b-(a+b+c+d)/4)**2+(c-(a+b+c+d)/4)**2+(d-(a+b+c+d)/4)**2)/4),1118.033988749895,metres,1e-12,B-feature-scaling,Divided by the number of rows.
+DR-P2-024,Standard deviation of the rain flags,a=0;b=1;c=0;d=1,sqrt(((a-(a+b+c+d)/4)**2+(b-(a+b+c+d)/4)**2+(c-(a+b+c+d)/4)**2+(d-(a+b+c+d)/4)**2)/4),0.5,flag,1e-12,B-feature-scaling,Divided by the number of rows.
+DR-P2-025,Curvature along any weight after scaling,v=1,2*v,2,curvature,1e-12,B-feature-scaling,A scaled column has mean 0 and variance 1.
+DR-P2-026,Distance left by one step of 0.5 after scaling,eta=0.5;c=2,abs(1-eta*c),0,times the old distance,1e-12,B-feature-scaling,"Along each weight on its own, one step lands on the bottom."
+DR-P2-027,Weight on scaled distance that means 1.75 minutes per km,w=0.00175;s=1118.033988749895,w*s,1.956559480312316,minutes per deviation,1e-9,B-feature-scaling,Minutes per metre times metres per deviation.
+DR-P2-028,Mean of the four one-trip slopes at zero,g1=-6;g2=-28;g3=-36;g4=-88,(g1+g2+g3+g4)/4,-39.5,slope,1e-12,B-minibatch-sgd,Each slope is 2 times (0 minus minutes) times km.
+DR-P2-029,Variance of the four one-trip slopes at zero,g1=-6;g2=-28;g3=-36;g4=-88,((g1-(g1+g2+g3+g4)/4)**2+(g2-(g1+g2+g3+g4)/4)**2+(g3-(g1+g2+g3+g4)/4)**2+(g4-(g1+g2+g3+g4)/4)**2)/4,904.75,squared slope,1e-12,B-minibatch-sgd,Their spread round the mean slope.
+DR-P2-030,Standard error of a batch of two at zero,g1=-6;g2=-28;g3=-36;g4=-88,sqrt(((g1-(g1+g2+g3+g4)/4)**2+(g2-(g1+g2+g3+g4)/4)**2+(g3-(g1+g2+g3+g4)/4)**2+(g4-(g1+g2+g3+g4)/4)**2)/4/2),21.269109055153205,slope,1e-12,B-minibatch-sgd,Draws with putting back.
+DR-P2-031,Standard error of a batch of sixteen at zero,g1=-6;g2=-28;g3=-36;g4=-88,sqrt(((g1-(g1+g2+g3+g4)/4)**2+(g2-(g1+g2+g3+g4)/4)**2+(g3-(g1+g2+g3+g4)/4)**2+(g4-(g1+g2+g3+g4)/4)**2)/4/16),7.519765621347516,slope,1e-12,B-minibatch-sgd,Eight times the batch cuts the noise by the square root of 8.
+DR-P2-032,Mean of the one-trip slopes at the best fit,g1=-0.5;g2=1;g3=1.5;g4=-2,(g1+g2+g3+g4)/4,0,slope,1e-12,B-minibatch-sgd,Zero: the full slope vanishes at the answer.
+DR-P2-033,Variance of the one-trip slopes at the best fit,g1=-0.5;g2=1;g3=1.5;g4=-2,((g1-(g1+g2+g3+g4)/4)**2+(g2-(g1+g2+g3+g4)/4)**2+(g3-(g1+g2+g3+g4)/4)**2+(g4-(g1+g2+g3+g4)/4)**2)/4,1.875,squared slope,1e-12,B-minibatch-sgd,"Not zero, so a batch still pushes."
+DR-P2-034,Standard error of a batch of two at the best fit,g1=-0.5;g2=1;g3=1.5;g4=-2,sqrt(((g1-(g1+g2+g3+g4)/4)**2+(g2-(g1+g2+g3+g4)/4)**2+(g3-(g1+g2+g3+g4)/4)**2+(g4-(g1+g2+g3+g4)/4)**2)/4/2),0.9682458365518543,slope,1e-12,B-minibatch-sgd,The push a fixed step keeps getting.
+DR-P2-035,Sum of x times y over the four points,x1=1;x2=2;x3=3;x4=4;y1=2;y2=3;y3=5;y4=6,(x1*y1+x2*y2+x3*y3+x4*y4),47,sum,0,B-ridge-regression,The right side of the one normal equation.
+DR-P2-036,Sum of x squared over the four points,x1=1;x2=2;x3=3;x4=4;y1=2;y2=3;y3=5;y4=6,(x1**2+x2**2+x3**2+x4**2),30,sum,0,B-ridge-regression,The curvature of half the summed squared error.
+DR-P2-037,Ridge weight with penalty 10,x1=1;x2=2;x3=3;x4=4;y1=2;y2=3;y3=5;y4=6;lam=10,(x1*y1+x2*y2+x3*y3+x4*y4)/((x1**2+x2**2+x3**2+x4**2)+lam),1.175,weight,1e-12,B-ridge-regression,Without the penalty it would be 47/30.
+DR-P2-038,Ridge weight with penalty 30,x1=1;x2=2;x3=3;x4=4;y1=2;y2=3;y3=5;y4=6;lam=30,(x1*y1+x2*y2+x3*y3+x4*y4)/((x1**2+x2**2+x3**2+x4**2)+lam),0.7833333333333333,weight,1e-12,B-ridge-regression,A penalty as large as the curvature halves the weight.
+DR-P2-039,Share of the plain weight kept under penalty 10,x1=1;x2=2;x3=3;x4=4;y1=2;y2=3;y3=5;y4=6;lam=10,(x1**2+x2**2+x3**2+x4**2)/((x1**2+x2**2+x3**2+x4**2)+lam),0.75,fraction,1e-12,B-ridge-regression,Ridge with one feature multiplies the plain weight by this.
+DR-P2-040,"Distance kept per decay step, step 0.02 and penalty 10",x1=1;x2=2;x3=3;x4=4;y1=2;y2=3;y3=5;y4=6;eta=0.02;lam=10,abs(1-eta*((x1**2+x2**2+x3**2+x4**2)+lam)),0.19999999999999996,times the old distance,1e-12,B-weight-decay,The penalty adds lam to the curvature of the walk.
+DR-P2-041,Largest safe decay step with penalty 10,x1=1;x2=2;x3=3;x4=4;y1=2;y2=3;y3=5;y4=6;lam=10,2/((x1**2+x2**2+x3**2+x4**2)+lam),0.05,step size,1e-12,B-weight-decay,The bound of B-curvature with the added curvature.
+DR-P2-042,"Absolute penalty, pull 2",a=2;lam=0.5,"max(abs(a)-lam,0)",1.5,weight,1e-12,B-l1-sparsity,The strong weight loses lam.
+DR-P2-043,"Absolute penalty, pull 0.3",a=0.3;lam=0.5,"max(abs(a)-lam,0)",0,weight,1e-12,B-l1-sparsity,The pull is weaker than the penalty.
+DR-P2-044,"Absolute penalty, pull minus 0.1, size of the weight",a=-0.1;lam=0.5,"max(abs(a)-lam,0)",0,weight,1e-12,B-l1-sparsity,The sign does not matter when the answer is 0.
+DR-P2-045,"Squared penalty, pull 2",a=2;lam=0.5,a/(1+lam),1.3333333333333333,weight,1e-12,B-weight-decay,Every weight keeps two thirds.
+DR-P2-046,"Squared penalty, pull 0.3",a=0.3;lam=0.5,a/(1+lam),0.19999999999999998,weight,1e-12,B-weight-decay,"Small, but not zero."
+DR-P2-047,"Squared penalty, pull minus 0.1",a=-0.1;lam=0.5,a/(1+lam),-0.06666666666666667,weight,1e-12,B-weight-decay,"Small, but not zero."
+DR-P2-048,Pull toward zero in one step of the absolute penalty,eta=0.1;lam=0.5,eta*lam,0.05,weight,1e-12,B-l1-sparsity,Any weight closer to zero than this after the plain step is set to zero.
+DR-P2-049,Test score when 40 of 200 test rows are copies,n=200;d=40;p=0.15,(n-d)*p/n,0.12,error rate,1e-12,B-train-val-test,Copies of training rows are memorised; the other 160 err at 0.15.
+DR-P2-050,Standard error of a 0.15 error rate on 200 rows,n=200;p=0.15,sqrt(p*(1-p)/n),0.025248762345905194,error rate,1e-12,B-train-val-test,How much the score moves between test sets of this size.
+DR-P2-051,Size of the leak in standard errors,n=200;d=40;p=0.15,(p-(n-d)*p/n)/sqrt(p*(1-p)/n),1.1881770515720091,standard errors,1e-12,B-train-val-test,About one: the leak hides inside the noise.
+DR-P2-052,"Test rows after removing duplicates and splitting 80, 10, 10",n=800,n/10,80,rows,0,B-train-val-test,800 distinct rows are left of the 1000.
+DR-P2-053,Standard error of a 0.15 error rate on 80 rows,n=80;p=0.15,sqrt(p*(1-p)/n),0.03992179855667828,error rate,1e-12,B-train-val-test,"The honest test set is smaller, so its score is noisier."
+DR-P2-054,"Rows each model trains on, 5 folds of 800",n=800;k=5,n-n/k,640,rows,0,B-cross-validation,"Every row is scored once, by a model that never saw it."
+DR-P2-055,Squared miss of the line when point 1 is held out,x1=1;x2=2;x3=3;x4=4;y1=2;y2=3;y3=5;y4=6,((y2+y3+y4)/3+((x2-(x2+x3+x4)/3)*(y2-(y2+y3+y4)/3)+(x3-(x2+x3+x4)/3)*(y3-(y2+y3+y4)/3)+(x4-(x2+x3+x4)/3)*(y4-(y2+y3+y4)/3))/((x2-(x2+x3+x4)/3)**2+(x3-(x2+x3+x4)/3)**2+(x4-(x2+x3+x4)/3)**2)*(x1-(x2+x3+x4)/3)-y1)**2,0.11111111111111091,squared error,1e-9,B-cross-validation,The line is fitted to the other three points.
+DR-P2-056,Squared miss of the line when point 2 is held out,x1=1;x2=2;x3=3;x4=4;y1=2;y2=3;y3=5;y4=6,((y1+y3+y4)/3+((x1-(x1+x3+x4)/3)*(y1-(y1+y3+y4)/3)+(x3-(x1+x3+x4)/3)*(y3-(y1+y3+y4)/3)+(x4-(x1+x3+x4)/3)*(y4-(y1+y3+y4)/3))/((x1-(x1+x3+x4)/3)**2+(x3-(x1+x3+x4)/3)**2+(x4-(x1+x3+x4)/3)**2)*(x2-(x1+x3+x4)/3)-y2)**2,0.18367346938775495,squared error,1e-9,B-cross-validation,The line is fitted to the other three points.
+DR-P2-057,Squared miss of the line when point 3 is held out,x1=1;x2=2;x3=3;x4=4;y1=2;y2=3;y3=5;y4=6,((y1+y2+y4)/3+((x1-(x1+x2+x4)/3)*(y1-(y1+y2+y4)/3)+(x2-(x1+x2+x4)/3)*(y2-(y1+y2+y4)/3)+(x4-(x1+x2+x4)/3)*(y4-(y1+y2+y4)/3))/((x1-(x1+x2+x4)/3)**2+(x2-(x1+x2+x4)/3)**2+(x4-(x1+x2+x4)/3)**2)*(x3-(x1+x2+x4)/3)-y3)**2,0.1836734693877553,squared error,1e-9,B-cross-validation,The line is fitted to the other three points.
+DR-P2-058,Squared miss of the line when point 4 is held out,x1=1;x2=2;x3=3;x4=4;y1=2;y2=3;y3=5;y4=6,((y1+y2+y3)/3+((x1-(x1+x2+x3)/3)*(y1-(y1+y2+y3)/3)+(x2-(x1+x2+x3)/3)*(y2-(y1+y2+y3)/3)+(x3-(x1+x2+x3)/3)*(y3-(y1+y2+y3)/3))/((x1-(x1+x2+x3)/3)**2+(x2-(x1+x2+x3)/3)**2+(x3-(x1+x2+x3)/3)**2)*(x4-(x1+x2+x3)/3)-y4)**2,0.11111111111111151,squared error,1e-9,B-cross-validation,The line is fitted to the other three points.
+DR-P2-059,Leave-one-out error of the line,x1=1;x2=2;x3=3;x4=4;y1=2;y2=3;y3=5;y4=6,(((y2+y3+y4)/3+((x2-(x2+x3+x4)/3)*(y2-(y2+y3+y4)/3)+(x3-(x2+x3+x4)/3)*(y3-(y2+y3+y4)/3)+(x4-(x2+x3+x4)/3)*(y4-(y2+y3+y4)/3))/((x2-(x2+x3+x4)/3)**2+(x3-(x2+x3+x4)/3)**2+(x4-(x2+x3+x4)/3)**2)*(x1-(x2+x3+x4)/3)-y1)**2+((y1+y3+y4)/3+((x1-(x1+x3+x4)/3)*(y1-(y1+y3+y4)/3)+(x3-(x1+x3+x4)/3)*(y3-(y1+y3+y4)/3)+(x4-(x1+x3+x4)/3)*(y4-(y1+y3+y4)/3))/((x1-(x1+x3+x4)/3)**2+(x3-(x1+x3+x4)/3)**2+(x4-(x1+x3+x4)/3)**2)*(x2-(x1+x3+x4)/3)-y2)**2+((y1+y2+y4)/3+((x1-(x1+x2+x4)/3)*(y1-(y1+y2+y4)/3)+(x2-(x1+x2+x4)/3)*(y2-(y1+y2+y4)/3)+(x4-(x1+x2+x4)/3)*(y4-(y1+y2+y4)/3))/((x1-(x1+x2+x4)/3)**2+(x2-(x1+x2+x4)/3)**2+(x4-(x1+x2+x4)/3)**2)*(x3-(x1+x2+x4)/3)-y3)**2+((y1+y2+y3)/3+((x1-(x1+x2+x3)/3)*(y1-(y1+y2+y3)/3)+(x2-(x1+x2+x3)/3)*(y2-(y1+y2+y3)/3)+(x3-(x1+x2+x3)/3)*(y3-(y1+y2+y3)/3))/((x1-(x1+x2+x3)/3)**2+(x2-(x1+x2+x3)/3)**2+(x3-(x1+x2+x3)/3)**2)*(x4-(x1+x2+x3)/3)-y4)**2)/4,0.14739229024943318,squared error,1e-9,B-cross-validation,Mean of the four held-out misses.
+DR-P2-060,Quadratic part of the best fit on the four points,x1=1;x2=2;x3=3;x4=4;y1=2;y2=3;y3=5;y4=6,(y1-y2-y3+y4)/4,0,weight on the contrast,1e-12,B-overfitting-regularisation,"For four evenly spaced points the curve term is measured by the pattern 1, -1, -1, 1."
+DR-P2-061,"Miss of the curve through points 2, 3 and 4 at point 1",x1=1;x2=2;x3=3;x4=4;y1=2;y2=3;y3=5;y4=6,(3*y2-3*y3+y4-y1)**2,4,squared error,1e-12,B-overfitting-regularisation,"The curve through three evenly spaced points, carried one step back."
+DR-P2-062,"Miss of the curve through points 1, 3 and 4 at point 2",x1=1;x2=2;x3=3;x4=4;y1=2;y2=3;y3=5;y4=6,((1/3)*y1+y3-(1/3)*y4-y2)**2,0.44444444444444486,squared error,1e-9,B-overfitting-regularisation,"Lagrange weights 1/3, 1 and -1/3."
+DR-P2-063,"Miss of the curve through points 1, 2 and 4 at point 3",x1=1;x2=2;x3=3;x4=4;y1=2;y2=3;y3=5;y4=6,(-(1/3)*y1+y2+(1/3)*y4-y3)**2,0.44444444444444364,squared error,1e-9,B-overfitting-regularisation,"Lagrange weights -1/3, 1 and 1/3."
+DR-P2-064,Leave-one-out error of the curve,x1=1;x2=2;x3=3;x4=4;y1=2;y2=3;y3=5;y4=6,((3*y2-3*y3+y4-y1)**2+((1/3)*y1+y3-(1/3)*y4-y2)**2+(-(1/3)*y1+y2+(1/3)*y4-y3)**2+(y1-3*y2+3*y3-y4)**2)/4,2.2222222222222223,squared error,1e-9,B-overfitting-regularisation,The fourth miss is DR-L2a-049.
+DR-P2-065,Variance of the mean of four readings,mu=2;s2=4;n=4,s2/n,1,squared units,1e-12,B-bias-variance,Each reading has variance 4.
+DR-P2-066,Best shrink factor for the mean,mu=2;s2=4;n=4,mu**2/(mu**2+s2/n),0.8,factor,1e-12,B-bias-variance,Set the slope of the error in c to zero.
+DR-P2-067,Error of the shrunk mean at the best factor,mu=2;s2=4;n=4;c=0.8,(1-c)**2*mu**2+c**2*s2/n,0.8,squared units,1e-12,B-bias-variance,Bias squared 0.16 plus variance 0.64.
+DR-P2-068,Error of the mean shrunk by half,mu=2;s2=4;n=4;c=0.5,(1-c)**2*mu**2+c**2*s2/n,1.25,squared units,1e-12,B-bias-variance,Too much shrinking: bias squared 1.
+DR-P2-069,Best shrink factor when the true value is 0.5,mu=0.5;s2=4;n=4,mu**2/(mu**2+s2/n),0.2,factor,1e-12,B-bias-variance,A weak signal under the same noise.
+DR-P2-070,Expected squared miss of a new reading at the best factor,mu=2;s2=4;n=4;c=0.8,(1-c)**2*mu**2+c**2*s2/n+s2,4.8,squared units,1e-12,B-bias-variance,The noise of the new reading is added and no model removes it.
+DR-P2-071,Fitted variance of the four misses,m1=0.25;m2=-0.25;m3=-0.25;m4=0.25,(m1**2+m2**2+m3**2+m4**2)/4,0.0625,minutes squared,1e-12,B-gaussian,"Their mean is 0, so the variance is the mean square."
+DR-P2-072,Average negative log density per trip at that variance,v=0.0625;pi=3.141592653589793,0.5*ln(2*pi*v)+0.5,0.0326441720847821,nats,1e-12,B-gaussian,"Half the log of 2 pi v, plus a half from the squared misses."
+DR-P2-073,The same with the spread held at 1 minute,mse=0.0625;pi=3.141592653589793,0.5*ln(2*pi)+mse/2,0.9501885332046727,nats,1e-12,B-maximum-likelihood,A constant plus half the mean squared error.
+DR-P2-074,"Entropy of the shares 0.6, 0.3 and 0.1",p1=0.6;p2=0.3;p3=0.1;q1=0.5;q2=0.3;q3=0.2,-(p1*ln(p1)+p2*ln(p2)+p3*ln(p3)),0.8979457248567797,nats,1e-12,B-kl-divergence,The least average surprise any guess can have on these data.
+DR-P2-075,"Cross-entropy of the shares against 0.5, 0.3 and 0.2",p1=0.6;p2=0.3;p3=0.1;q1=0.5;q2=0.3;q3=0.2,-(p1*ln(q1)+p2*ln(q2)+p3*ln(q3)),0.9380239408771581,nats,1e-12,B-cross-entropy,The average surprise of the ten outcomes under the guess q.
+DR-P2-076,KL divergence of the shares from the guess,p1=0.6;p2=0.3;p3=0.1;q1=0.5;q2=0.3;q3=0.2,p1*ln(p1/q1)+p2*ln(p2/q2)+p3*ln(p3/q3),0.04007821602037823,nats,1e-12,B-kl-divergence,The gap between the two numbers above.
+DR-P2-077,"Average surprise per outcome under the guess, from the counts",c1=6;c2=3;c3=1;q1=0.5;q2=0.3;q3=0.2,-(c1*ln(q1)+c2*ln(q2)+c3*ln(q3))/(c1+c2+c3),0.938023940877158,nats,1e-12,B-maximum-likelihood,The same number as the cross-entropy.
+DR-P2-078,First softmax probability after shifting by the largest score,a=1002;b=1001;c=1000,exp(a-a)/(exp(a-a)+exp(b-a)+exp(c-a)),0.6652409557748218,probability,1e-12,B-softmax,"The same as for the scores 2, 1 and 0."
+DR-P2-079,Second softmax probability after the shift,a=1002;b=1001;c=1000,exp(b-a)/(exp(a-a)+exp(b-a)+exp(c-a)),0.24472847105479764,probability,1e-12,B-softmax,exp(-1) over the shifted total.
+DR-P2-080,Third softmax probability after the shift,a=1002;b=1001;c=1000,exp(c-a)/(exp(a-a)+exp(b-a)+exp(c-a)),0.09003057317038046,probability,1e-12,B-softmax,exp(-2) over the shifted total.
+DR-P2-081,"Log of the sum of exponentials of 1002, 1001 and 1000",a=1002;b=1001;c=1000,a+ln(exp(a-a)+exp(b-a)+exp(c-a)),1002.4076059644444,score,1e-12,B-log-sum-exp,The largest score plus a small correction.
+DR-P2-082,Accuracy of always saying no,n=10000;pos=100;tp=80;fp=400,(n-pos)/n,0.99,fraction,1e-12,B-evaluation-metrics,Every one of the 100 frauds is missed.
+DR-P2-083,Recall of always saying no,n=10000;pos=100;tp=80;fp=400,0/pos,0,fraction,0,B-evaluation-metrics,It finds none of the frauds.
+DR-P2-084,Precision of the detector,n=10000;pos=100;tp=80;fp=400,tp/(tp+fp),0.16666666666666666,fraction,1e-12,B-evaluation-metrics,80 right among 480 flags.
+DR-P2-085,Recall of the detector,n=10000;pos=100;tp=80;fp=400,tp/pos,0.8,fraction,1e-12,B-evaluation-metrics,80 of the 100 frauds found.
+DR-P2-086,False positive rate of the detector,n=10000;pos=100;tp=80;fp=400,fp/(n-pos),0.04040404040404041,fraction,1e-12,B-evaluation-metrics,400 of the 9900 honest cases flagged.
+DR-P2-087,Accuracy of the detector,n=10000;pos=100;tp=80;fp=400,(tp+(n-pos-fp))/n,0.958,fraction,1e-12,B-evaluation-metrics,Lower than always saying no.
+DR-P2-088,Threshold when a miss costs 50 times a false alarm,cfp=1;cfn=50,cfp/(cfp+cfn),0.0196078431372549,probability,1e-12,B-decision-threshold,Flag anything at least this likely to be fraud.
+DR-P2-089,Cost of always saying no,pos=100;cfn=50,pos*cfn,5000,cost units,0,B-decision-threshold,A hundred misses.
+DR-P2-090,Cost of the detector,pos=100;tp=80;fp=400;cfp=1;cfn=50,(pos-tp)*cfn+fp*cfp,1400,cost units,0,B-decision-threshold,Twenty misses and 400 false alarms.
+DR-P2-091,Expected cost of saying no to a payment 0.03 likely fraud,p=0.03;cfn=50,p*cfn,1.5,cost units,1e-12,B-decision-threshold,A miss costs 50.
+DR-P2-092,Expected cost of flagging that payment,p=0.03;cfp=1,(1-p)*cfp,0.97,cost units,1e-12,B-decision-threshold,A false alarm costs 1.
+DR-P2-093,Knobs of a logistic model on 20000 word counts,n=20000;m=1,m*n+m,20001,parameters,0,B-linear-layer,One weight per word and one shift.
+DR-P2-094,"Test emails in an 80, 10, 10 split of 100000",n=100000,n/10,10000,emails,0,B-train-val-test,"The test set is read once, at the end."
+DR-P2-095,Standard error of a 0.02 error rate on 10000 emails,p=0.02;n=10000,sqrt(p*(1-p)/n),0.0014,error rate,1e-12,B-train-val-test,Small enough to tell 0.02 from 0.025.
+DR-P2-096,Threshold when losing a real email costs 20 times a spam,cfp=20;cfn=1,cfp/(cfp+cfn),0.9523809523809523,probability,1e-12,B-decision-threshold,A false alarm here hides a real email.
+DR-P2-097,Expected cost of filing an email that is 0.9 likely spam,p=0.9;cfp=20,(1-p)*cfp,1.9999999999999996,cost units,1e-12,B-decision-threshold,One time in ten it is a real email lost.
+DR-P2-098,Expected cost of letting that email through,p=0.9;cfn=1,p*cfn,0.9,cost units,1e-12,B-decision-threshold,Cheaper: the email goes to the inbox.
+DR-P2-099,Cross-entropy per email before any training,p=0.5,-ln(p),0.6931471805599453,nats,1e-12,B-cross-entropy,All weights 0 give every email the chance one half.
+DR-P2-100,Minibatch steps in one pass over 80000 emails,n=80000;b=256,ceil(n/b),313,steps,0,B-minibatch-sgd,Batches of 256.
+DR-P2-101,Multiply-adds per email when only its words are touched,w=200,w,200,multiply-adds,0,B-linear-layer,An email with 200 distinct words.
+DR-P2-102,Times fewer multiply-adds than a dense pass,w=200;n=20000,n/w,100,times,1e-12,B-linear-layer,"All 20000 counts, most of them 0, against the 200 present."
+DR-P2-103,Knobs of the linear model on 30 features,n=30;m=1,m*n+m,31,parameters,0,B-linear-layer,Thirty weights and one shift.
+DR-P2-104,"Training rows in an 80, 10, 10 split of 200000 trips",n=200000,n*8/10,160000,trips,0,B-train-val-test,The rest is 20000 for validation and 20000 for the test.
+DR-P2-105,Multiply-adds to build the normal equations,m=160000;k=31,m*k*k,153760000,multiply-adds,0,B-least-squares,"A transposed times A, with a column of ones."
+DR-P2-106,Rough multiply-adds to solve them by elimination,k=31,k**3/3,9930.333333333334,multiply-adds,1e-12,B-least-squares,Negligible next to building them.
+DR-P2-107,Multiply-adds for one full pass of the gradient,m=160000;k=31,2*m*k,9920000,multiply-adds,0,B-minibatch-sgd,"One product forward, one back."
+DR-P2-108,Full passes that cost as much as the normal equations,m=160000;k=31,(m*k*k)/(2*m*k),15.5,passes,1e-12,B-least-squares,Half the number of knobs.
+DR-P2-109,Minibatch steps in one pass over the training trips,m=160000;b=512,ceil(m/b),313,steps,0,B-minibatch-sgd,Batches of 512.
+DR-P2-110,Fits to try 8 penalties with 5 folds,k=5;s=8,k*s,40,fits,0,B-cross-validation,Every penalty is fitted once per fold.
+DR-P2-111,"Trips each fold trains on, 5 folds of 180000",n=180000;k=5,n-n/k,144000,trips,0,B-cross-validation,Training and validation rows pooled; the test rows stay out.
+DR-P2-112,Bytes to hold the training rows as doubles,m=160000;k=31,8*m*k,39680000,bytes,0,B-vectorised-batch,About 40 million bytes: they fit in memory.
+DR-P2-113,Bytes to hold the normal-equation matrix,k=31,8*k*k,7688,bytes,0,B-least-squares,A 31 by 31 matrix of doubles.
+DR-L3a-001,Rows to trust one model within 0.1,models=1;eps=0.1;delta=0.05,ceil(ln(2*models/delta)/(2*eps**2)),185,rows,0,B-sample-complexity,"Error seen within 0.1 of the truth, except 1 time in 20."
+DR-L3a-002,Rows to trust the best of 100 models,models=100;eps=0.1;delta=0.05,ceil(ln(2*models/delta)/(2*eps**2)),415,rows,0,B-sample-complexity,The union bound charges only the logarithm of the count.
+DR-L3a-003,Rows to trust the best of a million models,models=1000000;eps=0.1;delta=0.05,ceil(ln(2*models/delta)/(2*eps**2)),876,rows,0,B-sample-complexity,"A million times the models, under five times the rows."
+DR-L3a-004,Rows enough when the pick makes no mistake,models=100;eps=0.1;delta=0.05,ceil(ln(models/delta)/eps),77,rows,0,B-sample-complexity,"True error at most 0.1, except 1 time in 20."
+DR-L3a-005,Closeness that 50 rows promise for 100 models,models=100;n=50;delta=0.05,sqrt(ln(2*models/delta)/(2*n)),0.2879939172986476,error,1e-9,B-sample-complexity,The contest of the generalisation-gap axiom.
+DR-L3a-006,Rows for every rule on 10 inputs,d=10;eps=0.1;delta=0.05,ceil((2**d*ln(2)+ln(2/delta))/(2*eps**2)),35674,rows,0,B-sample-complexity,More rows than there are different inputs.
+DR-L3a-007,Different inputs of 10 yes-or-no inputs,d=10,2**d,1024,inputs,0,B-sample-complexity,Far fewer than the rows the worst case asks for.
+DR-L3a-008,Surprise of 3 yes among 9 rows,yes=3;n=9,-(yes/n*log2(yes/n)+(1-yes/n)*log2(1-yes/n)),0.9182958340544896,bits,1e-9,B-decision-tree,Before any question.
+DR-L3a-009,Bits removed by asking about x1,yes=3;n=9;m=5,-(yes/n*log2(yes/n)+(1-yes/n)*log2(1-yes/n))+m/n*(yes/m*log2(yes/m)+(1-yes/m)*log2(1-yes/m)),0.3788788371352292,bits,1e-9,B-decision-tree,Is x1 at most 2.5? The 4 rows on that side are all no.
+DR-L3a-010,Bits removed by asking about x2,yes=3;n=9;m=6,-(yes/n*log2(yes/n)+(1-yes/n)*log2(1-yes/n))+m/n*(yes/m*log2(yes/m)+(1-yes/m)*log2(1-yes/m)),0.2516291673878229,bits,1e-9,B-decision-tree,Is x2 at most 2.5? The 3 rows on that side are all no.
+DR-L3a-011,Surprise left where x1 is above 2.5,yes=3;m=5,-(yes/m*log2(yes/m)+(1-yes/m)*log2(1-yes/m)),0.9709505944546686,bits,1e-9,B-decision-tree,The next question removes all of it.
+DR-L3a-012,Bits removed by any first question on XOR,n=4;side=2,-(0.5*log2(0.5)*2)-side/n*-(0.5*log2(0.5)*2)-side/n*-(0.5*log2(0.5)*2),0,bits,0,B-decision-tree,Each side is still half and half.
+DR-L3a-013,Squared error of guessing the mean,y1=2;y2=3;y3=5;y4=6,((y1-(y1+y2+y3+y4)/4)**2+(y2-(y1+y2+y3+y4)/4)**2+(y3-(y1+y2+y3+y4)/4)**2+(y4-(y1+y2+y3+y4)/4)**2)/4,2.5,squared error,1e-12,B-boosting,The first guess of boosting.
+DR-L3a-014,Answer at x = 1 after one shrunk stump,y1=2;y2=3;y3=5;y4=6;r=0.5,(y1+y2+y3+y4)/4+r*((y1+y2)/2-(y1+y2+y3+y4)/4),3.25,predicted value,1e-12,B-boosting,Mean 4 plus half of the leaf value -1.5.
+DR-L3a-015,Squared error after one stump,y1=2;y2=3;y3=5;y4=6;m=4;d=0.75,((y1-(m-d))**2+(y2-(m-d))**2+(y3-(m+d))**2+(y4-(m+d))**2)/4,0.8125,squared error,1e-12,B-boosting,Answers 3.25 on the left and 4.75 on the right.
+DR-L3a-016,Squared error after two stumps,y1=2;y2=3;y3=5;y4=6;a=2.875;b=5.125,((y1-a)**2+(y2-a)**2+(y3-b)**2+(y4-b)**2)/4,0.390625,squared error,1e-12,B-boosting,The second stump makes the same cut.
+DR-L3a-017,Squared error after three stumps,y1=2;y2=3;y3=5;y4=6;a=2.875;b=5.125;r=0.5,((y1-(a-r*0.875))**2+(y2-(a+r*7/24))**2+(y3-(b+r*7/24))**2+(y4-(b+r*7/24))**2)/4,0.19921875,squared error,1e-9,B-boosting,The third stump cuts at 1.5.
+DR-L3a-018,Best squared error of a single stump,y1=2;y2=3;y3=5;y4=6,((y1-(y1+y2)/2)**2+(y2-(y1+y2)/2)**2+(y3-(y3+y4)/2)**2+(y4-(y3+y4)/2)**2)/4,0.25,squared error,1e-12,B-boosting,Two answers cannot fit four values.
+DR-L3a-019,Boosted answer far outside the data,b=5.125;r=0.5,b+r*7/24,5.270833333333333,predicted value,1e-9,B-boosting,The same answer as at x = 4: trees do not extrapolate.
+DR-L3a-020,Chance a resample leaves a row out,n=1000,(1-1/n)**n,0.36769542477096373,probability,1e-9,B-bagging,About 0.37 for any large n.
+DR-L3a-021,Variance of the average of 10 trees,s=1;rho=0.3;b=10,rho*s+(1-rho)*s/b,0.37,variance,1e-9,B-bagging,Correlated trees: the floor is rho times s.
+DR-L3a-022,Variance of the average of 100 trees,s=1;rho=0.3;b=100,rho*s+(1-rho)*s/b,0.307,variance,1e-9,B-bagging,Ten times the trees gains very little now.
+DR-L3a-023,Chance that three independent voters are wrong together,p=0.3,3*p**2*(1-p)+p**3,0.216,probability,1e-9,B-bagging,Two or three must err for the vote to err.
+DR-L3a-024,Squared error on XOR with the product feature,w1=1;w2=1;w3=-2;b=0,(b**2+(w1+b-1)**2+(w2+b-1)**2+(w1+w2+w3+b)**2)/4,0,squared error,0,B-feature-maps,All four points are exact.
+DR-L3a-025,Best straight fit on XOR,c=0.5,(c**2+(c-1)**2+(c-1)**2+c**2)/4,0.25,squared error,1e-12,B-feature-maps,Weights 0 and shift one half.
+DR-L3a-026,Features up to degree 2 of two inputs,d=2,(d+1)*(d+2)/2-1,5,features,0,B-feature-maps,"x1, x2, x1 squared, x1 x2, x2 squared."
+DR-L3a-027,Features up to degree 3 of 100 inputs,d=100,(d+1)*(d+2)*(d+3)/6-1,176850,features,0,B-feature-maps,The count explodes with inputs and degree.
+DR-L3a-028,A straight line asked far beyond its rows,y1=2;y2=3;y3=5;y4=6;x=10,(-1.5*y1-0.5*y2+0.5*y3+1.5*y4)/5*(x-2.5)+(y1+y2+y3+y4)/4,14.5,predicted value,1e-9,B-inductive-bias,Rows at x = 1 to 4; the line goes on.
+DR-L3a-029,The cubic through the same rows at the same place,y1=2;y2=3;y3=5;y4=6;s=9,y1+s*(y2-y1)+s*(s-1)/2*(y3-2*y2+y1)+s*(s-1)*(s-2)/6*(y4-3*y3+3*y2-y1),-121,predicted value,1e-9,B-inductive-bias,s is the distance from the first row.
+DR-L3a-030,Training error of the straight line,y1=2;y2=3;y3=5;y4=6;w=1.4;b=0.5,((y1-w-b)**2+(y2-2*w-b)**2+(y3-3*w-b)**2+(y4-4*w-b)**2)/4,0.05,squared error,1e-9,B-inductive-bias,"Close on every row, though not exact like the other two."
+DR-L3a-031,Tree guesses in a world of single steps,m=8;t=4,(t*(m-t)+(m-t)*(m-t+1)/2)/((m+1)*(m-t)),0.7222222222222222,share right,1e-9,B-inductive-bias,"Labels are 0 up to some place, then 1."
+DR-L3a-032,Right guesses of any learner over all labellings,m=8;t=4,(m-t)*2**m/2,512,right guesses,0,B-inductive-bias,Exactly half of the 1024 guesses.
+DR-L3a-033,Margin of the line x1 + x2 = 3.5,s=4;c=3.5,(s-c)/sqrt(2),0.35355339059327373,distance,1e-9,B-margin-classifier,"Its nearest row is the yes at (2, 2), where x1 + x2 = 4."
+DR-L3a-034,Margin of the line x1 + x2 = 2.5,s=4;c=2.5,(s-c)/sqrt(2),1.0606601717798212,distance,1e-9,B-margin-classifier,Halfway between x1 + x2 = 1 and x1 + x2 = 4.
+DR-L3a-035,Margin as one over the length of w,a=2;b=3,1/sqrt((a/b)**2+(a/b)**2),1.0606601717798212,distance,1e-9,B-margin-classifier,"w = (2/3, 2/3) with b = -5/3."
+DR-L3a-036,Score of the nearest yes,a=2;b=3;c=5;x1=2;x2=2,a/b*x1+a/b*x2-c/b,1,score,1e-9,B-margin-classifier,Exactly 1: the row stands on the edge of the street.
+DR-L3a-037,A degree-2 polynomial kernel,x1=1;x2=2;z1=3;z2=4,(1+x1*z1+x2*z2)**2,144,kernel value,0,B-kernel-trick,One dot product and a square.
+DR-L3a-038,The same value from six features each,x1=1;x2=2;z1=3;z2=4,1+2*x1*z1+2*x2*z2+(x1*z1)**2+2*x1*z1*x2*z2+(x2*z2)**2,144,kernel value,0,B-kernel-trick,"Constant, both inputs, both squares and the cross term."
+DR-L3a-039,"Features up to degree 3 of 100 inputs, constant included",d=100,(d+1)*(d+2)*(d+3)/6,176851,features,0,B-kernel-trick,A kernel reads the 100 inputs instead.
+DR-L3a-040,A radial kernel between two points,x1=1;x2=2;z1=3;z2=4;g=0.5,exp(-g*((x1-z1)**2+(x2-z2)**2)),0.01831563888873418,kernel value,1e-9,B-kernel-trick,Squared distance 8.
+DR-L3a-041,Entries of the kernel table for a million rows,n=1000000,n**2,1000000000000,numbers,0,B-kernel-trick,The table grows with the square of the rows.

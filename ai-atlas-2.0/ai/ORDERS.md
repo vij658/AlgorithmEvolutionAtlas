@@ -1,4 +1,4 @@
-<!-- V31 · 2026-12-23 15:30 CST -->
+<!-- V39 · 2026-12-23 15:55 CST -->
 # ORDERS: the board of the AI track
 
 Only the integrator (seat INT) changes this file. A0 (the skeleton) is done. A seat is free when its status is `open`, every key in its needs is `done`, and it has no branch `duet-ai-<KEY>-*` on GitHub. The table is in order of priority: the Director starts free seats from the top.
@@ -26,14 +26,14 @@ RELEASE: 0
 | L2b | blocks of layer 2, lane b: Many features and many examples | X1 X2 X3 L1 | `text/2-*.md` `code/atlas/*.java` `data/walk-rounds/L2b-*` `data/blocks.csv` `data/placements.csv` `data/drills.csv` | done |
 | R1 | block referees of layer 1 | L1 | `referee/Bk*.java` `referee/INDEX-blocks.csv` `text/1-B-*.md` | done |
 | P1 | problems of layer 1: One number to predict | L1 | `data/problems.csv` `data/drills.csv` `data/designs.csv` `data/placements.csv` `data/walk-rounds/P1-*` `text/problem-*.md` `text/design-*.md` | done |
-| L3a | blocks of layer 3, lane a: Bending the line | X1 X2 X3 L1 L2a | `text/3-*.md` `code/atlas/*.java` `data/walk-rounds/L3a-*` `data/blocks.csv` `data/placements.csv` `data/drills.csv` | running |
-| L3b | blocks of layer 3, lane b: Bending the line | X1 X2 X3 L1 L2a | `text/3-*.md` `code/atlas/*.java` `data/walk-rounds/L3b-*` `data/blocks.csv` `data/placements.csv` `data/drills.csv` | open |
-| L3c | blocks of layer 3, lane c: Bending the line | X1 X2 X3 L1 L2a | `text/3-*.md` `code/atlas/*.java` `data/walk-rounds/L3c-*` `data/blocks.csv` `data/placements.csv` `data/drills.csv` | open |
-| R2a | block referees of layer 2, lane a | L2a | `referee/Bk*.java` `referee/INDEX-blocks.csv` `text/2-B-*.md` | open |
-| R2b | block referees of layer 2, lane b | L2b | `referee/Bk*.java` `referee/INDEX-blocks.csv` `text/2-B-*.md` | open |
-| P2 | problems of layer 2: Many features and many examples | L2a L2b | `data/problems.csv` `data/drills.csv` `data/designs.csv` `data/placements.csv` `data/walk-rounds/P2-*` `text/problem-*.md` `text/design-*.md` | open |
+| L3a | blocks of layer 3, lane a: Bending the line | X1 X2 X3 L1 L2a | `text/3-*.md` `code/atlas/*.java` `data/walk-rounds/L3a-*` `data/blocks.csv` `data/placements.csv` `data/drills.csv` | done |
+| L3b | blocks of layer 3, lane b: Bending the line | X1 X2 X3 L1 L2a | `text/3-*.md` `code/atlas/*.java` `data/walk-rounds/L3b-*` `data/blocks.csv` `data/placements.csv` `data/drills.csv` | done |
+| L3c | blocks of layer 3, lane c: Bending the line | X1 X2 X3 L1 L2a | `text/3-*.md` `code/atlas/*.java` `data/walk-rounds/L3c-*` `data/blocks.csv` `data/placements.csv` `data/drills.csv` | done |
+| R2a | block referees of layer 2, lane a | L2a | `referee/Bk*.java` `referee/INDEX-blocks.csv` `text/2-B-*.md` | done |
+| R2b | block referees of layer 2, lane b | L2b | `referee/Bk*.java` `referee/INDEX-blocks.csv` `text/2-B-*.md` | done |
+| P2 | problems of layer 2: Many features and many examples | L2a L2b | `data/problems.csv` `data/drills.csv` `data/designs.csv` `data/placements.csv` `data/walk-rounds/P2-*` `text/problem-*.md` `text/design-*.md` | done |
 | ED | rebuild the edition after each merged layer | E1 L1 | `build/*` | running |
-| R3a | block referees of layer 3, lane a | L3a | `referee/Bk*.java` `referee/INDEX-blocks.csv` `text/3-B-*.md` | open |
+| R3a | block referees of layer 3, lane a | L3a | `referee/Bk*.java` `referee/INDEX-blocks.csv` `text/3-B-*.md` | running |
 | R3b | block referees of layer 3, lane b | L3b | `referee/Bk*.java` `referee/INDEX-blocks.csv` `text/3-B-*.md` | open |
 | R3c | block referees of layer 3, lane c | L3c | `referee/Bk*.java` `referee/INDEX-blocks.csv` `text/3-B-*.md` | open |
 | P3 | problems of layer 3: Bending the line | L3a L3b L3c | `data/problems.csv` `data/drills.csv` `data/designs.csv` `data/placements.csv` `data/walk-rounds/P3-*` `text/problem-*.md` `text/design-*.md` | open |
@@ -48,7 +48,7 @@ RELEASE: 0
 | R4a | block referees of layer 4, lane a | L4a | `referee/Bk*.java` `referee/INDEX-blocks.csv` `text/4-B-*.md` | open |
 | R4b | block referees of layer 4, lane b | L4b | `referee/Bk*.java` `referee/INDEX-blocks.csv` `text/4-B-*.md` | open |
 | P4 | problems of layer 4: Structure in data | L4a L4b | `data/problems.csv` `data/drills.csv` `data/designs.csv` `data/placements.csv` `data/walk-rounds/P4-*` `text/problem-*.md` `text/design-*.md` | open |
-| L5a | blocks of layer 5, lane a: Uncertainty | X1 X2 X3 L2b | `text/5-*.md` `code/atlas/*.java` `data/walk-rounds/L5a-*` `data/blocks.csv` `data/placements.csv` `data/drills.csv` | open |
+| L5a | blocks of layer 5, lane a: Uncertainty | X1 X2 X3 L2b | `text/5-*.md` `code/atlas/*.java` `data/walk-rounds/L5a-*` `data/blocks.csv` `data/placements.csv` `data/drills.csv` | done |
 | L5b | blocks of layer 5, lane b: Uncertainty | X1 X2 X3 L2a L2b L4b L5a | `text/5-*.md` `code/atlas/*.java` `data/walk-rounds/L5b-*` `data/blocks.csv` `data/placements.csv` `data/drills.csv` | open |
 | R5a | block referees of layer 5, lane a | L5a | `referee/Bk*.java` `referee/INDEX-blocks.csv` `text/5-B-*.md` | open |
 | R5b | block referees of layer 5, lane b | L5b | `referee/Bk*.java` `referee/INDEX-blocks.csv` `text/5-B-*.md` | open |

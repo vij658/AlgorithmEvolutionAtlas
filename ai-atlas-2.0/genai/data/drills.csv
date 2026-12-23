@@ -1,4 +1,4 @@
-# V28 · 2026-12-23 16:00 CST
+# V29 · 2026-12-23 16:00 CST
 drill_id,title,givens,expr,answer,unit,tolerance,about,note
 DR-A0-001,Memory for a set of weights,params=7000000000;bytes=2,params*bytes,14000000000,bytes,1e-9,A-bytes-from-bits,seed
 DR-A0-002,Requests in flight,rate=20;seconds=3,rate*seconds,60,requests,1e-9,A-littles-law,seed
@@ -303,3 +303,18 @@ DR-P5-053,Requests whose worst case fits beside 4-bit weights,free=44062500000;w
 DR-P5-054,Requests whose worst case fits beside 16-bit weights,memory=48000000000;weights=14000000000;worst=262144000,floor((memory-weights)/worst),129,requests,1e-9,B-serving-admission,2000 tokens each
 DR-P5-055,Worst case of a request when the instructions are shared,each=131072;own=800,each*own,104857600,bytes,1e-9,B-prefix-cache,300 typed plus 500 answer
 DR-P5-056,Requests that fit with one shared copy of the instructions,free=44062500000;shared=1200;each=131072;own=104857600,floor((free-shared*each)/own),418,requests,1e-9,B-prefix-cache,instructions stored once
+DR-L8a-001,Three tries that all look right,p=0.7;n=3,p**n,0.343,probability,1e-9,B-evaluation-set,a 70 percent system passes all three
+DR-L8a-002,Text match after trimming on four outputs,right=2;n=4,right/n,0.5,ratio,1e-9,B-program-scoring,"42, 42.0, padded 42, forty-two"
+DR-L8a-003,Number match on the same four outputs,right=3;n=4,right/n,0.75,ratio,1e-9,B-program-scoring,42.0 now counts
+DR-L8a-004,Score of a set that is partly in the training data,share=0.3;seen=0.95;clean=0.6,share*seen+(1-share)*clean,0.705,ratio,1e-9,B-test-contamination,made-up rates
+DR-L8a-005,Half width at 80 percent on 100 cases,p=0.8;n=100;z=1.96,z*sqrt(p*(1-p)/n),0.0784,ratio,1e-9,B-score-uncertainty,normal approximation
+DR-L8a-006,Low end of the interval when 20 of 20 pass,n=20;z=1.96,n/(n+z**2),0.8388698745050667,ratio,1e-9,B-score-uncertainty,Wilson interval at p = 1
+DR-L8a-007,Sign test for 12 gained and 4 lost,m=16,2*(1+16+120+560+1820)/2**m,0.076812744140625,probability,1e-9,B-paired-comparison-eval,two sided
+DR-L8a-008,Standard error of the paired difference,g=12;l=4;n=200,sqrt((g+l-(g-l)**2/n)/(n-1)/n),0.0198486737402334,ratio,1e-9,B-paired-comparison-eval,sample variance
+DR-L8a-009,Kappa when most labels are yes,po=0.9;pe=0.82,(po-pe)/(1-pe),0.4444444444444444,kappa,1e-9,B-rater-agreement,both say yes 90 of 100
+DR-L8a-010,Kappa when labels are balanced,po=0.9;pe=0.5,(po-pe)/(1-pe),0.8,kappa,1e-9,B-rater-agreement,both say yes 50 of 100
+DR-L8a-011,True pass rate behind a judged one,q=0.69;s=0.9;t=0.8,(q+t-1)/(s+t-1),0.7,ratio,1e-9,B-model-judge,sensitivity and specificity known
+DR-L8a-012,Noise gained by picking the best of four prompts,k=4,1-2*(1/2)**k,0.875,points,1e-9,B-judge-bias,each score is off by plus or minus one
+DR-L8a-013,"All three tries succeed, from 7 of 10",c=7;t=10,c/t*(c-1)/(t-1)*(c-2)/(t-2),0.2916666666666667,probability,1e-9,B-trajectory-evaluation,drawn without replacement
+DR-L8a-014,Low end of the gain for 12 gained and 4 lost,d=0.04;se=0.0198486737402334;z=1.96,d-z*se,0.001096599469142536,ratio,1e-9,B-release-gate,ships at margin 0
+DR-L8a-015,Low end of the gain for 3 gained and 9 lost,d=-0.03;se=0.01723325055301858;z=1.96,d-z*se,-0.06377717108391642,ratio,1e-9,B-release-gate,blocked at margin 0.02

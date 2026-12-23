@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:02 CST -->
+<!-- V2 · 2026-12-23 15:18 CST -->
 # B-positional-encoding · Telling attention where each token is
 
 Layer 2 · level 6 · keep or derive: DERIVE
@@ -88,4 +88,4 @@ public class PositionalEncoding {
 
 ## Referee
 
-none: cited
+`BkPositionalEncoding`: the table matches repeated rotation; a shift is one rotation everywhere; without marks the order of earlier rows leaves the last output, with them it does not; the page numbers.

@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:02 CST -->
+<!-- V2 · 2026-12-23 15:18 CST -->
 # B-multi-head-attention · Several attention heads side by side
 
 Layer 2 · level 6 · keep or derive: KEEP
@@ -71,4 +71,4 @@ public class MultiHeadAttention {
 
 ## Referee
 
-none: cited
+`BkMultiHeadAttention`: outputs match heads computed apart and mixed; 4·d² weights for every head count; exact gradients show equal heads stay copies only if their columns of Wo are equal too; the page toy.

@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:02 CST -->
+<!-- V2 · 2026-12-23 15:18 CST -->
 # B-self-attention · Self-attention over a sequence
 
 Layer 2 · level 5 · keep or derive: KEEP
@@ -62,4 +62,4 @@ public class SelfAttention {
 
 ## Referee
 
-none: cited
+`BkSelfAttention`: outputs match a row-by-row model of the definition; later tokens cannot move earlier rows; reordering earlier tokens leaves the last row; the from-text path; the page outputs and score count.

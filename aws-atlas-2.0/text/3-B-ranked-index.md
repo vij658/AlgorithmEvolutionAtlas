@@ -1,4 +1,4 @@
-<!-- V5 · 2026-12-21 23:00 CST -->
+<!-- V6 · 2026-12-22 22:44 CST -->
 # B-ranked-index · Ranked index
 
 Layer 3 · level 3 · lenses: perf · keep or derive: KEEP
@@ -43,4 +43,4 @@ More drills: DR-061, DR-062.
 
 ## Referee
 
-none: cited. The page rests on B-record-store and no axiom of its own, so no checker class decides it.
+BkRankedIndex checks a tree with counts, a heap and two heaps against sorting everything. A randomised tree visits about 1.3 times log₂ n nodes. A score change must remove the old entry or the top 10 goes wrong. Each shard must keep k, not k ÷ m, or the global top k loses items.

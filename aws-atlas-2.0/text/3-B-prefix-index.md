@@ -1,4 +1,4 @@
-<!-- V4 · 2026-12-22 00:14 CST -->
+<!-- V5 · 2026-12-22 22:37 CST -->
 # B-prefix-index · Prefix index
 
 Layer 3 · level 3 · lenses: perf · keep or derive: KEEP
@@ -43,4 +43,4 @@ More drills: DR-059, DR-060.
 
 ## Referee
 
-none: cited. The page rests on B-record-store and no axiom of its own, so no checker class decides it.
+BkPrefixIndex checks the sorted walk, the range up to the next prefix and a character tree against a full scan. Stopping after 10 keys reads 4 pages; the whole range of a hot first letter reads about 2,600. At 100,000,000 keys full pages give the 4, half-full pages give 5. A folder prefix needs its closing slash.

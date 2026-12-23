@@ -1,4 +1,4 @@
-# V49 · 2026-12-22 22:25 CST
+# V50 · 2026-12-22 22:47 CST
 block_id,class,checks,status
 B-eviction-ttl,BkEvictionTtl,21,ok
 B-consistent-hashing,BkConsistentHashing,1977470,ok
@@ -72,3 +72,5 @@ B-shard-map,BkShardMap,6106,ok
 B-edge-cache,BkEdgeCache,82,ok
 B-interval-index,BkIntervalIndex,88,ok
 B-inverted-index,BkInvertedIndex,70,ok
+B-prefix-index,BkPrefixIndex,68,ok
+B-ranked-index,BkRankedIndex,51,ok

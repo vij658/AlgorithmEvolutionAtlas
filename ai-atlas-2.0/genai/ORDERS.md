@@ -1,4 +1,4 @@
-<!-- V8 · 2026-12-23 14:56 CST -->
+<!-- V9 · 2026-12-23 14:56 CST -->
 # ORDERS: the board of the Gen AI track
 
 Only the integrator (seat INT) changes this file. A0 (the skeleton) makes it. A seat is free when its status is `open`, every key in its needs is `done`, and it has no branch `duet-genai-<KEY>-*` on GitHub. The table is in order of priority: the Director starts free seats from the top.
@@ -86,7 +86,7 @@ RELEASE: 0
 
 ## Needs fix
 
-none
+- S1 (duet-genai-S1-20261223-1436): ERROR text/1-B-special-tokens.md: the Story names an unknown source src-chatml-2023
 
 ## Gate results
 

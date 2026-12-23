@@ -1,0 +1,8 @@
+# V2 · 2026-12-23 14:33 CST
+drill_id,title,givens,expr,answer,unit,tolerance,about,note
+DR-A0-001,Memory for a set of weights,params=7000000000;bytes=2,params*bytes,14000000000,bytes,1e-9,A-bytes-from-bits,seed
+DR-A0-002,Requests in flight,rate=20;seconds=3,rate*seconds,60,requests,1e-9,A-littles-law,seed
+DR-A0-003,Key and value cache for one sequence,layers=32;heads=8;headdim=128;tokens=4096;bytes=2,2*layers*heads*headdim*tokens*bytes,536870912,bytes,1e-9,B-kv-cache,seed
+DR-A0-004,Scores in one full attention head,tokens=1024,tokens*tokens,1048576,scores,1e-9,B-self-attention,seed
+DR-A0-005,Extra parameters of a low-rank adapter on one square matrix,width=4096;rank=8,2*width*rank,65536,parameters,1e-9,B-low-rank-adapter,seed
+DR-A0-006,Add-one estimate of a pair,count=3;total=10;vocab=5,(count+1)/(total+vocab),0.26666666666666666,probability,1e-9,B-add-k-smoothing,seed

@@ -1,0 +1,13 @@
+# V2 · 2026-12-23 14:12 CST
+layer,name,pressure,breaks_below,opens_with
+0,Axioms,none: they depend on nothing,,"Laws of counting, of sequences and of preference that every later block rests on"
+1,Text as numbers,"a model can only compute with numbers, and text is not numbers",Arithmetic and probability say nothing about letters or words,Pieces of text get ids and vectors; guessing the next piece becomes a score
+2,Look back,a fixed window forgets what was said before it,Counting short runs of tokens cannot use a word from a page ago,"Every position asks every earlier one what it holds, and stacks of that make the model"
+3,Train it,"a model with random weights says nothing, and one machine cannot hold the work",The architecture is only a shape until data sets its weights,"One objective over much text, then memory, precision and many machines"
+4,Shape it,a model that continues text does not yet do what it is asked,Predicting the internet is not the same as answering well,"Examples of answers, small added weights, then judgements between answers"
+5,Serve it,each new token costs a full pass and users wait,A trained model is too slow and too costly to run naively,"Keep what was computed, share the machine between requests, spend fewer bytes"
+6,Ground it,the model knows only what its weights hold and its window shows,"Fast answers can still be old, private or invented","Find the right passages and put them in front of the model, with citations"
+7,Act,an answer in words changes nothing in the world,"Retrieval reads; many tasks need doing, step by step","Calls to programs, a loop that reads results, memory and limits"
+8,Judge and guard,"nobody knows whether it works, and text from outside can steer it",An agent that acts can act wrongly and be told to,"Held-out tests with error bars, judges that are themselves judged, narrow permissions"
+9,Other modalities,pictures and sound are not tokens,Everything so far read and wrote text,"Cut images and audio into pieces, learn to remove noise, share a space with words"
+10,Designs,the parts work alone and a product needs them together,A block answers one question; a system must answer all at once,"Choose, combine, watch and degrade safely, then walk whole systems"

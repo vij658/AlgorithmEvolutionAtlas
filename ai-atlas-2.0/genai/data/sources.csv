@@ -1,0 +1,73 @@
+# V3 · 2026-12-23 14:46 CST
+source_id,kind,title,by,year,url,checked,as_of
+src-vaswani-2017,paper,Attention Is All You Need,Vaswani and others,2017,https://arxiv.org/abs/1706.03762,yes,2026-12-23
+src-sennrich-2015,paper,Neural Machine Translation of Rare Words with Subword Units,"Sennrich, Haddow, Birch",2015,https://arxiv.org/abs/1508.07909,yes,2026-12-23
+src-holtzman-2019,paper,The Curious Case of Neural Text Degeneration,Holtzman and others,2019,https://arxiv.org/abs/1904.09751,yes,2026-12-23
+src-kaplan-2020,paper,Scaling Laws for Neural Language Models,Kaplan and others,2020,https://arxiv.org/abs/2001.08361,yes,2026-12-23
+src-hoffmann-2022,paper,Training Compute-Optimal Large Language Models,Hoffmann and others,2022,https://arxiv.org/abs/2203.15556,yes,2026-12-23
+src-ouyang-2022,paper,Training language models to follow instructions with human feedback,Ouyang and others,2022,https://arxiv.org/abs/2203.02155,yes,2026-12-23
+src-hu-2021,paper,LoRA: Low-Rank Adaptation of Large Language Models,Hu and others,2021,https://arxiv.org/abs/2106.09685,yes,2026-12-23
+src-rafailov-2023,paper,Direct Preference Optimization: Your Language Model is Secretly a Reward Model,Rafailov and others,2023,https://arxiv.org/abs/2305.18290,yes,2026-12-23
+src-kwon-2023,paper,Efficient Memory Management for Large Language Model Serving with PagedAttention,Kwon and others,2023,https://arxiv.org/abs/2309.06180,yes,2026-12-23
+src-dao-2022,paper,FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness,Dao and others,2022,https://arxiv.org/abs/2205.14135,yes,2026-12-23
+src-leviathan-2022,paper,Fast Inference from Transformers via Speculative Decoding,"Leviathan, Kalman, Matias",2022,https://arxiv.org/abs/2211.17192,yes,2026-12-23
+src-lewis-2020,paper,Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks,Lewis and others,2020,https://arxiv.org/abs/2005.11401,yes,2026-12-23
+src-yao-2022,paper,ReAct: Synergizing Reasoning and Acting in Language Models,Yao and others,2022,https://arxiv.org/abs/2210.03629,yes,2026-12-23
+src-greshake-2023,paper,Not what you have signed up for: indirect prompt injection in LLM-integrated applications,Greshake and others,2023,https://arxiv.org/abs/2302.12173,yes,2026-12-23
+src-zheng-2023,paper,Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena,Zheng and others,2023,https://arxiv.org/abs/2306.05685,yes,2026-12-23
+src-ho-2020,paper,Denoising Diffusion Probabilistic Models,"Ho, Jain, Abbeel",2020,https://arxiv.org/abs/2006.11239,yes,2026-12-23
+src-radford-2021,paper,Learning Transferable Visual Models From Natural Language Supervision,Radford and others,2021,https://arxiv.org/abs/2103.00020,yes,2026-12-23
+src-carlini-2020,paper,Extracting Training Data from Large Language Models,Carlini and others,2020,https://arxiv.org/abs/2012.07805,yes,2026-12-23
+src-dosovitskiy-2020,paper,An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale,Dosovitskiy and others,2020,https://arxiv.org/abs/2010.11929,yes,2026-12-23
+src-radford-2022,paper,Robust Speech Recognition via Large-Scale Weak Supervision,Radford and others,2022,https://arxiv.org/abs/2212.04356,yes,2026-12-23
+src-su-2021,paper,RoFormer: Enhanced Transformer with Rotary Position Embedding,Su and others,2021,https://arxiv.org/abs/2104.09864,yes,2026-12-23
+src-micikevicius-2017,paper,Mixed Precision Training,Micikevicius and others,2017,https://arxiv.org/abs/1710.03740,yes,2026-12-23
+src-rajbhandari-2019,paper,ZeRO: Memory Optimizations Toward Training Trillion Parameter Models,Rajbhandari and others,2019,https://arxiv.org/abs/1910.02054,yes,2026-12-23
+src-ainslie-2023,paper,GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints,Ainslie and others,2023,https://arxiv.org/abs/2305.13245,yes,2026-12-23
+src-hinton-2015,paper,Distilling the Knowledge in a Neural Network,"Hinton, Vinyals, Dean",2015,https://arxiv.org/abs/1503.02531,yes,2026-12-23
+src-wei-2022,paper,Chain of Thought Prompting Elicits Reasoning in Large Language Models,Wei and others,2022,https://arxiv.org/abs/2201.11903,yes,2026-12-23
+src-zhang-2019,paper,Root Mean Square Layer Normalization,"Zhang, Sennrich",2019,https://arxiv.org/abs/1910.07467,yes,2026-12-23
+src-shazeer-2017,paper,Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer,Shazeer and others,2017,https://arxiv.org/abs/1701.06538,yes,2026-12-23
+src-schulman-2017,paper,Proximal Policy Optimization Algorithms,Schulman and others,2017,https://arxiv.org/abs/1707.06347,yes,2026-12-23
+src-frantar-2022,paper,GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers,Frantar and others,2022,https://arxiv.org/abs/2210.17323,yes,2026-12-23
+src-malkov-2016,paper,Efficient and robust approximate nearest neighbor search using Hierarchical Navigable Small World graphs,"Malkov, Yashunin",2016,https://arxiv.org/abs/1603.09320,yes,2026-12-23
+src-kingma-2013,paper,Auto-Encoding Variational Bayes,"Kingma, Welling",2013,https://arxiv.org/abs/1312.6114,yes,2026-12-23
+src-lipman-2022,paper,Flow Matching for Generative Modeling,Lipman and others,2022,https://arxiv.org/abs/2210.02747,yes,2026-12-23
+src-ho-2022,paper,Classifier-Free Diffusion Guidance,"Ho, Salimans",2022,https://arxiv.org/abs/2207.12598,yes,2026-12-23
+src-mcp-2026,spec,Model Context Protocol specification,Model Context Protocol project,2026,https://modelcontextprotocol.io/specification/latest.md,yes,2026-12-23
+src-owasp-2026,official,LLM01:2026 Prompt Injection,OWASP Gen AI Security Project,2026,https://genai.owasp.org/llm2026/llm012026-prompt-injection/,yes,2026-12-23
+src-pytorch-2026,official,torch.nn.functional.scaled_dot_product_attention (version 2.15 documentation),PyTorch documentation,2026,https://docs.pytorch.org/docs/2.15/generated/torch.nn.functional.scaled_dot_product_attention.html,yes,2026-12-23
+src-cs336-2026,course,"Language Modeling from Scratch, course schedule",Stanford CS336,2026,https://cs336.stanford.edu,listed,2026-12-23
+src-yergeau-2003,spec,"UTF-8, a transformation format of ISO 10646 (RFC 3629)",Yergeau,2003,https://rfc-editor.org/rfc/rfc3629,yes,2026-12-23
+src-xue-2021,paper,ByT5: Towards a token-free future with pre-trained byte-to-byte models,Xue and others,2021,https://arxiv.org/abs/2105.13626,yes,2026-12-23
+src-bengio-2003,paper,A Neural Probabilistic Language Model,Bengio and others,2003,https://www.jmlr.org/papers/v3/bengio03a.html,yes,2026-12-23
+src-chen-goodman-1996,paper,An Empirical Study of Smoothing Techniques for Language Modeling,"Chen, Goodman",1996,https://arxiv.org/abs/cmp-lg/9606011,yes,2026-12-23
+src-fan-2018,paper,Hierarchical Neural Story Generation,"Fan, Lewis, Dauphin",2018,https://arxiv.org/pdf/1805.04833,yes,2026-12-23
+src-freitag-2017,paper,Beam Search Strategies for Neural Machine Translation,"Freitag, Al-Onaizan",2017,https://arxiv.org/abs/1702.01806v2,yes,2026-12-23
+src-ackley-1985,paper,A Learning Algorithm for Boltzmann Machines,"Ackley, Hinton, Sejnowski",1985,https://papers.cnl.salk.edu/PDFs/A%20learning%20algorithm%20for%20Boltzmann%20machines%201985-4616.pdf,yes,2026-12-23
+src-press-wolf-2016,paper,Using the Output Embedding to Improve Language Models,"Press, Wolf",2016,https://arxiv.org/abs/1608.05859,yes,2026-12-23
+src-bahdanau-2014,paper,Neural Machine Translation by Jointly Learning to Align and Translate,"Bahdanau, Cho, Bengio",2014,https://arxiv.org/abs/1409.0473,yes,2026-12-23
+src-shazeer-2020,paper,GLU Variants Improve Transformer,Shazeer,2020,https://arxiv.org/abs/2002.05202,yes,2026-12-23
+src-xiong-2020,paper,On Layer Normalization in the Transformer Architecture,Xiong and others,2020,https://arxiv.org/abs/2002.04745v1,yes,2026-12-23
+src-gehring-2017,paper,Convolutional Sequence to Sequence Learning,Gehring and others,2017,https://arxiv.org/pdf/1705.03122,yes,2026-12-23
+src-fedus-2021,paper,Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity,"Fedus, Zoph, Shazeer",2021,https://arxiv.org/abs/2101.03961,yes,2026-12-23
+src-shazeer-2019,paper,Fast Transformer Decoding: One Write-Head is All You Need,Shazeer,2019,https://arxiv.org/abs/1911.02150v1,yes,2026-12-23
+src-radford-2018,paper,Improving Language Understanding by Generative Pre-Training,Radford and others,2018,https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf,yes,2026-12-23
+src-lee-2021,paper,Deduplicating Training Data Makes Language Models Better,Lee and others,2021,https://arxiv.org/abs/2107.06499v1,yes,2026-12-23
+src-krell-2021,paper,Efficient Sequence Packing without Cross-contamination,Krell and others,2021,https://arxiv.org/abs/2107.02027v2,yes,2026-12-23
+src-goyal-2017,paper,"Accurate, Large Minibatch SGD: Training ImageNet in 1 Hour",Goyal and others,2017,https://arxiv.org/pdf/1706.02677,yes,2026-12-23
+src-kingma-ba-2014,paper,Adam: A Method for Stochastic Optimization,"Kingma, Ba",2014,https://arxiv.org/pdf/1412.6980,yes,2026-12-23
+src-pascanu-2012,paper,On the difficulty of training Recurrent Neural Networks,"Pascanu, Mikolov, Bengio",2012,https://arxiv.org/abs/1211.5063,yes,2026-12-23
+src-chen-2016,paper,Training Deep Nets with Sublinear Memory Cost,Chen and others,2016,https://arxiv.org/abs/1604.06174v2,yes,2026-12-23
+src-huang-2018,paper,GPipe: Efficient Training of Giant Neural Networks using Pipeline Parallelism,Huang and others,2018,https://arxiv.org/abs/1811.06965v5,yes,2026-12-23
+src-shoeybi-2019,paper,Megatron-LM: Training Multi-Billion Parameter Language Models Using Model Parallelism,Shoeybi and others,2019,https://arxiv.org/abs/1909.08053v4,yes,2026-12-23
+src-wei-2021,paper,Finetuned Language Models Are Zero-Shot Learners,Wei and others,2021,https://arxiv.org/abs/2109.01652v1,yes,2026-12-23
+src-brown-2020,paper,Language Models are Few-Shot Learners,Brown and others,2020,https://arxiv.org/abs/2005.14165,yes,2026-12-23
+src-chatml-2023,official,Chat Markup Language (openai-python v0.28.1),OpenAI,2023,https://raw.githubusercontent.com/openai/openai-python/v0.28.1/chatml.md,yes,2026-12-23
+src-hf-templates,official,Chat Templates,Hugging Face,2023,https://huggingface.co/blog/chat-templates,yes,2026-12-23
+src-christiano-2017,paper,Deep reinforcement learning from human preferences,Christiano and others,2017,https://arxiv.org/pdf/1706.03741,yes,2026-12-23
+src-eom-bradley-terry,official,Bradley-Terry model,Encyclopedia of Mathematics,2020,https://encyclopediaofmath.org/wiki/Bradley-Terry_model,yes,2026-12-23
+src-gao-2022,paper,Scaling Laws for Reward Model Overoptimization,"Gao, Schulman, Hilton",2022,https://arxiv.org/abs/2210.10760,yes,2026-12-23
+src-smith-winkler-2006,paper,The Optimizer's Curse: Skepticism and Postdecision Surprise in Decision Analysis,"Smith, Winkler",2006,https://ideas.repec.org/a/inm/ormnsc/v52y2006i3p311-322.html,yes,2026-12-23
+src-williams-1992,paper,Simple Statistical Gradient-Following Algorithms for Connectionist Reinforcement Learning,Williams,1992,https://mlanthology.org/mlj/1992/williams1992mlj-simple,yes,2026-12-23
+src-deepseek-2025,paper,DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning,DeepSeek-AI,2025,https://arxiv.org/pdf/2501.12948,yes,2026-12-23

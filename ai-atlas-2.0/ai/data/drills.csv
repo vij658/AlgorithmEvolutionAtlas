@@ -1,4 +1,4 @@
-# V5 · 2026-12-23 15:01 CST
+# V6 · 2026-12-23 15:12 CST
 drill_id,title,givens,expr,answer,unit,tolerance,about,note
 DR-A0-001,Parameters of a linear layer from 784 inputs to 10 outputs,n=784;m=10,n*m+m,7850,parameters,0,B-linear-layer,seed row
 DR-A0-002,Multiply-adds of a 64 by 128 times 128 by 32 product,m=64;n=128;p=32,m*n*p,262144,multiply-adds,0,A-matmul-cost,seed row
@@ -46,3 +46,24 @@ DR-L1-031,Shift after the second step,w=1.175;b=0.4;eta=0.05,b-eta*2*((w*1+b-2)+
 DR-L1-032,Error after two steps of 0.05,w=1.36875;b=0.46625,((w*1+b-2)**2+(w*2+b-3)**2+(w*3+b-5)**2+(w*4+b-6)**2)/4,0.06373671875,squared error,1e-9,B-training-loop,Two steps bring the error close to the best possible 0.05.
 DR-L1-033,Largest step that still converges on these points,a=15;d=2;c=5,4/(a+d+sqrt((a-d)**2+4*c**2)),0.11975610662865495,step size,1e-9,B-training-loop,"Two over the sharpest curvature of the error; its second derivatives are a=15, d=2, c=5."
 DR-L1-034,Error after one step of 0.13 from zero,w=3.055;b=1.04,((w*1+b-2)**2+(w*2+b-3)**2+(w*3+b-5)**2+(w*4+b-6)**2)/4,25.3527875,squared error,1e-9,B-training-loop,Above the step limit: the error has gone up from 18.5.
+DR-P1-001,Best weight for a line forced through zero,,(1*2+2*3+3*5+4*6)/(1*1+2*2+3*3+4*4),1.5666666666666667,weight,1e-12,B-linear-model,With b held at 0 the best w is the sum of x times y over the sum of x squared.
+DR-P1-002,Mean squared error of that line through zero,w=1.5666666666666667,((w*1-2)**2+(w*2-3)**2+(w*3-5)**2+(w*4-6)**2)/4,0.09166666666666663,squared error,1e-9,B-linear-model,Almost twice the 0.05 of the best line with a shift.
+DR-P1-003,Relative gap of a hand slope that forgot the factor 2,g=-23.5,"abs(g/2-g)/max(1,abs(g))",0.5,fraction,1e-12,B-finite-differences,The nudged slope is -23.5; the faulty hand slope is half of it.
+DR-P1-004,Where one step of one over the curvature lands,x=0;eta=0.125,x-eta*8*(x-3),3,x,1e-12,B-gradient-descent,On f(x) = 4 (x - 3) squared the curvature is 8; this step lands on the bottom at 3.
+DR-P1-005,Distance kept by a step of two over the curvature,c=8;eta=0.25,abs(1-eta*c),1,times the old distance,1e-12,B-curvature,Exactly 1: the walk bounces between two points and never settles.
+DR-P1-006,Average miss of the best line,w=1.4;b=0.5,((w*1+b-2)+(w*2+b-3)+(w*3+b-5)+(w*4+b-6))/4,-3.3306690738754696e-16,miss,1e-9,B-closed-form-line,Zero up to rounding: setting the slope in b to zero makes the misses average out.
+DR-P1-007,Slope of the best line when 6 is mistyped as 16,mx=2.5;my=6.5,((1-mx)*(2-my)+(2-mx)*(3-my)+(3-mx)*(5-my)+(4-mx)*(16-my))/((1-mx)**2+(2-mx)**2+(3-mx)**2+(4-mx)**2),4.4,slope,1e-12,B-closed-form-line,"The targets are 2, 3, 5 and 16; their average is 6.5."
+DR-P1-008,Shift of that line,mx=2.5;my=6.5;w=4.4,my-w*mx,-4.5,shift,1e-12,B-closed-form-line,The line still passes through the two averages.
+DR-P1-009,What that line predicts at x = 1,w=4.4;b=-4.5;x=1,w*x+b,-0.09999999999999964,predicted value,1e-9,B-linear-model,The clean target there is 2.
+DR-P1-010,Curvature of the error in w on the four points,,2*(1*1+2*2+3*3+4*4)/4,15,curvature,1e-12,B-curvature,Twice the average of x squared.
+DR-P1-011,The same curvature with x written in thousands,k=1000,2*((1*k)**2+(2*k)**2+(3*k)**2+(4*k)**2)/4,15000000,curvature,1e-12,B-curvature,Every x a thousand times larger makes the bend a million times sharper.
+DR-P1-012,Largest step that still converges with x in thousands,a=15000000;d=2;c=5000,4/(a+d+sqrt((a-d)**2+4*c**2)),1.3333331851851983e-07,step size,1e-9,B-training-loop,"Second derivatives of the error: a in w, d in b, c across the two."
+DR-P1-013,Share of the spread the best line explains,line=0.05;mean=2.5,1-line/mean,0.98,fraction,1e-12,B-best-constant,The line's error is 0.05; always answering the mean leaves 2.5.
+DR-P1-014,What the best line predicts at x = 5,w=1.4;b=0.5;x=5,w*x+b,7.5,predicted value,1e-12,B-linear-model,A point the line has not seen.
+DR-P1-015,Minutes per kilometre from five trips,mx=3;my=15.2,((1-mx)*(9-my)+(2-mx)*(12-my)+(3-mx)*(16-my)+(4-mx)*(18-my)+(5-mx)*(21-my))/((1-mx)**2+(2-mx)**2+(3-mx)**2+(4-mx)**2+(5-mx)**2),3,minutes per km,1e-12,B-closed-form-line,"Trips of 1 to 5 km took 9, 12, 16, 18 and 21 minutes."
+DR-P1-016,Fixed minutes before the first kilometre,mx=3;my=15.2;w=3,my-w*mx,6.199999999999999,minutes,1e-12,B-closed-form-line,The shift: time to pick up and hand over.
+DR-P1-017,Mean squared error of the delivery line,w=3;b=6.2,((w*1+b-9)**2+(w*2+b-12)**2+(w*3+b-16)**2+(w*4+b-18)**2+(w*5+b-21)**2)/5,0.15999999999999998,squared minutes,1e-9,B-mean-squared-error,"Misses of 0.2, 0.2, -0.8, 0.2 and 0.2 minutes."
+DR-P1-018,Error of always answering the average trip time,c=15.2,((c-9)**2+(c-12)**2+(c-16)**2+(c-18)**2+(c-21)**2)/5,18.16,squared minutes,1e-9,B-best-constant,The variance of the five times.
+DR-P1-019,Largest step that converges on the delivery data,a=22;d=2;c=6,4/(a+d+sqrt((a-d)**2+4*c**2)),0.08452405257734977,step size,1e-9,B-curvature,"a is twice the average of x squared, c twice the average of x."
+DR-P1-020,Predicted minutes for a 7 km trip,w=3;b=6.2;x=7,w*x+b,27.2,minutes,1e-12,B-linear-model,"Outside the trips seen, which ran 1 to 5 km."
+DR-P1-021,Largest step that converges with distances in metres,a=22000000;d=2;c=6000,4/(a+d+sqrt((a-d)**2+4*c**2)),9.090908414725809e-08,step size,1e-9,B-training-loop,The same trips with every distance a thousand times larger.

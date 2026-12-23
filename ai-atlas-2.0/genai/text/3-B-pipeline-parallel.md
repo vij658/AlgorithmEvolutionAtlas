@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:36 CST -->
+<!-- V2 · 2026-12-23 15:47 CST -->
 # B-pipeline-parallel · Splitting layers into stages
 
 Layer 3 · level 13 · keep or derive: DERIVE
@@ -83,4 +83,4 @@ public class PipelineParallel {
 
 ## Referee
 
-none: cited
+`BkPipelineParallel` (exhaustive): slice times against sum of stages plus (M−1) of the slowest, the best cut against every set of cut points, the page numbers, a stage’s bytes.

@@ -1,4 +1,4 @@
-# V42 · 2026-12-23 15:50 CST
+# V43 · 2026-12-23 15:50 CST
 block_id,class,checks,status
 B-byte-tokens,BkByteTokens,2709,ok
 B-character-tokens,BkCharacterTokens,250022,ok
@@ -51,11 +51,11 @@ B-pretraining-objective,BkPretrainingObjective,364,ok
 B-document-packing,BkDocumentPacking,435206,ok
 B-corpus-cleaning,BkCorpusCleaning,5006,ok
 B-training-stream,BkTrainingStream,15884,ok
-B-training-step,BkTrainingStep,12508,ok
+B-training-step,BkTrainingStep,12511,ok
 B-gradient-accumulation,BkGradientAccumulation,9062,ok
 B-gradient-clipping,BkGradientClipping,32743,ok
 B-warmup-and-decay,BkWarmupAndDecay,54080,ok
-B-depth-scaled-initialisation,BkDepthScaledInitialisation,3015,ok
+B-depth-scaled-initialisation,BkDepthScaledInitialisation,3019,ok
 B-decode-bandwidth-limit,BkDecodeBandwidthLimit,1535443,ok
 B-kv-cache,BkKvCache,56444,ok
 B-kv-cache-size,BkKvCacheSize,34050,ok
@@ -75,3 +75,15 @@ B-low-rank-adapter,BkLowRankAdapter,21469,ok
 B-adapter-merging,BkAdapterMerging,30731,ok
 B-distillation,BkDistillation,21944,ok
 B-worked-steps,BkWorkedSteps,12006,ok
+B-scaling-law-fit,BkScalingLawFit,12007,ok
+B-training-memory,BkTrainingMemory,8006,ok
+B-mixed-precision,BkMixedPrecision,259726,ok
+B-data-parallel-training,BkDataParallelTraining,5385,ok
+B-run-checkpointing,BkRunCheckpointing,27411,ok
+B-compute-budget,BkComputeBudget,6006,ok
+B-loss-scaling,BkLossScaling,70995,ok
+B-activation-recomputation,BkActivationRecomputation,8111,ok
+B-sharded-optimiser-state,BkShardedOptimiserState,39497,ok
+B-tensor-parallel,BkTensorParallel,12617,ok
+B-pipeline-parallel,BkPipelineParallel,3773,ok
+B-divergence-recovery,BkDivergenceRecovery,9373,ok

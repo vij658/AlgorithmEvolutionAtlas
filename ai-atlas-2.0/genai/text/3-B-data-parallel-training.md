@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:36 CST -->
+<!-- V2 · 2026-12-23 15:45 CST -->
 # B-data-parallel-training · Splitting the batch across machines
 
 Layer 3 · level 12 · keep or derive: KEEP
@@ -88,4 +88,4 @@ public class DataParallelTraining {
 
 ## Referee
 
-none: cited
+`BkDataParallelTraining` (identity): weighted shares against one machine on integer data, equal workers stay equal, a played exchange sends 2P(p−1)/p each, speed-up as a ratio of times.

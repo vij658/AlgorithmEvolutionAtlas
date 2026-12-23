@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:36 CST -->
+<!-- V2 · 2026-12-23 15:44 CST -->
 # B-training-memory · Memory of one training step
 
 Layer 3 · level 12 · keep or derive: KEEP
@@ -64,4 +64,4 @@ public class TrainingMemory {
 
 ## Referee
 
-none: cited
+`BkTrainingMemory` (identity): the saved tables listed shape by shape against the class, two optimiser numbers per weight from a real state, bytes added one number at a time, and the page numbers.

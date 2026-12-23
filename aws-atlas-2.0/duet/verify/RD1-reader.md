@@ -1,9 +1,9 @@
-<!-- V4 · 2026-12-23 14:27 CST -->
+<!-- V5 · 2026-12-23 14:28 CST -->
 # RD1: a newcomer read of the block pages of layers 1 to 3
 
 A fresh reader (Duet seat RD1) who knows the 24 axiom statements and the earlier pages in the card order, and nothing else. No page was changed. Read on branch atlas-2-0 at a7b87e1. This read was made without first reading the lead's own read of these pages.
 
-Progress: 18 of 34 pages read.
+Progress: 24 of 34 pages read.
 
 ## Verdicts, in reading order
 
@@ -25,6 +25,12 @@ Progress: 18 of 34 pages read.
 2-B-autoscaling | small
 2-B-zone-spread | small
 2-B-dns | small
+2-B-network-boundary | small
+2-B-quota-throttle | small
+2-B-conditional-write | small
+3-B-cache-aside | small
+3-B-eviction-ttl | small
+3-B-stampede-guard | small
 
 ## Issues
 
@@ -80,5 +86,20 @@ Progress: 18 of 34 pages read.
 | 2-B-dns | LEAP | Rule | "paid once per TTL per resolver" | a user pays a round trip to the resolver on each lookup the device has not kept; the resolver pays the trip to the owning servers once per TTL, and the line mixes the two | Split it: the user pays a round trip to the resolver; the resolver pays one to the owners once per TTL. |
 | 2-B-dns | VAGUE | Rule | "lower its TTL a day ahead" | the Referee says the old TTL minus the new one (3,540 s, about an hour) is enough, so the reader cannot tell why a day | Say that an hour is the least, and a day leaves room for caches that keep answers longer than the TTL. |
 | 2-B-dns | TERM | The pressure | "copied and remembered by every resolver and device" | resolver is used here first and explained only in the Rule; a newcomer does not know the word | Add in brackets on first use: a resolver is a server that looks names up for many clients and keeps the answers. |
+| 2-B-network-boundary | VAGUE | Rule | "must say which wins; in IAM policies the deny wins" | the Rule says network rules are allow-only, then speaks of lists that can deny, and On AWS leaves which AWS list can deny to the reader; the page never settles it for networks | Say plainly that the per-part rules here only allow, and that a second kind of list on the subnet can also deny; name it once (network ACL) and say how a clash is settled. |
+| 2-B-network-boundary | TERM | Rule | "cut into subnets: some with a route to the internet" | subnet, route and group (the thing rules name) are used in the Rule before F735 explains subnet, and group is never explained | Give each a few words where first used: subnet, a slice of the range in one zone; route, where traffic for an address goes next; group, a named set of parts that rules refer to. |
+| 2-B-quota-throttle | TERM | Rule | "backs off with jitter (B-retry-jitter)" | backoff and jitter are explained only on layer 6, and this page's argument relies on them to answer the refused 800 | Add in brackets: wait longer after each refusal, and add a random part to the wait so callers do not retry together. |
+| 2-B-quota-throttle | VAGUE | Breaks when | "because a service makes it for you, once per item" | no example is given, so the reader cannot picture which hidden call runs into the limit | Give one example from the page's own Facts or say it is unverified; otherwise drop the sentence. |
+| 2-B-conditional-write | LEAP | Breaks when | "1 − e^(−10 × 0.05) = 39 percent" | the formula assumes buyers arrive at random times (a Poisson stream), which the page does not say, and e is not explained | Add: if buyers arrive at random, the chance that none comes in a window is e to the power minus rate times window, so the chance of a clash is one minus that. |
+| 2-B-conditional-write | TERM | Fact | "If-Match with an ETag lets it through" | ETag, a versioned bucket and a delete marker are new and unexplained | Add: an ETag is a tag S3 gives each stored version of an object, so it plays the role of the version number in the Rule. |
+| 2-B-conditional-write | VAGUE | In numbers | "proposed: chance of a clash = 100 × (1 − exp(…))" | as on earlier pages, proposed is not explained and the sum has no drill number | Turn it into a numbered drill or say it is unchecked. |
+| 3-B-cache-aside | VAGUE | Breaks when | "Of the 10 ways a read's three steps and a write's two" | the three read steps and two write steps are not named, so the reader cannot find the one bad order or the six | Name them once (read miss, read store, fill cache; update store, delete entry) and give the bad order: the read fetches the store, the write updates and deletes, then the read fills. |
+| 3-B-cache-aside | FLOW | Fact | "Queues should be bounded or served newest first" | half of F021 is about queues, which this page never mentions, so the reader looks for a link that is not there | Keep only the second sentence of F021 here (a cold cache can overload the store), or say why the queue rule matters to a cache. |
+| 3-B-eviction-ttl | CLASH | Rule | "an entry is never older than its TTL" | the page's own Fact F434 says DynamoDB removes expired items only within a few days and they can still be read, so a TTL there is no bound | Say the bound holds only where the store removes or hides an entry at its TTL; F434 is a store where it does not, so the reader must filter by time. |
+| 3-B-eviction-ttl | FLOW | Rule | "if one caller at a time rebuilds an expired entry (B-stampede-guard)" | the 16.7 reads a second rests on the next block, which the reader has not read yet, so the bound is given on credit | Say the bound needs one rebuild per key, and that the next page shows how to get it; without it the load can be many times higher. |
+| 3-B-eviction-ttl | TERM | Story | "Belady studied page replacement at IBM" | page replacement (which memory pages to drop) is not explained, and page here means a block of memory, not a page of the book | Add: page replacement, choosing which piece of memory to drop when it is full, the same choice as eviction. |
+| 3-B-stampede-guard | LEAP | In numbers | "the first rebuild ends at" | nothing before derives this formula, and proposed is unexplained, so the reader cannot follow or check 2.2 s and 164 s | Keep the result in words (the more rebuilds share the store, the longer the first takes), and leave the formula to the Referee or give its steps. |
+| 3-B-stampede-guard | TERM | Breaks when | "rebuild times random with mean 0.2 s, exponential" | an exponential spread of times is not explained, so 8 percent and 1 in 22,000 cannot be checked | Add: with that spread, the share of rebuilds longer than t is e to the power minus t over 0.2; 0.5 s gives e^-2.5, about 8 percent. |
+| 3-B-stampede-guard | TERM | Rule | "the first caller takes a short-lived marker and rebuilds" | the reader is not told what a marker is or how two callers avoid both taking it; On AWS says set-if-absent only as a pointer | Add: the marker is a cache entry written only if absent, a conditional write (B-conditional-write), so only one caller gets it. |
 
-counts: ok 0, small 18, big 0, issues 50
+counts: ok 0, small 24, big 0, issues 65

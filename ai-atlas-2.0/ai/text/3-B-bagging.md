@@ -1,4 +1,4 @@
-<!-- V3 · 2026-12-23 15:52 CST -->
+<!-- V4 · 2026-12-23 16:10 CST -->
 # B-bagging · Bagging and random forests
 
 Layer 3 · level 4 · keep or derive: DERIVE
@@ -160,4 +160,4 @@ No NumPy or PyTorch name.
 
 ## Referee
 
-none: cited
+`BkBagging`: the variance rule over every answer pattern of small correlated voters; three voters: copying one another hurts, though a rare common error can leave the majority better; resamples miss (1 − 1/n)^n; fully grown trees reveal their samples; each question sees a fresh draw of m features; votes and disagreement; the worked numbers.

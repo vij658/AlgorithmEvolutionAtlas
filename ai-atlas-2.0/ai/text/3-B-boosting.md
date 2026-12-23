@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-23 15:52 CST -->
+<!-- V3 · 2026-12-23 16:09 CST -->
 # B-boosting · Gradient boosting
 
 Layer 3 · level 3 · keep or derive: DERIVE
@@ -172,4 +172,4 @@ No NumPy or PyTorch name.
 
 ## Referee
 
-none: cited
+`BkBoosting`: in exact fractions, each tree is a best greedy fit to the residuals (where they are all equal, rounding may add a question that changes nothing); predictions agree; error never rises for η in (0, 2), rises at 2.5; flat beyond the data; one-question trees add up; on pure noise more trees do worse; the worked numbers.

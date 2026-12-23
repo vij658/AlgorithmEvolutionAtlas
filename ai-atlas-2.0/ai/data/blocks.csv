@@ -1,4 +1,4 @@
-# V8 · 2026-12-23 15:30 CST
+# V10 · 2026-12-23 15:53 CST
 block_id,name,layer,lane,needs,shelf,keep,note
 B-linear-model,A line with knobs,1,1,A-dot-product,torch.nn.Linear with one output,KEEP,A guess cannot get better. A model is a formula whose numbers can be turned; the simplest is a weighted sum plus a shift.
 B-mean-squared-error,Mean squared error,1,1,B-linear-model|A-expectation-linear,torch.nn.MSELoss,KEEP,Turning knobs needs one number that says how wrong the model is over all the examples.
@@ -70,10 +70,10 @@ B-principal-components,Principal component analysis,4,4b,B-low-rank-factorisatio
 B-autoencoder,Autoencoders,4,4b,B-backprop|B-mean-squared-error|B-principal-components,an encoder and a decoder as torch Modules,DERIVE,A code smaller than the input must keep what matters. Learn it by rebuilding the input.
 B-contrastive-learning,Contrastive learning,4,4b,B-embedding-lookup|B-cosine-similarity|B-cross-entropy|B-backprop,torch.nn.CrossEntropyLoss on a similarity matrix,DERIVE,Labels are scarce but pairs are free. Pull true pairs together and push the rest apart.
 B-gaussian,The Gaussian distribution,2,2b,A-probability-rules|A-expectation-linear|B-maximum-likelihood|A-central-limit,torch.distributions.Normal,KEEP,"A measurement error needs a shape. Sums of many small effects make a bell curve, and least squares is its likelihood."
-B-discrete-sampling,Sampling from a discrete distribution,5,5a,B-softmax|A-seeded-randomness|A-probability-rules,torch.multinomial,DERIVE,A model gives probabilities but one answer is needed. Walk the cumulative sum; temperature sharpens or flattens the choice.
-B-monte-carlo-estimate,Monte Carlo estimation,5,5a,A-large-numbers|A-expectation-linear|A-seeded-randomness,torch.randn and a mean,KEEP,Many expectations have no closed form. Average random samples; the error shrinks like one over root n.
-B-importance-sampling,Importance sampling,5,5a,B-monte-carlo-estimate|A-probability-rules,weights p over q on samples,DERIVE,Rare but important cases are almost never drawn. Draw them more often and correct with a weight.
-B-markov-chain,Markov chains,5,5a,A-probability-rules|A-matrix-as-map,torch.linalg.matrix_power of the transition matrix,KEEP,"The next state can depend on the whole past. Assume only the present matters, and the long run settles."
+B-discrete-sampling,Sampling from a discrete distribution,5,5a,B-softmax|A-seeded-randomness|A-probability-rules,torch.multinomial or numpy.random.Generator.choice,DERIVE,A model gives probabilities but one answer is needed. Walk the cumulative sum; temperature sharpens or flattens the choice.
+B-monte-carlo-estimate,Monte Carlo estimation,5,5a,A-large-numbers|A-expectation-linear|A-seeded-randomness,numpy.random.default_rng draws and numpy.mean,KEEP,Many expectations have no closed form. Average random samples; the error shrinks like one over root n.
+B-importance-sampling,Importance sampling,5,5a,B-monte-carlo-estimate|A-probability-rules,no NumPy or PyTorch name,DERIVE,Rare but important cases are almost never drawn. Draw them more often and correct with a weight.
+B-markov-chain,Markov chains,5,5a,A-probability-rules|A-matrix-as-map,torch.linalg.matrix_power or numpy.linalg.matrix_power,KEEP,"The next state can depend on the whole past. Assume only the present matters, and the long run settles."
 B-markov-chain-monte-carlo,Markov chain Monte Carlo,5,5a,B-markov-chain|B-monte-carlo-estimate,no NumPy or PyTorch name,DERIVE,A distribution known only up to a constant cannot be sampled directly. Walk a chain whose long run is that distribution.
 B-hidden-markov-model,Hidden Markov models,5,5a,B-markov-chain|B-log-sum-exp|A-principle-of-optimality,no NumPy or PyTorch name,DERIVE,"The state is never seen, only noisy signals of it. Sum over all hidden paths one step at a time."
 B-state-filtering,Filtering a moving state,5,5a,B-hidden-markov-model|B-gaussian,no NumPy or PyTorch name,DERIVE,"A tracked value drifts and is measured with noise. Predict, then correct, keeping the uncertainty (Kalman filter)."

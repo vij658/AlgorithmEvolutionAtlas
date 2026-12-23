@@ -1,0 +1,4 @@
+# V2 · 2026-12-23 14:15 CST
+axiom_id,class,checks,status
+A-float-precision,AxFloatPrecision,40014,ok
+A-data-movement,AxDataMovement,28232,ok

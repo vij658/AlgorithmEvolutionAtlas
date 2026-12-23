@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 16:06 CST -->
+<!-- V2 · 2026-12-23 16:27 CST -->
 # B-prompt-injection · Text from outside that gives orders
 
 Layer 8 · level 14 · keep or derive: KEEP
@@ -79,4 +79,4 @@ No NumPy or PyTorch name. On AWS: Amazon Bedrock Guardrails has a prompt attack 
 
 ## Referee
 
-none: cited
+`BkPromptInjection`: toy agents written as plain rules in a two-tool world; an obedient one adds the planted send, a deaf one adds nothing; extra equals a hand-made multiset difference on 3000 seeded pages; the step cap holds; 1 − 0.99^100 = 0.634, also by a seeded run.

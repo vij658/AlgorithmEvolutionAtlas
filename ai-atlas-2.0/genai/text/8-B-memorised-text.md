@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 16:06 CST -->
+<!-- V2 · 2026-12-23 16:26 CST -->
 # B-memorised-text · Training text that comes back out
 
 Layer 8 · level 11 · keep or derive: KEEP
@@ -68,4 +68,4 @@ No NumPy or PyTorch name. On AWS: Amazon Bedrock Guardrails can screen replies, 
 
 ## Referee
 
-none: cited
+`BkMemorisedText`: every text and prefix of a seeded toy model, walked greedily by hand; the loss summed by hand; below ln 2 the text always comes back, above it sometimes too, and a longer prefix can bring back what a shorter one missed; the page numbers 0.693 and 0.421.

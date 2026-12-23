@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 16:06 CST -->
+<!-- V2 · 2026-12-23 16:27 CST -->
 # B-claim-checking · Checking claims against sources
 
 Layer 8 · level 14 · keep or derive: KEEP
@@ -88,4 +88,4 @@ No NumPy or PyTorch name. On AWS: Amazon Bedrock Guardrails has a contextual gro
 
 ## Referee
 
-none: cited
+`BkClaimChecking`: the three tests rebuilt by hand on 6000 seeded answers; the judge asked only after the cheap tests; the chain only rejects; 40.0 is not 40; the page numbers, 0.8 and 3, 2, then 1 of 3.

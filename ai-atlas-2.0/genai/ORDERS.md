@@ -1,4 +1,4 @@
-<!-- V12 · 2026-12-23 15:05 CST -->
+<!-- V13 · 2026-12-23 15:05 CST -->
 # ORDERS: the board of the Gen AI track
 
 Only the integrator (seat INT) changes this file. A0 (the skeleton) makes it. A seat is free when its status is `open`, every key in its needs is `done`, and it has no branch `duet-genai-<KEY>-*` on GitHub. The table is in order of priority: the Director starts free seats from the top.
@@ -82,7 +82,7 @@ RELEASE: 0
 | P10 | problems of layer 10: Designs | L10 | `data/problems.csv` `data/drills.csv` `data/designs.csv` `data/placements.csv` `data/walk-rounds/P10-*` `text/problem-*.md` `text/design-*.md` | open |
 | RD3 | newcomer reader, layers 7 to 10 | L7a L7b L8a L8b L9a L9b L10 | `duet/verify/RD3-*` | open |
 | A3 | number audit, layers 7 to 10 | R7a R7b R8a R8b R9a R9b R10 | `duet/verify/A3-*` | open |
-| F1 | freshness of Facts | L1a | `data/facts.csv` `duet/verify/F1-*` | open |
+| F1 | freshness of Facts | L1a | `data/facts.csv` `duet/verify/F1-*` | done |
 
 ## Needs fix
 

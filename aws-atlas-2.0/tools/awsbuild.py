@@ -1,4 +1,4 @@
-# V17 · 2026-12-23 08:19 CST
+# V18 · 2026-12-23 09:18 CST
 """awsbuild.py: the reading edition of AWS Atlas 2.0 as one full-width page: the axioms, every layer, the designs, chapter 2 (the ladder of rungs with a small picture of each, and the map of architecture types, a picture of each) and the drills.
 
   python3 -I tools/awsbuild.py                 write build/aws-atlas-reading-edition_<date>_V<n>.html (n counts up)
@@ -322,6 +322,8 @@ def axiom_box(c, a, i):
         parts.append('<p class="nostory"><span class="lab lab-unknown">unknown</span> No sourced story yet.</p>')
     fl = [f for f in d.split_list(a['facts'])]
     fl += [f for f, r in c.facts.items() if r['axiom'] == k and f not in fl]
+    if any(c.facts.get(f) for f in fl):
+        parts.append('<p class="meta">Facts behind this axiom and the blocks that stand on it, each with its source and date:</p>')
     for f in fl:
         r = c.facts.get(f)
         if not r:

@@ -1,4 +1,4 @@
-# V3 · 2026-12-23 14:37 CST
+# V4 · 2026-12-23 14:38 CST
 axiom_id,family,name,kind,statement,referee_kind,note
 A-bytes-from-bits,accounting,Bytes are count times width,Logic,"n numbers stored at b bits each take n·b/8 bytes, so halving the width halves the bytes to store and to move.",identity,Pack numbers into a bit array and count its bytes.
 A-traffic-floor,accounting,Work and traffic each set a floor,Logic,"A step with W operations that must read Q bytes takes at least max(W / arithmetic rate, Q / memory bandwidth). Which of the two is larger says what limits it.",identity,A small machine model with fixed rates.
@@ -14,4 +14,4 @@ A-soft-lookup,language,A weighted look-up averages its values,Logic,Weights that
 A-flat-input,language,One sequence carries no hidden origin,Logic,"A function of one joined sequence gives the same output for any two ways of writing that sequence. Unless the encoding marks where parts came from, nothing downstream can tell orders from data.",exhaustive,All splits of short strings into instruction and data.
 A-power-law-line,scale,A power law is a line in logs,Logic,"If y = a·x^k with a and x positive, then ln y = ln a + k·ln x, so two exact points at different x fix a and k. A straight fit does not promise the line continues outside the data.",numeric,Recover a and k from generated points; a shifted curve must fail.
 A-order-only,scale,"A preference fixes differences, not levels",Logic,"If the chance that answer a beats answer b depends only on score(a) − score(b), then adding one constant to every score changes nothing, so comparisons cannot fix the zero of the scale.",identity,Shift all scores; then a rule that uses raw levels as the broken variant.
-A-proxy-overstates,scale,The winner of a noisy score is flattered,Logic,"If each candidate is scored as its true value plus zero-mean noise, the expected best score is at least the best true value, and choosing harder widens the gap.",exhaustive,Every noise pattern of small cases.
+A-proxy-overstates,scale,The winner of a noisy score is flattered,Logic,"If each candidate is scored as its true value plus zero-mean noise, the expected best score is at least the best true value, and adding candidates that are truly no better cannot shrink the gap.",exhaustive,Every noise pattern of small cases.

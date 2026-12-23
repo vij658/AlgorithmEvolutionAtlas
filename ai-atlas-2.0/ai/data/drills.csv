@@ -1,4 +1,4 @@
-# V6 · 2026-12-23 15:14 CST
+# V7 · 2026-12-23 15:17 CST
 drill_id,title,givens,expr,answer,unit,tolerance,about,note
 DR-A0-001,Parameters of a linear layer from 784 inputs to 10 outputs,n=784;m=10,n*m+m,7850,parameters,0,B-linear-layer,seed row
 DR-A0-002,Multiply-adds of a 64 by 128 times 128 by 32 product,m=64;n=128;p=32,m*n*p,262144,multiply-adds,0,A-matmul-cost,seed row
@@ -52,3 +52,13 @@ DR-L2b-003,Recall of the same model: 8 of the 10 real yeses found,tp=8;fn=2,tp/(
 DR-L2b-004,KL(p ‖ q): a fair coin believed to land heads 9 times in 10,p1=0.5;p2=0.5;q1=0.9;q2=0.1,p1*ln(p1/q1)+p2*ln(p2/q2),0.5108256237659907,nats,1e-12,B-kl-divergence,Coding the fair coin with the 9-to-1 belief.
 DR-L2b-005,KL the other way: the 9-to-1 coin believed fair,p1=0.9;p2=0.1;q1=0.5;q2=0.5,p1*ln(p1/q1)+p2*ln(p2/q2),0.3680642071684971,nats,1e-12,B-kl-divergence,Smaller than DR-L2b-004: the divergence is not symmetric.
 DR-L2b-006,Log of exp(1000) + exp(1000) with the largest taken out first,a=1000;b=1000;m=1000,m+ln(exp(a-m)+exp(b-m)),1000.6931471805599,nats,1e-12,B-log-sum-exp,1000 plus ln 2; the plain sum of exps overflows.
+DR-L2b-007,The cut when a miss costs 9 times a false alarm,cfp=1;cfn=9,cfp/(cfp+cfn),0.1,probability,1e-12,B-decision-threshold,Say yes from a probability of 0.1 up.
+DR-L2b-008,Expected cost of saying no at probability 0.2 when a miss costs 9,p=0.2;cfn=9,p*cfn,1.8,cost units,1e-12,B-decision-threshold,Compare DR-L2b-009: no costs more here.
+DR-L2b-009,Expected cost of saying yes at probability 0.2 when a false alarm costs 1,p=0.2;cfp=1,(1-p)*cfp,0.8,cost units,1e-12,B-decision-threshold,"Cheaper than no, so say yes though yes is unlikely."
+DR-L2b-010,Softmax chance of the first of the scores 2 1 0,a=2;b=1;c=0,exp(a)/(exp(a)+exp(b)+exp(c)),0.6652409557748219,probability,1e-12,B-softmax,The largest score gets two thirds.
+DR-L2b-011,Softmax chance of the last of the scores 2 1 0,a=2;b=1;c=0,exp(c)/(exp(a)+exp(b)+exp(c)),0.09003057317038046,probability,1e-12,B-softmax,The smallest score still gets about 9 percent.
+DR-L2b-012,Cross-entropy for scores 2 1 0 when the true class has score 0,a=2;b=1;c=0,ln(exp(a)+exp(b)+exp(c))-c,2.40760596444438,nats,1e-12,B-cross-entropy,A confident wrong answer: large loss.
+DR-L2b-013,Cross-entropy for scores 2 1 0 when the true class has score 2,a=2;b=1;c=0,ln(exp(a)+exp(b)+exp(c))-a,0.40760596444438013,nats,1e-12,B-cross-entropy,The favourite was right: small loss.
+DR-L2b-014,Slope of cross-entropy on the true score 0 of the scores 2 1 0,a=2;b=1;c=0,exp(c)/(exp(a)+exp(b)+exp(c))-1,-0.9099694268296196,nats per unit of score,1e-12,B-cross-entropy,q minus 1: a strong push up.
+DR-L2b-015,Slope of squared error on the true score when its chance is 0.01,q=0.01,-2*q*(1-q)**2,-0.019602,loss per unit of score,1e-12,B-cross-entropy,Squared error on the chance: about fifty times weaker than q minus 1.
+DR-L2b-016,Slope of cross-entropy on the true score when its chance is 0.01,q=0.01,q-1,-0.99,nats per unit of score,1e-12,B-cross-entropy,Almost minus 1 however wrong the model is.

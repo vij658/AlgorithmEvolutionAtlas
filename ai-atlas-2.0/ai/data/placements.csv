@@ -1,4 +1,4 @@
-# V7 · 2026-12-23 15:15 CST
+# V8 · 2026-12-23 15:17 CST
 problem_id,block_id
 PR-A0-001,B-activation-functions
 PR-A0-001,B-linear-layer
@@ -79,3 +79,13 @@ DR-L2b-003,B-evaluation-metrics
 DR-L2b-004,B-kl-divergence
 DR-L2b-005,B-kl-divergence
 DR-L2b-006,B-log-sum-exp
+DR-L2b-007,B-decision-threshold
+DR-L2b-008,B-decision-threshold
+DR-L2b-009,B-decision-threshold
+DR-L2b-010,B-softmax
+DR-L2b-011,B-softmax
+DR-L2b-012,B-cross-entropy
+DR-L2b-013,B-cross-entropy
+DR-L2b-014,B-cross-entropy
+DR-L2b-015,B-cross-entropy
+DR-L2b-016,B-cross-entropy

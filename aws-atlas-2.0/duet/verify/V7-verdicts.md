@@ -1,7 +1,7 @@
-<!-- V3 · 2026-12-23 14:14 CST -->
+<!-- V5 · 2026-12-23 14:16 CST -->
 # V7: second reader for Fact rows F100 to F119 and F001 to F025
 
-An independent second reading of 45 Fact rows written by the first source readers (S1 and S4). Each source was fetched and read on 2026-12-23; no Fact row was changed. Running: 20 of 45 rows read, in card order.
+An independent second reading of 45 Fact rows written by the first source readers (S1 and S4). Each source was fetched and read on 2026-12-23; no Fact row was changed. Running: 39 of 45 rows read, in card order.
 
 | fact | verdict | what differs | one line on why |
 |---|---|---|---|
@@ -25,5 +25,24 @@ An independent second reading of 45 Fact rows written by the first source reader
 | F117 | ok | none | The article gives the S3 write, poll and cache pattern with static stability on the last known configuration, and its three limits: large changing configuration, propagation in seconds, and not working in all cases. |
 | F118 | ok | none | The rollback article prepares for rollback before every deployment, checks compatibility at each revision, and uses prepare then activate with a bake period of usually a few days. |
 | F119 | ok | none | The article tests in multi-zone test environments: deploy to about half the fleet, complete, roll back, and pass only with no errors in any stage. |
+| F001 | ok | none | The zones page gives one or more discrete data centres with independent, redundant power, networking and connectivity, up to about 100 km apart against shared-fate events, no shared generators or cooling, designed for different substations, and deployments separated in time. |
+| F002 | ok | none | The S3 durability page says S3 Standard is designed for eleven nines of durability and 99.99 percent availability over a year, most classes store across a minimum of three zones, and One Zone-IA keeps data in one zone. |
+| F003 | ok | none | The shared responsibility page puts hardware, software, networking and facilities on AWS, and says the customer's part depends on the services chosen, with guest systems, applications, security group firewalls and data as examples. |
+| F004 | ok | none | The evaluation-logic page says, for each pair of policy types it covers, that an explicit deny overrides the allow; it speaks of one account, which the row does not need to repeat. |
+| F005 | ok | none | The deny-allow page says every request is implicitly denied by default unless a policy allows it, with the account root user named as the exception, as the row's note says. |
+| F006 | ok | none | The fault-isolation page defines the control plane by its create, describe, update, delete and list APIs and the data plane by the primary work, calls data planes simpler and more reliable, and says a data-plane dependency will likely have higher availability. |
+| F007 | ok | none | The SQS guide says standard queues give at-least-once delivery and best-effort order, a message may come twice or out of order, and they suit applications that can handle that. |
+| F008 | ok | none | The DynamoDB page says reads are eventually consistent by default, GetItem, Query and Scan take ConsistentRead, eventual reads are half the cost of strong ones, and strong reads are not supported on global secondary indexes or streams. |
+| F009 | ok | none | The pillars page names the same six pillars and shows no date, as the row's note says. |
+| F010 | ok | none | The exam guide gives four domains weighted 30, 26, 24 and 20 percent in the order the row names, with 3, 2, 5 and 4 task statements, 14 in all. |
+| F011 | ok | none | The post-event summaries page lists 18 summaries, the oldest from April 2011 and the newest from October 2025. |
+| F012 | ok | none | The list page shows 30 distinct articles (43 entries, since some sit under more than one topic) and says nothing about whether the list is complete. |
+| F013 | ok | none | The zones page says AWS operates over 100 Availability Zones within multiple Regions worldwide. |
+| F014 | ok | none | The Service Quotas guide defines a quota as the most resources or operations for an account or a Region, says each service sets defaults, that adjustable quotas can be raised, and that a request may be approved, denied or partly approved. |
+| F015 | weak | the row says the guide mentions jitter as an extra; the guide recommends jitter | The EC2 throttling page matches on per-account per-Region token buckets, RequestLimitExceeded, backoff with a maximum delay and tries, and fixing client errors; it lists jitter among its retry advice, not as an optional extra. |
+| F016 | ok | none | The Lambda quotas page gives 1,000 concurrent executions per Region by default and says it can be increased; it also notes new accounts start lower. |
+| F017 | ok | none | The page gives 15 requests per second shared across the other control-plane APIs (not per API), not increasable, with invoke, GetFunction and GetPolicy on their own rows. |
+| F018 | ok | none | The pricing whitepaper says services are priced independently and on demand, that you do not pay for resources while they are not running, instances billed from launch to stop or terminate, and says nothing of kept storage. |
+| F019 | ok | none | The whitepaper names compute, storage and outbound transfer as the three drivers, and says inbound and same-Region transfer between services cost nothing in most cases, with exceptions; it does not mention Regional price differences. |
 
-counts: ok 19, weak 1, wrong 0, unread 0
+counts: ok 37, weak 2, wrong 0, unread 0

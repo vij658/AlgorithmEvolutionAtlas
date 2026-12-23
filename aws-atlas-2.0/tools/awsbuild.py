@@ -1,4 +1,4 @@
-# V18 · 2026-12-23 09:18 CST
+# V19 · 2026-12-23 09:45 CST
 """awsbuild.py: the reading edition of AWS Atlas 2.0 as one full-width page: the axioms, every layer, the designs, chapter 2 (the ladder of rungs with a small picture of each, and the map of architecture types, a picture of each) and the drills.
 
   python3 -I tools/awsbuild.py                 write build/aws-atlas-reading-edition_<date>_V<n>.html (n counts up)
@@ -767,6 +767,67 @@ def memo_html(c):
             % (len(keep), len(der), col(keep), col(der)))
 
 
+def depmap_data(c):
+    """What every axiom and block stands on, and what stands on it, read from the needs column alone:
+    (direct stands-on, direct built-on-it, all stands-on, all built-on-it), each a dict of id lists in reading order."""
+    ids = [a['axiom_id'] for a in c.axioms] + [b['block_id'] for b in c.blocks]
+    order = {i: k for k, i in enumerate(ids)}
+    up1 = {i: [] for i in ids}
+    for b in c.blocks:
+        up1[b['block_id']] = d.split_list(b['needs'])
+    dn1 = {i: [] for i in ids}
+    for b, ns in up1.items():
+        for n in ns:
+            dn1[n].append(b)
+
+    def walk(start, nxt):
+        seen, todo = set(), list(nxt[start])
+        while todo:
+            x = todo.pop()
+            if x not in seen:
+                seen.add(x)
+                todo.extend(nxt[x])
+        return seen
+
+    def fix(group):
+        return sorted(group, key=order.get)
+    return ({i: fix(up1[i]) for i in ids}, {i: fix(dn1[i]) for i in ids},
+            {i: fix(walk(i, up1)) for i in ids}, {i: fix(walk(i, dn1)) for i in ids})
+
+
+def map_html(c):
+    """A folded panel: every axiom and block as a chip in its row; a tap shows what it stands on and what is built on it."""
+    flags = {x[0]: x[4] for x in memo_items(c)}
+    up1, dn1, up, dn = depmap_data(c)
+
+    def chip(i, label, name, where, anchor):
+        kd = flags.get(i, '')
+        return ('<button type="button" class="mc%s" data-id="%s" data-h="%s" data-n="%s" data-w="%s" data-k="%s" data-up="%s" data-u1="%s" data-dn="%s" data-d1="%s" aria-pressed="false">%s</button>'
+                % ({'KEEP': ' m-keep', 'DERIVE': ' m-der'}.get(kd, ''), esc(i), esc(anchor), esc(name), esc(where), esc(kd),
+                   ' '.join(up[i]), ' '.join(up1[i]), ' '.join(dn[i]), ' '.join(dn1[i]), esc(label)))
+    rows = []
+    for fam in FAMILY_ORDER:
+        axs = [a for a in c.axioms if a['family'] == fam]
+        if axs:
+            rows.append(('Axioms \u00b7 ' + fam, LAYER_HUE[0],
+                         [chip(a['axiom_id'], a['axiom_id'] + ' ' + a['name'], a['axiom_id'] + ' \u00b7 ' + a['name'], 'axiom, ' + fam, 'ax-' + a['axiom_id']) for a in axs]))
+    for n in range(1, 9):
+        L = c.layers.get(n, {})
+        bs = [b for b in c.blocks if b['layer'] == str(n)]
+        rows.append(('Layer %d \u00b7 %s' % (n, L.get('name', '')), LAYER_HUE[n],
+                     [chip(b['block_id'], b['name'], b['name'], 'block %s, layer %d (%s)' % (b['block_id'], n, L.get('name', '')), 'b-' + b['block_id']) for b in bs]))
+    links = sum(len(v) for v in up1.values())
+    legend = ('<div class="mleg"><span class="mc m-sel">the part you picked</span><span class="mc m-up">what it stands on</span><span class="mc m-dn">what is built on it</span>'
+              '<span class="mc m-up m-u1">thick outline: a direct link</span><span class="mc m-keep">keep</span><span class="mc m-der">derive</span></div>')
+    return ('<details class="map" id="depmap"><summary><b>The map: what stands on what</b> <small>%d axioms \u00b7 %d blocks \u00b7 %d direct links</small></summary>'
+            '<p class="meta">A part is an axiom or a block. A block is built only from parts in its own layer or an earlier one, and every chain of blocks ends in axioms. '
+            'Tap a part: blue shows everything it stands on, all the way down; orange shows everything built on it, all the way up; a thick outline marks a direct link. '
+            'Tap the same part again, or press Clear, to start over.</p>%s'
+            '<p id="mapinfo" class="meta" aria-live="polite">Nothing picked yet. Tap a part.</p><p><button type="button" class="gb mx">Clear</button></p>%s</details>'
+            % (len(c.axioms), len(c.blocks), links, legend,
+               ''.join('<div class="mrow" style="--h:%d"><h4>%s</h4><div class="mchips">%s</div></div>' % (h, esc(t), ''.join(cs)) for t, h, cs in rows)))
+
+
 CTL = ('<span class="ctl"><button type="button" data-act="open">Expand all</button>'
        '<button type="button" data-act="close">Collapse all</button></span>')
 
@@ -936,6 +997,22 @@ main{width:100%;max-width:none;margin:0;padding:.5rem .6rem 3rem}
 .memogrid h3{margin:.3rem 0;font:800 1rem system-ui,sans-serif;padding:.2rem .5rem;border-radius:.35rem}.mk{background:#d6f3dc;color:#17582a}.md{background:#e8dcf7;color:#3d2468}
 html[data-theme=dark] .mk{background:#173a22;color:#bff0c9}html[data-theme=dark] .md{background:#2a1f3d;color:#dccdf4}
 .mi{display:flex;gap:.5rem;align-items:flex-start;padding:.3rem .2rem;border-bottom:1px solid var(--line);font:14px/1.35 system-ui,sans-serif}.mi input{margin-top:.3rem;width:1.1rem;height:1.1rem;flex:none}.mi span{min-width:0}.mi code{display:block;margin-top:.1rem;font-size:12.5px;color:var(--mut);overflow-wrap:anywhere}
+.map{margin:.5rem 0;background:var(--card);border:1.5px solid #6f9fdc;border-radius:.55rem;padding:.4rem .7rem}
+.map>summary{font:14px system-ui,sans-serif;color:var(--fg)}.map>summary b{color:#163050}html[data-theme=dark] .map>summary b{color:#a9cdf6}
+.mrow{margin:.5rem 0}.mrow h4{display:inline-block;margin:.1rem 0 .3rem;padding:.12rem .55rem;border-radius:.3rem;font:700 12.5px system-ui,sans-serif;background:hsl(var(--h) 90% 91%);color:hsl(var(--h) 75% 20%)}
+html[data-theme=dark] .mrow h4{background:hsl(var(--h) 30% 20%);color:hsl(var(--h) 85% 86%)}
+.mchips,.mleg{display:flex;flex-wrap:wrap;gap:.3rem;align-items:center}.mleg{margin:.4rem 0}
+.mc{display:inline-block;font:12.5px/1.25 system-ui,sans-serif;padding:.34rem .55rem;border:1.5px solid var(--line);border-radius:.4rem;background:var(--card);color:var(--fg);text-align:left}
+button.mc{-webkit-appearance:none;appearance:none;cursor:pointer}
+.mc.m-keep::before,.mc.m-der::before{content:'';display:inline-block;width:.6em;height:.6em;margin-right:.4em;border-radius:50%;background:#4caf6a}.mc.m-der::before{background:#9b7bd0}
+.mc.m-up{background:#d4e6fb;border-color:#4a86c7;color:#10253d}.mc.m-dn{background:#ffe6c4;border-color:#d9822b;color:#3d2300}
+.mc.m-u1,.mc.m-d1{border-width:3.5px}
+.mc.m-sel{background:#ffd966;border-color:#b8860b;color:#2b2000;font-weight:700}
+.mc.m-dim{opacity:.3}
+html[data-theme=dark] .mc.m-up{background:#14263d;border-color:#6aa6e8;color:#dcebfb}
+html[data-theme=dark] .mc.m-dn{background:#3a2412;border-color:#e59a4c;color:#fbe6cf}
+html[data-theme=dark] .mc.m-sel{background:#5c4a0d;border-color:#e0b020;color:#fff3c9}
+#mapinfo{min-height:2.8em;margin:.4rem 0;font-size:14px;color:var(--fg)}
 .toc{margin:.5rem 0;background:var(--card);border:1px solid var(--line);border-radius:.55rem;padding:.4rem .7rem}
 .toc>summary{font:700 14px system-ui,sans-serif;color:var(--acc)}
 .toc ol{margin:.4rem 0;padding-left:1.4rem;columns:17rem;column-gap:1.4rem;font:14px/1.4 system-ui,sans-serif}.toc li{margin-bottom:.25rem}.toc ul{padding-left:1rem;font-size:13px}
@@ -1108,6 +1185,41 @@ window.addEventListener('hashchange',openHash);openHash();
       try{localStorage.setItem(KEY,JSON.stringify(known));}catch(err){}show();});}
   show();
 })();
+(function(){
+  var mp=document.getElementById('depmap');if(!mp)return;
+  var chips=mp.querySelectorAll('button.mc'),info=document.getElementById('mapinfo'),by={},cur='',S=['m-sel','m-up','m-u1','m-dn','m-d1','m-dim'],n;
+  for(n=0;n<chips.length;n++){by[chips[n].getAttribute('data-id')]=chips[n];}
+  function ids(s){return s?s.split(' '):[];}
+  function many(k,one,more){return k+' '+(k===1?one:more);}
+  function clear(){
+    var i,j;
+    for(i=0;i<chips.length;i++){for(j=0;j<S.length;j++){chips[i].classList.remove(S[j]);}chips[i].setAttribute('aria-pressed','false');}
+    cur='';info.textContent='Nothing picked yet. Tap a part.';
+  }
+  function put(list,cls){var i;for(i=0;i<list.length;i++){if(by[list[i]])by[list[i]].classList.add(cls);}}
+  function pick(c){
+    var id=c.getAttribute('data-id'),i;
+    if(id===cur){clear();return;}
+    clear();cur=id;
+    var up=ids(c.getAttribute('data-up')),dn=ids(c.getAttribute('data-dn')),u1=ids(c.getAttribute('data-u1')),d1=ids(c.getAttribute('data-d1')),mark={};
+    mark[id]=1;for(i=0;i<up.length;i++){mark[up[i]]=1;}for(i=0;i<dn.length;i++){mark[dn[i]]=1;}
+    for(i=0;i<chips.length;i++){if(!mark[chips[i].getAttribute('data-id')])chips[i].classList.add('m-dim');}
+    put(up,'m-up');put(u1,'m-u1');put(dn,'m-dn');put(d1,'m-d1');
+    c.classList.add('m-sel');c.setAttribute('aria-pressed','true');
+    var kd=c.getAttribute('data-k'),b=document.createElement('b'),a=document.createElement('a'),t=' · '+c.getAttribute('data-w')+(kd?' · '+kd:'')+'. ';
+    b.textContent=c.getAttribute('data-n');
+    t+=up.length?'It stands on '+many(up.length,'part','parts')+' ('+u1.length+' directly). ':'It stands on nothing. ';
+    t+=dn.length?many(dn.length,'block is','blocks are')+' built on it ('+d1.length+' directly). ':'No block is built on it. ';
+    a.href='#'+c.getAttribute('data-h');a.textContent='Open its page';
+    info.textContent='';info.appendChild(b);info.appendChild(document.createTextNode(t));info.appendChild(a);
+  }
+  mp.addEventListener('click',function(e){
+    var t=e.target,c;if(!t||!t.closest)return;
+    c=t.closest('button.mc');if(c&&mp.contains(c)){pick(c);return;}
+    c=t.closest('button.mx');if(c&&mp.contains(c)){clear();}
+  });
+  clear();
+})();
 var fs=document.getElementById('fs'),de=document.documentElement;
 if(document.fullscreenEnabled||document.webkitFullscreenEnabled){fs.hidden=false;
   fs.onclick=function(){try{var on=document.fullscreenElement||document.webkitFullscreenElement,p;
@@ -1125,7 +1237,7 @@ th.onclick=function(){setTheme(root.getAttribute('data-theme')==='dark'?'light':
 def page(c, version, when):
     nav, body, toc, index = build_body(c)
     head = (HEAD.replace('%VER%', str(version)).replace('%WHEN%', when).replace('%STATS%', esc(stats(c))).replace('%TOC%', '\n'.join(toc)))
-    head = head.replace('%MEMO%', memo_html(c))
+    head = head.replace('%MEMO%', memo_html(c) + map_html(c))
     out = TEMPLATE.replace('%NAV%', ''.join(nav)).replace('%HEAD%', head).replace('%BODY%', '\n'.join(body))
     out = out.replace('%INDEX%', json.dumps(index, separators=(',', ':')).replace('</', '<\\/'))
     return '<!-- V%d · %s CST -->\n%s\n' % (version, when, out)

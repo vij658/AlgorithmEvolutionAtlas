@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 00:22 CST -->
+<!-- V2 · 2026-12-23 14:10 CST -->
 # ORDERS: the board of the AI track
 
 Only the integrator (seat INT) changes this file. A0 (the skeleton) is done. A seat is free when its status is `open`, every key in its needs is `done`, and it has no branch `duet-ai-<KEY>-*` on GitHub. The table is in order of priority: the Director starts free seats from the top.
@@ -6,14 +6,14 @@ Only the integrator (seat INT) changes this file. A0 (the skeleton) is done. A s
 Phases: 1 is the axioms (gate 1), 2 is layers 1 to 3 (gate 4, the release), 3 is the rest.
 
 PHASE: 1
-PARALLEL: 6
+PARALLEL: 8
 RELEASE: 0
 
 ## Seats
 
 | key | what | needs | ALLOW | status |
 |---|---|---|---|---|
-| INT | the integrator | A0 | `ORDERS.md` `referee/INDEX.csv` `referee/INDEX-blocks.csv` | open |
+| INT | the integrator | A0 | `ORDERS.md` `referee/INDEX.csv` `referee/INDEX-blocks.csv` | running |
 | X1 | axioms of vectors, matrices and calculus | A0 | `text/0-A-*.md` `code/atlas/*.java` `referee/Ax*.java` `referee/INDEX.csv` `data/axioms.csv` `data/walk-rounds/X1-*` | open |
 | X2 | axioms of probability, statistics and information | A0 | `text/0-A-*.md` `code/atlas/*.java` `referee/Ax*.java` `referee/INDEX.csv` `data/axioms.csv` `data/walk-rounds/X2-*` | open |
 | X3 | axioms of learning and of the machine | A0 | `text/0-A-*.md` `code/atlas/*.java` `referee/Ax*.java` `referee/INDEX.csv` `data/axioms.csv` `data/walk-rounds/X3-*` | open |
@@ -26,9 +26,9 @@ RELEASE: 0
 | L2b | blocks of layer 2, lane b: Many features and many examples | X1 X2 X3 L1 | `text/2-*.md` `code/atlas/*.java` `data/walk-rounds/L2b-*` `data/blocks.csv` `data/placements.csv` `data/drills.csv` | open |
 | R1 | block referees of layer 1 | L1 | `referee/Bk*.java` `referee/INDEX-blocks.csv` `text/1-B-*.md` | open |
 | P1 | problems of layer 1: One number to predict | L1 | `data/problems.csv` `data/drills.csv` `data/designs.csv` `data/placements.csv` `data/walk-rounds/P1-*` `text/problem-*.md` `text/design-*.md` | open |
-| L3a | blocks of layer 3, lane a: Bending the line | X1 X2 X3 L2a L2b | `text/3-*.md` `code/atlas/*.java` `data/walk-rounds/L3a-*` `data/blocks.csv` `data/placements.csv` `data/drills.csv` | open |
-| L3b | blocks of layer 3, lane b: Bending the line | X1 X2 X3 L2a L2b | `text/3-*.md` `code/atlas/*.java` `data/walk-rounds/L3b-*` `data/blocks.csv` `data/placements.csv` `data/drills.csv` | open |
-| L3c | blocks of layer 3, lane c: Bending the line | X1 X2 X3 L2a L2b | `text/3-*.md` `code/atlas/*.java` `data/walk-rounds/L3c-*` `data/blocks.csv` `data/placements.csv` `data/drills.csv` | open |
+| L3a | blocks of layer 3, lane a: Bending the line | X1 X2 X3 L1 L2a | `text/3-*.md` `code/atlas/*.java` `data/walk-rounds/L3a-*` `data/blocks.csv` `data/placements.csv` `data/drills.csv` | open |
+| L3b | blocks of layer 3, lane b: Bending the line | X1 X2 X3 L1 L2a | `text/3-*.md` `code/atlas/*.java` `data/walk-rounds/L3b-*` `data/blocks.csv` `data/placements.csv` `data/drills.csv` | open |
+| L3c | blocks of layer 3, lane c: Bending the line | X1 X2 X3 L1 L2a | `text/3-*.md` `code/atlas/*.java` `data/walk-rounds/L3c-*` `data/blocks.csv` `data/placements.csv` `data/drills.csv` | open |
 | R2a | block referees of layer 2, lane a | L2a | `referee/Bk*.java` `referee/INDEX-blocks.csv` `text/2-B-*.md` | open |
 | R2b | block referees of layer 2, lane b | L2b | `referee/Bk*.java` `referee/INDEX-blocks.csv` `text/2-B-*.md` | open |
 | P2 | problems of layer 2: Many features and many examples | L2a L2b | `data/problems.csv` `data/drills.csv` `data/designs.csv` `data/placements.csv` `data/walk-rounds/P2-*` `text/problem-*.md` `text/design-*.md` | open |
@@ -43,35 +43,35 @@ RELEASE: 0
 | V2 | second reader of Facts | S1 S2 | `duet/verify/V2-*` | open |
 | V5 | second reader of Facts | S1 S2 | `duet/verify/V5-*` | open |
 | V6 | second reader of story lines | S1 S2 | `duet/verify/V6-*` | open |
-| L4a | blocks of layer 4, lane a: Structure in data | X1 X2 X3 L3a L3b L3c | `text/4-*.md` `code/atlas/*.java` `data/walk-rounds/L4a-*` `data/blocks.csv` `data/placements.csv` `data/drills.csv` | open |
-| L4b | blocks of layer 4, lane b: Structure in data | X1 X2 X3 L3a L3b L3c | `text/4-*.md` `code/atlas/*.java` `data/walk-rounds/L4b-*` `data/blocks.csv` `data/placements.csv` `data/drills.csv` | open |
+| L4a | blocks of layer 4, lane a: Structure in data | X1 X2 X3 L2a L3b | `text/4-*.md` `code/atlas/*.java` `data/walk-rounds/L4a-*` `data/blocks.csv` `data/placements.csv` `data/drills.csv` | open |
+| L4b | blocks of layer 4, lane b: Structure in data | X1 X2 X3 L1 L2a L2b L3b | `text/4-*.md` `code/atlas/*.java` `data/walk-rounds/L4b-*` `data/blocks.csv` `data/placements.csv` `data/drills.csv` | open |
 | R4a | block referees of layer 4, lane a | L4a | `referee/Bk*.java` `referee/INDEX-blocks.csv` `text/4-B-*.md` | open |
 | R4b | block referees of layer 4, lane b | L4b | `referee/Bk*.java` `referee/INDEX-blocks.csv` `text/4-B-*.md` | open |
 | P4 | problems of layer 4: Structure in data | L4a L4b | `data/problems.csv` `data/drills.csv` `data/designs.csv` `data/placements.csv` `data/walk-rounds/P4-*` `text/problem-*.md` `text/design-*.md` | open |
-| L5a | blocks of layer 5, lane a: Uncertainty | X1 X2 X3 L4a L4b | `text/5-*.md` `code/atlas/*.java` `data/walk-rounds/L5a-*` `data/blocks.csv` `data/placements.csv` `data/drills.csv` | open |
-| L5b | blocks of layer 5, lane b: Uncertainty | X1 X2 X3 L4a L4b L5a | `text/5-*.md` `code/atlas/*.java` `data/walk-rounds/L5b-*` `data/blocks.csv` `data/placements.csv` `data/drills.csv` | open |
+| L5a | blocks of layer 5, lane a: Uncertainty | X1 X2 X3 L2b | `text/5-*.md` `code/atlas/*.java` `data/walk-rounds/L5a-*` `data/blocks.csv` `data/placements.csv` `data/drills.csv` | open |
+| L5b | blocks of layer 5, lane b: Uncertainty | X1 X2 X3 L2a L2b L4b L5a | `text/5-*.md` `code/atlas/*.java` `data/walk-rounds/L5b-*` `data/blocks.csv` `data/placements.csv` `data/drills.csv` | open |
 | R5a | block referees of layer 5, lane a | L5a | `referee/Bk*.java` `referee/INDEX-blocks.csv` `text/5-B-*.md` | open |
 | R5b | block referees of layer 5, lane b | L5b | `referee/Bk*.java` `referee/INDEX-blocks.csv` `text/5-B-*.md` | open |
 | P5 | problems of layer 5: Uncertainty | L5a L5b | `data/problems.csv` `data/drills.csv` `data/designs.csv` `data/placements.csv` `data/walk-rounds/P5-*` `text/problem-*.md` `text/design-*.md` | open |
 | V3 | second reader of Facts | S1 S2 | `duet/verify/V3-*` | open |
 | V4 | second reader of Facts | S1 S2 | `duet/verify/V4-*` | open |
 | L6a | blocks of layer 6, lane a: Deciding | X1 X2 X3 L5a L5b | `text/6-*.md` `code/atlas/*.java` `data/walk-rounds/L6a-*` `data/blocks.csv` `data/placements.csv` `data/drills.csv` | open |
-| L6b | blocks of layer 6, lane b: Deciding | X1 X2 X3 L5a L5b | `text/6-*.md` `code/atlas/*.java` `data/walk-rounds/L6b-*` `data/blocks.csv` `data/placements.csv` `data/drills.csv` | open |
+| L6b | blocks of layer 6, lane b: Deciding | X1 X2 X3 L1 L2a L2b L3b L5a | `text/6-*.md` `code/atlas/*.java` `data/walk-rounds/L6b-*` `data/blocks.csv` `data/placements.csv` `data/drills.csv` | open |
 | R6a | block referees of layer 6, lane a | L6a | `referee/Bk*.java` `referee/INDEX-blocks.csv` `text/6-B-*.md` | open |
 | R6b | block referees of layer 6, lane b | L6b | `referee/Bk*.java` `referee/INDEX-blocks.csv` `text/6-B-*.md` | open |
 | P6 | problems of layer 6: Deciding | L6a L6b | `data/problems.csv` `data/drills.csv` `data/designs.csv` `data/placements.csv` `data/walk-rounds/P6-*` `text/problem-*.md` `text/design-*.md` | open |
 | RD2 | newcomer reader, layers 4 to 6 | L4a L4b L5a L5b L6a L6b | `duet/verify/RD2-*` | open |
 | A2 | number audit, layers 4 to 6 | R4a R4b R5a R5b R6a R6b | `duet/verify/A2-*` | open |
-| L7 | blocks of layer 7: Reasoning | X1 X2 X3 L6a L6b | `text/7-*.md` `code/atlas/*.java` `data/walk-rounds/L7-*` `data/blocks.csv` `data/placements.csv` `data/drills.csv` | open |
+| L7 | blocks of layer 7: Reasoning | X1 X2 X3 L6a | `text/7-*.md` `code/atlas/*.java` `data/walk-rounds/L7-*` `data/blocks.csv` `data/placements.csv` `data/drills.csv` | open |
 | R7 | block referees of layer 7 | L7 | `referee/Bk*.java` `referee/INDEX-blocks.csv` `text/7-B-*.md` | open |
 | P7 | problems of layer 7: Reasoning | L7 | `data/problems.csv` `data/drills.csv` `data/designs.csv` `data/placements.csv` `data/walk-rounds/P7-*` `text/problem-*.md` `text/design-*.md` | open |
-| L8 | blocks of layer 8: Optimisation in depth | X1 X2 X3 L7 | `text/8-*.md` `code/atlas/*.java` `data/walk-rounds/L8-*` `data/blocks.csv` `data/placements.csv` `data/drills.csv` | open |
+| L8 | blocks of layer 8: Optimisation in depth | X1 X2 X3 L1 L2a L2b L3c | `text/8-*.md` `code/atlas/*.java` `data/walk-rounds/L8-*` `data/blocks.csv` `data/placements.csv` `data/drills.csv` | open |
 | R8 | block referees of layer 8 | L8 | `referee/Bk*.java` `referee/INDEX-blocks.csv` `text/8-B-*.md` | open |
 | P8 | problems of layer 8: Optimisation in depth | L8 | `data/problems.csv` `data/drills.csv` `data/designs.csv` `data/placements.csv` `data/walk-rounds/P8-*` `text/problem-*.md` `text/design-*.md` | open |
-| L9 | blocks of layer 9: Language before the transformer | X1 X2 X3 L8 | `text/9-*.md` `code/atlas/*.java` `data/walk-rounds/L9-*` `data/blocks.csv` `data/placements.csv` `data/drills.csv` | open |
+| L9 | blocks of layer 9: Language before the transformer | X1 X2 X3 L2b L4a L4b L5a L5b L6a | `text/9-*.md` `code/atlas/*.java` `data/walk-rounds/L9-*` `data/blocks.csv` `data/placements.csv` `data/drills.csv` | open |
 | R9 | block referees of layer 9 | L9 | `referee/Bk*.java` `referee/INDEX-blocks.csv` `text/9-B-*.md` | open |
 | P9 | problems of layer 9: Language before the transformer | L9 | `data/problems.csv` `data/drills.csv` `data/designs.csv` `data/placements.csv` `data/walk-rounds/P9-*` `text/problem-*.md` `text/design-*.md` | open |
-| L10 | blocks of layer 10: Responsibility and practice | X1 X2 X3 L9 | `text/10-*.md` `code/atlas/*.java` `data/walk-rounds/L10-*` `data/blocks.csv` `data/placements.csv` `data/drills.csv` | open |
+| L10 | blocks of layer 10: Responsibility and practice | X1 X2 X3 L2a L2b L3b L5a L5b | `text/10-*.md` `code/atlas/*.java` `data/walk-rounds/L10-*` `data/blocks.csv` `data/placements.csv` `data/drills.csv` | open |
 | R10 | block referees of layer 10 | L10 | `referee/Bk*.java` `referee/INDEX-blocks.csv` `text/10-B-*.md` | open |
 | P10 | problems of layer 10: Responsibility and practice | L10 | `data/problems.csv` `data/drills.csv` `data/designs.csv` `data/placements.csv` `data/walk-rounds/P10-*` `text/problem-*.md` `text/design-*.md` | open |
 | RD3 | newcomer reader, layers 7 to 10 | L7 L8 L9 L10 | `duet/verify/RD3-*` | open |

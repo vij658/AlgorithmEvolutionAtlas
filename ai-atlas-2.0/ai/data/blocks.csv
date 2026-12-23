@@ -1,4 +1,4 @@
-# V2 · 2026-12-23 00:16 CST
+# V3 · 2026-12-23 14:10 CST
 block_id,name,layer,lane,needs,shelf,keep,note
 B-linear-model,A line with knobs,1,1,A-dot-product,torch.nn.Linear with one output,KEEP,A guess cannot get better. A model is a formula whose numbers can be turned; the simplest is a weighted sum plus a shift.
 B-mean-squared-error,Mean squared error,1,1,B-linear-model|A-expectation-linear,torch.nn.MSELoss,KEEP,Turning knobs needs one number that says how wrong the model is over all the examples.
@@ -69,7 +69,7 @@ B-low-rank-factorisation,Low-rank factorisation,4,4b,B-least-squares|A-matrix-as
 B-principal-components,Principal component analysis,4,4b,B-low-rank-factorisation|B-feature-scaling,torch.pca_lowrank,DERIVE,Many features move together. Keep the few directions along which the data varies most.
 B-autoencoder,Autoencoders,4,4b,B-backprop|B-mean-squared-error|B-principal-components,an encoder and a decoder as torch Modules,DERIVE,A code smaller than the input must keep what matters. Learn it by rebuilding the input.
 B-contrastive-learning,Contrastive learning,4,4b,B-embedding-lookup|B-cosine-similarity|B-cross-entropy|B-backprop,torch.nn.CrossEntropyLoss on a similarity matrix,DERIVE,Labels are scarce but pairs are free. Pull true pairs together and push the rest apart.
-B-gaussian,The Gaussian distribution,5,5a,A-probability-rules|A-expectation-linear|B-maximum-likelihood,torch.distributions.Normal,KEEP,"A measurement error needs a shape. Sums of many small effects make a bell curve, and least squares is its likelihood."
+B-gaussian,The Gaussian distribution,2,2b,A-probability-rules|A-expectation-linear|B-maximum-likelihood|A-central-limit,torch.distributions.Normal,KEEP,"A measurement error needs a shape. Sums of many small effects make a bell curve, and least squares is its likelihood."
 B-discrete-sampling,Sampling from a discrete distribution,5,5a,B-softmax|A-seeded-randomness|A-probability-rules,torch.multinomial,DERIVE,A model gives probabilities but one answer is needed. Walk the cumulative sum; temperature sharpens or flattens the choice.
 B-monte-carlo-estimate,Monte Carlo estimation,5,5a,A-large-numbers|A-expectation-linear|A-seeded-randomness,torch.randn and a mean,KEEP,Many expectations have no closed form. Average random samples; the error shrinks like one over root n.
 B-importance-sampling,Importance sampling,5,5a,B-monte-carlo-estimate|A-probability-rules,weights p over q on samples,DERIVE,Rare but important cases are almost never drawn. Draw them more often and correct with a weight.

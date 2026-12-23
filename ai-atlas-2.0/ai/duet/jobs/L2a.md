@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 00:22 CST -->
+<!-- V2 · 2026-12-23 14:10 CST -->
 # Job L2a: blocks of layer 2, lane a: Many features and many examples
 
 ALLOW: `text/2-*.md` `code/atlas/*.java` `data/walk-rounds/L2a-*` `data/blocks.csv` `data/placements.csv` `data/drills.csv`
@@ -55,6 +55,10 @@ A wrong need, name or keep/derive is fixed by a walk round in your lane (`REVISE
 Then `text/2-chapter.md` from `templates/chapter.md`: 40 to 450 words; it opens with what broke in the layer below, names every block of layer 2 (all lanes: `show layer 2`) and ends with what breaks next.
 
 Checkpoint after every two or three blocks.
+
+## From the lead's review
+
+- Check the NumPy and PyTorch names in the `shelf` column of your blocks against the library documentation, and fix the column by a walk round in the same commit.
 
 ## Done when
 

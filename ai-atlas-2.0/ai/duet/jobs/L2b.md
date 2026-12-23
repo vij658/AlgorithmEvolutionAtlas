@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 00:22 CST -->
+<!-- V2 · 2026-12-23 14:10 CST -->
 # Job L2b: blocks of layer 2, lane b: Many features and many examples
 
 ALLOW: `text/2-*.md` `code/atlas/*.java` `data/walk-rounds/L2b-*` `data/blocks.csv` `data/placements.csv` `data/drills.csv`
@@ -32,6 +32,7 @@ What broke below: A single number in and a single number out; a model that memor
 | `B-cross-entropy` | 3 | KEEP | B-kl-divergence, B-softmax, A-entropy | Squared error learns slowly from confident wrong classes. Score a classifier by its surprise at the true answer. |
 | `B-logistic-regression` | 4 | DERIVE | B-linear-model, B-softmax, B-cross-entropy, B-gradient-descent | A line used as a probability leaves the range from zero to one. Squash the score and fit it by gradient. |
 | `B-maximum-likelihood` | 4 | KEEP | B-cross-entropy, A-probability-rules | Why square errors here and take logs there? Choose the knobs that make the data most probable. |
+| `B-gaussian` | 5 | KEEP | A-probability-rules, A-expectation-linear, B-maximum-likelihood, A-central-limit | A measurement error needs a shape. Sums of many small effects make a bell curve, and least squares is its likelihood. |
 
 ## Read first
 
@@ -51,6 +52,10 @@ A wrong need, name or keep/derive is fixed by a walk round in your lane (`REVISE
 The chapter `text/2-chapter.md` belongs to seat L2a: do not write it.
 
 Checkpoint after every two or three blocks.
+
+## From the lead's review
+
+- Check the NumPy and PyTorch names in the `shelf` column of your blocks against the library documentation, and fix the column by a walk round in the same commit.
 
 ## Done when
 

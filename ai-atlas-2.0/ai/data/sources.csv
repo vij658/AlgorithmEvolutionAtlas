@@ -1,4 +1,4 @@
-# V1 · 2026-12-23 00:17 CST
+# V2 · 2026-12-23 14:10 CST
 source_id,kind,title,by,year,url,checked,as_of
 src-ut-catalog-requirements,official,Artificial Intelligence: degree requirements (Graduate Catalog),The University of Texas at Austin,,https://catalog.utexas.edu/graduate/areas-of-study/natural-sciences/artificial-intelligence/degree-requirements/,yes,2026-12-22
 src-ut-msai-page,official,Master of Science in Artificial Intelligence: program page,The University of Texas at Austin,,https://cdso.utexas.edu/msai,yes,2026-12-22
@@ -50,3 +50,4 @@ src-book-aima,book,Artificial Intelligence: A Modern Approach,"Stuart Russell, P
 src-book-prml,book,Pattern Recognition and Machine Learning,Christopher M. Bishop,,,listed,
 src-book-convex-optimization,book,Convex Optimization,"Stephen Boyd, Lieven Vandenberghe",,,listed,
 src-book-understanding-ml,book,Understanding Machine Learning: From Theory to Algorithms,"Shai Shalev-Shwartz, Shai Ben-David",,,listed,
+src-ut-msai-handbook,official,MSAI Online Handbook for 2027-2028 (held by the owner; not in this repository),The University of Texas at Austin,2027,,no,

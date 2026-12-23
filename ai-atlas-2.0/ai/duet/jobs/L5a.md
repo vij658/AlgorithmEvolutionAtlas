@@ -1,9 +1,9 @@
-<!-- V1 · 2026-12-23 00:22 CST -->
+<!-- V2 · 2026-12-23 14:10 CST -->
 # Job L5a: blocks of layer 5, lane a: Uncertainty
 
 ALLOW: `text/5-*.md` `code/atlas/*.java` `data/walk-rounds/L5a-*` `data/blocks.csv` `data/placements.csv` `data/drills.csv`
 
-Needs done first: X1, X2, X3, L4a, L4b.
+Needs done first: X1, X2, X3, L2b.
 
 ## Start
 
@@ -30,7 +30,6 @@ What broke below: One best guess hides missing data and dependence between varia
 | `B-importance-sampling` | 2 | DERIVE | B-monte-carlo-estimate, A-probability-rules | Rare but important cases are almost never drawn. Draw them more often and correct with a weight. |
 | `B-markov-chain-monte-carlo` | 2 | DERIVE | B-markov-chain, B-monte-carlo-estimate | A distribution known only up to a constant cannot be sampled directly. Walk a chain whose long run is that distribution. |
 | `B-discrete-sampling` | 3 | DERIVE | B-softmax, A-seeded-randomness, A-probability-rules | A model gives probabilities but one answer is needed. Walk the cumulative sum; temperature sharpens or flattens the choice. |
-| `B-gaussian` | 5 | KEEP | A-probability-rules, A-expectation-linear, B-maximum-likelihood | A measurement error needs a shape. Sums of many small effects make a bell curve, and least squares is its likelihood. |
 | `B-state-filtering` | 6 | DERIVE | B-hidden-markov-model, B-gaussian | A tracked value drifts and is measured with noise. Predict, then correct, keeping the uncertainty (Kalman filter). |
 
 ## Read first
@@ -51,6 +50,10 @@ A wrong need, name or keep/derive is fixed by a walk round in your lane (`REVISE
 Then `text/5-chapter.md` from `templates/chapter.md`: 40 to 450 words; it opens with what broke in the layer below, names every block of layer 5 (all lanes: `show layer 5`) and ends with what breaks next.
 
 Checkpoint after every two or three blocks.
+
+## From the lead's review
+
+- Check the NumPy and PyTorch names in the `shelf` column of your blocks against the library documentation, and fix the column by a walk round in the same commit.
 
 ## Done when
 

@@ -1,4 +1,4 @@
-# V1 · 2026-12-22 19:27 CST
+# V2 · 2026-12-23 14:10 CST
 """apply: check a walk round against the tree, then write blocks.csv and placements.csv, or write nothing.
 
 A round is a file data/walk-rounds/<SEAT>-<YYYYMMDD>-<n>.txt: one operation per line, fields split by |, lists by commas.
@@ -142,13 +142,19 @@ def apply(path, lead=False):
                     places.append((prob, b))
                     npl += 1
         elif verb == 'REVISE':
-            if len(p) != 3 or p[0] not in blocks or p[1] not in REVISABLE:
-                bad(no, 'REVISE needs: existing block | field | value, field one of ' + ', '.join(sorted(REVISABLE)))
+            fields = REVISABLE | ({'lane'} if boss else set())
+            if len(p) != 3 or p[0] not in blocks or p[1] not in fields:
+                bad(no, 'REVISE needs: existing block | field | value, field one of ' + ', '.join(sorted(fields)))
                 continue
             bid, field, value = p
             if not boss and blocks[bid]['lane'] != lane:
                 bad(no, 'seat %s revises the blocks of lane %s only; %s is in lane %s (write a doubt)' % (seat, lane, bid, blocks[bid]['lane']))
                 continue
+            if field == 'lane':
+                if not re.match(r'^([1-9]|10)[a-z]?$', value):
+                    bad(no, 'lane is a layer number 1 to 10, with a letter for a split layer (3a)')
+                    continue
+                blocks[bid]['layer'] = str(int(aicheck.lane_layer(value)))
             if field == 'needs':
                 nl = need_list(no, value, int(blocks[bid]['layer']), bid)
                 if nl is None:

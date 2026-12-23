@@ -1,4 +1,4 @@
-# V5 · 2026-12-23 14:51 CST
+# V7 · 2026-12-23 14:54 CST
 source_id,kind,title,by,year,url,checked,as_of
 src-vaswani-2017,paper,Attention Is All You Need,Vaswani and others,2017,https://arxiv.org/abs/1706.03762,yes,2026-12-23
 src-sennrich-2015,paper,Neural Machine Translation of Rare Words with Subword Units,"Sennrich, Haddow, Birch",2015,https://arxiv.org/abs/1508.07909,yes,2026-12-23
@@ -13,7 +13,7 @@ src-dao-2022,paper,FlashAttention: Fast and Memory-Efficient Exact Attention wit
 src-leviathan-2022,paper,Fast Inference from Transformers via Speculative Decoding,"Leviathan, Kalman, Matias",2022,https://arxiv.org/abs/2211.17192,yes,2026-12-23
 src-lewis-2020,paper,Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks,Lewis and others,2020,https://arxiv.org/abs/2005.11401,yes,2026-12-23
 src-yao-2022,paper,ReAct: Synergizing Reasoning and Acting in Language Models,Yao and others,2022,https://arxiv.org/abs/2210.03629,yes,2026-12-23
-src-greshake-2023,paper,Not what you have signed up for: indirect prompt injection in LLM-integrated applications,Greshake and others,2023,https://arxiv.org/abs/2302.12173,yes,2026-12-23
+src-greshake-2023,paper,Not what you've signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection,Greshake and others,2023,https://arxiv.org/abs/2302.12173,yes,2026-12-23
 src-zheng-2023,paper,Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena,Zheng and others,2023,https://arxiv.org/abs/2306.05685,yes,2026-12-23
 src-ho-2020,paper,Denoising Diffusion Probabilistic Models,"Ho, Jain, Abbeel",2020,https://arxiv.org/abs/2006.11239,yes,2026-12-23
 src-radford-2021,paper,Learning Transferable Visual Models From Natural Language Supervision,Radford and others,2021,https://arxiv.org/abs/2103.00020,yes,2026-12-23
@@ -73,3 +73,17 @@ src-liu-llava-2023,paper,Visual Instruction Tuning,"Liu, Li, Wu, Lee",2023,https
 src-defossez-2022,paper,High Fidelity Neural Audio Compression,"Defossez, Copet, Synnaeve, Adi",2022,https://arxiv.org/abs/2210.13438,yes,2026-12-23
 src-wang-valle-2023,paper,Neural Codec Language Models are Zero-Shot Text to Speech Synthesizers,Wang and others,2023,https://arxiv.org/abs/2301.02111,yes,2026-12-23
 src-arnab-2021,paper,ViViT: A Video Vision Transformer,Arnab and others,2021,https://arxiv.org/abs/2103.15691,yes,2026-12-23
+src-robertson-2009,paper,The Probabilistic Relevance Framework: BM25 and Beyond,"Robertson, Zaragoza",2009,https://staff.city.ac.uk/~sbrp622/papers/foundations_bm25_review.pdf,yes,2026-12-23
+src-cormack-2009,paper,Reciprocal Rank Fusion outperforms Condorcet and individual Rank Learning Methods,"Cormack, Clarke, Buettcher",2009,https://cormack.uwaterloo.ca/cormacksigir09-rrf.pdf,yes,2026-12-23
+src-douze-2024,paper,The Faiss library,Douze and others,2024,https://arxiv.org/pdf/2401.08281,yes,2026-12-23
+src-owasp-vector-2026,official,LLM09:2026 Vector and Embedding Weaknesses,OWASP Gen AI Security Project,2026,https://genai.owasp.org/llm2026/llm092026-vector-and-embedding-weaknesses/,yes,2026-12-23
+src-anthropic-agents-2024,article,Building effective agents,Anthropic,2024,https://www.anthropic.com/engineering/building-effective-agents,yes,2026-12-23
+src-anthropic-context-2025,article,Effective context engineering for AI agents,Anthropic,2025,https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents,yes,2026-12-23
+src-ietf-idempotency-2026,spec,"The Idempotency-Key HTTP Header Field (Internet-Draft, version 09)","Jena, Dalal, Tishkin",2026,https://www.ietf.org/archive/id/draft-ietf-httpapi-idempotency-key-header-09.html,yes,2026-12-23
+src-breck-2017,paper,The ML Test Score: A Rubric for ML Production Readiness and Technical Debt Reduction,Breck and others,2017,https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/aad9f93b86b7addfea4c419b9100c6cdd26cacea.pdf,yes,2026-12-23
+src-hinton-2006,paper,Reducing the Dimensionality of Data with Neural Networks,"Hinton, Salakhutdinov",2006,https://sites.socsci.uci.edu/~lpearl/courses/readings/HintonSalakhudinov2006_DeepBeliefScience.pdf,yes,2026-12-23
+src-chen-frugal-2023,paper,FrugalGPT: How to Use Large Language Models While Reducing Cost and Improving Performance,"Chen, Zaharia, Zou",2023,https://arxiv.org/abs/2305.05176,yes,2026-12-23
+src-distserve-2024,paper,DistServe: Disaggregating Prefill and Decoding for Goodput-optimized Large Language Model Serving,Zhong and others,2024,https://arxiv.org/abs/2401.09670,yes,2026-12-23
+src-ovadia-2023,paper,Fine-Tuning or Retrieval? Comparing Knowledge Injection in LLMs,Ovadia and others,2023,https://arxiv.org/abs/2312.05934,yes,2026-12-23
+src-schroeder-2025,paper,vCache: Verified Semantic Prompt Caching,Schroeder and others,2025,https://arxiv.org/pdf/2502.03771.pdf,yes,2026-12-23
+src-vercel-fallbacks-2026,official,AI Gateway Model Fallbacks,Vercel documentation,2026,https://www.vercel.com/docs/ai-gateway/models-and-providers/model-fallbacks,yes,2026-12-23

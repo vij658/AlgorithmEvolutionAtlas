@@ -1,4 +1,4 @@
-<!-- V5 · 2026-12-22 23:54 CST -->
+<!-- V6 · 2026-12-23 04:43 CST -->
 # B-sizing · Back-of-envelope sizing
 
 Layer 1 · level 1 · lenses: cost, perf · keep or derive: KEEP
@@ -29,7 +29,7 @@ A new app has ten million users and each does twenty things a day. Before anyone
 
 **Fact** (AWS, dated). F719: In DynamoDB provisioned mode the bill is per hour for the capacity set, used or not. One read capacity unit covers one strongly consistent read, or two eventually consistent reads, per second of an item up to 4 KB; one write capacity unit covers one write per second of an item up to 1 KB. Item sizes are rounded up to the next unit.
 
-**Story** `[label: documented]` `[src: src-bentley-1984]`. A classic statement of the habit is a 1984 Programming Pearls column, 'The Back of the Envelope', by Jon Bentley. He tells how Bob Martin asked him, during a talk on software engineering, how much water leaves the Mississippi in a day; Bentley answered from a guessed width, depth and speed and checked the result against an almanac. Martin, the column says, later used quick arithmetic to show that a proposed mail system could work only if a minute had 120 seconds (F880). Its advice is this block's rule: do the sums early, check them twice, and keep a safety factor (F881).
+**Story** `[label: documented]` `[src: src-bentley-1984]`. A classic statement of the habit is a 1984 Programming Pearls column, 'The Back of the Envelope', by Jon Bentley. He tells how Bob Martin asked him, in a conversation on software engineering, how much water leaves the Mississippi in a day; Bentley answered from a guessed width, depth and speed, and a footnote sets his answer beside an almanac figure. Martin, the column says, then used quick arithmetic to show that a proposed mail system could work only if a minute had 120 seconds (F880). Its advice is this block's rule: do the sums early, check them twice, and keep a safety factor (F881).
 
 ## On AWS
 

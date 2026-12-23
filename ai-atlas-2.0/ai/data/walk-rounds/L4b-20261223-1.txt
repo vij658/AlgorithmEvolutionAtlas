@@ -1,0 +1,3 @@
+# V1 · 2026-12-23 16:21 CST
+# Shelf cells of lane 4b, checked against the PyTorch documentation pages (the torch index, torch.pca_lowrank, torch.svd_lowrank, torch.nn.functional.cosine_similarity); only the low-rank cell needed a change.
+REVISE B-low-rank-factorisation | shelf | torch.linalg.svd or torch.svd_lowrank

@@ -1,4 +1,4 @@
-# V12 · 2026-12-23 15:53 CST
+# V13 · 2026-12-23 16:21 CST
 block_id,name,layer,lane,needs,shelf,keep,note
 B-linear-model,A line with knobs,1,1,A-dot-product,torch.nn.Linear with one output,KEEP,A guess cannot get better. A model is a formula whose numbers can be turned; the simplest is a weighted sum plus a shift.
 B-mean-squared-error,Mean squared error,1,1,B-linear-model|A-expectation-linear,torch.nn.MSELoss,KEEP,Turning knobs needs one number that says how wrong the model is over all the examples.
@@ -65,7 +65,7 @@ B-cosine-similarity,Cosine similarity,4,4b,A-dot-product,torch.nn.functional.cos
 B-nearest-neighbour,Exact nearest neighbour search,4,4b,B-cosine-similarity|A-matmul-cost,torch.topk over torch.cdist,DERIVE,Finding similar items means comparing with every stored vector: n times d work per query.
 B-approximate-nearest-neighbour,Approximate nearest neighbour search,4,4b,B-nearest-neighbour|A-seeded-randomness|A-counting-sequences,no NumPy or PyTorch name,DERIVE,Millions of comparisons per query are too slow. Hash or link the vectors and accept a small chance of a miss.
 B-k-means,k-means clustering,4,4b,B-nearest-neighbour|A-expectation-linear|A-seeded-randomness,torch.cdist and a mean per group,DERIVE,"No labels, yet points fall in groups. Alternate between assigning points and moving the centres."
-B-low-rank-factorisation,Low-rank factorisation,4,4b,B-least-squares|A-matrix-as-map|A-matmul-cost,torch.linalg.svd,KEEP,A large table is often nearly the product of two thin ones. The singular value decomposition gives the best pair.
+B-low-rank-factorisation,Low-rank factorisation,4,4b,B-least-squares|A-matrix-as-map|A-matmul-cost,torch.linalg.svd or torch.svd_lowrank,KEEP,A large table is often nearly the product of two thin ones. The singular value decomposition gives the best pair.
 B-principal-components,Principal component analysis,4,4b,B-low-rank-factorisation|B-feature-scaling,torch.pca_lowrank,DERIVE,Many features move together. Keep the few directions along which the data varies most.
 B-autoencoder,Autoencoders,4,4b,B-backprop|B-mean-squared-error|B-principal-components,an encoder and a decoder as torch Modules,DERIVE,A code smaller than the input must keep what matters. Learn it by rebuilding the input.
 B-contrastive-learning,Contrastive learning,4,4b,B-embedding-lookup|B-cosine-similarity|B-cross-entropy|B-backprop,torch.nn.CrossEntropyLoss on a similarity matrix,DERIVE,Labels are scarce but pairs are free. Pull true pairs together and push the rest apart.

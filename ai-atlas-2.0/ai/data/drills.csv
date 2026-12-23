@@ -1,4 +1,4 @@
-# V22 · 2026-12-23 16:18 CST
+# V23 · 2026-12-23 16:20 CST
 drill_id,title,givens,expr,answer,unit,tolerance,about,note
 DR-A0-001,Parameters of a linear layer from 784 inputs to 10 outputs,n=784;m=10,n*m+m,7850,parameters,0,B-linear-layer,seed row
 DR-A0-002,Multiply-adds of a 64 by 128 times 128 by 32 product,m=64;n=128;p=32,m*n*p,262144,multiply-adds,0,A-matmul-cost,seed row
@@ -384,3 +384,7 @@ DR-L4b-007,Chance 10 tables of 8 cuts find a row at 60 degrees,deg=60;k=8;L=10,1
 DR-L4b-008,Total squared distance of the two groups of six points,t=3,2*(2*(1/t)**2+2*((1/t)**2+(1-1/t)**2)),2.6666666666666665,squared distance,1e-12,B-k-means,Each group has one corner and two side points.
 DR-L4b-009,Contrastive loss of a perfect row of two at temperature 0.1,tau=0.1,ln(1+exp(-1/tau)),4.5398899216870535e-05,nats,1e-9,B-contrastive-learning,Scores 10 and 0.
 DR-L4b-010,Contrastive loss when all scores are equal in a batch of two,n=2,ln(n),0.6931471805599453,nats,1e-12,B-contrastive-learning,A blind guess among n.
+DR-L4b-011,Best rank-1 error of the table 2 1 over 1 2,a=2;b=1;s1=3,2*a**2+2*b**2-s1**2,1,squared error,1e-12,B-low-rank-factorisation,The squared singular value left out.
+DR-L4b-012,Times fewer numbers for a 1000 by 1000 table at rank 10,m=1000;n=1000;r=10,m*n/(r*(m+n)),50,ratio,1e-12,B-low-rank-factorisation,
+DR-L4b-013,Share of the spread on the first direction of the five points,len2=5;st=10;ss=0.04;n=5,(len2*st/n)/(len2*st/n+len2*ss/n),0.9960159362549801,share,1e-12,B-principal-components,len2 is the squared length of (1; 2) and of (2; -1).
+DR-L4b-014,Variance the first direction misses per point,len2=5;ss=0.04;n=5,len2*ss/n,0.04,squared error,1e-12,B-autoencoder,The floor for a flat autoencoder with one code number.

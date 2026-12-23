@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-23 15:18 CST -->
+<!-- V3 · 2026-12-23 15:28 CST -->
 # B-forward-operation-count · Counting the work of one pass
 
 Layer 2 · level 11 · keep or derive: KEEP
@@ -63,4 +63,4 @@ No NumPy or PyTorch name.
 
 ## Referee
 
-none: cited
+`BkForwardOperationCount`: a token by token walk over the matrix products equals the formula on small models; grouped keys or a last-only head differ; the page numbers.

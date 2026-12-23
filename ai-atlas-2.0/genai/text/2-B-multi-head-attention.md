@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-23 15:18 CST -->
+<!-- V3 · 2026-12-23 15:27 CST -->
 # B-multi-head-attention · Several attention heads side by side
 
 Layer 2 · level 6 · keep or derive: KEEP
@@ -15,7 +15,7 @@ One head gives one set of weights, so one average per position. A verb that must
 
 **Cost.** with dk = dv = d/h the maps hold 3·d² weights and Wo another d², the same for every h; the h score matrices take h·n² numbers if stored.
 
-**Breaks when.** d is not a multiple of h under this choice of sizes; or all heads start with the same weights, so they stay copies of one another.
+**Breaks when.** d is not a multiple of h under this choice of sizes; or all heads start with the same weights, their columns of Wo included, so they stay copies of one another.
 
 **Unlocks.** B-grouped-query-attention, B-transformer-block.
 

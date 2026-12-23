@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-23 15:18 CST -->
+<!-- V3 · 2026-12-23 15:28 CST -->
 # B-transformer-block · The transformer block
 
 Layer 2 · level 7 · keep or derive: KEEP
@@ -110,4 +110,4 @@ public class TransformerBlock {
 
 ## Referee
 
-none: cited
+`BkTransformerBlock`: outputs match a second block within a rounding bound; the mask; zero Wo and W2 give x + b2, so x only if b2 = 0; weight count.

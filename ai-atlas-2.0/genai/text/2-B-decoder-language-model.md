@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:17 CST -->
+<!-- V2 · 2026-12-23 15:28 CST -->
 # B-decoder-language-model · The decoder-only language model
 
 Layer 2 · level 9 · keep or derive: KEEP
@@ -75,4 +75,4 @@ A `torch.nn.Module` that holds the blocks; no single ready name.
 
 ## Referee
 
-none: cited
+`BkDecoderLanguageModel`: up to two blocks match a second decoder within a rounding bound; no look ahead, unlike an unmasked one; the loss; ln 20. The window limit is not checked.

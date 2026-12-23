@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:17 CST -->
+<!-- V2 · 2026-12-23 15:28 CST -->
 # B-mixture-of-experts · Sparse expert layers
 
 Layer 2 · level 7 · keep or derive: DERIVE
@@ -101,4 +101,4 @@ No NumPy or PyTorch name.
 
 ## Referee
 
-none: cited
+`BkMixtureOfExperts`: outputs match experts computed apart; unchosen experts can be absent; a leaning gate leaves experts idle in a count; the page numbers.

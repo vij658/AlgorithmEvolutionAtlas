@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:17 CST -->
+<!-- V2 · 2026-12-23 15:27 CST -->
 # B-feed-forward-block · A small network at each position
 
 Layer 2 · level 6 · keep or derive: KEEP
@@ -65,4 +65,4 @@ public class FeedForwardBlock {
 
 ## Referee
 
-none: cited
+`BkFeedForwardBlock`: the Rule in exact integers; positions never see each other; the maps collapse without the maximum; weight and work counts. The toy of width 2 is not checked.

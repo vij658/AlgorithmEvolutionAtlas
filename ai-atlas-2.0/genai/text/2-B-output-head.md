@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:17 CST -->
+<!-- V2 · 2026-12-23 15:28 CST -->
 # B-output-head · From the last vector back to tokens
 
 Layer 2 · level 8 · keep or derive: KEEP
@@ -73,4 +73,4 @@ public class OutputHead {
 
 ## Referee
 
-none: cited
+`BkOutputHead`: outputs match a second head within a rounding bound; rows sum to 1; the last position alone suffices; widths follow the table; the page toy.

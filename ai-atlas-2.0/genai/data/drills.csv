@@ -1,4 +1,4 @@
-# V4 · 2026-12-23 14:56 CST
+# V6 · 2026-12-23 15:05 CST
 drill_id,title,givens,expr,answer,unit,tolerance,about,note
 DR-A0-001,Memory for a set of weights,params=7000000000;bytes=2,params*bytes,14000000000,bytes,1e-9,A-bytes-from-bits,seed
 DR-A0-002,Requests in flight,rate=20;seconds=3,rate*seconds,60,requests,1e-9,A-littles-law,seed
@@ -14,3 +14,14 @@ DR-L1a-005,Length of new text after replaying merges,bytes=10;lo=2;low=2;spacelo
 DR-L1a-006,First reserved id,bytes=256;merges=4,bytes+merges,260,id,1e-9,B-special-tokens,one past the last merged id
 DR-L1a-007,Numbers in a small embedding table,vocab=261;width=3,vocab*width,783,numbers,1e-9,B-token-embedding,one row per id
 DR-L1a-008,Tokens cut by a window,tokens=8;window=4,tokens-window,4,ids,1e-9,B-context-window,newest four are kept
+DR-L2a-001,Weights in the three attention maps,d=512;dk=64;maps=3,maps*d*dk,98304,weights,1e-9,B-query-key-value,no bias terms
+DR-L2a-002,Weight of the larger score without scaling,big=8,exp(big)/(exp(big)+1),0.9996646498695335,weight,1e-9,B-scaled-dot-product,the other score is 0
+DR-L2a-003,Weight of the larger score after scaling,big=8;dk=64,exp(big/sqrt(dk))/(exp(big/sqrt(dk))+1),0.7310585786300049,weight,1e-9,B-scaled-dot-product,divided by the square root of 64
+DR-L2a-004,Open pairs under a causal mask,n=8,n*(n+1)/2,36,pairs,1e-9,B-causal-mask,the rest are shut
+DR-L2a-005,Multiply-adds for masked scores,n=1000;dk=64,n*(n+1)/2*dk,32032000,multiply-adds,1e-9,B-self-attention,scores only
+DR-L2a-006,Weights of a multi-head attention,d=512;maps=4,maps*d*d,1048576,weights,1e-9,B-multi-head-attention,no bias terms
+DR-L2a-007,Speed of the second wave pair,pos=1;base=10000,pos/sqrt(base),0.01,radians,1e-9,B-positional-encoding,width 4
+DR-L2a-008,Weights in a position table,places=1024;d=768,places*d,786432,weights,1e-9,B-learned-positions,one row per place
+DR-L2a-009,Turn of the second pair over a distance,i=105;j=103;base=10000,(i-j)/sqrt(base),0.02,radians,1e-9,B-rotary-position,width 4
+DR-L2a-010,Kept numbers per token with grouped heads,groups=8;headdim=128,2*groups*headdim,2048,numbers,1e-9,B-grouped-query-attention,one layer
+DR-L2a-011,Scores between two sequences,m=20;n=100,m*n,2000,scores,1e-9,B-cross-attention,one head

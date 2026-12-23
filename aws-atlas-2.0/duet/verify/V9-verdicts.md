@@ -1,4 +1,4 @@
-<!-- V5 · 2026-12-23 14:21 CST -->
+<!-- V6 · 2026-12-23 14:21 CST -->
 # V9: second reader for the lead's own facts F462 to F499
 
 Each source page was read through the fetch tool (mostly its stored copy). No Fact row was changed. Rows are in id order. This read was made without opening the lead's own re-read of these rows.
@@ -35,5 +35,11 @@ Each source page was read through the fetch tool (mostly its stored copy). No Fa
 | F489 | ok | nothing | Zones were so effective against correlated failures that they were a core feature when EC2 went public in 2008; Regions are isolated and hold several zones; EC2, EBS, ELB and VPC run per-zone stacks sharing little to nothing; deployments avoid several zones at once. |
 | F490 | ok | nothing | The entry states the need to update the database and send a message atomically (sagas, domain events), rules out a distributed transaction because one side may not support it, and names the risks of sending before the commit and of crashing after it. |
 | F491 | ok | nothing | Outbox table written in the same local transaction, a separate relay publishing, messages sent only if the transaction commits and in the order produced, possible duplicate publishing so consumers must be idempotent, for example by tracking processed ids. |
+| F492 | ok | nothing | Unprocessable messages, such as one hitting an input-validation edge case, add to overload; an undeleted message stays in flight until its visibility timeout and comes back; out of retries it is dropped or moved to a DLQ for a fix and reprocessing; Amazon alarms on any message there. |
+| F493 | ok | nothing | Lost updates without concurrency control, a single UpdateItem atomic on the latest version, the risk in a read-modify-write cycle, optimistic locking with a version attribute and a conditional write that fails and is retried, and the fit when conflicts are rare and retries cheap. |
+| F494 | ok | nothing | Announced 20 August 2024: if-none-match on PutObject and CompleteMultipartUpload makes S3 check that the object is absent, parallel clients on a shared dataset no longer overwrite each other, and no client-side consensus or separate existence check is needed. |
+| F495 | ok | nothing | The 2010 post says read-heavy web workloads can overload one database, replicas apply changes asynchronously and can lag, strict read-after-write reads go to the main instance with the choice made per query, and a source could have up to five replicas. |
+| F496 | ok | nothing | MySQL 5.1.50 or later, billed like standard instances, scaled independently of the source, a complement to Multi-AZ (synchronous, automatic failover) and not a replacement, and business reporting kept off production. |
+| F497 | ok | nothing | The paper says to always deploy with infrastructure as code such as CloudFormation or the CDK, and that without it restoring in the recovery Region can be complex, lengthen recovery and possibly pass the RTO. It says this in its backup and restore section. |
 
-counts: ok 29, weak 1, wrong 0, unread 0
+counts: ok 35, weak 1, wrong 0, unread 0

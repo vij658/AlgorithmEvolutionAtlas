@@ -1,2 +1,15 @@
-# V1 · 2026-12-23 00:43 CST
+# V2 · 2026-12-23 14:33 CST
 problem_id,block_id
+PR-A0-001,B-neural-language-model
+PR-A0-002,B-add-k-smoothing
+PR-A0-002,B-perplexity
+PR-A0-004,B-byte-pair-merges
+PR-A0-005,B-retrieval-measures
+PR-A0-005,B-index-freshness
+PR-A0-006,B-prompt-injection
+PR-A0-006,B-narrow-permissions
+PR-A0-006,B-input-output-filters
+DR-A0-003,B-kv-cache
+DR-A0-004,B-self-attention
+DR-A0-005,B-low-rank-adapter
+DR-A0-006,B-add-k-smoothing

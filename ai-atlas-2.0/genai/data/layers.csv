@@ -1,13 +1,13 @@
-# V1 · 2026-12-23 00:43 CST
+# V2 · 2026-12-23 14:12 CST
 layer,name,pressure,breaks_below,opens_with
 0,Axioms,none: they depend on nothing,,"Laws of counting, of sequences and of preference that every later block rests on"
-1,Text as numbers,a model computes on numbers but text is a string of characters,,"Tokens, vectors, a next-token distribution, a score for it and ways to sample from it"
-2,Look back,a fixed window forgets everything outside it,A window that is too short loses the subject of a sentence and a wider one needs new weights,Attention; many heads; positions; the transformer block; counting what it costs
-3,Train it,billions of weights must be set from more text than one machine can hold,A model that can look back is too large and too slow to train with a plain loop,The pretraining objective; data; memory; many devices; how loss scales
-4,Shape it,a pretrained model continues text and does not answer requests,Predicting the next token of the web is not the same as doing what was asked,Prompts; supervised tuning; adapters; preference and reward methods; written reasoning
-5,Serve it,each new token recomputes the past and waits on memory,A naive generation loop repeats the same work and leaves hardware idle,The key-value cache; batching; quantisation; drafting; latency and cost per token
-6,Ground it,knowledge stops at the training date and gaps are filled with plausible text,A model alone cannot see private or new documents,Embeddings; search; chunks; reranking; retrieval-augmented generation
-7,Act,an answer is text but the task needs actions over many steps,Retrieval informs an answer but changes nothing in the world,Structured output; tool calls; the agent loop; memory; judging whole runs
-8,Judge and guard,we cannot tell whether it works and outside text can steer it,A system that acts can act wrongly and be told to,Evaluation with error bars; judges; hallucination; injection; privacy; governance
-9,Other modalities,the world is not only text,Token ids cannot describe a picture or a sound,Patches; contrastive pairs; diffusion; speech; video
-10,Designs,each piece works alone and a product must combine them under cost and safety,A demo that answers well can be too slow or too costly or unsafe at scale,"Routing, cascades, caches, release gates, observability and whole-system plans"
+1,Text as numbers,"a model can only compute with numbers, and text is not numbers",Arithmetic and probability say nothing about letters or words,Pieces of text get ids and vectors; guessing the next piece becomes a score
+2,Look back,a fixed window forgets what was said before it,Counting short runs of tokens cannot use a word from a page ago,"Every position asks every earlier one what it holds, and stacks of that make the model"
+3,Train it,"a model with random weights says nothing, and one machine cannot hold the work",The architecture is only a shape until data sets its weights,"One objective over much text, then memory, precision and many machines"
+4,Shape it,a model that continues text does not yet do what it is asked,Predicting the internet is not the same as answering well,"Examples of answers, small added weights, then judgements between answers"
+5,Serve it,each new token costs a full pass and users wait,A trained model is too slow and too costly to run naively,"Keep what was computed, share the machine between requests, spend fewer bytes"
+6,Ground it,the model knows only what its weights hold and its window shows,"Fast answers can still be old, private or invented","Find the right passages and put them in front of the model, with citations"
+7,Act,an answer in words changes nothing in the world,"Retrieval reads; many tasks need doing, step by step","Calls to programs, a loop that reads results, memory and limits"
+8,Judge and guard,"nobody knows whether it works, and text from outside can steer it",An agent that acts can act wrongly and be told to,"Held-out tests with error bars, judges that are themselves judged, narrow permissions"
+9,Other modalities,pictures and sound are not tokens,Everything so far read and wrote text,"Cut images and audio into pieces, learn to remove noise, share a space with words"
+10,Designs,the parts work alone and a product needs them together,A block answers one question; a system must answer all at once,"Choose, combine, watch and degrade safely, then walk whole systems"

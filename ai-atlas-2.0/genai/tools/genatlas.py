@@ -1,4 +1,4 @@
-# V1 · 2026-12-23 00:46 CST
+# V2 · 2026-12-23 14:31 CST
 """Gen AI Atlas command line. Run from inside ai-atlas-2.0/genai with: python3 -I tools/genatlas.py COMMAND
 
   check               validate everything (must print CHECK PASSED)
@@ -444,6 +444,9 @@ def cmd_start(key):
         name = '%s%s-%s' % (SEAT_PREFIX, key, d.now().strftime('%Y%m%d-%H%M'))
         git('checkout', '-q', '-b', name, base)
         print('Made your branch %s from %s' % (name, base))
+        git('commit', '-q', '--allow-empty', '-m', 'start %s: running' % key)
+        push(name)                                  # every other starter now sees the seat as running
+        print('Pushed it, so the seat shows as running.')
         if UNSURE.exists():
             UNSURE.unlink()
             print('Removed an old %s; write a new one for this job.' % UNSURE)

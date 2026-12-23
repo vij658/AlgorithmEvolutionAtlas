@@ -1,0 +1,10 @@
+# V1 · 2026-12-23 14:33 CST
+PLACE PR-A0-001 | B-neural-language-model
+PLACE PR-A0-002 | B-add-k-smoothing,B-perplexity
+PLACE PR-A0-004 | B-byte-pair-merges
+PLACE PR-A0-005 | B-retrieval-measures,B-index-freshness
+PLACE PR-A0-006 | B-prompt-injection,B-narrow-permissions,B-input-output-filters
+PLACE DR-A0-003 | B-kv-cache
+PLACE DR-A0-004 | B-self-attention
+PLACE DR-A0-005 | B-low-rank-adapter
+PLACE DR-A0-006 | B-add-k-smoothing

@@ -1,2 +1,4 @@
-# V1 · 2026-12-23 00:43 CST
+# V2 · 2026-12-23 14:33 CST
 design_id,title,prompt,layers,see_also,note
+DS-A0-001,Answer questions over private documents,Design a service that answers from a company document store and shows where each answer came from.,6|8,,seed
+DS-A0-002,Serve one model to many people,Design serving for many users at once within a memory limit and a waiting-time target.,4|5,,seed

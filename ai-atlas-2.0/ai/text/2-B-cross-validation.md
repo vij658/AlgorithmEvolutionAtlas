@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:13 CST -->
+<!-- V2 · 2026-12-23 15:16 CST -->
 # B-cross-validation · Cross-validation
 
 Layer 2 · level 2 · keep or derive: DERIVE
@@ -18,13 +18,13 @@ With little data one held-out set is too small to trust: its score jumps with wh
 
 **Cost.** k fits, each on about `(k − 1)/k` of the rows, and every row scored once. Choosing among m settings costs `k · m` fits.
 
-**Breaks when.** Rows are not alike and unrelated: one person or document lands in two folds, or a random cut ignores time order. A program can look for a group that appears in more than one fold.
+**Breaks when.** The rows are tied to each other: one person or document lands in two folds, or a random cut lets the future help predict the past. A program can look for a group id that appears in more than one fold.
 
 **Unlocks.** nothing yet in this book.
 
 ## Logic, Fact and Story
 
-**Logic** Derived from B-train-val-test. One held-out part gives an honest error for one model. Rotating the part uses every row as held-out data exactly once, so all n rows are scored, and no single cut decides the answer. Three cautions follow. The k training sets overlap, so the k scores are not independent and `√(p(1 − p)/n)` is only a rough guide. The models scored were trained on fewer rows than the model you will finally fit. And a setting chosen for its low CV score has a flattering score (A-generalisation-gap), so keep a test set outside the whole loop.
+**Logic** Derived from B-train-val-test. One held-out part gives an honest error for one model. Rotating the part uses every row as held-out data exactly once, so all n rows are scored, and no single held-out set decides the answer. Three cautions follow. The k training sets overlap, so the k scores are not independent, and the error bar `√(p(1 − p)/n)` of A-generalisation-gap is only a rough guide here. The models scored were trained on fewer rows than the model you will finally fit. And a setting chosen for its low CV score has a flattering score (A-generalisation-gap), so keep a test set outside the whole loop.
 
 **Fact** none.
 
@@ -32,7 +32,7 @@ With little data one held-out set is too small to trust: its score jumps with wh
 
 ## In numbers
 
-Take the four targets 2, 3, 5, 6 and the simplest model: answer the mean of the rows you trained on. On its own training rows it scores 2.5 (DR-L1-015). Hold out one row at a time instead (k = 4). Holding out the 2 costs 7.11 (DR-L2a-005), holding out the 3 costs 1.78 (DR-L2a-006): one row alone says almost anything. The average over all four turns is 4.44 (DR-L2a-004), and that is the honest figure, not 2.5.
+Take the four targets 2, 3, 5, 6 and the simplest model: answer the mean of the rows you trained on. On its own training rows it scores 2.5 (DR-L1-015). Hold out one row at a time instead (k = 4). Holding out the 2 costs 7.11 (DR-L2a-005), holding out the 3 costs 1.78 (DR-L2a-006): one row alone says almost anything. The average over all four turns is 4.44 (DR-L2a-004). Report that figure: 2.5 only says how well the mean fits rows it has already seen.
 
 With 100 rows and 5 folds each model trains on 80 (DR-L2a-007), and trying 10 settings takes 50 fits (DR-L2a-008).
 

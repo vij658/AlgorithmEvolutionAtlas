@@ -1,4 +1,4 @@
-# V8 · 2026-12-23 15:14 CST
+# V9 · 2026-12-23 15:16 CST
 drill_id,title,givens,expr,answer,unit,tolerance,about,note
 DR-A0-001,Parameters of a linear layer from 784 inputs to 10 outputs,n=784;m=10,n*m+m,7850,parameters,0,B-linear-layer,seed row
 DR-A0-002,Multiply-adds of a 64 by 128 times 128 by 32 product,m=64;n=128;p=32,m*n*p,262144,multiply-adds,0,A-matmul-cost,seed row
@@ -75,3 +75,7 @@ DR-L2a-005,Error when the target 2 is the one held out,a=2;b=3;c=5;d=6,(a-(b+c+d
 DR-L2a-006,Error when the target 3 is the one held out,a=2;b=3;c=5;d=6,(b-(a+c+d)/3)**2,1.777777777777777,squared error,1e-12,B-cross-validation,The other three have mean 13/3.
 DR-L2a-007,"Rows each model trains on, 5 folds of 100 rows",n=100;k=5,n-n/k,80,rows,0,B-cross-validation,One fifth of the rows is held out in each turn.
 DR-L2a-008,Fits needed to try 10 settings with 5 folds,k=5;m=10,k*m,50,fits,0,B-cross-validation,Every setting is fitted once per fold.
+DR-L2a-009,First output of the worked layer,x1=3;x2=4;x3=5,2*x1+(-1)*x2+0*x3+1,3,output,1e-12,B-linear-layer,"Row (2, -1, 0) with shift 1."
+DR-L2a-010,Second output of the worked layer,x1=3;x2=4;x3=5,1*x1+1*x2+1*x3+(-2),10,output,1e-12,B-linear-layer,"Row (1, 1, 1) with shift -2."
+DR-L2a-011,"Multiply-adds for one input, 784 inputs to 10 outputs",n=784;m=10,m*n,7840,multiply-adds,0,B-linear-layer,One (10 by 784) matrix times one column.
+DR-L2a-012,Knobs of a layer from 3 inputs to 2 outputs,n=3;m=2,m*n+m,8,parameters,0,B-linear-layer,Six weights and two shifts.

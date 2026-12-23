@@ -1,4 +1,4 @@
-# V37 · 2026-12-23 15:51 CST
+# V40 · 2026-12-23 15:53 CST
 block_id,class,checks,status
 B-byte-tokens,BkByteTokens,2709,ok
 B-character-tokens,BkCharacterTokens,250022,ok
@@ -70,3 +70,6 @@ B-window-attention,BkWindowAttention,64716,ok
 B-static-batching,BkStaticBatching,196105,ok
 B-prefix-cache,BkPrefixCache,201068,ok
 B-continuous-batching,BkContinuousBatching,418683,ok
+B-serving-admission,BkServingAdmission,399615,ok
+B-token-latency,BkTokenLatency,380668,ok
+B-response-streaming,BkResponseStreaming,788263,ok

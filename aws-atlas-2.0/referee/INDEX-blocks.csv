@@ -1,4 +1,4 @@
-# V45 · 2026-12-22 19:18 CST
+# V46 · 2026-12-22 19:45 CST
 block_id,class,checks,status
 B-eviction-ttl,BkEvictionTtl,21,ok
 B-consistent-hashing,BkConsistentHashing,1977470,ok
@@ -61,3 +61,6 @@ B-change-stream,BkChangeStream,40658,ok
 B-dependency-order,BkDependencyOrder,2146025,ok
 B-outbox,BkOutbox,21236,ok
 B-pub-sub,BkPubSub,4376,ok
+B-queue,BkQueue,7028,ok
+B-running-aggregate,BkRunningAggregate,356740,ok
+B-time-window,BkTimeWindow,8708,ok

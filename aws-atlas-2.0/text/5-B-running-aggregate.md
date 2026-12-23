@@ -1,4 +1,4 @@
-<!-- V3 · 2026-12-21 23:00 CST -->
+<!-- V4 · 2026-12-22 19:43 CST -->
 # B-running-aggregate · Running aggregate
 
 Layer 5 · level 3 · lenses: perf · keep or derive: KEEP
@@ -44,4 +44,4 @@ More drills: DR-089, DR-090.
 
 ## Referee
 
-none: cited
+BkRunningAggregate checks kept counts, sums and extremes against a recount, a restart from a saved state with its offset (an offset saved apart from the state loses or doubles events), the mean of two windows (10.89108911, not 55), that a median needs every value, 100 sub-counters for a hot key, and a textbook variance losing its digits against the updating form.

@@ -1,4 +1,4 @@
-<!-- V8 · 2026-12-22 07:57 CST -->
+<!-- V9 · 2026-12-22 19:43 CST -->
 # B-queue · Queue
 
 Layer 5 · level 1 · lenses: rel, perf · keep or derive: KEEP
@@ -43,4 +43,4 @@ DR-020 (a later case, workers now at 2,000 a second): a backlog of 3,600,000 dra
 
 ## Referee
 
-Q03Little checks the rule that ties backlog, rate and waiting time together. Q04Queue runs a one-server queue customer by customer against the formula, and also shows the counter-case of a fixed service time (Q04). D02Silence lists every world of a lossy call (request lost or slow, callee crashing, reply lost) and checks that a caller who hears nothing cannot tell them apart (D02).
+BkQueue runs a line second by second: 2,000 arriving against 1,200 served leaves 48,000 after a minute (the oldest 23 s old, a new message 40 s from service), and 3,600,000 waiting drain in 75 minutes (Q03). Q03Little checks the rate rule, Q04Queue one server customer by customer (fixed service time too), D02Silence that a lost call looks like a slow one (D02).

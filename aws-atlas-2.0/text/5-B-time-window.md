@@ -1,4 +1,4 @@
-<!-- V5 · 2026-12-21 22:34 CST -->
+<!-- V6 · 2026-12-22 19:43 CST -->
 # B-time-window · Time windows
 
 Layer 5 · level 2 · lenses: perf · keep or derive: DERIVE
@@ -41,4 +41,4 @@ DR-146: window memory = keys × windows per event × bytes = 1,000,000 × 6 × 1
 
 ## Referee
 
-Q01Units counts one seeded event log three ways (per-second buckets, per-hour buckets, size times count) and checks that the totals agree exactly (Q01). D03Clocks runs four processes with drifting clocks and checks that logical and vector clocks respect cause and effect, found from messages and not from clocks, while raw timestamps misorder events (D03).
+Q01Units counts one seeded event log three ways (per-second buckets, per-hour buckets, size times count) and checks that the totals agree exactly (Q01). D03Clocks runs four processes with drifting clocks and checks that logical and vector clocks respect cause and effect, found from messages and not from clocks, while raw timestamps misorder events (D03). BkTimeWindow counts the windows an event falls in (1 tumbling, 6 sliding: 6,000 updates a second at 1,000 events), the memory for a million keys (600 MB with no allowance, 3,600 MB with five minutes), the stragglers a short allowance drops, the delay equal to the allowance, and an hour-ahead clock, which makes the watermark drop later events.

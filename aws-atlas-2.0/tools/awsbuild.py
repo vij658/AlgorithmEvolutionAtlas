@@ -1,4 +1,4 @@
-# V22 · 2026-12-23 10:16 CST
+# V23 · 2026-12-23 10:24 CST
 """awsbuild.py: the reading edition of AWS Atlas 2.0 as one full-width page: the axioms, every layer, the designs, chapter 2 (the ladder of rungs with a small picture of each, and the map of architecture types, a picture of each) and the drills.
 
   python3 -I tools/awsbuild.py                 write build/aws-atlas-reading-edition_<date>_V<n>.html (n counts up)
@@ -1019,19 +1019,19 @@ html[data-theme=dark] .mc.m-sel{background:#5c4a0d;border-color:#e0b020;color:#f
 .toc{margin:.5rem 0;background:var(--card);border:1px solid var(--line);border-radius:.55rem;padding:.4rem .7rem}
 .toc>summary{font:700 14px system-ui,sans-serif;color:var(--acc)}
 .toc ol{margin:.4rem 0;padding-left:1.4rem;columns:17rem;column-gap:1.4rem;font:14px/1.4 system-ui,sans-serif}.toc li{margin-bottom:.25rem}.toc ul{padding-left:1rem;font-size:13px}
-.lay{--c1:hsl(var(--h) 92% 96%);--c2:hsl(var(--h) 85% 90%);--c3:hsl(var(--h) 65% 78%);--c4:hsl(var(--h) 70% 22%);--c5:hsl(var(--h) 80% 38%);margin:.8rem 0 1.4rem;border:2px solid var(--c5);border-radius:.75rem;background:var(--c1);padding-bottom:.5rem}
-html[data-theme=dark] .lay{--c1:hsl(var(--h) 30% 13%);--c2:hsl(var(--h) 32% 20%);--c3:hsl(var(--h) 30% 31%);--c4:hsl(var(--h) 85% 85%);--c5:hsl(var(--h) 50% 36%)}
+.lay{--c1:hsl(var(--h) 92% 96%);--c2:hsl(var(--h) 85% 90%);--c3:hsl(var(--h) 65% 78%);--c4:hsl(var(--h) 70% 22%);--c5:hsl(var(--h) 80% 38%);--c6:hsl(var(--h) 70% 28%);margin:.8rem 0 1.4rem;border:2px solid var(--c5);border-radius:.75rem;background:var(--c1);padding-bottom:.5rem}
+html[data-theme=dark] .lay{--c1:hsl(var(--h) 30% 13%);--c2:hsl(var(--h) 32% 20%);--c3:hsl(var(--h) 30% 31%);--c4:hsl(var(--h) 85% 85%);--c5:hsl(var(--h) 50% 36%);--c6:hsl(var(--h) 55% 28%)}
 .lay a{color:var(--c4)}
 .lay>.grid,.lay>.sec,.lay>.pad{margin-left:.6rem;margin-right:.6rem}
-.lh{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .7rem;padding:.55rem .75rem;background:var(--c5);color:#fff;border-radius:.55rem .55rem 0 0}
+.lh{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .7rem;padding:.55rem .75rem;background:var(--c6);color:#fff;border-radius:.55rem .55rem 0 0}
 .lay:not([open]){padding-bottom:0}.lay:not([open])>.lh{border-radius:.55rem}
-.lh h2{margin:0;font:800 1.3rem/1.2 system-ui,sans-serif}.lh .meta{color:rgba(255,255,255,.88)}
+.lh h2{margin:0;font:800 1.3rem/1.2 system-ui,sans-serif}.lh .meta{color:#fff}
 .ctl{display:flex;gap:.3rem;margin-left:auto}
 .ctl button{font:700 12px system-ui,sans-serif;padding:.24rem .55rem;border-radius:.3rem;cursor:pointer;border:1px solid var(--c5);background:var(--card);color:var(--c4);white-space:nowrap}
-.lh .ctl button{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.65);color:#fff}
+.lh .ctl button{background:rgba(0,0,0,.22);border-color:rgba(255,255,255,.65);color:#fff}
 .sec{margin-top:.4rem;margin-bottom:.2rem}
 .sh{display:flex;flex-wrap:wrap;align-items:center;gap:.2rem .6rem;margin:.3rem 0;padding:.4rem .7rem;background:var(--c2);border-left:8px solid var(--c5);border-radius:.4rem;color:var(--c4)}
-.sh h3{margin:0;font:800 1.1rem/1.25 system-ui,sans-serif}.sh .meta{color:var(--c4);opacity:.8}
+.sh h3{margin:0;font:800 1.1rem/1.25 system-ui,sans-serif}.sh .meta{color:var(--c4);opacity:.92}
 .prose{margin:.4rem .6rem;font:14px/1.5 system-ui,sans-serif;color:var(--fg)}
 .lstory{font:15px/1.55 Georgia,'Times New Roman',serif;background:var(--card);border-left:6px solid var(--c5);border-radius:.4rem;padding:.5rem .75rem;margin:.5rem .6rem}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,var(--min,27rem)),1fr));gap:.55rem;align-items:start;margin:.45rem 0}
@@ -1121,9 +1121,9 @@ html[data-theme=dark] .part-pressure{background:#3a2412}html[data-theme=dark] .p
 .cd{margin:.4rem 0;border:1px solid hsl(var(--h) 45% 70%);border-radius:.35rem;overflow:hidden}
 .cdh,.cd>summary{display:flex;align-items:center;gap:.4rem;padding:.25rem .5rem;background:hsl(var(--h) 70% 88%);font:700 12.5px system-ui,sans-serif;color:hsl(var(--h) 70% 18%)}
 html[data-theme=dark] .cdh,html[data-theme=dark] .cd>summary{background:hsl(var(--h) 30% 24%);color:hsl(var(--h) 80% 88%)}
-.cd small{font-weight:600;opacity:.75}
+.cd small{font-weight:600;opacity:.85}.cd.more>summary{color:hsl(var(--h) 70% 18%)}html[data-theme=dark] .cd.more>summary{color:hsl(var(--h) 80% 88%)}
 .cp{margin-left:auto;font:700 11.5px system-ui,sans-serif;padding:.2rem .6rem;border-radius:.3rem;border:1px solid hsl(var(--h) 55% 45%);background:var(--card);color:hsl(var(--h) 70% 22%);cursor:pointer}
-.cp.ok{background:hsl(var(--h) 55% 40%);color:#fff}
+.cp.ok{background:hsl(var(--h) 55% 30%);color:#fff}html[data-theme=dark] .cp:not(.ok){color:hsl(var(--h) 80% 88%);border-color:hsl(var(--h) 40% 52%)}
 pre.code{margin:0;padding:.5rem .6rem;background:var(--code);white-space:pre-wrap;overflow-wrap:anywhere;font:12.5px/1.42 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;tab-size:4;color:var(--fg)}
 pre.code .cm{color:var(--mut)}code{font:.92em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-wrap:anywhere}
 @media (max-width:600px){main{padding:.35rem .35rem 3rem}.lh h2{font-size:1.15rem}.lay>.grid,.lay>.sec,.lay>.pad{margin-left:.35rem;margin-right:.35rem}.hero{padding:0 .6rem .4rem}.rb{margin:0 -.6rem .4rem}.part{grid-template-columns:1fr}}

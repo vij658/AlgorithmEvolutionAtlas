@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-23 15:46 CST -->
+<!-- V3 · 2026-12-23 15:53 CST -->
 # B-activation-recomputation · Recompute instead of store
 
 Layer 3 · level 13 · keep or derive: DERIVE
@@ -29,7 +29,7 @@ Saved activations grow with depth, batch and length, and often outweigh the weig
 
 ## In numbers
 
-In a chain of 100 equal layers, storing every input keeps 100 vectors. With k = 10 the class holds at most 10 + 10 − 1 = 19 (drill DR-L3b-004) and calls forward 190 times instead of 100. With k = 5 or k = 20 it holds 24.
+In a chain of 100 equal layers, storing every input keeps 100 vectors. With k = 10 the class holds at most 10 + 10 − 1 = 19 (drill DR-L3b-004); the Rule gives 20 because it counts the first input of the rebuilt segment twice, once as the flag already kept. It calls forward 190 times instead of 100. With k = 5 or k = 20 it holds 24.
 
 ## In code
 

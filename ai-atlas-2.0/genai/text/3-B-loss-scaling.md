@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-23 15:46 CST -->
+<!-- V3 · 2026-12-23 15:53 CST -->
 # B-loss-scaling · Scaling the loss to keep small gradients
 
 Layer 3 · level 13 · keep or derive: DERIVE
@@ -31,7 +31,7 @@ F-S1-114: PyTorch asks for unscaling before any clipping, and skips a step whose
 
 ## In numbers
 
-With 11 significant bits and smallest exponent −14, the smallest positive number is 2^(−24), about 0.0000000596. A gradient of 0.00000001 rounds to 0. With S = 1024 it is held as about 0.00001024 (drill DR-L3b-003) and comes back as about 0.000000010012. A gradient of 100 times 1024 overflows and the step is skipped.
+With 11 significant bits and smallest exponent −14 (largest 15), the smallest positive number is 2^(−24), about 0.0000000596. A gradient of 0.00000001 rounds to 0. With S = 1024 the product 0.00001024 (drill DR-L3b-003) is held as about 0.00001025 and comes back as about 0.000000010012. A gradient of 100 times 1024 overflows and the step is skipped.
 
 ## In code
 

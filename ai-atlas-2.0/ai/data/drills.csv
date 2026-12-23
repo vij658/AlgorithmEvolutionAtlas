@@ -1,4 +1,4 @@
-# V21 · 2026-12-23 15:45 CST
+# V23 · 2026-12-23 15:46 CST
 drill_id,title,givens,expr,answer,unit,tolerance,about,note
 DR-A0-001,Parameters of a linear layer from 784 inputs to 10 outputs,n=784;m=10,n*m+m,7850,parameters,0,B-linear-layer,seed row
 DR-A0-002,Multiply-adds of a 64 by 128 times 128 by 32 product,m=64;n=128;p=32,m*n*p,262144,multiply-adds,0,A-matmul-cost,seed row
@@ -184,3 +184,7 @@ DR-L3a-029,The cubic through the same rows at the same place,y1=2;y2=3;y3=5;y4=6
 DR-L3a-030,Training error of the straight line,y1=2;y2=3;y3=5;y4=6;w=1.4;b=0.5,((y1-w-b)**2+(y2-2*w-b)**2+(y3-3*w-b)**2+(y4-4*w-b)**2)/4,0.05,squared error,1e-9,B-inductive-bias,"Close on every row, though not exact like the other two."
 DR-L3a-031,Tree guesses in a world of single steps,m=8;t=4,(t*(m-t)+(m-t)*(m-t+1)/2)/((m+1)*(m-t)),0.7222222222222222,share right,1e-9,B-inductive-bias,"Labels are 0 up to some place, then 1."
 DR-L3a-032,Right guesses of any learner over all labellings,m=8;t=4,(m-t)*2**m/2,512,right guesses,0,B-inductive-bias,Exactly half of the 1024 guesses.
+DR-L3a-033,Margin of the line x1 + x2 = 3.5,s=4;c=3.5,(s-c)/sqrt(2),0.35355339059327373,distance,1e-9,B-margin-classifier,"Its nearest row is the yes at (2, 2), where x1 + x2 = 4."
+DR-L3a-034,Margin of the line x1 + x2 = 2.5,s=4;c=2.5,(s-c)/sqrt(2),1.0606601717798212,distance,1e-9,B-margin-classifier,Halfway between x1 + x2 = 1 and x1 + x2 = 4.
+DR-L3a-035,Margin as one over the length of w,a=2;b=3,1/sqrt((a/b)**2+(a/b)**2),1.0606601717798212,distance,1e-9,B-margin-classifier,"w = (2/3, 2/3) with b = -5/3."
+DR-L3a-036,Score of the nearest yes,a=2;b=3;c=5;x1=2;x2=2,a/b*x1+a/b*x2-c/b,1,score,1e-9,B-margin-classifier,Exactly 1: the row stands on the edge of the street.

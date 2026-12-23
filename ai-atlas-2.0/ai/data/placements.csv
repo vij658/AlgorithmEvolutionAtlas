@@ -1,4 +1,4 @@
-# V15 · 2026-12-23 15:46 CST
+# V16 · 2026-12-23 15:46 CST
 problem_id,block_id
 PR-A0-001,B-activation-functions
 PR-A0-001,B-linear-layer
@@ -179,3 +179,7 @@ DR-L3a-029,B-inductive-bias
 DR-L3a-030,B-inductive-bias
 DR-L3a-031,B-inductive-bias
 DR-L3a-032,B-inductive-bias
+DR-L3a-033,B-margin-classifier
+DR-L3a-034,B-margin-classifier
+DR-L3a-035,B-margin-classifier
+DR-L3a-036,B-margin-classifier

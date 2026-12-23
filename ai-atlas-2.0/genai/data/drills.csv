@@ -1,4 +1,4 @@
-# V10 · 2026-12-23 15:22 CST
+# V11 · 2026-12-23 15:26 CST
 drill_id,title,givens,expr,answer,unit,tolerance,about,note
 DR-A0-001,Memory for a set of weights,params=7000000000;bytes=2,params*bytes,14000000000,bytes,1e-9,A-bytes-from-bits,seed
 DR-A0-002,Requests in flight,rate=20;seconds=3,rate*seconds,60,requests,1e-9,A-littles-law,seed
@@ -61,3 +61,11 @@ DR-L2b-007,Loss of a model that rates every token the same,vocab=20,ln(vocab),2.
 DR-L2b-008,Encoder pairs for a source,n=100,n*n,10000,pairs,1e-9,B-encoder-decoder,one head in one layer
 DR-L2b-009,Weights of a decoder model,v=50000;d=512;layers=6;dff=2048,v*d+layers*(4*d*d+2*d*dff+dff+5*d)+2*d,44503040,weights,1e-9,B-parameter-count,tied output table
 DR-L2b-010,Multiply-adds of one pass over a text,n=1000;v=50000;d=512;layers=6;dff=2048,layers*(n*4*d*d+n*(n+1)*d+n*2*d*dff)+n*v*d,47549440000,multiply-adds,1e-9,B-forward-operation-count,causal attention
+DR-L6a-001,Score of a passage by rare words,n=3;a=1;b=2,ln(n/a)+ln(n/b),1.504077396776274,score,1e-9,B-keyword-scoring,one word in 1 passage and one in 2 of 3
+DR-L6a-002,A mean scaled to length one,x=2;y=2,x/sqrt(x*x+y*y),0.7071067811865475,component,1e-9,B-passage-embedding,mean of two token vectors
+DR-L6a-003,Multiply-adds of one exact search,n=1000000;d=768,n*d,768000000,multiply-adds,1e-9,B-brute-force-search,assumed width
+DR-L6a-004,Pieces cut from a document,n=1000;s=200;o=50,ceil((n-o)/(s-o)),7,pieces,1e-9,B-chunking,
+DR-L6a-005,Loss when the wrong passage scores higher,right=0.6;wrong=0.8;t=0.1,ln(1+exp((wrong-right)/t)),2.1269280110429727,nats,1e-9,B-contrastive-training,batch of two
+DR-L6a-006,Comparisons with clusters,n=1000000;c=1000;p=10,c+p*n/c,11000,comparisons,1e-9,B-cluster-probe-index,even cluster sizes
+DR-L6a-007,Hops round a ring of points,n=1000;m=4,n/m,250,hops,1e-9,B-graph-search-index,to the opposite point
+DR-L6a-008,Shrink from coding the vectors,d=768;parts=96;bits=8,(d*32)/(parts*bits),32,times,1e-9,B-product-quantisation,32-bit parts before; codes only

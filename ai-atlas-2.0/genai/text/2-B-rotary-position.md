@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:02 CST -->
+<!-- V2 · 2026-12-23 15:19 CST -->
 # B-rotary-position · Rotating keys and queries by position
 
 Layer 2 · level 7 · keep or derive: DERIVE
@@ -71,4 +71,4 @@ There is no NumPy or PyTorch name for it here.
 
 ## Referee
 
-none: cited
+`BkRotaryPosition`: turned queries and keys keep length and score only by distance; attention matches a model that turns neither; values stay; odd width refused; the multiplication count and page scores.

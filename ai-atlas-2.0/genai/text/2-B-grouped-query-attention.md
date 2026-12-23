@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:02 CST -->
+<!-- V2 · 2026-12-23 15:19 CST -->
 # B-grouped-query-attention · Heads that share keys and values
 
 Layer 2 · level 7 · keep or derive: DERIVE
@@ -67,4 +67,4 @@ There is no NumPy or PyTorch name for it here.
 
 ## Referee
 
-none: cited
+`BkGroupedQueryAttention`: for every group count the output equals multi-head attention with shared maps, bit for bit; a wrong grouping differs; uneven splits are refused; kept numbers. Quality is not checked.

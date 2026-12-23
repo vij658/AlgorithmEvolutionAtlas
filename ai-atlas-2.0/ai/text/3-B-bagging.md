@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-23 15:44 CST -->
+<!-- V3 · 2026-12-23 15:52 CST -->
 # B-bagging · Bagging and random forests
 
 Layer 3 · level 4 · keep or derive: DERIVE
@@ -21,13 +21,13 @@ A deep tree chooses its questions one after another from a few rows. Change some
 
 **Cost.** B times the training and answering of one tree. The trees do not depend on each other, so they can be grown side by side.
 
-**Breaks when.** The trees are near copies (`ρ` near 1), say because one feature is so strong that every tree asks it first. Or the single tree is wrong on average, as very shallow trees are: averaging leaves bias as it is. A program can measure how often two trees agree.
+**Breaks when.** The trees are near copies (`ρ` near 1), say because one feature is so strong that every tree asks it first. Or the single tree is wrong on average, as very shallow trees often are: averaging leaves bias as it is. A program can measure how often two trees agree.
 
 **Unlocks.** none.
 
 ## Logic, Fact and Story
 
-**Logic** Derived from B-bias-variance and A-large-numbers. Every resample is drawn the same way, so every tree's answer has the same mean, and the average has it too: the bias does not change. The variance of the average of B answers of variance `σ²` and pairwise correlation `ρ` is `(1/B²)·(B·σ² + B·(B−1)·ρ·σ²)`, which is the rule above. With `ρ = 0` it is the `σ²/B` of independent samples. Resamples share rows, so `ρ > 0`, and no number of trees removes `ρ·σ²`. Random features push trees apart and lower `ρ`, though each single tree may grow weaker.
+**Logic** Derived from B-bias-variance and A-large-numbers. Every resample is drawn the same way, so every tree's answer has the same mean, and so does the average: it keeps the bias of one such tree. The variance of the average of B answers of variance `σ²` and pairwise correlation `ρ` is `(1/B²)·(B·σ² + B·(B−1)·ρ·σ²)`, which is the rule above. With `ρ = 0` it is the `σ²/B` of independent samples. Resamples share rows, so their trees tend to agree (`ρ > 0`), and no number of trees removes `ρ·σ²`. Random features push trees apart and lower `ρ`, though each single tree may grow weaker.
 
 **Fact** none.
 
@@ -37,7 +37,7 @@ A deep tree chooses its questions one after another from a few rows. Change some
 
 - One resample of 1000 rows leaves a given row out with chance 0.368 (DR-L3a-020). Those rows can test that tree.
 - With `σ² = 1` and `ρ = 0.3`, ten trees give variance 0.37 (DR-L3a-021) and a hundred give 0.307 (DR-L3a-022). The floor is 0.3.
-- Three voters, each wrong 3 times in 10, are wrong together only when two or three err: 0.216 (DR-L3a-023), if their mistakes are independent. Shared mistakes shrink that gain.
+- Three voters, each wrong 3 times in 10: their majority is wrong only when two or three err, with chance 0.216 (DR-L3a-023) if the mistakes are independent. Shared mistakes shrink that gain.
 
 ## In code
 

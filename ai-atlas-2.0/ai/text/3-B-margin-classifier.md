@@ -1,11 +1,11 @@
-<!-- V2 · 2026-12-23 15:47 CST -->
+<!-- V4 · 2026-12-23 15:52 CST -->
 # B-margin-classifier · The widest margin classifier
 
 Layer 3 · level 8 · keep or derive: DERIVE
 
 ## The pressure
 
-When a straight line can separate two groups, usually many lines can. Some pass very close to a row, so a slightly different new row lands on the wrong side.
+When a straight line can separate two groups, usually many lines can. Some pass very close to a row, so a slightly different new row can land on the wrong side.
 
 ## The block
 
@@ -21,13 +21,13 @@ When the classes can be separated and λ is small enough, the answer is the line
 
 **Cost.** Each step reads all n rows of d numbers, about `n·d` multiply-adds, and the walk takes many steps.
 
-**Breaks when.** No straight line separates the classes, as on XOR: then the best w is all zeros and there is no line. A program can test whether the smallest `y·(w·x + b)` of the answer is 0 or less. A large λ shrinks w so far that rows fall inside the margin. Distances depend on units, so scale the features first.
+**Breaks when.** No straight line separates the classes. The walk then settles on a compromise with some rows on the wrong side, and on XOR the best w is all zeros, so there is no line at all. A program can test whether the smallest `y·(w·x + b)` of the answer is 0 or less. A large λ shrinks w so far that rows fall inside the margin. Distances depend on units, so scale the features first.
 
 **Unlocks.** none.
 
 ## Logic, Fact and Story
 
-**Logic** Derived from B-linear-model, A-dot-product and B-weight-decay. Moving a point by t along `w/‖w‖` changes its score by `t·‖w‖`, so its distance to the line is `|w·x + b| / ‖w‖`; with the class as sign it is `y·(w·x + b) / ‖w‖`. Multiplying w and b by one positive number leaves the line alone, so pick it to make the nearest rows score exactly 1. The margin is then `1/‖w‖`: widest means shortest w. The hinge term charges the rows inside the street, and the pull is weight decay. One step is `w ← (1 − η·λ)·w + η·(1/n)·Σ y_i·x_i` and `b ← b + η·(1/n)·Σ y_i`, both sums over the rows with `y·(w·x + b) < 1`.
+**Logic** Derived from B-linear-model, A-dot-product and B-weight-decay. Moving a point by t along `w/‖w‖` changes its score by `t·‖w‖`, so its distance to the line is `|w·x + b| / ‖w‖`; with the class as sign it is `y·(w·x + b) / ‖w‖`. Multiplying w and b by one positive number leaves the line alone, so pick it to make the nearest rows score exactly 1. The margin is then `1/‖w‖`: widest means shortest w. The hinge term charges the rows inside the road, and the pull is weight decay. One step is `w ← (1 − η·λ)·w + η·(1/n)·Σ y_i·x_i` and `b ← b + η·(1/n)·Σ y_i`, both sums over the rows with `y·(w·x + b) < 1`.
 
 **Fact** none.
 
@@ -45,7 +45,7 @@ The rows (1,0), (0,1) and (2,2) hold the line. The other three could move a litt
 
 ## In code
 
-`marginClassifier` walks down the hinge loss with weight decay and a shrinking step; `margin` measures the smallest distance from the rows to a line, and `loss` is what the walk makes small.
+`marginClassifier` walks down the hinge loss with weight decay and a shrinking step; `margin` gives the nearest row's distance from a line, negative if a row is on the wrong side, and `loss` is what the walk makes small.
 
 Uses: `LinearModel`, `DotProduct`, `WeightDecay`
 

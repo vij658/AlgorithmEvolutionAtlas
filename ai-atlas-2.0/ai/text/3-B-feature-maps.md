@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:45 CST -->
+<!-- V2 · 2026-12-23 15:52 CST -->
 # B-feature-maps · New features let a line bend
 
 Layer 3 · level 7 · keep or derive: DERIVE
@@ -39,7 +39,7 @@ The model is still a line in its knobs, so every way of fitting a line still wor
 
 ## In code
 
-`featureMaps` lists all products up to a degree; `crosses` adds only products of different inputs, which is what inputs that are 0 or 1 need. `fit` is least squares on lifted rows, `predict` is the line on them, and `bestDegree` picks the degree on validation rows.
+`featureMaps` lists all products up to a degree; `crosses` adds only the products of two different inputs, leaving out squares, which just repeat an input that is 0 or 1. `fit` is least squares on lifted rows, `predict` is the line on them, and `bestDegree` picks the degree on validation rows.
 
 Uses: `LeastSquares`, `LinearModel`, `OverfittingRegularisation`
 

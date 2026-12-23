@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:43 CST -->
+<!-- V2 · 2026-12-23 15:52 CST -->
 # B-boosting · Gradient boosting
 
 Layer 3 · level 3 · keep or derive: DERIVE
@@ -26,7 +26,7 @@ A tree with one question gives only two answers. On the four points `x = 1, 2, 3
 
 ## Logic, Fact and Story
 
-**Logic** Derived from B-decision-tree, B-mean-squared-error and A-gradient. Treat the guesses `F(x_i)` as n numbers to turn. The loss `½·Σ (F_i − y_i)²` has slope `F_i − y_i` in `F_i`, so downhill is `y_i − F_i`, the residual. Setting each guess to `y_i` would end the walk at once and answer nothing new. So each step goes through a tree, which gives one number to all rows of a leaf; in squared error the best number is their mean. Adding η times that tree changes the sum of squared residuals by `−(2η − η²)·Σ h_i²`, which is never positive when `0 < η < 2`: training error cannot rise. Another loss changes only the residual.
+**Logic** Derived from B-decision-tree, B-mean-squared-error and A-gradient. Treat the guesses `F(x_i)` as n numbers to turn. The loss `½·Σ (F_i − y_i)²` has slope `F_i − y_i` in `F_i`, so downhill is `y_i − F_i`, the residual. Setting each guess to `y_i` would end the walk at once and answer nothing new. So each step goes through a tree, which gives one number to all rows of a leaf; in squared error the best number is their mean. Adding η times that tree changes the sum of squared residuals by `−(2η − η²)·Σ h_i²`, which is never positive when `0 < η < 2`: training error cannot rise. Another loss changes the residual, and may call for another number in each leaf.
 
 **Fact** none.
 
@@ -39,7 +39,7 @@ Stumps with `η = 0.5` on the four points:
 - `F_0` is 4 for every x: error 2.5 (DR-L3a-013).
 - Residuals are −2, −1, 1, 2. The best cut is `x <= 2.5`, with leaves −1.5 and 1.5, so `F_1(1) = 3.25` (DR-L3a-014) and the error is 0.81 (DR-L3a-015).
 - The second stump cuts at the same place: 0.39 (DR-L3a-016).
-- The third: 0.199 (DR-L3a-017), below the 0.25 no single stump can beat.
+- The third, where two cuts tie and `x <= 1.5` is taken: 0.199 (DR-L3a-017), below the 0.25 no single stump can beat.
 - At `x = 10` the model still says 5.27, as at `x = 4` (DR-L3a-019).
 
 ## In code

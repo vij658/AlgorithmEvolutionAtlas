@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:46 CST -->
+<!-- V2 · 2026-12-23 15:52 CST -->
 # B-inductive-bias · Every learner assumes something
 
 Layer 3 · level 8 · keep or derive: DERIVE
@@ -16,7 +16,7 @@ A straight line, a curve and a tree learn the same four points of layer 1 and ag
 - `W`: every way of giving yes-or-no labels to the inputs not seen
 - accuracy: the share of those unseen labels the learner gets right in world w
 
-So over all worlds no learner beats another. It wins only in worlds that match what it assumes. A straight line assumes the change goes on evenly. A tree assumes a few boxes with sides along the axes, flat beyond the rows. A polynomial of degree k assumes a smooth shape of that degree.
+So over all worlds no learner beats another. A learner wins only in worlds that match what it assumes. A straight line assumes the change goes on evenly. A tree assumes a few boxes with sides along the axes, flat beyond the rows. A polynomial of degree k assumes a smooth shape of that degree.
 
 **Cost.** Nothing extra: the assumption is built into the model. Testing it costs held-out rows.
 
@@ -30,7 +30,7 @@ So over all worlds no learner beats another. It wins only in worlds that match w
 
 **Fact** none.
 
-**Story** [label: independent] In 1982 Utgoff and Mitchell gave the name bias to anything that steers a concept learner's guesses beyond its training instances. Citing Mitchell's 1980 report on why biases are needed, they said that a learner without bias classifies unseen cases no better than random guessing. [src: src-utgoff-mitchell-1982]
+**Story** [label: independent] In 1982 Utgoff and Mitchell used the word bias for anything that steers a concept learner's guesses beyond its training instances. Citing Mitchell's 1980 report on why biases are needed, they said that a learner without bias classifies unseen cases no better than random guessing. [src: src-utgoff-mitchell-1982]
 
 ## In numbers
 
@@ -40,11 +40,11 @@ Rows `x = 1, 2, 3, 4` with `y = 2, 3, 5, 6`, asked at x = 10:
 - the cubic through all four says −121 (DR-L3a-029)
 - a tree with one leaf per row says 6, the value of the last row
 
-Now yes-or-no labels on 8 inputs, the first 4 seen. Over all labellings a tree makes 1024 guesses and gets exactly 512 right (DR-L3a-032), as any learner does. In a world where the labels step from 0 to 1 once, it gets 0.72 of them right (DR-L3a-031).
+Now yes-or-no labels on 8 inputs, the first 4 seen. Over all labellings a tree makes 1024 guesses and gets exactly 512 right (DR-L3a-032), as any learner does. Over the worlds where the labels step from 0 to 1 once, it gets 0.72 of its guesses right (DR-L3a-031).
 
 ## In code
 
-`inductiveBias` returns the line, the degree-k fit and the tree at one new input. `treeScore` runs the tree as the learner of A-no-free-lunch on any set of labellings, and `steps` builds the step world.
+`inductiveBias` returns the line, the degree-k fit and the tree at one new input. `treeScore` runs the tree as the learner of A-no-free-lunch on any set of labellings, and `steps` builds the step worlds.
 
 Uses: `FeatureMaps`, `DecisionTree`, `MeanSquaredError`, `NoFreeLunch`
 

@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:40 CST -->
+<!-- V2 · 2026-12-23 15:52 CST -->
 # B-sample-complexity · How many examples are enough
 
 Layer 3 · level 1 · keep or derive: DERIVE
@@ -32,14 +32,14 @@ If some model in H is always right and you pick one with no mistake on the rows:
 
 **Logic** Derived in four steps.
 
-1. Fix one model h before seeing data. Its right-or-wrong on n rows are values in {0, 1} whose mean is its true error, so by A-hoeffding-bound `P(|seen − true| >= ε) <= 2·exp(−2·n·ε²)`.
+1. Fix one model h before seeing data. On n rows its mistakes are 0-or-1 values whose expected value is its true error, so by A-hoeffding-bound `P(|seen − true| >= ε) <= 2·exp(−2·n·ε²)`.
 2. `P(A or B) <= P(A) + P(B)` (A-probability-rules). So the chance that any h in H is off is at most `2·|H|·exp(−2·n·ε²)`.
 3. Set that at most δ and take logarithms.
 4. It holds for all of H at once, so also for the h chosen after looking. A winner is trusted only if its whole field was counted.
 
 For a spotless pick: a model with true error above ε passes one row with chance at most `1 − ε`, so all n with at most `(1 − ε)ⁿ <= exp(−ε·n)`. Then take the union as in step 2.
 
-How big is H? b yes-or-no settings name at most `2^b` models (A-counting-sequences), so n grows like b. All yes-or-no rules on d yes-or-no inputs are `2^(2^d)` models: n then grows like the number of possible inputs, and the promise is useless.
+How big is H? With b yes-or-no settings it holds at most `2^b` models (A-counting-sequences), so n grows like b. All yes-or-no rules on d yes-or-no inputs are `2^(2^d)` models: n then grows like the number of possible inputs, and the promise is useless.
 
 **Fact** none.
 

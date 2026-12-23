@@ -1,4 +1,4 @@
-# V1 · 2026-12-22 19:22 CST
+# V1 · 2026-12-22 19:27 CST
 """Shared helpers for the AI Atlas tools: paths, ids, CSV load and save with version stamps, dates, safe arithmetic.
 
 Adapted from aws-atlas-2.0/tools/awsdata.py.

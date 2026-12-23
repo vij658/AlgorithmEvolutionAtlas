@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 14:59 CST -->
+<!-- V2 · 2026-12-23 15:18 CST -->
 # B-ngram-model · Next token from the last few
 
 Layer 1 · level 3 · keep or derive: DERIVE
@@ -21,7 +21,7 @@ A bigram model sees one token. After the letter t it cannot tell `cat` from `the
 
 ## Logic, Fact and Story
 
-**Logic** Give each distinct history a number. The pairs (history number, next token) are then exactly what B-bigram-model counts, so the same maximum-likelihood ratio holds row by row. A longer history can only make the rows more specific; it also leaves fewer examples in each. With V tokens there are V^(n−1) histories, while N tokens of text give at most N − n + 1 windows. When the first number passes the second, most histories have no data.
+**Logic** Give each distinct history a number. The pairs (history number, next token) are then exactly what B-bigram-model counts, so the same maximum-likelihood ratio holds row by row. A longer history can only make the rows more specific; it also leaves fewer examples in each. With V tokens there are V^(n−1) histories, while N tokens of text give at most N − n + 1 windows. When the first number passes the second, some histories have no data; when it is more than twice the second, most have none.
 
 **Fact** none.
 
@@ -85,4 +85,4 @@ no NumPy or PyTorch name.
 
 ## Referee
 
-none: cited
+BkNgramModel: all short strings over 3 tokens for n = 1 to 4 against substring counts, the stored-row bound, the one-history case and the page numbers.

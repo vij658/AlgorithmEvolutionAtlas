@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:17 CST -->
+<!-- V2 · 2026-12-23 15:44 CST -->
 # B-decision-threshold · Choosing the threshold by cost
 
 Layer 2 · level 2 · keep or derive: DERIVE
@@ -85,4 +85,4 @@ NumPy: `numpy.where(p >= t, 1, 0)` applies the cut to a whole array.
 
 ## Referee
 
-none: cited
+`BkDecisionThreshold`: for every whole cost from 1 to 20 and every fraction p with denominator up to 40, the cut says yes exactly when yes is no costlier; expected costs as means over the outcomes; no other cut is cheaper; held-out totals against their expectation; only the cost ratio counts; a dishonest chance; the worked numbers.

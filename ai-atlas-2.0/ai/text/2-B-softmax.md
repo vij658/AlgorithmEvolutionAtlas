@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:17 CST -->
+<!-- V2 · 2026-12-23 15:41 CST -->
 # B-softmax · Softmax
 
 Layer 2 · level 2 · keep or derive: KEEP
@@ -81,4 +81,4 @@ PyTorch: `torch.nn.functional.softmax` (`torch.softmax` is an alias).
 
 ## Referee
 
-none: cited
+`BkSoftmax`: each chance against the same division worked in 80-digit decimals, within a bound derived from the roundings; the chances are positive and add to 1; only the gaps of the scores count; two classes give the sigmoid; the slope q (1 − q) against nudged scores; no overflow at 1000; the worked 0.6652 and 0.0900.

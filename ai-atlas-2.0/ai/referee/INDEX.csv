@@ -1,4 +1,6 @@
-# V3 · 2026-12-23 14:20 CST
+# V7 · 2026-12-23 14:23 CST
 axiom_id,class,checks,status
 A-dot-product,AxDotProduct,483507,ok
 A-matrix-as-map,AxMatrixAsMap,113029,ok
+A-matmul-cost,AxMatmulCost,6876,ok
+A-gradient,AxGradient,70241,ok

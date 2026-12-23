@@ -1,0 +1,12 @@
+# V1 · 2026-12-23 15:17 CST
+# The drills of decision-threshold, softmax and cross-entropy stand on them.
+PLACE DR-L2b-007 | B-decision-threshold
+PLACE DR-L2b-008 | B-decision-threshold
+PLACE DR-L2b-009 | B-decision-threshold
+PLACE DR-L2b-010 | B-softmax
+PLACE DR-L2b-011 | B-softmax
+PLACE DR-L2b-012 | B-cross-entropy
+PLACE DR-L2b-013 | B-cross-entropy
+PLACE DR-L2b-014 | B-cross-entropy
+PLACE DR-L2b-015 | B-cross-entropy
+PLACE DR-L2b-016 | B-cross-entropy

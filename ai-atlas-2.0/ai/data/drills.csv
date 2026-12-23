@@ -1,4 +1,4 @@
-# V10 · 2026-12-23 15:29 CST
+# V11 · 2026-12-23 15:30 CST
 drill_id,title,givens,expr,answer,unit,tolerance,about,note
 DR-A0-001,Parameters of a linear layer from 784 inputs to 10 outputs,n=784;m=10,n*m+m,7850,parameters,0,B-linear-layer,seed row
 DR-A0-002,Multiply-adds of a 64 by 128 times 128 by 32 product,m=64;n=128;p=32,m*n*p,262144,multiply-adds,0,A-matmul-cost,seed row
@@ -75,3 +75,28 @@ DR-L2a-005,Error when the target 2 is the one held out,a=2;b=3;c=5;d=6,(a-(b+c+d
 DR-L2a-006,Error when the target 3 is the one held out,a=2;b=3;c=5;d=6,(b-(a+c+d)/3)**2,1.777777777777777,squared error,1e-12,B-cross-validation,The other three have mean 13/3.
 DR-L2a-007,"Rows each model trains on, 5 folds of 100 rows",n=100;k=5,n-n/k,80,rows,0,B-cross-validation,One fifth of the rows is held out in each turn.
 DR-L2a-008,Fits needed to try 10 settings with 5 folds,k=5;m=10,k*m,50,fits,0,B-cross-validation,Every setting is fitted once per fold.
+DR-L2b-001,Accuracy of always saying no when 10 of 1000 cases are yes,tn=990;n=1000,tn/n,0.99,share right,1e-12,B-evaluation-metrics,The model finds none of the 10 real yeses and still scores 99 percent.
+DR-L2b-002,Precision of a model with 8 right yeses and 40 false alarms,tp=8;fp=40,tp/(tp+fp),0.16666666666666666,share of yeses that are right,1e-12,B-evaluation-metrics,One yes in six is right.
+DR-L2b-003,Recall of the same model: 8 of the 10 real yeses found,tp=8;fn=2,tp/(tp+fn),0.8,share of real yeses found,1e-12,B-evaluation-metrics,It finds 8 of 10.
+DR-L2b-004,KL(p ‖ q): a fair coin believed to land heads 9 times in 10,p1=0.5;p2=0.5;q1=0.9;q2=0.1,p1*ln(p1/q1)+p2*ln(p2/q2),0.5108256237659907,nats,1e-12,B-kl-divergence,Coding the fair coin with the 9-to-1 belief.
+DR-L2b-005,KL the other way: the 9-to-1 coin believed fair,p1=0.9;p2=0.1;q1=0.5;q2=0.5,p1*ln(p1/q1)+p2*ln(p2/q2),0.3680642071684971,nats,1e-12,B-kl-divergence,Smaller than DR-L2b-004: the divergence is not symmetric.
+DR-L2b-006,Log of exp(1000) + exp(1000) with the largest taken out first,a=1000;b=1000;m=1000,m+ln(exp(a-m)+exp(b-m)),1000.6931471805599,nats,1e-12,B-log-sum-exp,1000 plus ln 2; the plain sum of exps overflows.
+DR-L2b-007,The cut when a miss costs 9 times a false alarm,cfp=1;cfn=9,cfp/(cfp+cfn),0.1,probability,1e-12,B-decision-threshold,Say yes from a probability of 0.1 up.
+DR-L2b-008,Expected cost of saying no at probability 0.2 when a miss costs 9,p=0.2;cfn=9,p*cfn,1.8,cost units,1e-12,B-decision-threshold,Compare DR-L2b-009: no costs more here.
+DR-L2b-009,Expected cost of saying yes at probability 0.2 when a false alarm costs 1,p=0.2;cfp=1,(1-p)*cfp,0.8,cost units,1e-12,B-decision-threshold,"Cheaper than no, so say yes though yes is unlikely."
+DR-L2b-010,Softmax chance of the first of the scores 2 1 0,a=2;b=1;c=0,exp(a)/(exp(a)+exp(b)+exp(c)),0.6652409557748219,probability,1e-12,B-softmax,The largest score gets two thirds.
+DR-L2b-011,Softmax chance of the last of the scores 2 1 0,a=2;b=1;c=0,exp(c)/(exp(a)+exp(b)+exp(c)),0.09003057317038046,probability,1e-12,B-softmax,The smallest score still gets about 9 percent.
+DR-L2b-012,Cross-entropy for scores 2 1 0 when the true class has score 0,a=2;b=1;c=0,ln(exp(a)+exp(b)+exp(c))-c,2.40760596444438,nats,1e-12,B-cross-entropy,A confident wrong answer: large loss.
+DR-L2b-013,Cross-entropy for scores 2 1 0 when the true class has score 2,a=2;b=1;c=0,ln(exp(a)+exp(b)+exp(c))-a,0.40760596444438013,nats,1e-12,B-cross-entropy,The favourite was right: small loss.
+DR-L2b-014,Slope of cross-entropy on the true score 0 of the scores 2 1 0,a=2;b=1;c=0,exp(c)/(exp(a)+exp(b)+exp(c))-1,-0.9099694268296196,nats per unit of score,1e-12,B-cross-entropy,q minus 1: a strong push up.
+DR-L2b-015,Slope of squared error on the true score when its chance is 0.01,q=0.01,-2*q*(1-q)**2,-0.019602,loss per unit of score,1e-12,B-cross-entropy,Squared error on the chance: about fifty times weaker than q minus 1.
+DR-L2b-016,Slope of cross-entropy on the true score when its chance is 0.01,q=0.01,q-1,-0.99,nats per unit of score,1e-12,B-cross-entropy,Almost minus 1 however wrong the model is.
+DR-L2b-017,Chance of yes from logistic regression with w 2 b -1 at x 1,w=2;b=-1;x=1,1/(1+exp(-(w*x+b))),0.7310585786300049,probability,1e-12,B-logistic-regression,The score 1 becomes a chance of about 0.73.
+DR-L2b-018,Cross-entropy of that example when the answer is yes,w=2;b=-1;x=1,ln(1+exp(-(w*x+b))),0.31326168751822286,nats,1e-12,B-logistic-regression,The same as minus ln of DR-L2b-017.
+DR-L2b-019,Slope of that loss on the weight w,w=2;b=-1;x=1;y=1,(1/(1+exp(-(w*x+b)))-y)*x,-0.2689414213699951,nats per unit of w,1e-12,B-logistic-regression,"p minus y times x: negative, so w goes up."
+DR-L2b-020,Maximum-likelihood chance of heads after 7 heads in 10 tosses,k=7;n=10,k/n,0.7,probability,1e-12,B-maximum-likelihood,The share seen.
+DR-L2b-021,Average negative log-likelihood of those tosses at a chance of 0.7,k=7;n=10;t=0.7,-(k*ln(t)+(n-k)*ln(1-t))/n,0.6108643020548935,nats per toss,1e-12,B-maximum-likelihood,The lowest possible for this data.
+DR-L2b-022,The same at a chance of 0.5,k=7;n=10;t=0.5,-(k*ln(t)+(n-k)*ln(1-t))/n,0.6931471805599452,nats per toss,1e-12,B-maximum-likelihood,Higher than DR-L2b-021: a worse fit.
+DR-L2b-023,Negative log density of 3 under a bell with centre 1 and spread 2,x=3;mu=1;s=2;pi=3.141592653589793,(x-mu)**2/(2*s**2)+ln(s*sqrt(2*pi)),2.1120857137646176,nats,1e-12,B-gaussian,"Half the squared error over the variance, plus a constant."
+DR-L2b-024,Maximum-likelihood centre of the data 1 2 3 6,a=1;b=2;c=3;d=6,(a+b+c+d)/4,3.0,value,1e-12,B-gaussian,The mean.
+DR-L2b-025,Maximum-likelihood variance of the data 1 2 3 6,a=1;b=2;c=3;d=6;m=3,((a-m)**2+(b-m)**2+(c-m)**2+(d-m)**2)/4,3.5,squared value,1e-12,B-gaussian,"Divided by n, not n minus 1."

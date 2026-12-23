@@ -1,4 +1,4 @@
-# V8 · 2026-12-23 14:31 CST
+# V9 · 2026-12-23 14:32 CST
 source_id,kind,title,by,year,url,checked,as_of
 src-ut-catalog-requirements,official,Artificial Intelligence: degree requirements (Graduate Catalog),The University of Texas at Austin,,https://catalog.utexas.edu/graduate/areas-of-study/natural-sciences/artificial-intelligence/degree-requirements/,yes,2026-12-22
 src-ut-msai-page,official,Master of Science in Artificial Intelligence: program page,The University of Texas at Austin,,https://cdso.utexas.edu/msai,yes,2026-12-22
@@ -80,7 +80,7 @@ src-sep-frege-logic,article,Frege's Logic (Stanford Encyclopedia of Philosophy),
 src-mactutor-jensen,article,Johan Ludwig William Valdemar Jensen (MacTutor biography),"J. J. O'Connor, E. F. Robertson",,https://mathshistory.st-andrews.ac.uk/Biographies/Jensen.html,yes,2026-12-23
 src-gradient-projection-1976,paper,On the Goldstein-Levitin-Polyak Gradient Projection Method,Dimitri P. Bertsekas,1976,https://www.mit.edu/~dimitrib/OntheGoldstein.pdf,yes,2026-12-23
 src-higham-condition-2019,article,Who Invented the Matrix Condition Number?,Nick Higham,2019,https://nhigham.com/2019/01/23/who-invented-the-matrix-condition-number/,yes,2026-12-23
-src-nesterov-1983,paper,A method of solving a convex programming problem with convergence rate O(1/k^2) (Math-Net.Ru record),Yu. E. Nesterov,1983,https://mathnet.ru/eng/dan46009,yes,2026-12-23
+src-nesterov-1983,paper,A method of solving a convex programming problem with convergence rate O(1/k^2),Yu. E. Nesterov,1983,https://mathnet.ru/eng/dan46009,yes,2026-12-23
 src-newton-raphson-1995,paper,Historical Development of the Newton-Raphson Method,Tjalling J. Ypma,1995,https://www.math.pku.edu.cn/teachers/litj/notes/numer_anal/NewtonRaphson_SIAMRev.pdf,yes,2026-12-23
 src-mactutor-lagrange-mechanics,article,Joseph-Louis Lagrange: Analytical Mechanics (MacTutor),MacTutor History of Mathematics,,https://mathshistory.st-andrews.ac.uk/Extras/Lagrange_Analytical_Mechanics/,yes,2026-12-23
 src-kuhn-tucker-history-2000,paper,A Contextualized Historical Analysis of the Kuhn-Tucker Theorem in Nonlinear Programming: The Impact of World War II,Tinne Hoff Kjeldsen,2000,https://www.math.u-szeged.hu/~hajnal/courses/MSc_Optimalizalas/Kjeldsen.pdf,yes,2026-12-23

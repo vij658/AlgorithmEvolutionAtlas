@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:02 CST -->
+<!-- V2 · 2026-12-23 15:17 CST -->
 # B-query-key-value · Queries, keys and values
 
 Layer 2 · level 1 · keep or derive: KEEP
@@ -82,4 +82,4 @@ public class QueryKeyValue {
 
 ## Referee
 
-none: cited
+`BkQueryKeyValue`: maps equal integer matrix products, row by row; look-ups are exact weighted sums between the column extremes; wrong widths and bad weights are refused; weight and multiply-add counts.

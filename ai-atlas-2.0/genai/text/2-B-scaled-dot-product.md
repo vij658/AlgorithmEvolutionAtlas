@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:02 CST -->
+<!-- V2 · 2026-12-23 15:17 CST -->
 # B-scaled-dot-product · Scaled dot-product attention
 
 Layer 2 · level 2 · keep or derive: KEEP
@@ -93,4 +93,4 @@ public class ScaledDotProduct {
 
 ## Referee
 
-none: cited
+`BkScaledDotProduct`: weights and outputs match a second softmax formula; hidden keys weigh 0; variance dk over every sign vector up to width 6 and by binomial counts at 64; the page weights. Normal parts are only measured.

@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-23 14:27 CST -->
+<!-- V3 · 2026-12-23 14:28 CST -->
 # RD3: a newcomer's read of the block pages of layers 6 to 8
 
 Reader: a programmer who knows arithmetic and web applications, has read the 24 axiom statements once and the Rule bullets of layers 1 to 5, and then reads these pages in the card's order. No page was changed. Quotes are at most 12 words. This is a Duet seat's read, done without first looking at the lead's own read of the same pages.
@@ -17,6 +17,12 @@ Verdicts, in reading order (page | verdict):
 6-B-recovery-ladder | small
 6-B-cell | small
 6-B-capacity-floor | small
+7-B-leader-election | small
+7-B-lease-fencing | small
+7-B-replicated-log | small
+7-B-quorum-store | small
+7-B-atomic-commit | small
+7-B-saga | small
 
 | page | kind | where | quote | why a newcomer stops | a fix in your own words (40 words at most) |
 |---|---|---|---|---|---|
@@ -57,5 +63,16 @@ Verdicts, in reading order (page | verdict):
 | 6-B-cell | FLOW | Fact | "Shuffle sharding gives each customer a small combination of workers" | Shuffle sharding is a different way to limit reach, and the page never says how it relates to cells, so the reader cannot tell whether it is part of the block. | Add: shuffle sharding is a cousin of cells that mixes workers per customer instead of whole copies; it is not used in this Rule. |
 | 6-B-capacity-floor | VAGUE | In numbers | "proposed: floor = ceil(ceil(peak / per_host) / (2/3))" | As on B-cell, a proposed line with no drill id leaves the reader unsure whether the 90 hosts was checked. | Give it a drill id, or say what proposed means once. |
 | 6-B-capacity-floor | LEAP | Rule | "floor = ceil(ceil(peak / per_host) / (2/3)) for three even zones" | The two thirds is B-static-stability's (z − 1) ÷ z, read five pages earlier, but the page cites only DR-112; and why the inner rounding matters is said only in the Referee. | Say the 2/3 is (z − 1) ÷ z from B-static-stability, and that rounding hosts up first avoids the 91 versus 92 slip. |
+| 7-B-leader-election | CLASH | Fact | "cannot guarantee exactly one leader: during failures there can be" | The Rule and the Logic just said two leaders in one term are impossible by counting; the Fact says there can be two. The reader does not see that the two sit in different terms until the next page. | Add a clause: two leaders can exist at once only in different terms, the old one not yet aware it was replaced; B-lease-fencing stops the old one. |
+| 7-B-leader-election | TERM | Fact | "such as idempotent APIs, optimistic locking and Step Functions" | Optimistic locking is the conditional write of layer 2 under another name, and Step Functions is an AWS service the reader does not know; neither is tied to anything met. | Say "optimistic locking (the conditional write of B-conditional-write)" and drop or explain Step Functions. |
+| 7-B-leader-election | TERM | Story | "Paxos makes progress only with one distinguished proposer" | Paxos and a proposer have not been met; the Story leans on them to tell where elections came from. | Say in a clause that Paxos is the older agreement method and a proposer is the machine that suggests the next value. |
+| 7-B-lease-fencing | LEAP | The pressure | "because it has no shared clock to ask (D03)" | The old leader's own clock did move 15 s; F400 says leases use only the holder's own clock. What fails is that it checked before the pause and wrote after, so blaming the missing shared clock misleads. | Say: it checked its lease just before the pause and writes just after, so even its own clock cannot warn it in time. |
+| 7-B-replicated-log | VAGUE | Rule | "refuses any candidate whose log is behind its own" | Behind is not defined: shorter, or with older entries? The safety of the whole block rests on this test, and the reader cannot apply it. | Say how logs compare: by the term of the last entry first, then by length, as in Raft. |
+| 7-B-quorum-store | CLASH | On AWS | "the consistent-read option of F008 is the dial" | Three pages back, F317 says DynamoDB sends strongly consistent reads to a leader elected by Multi-Paxos, not to r of n copies. Calling the option this page's dial contradicts that. | Say DynamoDB is not a quorum store in this sense; Dynamo (the 2007 paper) and stores built on it are, and DynamoDB's option only chooses the leader copy. |
+| 7-B-atomic-commit | LEAP | Breaks when | "with one such store the outcome splits if the coordinator dies" | The two cases are packed in one clause and the reader cannot rebuild why one store without prepare splits only on a crash while two split on any no. | Spell out one case: the plain API has already committed when another store says no, and it cannot be undone, so the two stores disagree. |
+| 7-B-atomic-commit | LEAP | Cost | "10 or more in 3 windows in 100" | The swing of a count of random arrivals (Poisson) has not been given anywhere, so the reader cannot check 3 in 100 or the swing of 2. | Say that random arrivals with mean 5 vary by about the square root of 5, as with worker-pool margins, and that 10 or more comes about 3 times in 100. |
+| 7-B-atomic-commit | TERM | Fact | "transactions as serializable against each other" | Serializable is new and nothing says it means as if run one after another. | Add "(as if run one at a time, in some order)". |
+| 7-B-saga | LEAP | Rule | "it goes out and is then rolled back in 3.9" | The bullet is about a step that cannot be undone, yet says it is rolled back; the reader cannot tell whether that means a compensating new action or a real undo. | Say: if it goes first, a later failure leaves it done with no undo in 3.9 percent of runs (1 − 0.99 to the power 4); last, never. |
+| 7-B-saga | TERM | Cost | "A saga gives up isolation to keep availability" | Isolation, in the database sense, is never defined; the previous sentence describes it, but the word itself lands without its meaning. | Say "gives up isolation (others seeing only finished work)". |
 
-counts: ok 0, small 12, big 0, issues 37
+counts: ok 0, small 18, big 0, issues 48

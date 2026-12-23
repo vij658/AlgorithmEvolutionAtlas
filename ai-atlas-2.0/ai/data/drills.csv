@@ -1,4 +1,4 @@
-# V10 · 2026-12-23 15:17 CST
+# V11 · 2026-12-23 15:19 CST
 drill_id,title,givens,expr,answer,unit,tolerance,about,note
 DR-A0-001,Parameters of a linear layer from 784 inputs to 10 outputs,n=784;m=10,n*m+m,7850,parameters,0,B-linear-layer,seed row
 DR-A0-002,Multiply-adds of a 64 by 128 times 128 by 32 product,m=64;n=128;p=32,m*n*p,262144,multiply-adds,0,A-matmul-cost,seed row
@@ -85,3 +85,12 @@ DR-L2a-015,Expected error of the rigid model,g1=3;g2=3.5;g3=2.5;g4=3;f=5;s=1,((g
 DR-L2a-016,Bias squared of the flexible model,g1=4;g2=7;g3=3;g4=6;f=5;s=1,((g1+g2+g3+g4)/4-f)**2,0,squared error,1e-12,B-bias-variance,The mean of the four guesses is the truth.
 DR-L2a-017,Variance of the flexible model,g1=4;g2=7;g3=3;g4=6;f=5;s=1,((g1-(g1+g2+g3+g4)/4)**2+(g2-(g1+g2+g3+g4)/4)**2+(g3-(g1+g2+g3+g4)/4)**2+(g4-(g1+g2+g3+g4)/4)**2)/4,2.5,squared error,1e-12,B-bias-variance,Its guesses scatter widely.
 DR-L2a-018,Expected error of the flexible model,g1=4;g2=7;g3=3;g4=6;f=5;s=1,((g1-f)**2+(g2-f)**2+(g3-f)**2+(g4-f)**2)/4+s,3.5,squared error,1e-12,B-bias-variance,"No bias, but variance 2.5 and noise 1."
+DR-L2a-019,Raw curvature along the floor-area weight,a=100;b=200;c=100;d=200,2*(a**2+b**2+c**2+d**2)/4,50000,curvature,1e-12,B-feature-scaling,"Twice the average square of 100, 200, 100, 200."
+DR-L2a-020,Raw curvature along the room weight,a=1;b=1;c=2;d=2,2*(a**2+b**2+c**2+d**2)/4,5,curvature,1e-12,B-feature-scaling,"Twice the average square of 1, 1, 2, 2."
+DR-L2a-021,Standard deviation of the floor areas,a=100;b=200;c=100;d=200,sqrt(((a-(a+b+c+d)/4)**2+(b-(a+b+c+d)/4)**2+(c-(a+b+c+d)/4)**2+(d-(a+b+c+d)/4)**2)/4),50,area,1e-12,B-feature-scaling,"Divided by the number of rows, not one less."
+DR-L2a-022,Standard deviation of the room counts,a=1;b=1;c=2;d=2,sqrt(((a-(a+b+c+d)/4)**2+(b-(a+b+c+d)/4)**2+(c-(a+b+c+d)/4)**2+(d-(a+b+c+d)/4)**2)/4),0.5,rooms,1e-12,B-feature-scaling,"Divided by the number of rows, not one less."
+DR-L2a-023,Curvature of the area weight after centring,s=50,2*s**2,5000,curvature,1e-12,B-feature-scaling,Twice the variance of the floor areas.
+DR-L2a-024,Curvature of the room weight after centring,s=0.5,2*s**2,0.5,curvature,1e-12,B-feature-scaling,Twice the variance of the room counts.
+DR-L2a-025,Share of the way left after 1000 steps on the flat weight,eta=0.0002;c=0.5;n=1000,(1-eta*c)**n,0.9048328935585562,fraction,1e-9,B-feature-scaling,The step 0.0002 suits curvature 5000; the flat weight has curvature 0.5.
+DR-L2a-026,Largest safe step on the raw floor-area weight,c=50000,2/c,4e-05,step size,1e-12,B-feature-scaling,Above this the walk runs away.
+DR-L2a-027,Curvature of a weight on a scaled feature,s=1,2*s**2,2,curvature,1e-12,B-feature-scaling,A scaled feature has variance 1.

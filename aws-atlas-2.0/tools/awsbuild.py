@@ -1,4 +1,4 @@
-# V20 · 2026-12-23 09:48 CST
+# V21 · 2026-12-23 09:51 CST
 """awsbuild.py: the reading edition of AWS Atlas 2.0 as one full-width page: the axioms, every layer, the designs, chapter 2 (the ladder of rungs with a small picture of each, and the map of architecture types, a picture of each) and the drills.
 
   python3 -I tools/awsbuild.py                 write build/aws-atlas-reading-edition_<date>_V<n>.html (n counts up)
@@ -820,7 +820,7 @@ def map_html(c):
     links = sum(len(v) for v in up1.values())
     legend = ('<div class="mleg"><span class="mc m-sel">the part you picked</span><span class="mc m-up">what it stands on</span><span class="mc m-dn">what is built on it</span>'
               '<span class="mc m-up m-u1">thick outline: a direct link</span><span class="mc m-keep">keep</span><span class="mc m-der">derive</span></div>')
-    return ('<details class="map" id="depmap"><summary><b>The map: what stands on what</b> <small>%d axioms \u00b7 %d blocks \u00b7 %d direct links</small></summary>'
+    return ('<details class="map" id="depmap"><summary><b>The dependency map: what stands on what</b> <small>%d axioms \u00b7 %d blocks \u00b7 %d direct links</small></summary>'
             '<p class="meta">A part is an axiom or a block. A block is built only from parts in its own layer or an earlier one, and every chain of blocks ends in axioms. '
             'Tap a part: blue shows everything it stands on, all the way down; orange shows everything built on it, all the way up; a thick outline marks a direct link. '
             'Tap the same part again, or press Clear, to start over.</p>%s'

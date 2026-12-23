@@ -1,4 +1,4 @@
-# V20 · 2026-12-23 15:54 CST
+# V21 · 2026-12-23 16:16 CST
 drill_id,title,givens,expr,answer,unit,tolerance,about,note
 DR-A0-001,Parameters of a linear layer from 784 inputs to 10 outputs,n=784;m=10,n*m+m,7850,parameters,0,B-linear-layer,seed row
 DR-A0-002,Multiply-adds of a 64 by 128 times 128 by 32 product,m=64;n=128;p=32,m*n*p,262144,multiply-adds,0,A-matmul-cost,seed row
@@ -374,3 +374,7 @@ DR-L3a-038,The same value from six features each,x1=1;x2=2;z1=3;z2=4,1+2*x1*z1+2
 DR-L3a-039,"Features up to degree 3 of 100 inputs, constant included",d=100,(d+1)*(d+2)*(d+3)/6,176851,features,0,B-kernel-trick,A kernel reads the 100 inputs instead.
 DR-L3a-040,A radial kernel between two points,x1=1;x2=2;z1=3;z2=4;g=0.5,exp(-g*((x1-z1)**2+(x2-z2)**2)),0.01831563888873418,kernel value,1e-9,B-kernel-trick,Squared distance 8.
 DR-L3a-041,Entries of the kernel table for a million rows,n=1000000,n**2,1000000000000,numbers,0,B-kernel-trick,The table grows with the square of the rows.
+DR-L4b-001,Dot product of the query with the long stored vector,q1=1;q2=1;a1=10;a2=0,q1*a1+q2*a2,10,dot product,0,B-cosine-similarity,"The short vector (1, 1) scores only 2."
+DR-L4b-002,Cosine of (1; 1) and (10; 0),q1=1;q2=1;a1=10;a2=0,(q1*a1+q2*a2)/(sqrt(q1**2+q2**2)*sqrt(a1**2+a2**2)),0.7071067811865476,cosine,1e-12,B-cosine-similarity,The length 10 cancels.
+DR-L4b-003,Multiply-adds for one exact query over a million vectors,n=1000000;d=256,n*d,256000000,multiply-adds,0,B-nearest-neighbour,One cosine per stored vector.
+DR-L4b-004,Numbers in an embedding table of 50000 ids by 300,V=50000;d=300,V*d,15000000,numbers,0,B-embedding-lookup,The one-hot route spends as many multiply-adds per id.

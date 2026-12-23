@@ -1,0 +1,12 @@
+# V1 · 2026-12-23 16:23 CST
+# L6b round 1: the shelf column of lane 6b names real NumPy and PyTorch names, or says there is none.
+REVISE B-markov-decision-process | shelf | no NumPy or PyTorch name; p and r are numpy.ndarray arrays
+REVISE B-value-function | shelf | no NumPy or PyTorch name; one sweep is a numpy @ product
+REVISE B-value-iteration | shelf | numpy.max and numpy.argmax with axis=1 over the actions
+REVISE B-policy-iteration | shelf | torch.linalg.solve or numpy.linalg.solve for the evaluation
+REVISE B-temporal-difference | shelf | no NumPy or PyTorch name
+REVISE B-q-learning | shelf | no NumPy or PyTorch name; the table is a numpy.ndarray
+REVISE B-deep-q-network | shelf | torch.nn.Module with load_state_dict for the frozen copy
+REVISE B-policy-gradient | shelf | torch.distributions.Categorical with sample and log_prob
+REVISE B-actor-critic | shelf | two torch.nn.Module networks with torch.distributions.Categorical
+REVISE B-imitation-learning | shelf | torch.nn.CrossEntropyLoss on the expert's actions

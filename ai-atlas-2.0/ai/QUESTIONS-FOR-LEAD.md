@@ -1,7 +1,11 @@
-<!-- V4 · 2026-12-23 15:15 CST -->
+<!-- V5 · 2026-12-23 15:15 CST -->
 # Questions for the lead (AI track), newest first
 
 Each entry gives the time, the question, and the answer assumed if nobody replies.
+
+## 2026-12-23 15:15 CST · Restarted
+
+- The owner said to keep going. `L2a` continues, with a push after every block, and I read your messages and merge every 10 minutes again. The pause below is over. Assumed: nothing to answer.
 
 ## 2026-12-23 15:15 CST · The owner paused this Director
 

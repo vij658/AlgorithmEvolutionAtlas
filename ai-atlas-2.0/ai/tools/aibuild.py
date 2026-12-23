@@ -1,4 +1,4 @@
-# V2 · 2026-12-23 14:16 CST
+# V3 · 2026-12-23 14:21 CST
 """aibuild.py: the reading edition of the AI Atlas, one self-contained HTML file for a phone (METHOD section 9).
 
   python3 -I tools/aibuild.py                write build/ai-atlas-reading-edition_<date>_V<n>.html (n counts up)
@@ -334,6 +334,16 @@ def facts_box(a, md, k):
         md.inline('[src: %s]' % r['source_id']) if r.get('source_id') else 'no source') for r in a.about.get(k, []))
 
 
+META_RE = re.compile(r'^(Axiom · family [^\n]*|Layer \d+ · level \d+[^\n]*)$')
+
+
+def page_meta(head):
+    """(keep or derive from the page's meta line, the head without that line: the chips already show it)."""
+    m = re.search(r'keep or derive: (KEEP|DERIVE)', head or '')
+    rest = '\n'.join(ln for ln in (head or '').splitlines() if not META_RE.match(ln.strip())).strip()
+    return (m.group(1) if m else ''), rest
+
+
 def keep_chip(v):
     v = (v or '').strip().upper()
     return chip(v, 'kd-' + v.lower()) if v in ('KEEP', 'DERIVE') else ''
@@ -365,6 +375,7 @@ def axiom_box(a, md, k, i):
     if page:
         head, secs = split_page(page)
         in_page = any(FENCE.match(ln) for _, b in secs for ln in b.splitlines())
+        _, head = page_meta(head)
         if head:
             body.append('<div class="meta">%s</div>' % md.render(head))
         body.append(page_sections(a, md, secs, True, 'The code: ' + cls))
@@ -384,7 +395,8 @@ def block_box(a, md, k):
     r = a.blocks[k]
     cls = d.class_name(k)
     page = a.text('%s-%s.md' % (r['layer'], k))
-    chips = [chip('level %d' % a.level.get(k, 0), 'lv'), keep_chip(r.get('keep')),
+    kd = page_meta(split_page(page)[0])[0] if page else ''
+    chips = [chip('level %d' % a.level.get(k, 0), 'lv'), keep_chip(kd or r.get('keep')),
              chip('page' if page else 'no page yet', 'st-page' if page else 'st-none')]
     needs = ' · '.join('<a href="#%s">%s</a>' % (n, n) if n in a.anchors else esc(n) for n in d.split_list(r['needs'])) or 'nothing'
     unl = sorted(a.unlocks.get(k, []), key=lambda x: (a.layer_of(x) or 0, a.level.get(x, 0), x))
@@ -394,6 +406,7 @@ def block_box(a, md, k):
     body.append(facts_box(a, md, k))
     if page:
         head, secs = split_page(page)
+        _, head = page_meta(head)
         if head:
             body.append('<div class="meta">%s</div>' % md.render(head))
         body.append(page_sections(a, md, secs, False, 'The code: ' + cls))

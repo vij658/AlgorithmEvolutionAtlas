@@ -1,4 +1,4 @@
-# V1 · 2026-12-23 14:24 CST
+# V2 · 2026-12-23 14:21 CST
 """aibuild_test.py: the tests of the reading edition (METHOD section 9, job card E1). Run them with
 
   python3 -I tools/aibuild.py test         (or: python3 -I tools/aibuild_test.py)
@@ -108,11 +108,14 @@ def structure_problems(text, atlas):
     if len(re.findall(r'<script\b', text, re.I)) != 1:
         bad.append('there is not exactly one script')
     for pat, what in ((r'https?://', 'a web address (http)'), (r'\bwww\.[a-z0-9-]+\.', 'a web address (www.)'),
-                      (r'<link\b', 'a link element'), (r'\bsrc\s*=', 'a src attribute'), (r'url\(', 'a CSS url()'),
-                      (r'@import', 'a CSS @import'), (r'<iframe\b|<img\b|<object\b|<embed\b', 'an embedded resource'),
-                      (r'\son[a-z]+\s*=', 'an inline event handler')):
-        if re.search(pat, text, re.I):
+                      (r'<link\b', 'a link element'), (r'<[a-z][^>]*\ssrc\s*=', 'a src attribute'),
+                      (r'<iframe\b|<img\b|<object\b|<embed\b|<base\b', 'an embedded resource'),
+                      (r'<[a-z][^>]*\son[a-z]+\s*=', 'an inline event handler')):
+        if re.search(pat, text, re.I):     # text is escaped, so a real tag is the only place a '<' starts
             bad.append('the file holds %s' % what)
+    for st in re.findall(r'<style>(.*?)</style>', text, re.S):
+        if re.search(r'url\(|@import', st, re.I):
+            bad.append('the style sheet loads something (url() or @import)')
     if 'name="viewport"' not in text:
         bad.append('no viewport meta element')
     css = re.search(r'<style>(.*?)</style>', text, re.S)

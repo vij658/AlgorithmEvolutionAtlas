@@ -1,4 +1,4 @@
-# V3 · 2026-12-23 15:14 CST
+# V5 · 2026-12-23 15:53 CST
 design_id,title,prompt,layers,source_id,note
 DS-A0-001,A spam filter,"From word counts to a decision: choose the model, the loss, the splits, the metrics and a threshold from the costs of the two mistakes.",2,,seed row
 DS-A0-002,Search by meaning,"Store documents as vectors and answer a query by exact and by approximate search, with the cost of each.",4,,seed row
@@ -6,3 +6,4 @@ DS-A0-003,A timetable solver,"Turn rooms, teachers and clashes into constraints 
 DS-A0-004,A news feed that explores,"Choose among articles with unknown click rates, balancing exploring and exploiting, and measure what exploring cost.",6,,seed row
 DS-A0-005,Watching a model after launch,"Keep a model honest in use: calibration, drift, late labels and the rule that triggers retraining.",10,,seed row
 DS-P1-001,A delivery-time estimator,"Promise a customer how many minutes a delivery will take from its distance alone, using five past trips: choose the model and the score, fit it, check it beats the average, pick a safe step for training, and say what changes when distances arrive in metres.",1,,Layer 1 end to end on five trips.
+DS-P2-001,A delivery-time estimator with thirty features,"Promise delivery minutes from 30 features of 200,000 past trips, two of them nearly equal: scale, fit all knobs at once with a penalty, choose the penalty by cross-validation, and keep the test trips out of every choice.",2,,The layer 2 sequel of DS-P1-001.

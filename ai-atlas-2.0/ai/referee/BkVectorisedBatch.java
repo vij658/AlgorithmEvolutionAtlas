@@ -1,4 +1,4 @@
-// V1 · 2026-12-23 15:45 CST
+// V2 · 2026-12-23 15:42 CST
 import atlas.MatmulCost;
 import atlas.VectorisedBatch;
 import java.util.Random;

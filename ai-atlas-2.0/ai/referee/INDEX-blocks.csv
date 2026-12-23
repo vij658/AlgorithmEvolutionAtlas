@@ -1,4 +1,4 @@
-# V13 · 2026-12-23 15:41 CST
+# V17 · 2026-12-23 15:46 CST
 block_id,class,checks,status
 B-curvature,BkCurvature,55597,ok
 B-finite-differences,BkFiniteDifferences,13275,ok
@@ -15,3 +15,6 @@ B-bias-variance,BkBiasVariance,120007,ok
 B-feature-scaling,BkFeatureScaling,199058,ok
 B-cross-validation,BkCrossValidation,2412173,ok
 B-vectorised-batch,BkVectorisedBatch,536372,ok
+B-minibatch-sgd,BkMinibatchSgd,127154,ok
+B-least-squares,BkLeastSquares,30253,ok
+B-overfitting-regularisation,BkOverfittingRegularisation,9605,ok

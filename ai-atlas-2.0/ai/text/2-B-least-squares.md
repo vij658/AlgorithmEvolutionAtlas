@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:22 CST -->
+<!-- V2 · 2026-12-23 15:46 CST -->
 # B-least-squares · Least squares with many features
 
 Layer 2 · level 5 · keep or derive: DERIVE
@@ -155,4 +155,4 @@ PyTorch: `torch.linalg.lstsq`.
 
 ## Referee
 
-none: cited
+`BkLeastSquares`: the class against the normal equations solved in exact fractions, within a bound set by the condition number; every slope exactly 0 at the answer; the Logic's expansion in whole numbers, so no move lowers the error; one feature gives the closed-form line; two equal columns are refused; m p² multiply-adds; the worked numbers.

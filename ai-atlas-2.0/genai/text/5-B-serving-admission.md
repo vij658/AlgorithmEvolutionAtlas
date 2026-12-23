@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:35 CST -->
+<!-- V2 · 2026-12-23 15:53 CST -->
 # B-serving-admission · Admitting only what fits
 
 Layer 5 · level 14 · keep or derive: DERIVE
@@ -105,4 +105,4 @@ No NumPy or PyTorch name. The same habit is in aws/B-backpressure and aws/B-load
 
 ## Referee
 
-none: cited
+`BkServingAdmission`: a ledger of worst cases counted coordinate by coordinate, against seeded streams of offers, admissions and releases; refusals only for what can never fit; admitted caches grown token by token never pass the budget, while a prompt-only reservation does; the page numbers 131072, 262144000, 61 and 101.

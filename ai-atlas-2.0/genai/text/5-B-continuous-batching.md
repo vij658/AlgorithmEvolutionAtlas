@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:35 CST -->
+<!-- V2 · 2026-12-23 15:51 CST -->
 # B-continuous-batching · Joining and leaving at every step
 
 Layer 5 · level 13 · keep or derive: KEEP
@@ -77,4 +77,4 @@ No NumPy or PyTorch name. Serving engines call it continuous or in-flight batchi
 
 ## Referee
 
-none: cited
+`BkContinuousBatching`: a clock that ticks one step at a time and refills free slots in arrival order, over every small list of answers; never slower than a fixed batch nor faster than the longest answer or the tokens over b; the page numbers 200 and 0.46875. Prefill stalls are not modelled.

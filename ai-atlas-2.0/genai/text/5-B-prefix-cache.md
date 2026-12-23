@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:35 CST -->
+<!-- V2 · 2026-12-23 15:51 CST -->
 # B-prefix-cache · Reusing the work of a shared prompt
 
 Layer 5 · level 12 · keep or derive: KEEP
@@ -100,4 +100,4 @@ No NumPy or PyTorch name. See aws/B-cache-aside for the same habit of keeping a 
 
 ## Referee
 
-none: cited
+`BkPrefixCache`: reuse read straight from the earlier prompts, and a block-by-block clock model for every small capacity, on seeded streams; the last prompt token never reused; one changed token keeps only the blocks before it; the page numbers 992, 157 and 1149.

@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:35 CST -->
+<!-- V2 · 2026-12-23 15:55 CST -->
 # B-cache-aware-routing · Sending a request where its prefix is warm
 
 Layer 5 · level 14 · keep or derive: DERIVE
@@ -87,4 +87,4 @@ No NumPy or PyTorch name. It refines aws/B-load-balancer. On AWS: Amazon SageMak
 
 ## Referee
 
-none: cited
+`BkCacheAwareRouting`: the router replayed by hand, each replica's reuse read from the prompts it served, on seeded streams with and without finishes; with nothing finishing the busiest minus the idlest stays at most slack + 1; the page numbers 4432, 3440 and 1456 with their loads.

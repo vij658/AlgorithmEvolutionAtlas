@@ -1,4 +1,4 @@
-# V2 · 2026-12-23 14:12 CST
+# V4 · 2026-12-23 15:31 CST
 block_id,name,layer,lane,needs,shelf,keep,see_also,note
 B-character-tokens,Characters as tokens,1,1a,A-tokens-are-a-code,no NumPy or PyTorch name,DERIVE,,Text must become ids. One id per character needs a tiny vocabulary and makes very long sequences.
 B-byte-tokens,Bytes as tokens,1,1a,A-tokens-are-a-code,str.encode in Python,DERIVE,,"A character list never covers every script. Bytes cover any string with 256 ids, at more steps per word."
@@ -77,10 +77,10 @@ B-direct-preference-loss,Learning preferences without a reward model,4,4b,B-pref
 B-checkable-reward,Rewards a program can compute,4,4b,B-answer-reinforcement|B-worked-steps,no NumPy or PyTorch name,DERIVE,,"Where an answer can be tested, a program can score it and no one has to judge."
 B-reward-hacking,When the score is gamed,4,4b,B-reward-model|A-proxy-overstates,no NumPy or PyTorch name,KEEP,,"The harder a proxy is optimised, the more its errors are what gets optimised."
 B-prefill-and-decode,"Reading the prompt, then writing",5,5a,B-decoder-language-model|A-traffic-floor,no NumPy or PyTorch name,KEEP,,The prompt can be processed all at once but the answer only one token after another. The two have different limits.
-B-kv-cache,Keeping keys and values,5,5a,B-prefill-and-decode|B-self-attention,past_key_values in model code,KEEP,,Recomputing every earlier token for each new one makes the cost grow with the square. Store what will not change.
+B-kv-cache,Keeping keys and values,5,5a,B-prefill-and-decode|B-self-attention,no NumPy or PyTorch name,KEEP,,Recomputing every earlier token for each new one makes the cost grow with the square. Store what will not change.
 B-kv-cache-size,Bytes of the cache,5,5a,B-kv-cache|B-grouped-query-attention|A-bytes-from-bits,no NumPy or PyTorch name,KEEP,,"The cache, not the weights, often limits how many users fit. Its size is derived from layers, heads, width and length."
 B-decode-bandwidth-limit,Decoding limited by reading weights,5,5a,B-prefill-and-decode|B-parameter-count|A-traffic-floor,no NumPy or PyTorch name,KEEP,,"With one token at a time every weight is read for little arithmetic, so memory speed sets the pace."
-B-weight-quantisation,Weights in few bits,5,5a,ai/A-float-precision|A-bytes-from-bits|B-decoder-language-model,torch.quantization,KEEP,,Weights in wide floats cost memory and bandwidth. Round them to few levels with a scale and bound the error.
+B-weight-quantisation,Weights in few bits,5,5a,ai/A-float-precision|A-bytes-from-bits|B-decoder-language-model,torchao.quantization.quantize_,KEEP,,Weights in wide floats cost memory and bandwidth. Round them to few levels with a scale and bound the error.
 B-quantisation-calibration,Choosing scales from sample data,5,5a,B-weight-quantisation,torch.quantization observers,DERIVE,,One outlier stretches the scale and the rest lose precision. Choose ranges from real inputs.
 B-speculative-decoding,"Draft with a small model, check with the large",5,5a,B-kv-cache|B-temperature-sampling,no NumPy or PyTorch name,DERIVE,,"Reading all weights for one token wastes the machine. Verify several drafted tokens in one pass, keeping the same distribution."
 B-constrained-decoding,Allowing only valid next tokens,5,5a,B-temperature-sampling|B-decoder-language-model,no NumPy or PyTorch name,KEEP,,A program cannot parse almost-valid output. Remove every token that would break the format before choosing.
@@ -172,3 +172,4 @@ B-token-capacity-plan,Sizing a serving fleet,10,10,B-token-latency|B-kv-cache-si
 B-model-fallback,Degrading when the model fails,10,10,B-model-choice,no NumPy or PyTorch name,DERIVE,aws/B-circuit-breaker|aws/B-timeout,"A model service can be slow, down or changed. Have a time limit, another path and an honest message."
 B-feedback-learning,Learning from use,10,10,B-quality-monitoring|B-preference-pairs,no NumPy or PyTorch name,DERIVE,,"Real failures are the best new cases. Collect them with consent, label them and feed tests and tuning."
 B-prompt-retrieve-or-tune,Which lever to pull,10,10,B-model-choice|B-retrieval-augmented-generation|B-supervised-tuning,no NumPy or PyTorch name,KEEP,,"A missing fact needs retrieval, a missing habit needs tuning, and often a better instruction is enough."
+B-best-of-samples,"Best of many samples, picked by a checker",5,5a,B-temperature-sampling|B-kv-cache,no NumPy or PyTorch name,DERIVE,,One sample is often wrong although the model can produce a right one. Draw several and let a checker choose.

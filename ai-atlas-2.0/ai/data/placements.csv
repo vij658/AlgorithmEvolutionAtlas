@@ -1,4 +1,4 @@
-# V11 · 2026-12-23 15:42 CST
+# V12 · 2026-12-23 15:43 CST
 problem_id,block_id
 PR-A0-001,B-activation-functions
 PR-A0-001,B-linear-layer
@@ -159,3 +159,10 @@ DR-L3a-009,B-decision-tree
 DR-L3a-010,B-decision-tree
 DR-L3a-011,B-decision-tree
 DR-L3a-012,B-decision-tree
+DR-L3a-013,B-boosting
+DR-L3a-014,B-boosting
+DR-L3a-015,B-boosting
+DR-L3a-016,B-boosting
+DR-L3a-017,B-boosting
+DR-L3a-018,B-boosting
+DR-L3a-019,B-boosting

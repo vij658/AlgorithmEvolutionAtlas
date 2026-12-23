@@ -1,4 +1,4 @@
-# V31 · 2026-12-23 16:10 CST
+# V32 · 2026-12-23 16:10 CST
 drill_id,title,givens,expr,answer,unit,tolerance,about,note
 DR-A0-001,Memory for a set of weights,params=7000000000;bytes=2,params*bytes,14000000000,bytes,1e-9,A-bytes-from-bits,seed
 DR-A0-002,Requests in flight,rate=20;seconds=3,rate*seconds,60,requests,1e-9,A-littles-law,seed
@@ -378,3 +378,19 @@ DR-L7b-007,Connections wired one by one,apps=4;tools=6,apps*tools,24,adapters,1e
 DR-L7b-008,Connections through one agreement,apps=4;tools=6,apps+tools,10,adapters,1e-9,B-tool-protocol,made-up counts
 DR-L7b-009,One loop doing forty steps,s=2000;g=500;n=40,n*s+g*n*(n-1)/2,470000,tokens,1e-9,B-delegated-agents,made-up sizes
 DR-L7b-010,Four parts of ten steps with short returns,s=2000;g=500;n=10;k=4;r=200,k*(n*s+g*n*(n-1)/2)+k*s+r*k*(k-1)/2,179200,tokens,1e-9,B-delegated-agents,independent parts; final calls not counted
+DR-L8b-001,Largest summed loss that still forces the text back,x=2,ln(x),0.6931471805599453,nats,1e-9,B-memorised-text,four tokens at p 0.9 sum to less
+DR-L8b-002,Summed loss of four tokens each at 0.9,p=0.9;n=4,0-n*ln(p),0.4214420626313051,nats,1e-9,B-memorised-text,below ln 2
+DR-L8b-003,Word share of a sentence with a wrong number,found=4;said=5,found/said,0.8,ratio,1e-9,B-claim-checking,passes a bar of 0.7
+DR-L8b-004,Sentences that pass all three checks,passed=1;n=3,passed/n,0.3333333333333333,ratio,1e-9,B-claim-checking,with a judge that sees the negation
+DR-L8b-005,Bar for answering when a wrong answer costs four,w=4,w/(1+w),0.8,probability,1e-9,B-abstention,right gains 1
+DR-L8b-006,Expected gain per question when all five are answered,a=0.95;b=0.9;c=0.7;d=0.6;e=0.3;w=4,(a+b+c+d+e-w*(5-a-b-c-d-e))/5,-0.55,points,1e-9,B-abstention,calibrated chances
+DR-L8b-007,Expected gain per question with the bar at 0.8,a=0.95;b=0.9;w=4,(a+b-w*(2-a-b))/5,0.25,points,1e-9,B-abstention,only two are answered
+DR-L8b-008,At least one of 100 planted texts gets through,miss=0.01;n=100,1-(1-miss)**n,0.6339676587267709,probability,1e-9,B-prompt-injection,"independent tries, made-up rate"
+DR-L8b-009,Ways to leak with three readers and fifty addresses,readers=3;addresses=50,readers*addresses,150,paths,1e-9,B-narrow-permissions,before narrowing
+DR-L8b-010,Ways to leak with one reader and two addresses,readers=1;addresses=2,readers*addresses,2,paths,1e-9,B-narrow-permissions,after narrowing
+DR-L8b-011,Share of refusals that were really bad,base=0.001;c=0.95;f=0.01,base*c/(base*c+(1-base)*f),0.08683729433272395,ratio,1e-9,B-input-output-filters,rare bad requests
+DR-L8b-012,Failure rate still possible after 100 clean attacks,a=0.05;n=100,1-exp(ln(a)/n),0.029513049607039932,probability,1e-9,B-red-teaming,95 percent confidence
+DR-L8b-013,Identifiers a 98 percent detector leaves behind,n=10000;recall=0.98,n*(1-recall),200.00000000000017,items,1e-9,B-personal-data-handling,made-up rate
+DR-L8b-014,High end of the interval when 171 of 200 pass,k=171;n=200;z=1.96,(k/n+z**2/(2*n)+z*sqrt(k/n*(1-k/n)/n+z**2/(4*n**2)))/(1+z**2/n),0.897107148646936,ratio,1e-9,B-quality-monitoring,below a floor of 0.9
+DR-L8b-015,High end of the interval when 172 of 200 pass,k=172;n=200;z=1.96,(k/n+z**2/(2*n)+z*sqrt(k/n*(1-k/n)/n+z**2/(4*n**2)))/(1+z**2/n),0.9013308137472852,ratio,1e-9,B-quality-monitoring,above the floor
+DR-L8b-016,Chance of a shared 32 bit fingerprint among 77163 releases,n=77163;bits=32,1-exp(0-n*(n-1)/2/2**bits),0.4999978150170551,probability,1e-9,B-lineage-record,why a short hash is not enough

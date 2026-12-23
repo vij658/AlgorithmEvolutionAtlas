@@ -1,4 +1,4 @@
-# V9 · 2026-12-23 15:30 CST
+# V10 · 2026-12-23 15:42 CST
 problem_id,block_id
 PR-A0-001,B-activation-functions
 PR-A0-001,B-linear-layer
@@ -147,3 +147,22 @@ DR-L2b-022,B-maximum-likelihood
 DR-L2b-023,B-gaussian
 DR-L2b-024,B-gaussian
 DR-L2b-025,B-gaussian
+DR-L5a-001,B-markov-chain
+DR-L5a-002,B-markov-chain
+DR-L5a-003,B-monte-carlo-estimate
+DR-L5a-004,B-monte-carlo-estimate
+DR-L5a-005,B-hidden-markov-model
+DR-L5a-006,B-hidden-markov-model
+DR-L5a-007,B-hidden-markov-model
+DR-L5a-008,B-hidden-markov-model
+DR-L5a-009,B-importance-sampling
+DR-L5a-010,B-importance-sampling
+DR-L5a-011,B-importance-sampling
+DR-L5a-012,B-markov-chain-monte-carlo
+DR-L5a-013,B-markov-chain-monte-carlo
+DR-L5a-014,B-discrete-sampling
+DR-L5a-015,B-discrete-sampling
+DR-L5a-016,B-state-filtering
+DR-L5a-017,B-state-filtering
+DR-L5a-018,B-state-filtering
+DR-L5a-019,B-state-filtering

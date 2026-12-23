@@ -1,4 +1,4 @@
-# V37 · 2026-12-23 15:55 CST
+# V40 · 2026-12-23 15:58 CST
 block_id,class,checks,status
 B-byte-tokens,BkByteTokens,2709,ok
 B-character-tokens,BkCharacterTokens,250022,ok
@@ -70,3 +70,6 @@ B-window-attention,BkWindowAttention,64716,ok
 B-audio-spectrogram,BkAudioSpectrogram,21290,ok
 B-speech-to-text,BkSpeechToText,3131,ok
 B-audio-codec-tokens,BkAudioCodecTokens,18736,ok
+B-text-to-speech,BkTextToSpeech,24187,ok
+B-image-text-contrast,BkImageTextContrast,8483,ok
+B-images-in-language-models,BkImagesInLanguageModels,1658,ok

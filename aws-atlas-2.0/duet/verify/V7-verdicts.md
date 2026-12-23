@@ -1,7 +1,7 @@
-<!-- V5 · 2026-12-23 14:16 CST -->
+<!-- V6 · 2026-12-23 14:17 CST -->
 # V7: second reader for Fact rows F100 to F119 and F001 to F025
 
-An independent second reading of 45 Fact rows written by the first source readers (S1 and S4). Each source was fetched and read on 2026-12-23; no Fact row was changed. Running: 39 of 45 rows read, in card order.
+An independent second reading of 45 Fact rows written by the first source readers (S1 and S4). Each source was fetched and read on 2026-12-23; no Fact row was changed. Finished: all 45 rows have a verdict.
 
 | fact | verdict | what differs | one line on why |
 |---|---|---|---|
@@ -44,5 +44,11 @@ An independent second reading of 45 Fact rows written by the first source reader
 | F017 | ok | none | The page gives 15 requests per second shared across the other control-plane APIs (not per API), not increasable, with invoke, GetFunction and GetPolicy on their own rows. |
 | F018 | ok | none | The pricing whitepaper says services are priced independently and on demand, that you do not pay for resources while they are not running, instances billed from launch to stop or terminate, and says nothing of kept storage. |
 | F019 | ok | none | The whitepaper names compute, storage and outbound transfer as the three drivers, and says inbound and same-Region transfer between services cost nothing in most cases, with exceptions; it does not mention Regional price differences. |
+| F020 | ok | none | The lunch-rush article calls forecasting and scaling ahead, with capacity to lose a zone, the primary strategy, and keeps load shedding and rate limits for spikes that scaling cannot catch. |
+| F021 | ok | none | The article bounds queues or serves newest first so work is not spent on clients that gave up, and says a cold cache can overload what sits behind it, so prewarm it or limit concurrency. |
+| F022 | ok | none | The dependency-isolation article uses Little's law to show a slow dependency raising work in flight until shared threads, memory or connections run out, prescribes a bulkhead per dependency, and says tuning timeouts and retries is unlikely to prevent it. |
+| F023 | ok | none | The pipeline article rolls back by redeploying an earlier release that deployed well, not by changing code, and makes each artifact immutable and records the commit it was built from. |
+| F024 | ok | none | The constant-work article describes the same work whatever the load or rate of change, a full configuration reprocessed every few seconds, no slowdown under stress, self-healing on the next cycle, and wasted work as the price. |
+| F025 | ok | none | The shuffle-sharding article gives two of eight workers per customer and 28 shards, a poison request or flood confined to one shard, fault-tolerant clients that retry keep service running, and enough Route 53 shards that every domain can have its own. |
 
-counts: ok 37, weak 2, wrong 0, unread 0
+counts: ok 43, weak 2, wrong 0, unread 0

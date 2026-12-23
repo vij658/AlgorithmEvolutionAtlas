@@ -1,4 +1,4 @@
-<!-- V5 · 2026-12-22 00:00 CST -->
+<!-- V6 · 2026-12-22 18:08 CST -->
 # B-multi-az-service · Service across zones
 
 Layer 6 · level 5 · lenses: rel · keep or derive: KEEP
@@ -41,4 +41,4 @@ DR-008: two independent zones at 0.999 each give 100 × (1 − 0.001²) = 99.999
 
 ## Referee
 
-Q05Q06Availability checks the series and parallel arithmetic used above.
+BkMultiAzService enumerates every state, shared causes included; Q05Q06Availability checks the sums.

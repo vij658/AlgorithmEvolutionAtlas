@@ -1,4 +1,4 @@
-<!-- V4 · 2026-12-22 00:07 CST -->
+<!-- V5 · 2026-12-22 18:14 CST -->
 # B-recovery-objectives · Recovery time and recovery point
 
 Layer 6 · level 1 · lenses: rel · keep or derive: KEEP
@@ -41,4 +41,4 @@ DR-009: downtime a year at 99.95 percent = (1 − 0.9995) × 365 × 24 × 60 = 2
 
 ## Referee
 
-Q05Q06Availability checks the availability arithmetic that gives the downtime allowance. D01Failures weights every failure pattern of small fleets exactly and simulates a fleet of 1000, to show that some machine failing is the normal case (D01).
+BkRecoveryObjectives: 99.99 percent allows 52.56 minutes (the page rounds to 52.6); one 25,000 s restore breaks 99.95 percent and fits 99.9 once; a copy every four hours breaks a one-hour recovery point at 3 loss times in 4; in an invented four-step recovery the chain totals 27,100 s, not the restore's 25,000. Q05Q06Availability checks the availability arithmetic that gives the downtime allowance. D01Failures weights every failure pattern of small fleets exactly and simulates a fleet of 1000, to show that some machine failing is the normal case (D01).

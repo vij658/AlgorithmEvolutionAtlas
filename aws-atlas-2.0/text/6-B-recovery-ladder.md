@@ -1,4 +1,4 @@
-<!-- V5 · 2026-12-22 00:07 CST -->
+<!-- V6 · 2026-12-22 18:14 CST -->
 # B-recovery-ladder · The recovery ladder
 
 Layer 6 · level 6 · lenses: rel, cost · keep or derive: KEEP
@@ -44,4 +44,4 @@ More drills: DR-096.
 
 ## Referee
 
-none: cited. The page rests on B-recovery-objectives and B-backup-restore, whose sums follow Q05 and Q01.
+BkRecoveryLadder checks the pick over 45 target pairs: 30 minutes rules out rung 1; a standby needing 6 minutes misses 5.

@@ -1,0 +1,14 @@
+# V1 · 2026-12-23 00:43 CST
+# These tables grow by whole rows. When two branches both add rows, keep both sets; the check finds any duplicate id.
+# The tool command merge (seat INT) also merges them row by row, by id.
+data/blocks.csv merge=union
+data/placements.csv merge=union
+data/problems.csv merge=union
+data/drills.csv merge=union
+data/designs.csv merge=union
+data/facts.csv merge=union
+data/sources.csv merge=union
+data/landscape.csv merge=union
+data/radar.csv merge=union
+referee/INDEX.csv merge=union
+referee/INDEX-blocks.csv merge=union

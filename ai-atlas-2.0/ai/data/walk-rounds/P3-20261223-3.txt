@@ -1,0 +1,12 @@
+# V1 · 2026-12-23 16:16 CST
+# P3 round 3: the layer 3 design and its drills.
+PLACE DS-P3-001 | B-train-val-test,B-mlp,B-activation-functions,B-softmax,B-cross-entropy,B-initialisation,B-batch-norm,B-dropout,B-backprop,B-minibatch-sgd,B-adam,B-learning-rate-schedule,B-gradient-clipping,B-early-stopping,B-hyperparameter-search
+PLACE DR-P3-044 | B-backprop
+PLACE DR-P3-045 | B-minibatch-sgd
+PLACE DR-P3-046 | B-adam
+PLACE DR-P3-047 | B-initialisation
+PLACE DR-P3-048 | B-dropout
+PLACE DR-P3-049 | B-hyperparameter-search
+PLACE DR-P3-050 | B-batch-norm
+PLACE DR-P3-051 | B-cross-entropy
+PLACE DR-P3-052 | B-kernel-trick

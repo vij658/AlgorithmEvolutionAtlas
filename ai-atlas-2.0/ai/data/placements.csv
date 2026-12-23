@@ -1,4 +1,4 @@
-# V15 · 2026-12-23 16:15 CST
+# V16 · 2026-12-23 16:16 CST
 problem_id,block_id
 PR-A0-001,B-activation-functions
 PR-A0-001,B-linear-layer
@@ -428,3 +428,27 @@ DR-P3-040,B-kernel-trick
 DR-P3-041,B-kernel-trick
 DR-P3-042,B-kernel-trick
 DR-P3-043,B-kernel-trick
+DS-P3-001,B-train-val-test
+DS-P3-001,B-mlp
+DS-P3-001,B-activation-functions
+DS-P3-001,B-softmax
+DS-P3-001,B-cross-entropy
+DS-P3-001,B-initialisation
+DS-P3-001,B-batch-norm
+DS-P3-001,B-dropout
+DS-P3-001,B-backprop
+DS-P3-001,B-minibatch-sgd
+DS-P3-001,B-adam
+DS-P3-001,B-learning-rate-schedule
+DS-P3-001,B-gradient-clipping
+DS-P3-001,B-early-stopping
+DS-P3-001,B-hyperparameter-search
+DR-P3-044,B-backprop
+DR-P3-045,B-minibatch-sgd
+DR-P3-046,B-adam
+DR-P3-047,B-initialisation
+DR-P3-048,B-dropout
+DR-P3-049,B-hyperparameter-search
+DR-P3-050,B-batch-norm
+DR-P3-051,B-cross-entropy
+DR-P3-052,B-kernel-trick

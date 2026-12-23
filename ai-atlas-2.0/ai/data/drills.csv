@@ -1,4 +1,4 @@
-# V21 · 2026-12-23 16:16 CST
+# V22 · 2026-12-23 16:18 CST
 drill_id,title,givens,expr,answer,unit,tolerance,about,note
 DR-A0-001,Parameters of a linear layer from 784 inputs to 10 outputs,n=784;m=10,n*m+m,7850,parameters,0,B-linear-layer,seed row
 DR-A0-002,Multiply-adds of a 64 by 128 times 128 by 32 product,m=64;n=128;p=32,m*n*p,262144,multiply-adds,0,A-matmul-cost,seed row
@@ -382,3 +382,12 @@ DR-L4a-005,Numbers left of a 224 map after 2 by 2 pooling at step 2,n=224;k=2;s=
 DR-L4a-006,Fraction of the numbers kept by that pooling,n=224;k=2;s=2,(floor((n-k)/s)+1)**2/(n*n),0.25,fraction,1e-12,B-pooling,
 DR-L4a-007,Rounds until the two ends of a chain of 10 nodes see each other,n=10,n-1,9,rounds,0,B-message-passing,News crosses one edge per round.
 DR-L4a-008,Message additions in one round over 10 edges of 16 numbers,e=10;d=16,2*e*d,320,additions,0,B-message-passing,Each undirected edge carries a vector both ways.
+DR-L4a-009,Side seen by three stacked 3 by 3 layers at step 1,k=3;l=3,1+l*(k-1),7,places,0,B-receptive-field,
+DR-L4a-010,Weights per channel pair of three 3 by 3 layers,k=3;l=3,l*k*k,27,weights,0,B-receptive-field,
+DR-L4a-011,Weights per channel pair of one kernel that sees the same window,k=3;l=3,(1+l*(k-1))**2,49,weights,0,B-receptive-field,One 7 by 7 kernel.
+DR-L4a-012,Side seen by convolution 3 and pooling 2 at step 2 then two more,a=3;p=2,1+(a-1)+(p-1)*1+(a-1)*2+(a-1)*2,12,places,0,B-receptive-field,After the pooling neighbouring units sit 2 places apart.
+DR-L4a-013,Kept knobs of convolutions 3 to 64 then 64 to 64 channels,k=3;a=3;c=64,(k*k*a+1)*c+(k*k*c+1)*c,38720,parameters,0,B-transfer-learning,Both of side 3.
+DR-L4a-014,Knobs of a new head from 64 numbers to 10 classes,c=64;m=10,c*m+m,650,parameters,0,B-transfer-learning,
+DR-L4a-015,Share of the knobs that training only the head moves,f=38720;h=650,h/(f+h),0.01651003302006604,fraction,1e-12,B-transfer-learning,
+DR-L4a-016,Rows from 1000 pictures with shifts up to 1 and a mirror,n=1000;m=1,n*(2*m+1)**2*2,18000,rows,0,B-data-augmentation,
+DR-L4a-017,Rows from the same pictures with shifts only,n=1000;m=1,n*(2*m+1)**2,9000,rows,0,B-data-augmentation,For digits a mirror can change the label.

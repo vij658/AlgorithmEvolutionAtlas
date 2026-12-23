@@ -1,4 +1,4 @@
-# V1 · 2026-12-23 00:18 CST
+# V5 · 2026-12-23 15:01 CST
 drill_id,title,givens,expr,answer,unit,tolerance,about,note
 DR-A0-001,Parameters of a linear layer from 784 inputs to 10 outputs,n=784;m=10,n*m+m,7850,parameters,0,B-linear-layer,seed row
 DR-A0-002,Multiply-adds of a 64 by 128 times 128 by 32 product,m=64;n=128;p=32,m*n*p,262144,multiply-adds,0,A-matmul-cost,seed row
@@ -12,3 +12,37 @@ DR-A0-009,Entropy of a fair six-sided die,n=6,log2(n),2.584962500721156,bits,1e-
 DR-A0-010,Cross-entropy when the true class gets probability one quarter,p=0.25,-ln(p),1.3862943611198906,nats,1e-9,B-cross-entropy,seed row
 DR-A0-011,What weight decay alone leaves after 1000 steps,eta=0.1;lam=0.01;n=1000,(1-eta*lam)**n,0.36769542477096373,factor,1e-9,B-weight-decay,seed row
 DR-A0-012,Precision when 8 of 10 flagged items are right,tp=8;fp=2,tp/(tp+fp),0.8,fraction,1e-12,B-evaluation-metrics,seed row
+DR-L1-001,What the guess line y = x + 1 says at x = 4,w=1;b=1;x=4,w*x+b,5,predicted value,1e-12,B-linear-model,"The layer example: the true value at x = 4 is 6, so this guess misses by 1."
+DR-L1-002,A weighted sum of two inputs plus a shift,w1=2;w2=-1;b=3;x1=4;x2=5,w1*x1+w2*x2+b,6,predicted value,1e-12,B-linear-model,"Two weights 2 and -1, shift 3, inputs 4 and 5."
+DR-L1-003,Distance left after a step of 0.1 on curvature 8,c=8;eta=0.1,abs(1-eta*c),0.2,times the old distance,1e-9,B-curvature,Under 1: the distance to the bottom shrinks.
+DR-L1-004,Distance left after a step of 0.3 on curvature 8,c=8;eta=0.3,abs(1-eta*c),1.4,times the old distance,1e-9,B-curvature,Over 1: every step lands farther from the bottom than before.
+DR-L1-005,"Measured slope of x cubed at 1, nudge 0.001",x=1;h=0.001,((x+h)*(x+h)*(x+h)-(x-h)*(x-h)*(x-h))/(2*h),3.0000009999997523,slope,1e-12,B-finite-differences,"The true slope is 3. The error is h squared, one millionth."
+DR-L1-006,"Measured slope of x cubed at 1, nudge 1e-13",x=1;h=1e-13,((x+h)*(x+h)*(x+h)-(x-h)*(x-h)*(x-h))/(2*h),2.9992675010248604,slope,1e-12,B-finite-differences,"A nudge this small leaves few correct digits in the difference, so rounding dominates."
+DR-L1-007,"Measured slope of x cubed at 1, nudge 1e-17",x=1;h=1e-17,((x+h)*(x+h)*(x+h)-(x-h)*(x-h)*(x-h))/(2*h),0,slope,1e-12,B-finite-differences,"x + h rounds back to x, so nothing is measured."
+DR-L1-008,The nudge: cube root of the double gap at 1,u=2.220446049250313e-16,exp(ln(u)/3),6.055454452393348e-06,step size,1e-9,B-finite-differences,u is the gap between 1 and the next double (2 to the power -52).
+DR-L1-009,Where one step of 0.1 from x = 0 lands,x=0;eta=0.1,x-eta*8*(x-3),2.4,x,1e-9,B-gradient-descent,On f(x) = 4 (x - 3) squared the slope at x is 8 (x - 3).
+DR-L1-010,Distance to the bottom after ten steps of 0.1,d=3;c=8;eta=0.1;n=10,d*abs(1-eta*c)**n,3.0719999999999936e-07,distance,1e-9,B-gradient-descent,"Curvature 8, start 3 away: each step keeps 0.2 of the distance."
+DR-L1-011,Distance to the bottom after ten steps of 0.3,d=3;c=8;eta=0.3;n=10,d*abs(1-eta*c)**n,86.77639649279995,distance,1e-9,B-gradient-descent,Each step multiplies the distance by 1.4: the walk runs away.
+DR-L1-012,Mean squared error of the guess y = x + 1,w=1;b=1,((w*1+b-2)**2+(w*2+b-3)**2+(w*3+b-5)**2+(w*4+b-6)**2)/4,0.5,squared error,1e-12,B-mean-squared-error,"Misses of 0, 0, 1 and 1 on the four points."
+DR-L1-013,The same guess with one target mistyped as 16,w=1;b=1,((w*1+b-2)**2+(w*2+b-3)**2+(w*3+b-5)**2+(w*4+b-16)**2)/4,30.5,squared error,1e-12,B-mean-squared-error,The last target 6 typed as 16.
+DR-L1-014,Share of that error made by the one bad point,w=1;b=1,(w*4+b-16)**2/((w*1+b-2)**2+(w*2+b-3)**2+(w*3+b-5)**2+(w*4+b-16)**2),0.9918032786885246,fraction,1e-12,B-mean-squared-error,121 of the 122 squared units come from the mistyped point.
+DR-L1-015,"Error of always answering 4, the mean",c=4,((c-2)**2+(c-3)**2+(c-5)**2+(c-6)**2)/4,2.5,squared error,1e-12,B-best-constant,"The targets are 2, 3, 5 and 6; this is their variance."
+DR-L1-016,Error of always answering 5 instead,c=5,((c-2)**2+(c-3)**2+(c-5)**2+(c-6)**2)/4,3.5,squared error,1e-12,B-best-constant,The variance 2.5 plus (5 - 4) squared.
+DR-L1-017,Mean absolute error of answering the median 1,c=1,(abs(c-1)+abs(c-1)+abs(c-1)+abs(c-9))/4,2,absolute error,1e-12,B-best-constant,"The numbers are 1, 1, 1 and 9."
+DR-L1-018,Mean absolute error of answering the mean 3,c=3,(abs(c-1)+abs(c-1)+abs(c-1)+abs(c-9))/4,3,absolute error,1e-12,B-best-constant,Worse than the median: the mean is best only for squared error.
+DR-L1-019,"Slope of the error in w at w = 0, b = 0",w=0;b=0,2*((w*1+b-2)*1+(w*2+b-3)*2+(w*3+b-5)*3+(w*4+b-6)*4)/4,-23.5,slope,1e-12,B-squared-error-gradient,Negative: raising w lowers the error.
+DR-L1-020,"Slope of the error in b at w = 0, b = 0",w=0;b=0,2*((w*1+b-2)+(w*2+b-3)+(w*3+b-5)+(w*4+b-6))/4,-8,slope,1e-12,B-squared-error-gradient,Negative: raising b lowers the error.
+DR-L1-021,"Slope of the error in w at w = 1, b = 1",w=1;b=1,2*((w*1+b-2)*1+(w*2+b-3)*2+(w*3+b-5)*3+(w*4+b-6)*4)/4,-3.5,slope,1e-12,B-squared-error-gradient,"A better guess, so a flatter spot."
+DR-L1-022,"Slope of the error in b at w = 1, b = 1",w=1;b=1,2*((w*1+b-2)+(w*2+b-3)+(w*3+b-5)+(w*4+b-6))/4,-1,slope,1e-12,B-squared-error-gradient,"Misses 0, 0, -1, -1; twice their average."
+DR-L1-023,Slope of the best line through the four points,mx=2.5;my=4,((1-mx)*(2-my)+(2-mx)*(3-my)+(3-mx)*(5-my)+(4-mx)*(6-my))/((1-mx)**2+(2-mx)**2+(3-mx)**2+(4-mx)**2),1.4,slope,1e-12,B-closed-form-line,Average x is 2.5 and average y is 4.
+DR-L1-024,Shift of the best line,mx=2.5;my=4;w=1.4,my-w*mx,0.5,shift,1e-12,B-closed-form-line,The best line passes through the point of the two averages.
+DR-L1-025,Mean squared error of the best line,w=1.4;b=0.5,((w*1+b-2)**2+(w*2+b-3)**2+(w*3+b-5)**2+(w*4+b-6)**2)/4,0.05,squared error,1e-9,B-closed-form-line,No line does better on these points.
+DR-L1-026,"Error before the first step, w = 0 and b = 0",w=0;b=0,((w*1+b-2)**2+(w*2+b-3)**2+(w*3+b-5)**2+(w*4+b-6)**2)/4,18.5,squared error,1e-12,B-training-loop,Every prediction is 0.
+DR-L1-027,Weight after one step of 0.05 from zero,w=0;b=0;eta=0.05,w-eta*2*((w*1+b-2)*1+(w*2+b-3)*2+(w*3+b-5)*3+(w*4+b-6)*4)/4,1.175,weight,1e-12,B-training-loop,The old weight minus eta times its slope.
+DR-L1-028,Shift after one step of 0.05 from zero,w=0;b=0;eta=0.05,b-eta*2*((w*1+b-2)+(w*2+b-3)+(w*3+b-5)+(w*4+b-6))/4,0.4,shift,1e-12,B-training-loop,The old shift minus eta times its slope.
+DR-L1-029,Error after one step of 0.05,w=1.175;b=0.4,((w*1+b-2)**2+(w*2+b-3)**2+(w*3+b-5)**2+(w*4+b-6)**2)/4,0.5521875,squared error,1e-9,B-training-loop,One step takes the error from 18.5 to about 0.55.
+DR-L1-030,Weight after the second step,w=1.175;b=0.4;eta=0.05,w-eta*2*((w*1+b-2)*1+(w*2+b-3)*2+(w*3+b-5)*3+(w*4+b-6)*4)/4,1.36875,weight,1e-12,B-training-loop,"The same step, starting from the knobs of round 1."
+DR-L1-031,Shift after the second step,w=1.175;b=0.4;eta=0.05,b-eta*2*((w*1+b-2)+(w*2+b-3)+(w*3+b-5)+(w*4+b-6))/4,0.46625,shift,1e-12,B-training-loop,"The same step, starting from the knobs of round 1."
+DR-L1-032,Error after two steps of 0.05,w=1.36875;b=0.46625,((w*1+b-2)**2+(w*2+b-3)**2+(w*3+b-5)**2+(w*4+b-6)**2)/4,0.06373671875,squared error,1e-9,B-training-loop,Two steps bring the error close to the best possible 0.05.
+DR-L1-033,Largest step that still converges on these points,a=15;d=2;c=5,4/(a+d+sqrt((a-d)**2+4*c**2)),0.11975610662865495,step size,1e-9,B-training-loop,"Two over the sharpest curvature of the error; its second derivatives are a=15, d=2, c=5."
+DR-L1-034,Error after one step of 0.13 from zero,w=3.055;b=1.04,((w*1+b-2)**2+(w*2+b-3)**2+(w*3+b-5)**2+(w*4+b-6)**2)/4,25.3527875,squared error,1e-9,B-training-loop,Above the step limit: the error has gone up from 18.5.

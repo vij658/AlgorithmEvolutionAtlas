@@ -1,4 +1,4 @@
-<!-- V15 · 2026-12-23 14:39 CST -->
+<!-- V23 · 2026-12-23 15:03 CST -->
 # ORDERS: the board of the AI track
 
 Only the integrator (seat INT) changes this file. A0 (the skeleton) is done. A seat is free when its status is `open`, every key in its needs is `done`, and it has no branch `duet-ai-<KEY>-*` on GitHub. The table is in order of priority: the Director starts free seats from the top.
@@ -21,8 +21,8 @@ RELEASE: 0
 | S2 | sources, Facts and origin stories, layers 6 to 10 | A0 | `data/sources.csv` `data/facts.csv` | done |
 | M1 | the curriculum map and the PREP list | S1 | `data/courses.csv` `PREP_*.md` | done |
 | E1 | the reading edition builder | A0 | `tools/aibuild*` `build/*` | done |
-| L1 | blocks of layer 1: One number to predict | X1 X2 X3 | `text/1-*.md` `code/atlas/*.java` `data/walk-rounds/L1-*` `data/blocks.csv` `data/placements.csv` `data/drills.csv` | running |
-| L2a | blocks of layer 2, lane a: Many features and many examples | X1 X2 X3 L1 | `text/2-*.md` `code/atlas/*.java` `data/walk-rounds/L2a-*` `data/blocks.csv` `data/placements.csv` `data/drills.csv` | open |
+| L1 | blocks of layer 1: One number to predict | X1 X2 X3 | `text/1-*.md` `code/atlas/*.java` `data/walk-rounds/L1-*` `data/blocks.csv` `data/placements.csv` `data/drills.csv` | done |
+| L2a | blocks of layer 2, lane a: Many features and many examples | X1 X2 X3 L1 | `text/2-*.md` `code/atlas/*.java` `data/walk-rounds/L2a-*` `data/blocks.csv` `data/placements.csv` `data/drills.csv` | running |
 | L2b | blocks of layer 2, lane b: Many features and many examples | X1 X2 X3 L1 | `text/2-*.md` `code/atlas/*.java` `data/walk-rounds/L2b-*` `data/blocks.csv` `data/placements.csv` `data/drills.csv` | open |
 | R1 | block referees of layer 1 | L1 | `referee/Bk*.java` `referee/INDEX-blocks.csv` `text/1-B-*.md` | open |
 | P1 | problems of layer 1: One number to predict | L1 | `data/problems.csv` `data/drills.csv` `data/designs.csv` `data/placements.csv` `data/walk-rounds/P1-*` `text/problem-*.md` `text/design-*.md` | open |
@@ -39,10 +39,10 @@ RELEASE: 0
 | P3 | problems of layer 3: Bending the line | L3a L3b L3c | `data/problems.csv` `data/drills.csv` `data/designs.csv` `data/placements.csv` `data/walk-rounds/P3-*` `text/problem-*.md` `text/design-*.md` | open |
 | RD1 | newcomer reader, layers 1 to 3 and the axiom pages | L1 L2a L2b L3a L3b L3c | `duet/verify/RD1-*` | open |
 | A1 | number audit, layers 1 to 3 and the axiom pages | R1 R2a R2b R3a R3b R3c | `duet/verify/A1-*` | open |
-| V1 | second reader of Facts | S1 S2 | `duet/verify/V1-*` | open |
-| V2 | second reader of Facts | S1 S2 | `duet/verify/V2-*` | open |
-| V5 | second reader of Facts | S1 S2 | `duet/verify/V5-*` | open |
-| V6 | second reader of story lines | S1 S2 | `duet/verify/V6-*` | open |
+| V1 | second reader of Facts | S1 S2 | `duet/verify/V1-*` | done |
+| V2 | second reader of Facts | S1 S2 | `duet/verify/V2-*` | done |
+| V5 | second reader of Facts | S1 S2 | `duet/verify/V5-*` | done |
+| V6 | second reader of story lines | S1 S2 | `duet/verify/V6-*` | done |
 | L4a | blocks of layer 4, lane a: Structure in data | X1 X2 X3 L2a L3b | `text/4-*.md` `code/atlas/*.java` `data/walk-rounds/L4a-*` `data/blocks.csv` `data/placements.csv` `data/drills.csv` | open |
 | L4b | blocks of layer 4, lane b: Structure in data | X1 X2 X3 L1 L2a L2b L3b | `text/4-*.md` `code/atlas/*.java` `data/walk-rounds/L4b-*` `data/blocks.csv` `data/placements.csv` `data/drills.csv` | open |
 | R4a | block referees of layer 4, lane a | L4a | `referee/Bk*.java` `referee/INDEX-blocks.csv` `text/4-B-*.md` | open |
@@ -53,8 +53,8 @@ RELEASE: 0
 | R5a | block referees of layer 5, lane a | L5a | `referee/Bk*.java` `referee/INDEX-blocks.csv` `text/5-B-*.md` | open |
 | R5b | block referees of layer 5, lane b | L5b | `referee/Bk*.java` `referee/INDEX-blocks.csv` `text/5-B-*.md` | open |
 | P5 | problems of layer 5: Uncertainty | L5a L5b | `data/problems.csv` `data/drills.csv` `data/designs.csv` `data/placements.csv` `data/walk-rounds/P5-*` `text/problem-*.md` `text/design-*.md` | open |
-| V3 | second reader of Facts | S1 S2 | `duet/verify/V3-*` | open |
-| V4 | second reader of Facts | S1 S2 | `duet/verify/V4-*` | open |
+| V3 | second reader of Facts | S1 S2 | `duet/verify/V3-*` | done |
+| V4 | second reader of Facts | S1 S2 | `duet/verify/V4-*` | done |
 | L6a | blocks of layer 6, lane a: Deciding | X1 X2 X3 L5a L5b | `text/6-*.md` `code/atlas/*.java` `data/walk-rounds/L6a-*` `data/blocks.csv` `data/placements.csv` `data/drills.csv` | open |
 | L6b | blocks of layer 6, lane b: Deciding | X1 X2 X3 L1 L2a L2b L3b L5a | `text/6-*.md` `code/atlas/*.java` `data/walk-rounds/L6b-*` `data/blocks.csv` `data/placements.csv` `data/drills.csv` | open |
 | R6a | block referees of layer 6, lane a | L6a | `referee/Bk*.java` `referee/INDEX-blocks.csv` `text/6-B-*.md` | open |

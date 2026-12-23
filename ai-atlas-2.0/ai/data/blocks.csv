@@ -1,13 +1,13 @@
-# V3 · 2026-12-23 14:10 CST
+# V5 · 2026-12-23 15:01 CST
 block_id,name,layer,lane,needs,shelf,keep,note
 B-linear-model,A line with knobs,1,1,A-dot-product,torch.nn.Linear with one output,KEEP,A guess cannot get better. A model is a formula whose numbers can be turned; the simplest is a weighted sum plus a shift.
 B-mean-squared-error,Mean squared error,1,1,B-linear-model|A-expectation-linear,torch.nn.MSELoss,KEEP,Turning knobs needs one number that says how wrong the model is over all the examples.
 B-best-constant,The mean is the best constant,1,1,B-mean-squared-error|A-expectation-linear,numpy.mean,DERIVE,"A model must beat the simplest answer. Under squared error that answer is the mean, and what is left over is the variance."
 B-finite-differences,Slope by finite differences,1,1,A-gradient|A-float-precision,torch.autograd.gradcheck,DERIVE,"A slope derived by hand can be wrong. Nudge the input and measure the change, until rounding takes over."
-B-squared-error-gradient,Gradient of squared error,1,1,B-mean-squared-error|A-chain-rule|A-gradient,numpy dot products,DERIVE,Which way should each knob turn? Differentiate the error with the chain rule.
+B-squared-error-gradient,Gradient of squared error,1,1,B-mean-squared-error|A-chain-rule|A-gradient,numpy.dot,DERIVE,Which way should each knob turn? Differentiate the error with the chain rule.
 B-curvature,Curvature sets the step,1,1,A-gradient,torch.autograd.functional.hessian,KEEP,A slope says which way to go but not how far. The second derivative says how fast the slope itself changes.
 B-gradient-descent,Gradient descent,1,1,A-gradient|B-curvature,torch.optim.SGD,KEEP,Step against the slope again and again. Too large a step makes the error grow without limit.
-B-closed-form-line,Best line in closed form,1,1,B-mean-squared-error|A-gradient|B-best-constant,numpy.polyfit,DERIVE,For a line the best knobs can be solved at once by setting the gradient to zero; the check for every iterative fit.
+B-closed-form-line,Best line in closed form,1,1,B-mean-squared-error|A-gradient|B-best-constant,numpy.polynomial.Polynomial.fit or numpy.polyfit,DERIVE,For a line the best knobs can be solved at once by setting the gradient to zero; the check for every iterative fit.
 B-training-loop,The training loop,1,1,B-gradient-descent|B-squared-error-gradient,"a PyTorch loop of zero_grad, backward and step",DERIVE,"Predict, score, differentiate, step, stop: the moves that every later model repeats."
 B-linear-layer,The linear layer,2,2a,B-linear-model|A-matrix-as-map|A-matmul-cost,torch.nn.Linear,KEEP,Many inputs and many outputs: one weighted sum per output is one matrix and one shift.
 B-vectorised-batch,A batch as one matrix,2,2a,B-linear-layer|A-matmul-cost|A-data-movement,torch matrix multiply on a batch,DERIVE,A loop over examples wastes the machine. Stack them as rows and the loop becomes one matrix product.

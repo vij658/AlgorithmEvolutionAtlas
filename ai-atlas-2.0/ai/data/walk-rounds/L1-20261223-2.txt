@@ -1,0 +1,11 @@
+# V1 · 2026-12-23 14:54 CST
+PLACE DR-L1-009 | B-gradient-descent
+PLACE DR-L1-010 | B-gradient-descent
+PLACE DR-L1-011 | B-gradient-descent
+PLACE DR-L1-012 | B-mean-squared-error
+PLACE DR-L1-013 | B-mean-squared-error
+PLACE DR-L1-014 | B-mean-squared-error
+PLACE DR-L1-015 | B-best-constant
+PLACE DR-L1-016 | B-best-constant
+PLACE DR-L1-017 | B-best-constant
+PLACE DR-L1-018 | B-best-constant

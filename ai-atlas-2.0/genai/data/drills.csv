@@ -1,4 +1,4 @@
-# V4 · 2026-12-23 14:56 CST
+# V5 · 2026-12-23 14:59 CST
 drill_id,title,givens,expr,answer,unit,tolerance,about,note
 DR-A0-001,Memory for a set of weights,params=7000000000;bytes=2,params*bytes,14000000000,bytes,1e-9,A-bytes-from-bits,seed
 DR-A0-002,Requests in flight,rate=20;seconds=3,rate*seconds,60,requests,1e-9,A-littles-law,seed
@@ -14,3 +14,17 @@ DR-L1a-005,Length of new text after replaying merges,bytes=10;lo=2;low=2;spacelo
 DR-L1a-006,First reserved id,bytes=256;merges=4,bytes+merges,260,id,1e-9,B-special-tokens,one past the last merged id
 DR-L1a-007,Numbers in a small embedding table,vocab=261;width=3,vocab*width,783,numbers,1e-9,B-token-embedding,one row per id
 DR-L1a-008,Tokens cut by a window,tokens=8;window=4,tokens-window,4,ids,1e-9,B-context-window,newest four are kept
+DR-L1b-001,Share of h after t,pairs=2;total=4,pairs/total,0.5,share,1e-9,B-bigram-model,pair count over row total
+DR-L1b-002,Possible histories of four tokens,v=11,v**4,14641,histories,1e-9,B-ngram-model,vocabulary to the power of the history length
+DR-L1b-003,Add one for a token never seen,count=0;total=4;k=1;v=11,(count+k)/(total+k*v),0.06666666666666667,share,1e-9,B-add-k-smoothing,row total grows by k times v
+DR-L1b-004,Loss over three places,a=0.5;b=0.25;c=0.125,-(ln(a)+ln(b)+ln(c))/3,1.3862943611198906,nats,1e-9,B-next-token-loss,mean of minus log
+DR-L1b-005,Perplexity from the loss,loss=1.3862943611198906,exp(loss),4.0,choices,1e-9,B-perplexity,exponential of the loss
+DR-L1b-006,Parameters of a small network,v=261;d=3;c=2;h=4,v*d+h*c*d+h+v*h+v,2116,numbers,1e-9,B-neural-language-model,table plus two layers
+DR-L1b-007,Loss when all tokens are equal,v=261,ln(v),5.564520407322694,nats,1e-9,B-neural-language-model,uniform guess
+DR-L1b-008,Probability of a four step loop,ab=0.6;ba=0.7,ab*ba*ab*ba,0.1764,probability,1e-9,B-greedy-decoding,product of the chosen chances
+DR-L1b-009,Top chance at temperature one half,a=0.5;b=0.3;c=0.2,a*a/(a*a+b*b+c*c),0.6578947368421053,probability,1e-9,B-temperature-sampling,squares rescaled
+DR-L1b-010,Chance of a tail token in twenty draws,head=0.9;draws=20,1-head**draws,0.8784233454094307,probability,1e-9,B-top-k-sampling,complement of never
+DR-L1b-011,Set size for a flat distribution,mass=0.9;each=0.05,ceil(mass/each-0.000000001),18,tokens,1e-9,B-top-p-sampling,equal shares
+DR-L1b-012,Probability of the greedy text,first=0.6;second=0.55,first*second,0.33,probability,1e-9,B-beam-search,two steps
+DR-L1b-013,Probability of the beam text,first=0.4;second=0.9,first*second,0.36000000000000004,probability,1e-9,B-beam-search,two steps
+DR-L1b-014,Top two share at temperature two,a=0.5;b=0.3;c=0.2,(sqrt(a)+sqrt(b))/(sqrt(a)+sqrt(b)+sqrt(c)),0.7372489339040399,share,1e-9,B-top-p-sampling,square roots rescaled

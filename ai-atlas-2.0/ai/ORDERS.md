@@ -1,4 +1,4 @@
-<!-- V15 · 2026-12-23 14:39 CST -->
+<!-- V16 · 2026-12-23 15:01 CST -->
 # ORDERS: the board of the AI track
 
 Only the integrator (seat INT) changes this file. A0 (the skeleton) is done. A seat is free when its status is `open`, every key in its needs is `done`, and it has no branch `duet-ai-<KEY>-*` on GitHub. The table is in order of priority: the Director starts free seats from the top.
@@ -41,7 +41,7 @@ RELEASE: 0
 | A1 | number audit, layers 1 to 3 and the axiom pages | R1 R2a R2b R3a R3b R3c | `duet/verify/A1-*` | open |
 | V1 | second reader of Facts | S1 S2 | `duet/verify/V1-*` | open |
 | V2 | second reader of Facts | S1 S2 | `duet/verify/V2-*` | open |
-| V5 | second reader of Facts | S1 S2 | `duet/verify/V5-*` | open |
+| V5 | second reader of Facts | S1 S2 | `duet/verify/V5-*` | done |
 | V6 | second reader of story lines | S1 S2 | `duet/verify/V6-*` | open |
 | L4a | blocks of layer 4, lane a: Structure in data | X1 X2 X3 L2a L3b | `text/4-*.md` `code/atlas/*.java` `data/walk-rounds/L4a-*` `data/blocks.csv` `data/placements.csv` `data/drills.csv` | open |
 | L4b | blocks of layer 4, lane b: Structure in data | X1 X2 X3 L1 L2a L2b L3b | `text/4-*.md` `code/atlas/*.java` `data/walk-rounds/L4b-*` `data/blocks.csv` `data/placements.csv` `data/drills.csv` | open |

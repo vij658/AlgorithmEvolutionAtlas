@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:19 CST -->
+<!-- V2 · 2026-12-23 15:42 CST -->
 # B-feature-scaling · Put features on one scale
 
 Layer 2 · level 3 · keep or derive: DERIVE
@@ -132,4 +132,4 @@ NumPy: `numpy.mean` and `numpy.std`, taken column by column.
 
 ## Referee
 
-none: cited
+`BkFeatureScaling`: means and deviations against exact whole-number sums; scaled columns have mean 0 and variance 1; the loss's own second differences give every curvature of the Logic; the worked numbers, with real descent: a raw step of 0.00004 runs away, 90% left on centred data, one step of 0.5 lands; columns that move together keep their slant.

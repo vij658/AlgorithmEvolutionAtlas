@@ -1,4 +1,4 @@
-# V9 · 2026-12-23 15:38 CST
+# V13 · 2026-12-23 15:41 CST
 block_id,class,checks,status
 B-curvature,BkCurvature,55597,ok
 B-finite-differences,BkFiniteDifferences,13275,ok
@@ -12,3 +12,6 @@ B-training-loop,BkTrainingLoop,29631,ok
 B-train-val-test,BkTrainValTest,302935,ok
 B-linear-layer,BkLinearLayer,530724,ok
 B-bias-variance,BkBiasVariance,120007,ok
+B-feature-scaling,BkFeatureScaling,199058,ok
+B-cross-validation,BkCrossValidation,2412173,ok
+B-vectorised-batch,BkVectorisedBatch,536372,ok

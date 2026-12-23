@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 14:25 CST -->
+<!-- V2 · 2026-12-23 14:27 CST -->
 # RD2: a newcomer's read of the block pages of layers 4 and 5
 
 The reader knows ordinary arithmetic and web applications, has read the 24 axiom statements once and the Rule bullets of layers 1 to 3, and reads the 24 pages below in order. No page was changed. Quotes are at most 12 words.
@@ -11,8 +11,14 @@ text/4-B-consistent-hashing.md | small
 text/4-B-hot-key-split.md | small
 text/4-B-shard-map.md | small
 text/4-B-secondary-index.md | small
+text/4-B-fan-out-write.md | small
+text/4-B-fan-out-read.md | small
+text/4-B-scatter-gather.md | small
+text/4-B-unique-ids.md | small
+text/4-B-location-index.md | small
+text/5-B-queue.md | small
 
-not read yet: 18 pages, from text/4-B-fan-out-write.md on (this is a checkpoint)
+not read yet: 12 pages, from text/5-B-append-only-log.md on (this is a checkpoint)
 
 ## Issues
 
@@ -41,5 +47,27 @@ not read yet: 18 pages, from text/4-B-fan-out-write.md on (this is a checkpoint)
 | 4-B-secondary-index | TERM | Fact | "not available on global secondary indexes or on streams" | Global is explained only later, under On AWS, and streams are not explained at all. | Move the On AWS gloss of global and local before the Fact, and say that a stream here is the change feed of the Rule. |
 | 4-B-secondary-index | TERM | Story | "or ran scatter-gather queries that slowed as data grew" | Scatter-gather is a block three pages later; here it carries the reason the old way failed. | Add a clause: ask every store and wait for all of them, so the cost grows with the number of stores. |
 | 4-B-secondary-index | VAGUE | Rule | "it is usually updated from the base data's change feed" | Usually carries the claim that the index lags; the reader cannot tell when it does not lag. | Say when it is not: an index written in the same step as the base (a local index or a transaction) does not lag. |
+| 4-B-fan-out-write | VAGUE | Breaks when | "which at 100,000 a second takes 100 s to deliver" | The page never says that delivery runs at 100,000 list writes a second; the Rule spoke of 2,000,000 a second for the whole system, so the 100 s seems to come from nowhere. | Give the delivery rate as a given, for example the writes that one post's delivery job can make a second, before using it. |
+| 4-B-fan-out-write | LEAP | Rule | "choose by comparing posts × followers with reads × accounts followed" | The comparison counts one lookup per fan-out-write read, but the same bullet says a read also fetches the posts its list names, up to 50, so the two sides are not counted alike. | Say that both ways fetch the posts shown, so only the list writes and the 200 lookups differ, and that this is why the comparison leaves the post fetches out. |
+| 4-B-fan-out-write | TERM | Fact | "subscribed to an Amazon SNS topic" | Topic, queue, poll and subscribed belong to layer 5, which the reader has not reached; the Fact is about message fan-out, not about timeline lists, so it does not help here. | Say in a clause that a topic copies each message to every subscriber, which is fan-out on write, and that layer 5 explains topics and queues. |
+| 4-B-fan-out-write | VAGUE | Referee | "a hybrid gives the same feeds with no post over 999 writes" | The page gives no line between ordinary and huge accounts; a cut at 1,000 followers appears only in the Referee. | Put the cut in the Breaks when hybrid: accounts above 1,000 followers are merged at read time, the rest fanned out on write. |
+| 4-B-fan-out-read | CLASH | Story | "events of high-rate producers are fetched at read time" | The page before splits the hybrid by follower count (huge accounts merged at read time); this Story splits it by how often a producer posts. A newcomer sees two rules for one choice. | Say that the paper decides per producer by comparing its post rate with its readers' view rate, and that a huge following is one case of that. |
+| 4-B-fan-out-read | TERM | Fact | "with UnprocessedKeys to retry from" | UnprocessedKeys, ConsistentRead and primary key are API names; the page leans on the partial result to back the Rule's deadline, but the reader has to guess what they are. | Say it in plain words: the call can return only some items and lists the keys it skipped, so the caller must retry those. |
+| 4-B-fan-out-read | LEAP | Rule | "show what has arrived when it passes" | The page does not say how partial answers count against the 86.6 percent slow views; the reader cannot tell how many views come back partial. | State that with a deadline at the slow mark, about 86.6 percent of views come back partial, and how many accounts such a view usually lacks. |
+| 4-B-scatter-gather | TERM | Rule | "if a shard has not answered by its 95th percentile time" | Percentile is used here for the first time as a working term; layers 1 to 3 name it only in a pointer to CloudWatch, and the 5 percent extra load follows from it. | One clause: the 95th percentile is the time that 95 of 100 calls beat, so 5 in 100 calls get a second copy. |
+| 4-B-scatter-gather | MATCH | Referee | "cuts the searches slower than a call's 99th percentile from 39.5" | What the hedge gains, 39.5 down to 9.5 percent, is said only in the Referee; the Rule gives its cost and not its gain, so the reader cannot weigh it. | Add the gain to the hedge bullet or to In numbers: with a hedge, slow searches fall from 39.5 to 9.5 percent for 5 percent more load. |
+| 4-B-scatter-gather | TERM | Fact | "auction, where the request goes to a topic" | Distribution, auction, aggregator, topic and response queue arrive in one Fact; topic and queue are layer 5 words. | Keep the aggregator and drop the two modes, or say that the auction mode uses the pub-sub of layer 5. |
+| 4-B-scatter-gather | LEAP | The pressure | "A search over 50 shards has no single store that can answer" | Why no store can answer is not said; the reader has just seen secondary indexes answer a non-key question from one place. | Say that a word search matches documents on every shard, and an index by word would itself be spread by word, so each query still needs all of them. |
+| 4-B-unique-ids | VAGUE | Rule | "1,024 inserts (a millisecond of ids from 1,024 machines) touch 11 pages" | The page never says why the number of pages touched matters; the reader gets three figures and no cost for them. | Say that each page touched is a read and a write, often from disk, so 11 pages are cheap and 970 pages are about 90 times the work. |
+| 4-B-unique-ids | TERM | Rule | "122 (a version 4 UUID, F998) 64 times that" | UUID and version 4 are explained only in the Story, and F998 is not among the page's Fact rows. | Say before the figure that a version 4 UUID is a standard 128-bit random id with 6 bits fixed, and show F998 on the page. |
+| 4-B-unique-ids | TERM | Story | "many projects, Snowflake among them, had invented time-sortable ids" | Snowflake is the name of the Rule's own layout, but the page never says so; B-tree is also new here. | Name the Rule's layout as Snowflake's in the Rule, and say that a B-tree is the ordered index of B-record-store. |
+| 4-B-location-index | PICTURE | Picture | "A map cut into squares, each with a code like" | The Rule says rectangles, the six-character cell is twice as wide as tall, cells narrow toward the poles, and close cells can share no prefix; the picture shows even squares that always share their start. | Say rectangles that shrink toward the poles, and that neighbours usually but not always share the start of their code. |
+| 4-B-location-index | TERM | Rule | "a cell is only 4.9 cos(latitude) km wide" | The cosine is beyond the ordinary arithmetic the reader is assumed to have, and it decides the cell length near the poles. | Give two or three plain figures: 4.9 km at the equator, 3.5 km at 45 degrees, 2 km at about 66 degrees. |
+| 4-B-location-index | TERM | In numbers | "proposed: cell width = 40075 / 2^13 km" | The word proposed: is not explained and the line is not a drill, so the reader cannot tell whether it was checked. | Turn the line into a drill row or say what proposed means. |
+| 4-B-location-index | LEAP | Breaks when | "embeddings need a different index" | Dimensions beyond two and embeddings are new here, and the jump from a map to 10 dimensions has no example. | Add a clause: an embedding is a list of many numbers per item, used to find similar items, so the cell trick stops working. |
+| 5-B-queue | CLASH | Fact | "A FIFO queue gives exactly-once processing" | D07 says exactly once is only an effect of retries plus idempotency, and the Rule says every consumer must expect duplicates; this Fact seems to promise what the axiom denies. | Add that this exactly-once holds inside a time window and does not remove the need for an idempotent consumer, which comes three pages on. |
+| 5-B-queue | TERM | Fact | "before the SQS visibility timeout ends" | Visibility timeout, dead-letter queue, heartbeat, message group and in-flight arrive together; the reason a second consumer can take the same message rests on the first. | One clause: a received message is hidden for a set time and comes back if not deleted by then, which is how a slow consumer causes a repeat. |
+| 5-B-queue | LEAP | Rule | "the oldest has waited backlog ÷ arrival rate" | The new message's wait is tied to Q03, but the oldest's age has no reason given, and the reader cannot see why one divides by service and the other by arrivals. | Say that the backlog built up at the arrival rate, so the time it took to arrive is backlog ÷ arrival rate, and that is the oldest's age. |
+| 5-B-queue | TERM | In numbers | "proposed: backlog after the pressure's minute" | The word proposed: is not explained, and DR-020 then switches to a backlog of 3,600,000 and 2,000 workers that the page never set up. | Turn the line into a drill row, and say where DR-020's backlog comes from, for example an outage of 50 minutes at 1,200 a second. |
 
-counts: ok 0, small 6, big 0, issues 23
+counts: ok 0, small 12, big 0, issues 45

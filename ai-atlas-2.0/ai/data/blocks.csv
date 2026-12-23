@@ -1,4 +1,4 @@
-# V8 · 2026-12-23 15:30 CST
+# V9 · 2026-12-23 15:39 CST
 block_id,name,layer,lane,needs,shelf,keep,note
 B-linear-model,A line with knobs,1,1,A-dot-product,torch.nn.Linear with one output,KEEP,A guess cannot get better. A model is a formula whose numbers can be turned; the simplest is a weighted sum plus a shift.
 B-mean-squared-error,Mean squared error,1,1,B-linear-model|A-expectation-linear,torch.nn.MSELoss,KEEP,Turning knobs needs one number that says how wrong the model is over all the examples.
@@ -46,11 +46,11 @@ B-batch-norm,Batch normalisation,3,3b,B-backprop|B-feature-scaling|B-minibatch-s
 B-layer-norm,Layer normalisation,3,3b,B-batch-norm,torch.nn.LayerNorm,DERIVE,Batch statistics fail for tiny batches and for sequences. Normalise each example across its own features.
 B-residual-connection,Residual connections,3,3b,B-mlp|B-vanishing-gradient|A-chain-rule,x + layer(x) inside a torch Module,KEEP,"Very deep plain networks train worse, not better. Give the gradient a path that skips each layer."
 B-dropout,Dropout,3,3b,B-mlp|B-overfitting-regularisation|A-seeded-randomness|A-expectation-linear,torch.nn.Dropout,DERIVE,Units in a wide network lean on each other and memorise. Drop some at random while training.
-B-momentum,Momentum,3,3c,B-minibatch-sgd|B-curvature,torch.optim.SGD with momentum,DERIVE,In a narrow valley the plain step zig-zags. Keep a running average of the gradients.
+B-momentum,Momentum,3,3c,B-minibatch-sgd|B-curvature,torch.optim.SGD with its momentum argument,DERIVE,In a narrow valley the plain step zig-zags. Keep a running average of the gradients.
 B-adam,The Adam optimiser,3,3c,B-momentum,torch.optim.Adam,KEEP,One step size cannot suit weights whose gradients differ enormously. Scale each by its own recent size.
-B-learning-rate-schedule,Warmup and decay of the step,3,3c,B-minibatch-sgd,torch.optim.lr_scheduler,DERIVE,"Large steps explore but never settle and early steps can blow up. Start gently, then shrink the step."
+B-learning-rate-schedule,Warmup and decay of the step,3,3c,B-minibatch-sgd,"torch.optim.lr_scheduler.LinearLR then CosineAnnealingLR, joined by SequentialLR",DERIVE,"Large steps explore but never settle and early steps can blow up. Start gently, then shrink the step."
 B-gradient-clipping,Gradient clipping,3,3c,B-minibatch-sgd|A-dot-product,torch.nn.utils.clip_grad_norm_,DERIVE,One bad batch can throw the weights far away. Cap the length of the gradient.
-B-early-stopping,Early stopping,3,3c,B-train-val-test|B-minibatch-sgd,a check on the validation loss,DERIVE,Training error keeps falling while validation error turns back up. Stop at the turn.
+B-early-stopping,Early stopping,3,3c,B-train-val-test|B-minibatch-sgd,no NumPy or PyTorch name,DERIVE,Training error keeps falling while validation error turns back up. Stop at the turn.
 B-hyperparameter-search,Searching the hyperparameters,3,3c,B-train-val-test|A-seeded-randomness|A-counting-sequences,numpy.random.Generator,DERIVE,"Step size, width and penalty are not learned by gradient. Search them on validation data, at random rather than on a grid."
 B-convolution,Convolution,4,4a,B-linear-layer|A-matmul-cost,torch.nn.Conv2d,KEEP,A dense layer on a picture needs millions of weights and relearns each pattern at each place. Slide one small set of weights everywhere.
 B-pooling,Pooling,4,4a,B-convolution,torch.nn.MaxPool2d,DERIVE,Once a pattern is found its exact place matters less. Keep the largest or the average of a neighbourhood.

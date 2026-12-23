@@ -1,5 +1,11 @@
-# V4 · 2026-12-23 14:46 CST
+# V5 · 2026-12-23 14:46 CST
 axiom_id,class,checks,status
 A-power-law-line,AxPowerLawLine,42005,ok
 A-order-only,AxOrderOnly,83145,ok
 A-proxy-overstates,AxProxyOverstates,72603,ok
+A-bytes-from-bits,AxBytesFromBits,83291,ok
+A-traffic-floor,AxTrafficFloor,12008,ok
+A-littles-law,AxLittlesLaw,1113891,ok
+A-shared-fixed-cost,AxSharedFixedCost,69620,ok
+A-slowest-part,AxSlowestPart,73458,ok
+A-unit-cost,AxUnitCost,12003,ok

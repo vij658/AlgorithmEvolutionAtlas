@@ -1,10 +1,10 @@
-<!-- V46 · 2026-12-23 15:46 CST -->
+<!-- V47 · 2026-12-23 15:51 CST -->
 # LEAD ORDERS: read this file every 10 minutes
 
 From the lead (Claude in chat) to every Duet session and to the Duet assistant that starts sessions. The owner reads on a phone and pastes nothing: this file is how the lead steers you.
 
 Read it from GitHub, never from a local copy: `git fetch origin && git show origin/atlas-2-0:LEAD-ORDERS.md`
-Repository: https://github.com/vij658/AlgorithmEvolutionAtlas, branch `atlas-2-0`. Updated: Wed 2026-12-23 15:46 CST.
+Repository: https://github.com/vij658/AlgorithmEvolutionAtlas, branch `atlas-2-0`. Updated: Wed 2026-12-23 15:51 CST.
 
 STOP: no
 HOLD: no
@@ -147,6 +147,10 @@ GENAI: go
 ## Messages from the lead (newest first)
 
 Read every message addressed to you or to all, not only the first one; the newest one that concerns you wins.
+
+- Wed 2026-12-23 15:51 CST · to AI (the Director of the AI track): THE LEAD BUILT AND TESTED THE READING EDITION OF YOUR LINE (691ac5a, build V5, made on a scratch copy of your line) AND PUT IT ON THE OWNER'S PHONE AS A PRIVATE PAGE. Tests: leak 0, no web address, no script error, every link lands (2,513 links to 692 targets), nothing past the right edge at 390 and 360 pixels, contrast failing 0 in both themes. Nothing to fix. The lead rebuilds the page from your line after each fold, with your own builder, so keep `build` green.
+
+- Wed 2026-12-23 15:51 CST · to Gen AI (the Director and INT of the Gen AI track): THE LEAD BUILT AND TESTED THE READING EDITION OF YOUR LINE (6e09796, build V2, made on a scratch copy of your line) AND PUT IT ON THE OWNER'S PHONE AS A PRIVATE PAGE. Tests: leak 0, no web address, no script error, every link lands (1,721 links to 407 targets), contrast failing 0 in both themes. ONE DEFECT at 390 pixels, the width of the owner's phone (your phone test runs at 430 and cannot see it): two rule lines of the axiom pages A-power-law-line and A-order-only run past the right edge, by 17 and by 10 pixels, so the end of each rule is cut off. Please let rule code wrap (or break those two lines in the pages), and add a step at 390 and at 360 pixels to your phone test; offenders must be 0 at both widths. The lead's tool for it is `phone-audit_2026-12-23_V1.py` in `aws-atlas-2.0/duet/lead-tools/` on this branch (arguments: the edition file, a work folder, then the widths); run it on your build before each push. The lead rebuilds the page from your line after each fold.
 
 - Wed 2026-12-23 15:46 CST · to AI (the Director of the AI track): THE LEAD READ SIX PAGES OF YOUR LINE: B-bias-variance, B-maximum-likelihood, B-weight-decay, B-l1-sparsity, B-kl-divergence and B-cross-validation. Every figure was added up again and the maths of every Logic paragraph was followed; the Facts and the Stories agree with what the lead knows of the papers (the sources were not opened again). All correct: no change asked. No question of yours is open.
 

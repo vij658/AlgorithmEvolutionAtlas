@@ -1,4 +1,4 @@
-# V21 · 2026-12-23 15:40 CST
+# V22 · 2026-12-23 15:40 CST
 drill_id,title,givens,expr,answer,unit,tolerance,about,note
 DR-A0-001,Memory for a set of weights,params=7000000000;bytes=2,params*bytes,14000000000,bytes,1e-9,A-bytes-from-bits,seed
 DR-A0-002,Requests in flight,rate=20;seconds=3,rate*seconds,60,requests,1e-9,A-littles-law,seed
@@ -174,3 +174,15 @@ DR-L4a-005,Adapter weights as a share of one matrix,width=4096;rank=8,2*rank/wid
 DR-L4a-006,Tokens of side path that equal one merge,width=4096;rank=8,width*width*rank/(rank*(width+width)),2048,tokens,1e-9,B-adapter-merging,multiply-adds
 DR-L4a-007,Largest teacher chance at temperature two,a=8;b=4;c=1,sqrt(a)/(sqrt(a)+sqrt(b)+sqrt(c)),0.48528137423857,probability,1e-9,B-distillation,square roots rescaled
 DR-L4a-008,Passes for an answer with worked steps,first=10;second=8;third=11;last=11;end=1,first+second+third+last+end,41,passes,1e-9,B-worked-steps,one byte per id and the end mark
+DR-L3b-001,Bytes for one training step,P=41587712;act=939524096;b=4,(4*P+act)*b,4423499776,bytes,1e-9,B-training-memory,32 bits each
+DR-L3b-002,Spacing of short floats just above one,e=-10,2**e,0.0009765625,value,1e-9,B-mixed-precision,11 significant bits
+DR-L3b-003,A tiny gradient after scaling up,g=0.00000001;S=1024,g*S,1.024e-05,value,1e-9,B-loss-scaling,scale of 1024
+DR-L3b-004,Stored layer inputs with recomputation,L=100;k=10,L/k+k-1,19,vectors,1e-9,B-activation-recomputation,k divides L
+DR-L3b-005,Speed-up with a serial share,s=0.05;p=16,1/(s+(1-s)/p),9.142857142857142,times,1e-9,B-data-parallel-training,5 percent serial
+DR-L3b-006,Bytes per worker with all state split,P=41587712;p=8;b=4,4*(P/p)*b,83175424,bytes,1e-9,B-sharded-optimiser-state,p divides P
+DR-L3b-007,Multiply-adds per device with four devices,n=1024;d=512;h=2048;k=4,2*n*d*h/k,536870912,multiply-adds,1e-9,B-tensor-parallel,two matrices
+DR-L3b-008,Time for 32 slices through 4 equal stages,M=32;S=4;t=1,(M+S-1)*t,35,stage times,1e-9,B-pipeline-parallel,one direction
+DR-L3b-009,Time between saves,c=60;m=86400,sqrt(2*c*m),3219.937887599697,seconds,1e-9,B-run-checkpointing,"save 60 s, one failure a day"
+DR-L3b-010,Batches replayed after a rollback,at=6;every=4,at-4*(at//every),2,batches,1e-9,B-divergence-recovery,positions count from zero
+DR-L3b-011,Loss predicted far beyond the measured sizes,E=1.5;a=200;N=1000000000,E+a*N**(-0.4),1.5502377286301916,nats,1e-9,B-scaling-law-fit,made-up curve
+DR-L3b-012,Best size when both terms fall equally fast,C=6000000000000000000;k=6,(C/k)**0.5,1000000000,parameters,1e-9,B-compute-budget,"equal a, b and exponents"

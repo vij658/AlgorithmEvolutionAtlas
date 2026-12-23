@@ -1,4 +1,4 @@
-# V8 · 2026-12-23 15:16 CST
+# V11 · 2026-12-23 15:17 CST
 block_id,class,checks,status
 B-byte-tokens,BkByteTokens,2709,ok
 B-character-tokens,BkCharacterTokens,250022,ok
@@ -12,3 +12,5 @@ B-next-token-loss,BkNextTokenLoss,8005,ok
 B-greedy-decoding,BkGreedyDecoding,40733,ok
 B-perplexity,BkPerplexity,6453,ok
 B-temperature-sampling,BkTemperatureSampling,84376,ok
+B-beam-search,BkBeamSearch,12003,ok
+B-bigram-model,BkBigramModel,11616,ok

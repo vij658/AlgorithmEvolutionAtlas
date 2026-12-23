@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 14:59 CST -->
+<!-- V2 · 2026-12-23 15:17 CST -->
 # B-beam-search · Keeping several partial answers
 
 Layer 1 · level 2 · keep or derive: DERIVE
@@ -89,4 +89,4 @@ no NumPy or PyTorch name.
 
 ## Referee
 
-none: cited
+BkBeamSearch: the class against every text listed with its product on seeded tables, width 1 as greedy, full width as the best text, the prefix condition, call counts and the page numbers.

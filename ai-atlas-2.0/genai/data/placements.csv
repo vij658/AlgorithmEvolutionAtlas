@@ -1,4 +1,4 @@
-# V13 · 2026-12-23 16:30 CST
+# V15 · 2026-12-23 16:33 CST
 problem_id,block_id
 PR-A0-001,B-neural-language-model
 PR-A0-002,B-add-k-smoothing
@@ -457,3 +457,10 @@ DR-P8-025,B-paired-comparison-eval
 DR-P8-026,B-paired-comparison-eval
 DR-P8-027,B-release-gate
 DR-P8-028,B-program-scoring
+PR-P8-005,B-program-scoring
+PR-P8-005,B-multi-step-success
+PR-P8-007,B-evaluation-set
+PR-P8-008,B-permission-filtered-retrieval
+PR-P8-009,B-citation-grounding
+PR-P8-010,B-score-uncertainty
+PR-P8-011,B-evaluation-set

@@ -1,4 +1,4 @@
-# V18 · 2026-12-23 15:36 CST
+# V19 · 2026-12-23 15:36 CST
 drill_id,title,givens,expr,answer,unit,tolerance,about,note
 DR-A0-001,Memory for a set of weights,params=7000000000;bytes=2,params*bytes,14000000000,bytes,1e-9,A-bytes-from-bits,seed
 DR-A0-002,Requests in flight,rate=20;seconds=3,rate*seconds,60,requests,1e-9,A-littles-law,seed
@@ -142,3 +142,7 @@ DR-L3b-001,Bytes for one training step,P=41587712;act=939524096;b=4,(4*P+act)*b,
 DR-L3b-002,Spacing of short floats just above one,e=-10,2**e,0.0009765625,value,1e-9,B-mixed-precision,11 significant bits
 DR-L3b-003,A tiny gradient after scaling up,g=0.00000001;S=1024,g*S,1.024e-05,value,1e-9,B-loss-scaling,scale of 1024
 DR-L3b-004,Stored layer inputs with recomputation,L=100;k=10,L/k+k-1,19,vectors,1e-9,B-activation-recomputation,k divides L
+DR-L3b-005,Speed-up with a serial share,s=0.05;p=16,1/(s+(1-s)/p),9.142857142857142,times,1e-9,B-data-parallel-training,5 percent serial
+DR-L3b-006,Bytes per worker with all state split,P=41587712;p=8;b=4,4*(P/p)*b,83175424,bytes,1e-9,B-sharded-optimiser-state,p divides P
+DR-L3b-007,Multiply-adds per device with four devices,n=1024;d=512;h=2048;k=4,2*n*d*h/k,536870912,multiply-adds,1e-9,B-tensor-parallel,two matrices
+DR-L3b-008,Time for 32 slices through 4 equal stages,M=32;S=4;t=1,(M+S-1)*t,35,stage times,1e-9,B-pipeline-parallel,one direction

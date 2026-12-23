@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-23 14:58 CST -->
+<!-- V3 · 2026-12-23 15:16 CST -->
 # B-best-constant · The mean is the best constant
 
 Layer 1 · level 3 · keep or derive: DERIVE
@@ -75,4 +75,4 @@ NumPy: `numpy.mean`.
 
 ## Referee
 
-none: cited
+`BkBestConstant`: the mean, and the identity L(c) = Var(y) + (c − μ)² in exact fractions for many targets and constants; no constant on a grid beats the mean; under absolute error the median wins on 1, 1, 1, 9; the worked numbers.

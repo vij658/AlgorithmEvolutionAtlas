@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-23 14:58 CST -->
+<!-- V3 · 2026-12-23 15:16 CST -->
 # B-mean-squared-error · Mean squared error
 
 Layer 1 · level 2 · keep or derive: KEEP
@@ -74,4 +74,4 @@ PyTorch: `torch.nn.MSELoss`.
 
 ## Referee
 
-none: cited
+`BkMeanSquaredError`: the score against exact whole-number sums of squared misses; zero on the line; a miss twice as big costs four times as much; misses above and below do not cancel; the worked numbers, including the one mistyped point that makes about 99% of the score.

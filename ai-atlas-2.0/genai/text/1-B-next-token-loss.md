@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 14:59 CST -->
+<!-- V2 · 2026-12-23 15:16 CST -->
 # B-next-token-loss · Surprise at the next token
 
 Layer 1 · level 1 · keep or derive: KEEP
@@ -60,4 +60,4 @@ public class NextTokenLoss {
 
 ## Referee
 
-none: cited
+BkNextTokenLoss: the class against an integer form with power-of-two chances, the product, reordering, repetition, a zero chance, underflow and the page numbers.

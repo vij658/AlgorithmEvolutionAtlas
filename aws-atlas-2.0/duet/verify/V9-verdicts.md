@@ -1,4 +1,4 @@
-<!-- V3 · 2026-12-23 14:19 CST -->
+<!-- V4 · 2026-12-23 14:20 CST -->
 # V9: second reader for the lead's own facts F462 to F499
 
 Each source page was read through the fetch tool (mostly its stored copy). No Fact row was changed. Rows are in id order. This read was made without opening the lead's own re-read of these rows.
@@ -23,5 +23,11 @@ Each source page was read through the fetch tool (mostly its stored copy). No Fa
 | F477 | ok | nothing | Read in the paper's PDF: a demand-filled look-aside cache to lighten database reads, read from cache then backend on a miss and fill, update the database then delete the key, delete chosen because it is idempotent, memcache not the authoritative source. |
 | F478 | ok | nothing | Tablets are row ranges and the unit of distribution and load balancing, a table starts as one and splits as it grows, about 100 to 200 MB by default, two and a half years of work, more than sixty products and projects. |
 | F479 | ok | nothing | Chubby file, root tablet that never splits, METADATA tablets, user tablets, three levels, 2^34 tablets with 128 MB METADATA tablets, three round trips with an empty cache and up to six with a stale one. |
+| F480 | ok | nothing | Microsoft Research report MSR-TR-2003-96, dated January 2004: prepare then commit only when all are prepared, else abort; 2PC credited to Gray's 1978 notes; if the coordinator fails after all have prepared the others cannot know the outcome and must wait. |
+| F481 | ok | nothing | Paxos Commit runs one consensus instance per participant's decision with 2F+1 coordinators, progresses while F+1 work, sends more messages than 2PC with the same stable-storage write delay, and is 2PC when F is 0. |
+| F482 | ok | nothing | The article's lesson is to prepare ahead; scaling up in healthy zones after the event is reactive and leans on the control plane and on fetching configuration and credentials; control planes misbehave more when the system is impaired; the definition of static stability matches. |
+| F483 | ok | nothing | Three zones over-provisioned by 50 percent, each at 66 percent of its load-tested level; impaired instances fail health checks and the balancer moves traffic with no action required. Any two zones carrying the load follows from those figures. |
+| F484 | ok | nothing | The list of failure sources (servers, networks, load balancers, software, operating systems, operators), the aim of stopping a small failure rate becoming an outage, and the roles of timeouts, retries, backoff and jitter all match. |
+| F485 | ok | nothing | Timeouts right after deployments, a timeout of about 20 ms whose timer included setting up a new secure connection, raising the timeout as the first workaround, and opening connections at process start as the lasting fix. |
 
-counts: ok 17, weak 1, wrong 0, unread 0
+counts: ok 23, weak 1, wrong 0, unread 0

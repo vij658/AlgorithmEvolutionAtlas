@@ -1,0 +1,3 @@
+# V1 · 2026-12-23 15:35 CST
+# Shelf name checked by search: the pad function, since a stack needs equal lengths.
+REVISE B-static-batching | shelf | torch.nn.utils.rnn.pad_sequence

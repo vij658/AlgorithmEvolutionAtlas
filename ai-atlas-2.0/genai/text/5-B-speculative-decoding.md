@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:28 CST -->
+<!-- V2 · 2026-12-23 15:37 CST -->
 # B-speculative-decoding · Draft with a small model, check with the large
 
 Layer 5 · level 12 · keep or derive: DERIVE
@@ -117,4 +117,4 @@ No NumPy or PyTorch name. On AWS: SageMaker AI inference optimization jobs.
 
 ## Referee
 
-none: cited
+`BkSpeculativeDecoding`: three-token models that depend on the prefix, enumerated exactly: passes repeated give the large model's text distribution; tokens per pass over every accept pattern; refused cache rows cut; the page numbers.

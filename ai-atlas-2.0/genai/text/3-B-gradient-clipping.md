@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:27 CST -->
+<!-- V2 · 2026-12-23 15:36 CST -->
 # B-gradient-clipping · Capping the size of a step
 
 Layer 3 · level 12 · keep or derive: KEEP
@@ -80,4 +80,4 @@ public class GradientClipping {
 
 ## Referee
 
-none: cited
+`BkGradientClipping` (identity): one common factor and length at most c on random arrows, clipping parts apart turns the arrow, step is clip then update, not-finite refused, factor 1/13, a spike in v halving after 693 steps.

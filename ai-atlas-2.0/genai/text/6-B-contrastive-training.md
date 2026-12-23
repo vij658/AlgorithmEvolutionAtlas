@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:27 CST -->
+<!-- V2 · 2026-12-23 15:34 CST -->
 # B-contrastive-training · Pulling pairs together, pushing others apart
 
 Layer 6 · level 9 · keep or derive: DERIVE
@@ -97,4 +97,4 @@ public class ContrastiveTraining {
 
 ## Referee
 
-none: cited
+`referee/BkContrastiveTraining.java` recomputes the loss from its definition, compares the gradient with central differences on 300 random batches, shows a gradient without the matching-passage term failing, and checks ln B for equal scores, the pull of the hardest wrong passage at small τ, 2.127 and 2.096.

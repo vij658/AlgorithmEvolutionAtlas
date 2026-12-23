@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:27 CST -->
+<!-- V2 · 2026-12-23 15:36 CST -->
 # B-training-step · One optimiser step
 
 Layer 3 · level 11 · keep or derive: KEEP
@@ -117,4 +117,4 @@ public class TrainingStep {
 
 ## Referee
 
-none: cited
+`BkTrainingStep` (identity): Adam in closed form against the class over 40 steps, a first move of almost η, 0.998900005, a not-a-number that stays, central differences, and a toy loss that falls.

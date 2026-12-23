@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:27 CST -->
+<!-- V2 · 2026-12-23 15:36 CST -->
 # B-gradient-accumulation · Adding gradients over small batches
 
 Layer 3 · level 12 · keep or derive: DERIVE
@@ -79,4 +79,4 @@ no NumPy or PyTorch name.
 
 ## Referee
 
-none: cited
+`BkGradientAccumulation` (identity): integer least squares sliced unevenly against the whole batch: same loss, gradient and single update; plain averaging of slice means and a step per slice differ; 3 against 4.

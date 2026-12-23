@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:28 CST -->
+<!-- V2 · 2026-12-23 15:36 CST -->
 # B-warmup-and-decay · Warmup and decay over a long run
 
 Layer 3 · level 12 · keep or derive: DERIVE
@@ -67,4 +67,4 @@ public class WarmupAndDecay {
 
 ## Referee
 
-none: cited
+`BkWarmupAndDecay` (exhaustive): every step of random schedules against a second form, rise then fall then floor, the update using the optimiser step count, warming again after a reset, and the page rates.

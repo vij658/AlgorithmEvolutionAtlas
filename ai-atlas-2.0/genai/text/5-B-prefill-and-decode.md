@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:28 CST -->
+<!-- V2 · 2026-12-23 15:35 CST -->
 # B-prefill-and-decode · Reading the prompt, then writing
 
 Layer 5 · level 10 · keep or derive: KEEP
@@ -80,4 +80,4 @@ No NumPy or PyTorch name. In a serving stack the two phases usually appear as se
 
 ## Referee
 
-none: cited
+`BkPrefillAndDecode`: counted operations and bytes against the pass floor; the balance point by search; each prompt row from one wide pass, bit for bit; every written token from a second full pass; the page numbers.

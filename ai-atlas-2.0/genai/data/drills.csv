@@ -1,4 +1,4 @@
-# V17 · 2026-12-23 15:31 CST
+# V22 · 2026-12-23 15:40 CST
 drill_id,title,givens,expr,answer,unit,tolerance,about,note
 DR-A0-001,Memory for a set of weights,params=7000000000;bytes=2,params*bytes,14000000000,bytes,1e-9,A-bytes-from-bits,seed
 DR-A0-002,Requests in flight,rate=20;seconds=3,rate*seconds,60,requests,1e-9,A-littles-law,seed
@@ -138,3 +138,51 @@ DR-L5a-018,Share of reserved slots in use,used=3050;reserved=16384,used/reserved
 DR-L5a-019,Share of paged slots in use,used=3050;slots=3088,used/slots,0.9876943005181347,fraction,1e-9,B-paged-cache,pages of 16
 DR-L5a-020,At least one right sample in 16,p=0.3;k=16,1-(1-p)**k,0.9966767069430399,probability,1e-9,B-best-of-samples,independent samples
 DR-L5a-021,Ceiling with a noisy checker,p=0.3;a=0.8;b=0.2,p*a/(p*a+(1-p)*b),0.631578947368421,probability,1e-9,B-best-of-samples,as samples grow without end
+DR-L5b-001,Steps of two fixed batches,first=200;second=40,first+second,240,steps,1e-9,B-static-batching,longest answer of each group
+DR-L5b-002,Useful share of a fixed batch,wanted=375;steps=240;b=4,wanted/(steps*b),0.390625,share,1e-9,B-static-batching,wanted slot-steps over paid ones
+DR-L5b-003,Finish of the longest answer with refill,start=0;longest=200,start+longest,200,steps,1e-9,B-continuous-batching,the long request starts in the first round
+DR-L5b-004,Useful share with refill,wanted=375;steps=200;b=4,wanted/(steps*b),0.46875,share,1e-9,B-continuous-batching,same eight answers
+DR-L5b-005,Tokens reused from whole blocks,shared=1000;block=16,floor(shared/block)*block,992,tokens,1e-9,B-prefix-cache,only full blocks match
+DR-L5b-006,Positions left after a prefix hit,n=1050;m=100;reused=992,n+m-1-reused,157,positions,1e-9,B-prefix-cache,second request of the pair
+DR-L5b-007,Worst-case cache of one request,layers=32;heads=8;width=128;bytes=2;tokens=2000,2*layers*heads*width*bytes*tokens,262144000,bytes,1e-9,B-serving-admission,prompt plus longest answer
+DR-L5b-008,Requests admitted on the worst case,budget=16000000000;worst=262144000,floor(budget/worst),61,requests,1e-9,B-serving-admission,reserve for 2000 tokens
+DR-L5b-009,Requests admitted on the real length,budget=16000000000;each=157286400,floor(budget/each),101,requests,1e-9,B-serving-admission,reserve for 1200 tokens
+DR-L5b-010,Time per later token,last=2.8;first=0.8;m=101,(last-first)/(m-1),0.02,s,1e-9,B-token-latency,gap between tokens
+DR-L5b-011,Mean of ten first-token waits,sum=8.0;count=10,sum/count,0.8,s,1e-9,B-token-latency,one slow request pulls the mean
+DR-L5b-012,Tokens a second at batch 32,f=0.02;c=0.0005;b=32,b/(f+c*b),888.8888888888889,tokens/s,1e-9,B-throughput-latency,model step time
+DR-L5b-013,Batch that carries the arrivals,rate=5;m=200;f=0.02;c=0.0005,rate*m*f/(1-rate*m*c),40,requests,1e-9,B-throughput-latency,from the law of items in flight
+DR-L5b-014,"Cost of a million tokens, always busy",price=0.001;f=0.02;c=0.0005;b=32;million=1000000,million*price/(b/(f+c*b)),1.125,cost units,1e-9,B-cost-per-token,made-up price unit
+DR-L5b-015,"Cost of a million tokens, a quarter busy",full=1.125;busy=0.25,full/busy,4.5,cost units,1e-9,B-cost-per-token,idle time is paid for
+DR-L5b-016,Whole time of a long answer,first=0.5;gap=0.02;m=501,first+(m-1)*gap,10.5,s,1e-9,B-response-streaming,what a user waits without streaming
+DR-L5b-017,Prompt positions with balanced load,requests=8;n=1050;hits=4;reused=992,requests*n-hits*reused,4432,positions,1e-9,B-cache-aware-routing,"four replicas, slack 0"
+DR-L5b-018,Prompt positions with one hot replica,requests=8;n=1050;hits=7;reused=992,requests*n-hits*reused,1456,positions,1e-9,B-cache-aware-routing,all on one replica
+DR-L5b-019,Time to read a long prompt,weights=8000000000;n=4000;rate=2000000000000000;bytes=2;bandwidth=3000000000000,"max(2*weights*n/rate, weights*bytes/bandwidth)",0.032,s,1e-9,B-split-prefill-serving,made-up machine
+DR-L5b-020,Time to move the cache,n=4000;each=131072;link=25000000000,n*each/link,0.02097152,s,1e-9,B-split-prefill-serving,one transfer per request
+DR-L9b-001,Frames in one second of speech,samples=16000;n=400;hop=160,1+floor((samples-n)/hop),98,frames,1e-9,B-audio-spectrogram,computed by the class AudioSpectrogram
+DR-L9b-002,Loss of a batch the model cannot tell apart,pairs=256,ln(pairs),5.545177444479562,nats,1e-9,B-image-text-contrast,computed by the class ImageTextContrast
+DR-L9b-004,Bits a second of codec ids,rate=24000;hop=320;books=8;bits=10,rate/hop*books*bits,6000,bits per second,1e-9,B-audio-codec-tokens,example sizes chosen for the page
+DR-L9b-005,Cross attention scores over one generation,cells=4096;words=20;steps=50,cells*words*steps,4096000,scores,1e-9,B-text-conditioning,one head in one layer
+DR-L9b-003,Context positions used by one picture,side=336;patch=14,(side/patch)**2,576,positions,1e-9,B-images-in-language-models,example sizes chosen for the page
+DR-L9b-006,Model calls for ten seconds of speech,rate=24000;hop=320;books=8;secs=10,rate/hop*books*secs,6000,calls,1e-9,B-text-to-speech,one id per call
+DR-L9b-007,Attention pairs for a short clip,frames=16;pt=2;side=256;p=16,(frames/pt*(side/p)**2)**2,4194304,pairs,1e-9,B-video-patches,one head in one layer
+DR-L9b-008,Encoder positions for a clip,secs=30;step=10;stack=2,secs*1000/step/stack,1500,positions,1e-9,B-speech-to-text,step is in milliseconds
+DR-L4a-001,Ids of one opened user turn,bytes=2;marks=2;open=1,bytes+marks+open,5,ids,1e-9,B-chat-template,role and end mark plus the open mark
+DR-L4a-002,Prompt length after dropping one example,total=28;pair=8,total-pair,20,ids,1e-9,B-prompting,oldest pair dropped
+DR-L4a-003,Loss before tuning,p=0.1,0-ln(p),2.302585092994046,nats,1e-9,B-supervised-tuning,one graded pair
+DR-L4a-004,Graded pairs of one short conversation,answer=1;end=1,answer+end,2,pairs,1e-9,B-answer-only-loss,the answer byte and its end mark
+DR-L4a-005,Adapter weights as a share of one matrix,width=4096;rank=8,2*rank/width,0.00390625,share,1e-9,B-low-rank-adapter,square matrix
+DR-L4a-006,Tokens of side path that equal one merge,width=4096;rank=8,width*width*rank/(rank*(width+width)),2048,tokens,1e-9,B-adapter-merging,multiply-adds
+DR-L4a-007,Largest teacher chance at temperature two,a=8;b=4;c=1,sqrt(a)/(sqrt(a)+sqrt(b)+sqrt(c)),0.48528137423857,probability,1e-9,B-distillation,square roots rescaled
+DR-L4a-008,Passes for an answer with worked steps,first=10;second=8;third=11;last=11;end=1,first+second+third+last+end,41,passes,1e-9,B-worked-steps,one byte per id and the end mark
+DR-L3b-001,Bytes for one training step,P=41587712;act=939524096;b=4,(4*P+act)*b,4423499776,bytes,1e-9,B-training-memory,32 bits each
+DR-L3b-002,Spacing of short floats just above one,e=-10,2**e,0.0009765625,value,1e-9,B-mixed-precision,11 significant bits
+DR-L3b-003,A tiny gradient after scaling up,g=0.00000001;S=1024,g*S,1.024e-05,value,1e-9,B-loss-scaling,scale of 1024
+DR-L3b-004,Stored layer inputs with recomputation,L=100;k=10,L/k+k-1,19,vectors,1e-9,B-activation-recomputation,k divides L
+DR-L3b-005,Speed-up with a serial share,s=0.05;p=16,1/(s+(1-s)/p),9.142857142857142,times,1e-9,B-data-parallel-training,5 percent serial
+DR-L3b-006,Bytes per worker with all state split,P=41587712;p=8;b=4,4*(P/p)*b,83175424,bytes,1e-9,B-sharded-optimiser-state,p divides P
+DR-L3b-007,Multiply-adds per device with four devices,n=1024;d=512;h=2048;k=4,2*n*d*h/k,536870912,multiply-adds,1e-9,B-tensor-parallel,two matrices
+DR-L3b-008,Time for 32 slices through 4 equal stages,M=32;S=4;t=1,(M+S-1)*t,35,stage times,1e-9,B-pipeline-parallel,one direction
+DR-L3b-009,Time between saves,c=60;m=86400,sqrt(2*c*m),3219.937887599697,seconds,1e-9,B-run-checkpointing,"save 60 s, one failure a day"
+DR-L3b-010,Batches replayed after a rollback,at=6;every=4,at-4*(at//every),2,batches,1e-9,B-divergence-recovery,positions count from zero
+DR-L3b-011,Loss predicted far beyond the measured sizes,E=1.5;a=200;N=1000000000,E+a*N**(-0.4),1.5502377286301916,nats,1e-9,B-scaling-law-fit,made-up curve
+DR-L3b-012,Best size when both terms fall equally fast,C=6000000000000000000;k=6,(C/k)**0.5,1000000000,parameters,1e-9,B-compute-budget,"equal a, b and exponents"

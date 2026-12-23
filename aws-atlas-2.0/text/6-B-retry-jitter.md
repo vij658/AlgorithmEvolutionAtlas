@@ -1,15 +1,15 @@
-<!-- V8 · 2026-12-23 03:54 CST -->
+<!-- V9 · 2026-12-23 15:05 CST -->
 # B-retry-jitter · Retry with backoff and jitter
 
 Layer 6 · level 2 · lenses: rel · keep or derive: KEEP
 
 ## The pressure
 
-Silence is answered with a retry, since a lost request is lost for good unless someone asks again. But a retry is more load on the thing that is already struggling. If every caller retries at once, the pause ends in a wave. And retries stack: with 3 tries at each of 3 layers, the bottom layer sees 27 times the load when every call fails and 2 when half do (3 × 3 × 3, DR-021).
+Silence is answered with a retry, since a lost request is lost for good unless someone asks again. But a retry is more load on the thing that is already struggling. If every caller retries at once, the pause ends in a wave. And retries stack: with 3 tries at each of 3 layers, the bottom layer sees 27 times the load when every call fails (3 × 3 × 3, DR-021), and about 2 when half the tries fail, because a layer's 3 tries all fail 1 time in 8.
 
 ## The block
 
-**Picture.** A crowd at a door that has just reopened. If all push together, all push again together; if each waits a random time, longer each time they fail, the crowd drains.
+**Picture.** A crowd at a reopened door. If all push together, all push again together; if each waits a random, growing time, the crowd drains.
 
 **Rule.**
 - retry only what is safe to repeat (D07), and only on errors that may pass, such as a timeout or a busy signal, never on a request that is wrong
@@ -17,7 +17,7 @@ Silence is answered with a retry, since a lost request is lost for good unless s
 - add jitter: choose the wait at random between 0 and that bound, so 1,000 callers spread across the interval; backoff alone leaves them in step
 - cap the tries and the share of calls that may be retries (say 10 percent), and retry in one layer only, since the layers multiply
 
-**Cost.** Each caller waits longer when things go wrong, and the sum of all tries must fit inside the caller's own time limit (B-timeout). A retry budget adds state to keep.
+**Cost.** Each caller waits longer when things go wrong, and all tries together must fit inside the caller's time limit (B-timeout). A retry budget adds state to keep.
 
 **Breaks when.** Retries keep an overloaded dependency overloaded. A server that does 100 a second and still works on calls whose caller has gone, given 80 a second with 3 tries each, faces 240 once calls time out: after a 5 s outage its line never drains, and jitter only spreads the 240. A 10 percent budget holds it near 88 and it recovers, if normal load × 1.1 is under capacity. B-circuit-breaker and B-load-shedding exist to stop that.
 
@@ -33,7 +33,7 @@ Silence is answered with a retry, since a lost request is lost for good unless s
 
 ## On AWS
 
-Pointers only: the AWS SDKs include retry behaviour with backoff, and some services retry on your behalf. Look up what each layer in your path retries, so that you do not stack them without knowing.
+Pointers only: the AWS SDKs retry with backoff, and some services retry for you. Look up what each layer in your path retries, so that you do not stack them unknowingly.
 
 ## In numbers
 

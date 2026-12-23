@@ -1,4 +1,4 @@
-# V10 · 2026-12-23 15:22 CST
+# V12 · 2026-12-23 15:27 CST
 drill_id,title,givens,expr,answer,unit,tolerance,about,note
 DR-A0-001,Memory for a set of weights,params=7000000000;bytes=2,params*bytes,14000000000,bytes,1e-9,A-bytes-from-bits,seed
 DR-A0-002,Requests in flight,rate=20;seconds=3,rate*seconds,60,requests,1e-9,A-littles-law,seed
@@ -61,3 +61,7 @@ DR-L2b-007,Loss of a model that rates every token the same,vocab=20,ln(vocab),2.
 DR-L2b-008,Encoder pairs for a source,n=100,n*n,10000,pairs,1e-9,B-encoder-decoder,one head in one layer
 DR-L2b-009,Weights of a decoder model,v=50000;d=512;layers=6;dff=2048,v*d+layers*(4*d*d+2*d*dff+dff+5*d)+2*d,44503040,weights,1e-9,B-parameter-count,tied output table
 DR-L2b-010,Multiply-adds of one pass over a text,n=1000;v=50000;d=512;layers=6;dff=2048,layers*(n*4*d*d+n*(n+1)*d+n*2*d*dff)+n*v*d,47549440000,multiply-adds,1e-9,B-forward-operation-count,causal attention
+DR-L9a-001,Share of the clean variance left after three noising steps,b1=0.1;b2=0.2;b3=0.3,(1-b1)*(1-b2)*(1-b3),0.504,share,1e-9,B-forward-noising,computed by the class ForwardNoising
+DR-L9a-002,Squared error of rebuilding a tile from its average,a=1;b=2;c=3;d=6,(a-(a+b+c+d)/4)**2+(b-(a+b+c+d)/4)**2+(c-(a+b+c+d)/4)**2+(d-(a+b+c+d)/4)**2,14,squared units,1e-9,B-latent-autoencoder,computed by the class LatentAutoencoder
+DR-L9a-003,Loss left by the best noise guess on normal data,s=2;k=0.504,1-(1-k)/(k*s*s+1-k),0.802547770700637,squared units,1e-9,B-denoising-objective,best guess known in closed form
+DR-L9a-004,KL of one code number from the standard normal,m=1;v=0.25,0.5*(m*m+v-1-ln(v)),0.8181471805599453,nats,1e-9,B-variational-latent,natural logarithm

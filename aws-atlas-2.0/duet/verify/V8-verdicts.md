@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-23 14:21 CST -->
+<!-- V3 · 2026-12-23 14:21 CST -->
 # V8: second reader for the origin stories and the papers (F527 to F540, F300 to F321, F200 to F208)
 
 Each source was read through the fetch tool (its stored copy where it had one). No Fact row was changed. Rows are in the card's order. This read was made without the lead's own read of V8 open.
@@ -41,5 +41,14 @@ Each source was read through the fetch tool (its stored copy where it had one). 
 | F319 | ok | nothing | Global admission control tracks table use centrally in tokens, routers refill local buckets from it every few seconds, it replaced the reactive adaptive capacity that kicked in only after throttling, and partition token buckets stay for defence in depth. |
 | F320 | unread | the two methods and the test rule | The source page holds only the abstract; the full paper is behind the ACM Digital Library. The abstract supports the last sentence (a few false acceptances allow a much smaller hash area) but does not describe bits set by hashing or the reject rule. |
 | F321 | ok | nothing | TLA+ on ten large real systems, among them DynamoDB replication and fault tolerance and an S3 fault-tolerant network algorithm; a data-loss bug found by model checking after design reviews, code reviews and testing missed it; usual methods necessary but not sufficient. |
+| F200 | ok | nothing | Production waves that grow, each starting with a one-box stage, and the first two waves to one Availability Zone or cell at a time (a low-traffic Region, then a high-traffic one) all match. |
+| F201 | ok | nothing | Bake time at each stage to catch slow-burning harm, a roll back to the previously deployed package when the high-severity alarm fires, and most deployments not watched by a person all match. |
+| F202 | ok | nothing | One request log entry per unit of work with a request id, counters and timers for each dependency call, and a trace id handed to the services that share a task so their logs line up all match. |
+| F203 | ok | nothing | Timers and counters go to logs first and another system computes the metrics; the article watches the 99.9th and 99.99th percentiles because rare slow requests still hurt and a deep slowdown ripples up the call chain. |
+| F204 | ok | nothing | Dashboards to measure customer impact, trace causes and shorten recovery; people are not expected to watch them, manual review fails through human error, so alarms detect; each dashboard is built for who will use it. |
+| F205 | ok | nothing | Liveness, local and dependency checks as the row describes; a shared dependency can fail every server at once, so fast load-balancer checks are mostly kept local and deeper checks go to central systems. |
+| F206 | ok | nothing | When all servers fail their checks at once the load balancer fails open to all of them; automation that acts on failed checks needs thresholds, rate limits and breakers that hand uncertain cases to people. |
+| F207 | ok | nothing | Eight steps in one round trip that each fail on their own, and with no reply the outcome is unknown: done, failed, or arrived and not handled. |
+| F208 | ok | nothing | Servers and the network do not share fate, independent failures and nondeterminism cause the worst problems, and distributed bugs can stay latent for months and then spread over the network that links the machines. |
 
-counts (so far, 36 of 45): ok 34, weak 1, wrong 0, unread 1
+counts: ok 43, weak 1, wrong 0, unread 1

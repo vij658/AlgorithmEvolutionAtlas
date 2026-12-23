@@ -1,4 +1,4 @@
-// V1 · 2026-12-23 15:36 CST
+// V2 · 2026-12-23 15:44 CST
 import atlas.DepthScaledInitialisation;
 import atlas.TransformerBlock;
 import java.util.Random;
@@ -6,7 +6,7 @@ import java.util.Random;
 // Model: independent branches of +1 or -1, so the variance of the sum is found by trying every sign.
 // 1. Only wo, w2, b2 change, each by 1/sqrt(2L).  2. Each branch of a real block shrinks by that factor.
 // 3. Variance: a + N b, scaled a + b; aligned branches do not.  4. Page numbers.
-// Left out: the page's seeded run 0.98, 23.52, 2.08 (not specified).
+// 5. The page's seeded run of 12 blocks: 0.98, 23.52, 2.08.
 public class BkDepthScaledInitialisation {
     static int checks = 0;
     static final double EPS = Math.ulp(1.0);
@@ -62,6 +62,72 @@ public class BkDepthScaledInitialisation {
         return true;
     }
 
+    static double[][] normal(Random r, int n, int m, double s) {
+        double[][] a = new double[n][m];
+        for (double[] row : a) {
+            for (int j = 0; j < m; j++) {
+                row[j] = r.nextGaussian() * s;
+            }
+        }
+        return a;
+    }
+
+    static double meanSquare(double[][] x) {
+        double sum = 0;
+        for (double[] row : x) {
+            for (double v : row) {
+                sum += v * v;
+            }
+        }
+        return sum / (x.length * x[0].length);
+    }
+
+    /** Seed 3; per block wq, wk, wv per head, then wo, w1, w2; then the 16 x 32 input. Gains 1, rest 0. */
+    static void pageRun(boolean show) {
+        int layers = 12, d = 32, heads = 4;
+        for (boolean shrink : new boolean[] {false, true}) {
+            Random r = new Random(3);
+            TransformerBlock.Weights[] blocks = new TransformerBlock.Weights[layers];
+            for (int l = 0; l < layers; l++) {
+                TransformerBlock.Weights w = new TransformerBlock.Weights();
+                w.wq = new double[heads][][];
+                w.wk = new double[heads][][];
+                w.wv = new double[heads][][];
+                for (int k = 0; k < heads; k++) {
+                    w.wq[k] = normal(r, d / heads, d, 0.17);
+                    w.wk[k] = normal(r, d / heads, d, 0.17);
+                    w.wv[k] = normal(r, d / heads, d, 0.17);
+                }
+                w.wo = normal(r, d, d, 0.17);
+                w.w1 = normal(r, 4 * d, d, 0.17);
+                w.w2 = normal(r, d, 4 * d, 0.17);
+                w.g1 = new double[d];
+                w.g2 = new double[d];
+                java.util.Arrays.fill(w.g1, 1);
+                java.util.Arrays.fill(w.g2, 1);
+                w.s1 = new double[d];
+                w.s2 = new double[d];
+                w.b1 = new double[4 * d];
+                w.b2 = new double[d];
+                blocks[l] = w;
+            }
+            if (shrink) {
+                DepthScaledInitialisation.depthScaledInitialisation(blocks);
+            }
+            double[][] x = normal(r, 16, d, 1);
+            double start = meanSquare(x);
+            for (TransformerBlock.Weights w : blocks) {
+                x = TransformerBlock.transformerBlock(x, w);
+            }
+            double end = meanSquare(x);
+            check(Math.abs(start - 0.98) <= 0.005, "page 0.98");
+            check(Math.abs(end - (shrink ? 2.08 : 23.52)) <= 0.005, "page 23.52 or 2.08");
+            if (show) {
+                System.out.println("page run scaled=" + shrink + " " + start + " -> " + end);
+            }
+        }
+    }
+
     public static void main(String[] args) {
         int d = 6;
         for (int layers = 1; layers <= 12; layers++) {
@@ -109,6 +175,7 @@ public class BkDepthScaledInitialisation {
         check(Math.abs(DepthScaledInitialisation.scale(24) - 0.2041) <= 5e-5, "page 0.2041");
         check(DepthScaledInitialisation.sumVariance(1, 1, 24, 1) == 25, "page 25");
         check(Math.abs(DepthScaledInitialisation.sumVariance(1, 1, 24, DepthScaledInitialisation.scale(24)) - 2) <= 1e-12, "page 2");
+        pageRun(args.length > 0);
         System.out.println("OK B-depth-scaled-initialisation checks=" + checks);
     }
 }

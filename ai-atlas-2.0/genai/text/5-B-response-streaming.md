@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:35 CST -->
+<!-- V2 · 2026-12-23 15:53 CST -->
 # B-response-streaming · Sending tokens as they are made
 
 Layer 5 · level 15 · keep or derive: DERIVE
@@ -83,4 +83,4 @@ A Python generator that yields each piece. On AWS: Amazon SageMaker endpoints, A
 
 ## Referee
 
-none: cited
+`BkResponseStreaming`: texts of 1 to 4 byte characters cut into seeded tokens; after each token exactly the bytes up to the last character end are sent, at most three held, and the pieces join; decoding each token alone breaks the page's letter; first sight 0.5 s against 10.5 s.

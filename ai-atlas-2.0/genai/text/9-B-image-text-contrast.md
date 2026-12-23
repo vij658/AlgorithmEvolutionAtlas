@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:35 CST -->
+<!-- V2 · 2026-12-23 15:58 CST -->
 # B-image-text-contrast · One space for pictures and words
 
 Layer 9 · level 10 · keep or derive: KEEP
@@ -71,4 +71,4 @@ public class ImageTextContrast {
 
 ## Referee
 
-none: cited
+`BkImageTextContrast`: the loss written again as row and column cross-entropies of the similarity matrix; it agrees on random unit rows; equal vectors give ln N (5.545 at 256); the two pairs lose 0.00005 and 10.00005; a shared caption keeps the loss at least ln 2 / N; best caption and the picture vector agree with own models.

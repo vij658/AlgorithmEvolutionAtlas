@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:36 CST -->
+<!-- V2 · 2026-12-23 15:45 CST -->
 # B-low-rank-adapter · Small added matrices
 
 Layer 4 · level 13 · keep or derive: KEEP
@@ -111,4 +111,4 @@ No NumPy or PyTorch name. AWS pointer: training jobs on Amazon SageMaker.
 
 ## Referee
 
-none: cited (the referee class of this block is still to be written).
+`referee/BkLowRankAdapter.java`: output against one summed matrix; rank at most r; only A and B move; a zero start stays; the toy's rank 1 change fits, its rank 2 change stops at (5 − √13)/6; the counts.

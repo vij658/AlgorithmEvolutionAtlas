@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:37 CST -->
+<!-- V3 · 2026-12-23 15:53 CST -->
 # B-scaling-law-fit · Fitting loss against size
 
 Layer 3 · level 11 · keep or derive: KEEP
@@ -29,7 +29,7 @@ Training a large model once to see how good it is costs too much to repeat. Smal
 
 ## In numbers
 
-Four sizes from 1000000 to 64000000 are generated from 1.5 + 200·N^(−0.4). With the right floor the fit returns k = −0.4 and predicts 1.5502377286301916 at 10^9 (drill DR-L3b-011). With the floor taken as 0 it returns k of about −0.079 and predicts about 1.299, below the true floor.
+Four sizes from 1000000 to 64000000 are generated from 1.5 + 200·N^(−0.4). With the right floor the fit returns k = −0.4 and predicts about 1.5502 at 10^9 (drill DR-L3b-011). With the floor taken as 0 it returns k of about −0.079 and predicts about 1.299, below the true floor.
 
 ## In code
 
@@ -83,4 +83,4 @@ public class ScalingLawFit {
 
 ## Referee
 
-none: cited
+`BkScalingLawFit` (identity): the fit against a slope over all pairs of points and against moved answers; exact data returns, the right floor predicts about 1.5502, floor 0 gives the stated miss.

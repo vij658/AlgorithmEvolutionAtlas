@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:36 CST -->
+<!-- V2 · 2026-12-23 15:56 CST -->
 # B-text-to-speech · Speaking written text
 
 Layer 9 · level 10 · keep or derive: DERIVE
@@ -96,4 +96,4 @@ No NumPy or PyTorch name: it is a generation loop followed by a decoder.
 
 ## Referee
 
-none: cited
+`BkTextToSpeech`: the writing loop written again and run against seeded scripted models; frames, calls (frames times books, plus one at stop) and the ids each call sees agree; stop only between frames; the distribution matches a second decoder language model; two frames then stop give four samples; 6000 ids and calls for ten seconds.

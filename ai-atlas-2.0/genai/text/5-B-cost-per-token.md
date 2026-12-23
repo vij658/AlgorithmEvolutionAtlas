@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:35 CST -->
+<!-- V2 · 2026-12-23 15:55 CST -->
 # B-cost-per-token · What one token costs
 
 Layer 5 · level 16 · keep or derive: KEEP
@@ -54,4 +54,4 @@ No NumPy or PyTorch name. See aws/B-cost-levers for what lowers the price side. 
 
 ## Referee
 
-none: cited
+`BkCostPerToken`: a paid timeline in microseconds, busy for k full steps and idle for the rest, billed microsecond by microsecond and divided by the tokens served; half as busy costs twice as much; counting switched-on time as busy reads too low; the page numbers 1.125 and 4.5.

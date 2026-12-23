@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:36 CST -->
+<!-- V2 · 2026-12-23 15:47 CST -->
 # B-tensor-parallel · Splitting one layer across devices
 
 Layer 3 · level 13 · keep or derive: DERIVE
@@ -84,4 +84,4 @@ public class TensorParallel {
 
 ## Referee
 
-none: cited
+`BkTensorParallel` (exhaustive): on integers every device count to h+2 gives the output of plain loops over units, the busiest share is counted, the page numbers, and a mixing function differing.

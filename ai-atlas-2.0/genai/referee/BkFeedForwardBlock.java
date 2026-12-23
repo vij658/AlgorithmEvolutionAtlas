@@ -1,11 +1,11 @@
-// V1 · 2026-12-23 15:27 CST
+// V2 · 2026-12-23 15:53 CST
 import atlas.FeedForwardBlock;
 import java.util.Random;
 
 // Model: the Rule in whole numbers, one output entry at a time, with max(0,t) as (t+|t|)/2.
 // 1. Integer weights and inputs: outputs equal exactly.  2. A row alone gives the same row: no position sees another.
 // 3. Without the maximum it is one affine map; with it, it is not.  4. Cost and weight counts; 2097152 and 1048576.
-// Left out: the page toy (2,-1),(-1,-1) -> (2,0),(2,2), whose weights the page does not give.
+// 5. The page toy with its weights.
 public class BkFeedForwardBlock {
     static int checks = 0;
     static final double EPS = Math.ulp(1.0);
@@ -77,6 +77,10 @@ public class BkFeedForwardBlock {
             double got = FeedForwardBlock.feedForwardBlock(new double[][] {{x}}, up, high, down, zero1)[0][0];
             check(got == 20, "two maps collapse to one");
         }
+        double[][] toy = FeedForwardBlock.feedForwardBlock(new double[][] {{2, -1}, {-1, -1}},
+                new double[][] {{1, 0}, {0, 1}, {-1, 0}}, new double[3],
+                new double[][] {{1, 0, 2}, {0, 1, 2}}, new double[2]);
+        check(toy[0][0] == 2 && toy[0][1] == 0 && toy[1][0] == 2 && toy[1][1] == 2, "page toy");
         check(2L * 512 * 2048 == 2097152L && 4L * 512 * 512 == 1048576L && 2097152L == 2 * 1048576L, "page numbers");
         System.out.println("OK B-feed-forward-block checks=" + checks);
     }

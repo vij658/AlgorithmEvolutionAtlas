@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:27 CST -->
+<!-- V2 · 2026-12-23 15:47 CST -->
 # B-denoising-objective · Learning to guess the noise
 
 Layer 9 · level 2 · keep or derive: KEEP
@@ -80,4 +80,4 @@ public class DenoisingObjective {
 
 ## Referee
 
-none: cited
+`referee/BkDenoisingObjective.java` noises normal data by hand: the best weight matches the sampled regression slope, the best and all-zero guesses average 0.8025 and 1 within six deviations, the best beats nearby weights, and one weight shared across steps loses more. The page numbers 0.2804 and 0.8025 are computed; its 0.8029 is one seeded run.

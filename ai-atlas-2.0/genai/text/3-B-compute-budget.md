@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:37 CST -->
+<!-- V3 · 2026-12-23 15:53 CST -->
 # B-compute-budget · Splitting a budget between size and data
 
 Layer 3 · level 12 · keep or derive: DERIVE
@@ -9,7 +9,7 @@ A fixed amount of compute can train a large model on little text or a small one 
 
 ## The block
 
-**Picture.** A rectangle of fixed area: width is parameters, height is tokens. A thin tall one and a flat wide one both lose. The best shape is where growing either side would help equally.
+**Picture.** A rectangle of fixed area: width is parameters, height is tokens. A thin tall one and a flat wide one both lose. The best shape is where growing either side would help equally. In the Rule, the first term is loss from a small model, the second from little data; a, b, α, β are fitted.
 
 **Rule.** Minimise `a·N^(−α) + b·D^(−β)` with `κ·N·D = C`: N parameters, D training tokens, C multiply-adds, κ multiply-adds per parameter and token. Then `N* = (α·a/(β·b) · (C/κ)^β)^(1/(α+β))`, `D* = C/(κ·N*)`.
 
@@ -73,4 +73,4 @@ no NumPy or PyTorch name.
 
 ## Referee
 
-none: cited
+`BkComputeBudget` (numeric): the closed form against a golden-section search over 2000 random cases, the budget spent, growth like C^(β/(α+β)), and the page numbers.

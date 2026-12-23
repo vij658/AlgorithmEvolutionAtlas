@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:35 CST -->
+<!-- V2 · 2026-12-23 15:55 CST -->
 # B-audio-codec-tokens · Sound as discrete tokens
 
 Layer 9 · level 2 · keep or derive: DERIVE
@@ -127,4 +127,4 @@ public class AudioCodecTokens {
 
 ## Referee
 
-none: cited
+`BkAudioCodecTokens`: the codec written again with whole numbers, so every distance is exact; nearest rows, residual ids, chunk counts and decoding agree; a further book never leaves more; learning never raises the total error, where a sum-not-mean variant does; a quarter-period shift barely moves the loss; 75 chunks, 10 bits, (5, 3) rebuilt.

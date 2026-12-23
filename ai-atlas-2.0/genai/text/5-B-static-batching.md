@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:35 CST -->
+<!-- V2 · 2026-12-23 15:50 CST -->
 # B-static-batching · Serving requests in a fixed batch
 
 Layer 5 · level 12 · keep or derive: DERIVE
@@ -80,4 +80,4 @@ public class StaticBatching {
 
 ## Referee
 
-none: cited
+`BkStaticBatching`: a clock that ticks one step at a time over every small list of answers; steps, paid and wanted slot-steps and seconds counted tick by tick; waste whenever a group is uneven; a refill-at-once variant told apart; the page numbers 240 and 0.390625.

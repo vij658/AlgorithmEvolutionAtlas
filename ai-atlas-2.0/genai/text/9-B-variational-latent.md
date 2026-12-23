@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:27 CST -->
+<!-- V2 · 2026-12-23 15:49 CST -->
 # B-variational-latent · A code that can be sampled
 
 Layer 9 · level 2 · keep or derive: DERIVE
@@ -90,4 +90,4 @@ public class VariationalLatent {
 
 ## Referee
 
-none: cited
+`referee/BkVariationalLatent.java` integrates q·ln(q/p) on a grid and matches the KL formula, while a version without the logarithm fails. Seeded draws have the right mean and variance and move smoothly with mean and logVar, the whole loss is rebuilt tile by tile, beta 0 leaves only the rebuilding error, and it computes 0.8181 nats and z = 2.

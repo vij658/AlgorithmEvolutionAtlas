@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:35 CST -->
+<!-- V2 · 2026-12-23 15:53 CST -->
 # B-token-latency · First token and time per token
 
 Layer 5 · level 14 · keep or derive: KEEP
@@ -70,4 +70,4 @@ public class TokenLatency {
 
 ## Referee
 
-none: cited
+`BkTokenLatency`: token times built from exact parts on a 1/1024 s grid; first wait, mean gap and total rebuilt exactly; percentiles found by counting for every p; one stall moves the mean by G/(m - 1) and shows in the largest gap; the page numbers 0.02, 0.8, 0.3, 0.6 and 5.0.

@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:37 CST -->
+<!-- V3 · 2026-12-23 15:53 CST -->
 # B-run-checkpointing · Saving and resuming a run
 
 Layer 3 · level 12 · keep or derive: KEEP
@@ -29,7 +29,7 @@ A long run on many machines will be stopped by a failure sooner or later. With o
 
 ## In numbers
 
-A save takes 60 seconds and failures come once in 86400 seconds on average. Then τ is about 3219.937887599697 seconds (drill DR-L3b-009), a little under an hour. In the class, a run saved, restored and stepped once gives weights equal to the run that never stopped.
+A save takes 60 seconds and failures come once in 86400 seconds on average. Then τ is about 3220 seconds (drill DR-L3b-009), a little under an hour. In the class, a run saved, restored and stepped once gives weights equal to the run that never stopped.
 
 ## In code
 
@@ -111,4 +111,4 @@ public class RunCheckpointing {
 
 ## Referee
 
-none: cited
+`BkRunCheckpointing` (identity): restored against unbroken runs, each saved field left out in turn, every shortened file refused, and √(2cM) against the exact interval under exponential failures.

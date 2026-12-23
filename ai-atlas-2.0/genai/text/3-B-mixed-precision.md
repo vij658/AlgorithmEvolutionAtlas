@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:36 CST -->
+<!-- V3 · 2026-12-23 15:53 CST -->
 # B-mixed-precision · Computing in short floats
 
 Layer 3 · level 12 · keep or derive: KEEP
@@ -29,7 +29,7 @@ Full-width numbers take memory and time in every matrix product. Cutting all of 
 
 ## In numbers
 
-Take 11 significant bits: the spacing above 1 is 0.0009765625 (drill DR-L3b-002). Add 0.0001 to a weight of 1, a hundred times, rounding each time: it is still 1.0. The wide copy reaches 1.01.
+Take a short format that keeps 11 significant binary digits (bits): the spacing above 1 is 0.0009765625 (drill DR-L3b-002). Add 0.0001 to a weight of 1, a hundred times, rounding each time: it is still 1.0. The wide copy reaches 1.01.
 
 ## In code
 
@@ -88,4 +88,4 @@ public class MixedPrecision {
 
 ## Referee
 
-none: cited
+`BkMixedPrecision` (exhaustive): rounding against a search of every 11-bit number and against float, one step on wide weights in closed form, 1 + 0.0001 lost short and kept wide, overflow and underflow.

@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:27 CST -->
+<!-- V2 · 2026-12-23 15:52 CST -->
 # B-latent-diffusion · Diffusion in the small code
 
 Layer 9 · level 4 · keep or derive: DERIVE
@@ -85,4 +85,4 @@ No NumPy or PyTorch name: it is a way of joining an autoencoder and a sampling l
 
 ## Referee
 
-none: cited
+`referee/BkLatentDiffusion.java` builds the code with its own tile loops, writes the loss and the sampler by hand and checks that generation is sampling followed by one decode. Codes of spread 5 come back at 5 times the exact path when divided by 5, and cost the denoiser far more when left at size 1. It computes 16384 code numbers and the 48-fold count.

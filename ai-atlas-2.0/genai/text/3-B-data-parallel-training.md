@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:36 CST -->
+<!-- V3 · 2026-12-23 15:53 CST -->
 # B-data-parallel-training · Splitting the batch across machines
 
 Layer 3 · level 12 · keep or derive: KEEP
@@ -29,7 +29,7 @@ One device needs too long for a run: the steps follow one another and each takes
 
 ## In numbers
 
-With s = 0.05 and 16 workers the speed-up is at most 9.142857142857142 (drill DR-L3b-005), not 16. Summing 1000000 numbers over 8 workers makes each send 1750000.
+With s = 0.05 and 16 workers the speed-up is at most about 9.14 (drill DR-L3b-005), not 16. Summing 1000000 numbers over 8 workers makes each send 1750000.
 
 ## In code
 
@@ -88,4 +88,4 @@ public class DataParallelTraining {
 
 ## Referee
 
-none: cited
+`BkDataParallelTraining` (identity): weighted shares against one machine on integer data, equal workers stay equal, a played exchange sends 2P(p−1)/p each, speed-up as a ratio of times.

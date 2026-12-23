@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-23 15:36 CST -->
+<!-- V4 · 2026-12-23 15:53 CST -->
 # B-training-step · One optimiser step
 
 Layer 3 · level 11 · keep or derive: KEEP
@@ -9,7 +9,7 @@ There is now a number to lower and millions of weights that could move. Trying t
 
 ## The block
 
-**Picture.** Read a batch, score it, ask every weight which way is downhill, move each a little, and repeat. The optimiser remembers past slopes and also pulls weights gently towards zero.
+**Picture.** Read a batch, score it, ask every weight which way is downhill, move each a little, and repeat. The optimiser remembers past slopes and also pulls weights gently towards zero. This optimiser is Adam: m is a running mean of the slope g, v of its square.
 
 **Rule.** `g = ∇L(w)`; `m ← 0.9·m + 0.1·g`; `v ← 0.999·v + 0.001·g²`; `m̂ = m/(1 − 0.9^t)`, `v̂ = v/(1 − 0.999^t)`; `w ← w − η·λ·w − η·m̂/(√v̂ + 1e−8)`. Here t counts steps from 1, η is the step size, λ the decay; all acts entry by entry.
 
@@ -29,7 +29,7 @@ There is now a number to lower and millions of weights that could move. Trying t
 
 ## In numbers
 
-One weight at 1 with g = 0.002, η = 0.001 and λ = 0.1 becomes 0.998900005 (drill DR-L3a-005). With g = 200 it ends in almost the same place. In a run of the class on a toy decoder, training only its token table, 50 steps lower the pretraining loss from 2.07 to 0.94.
+One weight at 1 with g = 0.002, η = 0.001 and λ = 0.1 becomes 0.998900005 (drill DR-L3a-005). With g = 200 it ends in almost the same place. In a run of the class on a toy decoder, training only its token table, 50 steps lower the pretraining loss from 2.07 to 0.94, the value the 50th step reads. Setup: 2 blocks of width 8 (2 heads, inner 16), 5 tokens, documents 01234, 432101234 and 2, weights normal with deviation 0.3 (seed 1), rate 0.02, decay 0.01.
 
 ## In code
 
@@ -117,4 +117,4 @@ public class TrainingStep {
 
 ## Referee
 
-`BkTrainingStep` (identity): Adam in closed form against the class over 40 steps, a first move of almost η, 0.998900005, a not-a-number that stays, central differences, and a toy loss that falls.
+`BkTrainingStep` (identity): Adam in closed form against the class over 40 steps, a first move of almost η, 0.998900005, a not-a-number that stays, central differences, a toy loss that falls, and the seeded run.

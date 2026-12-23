@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:36 CST -->
+<!-- V2 · 2026-12-23 15:45 CST -->
 # B-worked-steps · Writing the steps before the answer
 
 Layer 4 · level 13 · keep or derive: DERIVE
@@ -74,4 +74,4 @@ No NumPy or PyTorch name.
 
 ## Referee
 
-none: cited (the referee class of this block is still to be written).
+`referee/BkWorkedSteps.java`: seeded examples built a second way; passes counted one written token at a time; the result read after the last mark, none without a mark; the page numbers. Accuracy and wrong steps are not code-decidable.

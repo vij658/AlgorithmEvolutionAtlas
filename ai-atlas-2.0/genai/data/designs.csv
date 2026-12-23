@@ -1,6 +1,8 @@
-# V6 · 2026-12-23 15:31 CST
+# V9 · 2026-12-23 16:00 CST
 design_id,title,prompt,layers,see_also,note
 DS-A0-001,Answer questions over private documents,Design a service that answers from a company document store and shows where each answer came from.,6|8,,seed
 DS-A0-002,Serve one model to many people,Design serving for many users at once within a memory limit and a waiting-time target.,4|5,,seed
 DS-P1-001,Suggest the next word while someone types,"Offer three next words as a person types short messages, from a fixed body of example text, on a device with limited memory and no network.",1,,
 DS-P2-001,Fit a writing model into a memory budget,"Choose the shape of a small decoder-only model and count its weights, its kept keys and values and its work.",2,,
+DS-P3-001,Plan a pretraining run on eight workers,"Turn a pile of raw text into a trained decoder of about 42 million weights on eight devices, with a memory limit and failures.",3,,
+DS-P5-001,Serve a support assistant to many users at once,"Size the memory, batch, admission, prefix reuse, streaming and cost of one machine serving a chat assistant to many users.",5,aws/B-backpressure,

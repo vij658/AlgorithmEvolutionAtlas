@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:36 CST -->
+<!-- V2 · 2026-12-23 15:46 CST -->
 # B-sharded-optimiser-state · Sharding weights and optimiser state
 
 Layer 3 · level 13 · keep or derive: DERIVE
@@ -81,4 +81,4 @@ public class ShardedOptimiserState {
 
 ## Referee
 
-none: cited
+`BkShardedOptimiserState` (identity): up to 8 owners give the weights of one owner bit for bit and match an Adam written apart; largest slice ⌈P/p⌉, the page bytes, a per-slice clip differing.

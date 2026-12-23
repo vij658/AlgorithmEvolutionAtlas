@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:27 CST -->
+<!-- V2 · 2026-12-23 15:50 CST -->
 # B-flow-matching · Learning the direction to move
 
 Layer 9 · level 3 · keep or derive: DERIVE
@@ -98,4 +98,4 @@ public class FlowMatching {
 
 ## Referee
 
-none: cited
+`referee/BkFlowMatching.java` writes the line and its slope by hand, rebuilds the best velocity from plain normal densities, and on 200000 seeded pairs finds it beats the same velocity shifted by 0.3. One data point is reached in any step count; time 1 has no finite velocity; for data at -2 and +2 it computes -0.5, 0, 1.5232 and then 2.

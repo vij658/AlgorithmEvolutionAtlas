@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-23 15:18 CST -->
+<!-- V3 · 2026-12-23 15:53 CST -->
 # B-positional-encoding · Telling attention where each token is
 
 Layer 2 · level 6 · keep or derive: DERIVE
@@ -29,7 +29,7 @@ Self-attention sums over earlier tokens, and a sum does not care about order. Sw
 
 ## In numbers
 
-At position 1 with d = 4, the first pair turns at 1 radian per place and the second at 1 / √10000 = 0.01 (drill DR-L2a-007), giving (0.8415, 0.5403, 0.0100, 1.0000). Without marks, swapping the first two rows of (1, 0), (0, 1), (1, 1) leaves the last output at (0.7517, 0.7517); with marks it goes from (1.5024, 0.8667) to (1.7514, 0.6596).
+At position 1 with d = 4, the first pair turns at 1 radian per place and the second at 1 / √10000 = 0.01 (drill DR-L2a-007), giving (0.8415, 0.5403, 0.0100, 1.0000). With identity query, key and value maps and no marks, swapping the first two rows of (1, 0), (0, 1), (1, 1) leaves the last output at (0.7517, 0.7517); with marks it goes from (1.5024, 0.8667) to (1.7514, 0.6596).
 
 ## In code
 

@@ -1,4 +1,4 @@
-# V22 · 2026-12-23 15:40 CST
+# V29 · 2026-12-23 16:00 CST
 drill_id,title,givens,expr,answer,unit,tolerance,about,note
 DR-A0-001,Memory for a set of weights,params=7000000000;bytes=2,params*bytes,14000000000,bytes,1e-9,A-bytes-from-bits,seed
 DR-A0-002,Requests in flight,rate=20;seconds=3,rate*seconds,60,requests,1e-9,A-littles-law,seed
@@ -186,3 +186,135 @@ DR-L3b-009,Time between saves,c=60;m=86400,sqrt(2*c*m),3219.937887599697,seconds
 DR-L3b-010,Batches replayed after a rollback,at=6;every=4,at-4*(at//every),2,batches,1e-9,B-divergence-recovery,positions count from zero
 DR-L3b-011,Loss predicted far beyond the measured sizes,E=1.5;a=200;N=1000000000,E+a*N**(-0.4),1.5502377286301916,nats,1e-9,B-scaling-law-fit,made-up curve
 DR-L3b-012,Best size when both terms fall equally fast,C=6000000000000000000;k=6,(C/k)**0.5,1000000000,parameters,1e-9,B-compute-budget,"equal a, b and exponents"
+DR-L4b-001,Chance that the better answer is chosen,gap=2,1/(1+exp(0-gap)),0.880797077977882,probability,1e-9,B-preference-pairs,logistic in the score gap
+DR-L4b-002,Best score gap for a three to one record,wins=3;losses=1,ln(wins/losses),1.09861228866811,score,1e-9,B-reward-model,maximum likelihood
+DR-L4b-003,Exact gradient for the only rewarded answer,p=0.2;r=1,p*(r-p*r),0.16,score per unit rate,1e-9,B-answer-reinforcement,expected reward is p times r
+DR-L4b-004,Best chance under a KL penalty of weight one,q1=0.7;q2=0.2;q3=0.1;r=2,q3*exp(r)/(q1+q2+q3*exp(r)),0.4508530604,probability,1e-9,B-reference-penalty,closed form
+DR-L4b-005,Ratio at which a clipped update stopped,new=0.405172;old=0.333333,new/old,1.215517,ratio,1e-5,B-clipped-update,chance from the class
+DR-L4b-006,Preference loss after the gap opens,c=2;r=0.5,ln(1+r/c),0.22314355131421,nats,1e-9,B-direct-preference-loss,beta is one
+DR-L4b-007,Gradient for the one passing answer,p=0.2,p*(1-p),0.16,score per unit rate,1e-9,B-checkable-reward,reward is one only if it passes
+DR-L4b-008,Overrating of the best of four noisy scores,k=4,1-2*(1/2)**k,0.875,score,1e-9,B-reward-hacking,true values equal
+DR-L7a-001,A valid record within three tries,p=0.9;tries=3,1-(1-p)**tries,0.999,probability,1e-9,B-structured-output,tries assumed independent
+DR-L7a-002,Tool descriptions read on every call,tools=20;each=150,tools*each,3000,tokens,1e-9,B-tool-call,made-up sizes
+DR-L7a-003,Input tokens read by a ten step loop,s=2000;g=500;n=10,n*s+g*n*(n-1)/2,42500,tokens,1e-9,B-agent-loop,made-up sizes
+DR-L7a-004,Input tokens read by a twenty step loop,s=2000;g=500;n=20,n*s+g*n*(n-1)/2,135000,tokens,1e-9,B-step-budget,made-up sizes
+DR-L7a-005,Second effects from blind retries,actions=10000;lost=0.01,actions*lost,100,effects,1e-9,B-repeat-safe-action,expected number; lost replies only
+DR-L7a-006,Questions a person answers in a day,actions=500;share=0.04,actions*share,20,questions,1e-9,B-approval-gate,made-up load
+DR-L7a-007,Twenty steps that each rarely fail,p=0.99;n=20,p**n,0.8179069375972307,probability,1e-9,B-multi-step-success,independent equal steps
+DR-L7a-008,What each of twenty steps must reach,target=0.9;inv=0.05,target**inv,0.9947458259305311,probability,1e-9,B-multi-step-success,inv is 1 over 20
+DR-P3-001,Documents left after cleaning six,all=6;copies=1;scraps=1,all-copies-scraps,4,documents,1e-9,B-corpus-cleaning,"one near copy, one scrap"
+DR-P3-002,Similarity of two lines that differ in the last word,runs=9;shared=8,shared/(2*runs-shared),0.8,ratio,1e-9,B-corpus-cleaning,"eleven words, runs of three"
+DR-P3-003,Ids of four documents with end marks,a=44;b=27;c=35;d=40;marks=4,a+b+c+d+marks,150,ids,1e-9,B-document-packing,one byte per character
+DR-P3-004,Padding share of three windows of 64,ids=150;windows=3;width=64,1-ids/(windows*width),0.21875,ratio,1e-9,B-document-packing,longest first
+DR-P3-005,Items of the first of two workers,items=3;workers=2,ceil(items/workers),2,windows,1e-9,B-training-stream,every second item of the order
+DR-P3-006,Rate of the first warmup step,peak=0.05;warmup=10;t=0,peak*(t+1)/warmup,0.005,rate,1e-9,B-warmup-and-decay,step counted from zero
+DR-P3-007,Rate halfway down the cosine,peak=0.05;floor=0.005,(peak+floor)/2,0.0275,rate,1e-9,B-warmup-and-decay,step 25 of 40 after 10 of warmup
+DR-P3-008,Activation numbers of a batch of 32,B=32;layers=8;n=1024;d=512;h=8;dff=2048,B*layers*(8*n*d+h*n*n+n*dff),3758096384,numbers,1e-9,B-training-memory,attention tables stored
+DR-P3-009,Bytes of the full step for a batch of 32,P=41587712;A=3758096384;b=4,(4*P+A)*b,15697788928,bytes,1e-9,B-training-memory,everything at 32 bits
+DR-P3-010,Activation bytes with segments of two layers,B=32;n=1024;d=512;h=8;dff=2048;L=8;k=2;b=4,B*(L/k*n*d+k*(8*n*d+h*n*n+n*dff))*b,4026531840,bytes,1e-9,B-activation-recomputation,four kept inputs and one segment
+DR-P3-011,Full state of the model on one device,P=41587712;b=4,4*P*b,665403392,bytes,1e-9,B-training-memory,"weights, gradients and two averages"
+DR-P3-012,State and recomputed activations together,state=665403392;act=4026531840,state+act,4691935232,bytes,1e-9,B-activation-recomputation,still one full copy of the state
+DR-P3-013,Share of state plus recomputed activations,share=83175424;act=4026531840,share+act,4109707264,bytes,1e-9,B-sharded-optimiser-state,eight workers
+DR-P3-014,Sharded total with the token table gathered,base=4109707264;v=32000;d=512;b=4,base+v*d*b,4175243264,bytes,1e-9,B-sharded-optimiser-state,"the largest array, gathered while used"
+DR-P3-015,Largest number of the short format,low=-10;top=15,(2-2**low)*2**top,65504,value,1e-9,B-loss-scaling,11 significant bits
+DR-P3-016,The large gradient at the lower scale,g=100;S=512,g*S,51200,value,1e-9,B-loss-scaling,below the largest number
+DR-P3-017,A tiny gradient held at scale 512 and divided back,units=86;e=-24;S=512,units*2**e/S,1.0011717677116394e-08,value,1e-9,B-loss-scaling,86 steps of the smallest spacing
+DR-P3-018,A wide weight after a hundred small additions,w=1;step=0.0001;n=100,w+n*step,1.01,value,1e-9,B-mixed-precision,up to float rounding
+DR-P3-019,Numbers each of eight workers sends,P=1000000;p=8,2*P*(p-1)/p,1750000,numbers,1e-9,B-data-parallel-training,reduce and gather by parts
+DR-P3-020,Slowest stage with two stages,a=3;b=3;c=2;d=2;e=2,"max(a+b,c+d+e)",6,cost units,1e-9,B-pipeline-parallel,best cut of five layers
+DR-P3-021,Slowest stage with three stages,a=3;b=3;c=2;d=2;e=2,"max(a,b+c,d+e)",5,cost units,1e-9,B-pipeline-parallel,best cut of five layers
+DR-P3-022,Updates made by a run that skips one batch,batches=10;skipped=1,batches-skipped,9,updates,1e-9,B-divergence-recovery,"replayed updates are restored, not added"
+DR-P3-023,Best size with four times the budget,C=24000000000000000000;k=6,(C/k)**0.5,2000000000,parameters,1e-9,B-compute-budget,"equal a, b and exponents"
+DR-P3-024,Excess loss at the best split,a=200;N=1000000000;e=-0.4,2*a*N**e,0.10047545726038316,nats,1e-9,B-compute-budget,made-up curve
+DR-P3-025,Excess loss with ten times the size,a=200;N=10000000000;D=100000000;e=-0.4,a*N**e+a*D**e,0.1461914688960386,nats,1e-9,B-compute-budget,"same budget, less data"
+DR-P3-026,Multiply-adds per token and weight in training,P=41587712;passes=3,passes*(8*(1024*4*512*512+1024*(1024+1)*512+1024*2*512*2048)+1024*32000*512)/1024/P,3.3001255755546253,multiply-adds,1e-9,B-compute-budget,context 1024
+DR-P3-027,Variance after 24 unscaled branches,a=1;b=1;N=24,a+N*b,25,variance,1e-9,B-depth-scaled-initialisation,independent branches
+DR-P3-028,Variance after 24 scaled branches,a=1;b=1;N=24,a+N*b/N,2,variance,1e-9,B-depth-scaled-initialisation,each scaled by one over root 24
+DR-P3-029,Tokens in one step on eight workers,workers=8;seqs=8;n=1024,workers*seqs*n,65536,tokens,1e-9,B-data-parallel-training,global batch
+DR-P3-030,Steps to read two billion tokens once,D=2000000000;batch=65536,ceil(D/batch),30518,steps,1e-9,B-training-stream,one pass
+DR-P3-031,Activation bytes per worker in 16 bits,A=939524096;b=2,A*b,1879048192,bytes,1e-9,B-mixed-precision,8 sequences of 1024
+DR-P3-032,Peak bytes per worker of the planned step,act=1879048192;share=83175424;P=41587712,act+share+2*P+4*P,2211749888,bytes,1e-9,B-training-memory,gathered 16-bit weights and 32-bit gradient
+DR-P3-033,Multiply-adds of one training step,passes=3;seqs=64,passes*seqs*(8*(1024*4*512*512+1024*(1024+1)*512+1024*2*512*2048)+1024*32000*512),8994466824192,multiply-adds,1e-9,B-compute-budget,all workers together
+DR-P3-034,Multiply-adds of the whole run,steps=30518;per=8994466824192,steps*per,274493138540691456,multiply-adds,1e-9,B-compute-budget,one pass over the text
+DR-P3-035,Bytes of one checkpoint,P=41587712;b=4,3*P*b,499052544,bytes,1e-9,B-run-checkpointing,weights and two averages
+DR-P3-036,Share of time lost to saving and replay,c=60;tau=3219.937887599697;m=86400,c/tau+tau/(2*m),0.037267799624996496,ratio,1e-9,B-run-checkpointing,first-order estimate
+DR-P3-037,Best size the made-up curve gives this run,C=274493138540691456;k=3.3001255755546253,(C/k)**0.5,288403491.33993053,parameters,1e-9,B-compute-budget,"equal a, b and exponents"
+DR-L6b-001,Fused score of one passage,r1=3;r2=1;k=60,1/(k+r1)+1/(k+r2),0.032266458495966696,score,1e-9,B-hybrid-retrieval,third and first
+DR-L6b-002,Runs saved by reranking a short list,N=1000000;n=50,N/n,20000,times,1e-9,B-reranking,runs of the block
+DR-L6b-003,Ids of a prompt with two passages,ins=39;p1=24;p2=23;mark=5;q=34;marks=5,ins+(p1+mark)+(p2+mark)+q+marks,135,ids,1e-9,B-retrieval-augmented-generation,one id per byte
+DR-L6b-004,Word share of a false sentence,found=6;said=7,found/said,0.8571428571428571,share,1e-9,B-citation-grounding,passes at 0.8
+DR-L6b-005,Mean reciprocal rank of two questions,a=2;b=1,(1/a+1/b)/2,0.75,score,1e-9,B-retrieval-measures,first relevant ranks
+DR-L6b-006,Corpus size where search and long input cost the same,calls=1000;k=5;p=400;t=1;s=200;changed=50000;i=0.1,k*p+(calls*s+changed*i)/(calls*t),2205,tokens,1e-9,B-context-or-retrieval,made-up prices
+DR-L6b-007,Chunks of one changed document,S=1000;z=400;o=50,ceil((S-o)/(z-o)),3,chunks,1e-9,B-index-freshness,size and overlap in tokens
+DR-L6b-008,Results left when filtering after the top ten,k=10;seen=100;all=1000,k*seen/all,1,passages,1e-9,B-permission-filtered-retrieval,on average
+DR-P5-001,Positions without a cache for 300 new tokens,n=2000;m=300,m*n+m*(m-1)//2,644850,positions,1e-9,B-kv-cache,per layer
+DR-P5-002,Positions with a cache for 300 new tokens,n=2000;m=300,n+m-1,2299,positions,1e-9,B-kv-cache,per layer
+DR-P5-003,Cache bytes of one 2300-token sequence,layers=32;heads=8;width=128;tokens=2300;bits=16,2*layers*heads*width*tokens*bits//8,301465600,bytes,1e-9,B-kv-cache-size,eight key-value heads
+DR-P5-004,Least time to read a 2000-token prompt,n=2000;p=7000000000;b=2;r=1e14;bw=1e12,"max(2*p*n/r, p*b/bw)",0.28,seconds,1e-9,B-prefill-and-decode,assumed machine; arithmetic sets it
+DR-P5-005,Decode ceiling for one sequence,p=7000000000;b=2;r=1e14;bw=1e12,"1/max(2*p/r, p*b/bw)",71.42857142857143,tokens per second,1e-9,B-decode-bandwidth-limit,reading sets it
+DR-P5-006,Decode ceiling for 64 sequences,k=64;p=7000000000;b=2;r=1e14;bw=1e12,"k/max(2*p*k/r, p*b/bw)",4571.428571428572,tokens per second,1e-9,B-decode-bandwidth-limit,still reading-bound
+DR-P5-007,Decode ceiling for 200 sequences,k=200;p=7000000000;b=2;r=1e14;bw=1e12,"k/max(2*p*k/r, p*b/bw)",7142.857142857143,tokens per second,1e-9,B-decode-bandwidth-limit,arithmetic-bound past the balance of 100
+DR-P5-008,Numbers held by a three-token cache of width 2,layers=1;heads=1;width=2;tokens=3,2*layers*heads*width*tokens,12,numbers,1e-9,B-kv-cache-size,the program counts the same
+DR-P5-009,Scale that keeps the outlier of 8,most=8;bits=4,most/(2**bits/2-1),1.1428571428571428,per level,1e-9,B-weight-quantisation,"symmetric, top level 7"
+DR-P5-010,Scale with the limit at 2,limit=2;bits=4,limit/(2**bits/2-1),0.2857142857142857,per level,1e-9,B-quantisation-calibration,the outlier is clipped
+DR-P5-011,Share of the error from clipping the outlier alone,x=8;limit=2;n=1000,(x-limit)**2/n,0.036,squared units,1e-9,B-quantisation-calibration,one value of a thousand
+DR-P5-012,Bytes of 7e9 weights in 16 bits,p=7000000000;bits=16,p*bits//8,14000000000,bytes,1e-9,B-weight-quantisation,no scales
+DR-P5-013,Bytes of 7e9 weights in 4 bits with a scale per 64,p=7000000000;bits=4;group=64,p*bits//8+p//group*32//8,3937500000,bytes,1e-9,B-weight-quantisation,one 32-bit scale per group
+DR-P5-014,How many times smaller the 4-bit weights are,wide=14000000000;narrow=3937500000,wide/narrow,3.5555555555555554,times,1e-9,B-weight-quantisation,scales included
+DR-P5-015,Chance a draft survives the check,a=0.5;b=0.2;c=0.2,a+b+c,0.9,probability,1e-9,B-speculative-decoding,sum of the smaller of the two chances per token
+DR-P5-016,Tokens per large pass with three drafts,a=0.9;n=4,(1-a**n)/(1-a),3.439,tokens,1e-9,B-speculative-decoding,three drafts and the closing token; equal independent acceptance
+DR-P5-017,At least one right answer in 8 samples,p=0.2;k=8,1-(1-p)**k,0.83222784,probability,1e-9,B-best-of-samples,independent samples
+DR-P5-018,"Ceiling with a checker right 9 in 10, fooled 1 in 10",p=0.2;a=0.9;b=0.1,p*a/(p*a+(1-p)*b),0.6923076923076923,probability,1e-9,B-best-of-samples,as samples grow without end
+DR-P5-019,Positions for 8 samples sharing one prompt,n=500;m=200;k=8,n+k*(m-1),2092,positions,1e-9,B-best-of-samples,prompt read once
+DR-P5-020,Positions for 8 separate requests,n=500;m=200;k=8,k*(n+m-1),5592,positions,1e-9,B-best-of-samples,prompt read 8 times
+DR-P5-021,Chance of true once only true and false are allowed,t=0.15;f=0.05,t/(t+f),0.75,probability,1e-9,B-constrained-decoding,renormalised
+DR-P5-022,Mass the format keeps at the value step,t=0.15;f=0.05,t+f,0.2,probability,1e-9,B-constrained-decoding,before renormalising
+DR-P5-023,"Slow-memory bytes with the scores stored, 8192 tokens",n=8192;d=128;b=2,(4*n*d+2*n*n)*b,276824064,bytes,1e-9,B-tiled-attention,model of traffic
+DR-P5-024,Slow-memory bytes with tiles of 256,n=8192;d=128;b=2;r=256,(2*n*d+ceil(n/r)*2*n*d)*b,138412032,bytes,1e-9,B-tiled-attention,model of traffic
+DR-P5-025,Least time with the scores stored,n=8192;d=128;q=276824064;r=1e14;bw=1e12,"max(2*n*n*d/r, q/bw)",0.000276824064,seconds,1e-9,B-tiled-attention,reading sets it
+DR-P5-026,Least time with tiles,n=8192;d=128;q=138412032;r=1e14;bw=1e12,"max(2*n*n*d/r, q/bw)",0.000171798691840,seconds,1e-9,B-tiled-attention,arithmetic sets it
+DR-P5-027,How far back 32 layers with a window of 1024 reach,layers=32;w=1024,layers*(w-1),32736,positions,1e-9,B-window-attention,through relayed states
+DR-P5-028,Cache of one sequence with a window of 1024,layers=32;heads=8;width=128;tokens=1024;bits=16,2*layers*heads*width*tokens*bits//8,134217728,bytes,1e-9,B-window-attention,stops growing
+DR-P5-029,Cache of a 32768-token conversation without a window,layers=32;heads=8;width=128;tokens=32768;bits=16,2*layers*heads*width*tokens*bits//8,4294967296,bytes,1e-9,B-kv-cache-size,grows with the talk
+DR-P5-030,Steps of two fixed batches of four,first=300;second=290,first+second,590,steps,1e-9,B-static-batching,longest answer of each group
+DR-P5-031,Useful share of the fixed batches,wanted=800;steps=590;b=4,wanted/(steps*b),0.3389830508474576,share,1e-9,B-static-batching,wanted slot-steps over paid ones
+DR-P5-032,Useful share with refill after every step,wanted=800;steps=350;b=4,wanted/(steps*b),0.5714285714285714,share,1e-9,B-continuous-batching,same eight answers
+DR-P5-033,Slots taken by pages of 16 for four requests,a=1300;b=1020;c=1040;d=1060;page=16,(ceil(a/page)+ceil(b/page)+ceil(c/page)+ceil(d/page))*page,4448,slots,1e-9,B-paged-cache,at most 15 wasted each
+DR-P5-034,Slots reserved at the longest length,requests=4;longest=4096,requests*longest,16384,slots,1e-9,B-paged-cache,reserved up front
+DR-P5-035,Cache bytes of one token,layers=32;heads=8;width=128;bytes=2,2*layers*heads*width*bytes,131072,bytes,1e-9,B-serving-admission,"keys and values, every layer"
+DR-P5-036,Worst case of a request of 1000 plus 1000 tokens,each=131072;tokens=2000,each*tokens,262144000,bytes,1e-9,B-serving-admission,prompt plus longest answer
+DR-P5-037,Requests that enter a budget of a billion bytes,budget=1000000000;worst=262144000,floor(budget/worst),3,requests,1e-9,B-serving-admission,the rest wait
+DR-P5-038,Largest batch within 50 milliseconds a token,limit=0.05;f=0.03;c=0.0004,floor((limit-f)/c),50,requests,1e-9,B-throughput-latency,model step time
+DR-P5-039,Tokens a second at that batch,b=50;f=0.03;c=0.0004,b/(f+c*b),1000,tokens/s,1e-9,B-throughput-latency,model step time
+DR-P5-040,Batch that carries 2 requests a second of 400 tokens,rate=2;m=400;f=0.03;c=0.0004,rate*m*f/(1-rate*m*c),35.294117647058826,requests,1e-9,B-throughput-latency,from the law of items in flight
+DR-P5-041,"Cost of a million tokens, always busy",price=0.002;b=50;f=0.03;c=0.0004;million=1000000,million*price/(b/(f+c*b)),2,cost units,1e-9,B-cost-per-token,made-up price unit
+DR-P5-042,"Cost of a million tokens, busy 40 percent of the time",full=2;busy=0.4,full/busy,5,cost units,1e-9,B-cost-per-token,idle time is paid for
+DR-P5-043,First-token wait,arrival=10;first=10.6,first-arrival,0.6,s,1e-9,B-token-latency,one request
+DR-P5-044,Time per later token,first=10.6;last=10.8;m=5,(last-first)/(m-1),0.05,s,1e-9,B-token-latency,mean gap
+DR-P5-045,Whole time of a 400-token answer,first=0.6;gap=0.05;m=400,first+(m-1)*gap,20.55,s,1e-9,B-response-streaming,what a user waits without streaming
+DR-P5-046,Positions without a prefix hit,n=1250;m=200,n+m-1,1449,positions,1e-9,B-prefix-cache,per layer
+DR-P5-047,Positions after reusing 1200 tokens,n=1250;m=200;reused=1200,n+m-1-reused,249,positions,1e-9,B-prefix-cache,whole blocks of 16
+DR-P5-048,Prompt positions for six requests routed by prefix,requests=6;n=1250;hits=4;reused=1200,requests*n-hits*reused,2700,positions,1e-9,B-cache-aware-routing,"three replicas, slack 2"
+DR-P5-049,Prompt positions for six requests and no reuse,requests=6;n=1250,requests*n,7500,positions,1e-9,B-cache-aware-routing,every replica cold
+DR-P5-050,Gap a writer sees when a 4000-token prompt is read in front,step=0.02;n=4000;p=8000000000;b=2;r=2e15;bw=3e12,"step+max(2*p*n/r, p*b/bw)",0.052,s,1e-9,B-split-prefill-serving,shared machine
+DR-P5-051,"First-token wait on split machines, no queue",n=4000;p=8000000000;b=2;r=2e15;bw=3e12;each=131072;link=25000000000,"max(2*p*n/r, p*b/bw)+n*each/link",0.05297152,s,1e-9,B-split-prefill-serving,"read, then ship the cache"
+DR-P5-052,Memory left beside 4-bit weights,memory=48000000000;weights=3937500000,memory-weights,44062500000,bytes,1e-9,B-weight-quantisation,assumed 48 GB machine
+DR-P5-053,Requests whose worst case fits beside 4-bit weights,free=44062500000;worst=262144000,floor(free/worst),168,requests,1e-9,B-serving-admission,2000 tokens each
+DR-P5-054,Requests whose worst case fits beside 16-bit weights,memory=48000000000;weights=14000000000;worst=262144000,floor((memory-weights)/worst),129,requests,1e-9,B-serving-admission,2000 tokens each
+DR-P5-055,Worst case of a request when the instructions are shared,each=131072;own=800,each*own,104857600,bytes,1e-9,B-prefix-cache,300 typed plus 500 answer
+DR-P5-056,Requests that fit with one shared copy of the instructions,free=44062500000;shared=1200;each=131072;own=104857600,floor((free-shared*each)/own),418,requests,1e-9,B-prefix-cache,instructions stored once
+DR-L8a-001,Three tries that all look right,p=0.7;n=3,p**n,0.343,probability,1e-9,B-evaluation-set,a 70 percent system passes all three
+DR-L8a-002,Text match after trimming on four outputs,right=2;n=4,right/n,0.5,ratio,1e-9,B-program-scoring,"42, 42.0, padded 42, forty-two"
+DR-L8a-003,Number match on the same four outputs,right=3;n=4,right/n,0.75,ratio,1e-9,B-program-scoring,42.0 now counts
+DR-L8a-004,Score of a set that is partly in the training data,share=0.3;seen=0.95;clean=0.6,share*seen+(1-share)*clean,0.705,ratio,1e-9,B-test-contamination,made-up rates
+DR-L8a-005,Half width at 80 percent on 100 cases,p=0.8;n=100;z=1.96,z*sqrt(p*(1-p)/n),0.0784,ratio,1e-9,B-score-uncertainty,normal approximation
+DR-L8a-006,Low end of the interval when 20 of 20 pass,n=20;z=1.96,n/(n+z**2),0.8388698745050667,ratio,1e-9,B-score-uncertainty,Wilson interval at p = 1
+DR-L8a-007,Sign test for 12 gained and 4 lost,m=16,2*(1+16+120+560+1820)/2**m,0.076812744140625,probability,1e-9,B-paired-comparison-eval,two sided
+DR-L8a-008,Standard error of the paired difference,g=12;l=4;n=200,sqrt((g+l-(g-l)**2/n)/(n-1)/n),0.0198486737402334,ratio,1e-9,B-paired-comparison-eval,sample variance
+DR-L8a-009,Kappa when most labels are yes,po=0.9;pe=0.82,(po-pe)/(1-pe),0.4444444444444444,kappa,1e-9,B-rater-agreement,both say yes 90 of 100
+DR-L8a-010,Kappa when labels are balanced,po=0.9;pe=0.5,(po-pe)/(1-pe),0.8,kappa,1e-9,B-rater-agreement,both say yes 50 of 100
+DR-L8a-011,True pass rate behind a judged one,q=0.69;s=0.9;t=0.8,(q+t-1)/(s+t-1),0.7,ratio,1e-9,B-model-judge,sensitivity and specificity known
+DR-L8a-012,Noise gained by picking the best of four prompts,k=4,1-2*(1/2)**k,0.875,points,1e-9,B-judge-bias,each score is off by plus or minus one
+DR-L8a-013,"All three tries succeed, from 7 of 10",c=7;t=10,c/t*(c-1)/(t-1)*(c-2)/(t-2),0.2916666666666667,probability,1e-9,B-trajectory-evaluation,drawn without replacement
+DR-L8a-014,Low end of the gain for 12 gained and 4 lost,d=0.04;se=0.0198486737402334;z=1.96,d-z*se,0.001096599469142536,ratio,1e-9,B-release-gate,ships at margin 0
+DR-L8a-015,Low end of the gain for 3 gained and 9 lost,d=-0.03;se=0.01723325055301858;z=1.96,d-z*se,-0.06377717108391642,ratio,1e-9,B-release-gate,blocked at margin 0.02

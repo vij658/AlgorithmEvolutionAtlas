@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:27 CST -->
+<!-- V2 · 2026-12-23 15:47 CST -->
 # B-latent-autoencoder · Squeezing a picture into a code
 
 Layer 9 · level 1 · keep or derive: DERIVE
@@ -150,4 +150,4 @@ public class LatentAutoencoder {
 
 ## Referee
 
-none: cited
+`referee/BkLatentAutoencoder.java` rebuilds the convolution and its mirror as plain pixel loops, sums the loss directly and checks every weight of the train step against central differences, where a half gradient fails. It also checks that an unsqueezed identity code copies exactly, the error 14, the 48-fold shrink and an error below 0.000001 after 2000 steps.

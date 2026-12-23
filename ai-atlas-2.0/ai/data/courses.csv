@@ -1,4 +1,4 @@
-# V1 · 2026-12-23 00:17 CST
+# V3 · 2026-12-23 00:26 CST
 course_id,title,kind,topic,blocks,source_id,note
 msai-machine-learning,Machine Learning,foundation,pattern recognition and supervised learning,B-linear-model|B-logistic-regression|B-margin-classifier,src-ut-msai-page,catalog A I X91L
 msai-machine-learning,Machine Learning,foundation,PAC learning and sample complexity,B-sample-complexity|B-inductive-bias,src-ut-msai-page,catalog A I X91L
@@ -9,7 +9,7 @@ msai-machine-learning,Machine Learning,foundation,gradient descent,B-gradient-de
 msai-machine-learning,Machine Learning,foundation,PCA and SVD,B-principal-components|B-low-rank-factorisation,src-ut-msai-page,catalog A I X91L
 msai-machine-learning,Machine Learning,foundation,Bayesian methods,B-bayes-update|B-naive-bayes|B-maximum-a-posteriori,src-ut-msai-page,catalog A I X91L
 msai-machine-learning,Machine Learning,foundation,neural networks,B-mlp|B-activation-functions|B-backprop,src-ut-msai-page,catalog A I X91L
-msai-machine-learning,Machine Learning,foundation,generative adversarial networks,,src-ut-msai-page,catalog A I X91L
+msai-machine-learning,Machine Learning,foundation,generative adversarial networks,,src-ut-msai-page,catalog A I X91L; Gen AI track
 msai-deep-learning,Deep Learning,foundation,optimisation of deep networks,B-momentum|B-adam|B-learning-rate-schedule|B-initialisation,src-ut-msai-page,catalog A I X94D
 msai-deep-learning,Deep Learning,foundation,computer vision,B-convolution|B-pooling|B-data-augmentation|B-transfer-learning,src-ut-msai-page,catalog A I X94D
 msai-deep-learning,Deep Learning,foundation,computer graphics,,src-ut-msai-page,catalog A I X94D
@@ -53,7 +53,8 @@ msai-ai-healthcare,AI in Healthcare,elective,drug discovery and medical imaging,
 msai-ai-healthcare,AI in Healthcare,elective,explainable AI and healthcare ethics,B-feature-attribution|B-fairness-criteria,src-ut-msai-page,catalog A I X80H
 msai-generative-models,Advances in Deep Generative Models,elective,autoencoders,B-autoencoder|B-variational-autoencoder,src-ut-msai-page,not in the A I course list by this name
 msai-generative-models,Advances in Deep Generative Models,elective,autoregressive language models,B-n-gram-model|B-encoder-decoder,src-ut-msai-page,not in the A I course list by this name
-msai-generative-models,Advances in Deep Generative Models,elective,"energy-based, flow-based and diffusion models, GANs",,src-ut-msai-page,not in the A I course list by this name
-msai-advances-deep-learning,Advances in Deep Learning,elective,"diffusion models, advanced language and vision models",,src-ut-msai-page,not in the A I course list by this name
+msai-generative-models,Advances in Deep Generative Models,elective,"energy-based, flow-based and diffusion models, GANs",,src-ut-msai-page,not in the A I course list by this name; Gen AI track
+msai-advances-deep-learning,Advances in Deep Learning,elective,advanced vision and language models,B-transfer-learning|B-contrastive-learning|B-encoder-decoder,src-ut-msai-page,not in the A I course list by this name
+msai-advances-deep-learning,Advances in Deep Learning,elective,diffusion models,,src-ut-msai-page,not in the A I course list by this name; Gen AI track
 msai-ai-astrophysics,AI in Astrophysics,elective,deep learning on astronomy data and explainable AI,B-convolution|B-feature-attribution,src-ut-msai-page,not in the A I course list by this name
 msai-ai-astrophysics,AI in Astrophysics,elective,simulation-based inference and unsupervised data exploration,B-monte-carlo-estimate|B-k-means|B-principal-components,src-ut-msai-page,not in the A I course list by this name

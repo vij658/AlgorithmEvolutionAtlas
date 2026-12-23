@@ -610,6 +610,8 @@ def cmd_merge():
         merged.append(key)
         print('MERGED %s (%s) and pushed' % (b, 'done' if fm.group(1) == 'done' else 'checkpoint'))
     old = (d.ROOT / 'ORDERS.md').read_text(encoding='utf-8')
+    for key in sorted({f.split(' ', 1)[0] for f in fixes}):
+        set_seat_status(key, 'running')          # it has a branch, so it is not free; the same key is started again
     set_needs_fix(fixes)
     if (d.ROOT / 'ORDERS.md').read_text(encoding='utf-8') != old:
         git('add', '--', prefix() + 'ORDERS.md')

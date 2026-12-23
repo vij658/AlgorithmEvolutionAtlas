@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-21 22:13 CST -->
+<!-- V4 · 2026-12-23 05:39 CST -->
 # DS-062 · Food ordering grows from one city to forty
 
 ## The ask
@@ -45,11 +45,11 @@ One application server and one database hold everything, which worked for one ci
 **Pressure.** 3,000 position writes a second is 68 times the order rate, and each point is useless after the delivery ends.
 **Block.** B-hash-partition: courier positions go to a separate store spread by a hash of the courier id, so the load divides evenly over its partitions and no city's evening lands on one node.
 **Cost.** Two stores to run; a lost position is acceptable where a lost order is not.
-**Next.** Forty cities still share the order database, and the next forty will not fit.
+**Next.** Forty cities still share one order database, and one failure would stop them all.
 
 ### Step 5 · Split orders by city
 
-**Pressure.** Growth is per city: a new city adds its own evening, and one machine cannot hold eighty.
+**Pressure.** After steps 2 to 4 the order database carries 44.4 orders and 67 menu reads a second, 44.4 + 67 = 111 reads and writes against the 44.4 + 1,333 + 3,000 = 4,377 it took before, counting each as one, so load no longer forces a split: even eighty cities would make 2 × 44.4 = 89 orders a second. What remains is that one failure stops all forty cities, and growth is per city: every new city adds its own evening to the same machine.
 **Block.** B-shard-map: a small, strongly kept map lists which database holds each city, with a version; the application looks the city up and goes there. Forty cities over four databases is ten each at first.
 **Cost.** A national report must ask every database, and a city making 15 percent of all orders sits on one database alone.
 **Next.** The map says where a city lives; the last step is moving one without a long outage.
@@ -75,7 +75,7 @@ When one order database fails, only its ten cities wait for its standby; the oth
 
 ## Alternatives not taken
 
-- A larger single database: quick, but the next doubling meets the same wall. It wins while there are a few cities.
+- One order database for all cities, kept after steps 1 to 4: by the sums it would carry eighty cities and it is the simplest, but one failure stops every city. It wins while one outage for all cities is acceptable.
 - Splitting by order id hash: even, but every city query asks every database. It wins when no query is per city.
 - A queue in front of order writes: smooths the evening, but the customer waits for a confirmation anyway. It wins for work nobody watches.
 
@@ -84,9 +84,9 @@ When one order database fails, only its ten cities wait for its standby; the oth
 - Operational excellence: a dashboard per database and a city-move runbook rehearsed on a small city.
 - Security: the shard map is writable only by the move tool; couriers write only their own positions.
 - Reliability: each database has a standby in another zone; one failure touches a quarter of the cities.
-- Performance efficiency: the cache and copies take the reads, so each primary peaks near 70 percent.
+- Performance efficiency: the cache and copies take the reads, so the order databases carry about 111 operations a second between them, not 4,377.
 - Cost optimization: tracking points are kept for days, so the 876 GB a year is orders only.
-- Sustainability: four right-sized databases idle less than one bought for the worst evening.
+- Sustainability: the cache and copies cut the primary's work from 4,377 to about 111 operations a second, so four small databases are enough.
 
 ## Referee
 

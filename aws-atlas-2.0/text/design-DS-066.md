@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 21:47 CST -->
+<!-- V3 · 2026-12-23 05:39 CST -->
 # DS-066 · Late-arriving phone events
 
 ## The ask
@@ -28,8 +28,8 @@ One server receives events, adds each to a table, and at 8 a.m. sums yesterday b
 ### Step 2 · Give each event a name
 
 **Pressure.** A phone that never got an answer sends the same 50 events again; counted twice, the report is wrong forever.
-**Block.** B-unique-ids: the phone names each event by its own device id and a counter that only rises, with no coordinator. B-idempotent-consumer: the counter skips a name it has already counted.
-**Cost.** The set of names seen must be kept for at least three days, the longest delay: 10,000,000,000 × 3 = 30,000,000,000 names, so it is kept per day and per partition.
+**Block.** B-unique-ids: the phone makes its device id once, from 122 random bits, the block's second way, so no machine numbers are handed out and no coordinator is asked, and it names each event by that id and a counter that only rises. The chance that two of 50,000,000 phones share an id is about 50,000,000 × 49,999,999 / 2, divided by 2 to the power 122: roughly 2 in 10 to the power 22. B-idempotent-consumer: the counter skips a name it has already counted.
+**Cost.** Random bits give no order, which costs nothing here because Step 3 orders by the event's own time. The set of names seen must be kept for at least three days, the longest delay: 10,000,000,000 × 3 = 30,000,000,000 names, at 20 bytes each (16 for the device id, 4 for the counter) 600 GB, so it is kept per day and per partition, and a day's names are dropped when that day is three days old.
 **Next.** The count must go into the day the event happened.
 
 ### Step 3 · Count by the time on the phone

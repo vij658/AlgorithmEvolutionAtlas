@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-22 03:54 CST -->
+<!-- V3 · 2026-12-23 05:34 CST -->
 # DS-058 · File sync from a thousand users to millions
 
 ## The ask
@@ -36,7 +36,7 @@ One server keeps the files on its own disks and a table that lists each file, it
 
 **Pressure.** A laptop and a phone both edit report.doc offline; whichever syncs last wipes the other's work, and a user who deletes a file by mistake has no way back.
 **Block.** B-versioned-store: each change appends (file, version, object) with a version from one counter per user, never from device clocks. "What changed since version v?" is a simple read; a conflict keeps both as two files; any old version can be restored.
-**Cost.** Storage grows with each version: keep 30 days, then let old versions go.
+**Cost.** Storage grows with each version: 100,000,000 changes a day, each a whole 1 MB object, is 100 TB a day, so 30 days of versions are 100 TB × 30 = 3 PB, 30 percent on top of the 10 PB; keep 30 days, then let old versions go.
 **Next.** The record table now takes 66,667 checks a second.
 
 ### Step 4 · Copies of the record table for the checks
@@ -56,7 +56,7 @@ One server keeps the files on its own disks and a table that lists each file, it
 ### Step 6 · Move users in small pieces
 
 **Pressure.** Going from 9 stores to 10 by hash-mod moves about 90 percent of users at once (DR-022).
-**Block.** B-shard-map: users hash to many small buckets, and a small versioned map says which store holds each bucket. Moving a bucket copies it while the old store keeps serving, replays the changes made meanwhile, then switches the map; 1 TB at 200 MB a second is 1,000,000 / 200 = 5,000 s, about 83 minutes.
+**Block.** B-shard-map: users hash to many small buckets, and a small versioned map says which store holds each bucket. Moving a bucket copies it while the old store keeps serving, replays the changes made meanwhile, then switches the map. A bucket of one thousandth of the records is 5 TB / 1,000 = 5 GB, and 5 GB at 200 MB a second is 5,000 / 200 = 25 s; moving a whole store of 1 TB would take 1,000,000 / 200 = 5,000 s, about 83 minutes.
 **Cost.** The map is one more store every move depends on; devices cache it and refresh when a store answers "not mine".
 **Next.** Nothing more: the ask does not include a second Region or shared-folder agreement.
 

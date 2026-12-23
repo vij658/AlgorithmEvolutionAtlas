@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 21:47 CST -->
+<!-- V2 · 2026-12-23 05:37 CST -->
 # DS-067 · Backfill after a bad computed field
 
 ## The ask
@@ -7,7 +7,7 @@ A bug corrupted one computed field in 18 months of analytics tables. Recompute i
 
 - 18 months is about 548 days; at 2 TB of raw events a day, 548 × 2 = 1,096 TB to read.
 - The daily jobs keep 200 workers busy; 20 percent extra is 0.2 × 200 = 40 workers.
-- One worker recomputes one day in 6 hours: 548 × 6 = 3,288 worker-hours, so 3,288 / 40 = 82.2 hours, about three and a half days.
+- One worker recomputes one day in 6 hours: 548 × 6 = 3,288 worker-hours, so 3,288 / 40 = 82.2 hours, about three and a half days, for the daily tasks alone; the roll-ups of Step 4 come after and are not sized here.
 - The daily jobs must finish on time every day of the backfill.
 
 proposed: backfill hours = 548 × 6 / (0.2 × 200) = 82.2.
@@ -36,14 +36,14 @@ One machine reads the raw events of each day in turn, recomputes the field and r
 
 **Pressure.** The daily jobs need their 200 workers on time; a backfill sharing the same pool takes them.
 **Block.** B-bulkhead: the backfill gets its own pool, capped at 40 workers, and the daily jobs keep theirs; when the backfill's 40 are busy, its next task waits in its own line.
-**Cost.** The cap stretches the job to 82.2 hours. The wall must reach below the workers: if both pools write to one table store, its limit is shared too.
+**Cost.** The cap stretches the day tasks to 82.2 hours. The wall must reach below the workers: if both pools write to one table store, its limit is shared too.
 **Next.** The field feeds other tables, and they must not be rebuilt from half-fixed days.
 
 ### Step 4 · Rebuild in dependency order
 
 **Pressure.** Monthly roll-ups and dashboards read the daily tables; rebuilding a month before its days are fixed bakes the bug in again.
 **Block.** B-dependency-order: a month's roll-up waits until all of its days are done; a dashboard waits for its months. Each task starts when its needs are finished.
-**Cost.** The last month starts only when its last day finishes, so the tail of the job is serial.
+**Cost.** The last month starts only when its last day finishes, so the tail of the job is serial. The 82.2 hours count the 548 day tasks only: the 18 monthly roll-ups and the dashboards are more compute, and this page does not size them; they run in the same 40-worker pool after their days, so the job ends later than 82.2 hours by their time and that serial tail.
 **Next.** Workers will fail, and some days will run twice.
 
 ### Step 5 · A rerun changes nothing
@@ -55,8 +55,8 @@ One machine reads the raw events of each day in turn, recomputes the field and r
 
 ### Step 6 · Pay less for the extra compute
 
-**Pressure.** 3,288 worker-hours at the normal price is the whole 20 percent budget for three and a half days.
-**Block.** B-cost-levers: the backfill can be stopped and restarted at any day, so its 40 workers can run on interruptible capacity; the saving is the share cut times the compute line.
+**Pressure.** The 3,288 worker-hours of day tasks at the normal price fill the 20 percent cap for three and a half days, and the roll-ups come on top.
+**Block.** B-cost-levers: the backfill can be stopped and restarted at any day, so its 40 workers can run on interruptible capacity; the saving is the share cut times the compute line. If the cut is 60 percent (invented), 3,288 worker-hours cost as much as 3,288 × 0.4 = 1,315 at the normal price.
 **Cost.** An interrupted task restarts from the start of its day; Step 5 makes that safe, only slower.
 **Next.** Nothing more of our own: no user waits on it and no Region or agreement is involved.
 

@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 21:50 CST -->
+<!-- V3 · 2026-12-23 05:39 CST -->
 # DS-033 · Collaborative editing
 
 ## The ask
@@ -48,9 +48,9 @@ One server holds each document; an editor saves the whole text every few seconds
 
 ### Step 5 · Spread documents over servers
 
-**Pressure.** 600,000 changes a second and 200,000 open connections against servers that take about 30,000 changes a second each.
-**Block.** B-hash-partition: a document is placed on a lane server by a hash of its id; 50,000 documents over 25 servers is 2,000 each, 24,000 changes a second, inside the limit.
-**Cost.** One very busy document still lives on one server; a server's loss moves its 2,000 documents, whose editors reconnect and catch up from the log.
+**Pressure.** 600,000 changes a second and 200,000 open connections against servers that take about 30,000 changes a second each. Each change is also pushed to the 3 other editors, 600,000 × 3 = 1,800,000 pushes a second; say a push costs a fifth of taking in a change (invented), so a change costs 1 + 3 × 0.2 = 1.6 units and the load is 600,000 × 1.6 = 960,000 units a second.
+**Block.** B-hash-partition: a document is placed on a lane server by a hash of its id; the rule plans a server at 70 percent of its limit, 0.7 × 30,000 = 21,000 units a second, so 960,000 / 21,000 = 45.7 rounds up to 46 servers. Each takes 50,000 / 46 = 1,087 documents, 600,000 / 46 = 13,043 changes and 1,800,000 / 46 = 39,130 pushes a second, and 200,000 / 46 = 4,348 open connections.
+**Cost.** One very busy document still lives on one server; a server's loss moves its 1,087 documents, whose editors reconnect and catch up from the log, and the other 45 servers then take 960,000 / 45 = 21,333 units a second each, 71 percent of the limit.
 **Next.** Nothing more of our own: the changes merge by construction, so no agreement protocol is needed, and the ask names no second Region.
 
 ## The finished picture

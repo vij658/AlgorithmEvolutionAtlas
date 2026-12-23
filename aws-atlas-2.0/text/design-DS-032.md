@@ -1,4 +1,4 @@
-<!-- V3 · 2026-12-22 03:54 CST -->
+<!-- V4 · 2026-12-23 05:34 CST -->
 # DS-032 · Email service
 
 ## The ask
@@ -57,7 +57,7 @@ One mail server writes each message as a file in a folder per mailbox and keeps 
 
 **Pressure.** Finding "invoice March" by scanning a mailbox of 50,000 headers and bodies takes far longer than a second.
 **Block.** B-secondary-index and B-inverted-index: a second arrangement of the same messages by word, each word listing the messages that hold it, kept per mailbox on the same partition and built from the stream of new messages after they are stored.
-**Cost.** Every message now costs extra writes, one per index, and a message just received may not be found for a few seconds.
+**Cost.** Writes multiply: every message costs a write per index, and a message of 200 distinct words touches 200 lists, so 13,889 messages a second would make 13,889 × 200 = 2,777,800 list updates a second, or 27,778 on each of the 100 stores, if each message went straight into the big index. The block's remedy is to gather new mail in a small fresh index on each store and merge it into the big one later, so a message just received may not be found for a few seconds.
 **Next.** Nothing more of our own: one mailbox lives in one place, so no agreement across stores is needed, and the ask names no second Region.
 
 ## The finished picture
@@ -69,7 +69,7 @@ One mail server writes each message as a file in a folder per mailbox and keeps 
 | millions of mailboxes | B-hash-partition | partition key on mailbox id |
 | peaks absorbed | B-queue | Amazon SQS |
 | polite retries to other servers | B-retry-jitter | the sending program |
-| search by word | B-secondary-index | Amazon OpenSearch Service |
+| search by word | B-secondary-index, B-inverted-index | Amazon OpenSearch Service |
 
 When a zone of delivery workers fails, the queue holds the messages and the other zones drain them; nothing accepted is lost because acceptance means "in the queue", and the queue keeps copies. Users see new mail later, not never.
 

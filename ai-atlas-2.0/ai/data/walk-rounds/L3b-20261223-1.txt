@@ -1,0 +1,6 @@
+# V1 · 2026-12-23 15:46 CST
+# Shelf cells of lane 3b, checked against the PyTorch documentation pages (torch.nn index, torch.nn.init, torch.autograd).
+REVISE B-activation-functions | shelf | torch.nn.ReLU, torch.nn.Sigmoid and torch.nn.Tanh
+REVISE B-vanishing-gradient | shelf | the lengths of each parameter's .grad; torch.nn.utils.clip_grad_norm_ caps them
+REVISE B-residual-connection | shelf | no torch.nn module: x + f(x) in the forward method of a torch.nn.Module
+REVISE B-backprop | shelf | loss.backward() in torch.autograd

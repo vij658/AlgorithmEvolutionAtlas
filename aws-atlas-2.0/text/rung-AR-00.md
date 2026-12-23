@@ -1,4 +1,4 @@
-<!-- V3 · 2026-12-22 09:39 CST -->
+<!-- V4 · 2026-12-23 02:56 CST -->
 # AR-00 · One box
 
 ## How we got here
@@ -25,6 +25,8 @@ A daily user makes 100 calls a day: 96 reads (24 loads of the feed and 72 light 
 - The disk: each user posts once a day and three posts in ten carry a 2 MB photo, so 365 × 0.3 × 2 = 219 MB of photos a year, plus 0.4745 MB of rows. The disk holds 800,000 MB, so it is full at 800,000 / 219.47 = 3,645 users (DR-300).
 
 The disk comes first, by a factor of nearly fourteen. At 3,645 users the processor uses about 7 percent of its planned budget and the disk has no room left.
+
+What if: a photo of 1 MB (DR-364), or photos on one post in ten (DR-365).
 
 ## What breaks next
 

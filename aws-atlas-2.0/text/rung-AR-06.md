@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-23 02:46 CST -->
+<!-- V3 · 2026-12-23 02:56 CST -->
 # AR-06 · Precompute what readers want
 
 ## How we got here
@@ -29,6 +29,8 @@ Machines. Program servers still carry 69,120 users each, so 10,000,000 / 69,120 
 The famous author. 1,000,000 followers / 200 on average = 5,000 times the work of an average post (DR-340).
 
 No breaking point is stated: this rung ends where failure, not load, is the trouble.
+
+What if: 400 followers (DR-372).
 
 ## What breaks next
 

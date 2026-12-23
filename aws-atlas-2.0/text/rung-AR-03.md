@@ -1,4 +1,4 @@
-<!-- V3 · 2026-12-23 02:46 CST -->
+<!-- V4 · 2026-12-23 02:56 CST -->
 # AR-03 · Copies nearby
 
 ## How we got here
@@ -23,6 +23,8 @@ These figures are assumptions of the walk, not facts about AWS. A user-day costs
 For 500,000 users the database may cost at most 2.4 × 86,400 / (500,000 × 3) = 0.13824 s, or 138.24 ms; each point of misses costs 3.6 ms, so 3.6 × (100 − h) + 16 ≤ 138.24 gives h ≥ 66.04 (DR-331), and the cache must hit 67 percent.
 
 At 500,000 users load is no longer the trouble; availability is. A pair of each tier in one zone is up (1 − 0.001²) × (1 − 0.001999²) × (1 − 0.0003) = 0.999695 (DR-309); the 0.0003 for a whole zone is an invented figure, and the sum leaves out the cache and the edge, which only add parts to the path (Q05). That is down 2.67 hours a year (DR-310), or 160 minutes. The 99.99 percent target allows 0.0001 × 525,600 = 52.6 minutes, about a third of that, and it begins at 500,000 users. That is the breaking point: 500,000 users.
+
+What if: DR-367.
 
 ## What breaks next
 

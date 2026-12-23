@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-23 02:46 CST -->
+<!-- V3 · 2026-12-23 02:56 CST -->
 # AR-04 · Several zones
 
 ## How we got here
@@ -26,6 +26,8 @@ The breaking point is the data, at 1,685,985 users.
 The floor. 25 program servers carry 1,728,000 users and 24 carry 1,658,880, so 1,685,985 users need 25. With one zone of three lost, two thirds are left: ceil(25 ÷ (2/3)) = ceil(37.5) = 38 servers (DR-332), in zones of 13, 13 and 12, and losing a zone of 13 leaves exactly 25. That is 13 more, 52 percent extra; over two zones it is 50, over four ceil(25 × 4/3) = 34 (DR-333).
 
 The failovers. The sum spends 2.78 of the 52.56 minutes, leaving 49.78 (DR-334). At 120 seconds a failover, 24 of them take 48 minutes and fit, and a 25th does not (DR-335).
+
+What if: a disk of 2 TB (DR-366), a target of 99.95 percent (DR-368).
 
 ## What breaks next
 

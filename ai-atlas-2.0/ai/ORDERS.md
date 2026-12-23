@@ -1,4 +1,4 @@
-<!-- V38 · 2026-12-23 15:54 CST -->
+<!-- V39 · 2026-12-23 15:55 CST -->
 # ORDERS: the board of the AI track
 
 Only the integrator (seat INT) changes this file. A0 (the skeleton) is done. A seat is free when its status is `open`, every key in its needs is `done`, and it has no branch `duet-ai-<KEY>-*` on GitHub. The table is in order of priority: the Director starts free seats from the top.
@@ -33,7 +33,7 @@ RELEASE: 0
 | R2b | block referees of layer 2, lane b | L2b | `referee/Bk*.java` `referee/INDEX-blocks.csv` `text/2-B-*.md` | done |
 | P2 | problems of layer 2: Many features and many examples | L2a L2b | `data/problems.csv` `data/drills.csv` `data/designs.csv` `data/placements.csv` `data/walk-rounds/P2-*` `text/problem-*.md` `text/design-*.md` | done |
 | ED | rebuild the edition after each merged layer | E1 L1 | `build/*` | running |
-| R3a | block referees of layer 3, lane a | L3a | `referee/Bk*.java` `referee/INDEX-blocks.csv` `text/3-B-*.md` | open |
+| R3a | block referees of layer 3, lane a | L3a | `referee/Bk*.java` `referee/INDEX-blocks.csv` `text/3-B-*.md` | running |
 | R3b | block referees of layer 3, lane b | L3b | `referee/Bk*.java` `referee/INDEX-blocks.csv` `text/3-B-*.md` | open |
 | R3c | block referees of layer 3, lane c | L3c | `referee/Bk*.java` `referee/INDEX-blocks.csv` `text/3-B-*.md` | open |
 | P3 | problems of layer 3: Bending the line | L3a L3b L3c | `data/problems.csv` `data/drills.csv` `data/designs.csv` `data/placements.csv` `data/walk-rounds/P3-*` `text/problem-*.md` `text/design-*.md` | open |

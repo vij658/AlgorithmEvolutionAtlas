@@ -1,4 +1,4 @@
-# V10 · 2026-12-23 15:22 CST
+# V11 · 2026-12-23 15:27 CST
 drill_id,title,givens,expr,answer,unit,tolerance,about,note
 DR-A0-001,Memory for a set of weights,params=7000000000;bytes=2,params*bytes,14000000000,bytes,1e-9,A-bytes-from-bits,seed
 DR-A0-002,Requests in flight,rate=20;seconds=3,rate*seconds,60,requests,1e-9,A-littles-law,seed
@@ -61,3 +61,24 @@ DR-L2b-007,Loss of a model that rates every token the same,vocab=20,ln(vocab),2.
 DR-L2b-008,Encoder pairs for a source,n=100,n*n,10000,pairs,1e-9,B-encoder-decoder,one head in one layer
 DR-L2b-009,Weights of a decoder model,v=50000;d=512;layers=6;dff=2048,v*d+layers*(4*d*d+2*d*dff+dff+5*d)+2*d,44503040,weights,1e-9,B-parameter-count,tied output table
 DR-L2b-010,Multiply-adds of one pass over a text,n=1000;v=50000;d=512;layers=6;dff=2048,layers*(n*4*d*d+n*(n+1)*d+n*2*d*dff)+n*v*d,47549440000,multiply-adds,1e-9,B-forward-operation-count,causal attention
+DR-L5a-001,Reading a prompt of 1000 tokens,n=1000;p=7000000000;b=2;r=1e14;bw=1e12,"max(2*p*n/r, p*b/bw)",0.14,seconds,1e-9,B-prefill-and-decode,arithmetic sets it; hypothetical machine
+DR-L5a-002,Weight-reading time of one decode step,p=7000000000;b=2;r=1e14;bw=1e12,"max(2*p/r, p*b/bw)",0.014,seconds,1e-9,B-prefill-and-decode,reading sets it
+DR-L5a-003,Positions computed without a cache,n=1000;m=500,m*n+m*(m-1)/2,624750,positions,1e-9,B-kv-cache,per layer
+DR-L5a-004,Positions computed with a cache,n=1000;m=500,n+m-1,1499,positions,1e-9,B-kv-cache,per layer
+DR-L5a-005,"Cache of one sequence, a key head per query head",layers=32;heads=32;width=128;tokens=4096;bits=16,2*layers*heads*width*tokens*bits/8,2147483648,bytes,1e-9,B-kv-cache-size,all key-value heads
+DR-L5a-006,Cache of one sequence with 8 key-value heads,layers=32;heads=8;width=128;tokens=4096;bits=16,2*layers*heads*width*tokens*bits/8,536870912,bytes,1e-9,B-kv-cache-size,grouped
+DR-L5a-007,Sequences that fit beside the weights,memory=48000000000;weights=14000000000;each=536870912,floor((memory-weights)/each),63,sequences,1e-9,B-kv-cache-size,nothing else counted
+DR-L5a-008,Decode ceiling for one sequence,p=5165252608;b=2;bw=1e12,1/(p*b/bw),96.80068680970115,tokens per second,1e-9,B-decode-bandwidth-limit,reading only
+DR-L5a-009,Batch at which arithmetic catches up,b=2;r=1e14;bw=1e12,b*r/(2*bw),100,sequences,1e-9,B-decode-bandwidth-limit,shape drops out
+DR-L5a-010,Bytes of 4-bit weights with a scale per 32,p=5165252608;bits=4;group=32,ceil(p*bits/8)+floor(p/group)*32/8,3228282880,bytes,1e-9,B-weight-quantisation,one 32-bit scale per group
+DR-L5a-011,Scale of a 4-bit tensor,most=1.27;bits=4,most/(2**bits/2-1),0.18142857142857144,per level,1e-9,B-weight-quantisation,symmetric
+DR-L5a-012,Scale that keeps the outlier,limit=8;bits=4,limit/(2**bits/2-1),1.1428571428571428,per level,1e-9,B-quantisation-calibration,one step is wider than most values
+DR-L5a-013,Tokens per target pass with four drafts,a=0.7;g=4,(1-a**g*a)/(1-a),2.7731,tokens,1e-9,B-speculative-decoding,independent equal acceptance
+DR-L5a-014,Mass kept by the allowed tokens,p1=0.3;p3=0.1,p1+p3,0.4,probability,1e-9,B-constrained-decoding,before renormalising
+DR-L5a-015,Slow-memory bytes with stored scores,n=4096;d=64;b=2,(4*n*d+2*n*n)*b,69206016,bytes,1e-9,B-tiled-attention,model of traffic
+DR-L5a-016,Slow-memory bytes with tiles of 512,n=4096;d=64;b=2;r=512,(2*n*d+ceil(n/r)*2*n*d)*b,9437184,bytes,1e-9,B-tiled-attention,model of traffic
+DR-L5a-017,How far back a windowed stack can reach,layers=32;w=4096,layers*(w-1),131040,positions,1e-9,B-window-attention,through relayed states
+DR-L5a-018,Share of reserved slots in use,used=3050;reserved=16384,used/reserved,0.1861572265625,fraction,1e-9,B-paged-cache,four requests
+DR-L5a-019,Share of paged slots in use,used=3050;slots=3088,used/slots,0.9876943005181347,fraction,1e-9,B-paged-cache,pages of 16
+DR-L5a-020,At least one right sample in 16,p=0.3;k=16,1-(1-p)**k,0.9966767069430399,probability,1e-9,B-best-of-samples,independent samples
+DR-L5a-021,Ceiling with a noisy checker,p=0.3;a=0.8;b=0.2,p*a/(p*a+(1-p)*b),0.631578947368421,probability,1e-9,B-best-of-samples,as samples grow without end

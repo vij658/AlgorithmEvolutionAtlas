@@ -1,0 +1,8 @@
+# V1 · 2026-12-23 00:18 CST
+problem_id,kind,title,prompt,layer,note
+PR-A0-001,derivation,Why a nonlinearity is needed,"Show that two linear layers with shifts and no nonlinearity compute one linear layer, and give its weights and shift.",3,seed row
+PR-A0-002,derivation,The mean minimises squared error,"Show that the constant with the smallest mean squared error over a list of numbers is their mean, and that the error left is the variance.",1,seed row
+PR-A0-003,derivation,Softmax and shifted scores,"Show that adding one number to every score leaves softmax unchanged, and use it to compute softmax without overflow.",2,seed row
+PR-A0-004,build,Fit a line two ways,"Fit a line to points by gradient descent and by the closed form, calling only earlier blocks, and compare the two.",1,seed row
+PR-A0-005,build,Nearest neighbours by brute force,"Return the k stored vectors most similar to a query by cosine, calling earlier blocks only, and count the multiply-adds.",4,seed row
+PR-A0-006,case,A detector for a rare event,A detector that always says no is right 99 times in 100. Say what to measure instead and how to set the threshold from the costs.,2,seed row

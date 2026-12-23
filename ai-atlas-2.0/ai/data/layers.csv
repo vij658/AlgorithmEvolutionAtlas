@@ -1,0 +1,13 @@
+# V1 · 2026-12-22 19:22 CST
+layer,name,pressure,breaks_below,opens_with
+0,Axioms,none: they depend on nothing,,The laws every later block rests on
+1,One number to predict,guessing gives no way to get better,,A line with knobs; one number that says how wrong it is; a step downhill
+2,Many features and many examples,one input and one example at a time is not enough,A single number in and a single number out; a model that memorises its examples looks perfect,Vectors and matrices; classes; honest scoring
+3,Bending the line,no straight line splits XOR or a ring,Stacking linear maps gives only another linear map,Three ways to bend: new features; cut the space; layers of nonlinearities
+4,Structure in data,a dense network forgets where things are and cannot find similar items,Dense layers on a picture need millions of weights; word ids have no geometry,Share weights; learn vectors; search them
+5,Uncertainty,a point prediction does not say how sure it is,One best guess hides missing data and dependence between variables,Probability models; exact and sampled inference
+6,Deciding,predicting is not acting,An answer changes what you see next; search trees explode; reward comes late,Search; bandits; Markov decisions; learning from rewards
+7,Reasoning,a learned policy cannot promise that a rule holds,Search and learning give likely answers and not guaranteed ones,Logic; satisfiability; constraints; knowledge
+8,Optimisation in depth,step sizes were guessed and constraints ignored,Training that diverges or crawls; limits that a solution must obey,Convexity; duality; one example at a time with a regret bound
+9,Language before the transformer,text is a long sequence of symbols with few repeats,Counting words misses meaning and unseen phrases,Tokens; n-grams; word vectors; labels over sequences
+10,Responsibility and practice,a model good on its test set fails in the world,A high score says nothing about confidence; fairness; privacy or drift,Calibration; fairness; privacy; robustness; whole-system designs

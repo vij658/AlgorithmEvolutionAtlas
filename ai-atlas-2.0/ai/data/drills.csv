@@ -1,0 +1,14 @@
+# V1 · 2026-12-23 00:18 CST
+drill_id,title,givens,expr,answer,unit,tolerance,about,note
+DR-A0-001,Parameters of a linear layer from 784 inputs to 10 outputs,n=784;m=10,n*m+m,7850,parameters,0,B-linear-layer,seed row
+DR-A0-002,Multiply-adds of a 64 by 128 times 128 by 32 product,m=64;n=128;p=32,m*n*p,262144,multiply-adds,0,A-matmul-cost,seed row
+DR-A0-003,Step size where descent on curvature 8 stops converging,c=8,2/c,0.25,step size,1e-12,B-curvature,seed row
+DR-A0-004,"Softmax probability of the first of the scores 2, 1 and 0",a=2;b=1;c=0,exp(a)/(exp(a)+exp(b)+exp(c)),0.6652409557748219,probability,1e-9,B-softmax,seed row
+DR-A0-005,"Parameters of a perceptron with layers of 784, 128 and 10",i=784;h=128;o=10,i*h+h+h*o+o,101770,parameters,0,B-mlp,seed row
+DR-A0-006,Parameters of 64 filters of 3 by 3 over 3 channels,k=3;c=3;f=64,(k*k*c+1)*f,1792,parameters,0,B-convolution,seed row
+DR-A0-007,Samples for a 95 percent Hoeffding interval of half width 0.05,d=0.05;e=0.05,ceil(ln(2/d)/(2*e**2)),738,samples,0,A-hoeffding-bound,seed row
+DR-A0-008,Times more samples for ten times less Monte Carlo error,f=10,f**2,100,times,0,B-monte-carlo-estimate,seed row
+DR-A0-009,Entropy of a fair six-sided die,n=6,log2(n),2.584962500721156,bits,1e-9,A-entropy,seed row
+DR-A0-010,Cross-entropy when the true class gets probability one quarter,p=0.25,-ln(p),1.3862943611198906,nats,1e-9,B-cross-entropy,seed row
+DR-A0-011,What weight decay alone leaves after 1000 steps,eta=0.1;lam=0.01;n=1000,(1-eta*lam)**n,0.36769542477096373,factor,1e-9,B-weight-decay,seed row
+DR-A0-012,Precision when 8 of 10 flagged items are right,tp=8;fp=2,tp/(tp+fp),0.8,fraction,1e-12,B-evaluation-metrics,seed row

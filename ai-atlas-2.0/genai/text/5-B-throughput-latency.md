@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:35 CST -->
+<!-- V2 · 2026-12-23 15:55 CST -->
 # B-throughput-latency · The trade between batch and wait
 
 Layer 5 · level 15 · keep or derive: KEEP
@@ -75,4 +75,4 @@ No NumPy or PyTorch name. On AWS: Amazon SageMaker endpoints.
 
 ## Referee
 
-none: cited
+`BkThroughputLatency`: time in whole microseconds so every rate is an exact fraction; throughput rises with b and never passes 1/c; at the batch batchFor gives, a machine stepped by hand serves exactly the demand and Little's law gives the batch back; the largest batch by integers; the page numbers 49, 889, 40 and 60.

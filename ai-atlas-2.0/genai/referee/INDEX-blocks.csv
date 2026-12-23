@@ -1,4 +1,4 @@
-# V40 · 2026-12-23 15:53 CST
+# V45 · 2026-12-23 15:55 CST
 block_id,class,checks,status
 B-byte-tokens,BkByteTokens,2709,ok
 B-character-tokens,BkCharacterTokens,250022,ok
@@ -73,3 +73,7 @@ B-continuous-batching,BkContinuousBatching,418683,ok
 B-serving-admission,BkServingAdmission,399615,ok
 B-token-latency,BkTokenLatency,380668,ok
 B-response-streaming,BkResponseStreaming,788263,ok
+B-throughput-latency,BkThroughputLatency,210489,ok
+B-cost-per-token,BkCostPerToken,47864,ok
+B-cache-aware-routing,BkCacheAwareRouting,307166,ok
+B-split-prefill-serving,BkSplitPrefillServing,165748,ok

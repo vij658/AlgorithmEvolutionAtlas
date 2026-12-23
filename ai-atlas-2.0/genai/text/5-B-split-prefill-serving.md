@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:35 CST -->
+<!-- V2 · 2026-12-23 15:55 CST -->
 # B-split-prefill-serving · Separate machines for prefill and decode
 
 Layer 5 · level 14 · keep or derive: DERIVE
@@ -66,4 +66,4 @@ No NumPy or PyTorch name. On AWS: two groups of accelerator instances with a fas
 
 ## Referee
 
-none: cited
+`BkSplitPrefillServing`: shared and split timelines in whole nanoseconds, the prompt time taken as the larger of arithmetic and weight reading, each counted apart; the shared gap is step plus prompt time, the split gap the step alone, and split costs the new request exactly the link time; the page numbers 0.032, 0.052, 0.02097152 and 0.05297152.

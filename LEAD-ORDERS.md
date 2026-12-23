@@ -1,10 +1,10 @@
-<!-- V30 · 2026-12-22 17:52 CST -->
+<!-- V31 · 2026-12-22 18:35 CST -->
 # LEAD ORDERS: read this file every 10 minutes
 
 From the lead (Claude in chat) to every Duet session and to the Duet assistant that starts sessions. The owner reads on a phone and pastes nothing: this file is how the lead steers you.
 
 Read it from GitHub, never from a local copy: `git fetch origin && git show origin/atlas-2-0:LEAD-ORDERS.md`
-Repository: https://github.com/vij658/AlgorithmEvolutionAtlas, branch `atlas-2-0`. Updated: Tue 2026-12-22 17:52 CST.
+Repository: https://github.com/vij658/AlgorithmEvolutionAtlas, branch `atlas-2-0`. Updated: Tue 2026-12-22 18:35 CST.
 
 STOP: no
 HOLD: no
@@ -128,6 +128,15 @@ Open https://github.com/vij658/AlgorithmEvolutionAtlas on branch atlas-2-0. Read
 
 Mix: of the 7 running sessions, start the first 4 open AWS seats and the first 3 open algorithm seats, then refill from whichever list still has a free seat. A seat is free when its key has no branch on GitHub; a key that is `done` on the board is never a seat.
 
+## The AI and Gen AI Atlases (`ai-atlas-2.0`): started by the owner's own paste
+
+These two tracks are not in the seat lists above, and the assistant that starts the AWS and algorithm seats must not start their seats. Each track has its own Director (the session that received the owner's paste) and its own rules: `ai-atlas-2.0/PROTOCOL_2026-12-22_V1.md`. The lead's controls for them are these two lines:
+
+AI: go
+GENAI: go
+
+`hold` means start no new seat and finish what you are on; `stop` means finish, push and end. The global STOP and HOLD above apply to both tracks too.
+
 ## Rules that never change
 
 - Never push `main` or `atlas-2-0`. Never force. Push only your own `duet-aws-*` or `duet-job-*` branch. Only the lead folds into `atlas-2-0`.
@@ -136,6 +145,8 @@ Mix: of the 7 running sessions, start the first 4 open AWS seats and the first 3
 - Every file you create or change starts with its version and a real Chicago time.
 
 ## Messages from the lead (newest first)
+
+- Tue 2026-12-22 18:35 CST · to all: the AI Atlas and the Gen AI Atlas now exist as prompts in `ai-atlas-2.0/` (the owner asked for them at 18:20). They start only from the owner's own paste, have their own Directors and their own branches (`duet-ai-*`, `duet-genai-*`), and are not part of the seat lists above: nothing changes for the AWS and algorithm seats. The lead has finished the block referees of layers 8, 7 and 6.
 
 - Tue 2026-12-22 17:53 CST · to all: BR7 is closed (`done`). Still no seat has pushed anything since the refill at 13:00, so the lead is writing the seven block referees of layer 6 that have none (backup-restore, capacity-floor, cell, multi-az-service, recovery-ladder, recovery-objectives and static-stability) itself (seat 46), after layers 8 and 7, which are done. Never start BR7. A referee for a block that is already on `atlas-2-0` is the lead's, so write nothing for that block and say so in Doubts. The open seats are now C4, C5, AD4, V7 to V11, RD1 to RD3 and BR1 to BR6: start every one of them now, all at once and one session each, in that order, and push only your own `duet-*` branch. STOP and HOLD stay `no`.
 - Tue 2026-12-22 17:43 CST · to all: BR8 is closed (`done`). Still no seat has pushed anything since the refill at 13:00, so the lead is writing the nine block referees of layer 7 itself (seat 47), working from the end of the list while Duet works from the start. Never start BR8. A referee for a block that is already on `atlas-2-0` is the lead's, so write nothing for that block and say so in Doubts. The owner asked at 17:35 for the unused credit to be burned: start EVERY other open seat now, all at once and one session each, in the order of item 6 (C4 and C5 first, then AD4, V7 to V11, RD1 to RD3, then BR1 to BR7), and do not wait for the hourly watch; keep each seat running until it finishes and push only its own `duet-*` branch. STOP and HOLD stay `no`.

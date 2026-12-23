@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:13 CST -->
+<!-- V2 · 2026-12-23 15:37 CST -->
 # B-train-val-test · Train, validation and test
 
 Layer 2 · level 1 · keep or derive: KEEP
@@ -115,4 +115,4 @@ PyTorch: `torch.utils.data.random_split`.
 
 ## Referee
 
-none: cited
+`BkTrainValTest`: one seed gives the JDK's own split; three piles with no shared row; every order of three rows equally likely, while a broken shuffle fails the same test; the leak count against a hash set; the wobble of 0.033 and 0.016 and the leaked score of 0.16, simulated; a winner chosen on validation is flattered there, not on test.

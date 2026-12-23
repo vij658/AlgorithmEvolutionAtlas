@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-23 15:29 CST -->
+<!-- V3 · 2026-12-23 15:42 CST -->
 # B-vectorised-batch · A batch as one matrix
 
 Layer 2 · level 3 · keep or derive: DERIVE
@@ -110,4 +110,4 @@ PyTorch: `torch.matmul` on a batch of rows.
 
 ## Referee
 
-none: cited
+`BkVectorisedBatch`: the product against exact whole-number sums and against the loop; B m n multiply-adds, counted; both time floors against a machine that counts every number moved; the worked numbers, 801.6 and 9.6 million bytes, 50.1 and 12.5 million ticks, about 4 times; when arithmetic is the floor the loop loses nothing.

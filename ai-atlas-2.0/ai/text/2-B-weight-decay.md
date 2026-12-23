@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-23 15:23 CST -->
+<!-- V3 · 2026-12-23 15:49 CST -->
 # B-weight-decay · Weight decay
 
 Layer 2 · level 7 · keep or derive: DERIVE
@@ -84,4 +84,4 @@ PyTorch: `torch.optim.SGD` with `weight_decay`; `torch.optim.AdamW` when the opt
 
 ## Referee
 
-none: cited
+`BkWeightDecay`: shrink-then-step equals one descent step on loss plus penalty, exactly in dyadic numbers; decay alone leaves 0.37; the walk settles at 1.6; on random bowls the settled point is (H + λI)⁻¹Ha and never longer than the bottom, while a negative penalty lengthens it; ηλ over 1 flips, over 2 grows; a decayed shift is dragged down.

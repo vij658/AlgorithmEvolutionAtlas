@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:21 CST -->
+<!-- V2 · 2026-12-23 15:46 CST -->
 # B-minibatch-sgd · Minibatch stochastic gradient descent
 
 Layer 2 · level 4 · keep or derive: KEEP
@@ -122,4 +122,4 @@ PyTorch: `torch.utils.data.DataLoader` with `torch.optim.SGD`.
 
 ## Referee
 
-none: cited
+`BkMinibatchSgd`: every possible batch of the four points written out, exactly: no bias, variance 288.75 / B, and the factor (N − B)/(N − 1) without putting back; uniform seeded draws; the walk replayed by hand; with a fixed step the knobs keep moving at the bottom while full-batch descent settles; the numbers −4, −48, 12.0, 9.8, 1.7 and 1.2.

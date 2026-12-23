@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-23 15:16 CST -->
+<!-- V3 · 2026-12-23 15:38 CST -->
 # B-linear-layer · The linear layer
 
 Layer 2 · level 2 · keep or derive: KEEP
@@ -96,4 +96,4 @@ PyTorch: `torch.nn.Linear`.
 
 ## Referee
 
-none: cited
+`BkLinearLayer`: y = W x + b against exact whole-number sums, and against one linear model per row; m n + m knobs and m n multiply-adds, counted; zero in gives the shift out; two layers fold into one; on the XOR corners every layer's ends add to the same, which a cut after the layer breaks; the worked numbers.

@@ -1,4 +1,4 @@
-# V2 · 2026-12-23 14:33 CST
+# V3 · 2026-12-23 14:49 CST
 source_id,kind,title,by,year,url,checked,as_of
 src-vaswani-2017,paper,Attention Is All You Need,Vaswani and others,2017,https://arxiv.org/abs/1706.03762,yes,2026-12-23
 src-sennrich-2015,paper,Neural Machine Translation of Rare Words with Subword Units,"Sennrich, Haddow, Birch",2015,https://arxiv.org/abs/1508.07909,yes,2026-12-23
@@ -38,3 +38,17 @@ src-mcp-2026,spec,Model Context Protocol specification,Model Context Protocol pr
 src-owasp-2026,official,LLM01:2026 Prompt Injection,OWASP Gen AI Security Project,2026,https://genai.owasp.org/llm2026/llm012026-prompt-injection/,yes,2026-12-23
 src-pytorch-2026,official,torch.nn.functional.scaled_dot_product_attention (version 2.15 documentation),PyTorch documentation,2026,https://docs.pytorch.org/docs/2.15/generated/torch.nn.functional.scaled_dot_product_attention.html,yes,2026-12-23
 src-cs336-2026,course,"Language Modeling from Scratch, course schedule",Stanford CS336,2026,https://cs336.stanford.edu,listed,2026-12-23
+src-karpukhin-2020,paper,Dense Passage Retrieval for Open-Domain Question Answering,Karpukhin and others,2020,https://arxiv.org/abs/2004.04906,yes,2026-12-23
+src-oord-2018,paper,Representation Learning with Contrastive Predictive Coding,"van den Oord, Li, Vinyals",2018,https://arxiv.org/abs/1807.03748,yes,2026-12-23
+src-johnson-2017,paper,Billion-scale similarity search with GPUs,"Johnson, Douze, Jegou",2017,https://arxiv.org/abs/1702.08734,yes,2026-12-23
+src-nogueira-2019,paper,Passage Re-ranking with BERT,"Nogueira, Cho",2019,https://arxiv.org/abs/1901.04085,yes,2026-12-23
+src-gao-2023,paper,Enabling Large Language Models to Generate Text with Citations,"Gao, Yen, Yu, Chen",2023,https://arxiv.org/abs/2305.14627,yes,2026-12-23
+src-liu-2023,paper,Lost in the Middle: How Language Models Use Long Contexts,Liu and others,2023,https://arxiv.org/abs/2307.03172,yes,2026-12-23
+src-thakur-2021,paper,BEIR: A Heterogenous Benchmark for Zero-shot Evaluation of Information Retrieval Models,Thakur and others,2021,https://arxiv.org/abs/2104.08663,yes,2026-12-23
+src-singh-2021,paper,FreshDiskANN: A Fast and Accurate Graph-Based ANN Index for Streaming Similarity Search,Singh and others,2021,https://arxiv.org/abs/2105.09613,yes,2026-12-23
+src-willard-2023,paper,Efficient Guided Generation for Large Language Models,"Willard, Louf",2023,https://arxiv.org/abs/2307.09702,yes,2026-12-23
+src-schick-2023,paper,Toolformer: Language Models Can Teach Themselves to Use Tools,Schick and others,2023,https://arxiv.org/abs/2302.04761,yes,2026-12-23
+src-yao-2024,paper,tau-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains,"Yao, Shinn, Razavi, Narasimhan",2024,https://arxiv.org/abs/2406.12045,yes,2026-12-23
+src-wang-2023,paper,Plan-and-Solve Prompting: Improving Zero-Shot Chain-of-Thought Reasoning by Large Language Models,Wang and others,2023,https://arxiv.org/abs/2305.04091,yes,2026-12-23
+src-shinn-2023,paper,Reflexion: Language Agents with Verbal Reinforcement Learning,Shinn and others,2023,https://arxiv.org/abs/2303.11366,yes,2026-12-23
+src-packer-2023,paper,MemGPT: Towards LLMs as Operating Systems,Packer and others,2023,https://arxiv.org/abs/2310.08560,yes,2026-12-23

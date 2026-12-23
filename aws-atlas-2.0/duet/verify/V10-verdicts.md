@@ -1,4 +1,4 @@
-<!-- V3 · 2026-12-23 14:23 CST -->
+<!-- V4 · 2026-12-23 14:25 CST -->
 # V10: second reader for the newest facts (F980 to F997, then F880 to F895)
 
 Each source was fetched again by this reader and compared part by part with the claim. Nothing in data/ was changed. A row that rests on a part of the source this reader could not read is marked unread, and the line says which part.
@@ -30,3 +30,14 @@ Each source was fetched again by this reader and compared part by part with the 
 | F884 | ok | nothing | The post of 21 March 2012 has lowest-latency Region routing, the CloudFront technology, anonymous measurements kept in RDS and tables to almost every network. |
 | F885 | weak | "does not mention health checks or failover" | The weighted 1 percent start, raised over time, is in the post's example; it has no health checks, but it does remark that other records remain for clients when a zone is unavailable, which touches failover. |
 | F886 | ok | nothing | The post of 24 March 2015 has new objects copied to another Region, the four reasons, versioning on both buckets, existing objects not copied and no stated time for a copy. |
+| F887 | ok | nothing | The post of 29 November 2017 has two or more Regions with multi-master writes, last write wins by an item timestamp, asynchronous replication through Streams, typically within one second, and the two replication metrics. |
+| F888 | ok | nothing | The chapter, copyright 2018, defines burn rate against the objective with 1 spending the whole budget by the end of the window, names the four judging attributes, and gives 15 days at rate 2 and 3 days at rate 10. |
+| F889 | ok | nothing | The recommended table has pages at 14.4 over 1 hour and 6 over 6 hours and a ticket at 1 over 3 days (2, 5 and 10 percent), with short windows a twelfth as long, which the chapter calls a good guideline. |
+| F890 | ok | nothing | The post of 24 June 2019 has one place through console, API or command line, 90 services at launch, the move to the word quotas for more control, tracked increase requests and a free service. |
+| F891 | ok | nothing | The Lambda example, the usage graph, the console request passed to customer support for extra review and the alarm at 80 percent of the default quota are all in the post. |
+| F892 | ok | nothing | Tod Golding's post of 25 September 2020 introduces the whitepaper, calls isolation fundamental and describes silo, pool and bridge as the row does. |
+| F893 | ok | nothing | The pool and silo trade-offs, the shared identity, onboarding, metering and operations that keep a silo SaaS, noisy neighbours as a reason for per-service choices and the brief mention of tiers all match. |
+| F894 | ok | nothing | The readable first pages show the abstract naming store-through versus copy-back updating, and the contents list section 2.5 as write-through versus copy-back; the body of that section was not visible. |
+| F895 | ok | nothing | The post of 4 March 2025 by Paul Brodsky gives about 203,000 km per second, about two thirds of vacuum speed, round-trip delay in milliseconds as the usual measure and about 10 ms per 1,000 km for a segment. |
+
+counts: ok 29, weak 3, wrong 0, unread 2

@@ -1,4 +1,4 @@
-# V10 · 2026-12-23 15:18 CST
+# V14 · 2026-12-23 15:19 CST
 block_id,class,checks,status
 B-byte-tokens,BkByteTokens,2709,ok
 B-character-tokens,BkCharacterTokens,250022,ok
@@ -14,3 +14,7 @@ B-causal-mask,BkCausalMask,28024,ok
 B-self-attention,BkSelfAttention,4129,ok
 B-multi-head-attention,BkMultiHeadAttention,6124,ok
 B-positional-encoding,BkPositionalEncoding,37944,ok
+B-learned-positions,BkLearnedPositions,3455,ok
+B-rotary-position,BkRotaryPosition,4660,ok
+B-grouped-query-attention,BkGroupedQueryAttention,2302,ok
+B-cross-attention,BkCrossAttention,3980,ok

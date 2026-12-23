@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:02 CST -->
+<!-- V2 · 2026-12-23 15:19 CST -->
 # B-learned-positions · Learned position vectors
 
 Layer 2 · level 7 · keep or derive: DERIVE
@@ -53,4 +53,4 @@ public class LearnedPositions {
 
 ## Referee
 
-none: cited
+`BkLearnedPositions`: each row is token plus table row, exactly; exact gradients reach used rows only; longer inputs are refused, place 1024 included; the page weight count.

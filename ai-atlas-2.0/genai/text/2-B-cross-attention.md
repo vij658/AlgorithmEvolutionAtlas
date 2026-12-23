@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:02 CST -->
+<!-- V2 · 2026-12-23 15:19 CST -->
 # B-cross-attention · Attending to a second sequence
 
 Layer 2 · level 3 · keep or derive: DERIVE
@@ -57,4 +57,4 @@ public class CrossAttention {
 
 ## Referee
 
-none: cited
+`BkCrossAttention`: outputs match the definition; the last source token is read by the first row; new target tokens leave earlier rows; an empty source is refused; the page numbers.

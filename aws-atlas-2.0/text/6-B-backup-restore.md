@@ -1,4 +1,4 @@
-<!-- V4 · 2026-12-21 23:20 CST -->
+<!-- V5 · 2026-12-22 18:02 CST -->
 # B-backup-restore · Backup and restore
 
 Layer 6 · level 2 · lenses: rel, cost · keep or derive: KEEP
@@ -43,4 +43,4 @@ More drills: DR-095.
 
 ## Referee
 
-none: cited. The sums follow Q01, which has no checker class of its own.
+BkBackupRestore: a nightly copy at 500 writes a second can lose 43,200,000 writes, never more; replicas copy a wrong delete at once while an older backup brings back what it held; restoring 5 TB takes 25,000 s, and 30 minutes would need 2,778 MB a second; a manifest catches 576 of 576 damaged copies, none without. The sums follow Q01.

@@ -1,4 +1,4 @@
-# V40 · 2026-12-22 17:52 CST
+# V41 · 2026-12-22 18:04 CST
 block_id,class,checks,status
 B-eviction-ttl,BkEvictionTtl,21,ok
 B-consistent-hashing,BkConsistentHashing,1977470,ok
@@ -48,3 +48,6 @@ B-slo-error-budget,BkSloErrorBudget,66810,ok
 B-least-privilege,BkLeastPrivilege,3250191,ok
 B-game-day,BkGameDay,42758,ok
 B-multi-region,BkMultiRegion,70514,ok
+B-backup-restore,BkBackupRestore,992,ok
+B-capacity-floor,BkCapacityFloor,940,ok
+B-cell,BkCell,795126,ok

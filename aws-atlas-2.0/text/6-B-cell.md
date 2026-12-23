@@ -1,4 +1,4 @@
-<!-- V3 · 2026-12-21 23:00 CST -->
+<!-- V4 · 2026-12-22 18:02 CST -->
 # B-cell · Cell
 
 Layer 6 · level 6 · lenses: rel, ops · keep or derive: KEEP
@@ -47,4 +47,4 @@ More drills: DR-091, DR-092.
 
 ## Referee
 
-D01Failures checks, by simulation, that n parts failing with chance p give n × p failures on average and (1 − p)^n chance that none fails (D01). It does not test the cell split.
+BkCell splits 100,000 tenants over 20 cells: none holds over 5,413, a failed cell reaches 5 percent on average, a poison tenant takes down only its own cell, and the router and a shared store still reach everyone. A 21st cell moves no tenant with a map, 95 percent by hash modulo. D01Failures checks, by simulation, that n parts failing with chance p give n × p failures on average and (1 − p)^n chance that none fails (D01).

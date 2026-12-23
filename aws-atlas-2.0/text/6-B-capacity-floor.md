@@ -1,4 +1,4 @@
-<!-- V3 · 2026-12-21 23:00 CST -->
+<!-- V4 · 2026-12-22 18:02 CST -->
 # B-capacity-floor · Capacity floor
 
 Layer 6 · level 5 · lenses: rel, ops · keep or derive: KEEP
@@ -13,7 +13,7 @@ An operator runs a command to remove a few servers and mistypes one input; the t
 
 **Rule.**
 - every tool that removes capacity checks a floor first and refuses to go below it
-- the floor is sized for peak load with a zone lost: floor = ceil(peak / per_host / (2/3)) for three even zones (DR-112 shows two thirds left)
+- the floor is sized for peak load with a zone lost: floor = ceil(ceil(peak / per_host) / (2/3)) for three even zones, the hosts needed rounded up first (DR-112 shows two thirds left)
 - removal is rate-limited: at most r hosts per interval, whatever the command asks
 - a missing or unreadable floor setting means "refuse", never "use a default"
 - if health checks (B-health-check) suddenly call most hosts unhealthy, suspect the checker and stop removing (D01 says a few fail, not most)
@@ -38,10 +38,10 @@ Pointers only: Amazon EC2 Auto Scaling (a group's minimum size and scale-in prot
 
 ## In numbers
 
-proposed: floor = ceil(peak / per_host / (2/3)), with peak = 30,000 requests a second, per_host = 500 and three even zones, gives 90 hosts.
+proposed: floor = ceil(ceil(peak / per_host) / (2/3)), with peak = 30,000 requests a second, per_host = 500 and three even zones, gives 90 hosts.
 
 More drills: DR-093, DR-094.
 
 ## Referee
 
-D02Silence enumerates the loss patterns of one request and reply and checks that a missing reply cannot tell a dead host from a slow one (D02), which is why mass failed health checks are a reason to stop, not to remove.
+BkCapacityFloor fails each zone of every fleet: 90 hosts is the least for 30,000 requests a second and 89 breaks for two zones of three; rounding once at the end gives 91 for 30,200 where 92 are needed. Three tools that decide before they act can remove 150 hosts, and a missing floor must refuse. D02Silence enumerates the loss patterns of one request and reply and checks that a missing reply cannot tell a dead host from a slow one (D02), which is why mass failed health checks are a reason to stop, not to remove.

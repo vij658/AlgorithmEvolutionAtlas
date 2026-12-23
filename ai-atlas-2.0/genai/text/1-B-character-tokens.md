@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 14:49 CST -->
+<!-- V2 · 2026-12-23 14:58 CST -->
 # B-character-tokens · Characters as tokens
 
 Layer 1 · level 1 · keep or derive: DERIVE
@@ -77,4 +77,4 @@ no NumPy or PyTorch name.
 
 ## Referee
 
-none: cited
+`BkCharacterTokens`: all short strings over five characters against every sample subset; ids and round trip match a code point model, and the page numbers come out.

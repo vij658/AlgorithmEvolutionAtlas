@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 14:49 CST -->
+<!-- V2 · 2026-12-23 14:58 CST -->
 # B-word-vocabulary · Words as tokens and the unknown word
 
 Layer 1 · level 2 · keep or derive: DERIVE
@@ -85,4 +85,4 @@ no NumPy or PyTorch name.
 
 ## Referee
 
-none: cited
+`BkWordVocabulary`: 4000 seeded texts against a split and map model, plus the page numbers.

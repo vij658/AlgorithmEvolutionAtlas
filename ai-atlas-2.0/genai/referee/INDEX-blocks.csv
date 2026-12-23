@@ -1,4 +1,4 @@
-# V43 · 2026-12-23 15:50 CST
+# V44 · 2026-12-23 15:50 CST
 block_id,class,checks,status
 B-byte-tokens,BkByteTokens,2709,ok
 B-character-tokens,BkCharacterTokens,250022,ok
@@ -87,3 +87,6 @@ B-sharded-optimiser-state,BkShardedOptimiserState,39497,ok
 B-tensor-parallel,BkTensorParallel,12617,ok
 B-pipeline-parallel,BkPipelineParallel,3773,ok
 B-divergence-recovery,BkDivergenceRecovery,9373,ok
+B-forward-noising,BkForwardNoising,15122,ok
+B-latent-autoencoder,BkLatentAutoencoder,6063,ok
+B-denoising-objective,BkDenoisingObjective,1021,ok

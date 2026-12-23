@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:27 CST -->
+<!-- V2 · 2026-12-23 15:45 CST -->
 # B-forward-noising · Adding noise in steps
 
 Layer 9 · level 1 · keep or derive: KEEP
@@ -77,4 +77,4 @@ public class ForwardNoising {
 
 ## Referee
 
-none: cited
+`referee/BkForwardNoising.java` runs the small steps one by one: two steps equal one jump exactly, 200000 seeded copies match the mean and variance of the Rule within six deviations while a jump that forgets to shrink fails, a beta above 1 has no value, and it computes keep 0.504 and 0.000040.

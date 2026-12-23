@@ -1,4 +1,4 @@
-<!-- V3 · 2026-12-23 15:44 CST -->
+<!-- V4 · 2026-12-23 15:53 CST -->
 # B-training-step · One optimiser step
 
 Layer 3 · level 11 · keep or derive: KEEP
@@ -9,7 +9,7 @@ There is now a number to lower and millions of weights that could move. Trying t
 
 ## The block
 
-**Picture.** Read a batch, score it, ask every weight which way is downhill, move each a little, and repeat. The optimiser remembers past slopes and also pulls weights gently towards zero.
+**Picture.** Read a batch, score it, ask every weight which way is downhill, move each a little, and repeat. The optimiser remembers past slopes and also pulls weights gently towards zero. This optimiser is Adam: m is a running mean of the slope g, v of its square.
 
 **Rule.** `g = ∇L(w)`; `m ← 0.9·m + 0.1·g`; `v ← 0.999·v + 0.001·g²`; `m̂ = m/(1 − 0.9^t)`, `v̂ = v/(1 − 0.999^t)`; `w ← w − η·λ·w − η·m̂/(√v̂ + 1e−8)`. Here t counts steps from 1, η is the step size, λ the decay; all acts entry by entry.
 

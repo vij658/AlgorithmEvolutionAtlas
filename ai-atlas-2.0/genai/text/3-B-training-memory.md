@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-23 15:44 CST -->
+<!-- V3 · 2026-12-23 15:53 CST -->
 # B-training-memory · Memory of one training step
 
 Layer 3 · level 12 · keep or derive: KEEP
@@ -21,7 +21,7 @@ A run that starts and then fails for lack of memory wastes the whole setup. Coun
 
 ## Logic, Fact and Story
 
-**Logic** Reverse-mode differentiation reads values made on the way forward, so they stay until the backward step has used them. The optimiser of TrainingStep keeps two arrays of length P, which gives P + P + 2P. Which activations are saved is a choice of the implementation: the list above is the one for this model, and a library may keep more or fewer. An optimiser without running averages would change the factor 4.
+**Logic** Reverse-mode differentiation reads values made on the way forward, so they stay until the backward step has used them. The optimiser of B-training-step keeps two arrays of length P, which gives P + P + 2P. Which activations are saved is a choice of the implementation: the list above is the one for this model, and a library may keep more or fewer. An optimiser without running averages would change the factor 4.
 
 **Fact** F-S1-120: the ZeRO authors went after the memory that duplicated training state takes, to fit much larger models, as of 2026-12-23.
 

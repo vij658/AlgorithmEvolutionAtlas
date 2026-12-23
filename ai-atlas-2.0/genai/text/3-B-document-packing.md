@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-23 15:36 CST -->
+<!-- V3 · 2026-12-23 15:53 CST -->
 # B-document-packing · Packing documents into windows
 
 Layer 3 · level 11 · keep or derive: DERIVE
@@ -9,7 +9,7 @@ Documents have all lengths, and a batch is one rectangle. One document per row, 
 
 ## The block
 
-**Picture.** Suitcases of one size and parcels of many. Put the longest parcel in first, each into the first case with room, and keep a wall between parcels.
+**Picture.** Suitcases of one size and parcels of many. Put the longest parcel in first, each into the first case with room, and keep a wall between parcels. In the Rule, doc[i] names the document that position i came from.
 
 **Rule.** Cut each encoded document, with its end mark, into pieces of at most w. Sort by length, longest first; put each into the first window with room. Position i may read j only if `j ≤ i` and `doc[i] = doc[j]`. Position i has a target only if `doc[i+1] = doc[i]`.
 

@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-23 15:36 CST -->
+<!-- V3 · 2026-12-23 15:53 CST -->
 # B-training-stream · Shuffled streams of training data
 
 Layer 3 · level 12 · keep or derive: DERIVE
@@ -9,7 +9,7 @@ The corpus is far larger than memory. Read in file order, a batch comes from one
 
 ## The block
 
-**Picture.** Many boxes of cards. Shuffle the order of the boxes, tip a few onto the table at once, mix them, deal, then take the next few. Write down where you stopped.
+**Picture.** Many boxes of cards. Shuffle the order of the boxes, tip a few onto the table at once, mix them, deal, then take the next few. Write down where you stopped. In the Rule, a shard is one box of windows, an epoch one pass over all the data, and a worker one of R readers.
 
 **Rule.** order(seed, epoch) = for each group of `open` shards of the shuffled shard list, the group's windows shuffled together. Worker r of R takes items r, r+R, …; a resume needs only (seed, epoch, position).
 

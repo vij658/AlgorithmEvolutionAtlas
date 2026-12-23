@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 14:57 CST -->
+<!-- V2 · 2026-12-23 15:20 CST -->
 # B-training-loop · The training loop
 
 Layer 1 · level 4 · keep or derive: DERIVE
@@ -106,4 +106,4 @@ PyTorch: a loop of `optimizer.zero_grad()`, `loss.backward()` and `optimizer.ste
 
 ## Referee
 
-none: cited
+`BkTrainingLoop`: the class against the same loop written out by hand; the error never rises under the step limit; rounds 0, 1 and 2 and the settled line of the table; the limit from the sharpest bend, with 0.13 lifting the error to about 25; the other stops.

@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 14:57 CST -->
+<!-- V2 · 2026-12-23 15:20 CST -->
 # B-squared-error-gradient · Gradient of squared error
 
 Layer 1 · level 3 · keep or derive: DERIVE
@@ -74,4 +74,4 @@ NumPy: `numpy.dot` of the misses with the inputs.
 
 ## Referee
 
-none: cited
+`BkSquaredErrorGradient`: the slopes against exact whole-number sums and against slopes measured by nudging the score, where a version without the factor 2 fails; the slope of b is 0 once the misses average 0; a huge miss overflows; the worked numbers.

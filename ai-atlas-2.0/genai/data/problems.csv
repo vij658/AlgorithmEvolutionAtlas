@@ -1,4 +1,4 @@
-# V6 · 2026-12-23 15:31 CST
+# V7 · 2026-12-23 15:54 CST
 problem_id,kind,title,prompt,layer,note
 PR-A0-001,derivation,Why a text probability is a product,Show why the probability of a sequence equals the product of each next-token probability given the earlier ones.,1,seed
 PR-A0-002,build,A bigram model that never says zero,"Count adjacent token pairs in a tiny text, smooth the counts, and print the probability of an unseen pair.",1,seed
@@ -16,3 +16,11 @@ PR-P2-003,build,Which word came first,"Show that attention alone cannot tell two
 PR-P2-004,build,Four choices inside one position,"Norm, plain, gated and expert layers: run each on a tiny vector and count the weights.",2,
 PR-P2-005,build,A whole decoder small enough to check,"Assemble a two-block decoder over five tokens and check its weight count, its loss at zero and its work.",2,
 PR-P2-006,build,Reading all of one text while writing another,Show which changes in the source and in the target can reach an output of an encoder and decoder.,2,
+PR-P5-001,build,Why a cache makes writing affordable,"Count the work a key-value cache saves, its bytes, and what limits the speed of writing at batch 1, 64 and 200.",5,
+PR-P5-002,build,Four bits a weight and where to put the ends,"Round weights to 4 bits, see an outlier wipe out small values, pick a clipping limit from sample data, and count the bytes saved.",5,
+PR-P5-003,build,Drafts that cannot change the answer,"Check that drafted tokens leave the large model's distribution unchanged, count tokens per pass, and weigh best-of-8 sampling with a fallible checker.",5,
+PR-P5-004,build,An answer a program can always read,"Use a small machine of states to allow only tokens that keep a reply in a fixed format, and see what it does to the choice.",5,
+PR-P5-005,build,Attention without a stored score table,"Show that tiled attention equals plain attention, count the memory traffic it saves, and weigh a fixed window for long talks.",5,
+PR-P5-006,build,Four slots and a cache that must not run out,"Compare fixed batches with refilling, paged with reserved cache, and admit only the requests whose worst case fits.",5,
+PR-P5-007,build,What a user feels and what a token costs,"Pick a batch inside a limit on the gap between tokens, price a million tokens at full and partial load, and report waits as percentiles.",5,
+PR-P5-008,build,The same long instructions for every user,"Reuse a shared prompt across requests and replicas, and see what splitting prompt reading from writing does to the gaps.",5,

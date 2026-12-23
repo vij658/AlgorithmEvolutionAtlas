@@ -1,0 +1,5 @@
+# V1 · 2026-12-23 15:18 CST
+# Shelf cells of lane 2a, checked against the NumPy and PyTorch documentation pages.
+REVISE B-feature-scaling | shelf | numpy.mean and numpy.std
+REVISE B-vectorised-batch | shelf | torch.matmul on a batch of rows
+REVISE B-weight-decay | shelf | torch.optim.SGD with weight_decay; torch.optim.AdamW for Adam

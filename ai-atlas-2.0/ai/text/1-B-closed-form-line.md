@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 14:57 CST -->
+<!-- V2 · 2026-12-23 15:20 CST -->
 # B-closed-form-line · Best line in closed form
 
 Layer 1 · level 4 · keep or derive: DERIVE
@@ -76,4 +76,4 @@ NumPy: `numpy.polynomial.Polynomial.fit(x, y, 1).convert()`, or `numpy.polyfit(x
 
 ## Referee
 
-none: cited
+`BkClosedFormLine`: w and b against exact fractions within a derived rounding bound; the slopes of the score are flat there and every nearby line costs more, by exactly the average of its squared shift; the line passes through the averages; one x is refused; the worked numbers.

@@ -1,0 +1,11 @@
+# V6 · 2026-12-23 15:30 CST
+block_id,class,checks,status
+B-curvature,BkCurvature,55597,ok
+B-finite-differences,BkFiniteDifferences,13275,ok
+B-linear-model,BkLinearModel,163903,ok
+B-best-constant,BkBestConstant,408610,ok
+B-mean-squared-error,BkMeanSquaredError,23221,ok
+B-gradient-descent,BkGradientDescent,36264,ok
+B-closed-form-line,BkClosedFormLine,69990,ok
+B-squared-error-gradient,BkSquaredErrorGradient,46420,ok
+B-training-loop,BkTrainingLoop,29631,ok

@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-23 15:00 CST -->
+<!-- V3 · 2026-12-23 15:17 CST -->
 # B-gradient-descent · Gradient descent
 
 Layer 1 · level 2 · keep or derive: KEEP
@@ -94,4 +94,4 @@ PyTorch: `torch.optim.SGD` (stochastic gradient descent).
 
 ## Referee
 
-none: cited
+`BkGradientDescent`: steps on parabolas against the law |1 − ηc|ᵏ within a carried rounding bound; a small step lowers a wavy function by a proved amount; f rises past 2/c and falls under it; a runaway ends in infinity without an error; the top and the saddle trap the walk; the good step; the worked numbers.

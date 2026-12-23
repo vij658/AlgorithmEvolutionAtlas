@@ -1,4 +1,4 @@
-# V24 · 2026-12-23 15:49 CST
+# V25 · 2026-12-23 15:50 CST
 drill_id,title,givens,expr,answer,unit,tolerance,about,note
 DR-A0-001,Memory for a set of weights,params=7000000000;bytes=2,params*bytes,14000000000,bytes,1e-9,A-bytes-from-bits,seed
 DR-A0-002,Requests in flight,rate=20;seconds=3,rate*seconds,60,requests,1e-9,A-littles-law,seed
@@ -194,3 +194,11 @@ DR-L4b-005,Ratio at which a clipped update stopped,new=0.405172;old=0.333333,new
 DR-L4b-006,Preference loss after the gap opens,c=2;r=0.5,ln(1+r/c),0.22314355131421,nats,1e-9,B-direct-preference-loss,beta is one
 DR-L4b-007,Gradient for the one passing answer,p=0.2,p*(1-p),0.16,score per unit rate,1e-9,B-checkable-reward,reward is one only if it passes
 DR-L4b-008,Overrating of the best of four noisy scores,k=4,1-2*(1/2)**k,0.875,score,1e-9,B-reward-hacking,true values equal
+DR-L7a-001,A valid record within three tries,p=0.9;tries=3,1-(1-p)**tries,0.999,probability,1e-9,B-structured-output,tries assumed independent
+DR-L7a-002,Tool descriptions read on every call,tools=20;each=150,tools*each,3000,tokens,1e-9,B-tool-call,made-up sizes
+DR-L7a-003,Input tokens read by a ten step loop,s=2000;g=500;n=10,n*s+g*n*(n-1)/2,42500,tokens,1e-9,B-agent-loop,made-up sizes
+DR-L7a-004,Input tokens read by a twenty step loop,s=2000;g=500;n=20,n*s+g*n*(n-1)/2,135000,tokens,1e-9,B-step-budget,made-up sizes
+DR-L7a-005,Second effects from blind retries,actions=10000;lost=0.01,actions*lost,100,effects,1e-9,B-repeat-safe-action,expected number; lost replies only
+DR-L7a-006,Questions a person answers in a day,actions=500;share=0.04,actions*share,20,questions,1e-9,B-approval-gate,made-up load
+DR-L7a-007,Twenty steps that each rarely fail,p=0.99;n=20,p**n,0.8179069375972307,probability,1e-9,B-multi-step-success,independent equal steps
+DR-L7a-008,What each of twenty steps must reach,target=0.9;inv=0.05,target**inv,0.9947458259305311,probability,1e-9,B-multi-step-success,inv is 1 over 20

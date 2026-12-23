@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-23 15:27 CST -->
+<!-- V3 · 2026-12-23 15:49 CST -->
 # B-ridge-regression · Ridge regression
 
 Layer 2 · level 8 · keep or derive: DERIVE
@@ -105,4 +105,4 @@ PyTorch: `torch.linalg.solve` on `Xᵀ X + λ I`.
 
 ## Referee
 
-none: cited
+`BkRidgeRegression`: the class against the penalised normal equations in exact fractions; dᵀ(XᵀX + λI)d = ‖Xd‖² + λ‖d‖² > 0, so equal columns get equal weights; a label change moves the answer at most ‖δ‖/(2√λ), a bound plain least squares breaks; the unpenalised shift follows the labels; descent with decay reaches the same answer; the worked numbers.

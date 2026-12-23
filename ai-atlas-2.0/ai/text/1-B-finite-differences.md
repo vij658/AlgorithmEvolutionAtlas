@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 14:53 CST -->
+<!-- V2 · 2026-12-23 14:58 CST -->
 # B-finite-differences · Slope by finite differences
 
 Layer 1 · level 1 · keep or derive: DERIVE
@@ -21,12 +21,7 @@ A slope worked out by hand can be wrong: one sign slips, one term is lost. Every
 
 ## Logic, Fact and Story
 
-**Logic** For a smooth f, calculus carries the guess of A-gradient to more terms:
-
-- `f(x + h) = f(x) + h f′ + h² f″/2 + h³ f‴/6 + ...`
-- `f(x − h) = f(x) − h f′ + h² f″/2 − h³ f‴/6 + ...`
-
-Subtract and divide by `2h`: the result is `f′ + h² f‴/6`, so the formula error shrinks like `h²`. But each value of f is rounded (A-float-precision), with an error near `u |f|`, and dividing by `h` blows that up to about `u |f| / h`. When x and f are near size 1, the two together are smallest near `h = ∛u`.
+**Logic** For a smooth f, calculus carries the guess of A-gradient to more terms: `f(x ± h) = f(x) ± h f′ + h² f″/2 ± h³ f‴/6 + ...`. Subtract the minus version from the plus version and divide by `2h`: the result is `f′ + h² f‴/6`, so the formula error shrinks like `h²`. But each value of f is rounded (A-float-precision), with an error near `u |f|`, and dividing by `h` blows that up to about `u |f| / h`. When x and f are near size 1, the two together are smallest near `h = ∛u`.
 
 **Fact** A Java `double` carries 53 bits of precision and rounds to the nearest value it can hold, a tie going to the even one (F-A0-008, F-A0-009, read 2026-12-23).
 
@@ -42,7 +37,7 @@ Take `f(x) = x³` at x = 1. The true slope is 3.
 | 1e-13 | 2.99927 | DR-L1-006 |
 | 1e-17 | 0 | DR-L1-007 |
 
-The first miss comes from the formula. The second comes from rounding. In the third, `1 + 1e-17` is still 1, so nothing moved. The class below uses `∛u`, about 0.000006 (DR-L1-008).
+The first miss comes from the formula. The second comes from rounding. In the third, `1 ± 1e-17` is still 1, so nothing moved. (`1e-17` means 10 to the power −17.) The class below uses `∛u`, about 0.000006 (DR-L1-008).
 
 ## In code
 

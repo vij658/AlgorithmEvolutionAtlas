@@ -1,11 +1,11 @@
-<!-- V1 · 2026-12-23 14:55 CST -->
+<!-- V2 · 2026-12-23 14:58 CST -->
 # B-mean-squared-error · Mean squared error
 
 Layer 1 · level 2 · keep or derive: KEEP
 
 ## The pressure
 
-You have a line with knobs, and several points. Is one setting better than another? "It looks closer" is not enough. Turning knobs needs one number that says how wrong the line is.
+You have a line with knobs and several points. "It looks closer" cannot say which setting is better. Turning knobs needs one number that says how wrong the line is.
 
 ## The block
 

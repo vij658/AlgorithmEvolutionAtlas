@@ -1,17 +1,17 @@
-<!-- V1 · 2026-12-23 14:55 CST -->
+<!-- V2 · 2026-12-23 14:58 CST -->
 # B-best-constant · The mean is the best constant
 
 Layer 1 · level 3 · keep or derive: DERIVE
 
 ## The pressure
 
-A loss of 0.5: is that good? A number alone says nothing. A model has to beat the simplest answer there is: ignore the input and always say the same thing. Which number is that, and how wrong is it?
+Is a loss of 0.5 good? A model has to beat the simplest answer there is: ignore the input and always say the same number. Which number is that, and how wrong is it?
 
 ## The block
 
 **Picture.** A flat line through the points. Slide it up and down. The squared error is smallest when the line sits at the average height of the points.
 
-**Rule.** With `μ = (1/m) Σ y_i` (the mean), answering the constant c costs `L(c) = Var(y) + (c − μ)²`. So `c = μ` is best, and its error is the variance `Var(y)`.
+**Rule.** With `μ = (1/m) Σ y_i` (the mean), answering the constant c costs `L(c) = Var(y) + (c − μ)²`. So `c = μ` is best, and its error is the variance `Var(y) = (1/m) Σ (y_i − μ)²`.
 
 **Cost.** About m additions.
 
@@ -21,11 +21,7 @@ A loss of 0.5: is that good? A number alone says nothing. A model has to beat th
 
 ## Logic, Fact and Story
 
-**Logic** Write `c − y = (c − μ) + (μ − y)`, square it, and average over the examples:
-
-`L(c) = (c − μ)² + 2 (c − μ) E[μ − y] + E[(μ − y)²]`
-
-Expectation is linear (A-expectation-linear), so `E[μ − y] = μ − μ = 0` and the middle part vanishes. The last part is `Var(y)` by definition. What is left to choose is `(c − μ)²`, smallest at `c = μ`. A model whose error is not below `Var(y)` does no better than this flat line.
+**Logic** Write `c − y = (c − μ) + (μ − y)`, square it, and average over the examples, written `E[...]`: `L(c) = (c − μ)² + 2 (c − μ) E[μ − y] + E[(μ − y)²]`. Expectation is linear (A-expectation-linear), so `E[μ − y] = μ − μ = 0` and the middle part vanishes. The last part is `Var(y)` by definition. What is left to choose is `(c − μ)²`, smallest at `c = μ`. A model whose error is not below `Var(y)` does no better than this flat line.
 
 **Fact** none.
 

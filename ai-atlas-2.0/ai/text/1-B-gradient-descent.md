@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 14:55 CST -->
+<!-- V2 · 2026-12-23 15:00 CST -->
 # B-gradient-descent · Gradient descent
 
 Layer 1 · level 2 · keep or derive: KEEP
@@ -31,7 +31,7 @@ Stop when the slopes are near 0, or when the steps run out.
 
 **Fact** In Java a calculation too large for a `double` gives infinity and raises no error (F-A0-010, read 2026-12-23). A run with too large a step can end in infinity without a word.
 
-**Story** [label: independent] On 18 October 1847 Augustin-Louis Cauchy published a short note: step against the gradient to solve the equations of astronomy. He tuned the step size but gave no proof that the walk converges. [src: src-lemarechal-2012]
+**Story** [label: independent] On 18 October 1847 Augustin-Louis Cauchy published a note: step against the gradient to solve the equations of astronomy. He tuned the step size but gave no proof that the walk converges. [src: src-lemarechal-2012]
 
 ## In numbers
 

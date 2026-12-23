@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 14:53 CST -->
+<!-- V2 · 2026-12-23 14:58 CST -->
 # B-linear-model · A line with knobs
 
 Layer 1 · level 1 · keep or derive: KEEP
@@ -16,7 +16,7 @@ You must say a number you have not seen: a score, a price, a time. A guess from 
 - `x`: the input, n numbers
 - `w`: n weights, one per input
 - `b`: the shift (also called bias or intercept)
-- `ŷ`: the prediction, one number
+- `ŷ` (say "y hat"): the prediction, one number
 
 With one input this is the line `ŷ = w x + b`.
 

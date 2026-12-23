@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 14:53 CST -->
+<!-- V2 · 2026-12-23 14:58 CST -->
 # B-curvature · Curvature sets the step
 
 Layer 1 · level 1 · keep or derive: KEEP
@@ -31,7 +31,7 @@ With n inputs, `H[i][j]` says how fast slope i changes as input j moves. The sha
 
 **Fact** none.
 
-**Story** [label: independent] Joseph Raphson published a method for solving equations in 1690, now called Newton-Raphson. Newton had written it down in 1671, but that work appeared only in 1736. Aimed at a slope, the method divides by the curvature: the curvature sets the step. [src: src-raphson-mactutor]
+**Story** [label: independent] Joseph Raphson published a method for solving equations in 1690, now called Newton-Raphson. Newton had written it down in 1671, but that work appeared only in 1736. Use it to find where the slope is 0, and each step divides by the curvature: the curvature sets the step. [src: src-raphson-mactutor]
 
 ## In numbers
 

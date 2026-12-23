@@ -1,4 +1,4 @@
-# V39 · 2026-12-23 15:45 CST
+# V42 · 2026-12-23 15:45 CST
 block_id,class,checks,status
 B-byte-tokens,BkByteTokens,2709,ok
 B-character-tokens,BkCharacterTokens,250022,ok
@@ -70,3 +70,6 @@ B-window-attention,BkWindowAttention,64716,ok
 B-scaling-law-fit,BkScalingLawFit,12007,ok
 B-training-memory,BkTrainingMemory,8006,ok
 B-mixed-precision,BkMixedPrecision,259726,ok
+B-data-parallel-training,BkDataParallelTraining,5385,ok
+B-run-checkpointing,BkRunCheckpointing,27411,ok
+B-compute-budget,BkComputeBudget,6006,ok

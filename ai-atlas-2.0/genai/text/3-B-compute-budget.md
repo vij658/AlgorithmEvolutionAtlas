@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:37 CST -->
+<!-- V2 · 2026-12-23 15:45 CST -->
 # B-compute-budget · Splitting a budget between size and data
 
 Layer 3 · level 12 · keep or derive: DERIVE
@@ -73,4 +73,4 @@ no NumPy or PyTorch name.
 
 ## Referee
 
-none: cited
+`BkComputeBudget` (numeric): the closed form against a golden-section search over 2000 random cases, the budget spent, growth like C^(β/(α+β)), and the page numbers.

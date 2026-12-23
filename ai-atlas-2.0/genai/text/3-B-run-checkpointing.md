@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:37 CST -->
+<!-- V2 · 2026-12-23 15:45 CST -->
 # B-run-checkpointing · Saving and resuming a run
 
 Layer 3 · level 12 · keep or derive: KEEP
@@ -111,4 +111,4 @@ public class RunCheckpointing {
 
 ## Referee
 
-none: cited
+`BkRunCheckpointing` (identity): restored against unbroken runs, each saved field left out in turn, every shortened file refused, and √(2cM) against the exact interval under exponential failures.

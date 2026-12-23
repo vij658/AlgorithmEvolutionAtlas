@@ -1,4 +1,4 @@
-<!-- V5 · 2026-12-21 23:20 CST -->
+<!-- V6 · 2026-12-22 20:11 CST -->
 # B-fan-out-write · Fan-out on write
 
 Layer 4 · level 4 · lenses: perf · keep or derive: KEEP
@@ -41,4 +41,4 @@ DR-124: list writes a second = 10,000 × 200 = 2,000,000. DR-125: delivery of on
 
 ## Referee
 
-Q07FanOut lists every slow and fast pattern of small fan-outs exactly and simulates fan-outs of 10 and 100 against the formula (Q07).
+Q07FanOut lists every slow and fast pattern of small fan-outs exactly and simulates fan-outs of 10 and 100 against the formula (Q07). BkFanOutWrite copies 40,000 posts into follower lists (8,000,000 writes) and gets the same feeds as BkFanOutRead; a post to ten million followers takes 100 seconds and holds an ordinary post back 99 seconds; a hybrid gives the same feeds with no post over 999 writes; a delete finds the post in 200 lists.

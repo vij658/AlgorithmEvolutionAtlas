@@ -1,4 +1,4 @@
-# V46 · 2026-12-22 19:45 CST
+# V47 · 2026-12-22 20:13 CST
 block_id,class,checks,status
 B-eviction-ttl,BkEvictionTtl,21,ok
 B-consistent-hashing,BkConsistentHashing,1977470,ok
@@ -64,3 +64,6 @@ B-pub-sub,BkPubSub,4376,ok
 B-queue,BkQueue,7028,ok
 B-running-aggregate,BkRunningAggregate,356740,ok
 B-time-window,BkTimeWindow,8708,ok
+B-fan-out-read,BkFanOutRead,137034,ok
+B-fan-out-write,BkFanOutWrite,8022,ok
+B-range-partition,BkRangePartition,2746,ok

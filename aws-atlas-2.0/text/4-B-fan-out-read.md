@@ -1,4 +1,4 @@
-<!-- V6 · 2026-12-22 03:30 CST -->
+<!-- V7 · 2026-12-22 20:11 CST -->
 # B-fan-out-read · Fan-out on read
 
 Layer 4 · level 4 · lenses: perf · keep or derive: DERIVE
@@ -41,4 +41,4 @@ DR-122: lookups a second = views × accounts followed = 100,000 × 200 = 20,000,
 
 ## Referee
 
-Q07FanOut lists every slow and fast pattern of small fan-outs exactly and simulates fan-outs of 10 and 100 against the formula (Q07).
+Q07FanOut lists every slow and fast pattern of small fan-outs exactly and simulates fan-outs of 10 and 100 against the formula (Q07). BkFanOutRead merges the lists of the accounts followed into 2,000 feeds, each equal to a plain scan of all posts; a read costs one call per account followed (20,000,000 calls for 100,000 views), 86.60203251 percent of views meet a slow call, and on a skewed graph one account takes ten times the mean load.

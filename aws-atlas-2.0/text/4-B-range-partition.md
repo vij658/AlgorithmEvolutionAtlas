@@ -1,4 +1,4 @@
-<!-- V5 · 2026-12-21 23:22 CST -->
+<!-- V6 · 2026-12-22 20:11 CST -->
 # B-range-partition · Range partitioning
 
 Layer 4 · level 3 · lenses: perf · keep or derive: DERIVE
@@ -43,4 +43,4 @@ More drills: DR-067, DR-068.
 
 ## Referee
 
-D08Hashing sends a million keys to buckets with two hash functions, evenly and with a skewed mix, and checks that hashing spreads keys but not one hot key (D08).
+D08Hashing sends a million keys to buckets with two hash functions, evenly and with a skewed mix, and checks that hashing spreads keys but not one hot key (D08). BkRangePartition splits ranges and checks that every key stays in exactly one; a one-week query visits 1 store (2 when unaligned) against 52 by hash; 52,000 new writes land on one store, 10.4 times a limit of 5,000, and after splits still on one store at a time; a bucket in front spreads them over 10.

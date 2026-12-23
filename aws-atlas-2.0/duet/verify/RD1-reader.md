@@ -1,9 +1,9 @@
-<!-- V3 · 2026-12-23 14:26 CST -->
+<!-- V4 · 2026-12-23 14:27 CST -->
 # RD1: a newcomer read of the block pages of layers 1 to 3
 
 A fresh reader (Duet seat RD1) who knows the 24 axiom statements and the earlier pages in the card order, and nothing else. No page was changed. Read on branch atlas-2-0 at a7b87e1. This read was made without first reading the lead's own read of these pages.
 
-Progress: 12 of 34 pages read.
+Progress: 18 of 34 pages read.
 
 ## Verdicts, in reading order
 
@@ -19,6 +19,12 @@ Progress: 12 of 34 pages read.
 1-B-resource-pool | small
 1-B-thread-coordination | small
 1-B-content-dedup | small
+2-B-load-balancer | small
+2-B-stateless-fleet | small
+2-B-health-check | small
+2-B-autoscaling | small
+2-B-zone-spread | small
+2-B-dns | small
 
 ## Issues
 
@@ -59,5 +65,20 @@ Progress: 12 of 34 pages read.
 | 1-B-content-dedup | CLASH | The pressure | "names each object by where it lives" | B-object-storage says the caller hands over an object under a name of its own choice (a key), not a place | Say: object storage names each object by the key the caller picks, so a million users store a million copies under a million keys. |
 | 1-B-content-dedup | LEAP | Breaks when | "chunk edges must follow the content, not the position" | the page never says how an edge can follow the content, so the fix is named but not shown | Add one line: slide a small hash over the bytes and cut wherever it hits a chosen pattern, so an inserted byte moves only the nearby edge. |
 | 1-B-content-dedup | VAGUE | In numbers | "proposed: storage saved = 100 × (1 − 1 / copies)" | as on B-serialization-framing, proposed is not explained and no drill number says the sum was checked | Turn it into a numbered drill or say it is unchecked. |
+| 2-B-load-balancer | TERM | Cost | "Balancing by connection is cheap and coarse" | the page never says that one connection can carry many requests, so the reader cannot see why balancing by connection is coarser | Add to the Rule: a client may keep one connection open and send many requests down it; by connection, all of them go to one machine. |
+| 2-B-load-balancer | TERM | Fact | "when every server fails its check it keeps sending traffic" | F206 leans on health checks and fail open, which the next page, B-health-check, introduces | Move F206 to B-health-check, where it already appears, or add "(see B-health-check, next)" here. |
+| 2-B-load-balancer | VAGUE | Rule | "0.7 plans each machine at 70 percent busy (Q04)" | Q04 says waits grow near full load but gives no reason for 70 rather than 60 or 80 | Say 70 percent is a planning choice, and give the one-server wait at 70 percent from Q04 (about 3.3 times the service time) so the reader sees the price. |
+| 2-B-stateless-fleet | LEAP | Rule | "10 machines with 8 needed are up 99.989 percent" | Q05 covers all needed and Q06 any one needed; at least 8 of 10 is neither, and the counting of patterns behind 99.989 is not shown | Add one line: add up the chance of 0, 1 or 2 machines down (the binomial sum); the Referee counts every pattern. |
+| 2-B-stateless-fleet | TERM | Rule | "built from the same image" | image (a saved copy of a machine's disk to start from) is not explained before | Add in brackets: a saved disk that every new machine starts from. |
+| 2-B-stateless-fleet | VAGUE | Referee | "64 needed take 5 and 128 take 7" | take 5 what, for what target: the reader must guess that it means spares for 99.98 percent | Say: to stay at 99.98 percent, 64 needed machines need 5 spares and 128 need 7. |
+| 2-B-health-check | TERM | Fact | "picks a record by the routing policy" | Route 53, a DNS record and a routing policy come before B-dns, which is page 18 in this order | Move F717 to B-dns, or add one line on what a record is and point to B-dns. |
+| 2-B-autoscaling | LEAP | Rule | "so the target must leave room for it" | the Rule stops before the answer: the reader is not told what target the 1.77 growth allows, which the Referee gives only at the end (56 percent) | End the line with the sum: a target of at most 100 ÷ 1.77, about 56 percent, so the fleet is not overloaded before new machines serve. |
+| 2-B-autoscaling | LEAP | Breaks when | "busy share is low because machines are waiting on a slow dependency" | a low busy share makes the controller remove machines, not add them, so the reader cannot see how adding machines follows | Say which measure misleads which way: busy share stays low while requests wait, so the fleet does not grow; or, if the measure is request count, more machines only add load on the slow dependency. |
+| 2-B-autoscaling | TERM | Rule | "with a cooldown, so the fleet does not flap" | cooldown and flap are used before they are explained; flap is never defined on the page | Add in brackets: flap, adding and removing machines back and forth; cooldown, a wait after each change before the next one. |
+| 2-B-autoscaling | TERM | Fact | "misconfigured shedding can hide CPU-based autoscaling signals" | load shedding is first named in F020 and is a later block; the reader cannot see how shedding hides the busy share | Add: requests turned away early use little CPU, so a fleet that sheds a lot can look idle to the controller. |
+| 2-B-zone-spread | CLASH | Rule | "66 percent is safe, 67 is not" | In numbers gives the same capacity as 6 ÷ 9 = 67 percent, so the page says 67 both is and is not the line | Write 66.7 percent in both places, or say: two thirds is 66.67 percent, so 66 fits and 67 does not. |
+| 2-B-dns | LEAP | Rule | "paid once per TTL per resolver" | a user pays a round trip to the resolver on each lookup the device has not kept; the resolver pays the trip to the owning servers once per TTL, and the line mixes the two | Split it: the user pays a round trip to the resolver; the resolver pays one to the owners once per TTL. |
+| 2-B-dns | VAGUE | Rule | "lower its TTL a day ahead" | the Referee says the old TTL minus the new one (3,540 s, about an hour) is enough, so the reader cannot tell why a day | Say that an hour is the least, and a day leaves room for caches that keep answers longer than the TTL. |
+| 2-B-dns | TERM | The pressure | "copied and remembered by every resolver and device" | resolver is used here first and explained only in the Rule; a newcomer does not know the word | Add in brackets on first use: a resolver is a server that looks names up for many clients and keeps the answers. |
 
-counts: ok 0, small 12, big 0, issues 35
+counts: ok 0, small 18, big 0, issues 50

@@ -1,4 +1,4 @@
-# V20 · 2026-12-23 15:54 CST
+# V21 · 2026-12-23 16:17 CST
 drill_id,title,givens,expr,answer,unit,tolerance,about,note
 DR-A0-001,Parameters of a linear layer from 784 inputs to 10 outputs,n=784;m=10,n*m+m,7850,parameters,0,B-linear-layer,seed row
 DR-A0-002,Multiply-adds of a 64 by 128 times 128 by 32 product,m=64;n=128;p=32,m*n*p,262144,multiply-adds,0,A-matmul-cost,seed row
@@ -374,3 +374,16 @@ DR-L3a-038,The same value from six features each,x1=1;x2=2;z1=3;z2=4,1+2*x1*z1+2
 DR-L3a-039,"Features up to degree 3 of 100 inputs, constant included",d=100,(d+1)*(d+2)*(d+3)/6,176851,features,0,B-kernel-trick,A kernel reads the 100 inputs instead.
 DR-L3a-040,A radial kernel between two points,x1=1;x2=2;z1=3;z2=4;g=0.5,exp(-g*((x1-z1)**2+(x2-z2)**2)),0.01831563888873418,kernel value,1e-9,B-kernel-trick,Squared distance 8.
 DR-L3a-041,Entries of the kernel table for a million rows,n=1000000,n**2,1000000000000,numbers,0,B-kernel-trick,The table grows with the square of the rows.
+DR-L6b-001,"Discounted reward of three steps: run when ok, fix when broken",a=0.8;w=2;c=-1;g=0.9,w+g*(a*w+(1-a)*c)+g**2*((a*a+(1-a))*w+a*(1-a)*c),4.491200000000001,reward,1e-12,B-markov-decision-process,Running pays w and breaks the machine with chance 1-a; fixing costs 1 and makes it ok.
+DR-L6b-002,Value of the ok state when running it and fixing it when broken,a=0.8;w=2;c=-1;g=0.9,(w+g*(1-a)*c)/(1-g*a-g**2*(1-a)),15.42372881355933,reward,1e-12,B-value-function,From v0 = w + g(a v0 + (1-a) v1) and v1 = c + g v0.
+DR-L6b-003,Value of the ok state when the machine is never fixed,a=0.8;w=2;g=0.9,w/(1-g*a),7.142857142857145,reward,1e-12,B-value-function,A broken machine is then worth nothing for ever.
+DR-L6b-004,Sweeps that shrink the error a millionfold at discount 0.9,e=0.000001;g=0.9,ceil(ln(e)/ln(g)),132,sweeps,0,B-value-iteration,Each sweep multiplies the largest error by at most g.
+DR-L6b-005,"Worth of fixing a broken machine, judged by the never-fix values",a=0.8;w=2;c=-1;g=0.9,c+g*w/(1-g*a),5.428571428571431,reward,1e-12,B-policy-iteration,"Running the broken machine is worth 0, so the first improvement switches to fixing."
+DR-L6b-006,One temporal difference update of a value of 10,v=10;u=12;r=2;g=0.9;alpha=0.1,v+alpha*(r+g*u-v),10.28,reward,1e-12,B-temporal-difference,The target is the reward plus the discounted value of the next state.
+DR-L6b-007,One Q-learning update of an action value of 5,q=5;m=15;r=-1;g=0.9;alpha=0.5,q+alpha*(r+g*m-q),8.75,reward,1e-12,B-q-learning,m is the best action value in the next state.
+DR-L6b-008,Exact slope of expected reward in the score of action one,p=0.5;ra=2;rb=0,p*(ra-(p*ra+(1-p)*rb)),0.5,reward per unit of score,1e-12,B-policy-gradient,"Two actions, a softmax policy with chance p of the first."
+DR-L6b-009,Variance of the one-sample policy gradient with no baseline,p=0.5;ra=2;rb=0,p*(1-p)**2*ra**2+(1-p)*p**2*rb**2-(p*(1-p)*(ra-rb))**2,0.25,squared reward,1e-12,B-actor-critic,The sample is (1-p) ra after action one and -p rb after action two.
+DR-L6b-010,The same variance after subtracting the mean reward 1,p=0.5;ra=1;rb=-1,p*(1-p)**2*ra**2+(1-p)*p**2*rb**2-(p*(1-p)*(ra-rb))**2,0.0,squared reward,1e-12,B-actor-critic,Rewards 2 and 0 minus the baseline 1 are 1 and -1; the mean slope is unchanged.
+DR-L6b-011,Chance of a hundred steps with no slip at one percent a step,e=0.01;T=100,(1-e)**T,0.3660323412732292,chance,1e-12,B-imitation-learning,A copied policy that never recovers from its first slip.
+DR-L6b-012,Chance the machine is broken after hearing a noise,q=0.2;u=0.9;v=0.1,q*u/(q*u+(1-q)*v),0.6923076923076924,chance,1e-12,B-partially-observable-process,"It was ok, ran and broke with chance q; noise is heard with chance u if broken, v if ok."
+DR-L6b-013,Times each stored step is reused by replay,k=50000;b=32;n=10000,k*b/n,160.0,uses,1e-12,B-deep-q-network,"k updates, b draws each, n steps kept in memory."

@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:36 CST -->
+<!-- V2 · 2026-12-23 15:46 CST -->
 # B-loss-scaling · Scaling the loss to keep small gradients
 
 Layer 3 · level 13 · keep or derive: DERIVE
@@ -95,4 +95,4 @@ public class LossScaling {
 
 ## Referee
 
-none: cited
+`BkLossScaling` (identity): the scaled gradient against an 11-bit rounding built from its binade, skip, halve and double against a second state machine, the page numbers, clipping order.

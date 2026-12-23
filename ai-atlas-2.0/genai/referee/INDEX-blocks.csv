@@ -1,4 +1,4 @@
-# V42 · 2026-12-23 15:45 CST
+# V45 · 2026-12-23 15:46 CST
 block_id,class,checks,status
 B-byte-tokens,BkByteTokens,2709,ok
 B-character-tokens,BkCharacterTokens,250022,ok
@@ -73,3 +73,6 @@ B-mixed-precision,BkMixedPrecision,259726,ok
 B-data-parallel-training,BkDataParallelTraining,5385,ok
 B-run-checkpointing,BkRunCheckpointing,27411,ok
 B-compute-budget,BkComputeBudget,6006,ok
+B-loss-scaling,BkLossScaling,70995,ok
+B-activation-recomputation,BkActivationRecomputation,8111,ok
+B-sharded-optimiser-state,BkShardedOptimiserState,39497,ok

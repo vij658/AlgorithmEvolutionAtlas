@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:36 CST -->
+<!-- V2 · 2026-12-23 15:46 CST -->
 # B-activation-recomputation · Recompute instead of store
 
 Layer 3 · level 13 · keep or derive: DERIVE
@@ -100,4 +100,4 @@ public class ActivationRecomputation {
 
 ## Referee
 
-none: cited
+`BkActivationRecomputation` (exhaustive): every depth to 60 and every k against plain reverse mode, peak and forward calls counted, the page numbers, and a non-repeating layer that changes the gradient.

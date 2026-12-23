@@ -1,4 +1,4 @@
-<!-- V3 · 2026-12-22 15:03 CST -->
+<!-- V4 · 2026-12-23 02:46 CST -->
 # AR-07 · Survive partial failure
 
 ## How we got here
@@ -15,9 +15,9 @@ These figures are assumptions of the walk, not facts about AWS. A call to a stor
 
 - A feed load that waits for 8 stores is slow with chance 1 − 0.99^8 = 0.0772553, 7.73 percent, against 1 percent for one store (DR-323).
 
-proposed: retries at the worst moment. A store stops answering at the peak, 10,000,000 × 24 × 3 / 86,400 = 8,333.3 feed loads a second, each calling it once. Three tries at one point send it 3 × 8,333.3 = 25,000 calls a second; three tries at each of two layers send 9 × 8,333.3 = 75,000; a retry budget of 10 percent holds it to 1.1 × 8,333.3 = 9,167.
+Retries at the worst moment. A store stops answering at the peak, 10,000,000 × 24 × 3 / 86,400 = 8,333.3 feed loads a second, each calling it once. Three tries at one point send it 3 × 8,333.3 = 25,000 calls a second; three tries at each of two layers send 9 × 8,333.3 = 75,000 (DR-341); a retry budget of 10 percent holds it to 1.1 × 8,333.3 = 9,167 (DR-342).
 
-proposed: one retry. If slow calls are independent, both tries are slow with chance 0.01 × 0.01 = 0.0001, so a load of 8 calls is left with a part missing with chance 1 − 0.9999^8 = 0.0008, 0.08 percent. The 7.73 percent still wait one deadline longer, and when one store is sick every try is slow, which is the case the breaker is for.
+One retry. If slow calls are independent, both tries are slow with chance 0.01 × 0.01 = 0.0001, so a load of 8 calls is left with a part missing with chance 1 − 0.9999^8 = 0.0008, 0.08 percent (DR-343). The 7.73 percent still wait one deadline longer, and when one store is sick every try is slow, which is the case the breaker is for.
 
 No breaking point is stated: this rung hardens the type and does not move its limit.
 
@@ -33,4 +33,4 @@ D02 says silence is ambiguous. A deadline that passes does not say whether the p
 
 ## Referee
 
-ArLadder lists every pattern of slow and quick calls for 1 to 16 stores and matches 1 − 0.99^S, with 0.0772553 at 8. It replays the retry storm, counting 3 calls for each original in one layer, 9 in two and 1.1 with a budget of 10 percent, and lists the one-retry chance of 0.0008. The proposed: sums are run there, not yet as drills.
+ArLadder lists every pattern of slow and quick calls for 1 to 16 stores and matches 1 − 0.99^S, with 0.0772553 at 8. It replays the retry storm, counting 3 calls for each original in one layer, 9 in two and 1.1 with a budget of 10 percent, and lists the one-retry chance of 0.0008. The same sums are the drills DR-341 to DR-343, which the check recomputes.

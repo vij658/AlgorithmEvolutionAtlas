@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-22 14:18 CST -->
+<!-- V2 · 2026-12-23 02:46 CST -->
 # AR-02 · A pair behind a balancer
 
 ## How we got here
@@ -25,9 +25,9 @@ These figures are assumptions of the walk, not facts about AWS. The model charge
 
 The database, not the program tier, sets the breaking point: 183,829 users.
 
-proposed: a dead server still gets its share until the probe drops it. Each user makes 100 calls a day, so the peak is 183,829 × 100 × 3 / 86,400 = 638.295 calls a second; one of three servers gets 212.765, and 30 s of that is 212.765 × 30 = 6,383 calls at worst.
+A dead server still gets its share until the probe drops it. Each user makes 100 calls a day, so the peak is 183,829 × 100 × 3 / 86,400 = 638.295 calls a second; one of three servers gets 212.765, and 30 s of that is 212.765 × 30 = 6,383 calls at worst (DR-328).
 
-proposed: both pairs up = (1 − 0.001²) × (1 − 0.001999²) = 0.999999 × 0.999996004 = 0.999995004, down 0.000004996 × 43,800 = 0.22 minutes a month against 43.8 allowed. A zone event is not in the sum: both pairs share one zone. At the limit three servers are needed, so one spare makes it 3 of 4 up: 0.999⁴ + 4 × 0.001 × 0.999³ = 0.999994, still only 0.26 minutes down a month.
+Both pairs up = (1 − 0.001²) × (1 − 0.001999²) = 0.999999 × 0.999996004 = 0.999995004, down 0.000004996 × 43,800 = 0.22 minutes a month against 43.8 allowed (DR-329). A zone event is not in the sum: both pairs share one zone. At the limit three servers are needed, so one spare makes the program tier 3 of 4 up: 0.999⁴ + 4 × 0.001 × 0.999³ = 0.999994, still only 0.26 minutes down a month for that tier (DR-330).
 
 ## What breaks next
 
@@ -41,4 +41,4 @@ Q08 says work that cannot be split caps the speed-up. Every server asks one data
 
 ## Referee
 
-ArLadder finds by search, not division, the crowd that one program server (69,120) and the database (183,829) carry, and checks that three program servers carry the database limit while two do not. The proposed: sums are not in the referee.
+ArLadder finds by search, not division, the crowd that one program server (69,120) and the database (183,829) carry, and checks that three program servers carry the database limit while two do not. The sums of DR-328 to DR-330 are drills that the check recomputes.

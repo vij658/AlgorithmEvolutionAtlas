@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-22 14:26 CST -->
+<!-- V2 · 2026-12-23 02:46 CST -->
 # AR-06 · Precompute what readers want
 
 ## How we got here
@@ -24,9 +24,9 @@ These figures are assumptions of the walk, not facts about AWS. A user's day is 
 - For ten million users, ceil(10,000,000 / 311,913) = ceil(32.06) = 33 shards (DR-321).
 - Each machine fails once in 1,000 days, invented, so with 211 machines something fails every 1,000 / 211 = 4.74 days (DR-322).
 
-proposed: machines. Program servers still carry 69,120 users each, so 10,000,000 / 69,120 = 144.7 gives 145; 33 shards with a standby each add 66; 145 + 66 = 211, with no spare for a lost zone.
+Machines. Program servers still carry 69,120 users each, so 10,000,000 / 69,120 = 144.7 gives 145 (DR-338); 33 shards with a standby each add 66; 145 + 66 = 211 (DR-339), with no spare for a lost zone.
 
-proposed: the famous author. 1,000,000 followers / 200 on average = 5,000 times the work of an average post.
+The famous author. 1,000,000 followers / 200 on average = 5,000 times the work of an average post (DR-340).
 
 No breaking point is stated: this rung ends where failure, not load, is the trouble.
 
@@ -42,4 +42,4 @@ D01 says that with enough parts something is always broken. At 211 machines a fa
 
 ## Referee
 
-ArLadder checks 221.6 ms a user-day, finds 311,913 by search (311,914 does not fit), then 33 shards, 145 program servers, 211 machines, one failure every 4.74 days, and that the write side limits a shard before its disk. The proposed: sums are not in it.
+ArLadder checks 221.6 ms a user-day, finds 311,913 by search (311,914 does not fit), then 33 shards, 145 program servers, 211 machines, one failure every 4.74 days, and that the write side limits a shard before its disk. The sums of DR-338 to DR-340 are drills that the check recomputes.

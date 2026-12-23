@@ -1,4 +1,4 @@
-<!-- V3 · 2026-12-22 15:03 CST -->
+<!-- V4 · 2026-12-23 02:46 CST -->
 # AR-10 · A second Region
 
 ## How we got here
@@ -18,11 +18,11 @@ These figures are assumptions of the walk, not facts about AWS. Light in fibre c
 - A round trip over 8,000 km takes at least 2 × 8,000 / 200 = 80 ms (DR-326).
 - A page that needs four such trips, one after another, takes at least 4 × 80 = 320 ms (DR-327), over the 200 ms target.
 
-proposed: a Region 1,000 km from those users. 2 × 1,000 / 200 = 10 ms a round trip and 40 ms for four, inside the target. Parallel calls cost one trip, not four, which is why pages are shaped that way.
+A Region 1,000 km from those users. 2 × 1,000 / 200 = 10 ms a round trip and 40 ms for four (DR-353), inside the target. Parallel calls cost one trip, not four, which is why pages are shaped that way.
 
-proposed: writes at risk. At the peak of 10,000,000 × 4 × 3 / 86,400 = 1,389 writes a second, a lag of 1 s (invented) puts up to 1,389 writes at risk. Waiting for the other Region adds one round trip between them to every write, 80 ms if they are 8,000 km apart.
+Writes at risk. At the peak of 10,000,000 × 4 × 3 / 86,400 = 1,389 writes a second, a lag of 1 s (invented) puts up to 1,389 writes at risk (DR-354). Waiting for the other Region adds one round trip between them to every write, 80 ms if they are 8,000 km apart (DR-326).
 
-proposed: room to take over. Two Regions that each run at 60 percent face 120 percent when one fails, so each must stay at 50 percent or lower. Both live costs about 2 × 270 = 540 machines (270 is the count at AR-09), a warm standby 1.5 × 270 = 405 (the ladder's invented ratios, 2.0 and 1.5).
+Room to take over. Two Regions that each run at 60 percent face 120 percent when one fails, so each must stay at 50 percent or lower (DR-355). Both live costs about 2 × 270 = 540 machines (DR-356; 270 is the count at AR-09), a warm standby 1.5 × 270 = 405 (DR-357; the ladder's invented ratios, 2.0 and 1.5).
 
 No breaking point is stated: distance and the Region are limits of the machine, not user counts.
 
@@ -38,4 +38,4 @@ M01 puts zones inside a Region, so a fault that takes the whole Region takes eve
 
 ## Referee
 
-ArLadder checks 80 ms, 320 ms and that 320 is over the 200 ms target, then 10 and 40 ms at 1,000 km, 1,389 writes at risk, the 50 percent ceiling for two Regions and the counts 540 and 405. Two of the four blocks, routing and conflict resolution, have a block referee of their own; the proposed: sums are run in ArLadder, not yet as drills.
+ArLadder checks 80 ms, 320 ms and that 320 is over the 200 ms target, then 10 and 40 ms at 1,000 km, 1,389 writes at risk, the 50 percent ceiling for two Regions and the counts 540 and 405. All four blocks have a block referee of their own; the sums of DR-353 to DR-357 are also drills that the check recomputes.

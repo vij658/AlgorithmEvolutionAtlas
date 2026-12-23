@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-22 14:23 CST -->
+<!-- V2 · 2026-12-23 02:46 CST -->
 # AR-05 · Split the data
 
 ## How we got here
@@ -21,9 +21,9 @@ These figures are assumptions of the walk, not facts about AWS. A call to a shar
 
 So a third shard gives the rows room and breaks the tail. The breaking point is 3,371,970 users.
 
-proposed: shards add rows, not feeds. At the peak there are 3,371,970 × 24 × 3 / 86,400 = 2,810 feed loads a second; with 2 shards each asks both, 5,620 calls in all, and each shard still answers 2,810, as one shard would.
+Shards add rows, not feeds. At the peak there are 3,371,970 × 24 × 3 / 86,400 = 2,810 feed loads a second; with 2 shards each asks both, 5,620 calls in all (DR-336), and each shard still answers 2,810, as one shard would.
 
-proposed: growth. Going from 2 shards to 3 by hash mod n, a key stays only if its hash mod 2 equals its hash mod 3, 2 residues of 6, so 4 of 6 keys, two thirds, move; on a ring only the new shard's share, one third.
+Growth. Going from 2 shards to 3 by hash mod n, a key stays only if its hash mod 2 equals its hash mod 3, 2 residues of 6, so 4 of 6 keys, two thirds, move (DR-337); on a ring only the new shard's share, one third.
 
 ## What breaks next
 
@@ -36,4 +36,4 @@ Q07 says a request that waits for n parallel calls is slow whenever any one is, 
 
 ## Referee
 
-ArLadder lists every pattern of slow and quick calls for 1 to 16 shards and matches 1 − 0.99^S, finds that at most 2 shards keep slow loads within 2 percent, and counts the disk day by day to find two shards hold 3,371,970, twice one. The proposed: sums are not in the referee.
+ArLadder lists every pattern of slow and quick calls for 1 to 16 shards and matches 1 − 0.99^S, finds that at most 2 shards keep slow loads within 2 percent, and counts the disk day by day to find two shards hold 3,371,970, twice one. The sums of DR-336 and DR-337 are drills that the check recomputes.

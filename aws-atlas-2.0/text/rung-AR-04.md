@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-22 14:18 CST -->
+<!-- V2 · 2026-12-23 02:46 CST -->
 # AR-04 · Several zones
 
 ## How we got here
@@ -23,9 +23,9 @@ These figures are assumptions of the walk, not facts about AWS. A zone fails alo
 
 The breaking point is the data, at 1,685,985 users.
 
-proposed: the floor. 25 program servers carry 1,728,000 users and 24 carry 1,658,880, so 1,685,985 users need 25. With one zone of three lost, two thirds are left: ceil(25 ÷ (2/3)) = ceil(37.5) = 38 servers, in zones of 13, 13 and 12, and losing a zone of 13 leaves exactly 25. That is 13 more, 52 percent extra; over two zones it is 50, over four ceil(25 × 4/3) = 34.
+The floor. 25 program servers carry 1,728,000 users and 24 carry 1,658,880, so 1,685,985 users need 25. With one zone of three lost, two thirds are left: ceil(25 ÷ (2/3)) = ceil(37.5) = 38 servers (DR-332), in zones of 13, 13 and 12, and losing a zone of 13 leaves exactly 25. That is 13 more, 52 percent extra; over two zones it is 50, over four ceil(25 × 4/3) = 34 (DR-333).
 
-proposed: the failovers. The sum spends 2.78 of the 52.56 minutes, leaving 49.78. At 120 seconds a failover, 24 of them take 48 minutes and fit, and a 25th does not.
+The failovers. The sum spends 2.78 of the 52.56 minutes, leaving 49.78 (DR-334). At 120 seconds a failover, 24 of them take 48 minutes and fit, and a 25th does not (DR-335).
 
 ## What breaks next
 
@@ -38,4 +38,4 @@ Q01 says an amount divided by a rate is the time it lasts, and the rows of 1,685
 
 ## Referee
 
-ArLadder lists every up and down state of the ten parts (three zone events, three program machines, two database machines, two volumes) and matches the product of the tier sums to a billionth. It also finds both database machines in one zone over 50 times worse, and counts the disk day by day to reach 1,685,985. The proposed: sums are not in the referee.
+ArLadder lists every up and down state of the ten parts (three zone events, three program machines, two database machines, two volumes) and matches the product of the tier sums to a billionth. It also finds both database machines in one zone over 50 times worse, and counts the disk day by day to reach 1,685,985. The sums of DR-332 to DR-335 are drills that the check recomputes.

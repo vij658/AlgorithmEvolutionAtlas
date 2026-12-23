@@ -1,4 +1,4 @@
-<!-- V5 · 2026-12-23 02:48 CST -->
+<!-- V6 · 2026-12-23 02:56 CST -->
 # DESIGN-CH2: chapter 2, the architecture ladder
 
 Plan for the second chapter of the AWS Atlas. Written by the lead on 2026-12-22 at the owner's request. Read `DESIGN.md` first: this chapter stands on its axioms, blocks, layers and designs and changes none of them.
@@ -101,7 +101,7 @@ Twenty-four rows. Some types lie on the ladder and some are choices beside it (s
 - `data/rungs.csv`: `rung_id,name,family,adds,force,breaks_at,limit,axioms,issue,next,drills,referee,status,note`. Ids `AR-00` to `AR-11`, contiguous. `family` is an id from `families.csv`. `adds` is a `|` list of block ids. `force` is one of load, data, availability, failure, distance, change, cost. `breaks_at` is a whole number of DAU or `n/a`. `limit` is the binding limit with its number, in own words. `axioms` is a `|` list. `issue` is one sentence. `next` is the next rung or empty on the last. `drills` is a `|` list of `DR-` ids or empty. `referee` is a class name in `referee/` or empty. `status` is `seed`, `drafted` or `ok`.
 - `data/families.csv`: `family_id,name,group,pressure,shape,blocks,axioms,enters_at,costs,instead,status,note`. Ids `AF-01` to `AF-24`. `group` is topology, split, flow or state. `enters_at` is a rung id or empty.
 - `text/rung-AR-NN.md`, one page per rung, 400 to 900 words, from `templates/rung.md`. Headings in this order: `## How we got here`, `## The design`, `## The numbers`, `## What breaks next`, `## Alternatives and skips`, `## Referee`, optional `## Story`. The page must name every block of its `adds`, say `DR-` ids it uses or `proposed:`, name its `next` rung, and use an axiom of its row.
-- Drills `DR-300` to `DR-379` are reserved for the ladder's numbers; `DR-300` to `DR-363` exist (rungs 00 to 11); `DR-364` to `DR-379` are for what-if drills. Fact ids F923 to F979 are free for sourced AWS claims the pages need.
+- Drills `DR-300` to `DR-379` are reserved for the ladder's numbers; `DR-300` to `DR-372` exist (rungs 00 to 11, and nine what-if drills `DR-364` to `DR-372`); `DR-373` to `DR-379` are free for further what-if drills. Fact ids F923 to F979 are free for sourced AWS claims the pages need.
 - `referee/INDEX-rungs.csv`: `rung_id,class,checks,status`, filled by `python3 -I tools/awsatlas.py referee` like the other two indexes. A rung whose `referee` column is set must be listed here with status `ok`, and its page must name the class.
 
 The reading edition gets a Chapter 2 part after the designs: a one-screen ladder table, the rung pages in order, the map of types, and two crosswalks (block to the rung that adds it; design to the rungs it climbs).
@@ -134,7 +134,7 @@ Opened after the lead has written the model pages (AR-00, AR-01) and the referee
 
 - **C1** rung pages AR-02, AR-03, AR-04. **C2** AR-05, AR-06, AR-07. **C3** AR-08 to AR-11. Each reads `templates/rung.md`, the model page, the rung's row, the pages of the blocks it adds, and writes only its pages and drills in its range.
 - **C4** a second reader for `rungs.csv` and `families.csv`: report only, a verdict table.
-- **C5** what-if drills in `DR-364` to `DR-379` and a number audit; the drills `DR-328` to `DR-363` for the proposed sums were written by the lead on 2026-12-23.
+- **C5** an independent number audit and, only for an input the nine do not cover, what-if drills in `DR-373` to `DR-379`; the drills `DR-328` to `DR-363` for the proposed sums and the nine what-if drills `DR-364` to `DR-372` were written by the lead on 2026-12-23.
 
 ## 13. Order of work
 

@@ -1,4 +1,4 @@
-# V12 · 2026-12-23 15:27 CST
+# V13 · 2026-12-23 15:27 CST
 drill_id,title,givens,expr,answer,unit,tolerance,about,note
 DR-A0-001,Memory for a set of weights,params=7000000000;bytes=2,params*bytes,14000000000,bytes,1e-9,A-bytes-from-bits,seed
 DR-A0-002,Requests in flight,rate=20;seconds=3,rate*seconds,60,requests,1e-9,A-littles-law,seed
@@ -65,3 +65,10 @@ DR-L9a-001,Share of the clean variance left after three noising steps,b1=0.1;b2=
 DR-L9a-002,Squared error of rebuilding a tile from its average,a=1;b=2;c=3;d=6,(a-(a+b+c+d)/4)**2+(b-(a+b+c+d)/4)**2+(c-(a+b+c+d)/4)**2+(d-(a+b+c+d)/4)**2,14,squared units,1e-9,B-latent-autoencoder,computed by the class LatentAutoencoder
 DR-L9a-003,Loss left by the best noise guess on normal data,s=2;k=0.504,1-(1-k)/(k*s*s+1-k),0.802547770700637,squared units,1e-9,B-denoising-objective,best guess known in closed form
 DR-L9a-004,KL of one code number from the standard normal,m=1;v=0.25,0.5*(m*m+v-1-ln(v)),0.8181471805599453,nats,1e-9,B-variational-latent,natural logarithm
+DR-L9a-006,Starting velocity toward the mean of two points,a=-2;b=2;x=0.5,(a+b)/2-x,-0.5,units per unit time,1e-9,B-flow-matching,at time 0 the point says nothing about which data it will reach
+DR-L9a-005,One deterministic sampling step,x=1;e=0.5;a=0.504;b=0.72,sqrt(b)*(x-sqrt(1-a)*e)/sqrt(a)+sqrt(1-b)*e,1.0389203157935318,units,1e-9,B-reverse-sampling,computed by the class ReverseSampling
+DR-L9a-007,Guided noise guess from two guesses,u=0.2;c=0.5;g=3,u+g*(c-u),1.1,units,1e-9,B-guidance-strength,computed by the class GuidanceStrength
+DR-L9a-008,Times fewer numbers when denoising the code,h=512;w=512;c=3;k=8;m=4,(h*w*c)/(h*w*m/(k*k)),48,times,1e-9,B-latent-diffusion,example sizes chosen for the page
+DR-L9a-009,Patches in a square picture,h=224;w=224;p=16,(h/p)*(w/p),196,patches,1e-9,B-image-patches,example sizes chosen for the page
+DR-L9a-010,Growth in attention pairs when the patch side halves,s=224;a=16;b=8,((s/b)**2)**2/((s/a)**2)**2,16,times,1e-9,B-patch-transformer,example sizes chosen for the page
+DR-L9a-011,Patches in a latent code,s=32;p=2,(s/p)**2,256,patches,1e-9,B-diffusion-transformer,example sizes chosen for the page

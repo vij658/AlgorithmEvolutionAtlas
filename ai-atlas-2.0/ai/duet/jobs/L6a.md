@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 00:22 CST -->
+<!-- V2 · 2026-12-23 14:10 CST -->
 # Job L6a: blocks of layer 6, lane a: Deciding
 
 ALLOW: `text/6-*.md` `code/atlas/*.java` `data/walk-rounds/L6a-*` `data/blocks.csv` `data/placements.csv` `data/drills.csv`
@@ -54,6 +54,10 @@ A wrong need, name or keep/derive is fixed by a walk round in your lane (`REVISE
 Then `text/6-chapter.md` from `templates/chapter.md`: 40 to 450 words; it opens with what broke in the layer below, names every block of layer 6 (all lanes: `show layer 6`) and ends with what breaks next.
 
 Checkpoint after every two or three blocks.
+
+## From the lead's review
+
+- Check the NumPy and PyTorch names in the `shelf` column of your blocks against the library documentation, and fix the column by a walk round in the same commit.
 
 ## Done when
 

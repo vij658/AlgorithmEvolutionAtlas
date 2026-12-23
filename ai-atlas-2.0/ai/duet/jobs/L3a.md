@@ -1,9 +1,9 @@
-<!-- V1 · 2026-12-23 00:22 CST -->
+<!-- V2 · 2026-12-23 14:10 CST -->
 # Job L3a: blocks of layer 3, lane a: Bending the line
 
 ALLOW: `text/3-*.md` `code/atlas/*.java` `data/walk-rounds/L3a-*` `data/blocks.csv` `data/placements.csv` `data/drills.csv`
 
-Needs done first: X1, X2, X3, L2a, L2b.
+Needs done first: X1, X2, X3, L1, L2a.
 
 ## Start
 
@@ -51,6 +51,10 @@ A wrong need, name or keep/derive is fixed by a walk round in your lane (`REVISE
 Then `text/3-chapter.md` from `templates/chapter.md`: 40 to 450 words; it opens with what broke in the layer below, names every block of layer 3 (all lanes: `show layer 3`) and ends with what breaks next.
 
 Checkpoint after every two or three blocks.
+
+## From the lead's review
+
+- Check the NumPy and PyTorch names in the `shelf` column of your blocks against the library documentation, and fix the column by a walk round in the same commit.
 
 ## Done when
 

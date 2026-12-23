@@ -1,0 +1,22 @@
+# V11 · 2026-12-23 14:32 CST
+axiom_id,class,checks,status
+A-float-precision,AxFloatPrecision,40014,ok
+A-data-movement,AxDataMovement,28232,ok
+A-seeded-randomness,AxSeededRandomness,216,ok
+A-generalisation-gap,AxGeneralisationGap,12,ok
+A-no-free-lunch,AxNoFreeLunch,73,ok
+A-counting-sequences,AxCountingSequences,417,ok
+A-principle-of-optimality,AxPrincipleOfOptimality,31607,ok
+A-truth-tables,AxTruthTables,38825,ok
+A-probability-rules,AxProbabilityRules,90640,ok
+A-expectation-linear,AxExpectationLinear,103802,ok
+A-large-numbers,AxLargeNumbers,49,ok
+A-hoeffding-bound,AxHoeffdingBound,445161,ok
+A-entropy,AxEntropy,21916,ok
+A-gibbs-inequality,AxGibbsInequality,39051,ok
+A-central-limit,AxCentralLimit,190503,ok
+A-dot-product,AxDotProduct,483508,ok
+A-matrix-as-map,AxMatrixAsMap,113029,ok
+A-matmul-cost,AxMatmulCost,6876,ok
+A-gradient,AxGradient,70241,ok
+A-chain-rule,AxChainRule,5107,ok

@@ -1,4 +1,4 @@
-# V1 · 2026-12-22 19:27 CST
+# V2 · 2026-12-23 14:10 CST
 """The checks for the AI Atlas. run() prints every ERROR and WARN and returns the number of errors.
 
 Adapted from aws-atlas-2.0/tools/awscheck.py. What is new here: the compile-the-closure check (a block's class
@@ -887,7 +887,7 @@ def check_orders(blocks):
             continue
         for n in d.split_list(r['needs']):
             other = blocks.get(n)
-            if not other or other['lane'] == r['lane'] or other['layer'] != r['layer']:
+            if not other or other['lane'] == r['lane']:
                 continue
             seat = lanes.get(other['lane'])
             if seat and seat not in reach(me, set()):

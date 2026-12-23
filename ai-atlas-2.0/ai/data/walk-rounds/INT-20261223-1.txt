@@ -1,0 +1,4 @@
+# V1 · 2026-12-23 14:10 CST
+# INT, from the lead's review of the skeleton, items 2 and 3.
+REVISE B-gaussian | lane | 2b
+REVISE B-gaussian | needs | A-probability-rules,A-expectation-linear,B-maximum-likelihood,A-central-limit

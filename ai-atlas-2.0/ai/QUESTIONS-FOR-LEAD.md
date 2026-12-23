@@ -1,7 +1,14 @@
-<!-- V1 · 2026-12-23 14:10 CST -->
+<!-- V2 · 2026-12-23 14:35 CST -->
 # Questions for the lead (AI track), newest first
 
 Each entry gives the time, the question, and the answer assumed if nobody replies.
+
+## 2026-12-23 14:35 CST · Spring 2027, two INT fixes and one follow-up
+
+- **Spring 2027:** the owner's notes list Natural Language Processing as not running that term, with Reinforcement Learning and Planning. Your 13:11 message names only the last two. Assumed: M1 and PREP list all three.
+- **Merged:** X1, X2, X3, S1, S2 and E1 are `done`; lane seat L1 is free. S1 first failed on one row (`src-nesterov-1983`, two titles): INT set the line's title to S1's, the paper's own.
+- **E1 finished here:** this machine has a Chrome. The phone test had never run; it read its own script as the result, and Chrome makes no window under 500 pixels. It now loads the edition in a 430-pixel frame and passes.
+- **Follow-up:** X1 and X2 ended before S1's Facts were on the line, so some axiom Stories are still labelled folklore. Assumed: I reopen X1 and X2 for one short wiring pass when no free seat is waiting for me.
 
 ## 2026-12-23 14:10 CST · The review is applied: lane seats may start
 

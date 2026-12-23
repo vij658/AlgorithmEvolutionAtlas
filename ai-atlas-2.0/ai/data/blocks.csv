@@ -1,4 +1,4 @@
-# V7 · 2026-12-23 15:30 CST
+# V8 · 2026-12-23 15:30 CST
 block_id,name,layer,lane,needs,shelf,keep,note
 B-linear-model,A line with knobs,1,1,A-dot-product,torch.nn.Linear with one output,KEEP,A guess cannot get better. A model is a formula whose numbers can be turned; the simplest is a weighted sum plus a shift.
 B-mean-squared-error,Mean squared error,1,1,B-linear-model|A-expectation-linear,torch.nn.MSELoss,KEEP,Turning knobs needs one number that says how wrong the model is over all the examples.
@@ -10,13 +10,13 @@ B-gradient-descent,Gradient descent,1,1,A-gradient|B-curvature,torch.optim.SGD,K
 B-closed-form-line,Best line in closed form,1,1,B-mean-squared-error|A-gradient|B-best-constant,numpy.polynomial.Polynomial.fit or numpy.polyfit,DERIVE,For a line the best knobs can be solved at once by setting the gradient to zero; the check for every iterative fit.
 B-training-loop,The training loop,1,1,B-gradient-descent|B-squared-error-gradient,"a PyTorch loop of zero_grad, backward and step",DERIVE,"Predict, score, differentiate, step, stop: the moves that every later model repeats."
 B-linear-layer,The linear layer,2,2a,B-linear-model|A-matrix-as-map|A-matmul-cost,torch.nn.Linear,KEEP,Many inputs and many outputs: one weighted sum per output is one matrix and one shift.
-B-vectorised-batch,A batch as one matrix,2,2a,B-linear-layer|A-matmul-cost|A-data-movement,torch matrix multiply on a batch,DERIVE,A loop over examples wastes the machine. Stack them as rows and the loop becomes one matrix product.
+B-vectorised-batch,A batch as one matrix,2,2a,B-linear-layer|A-matmul-cost|A-data-movement,torch.matmul on a batch of rows,DERIVE,A loop over examples wastes the machine. Stack them as rows and the loop becomes one matrix product.
 B-least-squares,Least squares with many features,2,2a,B-closed-form-line|B-linear-layer|A-gradient,torch.linalg.lstsq,DERIVE,Many features give many equations at once; setting the gradient to zero gives the normal equations.
-B-feature-scaling,Put features on one scale,2,2a,B-gradient-descent|B-curvature|A-expectation-linear,numpy mean and std,DERIVE,Features in very different units make long thin valleys and gradient descent zig-zags.
+B-feature-scaling,Put features on one scale,2,2a,B-gradient-descent|B-curvature|A-expectation-linear,numpy.mean and numpy.std,DERIVE,Features in very different units make long thin valleys and gradient descent zig-zags.
 B-minibatch-sgd,Minibatch stochastic gradient descent,2,2a,B-gradient-descent|B-vectorised-batch|A-large-numbers|A-expectation-linear|A-seeded-randomness,torch.utils.data.DataLoader with torch.optim.SGD,KEEP,One step over millions of examples is too slow. A random handful gives a noisy but unbiased gradient.
 B-train-val-test,"Train, validation and test",2,2a,A-generalisation-gap|A-seeded-randomness,torch.utils.data.random_split,KEEP,A model scored on what it learned from looks better than it is. Hold data back and never let it leak.
 B-overfitting-regularisation,Overfitting and its cures,2,2a,B-train-val-test|B-least-squares,weight_decay in torch.optim,KEEP,"With many knobs and few examples the model memorises noise. More data, less capacity or a penalty pull it back."
-B-weight-decay,Weight decay,2,2a,B-gradient-descent|B-overfitting-regularisation,torch.optim.AdamW,DERIVE,"Large weights are a sign of fitting noise. Shrink them at every step, which in plain descent is an L2 penalty."
+B-weight-decay,Weight decay,2,2a,B-gradient-descent|B-overfitting-regularisation,torch.optim.SGD with weight_decay; torch.optim.AdamW for Adam,DERIVE,"Large weights are a sign of fitting noise. Shrink them at every step, which in plain descent is an L2 penalty."
 B-ridge-regression,Ridge regression,2,2a,B-least-squares|B-weight-decay,torch.linalg.solve with a penalty on the diagonal,DERIVE,Nearly equal features make the normal equations unstable. A penalty on the weights makes them solvable.
 B-l1-sparsity,The L1 penalty makes zeros,2,2a,B-weight-decay|B-gradient-descent,torch.nn.functional.softshrink,DERIVE,Useless features keep small weights under an L2 penalty. An absolute-value penalty sets them exactly to zero.
 B-bias-variance,"Bias, variance and noise",2,2a,A-expectation-linear|B-mean-squared-error,numpy.var,KEEP,"Why does more capacity stop helping? Expected squared error splits exactly into bias squared, variance and noise."

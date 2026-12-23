@@ -1,4 +1,4 @@
-# V49 · 2026-12-23 16:01 CST
+# V50 · 2026-12-23 16:10 CST
 block_id,class,checks,status
 B-byte-tokens,BkByteTokens,2709,ok
 B-character-tokens,BkCharacterTokens,250022,ok
@@ -114,3 +114,5 @@ B-audio-codec-tokens,BkAudioCodecTokens,18736,ok
 B-text-to-speech,BkTextToSpeech,24187,ok
 B-image-text-contrast,BkImageTextContrast,8483,ok
 B-images-in-language-models,BkImagesInLanguageModels,1658,ok
+B-text-conditioning,BkTextConditioning,5092,ok
+B-video-patches,BkVideoPatches,34263,ok

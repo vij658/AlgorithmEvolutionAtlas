@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 16:05 CST -->
+<!-- V2 · 2026-12-23 16:23 CST -->
 # B-tool-protocol · One way to describe and call tools
 
 Layer 7 · level 13 · keep or derive: DERIVE
@@ -104,4 +104,4 @@ No NumPy or PyTorch name. On AWS: Amazon Bedrock AgentCore Gateway. See also aws
 
 ## Referee
 
-none: cited
+`referee/BkToolProtocol.java` calls seeded tools both directly and through the listed stand-ins and gets the same results, counts one list message per connection and one message per call, refuses clashing names, gets an error after a server changes its fields, and counts 24 against 10. With one application the agreement costs one more.

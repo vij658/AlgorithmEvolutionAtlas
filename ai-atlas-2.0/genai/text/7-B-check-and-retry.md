@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 16:05 CST -->
+<!-- V2 · 2026-12-23 16:22 CST -->
 # B-check-and-retry · Testing a result before moving on
 
 Layer 7 · level 14 · keep or derive: DERIVE
@@ -81,4 +81,4 @@ No NumPy or PyTorch name. On AWS: AWS Step Functions for retry rules around a ta
 
 ## Referee
 
-none: cited
+`referee/BkCheckAndRetry.java` sums every sequence of up to six tries and matches the three chances exactly, gets 0.97776, 0.0217 and 0.0005, shows c = 0 leaves p, simulates 100000 runs within six standard deviations, and checks that the reason reaches the next try, refused calls still run, and a model repeating itself stays near p.

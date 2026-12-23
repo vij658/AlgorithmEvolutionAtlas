@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 16:05 CST -->
+<!-- V2 · 2026-12-23 16:23 CST -->
 # B-plan-then-act · Writing a plan first
 
 Layer 7 · level 14 · keep or derive: DERIVE
@@ -81,4 +81,4 @@ No NumPy or PyTorch name. On AWS: Amazon Bedrock Agents, AWS Step Functions when
 
 ## Referee
 
-none: cited
+`referee/BkPlanThenAct.java` counts every character a scripted model reads: step by step costs (n+1)s + g·n(n+1)/2 in n+1 calls, a plan that holds 2s + n·g in 2, giving 49500 and 9000. Each failed step adds one call; both limits stop it; a variant ignoring errors differs; a wrong result that is not an error runs on.

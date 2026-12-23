@@ -1,4 +1,4 @@
-<!-- V5 · 2026-12-23 14:46 CST -->
+<!-- V21 · 2026-12-23 15:06 CST -->
 # ORDERS: the board of the Gen AI track
 
 Only the integrator (seat INT) changes this file. A0 (the skeleton) makes it. A seat is free when its status is `open`, every key in its needs is `done`, and it has no branch `duet-genai-<KEY>-*` on GitHub. The table is in order of priority: the Director starts free seats from the top.
@@ -17,17 +17,17 @@ RELEASE: 0
 | X1 | axioms of accounting | A0 | `text/0-A-*.md` `code/atlas/*.java` `referee/Ax*.java` `referee/INDEX.csv` `data/axioms.csv` `data/walk-rounds/X1-*` | done |
 | X2 | axioms of language modelling | A0 | `text/0-A-*.md` `code/atlas/*.java` `referee/Ax*.java` `referee/INDEX.csv` `data/axioms.csv` `data/walk-rounds/X2-*` | done |
 | X3 | axioms of scale and shaping | A0 | `text/0-A-*.md` `code/atlas/*.java` `referee/Ax*.java` `referee/INDEX.csv` `data/axioms.csv` `data/walk-rounds/X3-*` | done |
-| S1 | sources, Facts and origin stories: axioms and layers 1 to 5 | A0 | `data/sources.csv` `data/facts.csv` | running |
-| S2 | sources, Facts and origin stories: layers 6 to 10 | A0 | `data/sources.csv` `data/facts.csv` | open |
-| M1 | the landscape map and the radar | S1 | `data/landscape.csv` `data/radar.csv` | open |
-| E1 | the reading edition builder | A0 | `tools/genbuild*` `build/*` | open |
-| L1a | blocks of layer 1: Text as numbers (lane 1a) | X1 X2 X3 | `text/1-*.md` `code/atlas/*.java` `data/walk-rounds/L1a-*` `data/blocks.csv` `data/placements.csv` `data/drills.csv` | open |
-| L1b | blocks of layer 1: Text as numbers (lane 1b) | X1 X2 X3 L1a | `text/1-*.md` `code/atlas/*.java` `data/walk-rounds/L1b-*` `data/blocks.csv` `data/placements.csv` `data/drills.csv` | open |
-| R1a | block referees of lane 1a | L1a | `referee/Bk*.java` `referee/INDEX-blocks.csv` `text/1-B-*.md` | open |
+| S1 | sources, Facts and origin stories: axioms and layers 1 to 5 | A0 | `data/sources.csv` `data/facts.csv` | done |
+| S2 | sources, Facts and origin stories: layers 6 to 10 | A0 | `data/sources.csv` `data/facts.csv` | done |
+| M1 | the landscape map and the radar | S1 | `data/landscape.csv` `data/radar.csv` | done |
+| E1 | the reading edition builder | A0 | `tools/genbuild*` `build/*` | running |
+| L1a | blocks of layer 1: Text as numbers (lane 1a) | X1 X2 X3 | `text/1-*.md` `code/atlas/*.java` `data/walk-rounds/L1a-*` `data/blocks.csv` `data/placements.csv` `data/drills.csv` | done |
+| L1b | blocks of layer 1: Text as numbers (lane 1b) | X1 X2 X3 L1a | `text/1-*.md` `code/atlas/*.java` `data/walk-rounds/L1b-*` `data/blocks.csv` `data/placements.csv` `data/drills.csv` | done |
+| R1a | block referees of lane 1a | L1a | `referee/Bk*.java` `referee/INDEX-blocks.csv` `text/1-B-*.md` | done |
 | R1b | block referees of lane 1b | L1b | `referee/Bk*.java` `referee/INDEX-blocks.csv` `text/1-B-*.md` | open |
 | P1 | problems of layer 1: Text as numbers | L1a L1b | `data/problems.csv` `data/drills.csv` `data/designs.csv` `data/placements.csv` `data/walk-rounds/P1-*` `text/problem-*.md` `text/design-*.md` | open |
 | ED | rebuild the edition after each merged layer | E1 L1a | `build/*` | open |
-| L2a | blocks of layer 2: Look back (lane 2a) | X1 X2 X3 L1a | `text/2-*.md` `code/atlas/*.java` `data/walk-rounds/L2a-*` `data/blocks.csv` `data/placements.csv` `data/drills.csv` | open |
+| L2a | blocks of layer 2: Look back (lane 2a) | X1 X2 X3 L1a | `text/2-*.md` `code/atlas/*.java` `data/walk-rounds/L2a-*` `data/blocks.csv` `data/placements.csv` `data/drills.csv` | done |
 | L2b | blocks of layer 2: Look back (lane 2b) | X1 X2 X3 L1a L1b L2a | `text/2-*.md` `code/atlas/*.java` `data/walk-rounds/L2b-*` `data/blocks.csv` `data/placements.csv` `data/drills.csv` | open |
 | R2a | block referees of lane 2a | L2a | `referee/Bk*.java` `referee/INDEX-blocks.csv` `text/2-B-*.md` | open |
 | R2b | block referees of lane 2b | L2b | `referee/Bk*.java` `referee/INDEX-blocks.csv` `text/2-B-*.md` | open |
@@ -37,9 +37,9 @@ RELEASE: 0
 | R3a | block referees of lane 3a | L3a | `referee/Bk*.java` `referee/INDEX-blocks.csv` `text/3-B-*.md` | open |
 | R3b | block referees of lane 3b | L3b | `referee/Bk*.java` `referee/INDEX-blocks.csv` `text/3-B-*.md` | open |
 | P3 | problems of layer 3: Train it | L3a L3b | `data/problems.csv` `data/drills.csv` `data/designs.csv` `data/placements.csv` `data/walk-rounds/P3-*` `text/problem-*.md` `text/design-*.md` | open |
-| V1 | second reader of Facts | S1 | `duet/verify/V1-*` | open |
-| V2 | second reader of Facts | S1 | `duet/verify/V2-*` | open |
-| V5 | second reader of Facts | S1 S2 | `duet/verify/V5-*` | open |
+| V1 | second reader of Facts | S1 | `duet/verify/V1-*` | done |
+| V2 | second reader of Facts | S1 | `duet/verify/V2-*` | running |
+| V5 | second reader of Facts | S1 S2 | `duet/verify/V5-*` | done |
 | V6 | second reader of story lines | S1 S2 | `duet/verify/V6-*` | open |
 | RD1 | newcomer reader, layers 1 to 3 | L1a L1b L2a L2b L3a L3b | `duet/verify/RD1-*` | open |
 | A1 | number audit, layers 1 to 3 | R1a R1b R2a R2b R3a R3b | `duet/verify/A1-*` | open |
@@ -53,8 +53,8 @@ RELEASE: 0
 | R5a | block referees of lane 5a | L5a | `referee/Bk*.java` `referee/INDEX-blocks.csv` `text/5-B-*.md` | open |
 | R5b | block referees of lane 5b | L5b | `referee/Bk*.java` `referee/INDEX-blocks.csv` `text/5-B-*.md` | open |
 | P5 | problems of layer 5: Serve it | L5a L5b | `data/problems.csv` `data/drills.csv` `data/designs.csv` `data/placements.csv` `data/walk-rounds/P5-*` `text/problem-*.md` `text/design-*.md` | open |
-| V3 | second reader of Facts | S2 | `duet/verify/V3-*` | open |
-| V4 | second reader of Facts | S2 | `duet/verify/V4-*` | open |
+| V3 | second reader of Facts | S2 | `duet/verify/V3-*` | done |
+| V4 | second reader of Facts | S2 | `duet/verify/V4-*` | done |
 | L6a | blocks of layer 6: Ground it (lane 6a) | X1 X2 X3 L1a L2b | `text/6-*.md` `code/atlas/*.java` `data/walk-rounds/L6a-*` `data/blocks.csv` `data/placements.csv` `data/drills.csv` | open |
 | L6b | blocks of layer 6: Ground it (lane 6b) | X1 X2 X3 L2b L4a L5b L6a | `text/6-*.md` `code/atlas/*.java` `data/walk-rounds/L6b-*` `data/blocks.csv` `data/placements.csv` `data/drills.csv` | open |
 | R6a | block referees of lane 6a | L6a | `referee/Bk*.java` `referee/INDEX-blocks.csv` `text/6-B-*.md` | open |
@@ -82,7 +82,7 @@ RELEASE: 0
 | P10 | problems of layer 10: Designs | L10 | `data/problems.csv` `data/drills.csv` `data/designs.csv` `data/placements.csv` `data/walk-rounds/P10-*` `text/problem-*.md` `text/design-*.md` | open |
 | RD3 | newcomer reader, layers 7 to 10 | L7a L7b L8a L8b L9a L9b L10 | `duet/verify/RD3-*` | open |
 | A3 | number audit, layers 7 to 10 | R7a R7b R8a R8b R9a R9b R10 | `duet/verify/A3-*` | open |
-| F1 | freshness of Facts | L1a | `data/facts.csv` `duet/verify/F1-*` | open |
+| F1 | freshness of Facts | L1a | `data/facts.csv` `duet/verify/F1-*` | done |
 
 ## Needs fix
 

@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:41 CST -->
+<!-- V2 · 2026-12-23 16:27 CST -->
 # B-state-filtering · Filtering a moving state
 
 Layer 5 · level 6 · keep or derive: DERIVE
@@ -86,4 +86,4 @@ No NumPy or PyTorch function: the filter is a short loop of products, with `nump
 
 ## Referee
 
-none: cited
+`BkStateFiltering`: one correct against the exact precision form 1/v = 1/v⁻ + 1/r; the new variance below both; runs of up to 20 steps with errors carried step by step; Bayes rule on a grid gives the same mean, variance and −ln p(z); 20000 seeded runs are calibrated, an overconfident filter is not; the worked 0.8, 11.6 and 0.0552.

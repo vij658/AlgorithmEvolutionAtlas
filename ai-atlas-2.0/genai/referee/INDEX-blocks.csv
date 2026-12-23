@@ -1,4 +1,4 @@
-# V33 · 2026-12-23 15:40 CST
+# V36 · 2026-12-23 15:47 CST
 block_id,class,checks,status
 B-byte-tokens,BkByteTokens,2709,ok
 B-character-tokens,BkCharacterTokens,250022,ok
@@ -67,3 +67,6 @@ B-paged-cache,BkPagedCache,4314072,ok
 B-speculative-decoding,BkSpeculativeDecoding,23791,ok
 B-tiled-attention,BkTiledAttention,381177,ok
 B-window-attention,BkWindowAttention,64716,ok
+B-forward-noising,BkForwardNoising,15122,ok
+B-latent-autoencoder,BkLatentAutoencoder,6063,ok
+B-denoising-objective,BkDenoisingObjective,1021,ok

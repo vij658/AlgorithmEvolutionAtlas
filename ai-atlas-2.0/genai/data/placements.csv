@@ -1,4 +1,4 @@
-# V13 · 2026-12-23 16:26 CST
+# V14 · 2026-12-23 16:29 CST
 problem_id,block_id
 PR-A0-001,B-neural-language-model
 PR-A0-002,B-add-k-smoothing
@@ -472,3 +472,9 @@ DR-P7-031,B-agent-loop
 DR-P7-032,B-step-budget
 DR-P7-033,B-agent-loop
 DR-P7-034,B-context-compaction
+PR-P7-002,B-tool-call
+PR-P7-005,B-agent-loop
+PR-P7-005,B-worked-steps
+PR-P7-007,B-tool-call
+PR-P7-008,B-context-compaction
+PR-P7-008,B-plan-then-act

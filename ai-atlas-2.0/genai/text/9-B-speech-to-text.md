@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:36 CST -->
+<!-- V2 · 2026-12-23 15:53 CST -->
 # B-speech-to-text · Writing down speech
 
 Layer 9 · level 11 · keep or derive: DERIVE
@@ -96,4 +96,4 @@ No NumPy or PyTorch name: it is an encoder, a decoder and a writing loop.
 
 ## Referee
 
-none: cited
+`BkSpeechToText`: a second speech-to-text written from the Rule alone; frames, the unmasked encoder and the greedy words agree with it on random small models; an early row sees the last frame where a masked variant does not; a shorter cap gives a prefix; different sounds give different words; the pair counts 2250000 and 150000.

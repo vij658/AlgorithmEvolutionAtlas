@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-23 14:18 CST -->
+<!-- V3 · 2026-12-23 14:19 CST -->
 # V9: second reader for the lead's own facts F462 to F499
 
 Each source page was read through the fetch tool (mostly its stored copy). No Fact row was changed. Rows are in id order. This read was made without opening the lead's own re-read of these rows.
@@ -17,5 +17,11 @@ Each source page was read through the fetch tool (mostly its stored copy). No Fa
 | F471 | ok | nothing | The discussion places GameDay in the early 2000s, Robbins speaks of his time at Amazon in 2003 to 2004 and of training and drilling regularly as firefighters do, and the unannounced power-offs exposed monitoring lost with the facility and needed systems switched off. |
 | F472 | ok | nothing | Wide acceptance took a few years; Krishnan has run Google's version almost from its start about six years earlier; Allspaw runs similar, smaller exercises at Etsy. |
 | F473 | weak | the decision rule | Authors, Yahoo Research, SIGMOD 2010, the feed, the 4.6 million followers in March 2010 and the push and pull costs match, but the paper decides per pair on the ratio of the reader's view rate to the producer's event rate, not on the producer's rate alone. |
+| F474 | ok | nothing | The site names Adam Wiggins, draws on Heroku work (hundreds of apps directly, hundreds of thousands seen), aims to raise awareness of systemic problems, and its processes page says stateless and share-nothing, data in a backing service, and nothing cached kept for a later request, for both reasons given. |
+| F475 | ok | nothing | The processes page calls sticky sessions a violation that should never be used or relied on and names session state as a fit for a store with time expiry such as Memcached or Redis. |
+| F476 | ok | nothing | The 2013 post says Zuckerberg installed memcached on the Apache web servers in August 2005 as ever larger queries slowed page loads, that it came to the rescue, and that the cache layer played a large part in passing a billion users. |
+| F477 | ok | nothing | Read in the paper's PDF: a demand-filled look-aside cache to lighten database reads, read from cache then backend on a miss and fill, update the database then delete the key, delete chosen because it is idempotent, memcache not the authoritative source. |
+| F478 | ok | nothing | Tablets are row ranges and the unit of distribution and load balancing, a table starts as one and splits as it grows, about 100 to 200 MB by default, two and a half years of work, more than sixty products and projects. |
+| F479 | ok | nothing | Chubby file, root tablet that never splits, METADATA tablets, user tablets, three levels, 2^34 tablets with 128 MB METADATA tablets, three round trips with an empty cache and up to six with a stale one. |
 
-counts: ok 11, weak 1, wrong 0, unread 0
+counts: ok 17, weak 1, wrong 0, unread 0

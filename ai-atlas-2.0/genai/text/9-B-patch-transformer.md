@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:27 CST -->
+<!-- V2 · 2026-12-23 15:55 CST -->
 # B-patch-transformer · A transformer over patches
 
 Layer 9 · level 8 · keep or derive: KEEP
@@ -74,4 +74,4 @@ public class PatchTransformer {
 
 ## Referee
 
-none: cited
+`referee/BkPatchTransformer.java` writes one unmasked block by hand and matches the class, counting exactly 4·n·d² + 2·n²·d + 2·n·d·dff multiply-adds. Without marks a shuffle only reorders the outputs; with marks a swap changes them. The first patch sees a change to the last, while the masked block does not. It counts 38416 and 614656 pairs.

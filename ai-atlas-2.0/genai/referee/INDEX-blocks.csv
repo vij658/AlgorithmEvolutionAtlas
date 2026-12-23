@@ -1,4 +1,4 @@
-# V42 · 2026-12-23 15:53 CST
+# V43 · 2026-12-23 15:56 CST
 block_id,class,checks,status
 B-byte-tokens,BkByteTokens,2709,ok
 B-character-tokens,BkCharacterTokens,250022,ok
@@ -76,3 +76,5 @@ B-flow-matching,BkFlowMatching,1011,ok
 B-guidance-strength,BkGuidanceStrength,27450,ok
 B-latent-diffusion,BkLatentDiffusion,5664,ok
 B-image-patches,BkImagePatches,65940,ok
+B-diffusion-transformer,BkDiffusionTransformer,615,ok
+B-patch-transformer,BkPatchTransformer,1110,ok

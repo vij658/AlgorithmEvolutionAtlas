@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:27 CST -->
+<!-- V2 · 2026-12-23 15:56 CST -->
 # B-diffusion-transformer · A transformer as the denoiser
 
 Layer 9 · level 9 · keep or derive: DERIVE
@@ -95,4 +95,4 @@ public class DiffusionTransformer {
 
 ## Referee
 
-none: cited
+`referee/BkDiffusionTransformer.java` writes the wiring by hand: the code read as squares, the input map, step and position marks, the output map and the way back. With no blocks every part is its own; with blocks it wraps the checked stack. The step changes the guess, a short output map fails, and it counts 256 and 64 patches.

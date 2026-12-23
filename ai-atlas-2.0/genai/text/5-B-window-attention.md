@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:28 CST -->
+<!-- V2 · 2026-12-23 15:37 CST -->
 # B-window-attention · Looking back only a fixed distance
 
 Layer 5 · level 12 · keep or derive: DERIVE
@@ -70,4 +70,4 @@ public class WindowAttention {
 
 ## Referee
 
-none: cited
+`BkWindowAttention`: the ring cache against windowed attention written here and, bit for bit, the masked full one; never more than w rows; reach through stacked layers by perturbing the first token; the page numbers.

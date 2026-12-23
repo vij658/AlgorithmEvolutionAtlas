@@ -1,4 +1,4 @@
-# V23 · 2026-12-23 15:35 CST
+# V25 · 2026-12-23 15:37 CST
 block_id,class,checks,status
 B-byte-tokens,BkByteTokens,2709,ok
 B-character-tokens,BkCharacterTokens,250022,ok
@@ -45,3 +45,8 @@ B-kv-cache-size,BkKvCacheSize,34050,ok
 B-prefill-and-decode,BkPrefillAndDecode,92519,ok
 B-quantisation-calibration,BkQuantisationCalibration,16410,ok
 B-weight-quantisation,BkWeightQuantisation,279659,ok
+B-constrained-decoding,BkConstrainedDecoding,89557,ok
+B-paged-cache,BkPagedCache,4314072,ok
+B-speculative-decoding,BkSpeculativeDecoding,23791,ok
+B-tiled-attention,BkTiledAttention,381177,ok
+B-window-attention,BkWindowAttention,64716,ok

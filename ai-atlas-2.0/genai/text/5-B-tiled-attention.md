@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:28 CST -->
+<!-- V2 · 2026-12-23 15:37 CST -->
 # B-tiled-attention · Attention in blocks that stay near the processor
 
 Layer 5 · level 6 · keep or derive: DERIVE
@@ -101,4 +101,4 @@ public class TiledAttention {
 
 ## Referee
 
-none: cited
+`BkTiledAttention`: the tiled sum equals attention written out in full for every tile size; bytes counted loop by loop for stored and tiled scores; tiny tiles move more; the page numbers.

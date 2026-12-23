@@ -1,4 +1,4 @@
-# V2 · 2026-12-23 14:33 CST
+# V5 · 2026-12-23 15:22 CST
 problem_id,block_id
 PR-A0-001,B-neural-language-model
 PR-A0-002,B-add-k-smoothing
@@ -13,3 +13,24 @@ DR-A0-003,B-kv-cache
 DR-A0-004,B-self-attention
 DR-A0-005,B-low-rank-adapter
 DR-A0-006,B-add-k-smoothing
+PR-P1-001,B-character-tokens
+PR-P1-001,B-word-vocabulary
+PR-P1-001,B-byte-tokens
+PR-P1-002,B-subword-encoding
+PR-P1-002,B-special-tokens
+PR-P1-002,B-context-window
+PR-P1-002,B-token-embedding
+PR-P1-003,B-bigram-model
+PR-P1-003,B-ngram-model
+PR-P1-003,B-add-k-smoothing
+PR-P1-003,B-next-token-loss
+PR-P1-004,B-greedy-decoding
+PR-P1-004,B-temperature-sampling
+PR-P1-004,B-top-k-sampling
+PR-P1-004,B-top-p-sampling
+PR-P1-004,B-beam-search
+DS-P1-001,B-word-vocabulary
+DS-P1-001,B-ngram-model
+DS-P1-001,B-add-k-smoothing
+DS-P1-001,B-top-k-sampling
+DS-P1-001,B-perplexity

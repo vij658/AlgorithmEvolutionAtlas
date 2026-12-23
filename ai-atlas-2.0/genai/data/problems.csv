@@ -1,4 +1,4 @@
-# V2 · 2026-12-23 14:33 CST
+# V4 · 2026-12-23 15:22 CST
 problem_id,kind,title,prompt,layer,note
 PR-A0-001,derivation,Why a text probability is a product,Show why the probability of a sequence equals the product of each next-token probability given the earlier ones.,1,seed
 PR-A0-002,build,A bigram model that never says zero,"Count adjacent token pairs in a tiny text, smooth the counts, and print the probability of an unseen pair.",1,seed
@@ -6,3 +6,7 @@ PR-A0-003,derivation,Why attention scores are divided,"For independent entries w
 PR-A0-004,build,Merge the most frequent pair,Apply three rounds of byte pair merging to a tiny text and show the vocabulary after each round.,1,seed
 PR-A0-005,case,The answer cites the wrong passage,A document assistant cites a passage that does not support its answer. Find which step failed and how to tell.,6,seed
 PR-A0-006,case,The agent obeyed a web page,"An agent read a page that told it to send a file elsewhere, and it did. Limit what a repeat could do.",8,seed
+PR-P1-001,build,Three ways to cut one line,"Turn a short unseen line into ids by characters, by words and by bytes, and say what each way loses.",1,
+PR-P1-002,build,From documents to the ids a model reads,"Learn four merges, encode new text, close each document with a mark, cut to a window and look up the vectors.",1,
+PR-P1-003,build,Does one more token of history help,"Score a held-out line with a history of one and of two characters, smoothed, and compare the two losses.",1,
+PR-P1-004,build,One distribution and five ways to pick,"Pick from three fixed probabilities by greedy, temperature, top-k and top-p, then show a case where a beam beats greedy.",1,

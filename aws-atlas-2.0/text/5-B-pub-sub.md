@@ -1,4 +1,4 @@
-<!-- V5 · 2026-12-21 22:30 CST -->
+<!-- V6 · 2026-12-22 19:16 CST -->
 # B-pub-sub · Publish and subscribe
 
 Layer 5 · level 2 · lenses: perf · keep or derive: DERIVE
@@ -41,4 +41,4 @@ DR-144: four required calls at 0.999 each = 0.999 to the power 4 = 0.996, agains
 
 ## Referee
 
-Q05Q06Availability checks the series product used above.
+Q05Q06Availability checks the series product used above. BkPubSub lists every outcome of up to six required calls (four give 99.6005996 percent, one publish 99.9), counts deliveries with and without filters (25,000 against 40,000), runs a fast, a slow and a stuck subscriber side by side, and finds the later event handled first, across two subscribers, in 28 of 100 delay pairs.

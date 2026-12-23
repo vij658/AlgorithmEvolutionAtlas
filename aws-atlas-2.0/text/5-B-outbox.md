@@ -1,4 +1,4 @@
-<!-- V5 · 2026-12-22 00:00 CST -->
+<!-- V6 · 2026-12-22 19:16 CST -->
 # B-outbox · Outbox
 
 Layer 5 · level 3 · lenses: rel · keep or derive: KEEP
@@ -41,4 +41,4 @@ DR-143: half-done orders a day = 1,000,000 × 0.001 = 1,000 without an outbox, a
 
 ## Referee
 
-D07Idempotency lets clients retry payments through a lossy channel with a server that can crash after applying, and checks that the effect stays single only when the record is stored with the effect (D07).
+D07Idempotency lets clients retry payments through a lossy channel with a server that can crash after applying, and checks that the effect stays single only when the record is stored with the effect (D07). BkOutbox runs a million orders with one run in a thousand dying between the two steps: two stores leave 1,000 half done, one transaction none. It also sends 10,000 rows with a relay that dies between publishing and marking (100 repeats, none lost), and fills the outbox while the relay is down.

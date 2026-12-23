@@ -1,4 +1,4 @@
-<!-- V5 · 2026-12-21 23:00 CST -->
+<!-- V6 · 2026-12-22 19:16 CST -->
 # B-dependency-order · Work in dependency order
 
 Layer 5 · level 2 · lenses: ops, rel · keep or derive: KEEP
@@ -43,4 +43,4 @@ More drills: DR-065, DR-066.
 
 ## Referee
 
-Q08SpeedUp runs tasks with dependencies on n workers with a greedy scheduler that starts every ready task, and checks that the finish time never beats the serial chain; that scheduler is the rule above.
+Q08SpeedUp runs tasks with dependencies on n workers with a greedy scheduler that starts every ready task, and checks that the finish time never beats the serial chain; that scheduler is the rule above. BkDependencyOrder tries all 1,048,576 plans of five steps: the counting rule clears every step exactly when no step reaches itself, and 29,281 plans pass. It runs the twelve-step plan on 1 to 12 workers (60 down to 20 minutes), then a missing need and a failed step.

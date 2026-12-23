@@ -1,4 +1,4 @@
-# V44 · 2026-12-22 19:00 CST
+# V45 · 2026-12-22 19:18 CST
 block_id,class,checks,status
 B-eviction-ttl,BkEvictionTtl,21,ok
 B-consistent-hashing,BkConsistentHashing,1977470,ok
@@ -58,3 +58,6 @@ B-static-stability,BkStaticStability,2967,ok
 B-append-only-log,BkAppendOnlyLog,378799,ok
 B-dead-letter,BkDeadLetter,13325,ok
 B-change-stream,BkChangeStream,40658,ok
+B-dependency-order,BkDependencyOrder,2146025,ok
+B-outbox,BkOutbox,21236,ok
+B-pub-sub,BkPubSub,4376,ok

@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:28 CST -->
+<!-- V2 · 2026-12-23 15:35 CST -->
 # B-kv-cache-size · Bytes of the cache
 
 Layer 5 · level 12 · keep or derive: KEEP
@@ -70,4 +70,4 @@ No NumPy or PyTorch name.
 
 ## Referee
 
-none: cited
+`BkKvCacheSize`: the cache walked number by number and bit by bit; batch and shared heads; a real one-head cache's count; capacity by placing sequences one at a time; the page numbers.

@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:28 CST -->
+<!-- V2 · 2026-12-23 15:37 CST -->
 # B-paged-cache · Cache in small pages
 
 Layer 5 · level 13 · keep or derive: DERIVE
@@ -118,4 +118,4 @@ No NumPy or PyTorch name.
 
 ## Referee
 
-none: cited
+`BkPagedCache`: random requests opened, grown and released against a record of who owns each slot; a failed append only when no page is free; waste under one page each; the page numbers.

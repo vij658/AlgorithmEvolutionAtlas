@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:28 CST -->
+<!-- V2 · 2026-12-23 15:37 CST -->
 # B-constrained-decoding · Allowing only valid next tokens
 
 Layer 5 · level 10 · keep or derive: KEEP
@@ -84,4 +84,4 @@ public class ConstrainedDecoding {
 
 ## Referee
 
-none: cited
+`BkConstrainedDecoding`: a second walker over random format machines draws the same tokens; every token allowed; failures raised; step-by-step renormalising against conditioning on whole outputs; the page numbers.

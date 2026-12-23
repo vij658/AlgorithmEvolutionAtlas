@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:28 CST -->
+<!-- V2 · 2026-12-23 15:35 CST -->
 # B-weight-quantisation · Weights in few bits
 
 Layer 5 · level 10 · keep or derive: KEEP
@@ -105,4 +105,4 @@ public class WeightQuantisation {
 
 ## Referee
 
-none: cited
+`BkWeightQuantisation`: every short vector against a search over all marks, error within half a step; scales per row; bytes bit by bit; a large weight zeroes small ones; model loss under coarse and fine tables; the page numbers.

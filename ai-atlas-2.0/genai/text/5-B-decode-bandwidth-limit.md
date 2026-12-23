@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:28 CST -->
+<!-- V2 · 2026-12-23 15:35 CST -->
 # B-decode-bandwidth-limit · Decoding limited by reading weights
 
 Layer 5 · level 11 · keep or derive: KEEP
@@ -64,4 +64,4 @@ No NumPy or PyTorch name.
 
 ## Referee
 
-none: cited
+`BkDecodeBandwidthLimit`: step time from counted operations and bytes; `B / (P·b)` at batch 1; the rate rises with the batch, then stays flat; the page shape counted tensor by tensor; the page numbers.

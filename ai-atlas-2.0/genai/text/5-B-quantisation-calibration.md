@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:28 CST -->
+<!-- V2 · 2026-12-23 15:35 CST -->
 # B-quantisation-calibration · Choosing scales from sample data
 
 Layer 5 · level 11 · keep or derive: DERIVE
@@ -70,4 +70,4 @@ public class QuantisationCalibration {
 
 ## Referee
 
-none: cited
+`BkQuantisationCalibration`: each sample rounded by trying every mark; the chosen limit has the least squared error, first on a tie; live values past the samples cost more; the page numbers.

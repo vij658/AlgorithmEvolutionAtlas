@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 14:26 CST -->
+<!-- V3 · 2026-12-23 14:29 CST -->
 # A-chain-rule · Chain rule
 
 Axiom · family vectors · keep or derive: KEEP
@@ -24,7 +24,7 @@ It is calculus, with the matrix product written out as sums.
 
 **One number.** Near x, f(x + d) = f(x) + Δ, where Δ = f'(x) d plus something that vanishes faster than d. Then g(f(x) + Δ) = g(f(x)) + g'(f(x)) Δ plus something that vanishes faster than Δ, so faster than d. Put Δ in: the change of h is g'(f(x)) f'(x) d, plus terms that vanish faster than d.
 
-**Many numbers.** The change of output i of g is the sum over the middle values k of (J_g)_ik times the change of value k, and each of those is the sum over j of (J_f)_kj d_j. Swapping the two sums gives the matrix product J_g J_f.
+**Many numbers.** To first order, the change of output i of g is the sum over the middle values k of (J_g)_ik times the change of value k, and each of those is the sum over j of (J_f)_kj d_j. Swapping the two sums gives the matrix product J_g J_f.
 
 Worked: h(x) = (x²)³ = x⁶. At x = 3 the inner slope is 6, the outer slope is taken at 9, where it is 243, and 243 × 6 = 1458, which is 6x⁵. Taking the outer slope at x itself gives 27 × 6 = 162: the classic mistake.
 
@@ -41,36 +41,37 @@ Worked: h(x) = (x²)³ = x⁶. At x = 3 the inner slope is 6, the outer slope is
 ```java
 package atlas;
 
-/** The Jacobian of a composition is the product of the steps' Jacobians. */
+/** The Jacobian of a composition: the product of the steps'. */
 public class ChainRule {
     /** One step: its value at a point, and its Jacobian there. */
     public interface Step {
         double[] value(double[] x);
 
-        /** Row i, column j: the slope of output i in input j. */
+        /** Row i, column j: slope of output i in input j. */
         double[][] jacobian(double[] x);
     }
 
-    /** Walk forward; each Jacobian is taken where its step stands. */
+    /** Walk forward; take each Jacobian where its step is. */
     public static double[][] chainRule(Step[] steps, double[] x) {
         double[][] total = new double[x.length][x.length];
         for (int i = 0; i < x.length; i++) {
-            total[i][i] = 1;                       // no step yet: identity
+            total[i][i] = 1; // no step yet: identity
         }
         double[] at = x;
         for (Step step : steps) {
-            total = times(step.jacobian(at), total); // the later, on the left
+            // the later step's Jacobian goes on the left
+            total = times(step.jacobian(at), total);
             at = step.value(at);
         }
         return total;
     }
 
-    /** The matrix product: entry (i, j) is the sum over k of a_ik b_kj. */
+    /** Entry (i, j) is the sum over k of a_ik b_kj. */
     private static double[][] times(double[][] a, double[][] b) {
         double[][] c = new double[a.length][b[0].length];
         for (int i = 0; i < a.length; i++) {
             if (a[i].length != b.length) {
-                throw new IllegalArgumentException("Jacobians do not fit");
+                throw new IllegalArgumentException("bad shapes");
             }
             for (int k = 0; k < b.length; k++) {
                 for (int j = 0; j < b[0].length; j++) {

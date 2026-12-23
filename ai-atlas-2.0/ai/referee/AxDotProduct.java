@@ -1,4 +1,4 @@
-// V1 · 2026-12-23 14:18 CST
+// V2 · 2026-12-23 14:28 CST
 import atlas.DotProduct;
 
 /**
@@ -142,6 +142,7 @@ public class AxDotProduct {
         need(DotProduct.norm(new double[] {2, 3, 6}) == 7, "length of (2,3,6)");
         double[] a34 = {3, 4}, b43 = {4, 3};
         need(DotProduct.dotProduct(a34, b43) == 24, "(3,4)·(4,3)");
+        need(DotProduct.norm(b43) == 5, "length of (4,3)");
         need(Math.abs(DotProduct.cosine(a34, b43) - 0.96) <= 8 * U, "cosine of (3,4), (4,3)");
 
         double[] one = {1, 0}, turned = {3, 4};       // the 3-4-5 turn of (1,0): 5 times as long

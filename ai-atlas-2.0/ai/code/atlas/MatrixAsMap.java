@@ -1,14 +1,14 @@
-// V1 · 2026-12-23 14:20 CST
+// V2 · 2026-12-23 14:29 CST
 package atlas;
 
-/** An (m × n) matrix is a rule that turns n numbers into m numbers. */
+/** An (m × n) matrix turns n numbers into m numbers. */
 public class MatrixAsMap {
     /** y = A x: entry i of y is row i of A times x, summed. */
     public static double[] matrixAsMap(double[][] a, double[] x) {
         double[] y = new double[a.length];
         for (int i = 0; i < a.length; i++) {
             if (a[i].length != x.length) {
-                throw new IllegalArgumentException("A does not take " + x.length);
+                throw new IllegalArgumentException("sizes differ");
             }
             for (int j = 0; j < x.length; j++) {
                 y[i] += a[i][j] * x[j];
@@ -25,11 +25,12 @@ public class MatrixAsMap {
             double[] column = new double[b.length];
             for (int k = 0; k < b.length; k++) {
                 if (b[k].length != p) {
-                    throw new IllegalArgumentException("B has uneven rows");
+                    throw new IllegalArgumentException("uneven B");
                 }
                 column[k] = b[k][j];
             }
-            double[] image = matrixAsMap(a, column); // A on column j of B
+            // column j of AB is A applied to column j of B
+            double[] image = matrixAsMap(a, column);
             for (int i = 0; i < a.length; i++) {
                 c[i][j] = image[i];
             }

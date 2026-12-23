@@ -1,9 +1,9 @@
-// V1 · 2026-12-23 14:18 CST
+// V2 · 2026-12-23 14:29 CST
 package atlas;
 
-/** The dot product of two vectors, and the length and angle it gives. */
+/** The dot product of two vectors, and the length and angle. */
 public class DotProduct {
-    /** x·y: multiply the entries that share a place, then add up. */
+    /** x·y: multiply the entries that share a place, add up. */
     public static double dotProduct(double[] x, double[] y) {
         if (x.length != y.length) {
             throw new IllegalArgumentException("lengths differ");
@@ -20,11 +20,11 @@ public class DotProduct {
         return Math.sqrt(dotProduct(x, x));
     }
 
-    /** cos θ = x·y / (‖x‖ ‖y‖), clipped because rounding can pass 1. */
+    /** cos θ = x·y / (‖x‖ ‖y‖). Clipped: rounding can pass 1. */
     public static double cosine(double[] x, double[] y) {
         double lengths = norm(x) * norm(y);
         if (lengths == 0) {
-            throw new IllegalArgumentException("zero vector: no angle");
+            throw new IllegalArgumentException("zero: no angle");
         }
         double c = dotProduct(x, y) / lengths;
         return Math.max(-1, Math.min(1, c));

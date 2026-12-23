@@ -1,4 +1,4 @@
-# V5 · 2026-12-23 14:39 CST
+# V6 · 2026-12-23 15:02 CST
 course_id,title,kind,topic,blocks,source_id,note
 msai-machine-learning,Machine Learning,foundation,gradient descent,B-gradient-descent|B-minibatch-sgd,src-ut-msai-page,catalog A I X91L
 msai-machine-learning,Machine Learning,foundation,neural networks,B-mlp|B-activation-functions|B-backprop,src-ut-msai-page,catalog A I X91L
@@ -7,17 +7,17 @@ msai-deep-learning,Deep Learning,foundation,optimisation of deep networks,B-mome
 msai-deep-learning,Deep Learning,foundation,computer vision,B-convolution|B-data-augmentation|B-transfer-learning,src-ut-msai-page,catalog A I X94D
 msai-deep-learning,Deep Learning,foundation,computer graphics,,src-ut-msai-page,catalog A I X94D; no block: not covered by this Atlas
 msai-deep-learning,Deep Learning,foundation,unsupervised feature learning,B-autoencoder|B-contrastive-learning,src-ut-msai-page,catalog A I X94D
-msai-reinforcement-learning,Reinforcement Learning,foundation,multi-armed bandits,B-bandit|B-upper-confidence-bound|B-thompson-sampling,src-ut-msai-page,catalog A I X94R
+msai-reinforcement-learning,Reinforcement Learning,foundation,multi-armed bandits,B-bandit|B-upper-confidence-bound|B-thompson-sampling,src-ut-msai-page,"catalog A I X94R; whole course: not running in Spring 2027 (owner's note, check against the published schedule)"
 msai-reinforcement-learning,Reinforcement Learning,foundation,Markov decision processes and dynamic programming,B-markov-decision-process|B-value-function|B-value-iteration|B-policy-iteration,src-ut-msai-page,catalog A I X94R
 msai-reinforcement-learning,Reinforcement Learning,foundation,Monte Carlo and temporal-difference methods,B-monte-carlo-estimate|B-temporal-difference|B-q-learning,src-ut-msai-page,catalog A I X94R
-msai-planning-search-reasoning,"Planning, Search, and Reasoning Under Uncertainty",foundation,planning domains,B-planning-as-search,src-ut-msai-page,catalog A I X88U
+msai-planning-search-reasoning,"Planning, Search, and Reasoning Under Uncertainty",foundation,planning domains,B-planning-as-search,src-ut-msai-page,"catalog A I X88U; whole course: not running in Spring 2027 (owner's note, check against the published schedule)"
 msai-planning-search-reasoning,"Planning, Search, and Reasoning Under Uncertainty",foundation,Bayesian state estimation,B-bayes-update|B-bayesian-network|B-hidden-markov-model|B-state-filtering|B-variable-elimination,src-ut-msai-page,catalog A I X88U
 msai-planning-search-reasoning,"Planning, Search, and Reasoning Under Uncertainty",foundation,MDPs and partially observable MDPs,B-markov-decision-process|B-partially-observable-process|B-value-iteration,src-ut-msai-page,catalog A I X88U
 msai-ethics,Ethics in AI,required,"history of ethics and AI, ethical theories",,src-ut-msai-page,catalog A I X80E; no block: see PREP
 msai-ethics,Ethics in AI,required,fairness,B-fairness-criteria,src-ut-msai-page,catalog A I X80E
 msai-ethics,Ethics in AI,required,accountability and transparency,B-feature-attribution|B-monitoring-drift,src-ut-msai-page,catalog A I X80E
 msai-ethics,Ethics in AI,required,power and agency,,src-ut-msai-page,catalog A I X80E; no block: see PREP
-msai-natural-language-processing,Natural Language Processing,elective,syntax and semantics,B-tokenisation|B-word-embedding|B-sequence-labelling,src-ut-msai-page,catalog A I X88
+msai-natural-language-processing,Natural Language Processing,elective,syntax and semantics,B-tokenisation|B-word-embedding|B-sequence-labelling,src-ut-msai-page,"catalog A I X88; whole course: not running in Spring 2027 (owner's note, check against the published schedule)"
 msai-natural-language-processing,Natural Language Processing,elective,parsing,,src-ut-msai-page,catalog A I X88; no block: not covered by this Atlas
 msai-natural-language-processing,Natural Language Processing,elective,question answering,,src-ut-msai-page,catalog A I X88; no block: not covered by this Atlas
 msai-natural-language-processing,Natural Language Processing,elective,machine translation,B-encoder-decoder|B-beam-search|B-translation-overlap-score,src-ut-msai-page,catalog A I X88

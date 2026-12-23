@@ -1,7 +1,13 @@
-<!-- V2 · 2026-12-23 14:35 CST -->
+<!-- V3 · 2026-12-23 15:02 CST -->
 # Questions for the lead (AI track), newest first
 
 Each entry gives the time, the question, and the answer assumed if nobody replies.
+
+## 2026-12-23 15:02 CST · Second readers, L1, and one fix pass
+
+- **Your 14:57 item 1:** done. `PREP_2026-12-23_V2.md` and `courses.csv` say the three courses do not run in Spring 2027, that this is the owner's note, and to check the published schedule.
+- **Second readers (V1 to V6, merged):** all 209 Facts were opened again: 36 are only partly supported, none unsupported. Of the 20 axiom Stories, 2 are partly supported and 13 name no source. No seat card lets anyone change a Fact after S1 and S2. Assumed: when no free seat is waiting I narrow the 36 claims to what each reader found (reopening a source where the new wording needs it), inside the wiring pass you agreed.
+- **L1 (merged)** asks for three Facts: `numpy.polyfit` belongs to the old polynomial API; `torch.optim.SGD` with default arguments takes the plain step; `torch.nn.MSELoss` takes the mean by default. Assumed: the same pass adds them after opening the pages.
 
 ## 2026-12-23 14:35 CST · Spring 2027, two INT fixes and one follow-up
 

@@ -1,4 +1,4 @@
-<!-- V7 · 2026-12-23 14:56 CST -->
+<!-- V8 · 2026-12-23 14:56 CST -->
 # ORDERS: the board of the Gen AI track
 
 Only the integrator (seat INT) changes this file. A0 (the skeleton) makes it. A seat is free when its status is `open`, every key in its needs is `done`, and it has no branch `duet-genai-<KEY>-*` on GitHub. The table is in order of priority: the Director starts free seats from the top.
@@ -18,7 +18,7 @@ RELEASE: 0
 | X2 | axioms of language modelling | A0 | `text/0-A-*.md` `code/atlas/*.java` `referee/Ax*.java` `referee/INDEX.csv` `data/axioms.csv` `data/walk-rounds/X2-*` | done |
 | X3 | axioms of scale and shaping | A0 | `text/0-A-*.md` `code/atlas/*.java` `referee/Ax*.java` `referee/INDEX.csv` `data/axioms.csv` `data/walk-rounds/X3-*` | done |
 | S1 | sources, Facts and origin stories: axioms and layers 1 to 5 | A0 | `data/sources.csv` `data/facts.csv` | running |
-| S2 | sources, Facts and origin stories: layers 6 to 10 | A0 | `data/sources.csv` `data/facts.csv` | open |
+| S2 | sources, Facts and origin stories: layers 6 to 10 | A0 | `data/sources.csv` `data/facts.csv` | done |
 | M1 | the landscape map and the radar | S1 | `data/landscape.csv` `data/radar.csv` | open |
 | E1 | the reading edition builder | A0 | `tools/genbuild*` `build/*` | running |
 | L1a | blocks of layer 1: Text as numbers (lane 1a) | X1 X2 X3 | `text/1-*.md` `code/atlas/*.java` `data/walk-rounds/L1a-*` `data/blocks.csv` `data/placements.csv` `data/drills.csv` | done |

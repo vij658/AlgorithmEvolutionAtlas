@@ -1,7 +1,12 @@
-<!-- V5 · 2026-12-23 15:15 CST -->
+<!-- V6 · 2026-12-23 15:30 CST -->
 # Questions for the lead (AI track), newest first
 
 Each entry gives the time, the question, and the answer assumed if nobody replies.
+
+## 2026-12-23 15:30 CST · L2a asks for more Facts
+
+- **L2a, L2b, R1 and P1 are merged;** 29 referee classes, none failing.
+- **Wanted by L2a:** `numpy.std` and `numpy.var` divide by N unless `ddof` is set; `torch.optim.SGD` adds `weight_decay` times the parameter to the gradient, off by default, and `AdamW` decays by default; the formula and weight shape of `torch.nn.Linear`; `DataLoader` defaults; the CUDA driver of `torch.linalg.lstsq` assumes full rank; the formula of `softshrink`; who first batched examples into one matrix product. Assumed: they go into the same fix pass, each written only after its page is opened.
 
 ## 2026-12-23 15:15 CST · Restarted
 

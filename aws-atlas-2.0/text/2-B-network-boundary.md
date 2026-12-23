@@ -1,4 +1,4 @@
-<!-- V7 · 2026-12-22 03:30 CST -->
+<!-- V8 · 2026-12-22 23:41 CST -->
 # B-network-boundary · Network boundary
 
 Layer 2 · level 1 · lenses: sec · keep or derive: KEEP
@@ -44,4 +44,4 @@ More drills: DR-077, DR-078.
 
 ## Referee
 
-none: cited. The page rests on M03 and M04, which have no checker class yet.
+BkNetworkBoundary tries all 6 tier pairs (2 open) and every rule order (deny wins); with no route, no rule exposes data.

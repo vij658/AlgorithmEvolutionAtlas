@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 14:13 CST -->
+<!-- V2 · 2026-12-23 14:21 CST -->
 # A-float-precision · Floats are rounded
 
 Axiom · family machine · keep or derive: KEEP
@@ -12,7 +12,7 @@ fl(x) = the grid point nearest to x        a ⊕ b = fl(a + b)        a ⊗ b = 
 ulp(x) = the gap from x to the next grid point up
 ```
 
-Three things follow. Addition is not associative: (a ⊕ b) ⊕ c need not equal a ⊕ (b ⊕ c), so a sum depends on its order. A number smaller than half the gap next to a big one simply vanishes when added to it. Past the largest double a result becomes infinity, with no exception (F-A0-010), and below the smallest it becomes zero.
+Three things follow. Addition is not associative: (a ⊕ b) ⊕ c need not equal a ⊕ (b ⊕ c), so a sum depends on its order. A number smaller than half the gap next to a big one simply vanishes when added to it. Past the largest double a result becomes infinity, with no exception (F-A0-010), and a result smaller than half the smallest positive double becomes zero.
 
 ## Why it needs nothing earlier
 

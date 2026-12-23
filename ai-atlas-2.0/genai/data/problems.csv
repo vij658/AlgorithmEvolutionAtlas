@@ -1,4 +1,4 @@
-# V10 · 2026-12-23 16:10 CST
+# V11 · 2026-12-23 16:26 CST
 problem_id,kind,title,prompt,layer,note
 PR-A0-001,derivation,Why a text probability is a product,Show why the probability of a sequence equals the product of each next-token probability given the earlier ones.,1,seed
 PR-A0-002,build,A bigram model that never says zero,"Count adjacent token pairs in a tiny text, smooth the counts, and print the probability of an unseen pair.",1,seed
@@ -42,3 +42,11 @@ PR-P9-007,derivation,Room left for the words,Three pictures share one context wi
 PR-P9-008,build,How long is a voice note,"Turn 30 seconds of speech into spectrogram frames and encoder positions, and count the attention the encoder pays.",9,
 PR-P9-009,build,Speak as fast as it plays,"Name chunks of sound by code book ids, rebuild them, and find how fast the speaking model must write ids.",9,
 PR-P9-010,build,Boxes across frames,"Cut a clip into boxes that reach across two frames, check the round trip, and compare full and factored attention.",9,
+PR-P7-001,build,"A request that code can run, or refuse","Parse a tool request strictly, run it only when every field fits the schema, and count what retries and tool lists cost.",7,
+PR-P7-002,build,A loop that sums a list and a loop that never ends,"Run a scripted model in the agent loop, watch the input grow with each step, and stop a stuck loop by steps and tokens.",7,
+PR-P7-003,build,"Twenty steps, each nearly sure","Multiply step chances, see what retries with a perfect and an imperfect check give back, and find what each step must reach.",7,
+PR-P7-004,build,"Refund once, and ask before a big one",Wrap a refund tool so a repeated request has no second effect and a large amount waits for a person.,7,
+PR-P7-005,build,Write the plan first,"Let the model list its requests once, run them in order, plan again only after a failure, and count the input saved.",7,
+PR-P7-006,build,A task longer than the window,"Shrink an old history to a summary that keeps the needed facts, write notes outside it, and find one again later.",7,
+PR-P7-007,build,Four apps and six tools,"Serve tools through one listing and calling agreement, connect a caller to it, and compare the adapters with wiring by hand.",7,
+PR-P7-008,build,Hand a part to a helper loop,"Give a part of a task its own empty history and a cap on its answer, and count the input against one long loop.",7,

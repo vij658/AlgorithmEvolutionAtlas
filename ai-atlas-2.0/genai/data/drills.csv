@@ -1,4 +1,4 @@
-# V32 · 2026-12-23 16:10 CST
+# V33 · 2026-12-23 16:26 CST
 drill_id,title,givens,expr,answer,unit,tolerance,about,note
 DR-A0-001,Memory for a set of weights,params=7000000000;bytes=2,params*bytes,14000000000,bytes,1e-9,A-bytes-from-bits,seed
 DR-A0-002,Requests in flight,rate=20;seconds=3,rate*seconds,60,requests,1e-9,A-littles-law,seed
@@ -394,3 +394,37 @@ DR-L8b-013,Identifiers a 98 percent detector leaves behind,n=10000;recall=0.98,n
 DR-L8b-014,High end of the interval when 171 of 200 pass,k=171;n=200;z=1.96,(k/n+z**2/(2*n)+z*sqrt(k/n*(1-k/n)/n+z**2/(4*n**2)))/(1+z**2/n),0.897107148646936,ratio,1e-9,B-quality-monitoring,below a floor of 0.9
 DR-L8b-015,High end of the interval when 172 of 200 pass,k=172;n=200;z=1.96,(k/n+z**2/(2*n)+z*sqrt(k/n*(1-k/n)/n+z**2/(4*n**2)))/(1+z**2/n),0.9013308137472852,ratio,1e-9,B-quality-monitoring,above the floor
 DR-L8b-016,Chance of a shared 32 bit fingerprint among 77163 releases,n=77163;bits=32,1-exp(0-n*(n-1)/2/2**bits),0.4999978150170551,probability,1e-9,B-lineage-record,why a short hash is not enough
+DR-P7-001,Requests with no valid record after one try,n=1000;p=0.9,n*(1-p),100,requests,1e-9,B-structured-output,made-up rate
+DR-P7-002,Requests with no valid record after three tries,n=1000;p=0.9;t=3,n*(1-p)**t,1,requests,1e-9,B-structured-output,tries assumed independent
+DR-P7-003,Model calls a request takes with up to three tries,p=0.9,1+(1-p)+(1-p)**2,1.11,calls,1e-9,B-structured-output,expected number
+DR-P7-004,Tool descriptions read over ten calls,tools=20;each=150;calls=10,tools*each*calls,30000,tokens,1e-9,B-tool-call,made-up sizes
+DR-P7-005,Steps a loop can take inside a token cap,s=2000;g=500;cap=100000,floor((-(s-g/2)+sqrt((s-g/2)**2+2*g*cap))/g),16,steps,1e-9,B-step-budget,made-up sizes; whole steps only
+DR-P7-006,Input of the fortieth call alone,s=2000;g=500;n=40,s+g*(n-1),21500,tokens,1e-9,B-agent-loop,made-up sizes
+DR-P7-007,Twenty steps at 0.95 each,p=0.95;n=20,p**n,0.358485922409,probability,1e-9,B-multi-step-success,independent equal steps
+DR-P7-008,One step with three tries and a perfect check,p=0.95;t=3,1-(1-p)**t,0.999875,probability,1e-9,B-multi-step-success,independent tries
+DR-P7-009,Twenty such steps,p=0.95;t=3;n=20,(1-(1-p)**t)**n,0.997502966525,probability,1e-9,B-multi-step-success,independent tries and steps
+DR-P7-010,One step with three tries and a check that catches 0.8,p=0.95;c=0.8;t=3,p*(1-((1-p)*c)**t)/(1-(1-p)*c),0.98952,probability,1e-9,B-check-and-retry,a right result is never refused
+DR-P7-011,Twenty steps with that check,p=0.95;c=0.8;t=3;n=20,(p*(1-((1-p)*c)**t)/(1-(1-p)*c))**n,0.810012144428,probability,1e-9,B-check-and-retry,independent steps
+DR-P7-012,A wrong step accepted with that check,p=0.95;c=0.8;t=3,(1-p)*(1-c)*(1-((1-p)*c)**t)/(1-(1-p)*c),0.010416,probability,1e-9,B-check-and-retry,the checker misses it
+DR-P7-013,What each of fifty steps must reach,target=0.9;inv=0.02,target**inv,0.997895008296,probability,1e-9,B-multi-step-success,inv is 1 over 50
+DR-P7-014,Double refunds a day with blind retries,refunds=2000;lost=0.005,refunds*lost,10,refunds,1e-9,B-repeat-safe-action,expected number; lost replies only
+DR-P7-015,Minutes a person spends approving each day,asks=20;each=1.5,asks*each,30,minutes,1e-9,B-approval-gate,made-up time per question
+DR-P7-016,Input of a ten step plan with one new plan,s=2000;g=500;n=10;k=5,3*s+k*g+n*g,13500,tokens,1e-9,B-plan-then-act,new plan after step k
+DR-P7-017,Input saved by planning against the plain loop,s=2000;g=500;n=10,((n+1)*s+g*n*(n+1)/2)-(2*s+n*g),40500,tokens,1e-9,B-plan-then-act,no surprise on the way
+DR-P7-018,Input saved by one summary over ten calls,h=40000;a=4000;s=2000;n=10,n*(h+s)-((h+s)+n*(a+s)),318000,tokens,1e-9,B-context-compaction,summary output not counted
+DR-P7-019,Share of the history a recall reads,k=5;size=200;h=40000,k*size/h,0.025,share,1e-9,B-external-memory,five notes against the full history
+DR-P7-020,Adapters for ten apps and thirty tools by hand,apps=10;tools=30,apps*tools,300,adapters,1e-9,B-tool-protocol,made-up counts
+DR-P7-021,Adapters for ten apps and thirty tools through one agreement,apps=10;tools=30,apps+tools,40,adapters,1e-9,B-tool-protocol,made-up counts
+DR-P7-022,Listing all thirty tools on every call,tools=30;each=150,tools*each,4500,tokens,1e-9,B-tool-protocol,made-up sizes
+DR-P7-023,Input saved by four parts against one long loop,s=2000;g=500;n=10;k=4;r=200,(4*n*s+g*4*n*(4*n-1)/2)-(k*(n*s+g*n*(n-1)/2)+k*s+r*k*(k-1)/2),290800,tokens,1e-9,B-delegated-agents,independent parts; final calls not counted
+DR-P7-024,Largest single input inside one part,s=2000;g=500;n=10,s+g*(n-1),6500,tokens,1e-9,B-delegated-agents,tenth call of a part
+DR-P7-025,An eight step refund task at 0.98 a step,p=0.98;n=8,p**n,0.850763022582,probability,1e-9,B-multi-step-success,made-up step chance
+DR-P7-026,One refund step with two checked tries,p=0.98;c=0.9;t=2,p*(1-((1-p)*c)**t)/(1-(1-p)*c),0.99764,probability,1e-9,B-check-and-retry,a right result is never refused
+DR-P7-027,The eight step task with checked tries,p=0.98;c=0.9;t=2;n=8,(p*(1-((1-p)*c)**t)/(1-(1-p)*c))**n,0.981275214889,probability,1e-9,B-check-and-retry,independent steps
+DR-P7-028,Tasks a day that still fail,tasks=2000;p=0.98;c=0.9;t=2;n=8,tasks*(1-(p*(1-((1-p)*c)**t)/(1-(1-p)*c))**n),37.449570222,tasks,1e-9,B-check-and-retry,expected number
+DR-P7-029,Refunds a day that wait for a person,tasks=2000;share=0.05,tasks*share,100,questions,1e-9,B-approval-gate,made-up share above the limit
+DR-P7-030,Double refunds a day without keys,tasks=2000;lost=0.002,tasks*lost,4,refunds,1e-9,B-repeat-safe-action,made-up rate of lost replies
+DR-P7-031,Input tokens of one eight step task,s=3000;g=400;n=8,n*s+g*n*(n-1)/2,35200,tokens,1e-9,B-agent-loop,made-up sizes
+DR-P7-032,Input tokens of a task stopped at twelve steps,s=3000;g=400;n=12,n*s+g*n*(n-1)/2,62400,tokens,1e-9,B-step-budget,the worst case under the cap
+DR-P7-033,Input tokens a day,tasks=2000;s=3000;g=400;n=8,tasks*(n*s+g*n*(n-1)/2),70400000,tokens,1e-9,B-agent-loop,every task takes eight steps
+DR-P7-034,Twelve step input after compacting at step six,s=3000;g=400;n=12;k=6;a=600,(k*s+g*k*(k-1)/2)+(n-k)*(s+a)+g*(n-k)*(n-k-1)/2,51600,tokens,1e-9,B-context-compaction,summary of a tokens replaces six steps

@@ -1,11 +1,11 @@
-<!-- V2 · 2026-12-23 15:17 CST -->
+<!-- V3 · 2026-12-23 16:03 CST -->
 # B-beam-search · Keeping several partial answers
 
 Layer 1 · level 2 · keep or derive: DERIVE
 
 ## The pressure
 
-Greedy takes the best first token, here 0.6, and then finds only weak continuations. A first token of 0.4 led to a far better whole.
+Say the best first token has chance 0.6. Greedy takes it, and then finds only weak continuations. A first token of 0.4 led to a far better whole.
 
 ## The block
 

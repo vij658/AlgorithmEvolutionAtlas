@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-23 15:19 CST -->
+<!-- V3 · 2026-12-23 16:03 CST -->
 # B-top-p-sampling · Sampling the smallest set holding p
 
 Layer 1 · level 4 · keep or derive: KEEP
@@ -15,7 +15,7 @@ A fixed k is wrong both ways. When the model is sure, k = 10 lets in nine bad to
 
 **Cost.** A sort of V numbers and a running sum, per token.
 
-**Breaks when.** m is not above 0 or is above 1. m near 0 is greedy; m = 1 cuts only tokens of probability 0, or below the class rounding allowance of 1e-12.
+**Breaks when.** m is not above 0 or is above 1. m near 0 is greedy; m = 1 cuts only tokens of probability 0.
 
 **Unlocks.** none yet.
 

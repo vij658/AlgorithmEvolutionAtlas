@@ -1,4 +1,4 @@
-# V2 · 2026-12-23 00:18 CST
+# V3 · 2026-12-23 14:51 CST
 problem_id,block_id
 PR-A0-001,B-activation-functions
 PR-A0-001,B-linear-layer
@@ -39,3 +39,11 @@ DS-A0-004,B-thompson-sampling
 DS-A0-005,B-calibration
 DS-A0-005,B-distribution-shift
 DS-A0-005,B-monitoring-drift
+DR-L1-001,B-linear-model
+DR-L1-002,B-linear-model
+DR-L1-003,B-curvature
+DR-L1-004,B-curvature
+DR-L1-005,B-finite-differences
+DR-L1-006,B-finite-differences
+DR-L1-007,B-finite-differences
+DR-L1-008,B-finite-differences

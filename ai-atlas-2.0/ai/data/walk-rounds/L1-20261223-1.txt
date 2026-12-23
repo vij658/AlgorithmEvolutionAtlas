@@ -1,0 +1,13 @@
+# V1 · 2026-12-23 14:51 CST
+# Shelf names checked against the library documentation (PyTorch 2.16 and NumPy stable pages, 2026-12-23).
+REVISE B-closed-form-line | shelf | numpy.polynomial.Polynomial.fit or numpy.polyfit
+REVISE B-squared-error-gradient | shelf | numpy.dot
+# The level-1 drills stand on their blocks.
+PLACE DR-L1-001 | B-linear-model
+PLACE DR-L1-002 | B-linear-model
+PLACE DR-L1-003 | B-curvature
+PLACE DR-L1-004 | B-curvature
+PLACE DR-L1-005 | B-finite-differences
+PLACE DR-L1-006 | B-finite-differences
+PLACE DR-L1-007 | B-finite-differences
+PLACE DR-L1-008 | B-finite-differences

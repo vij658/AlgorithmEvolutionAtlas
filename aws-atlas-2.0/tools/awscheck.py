@@ -1,4 +1,4 @@
-# V11 · 2026-12-22 10:22 CST
+# V12 · 2026-12-23 09:33 CST
 """The checks for the AWS Atlas data. run() prints every ERROR and WARN and returns the number of errors."""
 import datetime
 import math
@@ -26,6 +26,10 @@ def warn(where, msg):
 def cols_ok(name, rows, cols):
     if not rows:
         return True
+    for r in rows:
+        # a row with more or fewer cells than the header: usually a comma inside a cell that is not in quotes
+        if None in r or any(v is None for v in r.values()):
+            err(name, 'row %s has the wrong number of cells (a cell that holds a comma must be in quotes)' % next(iter(r.values())))
     miss = [c for c in cols if c not in rows[0]]
     if miss:
         err(name, 'missing columns: ' + ', '.join(miss))

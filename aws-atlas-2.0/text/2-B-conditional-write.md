@@ -1,4 +1,4 @@
-<!-- V5 · 2026-12-22 00:03 CST -->
+<!-- V6 · 2026-12-22 23:13 CST -->
 # B-conditional-write · Conditional write
 
 Layer 2 · level 4 · lenses: rel · keep or derive: KEEP
@@ -43,4 +43,4 @@ More drills: DR-057, DR-058.
 
 ## Referee
 
-D04SameOrder checks that copies applying the same operations in the same order end equal, on a ledger that refuses a withdrawal which would go below zero; that refusal is a conditional write in small.
+BkConditionalWrite tries every order of up to four writers: without a condition an update is lost whenever any two read-to-write windows overlap, and a lock on each machine changes nothing, while a version check ends every order at the right value. Ten writers arriving together need 55 attempts and 45 are refused. D04SameOrder checks the same-order rule.

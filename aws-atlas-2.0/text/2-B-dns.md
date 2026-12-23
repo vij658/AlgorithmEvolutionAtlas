@@ -1,4 +1,4 @@
-<!-- V7 · 2026-12-21 23:00 CST -->
+<!-- V8 · 2026-12-22 23:21 CST -->
 # B-dns · Names and addresses
 
 Layer 2 · level 2 · lenses: perf, rel · keep or derive: DERIVE
@@ -44,4 +44,4 @@ More drills: DR-075, DR-076.
 
 ## Referee
 
-Q02Distance sends packets over fibre links in an event simulation and checks that no round trip beats the distance floor (Q02).
+Q02Distance sends packets over fibre links in an event simulation and checks that no round trip beats the distance floor (Q02). BkDns tries every cache phase: the old answer lasts one TTL less a tick at most, or 299 s if a cache ignores TTLs under 300 s. Lower a TTL ahead by at least the old minus the new TTL: 3,540 s for 3,600 to 60.

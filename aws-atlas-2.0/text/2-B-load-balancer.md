@@ -1,4 +1,4 @@
-<!-- V8 · 2026-12-21 23:00 CST -->
+<!-- V9 · 2026-12-22 23:34 CST -->
 # B-load-balancer · Load balancer
 
 Layer 2 · level 2 · lenses: perf, rel · keep or derive: KEEP
@@ -43,4 +43,4 @@ More drills: DR-073, DR-074.
 
 ## Referee
 
-D08Hashing sends a million keys to buckets with two hash functions, evenly and with a skewed mix, and checks that hashing spreads keys but not one hot key (D08).
+D08Hashing sends a million keys to buckets with two hash functions, evenly and with a skewed mix, and checks that hashing spreads keys but not one hot key (D08). BkLoadBalancer: round robin keeps the counts within one, yet one 100 ms request on one of nine machines leaves 12 waiting while 8 stand free; least outstanding makes none wait and keeps its busiest queue within ceil(most in progress ÷ machines). By connection the busiest machine carries at least 188 of 980 requests, by request 109.

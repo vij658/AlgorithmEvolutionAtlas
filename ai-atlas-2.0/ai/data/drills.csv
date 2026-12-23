@@ -1,4 +1,4 @@
-# V14 · 2026-12-23 15:42 CST
+# V15 · 2026-12-23 15:45 CST
 drill_id,title,givens,expr,answer,unit,tolerance,about,note
 DR-A0-001,Parameters of a linear layer from 784 inputs to 10 outputs,n=784;m=10,n*m+m,7850,parameters,0,B-linear-layer,seed row
 DR-A0-002,Multiply-adds of a 64 by 128 times 128 by 32 product,m=64;n=128;p=32,m*n*p,262144,multiply-adds,0,A-matmul-cost,seed row
@@ -174,3 +174,13 @@ DR-L3b-019,"Slope at layer 1 over slope at layer 20, ReLU, gain 1",g=1;k=9.5,(g/
 DR-L3b-020,"Ten sigmoid layers, unit weights, at the steepest point",s=0.25;k=10,s**k,9.5367431640625e-07,ratio,1e-12,B-vanishing-gradient,The best case: every sum sits at zero.
 DR-L3b-021,Twenty layers that each scale the slope by 1.5,f=1.5;k=20,f**k,3325.256730079651,ratio,1e-12,B-vanishing-gradient,
 DR-L3b-022,"Forward passes to nudge every knob of 784 to 100 to 10",a=784;h=100;c=10,2*(a*h+h+h*c+c),159020,passes,0,B-backprop,Two passes per knob for a centred difference.
+DR-L3b-023,"Batch norm: mean of the batch 1, 2, 3, 6",a=1;b=2;c=3;d=6,(a+b+c+d)/4,3,value,1e-12,B-batch-norm,
+DR-L3b-024,"Batch norm: variance of the batch 1, 2, 3, 6",a=1;b=2;c=3;d=6,((a-(a+b+c+d)/4)**2+(b-(a+b+c+d)/4)**2+(c-(a+b+c+d)/4)**2+(d-(a+b+c+d)/4)**2)/4,3.5,value squared,1e-12,B-batch-norm,"Divides by the number of rows, 4."
+DR-L3b-025,Batch norm: the scaled value of 6 in that batch,a=1;b=2;c=3;d=6,(d-(a+b+c+d)/4)/sqrt(((a-(a+b+c+d)/4)**2+(b-(a+b+c+d)/4)**2+(c-(a+b+c+d)/4)**2+(d-(a+b+c+d)/4)**2)/4),1.6035674514745464,scaled value,1e-12,B-batch-norm,With epsilon 0.
+DR-L3b-026,Batch norm of a batch of one row,x=5;e=0.00001,(x-x)/sqrt(0+e),0,scaled value,0,B-batch-norm,"Whatever the input, the output is beta."
+DR-L3b-027,"Layer norm: the scaled value of 6 in the example 2, 4, 6",a=2;b=4;c=6,(c-(a+b+c)/3)/sqrt(((a-(a+b+c)/3)**2+(b-(a+b+c)/3)**2+(c-(a+b+c)/3)**2)/3),1.224744871391589,scaled value,1e-12,B-layer-norm,"Mean 4 and variance 8/3 over the three features, epsilon 0."
+DR-L3b-028,Dropout: a kept unit of value 3 with p = 0.5,h=3;p=0.5,h/(1-p),6,value,1e-12,B-dropout,
+DR-L3b-029,Dropout: mean of that unit over the two outcomes,h=3;p=0.5,p*0+(1-p)*h/(1-p),3,value,1e-12,B-dropout,Equal to the unit's value without dropout.
+DR-L3b-030,Dropout masks of 100 units,n=100,2**n,1.2676506002282294e+30,networks,1e-12,B-dropout,Each unit kept or dropped: one thinned network per mask.
+DR-L3b-031,"Ten blocks with slope 0.1 each, no skip",f=0.1;k=10,f**k,1e-10,ratio,1e-12,B-residual-connection,
+DR-L3b-032,"Ten blocks with slope 0.1 each, with the skip",f=0.1;k=10,(1+f)**k,2.5937424601000023,ratio,1e-12,B-residual-connection,Each block's slope is 1 + 0.1.

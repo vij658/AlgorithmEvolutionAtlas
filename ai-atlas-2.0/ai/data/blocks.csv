@@ -1,4 +1,4 @@
-# V8 · 2026-12-23 15:30 CST
+# V9 · 2026-12-23 15:46 CST
 block_id,name,layer,lane,needs,shelf,keep,note
 B-linear-model,A line with knobs,1,1,A-dot-product,torch.nn.Linear with one output,KEEP,A guess cannot get better. A model is a formula whose numbers can be turned; the simplest is a weighted sum plus a shift.
 B-mean-squared-error,Mean squared error,1,1,B-linear-model|A-expectation-linear,torch.nn.MSELoss,KEEP,Turning knobs needs one number that says how wrong the model is over all the examples.
@@ -36,15 +36,15 @@ B-decision-tree,Decision trees,3,3a,A-entropy|B-train-val-test,no NumPy or PyTor
 B-bagging,Bagging and random forests,3,3a,B-decision-tree|B-bias-variance|A-seeded-randomness|A-large-numbers,no NumPy or PyTorch name,DERIVE,A deep tree changes wildly with the sample. Average many trees grown on resamples.
 B-boosting,Gradient boosting,3,3a,B-decision-tree|B-mean-squared-error|A-gradient,no NumPy or PyTorch name,DERIVE,"Small trees are too weak alone. Add them one by one, each fitting what the earlier ones missed."
 B-inductive-bias,Every learner assumes something,3,3a,A-no-free-lunch|B-feature-maps|B-decision-tree,no NumPy or PyTorch name,DERIVE,Ways of bending disagree away from the data. Choose by which assumption fits the problem.
-B-activation-functions,Activation functions,3,3b,B-linear-layer|A-matrix-as-map,"torch.nn.ReLU, torch.sigmoid, torch.tanh",KEEP,A stack of linear layers is still one matrix. A nonlinearity between them stops the collapse.
+B-activation-functions,Activation functions,3,3b,B-linear-layer|A-matrix-as-map,"torch.nn.ReLU, torch.nn.Sigmoid and torch.nn.Tanh",KEEP,A stack of linear layers is still one matrix. A nonlinearity between them stops the collapse.
 B-mlp,The multilayer perceptron,3,3b,B-linear-layer|B-activation-functions,torch.nn.Sequential,KEEP,Features chosen by hand run out. Learn them: linear maps and nonlinearities in turn.
 B-autodiff,Automatic differentiation,3,3b,A-chain-rule|B-finite-differences,torch.autograd,KEEP,Deriving every new gradient by hand does not scale. Walk the computation graph forward or backward.
-B-backprop,Backpropagation,3,3b,B-autodiff|B-mlp,loss.backward(),KEEP,One forward and one backward pass give every weight its slope for a small multiple of the forward cost.
+B-backprop,Backpropagation,3,3b,B-autodiff|B-mlp,loss.backward() in torch.autograd,KEEP,One forward and one backward pass give every weight its slope for a small multiple of the forward cost.
 B-initialisation,Weight initialisation,3,3b,B-mlp|A-expectation-linear|A-large-numbers,torch.nn.init,KEEP,Badly scaled weights make signals blow up or die layer by layer. Scale them by the width.
-B-vanishing-gradient,Vanishing and exploding gradients,3,3b,B-backprop|B-initialisation,the norms of param.grad,DERIVE,Backpropagation multiplies one factor per layer. Many factors below or above one shrink or blow up the signal.
+B-vanishing-gradient,Vanishing and exploding gradients,3,3b,B-backprop|B-initialisation,the lengths of each parameter's .grad; torch.nn.utils.clip_grad_norm_ caps them,DERIVE,Backpropagation multiplies one factor per layer. Many factors below or above one shrink or blow up the signal.
 B-batch-norm,Batch normalisation,3,3b,B-backprop|B-feature-scaling|B-minibatch-sgd,torch.nn.BatchNorm1d,DERIVE,The inputs of each layer drift as earlier weights change. Rescale them inside the network.
 B-layer-norm,Layer normalisation,3,3b,B-batch-norm,torch.nn.LayerNorm,DERIVE,Batch statistics fail for tiny batches and for sequences. Normalise each example across its own features.
-B-residual-connection,Residual connections,3,3b,B-mlp|B-vanishing-gradient|A-chain-rule,x + layer(x) inside a torch Module,KEEP,"Very deep plain networks train worse, not better. Give the gradient a path that skips each layer."
+B-residual-connection,Residual connections,3,3b,B-mlp|B-vanishing-gradient|A-chain-rule,no torch.nn module: x + f(x) in the forward method of a torch.nn.Module,KEEP,"Very deep plain networks train worse, not better. Give the gradient a path that skips each layer."
 B-dropout,Dropout,3,3b,B-mlp|B-overfitting-regularisation|A-seeded-randomness|A-expectation-linear,torch.nn.Dropout,DERIVE,Units in a wide network lean on each other and memorise. Drop some at random while training.
 B-momentum,Momentum,3,3c,B-minibatch-sgd|B-curvature,torch.optim.SGD with momentum,DERIVE,In a narrow valley the plain step zig-zags. Keep a running average of the gradients.
 B-adam,The Adam optimiser,3,3c,B-momentum,torch.optim.Adam,KEEP,One step size cannot suit weights whose gradients differ enormously. Scale each by its own recent size.

@@ -1,4 +1,4 @@
-<!-- V4 · 2026-12-21 23:22 CST -->
+<!-- V5 · 2026-12-22 21:55 CST -->
 # B-shard-map · Shard map and moving keys
 
 Layer 4 · level 5 · lenses: ops · keep or derive: DERIVE
@@ -41,4 +41,4 @@ DR-130: move time = 1,000,000 MB ÷ 200 MB/s = 5,000 s. DR-131: changes during t
 
 ## Referee
 
-none: cited. The page rests on D04, which has no checker class yet.
+BkShardMap checks the arithmetic: copy 5,000 s, first replay 25 s, 25.13 s with writes still arriving. In a small world every key has one owner at every tick, no write is lost, and a stale client is redirected or refused, never misled; skipping catch-up, a gap, an early claim, or an old store still answering reads is caught.

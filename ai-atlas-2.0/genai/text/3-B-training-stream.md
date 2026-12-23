@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:28 CST -->
+<!-- V2 · 2026-12-23 15:36 CST -->
 # B-training-stream · Shuffled streams of training data
 
 Layer 3 · level 12 · keep or derive: DERIVE
@@ -97,4 +97,4 @@ public class TrainingStream {
 
 ## Referee
 
-none: cited
+`BkTrainingStream` (simulation): whole shards grouped a few at a time, the same order from seed and epoch, workers and resume covering each window once, equal odds for each shuffle, 0.0625, and one source against four.

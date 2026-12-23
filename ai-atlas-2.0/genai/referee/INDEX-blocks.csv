@@ -1,4 +1,4 @@
-# V31 · 2026-12-23 15:40 CST
+# V32 · 2026-12-23 15:40 CST
 block_id,class,checks,status
 B-byte-tokens,BkByteTokens,2709,ok
 B-character-tokens,BkCharacterTokens,250022,ok
@@ -47,3 +47,12 @@ B-chunking,BkChunking,625022,ok
 B-cluster-probe-index,BkClusterProbeIndex,17296,ok
 B-graph-search-index,BkGraphSearchIndex,70452,ok
 B-product-quantisation,BkProductQuantisation,14723,ok
+B-pretraining-objective,BkPretrainingObjective,364,ok
+B-document-packing,BkDocumentPacking,435206,ok
+B-corpus-cleaning,BkCorpusCleaning,5006,ok
+B-training-stream,BkTrainingStream,15884,ok
+B-training-step,BkTrainingStep,12508,ok
+B-gradient-accumulation,BkGradientAccumulation,9062,ok
+B-gradient-clipping,BkGradientClipping,32743,ok
+B-warmup-and-decay,BkWarmupAndDecay,54080,ok
+B-depth-scaled-initialisation,BkDepthScaledInitialisation,3015,ok

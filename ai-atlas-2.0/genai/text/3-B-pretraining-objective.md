@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:27 CST -->
+<!-- V2 · 2026-12-23 15:36 CST -->
 # B-pretraining-objective · Learn by predicting the next token
 
 Layer 3 · level 10 · keep or derive: KEEP
@@ -79,4 +79,4 @@ public class PretrainingObjective {
 
 ## Referee
 
-none: cited
+`BkPretrainingObjective` (simulation): a unigram case worked by hand, the chain rule through the decoder, token weighting against document weighting, the numbers 2.3333 and 1.6094, and refusal of one-id documents.

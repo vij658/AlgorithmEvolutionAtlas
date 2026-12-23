@@ -1,4 +1,4 @@
-# V10 · 2026-12-23 15:22 CST
+# V13 · 2026-12-23 15:31 CST
 drill_id,title,givens,expr,answer,unit,tolerance,about,note
 DR-A0-001,Memory for a set of weights,params=7000000000;bytes=2,params*bytes,14000000000,bytes,1e-9,A-bytes-from-bits,seed
 DR-A0-002,Requests in flight,rate=20;seconds=3,rate*seconds,60,requests,1e-9,A-littles-law,seed
@@ -61,3 +61,30 @@ DR-L2b-007,Loss of a model that rates every token the same,vocab=20,ln(vocab),2.
 DR-L2b-008,Encoder pairs for a source,n=100,n*n,10000,pairs,1e-9,B-encoder-decoder,one head in one layer
 DR-L2b-009,Weights of a decoder model,v=50000;d=512;layers=6;dff=2048,v*d+layers*(4*d*d+2*d*dff+dff+5*d)+2*d,44503040,weights,1e-9,B-parameter-count,tied output table
 DR-L2b-010,Multiply-adds of one pass over a text,n=1000;v=50000;d=512;layers=6;dff=2048,layers*(n*4*d*d+n*(n+1)*d+n*2*d*dff)+n*v*d,47549440000,multiply-adds,1e-9,B-forward-operation-count,causal attention
+DR-P2-001,Standard deviation of an unscaled score,d=64,sqrt(d),8,units,1e-9,B-scaled-dot-product,unit variance entries
+DR-P2-002,Weight of the second token on itself,s=1;d=2,exp(s/sqrt(d))/(exp(s/sqrt(d))+exp(0)),0.6697615493266569,weight,1e-9,B-self-attention,identity maps
+DR-P2-003,Weight of the third token on itself,d=2,exp(2/sqrt(d))/(exp(2/sqrt(d))+2*exp(1/sqrt(d))),0.5034898434845538,weight,1e-9,B-self-attention,three keys open
+DR-P2-004,Weight of each earlier token for the third,d=2,exp(1/sqrt(d))/(exp(2/sqrt(d))+2*exp(1/sqrt(d))),0.24825507825772306,weight,1e-9,B-self-attention,two equal scores
+DR-P2-005,Open pairs for three tokens,n=3,n*(n+1)//2,6,pairs,1e-9,B-causal-mask,of nine
+DR-P2-006,Kept numbers per token with a set per head,heads=8;headdim=64,2*heads*headdim,1024,numbers,1e-9,B-multi-head-attention,one layer
+DR-P2-007,Kept numbers per token with two groups,groups=2;headdim=64,2*groups*headdim,256,numbers,1e-9,B-grouped-query-attention,one layer
+DR-P2-008,Weights of attention with two key and value groups,d=512;heads=8;groups=2,2*d*d+2*d*d*groups//heads,655360,weights,1e-9,B-grouped-query-attention,no bias terms
+DR-P2-009,Weights used by two experts of eight,k=2;d=512;dff=2048,k*2*d*dff,4194304,weights,1e-9,B-mixture-of-experts,biases left out
+DR-P2-010,Weights of the gate,experts=8;d=512,experts*d,4096,weights,1e-9,B-mixture-of-experts,one score per expert
+DR-P2-011,Weights of a gated block of whole width,d=512;h=1365,3*d*h,2096640,weights,1e-9,B-gated-feed-forward,width rounded down
+DR-P2-012,Second entry after scaling by the root mean square,a=3;b=4,b/sqrt((a*a+b*b)/2),1.131370849898476,ratio,1e-9,B-rms-norm,gain 1
+DR-P2-013,Weights of the toy decoder,v=5;d=4;layers=2;dff=8,v*d+layers*(4*d*d+2*d*dff+dff+5*d)+2*d,340,weights,1e-9,B-parameter-count,tied output table
+DR-P2-014,Loss of the toy decoder with all weights zero,v=5,ln(v),1.6094379124341003,nats,1e-9,B-decoder-language-model,uniform guess
+DR-P2-015,Multiply-adds of the toy decoder over three tokens,n=3;v=5;d=4;layers=2;dff=8,layers*(n*4*d*d+n*(n+1)*d+n*2*d*dff)+n*v*d,924,multiply-adds,1e-9,B-forward-operation-count,causal attention
+DR-P2-016,Open pairs in a decoder over twenty tokens,m=20,m*(m+1)//2,210,pairs,1e-9,B-encoder-decoder,its own tokens
+DR-P2-017,Weights of the writing model,v=32000;d=512;layers=8;dff=2048,v*d+layers*(4*d*d+2*d*dff+dff+5*d)+2*d,41587712,weights,1e-9,B-parameter-count,a set of keys per head
+DR-P2-018,Weights saved by two key and value groups,d=512;heads=8;groups=2;layers=8,layers*2*d*d*(heads-groups)//heads,3145728,weights,1e-9,B-grouped-query-attention,all layers
+DR-P2-019,Weights of the grouped writing model,full=41587712;saved=3145728,full-saved,38441984,weights,1e-9,B-parameter-count,inputs from two other drills
+DR-P2-020,Bytes for the weights of the grouped model,params=38441984;bytes=2,params*bytes,76883968,bytes,1e-9,B-parameter-count,two bytes a weight
+DR-P2-021,Kept keys and values with a set per head,layers=8;heads=8;headdim=64;tokens=2048;bytes=2,2*layers*heads*headdim*tokens*bytes,33554432,bytes,1e-9,B-multi-head-attention,one sequence
+DR-P2-022,Kept keys and values with two groups,layers=8;groups=2;headdim=64;tokens=2048;bytes=2,2*layers*groups*headdim*tokens*bytes,8388608,bytes,1e-9,B-grouped-query-attention,one sequence
+DR-P2-023,Weights and kept values together,weights=76883968;kept=8388608,weights+kept,85272576,bytes,1e-9,B-parameter-count,one sequence
+DR-P2-024,Multiply-adds of one pass over a full window,n=2048;v=32000;d=512;layers=8;dff=2048,layers*(n*4*d*d+n*(n+1)*d+n*2*d*dff)+n*v*d,102282297344,multiply-adds,1e-9,B-forward-operation-count,"a set of keys per head, head at every position"
+DR-P2-025,Output head work for the last position only,v=32000;d=512,v*d,16384000,multiply-adds,1e-9,B-output-head,one row of scores
+DR-P2-026,Bytes for the weights with a set per head,params=41587712;bytes=2,params*bytes,83175424,bytes,1e-9,B-parameter-count,two bytes a weight
+DR-P2-027,Weights and kept values with a set per head,weights=83175424;kept=33554432,weights+kept,116729856,bytes,1e-9,B-parameter-count,one sequence

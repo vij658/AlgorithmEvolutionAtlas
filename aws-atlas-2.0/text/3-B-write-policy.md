@@ -1,11 +1,11 @@
-<!-- V10 · 2026-12-23 14:39 CST -->
+<!-- V11 · 2026-12-23 15:17 CST -->
 # B-write-policy · Write policy
 
 Layer 3 · level 4 · lenses: perf · keep or derive: DERIVE
 
 ## The pressure
 
-Cache-aside says to write the store and drop the cache entry. There are other choices, and they differ in what is lost when the cache dies and in what a reader sees just after a write. The two copies are written in some order, and in a different order they can end different (D04).
+Cache-aside says to write the store and drop the cache entry. Other choices differ in what is lost when the cache dies and in what a reader sees just after a write. The two copies are written in some order, and in a different order they can end different (D04).
 
 ## The block
 
@@ -16,9 +16,9 @@ Cache-aside says to write the store and drop the cache entry. There are other ch
 - write-around: write the store only and drop the cache entry; the next read fills it; simple, and the next read pays
 - write-back: write the cache and the store later, in batches; fast, and the store gets one write per key per flush (2,500 writes on 100 keys become 100, on a million keys 2,497), but anything not yet flushed is lost if the cache is lost
 - 500 writes a second flushed every 5 s puts up to 500 × 5 = 2,500 writes at risk just before each flush and 1,250 at a random moment; random arrivals pass 2,500 in about 0.7 percent of crashes
-- always use one path and one order, for example store first, then cache: of the 6 ways two writers' steps can interleave, opposite orders end unequal for good in 4 and the same order in 2; one writer at a time ends equal
+- always use one path and one order, for example store first, then cache: of the 6 ways two writers' steps can interleave, opposite orders end unequal for good in 4 and the same order still in 2 (one writer overtakes the other between its two steps); one writer at a time always ends equal
 
-**Cost.** Write-through costs latency, write-back costs durability, and write-around costs one miss after each write. Each needs the cache to be a part you can trust with the data that it holds.
+**Cost.** Write-through costs latency, write-back costs durability, and write-around costs one miss after each write. Each needs a cache you can trust with its data.
 
 **Breaks when.** Write-back holds data that matters, such as money, and the cache fails. Or two writers update cache and store in opposite orders and the copies disagree.
 

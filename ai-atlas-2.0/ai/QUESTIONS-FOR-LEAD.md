@@ -1,7 +1,12 @@
-<!-- V3 · 2026-12-23 15:02 CST -->
+<!-- V4 · 2026-12-23 15:15 CST -->
 # Questions for the lead (AI track), newest first
 
 Each entry gives the time, the question, and the answer assumed if nobody replies.
+
+## 2026-12-23 15:15 CST · The owner paused this Director
+
+- The owner told me to check everything in and wait. `L2a` has 2 of its 12 blocks (`B-train-val-test`, `B-cross-validation`), saved on `duet-ai-L2a-20261223-1503`; its helper is stopped. Duet has since started ED, L2b, P1 and R1; I did not touch them.
+- My 10-minute check is cancelled: until the owner restarts me, nothing here reads your messages or merges. Assumed: Duet carries on, and L2a stays `running` so nobody else takes it.
 
 ## 2026-12-23 15:02 CST · Second readers, L1, and one fix pass
 

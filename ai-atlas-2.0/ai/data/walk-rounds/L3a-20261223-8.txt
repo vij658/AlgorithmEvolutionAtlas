@@ -1,0 +1,6 @@
+# V1 · 2026-12-23 15:48 CST
+# The drills of the kernel trick stand on their block.
+PLACE DR-L3a-037 | B-kernel-trick
+PLACE DR-L3a-038 | B-kernel-trick
+PLACE DR-L3a-039 | B-kernel-trick
+PLACE DR-L3a-040 | B-kernel-trick

@@ -1,4 +1,4 @@
-# V23 · 2026-12-23 15:46 CST
+# V25 · 2026-12-23 15:48 CST
 drill_id,title,givens,expr,answer,unit,tolerance,about,note
 DR-A0-001,Parameters of a linear layer from 784 inputs to 10 outputs,n=784;m=10,n*m+m,7850,parameters,0,B-linear-layer,seed row
 DR-A0-002,Multiply-adds of a 64 by 128 times 128 by 32 product,m=64;n=128;p=32,m*n*p,262144,multiply-adds,0,A-matmul-cost,seed row
@@ -188,3 +188,8 @@ DR-L3a-033,Margin of the line x1 + x2 = 3.5,s=4;c=3.5,(s-c)/sqrt(2),0.3535533905
 DR-L3a-034,Margin of the line x1 + x2 = 2.5,s=4;c=2.5,(s-c)/sqrt(2),1.0606601717798212,distance,1e-9,B-margin-classifier,Halfway between x1 + x2 = 1 and x1 + x2 = 4.
 DR-L3a-035,Margin as one over the length of w,a=2;b=3,1/sqrt((a/b)**2+(a/b)**2),1.0606601717798212,distance,1e-9,B-margin-classifier,"w = (2/3, 2/3) with b = -5/3."
 DR-L3a-036,Score of the nearest yes,a=2;b=3;c=5;x1=2;x2=2,a/b*x1+a/b*x2-c/b,1,score,1e-9,B-margin-classifier,Exactly 1: the row stands on the edge of the street.
+DR-L3a-037,A degree-2 polynomial kernel,x1=1;x2=2;z1=3;z2=4,(1+x1*z1+x2*z2)**2,144,kernel value,0,B-kernel-trick,One dot product and a square.
+DR-L3a-038,The same value from six features each,x1=1;x2=2;z1=3;z2=4,1+2*x1*z1+2*x2*z2+(x1*z1)**2+2*x1*z1*x2*z2+(x2*z2)**2,144,kernel value,0,B-kernel-trick,"Constant, both inputs, both squares and the cross term."
+DR-L3a-039,"Features up to degree 3 of 100 inputs, constant included",d=100,(d+1)*(d+2)*(d+3)/6,176851,features,0,B-kernel-trick,A kernel reads the 100 inputs instead.
+DR-L3a-040,A radial kernel between two points,x1=1;x2=2;z1=3;z2=4;g=0.5,exp(-g*((x1-z1)**2+(x2-z2)**2)),0.01831563888873418,kernel value,1e-9,B-kernel-trick,Squared distance 8.
+DR-L3a-041,Entries of the kernel table for a million rows,n=1000000,n**2,1000000000000,numbers,0,B-kernel-trick,The table grows with the square of the rows.

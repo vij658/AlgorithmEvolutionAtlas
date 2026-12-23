@@ -1,4 +1,4 @@
-# V21 · 2026-12-23 09:51 CST
+# V22 · 2026-12-23 10:16 CST
 """awsbuild.py: the reading edition of AWS Atlas 2.0 as one full-width page: the axioms, every layer, the designs, chapter 2 (the ladder of rungs with a small picture of each, and the map of architecture types, a picture of each) and the drills.
 
   python3 -I tools/awsbuild.py                 write build/aws-atlas-reading-edition_<date>_V<n>.html (n counts up)
@@ -1125,7 +1125,7 @@ html[data-theme=dark] .cdh,html[data-theme=dark] .cd>summary{background:hsl(var(
 .cp{margin-left:auto;font:700 11.5px system-ui,sans-serif;padding:.2rem .6rem;border-radius:.3rem;border:1px solid hsl(var(--h) 55% 45%);background:var(--card);color:hsl(var(--h) 70% 22%);cursor:pointer}
 .cp.ok{background:hsl(var(--h) 55% 40%);color:#fff}
 pre.code{margin:0;padding:.5rem .6rem;background:var(--code);white-space:pre-wrap;overflow-wrap:anywhere;font:12.5px/1.42 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;tab-size:4;color:var(--fg)}
-pre.code .cm{color:var(--mut)}code{font:.92em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+pre.code .cm{color:var(--mut)}code{font:.92em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-wrap:anywhere}
 @media (max-width:600px){main{padding:.35rem .35rem 3rem}.lh h2{font-size:1.15rem}.lay>.grid,.lay>.sec,.lay>.pad{margin-left:.35rem;margin-right:.35rem}.hero{padding:0 .6rem .4rem}.rb{margin:0 -.6rem .4rem}.part{grid-template-columns:1fr}}
 </style></head><body id="top" data-scope>
 <header>

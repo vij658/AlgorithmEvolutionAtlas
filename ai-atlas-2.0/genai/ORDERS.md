@@ -1,4 +1,4 @@
-<!-- V41 · 2026-12-23 15:41 CST -->
+<!-- V42 · 2026-12-23 15:49 CST -->
 # ORDERS: the board of the Gen AI track
 
 Only the integrator (seat INT) changes this file. A0 (the skeleton) makes it. A seat is free when its status is `open`, every key in its needs is `done`, and it has no branch `duet-genai-<KEY>-*` on GitHub. The table is in order of priority: the Director starts free seats from the top.
@@ -41,7 +41,7 @@ RELEASE: 0
 | V2 | second reader of Facts | S1 | `duet/verify/V2-*` | done |
 | V5 | second reader of Facts | S1 S2 | `duet/verify/V5-*` | done |
 | V6 | second reader of story lines | S1 S2 | `duet/verify/V6-*` | done |
-| RD1 | newcomer reader, layers 1 to 3 | L1a L1b L2a L2b L3a L3b | `duet/verify/RD1-*` | open |
+| RD1 | newcomer reader, layers 1 to 3 | L1a L1b L2a L2b L3a L3b | `duet/verify/RD1-*` | done |
 | A1 | number audit, layers 1 to 3 | R1a R1b R2a R2b R3a R3b | `duet/verify/A1-*` | open |
 | L4a | blocks of layer 4: Shape it (lane 4a) | X1 X2 X3 L1a L1b L3a | `text/4-*.md` `code/atlas/*.java` `data/walk-rounds/L4a-*` `data/blocks.csv` `data/placements.csv` `data/drills.csv` | done |
 | L4b | blocks of layer 4: Shape it (lane 4b) | X1 X2 X3 L1b L4a | `text/4-*.md` `code/atlas/*.java` `data/walk-rounds/L4b-*` `data/blocks.csv` `data/placements.csv` `data/drills.csv` | open |

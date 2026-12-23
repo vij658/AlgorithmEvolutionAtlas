@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:27 CST -->
+<!-- V2 · 2026-12-23 15:49 CST -->
 # B-reverse-sampling · From noise to a picture
 
 Layer 9 · level 3 · keep or derive: DERIVE
@@ -74,4 +74,4 @@ A loop over time steps around the model; there is no single NumPy or PyTorch cal
 
 ## Referee
 
-none: cited
+`referee/BkReverseSampling.java` builds noisy vectors from known parts: told the true noise, a step lands exactly on the earlier step and on the clean vector at 0. For normal data it compares with the exact path, which ends near 1.9999, reproduces 0.0254, 1.4724, 1.8545, 1.9699 and 1.9969, each closer, the drill 1.0389, and fails at keep 0.

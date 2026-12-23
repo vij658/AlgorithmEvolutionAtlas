@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:27 CST -->
+<!-- V2 · 2026-12-23 15:53 CST -->
 # B-image-patches · A picture as a sequence of patches
 
 Layer 9 · level 5 · keep or derive: KEEP
@@ -96,4 +96,4 @@ public class ImagePatches {
 
 ## Referee
 
-none: cited
+`referee/BkImagePatches.java` cuts each square out by walking it, left to right then top to bottom, and checks the class against that, its join as an exact inverse, and the map against a strided convolution. Sides that are not multiples of p are refused, and it counts 196 patches of 768, 38416 against 2517630976 pairs, and 16 times the pairs at half the side.

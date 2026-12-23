@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:36 CST -->
+<!-- V2 · 2026-12-23 15:44 CST -->
 # B-mixed-precision · Computing in short floats
 
 Layer 3 · level 12 · keep or derive: KEEP
@@ -88,4 +88,4 @@ public class MixedPrecision {
 
 ## Referee
 
-none: cited
+`BkMixedPrecision` (exhaustive): rounding against a search of every 11-bit number and against float, one step on wide weights in closed form, 1 + 0.0001 lost short and kept wide, overflow and underflow.

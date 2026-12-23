@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-23 15:36 CST -->
+<!-- V3 · 2026-12-23 15:44 CST -->
 # B-depth-scaled-initialisation · Starting weights scaled by depth
 
 Layer 3 · level 10 · keep or derive: DERIVE
@@ -29,7 +29,7 @@ Each residual branch adds its output to the running sum. With many layers the su
 
 ## In numbers
 
-With L = 12 there are 24 branches and the scale is 0.2041 (drill DR-L3a-010). With a = b = 1 the model gives a variance of 25 unscaled and 2 scaled. In a seeded run of 12 random blocks of width 32, the mean square goes from 0.98 to 23.52 unscaled and to 2.08 scaled.
+With L = 12 there are 24 branches and the scale is 0.2041 (drill DR-L3a-010). With a = b = 1 the model gives a variance of 25 unscaled and 2 scaled. In a seeded run of 12 random blocks of width 32, the mean square goes from 0.98 to 23.52 unscaled and to 2.08 scaled. Setup: 4 heads, inner 128, weight matrices normal with deviation 0.17, gains 1, shifts and biases 0, a standard normal input of 16 rows, seed 3.
 
 ## In code
 
@@ -77,4 +77,4 @@ public class DepthScaledInitialisation {
 
 ## Referee
 
-`BkDepthScaledInitialisation` (exhaustive): only the output maps change, each real branch shrinks by 1/√(2L), every sign pattern gives a + b scaled, aligned branches do not add so, and 0.2041, 25, 2.
+`BkDepthScaledInitialisation` (exhaustive): only the output maps change, each real branch shrinks by 1/√(2L), every sign pattern gives a + b scaled, aligned branches do not add so, 0.2041, 25, 2, and the seeded run.

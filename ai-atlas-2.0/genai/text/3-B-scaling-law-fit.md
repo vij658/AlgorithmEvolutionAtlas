@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:37 CST -->
+<!-- V2 · 2026-12-23 15:44 CST -->
 # B-scaling-law-fit · Fitting loss against size
 
 Layer 3 · level 11 · keep or derive: KEEP
@@ -83,4 +83,4 @@ public class ScalingLawFit {
 
 ## Referee
 
-none: cited
+`BkScalingLawFit` (identity): the fit against a slope over all pairs of points and against moved answers; exact data returns, the right floor predicts 1.5502377286301916, floor 0 gives the stated miss.

@@ -1,4 +1,4 @@
-# V33 · 2026-12-23 15:40 CST
+# V39 · 2026-12-23 15:45 CST
 block_id,class,checks,status
 B-byte-tokens,BkByteTokens,2709,ok
 B-character-tokens,BkCharacterTokens,250022,ok
@@ -51,11 +51,11 @@ B-pretraining-objective,BkPretrainingObjective,364,ok
 B-document-packing,BkDocumentPacking,435206,ok
 B-corpus-cleaning,BkCorpusCleaning,5006,ok
 B-training-stream,BkTrainingStream,15884,ok
-B-training-step,BkTrainingStep,12508,ok
+B-training-step,BkTrainingStep,12511,ok
 B-gradient-accumulation,BkGradientAccumulation,9062,ok
 B-gradient-clipping,BkGradientClipping,32743,ok
 B-warmup-and-decay,BkWarmupAndDecay,54080,ok
-B-depth-scaled-initialisation,BkDepthScaledInitialisation,3015,ok
+B-depth-scaled-initialisation,BkDepthScaledInitialisation,3019,ok
 B-decode-bandwidth-limit,BkDecodeBandwidthLimit,1535443,ok
 B-kv-cache,BkKvCache,56444,ok
 B-kv-cache-size,BkKvCacheSize,34050,ok
@@ -67,3 +67,6 @@ B-paged-cache,BkPagedCache,4314072,ok
 B-speculative-decoding,BkSpeculativeDecoding,23791,ok
 B-tiled-attention,BkTiledAttention,381177,ok
 B-window-attention,BkWindowAttention,64716,ok
+B-scaling-law-fit,BkScalingLawFit,12007,ok
+B-training-memory,BkTrainingMemory,8006,ok
+B-mixed-precision,BkMixedPrecision,259726,ok

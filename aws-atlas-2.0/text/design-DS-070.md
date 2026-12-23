@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 21:49 CST -->
+<!-- V2 · 2026-12-23 08:52 CST -->
 # DS-070 · Factory sensor readings
 
 ## The ask
@@ -23,11 +23,11 @@ One server receives the readings, compares each with its band and writes it to a
 **Pressure.** 200,000 readings a second must be kept before anything is done with them, and a crash in the checker must not lose a reading.
 **Block.** B-append-only-log: gateways append each reading; the checker and the archiver read the log independently and keep their own positions.
 **Cost.** One more hop before the check, a few hundred milliseconds of the 5-second budget.
-**Next.** One log cannot take 10 MB a second at one point.
+**Next.** One log cannot take 10 MB a second (200,000 × 50 bytes) at one point.
 
 ### Step 2 · Split by sensor
 
-**Pressure.** If one log partition takes 5,000 readings a second, 200,000 need 200,000 / 5,000 = 40 partitions.
+**Pressure.** If one log partition is planned at 5,000 readings a second (70 percent of a limit of about 7,100), 200,000 need 200,000 / 5,000 = 40 partitions.
 **Block.** B-hash-partition: readings go to a partition by a hash of the sensor id; every sensor sends at the same rate, so 40 partitions stay even and each sensor's readings stay together.
 **Cost.** Adding partitions later moves sensors between checkers, which must hand over their recent state.
 **Next.** Each checker now sees its sensors in order and must decide what counts as out of band.

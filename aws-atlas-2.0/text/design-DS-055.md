@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 21:56 CST -->
+<!-- V2 · 2026-12-23 08:52 CST -->
 # DS-055 · Region failure drill
 
 ## The ask
@@ -27,7 +27,7 @@ The recovery plan is a page in a wiki that says "fail over to the second Region"
 
 ### Step 2 · A rung that can meet them
 
-**Pressure.** Restoring from backup takes hours (6.9 hours for 5 TB), far over 30 minutes; the standby must already hold the data.
+**Pressure.** Restoring from backup takes hours: a database of 5 TB (an invented size) at 200 MB a second takes 5,000,000 / 200 / 3,600 = 6.9 hours (DR-147), far over 30 minutes; the standby must already hold the data.
 **Block.** B-recovery-ladder: warm standby, rung 3, at an invented 1.5 times the cost of one site. B-multi-region: the data is copied without waiting, so the 1 s lag puts 500 writes at risk, inside the one-minute point.
 **Cost.** The standby runs every day, and 10 machines must become 40 when it is needed.
 **Next.** The drill must be able to see every step from outside the Region it removes.
@@ -56,7 +56,7 @@ The recovery plan is a page in a wiki that says "fail over to the second Region"
 ### Step 6 · Let health move the users
 
 **Pressure.** A person spent 10 minutes deciding, then changed the routing by hand.
-**Block.** B-global-routing: health checks drop the failed Region after 3 × 10 = 30 s, and a 60 s answer lifetime moves users in about 90 s. A person now confirms only the database promotion. Run again: 5 + 1.5 + 2 + 7 = 15.5 minutes, inside 30.
+**Block.** B-global-routing: health checks drop the failed Region after 3 × 10 = 30 s, and a 60 s answer lifetime moves users in about 90 s. A person now confirms only the database promotion. The 5 minutes to detect stay, because a person must still be alerted and see that the whole Region is gone, and the 7 to verify stay, because the payment path is still checked by hand. Run again: 5 + 1.5 + 2 + 7 = 15.5 minutes, inside 30.
 **Cost.** A health check that tests the wrong thing could move users on a false alarm; it must test the payment path, not a dependency both Regions share.
 **Next.** Nothing more for this ask; repeat the drill each quarter, because the system will have changed.
 

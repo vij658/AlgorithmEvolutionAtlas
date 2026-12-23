@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 21:56 CST -->
+<!-- V2 · 2026-12-23 08:52 CST -->
 # DS-054 · Retry storm
 
 ## The ask
@@ -21,7 +21,7 @@ One order server calls pricing and waits for the answer, however long it takes. 
 ### Step 1 · A time limit on every call
 
 **Pressure.** Workers held = rate × time (Q03): 2,000 × 0.05 = 100 on a normal day, 2,000 × 2 = 4,000 when pricing takes 2 s.
-**Block.** B-timeout: every call to pricing gives up after 300 ms, a little above the slowest normal call of 200 ms, so at most 2,000 × 0.3 = 600 workers are held. The time left is passed down, so pricing stops work its caller has abandoned.
+**Block.** B-timeout: every call to pricing gives up after 300 ms, a little above the slowest normal call, say 200 ms (invented), so at most 2,000 × 0.3 = 600 workers are held. The time left is passed down, so pricing stops work its caller has abandoned.
 **Cost.** A timed-out call may still have run (D02), so anything that follows must be safe to repeat; and the limit must be chosen again when normal latency changes.
 **Next.** 600 workers on pricing can still starve the stock and payment calls.
 
@@ -34,14 +34,14 @@ One order server calls pricing and waits for the answer, however long it takes. 
 
 ### Step 3 · Retry slowly, in one place, within a budget
 
-**Pressure.** Each failed call is tried three times: 2,000 calls become 6,000 a second against pricing's 2,500, 2.4 times its capacity, so it stays down after the cause has passed. If three layers each retry three times, it is 27 times (DR-021); five layers make 243 (F101).
+**Pressure.** Each failed call is tried three times: 2,000 calls become 6,000 a second offered to the pool (2.4 times pricing's 2,500), and even the 140 / 0.05 = 2,800 a second that the pool of step 2 lets through is above 2,500, so it stays down after the cause has passed. If three layers each retry three times, it is 27 times (DR-021); five layers make 243 (F101).
 **Block.** B-retry-jitter: retry only in the order service, not in the layers above or below; wait 100, 200, then 400 ms, each chosen at random between zero and that bound, so callers spread out; stop after three tries; and allow retries to be at most 10 percent of calls, 2,000 × 0.1 = 200 a second (F102).
 **Cost.** A caller waits longer when things go wrong, and the sum of the tries must fit inside its own time limit.
 **Next.** Even 200 retries a second keep knocking on a service that is plainly down.
 
 ### Step 4 · Stop calling a service that is failing
 
-**Pressure.** While pricing is down, 2,200 calls a second still reach it and every one wastes 300 ms of a worker.
+**Pressure.** While pricing is down, its pool of 140 workers is held all the time: 140 / 0.3 = 467 calls a second still go out and each wastes 300 ms of a worker, while the other 1,733 of the 2,200 offered (2,000 plus 200 retries) are refused at once.
 **Block.** B-circuit-breaker: when more than half of at least 20 calls in 10 s fail, open the breaker for 30 s and fail pricing calls at once, answering with the last cached price list, marked as such, or with a clear "try again shortly". After 30 s let a few trial calls through; close it if they succeed. Add jitter to the 30 s so a thousand order servers do not test pricing in the same second.
 **Cost.** For up to 30 s some good calls are refused though pricing may already be back, and the cached-price answer must be built and tested.
 **Next.** The order service now protects itself; pricing must protect itself from all its callers, not only this one.

@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-22 03:51 CST -->
+<!-- V3 · 2026-12-23 08:52 CST -->
 # DS-074 · Losing a whole Region for a ledger
 
 ## The ask
@@ -43,7 +43,7 @@ The ledger runs on a database in one Region with nightly backups in the same Reg
 
 **Pressure.** The second Region must hold every entry older than 5 minutes, in the same order.
 **Block.** B-append-only-log: ledger entries already form a log with positions; the copy applies them in order and reports its position, so the lag is a number: newest position minus copied position.
-**Cost.** The copy lags without waiting; alarm when the lag passes 60 seconds, well before 300.
+**Cost.** The copy lags without waiting; alarm when the lag passes 60 seconds, which is 500 × 60 = 30,000 entries, well before 300 seconds, 150,000 entries.
 **Next.** When the home Region goes, the copy must become the ledger.
 
 ### Step 5 · Switch over, once
@@ -63,7 +63,7 @@ The ledger runs on a database in one Region with nightly backups in the same Reg
 ### Step 7 · Rehearse, and switch back the same way
 
 **Pressure.** A plan never run takes longer than written.
-**Block.** B-game-day: twice a year, run the switch to the second Region and back in a copy of production and time every step. The switch back is a planned move: copy the new entries back, stop writes, wait for zero lag, switch.
+**Block.** B-game-day: twice a year, run the switch to the second Region and back in a copy of production and time every step against an invented budget: decide 15 + promote the copy 10 + grow the application 20 + move the name 2 + check the ledger 10 = 57 minutes, 3 inside the hour. The switch back is a planned move: copy the new entries back, stop writes, wait for zero lag, switch.
 **Cost.** A planned stop of a minute or two for the switch back, at a quiet hour.
 **Next.** Nothing more of our own: the database supplies the agreement inside each Region.
 
@@ -78,7 +78,7 @@ The ledger runs on a database in one Region with nightly backups in the same Reg
 | users follow the switch | B-global-routing | Route 53 |
 | the plan proven | B-game-day | AWS Fault Injection Service |
 
-When the home Region is lost, the team decides within 15 minutes, promotes the copy and grows the application, and the ledger is back within the hour, with about a minute of entries to reconcile if the lag alarm has been heeded (500 × 60 = 30,000), and never more than the 150,000 of the 5-minute target.
+When the home Region is lost, the team decides within 15 minutes, promotes the copy and grows the application, and the ledger is back in about 57 minutes by that budget, inside the hour, with about a minute of entries to reconcile if the lag alarm has been heeded (500 × 60 = 30,000), and never more than the 150,000 of the 5-minute target.
 
 ## Alternatives not taken
 

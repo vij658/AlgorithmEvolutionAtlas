@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-22 00:27 CST -->
+<!-- V3 · 2026-12-23 08:52 CST -->
 # DS-056 · Concert ticketing outgrows one server
 
 ## The ask
@@ -35,21 +35,21 @@ One server runs the program and the database. A buyer picks a seat, the program 
 ### Step 3 · A small pool of connections
 
 **Pressure.** If each server opens 100 connections, 24 × 100 = 2,400 arrive at a database that allows, say, 1,000 (invented).
-**Block.** B-resource-pool: connections held = queries a second × time each, 3,000 × 0.02 = 60 in all; a pool of 4 per server, 96 in total, covers it with room.
+**Block.** B-resource-pool: connections held = queries a second × time each; say 3,000 queries a second reach the database, 20 ms each (invented): 3,000 × 0.02 = 60 in all; a pool of 4 per server, 96 in total, covers it with room.
 **Cost.** If queries slow to 0.5 s, the same 3,000 a second needs 1,500 connections and callers wait for the pool; this is why the next steps keep queries short.
 **Next.** Queries are short and few; two buyers can still take the same seat.
 
 ### Step 4 · Hold a seat only if it is still free
 
 **Pressure.** Two buyers read seat 14C as free in the same 50 ms and both mark it. For a front-row seat wanted by 10 buyers a second, the chance someone else writes inside your 0.05 s is 1 − e^(−10 × 0.05) = 39 percent.
-**Block.** B-conditional-write: "hold 14C for buyer B only if its version is still 7"; the store checks and writes in one step, the loser gets a clear refusal and is offered the next free seat. A hold lasts 2 minutes. With 200 seats held a second, 200 × 120 = 24,000 are on hold at once, under 40,000; at 5 minutes it would be 60,000, more than the hall.
+**Block.** B-conditional-write: "hold 14C for buyer B only if its version is still 7"; the store checks and writes in one step, the loser gets a clear refusal and is offered the next free seat. A hold lasts 2 minutes. With 200 seats held a second (100 buyers a second at 2 seats each, the rate Step 5 sets), 200 × 120 = 24,000 are on hold at once, under 40,000; at 5 minutes it would be 60,000, more than the hall.
 **Cost.** On the most wanted seats most attempts lose, and a buyer who wanders off keeps two seats from others for 2 minutes.
 **Next.** Correct, but 100,000 buyers in a minute still pound the seat map.
 
 ### Step 5 · A waiting room in front of the sale
 
 **Pressure.** Letting all 100,000 first-minute buyers in turns every popular seat into a 39 percent contest and the database into the bottleneck.
-**Block.** B-queue: buyers join a line in arrival order and are let in at 100 a second, the rate the sale can serve cleanly; each sees their place and an estimate. 40,000 seats at 200 a second sell in 200 s, so after about 20,000 admitted buyers the line is told the concert is sold out, minutes after joining instead of after half an hour.
+**Block.** B-queue: buyers join a line in arrival order and are let in at 100 a second, the rate the sale can serve cleanly; each sees their place and an estimate. 40,000 seats at 200 a second sell in 200 s, so after about 20,000 admitted buyers the line is told the concert is sold out for now, minutes after joining instead of after half an hour; those who stay in line are offered the seats that come back when holds expire.
 **Cost.** A buyer late in the line waits, and the line itself must survive restarts and be fair; held seats that expire are offered to the line again.
 **Next.** One database is fine for this concert, but the site sells other events at the same time.
 

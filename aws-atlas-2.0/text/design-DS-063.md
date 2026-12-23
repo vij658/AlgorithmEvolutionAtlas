@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-23 03:54 CST -->
+<!-- V3 · 2026-12-23 08:52 CST -->
 # DS-063 · Image thumbnail service
 
 ## The ask
@@ -21,7 +21,7 @@ One server takes the upload, resizes it three times while the user waits, writes
 
 ### Step 1 · Keep the files off the machine
 
-**Pressure.** 1,200 MB a second of originals and thumbnails on one disk, which is one failure that loses every image.
+**Pressure.** 1,200 MB a second of originals (400 × 3 MB), and the thumbnails beside them, on one disk, which is one failure that loses every image.
 **Block.** B-object-storage: put each original and each thumbnail as a whole object under a key, image id plus size, in a store that keeps copies for us.
 **Cost.** No partial updates; a new thumbnail is a new whole object. Reads now cross the network.
 **Next.** The upload is safe once stored, so the resize no longer has to happen while the user waits.
@@ -81,7 +81,7 @@ If the workers fail entirely, uploads still succeed and the queue holds the work
 
 ## The six lenses, one line each
 
-- Operational excellence: alarm on the age of the oldest message, not on queue length alone (F113 treats message age as an early warning).
+- Operational excellence: alarm on the age of the oldest message, not on queue length alone (message age is an early warning, F113).
 - Security: uploads go to a private store; viewers read only through the edge; workers can read originals and write thumbnails, nothing else.
 - Reliability: a failed resize retries, and a message that fails every time goes aside for a person to look at.
 - Performance efficiency: the edge answers 95 percent of views; the store sees 10,000 a second.

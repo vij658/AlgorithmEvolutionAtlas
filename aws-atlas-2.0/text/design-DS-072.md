@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-23 03:54 CST -->
+<!-- V3 · 2026-12-23 08:52 CST -->
 # DS-072 · Catching a bad release early
 
 ## The ask
@@ -34,7 +34,7 @@ The release is copied to every server at once and restarted. Within a minute 1,2
 
 ### Step 3 · Decide from the budget
 
-**Pressure.** A person watching a dashboard misses a slow change (F204), and the decision has to come within minutes.
+**Pressure.** A person watching a dashboard cannot be relied on to catch a problem (F204), and the decision has to come within minutes.
 **Block.** B-slo-error-budget and B-alarm: with an objective of 99.9 percent, the new version burns budget at 0.04 / 0.001 = 40 times the allowed rate; an alarm on a burn rate above 10, for that version only, fires within a minute or two.
 **Cost.** A version with only a little more errors, say 0.2 percent, burns at 2 and is caught by the slower alarm or the bake time, not this one.
 **Next.** Once the alarm fires, the undo must be automatic.
@@ -43,7 +43,7 @@ The release is copied to every server at once and restarted. Within a minute 1,2
 
 **Pressure.** A person paged at night takes minutes to decide; meanwhile the bad server keeps failing 4 requests in 100.
 **Block.** B-safe-deploy again: on the alarm the pipeline stops and redeploys the last known good build, not a hand-made revert (F023, F201). Between waves it waits a bake time, watching the same alarm.
-**Cost.** A change that alters stored data must ship in two releases, read first and write second, or the rollback meets data it cannot read (F118 describes this two-step way).
+**Cost.** A change that alters stored data must ship in two releases, read first and write second, or the rollback meets data it cannot read; the first release can read the new format, the second writes it, with a bake period between (F118).
 **Next.** The load balancer must also stop sending to a server that is plainly broken.
 
 ### Step 5 · Health checks that do not lie
@@ -63,7 +63,7 @@ The release is copied to every server at once and restarted. Within a minute 1,2
 | automatic rollback | B-safe-deploy | CodeDeploy rollback on alarm |
 | broken servers taken out | B-health-check, B-load-balancer | Application Load Balancer health checks |
 
-In the expected bad case, one server of 300 serves 6,000 requests in the first minute, 240 of them fail, the alarm fires and the old build returns; across the fleet, about 0.013 percent of requests saw the bug for a few minutes.
+In the expected bad case, one server of 300 serves 6,000 requests in the first minute, 240 of them fail, the alarm fires and the old build returns; across the fleet, about 0.013 percent of all requests failed because of the bug, for a few minutes: 1 server in 300, 4 percent of its requests.
 
 ## Alternatives not taken
 

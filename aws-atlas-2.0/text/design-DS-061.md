@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-23 03:24 CST -->
+<!-- V3 · 2026-12-23 08:52 CST -->
 # DS-061 · Breaking-news alert to every phone
 
 ## The ask
@@ -21,7 +21,7 @@ One server reads the list of phones and sends to each in turn. At perhaps 1,000 
 ### Step 1 · One publish, many small batches
 
 **Pressure.** One loop over 50,000,000 phones cannot be shared out or resumed.
-**Block.** B-pub-sub: the editor publishes the alert once, and the sending system is one of its subscribers. B-queue: a splitter turns it into 50,000 batch messages of 1,000 phones each, put on a queue that any number of senders can take from.
+**Block.** B-pub-sub: the editor publishes the alert once, and the sending system is one of its subscribers. B-queue: a splitter turns it into batch messages of 1,000 phones each, 35,000 for the awake phones, put on a queue that any number of senders can take from; the other 15,000 batches wait for Step 6.
 **Cost.** A queue delivers at least once (F007), so a batch can be handed out twice.
 **Next.** The batches are ready; enough senders must take them.
 

@@ -1,4 +1,4 @@
-<!-- V3 · 2026-12-23 03:24 CST -->
+<!-- V4 · 2026-12-23 08:52 CST -->
 # DS-064 · Clickstream collection
 
 ## The ask
@@ -69,7 +69,7 @@ When a counter fails, another takes its partitions and replays from the last sav
 
 - Count in the browser and send totals: far fewer events, but a closed tab loses its counts and totals cannot be checked. It wins when only rough counts matter.
 - Partition by page: no partial counts to add, but the home page alone overloads one partition. It wins when traffic is spread evenly over pages.
-- Batch every hour from the raw files: simple, but reading an hour of files takes longer than ten minutes at this size. It wins when counts can wait a day.
+- Batch every hour from the raw files: simple, but a peak hour is 288,000,000 × 500 bytes = 144 GB, which is 720 s, 12 minutes, for one reader at an invented 200 MB a second, so every hour needs a fleet of readers started and finished inside the ten minutes. It wins when counts can wait a day.
 
 ## The six lenses, one line each
 

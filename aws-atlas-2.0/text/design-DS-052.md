@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 21:53 CST -->
+<!-- V2 · 2026-12-23 08:52 CST -->
 # DS-052 · Cache stampede
 
 ## The ask
@@ -35,7 +35,7 @@ The application reads the database on every request. At 10,000 a second and 200 
 ### Step 3 · Spread and renew before expiry
 
 **Pressure.** The 1,000 hot entries were filled together when the cache started, so they all expire in the same second: 1,000 rebuilds against 250 a second is a 1,000 / 250 = 4 s queue, and readers of every hot page wait.
-**Block.** B-eviction-ttl: add a random spread of 10 percent to each lifetime, so the 1,000 rebuilds fall across 12 s, 1,000 / 12 = 83 a second, inside the 250. B-stampede-guard's early refresh: a reader may rebuild an entry shortly before it expires, with a chance that rises as expiry nears (F511), so most entries are renewed before anyone misses. The refresh load stays bounded at 1,000 / 60 = 17 rebuilds a second.
+**Block.** B-eviction-ttl: add a random spread of plus or minus 10 percent, 6 s, to each lifetime, so the 1,000 rebuilds fall across 12 s, 1,000 / 12 = 83 a second, inside the 250. B-stampede-guard's early refresh: a reader may rebuild an entry shortly before it expires, with a chance that rises as expiry nears (F511), so most entries are renewed before anyone misses. The refresh load stays bounded at 1,000 / 60 = 17 rebuilds a second.
 **Cost.** Some rebuilds happen a few seconds earlier than strictly needed: wasted but cheap work.
 **Next.** All of this assumes the cache exists. A lost cache node is a stampede on every key at once.
 

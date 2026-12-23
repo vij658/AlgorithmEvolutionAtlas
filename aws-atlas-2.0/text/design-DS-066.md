@@ -1,4 +1,4 @@
-<!-- V3 · 2026-12-23 05:39 CST -->
+<!-- V4 · 2026-12-23 08:52 CST -->
 # DS-066 · Late-arriving phone events
 
 ## The ask
@@ -49,7 +49,7 @@ One server receives events, adds each to a table, and at 8 a.m. sums yesterday b
 ### Step 5 · Recount on a timetable
 
 **Pressure.** Without a schedule a day stays provisional forever, or is recounted every hour at great cost.
-**Block.** B-delayed-work: when a day closes, store three due times as data: recount at one, two and three days and six hours after it ends. The last recount is marked final.
+**Block.** B-delayed-work: when a day closes, store three due times as data: recount at one day, at two days and at three days and six hours after it ends. The last recount is marked final.
 **Cost.** Three full recounts of 4 TB each per day; the jobs must be safe to run twice, because a scheduler can fire twice, and due times use one fixed zone so a clock change does not skip one.
 **Next.** Nothing more of our own: the ask needs no low-latency answer per phone, no agreement and no second Region.
 

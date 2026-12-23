@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-22 00:27 CST -->
+<!-- V3 · 2026-12-23 08:52 CST -->
 # DS-073 · Losing one of three zones
 
 ## The ask
@@ -22,7 +22,7 @@ One server and one database in one zone. When the zone goes dark the shop is gon
 
 **Pressure.** All web servers in one zone means the noon outage takes the whole shop.
 **Block.** B-zone-spread: 9 servers, 3 per zone, behind a load balancer with a node in each zone; losing a zone leaves 6 of 9, two thirds of the capacity.
-**Cost.** Traffic between zones and a fleet half as large again as the 6 servers that carry the load (9 ÷ 6 = 1.5).
+**Cost.** Traffic between zones, and nine servers bought where six carry the load once a zone is gone: 9 ÷ 6 = 1.5 times the cost.
 **Next.** Two thirds of the capacity must be enough.
 
 ### Step 2 · Enough capacity already running
@@ -36,7 +36,7 @@ One server and one database in one zone. When the zone goes dark the shop is gon
 
 **Pressure.** Until the balancer stops using the lost servers, a third of requests fail.
 **Block.** B-health-check and B-load-balancer: probe every 10 s, take a server out after 3 misses, so the dark zone's servers are out after 30 s.
-**Cost.** 30 s of a third of requests failing, about 10 orders a second for 30 s, retried by the shoppers' browsers.
+**Cost.** 30 s of a third of requests failing, retried by the shoppers' browsers; the 10 orders a second among them (a third of 30) are already inside the 4,650 counted in the ask, since no write succeeds until the standby takes over.
 **Next.** The web tier is fine; the database primary is in the dark zone.
 
 ### Step 4 · A standby in another zone
@@ -56,7 +56,7 @@ One server and one database in one zone. When the zone goes dark the shop is gon
 ### Step 6 · Write down what this buys
 
 **Pressure.** Without stated objectives nobody can say whether 155 s is good or bad.
-**Block.** B-recovery-objectives: recovery time 155 s for writes, recovery point zero, because the standby holds every committed order; browsing never stops.
+**Block.** B-recovery-objectives: recovery time 155 s for writes, recovery point zero, because the standby holds every committed order; browsing dips for 30 s but never stops.
 **Cost.** The numbers are only true once measured; a game day should drop a zone in a test environment and time each step.
 **Next.** Nothing more of our own: losing a whole Region was not asked, and the database service supplies the agreement between primary and standby.
 

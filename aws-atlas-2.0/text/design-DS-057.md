@@ -1,4 +1,4 @@
-<!-- V4 · 2026-12-22 03:51 CST -->
+<!-- V5 · 2026-12-23 08:52 CST -->
 # DS-057 · Team chat outgrows one server
 
 ## The ask
@@ -35,14 +35,14 @@ One server holds every connection and one database table of messages with a coun
 ### Step 3 · Ids made on every server
 
 **Pressure.** A client whose send timed out sends again, and the message appears twice; a shared counter for 926 a second is one machine every send depends on.
-**Block.** B-unique-ids: each message gets a 64-bit id made of 41 bits of time in milliseconds, 10 bits of server number, 12 bits of count and one bit left at zero, 4,096,000 ids a second per server for about 70 years. The id is made on the server that accepts the message, so the 500,000 clients need no machine number. Each send also carries a request key of 128 random bits made by the client (the block's other option), and a server that sees the same key twice returns the id it already made, so a resend is kept once.
+**Block.** B-unique-ids: each message gets a 64-bit id made of 41 bits of time in milliseconds, 10 bits of server number, 12 bits of count and one bit left at zero, 4,096,000 ids a second per server for about 70 years. The id is made on the server that accepts the message, so the 500,000 clients need no machine number. Each send also carries a request key of 128 random bits made by the client (the block's other option), and a resend with the same key is kept once, because the lane reader of Step 4 drops a key it has already seen.
 **Cost.** Ids from different servers follow time only to within clock skew (D03), so two messages sent in the same moment through two servers can carry ids in the wrong order. The id names a message; it cannot order a channel.
 **Next.** Order must come from something other than clocks.
 
 ### Step 4 · One lane per channel
 
 **Pressure.** Two members of a channel post within a few milliseconds through different servers; ordered by id or arrival, readers could see them in different orders.
-**Block.** B-ordering-keys on B-append-only-log: every message of a channel goes to the same lane, lane = hash(channel) mod lanes, and its position in that lane is its place in the channel. One reader per lane hands messages on in that order. If one lane carries 700 messages a second, ceil(926 / 700) = 2 lanes would do today; plan 6, enough for four times the peak, because changing the count moves most channels.
+**Block.** B-ordering-keys on B-append-only-log: every message of a channel goes to the same lane, lane = hash(channel) mod lanes (the remainder after dividing by the number of lanes), and its position in that lane is its place in the channel. One reader per lane hands messages on in that order; it also remembers the request keys of the last few minutes and drops a repeat, since a resend can reach it through another server. If one lane carries 700 messages a second, ceil(926 / 700) = 2 lanes would do today; plan 6, enough for four times the peak, because changing the count moves most channels.
 **Cost.** A very busy channel is one lane however many exist, and a message that fails must hold its lane until it succeeds or is set aside, or later ones overtake it.
 **Next.** The order is decided; 7.3 TB a year of history must be kept and read.
 

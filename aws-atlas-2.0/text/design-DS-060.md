@@ -1,4 +1,4 @@
-<!-- V3 · 2026-12-23 05:39 CST -->
+<!-- V4 · 2026-12-23 08:52 CST -->
 # DS-060 · Game leaderboard with friends and seasons
 
 ## The ask
@@ -42,7 +42,7 @@ One database table holds player and score; a player's rank is "count the players
 ### Step 4 · Friends boards by reading, cached for 5 seconds
 
 **Pressure.** A friends board needs 100 friends' scores: 4,000 boards a second × 100 = 400,000 lookups a second.
-**Block.** B-fan-out-read: read the 100 friends' scores from their stores in parallel and sort them; with only 100 entries the sort is trivial. B-cache-aside: keep each player's friends board for 5 s, the freshness the ask allows, so a player who refreshes ten times pays for one build.
+**Block.** B-fan-out-read: read the 100 friends' scores from their stores in parallel and sort them; with only 100 entries the sort is trivial. The 400,000 lookups spread over the 15 stores are 400,000 / 15 = 26,667 a second each, 53 percent of an invented 50,000 reads a second a store (reads are far cheaper than the 1,000 writes). B-cache-aside: keep each player's friends board for 5 s, the freshness the ask allows, so a player who refreshes ten times pays for one build.
 **Cost.** A friends board can be 5 s old, and one slow store delays the whole board; show what has arrived when a short deadline passes.
 **Next.** Updates arrive smoothly on most days, but not at the end of a tournament.
 

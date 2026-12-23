@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-21 21:53 CST -->
+<!-- V2 · 2026-12-23 08:52 CST -->
 # DS-051 · Configuration push
 
 ## The ask
@@ -33,7 +33,7 @@ An operator keeps the file on a laptop and copies it to each server in a loop. A
 
 ### Step 3 · Release a change in waves
 
-**Pressure.** With every server polling the same pointer, a bad version reaches all 5,000 in 30 s: 17 percent of requests fail per zone, in all three zones.
+**Pressure.** With every server polling the same pointer, a bad version reaches all 5,000 in 30 s: half of all requests fail, 17 percent from each of the three zones.
 **Block.** B-safe-deploy: the pointer names which wave may take version N: first 1 server, then 1 percent, 50 servers, then one zone, 1,667 servers, then the rest. Each wave bakes for 10 minutes before the next (F200), so a change reaches everyone in about 4 × 10 = 40 minutes, inside the hour.
 **Cost.** Slower changes, and for 40 minutes the fleet runs two versions at once, so every version must work beside the one before it.
 **Next.** The waves only help if someone looks at each wave's numbers.
@@ -48,8 +48,8 @@ An operator keeps the file on a laptop and copies it to each server in a loop. A
 ### Step 5 · Announce a change instead of waiting
 
 **Pressure.** An urgent change, such as switching off a broken feature, waits up to 30 s for each wave's polls, and the fast path must not overload the store.
-**Block.** B-pub-sub: the pipeline publishes "version N is ready for wave W", and servers in that wave fetch at once after a random delay of up to 10 s, so 5,000 servers arrive at 5,000 / 10 = 500 fetches a second. Polling stays as the backstop: a server that missed the event catches up within 30 s.
-**Cost.** Two paths to keep correct, and a burst on the store with every publish.
+**Block.** B-pub-sub: the pipeline publishes "version N is ready for wave W", and servers in that wave fetch at once after a random delay of up to 10 s, so 5,000 servers arrive at 5,000 / 10 = 500 fetches a second. An urgent switch-off may skip the bakes and name every wave at once, which a second person must approve; it then reaches every server in about 10 s. Polling stays as the backstop: a server that missed the event catches up within 30 s.
+**Cost.** Two paths to keep correct, a burst on the store with every publish, and an urgent change that skips the waves has no wave to limit it, so the second person's approval is its only guard.
 **Next.** Nothing more: settings need no splits, no agreement beyond one pointer, and no second Region in this ask.
 
 ## The finished picture

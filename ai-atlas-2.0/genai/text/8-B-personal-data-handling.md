@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 16:06 CST -->
+<!-- V2 · 2026-12-23 16:34 CST -->
 # B-personal-data-handling · Keeping personal data out
 
 Layer 8 · level 14 · keep or derive: DERIVE
@@ -88,4 +88,4 @@ Python's re.sub replaces matched text, as a pointer. On AWS: Amazon Comprehend c
 
 ## Referee
 
-none: cited
+`BkPersonalDataHandling`: redaction against records built from pieces of known kind; digit runs cut from 7 digits on; the keyed tag rebuilt from the HMAC definition, and a key holder can test guesses; only records that share a reader show, in order, redacted; the page line, and 200 left of 10000.

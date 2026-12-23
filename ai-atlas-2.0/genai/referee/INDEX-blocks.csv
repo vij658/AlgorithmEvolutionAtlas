@@ -1,4 +1,4 @@
-# V61 · 2026-12-23 16:33 CST
+# V62 · 2026-12-23 16:34 CST
 block_id,class,checks,status
 B-byte-tokens,BkByteTokens,2709,ok
 B-character-tokens,BkCharacterTokens,250022,ok
@@ -130,3 +130,4 @@ B-abstention,BkAbstention,216081,ok
 B-narrow-permissions,BkNarrowPermissions,20995,ok
 B-input-output-filters,BkInputOutputFilters,14432,ok
 B-red-teaming,BkRedTeaming,1638,ok
+B-personal-data-handling,BkPersonalDataHandling,7434,ok

@@ -1,4 +1,4 @@
-<!-- V7 · 2026-12-23 08:03 CST -->
+<!-- V8 · 2026-12-23 15:00 CST -->
 # B-recovery-ladder · The recovery ladder
 
 Layer 6 · level 6 · lenses: rel, cost · keep or derive: KEEP
@@ -9,7 +9,7 @@ With the objectives written down, the question is how much to spend. There is no
 
 ## The block
 
-**Picture.** One tyre fix per rung: a repair shop's phone number; a spare in the boot; a spare already mounted and flat; a second set of wheels turning with the first.
+**Picture.** One tyre fix per rung: a repair shop's phone number; a spare in the boot; a spare already mounted, to pump up; a second set of wheels turning with the first.
 
 **Rule.**
 - rung 1, backup and restore: copies of the data elsewhere and nothing running; recovery is a rebuild plus a restore, hours (6.9 hours for 5 TB, B-backup-restore); cost is storage only
@@ -20,7 +20,7 @@ With the objectives written down, the question is how much to spend. There is no
 
 **Cost.** Relative to one site, with invented ratios for illustration: 1.05, 1.2, 1.5 and 2.0 for the four rungs. What you save by choosing a lower rung is paid back in the length of every outage.
 
-**Breaks when.** The rung is picked from the table and never run: real recovery turns out longer (B-game-day). Or recovery depends on something in the failed place, such as a tool, a key or a runbook stored there (B-static-stability).
+**Breaks when.** The rung is picked from the table and never run: real recovery turns out longer (B-game-day). Or recovery depends on something in the failed place, such as a tool, a key or the written steps (the runbook) stored there, or on starting and scaling machines, a control-plane act that a big event makes slow (rungs 2 and 3; B-static-stability).
 
 **Unlocks.** B-multi-region and B-game-day.
 
@@ -30,7 +30,7 @@ With the objectives written down, the question is how much to spend. There is no
 
 **Fact** (AWS, dated). F438: AWS's disaster recovery paper describes four strategies. Backup and restore holds backups and rebuilds infrastructure after the event. Pilot light replicates data continuously and has core infrastructure in place, but application servers are off until failover. Warm standby runs a scaled-down working copy that takes reduced traffic at once and is then scaled up. Multi-site active/active serves traffic from several Regions, so there is no failover step. For the loss of one data center, backup and restore may be enough; for a Region, consider the other three. F439: The same paper says that for the strongest resilience a failover should use only data plane operations, because data planes usually carry higher availability goals than control planes. It counts Route 53 health checks and Application Recovery Controller routing controls as data plane, and changing weighted routing, Global Accelerator traffic dials, Auto Scaling or restoring from AWS Backup as control plane. It stresses regular tests of the recovery plan, backups included.
 
-**Story** `[label: documented]` `[src: src-aws-dr-options]`. AWS's disaster recovery paper lays out these four strategies and says to choose by the recovery objectives: losing one data center may need only backup and restore, losing a Region calls for one of the other three (F438). It adds that rebuilding must be quick, so deploy with infrastructure as code (F497), and that failover itself should use only data plane actions (F439).
+**Story** `[label: documented]` `[src: src-aws-dr-options]`. AWS's disaster recovery paper lays out these four strategies and says to choose by the recovery objectives (F438), to deploy with infrastructure as code so that rebuilding is quick (F497), and to fail over with data plane actions only (F439).
 
 ## On AWS
 

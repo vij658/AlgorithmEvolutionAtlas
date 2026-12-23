@@ -1,11 +1,11 @@
-<!-- V7 · 2026-12-23 03:59 CST -->
+<!-- V8 · 2026-12-23 15:00 CST -->
 # B-load-shedding · Load shedding
 
 Layer 6 · level 3 · lenses: rel · keep or derive: KEEP
 
 ## The pressure
 
-A server can do 100 requests a second. As the arrivals approach that, the wait grows without bound (Q04): the mean time in the system is 1 ÷ (service rate − arrival rate), 0.1 s at 90 a second, 1 s at 99. Now 130 a second arrive. The backlog grows by 30 each second; after 10 s, 300 are queued and a new request waits 3 s. If clients give up after 1 s, every answer after about 4 s is too late and the useful work done is nothing.
+A server can do 100 requests a second. As the arrivals approach that, the wait grows without bound (Q04): the mean time in the system is 1 ÷ (service rate − arrival rate), 0.1 s at 90 a second, 1 s at 99. Now 130 a second arrive. The backlog grows by 30 each second; after 10 s, 300 are queued and a new request waits 3 s. If clients give up after 1 s, every answer after about 3.3 s is too late and the useful work done is nothing.
 
 ## The block
 

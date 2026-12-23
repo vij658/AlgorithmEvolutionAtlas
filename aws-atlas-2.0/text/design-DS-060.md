@@ -1,4 +1,4 @@
-<!-- V4 · 2026-12-23 08:52 CST -->
+<!-- V5 · 2026-12-23 15:00 CST -->
 # DS-060 · Game leaderboard with friends and seasons
 
 ## The ask
@@ -71,7 +71,7 @@ One database table holds player and score; a player's rank is "count the players
 | tournament bursts absorbed | B-queue | SQS |
 | a clean start each season | B-delayed-work | EventBridge Scheduler |
 
-If the primary of one board shard fails, its copy still answers ranks and takes over the updates; if both are lost, a quarter of players have no global rank until the shard is rebuilt from the player records; friends boards, read from the records, keep working.
+If the primary of one board shard fails, its copy still answers ranks and takes over the updates; if both are lost, a quarter of players have no rank and every other rank misses those players until the shard is rebuilt from the player records; friends boards, read from the records, keep working.
 
 ## Alternatives not taken
 

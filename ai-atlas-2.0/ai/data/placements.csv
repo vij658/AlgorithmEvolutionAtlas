@@ -1,4 +1,4 @@
-# V14 · 2026-12-23 16:11 CST
+# V15 · 2026-12-23 16:15 CST
 problem_id,block_id
 PR-A0-001,B-activation-functions
 PR-A0-001,B-linear-layer
@@ -391,3 +391,40 @@ DR-P3-018,B-learning-rate-schedule
 DR-P3-019,B-learning-rate-schedule
 DR-P3-020,B-learning-rate-schedule
 DR-P3-021,B-learning-rate-schedule
+PR-P3-005,B-gradient-clipping
+PR-P3-005,B-minibatch-sgd
+PR-P3-006,B-early-stopping
+PR-P3-006,B-hyperparameter-search
+PR-P3-006,B-train-val-test
+PR-P3-006,B-feature-maps
+PR-P3-006,B-minibatch-sgd
+PR-P3-007,B-batch-norm
+PR-P3-007,B-layer-norm
+PR-P3-008,B-dropout
+PR-P3-008,B-mlp
+PR-P3-008,B-initialisation
+PR-P3-009,B-kernel-trick
+PR-P3-009,B-feature-maps
+PR-P3-009,B-ridge-regression
+DR-P3-022,B-gradient-clipping
+DR-P3-023,B-gradient-clipping
+DR-P3-024,B-gradient-clipping
+DR-P3-025,B-gradient-clipping
+DR-P3-026,B-gradient-clipping
+DR-P3-027,B-early-stopping
+DR-P3-028,B-early-stopping
+DR-P3-029,B-hyperparameter-search
+DR-P3-030,B-hyperparameter-search
+DR-P3-031,B-hyperparameter-search
+DR-P3-032,B-batch-norm
+DR-P3-033,B-batch-norm
+DR-P3-034,B-layer-norm
+DR-P3-035,B-batch-norm
+DR-P3-036,B-dropout
+DR-P3-037,B-dropout
+DR-P3-038,B-dropout
+DR-P3-039,B-dropout
+DR-P3-040,B-kernel-trick
+DR-P3-041,B-kernel-trick
+DR-P3-042,B-kernel-trick
+DR-P3-043,B-kernel-trick

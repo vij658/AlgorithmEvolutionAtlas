@@ -1,4 +1,4 @@
-# V21 · 2026-12-23 16:11 CST
+# V22 · 2026-12-23 16:15 CST
 drill_id,title,givens,expr,answer,unit,tolerance,about,note
 DR-A0-001,Parameters of a linear layer from 784 inputs to 10 outputs,n=784;m=10,n*m+m,7850,parameters,0,B-linear-layer,seed row
 DR-A0-002,Multiply-adds of a 64 by 128 times 128 by 32 product,m=64;n=128;p=32,m*n*p,262144,multiply-adds,0,A-matmul-cost,seed row
@@ -395,3 +395,25 @@ DR-P3-018,"Settled spread with step 0.1, curvature 2, noise 1",c=2;s2=1;eta=0.1,
 DR-P3-019,"Settled spread with step 0.01, curvature 2, noise 1",c=2;s2=1;eta=0.01,eta*s2/(c*(2-eta*c)),0.0025252525252525255,squared knob units,1e-12,B-learning-rate-schedule,"Ten times smaller step, about eleven times lower floor."
 DR-P3-020,Steps to shrink the start gap a thousand times at step 0.01,c=2;eta=0.01,ln(0.001)/ln(1-eta*c),341.9222567755482,steps,1e-9,B-learning-rate-schedule,The cost of the small step.
 DR-P3-021,Steps to shrink the start gap a thousand times at step 0.1,c=2;eta=0.1,ln(0.001)/ln(1-eta*c),30.956553475548514,steps,1e-9,B-learning-rate-schedule,The big step is fast to arrive.
+DR-P3-022,Slope length from the bad row alone in a batch of four,r=996;b=4,sqrt(2)*2*r/b,704.2783540618013,slope units,1e-9,B-gradient-clipping,"Knobs at the true line, x of the bad row is 1."
+DR-P3-023,Distance the knobs jump on that batch at step 0.1,L=704.2783540618013;eta=0.1,eta*L,70.42783540618014,knob units,1e-9,B-gradient-clipping,Without a cap.
+DR-P3-024,Distance the knobs jump with the slope capped at 5,cap=5;eta=0.1,eta*cap,0.5,knob units,1e-12,B-gradient-clipping,"The same direction, bounded length."
+DR-P3-025,Chance that a batch of four holds the bad row,n=200;b=4,1-(1-1/n)**b,0.019850499375000052,probability,1e-9,B-gradient-clipping,Rows drawn with putting back.
+DR-P3-026,"Batches holding the bad row in 500 steps, on average",n=200;b=4;s=500,s*(1-(1-1/n)**b),9.925249687500026,batches,1e-9,B-gradient-clipping,About ten hits per run.
+DR-P3-027,"Epoch training stops at: best at 18, patience 10",best=18;p=10,best+p,28,epochs,0,B-early-stopping,From the class.
+DR-P3-028,Share of a 300-epoch budget not spent,stop=28;budget=300,1-stop/budget,0.9066666666666666,fraction,1e-12,B-early-stopping,The time saved by stopping.
+DR-P3-029,Trials of a grid: four values for each of three knobs,v=4;k=3,v**k,64,trials,0,B-hyperparameter-search,Grows as a power of the knob count.
+DR-P3-030,Random trials for a 95 percent chance at the best 5 percent,q=0.05;c=0.95,ceil(ln(1-c)/ln(1-q)),59,trials,0,B-hyperparameter-search,Does not depend on the knob count.
+DR-P3-031,Chance that 12 random trials land in the best 10 percent,q=0.1;n=12,1-(1-q)**n,0.7175704635189999,probability,1e-12,B-hyperparameter-search,The budget of the class.
+DR-P3-032,Batch norm of 7 in the batch of two 7 and 3,a=7;b=3;e=0.00001,(a-(a+b)/2)/sqrt(((a-b)/2)**2+e),0.9999987500023437,scaled value,1e-9,B-batch-norm,Close to 1 whatever the gap.
+DR-P3-033,Batch norm of 0.2 in the batch of two 0.2 and 0.1,a=0.2;b=0.1;e=0.00001,(a-(a+b)/2)/sqrt(((a-b)/2)**2+e),0.9980059800697485,scaled value,1e-9,B-batch-norm,Only the epsilon keeps it below 1.
+DR-P3-034,"Layer norm of 9 in the example 1, 5, 9",a=1;b=5;c=9;e=0.00001,(c-(a+b+c)/3)/sqrt(((a-(a+b+c)/3)**2+(b-(a+b+c)/3)**2+(c-(a+b+c)/3)**2)/3+e),1.2247442972928344,scaled value,1e-9,B-layer-norm,"The same as for 2, 4, 6 up to epsilon."
+DR-P3-035,"Running mean after three batches of mean 5, from 0, rate 0.1",v=5;m=0.1;t=3,v*(1-(1-m)**t),1.3549999999999995,mean,1e-9,B-batch-norm,Far from 5 early on.
+DR-P3-036,"Standard error of a mean of 100,000 thinned outputs",s=0.8045;n=100000,s/sqrt(n),0.002544052377605461,output units,1e-9,B-dropout,Spread taken from the class.
+DR-P3-037,Scale of a kept unit with p = 0.5,p=0.5,1/(1-p),2,times,1e-12,B-dropout,Inverted dropout.
+DR-P3-038,Thinned networks of a layer of 8 units,n=8,2**n,256,networks,0,B-dropout,One per mask.
+DR-P3-039,Units kept on average of 8 with p = 0.5,n=8;p=0.5,n*(1-p),4,units,1e-12,B-dropout,Half the layer on each pass.
+DR-P3-040,"Product features up to degree 2 of 2 inputs, with the 1",d=2,(d+1)*(d+2)/2,6,features,0,B-kernel-trick,"1, two inputs, two squares, one cross product."
+DR-P3-041,The same count for 1000 inputs,d=1000,(d+1)*(d+2)/2,501501,features,0,B-kernel-trick,Grows with the square of the inputs.
+DR-P3-042,Operations for one kernel value with 1000 inputs,d=1000,d+2,1002,operations,0,B-kernel-trick,"A dot product, one add, one square."
+DR-P3-043,"Kernel table entries for 100,000 rows",n=100000,n**2,10000000000,entries,0,B-kernel-trick,The kernel pays per pair of rows.

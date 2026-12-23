@@ -1,4 +1,4 @@
-<!-- V4 · 2026-12-23 14:25 CST -->
+<!-- V5 · 2026-12-23 14:26 CST -->
 # V11: a second reader for the axiom-story facts F896 to F922 and the 14 Story lines
 
 An independent read: each source page in `data/sources.csv` was opened through the fetch tool and the claim compared with it, part by part; a second, narrower question settled F907, Q05 and M03. Paraphrase only; no Fact row and no Story was changed. Rows are in the card's order. The rows were read as they stand on `atlas-2-0` today, after the lead narrowed F907, F915 and F921 at 05:04 on 2026-12-23.
@@ -29,7 +29,27 @@ An independent read: each source page in `data/sources.csv` was opened through t
 | F917 | ok | nothing | Pager escalation, quotas and throttling against peer teams, and a service registry are all in Yegge's list of what Amazon learned after the change; the list has more items, which the claim's 'such as' covers. |
 | F918 | ok | nothing | At 12:47 AM PDT on 21 April a change meant to add capacity to the primary network in one US East zone sent traffic wrongly onto the lower-capacity redundant network; many EBS nodes lost both networks and were cut off from their peers. |
 | F919 | ok | nothing | The control plane takes user requests, passes them to the clusters and elects each volume's primary; there is one per Region, spread across zones, while each cluster sits in one zone; long time-outs on Create Volume calls filled the regional thread pool and API calls failed in other zones. |
+| F920 | ok | nothing | The summary lists better time-out handling against thread exhaustion, a zone-aware control plane that can shed load, and more control plane work moved into per-cluster services in the same zone. |
+| F921 | ok | nothing | Jeff Barr, 1 December 2020: a write was durable but briefly not visible to every GET or LIST; this was very challenging for big data and data lakes that need the latest data at once; EMR built EMRFS Consistent View and Hadoop developers built S3Guard. |
+| F922 | ok | nothing | GET, PUT and LIST and the operations that change tags, ACLs or metadata are now strongly consistent for new and existing objects in all Regions, at no extra charge and no performance cost; Dropbox moved a 34 PB analytics data lake from on-premises Hadoop to S3. |
 
-counts: ok 24, weak 0, wrong 0, unread 0
+counts: ok 27, weak 0, wrong 0, unread 0
 
-Checkpoint: rows F920 to F922 and the Story table follow in the next push.
+| axiom | verdict | what differs |
+|---|---|---|
+| Q01 | ok | nothing; the 57 km is the report's estimate after the loss, and the Story says estimated. |
+| Q02 | ok | nothing; 1996 is the essay's first version, which the page says was revised later. |
+| Q04 | ok | nothing. |
+| Q05 | ok | nothing; German is the page's own setting (a group in Germany), and the label folklore fits the single secondhand account. |
+| Q06 | ok | nothing; both halves match their two sources (300 hours for 100 disks; at least two orders of magnitude). |
+| D07 | ok | nothing; rests on F488 (bl-13), read again here: at most one instance running, no reply perhaps from a timeout, a blind retry could make a duplicate, checking first is much work for a rare case and still uncertain. |
+| M01 | ok | nothing. |
+| M02 | ok | nothing; 'a year' matches the post's one-year definition of durability. |
+| M03 | ok | nothing; the paper describes the split service by service and never names one general rule, as the Story says. |
+| M04 | ok | nothing; the single key is in Hammond's quotation, as the Story says. |
+| M05 | ok | nothing; the Story keeps Yegge's from-memory framing, and folklore fits. |
+| M06 | ok | nothing; rests on F504 (src-s3-launch-2006), read again here: 14 March 2006, a web service interface for developers, priced per gigabyte stored per month and per gigabyte transferred, no minimum fee, the same storage Amazon runs its own websites on. |
+| M07 | ok | nothing. |
+| M08 | ok | nothing. |
+
+stories: ok 14, weak 0, wrong 0, unread 0

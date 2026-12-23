@@ -1,4 +1,4 @@
-<!-- V30 · 2026-12-23 15:31 CST -->
+<!-- V31 · 2026-12-23 15:31 CST -->
 # ORDERS: the board of the Gen AI track
 
 Only the integrator (seat INT) changes this file. A0 (the skeleton) makes it. A seat is free when its status is `open`, every key in its needs is `done`, and it has no branch `duet-genai-<KEY>-*` on GitHub. The table is in order of priority: the Director starts free seats from the top.
@@ -72,7 +72,7 @@ RELEASE: 0
 | R8a | block referees of lane 8a | L8a | `referee/Bk*.java` `referee/INDEX-blocks.csv` `text/8-B-*.md` | open |
 | R8b | block referees of lane 8b | L8b | `referee/Bk*.java` `referee/INDEX-blocks.csv` `text/8-B-*.md` | open |
 | P8 | problems of layer 8: Judge and guard | L8a L8b | `data/problems.csv` `data/drills.csv` `data/designs.csv` `data/placements.csv` `data/walk-rounds/P8-*` `text/problem-*.md` `text/design-*.md` | open |
-| L9a | blocks of layer 9: Other modalities (lane 9a) | X1 X2 X3 L1a L2a L2b | `text/9-*.md` `code/atlas/*.java` `data/walk-rounds/L9a-*` `data/blocks.csv` `data/placements.csv` `data/drills.csv` | open |
+| L9a | blocks of layer 9: Other modalities (lane 9a) | X1 X2 X3 L1a L2a L2b | `text/9-*.md` `code/atlas/*.java` `data/walk-rounds/L9a-*` `data/blocks.csv` `data/placements.csv` `data/drills.csv` | done |
 | L9b | blocks of layer 9: Other modalities (lane 9b) | X1 X2 X3 L2a L2b L6a L9a | `text/9-*.md` `code/atlas/*.java` `data/walk-rounds/L9b-*` `data/blocks.csv` `data/placements.csv` `data/drills.csv` | open |
 | R9a | block referees of lane 9a | L9a | `referee/Bk*.java` `referee/INDEX-blocks.csv` `text/9-B-*.md` | open |
 | R9b | block referees of lane 9b | L9b | `referee/Bk*.java` `referee/INDEX-blocks.csv` `text/9-B-*.md` | open |

@@ -1,4 +1,4 @@
-<!-- V29 · 2026-12-23 16:02 CST -->
+<!-- V35 · 2026-12-23 16:10 CST -->
 # ORDERS: the board of the Gen AI track
 
 Only the integrator (seat INT) changes this file. A0 (the skeleton) makes it. A seat is free when its status is `open`, every key in its needs is `done`, and it has no branch `duet-genai-<KEY>-*` on GitHub. The table is in order of priority: the Director starts free seats from the top.
@@ -42,11 +42,11 @@ RELEASE: 1
 | V5 | second reader of Facts | S1 S2 | `duet/verify/V5-*` | done |
 | V6 | second reader of story lines | S1 S2 | `duet/verify/V6-*` | done |
 | RD1 | newcomer reader, layers 1 to 3 | L1a L1b L2a L2b L3a L3b | `duet/verify/RD1-*` | done |
-| A1 | number audit, layers 1 to 3 | R1a R1b R2a R2b R3a R3b | `duet/verify/A1-*` | open |
+| A1 | number audit, layers 1 to 3 | R1a R1b R2a R2b R3a R3b | `duet/verify/A1-*` | done |
 | L4a | blocks of layer 4: Shape it (lane 4a) | X1 X2 X3 L1a L1b L3a | `text/4-*.md` `code/atlas/*.java` `data/walk-rounds/L4a-*` `data/blocks.csv` `data/placements.csv` `data/drills.csv` | done |
 | L4b | blocks of layer 4: Shape it (lane 4b) | X1 X2 X3 L1b L4a | `text/4-*.md` `code/atlas/*.java` `data/walk-rounds/L4b-*` `data/blocks.csv` `data/placements.csv` `data/drills.csv` | done |
 | R4a | block referees of lane 4a | L4a | `referee/Bk*.java` `referee/INDEX-blocks.csv` `text/4-B-*.md` | done |
-| R4b | block referees of lane 4b | L4b | `referee/Bk*.java` `referee/INDEX-blocks.csv` `text/4-B-*.md` | open |
+| R4b | block referees of lane 4b | L4b | `referee/Bk*.java` `referee/INDEX-blocks.csv` `text/4-B-*.md` | running |
 | P4 | problems of layer 4: Shape it | L4a L4b | `data/problems.csv` `data/drills.csv` `data/designs.csv` `data/placements.csv` `data/walk-rounds/P4-*` `text/problem-*.md` `text/design-*.md` | open |
 | L5a | blocks of layer 5: Serve it (lane 5a) | X1 X2 X3 L1b L2a L2b | `text/5-*.md` `code/atlas/*.java` `data/walk-rounds/L5a-*` `data/blocks.csv` `data/placements.csv` `data/drills.csv` | done |
 | L5b | blocks of layer 5: Serve it (lane 5b) | X1 X2 X3 L5a | `text/5-*.md` `code/atlas/*.java` `data/walk-rounds/L5b-*` `data/blocks.csv` `data/placements.csv` `data/drills.csv` | done |
@@ -63,20 +63,20 @@ RELEASE: 1
 | RD2 | newcomer reader, layers 4 to 6 | L4a L4b L5a L5b L6a L6b | `duet/verify/RD2-*` | open |
 | A2 | number audit, layers 4 to 6 | R4a R4b R5a R5b R6a R6b | `duet/verify/A2-*` | open |
 | L7a | blocks of layer 7: Act (lane 7a) | X1 X2 X3 L4a L5a L5b | `text/7-*.md` `code/atlas/*.java` `data/walk-rounds/L7a-*` `data/blocks.csv` `data/placements.csv` `data/drills.csv` | done |
-| L7b | blocks of layer 7: Act (lane 7b) | X1 X2 X3 L4a L6b L7a | `text/7-*.md` `code/atlas/*.java` `data/walk-rounds/L7b-*` `data/blocks.csv` `data/placements.csv` `data/drills.csv` | open |
+| L7b | blocks of layer 7: Act (lane 7b) | X1 X2 X3 L4a L6b L7a | `text/7-*.md` `code/atlas/*.java` `data/walk-rounds/L7b-*` `data/blocks.csv` `data/placements.csv` `data/drills.csv` | done |
 | R7a | block referees of lane 7a | L7a | `referee/Bk*.java` `referee/INDEX-blocks.csv` `text/7-B-*.md` | open |
 | R7b | block referees of lane 7b | L7b | `referee/Bk*.java` `referee/INDEX-blocks.csv` `text/7-B-*.md` | open |
 | P7 | problems of layer 7: Act | L7a L7b | `data/problems.csv` `data/drills.csv` `data/designs.csv` `data/placements.csv` `data/walk-rounds/P7-*` `text/problem-*.md` `text/design-*.md` | open |
 | L8a | blocks of layer 8: Judge and guard (lane 8a) | X1 X2 X3 L3a L4a L7a | `text/8-*.md` `code/atlas/*.java` `data/walk-rounds/L8a-*` `data/blocks.csv` `data/placements.csv` `data/drills.csv` | done |
-| L8b | blocks of layer 8: Judge and guard (lane 8b) | X1 X2 X3 L1b L3a L3b L6b L7a L8a | `text/8-*.md` `code/atlas/*.java` `data/walk-rounds/L8b-*` `data/blocks.csv` `data/placements.csv` `data/drills.csv` | open |
+| L8b | blocks of layer 8: Judge and guard (lane 8b) | X1 X2 X3 L1b L3a L3b L6b L7a L8a | `text/8-*.md` `code/atlas/*.java` `data/walk-rounds/L8b-*` `data/blocks.csv` `data/placements.csv` `data/drills.csv` | done |
 | R8a | block referees of lane 8a | L8a | `referee/Bk*.java` `referee/INDEX-blocks.csv` `text/8-B-*.md` | open |
 | R8b | block referees of lane 8b | L8b | `referee/Bk*.java` `referee/INDEX-blocks.csv` `text/8-B-*.md` | open |
 | P8 | problems of layer 8: Judge and guard | L8a L8b | `data/problems.csv` `data/drills.csv` `data/designs.csv` `data/placements.csv` `data/walk-rounds/P8-*` `text/problem-*.md` `text/design-*.md` | open |
 | L9a | blocks of layer 9: Other modalities (lane 9a) | X1 X2 X3 L1a L2a L2b | `text/9-*.md` `code/atlas/*.java` `data/walk-rounds/L9a-*` `data/blocks.csv` `data/placements.csv` `data/drills.csv` | done |
 | L9b | blocks of layer 9: Other modalities (lane 9b) | X1 X2 X3 L2a L2b L6a L9a | `text/9-*.md` `code/atlas/*.java` `data/walk-rounds/L9b-*` `data/blocks.csv` `data/placements.csv` `data/drills.csv` | done |
 | R9a | block referees of lane 9a | L9a | `referee/Bk*.java` `referee/INDEX-blocks.csv` `text/9-B-*.md` | done |
-| R9b | block referees of lane 9b | L9b | `referee/Bk*.java` `referee/INDEX-blocks.csv` `text/9-B-*.md` | running |
-| P9 | problems of layer 9: Other modalities | L9a L9b | `data/problems.csv` `data/drills.csv` `data/designs.csv` `data/placements.csv` `data/walk-rounds/P9-*` `text/problem-*.md` `text/design-*.md` | open |
+| R9b | block referees of lane 9b | L9b | `referee/Bk*.java` `referee/INDEX-blocks.csv` `text/9-B-*.md` | done |
+| P9 | problems of layer 9: Other modalities | L9a L9b | `data/problems.csv` `data/drills.csv` `data/designs.csv` `data/placements.csv` `data/walk-rounds/P9-*` `text/problem-*.md` `text/design-*.md` | done |
 | L10 | blocks of layer 10: Designs (lane 10) | X1 X2 X3 L4a L4b L5a L5b L6a L6b L8a L8b | `text/10-*.md` `code/atlas/*.java` `data/walk-rounds/L10-*` `data/blocks.csv` `data/placements.csv` `data/drills.csv` | open |
 | R10 | block referees of lane 10 | L10 | `referee/Bk*.java` `referee/INDEX-blocks.csv` `text/10-B-*.md` | open |
 | P10 | problems of layer 10: Designs | L10 | `data/problems.csv` `data/drills.csv` `data/designs.csv` `data/placements.csv` `data/walk-rounds/P10-*` `text/problem-*.md` `text/design-*.md` | open |

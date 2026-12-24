@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-23 14:59 CST -->
+<!-- V3 · 2026-12-23 16:03 CST -->
 # B-context-window · The window of tokens a model sees
 
 Layer 1 · level 4 · keep or derive: KEEP
@@ -29,7 +29,7 @@ A text can be as long as you like, but the memory and work of a model grow with 
 
 ## In numbers
 
-The training line of B-byte-pair-merges encodes to 8 ids. With W = 4 the model sees `[114, 259, 115, 116]`, and 8 − 4 = 4 ids are dropped (drill DR-L1a-008).
+The training line of B-byte-pair-merges encodes to 8 ids. With W = 4 the model sees `[114, 259, 115, 116]`, and 8 − 4 = 4 ids are dropped (drill DR-L1a-008). The four kept are `r`, ` lowe`, `s` and `t`.
 
 ## In code
 

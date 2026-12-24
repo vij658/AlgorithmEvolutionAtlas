@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:35 CST -->
+<!-- V2 · 2026-12-23 16:00 CST -->
 # B-text-conditioning · Steering generation with words
 
 Layer 9 · level 5 · keep or derive: DERIVE
@@ -75,4 +75,4 @@ public class TextConditioning {
 
 ## Referee
 
-none: cited
+`BkTextConditioning`: the reading step and a whole generation written again; attend, the loss and the pictures agree; a zero W_v gives back x and makes the words ignored; two texts give different guesses and pictures; word order alone changes nothing; one generation of 50 steps over 4096 cells and 20 words forms 4096000 scores, counted.

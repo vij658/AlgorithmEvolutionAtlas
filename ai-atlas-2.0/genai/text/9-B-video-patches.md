@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-23 15:36 CST -->
+<!-- V2 · 2026-12-23 16:01 CST -->
 # B-video-patches · Video as patches in space and time
 
 Layer 9 · level 10 · keep or derive: DERIVE
@@ -97,4 +97,4 @@ public class VideoPatches {
 
 ## Referee
 
-none: cited
+`BkVideoPatches`: the cut written number by number from its index formula and the guess written again; every number lands in place and join gives it back; bad frame counts and sides are refused; the guess agrees with and without blocks; the first frame sees the last; 2048 boxes, 4194304 pairs, 540672 factored.

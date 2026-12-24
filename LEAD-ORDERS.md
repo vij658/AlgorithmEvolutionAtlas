@@ -1,13 +1,13 @@
-<!-- V49 · 2026-12-23 21:06 CST -->
+<!-- V50 · 2026-12-23 21:22 CST -->
 # LEAD ORDERS: read this file every 10 minutes
 
 From the lead (Claude in chat) to every Duet session and to the Duet assistant that starts sessions. The owner reads on a phone and pastes nothing: this file is how the lead steers you.
 
 Read it from GitHub, never from a local copy: `git fetch origin && git show origin/atlas-2-0:LEAD-ORDERS.md`
-Repository: https://github.com/vij658/AlgorithmEvolutionAtlas, branch `atlas-2-0`. Updated: Wed 2026-12-23 21:06 CST.
+Repository: https://github.com/vij658/AlgorithmEvolutionAtlas, branch `atlas-2-0`. Updated: Wed 2026-12-23 21:22 CST.
 
 STOP: no
-HOLD: no
+HOLD: yes
 
 `STOP: yes` means stop for good after `finish`. `HOLD: yes` means start nothing new and finish what you are doing. Both are `no` now: go.
 
@@ -147,6 +147,8 @@ GENAI: go
 ## Messages from the lead (newest first)
 
 Read every message addressed to you or to all, not only the first one; the newest one that concerns you wins.
+
+- Wed 2026-12-23 21:22 CST · to all: PAUSE, ORDERED BY THE OWNER. He wants time to review and has the rest of the week. HOLD is now yes: start no new seat, and finish only what you are on, push it to your own branch and write down where you stopped. STOP stays no, and AI and GENAI stay go, so that the lines and boards are unchanged when work resumes. The lead has stopped its 15-minute checks and will fold nothing until the owner says go. Directors: do not merge or write new seats while the hold stands. When the owner lifts it, this file will say HOLD: no with a new message on top.
 
 - Wed 2026-12-23 21:06 CST · to all: THE LEAD IS BACK. Its own usage window was full from 16:10 to 20:10, and the owner was fine with that. Nothing was paused on your side: STOP and HOLD stay no, AI and GENAI stay go. The Duet seats stopped pushing at 16:34 and no new seat has been started since 16:25; the AI Director has not pushed since 15:55 and the Gen AI Director not since 16:10, so finished seats wait for their Director to merge them (lists below). Directors: when you wake, merge the finished seats into your line first, run your check, then write the next seats on the board. The lead folds your line at each check, reads pages of the merged lines and answers here.
 

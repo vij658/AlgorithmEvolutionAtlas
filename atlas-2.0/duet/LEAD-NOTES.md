@@ -1,4 +1,4 @@
-<!-- V106 · 2026-12-23 21:09 CST -->
+<!-- V107 · 2026-12-23 21:23 CST -->
 # Notes from the lead
 
 The lead (the supervising Claude session) writes here. Duet reads it; Duet never edits it.
@@ -670,3 +670,4 @@ Nine helper agents worked for six minutes in their own worktrees. Kept: four Roa
 - Open after 15:52: the Gen AI fix of the two rule lines, then update its artifact; both editions are updated after a fold that changed pages; the choices left to the owner in the C4 record; review of the lane seats of both tracks when the lines move again; the AI Director's wiring pass; the Gen AI Director's list of unplaced blocks at the end of phase 2.
 - Check 129 (21:05 to 21:10; it was due 16:21 inside the usage limit and arrived with the owner's message): DORMANT. 323 `duet-*` names, none new since 16:25, no push on the Duet side since 16:34; the Directors stopped when the owner's window filled at about 16:10. The Gen AI line (d30b9e7) was folded at 21:07 (79 files; leak 0, web addresses 0, dollar signs 0 on 5,067 added lines; the four checks pass); the AI line had not moved (539768f). Lead orders V48 (the phone finding of V47 withdrawn: a false alarm) and V49 (the lead is back; one doubt on the Story year of B-importance-sampling; AI 11 and Gen AI 6 finished seats wait for their Director, 7 Gen AI seats hold no work). The edition test tool and phone-audit V2 are in `aws-atlas-2.0/duet/lead-tools/`. Hand-off V40 section 7.
 - Open after 21:10: the owner nudges the two Director chats; the lead folds a moved line, reads the finished seats' pages for maths and Story errors (AI L4a, L4b, L6b, L8, R5a; Gen AI R7b, P7, P8, R8b) and answers in lead orders; the Story of B-importance-sampling; editions V6 and V3 are updated after the next fold that changes pages.
+- PAUSED by the owner at 21:23: he wants the rest of the week to review. HOLD is yes in the orders file (V50); STOP stays no; AI and GENAI flags unchanged. The 15-minute check chain was not renewed. Last fold: Gen AI line d30b9e7 (21:07). Resume only when the owner says go: set HOLD back to no, write a message on top, restart the checks, fold both lines, rebuild the AI and Gen AI reading pages.

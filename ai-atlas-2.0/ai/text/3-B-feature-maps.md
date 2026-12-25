@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-23 15:52 CST -->
+<!-- V3 · 2026-12-24 20:28 CST -->
 # B-feature-maps · New features let a line bend
 
 Layer 3 · level 7 · keep or derive: DERIVE
@@ -153,4 +153,4 @@ PyTorch: `torch.stack` of powers and products as new input columns.
 
 ## Referee
 
-none: cited
+`BkFeatureMaps`: own list of every product, least squares in exact fractions.

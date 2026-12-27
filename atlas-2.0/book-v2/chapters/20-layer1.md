@@ -1,23 +1,25 @@
-<!-- V9 · 2026-12-26 20:03 CST -->
+<!-- V22 · 2026-12-26 20:24 CST -->
 @@part layer1 "Layer 1: the building blocks" tan
 
 The axioms are the smallest true ideas. A **block** is the next size up: a habit, made only of axioms and of earlier blocks, that turns up again and again. You have already used the first few of them, by hand and without a name, in the fourteen problems of the last part. Here each block gets a name, a picture, code you can paste, and the reasons it works.
 
 **An order that never looks forward.** A block may use the axioms and the blocks before it, and nothing else. The line under each title says exactly which. So a card is never a puzzle that needs a later card to solve.
 
-| # | Block | Made from | Used again in |
-|---|---|---|---|
-| 1 | Accumulator | variable, repeat, add, compare | Problems 16, 19 |
-| 2 | Even or odd | divide with remainder, base two, bitwise operations | Problem 19 |
-| 3 | Divisibility | divide with remainder, even or odd | Problem 15 |
-| 4 | How many fit, and round up | divide with remainder, add, subtract | Problem 8's cousins |
-| 5 | Digit extraction | positional notation, divide, repeat | Problem 17 |
-| 6 | Assemble from digits | positional notation, multiply, add | Problem 17 |
-| 7 | Carry | add, divide, positional notation | Problem 18 |
-| 8 | Lowest set bit trick | bitwise operations, subtract | Problems 15, 16 |
-| 9 | Power of two check | lowest set bit trick | Problem 15 |
-| 10 | Binary doubling | add, base two, repeat | Problem 19 |
-| 11 | Guess and refine | repeat, compare, stop early | Problem 20 |
+| # | Block | Made from | Met by hand in | Comes back in |
+|--:|---|---|---|---|
+| 1 | Accumulator | variable, repeat, add, compare | Problems 6, 11 | Problems 16, 19 |
+| 2 | Even or odd | divide with remainder, base two, bitwise operations | Problem 3 | Problem 19, Blocks 3 and 10 |
+| 3 | Divisibility | divide with remainder, compare, even or odd | Problems 3, 6 | Problem 15 |
+| 4 | How many fit, and round up | divide with remainder, add, subtract, compare, divisibility | Problems 8, 9 | the problems on grouping |
+| 5 | Digit extraction | positional notation, divide with remainder, repeat, accumulator | Problems 11, 13 | Problem 17, Block 7 |
+| 6 | Assemble from digits | positional notation, multiply, add, repeat, digit extraction | Problems 12, 13 | Problem 17 |
+| 7 | Carry | add, divide with remainder, positional notation, digit extraction | none yet | Problem 18 |
+| 8 | Lowest set bit trick | bitwise operations, subtract, base two, fixed-width integer | Problem 14 | Problems 15, 16, Block 9 |
+| 9 | Power of two check | lowest set bit trick, compare, Boolean logic, positional notation | Problem 10 (for 3) | Problem 15 |
+| 10 | Binary doubling | add, base two, positional notation, repeat, even or odd | Axiom 4, Problem 14 | Problem 19 |
+| 11 | Guess and refine | repeat, compare, stop early, divide with remainder, fixed-width integer | none yet | Problem 20 |
+
+Problems 15 to 20, where the blocks come back, are the next piece of the book and are not in this edition.
 
 **How a block card is laid out.**
 
@@ -27,7 +29,7 @@ The axioms are the smallest true ideas. A **block** is the next size up: a habit
 - **Breaks when** shows a concrete failure and its real output.
 - **Keep in your head, derive the rest** is the tan box at the end. It answers one question: of everything on this card, what is worth remembering, and what can you always work out again?
 
-**What this edition covers, honestly.** The Atlas registry lists 49 blocks at this level. This edition writes the **11** that the twenty problems need, in full. The other 38 are real blocks, listed in one short table at the end of this part, but they have no card of their own yet.
+**What this edition covers, honestly.** The Atlas registry lists 49 blocks at this level. The eleven cards of this part cover twelve of them (Block 4 holds two). The other **37** are real blocks, listed in a few short tables at the end of this part, but they have no card of their own yet. The twenty problems of this book need only the eleven.
 
 @@block 1 accumulator "Accumulator" I-L0025 "A loop that keeps one small thing in its pocket from round to round." needs=ax:variable,ax:repeat,ax:add,ax:compare
 
@@ -195,7 +197,7 @@ print("python:", total)
 :::
 
 ::: later
-**You have met this block already.** Problem 6 collected a list of words round by round, Problem 11 counted fives, and Problem 13 added up digits. **Block 5** uses it to add digits, **Problem 16** counts bits with it, and **Problem 19** multiplies as it goes. Whenever a problem says "how many", "how much in total" or "the best", look for an accumulator.
+**You have met this block already.** Problem 6 collected a list of words round by round, Problem 11 counted fives, and Problem 13 added up digits. **Block 5** uses it to add digits, **Problem 16** (next edition) counts bits with it, and **Problem 19** (next edition) multiplies as it goes. Whenever a problem says "how many", "how much in total" or "the best", look for an accumulator.
 :::
 
 ```java ex=b01z hidden
@@ -402,7 +404,7 @@ print(",  -4 & 1 =", -4 & 1)
 :::
 
 ::: later
-**Block 3** widens the question from "divides by 2" to "divides by d". **Problem 19** asks "is this bit of the exponent a 1?", which is exactly this block.
+**Block 3** widens the question from "divides by 2" to "divides by d". **Problem 19** (next edition) asks "is this bit of the exponent a 1?", which is exactly this block.
 :::
 
 ```java ex=b02z hidden
@@ -910,7 +912,7 @@ print("abs(-2147483648)     =", abs(-2147483648))
 :::
 
 ::: later
-**Problem 13** was this block in any base. **Block 6** runs it backwards: it *builds* a number from digits. **Problem 17** (*Reverse Integer*) uses both at once, taking digits off one end and putting them on the other.
+**Problem 13** was this block in any base. **Block 6** runs it backwards: it *builds* a number from digits. **Problem 17** (*Reverse Integer*, next edition) uses both at once, taking digits off one end and putting them on the other.
 :::
 
 ```java ex=b05z hidden
@@ -1098,7 +1100,7 @@ print("2147483648 assembled in an int:", assemble(big, 0))
 :::
 
 ::: later
-**Problem 12** (*Excel Sheet Column Number*) was this block in base 26, with letters for digits. **Problem 17** (*Reverse Integer*) peels digits off one number with Block 5 and builds the reversed number with this line, and has to stop it *before* the box overflows.
+**Problem 12** (*Excel Sheet Column Number*) was this block in base 26, with letters for digits. **Problem 17** (*Reverse Integer*, next edition) peels digits off one number with Block 5 and builds the reversed number with this line, and has to stop it *before* the box overflows.
 :::
 
 ```java ex=b06z hidden
@@ -1332,7 +1334,7 @@ print("999 + 1 without it (slip):  " + show(no_spare))
 :::
 
 ::: later
-**Problem 18** (*Sum of Two Integers*) adds two numbers *without using `+`*. It does exactly the base-two column rule above, on all the columns at once: XOR gives every digit, AND moved one place left gives every carry, and the two are combined again until no carry is left.
+**Problem 18** (*Sum of Two Integers*, next edition) adds two numbers *without using `+`*. It does exactly the base-two column rule above, on all the columns at once: XOR gives every digit, AND moved one place left gives every carry, and the two are combined again until no carry is left.
 :::
 
 ```java ex=b07z hidden
@@ -1413,3 +1415,1136 @@ ok = ok and show(add_digits([9, 9, 9], [1], 10, False)) == "1000"
 ok = ok and show(add_digits([1, 1, 0, 1], [0, 1, 1], 2, False)) == "10001"
 print("OK" if ok else "FAILED")
 ```
+
+@@block 8 lowbit "Lowest set bit trick" I-A0816 "Two one-liners: n & (n - 1) switches off the lowest 1 bit, and n & -n keeps only that bit." needs=ax:bitwise,ax:subtract,ax:basetwo,ax:fixedwidth
+
+**What it is.** In base two (Axiom 9) a bit that is 1 is called *set*. The *lowest set bit* of a number is its right-most 1. Two one-line tricks work on it. Both use only subtraction (Axiom 2) and AND (Axiom 18):
+
+- `n & (n - 1)` is n with its lowest 1 **switched off**.
+- `n & -n` is **only** that lowest 1: every other bit is 0.
+
+Take 12, which is 1100 in base two. Its lowest 1 sits in the place worth 4. Then 12 − 1 = 11 = 1011, and 12 AND 11 is 1000 = 8: the 4 is gone. In a box of 8 bits, −12 is the pattern 11110100 (which is 244 when read without a sign), and 12 AND −12 is 00000100 = 4: only the 4 is left.
+
+@@fig bitop 12 11 and 4 | 12 & 11. The two patterns differ in the lowest 1 of 12 and in every place to its right, so the AND keeps only the places above it. The answer is 8.
+
+@@fig bitop 12 244 and 8 | 12 & −12, where −12 is written as the 8-bit pattern 244. The two patterns are both 1 only in the lowest 1 of 12, so only that place survives. The answer is 4.
+
+In symbols: if the lowest 1 of n is in place p, then n & (n − 1) = n − 2<sup>p</sup> and n & −n = 2<sup>p</sup>. For n = 12 the place is p = 2, so 12 − 4 = 8 and 2<sup>2</sup> = 4.
+
+**The code.** The two tricks are one line each. The helper `bits8` shows the low 8 bits of a number with zeros in front, so that the patterns in the table line up. It is the same `& 255` idea as in Block 2.
+
+::: newpy
+`format(x, "08b")` writes `x` in base two, padded with zeros on the left to 8 places. The `& 255` keeps only the low 8 bits, so a negative number shows the pattern of its box. Java has no padding switch for `Integer.toBinaryString`, so the Java version adds zeros in a small loop.
+:::
+
+```java ex=b08a
+//@borrow bits8
+
+static int clearLowest(int n) {
+    return n & (n - 1);                         // switch off the lowest 1
+}
+
+static int keepLowest(int n) {
+    return n & -n;                              // keep only the lowest 1
+}
+
+static void show(int n, int other, int result) {
+    System.out.print(String.format("%4d  %s  %s", n, bits8(n), bits8(other)));
+    System.out.println(String.format("  %s  %5d", bits8(result), result));
+}
+
+public static void main(String[] args) {
+    int[] tests = {12, 40, 44, 7, 8, 1, 0};
+    System.out.println("   n    n bits     n - 1   cleared  value");
+    for (int n : tests) {
+        show(n, n - 1, clearLowest(n));
+    }
+    System.out.println("   n    n bits        -n      kept  value");
+    for (int n : tests) {
+        show(n, -n, keepLowest(n));
+    }
+}
+```
+```python ex=b08a
+#@borrow bits8
+
+def clear_lowest(n):
+    return n & (n - 1)                          # switch off the lowest 1
+
+def keep_lowest(n):
+    return n & -n                               # keep only the lowest 1
+
+def show(n, other, result):
+    print(f"{n:4d}  {bits8(n)}  {bits8(other)}", end="")
+    print(f"  {bits8(result)}  {result:5d}")
+
+tests = [12, 40, 44, 7, 8, 1, 0]
+print("   n    n bits     n - 1   cleared  value")
+for n in tests:
+    show(n, n - 1, clear_lowest(n))
+print("   n    n bits        -n      kept  value")
+for n in tests:
+    show(n, -n, keep_lowest(n))
+```
+
+**Watch it run.** In the first table, read each row across: the number, the number minus one, and what is left after the AND. For 12 (00001100) the number minus one is 00001011 and the AND is 00001000, which is 8. For 44 (00101100) the lowest 1 is the one worth 4, and clearing it leaves 00101000 = 40. For 8 there is a single 1, so clearing it leaves 0. For 0 there is nothing to switch off, so 0 stays 0 (and 0 − 1 is −1, the pattern of all ones). In the second table, 12 gives 4, 40 gives 8, 44 gives 4, and 7 (00000111) gives 1, because its lowest 1 is the last place. A number such as 8 that has only one 1 gives itself back.
+
+::: logic
+**Derive it: subtracting 1 borrows through the zeros.** Write n as a top part P, then its lowest 1, then a run of zeros: n = P 1 0…0. Take 1 away. As in base ten, where 1000 − 1 = 999 (the borrow runs through every zero and turns each into a 9), in base two the borrow turns each zero into a 1 and turns the lowest 1 itself into a 0. So n − 1 = P 0 1…1, and the top part P is not touched. Now AND the two. Above the lowest 1 the bits are the same, so they stay. From the lowest 1 downwards the bits are opposites, so every place gives 0. The result is P 0 0…0: n with its lowest 1 switched off.
+
+For the second trick, use −n = ~n + 1: flip every bit, then add 1 (from Problem 14, where ~n = −1 − n). Flipping n gives ~P 0 1…1. Adding 1 makes the carry run through that run of ones (Block 7) and gives ~P 1 0…0. So −n has the *opposite* bits above the lowest 1 and the *same* bits from the lowest 1 downwards. AND them: above, opposites give 0; at the lowest 1 both are 1; below, both are 0. Only the lowest 1 is left.
+
+In symbols: write n = P × 2<sup>p+1</sup> + 2<sup>p</sup>. Then n − 1 = P × 2<sup>p+1</sup> + (2<sup>p</sup> − 1), and the AND of the two is P × 2<sup>p+1</sup> = n − 2<sup>p</sup>.
+:::
+
+::: peek
+**One round for each 1.** Because `n & (n - 1)` removes exactly one 1, repeating it until the number is 0 takes as many rounds as the number has ones. This is one way to count the ones of a number (Problem 16, in the next edition, does it):
+:::
+
+```java ex=b08b
+//@borrow bits8
+
+public static void main(String[] args) {
+    int n = 44;                                 // 101100 in base two
+    int rounds = 0;
+    while (n != 0) {
+        System.out.println("n is " + bits8(n) + " (" + n + ")");
+        n = n & (n - 1);                        // switch off the lowest 1
+        rounds = rounds + 1;
+    }
+    System.out.print("n is " + bits8(n) + " (" + n + ")");
+    System.out.println(", after " + rounds + " rounds");
+}
+```
+```python ex=b08b
+#@borrow bits8
+
+n = 44                                          # 101100 in base two
+rounds = 0
+while n != 0:
+    print("n is", bits8(n), "(" + str(n) + ")")
+    n = n & (n - 1)                             # switch off the lowest 1
+    rounds = rounds + 1
+print("n is", bits8(n), "(" + str(n) + "), after", rounds, "rounds")
+```
+
+44 has three ones, and the loop ran three rounds: 44, then 40, then 32, then 0.
+
+::: breaks
+**Breaks when the number is the smallest `int`.** In a Java box of 32 bits, −2,147,483,648 is a 1 in the very top place and 31 zeros. That 1 is its only 1, so clearing it leaves 0, and keeping it gives the number itself, which reads as negative because the top place of a signed box is worth −2<sup>31</sup>. Python's numbers have no top place: the same value has endless 1s on its left, so there are more ones above the lowest one and the answers differ.
+:::
+
+```java ex=b08c diff
+int n = Integer.MIN_VALUE;                      // -2147483648
+System.out.println("n                = " + n);
+System.out.println("n & (n - 1)      = " + (n & (n - 1)));
+System.out.println("n & -n           = " + (n & -n));
+```
+```python ex=b08c diff
+n = -2147483648                                 # the smallest Java int
+print("n                =", n)
+print("n & (n - 1)      =", n & (n - 1))
+print("n & -n           =", n & -n)
+```
+
+**What it costs.** One subtraction and one AND: two steps, whatever the number is (Axiom 27). Finding the lowest 1 by testing the places one by one from the right takes up to 32 rounds. In symbols: T(n) = 2, which does not grow with n.
+
+::: keep
+**Keep:** `n & (n - 1)` switches off the lowest 1, and `n & -n` keeps only the lowest 1. **Derive:** both, from "subtracting 1 turns the lowest 1 into 0 and the zeros under it into 1s", and from −n = ~n + 1. **Watch:** `n & -n` gives the *worth* of the lowest 1 (4, 8, 32), not its place number (2, 3, 5); and the smallest `int` gives different answers in Java and Python.
+:::
+
+::: later
+**Block 9** uses the first trick to test for a power of two: such a number has exactly one 1, so switching it off leaves 0. **Problem 16** (*Number of 1 Bits*, next edition) counts the ones with the loop of the peek above. **Problem 15** (*Power of Two*, next edition) rests on Block 9.
+:::
+
+```java ex=b08z hidden
+static int lowestByLoop(int n) {                // the plain way: the worth of the lowest 1
+    int worth = 1;
+    while ((n & worth) == 0) {
+        worth = worth * 2;
+    }
+    return worth;
+}
+
+public static void main(String[] args) {
+    boolean ok = true;
+    for (int n = 1; n <= 200000; n++) {
+        int w = lowestByLoop(n);
+        ok = ok && (n & -n) == w && (n & (n - 1)) == n - w;
+    }
+    for (int n = -100000; n < 0; n++) {
+        int w = lowestByLoop(n);
+        ok = ok && (n & -n) == w && (n & (n - 1)) == n - w;
+    }
+    int[] edge = {Integer.MIN_VALUE, Integer.MAX_VALUE, 1 << 30, -(1 << 30)};
+    for (int n : edge) {
+        int w = lowestByLoop(n);
+        ok = ok && (n & -n) == w && (n & (n - 1)) == n - w;
+    }
+    ok = ok && (0 & -0) == 0 && (0 & (0 - 1)) == 0;
+    ok = ok && (12 & 11) == 8 && (12 & -12) == 4 && (44 & 43) == 40 && (7 & -7) == 1;
+    ok = ok && (Integer.MIN_VALUE & (Integer.MIN_VALUE - 1)) == 0;
+    ok = ok && (Integer.MIN_VALUE & -Integer.MIN_VALUE) == Integer.MIN_VALUE;
+    int rounds = 0;
+    for (int n = 44; n != 0; n = n & (n - 1)) {
+        rounds = rounds + 1;
+    }
+    ok = ok && rounds == Integer.bitCount(44);
+    for (int n = 0; n <= 5000; n++) {
+        int r = 0;
+        for (int m = n; m != 0; m = m & (m - 1)) {
+            r = r + 1;
+        }
+        ok = ok && r == Integer.bitCount(n);
+    }
+    System.out.println(ok ? "OK" : "FAILED");
+}
+```
+```python ex=b08z hidden
+def lowest_by_loop(n):                          # the plain way: the worth of the lowest 1
+    worth = 1
+    while n & worth == 0:
+        worth = worth * 2
+    return worth
+
+ok = True
+for n in list(range(1, 200001)) + list(range(-100000, 0)) + [-2147483648, 2147483647, 1 << 30, -(1 << 30)]:
+    w = lowest_by_loop(n)
+    ok = ok and (n & -n) == w and (n & (n - 1)) == n - w
+ok = ok and (0 & -0) == 0 and (0 & (0 - 1)) == 0
+ok = ok and (12 & 11) == 8 and (12 & -12) == 4 and (44 & 43) == 40 and (7 & -7) == 1
+n = -2147483648
+ok = ok and n & (n - 1) == -4294967296 and n & -n == 2147483648
+for n in range(0, 5001):
+    r = 0
+    m = n
+    while m != 0:
+        m = m & (m - 1)
+        r = r + 1
+    ok = ok and r == bin(n).count("1")
+print("OK" if ok else "FAILED")
+```
+
+@@block 9 pow2check "Power of two check" I-A0802 "A positive number is a power of two exactly when it has a single 1 bit, so clearing its lowest 1 leaves 0." needs=bl:lowbit,ax:compare,ax:boolean,ax:positional
+
+**What it is.** The powers of two are 1, 2, 4, 8, 16, and so on. In base two (Axiom 9) each is a 1 followed by zeros: 1, 10, 100, 1000, 10000. A power of two has exactly one 1 bit, and a number with exactly one 1 bit is a power of two. So the question "is n a power of two?" is the question "does n have only one 1?". Block 8 gives a one-line way to ask it: switch off the lowest 1 and see whether anything is left.
+
+The test is `n > 0 && (n & (n - 1)) == 0`. In words: n is positive, and after clearing its lowest 1 the number is 0.
+
+@@fig bitop 8 7 and 4 | 8 & 7. Eight is 1000 and seven is 0111. They have no 1 in the same place, so the AND is 0: eight is a power of two.
+
+@@fig bitop 6 5 and 4 | 6 & 5. Six is 0110 and five is 0101. They share the 1 in the place worth 4, so the AND is 4, not 0: six is not a power of two. It had two ones, and only one was switched off.
+
+In symbols: n = 2<sup>k</sup> for some k ≥ 0 exactly when n > 0 and n AND (n − 1) = 0. For example 8 AND 7 = 0, but 6 AND 5 = 4.
+
+**The code.** The first lines are a copy of the method from Block 8, so that you do not have to turn back. The test is then one line. The helper `yesNo` is copied from Block 2, so that Java and Python print the same words.
+
+```java ex=b09a
+//@borrow clearlowest
+//@borrow yesno
+
+static boolean isPowerOfTwo(int n) {
+    return n > 0 && clearLowest(n) == 0;        // positive, and only one 1 to clear
+}
+
+public static void main(String[] args) {
+    int[] tests = {-8, 0, 1, 2, 3, 6, 8, 12, 16, 1024, 1073741824, 2147483647};
+    System.out.println("         n  n & (n - 1)  power of two?");
+    for (int n : tests) {
+        System.out.print(String.format("%10d %12d", n, n & (n - 1)));
+        System.out.println("  " + yesNo(isPowerOfTwo(n)));
+    }
+}
+```
+```python ex=b09a
+#@borrow clearlowest
+#@borrow yesno
+
+def is_power_of_two(n):
+    return n > 0 and clear_lowest(n) == 0       # positive, and only one 1 to clear
+
+tests = [-8, 0, 1, 2, 3, 6, 8, 12, 16, 1024, 1073741824, 2147483647]
+print("         n  n & (n - 1)  power of two?")
+for n in tests:
+    print(f"{n:10d} {n & (n - 1):12d}", end="")
+    print("  " + yes_no(is_power_of_two(n)))
+```
+
+**Watch it run.** Read the middle column first. It is 0 for 1, 2, 8, 16, 1024 and 1,073,741,824 (that is 2<sup>30</sup>), the numbers with a single 1. It is not 0 for 3 (which gives 2), for 6 (which gives 4), for 12 (which gives 8) and for 2,147,483,647, which is thirty-one ones in a row and gives 2,147,483,646. The two rows at the top show why the test needs the `n > 0` part: for 0 the middle column is 0 too, although 0 is not a power of two, and −8 is not one either.
+
+**The same test with a loop.** Before the trick, the usual test was to halve the number while it is even and see whether you end at 1. Each halving drops one trailing 0 bit (Block 2: even means the last bit is 0). The loop below counts its rounds, so you can compare the cost with the one step of the trick.
+
+```java ex=b09b
+static int halvings(int n) {                    // how many times n halves exactly
+    int rounds = 0;
+    while (n % 2 == 0) {
+        n = n / 2;                              // drop one trailing 0 bit
+        rounds = rounds + 1;
+    }
+    return rounds;
+}
+
+public static void main(String[] args) {
+    int[] tests = {1, 6, 96, 1024, 1073741824};
+    System.out.println("         n  rounds  ends at");
+    for (int n : tests) {
+        int rounds = halvings(n);
+        int last = n;
+        for (int i = 0; i < rounds; i++) {
+            last = last / 2;
+        }
+        System.out.println(String.format("%10d %7d %8d", n, rounds, last));
+    }
+}
+```
+```python ex=b09b
+def halvings(n):                                # how many times n halves exactly
+    rounds = 0
+    while n % 2 == 0:
+        n = n // 2                              # drop one trailing 0 bit
+        rounds = rounds + 1
+    return rounds
+
+tests = [1, 6, 96, 1024, 1073741824]
+print("         n  rounds  ends at")
+for n in tests:
+    rounds = halvings(n)
+    last = n
+    for i in range(rounds):
+        last = last // 2
+    print(f"{n:10d} {rounds:7d} {last:8d}")
+```
+
+A number is a power of two exactly when it ends at 1. 1,073,741,824 needed 30 rounds, which is the 30 in 2<sup>30</sup>. The number 96 = 3 × 32 halved five times and ended at 3, so it is not one.
+
+::: logic
+**Derive it: one 1 means a power of two.** By Axiom 8, a base-two number is the sum of the weights of its 1 places. With a single 1, in place k, the sum is 2<sup>k</sup>. A number has only one base-two writing, so a number whose writing has two or more 1s is not the same number as any power of two (4 + 1 = 5 and 8 + 4 = 12 are not). Block 8 says that n AND (n − 1) is n with its lowest 1 switched off. If n has a single 1, switching it off leaves nothing, which is 0. If n has two or more, a 1 is left, so the answer is not 0. And n = 0 has no 1 at all, which is why the test needs n > 0 as well. In symbols: n AND (n − 1) = n − 2<sup>p</sup>, which is 0 exactly when n = 2<sup>p</sup>.
+:::
+
+::: breaks
+**Breaks when the check `n > 0` is left out.** Without it, 0 passes, and so does the smallest Java `int`. Java keeps −2,147,483,648 in a box where the top place is the only 1, so switching it off leaves 0 (Block 8), and the test calls a negative number a power of two. Python has no top place, so for it the smallest Java `int` fails the test, by luck.
+:::
+
+::: newjava
+`%b` in `String.format` writes a `boolean` as `true` or `false`, and `%-5b` pads it with spaces on the right to 5 places: the `-` means "pad on the right". Python writes `True` and `False`. In `{slip(n)!s:<5}` the `!s` turns the value into text and the `<5` pads it on the right to 5 places.
+:::
+
+```java ex=b09c diff
+static boolean slip(int n) {
+    return (n & (n - 1)) == 0;                  // slip: no n > 0
+}
+
+static boolean right(int n) {
+    return n > 0 && (n & (n - 1)) == 0;
+}
+
+public static void main(String[] args) {
+    int[] tests = {0, 1, 6, -2147483648};
+    for (int n : tests) {
+        System.out.print(String.format("%11d  slip says %-5b", n, slip(n)));
+        System.out.println(String.format("  right says %b", right(n)));
+    }
+}
+```
+```python ex=b09c diff
+def slip(n):
+    return (n & (n - 1)) == 0                   # slip: no n > 0
+
+def right(n):
+    return n > 0 and (n & (n - 1)) == 0
+
+for n in [0, 1, 6, -2147483648]:
+    print(f"{n:11d}  slip says {slip(n)!s:<5}", end="")
+    print(f"  right says {right(n)}")
+```
+
+**A second trap, only in Java: the brackets are needed.** The sign `==` binds *tighter* than `&` in Java, so `n & (n - 1) == 0` is read as `n & ((n - 1) == 0)`, which asks for an AND between a number and a yes-or-no value. Java refuses to compile it. Python does the opposite: there `&` binds tighter than `==`, so the same line means what you meant.
+
+```java ex=b09d expect=compile-error diff
+int n = 8;
+boolean answer = n & (n - 1) == 0;              // read as n & ((n - 1) == 0)
+```
+```python ex=b09d diff
+n = 8
+answer = n & (n - 1) == 0                       # read as (n & (n - 1)) == 0
+print(answer)
+```
+
+The safe habit in both languages is to put brackets around the AND: `(n & (n - 1)) == 0`.
+
+**What it costs.** One subtraction, one AND and two comparisons: a handful of steps, whatever the size of n (Axiom 27). The halving loop takes up to 30 rounds for a positive `int` (the table above: 30 for 2<sup>30</sup>). In symbols: trick T(n) = 4, loop T(n) = log<sub>2</sub> n at the most.
+
+::: keep
+**Keep:** `n > 0 && (n & (n - 1)) == 0`, with the brackets. **Derive:** a power of two has exactly one 1 bit, and `n & (n - 1)` switches one 1 off (Block 8). **Watch:** the `n > 0` part, and in Java the brackets around the AND.
+:::
+
+::: later
+**Problem 15** (*Power of Two*, next edition) is this block, with the loop as the slower cousin. **Problem 10** (*Power of Three*) asked the same question for 3, where there is no such bit pattern, which is why it needed division and a loop.
+:::
+
+```java ex=b09z hidden
+//@borrow clearlowest
+
+static boolean byLoop(int n) {
+    if (n <= 0) {
+        return false;
+    }
+    while (n % 2 == 0) {
+        n = n / 2;
+    }
+    return n == 1;
+}
+
+public static void main(String[] args) {
+    boolean ok = true;
+    for (int n = -5000; n <= 200000; n++) {
+        boolean trick = n > 0 && clearLowest(n) == 0;
+        ok = ok && trick == byLoop(n) && trick == (n > 0 && Integer.bitCount(n) == 1);
+    }
+    for (int k = 0; k <= 30; k++) {
+        int p = 1 << k;
+        ok = ok && byLoop(p) && p > 0 && clearLowest(p) == 0;
+        ok = ok && (k == 0 || !byLoop(p + 1));                  // p + 1 is odd and above 1
+    }
+    ok = ok && !byLoop(Integer.MIN_VALUE) && !byLoop(Integer.MAX_VALUE);
+    ok = ok && clearLowest(Integer.MIN_VALUE) == 0;           // the slip passes the smallest int
+    ok = ok && clearLowest(0) == 0;                             // and 0
+    ok = ok && (8 & 7) == 0 && (6 & 5) == 4;
+    System.out.println(ok ? "OK" : "FAILED");
+}
+```
+```python ex=b09z hidden
+#@borrow clearlowest
+
+def by_loop(n):
+    if n <= 0:
+        return False
+    while n % 2 == 0:
+        n = n // 2
+    return n == 1
+
+ok = True
+for n in range(-5000, 200001):
+    trick = n > 0 and clear_lowest(n) == 0
+    ok = ok and trick == by_loop(n) and trick == (n > 0 and bin(n).count("1") == 1)
+for k in range(31):
+    p = 1 << k
+    ok = ok and by_loop(p) and clear_lowest(p) == 0
+ok = ok and not by_loop(-2147483648) and not by_loop(2147483647)
+ok = ok and clear_lowest(-2147483648) == -4294967296 and clear_lowest(0) == 0
+ok = ok and (8 & 7) == 0 and (6 & 5) == 4
+print("OK" if ok else "FAILED")
+```
+
+@@block 10 doubling "Binary doubling" I-L0038 "Doubling reaches far in few steps, and doubling plus halving multiplies with nothing but adding." needs=ax:add,ax:positional,ax:basetwo,ax:repeat,bl:evenodd
+
+**What it is.** Doubling is the quickest way to grow. Start at 1 and double: 1, 2, 4, 8, 16. After k doublings you stand at 2<sup>k</sup> (Axiom 9). Twenty doublings pass a million; thirty pass a billion. This block has two jobs for doubling. The first is *reaching* a big number in few steps. The second is *multiplying* with only adding, halving and doubling, which is the table of the Rhind papyrus from Axiom 4 turned into a loop.
+
+**First job: reach a number by doubling.** The loop below doubles `value` until it is at least the target, and counts the rounds. Counting up by ones would take as many rounds as the target itself.
+
+In symbols: after k doublings the value is 2<sup>k</sup>. The loop stops at the first k with 2<sup>k</sup> ≥ target, so k is about log<sub>2</sub> of the target (maths shelf card M2).
+
+```java ex=b10a
+public static void main(String[] args) {
+    int[] targets = {10, 1000, 1000000, 1000000000};
+    System.out.println("    target  doublings  value reached");
+    for (int target : targets) {
+        int value = 1;
+        int rounds = 0;
+        while (value < target) {
+            value = value * 2;                  // double
+            rounds = rounds + 1;
+        }
+        System.out.println(String.format("%10d %10d %14d", target, rounds, value));
+    }
+}
+```
+```python ex=b10a
+targets = [10, 1000, 1000000, 1000000000]
+print("    target  doublings  value reached")
+for target in targets:
+    value = 1
+    rounds = 0
+    while value < target:
+        value = value * 2                       # double
+        rounds = rounds + 1
+    print(f"{target:10d} {rounds:10d} {value:14d}")
+```
+
+**Watch it run.** Ten needs 4 doublings (you reach 16), a thousand needs 10 (1,024), a million needs 20 (1,048,576) and a billion needs 30 (1,073,741,824). The last row is 2<sup>30</sup>, the number of Axiom 9 that is "about a billion". Counting up would have taken 10, then 1,000, then 1,000,000, then 1,000,000,000 rounds.
+
+**Second job: multiply by doubling and halving.** To work out a × b, keep two numbers. The right one starts as b and is *doubled* every round: b, 2b, 4b, 8b. The left one starts as a and is *halved* every round, dropping the remainder: a, a ÷ 2, and so on, until it reaches 0. In every round where the left number is odd, add the right number to the total. Here is 13 × 7:
+
+| half of 13 | double of 7 | odd? | total so far |
+|--:|--:|:--:|--:|
+| 13 | 7 | yes | 7 |
+| 6 | 14 | no | 7 |
+| 3 | 28 | yes | 35 |
+| 1 | 56 | yes | 91 |
+
+The picked numbers are 7, 28 and 56, and 7 + 28 + 56 = 91 = 13 × 7. This is exactly the table of Axiom 4, where you picked the rows by eye so that the left numbers added up to the multiplier (1 + 4 + 8 = 13). Here the odd test does the picking.
+
+In symbols: 13 = 1101 in base two = 8 + 4 + 1, so 13 × 7 = (8 + 4 + 1) × 7 = 56 + 28 + 7 = 91.
+
+**The code.** `multiply` is that table as a loop. The test "is the left number odd?" is the helper `isEven` copied from Block 2, and `yesNo` is copied from Block 2 too. With `trace` set to true the function prints one table row per round.
+
+```java ex=b10b
+//@borrow iseven
+//@borrow yesno
+
+static int multiply(int a, int b, boolean trace) {
+    int total = 0;
+    while (a > 0) {
+        boolean picked = !isEven(a);            // a is odd: pick this row
+        if (picked) {
+            total = total + b;
+        }
+        if (trace) {
+            System.out.print(String.format("%6d %7d", a, b));
+            System.out.println(String.format("  %-6s %6d", yesNo(picked), total));
+        }
+        a = a / 2;                              // halve, dropping the remainder
+        b = b + b;                              // double
+    }
+    return total;
+}
+
+public static void main(String[] args) {
+    System.out.println("  half  double  picked  total");
+    System.out.println("13 x 7 = " + multiply(13, 7, true));
+    System.out.println("7 x 7 = " + multiply(7, 7, false));
+    System.out.println("12345 x 6789 = " + multiply(12345, 6789, false));
+    System.out.println("the machine says " + 12345 * 6789);
+}
+```
+```python ex=b10b
+#@borrow iseven
+#@borrow yesno
+
+def multiply(a, b, trace):
+    total = 0
+    while a > 0:
+        picked = not is_even(a)                 # a is odd: pick this row
+        if picked:
+            total = total + b
+        if trace:
+            print(f"{a:6d} {b:7d}", end="")
+            print(f"  {yes_no(picked):<6} {total:6d}")
+        a = a // 2                              # halve, dropping the remainder
+        b = b + b                               # double
+    return total
+
+print("  half  double  picked  total")
+print("13 x 7 =", multiply(13, 7, True))
+print("7 x 7 =", multiply(7, 7, False))
+print("12345 x 6789 =", multiply(12345, 6789, False))
+print("the machine says", 12345 * 6789)
+```
+
+**Watch it run.** The table prints the four rows. 13 is odd, so pick 7. Halve 13 to 6, double 7 to 14: 6 is even, so skip it. Next 3 is odd, so pick 28, and the total is 35. Then 1 is odd, so pick 56, and the total is 91. Halving 1 gives 0 and the loop stops. The next lines check 7 × 7 = 49 (all three rows picked: 7 + 14 + 28, the table of Axiom 4) and a bigger product, 12,345 × 6,789 = 83,810,205, which the machine's own multiplication agrees with.
+
+::: logic
+**Derive it: the distributive law plus base two.** Write a in base two, with bits a<sub>0</sub> (the last), a<sub>1</sub>, a<sub>2</sub> and so on, so that a = a<sub>0</sub> + 2a<sub>1</sub> + 4a<sub>2</sub> + … (Axiom 8). By the distributive law (Axiom 5), a × b = a<sub>0</sub>b + a<sub>1</sub>(2b) + a<sub>2</sub>(4b) + …, and that is a sum of the *doubled* values 2<sup>i</sup>b, each one kept or left out depending on the bit a<sub>i</sub>. The right column of the table is exactly the row of values 2<sup>i</sup>b. The left column tells you the bits: halving drops the last bit (Axiom 9 slid the digits right), so in round i the left number is a with its i lowest bits gone, and whether it is odd is the bit a<sub>i</sub> (Block 2). So the picked rows are the ones with a 1 bit. In symbols: a × b = the sum, over the bits with a<sub>i</sub> = 1, of 2<sup>i</sup> × b.
+:::
+
+::: peek
+**On the chip, halving and doubling are shifts.** Halving drops the last bit and doubling slides the bits left, so a chip does both by shifting (Axiom 18): `a >> 1` halves a, `b << 1` doubles b, and `(a & 1) == 1` is the odd test. The loop above is therefore a loop of shifts and adds, and this is the way a simple multiplier circuit works. That is why the block has *binary* in its name.
+:::
+
+::: breaks
+**Three ways the loop goes wrong.** (1) Double *before* adding: the first row then adds 14 instead of 7, and every picked row is twice too big, so 13 × 7 comes out as 182. (2) Give it a negative left number: `while (a > 0)` never runs, so −3 × 5 comes out as 0 instead of −15. (3) Multiply two numbers whose product does not fit the box: 100,000 × 100,000 is 10,000,000,000, which is past the top of a Java `int` (Axiom 10), so Java wraps and Python does not.
+:::
+
+```java ex=b10c diff
+static int multiply(int a, int b, boolean doubleFirst) {
+    int total = 0;
+    while (a > 0) {
+        if (doubleFirst) {
+            b = b + b;                          // slip: double before the add
+        }
+        if (a % 2 == 1) {
+            total = total + b;
+        }
+        a = a / 2;
+        if (!doubleFirst) {
+            b = b + b;                          // right: double after the add
+        }
+    }
+    return total;
+}
+
+public static void main(String[] args) {
+    System.out.println("13 x 7, right:  " + multiply(13, 7, false));
+    System.out.println("13 x 7, slip:   " + multiply(13, 7, true));
+    System.out.println("-3 x 5:         " + multiply(-3, 5, false));
+    System.out.println("100000 x 100000: " + multiply(100000, 100000, false));
+}
+```
+```python ex=b10c diff
+def multiply(a, b, double_first):
+    total = 0
+    while a > 0:
+        if double_first:
+            b = b + b                           # slip: double before the add
+        if a % 2 == 1:
+            total = total + b
+        a = a // 2
+        if not double_first:
+            b = b + b                           # right: double after the add
+    return total
+
+print("13 x 7, right: ", multiply(13, 7, False))
+print("13 x 7, slip:  ", multiply(13, 7, True))
+print("-3 x 5:        ", multiply(-3, 5, False))
+print("100000 x 100000:", multiply(100000, 100000, False))
+```
+
+**What it costs.** One round for each bit of the left number: about log<sub>2</sub> a + 1 rounds, each doing a few steps (Axiom 27). For a = 1,000,000 that is 20 rounds, where adding b a million times would take 1,000,000. In symbols: T(a) is about log<sub>2</sub> a.
+
+::: keep
+**Keep:** to multiply a × b, double b and halve a each round, and add b into the total when a is odd. To reach a big number, double. **Derive:** why it works, from a's bits and the distributive law (Axiom 5). **Watch:** add before you double; start the total at 0; the answer must fit the box.
+:::
+
+::: later
+**Problem 19** (*Pow(x, n)*, next edition) is this block with multiplication in place of addition: it *squares* the base instead of doubling it, and multiplies the answer by the base instead of adding it, whenever the exponent is odd. **Problem 14** (*Number Complement*) used a doubling `bit` by hand in its "Breaks when" box.
+:::
+
+```java ex=b10z hidden
+static int multiply(int a, int b) {
+    int total = 0;
+    while (a > 0) {
+        if (a % 2 == 1) {
+            total = total + b;
+        }
+        a = a / 2;
+        b = b + b;
+    }
+    return total;
+}
+
+public static void main(String[] args) {
+    boolean ok = true;
+    for (int a = 0; a <= 1500; a++) {
+        for (int b = 0; b <= 300; b++) {
+            ok = ok && multiply(a, b) == a * b;
+        }
+    }
+    ok = ok && multiply(12345, 6789) == 83810205 && multiply(7, 7) == 49 && multiply(13, 7) == 91;
+    ok = ok && multiply(100000, 100000) == 1410065408 && multiply(-3, 5) == 0;
+    int rounds = 0;
+    for (int value = 1; value < 1000000; value = value * 2) {
+        rounds = rounds + 1;
+    }
+    ok = ok && rounds == 20;
+    rounds = 0;
+    for (int value = 1; value < 1000000000; value = value * 2) {
+        rounds = rounds + 1;
+    }
+    ok = ok && rounds == 30 && 1 << 30 == 1073741824;
+    System.out.println(ok ? "OK" : "FAILED");
+}
+```
+```python ex=b10z hidden
+def multiply(a, b):
+    total = 0
+    while a > 0:
+        if a % 2 == 1:
+            total = total + b
+        a = a // 2
+        b = b + b
+    return total
+
+ok = True
+for a in range(0, 1501):
+    for b in range(0, 301):
+        ok = ok and multiply(a, b) == a * b
+ok = ok and multiply(12345, 6789) == 83810205 and multiply(7, 7) == 49 and multiply(13, 7) == 91
+ok = ok and multiply(100000, 100000) == 10000000000 and multiply(-3, 5) == 0
+rounds = 0
+value = 1
+while value < 1000000:
+    value = value * 2
+    rounds = rounds + 1
+ok = ok and rounds == 20
+rounds = 0
+value = 1
+while value < 1000000000:
+    value = value * 2
+    rounds = rounds + 1
+ok = ok and rounds == 30 and value == 1073741824
+print("OK" if ok else "FAILED")
+```
+
+@@block 11 refine "Guess and refine" I-L0039 "Keep a guess, test it, and let the test tell you how to guess better, until the answer is good enough or there is no room left." needs=ax:repeat,ax:compare,ax:stop,ax:divide,ax:fixedwidth
+
+**What it is.** Some answers cannot be worked out in one step but are easy to *check*. Guess, check the guess, and use the check to guess better. Repeat. The check must say more than "wrong": it must say *which way* to go. Two jobs fit this shape, and both are in this block:
+
+- **Narrowing a range.** "I am thinking of a number from 1 to 100." Every guess is answered "too low", "too high" or "right". The best guess is always the middle, because whatever the answer, half of the possible numbers disappear.
+- **Improving a number.** To find the square root of 2, start from any guess and improve it with a rule. Every round the guess gets closer.
+
+**First job: the guessing game.** Keep two numbers, `low` and `high`, for the smallest and the biggest number that can still be the secret. Guess the middle, `mid`. If it is too low, everything up to and including `mid` is ruled out, so `low` becomes `mid + 1`. If it is too high, `high` becomes `mid - 1`. Stop when the guess is right, or when `low` has passed `high`, which means that no number is left.
+
+In symbols: mid = (low + high) ÷ 2 (Axiom 7). Each guess keeps at most half of the numbers that were possible, so after k guesses at most N ÷ 2<sup>k</sup> remain. The game must end once 2<sup>k</sup> is more than N. For N = 100 that is k = 7, because 2<sup>7</sup> = 128 is more than 100 and 2<sup>6</sup> = 64 is not.
+
+@@fig narrow 73 1 100 | The secret is 73. The bar is the range of numbers still possible, the thick mark is the guess. Each round the bar is cut to the half that can still hold the secret: 100, 50, 24, 12, 6, 3 numbers possible, and the sixth guess is right.
+
+**The code.** The function `guess` plays the game against a secret. With `show` set to true it prints one table row for each guess. The loop stops on its own (Axiom 21): either by returning when the guess is right, or because `low <= high` is no longer true.
+
+```java ex=b11a
+static int guess(int secret, int low, int high, boolean show) {
+    int guesses = 0;
+    while (low <= high) {
+        int mid = (low + high) / 2;             // guess the middle
+        guesses = guesses + 1;
+        String verdict = "right";
+        if (mid < secret) {
+            verdict = "too low";
+        } else if (mid > secret) {
+            verdict = "too high";
+        }
+        if (show) {
+            System.out.print(String.format("%6d %5d %5d %5d", guesses, low, high, mid));
+            System.out.println("   " + verdict);
+        }
+        if (mid == secret) {
+            return guesses;                     // found it
+        } else if (mid < secret) {
+            low = mid + 1;                      // mid and below are ruled out
+        } else {
+            high = mid - 1;                     // mid and above are ruled out
+        }
+    }
+    return -1;                                  // nothing left: not in the range
+}
+
+public static void main(String[] args) {
+    System.out.println(" guess   low  high   mid");
+    System.out.println("found 73 in " + guess(73, 1, 100, true) + " guesses");
+    int most = 0;
+    int total = 0;
+    for (int secret = 1; secret <= 100; secret++) {
+        int g = guess(secret, 1, 100, false);
+        total = total + g;
+        most = Math.max(most, g);
+    }
+    System.out.print("all 100 secrets: at most " + most + " guesses, ");
+    System.out.println(total + " in all");
+}
+```
+```python ex=b11a
+def guess(secret, low, high, show):
+    guesses = 0
+    while low <= high:
+        mid = (low + high) // 2                 # guess the middle
+        guesses = guesses + 1
+        verdict = "right"
+        if mid < secret:
+            verdict = "too low"
+        elif mid > secret:
+            verdict = "too high"
+        if show:
+            print(f"{guesses:6d} {low:5d} {high:5d} {mid:5d}", end="")
+            print("   " + verdict)
+        if mid == secret:
+            return guesses                      # found it
+        elif mid < secret:
+            low = mid + 1                       # mid and below are ruled out
+        else:
+            high = mid - 1                      # mid and above are ruled out
+    return -1                                   # nothing left: not in the range
+
+print(" guess   low  high   mid")
+print("found 73 in", guess(73, 1, 100, True), "guesses")
+most = 0
+total = 0
+for secret in range(1, 101):
+    g = guess(secret, 1, 100, False)
+    total = total + g
+    most = max(most, g)
+print("all 100 secrets:", "at most", most, "guesses,", total, "in all")
+```
+
+**Watch it run.** The table is the picture above in numbers. The first guess is 50, which is too low, so everything up to 50 goes and `low` becomes 51. The second guess is 75, too high, so `high` becomes 74. Then 62, 68 and 71 are all too low, and the range shrinks to 72 to 74. The sixth guess is the middle of that, 73, and it is right. The last line plays the game for every secret from 1 to 100: the most it ever took was 7 guesses, exactly the 7 that the maths promised, and 580 guesses in all, which is 5.8 on average.
+
+**Second job: improve a number.** Now the guess is a *number* and the check is a *calculation*. To find the square root of 2, the number whose square is 2, start from a guess `g`. Look at `g` and at `2 / g`. Their product is exactly 2. So if `g` is too small, `2 / g` is too big, and the other way round: the true root always lies between the two. Their average is a better guess. Repeat.
+
+In symbols: g<sub>next</sub> = (g + 2 ÷ g) ÷ 2. For the square root of any positive number a, use g<sub>next</sub> = (g + a ÷ g) ÷ 2.
+
+```java ex=b11b
+public static void main(String[] args) {
+    double guess = 1.0;                         // a first guess for the root of 2
+    double root = Math.sqrt(2);                 // the machine's own answer, to compare
+    System.out.println("round  guess              square of guess    error");
+    for (int step = 0; step <= 5; step++) {
+        double square = guess * guess;
+        System.out.print(String.format("%5d  %.15f  %.15f", step, guess, square));
+        System.out.println(String.format("  %.1e", Math.abs(guess - root)));
+        // the root lies between guess and 2 / guess: take the middle of the two
+        guess = (guess + 2 / guess) / 2;
+    }
+}
+```
+```python ex=b11b
+import math
+
+guess = 1.0                                     # a first guess for the root of 2
+root = math.sqrt(2)                             # the machine's own answer, to compare
+print("round  guess              square of guess    error")
+for step in range(6):
+    square = guess * guess
+    print(f"{step:5d}  {guess:.15f}  {square:.15f}", end="")
+    print(f"  {abs(guess - root):.1e}")
+    # the root lies between guess and 2 / guess: take the middle of the two
+    guess = (guess + 2 / guess) / 2
+```
+
+::: newjava
+`Math.sqrt(x)` is the machine's square root of `x`; Python's twin is `math.sqrt(x)`, after `import math` at the top. `Math.abs(x)` is the size of `x` without its sign, and Python's is `abs(x)`. In the format `%.1e` the `e` means scientific form, so 8.6e-02 is 8.6 × 10<sup>−2</sup>; Python's `:.1e` does the same.
+:::
+
+**Watch it run.** The guess goes 1, 1.5, 1.41666…, 1.414215…, and by round 4 it agrees with the machine's answer to eleven places. Look at the last column, the error. It goes 4.1e-01, 8.6e-02, 2.5e-03, 2.1e-06, 1.6e-12. From round 1 on, each error is about a third of the square of the one before: 0.086 squared is about 0.0074, and a third of that is 0.0025, the next error. So the number of correct digits roughly doubles every round, which is far faster than the guessing game, where the range only halves. Round 5 reaches the limit of what a `double` can hold (Axiom 11), an error of about 2.2e-16, and no further round can improve it.
+
+::: logic
+**Derive it: why the check tells you the way.** In the game, the check (`mid` against `secret`) says whether the secret is above or below `mid`, so half of the range is thrown away *for certain*. That is the whole reason it works: a check that points the way lets you discard a whole region at once. In the second job the check is the product: g × (2 ÷ g) = 2 for every g, so g and 2 ÷ g always stand on opposite sides of the root (or are the root), and the root is trapped between them. Taking the middle of the trapped interval is a better guess, the same idea as taking the middle of the range in the game. In symbols: if g < √2 then 2 ÷ g > √2, and if g > √2 then 2 ÷ g < √2.
+:::
+
+::: peek
+**Training a model is guess and refine.** A model starts with a guess for its numbers, measures how wrong it is, nudges the numbers to be less wrong, and repeats. That is the loop of the peek in Axiom 20. The nudge there is a small step instead of a halving, but the shape is the same: guess, check, use the check to improve.
+:::
+
+::: breaks
+**Three slips in the guessing loop.** (1) Writing `low < high` instead of `low <= high` stops the loop while one number is still left, and that number is never tested. (2) Writing `low = mid` instead of `low = mid + 1` rules nothing out when `low` and `high` are neighbours, so the loop repeats the same guess for ever. The example below stops it after 12 rounds. (3) Computing the middle as `(low + high) / 2` can overflow (next example).
+:::
+
+```java ex=b11c
+static int right(int secret) {
+    int low = 1;
+    int high = 100;
+    int guesses = 0;
+    while (low <= high) {
+        int mid = (low + high) / 2;
+        guesses = guesses + 1;
+        if (mid == secret) {
+            return guesses;
+        } else if (mid < secret) {
+            low = mid + 1;
+        } else {
+            high = mid - 1;
+        }
+    }
+    return -1;
+}
+
+static int slipLess(int secret) {
+    int low = 1;
+    int high = 100;
+    int guesses = 0;
+    while (low < high) {                        // slip: stops with one number left
+        int mid = (low + high) / 2;
+        guesses = guesses + 1;
+        if (mid == secret) {
+            return guesses;
+        } else if (mid < secret) {
+            low = mid + 1;
+        } else {
+            high = mid - 1;
+        }
+    }
+    return -1;
+}
+
+static int slipStuck(int secret) {
+    int low = 1;
+    int high = 100;
+    int guesses = 0;
+    while (low <= high && guesses < 12) {       // a guard of 12 rounds
+        int mid = (low + high) / 2;
+        guesses = guesses + 1;
+        if (mid == secret) {
+            return guesses;
+        } else if (mid < secret) {
+            low = mid;                          // slip: forgets the + 1
+        } else {
+            high = mid - 1;
+        }
+    }
+    return -2;                                  // still guessing after 12 rounds
+}
+
+public static void main(String[] args) {
+    int failures = 0;
+    int first = 0;
+    for (int secret = 1; secret <= 100; secret++) {
+        if (slipLess(secret) == -1) {
+            failures = failures + 1;
+            if (first == 0) {
+                first = secret;
+            }
+        }
+    }
+    System.out.print("slip low < high: not found for " + failures);
+    System.out.println(" of 100 secrets");
+    System.out.print("the first is " + first + ": right takes " + right(first));
+    System.out.println(" guesses, the slip says " + slipLess(first));
+    System.out.print("slip low = mid, secret 100: " + slipStuck(100));
+    System.out.println("  (-2: still guessing after 12 rounds)");
+}
+```
+```python ex=b11c
+def right(secret):
+    low = 1
+    high = 100
+    guesses = 0
+    while low <= high:
+        mid = (low + high) // 2
+        guesses = guesses + 1
+        if mid == secret:
+            return guesses
+        elif mid < secret:
+            low = mid + 1
+        else:
+            high = mid - 1
+    return -1
+
+def slip_less(secret):
+    low = 1
+    high = 100
+    guesses = 0
+    while low < high:                           # slip: stops with one number left
+        mid = (low + high) // 2
+        guesses = guesses + 1
+        if mid == secret:
+            return guesses
+        elif mid < secret:
+            low = mid + 1
+        else:
+            high = mid - 1
+    return -1
+
+def slip_stuck(secret):
+    low = 1
+    high = 100
+    guesses = 0
+    while low <= high and guesses < 12:         # a guard of 12 rounds
+        mid = (low + high) // 2
+        guesses = guesses + 1
+        if mid == secret:
+            return guesses
+        elif mid < secret:
+            low = mid                           # slip: forgets the + 1
+        else:
+            high = mid - 1
+    return -2                                   # still guessing after 12 rounds
+
+failures = 0
+first = 0
+for secret in range(1, 101):
+    if slip_less(secret) == -1:
+        failures = failures + 1
+        if first == 0:
+            first = secret
+print("slip low < high: not found for", failures, "of 100 secrets")
+print("the first is " + str(first) + ": right takes", right(first), end="")
+print(" guesses, the slip says", slip_less(first))
+print("slip low = mid, secret 100:", slip_stuck(100), end="")
+print("  (-2: still guessing after 12 rounds)")
+```
+
+**The overflow slip.** In a Java `int` the sum `low + high` can pass 2,147,483,647 even when both numbers are well inside the box. Then the middle comes out negative, and the guess lands outside the range. The safe way is to start from `low` and add half the distance: `low + (high - low) / 2`. Both give the same answer whenever there is no overflow.
+
+```java ex=b11d diff
+int low = 1500000000;
+int high = 2000000000;
+System.out.println("low + high           = " + (low + high));
+System.out.println("slip (low+high)/2    = " + (low + high) / 2);
+System.out.println("safe low+(high-low)/2 = " + (low + (high - low) / 2));
+```
+```python ex=b11d diff
+low = 1500000000
+high = 2000000000
+print("low + high           =", low + high)
+print("slip (low+high)/2    =", (low + high) // 2)
+print("safe low+(high-low)/2 =", low + (high - low) // 2)
+```
+
+**What it costs.** The guessing game takes at most k guesses, where 2<sup>k</sup> is more than the number N of possible secrets: 7 for 100, 20 for a million, and 31 for every positive `int` (Axiom 27). Going through them one by one would take up to N guesses. The improving job gains digits fast: in the run above, 11 correct places after 4 rounds. In symbols: T(N) is about log<sub>2</sub> N.
+
+::: keep
+**Keep:** keep a range `low` to `high` that surely holds the answer; test the middle; throw away the half that cannot hold it; stop when found, or when `low > high`. For a number, replace a guess with the average of the guess and what it ought to be. **Derive:** why at most log<sub>2</sub> N guesses (each halves the range), and why `mid + 1` and `mid - 1` (the middle itself has just been tested). **Watch:** `<=` in the loop test, the `+ 1` and `- 1`, and `low + (high - low) / 2`.
+:::
+
+::: later
+**Problem 20** (*Sqrt(x)*, next edition) finds the biggest whole number whose square is at most x. It is this guessing game, played on the whole numbers from 0 to x, with the question "is mid × mid too big?". The second job above is the way to get many digits of a root when the answer is not a whole number.
+:::
+
+```java ex=b11z hidden
+static int guess(int secret, int low, int high) {
+    int guesses = 0;
+    while (low <= high) {
+        int mid = low + (high - low) / 2;
+        guesses = guesses + 1;
+        if (mid == secret) {
+            return guesses;
+        } else if (mid < secret) {
+            low = mid + 1;
+        } else {
+            high = mid - 1;
+        }
+    }
+    return -1;
+}
+
+public static void main(String[] args) {
+    boolean ok = true;
+    for (int n = 1; n <= 300; n++) {
+        int k = 0;
+        while ((1 << k) <= n) {
+            k = k + 1;                          // k: the smallest with 2^k more than n
+        }
+        for (int secret = 1; secret <= n; secret++) {
+            int g = guess(secret, 1, n);
+            ok = ok && g >= 1 && g <= k;
+        }
+        ok = ok && guess(0, 1, n) == -1 && guess(n + 1, 1, n) == -1;
+    }
+    ok = ok && guess(2147483647, 1, 2147483647) >= 1 && guess(2147483647, 1, 2147483647) <= 31;
+    ok = ok && guess(73, 1, 100) == 6;
+    int most = 0;
+    int total = 0;
+    for (int secret = 1; secret <= 100; secret++) {
+        int g = guess(secret, 1, 100);
+        total = total + g;
+        most = Math.max(most, g);
+    }
+    ok = ok && most == 7 && total == 580;
+    double g = 1.0;
+    for (int step = 0; step < 6; step++) {
+        g = (g + 2 / g) / 2;
+    }
+    ok = ok && Math.abs(g - Math.sqrt(2)) < 1e-15;
+    for (int a = 1; a <= 1000; a++) {
+        double x = a;
+        for (int step = 0; step < 40; step++) {
+            x = (x + a / x) / 2;
+        }
+        ok = ok && Math.abs(x - Math.sqrt(a)) < 1e-9;
+    }
+    int low = 1500000000;
+    int high = 2000000000;
+    ok = ok && (low + high) / 2 == -397483648 && low + (high - low) / 2 == 1750000000;
+    System.out.println(ok ? "OK" : "FAILED");
+}
+```
+```python ex=b11z hidden
+import math
+
+def guess(secret, low, high):
+    guesses = 0
+    while low <= high:
+        mid = low + (high - low) // 2
+        guesses = guesses + 1
+        if mid == secret:
+            return guesses
+        elif mid < secret:
+            low = mid + 1
+        else:
+            high = mid - 1
+    return -1
+
+ok = True
+for n in range(1, 301):
+    k = 0
+    while (1 << k) <= n:
+        k = k + 1                               # k: the smallest with 2^k more than n
+    for secret in range(1, n + 1):
+        g = guess(secret, 1, n)
+        ok = ok and 1 <= g <= k
+    ok = ok and guess(0, 1, n) == -1 and guess(n + 1, 1, n) == -1
+ok = ok and 1 <= guess(2147483647, 1, 2147483647) <= 31
+ok = ok and guess(73, 1, 100) == 6
+gs = [guess(secret, 1, 100) for secret in range(1, 101)]
+ok = ok and max(gs) == 7 and sum(gs) == 580
+g = 1.0
+for step in range(6):
+    g = (g + 2 / g) / 2
+ok = ok and abs(g - math.sqrt(2)) < 1e-15
+for a in range(1, 1001):
+    x = float(a)
+    for step in range(40):
+        x = (x + a / x) / 2
+    ok = ok and abs(x - math.sqrt(a)) < 1e-9
+low = 1500000000
+high = 2000000000
+ok = ok and (low + high) // 2 == 1750000000 and low + (high - low) // 2 == 1750000000
+print("OK" if ok else "FAILED")
+```
+
+@@chapter blockshelf "The other 37 blocks of Layer 1" tan
+
+The registry of the Atlas lists 49 blocks at this level, the level just above the axioms. The eleven cards of this part cover twelve of them, and these are the other 37. Each is a real block, made only from the axioms named in its row. None has a card of its own yet, so read this page as a map: it tells you what exists, so that when a problem leans on one of these you know it is a known idea and not something made up on the spot.
+
+**How to read the tables.** *Block* is the name. The next column says in plain words what the block gives you. *Made from* names the axioms it stands on. *Problems* counts how many problems of the whole Atlas stand on the block, as the registry stood on 26 December 2026: a high number means you will meet it often. *Id* is the block's number in the registry, which links this page to the Atlas data.
+
+### Holding things: rows, tables, sets and chains
+
+| Block | In plain words | Made from | Problems | Id |
+|---|---|---|--:|---|
+| sort the row | Put a row in rising order with the library's sort, treated as a black box that takes about n log n compares. | compare, order is transitive, counting steps | 271 | <span class="nb">I-W0036</span> |
+| direct-address table | When keys are small whole numbers or letters, use the key itself as the box number: one read finds the value. | numbered box, character code | 147 | <span class="nb">I-L0043</span> |
+| grid of boxes | A row whose boxes each hold a row: an item is found with two numbers, the row and then the place in it. | numbered box, reference | 138 | <span class="nb">I-L0044</span> |
+| scan the row | Visit the boxes of a row in order, first to last or last to first. | numbered box, repeat | 123 | <span class="nb">I-L0032</span> |
+| index arithmetic | Box numbers are numbers, so where to read or write can be worked out: i + n, 2i, 2i + 1, n − 1 − i. | numbered box, add, multiply | 97 | <span class="nb">I-L0045</span> |
+| bits as flags | Keep yes-or-no facts about a few items as the bits of one number, so the whole set fits in one box. | bitwise operations, positional notation | 83 | <span class="nb">I-W0030</span> |
+| priority queue | A bag that always gives up its largest (or smallest) item first, used as a library black box. | compare, order is transitive, counting steps | 64 | <span class="nb">I-W0037</span> |
+| sorted set | A set or map kept in key order; the smallest, the largest and the nearest key take about log n steps. | compare, order is transitive, counting steps | 43 | <span class="nb">I-W0039</span> |
+| Union-find with path compression | Items in groups, each item pointing at a parent; the root names the group, and joining groups points one root at the other. | reference, numbered box, repeat | 38 | <span class="nb">I-A0321</span> |
+| swap two boxes | Exchange the contents of two boxes by holding one value in a spare variable while the other is copied across. | variable, numbered box | 11 | <span class="nb">I-L0046</span> |
+| linked node | One item that carries the address of the next, so a chain can grow without its items sitting side by side. | reference, numbered box | 3 | <span class="nb">I-L0048</span> |
+
+### Numbers, remainders and sums
+
+| Block | In plain words | Made from | Problems | Id |
+|---|---|---|--:|---|
+| modular arithmetic | Sums and products leave a remainder that depends only on the remainders of the parts, so you may reduce at every step. | divide with remainder, distributive law | 112 | <span class="nb">I-L0030</span> |
+| sum of 1 to n | 1 + 2 + … + n = n × (n + 1) ÷ 2: a run of whole numbers is summed in one step. | add, regroup and reorder, multiply | 35 | <span class="nb">I-W0005</span> |
+| numbers with d digits | The whole numbers with exactly d digits run from 10<sup>d−1</sup> to 10<sup>d</sup> − 1, so a range can be counted in bands. | positional notation, subtract | 7 | <span class="nb">I-W0013</span> |
+| Long division to decimal digits | Write a fraction as decimal digits: divide, multiply the remainder by ten, divide again, one digit per step. | divide with remainder, multiply, repeat | 2 | <span class="nb">I-W0040</span> |
+| geometric series | 1 + k + k<sup>2</sup> + … + k<sup>m</sup> = (k<sup>m+1</sup> − 1) ÷ (k − 1); in base k it is written as m + 1 ones. | multiply, subtract, distributive law, positional notation | 1 | <span class="nb">I-W0024</span> |
+| Polynomial hashing | Turn a sequence into one number by treating its items as digits in a big base, then take the remainder by a big prime. | positional notation, multiply, add, divide with remainder | 0 | <span class="nb">I-A0662</span> |
+
+### Bits
+
+| Block | In plain words | Made from | Problems | Id |
+|---|---|---|--:|---|
+| xor cancels itself | x XOR x = 0 and x XOR 0 = x, so in a long XOR every value that appears twice disappears. | bitwise operations, regroup and reorder | 10 | <span class="nb">I-L0058</span> |
+| Gray code generation | List all n-bit numbers so that neighbours differ in exactly one bit: take each i XOR (i shifted right by one). | bitwise operations, repeat | 1 | <span class="nb">I-A0573</span> |
+| Gray code math | The Gray code of n is n XOR (n shifted right by one); undo it by XOR-ing all the right shifts of the code. | bitwise operations, positional notation | 1 | <span class="nb">I-A0772</span> |
+| Reverse bits | Mirror the bits of a fixed-width number: move the lowest bit of the input onto the answer from the right, once for each place. | bitwise operations, repeat, positional notation | 1 | <span class="nb">I-A0807</span> |
+| Bitwise AND of range | The AND of every number in a range keeps only the leading bits that both ends share. | bitwise operations, repeat | 1 | <span class="nb">I-A0812</span> |
+
+### Reasoning, searching and counting
+
+| Block | In plain words | Made from | Problems | Id |
+|---|---|---|--:|---|
+| intervals overlap | Two stretches on a line share a point exactly when neither ends before the other begins. | compare, boolean logic | 10 | <span class="nb">I-W0018</span> |
+| recursion | A procedure that solves a problem by calling itself on smaller versions of it, until a case is small enough to answer at once. | call, branch, induction | 9 | <span class="nb">I-W0017</span> |
+| monotone predicate | A yes-or-no test along an ordered range that says no up to one point and yes after it, never flipping back; a search finds the flip. | order is transitive, boolean logic | 8 | <span class="nb">I-L0057</span> |
+| Inclusion-exclusion | The size of a union is the sum of the sizes, minus the pair overlaps, plus the triple overlaps, and so on with alternating signs. | add, subtract, boolean logic | 7 | <span class="nb">I-A0765</span> |
+| pair largest with largest | To make a sum of products as large as possible, pair the largest with the largest, the next with the next, and so on. | distributive law, multiply, compare | 4 | <span class="nb">I-W0031</span> |
+| amortized cost | Some steps are slow, but each item can be handled only a fixed number of times, so the average step stays cheap. | counting steps, regroup and reorder | 2 | <span class="nb">I-L0059</span> |
+| Nim game theory | In the game Nim the player to move loses exactly when the XOR of all pile sizes is zero. | bitwise operations, regroup and reorder, induction | 2 | <span class="nb">I-A0512</span> |
+| Rejection sampling | Get a fair choice from an awkward set by drawing from a bigger, easy set and trying again whenever the draw misses. | repeat, branch, divide with remainder | 2 | <span class="nb">I-A0953</span> |
+| Intersection of two lists | Find where two linked lists join: walk both, and send each walker to the other list's start when it runs out. | reference, repeat, compare | 2 | <span class="nb">I-A0135</span> |
+| Gradient descent | Step downhill from a guess to find a low point of a smooth cost, and shrink the step when a move no longer helps. | floating-point number, repeat, compare | 1 | <span class="nb">I-A0981</span> |
+
+### Shapes and distances
+
+| Block | In plain words | Made from | Problems | Id |
+|---|---|---|--:|---|
+| Manhattan distance by sum and difference | The grid distance of two points is the larger of the gaps in x + y and in x − y. | add, subtract, compare | 8 | <span class="nb">I-W0025</span> |
+| lines through a square | Two squares of a board share a row, a column or a diagonal when a coordinate gap is zero or the two gaps are equal in size. | subtract, compare, boolean logic | 3 | <span class="nb">I-W0011</span> |
+| Pythagorean theorem | In a right triangle the long side squared is the sum of the squares of the other two sides. | multiply, add | 3 | <span class="nb">I-W0019</span> |
+| law of cosines | In any triangle the sides fix every angle: cos A = (b<sup>2</sup> + c<sup>2</sup> − a<sup>2</sup>) ÷ 2bc. | multiply, subtract, floating-point number | 1 | <span class="nb">I-W0014</span> |
+| Polygon area (shoelace) | The area of a polygon from its corner coordinates: add the cross products of neighbouring corners and halve the absolute value. | multiply, subtract, add | 1 | <span class="nb">I-A0796</span> |
+
+**What comes next for these.** When a problem needs one, the block gets a card in the same layout as the eleven before it: a picture, code in Java and Python, a derivation from the axioms, a "Breaks when", and the tan box on what to keep and what to derive. The blocks with the biggest counts come first: sorting a row, the direct-address table, the grid of boxes, scanning a row and modular arithmetic.

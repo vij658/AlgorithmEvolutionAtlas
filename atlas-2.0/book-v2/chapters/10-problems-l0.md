@@ -1,4 +1,4 @@
-<!-- V12 · 2026-12-26 18:42 CST -->
+<!-- V14 · 2026-12-26 20:25 CST -->
 @@part problems0 "Problems that stand on the axioms alone" grey
 
 The first fourteen problems need nothing but the axioms. No Layer 1 block is used yet, and that is on purpose. The blocks of the next part are *names for patterns*, and the patterns turn up again and again in these very problems: a loop that adds up as it goes, a remainder that tests for divisibility, a division that peels the last digit off a number. You meet each pattern by doing it by hand. Only afterwards does it get a name.
@@ -157,7 +157,7 @@ print(add_two(12, 5))
 ```
 
 ::: later
-**Problem 18, Sum of Two Integers,** asks for this very answer with the `+` sign forbidden. You will build it from bit tricks (Axioms 17 and 18), and you will see that the chip itself adds this way.
+**Problem 18, Sum of Two Integers,** in the next edition, asks for this very answer with the `+` sign forbidden. You will build it from bit tricks (Axioms 17 and 18), and you will see that the chip itself adds this way.
 :::
 
 ::: try
@@ -722,7 +722,7 @@ print("wrong for", wrong, "of 1000 inputs")
 ```
 
 ::: later
-**Distance as an absolute value** comes back when a program has to say how far a guess is from the truth (Problem 20, *Sqrt(x)*, in the next part), and in every "closest" question: closest pair, closest value in a sorted list, nearest neighbour. The three-way comparison with its table of answers comes back as the sort order in Axiom 14's comparator.
+**Distance as an absolute value** comes back when a program has to say how far a guess is from the truth (Problem 20, *Sqrt(x)*, in the next edition), and in every "closest" question: closest pair, closest value in a sorted list, nearest neighbour. The three-way comparison with its table of answers comes back as the sort order in Axiom 14's comparator.
 :::
 
 ::: try
@@ -1525,13 +1525,13 @@ print("   (should be true)")
 ```
 
 ::: fact
-**The limits say which box is big enough.** The product of three numbers of 100,000 is 10<sup>15</sup>: far beyond an `int` (about 2.1 × 10<sup>9</sup>), far below the largest `long` (about 9.2 × 10<sup>18</sup>). The limits told us before any code that a `long` is needed and enough. (Python spells the answers `True` and `False`, Java `true` and `false`.)
+**The limits say which box is big enough.** The product of three numbers of 100,000 is 10<sup>15</sup>: far beyond an `int` (about 2.1 × 10<sup>9</sup>), far below the largest `long` (about 9.2 × 10<sup>18</sup>). The limits told us before any code that a `long` is needed and enough.
 :::
 
-**What it costs.** Two multiplications, two `max` calls and a few comparisons: a fixed number of steps, whatever the box (Axiom 27).
+**What it costs.** Two products and a few tests: a fixed number of steps (Axiom 27).
 
 ::: later
-**Two questions give four answers** is the shape of a decision table. The overflow lesson comes back in Problem 17 (*Reverse Integer*): there the program must notice that a result will not fit *before* it happens.
+**Two questions give four answers** is a decision table. The overflow lesson returns in Problem 17 (*Reverse Integer*, next edition): spot an overflow *before* it happens.
 :::
 
 ::: try
@@ -2138,7 +2138,7 @@ print(found)
 The one-line test finds exactly the thirteen powers of three between 1 and a million (3<sup>0</sup> to 3<sup>12</sup>), and nothing else.
 
 ::: later
-**Problem 15, *Power of Two*,** asks the same question in base two. A power of two is a 1 followed by zeros in base two, and there a single bit trick answers it without any loop (Layer 1, block "Power of two check").
+**Problem 15, *Power of Two*,** in the next edition, asks the same question in base two. A power of two is a 1 followed by zeros in base two, and there a single bit trick answers it without any loop (Layer 1, block "Power of two check").
 :::
 
 ::: try
@@ -2596,7 +2596,7 @@ print(title + " as an int: " + str(result))
 ```
 
 ::: later
-**Layer 1, block "Assemble from digits",** is this loop with any base in place of 26: `result = result * base + digit`. Problem 17 (*Reverse Integer*) uses it with base ten, to build a number from digits that arrive one at a time. Problem 13, next, runs the walk in the opposite direction: it takes the digits *off*.
+**Layer 1, block "Assemble from digits",** is this loop with any base in place of 26: `result = result * base + digit`. Problem 17 (*Reverse Integer*, next edition) uses it with base ten, to build a number from digits that arrive one at a time. Problem 13, next, runs the walk in the opposite direction: it takes the digits *off*.
 :::
 
 ::: try
@@ -2839,7 +2839,7 @@ print("wrong for " + str(wrong) + " of 900 pairs")
 ```
 
 ::: later
-**Layer 1, block "Digit extraction",** is the two moves used here and nowhere else: `n % k` reads the last digit, and `n / k` drops it. **Block "Assemble from digits"** is the same walk run backwards: Problem 12 built a number from letters that way. Problem 17 (*Reverse Integer*) uses both at once, taking digits off one end of a number and building them onto a new one.
+**Layer 1, block "Digit extraction",** is the two moves used here and nowhere else: `n % k` reads the last digit, and `n / k` drops it. **Block "Assemble from digits"** is the same walk run backwards: Problem 12 built a number from letters that way. Problem 17 (*Reverse Integer*, next edition) uses both at once, taking digits off one end of a number and building them onto a new one.
 :::
 
 ::: try
@@ -3026,7 +3026,7 @@ In Java `bit` reaches 1,073,741,824 (2<sup>30</sup>) in round 30. The next doubl
 The shifting loop in `maskFor` cannot do this. It takes bits *off* `rest`, so it only ever makes numbers smaller, and it builds the mask one bit at a time, up to a row of ones that fits.
 
 ::: later
-**Layer 1 blocks "Binary doubling", "Lowest set bit trick" and "Power of two check"** are the tools of Problems 15 to 19. The walk `rest >> 1`, which drops one bit at a time, is also one way that Problem 16 (*Number of 1 Bits*) counts the ones.
+**Layer 1 blocks "Binary doubling", "Lowest set bit trick" and "Power of two check"** are the tools of Problems 15 to 19, in the next edition. The walk `rest >> 1`, which drops one bit at a time, is also one way that Problem 16 (*Number of 1 Bits*) counts the ones.
 :::
 
 ::: try

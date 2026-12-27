@@ -1,7 +1,7 @@
-<!-- V1 · 2026-12-26 15:33 CST -->
+<!-- V2 · 2026-12-26 20:18 CST -->
 @@chapter how "How to read this book" yellow
 
-This book teaches the **smallest true ideas of programming**, called *axioms*. Then it shows the first **tools** you can build from them (we call these *Layer 1*). Then it solves twenty real problems with nothing else. Every idea is shown in **Java** and in **Python**, one under the other, so you can read the language you know and pick up the other one on the way.
+This book teaches the **smallest true ideas of programming**, called *axioms*. It solves real problems with nothing else: fourteen in this edition, and six more in the next. Then it shows the first **tools** you can build from the axioms (we call these *Layer 1*): the habits that the problems keep repeating, each given a name. Every idea is shown in **Java** and in **Python**, one under the other, so you can read the language you know and pick up the other one on the way.
 
 Three promises:
 
@@ -34,7 +34,19 @@ This box is a **peek ahead**. It shows something that comes later in the book, f
 :::
 
 ::: newjava
-This box explains a **new Java function** the first time it appears: what it does, in a line or two, and the Python word for the same thing.
+This box explains a **new Java function** the first time it appears: what it does, in a line or two, and the Python word for the same thing. A box called *New in Python* does the same for a Python word.
+:::
+
+::: try
+This box is a **try it**. It gives you a small change to make to the program above it, so you can see for yourself what happens. Reading is good; changing a number and running it again is better.
+:::
+
+::: later
+This box says **where the idea comes back**: which later card or problem leans on it. Some of them name problems of the next edition, which is not in your hands yet. Treat those names as a map, not as pages to look up.
+:::
+
+::: keep
+**Keep:** the few lines worth remembering. **Derive:** what you can always work out again, and how. **Watch:** the slips that catch people. Every Layer 1 card ends with this tan box. It answers one question: what do I keep in my head, and what can I derive?
 :::
 
 In symbols: every time the text explains a piece of maths in English, the next line says it again in symbols, like this one: 7 × 6 = 42.
@@ -85,7 +97,7 @@ Java is strict. Every box has a **type** written in front of it (`int` is a whol
 
 ## How the book is laid out
 
-Part 1 to Part 6 hold the **27 axioms**, one card each. Two short *interludes* meet the everyday containers (array, list, set, map, queue, stack) and the question *same or different?*. Then come **fourteen problems** that need nothing but axioms. Then **eleven Layer 1 blocks**: habits you will have noticed in those problems, now given names. Last come **six more problems** that use the blocks.
+Part 1 to Part 6 hold the **27 axioms**, one card each. Two short *interludes* meet the everyday containers (array, list, set, map, queue, stack) and the question *same or different?*. After them comes the **maths shelf**: twelve short yellow cards on the maths that coding leans on. Then come **fourteen problems** that need nothing but axioms. Then **eleven Layer 1 blocks**: habits you will have noticed in those problems, now given names, followed by one page that lists the other 37 blocks of that layer. **Problems 15 to 20**, which use the blocks, are the next piece of the book and are not in this edition.
 
 @@chapter rosetta "Python and Java on one page" yellow
 

@@ -1,4 +1,4 @@
-# V17 · 2026-12-26 18:54 CST
+# V19 · 2026-12-26 20:15 CST
 """Figures for the book, drawn as SVG by small functions. One call: make(name, args) -> (svg text, alt text).
 
 Drawn for a black-and-white e-ink screen: strong outlines, pale fills, words next to every colour.
@@ -1519,12 +1519,71 @@ def carry(a='478', b='396'):
     return svg(W, H, body, f'{a} + {b} = {total}, added column by column with carries'), f'{a} + {b}'
 
 
+def journey(typed='4207', add='1'):
+    """A number's trip through a program: typed in base ten, kept and changed in base two, shown in base ten."""
+    n, k = int(typed), int(add)
+    m = n + k
+    stages = [('you type', typed, 'base ten, as text', PALE),
+              ('the machine keeps', format(n, 'b'), 'base two, as bits', SKY),
+              (f'after adding {k}', format(m, 'b'), 'base two, as bits', SKY),
+              ('you read', str(m), 'base ten, as text', PALE)]
+    bw, gap, left, top = 118, 72, 12, 34
+    W = left * 2 + 4 * bw + 3 * gap
+    body = ''
+    for i, (title, val, cap, fill) in enumerate(stages):
+        x = left + i * (bw + gap)
+        body += T(x + bw / 2, top - 11, title, 13.5, fill='#444')
+        body += R(x, top, bw, 54, fill=fill, sw=2.2, rx=6)
+        body += T(x + bw / 2, top + 34, val, 18 if len(val) < 8 else 13.5, weight='bold', mono=True)
+        body += T(x + bw / 2, top + 76, cap, 12.5, fill='#333')
+    for i, label in enumerate(('to bits', f'add {k}', 'to digits')):
+        x1 = left + i * (bw + gap) + bw + 4
+        x2 = x1 + gap - 8
+        body += A(x1, top + 32, x2, top + 32, sw=2.2, head=9)
+        body += T((x1 + x2) / 2, top + 20, label, 12.5, weight='bold')
+    body += T(W / 2, top + 108, 'base ten is only the edge: the keys and the screen; inside, everything is bits', 13.5, weight='bold')
+    return svg(W, top + 124, body, f'{typed} typed in base ten, kept as bits, {k} added, shown as {m}'), f'{typed} + {k}'
+
+
+def narrow(secret='73', lo='1', hi='100'):
+    """Guess the middle of what is left. One row for each guess: the bar is the range of numbers still possible."""
+    secret, lo, hi = int(secret), int(lo), int(hi)
+    rows, low, high = [], lo, hi
+    while low <= high:
+        mid = (low + high) // 2
+        verdict = 'right' if mid == secret else ('too low' if mid < secret else 'too high')
+        rows.append((low, high, mid, verdict))
+        if mid == secret:
+            break
+        if mid < secret:
+            low = mid + 1
+        else:
+            high = mid - 1
+    left, right, rowh, top = 96, 520, 34, 34
+    cw = (right - left) / (hi - lo + 1)
+    X = lambda v: left + (v - lo) * cw                   # noqa: E731
+    W, H = 740, top + rowh * len(rows) + 40
+    body = T(left, 20, str(lo), 13, anchor='start', fill='#444') + T(right, 20, str(hi), 13, anchor='end', fill='#444')
+    for i, (l, h, m, verdict) in enumerate(rows):
+        y = top + i * rowh
+        found = verdict == 'right'
+        body += T(10, y + 21, f'guess {i + 1}', 13.5, anchor='start')
+        body += R(X(l), y + 4, X(h + 1) - X(l), 22, fill=MINT if found else SKY, sw=1.8, rx=3)
+        body += L(X(m + .5), y + 1, X(m + .5), y + 29, sw=3.4)
+        body += T(right + 16, y + 21, f'{m}: {verdict}', 14, anchor='start', weight='bold')
+        body += T(right + 128, y + 21, f'{h - l + 1} possible', 12.5, anchor='start', fill='#555')
+    ys = top + rowh * len(rows)
+    body += L(X(secret + .5), top - 6, X(secret + .5), ys + 4, sw=1.6, dash='5 4')
+    body += T(X(secret + .5), ys + 22, f'the secret: {secret}', 13.5, weight='bold')
+    return svg(W, H, body, f'guessing {secret} between {lo} and {hi} by always asking about the middle: {len(rows)} guesses'), f'{secret} in {lo} to {hi}'
+
+
 REG = {'groups': groups, 'bits': bits, 'numberline': numberline, 'boxrow': boxrow, 'area': area, 'divide': divide, 'places': places, 'pow2': pow2, 'wheel': wheel, 'squares': squares, 'sticks': sticks, 'cycle3': cycle3, 'branch': branch, 'boundary': boundary, 'relu3': relu3,
        'circuits': circuits, 'gates': gates, 'halfadder': halfadder, 'bitop': bitop, 'shift': shift,
        'growth': growth, 'venn': venn, 'vec': vec, 'rotate': rotate, 'graph': graph, 'fitline': fitline,
        'varbox': varbox, 'loopflow': loopflow, 'scan': scan, 'callstack': callstack, 'alias': alias, 'chain': chain, 'room': room, 'qs': qs, 'hashrow': hashrow,
        'pigeons': pigeons, 'fenceposts': fenceposts, 'dominoes': dominoes, 'lsquare': lsquare, 'euclid': euclid,
-       'funcbox': funcbox, 'rulers': rulers, 'meet': meet, 'hours': hours, 'venn2': venn2, 'slots': slots, 'nearest10': nearest10, 'fives': fives, 'lettercols': lettercols, 'carry': carry}
+       'funcbox': funcbox, 'rulers': rulers, 'meet': meet, 'hours': hours, 'venn2': venn2, 'slots': slots, 'nearest10': nearest10, 'fives': fives, 'lettercols': lettercols, 'carry': carry, 'journey': journey, 'narrow': narrow}
 
 
 def make(name, args):

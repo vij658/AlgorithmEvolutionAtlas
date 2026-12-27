@@ -1,4 +1,4 @@
-<!-- V3 · 2026-12-26 16:44 CST -->
+<!-- V5 · 2026-12-26 20:26 CST -->
 @@part mathshelf "The maths shelf" yellow
 
 The axioms are the rules everything else stands on. Beside them sits a small shelf of *maths tools* that programmers pick up again and again. Code is a way of doing maths with a machine: the maths gives the base, and the machine gives the speed.
@@ -1617,7 +1617,7 @@ After 2,000 small nudges the loop lands on the same line as the formula, and the
 
 In symbols: sigmoid(z) = 1 ÷ (1 + e<sup>−z</sup>), where e ≈ 2.718 (it is the base of the natural logarithm of M2). A line followed by a sigmoid is called *logistic regression*.
 
-Suppose a line had been fitted to pass-or-fail results, and it came out as z = −3 + 1.2 × (hours studied). These numbers are made up for the illustration. The sigmoid turns each z into the chance of passing.
+Say a line fitted to pass-or-fail results came out as z = −3 + 1.2 × (hours studied), with made-up numbers. The sigmoid turns each z into the chance of passing.
 
 ::: newjava
 `Math.exp(x)` is e to the power x (Python: `math.exp(x)`).
@@ -1640,10 +1640,8 @@ public static void main(String[] args) {
 ```python ex=fit3
 import math
 
-
 def sigmoid(z):
     return 1 / (1 + math.exp(-z))            # squashes any number into 0 to 1
-
 
 for h in (1, 2.5, 4):
     z = -3 + 1.2 * h                         # the line
@@ -1651,7 +1649,7 @@ for h in (1, 2.5, 4):
 ```
 
 ::: later
-This card is the whole outline of machine learning in miniature: a model (a line, then a sigmoid), a way to measure the miss, and the guess-and-refine loop that shrinks it. A neuron in the AI chapters is a dot product (M9) followed by a squash such as the sigmoid or the ReLU of Axiom 15, and a layer is a matrix (M10) of such neurons. Layer 1's "guess and refine" block and Problem 20 (Sqrt) are the same loop on a smaller scale.
+Machine learning in miniature: a model, a measure of the miss, and a guess-and-refine loop. A neuron in the AI chapters is a dot product (M9) plus a squash such as the sigmoid or the ReLU (Axiom 15); a layer is a matrix (M10) of neurons. Block 11, *Guess and refine*, is the same loop.
 :::
 
 ```java ex=fitcheck hidden

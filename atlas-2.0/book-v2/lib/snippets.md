@@ -1,4 +1,4 @@
-<!-- V5 · 2026-12-26 20:02 CST -->
+<!-- V7 · 2026-12-26 20:11 CST -->
 @@snippet iseven home=bl:evenodd
 ```java
 static boolean isEven(int n) {
@@ -109,4 +109,30 @@ def show(digits):                               # last digit first
         if len(text) > 0 or digits[i] != 0 or i == 0:
             text = text + str(digits[i])        # skip the zeros in front of the number
     return text
+```
+
+@@snippet bits8 home=bl:lowbit
+```java
+static String bits8(int x) {                    // the low 8 bits, zeros in front
+    String text = Integer.toBinaryString(x & 255);
+    while (text.length() < 8) {
+        text = "0" + text;
+    }
+    return text;
+}
+```
+```python
+def bits8(x):                                   # the low 8 bits, zeros in front
+    return format(x & 255, "08b")
+```
+
+@@snippet clearlowest home=bl:lowbit
+```java
+static int clearLowest(int n) {
+    return n & (n - 1);                         // switch off the lowest 1
+}
+```
+```python
+def clear_lowest(n):
+    return n & (n - 1)                          # switch off the lowest 1
 ```

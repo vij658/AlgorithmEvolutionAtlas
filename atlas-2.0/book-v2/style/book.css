@@ -1,4 +1,4 @@
-/* V7 · 2026-12-26 18:46 CST */
+/* V9 · 2026-12-26 20:27 CST */
 /* Shared by the PDF and the EPUB. Sizes are in em so a reader's font size setting still works. */
 body { font-family: Georgia, 'Gelasio', 'Crimson Text', 'DejaVu Serif', serif; line-height: 1.45; color: #111; margin: 0; padding: 0; }
 h1, h2, h3, h4, .kicker, .lab, .bar, figcaption, .chip, .toc, .tag, .stands, .usedby, .pgnum, .mini { font-family: 'Fira Sans', 'DejaVu Sans', Arial, sans-serif; }
@@ -33,7 +33,7 @@ table.nb th, table.nb td { border: none; border-bottom: 1px solid #bbb; }
 .cardhead .tag { font-size: .92em; color: #222; margin: 0; }
 .cardhead .chip { float: right; font-size: .68em; border: 1px solid #555; border-radius: .6em; padding: 0 .55em; background: #fff; margin-left: .5em; }
 .stands { font-size: .86em; border-left: 4px solid #444; padding: .1em .6em; margin: .3em 0 .6em; background: #f3f3f3; }
-.usedby { font-size: .84em; border-top: 1px solid #999; margin-top: 1em; padding-top: .4em; color: #222; }
+.usedby { font-size: .84em; border-top: 1px solid #999; margin-top: 1em; padding-top: .4em; color: #222; break-inside: avoid; page-break-inside: avoid; }
 
 .c-orange .cardhead { background: #ffd9a6; border-color: #b8650a; }
 .c-blue .cardhead { background: #c4dcff; border-color: #2459a8; }
@@ -130,3 +130,4 @@ p.sy { background: #e5dbf8; border-left: 6px solid #6a48b8; border-radius: .3em;
 table.keep { break-inside: avoid; page-break-inside: avoid; }
 tr { break-inside: avoid; page-break-inside: avoid; }
 .rosetta td, .rosetta th { padding: .12em .45em; }
+.nb { white-space: nowrap; }   /* an id such as I-W0036 never splits at its hyphen */

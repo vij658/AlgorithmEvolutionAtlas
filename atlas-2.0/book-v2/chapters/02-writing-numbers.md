@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-26 15:55 CST -->
+<!-- V3 · 2026-12-26 20:07 CST -->
 @@part writing "How numbers are written" blue
 
 Numbers on paper, numbers in a computer and letters in a computer all use one trick: a row of boxes, where the *place* of a box tells you what it is worth. Five ideas: places, base two, boxes of a fixed size, numbers with a floating point, and letters as numbers.
@@ -105,6 +105,10 @@ In symbols: a number with n digits has its top place at b<sup>n−1</sup>. So 10
 
 @@axiom 9 basetwo "Base two" - "Write numbers with only two digits, 0 and 1: the way a row of switches counts."
 
+::: fact title="Fact · in everyday life, numbers are written in base ten"
+Prices, ages, distances, phone numbers, page numbers and scores all use the ten digits 0 to 9. Even clocks and calendars do. Their *units* roll over at 60, 24, 7 and 12, but the number you write for each, such as 45 minutes or 17 March, is written in base ten. A **base** is only a choice of how to *write* a number. It never changes the number itself: 4207 apples are 4207 apples however the 4207 is written. Base two is the machine's choice, not ours.
+:::
+
 **What it is.** Base two writes every number with just two digits, 0 and 1. The weights are the powers of two: 1, 2, 4, 8, 16 and so on. Each digit is a *bit*, short for *binary digit*. A bit fits a switch: off is 0 and on is 1. That is why a computer, which is built of billions of tiny switches, counts in base two.
 
 In symbols: 1011<sub>2</sub> = 1 × 2<sup>3</sup> + 0 × 2<sup>2</sup> + 1 × 2<sup>1</sup> + 1 × 2<sup>0</sup> = 8 + 0 + 2 + 1 = 11. The small 2 after the number says which base it is written in.
@@ -157,7 +161,23 @@ for k in range(11):                          # k is 0, then 1, then 2, ... then 
     power = power * 2                        # double it for the next round
 ```
 
-Now moving between the everyday way of writing a number and base two.
+**One number, three ways of writing it.** The number of apples in a crate stays the same when you change the base. Only the digits change. Here is one number in the three bases that a programmer meets most.
+
+In symbols: 4207<sub>10</sub> = 1000001101111<sub>2</sub> = 106F<sub>16</sub>. The small number after each one says which base it is written in.
+
+| written in | digits | how the places add up |
+|:--|:--|:--|
+| base ten | 4207 | 4 × 1000 + 2 × 100 + 0 × 10 + 7 |
+| base two | 1000001101111 | 4096 + 64 + 32 + 8 + 4 + 2 + 1 |
+| base sixteen | 106F | 1 × 4096 + 0 × 256 + 6 × 16 + 15 |
+
+**The computer keeps base two inside and shows base ten outside.** Its memory is made of switches, so inside the machine every number is a row of bits. Yet you type 4207 and you read 4208. A program converts at the two edges and nowhere else. On the way in, the characters you typed (Axiom 12) become a number; Layer 1 shows how, in *Assemble from digits*. On the way out, the number is cut back into digits that become characters again; Layer 1 shows that too, in *Digit extraction*.
+
+@@fig journey 4207 1 | A number's trip through a program. Base ten is only the edge, the keys and the screen. Everything in between is bits.
+
+In symbols: the machine does 1000001101111<sub>2</sub> + 1<sub>2</sub> = 1000001110000<sub>2</sub>, and the person sees 4207 + 1 = 4208.
+
+Now moving between the everyday way of writing a number and base two, in code.
 
 ::: newjava
 `Integer.toBinaryString(n)` returns the bits of `n` as text, with no leading zeros. `Integer.parseInt(text, 2)` reads text as a number written in base 2. `Integer.toHexString(n)` gives base sixteen. Python: `format(n, "b")` and `format(n, "x")` give the text, and `int(text, 2)` reads it. Python's `bin(n)` also works but adds the prefix `0b`.
@@ -198,7 +218,11 @@ In symbols: 2<sup>10</sup> ÷ 10<sup>3</sup> = 1.024 (2.4 percent more), 2<sup>2
 boolean ok = (Integer.toBinaryString(11).equals("1011")) && (Integer.parseInt("1011", 2) == 11)
     && (Integer.toHexString(255).equals("ff")) && (0xFF == 255) && (1 << 10 == 1024)
     && (Math.abs(500e9 / 1073741824.0 - 465.66) < 0.01)
-    && (1024.0 / 1000 == 1.024) && (1073741824.0 / 1e9 == 1.073741824);
+    && (1024.0 / 1000 == 1.024) && (1073741824.0 / 1e9 == 1.073741824)
+    && Integer.toBinaryString(4207).equals("1000001101111") && Integer.toHexString(4207).equals("106f")
+    && Integer.toBinaryString(4208).equals("1000001110000")
+    && (4096 + 64 + 32 + 8 + 4 + 2 + 1 == 4207) && (1 * 4096 + 0 * 256 + 6 * 16 + 15 == 4207)
+    && (Integer.parseInt("1000001101111", 2) + 1 == 4208);
 System.out.println(ok ? "OK" : "WRONG");
 ```
 ```python ex=twocheck hidden
@@ -208,7 +232,11 @@ while x > 1:
     halves += 1
 ok = (format(11, "b") == "1011" and int("1011", 2) == 11 and format(255, "x") == "ff"
       and halves == 10 and 2 ** 10 >= 1000 > 2 ** 9 and abs(500e9 / 2 ** 30 - 465.66) < 0.01
-      and 2 ** 10 / 10 ** 3 == 1.024 and 2 ** 30 / 10 ** 9 == 1.073741824)
+      and 2 ** 10 / 10 ** 3 == 1.024 and 2 ** 30 / 10 ** 9 == 1.073741824
+      and format(4207, "b") == "1000001101111" and format(4207, "x") == "106f"
+      and format(4208, "b") == "1000001110000"
+      and 4096 + 64 + 32 + 8 + 4 + 2 + 1 == 4207 and 1 * 4096 + 0 * 256 + 6 * 16 + 15 == 4207
+      and int("1000001101111", 2) + 1 == 4208)
 print("OK" if ok else "WRONG")
 ```
 

@@ -1,4 +1,4 @@
-# V15 · 2026-12-26 18:46 CST
+# V16 · 2026-12-26 20:24 CST
 """Atlas 2.0 book V2: Markdown chapters -> every Java and Python example is really run -> one PDF and one EPUB.
 
     python3 -I tools/build.py check              lint the sources (stamps, labels, links, words that must not appear)
@@ -488,7 +488,8 @@ def md(text):
     out = MD.convert(text)
 
     def small_table(m):                                   # short tables stay on one page; long ones may break
-        return '<table class="keep">' + m.group(1) + '</table>' if m.group(1).count('<tr>') <= 14 else m.group(0)
+        text = re.sub(r'<[^>]+>', '', m.group(1))             # a table with many words in it may break too
+        return '<table class="keep">' + m.group(1) + '</table>' if m.group(1).count('<tr>') <= 14 and len(text) <= 1500 else m.group(0)
     out = re.sub(r'<table>(.*?)</table>', small_table, out, flags=re.S)
     return re.sub(r'<p>In symbols:\s*', '<p class="sy"><span class="syl">In symbols</span> ', out)
 

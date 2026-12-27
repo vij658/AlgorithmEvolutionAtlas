@@ -1,4 +1,4 @@
-# V11 · 2026-12-26 17:54 CST
+# V17 · 2026-12-26 18:54 CST
 """Figures for the book, drawn as SVG by small functions. One call: make(name, args) -> (svg text, alt text).
 
 Drawn for a black-and-white e-ink screen: strong outlines, pale fills, words next to every colour.
@@ -1207,11 +1207,324 @@ def euclid(a='21', b='13'):
     return svg(W, top + b * u + 56, body, f'a {a} by {b} rectangle cut into the biggest squares possible, {rounds} rounds; the last squares have side {last_side}, which is the greatest common divisor'), 'Euclid squares'
 
 
+def funcbox(name='sum', out='17', *ins):
+    """Values go into a named box and one value comes out.   funcbox sum 17 "num1 = 12" "num2 = 5" """
+    ins = list(ins) or ['x']
+    n = len(ins)
+    rowh = 44
+    H = max(150, 70 + n * rowh)
+    W = 580
+    cy = 34 + (H - 34) / 2
+    bx, bw, bh = 226, 150, 76
+    body = T(90, 20, 'values go in', 13, fill='#444') + T(W - 78, 20, 'one value comes back', 13, fill='#444')
+    body += R(bx, cy - bh / 2, bw, bh, fill=GOLD, sw=2.6, rx=12) + T(bx + bw / 2, cy + 7, name, 21, weight='bold', mono=True)
+    for i, lab in enumerate(ins):
+        y = cy + (i - (n - 1) / 2) * rowh
+        yy = cy + (i - (n - 1) / 2) * min(18, (bh - 24) / max(n - 1, 1))
+        body += R(14, y - 17, 152, 34, fill=SKY, sw=2, rx=8) + T(90, y + 6, lab, 16, mono=True)
+        body += A(166, y, bx, yy, head=10)
+    body += A(bx + bw, cy, W - 150, cy, head=10) + R(W - 148, cy - 19, 134, 38, fill=MINT, sw=2.2, rx=9)
+    body += T(W - 81, cy + 6, out, 17, weight='bold', mono=True)
+    return svg(W, H, body, f'a function box named {name}: it takes {", ".join(ins)} and hands back {out}'), f'function box {name}'
+
+
+def rulers():
+    """Three rulers for the same heat: Kelvin, Celsius and Fahrenheit, lined up at the freezing and boiling points of water."""
+    W, H = 620, 262
+    x0, x1 = 116, 580
+    X = lambda c: x0 + (x1 - x0) * c / 100                                   # noqa: E731
+    rows = [('Kelvin', 56, [273.15 + c for c in range(0, 101, 20)], '{:g}', GOLD),
+            ('Celsius', 128, list(range(0, 101, 20)), '{:g}', SKY),
+            ('Fahrenheit', 200, [32 + 1.8 * c for c in range(0, 101, 20)], '{:g}', ROSE)]
+    body = ''
+    for name, y, vals, fmt, col in rows:
+        body += T(8, y + 5, name, 15, anchor='start', weight='bold')
+        body += R(x0 - 6, y - 9, x1 - x0 + 12, 18, fill=col, sw=2, rx=4)
+        for k, v in enumerate(vals):
+            c = 20 * k
+            body += L(X(c), y - 9, X(c), y + 9, sw=1.8) + T(X(c), y + 31, fmt.format(round(v, 2)), 14)
+    bands = ((28, 72), (94, 144), (166, 216))                                 # the lines stop short of the number labels
+    for a, b in bands:
+        body += L(X(0), a, X(0), b, sw=1.6, dash='5 4') + L(X(100), a, X(100), b, sw=1.6, dash='5 4')
+    body += T(X(0) + 4, 20, 'water freezes', 14, anchor='start', weight='bold') + T(X(100) - 4, 20, 'water boils', 14, anchor='end', weight='bold')
+    xm = X(37)
+    for a, b in ((40, 72), (94, 144), (166, 216)):
+        body += L(xm, a, xm, b, sw=2.6)
+    for y, t in ((56, '310.15'), (128, '37'), (200, '98.6')):
+        body += C(xm, y, 6, fill=INK) + T(xm + 10, y - 12, t, 14, anchor='start', weight='bold')
+    body += T(W / 2, 252, 'the black line: the usual body temperature, 37 \u00b0C = 310.15 K = 98.6 \u00b0F', 14, weight='bold')
+    return svg(W, H, body, 'three rulers for one heat. Kelvin 273.15 to 373.15, Celsius 0 to 100, Fahrenheit 32 to 212. Body temperature is 310.15 K, 37 C, 98.6 F'), \
+        'Kelvin, Celsius and Fahrenheit rulers'
+
+
+def meet(x='8', y='1', z='5'):
+    """Two people and a goal on a number line, with the distance of each person to the goal."""
+    x, y, z = int(x), int(y), int(z)
+    lo, hi = min(x, y, z) - 1, max(x, y, z) + 1
+    span = hi - lo
+    W, ml = 600, 34
+    step = (W - 2 * ml) / span
+    X = lambda v: ml + (v - lo) * step                                       # noqa: E731
+    y0 = 78
+    every = 1 if span <= 16 else 5 if span <= 60 else 10
+    body = L(ml - 14, y0, W - ml + 14, y0, sw=2.2)
+    for v in range(lo, hi + 1):
+        if (v - lo) % every == 0 or v in (x, y, z):
+            body += L(X(v), y0 - 6, X(v), y0 + 6) + T(X(v), y0 + 24, str(v), 13)
+    body += f'<polygon points="{X(z):g},{y0 - 52} {X(z) + 12:g},{y0 - 42} {X(z):g},{y0 - 32} {X(z) - 12:g},{y0 - 42}" fill="{GOLD}" stroke="{INK}" stroke-width="2"/>'
+    body += L(X(z), y0 - 32, X(z), y0 - 2, sw=1.6, dash='3 3') + T(X(z), y0 - 58, f'goal z = {z}', 14, weight='bold')
+    seen = {}
+    for who, pos, col in ((1, x, ROSE), (2, y, SKY)):
+        k = seen.get(pos, 0)                                                 # two people on one spot sit side by side
+        seen[pos] = k + 1
+        mx, my = X(pos) + 20 * k, y0 - 18 + (10 if pos == z else 0)
+        body += C(mx, my, 12, fill=col, sw=2.2) + T(mx, my + 5, str(who), 15, weight='bold')
+    rows = ((1, x, ROSE, y0 + 52), (2, y, SKY, y0 + 84))
+    best = {}
+    for who, pos, col, yy in rows:
+        d = abs(pos - z)
+        best[who] = d
+        if d:
+            a, b = (X(pos), X(z)) if pos < z else (X(z), X(pos))
+            body += L(a, yy, b, yy, sw=3, stroke=INK) + L(a, yy - 6, a, yy + 6, sw=2) + L(b, yy - 6, b, yy + 6, sw=2)
+            body += T((a + b) / 2, yy - 8, f'person {who}: |{pos} \u2212 {z}| = {d}', 14, weight='bold')
+        else:
+            body += T(X(z), yy - 2, f'person {who} is already there: |{pos} \u2212 {z}| = 0', 14, weight='bold')
+    d1, d2 = best[1], best[2]
+    verdict = f'{d1} < {d2}: person 1 arrives first' if d1 < d2 else f'{d2} < {d1}: person 2 arrives first' if d2 < d1 else f'{d1} = {d2}: they arrive together'
+    body += T(W / 2, y0 + 124, verdict, 16, weight='bold')
+    return svg(W, y0 + 138, body, f'a number line: person 1 at {x}, person 2 at {y}, the goal at {z}. {verdict}'), f'two people and a goal at {z}'
+
+
+def hours(start='15', delay='13'):
+    """A 24-hour ring. An arc from `start` clockwise over `delay` hours; if it passes 0 the count starts again."""
+    s, d = int(start), int(delay)
+    e = (s + d) % 24
+    cx, cy, R0 = 250, 150, 96
+    W, H = 500, 322
+    ang = lambda h: -math.pi / 2 + 2 * math.pi * h / 24                      # noqa: E731
+    pt = lambda h, r=R0: (cx + r * math.cos(ang(h)), cy + r * math.sin(ang(h)))   # noqa: E731
+    body = C(cx, cy, R0, fill='#fff', sw=2.2)
+    (x1, y1), (x2, y2) = pt(s), pt(s + d)
+    big = 1 if d > 12 else 0
+    arc = f'M{x1:g} {y1:g} A{R0} {R0} 0 {big} 1 {x2:g} {y2:g}'
+    body += P(arc, stroke=INK, sw=16) + P(arc, stroke=SKY, sw=10)
+    th = ang(s + d)
+    tx, ty = -math.sin(th), math.cos(th)
+    nx, ny = math.cos(th), math.sin(th)
+    body += f'<polygon points="{x2 + tx * 13:g},{y2 + ty * 13:g} {x2 - tx * 3 + nx * 11:g},{y2 - ty * 3 + ny * 11:g} {x2 - tx * 3 - nx * 11:g},{y2 - ty * 3 - ny * 11:g}" fill="{INK}"/>'
+    for h in range(24):
+        px, py = pt(h, R0 + 22)
+        body += T(px, py + 5, str(h), 13, weight='bold' if h in (0, s, e) else 'normal')
+        a, b = pt(h, R0 - 5), pt(h, R0 + 5)
+        body += L(a[0], a[1], b[0], b[1], sw=1.4)
+    body += C(x1, y1, 5, fill=INK)
+    body += T(cx, cy - 12, f'{s} + {d} = {s + d}', 20, weight='bold')
+    if s + d >= 24:
+        body += T(cx, cy + 14, f'{s + d} \u2212 24 = {e}', 20, weight='bold')
+        note = 'the arc passes 0: after hour 23 the count starts again'
+    else:
+        body += T(cx, cy + 14, f'hour {e}', 20, weight='bold')
+        note = 'the arc stops before 0: no wrap'
+    body += T(W / 2, H - 22, note, 14, weight='bold') + T(W / 2, H - 4, f'start at {s}, move {d} hours clockwise, land on {e}', 13, fill='#333')
+    return svg(W, H, body, f'a 24-hour ring: start at hour {s}, move {d} hours clockwise and land on hour {e}'), f'{d} hours after {s} is {e}'
+
+
+def venn2(only_a='3 6 9 12', both='15', only_b='5 10', name_a='multiples of 3', name_b='multiples of 5',
+          tag_a='Fizz', tag_both='FizzBuzz', tag_b='Buzz'):
+    """Two overlapping circles with names of their own, and a word under each of the three regions."""
+    W, H, r = 580, 296, 118
+    ax, bx, cy = 215, 355, 150
+    body = C(ax, cy, r, fill=SKY, sw=2.4) + C(bx, cy, r, fill=GOLD, sw=2.4)
+    body += f'<clipPath id="cl2"><circle cx="{ax}" cy="{cy}" r="{r}"/></clipPath>'
+    body += f'<circle cx="{bx}" cy="{cy}" r="{r}" fill="{MINT}" stroke="{INK}" stroke-width="2.4" clip-path="url(#cl2)"/>'
+    body += C(ax, cy, r, fill='none', sw=2.4) + C(bx, cy, r, fill='none', sw=2.4)
+    body += T(ax - 40, 24, name_a, 15, weight='bold') + T(bx + 40, 24, name_b, 15, weight='bold')
+    items = lambda x: ', '.join(x.split())                                  # noqa: E731
+    mid = (ax + bx) / 2
+    ca, cb = mid - r, mid + r                                               # the centres of the two outer regions
+    body += T(ca, cy + 4, items(only_a), 19, weight='bold') + T(mid, cy + 4, items(both), 19, weight='bold')
+    body += T(cb, cy + 4, items(only_b), 19, weight='bold')
+    body += T(ca, cy + 34, tag_a, 17, weight='bold') + T(mid, cy + 34, tag_both, 15, weight='bold') + T(cb, cy + 34, tag_b, 17, weight='bold')
+    body += T(W / 2, H - 6, 'outside both circles: the number itself', 14, fill='#333')
+    return svg(W, H, body, f'two overlapping circles: {name_a} only ({items(only_a)}), both ({items(both)}), {name_b} only ({items(only_b)})'), 'two overlapping sets'
+
+
+def slots(n='3', w='4', maxw='20'):
+    """A square deck of n x n spaces. The first min(n * n, maxw // w) are filled with containers."""
+    n, w, maxw = int(n), int(w), int(maxw)
+    by_space, by_weight = n * n, maxw // w
+    k = min(by_space, by_weight)
+    cell = 46 if n <= 4 else 38
+    gx, gy = 22, 40
+    W = 580
+    body = T(gx, 22, f'the deck: {n} \u00d7 {n} spaces', 14, anchor='start', weight='bold')
+    for i in range(n * n):
+        rr, cc = divmod(i, n)
+        filled = i < k
+        x, y = gx + cc * cell, gy + rr * cell
+        body += R(x, y, cell - 5, cell - 5, fill=GOLD if filled else '#fff', sw=2, rx=5)
+        if filled:
+            body += T(x + (cell - 5) / 2, y + (cell - 5) / 2 + 5, str(i + 1), 14)
+    x0 = gx + n * cell + 36
+    body += T(x0, 62, 'space allows', 14, anchor='start', weight='bold') + T(x0, 86, f'{n} \u00d7 {n} = {by_space}', 18, anchor='start')
+    body += T(x0, 126, 'weight allows', 14, anchor='start', weight='bold') + T(x0, 150, f'{maxw} \u00f7 {w} = {by_weight}', 18, anchor='start')
+    left = maxw - k * w
+    body += T(x0, 174, f'(whole containers; {maxw} \u2212 {k} \u00d7 {w} = {left} of weight is left over)' if k == by_weight else
+              '(more weight is allowed than there is room)', 12, anchor='start', fill='#333')
+    body += T(x0, 214, 'the ship takes the smaller number', 14, anchor='start', weight='bold')
+    body += T(x0, 240, f'min({by_space}, {by_weight}) = {k}', 20, anchor='start', weight='bold')
+    H = max(gy + n * cell + 12, 262)
+    return svg(W, H, body, f'a deck of {n} by {n} spaces, containers of weight {w}, a limit of {maxw}: space allows {by_space}, weight allows {by_weight}, so {k} containers'), \
+        f'{k} containers on a {n} by {n} deck'
+
+
+def nearest10():
+    """Rounding to the nearest ten: the price line, and the same line labelled p + 5, whose zones start on tens."""
+    W, H = 580, 232
+    x0, x1, top, h = 34, 548, 40, 36
+    u = (x1 - x0) / top
+    X = lambda v: x0 + v * u                                                # noqa: E731
+    ya, yb = 38, 138
+    body = T(x0, 22, 'the price p: each price goes to the nearest ten (halfway goes up)', 14, anchor='start', weight='bold')
+    body += T(x0, 122, 'the same line, labelled p + 5: the zones now start on tens', 14, anchor='start', weight='bold')
+    for k in range(5):
+        lo, hi = max(0, 10 * k - 5), min(top, 10 * k + 5)
+        fill = GOLD if k % 2 == 0 else SKY
+        for y, label in ((ya, f'\u2192 {10 * k}'), (yb, f'{k} ten' + ('' if k == 1 else 's'))):
+            body += R(X(lo), y, (hi - lo) * u, h, fill=fill, sw=2, rx=0)
+            body += T((X(lo) + X(hi)) / 2, y + 24, label, 15, weight='bold')
+    for v in range(0, top + 1, 5):
+        body += T(X(v), ya + h + 17, str(v), 13, weight='bold' if v % 10 == 0 else 'normal')
+        w = v + 5
+        body += T(X(v), yb + h + 17, str(w), 13, weight='bold' if w % 10 == 0 else 'normal')
+    body += T(W / 2, H - 6, 'a price of 15 sits on a border: halfway in the top line, and it reads 20 in the bottom line', 13, fill='#333')
+    return svg(W, H, body, 'two number lines. Top: prices 0 to 40, each zone around a multiple of ten. Bottom: the same line labelled p + 5, '
+                           'where each zone starts on a multiple of ten'), 'rounding to the nearest ten'
+
+
+def fives(n='25'):
+    """The numbers 1..n in rows of five. Multiples of 5 carry a five; multiples of 25 carry a second one."""
+    n = int(n)
+    cols, cell, gx, gy = 5, 38, 24, 34
+    rows = -(-n // cols)
+    body = T(gx, 22, f'the numbers 1 to {n}', 14, anchor='start', weight='bold')
+    for i in range(1, n + 1):
+        r, c = divmod(i - 1, cols)
+        x, y = gx + c * cell, gy + r * cell
+        fill = ROSE if i % 25 == 0 else GOLD if i % 5 == 0 else '#fff'
+        body += R(x, y, cell - 4, cell - 4, fill=fill, sw=2.4 if i % 5 == 0 else 1.2, rx=4)
+        body += T(x + (cell - 4) / 2, y + (cell - 4) / 2 + 5, str(i), 14, weight='bold' if i % 5 == 0 else 'normal')
+    x0 = gx + cols * cell + 34
+    body += R(x0, 36, 20, 20, fill=GOLD, sw=2, rx=3) + T(x0 + 30, 52, 'a multiple of 5: one 5 inside it', 14, anchor='start')
+    body += R(x0, 66, 20, 20, fill=ROSE, sw=2, rx=3) + T(x0 + 30, 82, 'a multiple of 25: a second 5 inside it', 14, anchor='start')
+    y, total, parts, d = 122, 0, [], 5
+    while d <= n:
+        q = n // d
+        body += T(x0, y, f'{n} \u00f7 {d} = {q}', 17, anchor='start')
+        body += T(x0 + 130, y, f'multiples of {d}', 13, anchor='start', fill='#333')
+        total += q
+        parts.append(str(q))
+        y += 28
+        d *= 5
+    body += L(x0, y - 12, x0 + 250, y - 12, sw=2)
+    body += T(x0, y + 12, ' + '.join(parts) + f' = {total} fives, so {total} zeros', 17, anchor='start', weight='bold')
+    H = max(gy + rows * cell + 8, y + 30)
+    return svg(580, H, body, f'the numbers 1 to {n}; multiples of 5 and of 25 marked; {total} fives in all'), f'{total} fives in {n}!'
+
+
+def lettercols(word='ZY'):
+    """Column letters of a sheet with their numbers, and one title taken apart letter by letter."""
+    heads = ['A', 'B', 'C', '...', 'Y', 'Z', 'AA', 'AB']
+    nums = ['1', '2', '3', '...', '25', '26', '27', '28']
+    W, cw = 580, 62
+    left = (W - len(heads) * cw) / 2
+    body = T(W / 2, 18, 'the column headers of a sheet, and the number of each column', 14, weight='bold')
+    for i, (hd, nn) in enumerate(zip(heads, nums)):
+        x = left + i * cw
+        if hd == '...':
+            body += T(x + cw / 2, 54, '...', 20) + T(x + cw / 2, 86, '...', 18)
+            continue
+        body += R(x + 2, 30, cw - 4, 34, fill=GOLD if len(hd) == 1 else SKY, sw=2.2, rx=3)
+        body += T(x + cw / 2, 53, hd, 19, weight='bold')
+        body += T(x + cw / 2, 86, nn, 16)
+    zx = left + 5 * cw
+    body += P(f'M{zx + 6:g},96 L{zx + 6:g},102 L{zx + 2 * cw - 6:g},102 L{zx + 2 * cw - 6:g},96', sw=1.8)
+    body += T(zx + cw, 120, 'after Z comes AA: the count goes on', 13, weight='bold')
+    word = word.upper()
+    n = len(word)
+    bw, gap, lab = 120, 10, 112
+    x0 = lab + (W - lab - n * (bw + gap)) / 2
+    y0 = 138
+    for txt, yy in (('letter', 162), ('its number', 200), ('place value', 228), ('number \u00d7 place value', 262)):
+        body += T(8, yy, txt, 12, anchor='start', fill='#444')
+    total, terms = 0, []
+    for i, ch in enumerate(word):
+        p = n - 1 - i
+        w, d = 26 ** p, ord(ch) - 64
+        x = x0 + i * (bw + gap)
+        body += R(x, y0, bw, 34, fill=PALE if i % 2 == 0 else PALE2, sw=2.2, rx=6)
+        body += T(x + bw / 2, y0 + 26, ch, 24, weight='bold')
+        body += T(x + bw / 2, 204, str(d), 17)
+        body += T(x + bw / 2, 232, f'26^{{{p}}} = {w:,}', 15)
+        body += T(x + bw / 2, 262, f'{d} \u00d7 {w:,}', 15)
+        body += T(x + bw / 2, 282, f'= {d * w:,}', 15, weight='bold')
+        total += d * w
+        terms.append(f'{d * w:,}')
+    body += T(W / 2, 316, f'{word} = ' + ' + '.join(terms) + f' = {total:,}', 18, weight='bold')
+    return svg(W, 328, body, f'sheet columns A to AB with their numbers, and the title {word} read letter by letter: {total}'), \
+        f'column {word} is number {total}'
+
+
+def carry(a='478', b='396'):
+    """Adding two numbers column by column. A carry is written above the next column to the left."""
+    a, b = int(a), int(b)
+    n = max(len(str(a)), len(str(b))) + 1
+    da = [int(c) for c in str(a).zfill(n)]
+    db = [int(c) for c in str(b).zfill(n)]
+    carries, digits, notes = [0] * (n + 1), [], []
+    for i in range(n):                                   # i = 0 is the column on the right
+        x, y = da[n - 1 - i], db[n - 1 - i]
+        tot = x + y + carries[i]
+        digits.append(tot % 10)
+        carries[i + 1] = tot // 10
+        if x or y or carries[i]:
+            parts = f'{x} + {y}' + (f' + {carries[i]}' if carries[i] else '')
+            more = f': write {tot % 10}, carry {tot // 10}' if tot >= 10 else f': write {tot}'
+            notes.append(f'column {i + 1} from the right: {parts} = {tot}{more}')
+    cw, left = 66, 90
+    W = max(left + n * cw + 30, 470)
+    H = 196 + 22 * len(notes)
+    cx = lambda i: left + (n - 1 - i) * cw + cw / 2      # noqa: E731
+    body = ''
+    for i in range(n):
+        if carries[i + 1] and i + 1 < n:
+            body += C(cx(i + 1), 24, 15, fill=GOLD, sw=2) + T(cx(i + 1), 30, str(carries[i + 1]), 17, weight='bold')
+    body += T(left - 40, 56, 'carry', 13, fill='#444')
+    la, lb = len(str(a)), len(str(b))
+    for i in range(n):
+        if i < la:
+            body += T(cx(i), 82, str(da[n - 1 - i]), 32, weight='bold', mono=True)
+        if i < lb:
+            body += T(cx(i), 128, str(db[n - 1 - i]), 32, weight='bold', mono=True)
+    body += T(left - 14, 128, '+', 32, anchor='end', weight='bold')
+    body += L(left - 6, 140, left + n * cw, 140, sw=2.8)
+    total = a + b
+    lt = len(str(total))
+    for i in range(lt):
+        body += R(cx(i) - 25, 148, 50, 40, fill=MINT, sw=2.2, rx=5)
+        body += T(cx(i), 178, str(digits[i]), 32, weight='bold', mono=True)
+    for k, line in enumerate(notes):
+        body += T(20, 214 + 22 * k, line, 14, anchor='start', fill='#333')
+    return svg(W, H, body, f'{a} + {b} = {total}, added column by column with carries'), f'{a} + {b}'
+
+
 REG = {'groups': groups, 'bits': bits, 'numberline': numberline, 'boxrow': boxrow, 'area': area, 'divide': divide, 'places': places, 'pow2': pow2, 'wheel': wheel, 'squares': squares, 'sticks': sticks, 'cycle3': cycle3, 'branch': branch, 'boundary': boundary, 'relu3': relu3,
        'circuits': circuits, 'gates': gates, 'halfadder': halfadder, 'bitop': bitop, 'shift': shift,
        'growth': growth, 'venn': venn, 'vec': vec, 'rotate': rotate, 'graph': graph, 'fitline': fitline,
        'varbox': varbox, 'loopflow': loopflow, 'scan': scan, 'callstack': callstack, 'alias': alias, 'chain': chain, 'room': room, 'qs': qs, 'hashrow': hashrow,
-       'pigeons': pigeons, 'fenceposts': fenceposts, 'dominoes': dominoes, 'lsquare': lsquare, 'euclid': euclid}
+       'pigeons': pigeons, 'fenceposts': fenceposts, 'dominoes': dominoes, 'lsquare': lsquare, 'euclid': euclid,
+       'funcbox': funcbox, 'rulers': rulers, 'meet': meet, 'hours': hours, 'venn2': venn2, 'slots': slots, 'nearest10': nearest10, 'fives': fives, 'lettercols': lettercols, 'carry': carry}
 
 
 def make(name, args):

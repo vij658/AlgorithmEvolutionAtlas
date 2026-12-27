@@ -1,4 +1,4 @@
-# V13 · 2026-12-26 18:01 CST
+# V15 · 2026-12-26 18:46 CST
 """Atlas 2.0 book V2: Markdown chapters -> every Java and Python example is really run -> one PDF and one EPUB.
 
     python3 -I tools/build.py check              lint the sources (stamps, labels, links, words that must not appear)
@@ -11,7 +11,7 @@ The source language (see README.md):
     @@axiom 7 divide "Divide with remainder" I-L0004 "one line"            (use - when there is no old id)
     @@block 1 digits "Digit extraction" I-L0027 "one line" needs=ax:divide,ax:repeat
     @@problem 3 2651 delayed "Calculate Delayed Arrival Time" "one line" stands=ax:add,ax:divide
-    @@fig name args | caption          ::: fact|logic|story|breaks|peek|newjava|sym|try ... :::
+    @@fig name args | caption          ::: fact|logic|story|breaks|peek|newjava|sym|try|later|keep ... :::
     ```java ex=ID  /  ```python ex=ID   a Java and a Python block with the same ex id make one example (run, with its output)
     //@borrow name   /   #@borrow name  copies a method from lib/snippets.md and says where it came from
 """
@@ -58,6 +58,7 @@ BOXES = {                                              # kind: (label, css class
     'sym': ('In symbols', 'sym'),
     'try': ('Try it', 'try'),
     'later': ('Comes back later', 'later'),
+    'keep': ('Keep in your head · derive the rest', 'keepbox'),
 }
 esc = html.escape
 

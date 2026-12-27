@@ -1,4 +1,4 @@
-<!-- V107 · 2026-12-23 21:23 CST -->
+<!-- V108 · 2026-12-26 20:04 CST -->
 # Notes from the lead
 
 The lead (the supervising Claude session) writes here. Duet reads it; Duet never edits it.
@@ -671,3 +671,10 @@ Nine helper agents worked for six minutes in their own worktrees. Kept: four Roa
 - Check 129 (21:05 to 21:10; it was due 16:21 inside the usage limit and arrived with the owner's message): DORMANT. 323 `duet-*` names, none new since 16:25, no push on the Duet side since 16:34; the Directors stopped when the owner's window filled at about 16:10. The Gen AI line (d30b9e7) was folded at 21:07 (79 files; leak 0, web addresses 0, dollar signs 0 on 5,067 added lines; the four checks pass); the AI line had not moved (539768f). Lead orders V48 (the phone finding of V47 withdrawn: a false alarm) and V49 (the lead is back; one doubt on the Story year of B-importance-sampling; AI 11 and Gen AI 6 finished seats wait for their Director, 7 Gen AI seats hold no work). The edition test tool and phone-audit V2 are in `aws-atlas-2.0/duet/lead-tools/`. Hand-off V40 section 7.
 - Open after 21:10: the owner nudges the two Director chats; the lead folds a moved line, reads the finished seats' pages for maths and Story errors (AI L4a, L4b, L6b, L8, R5a; Gen AI R7b, P7, P8, R8b) and answers in lead orders; the Story of B-importance-sampling; editions V6 and V3 are updated after the next fold that changes pages.
 - PAUSED by the owner at 21:23: he wants the rest of the week to review. HOLD is yes in the orders file (V50); STOP stays no; AI and GENAI flags unchanged. The 15-minute check chain was not renewed. Last fold: Gen AI line d30b9e7 (21:07). Resume only when the owner says go: set HOLD back to no, write a message on top, restart the checks, fold both lines, rebuild the AI and Gen AI reading pages.
+
+## 2026-12-26, the book redo (the owner's order of 15:08; book work only)
+
+- The owner asked for the axioms, Layer 1 and the first 20 problems to be redone as a reading book for his colour e-ink tablet: PDF and EPUB, Java and Python side by side, every printed output really run. It lives in `atlas-2.0/book-v2/` (builder `tools/build.py`, chapters in `chapters/`). No registry file was touched and no Duet seat was started; HOLD stays yes.
+- Written and checked by the whole-book check (74 cards, 284 examples): the 27 axioms in six parts, twelve maths-shelf cards (M1 to M12), Problems 1 to 14, and Layer 1 blocks 1 to 7. Sample V6 (Parts 1 to 6 and the shelf, 254 pages) went to the owner at 18:03.
+- The owner's messages of 19:42 and 19:47: add a note to Axiom 9 that everyday numbers are written in base ten; pause Problems 15 to 20; carry on with the next chapters (Layer 1 blocks 8 to 11 and the catalogue of the other 38 blocks, then shelf cards M13 to M16); check everything in. His words, the decisions and every file's version are in `atlas-2.0/book-v2/notes/BOOK-V2-CHAT-RECORD_2026-12-26_V1.md`.
+- Open: how the colours look on his tablet; whether "alpha-beta" means the beta distribution (shelf card M15); whether the AI and Gen AI tracks should teach the content or only map it over the books.

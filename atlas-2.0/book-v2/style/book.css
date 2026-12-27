@@ -1,4 +1,4 @@
-/* V5 · 2026-12-26 17:57 CST */
+/* V7 · 2026-12-26 18:46 CST */
 /* Shared by the PDF and the EPUB. Sizes are in em so a reader's font size setting still works. */
 body { font-family: Georgia, 'Gelasio', 'Crimson Text', 'DejaVu Serif', serif; line-height: 1.45; color: #111; margin: 0; padding: 0; }
 h1, h2, h3, h4, .kicker, .lab, .bar, figcaption, .chip, .toc, .tag, .stands, .usedby, .pgnum, .mini { font-family: 'Fira Sans', 'DejaVu Sans', Arial, sans-serif; }
@@ -43,6 +43,7 @@ table.nb th, table.nb td { border: none; border-bottom: 1px solid #bbb; }
 .c-lilac .cardhead { background: #ddd0f6; border-color: #5c3aa6; }
 .c-yellow .cardhead { background: #ffe58a; border-color: #9a7b00; }
 .c-grey .cardhead { background: #e0e0e0; border-color: #444; }
+.c-tan .cardhead { background: #ead7b3; border-color: #7a5a1e; }
 
 /* ---------- boxes ---------- */
 .box { border: 1px solid #666; border-left-width: 8px; border-radius: .35em; padding: .3em .7em .4em; margin: .65em 0; page-break-inside: avoid; break-inside: avoid; }
@@ -58,6 +59,7 @@ table.nb th, table.nb td { border: none; border-bottom: 1px solid #bbb; }
 .sym { background: #e5dbf8; border-color: #6a48b8; font-size: .95em; }
 .sym .body { font-family: 'DejaVu Serif', 'DejaVu Sans', serif; font-size: 1.04em; line-height: 1.55; }
 .try { background: #f1f1f1; border-color: #555; }
+.keepbox { background: #f4e8cc; border-color: #8a6a1f; }
 .later { background: #d6efe9; border-color: #1b7a72; border-style: solid dashed solid solid; }
 .box .src { font-size: .78em; color: #333; font-family: 'Fira Sans', 'DejaVu Sans', sans-serif; margin-top: .2em; }
 .tagrow { font-size: .7em; text-transform: none; letter-spacing: 0; font-weight: normal; }

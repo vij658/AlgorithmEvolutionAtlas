@@ -1,0 +1,21 @@
+/* V5 · 2026-12-26 17:59 CST */
+/* Only for the PDF. The page is the whole screen of a 13.3 inch e-ink tablet (4 : 3), so the PDF has no wasted border. */
+@page { size: 8in 10.65in; }
+html { font-size: 12pt; }
+body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.card, .part, .chapter, .titlepage, .toc { break-before: page; page-break-before: always; }
+.titlepage { break-before: auto; page-break-before: auto; }
+.pg { display: inline-block; min-width: 1.6em; text-align: right; }
+.xref + .pg { min-width: 0; }
+.pb { break-before: page; page-break-before: always; }
+
+.code .bar, .out .bar { break-after: avoid; page-break-after: avoid; }
+.code pre, .out pre { orphans: 3; widows: 3; }
+
+/* a long example may split between its panes, and a long pane between two functions; the sentence that introduces an example stays with it */
+.long .out { break-inside: avoid; page-break-inside: avoid; }
+.ex .code:has(+ .out) { break-after: avoid; page-break-after: avoid; }   /* the output stays with the last code pane */
+.code pre { break-inside: avoid; page-break-inside: avoid; }   /* a long listing is cut only at blank lines (see build.py) */
+.code { overflow: visible; }
+.code .bar { border-radius: .3em .3em 0 0; }
+*:not(.ex):has(+ .ex:not(.tall)) { break-after: avoid; page-break-after: avoid; }

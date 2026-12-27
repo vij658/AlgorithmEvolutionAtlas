@@ -1,0 +1,130 @@
+/* V5 · 2026-12-26 17:57 CST */
+/* Shared by the PDF and the EPUB. Sizes are in em so a reader's font size setting still works. */
+body { font-family: Georgia, 'Gelasio', 'Crimson Text', 'DejaVu Serif', serif; line-height: 1.45; color: #111; margin: 0; padding: 0; }
+h1, h2, h3, h4, .kicker, .lab, .bar, figcaption, .chip, .toc, .tag, .stands, .usedby, .pgnum, .mini { font-family: 'Fira Sans', 'DejaVu Sans', Arial, sans-serif; }
+h1 { font-size: 1.9em; line-height: 1.15; margin: .2em 0 .4em; }
+h2 { font-size: 1.45em; line-height: 1.2; margin: 1.1em 0 .35em; page-break-after: avoid; break-after: avoid; }
+h3 { font-size: 1.12em; margin: 1em 0 .3em; page-break-after: avoid; break-after: avoid; }
+h4 { font-size: 1em; margin: .8em 0 .2em; page-break-after: avoid; break-after: avoid; }
+p { margin: .5em 0; orphans: 3; widows: 3; }
+ul, ol { margin: .4em 0 .6em 1.3em; padding: 0; }
+li { margin: .15em 0; }
+code, pre, .sym { font-family: 'DejaVu Sans Mono', 'Courier New', monospace; }
+code { font-size: .86em; background: #efefef; padding: 0 .18em; border-radius: .15em; }
+sub, sup { font-size: .72em; line-height: 0; }
+a { color: #111; text-decoration: none; border-bottom: 1px dotted #555; }
+table { border-collapse: collapse; margin: .6em 0; font-size: .92em; }
+th, td { border: 1px solid #777; padding: .22em .55em; text-align: left; vertical-align: top; }
+th { background: #e8e8e8; font-family: 'Fira Sans', 'DejaVu Sans', Arial, sans-serif; }
+td.r, th.r { text-align: right; }
+td.c, th.c { text-align: center; }
+table.nb th, table.nb td { border: none; border-bottom: 1px solid #bbb; }
+.right { text-align: right; }
+.center { text-align: center; }
+.small { font-size: .88em; }
+
+/* ---------- cards ---------- */
+.card { margin: 0; }
+.cardhead { border: 2px solid #444; border-radius: .5em; padding: .5em .8em .55em; margin: 0 0 .7em; overflow: hidden; }
+.cardhead .num { float: left; font-family: 'Fira Sans', 'DejaVu Sans', sans-serif; font-weight: bold; font-size: 2.3em; line-height: 1; margin: .05em .5em 0 0; min-width: 1.15em; text-align: center; border: 2px solid #333; border-radius: 50%; padding: .1em .05em .12em; background: #fff; }
+.cardhead .num.wide { font-size: 1.5em; border-radius: .6em; padding: .3em .35em; }
+.cardhead .kicker { font-size: .72em; letter-spacing: .08em; text-transform: uppercase; color: #333; }
+.cardhead h2 { margin: .05em 0 .1em; font-size: 1.7em; }
+.cardhead .tag { font-size: .92em; color: #222; margin: 0; }
+.cardhead .chip { float: right; font-size: .68em; border: 1px solid #555; border-radius: .6em; padding: 0 .55em; background: #fff; margin-left: .5em; }
+.stands { font-size: .86em; border-left: 4px solid #444; padding: .1em .6em; margin: .3em 0 .6em; background: #f3f3f3; }
+.usedby { font-size: .84em; border-top: 1px solid #999; margin-top: 1em; padding-top: .4em; color: #222; }
+
+.c-orange .cardhead { background: #ffd9a6; border-color: #b8650a; }
+.c-blue .cardhead { background: #c4dcff; border-color: #2459a8; }
+.c-green .cardhead { background: #cfebb8; border-color: #3a7d1e; }
+.c-pink .cardhead { background: #f6cdea; border-color: #9c2f86; }
+.c-teal .cardhead { background: #bfe9e4; border-color: #1b7a72; }
+.c-lilac .cardhead { background: #ddd0f6; border-color: #5c3aa6; }
+.c-yellow .cardhead { background: #ffe58a; border-color: #9a7b00; }
+.c-grey .cardhead { background: #e0e0e0; border-color: #444; }
+
+/* ---------- boxes ---------- */
+.box { border: 1px solid #666; border-left-width: 8px; border-radius: .35em; padding: .3em .7em .4em; margin: .65em 0; page-break-inside: avoid; break-inside: avoid; }
+.box > .lab { display: block; font-size: .68em; letter-spacing: .09em; text-transform: uppercase; font-weight: bold; margin-bottom: .1em; }
+.box p:first-of-type { margin-top: .15em; }
+.box p:last-child { margin-bottom: .1em; }
+.fact { background: #ffe9a6; border-color: #a87400; }
+.logic { background: #cfe2ff; border-color: #1f4fa3; }
+.story { background: #fbd3e1; border-color: #a8324f; }
+.breaks { background: #ffd2bd; border-color: #b8380a; }
+.peek { background: #cdecce; border-color: #1f6f2a; }
+.newjava { background: #ddd5f4; border-color: #5a3fa5; font-size: .94em; }
+.sym { background: #e5dbf8; border-color: #6a48b8; font-size: .95em; }
+.sym .body { font-family: 'DejaVu Serif', 'DejaVu Sans', serif; font-size: 1.04em; line-height: 1.55; }
+.try { background: #f1f1f1; border-color: #555; }
+.later { background: #d6efe9; border-color: #1b7a72; border-style: solid dashed solid solid; }
+.box .src { font-size: .78em; color: #333; font-family: 'Fira Sans', 'DejaVu Sans', sans-serif; margin-top: .2em; }
+.tagrow { font-size: .7em; text-transform: none; letter-spacing: 0; font-weight: normal; }
+
+/* ---------- code and output ---------- */
+.ex { margin: .6em 0; }
+.code { border: 1px solid #555; border-radius: .3em; margin: .35em 0 0; background: #f6f6f6; overflow: hidden; }
+.code .bar, .out .bar { font-size: .66em; font-weight: bold; letter-spacing: .08em; text-transform: uppercase; padding: .08em .6em; background: #dedede; border-bottom: 1px solid #777; }
+.code.java .bar { background: #ecd2b0; }
+.code.py .bar { background: #c3d9f2; }
+.code pre, .out pre { margin: 0; padding: .35em .6em; font-size: .72em; line-height: 1.38; white-space: pre-wrap; overflow-wrap: anywhere; }
+.code pre.cp { background: #fff1b8; border-left: 6px solid #a87400; padding-left: .55em; }
+.code.java { border-left: 5px solid #d9a766; }
+.code.py { border-left: 5px solid #7fb0e0; }
+/* a long listing cut at blank lines: the pieces join up without extra space */
+.code pre.chf { padding-bottom: 0; }
+.code pre.chm { padding-top: 0; padding-bottom: 0; }
+.code pre.chl { padding-top: 0; }
+.out { border: 1px dashed #333; border-radius: .3em; margin: .3em 0 0; background: #fff; }
+.out .bar { background: #fff; border-bottom: 1px dashed #333; }
+.out pre { font-size: .74em; }
+.tok-k, .tok-kd, .tok-kt, .tok-kn, .tok-kr, .tok-kc { font-weight: bold; }
+.tok-c, .tok-c1, .tok-cm, .tok-cp, .tok-cs { font-style: italic; color: #3a3a3a; }
+.tok-s, .tok-s1, .tok-s2, .tok-sa { color: #222; }
+.tok-nf, .tok-nc { font-weight: bold; }
+.long { page-break-inside: auto; break-inside: auto; }
+.ex:not(.long) { page-break-inside: avoid; break-inside: avoid; }
+
+/* ---------- figures ---------- */
+figure { margin: .6em 0; text-align: center; page-break-inside: avoid; break-inside: avoid; }
+figure svg, figure img { max-width: 100%; height: auto; }
+figcaption { font-size: .78em; color: #222; margin-top: .15em; }
+
+/* ---------- front matter and contents ---------- */
+.titlepage { text-align: center; padding-top: 14%; }
+.titlepage h1 { font-size: 2.6em; }
+.titlepage .sub { font-family: 'Fira Sans', 'DejaVu Sans', sans-serif; font-size: 1.15em; margin: .2em 0 1.2em; }
+.titlepage .ver { font-family: 'Fira Sans', 'DejaVu Sans', sans-serif; font-size: 1.05em; margin-top: 2.2em; }
+.band { height: .6em; margin: .15em 0; border-radius: .3em; }
+.part { text-align: left; padding-top: 12%; }
+.part .big { font-family: 'Fira Sans', 'DejaVu Sans', sans-serif; font-size: .8em; letter-spacing: .12em; text-transform: uppercase; }
+.part h1 { font-size: 2.3em; margin: .1em 0 .3em; }
+.toc ol { list-style: none; margin: .1em 0 .3em 0; padding: 0; }
+.toc ol ol { margin-left: 1.1em; }
+.toc li { margin: .08em 0; }
+.toc a { border: none; display: block; overflow: hidden; }
+.toc .tt { float: left; }
+.toc .pg { float: right; }
+.toc .partname { font-weight: bold; font-size: 1.05em; margin-top: .5em; }
+.toc li.partrow > a { border-bottom: 1px solid #888; margin-top: .6em; font-weight: bold; }
+.pg { font-variant-numeric: tabular-nums; }
+.xref { border-bottom: 1px dotted #555; }
+.rosetta td { font-size: .88em; }
+.rosetta td code { background: none; padding: 0; }
+
+/* ---------- the maths line ---------- */
+p.sy { background: #e5dbf8; border-left: 6px solid #6a48b8; border-radius: .3em; padding: .25em .7em; margin: .5em 0; font-family: 'DejaVu Serif', 'DejaVu Sans', serif; font-size: 1.0em; line-height: 1.55; page-break-inside: avoid; break-inside: avoid; }
+.syl { font-family: 'Fira Sans', 'DejaVu Sans', sans-serif; font-size: .62em; font-weight: bold; letter-spacing: .09em; text-transform: uppercase; margin-right: .8em; color: #3b2a70; }
+
+/* the list of cards at the bottom of a part page */
+.partlist ol { list-style: none; margin: .8em 0 0; padding: 0; font-family: 'Fira Sans', 'DejaVu Sans', Arial, sans-serif; }
+.partlist li { margin: .12em 0; }
+.partlist a { border: none; display: block; overflow: hidden; border-bottom: 1px dotted #999; }
+.partlist .tt { float: left; }
+.partlist .pg { float: right; }
+/* keep the last thing of a card together with the "Across the whole Atlas" line, and tables whole */
+*:has(+ .usedby) { break-after: avoid; page-break-after: avoid; }
+table.keep { break-inside: avoid; page-break-inside: avoid; }
+tr { break-inside: avoid; page-break-inside: avoid; }
+.rosetta td, .rosetta th { padding: .12em .45em; }

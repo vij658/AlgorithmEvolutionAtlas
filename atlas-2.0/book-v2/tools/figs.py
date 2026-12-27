@@ -1,0 +1,1220 @@
+# V11 · 2026-12-26 17:54 CST
+"""Figures for the book, drawn as SVG by small functions. One call: make(name, args) -> (svg text, alt text).
+
+Drawn for a black-and-white e-ink screen: strong outlines, pale fills, words next to every colour.
+In the text a figure is written as   @@fig groups 6 7 | caption words
+"""
+import html
+import math
+import re
+
+INK, SOFT, PALE, PALE2 = '#1b1b1b', '#777', '#fff0bf', '#cfe0ff'
+GOLD, SKY, MINT, ROSE, PEACH, LILAC = '#ffe08a', '#bcd6ff', '#c4e8c4', '#f7c4d6', '#ffc7a8', '#d4c6f4'
+
+
+def esc(s):
+    return html.escape(str(s), quote=True)
+
+
+def rich(s):
+    """Text with _{sub} and ^{sup} marks turned into small shifted spans."""
+    out, pos = '', 0
+    for m in re.finditer(r'([_^])\{([^}]*)\}', s):
+        out += esc(s[pos:m.start()])
+        dy = 5 if m.group(1) == '_' else -6
+        out += f'<tspan dy="{dy}" font-size="70%">{esc(m.group(2))}</tspan><tspan dy="{-dy}" font-size="1"> </tspan>'
+        pos = m.end()
+    return out + esc(s[pos:])
+
+
+def T(x, y, s, size=15, anchor='middle', weight='normal', fill=INK, mono=False, extra=''):
+    fam = ' font-family="DejaVu Sans Mono, monospace"' if mono else ''
+    return (f'<text x="{x:g}" y="{y:g}" font-size="{size}" text-anchor="{anchor}" font-weight="{weight}" fill="{fill}"{fam}{extra}>'
+            f'{rich(s)}</text>')
+
+
+def R(x, y, w, h, fill='#fff', stroke=INK, sw=1.6, rx=5, extra=''):
+    return f'<rect x="{x:g}" y="{y:g}" width="{w:g}" height="{h:g}" rx="{rx}" fill="{fill}" stroke="{stroke}" stroke-width="{sw}" {extra}/>'
+
+
+def L(x1, y1, x2, y2, stroke=INK, sw=1.6, dash=''):
+    d = f' stroke-dasharray="{dash}"' if dash else ''
+    return f'<line x1="{x1:g}" y1="{y1:g}" x2="{x2:g}" y2="{y2:g}" stroke="{stroke}" stroke-width="{sw}"{d}/>'
+
+
+def C(cx, cy, r, fill='#fff', stroke=INK, sw=1.6):
+    return f'<circle cx="{cx:g}" cy="{cy:g}" r="{r:g}" fill="{fill}" stroke="{stroke}" stroke-width="{sw}"/>'
+
+
+def A(x1, y1, x2, y2, stroke=INK, sw=1.8, head=9):
+    ang = math.atan2(y2 - y1, x2 - x1)
+    hx, hy = x2 - head * math.cos(ang), y2 - head * math.sin(ang)
+    px, py = -math.sin(ang) * head * .5, math.cos(ang) * head * .5
+    return (L(x1, y1, hx, hy, stroke, sw) +
+            f'<polygon points="{x2:g},{y2:g} {hx + px:g},{hy + py:g} {hx - px:g},{hy - py:g}" fill="{stroke}"/>')
+
+
+def P(d, fill='none', stroke=INK, sw=1.8, extra=''):
+    return f'<path d="{d}" fill="{fill}" stroke="{stroke}" stroke-width="{sw}" stroke-linejoin="round" stroke-linecap="round" {extra}/>'
+
+
+def svg(w, h, body, alt):
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="{esc(alt)}">'
+            f'<title>{esc(alt)}</title><g font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="{INK}">{body}</g></svg>')
+
+
+# ---------------------------------------------------------------------------------------------------------------
+
+def groups(n='6', k='7'):
+    """n groups of k dots, each group named by a number in the corner: 7_0, 7_1, ... so the same seven is told apart."""
+    n, k = int(n), int(k)
+    gw, gap = 86, 10
+    W = n * gw + (n - 1) * gap + 20
+    body = ''
+    for g in range(n):
+        x = 10 + g * (gw + gap)
+        body += R(x, 20, gw, 92, fill=PALE if g % 2 else '#fff', rx=9)
+        per = 4
+        for d in range(k):
+            r, c = divmod(d, per)
+            body += C(x + 17 + c * 17, 46 + r * 20, 6.5, fill=INK)
+        body += T(x + gw / 2, 133, f'{k}_{{{g}}}', 17, weight='bold')
+    total = n * k
+    body += P(f'M10 150 L10 158 L{W - 10} 158 L{W - 10} 150', sw=1.6)
+    body += T(W / 2, 178, f'{n} groups of {k} = {total}', 16, weight='bold')
+    return svg(W, 192, body, f'{n} groups of {k} dots, each group named by a small number in its corner, {total} dots in all'), \
+        f'{n} groups of {k}'
+
+
+def bits(value='74', width='8'):
+    """Lamps for the bits of a number: filled = 1, empty = 0, with the place value above each lamp."""
+    v, n = int(value), int(width)
+    cw = 62
+    W = n * cw + 20
+    body = ''
+    parts = []
+    for i in range(n):
+        p = n - 1 - i
+        on = (v >> p) & 1
+        x = 10 + i * cw + cw / 2
+        body += T(x, 22, str(2 ** p), 15, weight='bold')
+        body += C(x, 62, 19, fill=INK if on else '#fff', sw=2)
+        body += T(x, 68, str(on), 17, fill='#fff' if on else INK, weight='bold')
+        body += T(x, 100, f'2^{{{p}}}', 13, fill='#333')
+        if on:
+            parts.append(str(2 ** p))
+    body += T(W / 2, 128, f'{v} = ' + (' + '.join(parts) if parts else '0'), 16, weight='bold')
+    return svg(W, 140, body, f'the number {v} as {n} lamps: a filled lamp is a 1, an empty lamp is a 0'), f'{v} in {n} bits'
+
+
+def numberline(*pts):
+    """Hops on a number line.  numberline 0 12 2 5   draws a line from 0 to 12 and one hop of +2 then +5 from 0.
+    First two numbers: the ends of the line. Then the start, then each hop (negative hops go left)."""
+    lo, hi, start, hops = int(pts[0]), int(pts[1]), int(pts[2]), [int(x) for x in pts[3:]]
+    W, ml = 600, 30
+    step = (W - 2 * ml) / (hi - lo)
+    X = lambda v: ml + (v - lo) * step                                   # noqa: E731
+    y0 = 86
+    body = L(ml - 10, y0, W - ml + 10, y0, sw=2)
+    for v in range(lo, hi + 1):
+        body += L(X(v), y0 - 6, X(v), y0 + 6)
+        body += T(X(v), y0 + 24, str(v), 13)
+    cur = start
+    body += C(X(cur), y0, 6, fill=INK)
+    for h in hops:
+        nxt = cur + h
+        mid = (X(cur) + X(nxt)) / 2
+        lift = 38 + 6 * (abs(h) % 3)
+        body += P(f'M{X(cur):g} {y0 - 8} Q{mid:g} {y0 - 8 - lift * 1.6:g} {X(nxt):g} {y0 - 8}', sw=2)
+        body += A(X(nxt) - (2 if h > 0 else -2), y0 - 12, X(nxt), y0 - 7, head=8)
+        body += T(mid, y0 - 8 - lift * .8 - 6, f'{h:+d}', 16, weight='bold')
+        cur = nxt
+    body += C(X(cur), y0, 6, fill=INK)
+    return svg(W, 130, body, 'a number line with hops: ' + ', '.join(f'{h:+d}' for h in hops)), 'hops on a number line'
+
+
+def boxrow(*labels):
+    """A row of boxes. Above each: how many boxes come before it. Below: its number (its index)."""
+    n = len(labels)
+    bw, gap, left = 84, 8, 92
+    W = left + n * (bw + gap) + 14
+    body = T(8, 24, 'boxes before it:', 12, anchor='start', fill='#444')
+    body += T(8, 112, 'its number:', 12, anchor='start', fill='#444')
+    for i, lab in enumerate(labels):
+        x = left + i * (bw + gap)
+        body += T(x + bw / 2, 24, str(i), 15, fill='#444')
+        body += R(x, 34, bw, 46, fill=PALE if i % 2 == 0 else '#fff', sw=2, rx=6)
+        body += T(x + bw / 2, 64, lab, 18, weight='bold')
+        body += T(x + bw / 2, 114, str(i), 26, weight='bold')
+    return svg(W, 128, body, 'a row of boxes: each box is numbered by how many boxes come before it, so the first box is number 0'), 'a row of boxes numbered from 0'
+
+
+def area(rows, cols, *bands):
+    """A rectangle of rows x cols unit squares, cut into bands of rows. Each band shows its own product."""
+    rows, cols = int(rows), int(cols)
+    bands = [int(b) for b in bands] or [rows]
+    if sum(bands) != rows:
+        raise ValueError('bands must add up to rows')
+    s, ox, oy = 26, 56, 40
+    W, H = ox + cols * s + 170, oy + rows * s + 24
+    shades = ['#ffe9a6', '#cfe2ff', '#cdecce', '#fbd3e1']
+    body, y = '', oy
+    for bi, b in enumerate(bands):
+        for r in range(b):
+            for c in range(cols):
+                body += R(ox + c * s, y + r * s, s, s, fill=shades[bi % 4], stroke='#8a8a8a', sw=1, rx=0)
+        body += R(ox, y, cols * s, b * s, fill='none', stroke=INK, sw=2.6, rx=0)
+        body += T(ox - 10, y + b * s / 2 + 6, str(b), 17, anchor='end', weight='bold')
+        body += T(ox + cols * s + 14, y + b * s / 2 + 6, f'{b} \u00d7 {cols} = {b * cols}', 16, anchor='start')
+        y += b * s
+    body += T(ox + cols * s / 2, oy - 14, str(cols), 17, weight='bold')
+    return svg(W, H, body, f'a rectangle of {rows} rows and {cols} columns cut into bands of {", ".join(map(str, bands))} rows'), \
+        f'{rows} rows of {cols}'
+
+
+def divide(a='17', b='5'):
+    """a dots put into boxes of b: q full boxes and r loose dots."""
+    a, b = int(a), int(b)
+    q, r = divmod(a, b)
+    gw, gap = 86, 10
+    W = max(q, 1) * (gw + gap) + (gw + 30 if r else 0) + 20
+    body = ''
+    for g in range(q):
+        x = 10 + g * (gw + gap)
+        body += R(x, 20, gw, 74, fill='#fff', rx=9, sw=2)
+        for d in range(b):
+            rr, cc = divmod(d, 3)
+            body += C(x + 20 + cc * 22, 44 + rr * 24, 7.5, fill=INK)
+        body += T(x + gw / 2, 114, f'box {g}', 14, fill='#333')
+    x = 10 + q * (gw + gap)
+    if r:
+        body += R(x, 20, gw + 20, 74, fill=PALE, rx=9, sw=2, extra='stroke-dasharray="6 4"')
+        for d in range(r):
+            body += C(x + 24 + d * 26, 57, 7.5, fill=INK)
+        body += T(x + (gw + 20) / 2, 114, 'left over', 14, fill='#333')
+    body += T(W / 2, 148, f'{a} = {q} \u00d7 {b} + {r}', 18, weight='bold')
+    return svg(W, 160, body, f'{a} dots put into boxes of {b}: {q} full boxes and {r} left over'), f'{a} shared into boxes of {b}'
+
+
+DIGITS = '0123456789ABCDEF'
+
+
+def places(base='10', *digits):
+    """A written number as boxes. Over each digit: its place and weight. Under it: digit times weight."""
+    b, ds = int(base), [int(d) for d in digits]
+    n = len(ds)
+    bw, gap, left = 92, 8, 112
+    W = left + n * (bw + gap) + 6
+    body = ''
+    for lab, y in (('place', 22), ('weight', 52), ('digit', 96), ('digit \u00d7 weight', 150)):
+        body += T(6, y + 5, lab, 12, anchor='start', fill='#444')
+    total, terms = 0, []
+    for i, d in enumerate(ds):
+        p = n - 1 - i
+        w = b ** p
+        x = left + i * (bw + gap)
+        total += d * w
+        terms.append(str(d * w))
+        body += T(x + bw / 2, 24, f'{b}^{{{p}}}', 15, weight='bold')
+        body += T(x + bw / 2, 54, f'{w:,}', 15)
+        body += R(x, 66, bw, 44, fill=PALE if i % 2 == 0 else PALE2, sw=2.2, rx=6)
+        body += T(x + bw / 2, 98, DIGITS[d], 26, weight='bold')
+        body += T(x + bw / 2, 140, f'{DIGITS[d]} \u00d7 {w:,}', 14)
+        body += T(x + bw / 2, 160, f'= {d * w:,}', 14, weight='bold')
+    word = ''.join(DIGITS[d] for d in ds)
+    head = (f'{word}' + (f'_{{{b}}}' if b != 10 else '') + ' = ') if b != 10 else ''
+    body += T(W / 2, 192, head + ' + '.join(terms) + f' = {total:,}', 17, weight='bold')
+    return svg(W, 206, body, f'the number {word} in base {b}: each digit times its place value, added up gives {total}'), \
+        f'{word} in base {b}'
+
+
+def pow2(top='10'):
+    """The powers of two from 2^0 up to 2^top, each box twice the one before."""
+    top = int(top)
+    n = top + 1
+    bw, gap = 56, 6
+    W = n * (bw + gap) + 8
+    body = ''
+    for k in range(n):
+        x = 6 + k * (bw + gap)
+        v = 2 ** k
+        body += T(x + bw / 2, 22, f'2^{{{k}}}', 15, weight='bold')
+        body += R(x, 32, bw, 44, fill=PALE if k % 2 == 0 else PALE2, sw=2.2, rx=6)
+        body += T(x + bw / 2, 62, f'{v:,}', 18 if v < 1000 else 16, weight='bold')
+    body += A(10, 100, W - 12, 100, sw=2)
+    body += T(W / 2, 122, 'each box is twice the one before', 14)
+    return svg(W, 132, body, f'the powers of two from 1 up to {2 ** top}, each twice the one before'), f'powers of two to {2 ** top}'
+
+
+def wheel(n='3'):
+    """All 2^n patterns of an n-bit box around a circle, read as signed numbers. The seam is where it wraps."""
+    n = int(n)
+    N = 2 ** n
+    cx, cy, R0 = 210, 172, 104
+    W, H = 420, 396
+    r = 21 if N <= 8 else 15
+    body = C(cx, cy, R0, fill='none', sw=2.5)
+    for k in range(N):
+        ang = -math.pi / 2 + 2 * math.pi * k / N
+        x, y = cx + R0 * math.cos(ang), cy + R0 * math.sin(ang)
+        val = k if k < N // 2 else k - N
+        body += C(x, y, r, fill=MINT if val >= 0 else ROSE, sw=2.2)
+        body += T(x, y + 5, str(val), 16 if N <= 8 else 12, weight='bold')
+        px, py = cx + (R0 + 44) * math.cos(ang), cy + (R0 + 44) * math.sin(ang)
+        body += T(px, py + 4, format(k, f'0{n}b'), 14 if N <= 8 else 11, mono=True, fill='#333')
+    a = -math.pi / 2 + 2 * math.pi * (N / 2 - .5) / N
+    body += L(cx + (R0 - 34) * math.cos(a), cy + (R0 - 34) * math.sin(a), cx + (R0 + 34) * math.cos(a), cy + (R0 + 34) * math.sin(a),
+              sw=3, dash='6 4')
+    body += T(cx, cy - 4, f'{n} bits', 17, weight='bold') + T(cx, cy + 17, f'{N} patterns', 13)
+    body += T(W / 2, H - 30, f'dashed line = the seam: {N // 2 - 1} + 1 lands on {-N // 2}', 15, weight='bold')
+    body += T(W / 2, H - 9, 'green: 0 and up  \u00b7  pink: below 0  \u00b7  small digits: the bits stored', 12, fill='#333')
+    return svg(W, H, body, f'a wheel of the {N} patterns of a {n}-bit box read as signed numbers; one more than {N // 2 - 1} is {-N // 2}'), \
+        f'{n}-bit signed wheel'
+
+
+def squares(x='3.99'):
+    """A whole-number box holds whole squares only: (int) keeps the whole ones and drops the part of a square."""
+    v = float(x)
+    full = int(math.floor(abs(v)))
+    frac = abs(v) - full
+    s, gap, top = 64, 8, 46
+    cnt = full + (1 if frac > 1e-9 else 0)
+    W = max(420, 28 + cnt * (s + gap) - gap)
+    left = (W - (cnt * (s + gap) - gap)) / 2
+    body = ''
+    for i in range(full):
+        body += R(left + i * (s + gap), top, s, s, fill=GOLD, sw=2.6, rx=3)
+    if frac > 1e-9:
+        x0 = left + full * (s + gap)
+        body += R(x0, top, s * frac, s, fill=PEACH, sw=0, rx=0)
+        body += R(x0, top, s, s, fill='none', sw=2.2, rx=3, extra='stroke-dasharray="6 4"')
+        body += T(x0 + s / 2, top - 12, f'{frac:.2f} dropped', 14)
+    xe = left + full * (s + gap) - gap
+    by = top + s + 14
+    body += P(f'M{left} {by - 6} L{left} {by} L{xe} {by} L{xe} {by - 6}', sw=2)
+    body += T((left + xe) / 2, by + 24, f'(int) keeps {full} whole squares', 16, weight='bold')
+    return svg(W, by + 40, body, f'{v:g} squares: {full} whole squares are kept and the leftover {frac:.2f} of a square is dropped'), \
+        f'{v:g} squares into a whole-number box'
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Part 3: deciding
+
+def _stick(x1, y1, x2, y2, fill):
+    return (f'<line x1="{x1:g}" y1="{y1:g}" x2="{x2:g}" y2="{y2:g}" stroke="{INK}" stroke-width="15" stroke-linecap="round"/>'
+            f'<line x1="{x1:g}" y1="{y1:g}" x2="{x2:g}" y2="{y2:g}" stroke="{fill}" stroke-width="9" stroke-linecap="round"/>')
+
+
+def sticks(*lens):
+    """Three sticks. The longest is laid down; the other two are hinged at its ends. Do their ends meet?"""
+    base, s1, s2 = sorted((int(x) for x in lens), reverse=True)
+    W, left = 520, 50
+    closes = s1 + s2 > base
+    if closes:
+        xa = (s1 * s1 - s2 * s2 + base * base) / (2 * base)
+        h = math.sqrt(max(s1 * s1 - xa * xa, 0))
+        k = min(420 / base, 215 / h)
+    else:
+        h, k = 0, 420 / base
+    left = (W - base * k) / 2
+    top = 40 if closes else 60
+    yb = top + h * k + 30
+    x0, x1 = left, left + base * k
+    body = _stick(x0, yb, x1, yb, GOLD)
+    body += T((x0 + x1) / 2, yb + 34, f'{base}', 17, weight='bold')
+    if closes:
+        px, py = x0 + xa * k, yb - h * k
+        body += _stick(x0, yb, px, py, SKY) + _stick(x1, yb, px, py, ROSE)
+        body += C(px, py, 6, fill=INK)
+        body += T((x0 + px) / 2 - 16, (yb + py) / 2, f'{s1}', 17, weight='bold')
+        body += T((x1 + px) / 2 + 16, (yb + py) / 2, f'{s2}', 17, weight='bold')
+        verdict = f'{s1} + {s2} = {s1 + s2} is more than {base}: the ends meet'
+    else:
+        yy = yb - 46
+        body += _stick(x0, yy, x0 + s1 * k, yy, SKY) + _stick(x1, yy, x1 - s2 * k, yy, ROSE)
+        body += L(x0, yy + 9, x0, yb - 9, sw=1.4, dash='3 3') + L(x1, yy + 9, x1, yb - 9, sw=1.4, dash='3 3')
+        gap = base - s1 - s2
+        if gap > 0:
+            body += L(x0 + s1 * k, yy, x1 - s2 * k, yy, sw=1.6, dash='5 4')
+            body += T((x0 + s1 * k + x1 - s2 * k) / 2, yy - 14, f'gap {gap}', 15, weight='bold')
+        body += T(x0 + s1 * k / 2, yy - 14, f'{s1}', 17, weight='bold') + T(x1 - s2 * k / 2, yy - 14, f'{s2}', 17, weight='bold')
+        verdict = (f'{s1} + {s2} = {s1 + s2} is not more than {base}: the ends cannot meet' if gap else
+                   f'{s1} + {s2} = {s1 + s2} is exactly {base}: the sticks lie flat, no triangle')
+    body += T(W / 2, yb + 62, verdict, 16, weight='bold')
+    return svg(W, int(yb + 76), body, f'sticks of length {base}, {s1} and {s2}: ' + verdict), f'sticks {base}, {s1}, {s2}'
+
+
+def cycle3(a='paper', b='rock', c='scissors'):
+    """Three things where each beats the next and the last beats the first."""
+    W, H = 440, 296
+    cx, cy, r = 220, 150, 100
+    pts = [(cx + r * math.cos(math.radians(an)), cy + r * math.sin(math.radians(an))) for an in (-90, 30, 150)]
+    names = [a, b, c]
+    hw, hh = 48, 20
+
+    def edge(p, q, margin=8):                      # where the line from p to q leaves the box around p
+        dx, dy = q[0] - p[0], q[1] - p[1]
+        t = min((hw + margin) / abs(dx) if dx else 1e9, (hh + margin) / abs(dy) if dy else 1e9)
+        return p[0] + dx * t, p[1] + dy * t
+
+    body = ''
+    for i in range(3):
+        p, q = pts[i], pts[(i + 1) % 3]
+        sx, sy = edge(p, q)
+        ex, ey = edge(q, p)
+        body += A(sx, sy, ex, ey, sw=2.4, head=13)
+        mx, my = (sx + ex) / 2, (sy + ey) / 2
+        vx, vy = mx - cx, my - cy
+        d = math.hypot(vx, vy)
+        body += T(mx + vx / d * 30, my + vy / d * 18 + 4, 'beats', 14, fill='#333')
+    for (x, y), nm, col in zip(pts, names, (GOLD, SKY, ROSE)):
+        body += R(x - hw, y - hh, 2 * hw, 2 * hh, fill=col, sw=2.4, rx=10)
+        body += T(x, y + 6, nm, 17, weight='bold')
+    body += T(W / 2, H - 8, 'each one beats the next, and the last beats the first', 14, fill='#333')
+    return svg(W, H, body, f'{a} beats {b}, {b} beats {c}, and {c} beats {a}: a circle with no smallest'), f'{a}, {b}, {c} in a circle'
+
+def branch(cond='x < 0 ?', yes='flip the sign', no='keep it'):
+    """A decision diamond with a yes road and a no road that meet again."""
+    W, H = 520, 270
+    body = f'<polygon points="260,12 400,62 260,112 120,62" fill="{GOLD}" stroke="{INK}" stroke-width="2.4" stroke-linejoin="round"/>'
+    body += T(260, 68, cond, 17, weight='bold')
+    body += P('M150 74 L110 74 L110 150', sw=2.2) + A(110, 140, 110, 154, head=11)
+    body += P('M370 74 L410 74 L410 150', sw=2.2) + A(410, 140, 410, 154, head=11)
+    body += T(96, 100, 'yes', 15, anchor='end', weight='bold') + T(424, 100, 'no', 15, anchor='start', weight='bold')
+    body += R(30, 156, 160, 44, fill=MINT, sw=2.4, rx=8) + T(110, 184, yes, 16, weight='bold')
+    body += R(330, 156, 160, 44, fill=ROSE, sw=2.4, rx=8) + T(410, 184, no, 16, weight='bold')
+    body += P('M110 200 L110 224 L260 224', sw=2.2) + P('M410 200 L410 224 L260 224', sw=2.2)
+    body += A(260, 224, 260, 252, head=11)
+    body += T(260, 266, 'carry on with the rest of the program', 14, fill='#333')
+    return svg(W, H, body, f'a decision: {cond} if yes then {yes}, if no then {no}, then both roads meet again'), 'a branch: two roads that meet again'
+
+
+def _clip(poly, f):
+    """Keep the part of a polygon where f(point) >= 0 (one straight cut)."""
+    out = []
+    for i, p in enumerate(poly):
+        q = poly[(i + 1) % len(poly)]
+        fp, fq = f(p), f(q)
+        if fp >= 0:
+            out.append(p)
+        if (fp >= 0) != (fq >= 0):
+            t = fp / (fp - fq)
+            out.append((p[0] + t * (q[0] - p[0]), p[1] + t * (q[1] - p[1])))
+    return out
+
+
+def boundary(*names):
+    """Panels with the four corner points. One straight line, if there is one, cuts the yes points from the no points."""
+    rules = {'and': (2, 'AND', 'x1 + x2 \u2265 2', (0, 0, 0, 1)), 'or': (1, 'OR', 'x1 + x2 \u2265 1', (0, 1, 1, 1)),
+             'xor': (None, 'XOR', 'no line works', (0, 1, 1, 0))}
+    n = len(names)
+    pw, gap = 196, 12
+    W = n * pw + (n - 1) * gap + 12
+    body = ''
+    lo, hi, u = -0.45, 1.55, 90
+    for i, nm in enumerate(names):
+        thr, title, rule, outs = rules[nm]
+        ox = 6 + i * (pw + gap)
+        oy = 34
+        X = lambda v: ox + 16 + (v - lo) * u            # noqa: E731
+        Y = lambda v: oy + 4 + (hi - v) * u             # noqa: E731
+        body += T(ox + pw / 2, 18, f'{title}: {rule}', 14, weight='bold')
+        box = [(X(lo), Y(lo)), (X(hi), Y(lo)), (X(hi), Y(hi)), (X(lo), Y(hi))]
+        body += R(ox + 16, oy + 4, 2 * u, 2 * u, fill='#fff', sw=2, rx=0)
+        if thr is not None:
+            poly = _clip([(lo, lo), (hi, lo), (hi, hi), (lo, hi)], lambda p: p[0] + p[1] - thr)
+            body += f'<polygon points="{" ".join(f"{X(px):g},{Y(py):g}" for px, py in poly)}" fill="{MINT}" stroke="none"/>'
+            body += R(ox + 16, oy + 4, 2 * u, 2 * u, fill='none', sw=2, rx=0)
+            xa, xb = max(lo, thr - hi), min(hi, thr - lo)
+            body += L(X(xa), Y(thr - xa), X(xb), Y(thr - xb), sw=3)
+        body += A(X(lo), Y(0), X(hi) - 2, Y(0), sw=1.2, head=7) + A(X(0), Y(lo), X(0), Y(hi) + 2, sw=1.2, head=7)
+        body += T(X(hi) - 6, Y(0) + 15, 'x1', 12, anchor='end') + T(X(0) + 8, Y(hi) + 14, 'x2', 12, anchor='start')
+        for k, (px, py) in enumerate(((0, 0), (0, 1), (1, 0), (1, 1))):
+            yes = outs[k] == 1
+            body += C(X(px), Y(py), 12, fill=INK if yes else '#fff', sw=2.4)
+            body += T(X(px), Y(py) + 5, '1' if yes else '0', 14, fill='#fff' if yes else INK, weight='bold')
+        if thr is None:
+            body += T(ox + 16 + u, oy + 2 * u + 24, 'no straight line puts the two', 12, fill='#333')
+            body += T(ox + 16 + u, oy + 2 * u + 38, 'dark dots on one side', 12, fill='#333')
+        else:
+            body += T(ox + 16 + u, oy + 2 * u + 24, 'green = the yes side', 12, fill='#333')
+    H = 34 + 2 * u + 82
+    body += T(W / 2, H - 22, 'dark dot = output 1 \u00b7 white dot = output 0', 12, fill='#333')
+    body += T(W / 2, H - 8, 'the four dots are the inputs (0,0) (0,1) (1,0) (1,1)', 12, fill='#333')
+    return svg(W, H, body, 'the four input points of a two-input gate, with the straight line that a single threshold draws'), \
+        'what a single threshold can cut'
+
+
+def relu3():
+    """ReLU(x), ReLU(-x) and their sum, which is |x|."""
+    pw, gap = 150, 46
+    W = 3 * pw + 2 * gap + 12
+    body = ''
+    titles = ['max(0, x)', 'max(0, \u2212x)', '|x|']
+    funcs = [lambda x: max(0, x), lambda x: max(0, -x), lambda x: abs(x)]
+    for i in range(3):
+        ox, oy = 6 + i * (pw + gap), 34
+        sx, sy = 20, 28
+        X = lambda v: ox + pw / 2 + v * sx              # noqa: E731
+        Y = lambda v: oy + 96 - v * sy                  # noqa: E731
+        body += T(ox + pw / 2, 18, titles[i], 15, weight='bold')
+        body += R(ox, oy, pw, 112, fill='#fff', sw=1.6, rx=0)
+        body += A(ox + 4, Y(0), ox + pw - 3, Y(0), sw=1.2, head=7) + A(X(0), oy + 108, X(0), oy + 3, sw=1.2, head=7)
+        pts = ' '.join(f'{X(v):g},{Y(funcs[i](v)):g}' for v in (-3, 0, 3))
+        body += f'<polyline points="{pts}" fill="none" stroke="{INK}" stroke-width="3.4" stroke-linejoin="round"/>'
+        for v in (-3, 0, 3):
+            body += L(X(v), Y(0) - 4, X(v), Y(0) + 4, sw=1.4) + T(X(v), Y(0) + 17, str(v) if v >= 0 else '\u2212' + str(-v), 12)
+        if i < 2:
+            body += T(ox + pw + gap / 2, oy + 66, '+' if i == 0 else '=', 26, weight='bold')
+    return svg(W, 160, body, 'three small graphs: the kink max(0,x), its mirror max(0,-x), and their sum, the V shape |x|'), 'two kinks make a V'
+
+def _switch(x, y, w, closed, label=''):
+    out = C(x, y, 4.5, fill=INK) + C(x + w, y, 4.5, fill=INK)
+    if closed:
+        out += L(x, y, x + w, y, sw=3)
+    else:
+        ang = math.radians(30)
+        out += L(x, y, x + w * math.cos(ang), y - w * math.sin(ang), sw=3)
+    if label:
+        out += T(x + w / 2, y + 26, label, 15, weight='bold')
+    return out
+
+
+def _lamp(x, y):
+    r = 15
+    return (C(x, y, r, fill=PALE, sw=2.4) + L(x - 10.6, y - 10.6, x + 10.6, y + 10.6, sw=2) + L(x - 10.6, y + 10.6, x + 10.6, y - 10.6, sw=2))
+
+
+def _battery(x, y):
+    return L(x - 10, y - 12, x + 10, y - 12, sw=2.6) + L(x - 5, y + 2, x + 5, y + 2, sw=5)
+
+
+def circuits():
+    """Three small circuits: two switches in a row, two switches side by side, one switch that is normally closed."""
+    pw, gap = 214, 8
+    W = 3 * pw + 2 * gap
+    body = ''
+    heads = [('AND: in a row', ('the lamp is on only if', 'A and B are both pressed')),
+             ('OR: side by side', ('the lamp is on if A or B', '(or both) is pressed')),
+             ('NOT: normally closed', ('the lamp is on', 'until A is pressed'))]
+    for i in range(3):
+        ox = i * (pw + gap)
+        body += R(ox + 2, 2, pw - 4, 272, fill='#fff', sw=1.6, rx=8)
+        body += T(ox + pw / 2, 26, heads[i][0], 16, weight='bold')
+        top, bot = 96, 196
+        bx, lx = ox + 26, ox + pw - 30
+        body += L(bx, top, bx, bot - 20, sw=2.4) + L(bx, bot - 10 + 2, bx, bot, sw=2.4)
+        body += _battery(bx, (top + bot) / 2 - 14)
+        body += L(bx, bot, lx, bot, sw=2.4) + L(lx, bot, lx, bot - 55, sw=2.4) + L(lx, top, lx, bot - 85, sw=2.4)
+        body += _lamp(lx, (top + bot) / 2 + 2)
+        if i == 0:
+            body += L(bx, top, ox + 52, top, sw=2.4) + _switch(ox + 52, top, 40, False, 'A')
+            body += L(ox + 92, top, ox + 112, top, sw=2.4) + _switch(ox + 112, top, 40, False, 'B') + L(ox + 152, top, lx, top, sw=2.4)
+        elif i == 1:
+            ya, yb2 = top - 28, top + 34
+            jl, jr = ox + 56, ox + 150
+            body += L(bx, top, jl, top, sw=2.4) + L(jl, ya, jl, yb2, sw=2.4) + L(jr, ya, jr, yb2, sw=2.4) + L(jr, top, lx, top, sw=2.4)
+            body += L(jl, ya, jl + 8, ya, sw=2.4) + _switch(jl + 8, ya, 70, False) + L(jl + 78, ya, jr, ya, sw=2.4)
+            body += L(jl, yb2, jl + 8, yb2, sw=2.4) + _switch(jl + 8, yb2, 70, False) + L(jl + 78, yb2, jr, yb2, sw=2.4)
+            body += T(jl - 13, ya + 5, 'A', 15, weight='bold') + T(jl - 13, yb2 + 5, 'B', 15, weight='bold')
+        else:
+            body += L(bx, top, ox + 76, top, sw=2.4) + _switch(ox + 76, top, 66, True, 'A') + L(ox + 142, top, lx, top, sw=2.4)
+        body += T(ox + pw / 2, 228, heads[i][1][0], 13, fill='#222') + T(ox + pw / 2, 244, heads[i][1][1], 13, fill='#222')
+        body += T(ox + pw / 2, 261, '(lever touching: pressing breaks it)' if i == 2 else '(levers shown not pressed)', 11, fill='#555')
+    return svg(W, 280, body, 'three circuits with a battery, switches and a lamp: switches in a row make AND, side by side make OR, a normally closed switch makes NOT'), \
+        'series is AND, parallel is OR, normally closed is NOT'
+
+
+def _gate_body(kind, x, y, w=54, h=50):
+    """Draw a gate symbol with its top-left at (x, y). Returns (svg, input pins, output pin)."""
+    base = kind.replace('n', '', 1) if kind in ('nand', 'nor') else kind
+    bubble = kind in ('nand', 'nor', 'xnor', 'not')
+    body = ''
+    if kind == 'not':
+        body += P(f'M{x} {y} L{x + 40} {y + h / 2} L{x} {y + h} Z', fill='#fff', sw=2.4)
+        ox = x + 40
+    elif base == 'and':
+        body += P(f'M{x} {y} H{x + w - h / 2} A{h / 2} {h / 2} 0 0 1 {x + w - h / 2} {y + h} H{x} Z', fill='#fff', sw=2.4)
+        ox = x + w
+    else:
+        body += P(f'M{x} {y} Q{x + w * .62} {y} {x + w} {y + h / 2} Q{x + w * .62} {y + h} {x} {y + h} Q{x + 14} {y + h / 2} {x} {y} Z', fill='#fff', sw=2.4)
+        ox = x + w
+        if kind in ('xor', 'xnor'):
+            body += P(f'M{x - 8} {y} Q{x + 6} {y + h / 2} {x - 8} {y + h}', sw=2.4)
+    if bubble:
+        body += C(ox + 5, y + h / 2, 5, fill='#fff', sw=2.2)
+        ox += 10
+    if kind == 'not':
+        pins = [(x - 14, y + h / 2)]
+        body += L(x - 14, y + h / 2, x, y + h / 2, sw=2.2)
+    else:
+        pins = [(x - 14, y + h * .26), (x - 14, y + h * .74)]
+        inset = 8 if kind in ('or', 'nor') else (14 if kind in ('xor', 'xnor') else 0)
+        for px, py in pins:
+            body += L(px, py, x + (inset if kind in ('or', 'nor', 'xor', 'xnor') else 0) - (8 if kind in ('xor', 'xnor') else 0) + (3 if kind in ('or', 'nor') else 0), py, sw=2.2)
+    body += L(ox, y + h / 2, ox + 16, y + h / 2, sw=2.2)
+    return body, pins, (ox + 16, y + h / 2)
+
+
+def gates():
+    """The seven gates with their symbols and what they answer for a, b = 00, 01, 10, 11."""
+    cells = [('AND', 'and', '0001', 'both'), ('OR', 'or', '0111', 'at least one'), ('NOT', 'not', '10', 'the opposite'),
+             ('NAND', 'nand', '1110', 'not both'), ('NOR', 'nor', '1000', 'neither'),
+             ('XOR', 'xor', '0110', 'exactly one: different'), ('XNOR', 'xnor', '1001', 'same')]
+    cw, ch = 158, 128
+    W, H = 4 * cw + 8, 2 * ch + 40
+    body = ''
+    for i, (nm, kind, outs, say) in enumerate(cells):
+        ox, oy = 4 + (i % 4) * cw, 6 + (i // 4) * ch
+        body += R(ox, oy, cw - 6, ch - 8, fill='#fff', sw=1.5, rx=8)
+        body += T(ox + (cw - 6) / 2, oy + 20, nm, 16, weight='bold')
+        sv, _, _ = _gate_body(kind, ox + 38, oy + 32)
+        body += sv
+        body += T(ox + (cw - 6) / 2, oy + 102, 'a b = ' + ('00 01 10 11' if kind != 'not' else '0 1'), 11, fill='#444')
+        body += T(ox + (cw - 6) / 2, oy + 117, 'out  = ' + ' '.join([outs[j:j + 2] for j in range(0, len(outs), 2)]) if False else
+                  'out  = ' + ('  '.join(outs) if kind != 'not' else '  '.join(outs)), 12, weight='bold', mono=True)
+    body += T(4 + 3.5 * cw, 6 + ch + 54, 'says: ' , 1, fill='#fff')
+    ox, oy = 4 + 3 * cw, 6 + ch
+    body += R(ox, oy, cw - 6, ch - 8, fill=PALE, sw=1.5, rx=8)
+    body += T(ox + (cw - 6) / 2, oy + 30, 'In words', 15, weight='bold')
+    for j, ln in enumerate(['AND: both', 'OR: at least one', 'NAND: not both', 'NOR: neither', 'XOR: different', 'XNOR: same']):
+        body += T(ox + 12, oy + 50 + j * 13.5, ln, 11.5, anchor='start')
+    body += T(W / 2, H - 10, 'out = the answer for the four pairs of inputs a, b = 00, 01, 10, 11 (NOT has one input)', 12, fill='#333')
+    return svg(W, H, body, 'the seven gates AND, OR, NOT, NAND, NOR, XOR and XNOR as symbols, with what each answers'), 'the seven gates'
+
+
+def halfadder():
+    """A half adder: XOR gives the sum bit, AND gives the carry bit."""
+    W, H = 440, 232
+    body = T(20, 70, 'a', 18, weight='bold') + T(20, 134, 'b', 18, weight='bold')
+    ya, yb = 66, 130
+    x_a, x_b = 92, 120
+    body += L(34, ya, x_a, ya, sw=2.2) + L(34, yb, x_b, yb, sw=2.2)
+    gx, gy1, gy2 = 210, 36, 138
+    s1, p1, o1 = _gate_body('xor', gx, gy1)
+    s2, p2, o2 = _gate_body('and', gx, gy2)
+    body += s1 + s2
+    body += L(x_a, ya, x_a, p2[0][1], sw=2.2) + L(x_b, yb, x_b, p2[1][1], sw=2.2)
+    body += L(x_a, p1[0][1], p1[0][0], p1[0][1], sw=2.2) + L(x_a, p2[0][1], p2[0][0], p2[0][1], sw=2.2)
+    body += L(x_b, p1[1][1], p1[1][0], p1[1][1], sw=2.2) + L(x_b, p2[1][1], p2[1][0], p2[1][1], sw=2.2)
+    body += L(x_a, ya, x_a, p1[0][1], sw=2.2) + L(x_b, p1[1][1], x_b, yb, sw=2.2)
+    for (px, py) in ((x_a, ya), (x_a, p1[0][1]), (x_a, p2[0][1]), (x_b, yb), (x_b, p1[1][1]), (x_b, p2[1][1])):
+        body += C(px, py, 3.6, fill=INK)
+    body += T(o1[0] + 12, o1[1] + 5, 'sum', 17, anchor='start', weight='bold') + T(o2[0] + 12, o2[1] + 5, 'carry', 17, anchor='start', weight='bold')
+    body += T(gx + 24, gy1 - 6, 'XOR', 13, fill='#333') + T(gx + 24, gy2 - 6, 'AND', 13, fill='#333')
+    body += T(W / 2, H - 6, 'a + b: the sum bit is a XOR b, the carry bit is a AND b', 14, weight='bold')
+    return svg(W, H, body, 'a half adder: an XOR gate gives the sum bit and an AND gate gives the carry bit'), 'a half adder'
+
+
+def bitop(a='12', b='10', op='and', width='4'):
+    """Two numbers as columns of bits, and the answer of one gate applied to every column at once."""
+    a, b, n = int(a), int(b), int(width)
+    fn = {'and': lambda p, q: p & q, 'or': lambda p, q: p | q, 'xor': lambda p, q: p ^ q}[op]
+    sym = {'and': '&', 'or': '|', 'xor': '^'}[op]
+    r = fn(a, b)
+    cw, left = 46, 120
+    W = max(left + n * cw + 150, 520)
+    body = ''
+    for i in range(n):
+        p = n - 1 - i
+        body += T(left + i * cw + cw / 2, 20, str(2 ** p), 13, fill='#444')
+
+    def weights(v):
+        ws = [str(2 ** p) for p in range(n - 1, -1, -1) if (v >> p) & 1]
+        return '= ' + (' + '.join(ws) if ws else '0')
+    for row, (val, y, label) in enumerate(((a, 30, str(a)), (b, 78, f'{sym}  {b}'), (r, 142, f'=  {r}'))):
+        body += T(left - 12, y + 24, label, 19, anchor='end', weight='bold')
+        for i in range(n):
+            bit = (val >> (n - 1 - i)) & 1
+            fill = (MINT if bit else '#fff') if row == 2 else (PALE if bit else '#fff')
+            body += R(left + i * cw + 3, y, cw - 6, 36, fill=fill, sw=2.2, rx=4)
+            body += T(left + i * cw + cw / 2, y + 26, str(bit), 20, weight='bold')
+        body += T(left + n * cw + 14, y + 24, weights(val), 15, anchor='start', fill='#333')
+    body += L(left - 4, 126, left + n * cw, 126, sw=2.6)
+    body += T(W / 2, 202, f'{a} {sym} {b} = {r}: the gate works on each column alone', 15, weight='bold')
+    return svg(W, 214, body, f'{a} {sym} {b} = {r}, shown bit by bit'), f'{a} {sym} {b}'
+
+def shift(value='5', k='2', width='8'):
+    """A number's bits slid left by 0, 1, ... k places: each slide doubles it."""
+    v, k, n = int(value), int(k), int(width)
+    cw, left = 40, 150
+    W = left + n * cw + 130
+    body = ''
+    for i in range(n):
+        body += T(left + i * cw + cw / 2, 18, str(2 ** (n - 1 - i)), 12, fill='#444')
+    for j in range(k + 1):
+        y = 28 + j * 58
+        val = v << j
+        label = f'{v}' if j == 0 else f'{v} << {j}'
+        body += T(left - 12, y + 24, label, 18, anchor='end', weight='bold')
+        for i in range(n):
+            bit = (val >> (n - 1 - i)) & 1
+            body += R(left + i * cw + 2, y, cw - 4, 34, fill=GOLD if bit else '#fff', sw=2, rx=4)
+            body += T(left + i * cw + cw / 2, y + 25, str(bit), 19, weight='bold')
+        body += T(left + n * cw + 12, y + 24, f'= {val}' + ('' if j == 0 else f'  (\u00d7 {2 ** j})'), 16, anchor='start', weight='bold')
+    H = 28 + (k + 1) * 58 + 22
+    body += T(W / 2, H - 6, 'each shift: every bit moves one place left, the number doubles', 13, weight='bold')
+    return svg(W, H, body, f'{v} with its bits shifted left by 0 to {k} places, doubling each time'), f'{v} shifted left'
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# the maths shelf
+
+def growth():
+    """Five growth curves for n = 1 to 10, the y axis cut at 60 steps."""
+    left, bottom, w, h, top_y = 64, 262, 450, 224, 60.0
+    X = lambda n: left + (n - 1) / 9 * w                                 # noqa: E731
+    Y = lambda v: bottom - min(v, top_y) / top_y * h                      # noqa: E731
+    body = L(left, bottom, left + w + 3, bottom, sw=2) + L(left, bottom, left, bottom - h - 10, sw=2)
+    for v in (0, 20, 40, 60):
+        body += L(left - 5, Y(v), left, Y(v)) + L(left, Y(v), left + w, Y(v), stroke='#ddd', sw=1)
+        body += T(left - 10, Y(v) + 5, str(v), 13, anchor='end')
+    for n in range(1, 11):
+        body += L(X(n), bottom, X(n), bottom + 5) + T(X(n), bottom + 21, str(n), 13)
+    body += T(left + w / 2, bottom + 44, 'n  (how big the input is)', 14, weight='bold')
+    body += T(18, bottom - h / 2, 'steps', 14, weight='bold', extra=f' transform="rotate(-90 18 {bottom - h / 2:g})"')
+    curves = [('constant', lambda n: 1.0, '#777', '', 'O(1)'), ('log', lambda n: math.log2(n), '#1f6f2a', '8 5', 'O(log n)'),
+              ('linear', lambda n: n, '#1a56b8', '', 'O(n)'), ('square', lambda n: n * n, '#b35a00', '', 'O(n^{2})'),
+              ('double', lambda n: 2.0 ** n, '#b3203f', '', 'O(2^{n})')]
+    where = {'constant': (X(10) + 8, bottom + 5, 'start'), 'log': (X(10) + 8, bottom - math.log2(10) / top_y * h + 3, 'start'),
+             'linear': (X(10) + 8, bottom - 10 / top_y * h + 5, 'start')}
+    for name, f, col, dash, label in curves:
+        pts, n = [], 1.0
+        while n <= 10.0001:
+            v = f(n)
+            if v > top_y:
+                n2 = {'square': math.sqrt(top_y), 'double': math.log2(top_y)}[name]
+                pts.append((n2, top_y))
+                break
+            pts.append((n, v))
+            n += 0.05
+        d = 'M' + ' L'.join(f'{X(a):.1f} {Y(b):.1f}' for a, b in pts)
+        body += P(d, stroke=col, sw=3.2, extra=f'stroke-dasharray="{dash}"' if dash else '')
+        ex, ey = pts[-1]
+        if name in where:
+            lx, ly, anchor = where[name]
+        elif name == 'square':
+            lx, ly, anchor = X(ex) + 10, Y(ey) + 5, 'start'
+        else:
+            lx, ly, anchor = X(ex) - 6, Y(ey) - 9, 'middle'
+        body += T(lx, ly, label, 15, anchor=anchor, weight='bold', fill=col)
+    return svg(640, 320, body, 'five growth curves: constant, logarithmic, linear, quadratic and doubling'), 'growth curves'
+
+
+def venn(only_a='1 2', both='3 4', only_b='5'):
+    """Two overlapping circles; the three regions carry the given items."""
+    W, H, r = 560, 270, 104
+    ax, bx, cy = 205, 355, 135
+    body = C(ax, cy, r, fill=SKY, sw=2.4) + C(bx, cy, r, fill=GOLD, sw=2.4)
+    body += f'<clipPath id="cl"><circle cx="{ax}" cy="{cy}" r="{r}"/></clipPath>'
+    body += f'<circle cx="{bx}" cy="{cy}" r="{r}" fill="{MINT}" stroke="{INK}" stroke-width="2.4" clip-path="url(#cl)"/>'
+    body += C(ax, cy, r, fill='none', sw=2.4) + C(bx, cy, r, fill='none', sw=2.4)
+    body += T(ax - 44, 30, 'A', 22, weight='bold') + T(bx + 44, 30, 'B', 22, weight='bold')
+    items = lambda s: ', '.join(s.split())                                # noqa: E731
+    body += T(ax - 50, cy + 6, items(only_a), 21, weight='bold') + T((ax + bx) / 2, cy + 6, items(both), 21, weight='bold')
+    body += T(bx + 50, cy + 6, items(only_b), 21, weight='bold')
+    body += T(ax - 50, cy + 34, 'A only', 14) + T((ax + bx) / 2, cy + 34, 'both', 14) + T(bx + 50, cy + 34, 'B only', 14)
+    body += T((ax + bx) / 2, H - 6, 'both = A \u2229 B     everything = A \u222a B', 15, weight='bold')
+    return svg(W, H, body, f'two overlapping circles: {items(only_a)} only in A, {items(both)} in both, {items(only_b)} only in B'), 'two sets'
+
+
+def _axes(x0, y0, u, xlo, xhi, ylo, yhi, grid=True):
+    body = ''
+    for i in range(xlo, xhi + 1):
+        if grid:
+            body += L(x0 + i * u, y0 - yhi * u, x0 + i * u, y0 - ylo * u, stroke='#e3e3e3', sw=1)
+        body += L(x0 + i * u, y0 - 4, x0 + i * u, y0 + 4)
+        if i:
+            body += T(x0 + i * u, y0 + 20, str(i).replace('-', '\u2212'), 12, fill='#444')
+    for j in range(ylo, yhi + 1):
+        if grid:
+            body += L(x0 + xlo * u, y0 - j * u, x0 + xhi * u, y0 - j * u, stroke='#e3e3e3', sw=1)
+        body += L(x0 - 4, y0 - j * u, x0 + 4, y0 - j * u)
+        if j:
+            body += T(x0 - 9, y0 - j * u + 4, str(j).replace('-', '\u2212'), 12, anchor='end', fill='#444')
+    body += A(x0 + xlo * u - 6, y0, x0 + xhi * u + 12, y0, sw=1.8) + A(x0, y0 - ylo * u + 6, x0, y0 - yhi * u - 12, sw=1.8)
+    return body
+
+
+def vec(x='3', y='4'):
+    """An arrow from the origin to (x, y), with its two legs and its length."""
+    x, y = int(x), int(y)
+    u, x0, y0 = 46, 52, 270
+    body = _axes(x0, y0, u, 0, max(x, 4) + 1, 0, max(y, 4) + 1)
+    px, py = x0 + x * u, y0 - y * u
+    body += L(x0, y0, px, y0, stroke='#777', sw=2.4, dash='6 4') + L(px, y0, px, py, stroke='#777', sw=2.4, dash='6 4')
+    body += A(x0, y0, px, py, sw=3.4, head=13)
+    ln = math.hypot(x, y)
+    ln_text = str(int(round(ln))) if abs(ln - round(ln)) < 1e-9 else f'{ln:.2f}'
+    body += C(px, py, 5, fill=INK)
+    body += T(px + 10, py - 8, f'({x}, {y})', 17, anchor='start', weight='bold')
+    body += T((x0 + px) / 2, y0 + 38, f'{x} across', 15, weight='bold')
+    body += T(px + 12, (y0 + py) / 2 + 5, f'{y} up', 15, anchor='start', weight='bold')
+    dx, dy = (px - x0) / (ln * u), (py - y0) / (ln * u)
+    mx, my = (x0 + px) / 2 + 17 * dy, (y0 + py) / 2 - 17 * dx
+    ang = math.degrees(math.atan2(dy, dx))
+    body += T(mx, my, f'length {ln_text}', 16, weight='bold', extra=f' transform="rotate({ang:.1f} {mx:.1f} {my:.1f})"')
+    W, H = x0 + (max(x, 4) + 1) * u + 60, y0 + 52
+    return svg(W, H, body, f'the vector ({x}, {y}) drawn as an arrow of length {ln_text}'), f'vector ({x}, {y})'
+
+
+def rotate(x='3', y='1'):
+    """A point and the same point after a quarter turn anticlockwise: (x, y) becomes (-y, x)."""
+    x, y = int(x), int(y)
+    u, x0, y0 = 40, 190, 176
+    body = _axes(x0, y0, u, -4, 4, -4, 4)
+    r = math.hypot(x, y) * u
+    body += C(x0, y0, r, fill='none', stroke='#999', sw=1.4)
+    a0 = math.atan2(y, x)
+    pts = [(x0 + r * math.cos(a0 + k * math.pi / 2 / 24), y0 - r * math.sin(a0 + k * math.pi / 2 / 24)) for k in range(25)]
+    body += P('M' + ' L'.join(f'{a:.1f} {b:.1f}' for a, b in pts[:-3]), stroke='#b3203f', sw=3)
+    body += A(pts[-4][0], pts[-4][1], pts[-1][0], pts[-1][1], stroke='#b3203f', sw=3, head=12)
+    px, py, qx, qy = x0 + x * u, y0 - y * u, x0 - y * u, y0 - x * u
+    body += A(x0, y0, px, py, sw=2.6, head=11) + A(x0, y0, qx, qy, sw=2.6, head=11)
+    body += C(px, py, 5, fill=INK) + C(qx, qy, 5, fill=INK)
+    body += T(px + 9, py + 20, f'({x}, {y})', 16, anchor='start', weight='bold')
+    body += T(qx - 8, qy - 10, f'({-y}, {x})'.replace('-', '\u2212'), 16, anchor='end', weight='bold')
+    body += T(x0 + r * .72, y0 - r * .72 - 14, 'quarter turn', 14, weight='bold', fill='#b3203f')
+    return svg(380, 360, body, f'the point ({x}, {y}) turned a quarter turn to ({-y}, {x})'), 'a quarter turn'
+
+
+def graph(*edges):
+    """Nodes on a circle, joined by the edges given as 'a-b' words; each node shows its degree."""
+    es = [tuple(int(v) for v in e.split('-')) for e in edges]
+    nodes = sorted({v for e in es for v in e})
+    n = len(nodes)
+    cx, cy, R = 280, 160, 100
+    pos = {v: (cx + R * math.cos(-math.pi / 2 + 2 * math.pi * i / n), cy + R * math.sin(-math.pi / 2 + 2 * math.pi * i / n))
+           for i, v in enumerate(nodes)}
+    body = ''
+    for a, b in es:
+        body += L(*pos[a], *pos[b], sw=3)
+    for v in nodes:
+        x, y = pos[v]
+        deg = sum(v in e for e in es)
+        body += C(x, y, 19, fill=GOLD, sw=2.4) + T(x, y + 6, str(v), 18, weight='bold')
+        ux, uy = (x - cx) / R, (y - cy) / R
+        if ux > 0.3:
+            body += T(x + 28, y + 5, f'degree {deg}', 14, anchor='start', fill='#444')
+        elif ux < -0.3:
+            body += T(x - 28, y + 5, f'degree {deg}', 14, anchor='end', fill='#444')
+        else:
+            body += T(x, y + (44 if uy > 0 else -30), f'degree {deg}', 14, fill='#444')
+    return svg(560, 310, body, f'a graph with {n} nodes and {len(es)} edges'), 'a small graph'
+
+
+def fitline():
+    """Four points, the line y = 0.8x + 1.5 and the miss at each point."""
+    pts = [(1, 2), (2, 3), (3, 5), (4, 4)]
+    u, x0, y0 = 52, 64, 344
+    body = _axes(x0, y0, u, 0, 5, 0, 6)
+    body += L(x0, y0 - 1.5 * u, x0 + 5 * u, y0 - 5.5 * u, sw=3.4, stroke='#1a56b8')
+    body += T(x0 + 5 * u + 8, y0 - 5.5 * u + 5, 'y = 0.8x + 1.5', 15, anchor='start', weight='bold', fill='#1a56b8')
+    for px, py in pts:
+        pred = 0.8 * px + 1.5
+        body += L(x0 + px * u, y0 - py * u, x0 + px * u, y0 - pred * u, stroke='#b3203f', sw=3, dash='5 3')
+        miss = pred - py
+        side = (-10, 'end') if miss < 0 else (10, 'start')          # keep the words clear of the next dashed line
+        body += T(x0 + px * u + side[0], y0 - (py + pred) / 2 * u + 5, f'{miss:+.1f}'.replace('-', '\u2212'), 15, anchor=side[1], weight='bold', fill='#b3203f')
+    for px, py in pts:
+        body += C(x0 + px * u, y0 - py * u, 7, fill=INK)
+    body += T(x0 + 5 * u + 22, y0 + 5, 'x', 15, weight='bold') + T(x0 - 16, y0 - 6 * u - 14, 'y', 15, weight='bold')
+    body += T(x0 + 2.5 * u + 30, y0 + 46, 'red numbers: the miss (prediction minus truth)', 14, fill='#b3203f', weight='bold')
+    return svg(560, 400, body, 'four points, the best straight line through them, and the vertical miss at each point'), 'a fitted line'
+
+
+def varbox(*items):
+    """Rows of named boxes. Write  name=value  for a box; a lone  ->  starts the next row (the state after a step).
+    A box whose value differs from the box above it is shaded and marked."""
+    rows, cur = [], []
+    for it in items:
+        if it == '->':
+            rows.append(cur)
+            cur = []
+        else:
+            nm, _, val = it.partition('=')
+            cur.append((nm, val))
+    rows.append(cur)
+    bw, gap, left, rh = 96, 14, 86, 92
+    n = max(len(r) for r in rows)
+    W = left + n * (bw + gap) + 10
+    H = 20 + len(rows) * rh + 8
+    body = ''
+    for ri, row in enumerate(rows):
+        y = 18 + ri * rh
+        lab = 'before' if ri == 0 else ('after' if len(rows) == 2 else f'step {ri}')
+        body += T(8, y + 52, lab, 13, anchor='start', fill='#444')
+        for ci, (nm, val) in enumerate(row):
+            x = left + ci * (bw + gap)
+            changed = ri > 0 and ci < len(rows[ri - 1]) and rows[ri - 1][ci][1] != val
+            body += T(x + bw / 2, y + 12, nm, 15, weight='bold', mono=True)
+            body += R(x, y + 20, bw, 44, fill=GOLD if changed else '#fff', sw=2.4 if changed else 1.8, rx=6)
+            body += T(x + bw / 2, y + 50, val, 20, weight='bold')
+            if changed:
+                body += T(x + bw / 2, y + 80, 'new value', 12, fill='#333')
+        if ri + 1 < len(rows):
+            body += A(left - 30, y + 66, left - 30, y + rh + 10, sw=1.6, head=8)
+    alt = 'boxes with names and values: ' + ' then '.join(', '.join(f'{a} holds {b}' for a, b in r) for r in rows)
+    return svg(W, H, body, alt), 'named boxes before and after a step'
+
+
+def loopflow(cond='i \u2264 5 ?', setup='total = 0, i = 1', step='total = total + i/i = i + 1', done='use total'):
+    """The loop as a flow chart: set up once, ask, do the step, go back to the question; leave when the answer is no."""
+    W, H = 540, 300
+    body = R(80, 8, 240, 40, fill=SKY, sw=2.2, rx=8) + T(200, 34, 'set up: ' + setup, 15, weight='bold')
+    body += A(200, 48, 200, 84, sw=2.2, head=11)
+    body += f'<polygon points="200,84 310,132 200,180 90,132" fill="{GOLD}" stroke="{INK}" stroke-width="2.4" stroke-linejoin="round"/>'
+    body += T(200, 138, cond, 17, weight='bold')
+    body += A(200, 180, 200, 214, sw=2.2, head=11) + T(212, 202, 'yes', 15, anchor='start', weight='bold')
+    a, _, b = step.partition('/')
+    body += R(80, 214, 240, 62 if b else 44, fill=MINT, sw=2.4, rx=8)
+    body += T(200, 240, a, 15, weight='bold') + (T(200, 262, b, 15, weight='bold') if b else '')
+    body += P('M80 245 L36 245 L36 132 L84 132', sw=2.2) + A(60, 132, 86, 132, head=11)
+    body += T(30, 190, 'go back and ask again', 13, anchor='middle', extra=' transform="rotate(-90 30 190)"')
+    body += A(310, 132, 392, 132, sw=2.2, head=11) + T(350, 122, 'no', 15, weight='bold')
+    body += R(392, 108, 140, 48, fill=ROSE, sw=2.4, rx=8) + T(462, 138, done, 15, weight='bold')
+    return svg(W, H, body, f'a loop: set up ({setup}); ask {cond}; if yes do the step and ask again; if no, leave and {done}'), 'a loop as a flow chart'
+
+
+def scan(n='8', stop='5', mode='sq'):
+    """A row of tiles 1..n. The loop looks at the first `stop` of them and never looks at the rest."""
+    n, stop = int(n), int(stop)
+    tw, gap = 52, 8
+    W = n * (tw + gap) + 24
+    body = ''
+    for k in range(1, n + 1):
+        x = 12 + (k - 1) * (tw + gap)
+        if k < stop:
+            body += R(x, 30, tw, 52, fill=PALE, sw=2, rx=6)
+        elif k == stop:
+            body += R(x, 30, tw, 52, fill=MINT, sw=3.2, rx=6)
+        else:
+            body += R(x, 30, tw, 52, fill='#ececec', stroke=SOFT, sw=1.4, rx=6, extra='stroke-dasharray="5 4"')
+        body += T(x + tw / 2, 63, str(k), 20, weight='bold', fill=INK if k <= stop else SOFT)
+        if mode == 'sq':
+            body += T(x + tw / 2, 104, f'{k * k}', 15, fill=INK if k <= stop else SOFT, weight='bold' if k == stop else 'normal')
+    if mode == 'sq':
+        body += T(12, 124, 'k \u00d7 k under each tile', 12, anchor='start', fill='#444')
+    xs = 12 + (stop - 1) * (tw + gap) + tw / 2
+    body += T(xs, 20, 'stop here', 14, weight='bold')
+    body += T(12 + (stop * (tw + gap) - gap) / 2, 150, f'looked at {stop} tiles', 14, weight='bold')
+    if stop < n:
+        body += T(12 + (stop * (tw + gap)) + ((n - stop) * (tw + gap) - gap) / 2, 150, f'never looked at: {n - stop}', 14, fill='#555')
+    return svg(W, 160, body, f'tiles 1 to {n}; the loop stops at tile {stop} and never looks at the other {n - stop}'), f'stop at {stop} of {n}'
+
+
+def callstack(*frames):
+    """Boxes stacked like plates: the call that is running sits on top; those under it wait for its answer."""
+    n = len(frames)
+    fh, gap, left, w = 44, 6, 110, 330
+    H = n * (fh + gap) + 40
+    W = left + w + 190
+    body = ''
+    for i, fr in enumerate(frames):
+        top = i == n - 1
+        y = H - 20 - (i + 1) * (fh + gap) + gap
+        nm, _, vs = fr.partition(':')
+        body += R(left, y, w, fh, fill=GOLD if top else '#fff', sw=2.8 if top else 1.8, rx=6)
+        body += T(left + 12, y + 28, nm.strip(), 16, anchor='start', weight='bold', mono=True)
+        body += T(left + w - 12, y + 28, vs.strip(), 15, anchor='end', mono=True)
+    ytop = H - 20 - n * (fh + gap) + gap
+    body += A(left + w + 70, ytop + fh / 2, left + w + 8, ytop + fh / 2, head=10) + T(left + w + 76, ytop + fh / 2 + 5, 'running now', 14, anchor='start', weight='bold')
+    if n > 1:
+        body += T(left - 12, H - 20 - (n - 1) * (fh + gap) / 2 - 14, 'waiting', 14, anchor='end', fill='#444')
+    return svg(W, H, body, 'a stack of calls: ' + ', then '.join(f.replace(':', ' with') for f in frames) + '; the last one is running now'), 'the stack of calls'
+
+
+
+def alias(row1='99 2 3', row2='1 55 3'):
+    """Names on the left, rows on the right. a and b point at the same row; c points at a copy."""
+    r1, r2 = row1.split(), row2.split()
+    W, H = 580, 232
+    body = ''
+    cw, ch, x0 = 58, 44, 330
+    for nm, y in (('a', 22), ('b', 84), ('c', 158)):
+        body += R(40, y, 70, 38, fill='#fff', sw=2, rx=6) + T(75, y + 26, nm, 18, weight='bold', mono=True)
+    for row, y, fill in ((r1, 36, GOLD), (r2, 146, SKY)):
+        for i, v in enumerate(row):
+            body += R(x0 + i * cw, y, cw, ch, fill=fill, sw=2.2, rx=0) + T(x0 + i * cw + cw / 2, y + 29, v, 19, weight='bold')
+    body += A(110, 41, x0 - 3, 50, head=10) + A(110, 103, x0 - 3, 68, head=10) + A(110, 177, x0 - 3, 168, head=10)
+    body += T(x0 + len(r1) * cw / 2, 100, 'one row, two names: a and b', 14, weight='bold')
+    body += T(x0 + len(r2) * cw / 2, 210, 'a row of its own: c', 14, weight='bold')
+    return svg(W, H, body, f'names a and b both point at one row holding {", ".join(r1)}; name c points at a separate row holding {", ".join(r2)}'), 'two names for one row, and one for a copy'
+
+
+def chain(*cells):
+    """Boxes in reading order. Each cell is  letter@box  and holds the number of the box that comes after it."""
+    items = [c.split('@') for c in cells]
+    n = len(items)
+    cw, ch, gap, left = 118, 82, 48, 20
+    W = left * 2 + n * cw + (n - 1) * gap + 70
+    body = ''
+    for i, (let, box) in enumerate(items):
+        x = left + i * (cw + gap)
+        after = items[i + 1][1] if i + 1 < n else '-1'
+        body += T(x + cw / 2, 20, f'box {box}', 15, weight='bold')
+        body += R(x, 30, cw, ch, fill=GOLD if i % 2 == 0 else '#fff', sw=2.2, rx=7)
+        body += T(x + cw / 2, 70, let, 30, weight='bold')
+        body += T(x + cw / 2, 100, f'after: {after}' if after != '-1' else 'after: \u22121', 15, mono=True)
+        if i + 1 < n:
+            body += A(x + cw + 2, 70, x + cw + gap - 2, 70, sw=2.2, head=11)
+    xe = left + (n - 1) * (cw + gap) + cw
+    body += L(xe + 12, 52, xe + 12, 88, sw=4) + T(xe + 34, 76, 'end', 14, anchor='start', weight='bold')
+    order = ', then '.join(f'box {b}' for _, b in items)
+    body += T(W / 2, 140, f'reading order: {order}', 14, fill='#333')
+    word = ' '.join(l for l, _ in items)
+    body += T(W / 2, 162, f'the letters, read by following the references: {word}', 14, weight='bold')
+    return svg(W, 174, body, f'boxes in reading order {", ".join(b for _, b in items)}: each holds a letter and the number of the box after it'), 'boxes that point at the next box'
+
+
+
+def room(used='5', cap='8'):
+    """A list that can grow: the boxes in use, and spare boxes kept ready at the end."""
+    u, c = int(used), int(cap)
+    bw, gap, left = 52, 6, 14
+    W = left * 2 + c * (bw + gap) - gap
+    body = ''
+    for i in range(c):
+        x = left + i * (bw + gap)
+        if i < u:
+            body += R(x, 52, bw, 44, fill=GOLD, sw=2, rx=5) + T(x + bw / 2, 82, str(i + 1), 18, weight='bold')
+        else:
+            body += R(x, 52, bw, 44, fill='#fff', sw=1.6, rx=5, extra='stroke-dasharray="5 4"')
+        body += T(x + bw / 2, 114, str(i), 13, fill='#444')
+    xe = left + u * (bw + gap) - gap
+    body += L(left, 40, xe, 40, sw=2.2) + T((left + xe) / 2, 30, f'in use: {u}', 14, weight='bold')
+    if u < c:
+        xs2, xe2 = left + u * (bw + gap), left + c * (bw + gap) - gap
+        body += L(xs2, 40, xe2, 40, sw=2.2, dash='5 4') + T((xs2 + xe2) / 2, 30, f'spare room: {c - u}', 14, weight='bold')
+    body += T(W / 2, 140, f'box numbers 0 to {c - 1}: size {u}, capacity {c}', 14, fill='#333')
+    return svg(W, 150, body, f'a list with {c} boxes, of which the first {u} are in use and {c - u} are spare'), 'a list with spare room'
+
+
+def qs(kind='queue', *items):
+    """A queue (first listed is the front) or a stack (first listed is the top)."""
+    n = len(items)
+    if kind == 'queue':
+        bw, gap, left = 74, 8, 96
+        W = left + n * (bw + gap) - gap + 96
+        body = ''
+        for i, it in enumerate(items):
+            x = left + i * (bw + gap)
+            body += R(x, 40, bw, 46, fill=GOLD if i == 0 else '#fff', sw=2.2, rx=6) + T(x + bw / 2, 70, it, 18, weight='bold')
+        xe = left + n * (bw + gap) - gap
+        body += A(left - 6, 63, 12, 63, sw=2.4, head=11) + T(52, 34, 'out', 15, weight='bold')
+        body += A(W - 12, 63, xe + 6, 63, sw=2.4, head=11) + T(W - 52, 34, 'in', 15, weight='bold')
+        body += T(left + bw / 2, 108, 'front: next to leave', 13) + T(xe - bw / 2, 128, 'back: newest', 13)
+        return svg(W, 140, body, f'a queue, front to back: {", ".join(items)}; new items join at the back and leave from the front'), 'a queue'
+    bw, bh, gap = 110, 38, 6
+    H = 70 + n * (bh + gap) + 26
+    W = 330
+    x0 = 60
+    body = A(x0 + 30, 14, x0 + 30, 52, sw=2.4, head=11) + T(x0 + 12, 28, 'push', 14, weight='bold', anchor='end')
+    body += A(x0 + bw - 30, 52, x0 + bw - 30, 14, sw=2.4, head=11) + T(x0 + bw - 12, 28, 'pop', 14, weight='bold', anchor='start')
+    for i, it in enumerate(items):
+        y = 62 + i * (bh + gap)
+        body += R(x0, y, bw, bh, fill=GOLD if i == 0 else '#fff', sw=2.2, rx=6) + T(x0 + bw / 2, y + 26, it, 18, weight='bold')
+    yb = 62 + n * (bh + gap)
+    body += L(x0 - 14, yb, x0 + bw + 14, yb, sw=3)
+    body += T(x0 + bw + 26, 62 + bh / 2 + 5, '\u2190 top: the newest, the first to leave', 13, anchor='start')
+    body += T(x0 + bw + 26, yb - gap - bh / 2 + 5 if n > 1 else yb + 18, '\u2190 bottom: the oldest' if n > 1 else '', 13, anchor='start')
+    return svg(W + 100, H, body, f'a stack, top to bottom: {", ".join(items)}; items are added and removed at the top'), 'a stack'
+
+
+def hashrow(n='8', *buckets):
+    """A hash table: a row of numbered buckets. Each bucket may hold a chain of keys. Write  bucket:key,key  for a chain."""
+    n = int(n)
+    chains = {}
+    for b in buckets:
+        i, _, ks = b.partition(':')
+        chains[int(i)] = ks.split(',')
+    bw, gap, left, eh = 58, 8, 16, 38
+    W = left * 2 + n * (bw + gap) - gap
+    longest = max((len(v) for v in chains.values()), default=0)
+    H = 90 + longest * (eh + 14) + 8
+    body = ''
+    for i in range(n):
+        x = left + i * (bw + gap)
+        body += T(x + bw / 2, 22, f'bucket {i}', 12, fill='#444')
+        body += R(x, 30, bw, 40, fill=GOLD if i in chains else '#fff', sw=2.2, rx=5)
+        if i not in chains:
+            body += T(x + bw / 2, 56, 'empty', 12, fill='#666')
+            continue
+        ks = chains[i]
+        body += T(x + bw / 2, 56, f'{len(ks)} key' + ('s' if len(ks) > 1 else ''), 13, weight='bold')
+        y = 70
+        for j, k in enumerate(ks):
+            body += A(x + bw / 2, y, x + bw / 2, y + 16, sw=1.8, head=8)
+            y += 16
+            body += R(x + 4, y, bw - 8, eh, fill='#fff', sw=2, rx=5) + T(x + bw / 2, y + 25, k, 16, weight='bold')
+            y += eh
+    alt = 'a hash table with ' + str(n) + ' buckets; ' + '; '.join(f'bucket {i} holds {", ".join(v)}' for i, v in sorted(chains.items()))
+    return svg(W, H, body, alt), 'a hash table with chains'
+
+
+def pigeons(boxes='4', items='5'):
+    """Items dropped one by one into boxes (item k goes into box k mod boxes). The fullest boxes are gold."""
+    m, n = int(boxes), int(items)
+    load = [0] * m
+    for k in range(n):
+        load[k % m] += 1
+    most = max(load)
+    r, bw, gap, left, top = 14, 74, 12, 14, 34
+    bh = 18 + most * (2 * r + 4)
+    W = left * 2 + m * (bw + gap) - gap
+    body = T(W / 2, 20, f'{n} items go into {m} boxes', 15, weight='bold')
+    for i in range(m):
+        x = left + i * (bw + gap)
+        full = load[i] == most and most >= 2
+        body += R(x, top, bw, bh, fill=GOLD if full else '#fff', sw=2.4, rx=6)
+        for j in range(load[i]):
+            cy = top + bh - 10 - r - j * (2 * r + 4)
+            body += C(x + bw / 2, cy, r, fill=PALE2, sw=1.8) + T(x + bw / 2, cy + 5, str(i + 1 + j * m), 14, weight='bold')
+        body += T(x + bw / 2, top + bh + 19, f'box {i}', 13, fill='#444')
+        if full:
+            body += T(x + bw / 2, top + bh + 37, f'holds {load[i]}', 13, weight='bold')
+    alt = f'{n} items dropped into {m} boxes; the fullest box holds {most}: ' + ', '.join(f'box {i} holds {v}' for i, v in enumerate(load))
+    return svg(W, top + bh + 46, body, alt), 'items in boxes'
+
+
+def fenceposts(n='7', *numbers):
+    """Numbers sit between fence posts. Each post shows (sum of the numbers before it) mod n. The first repeated post pair is marked."""
+    n = int(n)
+    nums = [int(v) for v in numbers]
+    rem, total = [0], 0
+    for v in nums:
+        total += v
+        rem.append(total % n)
+    seen, pair = {}, None
+    for i, r in enumerate(rem):
+        if r in seen:
+            pair = (seen[r], i)
+            break
+        seen[r] = i
+    cw, top = 62, 56
+    W = max(len(nums) * cw + 60, 440)
+    left = (W - len(nums) * cw) / 2
+    body = T(8, 18, f'each post: remainder of the sum of all numbers to its left, divided by {n}', 12, anchor='start', fill='#444')
+    for i, r in enumerate(rem):
+        x = left + i * cw
+        mark = pair is not None and i in pair
+        body += L(x, top + 12, x, top + 70, sw=3.4 if mark else 2.2)
+        body += C(x, top, 15, fill=GOLD if mark else '#fff', sw=2.6 if mark else 1.8) + T(x, top + 5, str(r), 15, weight='bold')
+    for i, v in enumerate(nums):
+        x = left + i * cw + cw / 2
+        body += R(x - 21, top + 28, 42, 30, fill=PALE if pair and pair[0] <= i < pair[1] else '#fff', sw=1.8, rx=5) + T(x, top + 49, str(v), 16, weight='bold')
+    H = top + 92
+    if pair:
+        a, b = pair
+        xa, xb = left + a * cw, left + b * cw
+        body += L(xa, top + 80, xb, top + 80, sw=2.6) + L(xa, top + 74, xa, top + 86, sw=2.6) + L(xb, top + 74, xb, top + 86, sw=2.6)
+        run = sum(nums[a:b])
+        body += T(W / 2, top + 106, f'posts {a} and {b} show the same remainder, {rem[a]}.', 13, weight='bold')
+        body += T(W / 2, top + 124, f'So the numbers between them add up to {run} = {run // n} \u00d7 {n}.', 13, weight='bold')
+        H = top + 136
+    alt = f'{len(nums)} numbers between {len(nums) + 1} fence posts; the posts show remainders ' + ', '.join(map(str, rem))
+    if pair:
+        alt += f'; posts {pair[0]} and {pair[1]} match, so the numbers between them add up to a multiple of {n}'
+    return svg(W, H, body, alt), 'fence posts and remainders'
+
+
+def dominoes(*labels):
+    """A row of dominoes. The first is pushed over (the base). Each one that falls knocks over the next (the step). '...' is a gap."""
+    dw, dh, gap, left, ground = 36, 78, 40, 24, 128
+    xs, x = [], left
+    for lab in labels:
+        xs.append(x)
+        x += 56 if lab == '...' else dw + gap
+    W = max(x - gap + left, 330)
+    body = L(6, ground, W - 6, ground, sw=2.4)
+    real = [i for i, lab in enumerate(labels) if lab != '...']
+    for i, lab in enumerate(labels):
+        x0 = xs[i]
+        if lab == '...':
+            body += T(x0 + 28, ground - 36, '\u00b7  \u00b7  \u00b7', 20, weight='bold')
+            continue
+        if i == 0:
+            body += f'<g transform="rotate(30 {x0 + dw} {ground})">' + R(x0, ground - dh, dw, dh, fill=GOLD, sw=2.4, rx=5) + '</g>'
+        else:
+            body += R(x0, ground - dh, dw, dh, fill='#fff', sw=2.4, rx=5)
+        body += T(x0 + dw / 2, ground + 22, lab, 15, weight='bold')
+    ya = ground - dh - 26
+    for a, b in zip(real, real[1:]):
+        if b == a + 1:
+            xa = xs[a] + dw / 2 + (14 if a == 0 else 0)
+            body += A(xa, ya, xs[b] + dw / 2, ya, sw=2.2, head=9)
+    body += T(18, ya - 8, 'a domino that falls knocks over the next', 12, anchor='start', fill='#444')
+    x1 = xs[real[1]] if len(real) > 1 else xs[0]
+    xe = xs[real[-1]] + dw
+    body += T(18, ground + 48, 'base: the first one is pushed', 13, weight='bold', anchor='start')
+    body += L(x1, ground + 62, xe, ground + 62, sw=2.2) + L(x1, ground + 56, x1, ground + 68, sw=2.2) + L(xe, ground + 56, xe, ground + 68, sw=2.2)
+    body += T((x1 + xe) / 2, ground + 84, 'step: if one falls, the next one falls', 13, weight='bold')
+    return svg(W, ground + 94, body, 'a row of dominoes: the first is pushed over, and each one that falls knocks over the next, so all of them fall'), 'dominoes'
+
+
+def lsquare(n='5'):
+    """A square of dots built layer by layer. Layer k is an L of 2k - 1 dots, so 1 + 3 + 5 + ... makes a square."""
+    n = int(n)
+    u, top = 30, 24
+    sizes = ' + '.join(str(2 * k + 1) for k in range(n))
+    W = max((n - 1) * u + 60, 300)
+    left = (W - (n - 1) * u) / 2
+    fills = [SKY, GOLD, MINT, ROSE, PEACH, LILAC, PALE2, PALE]
+    body = ''
+    for k in range(n):
+        pts = [(left + k * u, top + r * u) for r in range(k + 1)] + [(left + c * u, top + k * u) for c in range(k - 1, -1, -1)]
+        if len(pts) > 1:
+            body += P('M ' + ' L '.join(f'{px:g} {py:g}' for px, py in pts), sw=5, stroke='#555')
+    for r in range(n):
+        for c in range(n):
+            k = max(r, c)
+            body += C(left + c * u, top + r * u, 10.5, fill=fills[k % len(fills)], sw=1.8)
+    body += T(W / 2, top + (n - 1) * u + 40, f'{sizes} = {n * n} = {n} \u00d7 {n}', 15, weight='bold')
+    return svg(W, top + (n - 1) * u + 54, body, f'a square of {n} by {n} dots, built from L-shaped layers of {sizes} dots, which add up to {n * n}'), 'a square from odd numbers'
+
+
+def euclid(a='21', b='13'):
+    """A rectangle cut into the biggest possible squares, again and again: one round of Euclid's algorithm per colour."""
+    a, b = int(a), int(b)
+    if a < b:
+        a, b = b, a
+    u = max(6, min(16, 330 // a))
+    cols = [SKY, GOLD, MINT, ROSE, PEACH, LILAC]
+    W = max(a * u + 24, 400)
+    left, top = (W - a * u) / 2, 12
+    x = y = 0
+    w, h, rounds, body = a, b, 0, ''
+    last_side = 0
+    while w > 0 and h > 0:
+        col = cols[rounds % len(cols)]
+        rounds += 1
+        if w >= h:
+            q = w // h
+            for k in range(q):
+                body += R(left + (x + k * h) * u, top + y * u, h * u, h * u, fill=col, sw=2, rx=0) + T(left + (x + k * h + h / 2) * u, top + (y + h / 2) * u + 5, str(h), 13 if h > 1 else 11, weight='bold')
+            x += q * h
+            w -= q * h
+            last_side = h
+        else:
+            q = h // w
+            for k in range(q):
+                body += R(left + x * u, top + (y + k * w) * u, w * u, w * u, fill=col, sw=2, rx=0) + T(left + (x + w / 2) * u, top + (y + k * w + w / 2) * u + 5, str(w), 13 if w > 1 else 11, weight='bold')
+            y += q * w
+            h -= q * w
+            last_side = w
+    body += T(W / 2, top + b * u + 24, f'{a} by {b}: {rounds} rounds of cutting', 14, weight='bold')
+    body += T(W / 2, top + b * u + 44, f'the last square has side {last_side} = the greatest common divisor', 13)
+    return svg(W, top + b * u + 56, body, f'a {a} by {b} rectangle cut into the biggest squares possible, {rounds} rounds; the last squares have side {last_side}, which is the greatest common divisor'), 'Euclid squares'
+
+
+REG = {'groups': groups, 'bits': bits, 'numberline': numberline, 'boxrow': boxrow, 'area': area, 'divide': divide, 'places': places, 'pow2': pow2, 'wheel': wheel, 'squares': squares, 'sticks': sticks, 'cycle3': cycle3, 'branch': branch, 'boundary': boundary, 'relu3': relu3,
+       'circuits': circuits, 'gates': gates, 'halfadder': halfadder, 'bitop': bitop, 'shift': shift,
+       'growth': growth, 'venn': venn, 'vec': vec, 'rotate': rotate, 'graph': graph, 'fitline': fitline,
+       'varbox': varbox, 'loopflow': loopflow, 'scan': scan, 'callstack': callstack, 'alias': alias, 'chain': chain, 'room': room, 'qs': qs, 'hashrow': hashrow,
+       'pigeons': pigeons, 'fenceposts': fenceposts, 'dominoes': dominoes, 'lsquare': lsquare, 'euclid': euclid}
+
+
+def make(name, args):
+    if name not in REG:
+        raise KeyError(f'no figure named {name}')
+    return REG[name](*args)

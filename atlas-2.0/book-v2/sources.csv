@@ -1,0 +1,44 @@
+# V4 · 2026-12-26 17:40 CST
+key,name,address
+rhind,"Rhind Mathematical Papyrus, British Museum EA 10057 (copied around 1550 BC)",
+euclid-vii,"Euclid, Elements, Book VII, Propositions 1 and 2",
+euclid-ii,"Euclid, Elements, Book II, Proposition 1",
+euclid-i,"Euclid, Elements, Book I, Common Notion 1",
+ariane,"Ariane 501 Inquiry Board report, July 1996",
+patriot,"US General Accounting Office, report IMTEC-92-26, 1992",
+boeing787,"US Federal Aviation Administration, Airworthiness Directive 2015-09-07, 2015",
+bloch,"Joshua Bloch, Nearly All Binary Searches and Mergesorts are Broken, 2006",
+boole,"George Boole, An Investigation of the Laws of Thought, 1854",
+shannon,"Claude Shannon, A Symbolic Analysis of Relay and Switching Circuits (MIT thesis 1937; Transactions of the AIEE, 1938)",
+shannon48,"Claude Shannon, A Mathematical Theory of Communication, 1948",
+leibniz,"Gottfried Leibniz, Explication de l'arithmétique binaire, 1703",
+lovelace,"Ada Lovelace, Notes on Menabrea's Sketch of the Analytical Engine, 1843, Notes E and G",
+wilkes,"Wilkes, Wheeler and Gill, The Preparation of Programs for an Electronic Digital Computer, 1951",
+viete,"François Viète, In artem analyticem isagoge, 1591",
+vonneumann,"John von Neumann, First Draft of a Report on the EDVAC, 1945",
+mccarthy,"John McCarthy, Recursive Functions of Symbolic Expressions and Their Computation by Machine, 1960",
+ascii,"American Standards Association, standard X3.4-1963",
+ifrah,"Georges Ifrah, The Universal History of Numbers, 2000",
+servois,"François Servois, Essai sur un nouveau mode d'exposition des principes du calcul différentiel, 1814",
+pigeonhole,"Rittaud and Heeffer, The pigeonhole principle, two centuries before Dirichlet, Mathematical Intelligencer, 2014",https://core.ac.uk/download/55800228.pdf
+pascal,"Blaise Pascal, Traité du triangle arithmétique, 1654",https://www.repository.cam.ac.uk/bitstream/handle/1810/244353/pascalintro.pdf
+lame,"Gabriel Lamé, Comptes Rendus, 1844; Hartmanis and Stearns, On the Computational Complexity of Algorithms, 1965",https://www.cut-the-knot.org/blue/LamesTheorem.shtml
+dijkstra,"Edsger Dijkstra, EWD 831, Why numbering should start at zero, 1982",https://www.cs.utexas.edu/~EWD/transcriptions/EWD08xx/EWD831.html
+mcculloch,"McCulloch and Pitts, A logical calculus of the ideas immanent in nervous activity, 1943",
+rosenblatt,"Frank Rosenblatt, The perceptron: a probabilistic model for information storage and organization in the brain, 1958",
+minsky,"Minsky and Papert, Perceptrons, 1969",
+mycin,"Edward Shortliffe, Computer-Based Medical Consultations: MYCIN, 1976",
+serra,"Serra, Tjandraatmadja and Ramalingam, Bounding and Counting Linear Regions of Deep Neural Networks, 2018",
+hanin,"Hanin and Rolnick, Deep ReLU Networks Have Surprisingly Few Activation Patterns, 2019",
+han,"Han and Abdelrahman, Reducing Branch Divergence in GPU Programs, University of Toronto",
+hennessy,"Hennessy and Patterson, Computer Architecture: A Quantitative Approach, the chapter on branch prediction",
+recorde,"Robert Recorde, The Whetstone of Witte, 1557",
+harriot,"Thomas Harriot, Artis Analyticae Praxis, 1631",
+openjdk,"OpenJDK, the source of java.util.HashMap (method putVal), checked in Java 21",
+openjdk-random,"OpenJDK documentation and source of java.util.Random (a 48-bit seed moved on by a linear congruential formula), checked in Java 21",
+cpython-random,"Python documentation of the random module (the Mersenne Twister generator), checked in Python 3.13",
+dijkstra-goto,"Edsger Dijkstra, A Case against the GO TO Statement, printed as Go To Statement Considered Harmful, Communications of the ACM 11(3), March 1968, pages 147-148",
+knuth-goto,"Donald Knuth, Structured Programming with go to Statements, Computing Surveys 6(4), December 1974",
+maurolico,"Francesco Maurolico, Arithmeticorum libri duo (written 1557, printed 1575), as described by G. Vacca, Bulletin of the American Mathematical Society, 1909",https://projecteuclid.org/journals/bulletin-of-the-american-mathematical-society/volume-16/issue-2/Maurolycus-the-first-discoverer-of-the-principle-of-mathematical-induction/bams/1183420503.pdf
+hartmanis,"J. Hartmanis and R. E. Stearns, On the Computational Complexity of Algorithms, Transactions of the American Mathematical Society 117 (1965), pages 285-306",https://www.doi.org/10.1090/S0002-9947-1965-0170805-7
+cobham,"Alan Cobham, The intrinsic computational difficulty of functions (published 1964), as described by Nick Zhang, 50 Years of Computational Complexity, arXiv 2206.05274",https://arxiv.org/pdf/2206.05274

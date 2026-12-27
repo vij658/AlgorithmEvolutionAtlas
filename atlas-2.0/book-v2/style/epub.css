@@ -1,0 +1,14 @@
+/* V2 · 2026-12-26 15:45 CST */
+/* Only for the EPUB. Fonts for code and maths are embedded so a reader without them still lines the code up. */
+@font-face { font-family: 'DejaVu Sans Mono'; font-weight: normal; src: url(fonts/DejaVuSansMono.ttf); }
+@font-face { font-family: 'DejaVu Sans Mono'; font-weight: bold; src: url(fonts/DejaVuSansMono-Bold.ttf); }
+@font-face { font-family: 'DejaVu Serif'; font-weight: normal; src: url(fonts/DejaVuSerif.ttf); }
+.card, .part, .chapter { page-break-before: always; }
+.titlepage { padding-top: 10%; }
+.pg { display: none; }
+.toc .pg { display: none; }
+.toc .tt { float: none; }
+img.fig { max-width: 100%; height: auto; }
+
+.partlist .pg { display: none; }
+.partlist .tt { float: none; }

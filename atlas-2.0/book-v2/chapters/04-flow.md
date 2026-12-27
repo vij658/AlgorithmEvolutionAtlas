@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-26 17:01 CST -->
+<!-- V2 · 2026-12-26 20:58 CST -->
 @@part flow "Flow" pink
 
 So far every idea has been a single step: add, compare, branch. A program is made of many steps, and four ideas turn single steps into a program. A **variable** is a place to keep a value from one step to the next. **Repeat** does a step again and again. **Stop early** leaves the moment the answer is known. And a **call** gives a group of steps a name, so that the group can be used again without being written again. A variable and a repeat give you a running total. Add a stop and you can search. Add a call and you can build on your own work.
@@ -910,7 +910,7 @@ Write `cube(n)`, which gives n × n × n, and use it to print the cube of 2 and 
 :::
 
 ::: later
-A function may call itself. That is *recursion*, and it needs nothing new: every call gets its own boxes on the stack, the calls pile up, and then they return one by one. The stairs count in shelf card M3 used it. Layer 1 has a block for it.
+A function may call itself. That is *recursion*, and it needs nothing new: every call gets its own boxes on the stack, the calls pile up, and then they return one by one. The route counting in shelf card M3 uses it. Layer 1 has a block for it.
 :::
 
 ```java ex=callcheck hidden

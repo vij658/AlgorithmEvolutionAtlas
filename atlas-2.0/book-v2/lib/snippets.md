@@ -1,4 +1,4 @@
-<!-- V7 · 2026-12-26 20:11 CST -->
+<!-- V9 · 2026-12-26 20:52 CST -->
 @@snippet iseven home=bl:evenodd
 ```java
 static boolean isEven(int n) {
@@ -135,4 +135,115 @@ static int clearLowest(int n) {
 ```python
 def clear_lowest(n):
     return n & (n - 1)                          # switch off the lowest 1
+```
+
+@@snippet nextfraction home=sh:probability
+```java
+static long state = 12345;                      // the generator's one box of memory
+
+static double nextFraction() {                  // from 0 up to (not including) 1
+    state = (state * 25214903917L + 11) & 281474976710655L;   // keep the low 48 bits
+    return (state >> 16) / 4294967296.0;        // the top 32 bits, as a fraction
+}
+```
+```python
+state = 12345                                   # the generator's one box of memory
+
+
+def next_fraction():                            # from 0 up to (not including) 1
+    global state
+    state = (state * 25214903917 + 11) % (1 << 48)    # keep the low 48 bits
+    return (state >> 16) / 4294967296           # the top 32 bits, as a fraction
+```
+
+@@snippet rolldie home=sh:probability
+```java
+static int roll() {
+    return (int) (nextFraction() * 6) + 1;      // a whole number from 1 to 6
+}
+```
+```python
+def roll():
+    return int(next_fraction() * 6) + 1         # a whole number from 1 to 6
+```
+
+@@snippet meanspread home=sh:stats
+```java
+static double mean(int[] numbers) {             // add them all up, divide by how many
+    int sum = 0;
+    for (int value : numbers) {
+        sum = sum + value;
+    }
+    return (double) sum / numbers.length;       // (double) first, or the division cuts
+}
+
+static double spread(int[] numbers) {           // the standard deviation
+    double average = mean(numbers);
+    double total = 0;
+    for (int value : numbers) {
+        double distance = value - average;      // how far this value is from the mean
+        total = total + distance * distance;    // squared: below and above both count
+    }
+    return Math.sqrt(total / numbers.length);
+}
+```
+```python
+def mean(numbers):                              # add them all up, divide by how many
+    return sum(numbers) / len(numbers)          # Python's / always gives a decimal
+
+
+def spread(numbers):                            # the standard deviation
+    average = mean(numbers)
+    total = 0
+    for value in numbers:
+        distance = value - average              # how far this value is from the mean
+        total = total + distance * distance     # squared: below and above both count
+    return (total / len(numbers)) ** 0.5        # a square root is the power 1/2 (M1)
+```
+
+@@snippet signups home=sh:abtest
+```java
+static int signups(int visitors, double rate) {
+    int count = 0;
+    for (int i = 0; i < visitors; i++) {
+        if (nextFraction() < rate) {            // this visitor signs up
+            count = count + 1;
+        }
+    }
+    return count;
+}
+```
+```python
+def signups(visitors, rate):
+    count = 0
+    for i in range(visitors):
+        if next_fraction() < rate:              # this visitor signs up
+            count = count + 1
+    return count
+```
+
+@@snippet gapz home=sh:abtest
+```java
+static double zOfGap(int signupsA, int signupsB, int visits) {
+    double rateA = (double) signupsA / visits;
+    double rateB = (double) signupsB / visits;
+    double varA = rateA * (1 - rateA) / visits;          // the squared miss of rate A
+    double varB = rateB * (1 - rateB) / visits;
+    double miss = Math.sqrt(varA + varB);       // spreads combine through squares
+    if (miss == 0) {
+        return 0;                               // nobody signed up in either version
+    }
+    return (rateB - rateA) / miss;              // the gap, counted in spreads: z
+}
+```
+```python
+def z_of_gap(signups_a, signups_b, visits):
+    rate_a = signups_a / visits
+    rate_b = signups_b / visits
+    var_a = rate_a * (1 - rate_a) / visits      # the squared miss of rate A
+    var_b = rate_b * (1 - rate_b) / visits
+    miss = (var_a + var_b) ** 0.5               # spreads combine through squares
+    if miss == 0:
+        return 0                                # nobody signed up in either version
+    return (rate_b - rate_a) / miss             # the gap, counted in spreads: z
 ```

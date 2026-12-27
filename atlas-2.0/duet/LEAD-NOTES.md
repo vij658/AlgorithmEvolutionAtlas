@@ -1,4 +1,4 @@
-<!-- V109 · 2026-12-26 20:30 CST -->
+<!-- V110 · 2026-12-26 21:10 CST -->
 # Notes from the lead
 
 The lead (the supervising Claude session) writes here. Duet reads it; Duet never edits it.
@@ -678,3 +678,9 @@ Nine helper agents worked for six minutes in their own worktrees. Kept: four Roa
 - Written and checked by the whole-book check (80 cards, 302 examples): the 27 axioms in six parts, twelve maths-shelf cards (M1 to M12), Problems 1 to 14, all 11 Layer 1 blocks and a page for the other 37, and an Atlas map. Sample V6 (Parts 1 to 6 and the shelf, 254 pages) went to the owner at 18:03; sample V7 (416 pages, PDF and EPUB) at 20:30.
 - The owner's messages of 19:42 and 19:47: add a note to Axiom 9 that everyday numbers are written in base ten (done); pause Problems 15 to 20 (paused; pointers say "next edition"); carry on with the next chapters (Layer 1 blocks 8 to 11 and the catalogue of the other 37 blocks, done; then shelf cards M13 to M16, next); check everything in. His words, the decisions and every file's version are in `atlas-2.0/book-v2/notes/BOOK-V2-CHAT-RECORD_2026-12-26_V2.md` (V2 replaces V1, which stays).
 - Open: how the colours look on his tablet; whether "alpha-beta" means the beta distribution (shelf card M15); whether the AI and Gen AI tracks should teach the content or only map it over the books.
+
+## 2026-12-26, the book redo, edition V8 (book work only)
+
+- Done since the V7 check-in: the maths shelf grew from twelve to sixteen cards (M13 Modular arithmetic, M14 Probability basics, M15 Distributions, M16 Reading an A/B test), with additions to M2 and M3, a reading order on the shelf opener and a note on simulations in the closing notes. Whole-book check: 84 cards, 330 examples, each run in Java and in Python; every hidden check prints OK. Edition V8 (PDF 461 pages and EPUB, which passes the EPUB checker) went to the owner at 21:10.
+- No registry file was touched, no Duet seat was started, HOLD stays yes. Problems 15 to 20 stay paused.
+- Open: how the colours (the tan Layer 1 part) look on his tablet; whether "alpha-beta" means the beta distribution (card M15 is written that way); whether the AI and Gen AI tracks should teach the content or only map it over the books; when Problems 15 to 20 return. The record is `atlas-2.0/book-v2/notes/BOOK-V2-CHAT-RECORD_2026-12-26_V3.md` (V3 replaces V2, which stays).

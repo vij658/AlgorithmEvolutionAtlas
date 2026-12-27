@@ -1,4 +1,4 @@
-# V19 · 2026-12-26 20:15 CST
+# V20 · 2026-12-26 20:58 CST
 """Figures for the book, drawn as SVG by small functions. One call: make(name, args) -> (svg text, alt text).
 
 Drawn for a black-and-white e-ink screen: strong outlines, pale fills, words next to every colour.
@@ -1046,7 +1046,8 @@ def hashrow(n='8', *buckets):
         for j, k in enumerate(ks):
             body += A(x + bw / 2, y, x + bw / 2, y + 16, sw=1.8, head=8)
             y += 16
-            body += R(x + 4, y, bw - 8, eh, fill='#fff', sw=2, rx=5) + T(x + bw / 2, y + 25, k, 16, weight='bold')
+            fs = 16 if len(k) <= 3 else max(10.5, 16 - 1.6 * (len(k) - 3))       # a longer key gets a smaller font, so it stays in its box
+            body += R(x + 4, y, bw - 8, eh, fill='#fff', sw=2, rx=5) + T(x + bw / 2, y + 20 + fs / 4 + 1, k, fs, weight='bold')
             y += eh
     alt = 'a hash table with ' + str(n) + ' buckets; ' + '; '.join(f'bucket {i} holds {", ".join(v)}' for i, v in sorted(chains.items()))
     return svg(W, H, body, alt), 'a hash table with chains'
@@ -1578,12 +1579,142 @@ def narrow(secret='73', lo='1', hi='100'):
     return svg(W, H, body, f'guessing {secret} between {lo} and {hi} by always asking about the middle: {len(rows)} guesses'), f'{secret} in {lo} to {hi}'
 
 
+def ring(m='7', start='0', steps='100'):
+    """A ring of m places, like a clock face. Walk `steps` places clockwise from `start`: the walk goes round and round, so only the remainder counts."""
+    m, s, d = int(m), int(start), int(steps)
+    q, r = divmod(d, m)
+    e = (s + d) % m
+    names = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'] if m == 7 else [str(i) for i in range(m)]
+    cx, cy, R0, RN = 250, 174, 110, 24                 # R0: radius of the ring of places; RN: radius of one place
+    W, H = 500, 370
+    ang = lambda k: -math.pi / 2 + 2 * math.pi * k / m                                          # noqa: E731
+    pt = lambda k, rad=R0: (cx + rad * math.cos(ang(k)), cy + rad * math.sin(ang(k)))           # noqa: E731
+    body = C(cx, cy, R0, fill='none', sw=1.6)
+    if r:                                              # the walk that is left over, drawn outside the ring
+        Ra = R0 + 36
+        (x1, y1), (x2, y2) = pt(s, Ra), pt(s + r, Ra)
+        arc = f'M{x1:g} {y1:g} A{Ra} {Ra} 0 {1 if r > m / 2 else 0} 1 {x2:g} {y2:g}'
+        body += P(arc, stroke=INK, sw=15) + P(arc, stroke=SKY, sw=9)
+        th = ang(s + r)
+        tx, ty, nx, ny = -math.sin(th), math.cos(th), math.cos(th), math.sin(th)
+        body += (f'<polygon points="{x2 + tx * 14:g},{y2 + ty * 14:g} {x2 - tx * 3 + nx * 12:g},{y2 - ty * 3 + ny * 12:g} '
+                 f'{x2 - tx * 3 - nx * 12:g},{y2 - ty * 3 - ny * 12:g}" fill="{INK}"/>')
+    for k in range(m):
+        x, y = pt(k)
+        body += C(x, y, RN, fill=GOLD if k == s else (MINT if k == e else '#fff'), sw=2.2)
+        body += T(x, y + 5, names[k], 14, weight='bold')
+    body += T(cx, cy - 18, f'{s} + {d} = {s + d}', 18, weight='bold')
+    body += T(cx, cy + 5, f'{d} = {q} \u00d7 {m} + {r}', 16)
+    body += T(cx, cy + 28, f'lands on {names[e]}', 17, weight='bold')
+    turns = f'{q} full turn' + ('' if q == 1 else 's')
+    body += T(W / 2, H - 38, f'{turns}, then {r} more place' + ('' if r == 1 else 's') + f': only the {r} matters', 14.5, weight='bold')
+    body += T(W / 2, H - 16, 'gold: start  \u00b7  green: landing place  \u00b7  blue: the part left over', 12.5, fill='#333')
+    return svg(W, H, body, f'a ring of {m} places: walk {d} places clockwise from place {s} and land on place {e}, because {d} = {q} x {m} + {r}'), \
+        f'{d} places round a ring of {m}'
+
+
+def bell(mean='0', sd='1'):
+    """The bell curve with the bands one, two and three spreads either side of the middle."""
+    W, H = 640, 352
+    x0, y0, u, top = 320, 212, 84, 150                       # u: pixels for one spread; top: height of the peak
+
+    def f(t):                                                # the curve, drawn as a height in pixels
+        return top * math.exp(-t * t / 2)
+
+    def band(a, b, fill):
+        n = 60
+        xs = [a + (b - a) * i / n for i in range(n + 1)]
+        pts = [(x0 + t * u, y0 - f(t)) for t in xs]
+        d = f'M{x0 + a * u:g} {y0:g} ' + ' '.join(f'L{x:.1f} {y:.1f}' for x, y in pts) + f' L{x0 + b * u:g} {y0:g} Z'
+        return P(d, fill=fill, stroke='none')
+    body = band(-3, 3, GOLD) + band(-2, 2, MINT) + band(-1, 1, SKY)
+    curve = ' '.join(('M' if i == 0 else 'L') + f'{x0 + (-3.6 + 7.2 * i / 120) * u:.1f} {y0 - f(-3.6 + 7.2 * i / 120):.1f}' for i in range(121))
+    body += P(curve, stroke=INK, sw=2.6)
+    body += L(x0 - 3.7 * u, y0, x0 + 3.7 * u, y0, sw=2)
+    for k in range(-3, 4):
+        body += L(x0 + k * u, y0, x0 + k * u, y0 + 7, sw=1.8)
+        label = 'middle' if k == 0 else (f'{k:+d}'.replace('-', '\u2212') + '\u03c3')
+        body += T(x0 + k * u, y0 + 25, label, 14, weight='bold' if k == 0 else 'normal')
+    for k, pct, yy in ((1, '68.3%', 262), (2, '95.4%', 290), (3, '99.7%', 318)):
+        body += L(x0 - k * u, yy - 9, x0 - k * u, yy - 2, sw=1.6) + L(x0 + k * u, yy - 9, x0 + k * u, yy - 2, sw=1.6)
+        body += L(x0 - k * u, yy - 2, x0 + k * u, yy - 2, sw=1.6)
+        body += T(x0, yy + 14, f'within {k} \u03c3 of the middle: {pct}', 14, weight='bold')
+    for i, line in enumerate(('\u03c3 (sigma) is the spread:', 'one typical distance', 'from the middle')):
+        body += T(W - 10, 44 + i * 19, line, 13.5, anchor='end', fill='#333')
+    return svg(W, H, body, 'the bell curve: 68.3 percent of values lie within one spread of the middle, 95.4 percent within two and 99.7 percent within three'), \
+        'the 68-95-99.7 rule'
+
+
+def gapbar(lo1='-0.74', hi1='4.74', lo2='0.63', hi2='3.37', gap='2.0'):
+    """Two 95 percent intervals for the gap between two rates, in points, with the zero line: one crosses it, one does not."""
+    lo1, hi1, lo2, hi2, g = float(lo1), float(hi1), float(lo2), float(hi2), float(gap)
+    W, H = 640, 292
+    left, right = 70, 600
+    lo, hi = -2.0, 6.0
+    X = lambda v: left + (v - lo) / (hi - lo) * (right - left)             # noqa: E731
+    minus = lambda t: t.replace('-', '\u2212')                            # noqa: E731
+    body = ''
+    for v in range(-2, 7):
+        body += L(X(v), 54, X(v), 214, stroke='#e3e3e3', sw=1) + T(X(v), 234, minus(str(v)), 13, fill='#444')
+    body += L(X(0), 46, X(0), 218, sw=2.6, dash='6 4') + T(X(0), 30, 'no difference', 14, weight='bold')
+    rows = ((lo1, hi1, ROSE, '1,000 each: reaches below 0, cannot tell yet'),
+            (lo2, hi2, MINT, '4,000 each: wholly above 0, B is better'))
+    for i, (a, b, fill, caption) in enumerate(rows):
+        y = 112 + i * 78
+        body += T(X(0) + 14, y - 26, caption, 13.5, anchor='start', weight='bold')
+        body += R(X(a), y - 16, X(b) - X(a), 32, fill=fill, sw=2.2, rx=4)
+        body += T(X(a) + 7, y + 5, minus(f'{a:+.2f}'), 13, anchor='start') + T(X(b) - 7, y + 5, minus(f'{b:+.2f}'), 13, anchor='end')
+        body += C(X(g), y, 7, fill=INK)
+    body += T((left + right) / 2, H - 14, 'the gap between the two rates, in percentage points; the dot is the measured gap, +2.00', 12.5, fill='#333')
+    return svg(W, H, body, 'two 95 percent intervals for the gap between two conversion rates: with 1,000 visitors each the interval reaches below zero, with 4,000 each it does not'), \
+        'intervals for an A/B gap'
+
+
+def betacurves(a1='4', b1='8', a2='31', b2='71', a3='301', b3='701'):
+    """Three beta curves for the same click rate seen through more and more data: the belief narrows round the true rate."""
+    sets = [(int(a1), int(b1)), (int(a2), int(b2)), (int(a3), int(b3))]
+    W, H = 640, 316
+    x0, base, u = 40, 262, 800                                # u: pixels for a rate of 1.0 (so 0.7 fills 560 px)
+    xmax = 0.7
+
+    def dens(a, b, x):
+        lg = math.lgamma(a + b) - math.lgamma(a) - math.lgamma(b)
+        return math.exp(lg + (a - 1) * math.log(x) + (b - 1) * math.log(1 - x))
+    top = max(dens(a, b, a / (a + b)) for a, b in sets)       # the tallest peak sets the height scale
+    k = 214 / top
+    body = ''
+    for i in range(0, 8):
+        x = x0 + i / 10 * u
+        body += L(x, base, x, base + 6, sw=1.8) + T(x, base + 24, f'{i / 10:.1f}', 13, fill='#444')
+    body += L(x0, base, x0 + xmax * u + 8, base, sw=2)
+    fills = (ROSE, SKY, MINT)
+    for (a, b), fill in zip(sets, fills):
+        pts = []
+        n = 280
+        for j in range(1, n):
+            x = xmax * j / n
+            d = dens(a, b, x)
+            pts.append((x0 + x * u, base - d * k))
+        path = f'M{pts[0][0]:.1f} {base:g} ' + ' '.join(f'L{px:.1f} {py:.1f}' for px, py in pts) + f' L{pts[-1][0]:.1f} {base:g} Z'
+        body += P(path, fill=fill, stroke=INK, sw=2)
+    body += L(x0 + 0.3 * u, base, x0 + 0.3 * u, 40, sw=2, dash='6 4')
+    body += T(x0 + 0.3 * u, 30, 'the real rate: 0.3', 13.5, weight='bold')
+    for i, ((a, b), fill) in enumerate(zip(sets, fills)):
+        n_all = a + b - 2
+        yy = 72 + i * 26
+        body += R(66, yy - 14, 22, 18, fill=fill, sw=1.8, rx=3)
+        body += T(98, yy, f'{a - 1} clicks in {n_all:,} visits', 13.5, anchor='start')
+    body += T((x0 + x0 + xmax * u) / 2, H - 8, 'the click rate we believe in (the more data, the narrower the belief)', 13, fill='#333')
+    return svg(W, H, body, 'three beta curves for the same click rate of 0.3: with 10 visits the belief is wide, with 100 it is narrower, with 1,000 it is narrow'), \
+        'a belief that narrows with data'
+
+
 REG = {'groups': groups, 'bits': bits, 'numberline': numberline, 'boxrow': boxrow, 'area': area, 'divide': divide, 'places': places, 'pow2': pow2, 'wheel': wheel, 'squares': squares, 'sticks': sticks, 'cycle3': cycle3, 'branch': branch, 'boundary': boundary, 'relu3': relu3,
        'circuits': circuits, 'gates': gates, 'halfadder': halfadder, 'bitop': bitop, 'shift': shift,
        'growth': growth, 'venn': venn, 'vec': vec, 'rotate': rotate, 'graph': graph, 'fitline': fitline,
        'varbox': varbox, 'loopflow': loopflow, 'scan': scan, 'callstack': callstack, 'alias': alias, 'chain': chain, 'room': room, 'qs': qs, 'hashrow': hashrow,
        'pigeons': pigeons, 'fenceposts': fenceposts, 'dominoes': dominoes, 'lsquare': lsquare, 'euclid': euclid,
-       'funcbox': funcbox, 'rulers': rulers, 'meet': meet, 'hours': hours, 'venn2': venn2, 'slots': slots, 'nearest10': nearest10, 'fives': fives, 'lettercols': lettercols, 'carry': carry, 'journey': journey, 'narrow': narrow}
+       'funcbox': funcbox, 'rulers': rulers, 'meet': meet, 'hours': hours, 'venn2': venn2, 'slots': slots, 'nearest10': nearest10, 'fives': fives, 'lettercols': lettercols, 'carry': carry, 'journey': journey, 'narrow': narrow, 'ring': ring, 'bell': bell, 'gapbar': gapbar, 'betacurves': betacurves}
 
 
 def make(name, args):

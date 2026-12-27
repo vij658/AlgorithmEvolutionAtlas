@@ -1,9 +1,16 @@
-<!-- V5 · 2026-12-26 20:26 CST -->
+<!-- V8 · 2026-12-26 21:06 CST -->
 @@part mathshelf "The maths shelf" yellow
 
 The axioms are the rules everything else stands on. Beside them sits a small shelf of *maths tools* that programmers pick up again and again. Code is a way of doing maths with a machine: the maths gives the base, and the machine gives the speed.
 
-None of these tools is hard, and you do not have to master them now. Every card here is short. It says what the tool is in plain words, writes the same idea in symbols, runs it in Java and in Python, and ends with a box that says where it comes back later in the Atlas. Some tools are already inside an axiom: binary, hexadecimal, decimals, true and false, remainders and counting steps. A table at the end of the shelf says where each one lives.
+None of these tools is hard, and you do not have to master them now. Each card says what the tool is in plain words, writes the same idea in symbols, runs it in Java and in Python, and says where it comes back later. A table at the end of the shelf says where each tool lives.
+
+**A good order to read them in.** The cards are numbered by when they were written, but they lean on each other. Keep the order within a path; the paths can be read in any order.
+
+- *Counting and cost:* M1, M2, M3, M4. A logarithm undoes a power.
+- *Chance and data:* M6, M7, M14, M15, M16. M3 and M13 help with M14.
+- *Bits and structure:* M5, M13, M8, M11.
+- *Models:* M9, M10, M12. A fit uses vectors, matrices, the mean and logs.
 
 @@shelf 1 exponents "Exponents" "Multiply a number by itself again and again."
 
@@ -111,6 +118,42 @@ print("halvings:", halvings)
 
 A million million is only 40 halvings away from 1. **Logarithms grow very slowly**, while powers grow very fast: 2<sup>10</sup> is 1,024 but log<sub>2</sub> 1,024 is only 10. This is why a search that throws away half the pile at every look can find one item among a million million in about 40 looks.
 
+**How many halvings for a big pile?** Count them for a thousand, a million, a thousand million and a million million items. The program also writes each size in base two (Axiom 9) and counts the digits.
+
+::: newjava
+`long[] sizes = {...}` is a row of `long` numbers (Axiom 23). `Long.toBinaryString(n)` is `Integer.toBinaryString(n)` for a `long`, and `.length()` counts the characters of the text. Python: `format(n, "b")` and `len(text)`.
+:::
+
+```java ex=log3
+long[] sizes = {1000L, 1000000L, 1000000000L, 1000000000000L};
+for (long size : sizes) {
+    long n = size;
+    int halvings = 0;
+    while (n > 1) {
+        n = n / 2;                           // halve it
+        halvings = halvings + 1;
+    }
+    int digits = Long.toBinaryString(size).length();     // its length in base two
+    String line = size + " items: " + halvings + " halvings";
+    System.out.println(line + ", " + digits + " binary digits");
+}
+```
+```python ex=log3
+for size in [1000, 1000000, 1000000000, 1000000000000]:
+    n = size
+    halvings = 0
+    while n > 1:
+        n = n // 2                           # halve it
+        halvings = halvings + 1
+    digits = len(format(size, "b"))          # its length in base two
+    line = str(size) + " items: " + str(halvings) + " halvings"
+    print(line + ", " + str(digits) + " binary digits")
+```
+
+Each pile needs **one halving fewer than it has binary digits**. The reason is in Axiom 9: halving a whole number in base two just drops its last digit, so a number with 20 digits needs 19 halvings to shrink to the single digit 1. That is why people say "a million items, about 20 steps": 2<sup>20</sup> = 1,048,576 is the first power of two above a million, and a search that looks at one item and throws away half of the rest needs at most 20 looks (Layer 1, guess and refine, does it for real).
+
+In symbols: the number of binary digits of n is the whole part of log<sub>2</sub> n, plus 1. For n = 1,000,000, log<sub>2</sub> n is 19.93, the whole part is 19, and there are 20 digits.
+
 Both languages also have a logarithm function, but it works with decimals, and decimals are not always exact (Axiom 11). It gives the *natural* logarithm (base e ≈ 2.718), so to get another base use the change-of-base rule.
 
 In symbols: log<sub>b</sub> x = ln x ÷ ln b.
@@ -134,6 +177,8 @@ print(math.log(1000) / math.log(10))         # log base 10 of 1000
 **A logarithm by decimals can miss by a hair.** The second answer should be exactly 3, but it prints just below 3. For whole numbers, count halvings as above. Java also has `31 - Integer.numberOfLeadingZeros(n)`, and Python has `n.bit_length() - 1`, which give the exact whole number part of log<sub>2</sub> n.
 :::
 
+**The mirror image is the cliff.** A power makes a small number huge, and a logarithm makes a huge number small: a million million costs 40 halvings. Go the other way and the work explodes. In Axiom 27, a function that calls itself twice for every step of a Fibonacci number needs 242,785 calls to find the 25th number, where a loop needs 25 rounds, and it would need about 40 billion calls for the 50th. Logarithms and the doubling cliff are the same curve, seen from its two ends.
+
 ::: later
 Logarithms are the reason binary search is fast (Layer 1: guess and refine, Problem 20) and why fast powers need only about log n steps (Problem 19). The same idea sizes a balanced tree (a tree holding a million items is about 20 levels deep) and answers system-design questions such as how many splits it takes to get from a million users down to one. Axiom 27 counts steps this way.
 :::
@@ -148,6 +193,21 @@ for (int n = 1; n <= 10000; n++) {
     ok = ok && halvings == 31 - Integer.numberOfLeadingZeros(n);
 }
 ok = ok && Math.log(1000) / Math.log(10) != 3.0 && Math.log(8) / Math.log(2) == 3.0;
+long[] piles = {1000L, 1000000L, 1000000000L, 1000000000000L};
+int[] expectHalvings = {9, 19, 29, 39};
+for (int p = 0; p < piles.length; p++) {
+    long m = piles[p];
+    int count = 0;
+    while (m > 1) {
+        m = m / 2;
+        count++;
+    }
+    int digits = Long.toBinaryString(piles[p]).length();
+    ok = ok && count == expectHalvings[p] && digits == count + 1;
+    ok = ok && digits == 64 - Long.numberOfLeadingZeros(piles[p]);
+}
+ok = ok && String.format("%.2f", Math.log(1000000) / Math.log(2)).equals("19.93");
+ok = ok && (1 << 19) < 1000000 && 1000000 < (1 << 20) && (1 << 20) == 1048576;
 System.out.println(ok ? "OK" : "WRONG");
 ```
 ```python ex=logcheck hidden
@@ -161,6 +221,14 @@ for n in range(1, 10001):
         halvings += 1
     ok = ok and halvings == n.bit_length() - 1
 ok = ok and math.log(1000) / math.log(10) != 3.0 and math.log(8) / math.log(2) == 3.0
+for pile, expect in ((1000, 9), (10**6, 19), (10**9, 29), (10**12, 39)):
+    m, count = pile, 0
+    while m > 1:
+        m //= 2
+        count += 1
+    digits = len(format(pile, "b"))
+    ok = ok and count == expect and digits == count + 1 == pile.bit_length()
+ok = ok and f"{math.log(10**6) / math.log(2):.2f}" == "19.93" and 2**19 < 10**6 < 2**20 == 1048576
 print("OK" if ok else "WRONG")
 ```
 
@@ -190,6 +258,47 @@ for n in range(1, 22):
 ```
 
 20! still fits. 21! does not, and Java quietly wraps to a negative number. Python's whole numbers simply grow.
+
+**When every place has the same choices.** A password has 8 places, and each place can hold any of 62 characters: 26 small letters, 26 capitals and 10 digits. There are 62 choices for the first place, and *for each of those* 62 for the second, and so on: the choices multiply, as in Axiom 4. The difference from queueing is that a character may be used again, so the number of choices does not shrink.
+
+In symbols: with c choices for each of k places, the number of ways is c × c × … × c (k factors) = c<sup>k</sup>. A queue of n people is the same kind of product with shrinking choices: n × (n − 1) × … × 1 = n!.
+
+The program counts the passwords of 4, 6, 8 and 10 places, and how long a machine that tries a billion passwords a second would need for the two longest.
+
+```java ex=fac3
+static long passwords(int places) {          // 62 choices for each of the places
+    long ways = 1;
+    for (int i = 0; i < places; i++) {
+        ways = ways * 62;                    // one more place: 62 times as many
+    }
+    return ways;
+}
+
+public static void main(String[] args) {
+    for (int places = 4; places <= 10; places = places + 2) {
+        System.out.println(places + " places: " + passwords(places));
+    }
+    long perSecond = 1000000000L;            // a billion guesses each second
+    System.out.println("8 places take " + passwords(8) / perSecond + " seconds");
+    System.out.println("10 places take " + passwords(10) / perSecond + " seconds");
+}
+```
+```python ex=fac3
+def passwords(places):                       # 62 choices for each of the places
+    ways = 1
+    for i in range(places):
+        ways = ways * 62                     # one more place: 62 times as many
+    return ways
+
+
+for places in range(4, 11, 2):
+    print(places, "places:", passwords(places))
+per_second = 1000000000                      # a billion guesses each second
+print("8 places take", passwords(8) // per_second, "seconds")
+print("10 places take", passwords(10) // per_second, "seconds")
+```
+
+218,340 seconds is about 2.5 days. 839,299,365 seconds is about 27 years. **Every extra place multiplies the work by 62**, so two more places cost 62 × 62 = 3,844 times as much. The count for 10 places also shows a limit of the box (Axiom 10): 62<sup>10</sup> still fits in a Java `long`, but 62<sup>11</sup> is about 5.2 × 10<sup>19</sup> and does not, while Python's whole numbers simply grow. (Real systems also slow the guessing down, and M7 turns the count into bits of surprise.)
 
 **Choosing, when the order does not matter.** To pick 2 people out of 5 for a team, the order of picking does not matter: Ann-then-Bob is the same team as Bob-then-Ann. Line all 5 up in 5! ways, then divide out the orders that make no difference: the 2! orders of the chosen pair and the 3! orders of the rest.
 
@@ -266,8 +375,77 @@ for i in range(3, 11):
 print(line)
 ```
 
+**The same last-move trick counts routes on a grid.** A robot stands in the top-left square of a grid and may only step right or down. How many different routes lead to the bottom-right square? Look at the last step. It came either from the square above or from the square to the left, and those two groups of routes never overlap, so you add them, as with the stairs. A grid with a single row or a single column has just one route.
+
+In symbols: routes(r, c) = routes(r − 1, c) + routes(r, c − 1), with routes(1, c) = routes(r, 1) = 1. Another way to count: every route has r − 1 steps down and c − 1 steps right, r + c − 2 steps in all. A route is settled once you choose *which* of those steps go down, so routes(r, c) = (r + c − 2)! ÷ ((r − 1)! × (c − 1)!), the choosing formula above.
+
+The first part of the program is a function that calls itself (Axiom 26: each call trusts that the smaller grids are already answered). It also counts its own calls. The second part is the formula, with the same `factorial` recipe as in the example above.
+
+```java ex=fac4
+static long calls = 0;                       // how many times paths has been called
+
+static long paths(int rows, int cols) {      // routes, top-left to bottom-right
+    calls = calls + 1;
+    if (rows == 1 || cols == 1) {
+        return 1;                            // one row or one column: a single route
+    }
+    return paths(rows - 1, cols) + paths(rows, cols - 1);   // last step: down or right
+}
+
+static long factorial(int n) {               // the same recipe as in the example above
+    long product = 1;
+    for (int i = 2; i <= n; i++) {
+        product = product * i;
+    }
+    return product;
+}
+
+public static void main(String[] args) {
+    int[][] grids = {{3, 3}, {3, 7}, {10, 10}};
+    for (int[] g : grids) {
+        calls = 0;
+        long counted = paths(g[0], g[1]);
+        int steps = g[0] + g[1] - 2;         // every route takes this many steps
+        int downs = g[0] - 1;                // and this many of them go down
+        long formula = factorial(steps) / (factorial(downs) * factorial(steps - downs));
+        String line = g[0] + " by " + g[1] + " grid: " + counted + " routes";
+        System.out.println(line + ", " + calls + " calls, formula says " + formula);
+    }
+}
+```
+```python ex=fac4
+calls = 0                                    # how many times paths has been called
+
+
+def paths(rows, cols):                       # routes, top-left to bottom-right
+    global calls
+    calls = calls + 1
+    if rows == 1 or cols == 1:
+        return 1                             # one row or one column: a single route
+    return paths(rows - 1, cols) + paths(rows, cols - 1)    # last step: down or right
+
+
+def factorial(n):                            # the same recipe as in the example above
+    product = 1
+    for i in range(2, n + 1):
+        product = product * i
+    return product
+
+
+for rows, cols in [(3, 3), (3, 7), (10, 10)]:
+    calls = 0
+    counted = paths(rows, cols)
+    steps = rows + cols - 2                  # every route takes this many steps
+    downs = rows - 1                         # and this many of them go down
+    formula = factorial(steps) // (factorial(downs) * factorial(steps - downs))
+    line = f"{rows} by {cols} grid: {counted} routes"
+    print(line + f", {calls} calls, formula says {formula}")
+```
+
+The two ways of counting agree. Now look at the number of calls: it is always **twice the routes, minus one** (11 = 2 × 6 − 1, 55 = 2 × 28 − 1 and 97,239 = 2 × 48,620 − 1). Every call either answers at once (one route) or splits into two smaller calls, so the recursion meets the routes one at a time and can never be faster than the answer is large. The formula needs a few multiplications. A grid of 18 by 18 has 2,333,606,220 routes, so walking through them would take about 4.7 billion calls (Axiom 27 counts the cost), while the formula still answers at once, in Python or in a Java box wider than `long`.
+
 ::: later
-Counting orders and choices is how you size a search before running it: 20 people have more than two million million million orderings, so a program that tries them all is hopeless (M4). Problem 11 counts the zeros at the end of n!. A stair-climbing question is the Fibonacci rule in disguise, and computing Fibonacci naively, by calling itself twice for every number, does a doubling amount of work (M4) until answers are remembered instead of recomputed. Later layers meet counting in permutation, subset and "how many ways" problems, and in system design when you count how many combinations a design must handle.
+Counting orders and choices is how you size a search before running it: 20 people have more than two million million million orderings, so a program that tries them all is hopeless (M4). Problem 11 counts the zeros at the end of n!. A stair-climbing question is the Fibonacci rule in disguise, and computing Fibonacci naively, by calling itself twice for every number, does a doubling amount of work (Axiom 27 counts the calls) until answers are remembered instead of recomputed. The password count of this card is the reason keys and tokens are long (M7), and the grid routes are the first step towards the path-counting problems of later layers. Later layers meet counting in permutation, subset and "how many ways" problems, and in system design when you count how many combinations a design must handle.
 :::
 
 ```java ex=faccheck hidden
@@ -305,6 +483,89 @@ ok = ok and math.factorial(0) == 1 and len(list(itertools.permutations("ABC"))) 
 ok = ok and sorted("".join(p) for p in itertools.permutations("ABC")) == ["ABC", "ACB", "BAC", "BCA", "CAB", "CBA"]
 ok = ok and math.comb(5, 2) == 10 == len(list(itertools.combinations(range(1, 6), 2)))
 ok = ok and math.factorial(5) // (math.factorial(2) * math.factorial(3)) == 10
+print("OK" if ok else "WRONG")
+```
+
+```java ex=gridcheck hidden
+import java.math.BigInteger;
+
+static long calls = 0;
+
+static long paths(int rows, int cols) {
+    calls++;
+    if (rows == 1 || cols == 1) {
+        return 1;
+    }
+    return paths(rows - 1, cols) + paths(rows, cols - 1);
+}
+
+static long choose(int n, int k) {           // a different route: Pascal's table of sums
+    long[][] table = new long[n + 1][n + 1];
+    for (int i = 0; i <= n; i++) {
+        table[i][0] = 1;
+        for (int j = 1; j <= i; j++) {
+            table[i][j] = table[i - 1][j - 1] + table[i - 1][j];
+        }
+    }
+    return table[n][k];
+}
+
+public static void main(String[] args) {
+    boolean ok = true;
+    for (int r = 1; r <= 12; r++) {
+        for (int c = 1; c <= 12; c++) {
+            calls = 0;
+            long counted = paths(r, c);
+            ok = ok && counted == choose(r + c - 2, r - 1) && calls == 2 * counted - 1;
+        }
+    }
+    ok = ok && choose(34, 17) == 2333606220L && 2 * choose(34, 17) - 1 == 4667212439L;
+    long ways = 1;
+    for (int i = 0; i < 10; i++) {
+        ways = ways * 62;
+    }
+    ok = ok && ways == 839299365868340224L && ways / 1000000000L == 839299365L;
+    ok = ok && 218340105584896L / 1000000000L == 218340L;
+    ok = ok && 218340 / 86400.0 > 2.5 && 218340 / 86400.0 < 2.6;
+    ok = ok && String.format("%.0f", 839299365 / 31557600.0).equals("27");
+    BigInteger limit = BigInteger.valueOf(Long.MAX_VALUE);
+    ok = ok && BigInteger.valueOf(62).pow(10).compareTo(limit) < 0;
+    ok = ok && BigInteger.valueOf(62).pow(11).compareTo(limit) > 0;
+    boolean overflow = false;
+    try {
+        Math.multiplyExact(ways, 62L);
+    } catch (ArithmeticException e) {
+        overflow = true;
+    }
+    ok = ok && overflow && 26 + 26 + 10 == 62 && 62 * 62 == 3844;
+    System.out.println(ok ? "OK" : "WRONG");
+}
+```
+```python ex=gridcheck hidden
+import math
+
+calls = 0
+
+
+def paths(rows, cols):
+    global calls
+    calls += 1
+    if rows == 1 or cols == 1:
+        return 1
+    return paths(rows - 1, cols) + paths(rows, cols - 1)
+
+
+ok = True
+for r in range(1, 13):
+    for c in range(1, 13):
+        calls = 0
+        counted = paths(r, c)
+        ok = ok and counted == math.comb(r + c - 2, r - 1) and calls == 2 * counted - 1
+ok = ok and math.comb(34, 17) == 2333606220 and 2 * math.comb(34, 17) - 1 == 4667212439
+ok = ok and 62 ** 10 == 839299365868340224 and 62 ** 10 // 10 ** 9 == 839299365
+ok = ok and 62 ** 8 // 10 ** 9 == 218340 and 2.5 < 218340 / 86400 < 2.6
+ok = ok and f"{839299365 / 31557600:.0f}" == "27" and 62 ** 10 < 2 ** 63 <= 62 ** 11
+ok = ok and 26 + 26 + 10 == 62 and 62 * 62 == 3844
 print("OK" if ok else "WRONG")
 ```
 
@@ -1708,6 +1969,1539 @@ ok = ok and f"{sig(2):.2f}" == "0.88"
 print("OK" if ok else "WRONG")
 ```
 
+@@shelf 13 modular "Modular arithmetic" "Numbers on a ring: count round and round, and keep only where you land."
+
+**What it is.** On a clock, 9 o'clock plus 5 hours is 2 o'clock, not 14. The count wraps round when it passes 12. The seven days of the week do the same thing: 100 days after a Monday, the week has gone round 14 times and 2 days are left over, so it is a Wednesday. **Modular arithmetic** is ordinary arithmetic with one change: after each calculation you keep only the remainder when you divide by a fixed number, the **modulus**. The wrap-round is the remainder of Axiom 7.
+
+@@fig ring 7 0 100 | 100 days after a Monday. The walk goes round the ring of seven days 14 full times, and only the 2 places left over decide where it lands.
+
+In symbols: a mod m is the remainder when a is divided by m, so it is always one of 0, 1, …, m − 1. Here 100 mod 7 = 2, because 100 = 14 × 7 + 2. Two numbers that leave the same remainder sit on the same place of the ring. They are called *congruent* modulo m, and it is written a ≡ b (mod m). So 2 ≡ 9 ≡ 16 ≡ 23 ≡ 100 (mod 7).
+
+One line of code answers "which day is it n days from now?" for any n.
+
+```java ex=mod1
+String[] names = {"Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"};
+int[] later = {0, 1, 6, 7, 8, 100, 1000};
+for (int i = 0; i < later.length; i++) {
+    System.out.println(later[i] + " days after Monday: " + names[later[i] % 7]);
+}
+```
+```python ex=mod1
+names = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+for later in [0, 1, 6, 7, 8, 100, 1000]:
+    print(later, "days after Monday:", names[later % 7])
+```
+
+The remainder is the number of the box to look in (Axiom 23). After 7 days the week has come round to Monday again, so 7 days is the same as no days at all.
+
+**The rule that makes it useful: wrap early or wrap late, you land in the same place.** Add up a long list of numbers on the clock, and it makes no difference whether you wrap after every addition or only once at the end. The same is true of multiplying.
+
+In symbols: (a + b) mod m = ((a mod m) + (b mod m)) mod m, and (a × b) mod m = ((a mod m) × (b mod m)) mod m.
+
+The reason is the distributive law (Axiom 5). Write a = q<sub>1</sub> × m + r<sub>1</sub> and b = q<sub>2</sub> × m + r<sub>2</sub>, where r<sub>1</sub> and r<sub>2</sub> are the remainders. Then a + b = (q<sub>1</sub> + q<sub>2</sub>) × m + (r<sub>1</sub> + r<sub>2</sub>), and a × b = (q<sub>1</sub> × q<sub>2</sub> × m + q<sub>1</sub> × r<sub>2</sub> + q<sub>2</sub> × r<sub>1</sub>) × m + r<sub>1</sub> × r<sub>2</sub>. In both lines everything in front of the last bracket is a whole number of turns round the ring, and whole turns change nothing.
+
+Base ten shows it plainly. With m = 10 the remainder is the last digit, and with m = 1,000 it is the last three digits (Axiom 8). The last digit of a product depends only on the last digits of the two numbers: 7 × 8 = 56 ends in 6, and so does 17 × 28 = 476. The program below checks the rule with two big numbers.
+
+```java ex=mod2
+long a = 123456789L;
+long b = 987654321L;
+System.out.println("sum, then wrap: " + ((a + b) % 1000));
+System.out.println("wrap, then add: " + (((a % 1000) + (b % 1000)) % 1000));
+System.out.println("product, then wrap: " + ((a * b) % 1000));
+System.out.println("wrap, then multiply: " + (((a % 1000) * (b % 1000)) % 1000));
+```
+```python ex=mod2
+a = 123456789
+b = 987654321
+print("sum, then wrap: " + str((a + b) % 1000))
+print("wrap, then add: " + str(((a % 1000) + (b % 1000)) % 1000))
+print("product, then wrap: " + str((a * b) % 1000))
+print("wrap, then multiply: " + str(((a % 1000) * (b % 1000)) % 1000))
+```
+
+Both orders agree. In the second way of each pair, the program only ever handles numbers below 1,000: 789 + 321 = 1,110, which ends in 110, and 789 × 321 = 253,269, which ends in 269. **This is the point of the whole card: a calculation can be wrapped at every step, so its numbers never grow large.**
+
+**Going round a ring in code.** Five servers are numbered 0 to 4 and form a ring, so the one after server 4 is server 0. The next place is `(i + 1) % n`. The place before needs a little care. Stepping back from 0 gives −1, which is no place at all, so add n first: `(i - 1 + n) % n`. Java's `%` follows the sign of the left-hand number (Axiom 7), so the tempting shortcut `(i - 1) % n` prints −1 for server 0 in Java, while Python prints 4.
+
+```java ex=mod3 diff
+int n = 5;                                   // five servers in a ring: 0, 1, 2, 3, 4
+for (int i = 0; i < n; i++) {
+    int next = (i + 1) % n;                  // one place on, wrapping after 4
+    int previous = (i - 1 + n) % n;          // one place back: add n first
+    int shortcut = (i - 1) % n;              // the tempting version, without + n
+    String line = "server " + i + ": next " + next;
+    line = line + ", previous " + previous;
+    System.out.println(line + ", shortcut " + shortcut);
+}
+```
+```python ex=mod3 diff
+n = 5                                        # five servers in a ring: 0, 1, 2, 3, 4
+for i in range(n):
+    following = (i + 1) % n                  # one place on, wrapping after 4
+    previous = (i - 1 + n) % n               # one place back: add n first
+    shortcut = (i - 1) % n                   # the tempting version, without + n
+    line = "server " + str(i) + ": next " + str(following)
+    line = line + ", previous " + str(previous)
+    print(line + ", shortcut " + str(shortcut))
+```
+
+Only the first line differs. A service that hands out requests to servers in turn (*round-robin*) uses `request % n`, and a queue stored in a fixed row of boxes, where the end wraps round to the start (a *ring buffer*), uses the same two lines.
+
+**Turning text into a bucket.** A hash table (Interlude B) picks a bucket by taking a remainder, so it first needs the item as a number. For text there is a simple recipe. Start at 0. For each character, multiply the running number by 31, add the character's code (Axiom 12), and wrap at 2<sup>32</sup> = 4,294,967,296 so the number stays inside 32 bits. Wrapping at every step is allowed by the rule above, and a 32-bit fixed-width integer (Axiom 10) makes the same wrap by itself. Last, the bucket is the remainder after dividing by the number of buckets.
+
+In symbols: h<sub>0</sub> = 0, h<sub>next</sub> = (31 × h + code) mod 2<sup>32</sup>, and bucket = h mod 8. For "ab": h = 31 × 97 + 98 = 3,105.
+
+```java ex=mod4
+static long hash(String word) {
+    long h = 0;
+    for (int i = 0; i < word.length(); i++) {
+        h = (h * 31 + word.charAt(i)) % 4294967296L;   // times 31, plus the code, wrap
+    }
+    return h;
+}
+
+public static void main(String[] args) {
+    String[] words = {"apple", "banana", "cherry", "date",
+                      "fig", "grape", "kiwi", "lemon"};
+    for (int i = 0; i < words.length; i++) {
+        long h = hash(words[i]);
+        System.out.println(words[i] + " " + h + " bucket " + (h % 8));
+    }
+}
+```
+```python ex=mod4
+def hash_text(word):
+    h = 0
+    for letter in word:
+        h = (h * 31 + ord(letter)) % 4294967296        # times 31, plus the code, wrap
+    return h
+
+
+words = ["apple", "banana", "cherry", "date",
+         "fig", "grape", "kiwi", "lemon"]
+for word in words:
+    h = hash_text(word)
+    print(word, h, "bucket", h % 8)
+```
+
+@@fig hashrow 8 0:kiwi 1:cherry 2:apple 3:grape,lemon 4:fig 5:banana 6:date | The eight words in eight buckets. Grape and lemon both leave remainder 3, so they share bucket 3, while bucket 7 stays empty.
+
+Eight words went into eight buckets, yet two of them share bucket 3 and one bucket is empty. A shared bucket (a *collision*) is normal. With nine words in eight buckets it would be certain, by the pigeonhole principle (Axiom 25).
+
+::: fact src=java-string-hash,cpython-hash
+**Java's own text hash is this sum, with one difference.** `"apple".hashCode()` is 93,029,210, the same number as above. But Java keeps it in a *signed* 32-bit `int` (Axiom 10) instead of wrapping at 2<sup>32</sup>, so the result can be negative: `"banana".hashCode()` is −1,396,355,227, which is 2,898,612,069 − 2<sup>32</sup>. In Java, `-1396355227 % 8` is −3, no bucket at all, while `Math.floorMod(h, 8)` gives 5, the bucket in the table above. Python's own `hash(text)` is mixed with a random number that changes every time Python starts, so this book writes its own function and prints the same numbers on every run.
+:::
+
+**Counting problems that ask for the answer "modulo 1,000,000,007".** Many counting questions have enormous answers. 25! is about 1.55 × 10<sup>25</sup>, far more than a `long` can hold. Those questions often ask only for the remainder after dividing by 1,000,000,007, and the rule lets you wrap after every multiplication, so the numbers never grow.
+
+In symbols: start with f<sub>0</sub> = 1 and compute f<sub>k</sub> = (f<sub>k−1</sub> × k) mod p. Then f<sub>n</sub> is n! mod p, with p = 1,000,000,007.
+
+```java ex=mod5
+long p = 1000000007L;                        // a prime number, just over a billion
+long f = 1;
+for (int n = 1; n <= 25; n++) {
+    f = (f * n) % p;                         // multiply, then wrap at once
+    if (n == 5 || n == 20 || n == 21 || n == 25) {
+        System.out.println(n + "! mod p = " + f);
+    }
+}
+```
+```python ex=mod5
+p = 1000000007                               # a prime number, just over a billion
+f = 1
+for n in range(1, 26):
+    f = (f * n) % p                          # multiply, then wrap at once
+    if n in (5, 20, 21, 25):
+        print(str(n) + "! mod p = " + str(f))
+```
+
+Without the wrap, 21! already overflows a `long` (M3). With it, the running number stays below p, and each product stays below about 25 billion, far under the limit of a `long`.
+
+::: fact
+**Why this particular number.** 1,000,000,007 is a prime, which matters later when you need to divide. It is also just over a billion, so the product of any two remainders is below 1,000,000,006 × 1,000,000,006 = 1,000,000,012,000,000,036, and a `long` holds up to 9,223,372,036,854,775,807 (Axiom 10). A product of two remainders never overflows, so the usual loop is safe in Java. Python never overflows at all, but it follows the same recipe, so that its answers match.
+:::
+
+**Going round the alphabet.** The 26 letters form a ring. Shifting a word by 3 places (a becomes d, and z wraps round to c) is a remainder of 26, and Axiom 12 did it for one letter. To undo a shift of 3 you could go back 3 places, or just keep going forwards: 3 + 23 = 26 is one whole turn, which is no change at all. So *undo a shift of k by shifting by 26 − k*.
+
+In symbols: (x + 3 + 23) mod 26 = (x + 26) mod 26 = x, because 26 ≡ 0 (mod 26).
+
+```java ex=mod6
+static String shift(String text, int places) {
+    String result = "";
+    for (int i = 0; i < text.length(); i++) {
+        int number = text.charAt(i) - 'a';   // a is 0, b is 1, ... z is 25
+        int moved = (number + places) % 26;  // go round the ring of 26 letters
+        result = result + (char) ('a' + moved);
+    }
+    return result;
+}
+
+public static void main(String[] args) {
+    String secret = shift("hello", 3);
+    System.out.println(secret);
+    System.out.println(shift(secret, 23));   // 23 = 26 - 3: the rest of the turn
+    System.out.println(shift("xyz", 3));     // wraps past z
+}
+```
+```python ex=mod6
+def shift(text, places):
+    result = ""
+    for letter in text:
+        number = ord(letter) - ord("a")      # a is 0, b is 1, ... z is 25
+        moved = (number + places) % 26       # go round the ring of 26 letters
+        result = result + chr(ord("a") + moved)
+    return result
+
+
+secret = shift("hello", 3)
+print(secret)
+print(shift(secret, 23))                     # 23 = 26 - 3: the rest of the turn
+print(shift("xyz", 3))                       # wraps past z
+```
+
+This shift code is a toy: there are only 26 possible shifts, so anyone can try them all in a moment. Real encryption also rests on remainders, but of numbers hundreds of digits long, and it is built by specialists and used through tested libraries, never written by hand.
+
+::: later
+Hash tables (Interlude B) pick a bucket with a remainder. In system design the same ring appears in *consistent hashing*: servers and keys share one ring, so a new server moves only a few keys. Round-robin schedulers and ring buffers wrap their index. Problems that ask for the answer "modulo 1,000,000,007" use the wrap-at-every-step rule (the catalogue of Layer 1 lists 112 problems under *modular arithmetic*).
+:::
+
+```java ex=modcheck hidden
+import java.math.BigInteger;
+
+static long hash(String word) {
+    long h = 0;
+    for (int i = 0; i < word.length(); i++) {
+        h = (h * 31 + word.charAt(i)) % 4294967296L;
+    }
+    return h;
+}
+
+static String shift(String text, int places) {
+    String result = "";
+    for (int i = 0; i < text.length(); i++) {
+        result = result + (char) ('a' + (text.charAt(i) - 'a' + places) % 26);
+    }
+    return result;
+}
+
+public static void main(String[] args) {
+    boolean ok = true;
+    int day = 0;
+    for (int n = 0; n <= 3000; n++) {
+        ok = ok && day == n % 7;
+        day = (day + 1) % 7;
+    }
+    for (long a = 0; a < 300; a += 7) {
+        for (long b = 0; b < 300; b += 11) {
+            for (long m = 1; m <= 40; m++) {
+                ok = ok && (a + b) % m == ((a % m) + (b % m)) % m;
+                ok = ok && (a * b) % m == ((a % m) * (b % m)) % m;
+            }
+        }
+    }
+    ok = ok && (123456789L + 987654321L) % 1000 == 110 && 789 + 321 == 1110;
+    ok = ok && (123456789L * 987654321L) % 1000 == 269 && 789 * 321 == 253269;
+    ok = ok && 100 == 14 * 7 + 2 && 100 % 7 == 2 && 1000 % 7 == 6 && 17 * 28 == 476 && 7 * 8 == 56;
+    ok = ok && hash("ab") == 3105;
+    String[] words = {"apple", "banana", "cherry", "date", "fig", "grape", "kiwi", "lemon"};
+    long[] expect = {2, 5, 1, 6, 4, 3, 0, 3};
+    for (int i = 0; i < words.length; i++) {
+        ok = ok && hash(words[i]) == (words[i].hashCode() & 0xFFFFFFFFL);
+        ok = ok && hash(words[i]) % 8 == expect[i];
+        ok = ok && Math.floorMod(words[i].hashCode(), 8) == expect[i];
+    }
+    ok = ok && "apple".hashCode() == 93029210 && hash("apple") == 93029210L;
+    ok = ok && "banana".hashCode() == -1396355227 && hash("banana") == 2898612069L;
+    ok = ok && 2898612069L - 4294967296L == -1396355227L;
+    ok = ok && "banana".hashCode() % 8 == -3 && Math.floorMod("banana".hashCode(), 8) == 5;
+    BigInteger p = BigInteger.valueOf(1000000007L);
+    BigInteger exact = BigInteger.ONE;
+    long f = 1;
+    long plain = 1;
+    for (int n = 1; n <= 300; n++) {
+        exact = exact.multiply(BigInteger.valueOf(n));
+        f = (f * n) % 1000000007L;
+        ok = ok && exact.mod(p).longValue() == f;
+        if (n <= 20) {
+            plain = plain * n;
+            ok = ok && plain > 0;
+        }
+    }
+    ok = ok && p.isProbablePrime(60);
+    long big = 1000000006L;
+    ok = ok && Math.multiplyExact(big, big) == 1000000012000000036L;
+    ok = ok && 1000000012000000036L < Long.MAX_VALUE;
+    long wrapped = 1;
+    for (int n = 1; n <= 21; n++) {
+        wrapped = wrapped * n;
+    }
+    ok = ok && wrapped < 0;
+    ok = ok && new BigInteger("15511210043330985984000000").equals(exactFactorial(25));
+    String[] samples = {"hello", "xyz", "abc", "zebra", "modular"};
+    for (int k = 0; k < 26; k++) {
+        for (int i = 0; i < samples.length; i++) {
+            ok = ok && shift(shift(samples[i], k), 26 - k).equals(samples[i]);
+        }
+    }
+    ok = ok && shift("hello", 3).equals("khoor") && shift("khoor", 23).equals("hello") && shift("xyz", 3).equals("abc");
+    for (int i = 0; i < 5; i++) {
+        ok = ok && (i - 1 + 5) % 5 == Math.floorMod(i - 1, 5) && (i + 1) % 5 == Math.floorMod(i + 1, 5);
+    }
+    ok = ok && (0 - 1) % 5 == -1;
+    System.out.println(ok ? "OK" : "WRONG");
+}
+
+static BigInteger exactFactorial(int n) {
+    BigInteger f = BigInteger.ONE;
+    for (int i = 2; i <= n; i++) {
+        f = f.multiply(BigInteger.valueOf(i));
+    }
+    return f;
+}
+```
+```python ex=modcheck hidden
+import math
+
+
+def hash_text(word):
+    h = 0
+    for letter in word:
+        h = (h * 31 + ord(letter)) % 4294967296
+    return h
+
+
+def shift(text, places):
+    return "".join(chr(ord("a") + (ord(c) - ord("a") + places) % 26) for c in text)
+
+
+ok = True
+day = 0
+for n in range(3001):
+    ok = ok and day == n % 7
+    day = (day + 1) % 7
+for a in range(0, 300, 7):
+    for b in range(0, 300, 11):
+        for m in range(1, 41):
+            ok = ok and (a + b) % m == ((a % m) + (b % m)) % m
+            ok = ok and (a * b) % m == ((a % m) * (b % m)) % m
+ok = ok and (123456789 + 987654321) % 1000 == 110 and 789 + 321 == 1110
+ok = ok and (123456789 * 987654321) % 1000 == 269 and 789 * 321 == 253269
+ok = ok and 100 == 14 * 7 + 2 and 100 % 7 == 2 and 1000 % 7 == 6 and 17 * 28 == 476 and 7 * 8 == 56
+ok = ok and hash_text("ab") == 3105
+words = ["apple", "banana", "cherry", "date", "fig", "grape", "kiwi", "lemon"]
+expect = [2, 5, 1, 6, 4, 3, 0, 3]
+for i, word in enumerate(words):
+    ok = ok and hash_text(word) % 8 == expect[i]
+ok = ok and hash_text("apple") == 93029210 and hash_text("banana") == 2898612069
+ok = ok and 2898612069 - 4294967296 == -1396355227
+p = 1000000007
+f = 1
+for n in range(1, 301):
+    f = (f * n) % p
+    ok = ok and math.factorial(n) % p == f
+ok = ok and all(p % d != 0 for d in range(2, 31700)) and 31700 ** 2 > p
+ok = ok and 1000000006 * 1000000006 == 1000000012000000036 < 2 ** 63 - 1
+ok = ok and math.factorial(25) == 15511210043330985984000000
+ok = ok and math.factorial(21) > 2 ** 63 - 1 >= math.factorial(20)
+for k in range(26):
+    for sample in ["hello", "xyz", "abc", "zebra", "modular"]:
+        ok = ok and shift(shift(sample, k), 26 - k) == sample
+ok = ok and shift("hello", 3) == "khoor" and shift("khoor", 23) == "hello" and shift("xyz", 3) == "abc"
+for i in range(5):
+    ok = ok and (i - 1 + 5) % 5 == (i - 1) % 5
+ok = ok and (0 - 1) % 5 == 4
+print("OK" if ok else "WRONG")
+```
+
+@@shelf 14 probability "Probability basics" "How likely is it? Count the ways it can happen, and divide."
+
+**What it is.** A *probability* is a number from 0 to 1 that says how likely something is. 0 means it cannot happen, 1 means it is certain, and 0.5 is the chance that a fair coin lands heads. When every outcome is equally likely, there is a simple recipe: **count the ways it can happen, count all the ways, and divide.** One face of a die in six is a six, so the chance of a six is 1 ÷ 6, about 0.167, or 16.7%.
+
+In symbols: P(event) = (the number of outcomes where it happens) ÷ (the number of outcomes), and 0 ≤ P ≤ 1. For a die, P(six) = 1/6.
+
+The counting is the counting of M3. Two dice give 6 × 6 = 36 equally likely pairs (Axiom 4): 6 choices for the first die, and 6 for the second whatever the first one showed. How likely is a total of 7? The pairs that make 7 are 1+6, 2+5, 3+4, 4+3, 5+2 and 6+1, six of them. The program below counts every total at once, by running through all 36 pairs.
+
+```java ex=prb1
+int[] ways = new int[13];                    // ways[s]: how many pairs add up to s
+for (int first = 1; first <= 6; first++) {
+    for (int second = 1; second <= 6; second++) {
+        ways[first + second] = ways[first + second] + 1;
+    }
+}
+System.out.println("total  pairs  chance");
+for (int total = 2; total <= 12; total++) {
+    double chance = ways[total] / 36.0;
+    System.out.println(String.format("%5d %6d  %.4f", total, ways[total], chance));
+}
+```
+```python ex=prb1
+ways = [0] * 13                              # ways[s]: how many pairs add up to s
+for first in range(1, 7):
+    for second in range(1, 7):
+        ways[first + second] = ways[first + second] + 1
+print("total  pairs  chance")
+for total in range(2, 13):
+    chance = ways[total] / 36
+    print(f"{total:5d} {ways[total]:6d}  {chance:.4f}")
+```
+
+Seven has the most pairs, so it is the most likely total: P(7) = 6/36 = 1/6. A total of 2 or 12 can happen in only one way each. Nothing here is random: counting gives the *exact* chance.
+
+**Trying it many times gives an estimate.** The other way to find a chance is to try the thing again and again, and count how often it happened. That is a *simulation*. It needs random numbers, and M7 explained that a computer makes them with a rule. The rule below is the one inside Java's `Random`: multiply the box by a big number, add 11, and keep the low 48 bits. The top 32 bits of the box, divided by 2<sup>32</sup>, make a decimal from 0 up to (but not including) 1, and every decimal in that range is equally likely. A die roll is that decimal times 6, with the decimals cut off, plus 1.
+
+In symbols: state<sub>next</sub> = (25,214,903,917 × state + 11) mod 2<sup>48</sup>, and fraction = (the top 32 bits of state) ÷ 2<sup>32</sup>. Roll = 1 + (6 × fraction, with its decimals cut off).
+
+::: newjava
+`static long state = 12345;` written outside every method is one box shared by the whole program: each method can read it and change it. The `L` after a number (`25214903917L`) says it is a `long`, because it is too big for an `int`. `x >> 16` shifts the bits of `x` 16 places to the right, which divides by 2<sup>16</sup> and drops the remainder, and `x & 281474976710655L` keeps only the low 48 bits (that number is 2<sup>48</sup> − 1, all 48 lamps on: Axiom 18). `(int) 3.9` cuts a decimal down to the whole number 3.
+:::
+
+::: newpy
+A box that lives outside a function can be read inside it with no special word. To *change* it, the function must say `global state` first. `x >> 16` shifts right, as in Java. `int(3.9)` cuts the decimals off and gives 3.
+:::
+
+```java ex=prb2
+static long state = 12345;                   // the generator's one box of memory
+
+static double nextFraction() {               // from 0 up to (not including) 1
+    state = (state * 25214903917L + 11) & 281474976710655L;   // keep the low 48 bits
+    return (state >> 16) / 4294967296.0;     // the top 32 bits, as a fraction
+}
+
+static int roll() {
+    return (int) (nextFraction() * 6) + 1;   // a whole number from 1 to 6
+}
+
+public static void main(String[] args) {
+    int trials = 100000;
+    int sevens = 0;
+    for (int t = 0; t < trials; t++) {
+        if (roll() + roll() == 7) {          // two dice, one after the other
+            sevens = sevens + 1;
+        }
+    }
+    double found = (double) sevens / trials;
+    System.out.println("sevens: " + sevens + " in " + trials + " throws");
+    System.out.println(String.format("by simulation: %.4f", found));
+    System.out.println(String.format("by counting:   %.4f", 6 / 36.0));
+}
+```
+```python ex=prb2
+state = 12345                                # the generator's one box of memory
+
+
+def next_fraction():                         # from 0 up to (not including) 1
+    global state
+    state = (state * 25214903917 + 11) % (1 << 48)    # keep the low 48 bits
+    return (state >> 16) / 4294967296        # the top 32 bits, as a fraction
+
+
+def roll():
+    return int(next_fraction() * 6) + 1      # a whole number from 1 to 6
+
+
+trials = 100000
+sevens = 0
+for t in range(trials):
+    if roll() + roll() == 7:                 # two dice, one after the other
+        sevens = sevens + 1
+found = sevens / trials
+print("sevens:", sevens, "in", trials, "throws")
+print(f"by simulation: {found:.4f}")
+print(f"by counting:   {6 / 36:.4f}")
+```
+
+The two answers are close but not equal. **A simulation never gives the exact chance, only an estimate, and the estimate gets better with more trials** (the end of this card measures how fast). Run it again and you get the same numbers, because the generator starts from the same box each time. Change the starting number 12345 and the estimate moves a little.
+
+::: fact src=openjdk-random
+**One rule for both languages.** A Java `Random` and a Python `random.Random` use different rules (M7), so the same simulation would print different numbers in the two languages. Writing the rule out, as above, makes both programs print the same numbers, so you can compare them. It is fine for simulations. It is *not* secure: never use it for passwords or keys.
+:::
+
+**Counting the opposite.** Sometimes the ways something *does* happen are awkward to count, and the ways it does *not* happen are easy. The two always add up to everything, so P(event) = 1 − P(not the event). Take "at least one six in four rolls". That covers exactly one six, two, three or four, which is messy. The opposite is "no six in any of the four rolls". A single roll avoids a six with chance 5/6. The four rolls do not affect each other, which is called being *independent*, and for independent things the chances multiply.
+
+In symbols: P(A and B) = P(A) × P(B) when A and B are independent. So P(no six in four rolls) = (5/6)<sup>4</sup> ≈ 0.4823, and P(at least one six) = 1 − 0.4823 = 0.5177.
+
+```java ex=prb3
+//@borrow nextfraction
+//@borrow rolldie
+
+public static void main(String[] args) {
+    double noSix = 5.0 / 6.0;                // one roll is not a six: 5 chances in 6
+    double allFour = noSix * noSix * noSix * noSix;       // four rolls, none a six
+    System.out.println(String.format("by the opposite: %.4f", 1 - allFour));
+
+    int trials = 100000;
+    int found = 0;
+    for (int t = 0; t < trials; t++) {
+        boolean sawSix = false;
+        for (int k = 0; k < 4; k++) {
+            if (roll() == 6) {
+                sawSix = true;
+            }
+        }
+        if (sawSix) {
+            found = found + 1;
+        }
+    }
+    System.out.println(String.format("by simulation:   %.4f", (double) found / trials));
+}
+```
+```python ex=prb3
+#@borrow nextfraction
+#@borrow rolldie
+
+no_six = 5 / 6                               # one roll is not a six: 5 chances in 6
+all_four = no_six * no_six * no_six * no_six           # four rolls, none a six
+print(f"by the opposite: {1 - all_four:.4f}")
+
+trials = 100000
+found = 0
+for t in range(trials):
+    saw_six = False
+    for k in range(4):
+        if roll() == 6:
+            saw_six = True
+    if saw_six:
+        found = found + 1
+print(f"by simulation:   {found / trials:.4f}")
+```
+
+More than half the time, then. The same step solves a question that matters a great deal to programmers: **how likely is it that two things land in the same place?** With *n* items placed at random into *m* places, the first item can go anywhere. The second must avoid the 1 place already taken, so it has chance (m − 1) ÷ m of doing so. The third has (m − 2) ÷ m, and so on. Multiply those, and subtract from 1.
+
+In symbols: P(no clash) = (m ÷ m) × ((m − 1) ÷ m) × ((m − 2) ÷ m) × … × ((m − n + 1) ÷ m), and P(a clash) = 1 − P(no clash).
+
+```java ex=prb4
+static double clashChance(int items, int places) {
+    double allApart = 1.0;
+    for (int k = 0; k < items; k++) {
+        // item k must miss the k places already taken
+        allApart = allApart * (places - k) / places;
+    }
+    return 1 - allApart;                     // the opposite: at least one clash
+}
+
+static void show(String label, double chance) {
+    System.out.println(label + String.format("%.4f", chance));
+}
+
+public static void main(String[] args) {
+    show("23 people, 365 birthdays:  ", clashChance(23, 365));
+    show("8 words, 8 buckets:        ", clashChance(8, 8));
+    show("1000 ids out of a million: ", clashChance(1000, 1000000));
+}
+```
+```python ex=prb4
+def clash_chance(items, places):
+    all_apart = 1.0
+    for k in range(items):
+        # item k must miss the k places already taken
+        all_apart = all_apart * (places - k) / places
+    return 1 - all_apart                     # the opposite: at least one clash
+
+
+def show(label, chance):
+    print(label + f"{chance:.4f}")
+
+
+show("23 people, 365 birthdays:  ", clash_chance(23, 365))
+show("8 words, 8 buckets:        ", clash_chance(8, 8))
+show("1000 ids out of a million: ", clash_chance(1000, 1000000))
+```
+
+With only 23 people, a shared birthday is already more likely than not. That feels wrong, and it is a famous surprise, because there are 253 *pairs* of people to compare, not 23. The eight words of M13 had a 99.8% chance of at least one shared bucket, and they did share one. A thousand ids drawn at random from a million possible values still clash about 4 times in 10. **A clash becomes likely when the number of items is only about the square root of the number of places** (for a million places, about 1,200 items), so short random ids, small hash tables and 32-bit checksums need more room than they seem to.
+
+**The average you would get: expected value.** Repeat something many times, and what is the average result? Multiply each possible value by its chance, and add the results up. For a die the values 1 to 6 each have chance 1/6, and the average is 3.5, a number no single roll can show. A bet makes the idea useful. Say a play wins 10 with chance 0.2 and loses 3 otherwise. The average per play is 10 × 0.2 − 3 × 0.8 = −0.4, so you lose on average, although you win one play in five.
+
+In symbols: E = x<sub>1</sub> × P<sub>1</sub> + x<sub>2</sub> × P<sub>2</sub> + … + x<sub>k</sub> × P<sub>k</sub>, where P<sub>i</sub> is the chance of the value x<sub>i</sub>.
+
+```java ex=prb5
+//@borrow nextfraction
+//@borrow rolldie
+
+public static void main(String[] args) {
+    double expected = 0;
+    for (int face = 1; face <= 6; face++) {
+        expected = expected + face * (1.0 / 6);           // the value times its chance
+    }
+    System.out.println(String.format("die, by the formula: %7.4f", expected));
+
+    int trials = 100000;
+    long total = 0;
+    for (int t = 0; t < trials; t++) {
+        total = total + roll();
+    }
+    double average = (double) total / trials;
+    System.out.println(String.format("die, average roll:   %7.4f", average));
+
+    double gain = 10 * 0.2 - 3 * 0.8;        // win 10 with chance 0.2, lose 3 otherwise
+    double bank = 0;
+    for (int t = 0; t < trials; t++) {
+        if (nextFraction() < 0.2) {
+            bank = bank + 10;
+        } else {
+            bank = bank - 3;
+        }
+    }
+    System.out.println(String.format("bet, by the formula: %7.4f", gain));
+    System.out.println(String.format("bet, average play:   %7.4f", bank / trials));
+}
+```
+```python ex=prb5
+#@borrow nextfraction
+#@borrow rolldie
+
+expected = 0
+for face in range(1, 7):
+    expected = expected + face * (1 / 6)     # the value times its chance
+print(f"die, by the formula: {expected:7.4f}")
+
+trials = 100000
+total = 0
+for t in range(trials):
+    total = total + roll()
+print(f"die, average roll:   {total / trials:7.4f}")
+
+gain = 10 * 0.2 - 3 * 0.8                    # win 10 with chance 0.2, lose 3 otherwise
+bank = 0
+for t in range(trials):
+    if next_fraction() < 0.2:
+        bank = bank + 10
+    else:
+        bank = bank - 3
+print(f"bet, by the formula: {gain:7.4f}")
+print(f"bet, average play:   {bank / trials:7.4f}")
+```
+
+Expected value is how to compare choices whose results are uncertain: a retry that costs time but often saves a failure, or a change that helps a few users a lot and the rest a little. It is an *average*, so it says nothing about one play: you can lose several plays of the bet in a row. It also needs honest chances, and the chances are usually estimated, which is the next idea.
+
+**More tries, a smaller miss, but slowly.** A router sends each request to server A with chance 0.7 and otherwise to server B. After n requests, the share that went to A will not be exactly 0.7. How far off will it typically be? The program repeats the whole experiment 300 times for each n, counts the requests that went to A in each repeat, and takes the spread (M6) of those 300 counts. Dividing by n turns that into the spread of the *share*.
+
+In symbols: the typical miss of a share is √(p × (1 − p) ÷ n). With p = 0.7 that is √(0.21 ÷ n), about 0.46 ÷ √n.
+
+```java ex=prb6
+//@borrow nextfraction
+//@borrow meanspread
+
+static int requestsToA(int n) {
+    int count = 0;
+    for (int i = 0; i < n; i++) {
+        if (nextFraction() < 0.7) {          // 7 requests in 10 go to server A
+            count = count + 1;
+        }
+    }
+    return count;
+}
+
+public static void main(String[] args) {
+    System.out.println("requests  typical miss  by the formula");
+    int[] sizes = {25, 100, 400, 1600, 6400};
+    for (int n : sizes) {
+        int[] counts = new int[300];
+        for (int run = 0; run < 300; run++) {
+            counts[run] = requestsToA(n);    // one experiment: n requests
+        }
+        double miss = spread(counts) / n;    // the spread of the share
+        double formula = Math.sqrt(0.7 * 0.3 / n);
+        System.out.println(String.format("%8d  %12.4f  %14.4f", n, miss, formula));
+    }
+}
+```
+```python ex=prb6
+#@borrow nextfraction
+#@borrow meanspread
+
+
+def requests_to_a(n):
+    count = 0
+    for i in range(n):
+        if next_fraction() < 0.7:            # 7 requests in 10 go to server A
+            count = count + 1
+    return count
+
+
+print("requests  typical miss  by the formula")
+for n in [25, 100, 400, 1600, 6400]:
+    counts = []
+    for run in range(300):
+        counts.append(requests_to_a(n))      # one experiment: n requests
+    miss = spread(counts) / n                # the spread of the share
+    formula = (0.7 * 0.3 / n) ** 0.5
+    print(f"{n:8d}  {miss:12.4f}  {formula:14.4f}")
+```
+
+Look down the middle column. Every time n is 4 times bigger, the typical miss is about half as big, just as the formula says. (The two columns wobble apart a little because each row rests on only 300 repeats.) **To halve the error you need 4 times the data, and to cut it to a tenth you need 100 times.** Precision is expensive, and this one rule is behind polls, load tests and the A/B tests of M16.
+
+::: later
+Chances describe how a model's answer is read (a score squashed into 0 to 1, M12), how traffic is split between versions, and failure rates: "one request in a thousand fails" means about a thousand failures in a million requests. The next two cards describe the *shape* of random results (M15) and use it to read an experiment (M16). A random choice is also a tool of algorithms: a random pivot gives a good *expected* cost on every input.
+:::
+
+```java ex=prbcheck hidden
+import java.util.Random;
+
+//@borrow nextfraction
+//@borrow rolldie
+
+static double clashChance(int items, int places) {
+    double allApart = 1.0;
+    for (int k = 0; k < items; k++) {
+        allApart = allApart * (places - k) / places;
+    }
+    return 1 - allApart;
+}
+
+public static void main(String[] args) {
+    boolean ok = true;
+    int[] ways = new int[13];
+    for (int a = 1; a <= 6; a++) {
+        for (int b = 1; b <= 6; b++) {
+            ways[a + b]++;
+        }
+    }
+    int sum = 0;
+    for (int s = 2; s <= 12; s++) {
+        ok = ok && ways[s] == 6 - Math.abs(s - 7);
+        sum += ways[s];
+    }
+    ok = ok && sum == 36 && ways[7] == 6 && 6 * 6 == 36;
+    long mask = (1L << 48) - 1;
+    for (long seed = 0; seed < 200; seed++) {
+        Random library = new Random(seed);
+        state = (seed ^ 0x5DEECE66DL) & mask;
+        for (int k = 0; k < 30; k++) {
+            double f = nextFraction();
+            ok = ok && (int) (state >> 16) == library.nextInt() && f >= 0 && f < 1;
+        }
+    }
+    ok = ok && 0x5DEECE66DL == 25214903917L && mask == 281474976710655L;
+    state = 12345;
+    long[] first = {454757875L, 3428499331L, 68972694L, 2852015737L, 184400468L};
+    for (int k = 0; k < first.length; k++) {
+        nextFraction();
+        ok = ok && (state >> 16) == first[k];
+    }
+    ok = ok && (12345L * 25214903917L + 11) % 281474976710656L == 29803012144720L;
+    state = 12345;
+    for (int t = 0; t < 1000; t++) {
+        int r = roll();
+        ok = ok && r >= 1 && r <= 6;
+    }
+    ok = ok && String.format("%.4f", 1 - Math.pow(5.0 / 6, 4)).equals("0.5177");
+    ok = ok && String.format("%.4f", Math.pow(5.0 / 6, 4)).equals("0.4823");
+    ok = ok && String.format("%.4f", clashChance(23, 365)).equals("0.5073");
+    ok = ok && String.format("%.4f", clashChance(8, 8)).equals("0.9976");
+    ok = ok && String.format("%.4f", clashChance(1000, 1000000)).equals("0.3933");
+    ok = ok && clashChance(9, 8) == 1.0 && clashChance(22, 365) < 0.5 && clashChance(23, 365) > 0.5;
+    ok = ok && clashChance(1177, 1000000) < 0.5 && clashChance(1200, 1000000) > 0.5;
+    ok = ok && 23 * 22 / 2 == 253 && 10 * 0.2 - 3 * 0.8 < -0.39999 && 10 * 0.2 - 3 * 0.8 > -0.40001;
+    ok = ok && String.format("%.4f", Math.sqrt(0.7 * 0.3 / 25)).equals("0.0917");
+    ok = ok && String.format("%.4f", Math.sqrt(0.7 * 0.3 / 6400)).equals("0.0057");
+    ok = ok && Math.abs(Math.sqrt(0.21) - 0.4583) < 0.0001;
+    System.out.println(ok ? "OK" : "WRONG");
+}
+```
+```python ex=prbcheck hidden
+import math
+
+#@borrow nextfraction
+#@borrow rolldie
+
+
+def clash_chance(items, places):
+    all_apart = 1.0
+    for k in range(items):
+        all_apart = all_apart * (places - k) / places
+    return 1 - all_apart
+
+
+ok = True
+ways = [0] * 13
+for a in range(1, 7):
+    for b in range(1, 7):
+        ways[a + b] += 1
+ok = ok and all(ways[s] == 6 - abs(s - 7) for s in range(2, 13)) and sum(ways) == 36
+state = 12345
+draws = []
+for k in range(5):
+    next_fraction()
+    draws.append(state >> 16)
+ok = ok and draws == [454757875, 3428499331, 68972694, 2852015737, 184400468]
+ok = ok and (12345 * 25214903917 + 11) % (1 << 48) == 29803012144720 and 0x5DEECE66D == 25214903917
+state = 12345
+for k in range(2000):
+    f = next_fraction()
+    r = roll()
+    ok = ok and 0 <= f < 1 and 1 <= r <= 6
+ok = ok and f"{1 - (5 / 6) ** 4:.4f}" == "0.5177" and f"{(5 / 6) ** 4:.4f}" == "0.4823"
+ok = ok and f"{clash_chance(23, 365):.4f}" == "0.5073" and f"{clash_chance(8, 8):.4f}" == "0.9976"
+ok = ok and f"{clash_chance(1000, 1000000):.4f}" == "0.3933" and clash_chance(9, 8) == 1.0
+ok = ok and clash_chance(22, 365) < 0.5 < clash_chance(23, 365)
+ok = ok and clash_chance(1177, 1000000) < 0.5 < clash_chance(1200, 1000000)
+ok = ok and 23 * 22 // 2 == 253 and abs(10 * 0.2 - 3 * 0.8 + 0.4) < 1e-9
+ok = ok and f"{(0.7 * 0.3 / 25) ** 0.5:.4f}" == "0.0917" and f"{(0.7 * 0.3 / 6400) ** 0.5:.4f}" == "0.0057"
+print("OK" if ok else "WRONG")
+```
+
+@@shelf 15 distributions "Distributions" "The shape of the chances: which values are common, and which are rare."
+
+**What it is.** Roll a die and every face is equally likely. Time how long a web page takes to load, and most answers cluster near a typical time, with a few far away. A **distribution** says how likely each possible value is, or each range of values. It is the *shape* of the chances. Three shapes cover a great deal of everyday engineering and product work: the *uniform* (everything equally likely), the *normal* or bell curve, and the *beta* (what you believe about a rate).
+
+In symbols: a distribution gives a chance P to every value, or every range of values, and all the chances together add up to 1.
+
+**Uniform: every value equally likely.** The generator of M14 is uniform from 0 up to 1. The program below draws 100,000 numbers, drops each into one of ten boxes (0.0 to 0.1, 0.1 to 0.2, and so on) and counts. It prints one `#` for every 500 draws, so the bars draw the shape.
+
+::: newjava
+`"#".repeat(3)` makes the text `###` (Python: `"#" * 3`).
+:::
+
+```java ex=uni1
+//@borrow nextfraction
+
+public static void main(String[] args) {
+    int[] bins = new int[10];                // ten boxes: 0.0 to 0.1, 0.1 to 0.2, ...
+    for (int t = 0; t < 100000; t++) {
+        int bin = (int) (nextFraction() * 10);          // which tenth did it land in?
+        bins[bin] = bins[bin] + 1;
+    }
+    for (int b = 0; b < 10; b++) {
+        String bar = "#".repeat(bins[b] / 500);
+        System.out.println(String.format("%.1f %6d %s", b / 10.0, bins[b], bar));
+    }
+}
+```
+```python ex=uni1
+#@borrow nextfraction
+
+bins = [0] * 10                              # ten boxes: 0.0 to 0.1, 0.1 to 0.2, ...
+for t in range(100000):
+    bin_number = int(next_fraction() * 10)   # which tenth did it land in?
+    bins[bin_number] = bins[bin_number] + 1
+for b in range(10):
+    bar = "#" * (bins[b] // 500)
+    print(f"{b / 10:.1f} {bins[b]:6d} {bar}")
+```
+
+Every box holds about 10,000, give or take a little luck, so the bars are nearly the same length. A flat shape is what *uniform* means.
+
+**Normal: the bell curve.** Many quantities bunch round a middle value and thin out evenly on both sides: measurement errors, and anything made of many small independent pushes added together. The middle is the *mean* μ and the width is the *spread* σ (both from M6). A neat way to make a bell is to **add up many uniform numbers**. One uniform number from 0 to 1 has mean 1/2 and spread 1/√12, about 0.289. Twelve of them have a mean of 12 × 1/2 = 6. Spreads of independent things combine through their *squares*, so the spread of the total is √(12 × 1/12) = 1. Subtract 6, and the result has mean 0 and spread 1.
+
+In symbols: for independent pieces, σ<sub>total</sub><sup>2</sup> = σ<sub>1</sub><sup>2</sup> + σ<sub>2</sub><sup>2</sup> + … + σ<sub>n</sub><sup>2</sup>. Twelve pieces of spread 1/√12 give σ<sub>total</sub><sup>2</sup> = 12 × (1/12) = 1.
+
+The same rule explains M14. The share of n requests that went to server A is an average of n independent yes-or-no outcomes, so its spread is √(p × (1 − p)) ÷ √n, and the 1/√n comes from the square root of the sum of squares.
+
+The program makes 100,000 such numbers. It prints a bar for each bin of width 0.5, then measures the mean and spread as in M6, and counts how many values lie within 1, 2 and 3 spreads of the mean.
+
+::: newjava
+`double[] values = new double[count]` is a row of decimals (Axiom 23), and `for (double x : values)` visits each one in turn. `Math.floor(x)` rounds down to a whole number but still gives a decimal, so `(int)` follows it to make a box number.
+:::
+
+```java ex=nrm1
+//@borrow nextfraction
+
+static double bell() {                       // one number from a bell: mean 0, spread 1
+    double sum = 0;
+    for (int k = 0; k < 12; k++) {
+        sum = sum + nextFraction();          // twelve numbers from 0 to 1 ...
+    }
+    return sum - 6;                          // ... added up, minus their mean of 6
+}
+
+public static void main(String[] args) {
+    int count = 100000;
+    double[] values = new double[count];
+    for (int i = 0; i < count; i++) {
+        values[i] = bell();
+    }
+    int[] bins = new int[14];                // bins of width 0.5, from -3.5 up to 3.5
+    for (double x : values) {
+        int bin = (int) Math.floor((x + 3.5) / 0.5);
+        if (bin >= 0 && bin < 14) {
+            bins[bin] = bins[bin] + 1;
+        }
+    }
+    for (int b = 0; b < 14; b++) {
+        String bar = "#".repeat(bins[b] / 500);
+        System.out.println(String.format("%5.1f %7d %s", -3.5 + 0.5 * b, bins[b], bar));
+    }
+    double mean = 0;                         // the mean and the spread, as in M6
+    for (double x : values) {
+        mean = mean + x / count;
+    }
+    double total = 0;
+    for (double x : values) {
+        total = total + (x - mean) * (x - mean);
+    }
+    double spread = Math.sqrt(total / count);
+    System.out.println(String.format("mean %.4f, spread %.4f", mean, spread));
+    for (int k = 1; k <= 3; k++) {
+        int inside = 0;
+        for (double x : values) {
+            if (Math.abs(x - mean) <= k * spread) {
+                inside = inside + 1;         // within k spreads of the mean
+            }
+        }
+        double percent = 100.0 * inside / count;
+        System.out.println(String.format("within %d: %.2f percent", k, percent));
+    }
+}
+```
+```python ex=nrm1
+#@borrow nextfraction
+
+
+def bell():                                  # one number from a bell: mean 0, spread 1
+    total = 0
+    for k in range(12):
+        total = total + next_fraction()      # twelve numbers from 0 to 1 ...
+    return total - 6                         # ... added up, minus their mean of 6
+
+
+count = 100000
+values = []
+for i in range(count):
+    values.append(bell())
+bins = [0] * 14                              # bins of width 0.5, from -3.5 up to 3.5
+for x in values:
+    bin_number = int((x + 3.5) // 0.5)
+    if 0 <= bin_number < 14:
+        bins[bin_number] = bins[bin_number] + 1
+for b in range(14):
+    bar = "#" * (bins[b] // 500)
+    print(f"{-3.5 + 0.5 * b:5.1f} {bins[b]:7d} {bar}")
+mean = 0                                     # the mean and the spread, as in M6
+for x in values:
+    mean = mean + x / count
+total = 0
+for x in values:
+    total = total + (x - mean) * (x - mean)
+spread = (total / count) ** 0.5
+print(f"mean {mean:.4f}, spread {spread:.4f}")
+for k in range(1, 4):
+    inside = 0
+    for x in values:
+        if abs(x - mean) <= k * spread:
+            inside = inside + 1             # within k spreads of the mean
+    percent = 100 * inside / count
+    print(f"within {k}: {percent:.2f} percent")
+```
+
+The bars rise to a peak in the middle and fall away evenly on both sides: a bell. The measured mean is almost 0 and the spread almost 1, as planned. And the last three lines are the famous rule of the bell curve.
+
+@@fig bell | The bell curve with its three bands. About 68% of the values lie within one spread of the middle, about 95% within two, and about 99.7% within three.
+
+In symbols: the share of values within k spreads of the mean is 68.3% for k = 1, 95.4% for k = 2 and 99.7% for k = 3. The height of the curve at x is proportional to e<sup>−z<sup>2</sup>/2</sup>, where **z = (x − μ) ÷ σ** is the *z-score*: how many spreads x lies from the middle.
+
+The run gives 67.8, 95.6 and 99.8, close to the rule. (Adding only twelve numbers makes a slightly short-tailed bell, and 100,000 values still leave a little luck in the last digit.)
+
+The z-score is a ruler for "is this unusual?" Say a page loads in 300 ms on average with a spread of 50 ms. A load of 450 ms has z = (450 − 300) ÷ 50 = 3. Only about 3 loads in 1,000 are 3 or more spreads from the mean, in either direction, so 450 ms is worth a look. M16 uses the same z-score to judge the gap between two versions of a page.
+
+**Not everything is a bell.** Response times and file sizes have a *long tail*: most values are small and a few are enormous. For those, the mean and the spread mislead, and the rule above does not hold. Quote the median and a high percentile such as p99 instead (M6). Check the shape before you trust the rule.
+
+**Beta: what you believe about a rate.** Say 30 visitors out of 100 clicked a button. Is the real click rate 0.30? Probably not exactly: another 100 visitors could give 27 or 34. A *beta curve* shows how strongly each possible rate is believed, given what was seen. Before any visits, every rate from 0 to 1 is equally believable, which is the flat uniform curve. Then the data arrives. If the real rate were x, the chance of seeing s clicks and f misses (in one particular order) is x<sup>s</sup> × (1 − x)<sup>f</sup>. Rates that make the data likely deserve more belief, and that product is exactly the height of the curve.
+
+In symbols: after s clicks and f misses, the height of the belief at rate x is proportional to x<sup>s</sup> × (1 − x)<sup>f</sup>. This is the beta curve Beta(α, β) with α = 1 + s and β = 1 + f. Its mean is α ÷ (α + β), and its spread is √(α × β ÷ ((α + β)<sup>2</sup> × (α + β + 1))).
+
+The two settings of the curve are written α and β (alpha and beta), which is where the phrase "alpha-beta" comes from. The program below works out the curve on a grid of 10,000 possible rates, adds the heights up from the left, and reads off where the middle 95% of the belief lies.
+
+::: newjava
+`int[][] data = {{3, 10}, {30, 100}}` is a table: a row of rows (M10). `for (int[] one : data)` visits one row at a time, and `one[0]` is the first number in it. `Math.exp(x)` is e<sup>x</sup> (M12) and `Math.log(x)` is the natural logarithm (M2).
+:::
+
+```java ex=bet1
+static double[] belief(int clicks, int misses) {   // how strongly each rate is believed
+    int steps = 10000;
+    double[] weight = new double[steps];
+    double total = 0;
+    for (int i = 0; i < steps; i++) {
+        double rate = (i + 0.5) / steps;     // a possible rate, from 0 to 1
+        weight[i] = Math.exp(clicks * Math.log(rate) + misses * Math.log(1 - rate));
+        total = total + weight[i];
+    }
+    for (int i = 0; i < steps; i++) {
+        weight[i] = weight[i] / total;       // scale: the weights now add up to 1
+    }
+    return weight;
+}
+
+static double rateBelow(double[] weight, double share) {   // the rate with share below
+    double running = 0;
+    for (int i = 0; i < weight.length; i++) {
+        running = running + weight[i];
+        if (running >= share) {
+            return (i + 0.5) / weight.length;
+        }
+    }
+    return 1;
+}
+
+public static void main(String[] args) {
+    int[][] data = {{3, 10}, {30, 100}, {300, 1000}};   // clicks and visits
+    for (int[] one : data) {
+        int clicks = one[0];
+        int visits = one[1];
+        int alpha = 1 + clicks;
+        int beta = 1 + visits - clicks;
+        double size = alpha + beta;
+        double mean = alpha / size;
+        double spread = Math.sqrt(alpha * beta / (size * size * (size + 1)));
+        double[] weight = belief(clicks, visits - clicks);
+        double low = rateBelow(weight, 0.025);   // 2.5% of the belief lies below
+        double high = rateBelow(weight, 0.975);  // and 2.5% lies above
+        String line = String.format("%3d of %4d: ", clicks, visits);
+        line = line + String.format("mean %.3f, spread %.4f", mean, spread);
+        System.out.println(line + String.format(", range %.3f to %.3f", low, high));
+    }
+}
+```
+```python ex=bet1
+import math
+
+
+def belief(clicks, misses):                  # how strongly each rate is believed
+    steps = 10000
+    weight = []
+    total = 0
+    for i in range(steps):
+        rate = (i + 0.5) / steps             # a possible rate, from 0 to 1
+        height = math.exp(clicks * math.log(rate) + misses * math.log(1 - rate))
+        weight.append(height)
+        total = total + height
+    for i in range(steps):
+        weight[i] = weight[i] / total        # scale: the weights now add up to 1
+    return weight
+
+
+def rate_below(weight, share):               # the rate with this share below it
+    running = 0
+    for i in range(len(weight)):
+        running = running + weight[i]
+        if running >= share:
+            return (i + 0.5) / len(weight)
+    return 1
+
+
+for clicks, visits in [(3, 10), (30, 100), (300, 1000)]:
+    alpha = 1 + clicks
+    beta = 1 + visits - clicks
+    size = alpha + beta
+    mean = alpha / size
+    spread = (alpha * beta / (size * size * (size + 1))) ** 0.5
+    weight = belief(clicks, visits - clicks)
+    low = rate_below(weight, 0.025)          # 2.5% of the belief lies below
+    high = rate_below(weight, 0.975)         # and 2.5% lies above
+    line = f"{clicks:3d} of {visits:4d}: "
+    line = line + f"mean {mean:.3f}, spread {spread:.4f}"
+    print(line + f", range {low:.3f} to {high:.3f}")
+```
+
+@@fig betacurves | The same click rate of 0.3, seen through 10, 100 and 1,000 visits. The belief is always centred near 0.3, and it narrows as the data grows.
+
+The three means are 0.333, 0.304 and 0.300, all near 0.3, but the spread shrinks from 0.13 to 0.045 to 0.0145, and the range of believable rates narrows from 0.11 to 0.61 down to 0.27 to 0.33. **More data does not change the best guess much. It makes you surer of it.** The spread falls like 1/√n again.
+
+Beliefs also carry over from one round of testing to the next. Thirty clicks in 100 visits gives Beta(31, 71). If the next 900 visits bring 270 more clicks, the counts simply add: the belief becomes Beta(301, 701), the same as having seen 300 clicks in 1,000 visits in one go. Today's belief is tomorrow's starting point.
+
+**Other shapes you will meet.** There is no code for these, only what to remember.
+
+| Shape | Where you meet it | Worth remembering |
+|:--|:--|:--|
+| Binomial | The number of clicks among n visitors, heads in n flips, failures among n requests | With chance p each, the mean is n × p and the spread is √(n × p × (1 − p)). M16 uses it. |
+| Poisson | Requests per second, or errors per hour: events that arrive independently at a steady average rate | The spread is the square root of the mean. |
+| Exponential | The waiting time between such events | Many short gaps and a few long ones. Having waited a while tells you nothing about how much longer. |
+| Heavy-tailed | Response times, file sizes, how popular pages are | A few huge values dominate. The mean misleads: quote the median and p99. |
+
+::: later
+Distributions are how an engineer says what "normal" looks like. An alert that fires when a metric is more than 3 spreads from its usual value uses the z-score. A load test reports p50 and p99 because response times are heavy-tailed. A model's weights usually start as small random numbers drawn from a bell or uniform shape. The next card uses the bell shape to decide whether a new version of a page really is better (M16).
+:::
+
+```java ex=dstcheck hidden
+//@borrow nextfraction
+
+static double bell() {
+    double sum = 0;
+    for (int k = 0; k < 12; k++) {
+        sum = sum + nextFraction();
+    }
+    return sum - 6;
+}
+
+static double normalShare(double k) {        // the area under the bell between -k and k
+    int slices = 200000;
+    double width = 2 * k / slices;
+    double area = 0;
+    for (int i = 0; i < slices; i++) {
+        double z = -k + (i + 0.5) * width;
+        area = area + Math.exp(-z * z / 2) / Math.sqrt(2 * Math.PI) * width;
+    }
+    return area;
+}
+
+static double[] belief(int clicks, int misses) {
+    int steps = 10000;
+    double[] weight = new double[steps];
+    double total = 0;
+    for (int i = 0; i < steps; i++) {
+        double rate = (i + 0.5) / steps;
+        weight[i] = Math.exp(clicks * Math.log(rate) + misses * Math.log(1 - rate));
+        total = total + weight[i];
+    }
+    for (int i = 0; i < steps; i++) {
+        weight[i] = weight[i] / total;
+    }
+    return weight;
+}
+
+public static void main(String[] args) {
+    boolean ok = true;
+    ok = ok && String.format("%.3f", normalShare(1)).equals("0.683");
+    ok = ok && String.format("%.3f", normalShare(2)).equals("0.954");
+    ok = ok && String.format("%.3f", normalShare(3)).equals("0.997");
+    ok = ok && Math.abs(Math.sqrt(1.0 / 12) - 0.2887) < 0.0001 && Math.abs(12 * (1.0 / 12) - 1.0) < 1e-12;
+    int[] bins = new int[10];
+    int count = 100000;
+    double sum = 0;
+    double squares = 0;
+    for (int i = 0; i < count; i++) {
+        int bin = (int) (nextFraction() * 10);
+        bins[bin]++;
+    }
+    int total = 0;
+    for (int b = 0; b < 10; b++) {
+        total += bins[b];
+        ok = ok && bins[b] > 9500 && bins[b] < 10500;
+    }
+    ok = ok && total == count;
+    for (int i = 0; i < count; i++) {
+        double x = bell();
+        sum += x;
+        squares += x * x;
+    }
+    double mean = sum / count;
+    double spread = Math.sqrt(squares / count - mean * mean);
+    ok = ok && Math.abs(mean) < 0.02 && Math.abs(spread - 1) < 0.02;
+    int[][] data = {{3, 10}, {30, 100}, {300, 1000}};
+    String[] expectRange = {"0.109 to 0.610", "0.219 to 0.396", "0.272 to 0.329"};
+    String[] expectMean = {"0.333", "0.304", "0.300"};
+    String[] expectSpread = {"0.1307", "0.0453", "0.0145"};
+    for (int d = 0; d < 3; d++) {
+        int clicks = data[d][0];
+        int misses = data[d][1] - clicks;
+        double[] w = belief(clicks, misses);
+        double m = 0;
+        double v = 0;
+        double running = 0;
+        double low = 0;
+        double high = 1;
+        for (int i = 0; i < w.length; i++) {
+            double rate = (i + 0.5) / w.length;
+            m += rate * w[i];
+            running += w[i];
+            if (low == 0 && running >= 0.025) {
+                low = rate;
+            }
+            if (high == 1 && running >= 0.975) {
+                high = rate;
+            }
+        }
+        for (int i = 0; i < w.length; i++) {
+            double rate = (i + 0.5) / w.length;
+            v += (rate - m) * (rate - m) * w[i];
+        }
+        double alpha = 1 + clicks;
+        double beta = 1 + misses;
+        double formulaMean = alpha / (alpha + beta);
+        double formulaSpread = Math.sqrt(alpha * beta / ((alpha + beta) * (alpha + beta) * (alpha + beta + 1)));
+        ok = ok && Math.abs(m - formulaMean) < 0.0001 && Math.abs(Math.sqrt(v) - formulaSpread) < 0.0001;
+        ok = ok && String.format("%.3f", formulaMean).equals(expectMean[d]);
+        ok = ok && String.format("%.4f", formulaSpread).equals(expectSpread[d]);
+        ok = ok && String.format("%.3f to %.3f", low, high).equals(expectRange[d]);
+    }
+    ok = ok && 1 + 30 + 270 == 301 && 1 + 70 + 630 == 701 && 100 + 900 == 1000;
+    System.out.println(ok ? "OK" : "WRONG");
+}
+```
+```python ex=dstcheck hidden
+import math
+
+#@borrow nextfraction
+
+
+def bell():
+    return sum(next_fraction() for k in range(12)) - 6
+
+
+def belief(clicks, misses):
+    steps = 10000
+    weight = []
+    for i in range(steps):
+        rate = (i + 0.5) / steps
+        weight.append(math.exp(clicks * math.log(rate) + misses * math.log(1 - rate)))
+    total = sum(weight)
+    return [w / total for w in weight]
+
+
+ok = True
+for k, share in ((1, "0.683"), (2, "0.954"), (3, "0.997")):
+    ok = ok and f"{math.erf(k / math.sqrt(2)):.3f}" == share
+ok = ok and abs(math.sqrt(1 / 12) - 0.2887) < 0.0001
+count = 100000
+bins = [0] * 10
+for i in range(count):
+    bins[int(next_fraction() * 10)] += 1
+ok = ok and sum(bins) == count and all(9500 < b < 10500 for b in bins)
+values = [bell() for i in range(count)]
+mean = sum(values) / count
+spread = math.sqrt(sum(v * v for v in values) / count - mean * mean)
+ok = ok and abs(mean) < 0.02 and abs(spread - 1) < 0.02
+expect = [("0.333", "0.1307", "0.109 to 0.610"), ("0.304", "0.0453", "0.219 to 0.396"),
+          ("0.300", "0.0145", "0.272 to 0.329")]
+for (clicks, visits), (em, es, er) in zip([(3, 10), (30, 100), (300, 1000)], expect):
+    misses = visits - clicks
+    w = belief(clicks, misses)
+    m = sum((i + 0.5) / len(w) * w[i] for i in range(len(w)))
+    v = sum(((i + 0.5) / len(w) - m) ** 2 * w[i] for i in range(len(w)))
+    running = 0
+    low = high = None
+    for i in range(len(w)):
+        running += w[i]
+        if low is None and running >= 0.025:
+            low = (i + 0.5) / len(w)
+        if high is None and running >= 0.975:
+            high = (i + 0.5) / len(w)
+    alpha, beta = 1 + clicks, 1 + misses
+    f_mean = alpha / (alpha + beta)
+    f_spread = math.sqrt(alpha * beta / ((alpha + beta) ** 2 * (alpha + beta + 1)))
+    ok = ok and abs(m - f_mean) < 0.0001 and abs(math.sqrt(v) - f_spread) < 0.0001
+    ok = ok and f"{f_mean:.3f}" == em and f"{f_spread:.4f}" == es and f"{low:.3f} to {high:.3f}" == er
+ok = ok and 1 + 30 + 270 == 301 and 1 + 70 + 630 == 701
+print("OK" if ok else "WRONG")
+```
+
+@@shelf 16 abtest "Reading an A/B test" "Did the new version really win, or was it luck?"
+
+**What it is.** An *A/B test* shows version A (the current page, the *control*) to some visitors and version B (the change) to others, chosen **at random**. Because of the random choice, the two groups differ only by the change and by chance. Then it compares one number, such as the share of visitors who sign up (the *conversion rate*). The question is not "which number is bigger?", because B will almost always look a little different from A. The question is **"is the gap bigger than luck alone would make?"** This card uses the cards before it: chances and the 1/√n rule (M14), the spread and the bell curve (M15).
+
+Say 1,000 visitors saw each version. A got 100 sign-ups (10%) and B got 120 (12%). B looks 2 points better. Is that real?
+
+**Step 1: how much does a measured rate wobble?** M14 showed that a share measured on n visitors misses the real rate by about √(p × (1 − p) ÷ n), and M15 showed that the wobbles of independent things combine through their *squares*. The wobble of one measured rate has a name, its *standard error*. The gap between two rates wobbles by the two errors combined. Divide the gap by that wobble and you get a z-score (M15): how many spreads the gap lies from zero, and zero means "no difference". Last, luck keeps a measured gap within 1.96 spreads of the real gap 95% of the time (M15's "within two spreads, about 95%", made exact). So the measured gap plus or minus 1.96 spreads is a range that holds the real gap in 95% of repeated tests. Statisticians call it a *95% confidence interval*.
+
+In symbols: miss(p) = √(p × (1 − p) ÷ n) for each version. miss(gap) = √(miss(A)<sup>2</sup> + miss(B)<sup>2</sup>). z = gap ÷ miss(gap). The 95% range is gap ± 1.96 × miss(gap).
+
+::: newjava
+In a `String.format` pattern, `%%` prints one percent sign. A lone `%` starts a placeholder such as `%.4f`, so a real percent sign has to be doubled. Python's f-strings need no such trick.
+:::
+
+```java ex=abt1
+static void report(int visits, int signupsA, int signupsB) {
+    double rateA = (double) signupsA / visits;
+    double rateB = (double) signupsB / visits;
+    double missA = Math.sqrt(rateA * (1 - rateA) / visits);    // the wobble of rate A
+    double missB = Math.sqrt(rateB * (1 - rateB) / visits);
+    double gap = rateB - rateA;
+    double both = missA * missA + missB * missB;   // wobbles combine through squares
+    double missGap = Math.sqrt(both);
+    double z = gap / missGap;                // the gap, counted in spreads
+    double low = gap - 1.96 * missGap;
+    double high = gap + 1.96 * missGap;
+    String line = visits + " each: gap " + String.format("%.4f", gap);
+    line = line + String.format(", wobble %.4f, z %.2f", missGap, z);
+    System.out.println(line + String.format(", 95%% range %.4f to %.4f", low, high));
+}
+
+public static void main(String[] args) {
+    report(1000, 100, 120);                  // 10% against 12%
+    report(4000, 400, 480);                  // same rates, 4 times the visitors
+}
+```
+```python ex=abt1
+def report(visits, signups_a, signups_b):
+    rate_a = signups_a / visits
+    rate_b = signups_b / visits
+    miss_a = (rate_a * (1 - rate_a) / visits) ** 0.5     # the wobble of rate A
+    miss_b = (rate_b * (1 - rate_b) / visits) ** 0.5
+    gap = rate_b - rate_a
+    both = miss_a * miss_a + miss_b * miss_b     # wobbles combine through squares
+    miss_gap = both ** 0.5
+    z = gap / miss_gap                       # the gap, counted in spreads
+    low = gap - 1.96 * miss_gap
+    high = gap + 1.96 * miss_gap
+    line = str(visits) + " each: gap " + f"{gap:.4f}"
+    line = line + f", wobble {miss_gap:.4f}, z {z:.2f}"
+    print(line + f", 95% range {low:.4f} to {high:.4f}")
+
+
+report(1000, 100, 120)                       # 10% against 12%
+report(4000, 400, 480)                       # same rates, 4 times the visitors
+```
+
+@@fig gapbar | The same measured gap of 2 points. With 1,000 visitors a version, the 95% range runs from below zero to nearly 5 points, so the test cannot say whether B is better. With 4,000 a version, the range sits wholly above zero.
+
+Read the two lines. **The measured gap is the same, 2 points, but the verdicts differ.** With 1,000 visitors a version, z is only 1.43, below 2, so the gap is the kind of thing the bell curve of M15 produces most of the time (95% of values lie within 2 spreads). The range runs from −0.74 to +4.74 points. It includes 0, so "no difference" is still possible. It also includes +4.7, so "a big win" is possible too. The test has simply not collected enough evidence. **"Not significant" does not mean "no effect"; it means "we do not know yet".** With 4,000 visitors a version, the wobble halves (4 times the data: M14), z is 2.86, and the whole range lies above zero: B is better, by somewhere between 0.6 and 3.4 points.
+
+**Step 2: what would luck alone do?** Another way to see it is to pretend there is no difference at all. Give both versions the same sign-up rate, here 11% (the 220 sign-ups of both groups together, out of 2,000 visitors), and run the whole test 2,000 times with the generator of M14. In how many pretend tests does luck alone make a gap of 2 points or more?
+
+```java ex=abt2
+//@borrow nextfraction
+//@borrow signups
+
+public static void main(String[] args) {
+    double shared = 220 / 2000.0;            // pretend A and B are really the same: 11%
+    int tests = 2000;
+    int bigGaps = 0;
+    for (int t = 0; t < tests; t++) {
+        int a = signups(1000, shared);       // one pretend test: 1,000 visitors each
+        int b = signups(1000, shared);
+        if (Math.abs(b - a) >= 20) {         // a gap of 2 points or more, either way
+            bigGaps = bigGaps + 1;
+        }
+    }
+    System.out.println(bigGaps + " of " + tests + " pretend tests: gap of 2+ points");
+    double percent = 100.0 * bigGaps / tests;
+    System.out.println(String.format("luck alone: %.2f percent of the time", percent));
+}
+```
+```python ex=abt2
+#@borrow nextfraction
+#@borrow signups
+
+shared = 220 / 2000                          # pretend A and B are really the same: 11%
+tests = 2000
+big_gaps = 0
+for t in range(tests):
+    a = signups(1000, shared)                # one pretend test: 1,000 visitors each
+    b = signups(1000, shared)
+    if abs(b - a) >= 20:                     # a gap of 2 points or more, either way
+        big_gaps = big_gaps + 1
+print(big_gaps, "of", tests, "pretend tests: gap of 2+ points")
+percent = 100 * big_gaps / tests
+print(f"luck alone: {percent:.2f} percent of the time")
+```
+
+That chance has a name, the **p-value**: *if there were really no difference, how often would luck alone give a gap at least this big?* Here it is about 1 in 6, far too common to be convincing. (The bell curve gives about 15% for z = 1.43. The pretend tests gave 16.65%, close enough, since 2,000 pretend tests carry some luck of their own.) By convention, people call a result *statistically significant* when the p-value is below 0.05, 1 chance in 20. That line is a convention, not a law of nature. A small p-value says the result would be surprising if nothing were going on. It does **not** say how likely it is that B is better.
+
+**Step 3: the peeking trap.** The traffic arrives day by day, and it is tempting to check the numbers every morning and stop as soon as B looks like a winner. That breaks the 5% promise, because each look is another chance for luck to fool you. To see how much, run **A/A tests**, where both versions are the same and every "winner" is false. The program runs 1,000 of them, with 100 visitors a day per version for 20 days. It counts the tests that looked like a win (|z| above 1.96) on *at least one* day, and the tests that looked like a win on the *last* day.
+
+```java ex=abt3
+//@borrow nextfraction
+//@borrow gapz
+
+public static void main(String[] args) {
+    int experiments = 1000;
+    int sawAWin = 0;                         // looked like a win on at least one day
+    int winAtTheEnd = 0;                     // looked like a win on day 20
+    for (int e = 0; e < experiments; e++) {
+        int a = 0;                           // sign-ups so far, version A
+        int b = 0;                           // sign-ups so far, version B
+        boolean peekedWin = false;
+        for (int day = 1; day <= 20; day++) {
+            for (int v = 0; v < 100; v++) {
+                if (nextFraction() < 0.10) {
+                    a = a + 1;               // 100 visitors a day see A: 10% sign up
+                }
+            }
+            for (int v = 0; v < 100; v++) {
+                if (nextFraction() < 0.10) {
+                    b = b + 1;               // 100 see B: the same 10%
+                }
+            }
+            if (Math.abs(zOfGap(a, b, day * 100)) > 1.96) {
+                peekedWin = true;            // an eager team would stop here and ship B
+            }
+        }
+        if (peekedWin) {
+            sawAWin = sawAWin + 1;
+        }
+        if (Math.abs(zOfGap(a, b, 2000)) > 1.96) {
+            winAtTheEnd = winAtTheEnd + 1;
+        }
+    }
+    System.out.println("false win on some day: " + sawAWin + " of " + experiments);
+    System.out.println("false win on day 20:    " + winAtTheEnd + " of " + experiments);
+}
+```
+```python ex=abt3
+#@borrow nextfraction
+#@borrow gapz
+
+experiments = 1000
+saw_a_win = 0                                # looked like a win on at least one day
+win_at_the_end = 0                           # looked like a win on day 20
+for e in range(experiments):
+    a = 0                                    # sign-ups so far, version A
+    b = 0                                    # sign-ups so far, version B
+    peeked_win = False
+    for day in range(1, 21):
+        for v in range(100):
+            if next_fraction() < 0.10:
+                a = a + 1                    # 100 visitors a day see A: 10% sign up
+        for v in range(100):
+            if next_fraction() < 0.10:
+                b = b + 1                    # 100 see B: the same 10%
+        if abs(z_of_gap(a, b, day * 100)) > 1.96:
+            peeked_win = True                # an eager team would stop here and ship B
+    if peeked_win:
+        saw_a_win = saw_a_win + 1
+    if abs(z_of_gap(a, b, 2000)) > 1.96:
+        win_at_the_end = win_at_the_end + 1
+print("false win on some day:", saw_a_win, "of", experiments)
+print("false win on day 20:   ", win_at_the_end, "of", experiments)
+```
+
+Look at the two lines. Looking once, at the end, is fooled about 1 time in 20, as promised. **Looking every day and stopping at the first win is fooled more than 1 time in 4.** The more often you look, the more chances luck gets. The fix is to decide in advance how many visitors to collect, and to look only when you have them. (There are methods built for repeated looks, called sequential tests, but they must be designed in advance too.)
+
+**Step 4: how many visitors?** Decide the *smallest gap worth shipping* before the test. A tiny gap needs a huge test, because the wobble must be smaller than the gap. A test that is too small will miss a real gap, as the first row of step 1 did. The chance that a test notices a real gap of the chosen size is its **power**, and 80% is the usual aim.
+
+In symbols: the number of visitors per version is about n = 16 × p × (1 − p) ÷ gap<sup>2</sup>. The 16 comes from asking that the gap be (1.96 + 0.84) spreads wide, where 1.96 sets the 5% line and 0.84 gives 80% power, and from the two versions each adding their wobble: 2 × (1.96 + 0.84)<sup>2</sup> ≈ 15.7, rounded to 16. For p = 0.10 and a gap of 0.02: n = 16 × 0.1 × 0.9 ÷ 0.0004 = 3,600.
+
+The program tests the rule of thumb. It runs 1,000 tests in which B is *really* 12% against A's 10%, with 3,600 visitors a version, and counts how many show B winning (z above 1.96).
+
+```java ex=abt4
+//@borrow nextfraction
+//@borrow signups
+//@borrow gapz
+
+public static void main(String[] args) {
+    double p = 0.10;                         // today's sign-up rate
+    double gap = 0.02;                       // the smallest gap worth shipping
+    int n = (int) Math.round(16 * p * (1 - p) / (gap * gap));
+    System.out.println("visitors per version, by the rule: " + n);
+    int tests = 1000;
+    int noticed = 0;
+    for (int t = 0; t < tests; t++) {
+        int a = signups(n, 0.10);            // the old version: really 10%
+        int b = signups(n, 0.12);            // the new version: really 12%
+        if (zOfGap(a, b, n) > 1.96) {
+            noticed = noticed + 1;           // this test noticed the real gap
+        }
+    }
+    System.out.println("tests that noticed it: " + noticed + " of " + tests);
+}
+```
+```python ex=abt4
+#@borrow nextfraction
+#@borrow signups
+#@borrow gapz
+
+p = 0.10                                     # today's sign-up rate
+gap = 0.02                                   # the smallest gap worth shipping
+n = round(16 * p * (1 - p) / (gap * gap))
+print("visitors per version, by the rule:", n)
+tests = 1000
+noticed = 0
+for t in range(tests):
+    a = signups(n, 0.10)                     # the old version: really 10%
+    b = signups(n, 0.12)                     # the new version: really 12%
+    if z_of_gap(a, b, n) > 1.96:
+        noticed = noticed + 1                # this test noticed the real gap
+print("tests that noticed it:", noticed, "of", tests)
+```
+
+About 78 tests in 100 notice the gap, close to the 80% that the rule aims for. Notice what 3,600 visitors a version means for a page with 500 visitors a day: both versions together need 7,200 visitors, which takes about two weeks (7,200 ÷ 500 = 14.4 days). That is a cost to weigh *before* starting.
+
+**Step 5: many numbers, one winner.** A dashboard often shows 20 numbers per test. Each has its own 1-in-20 false alarm. By the rule of M14 (count the opposite): the chance that *none* of m independent numbers raises a false alarm is 0.95<sup>m</sup>, so the chance of at least one is 1 − 0.95<sup>m</sup>.
+
+```java ex=abt5
+public static void main(String[] args) {
+    System.out.println("numbers checked   chance of at least one false alarm");
+    int[] counts = {1, 5, 20};
+    for (int m : counts) {
+        double chance = 1 - Math.pow(0.95, m);
+        System.out.println(String.format("%15d   %.4f", m, chance));
+    }
+}
+```
+```python ex=abt5
+print("numbers checked   chance of at least one false alarm")
+for m in [1, 5, 20]:
+    chance = 1 - 0.95 ** m
+    print(f"{m:15d}   {chance:.4f}")
+```
+
+Check 20 numbers and you should expect a "win" somewhere almost two times in three, even if nothing changed. **Name the one number that decides the test before it starts.** The others can still be reported, but as clues for the next test, not as proof.
+
+**A short checklist for reading an A/B result.** These are the questions to ask, or to answer, in a debate about whether to ship.
+
+1. What was the guess, written as a sentence that can be wrong? ("The shorter form raises sign-ups.")
+2. Which *one* number decides it, and what is the smallest gap worth shipping?
+3. How many visitors per version, and was that decided before the test began?
+4. How often was the result looked at, and when did the test stop?
+5. How many other numbers were checked?
+6. What is the gap *and its 95% range*, not just "significant"? Is even the low end of the range worth shipping?
+7. What do we now believe, and what is the next guess? The range from this test is the starting belief of the next one, and counts from earlier rounds simply add (M15).
+
+::: later
+This is the same reasoning behind a load test, a model comparison and a canary release: measure, say how much the measurement can wobble, and decide by the size of the wobble rather than by the size of the difference. Run a model against the old one on the same test set and the same question comes up: is the gain bigger than luck? The tools here are the beginning. Real experiments also deal with uneven groups, results that differ by user type, and effects that fade, and a statistician is a good person to bring in early.
+:::
+
+```java ex=abtcheck hidden
+//@borrow nextfraction
+//@borrow signups
+//@borrow gapz
+
+static double erf(double x) {                // the area under the bell, by thin slices
+    int slices = 100000;
+    double width = x / slices;
+    double sum = 0;
+    for (int i = 0; i < slices; i++) {
+        double t = (i + 0.5) * width;
+        sum = sum + Math.exp(-t * t) * width;
+    }
+    return 2 / Math.sqrt(Math.PI) * sum;
+}
+
+public static void main(String[] args) {
+    boolean ok = true;
+    double rateA = 0.10;
+    double rateB = 0.12;
+    double missA = Math.sqrt(rateA * (1 - rateA) / 1000);
+    double missB = Math.sqrt(rateB * (1 - rateB) / 1000);
+    double missGap = Math.sqrt(missA * missA + missB * missB);
+    ok = ok && String.format("%.4f", missGap).equals("0.0140");
+    ok = ok && String.format("%.2f", 0.02 / missGap).equals("1.43");
+    ok = ok && String.format("%.4f", 0.02 - 1.96 * missGap).equals("-0.0074");
+    ok = ok && String.format("%.4f", 0.02 + 1.96 * missGap).equals("0.0474");
+    double missGap4 = Math.sqrt(rateA * (1 - rateA) / 4000 + rateB * (1 - rateB) / 4000);
+    ok = ok && Math.abs(missGap4 * 2 - missGap) < 1e-12;
+    ok = ok && String.format("%.2f", 0.02 / missGap4).equals("2.86");
+    ok = ok && String.format("%.4f", 0.02 - 1.96 * missGap4).equals("0.0063");
+    ok = ok && String.format("%.4f", 0.02 + 1.96 * missGap4).equals("0.0337");
+    ok = ok && Math.abs(erf(1.96 / Math.sqrt(2)) - 0.95) < 0.0001;
+    ok = ok && String.format("%.3f", 1 - erf(1.43 / Math.sqrt(2))).equals("0.153");
+    ok = ok && Math.abs(zOfGap(100, 120, 1000) - 0.02 / missGap) < 0.05;
+    ok = ok && zOfGap(0, 0, 100) == 0 && zOfGap(50, 50, 100) == 0;
+    ok = ok && Math.round(16 * 0.1 * 0.9 / (0.02 * 0.02)) == 3600;
+    ok = ok && Math.abs(2 * (1.96 + 0.84) * (1.96 + 0.84) - 15.68) < 1e-9;
+    ok = ok && String.format("%.4f", 1 - Math.pow(0.95, 20)).equals("0.6415");
+    ok = ok && String.format("%.4f", 1 - Math.pow(0.95, 5)).equals("0.2262");
+    ok = ok && Math.abs(2 * 3600 / 500.0 - 14.4) < 1e-12 && 220 / 2000.0 == 0.11;
+    System.out.println(ok ? "OK" : "WRONG");
+}
+```
+```python ex=abtcheck hidden
+import math
+
+#@borrow nextfraction
+#@borrow signups
+#@borrow gapz
+
+ok = True
+rate_a, rate_b = 0.10, 0.12
+miss_a = math.sqrt(rate_a * (1 - rate_a) / 1000)
+miss_b = math.sqrt(rate_b * (1 - rate_b) / 1000)
+miss_gap = math.sqrt(miss_a ** 2 + miss_b ** 2)
+ok = ok and f"{miss_gap:.4f}" == "0.0140" and f"{0.02 / miss_gap:.2f}" == "1.43"
+ok = ok and f"{0.02 - 1.96 * miss_gap:.4f}" == "-0.0074" and f"{0.02 + 1.96 * miss_gap:.4f}" == "0.0474"
+miss_gap4 = math.sqrt(rate_a * (1 - rate_a) / 4000 + rate_b * (1 - rate_b) / 4000)
+ok = ok and abs(miss_gap4 * 2 - miss_gap) < 1e-12 and f"{0.02 / miss_gap4:.2f}" == "2.86"
+ok = ok and f"{0.02 - 1.96 * miss_gap4:.4f}" == "0.0063" and f"{0.02 + 1.96 * miss_gap4:.4f}" == "0.0337"
+ok = ok and abs(math.erf(1.96 / math.sqrt(2)) - 0.95) < 0.0001
+ok = ok and f"{1 - math.erf(1.43 / math.sqrt(2)):.3f}" == "0.153"
+ok = ok and abs(z_of_gap(100, 120, 1000) - 0.02 / miss_gap) < 0.05
+ok = ok and z_of_gap(0, 0, 100) == 0 and z_of_gap(50, 50, 100) == 0
+ok = ok and round(16 * 0.1 * 0.9 / (0.02 * 0.02)) == 3600
+ok = ok and abs(2 * (1.96 + 0.84) ** 2 - 15.68) < 1e-9
+ok = ok and f"{1 - 0.95 ** 20:.4f}" == "0.6415" and f"{1 - 0.95 ** 5:.4f}" == "0.2262"
+ok = ok and abs(2 * 3600 / 500 - 14.4) < 1e-12 and 220 / 2000 == 0.11
+print("OK" if ok else "WRONG")
+```
+
 @@chapter toolindex "Where each maths tool lives" yellow
 
 Some of the tools on this shelf were already needed by the axioms, so they live there. This table says where to find each one, and the cards of the shelf say where each tool comes back later.
@@ -1729,4 +3523,8 @@ Some of the tools on this shelf were already needed by the axioms, so they live 
 | Vectors | M9 |
 | Matrices | M10 |
 | Graphs | M11 |
-| Fitting a line, probabilities | M12 |
+| Fitting a line, turning a number into a probability | M12 |
+| Remainders on a ring, wrapping round, hashing text | M13 |
+| Chance, the opposite, independence, expected value | M14 |
+| Distributions: uniform, normal, beta | M15 |
+| Reading an A/B test, confidence ranges, peeking | M16 |

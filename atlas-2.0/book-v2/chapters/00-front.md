@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-26 20:18 CST -->
+<!-- V3 · 2026-12-26 20:58 CST -->
 @@chapter how "How to read this book" yellow
 
 This book teaches the **smallest true ideas of programming**, called *axioms*. It solves real problems with nothing else: fourteen in this edition, and six more in the next. Then it shows the first **tools** you can build from the axioms (we call these *Layer 1*): the habits that the problems keep repeating, each given a name. Every idea is shown in **Java** and in **Python**, one under the other, so you can read the language you know and pick up the other one on the way.
@@ -97,7 +97,7 @@ Java is strict. Every box has a **type** written in front of it (`int` is a whol
 
 ## How the book is laid out
 
-Part 1 to Part 6 hold the **27 axioms**, one card each. Two short *interludes* meet the everyday containers (array, list, set, map, queue, stack) and the question *same or different?*. After them comes the **maths shelf**: twelve short yellow cards on the maths that coding leans on. Then come **fourteen problems** that need nothing but axioms. Then **eleven Layer 1 blocks**: habits you will have noticed in those problems, now given names, followed by one page that lists the other 37 blocks of that layer. **Problems 15 to 20**, which use the blocks, are the next piece of the book and are not in this edition.
+Part 1 to Part 6 hold the **27 axioms**, one card each. Two short *interludes* meet the everyday containers (array, list, set, map, queue, stack) and the question *same or different?*. After them comes the **maths shelf**: sixteen short yellow cards on the maths that coding leans on, from powers and logarithms to remainders, chance, the shapes of chances and how to read an A/B test. Then come **fourteen problems** that need nothing but axioms. Then **eleven Layer 1 blocks**: habits you will have noticed in those problems, now given names, followed by one page that lists the other 37 blocks of that layer. **Problems 15 to 20**, which use the blocks, are the next piece of the book and are not in this edition.
 
 @@chapter rosetta "Python and Java on one page" yellow
 

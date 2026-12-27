@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-26 20:22 CST -->
+<!-- V3 · 2026-12-26 21:07 CST -->
 # Book V2: the axioms, Layer 1 and the first problems
 
 This folder builds **a book to read on a colour e-ink reader**: *The Axioms and Layer 1*. It is the second take on the first Atlas layer book (the first take is in `../layers/`). It comes out as a PDF and an EPUB from the same text.
@@ -9,7 +9,7 @@ This folder builds **a book to read on a colour e-ink reader**: *The Axioms and 
 |---|---|---|
 | Front | `chapters/00-front.md` | how to read the book, the boxes, Java and Python on one page |
 | Axioms | `chapters/01` to `06` | 27 axioms in six parts, plus two interludes (containers; same or different) |
-| Maths shelf | `chapters/07-math-shelf.md` | short yellow cards on the maths that coding leans on |
+| Maths shelf | `chapters/07-math-shelf.md` | sixteen yellow cards, M1 to M16, on the maths that coding leans on: powers, logarithms, counting, growth, bases, statistics, random numbers, sets, vectors, matrices, graphs, fitting a line, remainders, chance, distributions and reading an A/B test |
 | Problems 1 to 14 | `chapters/10-problems-l0.md` | problems that need only axioms |
 | Layer 1 | `chapters/20-layer1.md` | 11 block cards, and a map of the other 37 blocks |
 | Atlas map | `chapters/90-atlas-map.md` | which card is which entry of the Atlas registry |

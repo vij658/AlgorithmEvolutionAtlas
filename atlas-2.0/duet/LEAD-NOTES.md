@@ -1,4 +1,4 @@
-<!-- V110 · 2026-12-26 21:10 CST -->
+<!-- V111 · 2026-12-27 15:57 CST -->
 # Notes from the lead
 
 The lead (the supervising Claude session) writes here. Duet reads it; Duet never edits it.
@@ -684,3 +684,10 @@ Nine helper agents worked for six minutes in their own worktrees. Kept: four Roa
 - Done since the V7 check-in: the maths shelf grew from twelve to sixteen cards (M13 Modular arithmetic, M14 Probability basics, M15 Distributions, M16 Reading an A/B test), with additions to M2 and M3, a reading order on the shelf opener and a note on simulations in the closing notes. Whole-book check: 84 cards, 330 examples, each run in Java and in Python; every hidden check prints OK. Edition V8 (PDF 461 pages and EPUB, which passes the EPUB checker) went to the owner at 21:10.
 - No registry file was touched, no Duet seat was started, HOLD stays yes. Problems 15 to 20 stay paused.
 - Open: how the colours (the tan Layer 1 part) look on his tablet; whether "alpha-beta" means the beta distribution (card M15 is written that way); whether the AI and Gen AI tracks should teach the content or only map it over the books; when Problems 15 to 20 return. The record is `atlas-2.0/book-v2/notes/BOOK-V2-CHAT-RECORD_2026-12-26_V3.md` (V3 replaces V2, which stays).
+
+## 2026-12-27, the tracks re-evaluated (book work only)
+
+- The owner's reply to edition V8 (Sunday 15:51): he likes how the book goes; system design gets the same style (no memorising, throughput and load arithmetic first); the choice for the AI and Gen AI tracks (teach, or only map) waits until his course has started; re-evaluate every track, with intuition as the goal.
+- The re-evaluation and a plan for a system-design book in the book style are in `atlas-2.0/book-v2/notes/TRACKS-REEVALUATION_2026-12-27_V1.md`; his words and the decisions are in `BOOK-V2-CHAT-RECORD_2026-12-27_V4.md` (V4 replaces V3, which stays). Verdicts: the algorithm book stays the model and grows slowly; system design becomes a book (sibling folder `book-sd`, same engine, spine from the quantity laws, the distributed laws and the twelve-step ladder of the AWS Atlas data); AI and Gen AI wait; the failure stories become Story boxes in the system-design cards; Duet stays on hold (nothing has been pushed on its side since 23 December).
+- No registry file was touched, no Duet seat was started, HOLD stays yes. Problems 15 to 20 stay paused.
+- Open: his comments on V8; the colours on his tablet; "alpha-beta"; a yes or no on the system-design plan and on a "Guess first" box; whether to cancel the scheduled refill task of Tuesday 29 December; the failure-book choices; when Problems 15 to 20 return.

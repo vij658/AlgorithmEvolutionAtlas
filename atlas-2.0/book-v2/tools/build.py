@@ -1,10 +1,11 @@
-# V16 · 2026-12-26 20:24 CST
+# V17 · 2026-12-27 16:27 CST
 """Atlas 2.0 book V2: Markdown chapters -> every Java and Python example is really run -> one PDF and one EPUB.
 
     python3 -I tools/build.py check              lint the sources (stamps, labels, links, words that must not appear)
     python3 -I tools/build.py run                compile and run every example, print the differences, stop on a failure
     python3 -I tools/build.py build [--only 00,01] [--name SAMPLE]    run + PDF + EPUB + epubcheck
     python3 -I tools/build.py html [--only ...]  only write the HTML (to look at it quickly)
+    add  --book DIR  to build another book with the same engine: DIR holds chapters/, lib/, sources.csv, book.json
 
 The source language (see README.md):
     @@part key "Title" colour            a part page          @@chapter key "Title" [colour]
@@ -33,7 +34,8 @@ import uuid
 import zipfile
 from zoneinfo import ZoneInfo
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent
+ROOT = pathlib.Path(__file__).resolve().parent.parent      # the engine: tools/ and style/
+BOOK = ROOT                                                # the content: chapters/, lib/, sources.csv (--book changes it)
 ATLAS = ROOT.parent
 sys.path.insert(0, str(ROOT / 'tools'))
 import figs                                           # noqa: E402
@@ -47,6 +49,17 @@ TITLE = 'The Axioms and Layer 1'
 SUB = 'a book to read merrily, in Java and Python'
 SHORT = 'Atlas 2.0 · Axioms and Layer 1'
 LABELS = ('documented', 'independent', 'folklore', 'unknown')
+KINDS = {'axiom': 'Axiom', 'block': 'Block', 'problem': 'Problem', 'shelf': 'Shelf M'}     # how a cross reference names a card
+KICK = {'axiom': 'Axiom', 'block': 'Layer 1 block', 'problem': 'Problem', 'shelf': 'Maths shelf'}   # the small line above a title
+PLURAL = [('axiom', 'axioms'), ('shelf', 'maths shelf cards'), ('block', 'Layer 1 blocks'), ('problem', 'problems')]
+CHIP = 'Atlas id'
+NEWCHIP = 'new in this edition'
+NEWNOTE = 'New in this edition: no problem in the old list was filed under it yet.'
+PROBLEMS_LABEL = 'Problems in this book'
+USE_REGISTRY = True
+COVER = (('The Axioms', 'and Layer 1'), 'read merrily · Java and Python')
+BASE = 'Atlas-2.0_Axioms-and-Layer-1'
+HIDDEN_NOTE = 'that compare each solution with a slow, obviously correct one'
 BOXES = {                                              # kind: (label, css class)
     'fact': ('Fact · changes with the language or the machine', 'fact'),
     'logic': ('Logic · true in every language', 'logic'),
@@ -56,6 +69,7 @@ BOXES = {                                              # kind: (label, css class
     'newjava': ('New in Java', 'newjava'),
     'newpy': ('New in Python', 'newjava'),
     'sym': ('In symbols', 'sym'),
+    'guess': ('Guess first', 'guess'),
     'try': ('Try it', 'try'),
     'later': ('Comes back later', 'later'),
     'keep': ('Keep in your head · derive the rest', 'keepbox'),
@@ -94,8 +108,10 @@ class Card:
 
     @property
     def name(self):                                    # how a cross reference reads
-        return {'axiom': f'Axiom {self.num} · {self.title}', 'block': f'Block {self.num} · {self.title}',
-                'problem': f'Problem {self.num} · {self.title}', 'shelf': f'Shelf M{self.num} · {self.title}'}.get(self.kind, self.title)
+        if self.kind not in KINDS:
+            return self.title
+        gap = '' if self.kind == 'shelf' else ' '
+        return f'{KINDS[self.kind]}{gap}{self.num} · {self.title}'
 
     @property
     def plain(self):                                   # the same, with no middle dot, for code comments
@@ -211,7 +227,7 @@ def parse_file(path):
 
 def load_cards(only=None):
     cards = []
-    for p in sorted((ROOT / 'chapters').glob('*.md')):
+    for p in sorted((BOOK / 'chapters').glob('*.md')):
         if only and p.name[:2] not in only:
             continue
         cards += parse_file(p)
@@ -219,7 +235,7 @@ def load_cards(only=None):
 
 
 def load_snippets(cards):
-    path = ROOT / 'lib' / 'snippets.md'
+    path = BOOK / 'lib' / 'snippets.md'
     snips = {}
     if not path.exists():
         return snips
@@ -243,7 +259,7 @@ def load_snippets(cards):
 
 
 def sources_table():
-    path = ROOT / 'sources.csv'
+    path = BOOK / 'sources.csv'
     rows = {}
     if path.exists():
         lines = [x for x in path.read_text(encoding='utf-8').split('\n') if x and not x.startswith('#')]
@@ -256,7 +272,7 @@ def registry_counts():
     """For every old idea id: how many problems of the whole Atlas stand on it, directly or through the blocks built on it.
     Read only: data/placements.csv (problem -> ideas) and data/ideas.csv (idea -> the ideas it is built from)."""
     pl, ic = ATLAS / 'data' / 'placements.csv', ATLAS / 'data' / 'ideas.csv'
-    if not (pl.exists() and ic.exists()):
+    if not USE_REGISTRY or not (pl.exists() and ic.exists()):
         return {}
     needs = {r['idea_id']: [x for x in r['needs'].split('|') if x] for r in csv.DictReader(ic.open(encoding='utf-8'))}
     memo = {}
@@ -684,11 +700,11 @@ def used_by_html(card, ctx):
     if blocks:
         bits.append('Built into: ' + '; '.join(xref(ctx, f'bl:{u.key}') for u in blocks))
     if probs:
-        bits.append('Problems in this book: ' + '; '.join(xref(ctx, f'pr:{u.key}') for u in probs))
+        bits.append(PROBLEMS_LABEL + ': ' + '; '.join(xref(ctx, f'pr:{u.key}') for u in probs))
     if card.old and card.old in ctx.counts:
         bits.append(f'Across the whole Atlas, {ctx.counts[card.old]:,} problems stand on this idea, directly or through blocks built on it.')
-    if not card.old and card.kind in ('axiom', 'block'):
-        bits.append('New in this edition: no problem in the old list was filed under it yet.')
+    if not card.old and card.kind in ('axiom', 'block') and NEWNOTE:
+        bits.append(NEWNOTE)
     return f'<div class="usedby">{"<br/>".join(bits)}</div>' if bits and card.kind in ('axiom', 'block') else ''
 
 
@@ -698,9 +714,6 @@ def stands_html(card, ctx):
         return ''
     word = 'Stands on' if card.kind == 'problem' else 'Built from'
     return f'<div class="stands"><b>{word}:</b> ' + '; '.join(xref(ctx, k) for k in keys) + '</div>'
-
-
-KICK = {'axiom': 'Axiom', 'block': 'Layer 1 block', 'problem': 'Problem', 'shelf': 'Maths shelf'}
 
 
 def render_card(card, ctx, group_names):
@@ -716,14 +729,14 @@ def render_card(card, ctx, group_names):
                 f'<h1>{esc(card.title)}</h1>{render_items(card, ctx)}<div class="partlist"><ol>{rows}</ol></div></section>')
     if card.kind == 'chapter':
         return f'<section class="chapter c-{card.color}" id="{card.anchor}"><h1>{esc(card.title)}</h1>{render_items(card, ctx)}</section>'
-    chip = f'<span class="chip">Atlas id {esc(card.old)}</span>' if card.old else '<span class="chip">new in this edition</span>'
+    chip = f'<span class="chip">{esc(CHIP)} {esc(card.old)}</span>' if card.old else (f'<span class="chip">{esc(NEWCHIP)}</span>' if NEWCHIP else '')
     if card.kind == 'problem':
         chip = f'<span class="chip">LeetCode {esc(card.lc)}</span>'
     if card.kind == 'shelf':
         chip = '<span class="chip">the maths under the code</span>'
     kick = f'{KICK[card.kind]} {esc(str(card.num))} · {esc(group_names.get(id(card), ""))}'.rstrip(' ·')
     if card.kind == 'shelf':
-        kick = 'Maths shelf'
+        kick = KICK['shelf']
     wide = ' wide' if card.kind != 'axiom' or len(str(card.num)) > 2 else ''
     num = esc(str(card.num)) if card.kind != 'block' else 'B' + esc(str(card.num))
     if card.kind == 'shelf':
@@ -795,7 +808,7 @@ def colophon_html(stamp, exs, java_v, py_v, notes):
     nh = sum(1 for e in exs.values() if e.hidden)
     return (f'<section class="chapter" id="colophon"><h1>How this book was checked</h1>'
             f'<p>Every program shown with an output was compiled and run by the build that made this file ({esc(stamp)}): '
-            f'{nj} Java programs and {npy} Python programs, plus {nh} hidden checks that compare each solution with a slow, obviously correct one. '
+            f'{nj} Java programs and {npy} Python programs, plus {nh} hidden checks {HIDDEN_NOTE}. '
             f'The output you read is what the machine printed, not what anyone typed. Java: {esc(java_v)}. Python: {esc(py_v)}.</p>'
             f'{notes}</section>')
 
@@ -806,6 +819,9 @@ def colophon_html(stamp, exs, java_v, py_v, notes):
 def stylesheet(target):
     css = (ROOT / 'style' / 'book.css').read_text(encoding='utf-8')
     css += (ROOT / 'style' / ('pdf.css' if target == 'pdf' else 'epub.css')).read_text(encoding='utf-8')
+    extra = BOOK / 'style' / 'extra.css'
+    if BOOK != ROOT and extra.exists():
+        css += extra.read_text(encoding='utf-8')
     return css
 
 
@@ -957,11 +973,11 @@ def cover_png(path, stamp):
         d.rounded_rectangle([(W - wd) // 2, 1280 - n * 78, (W + wd) // 2, 1280 - n * 78 + 62], radius=16, fill=c, outline=(40, 40, 40), width=3)
     big, mid, small = font('Fira Sans:bold', 110), font('Fira Sans', 58), font('Fira Sans:bold', 50)
     y = 250
-    for line in ('The Axioms', 'and Layer 1'):
+    for line in COVER[0]:
         w = d.textlength(line, font=big)
         d.text(((W - w) / 2, y), line, font=big, fill=(28, 36, 48))
         y += 140
-    for text, yy, f in (('read merrily · Java and Python', y + 30, mid), (f'{VER}', 1480, big), (stamp, 1630, small)):
+    for text, yy, f in ((COVER[1], y + 30, mid), (f'{VER}', 1480, big), (stamp, 1630, small)):
         w = d.textlength(text, font=f)
         d.text(((W - w) / 2, yy), text, font=f, fill=(28, 36, 48))
     im.save(path)
@@ -1082,7 +1098,7 @@ def lint(cards, snips, exs, sources):
         if k in keys:
             bad.append(f'two cards share the key {k}')
         keys[k] = c
-    for p in sorted((ROOT / 'chapters').glob('*.md')) + [ROOT / 'lib' / 'snippets.md', ROOT / 'sources.csv', ROOT / 'README.md']:
+    for p in sorted((BOOK / 'chapters').glob('*.md')) + [BOOK / 'lib' / 'snippets.md', BOOK / 'sources.csv', BOOK / 'README.md']:
         if not p.exists():
             continue
         text = p.read_text(encoding='utf-8')
@@ -1097,7 +1113,7 @@ def lint(cards, snips, exs, sources):
         for k in c.stands + c.needs:
             if k not in keys:
                 bad.append(f'{c.anchor}: stands/needs {k} is not a card')
-    for p in (ROOT / 'chapters').glob('*.md'):
+    for p in (BOOK / 'chapters').glob('*.md'):
         for m in re.finditer(r'\[\[(ax|bl|pr|ch):([\w-]+)', p.read_text(encoding='utf-8')):
             if f'{m.group(1)}:{m.group(2)}' not in keys:
                 bad.append(f'{p.name}: link to {m.group(1)}:{m.group(2)} which is not a card')
@@ -1120,10 +1136,33 @@ def versions():
 def back_matter(cards, exs, stamp):
     java_v, py_v = versions()
     notes = ''
-    extra = ROOT / 'chapters' / 'zz-back.html'
+    extra = BOOK / 'chapters' / 'zz-back.html'
     if extra.exists():
         notes = extra.read_text(encoding='utf-8')
     return lambda ctx: colophon_html(stamp, exs, java_v, py_v, notes)
+
+
+def configure(book_dir):
+    """Point the engine at another book. Its folder holds chapters/, lib/, sources.csv, README.md and book.json."""
+    global BOOK, WORK, OUT, TITLE, SUB, SHORT, KINDS, KICK, PLURAL, CHIP, NEWCHIP, NEWNOTE, PROBLEMS_LABEL
+    global USE_REGISTRY, COVER, BASE, HIDDEN_NOTE
+    BOOK = book_dir
+    cfg = json.loads((book_dir / 'book.json').read_text(encoding='utf-8'))
+    TITLE, SUB, SHORT = cfg['title'], cfg['sub'], cfg['short']
+    WORK, OUT = pathlib.Path(cfg['cache']), pathlib.Path(cfg['out'])
+    KINDS = {**KINDS, **cfg.get('kinds', {})}
+    KICK = {**KICK, **cfg.get('kick', {})}
+    PLURAL = [tuple(x) for x in cfg.get('plural', [])] or PLURAL
+    CHIP = cfg.get('chip', CHIP)
+    NEWCHIP = cfg.get('new_chip', '')
+    NEWNOTE = cfg.get('new_note', '')
+    PROBLEMS_LABEL = cfg.get('problems_label', PROBLEMS_LABEL)
+    USE_REGISTRY = bool(cfg.get('registry', False))
+    COVER = (tuple(cfg['cover']['lines']), cfg['cover']['tag'])
+    BASE = cfg.get('base', BASE)
+    HIDDEN_NOTE = cfg.get('hidden_note', HIDDEN_NOTE)
+    for kind, label in cfg.get('boxes', {}).items():
+        BOXES[kind] = (label, BOXES[kind][1])
 
 
 def main():
@@ -1131,9 +1170,12 @@ def main():
     ap.add_argument('cmd', choices=['check', 'run', 'build', 'html'])
     ap.add_argument('--only', default='')
     ap.add_argument('--name', default='')
+    ap.add_argument('--book', default='')
     ap.add_argument('--force', action='store_true')
     ap.add_argument('--no-epub', action='store_true')
     a = ap.parse_args()
+    if a.book:
+        configure(pathlib.Path(a.book).resolve())
     global VER
     m = re.search(r'_V(\d+)$', a.name or '')
     VER = 'V' + (m.group(1) if m else str(EDITION))
@@ -1164,7 +1206,7 @@ def main():
         return
     now, stamp = clock()
     counts = registry_counts()
-    summary = f'{len([c for c in cards if c.kind == "axiom"])} axioms · {len([c for c in cards if c.kind == "shelf"])} maths shelf cards · {len([c for c in cards if c.kind == "block"])} Layer 1 blocks · {len([c for c in cards if c.kind == "problem"])} problems'
+    summary = ' · '.join(f'{n} {word}' for kind, word in PLURAL for n in [len([c for c in cards if c.kind == kind])] if n)
     back = back_matter(cards, exs, stamp)
     partial = bool(only)
     WORK.mkdir(parents=True, exist_ok=True)
@@ -1185,7 +1227,7 @@ def main():
         pages = new
     tree = toc_tree(cards)
     outline_and_info(tmp, tree, pages, stamp)
-    base = a.name or f'Atlas-2.0_Axioms-and-Layer-1_{now.strftime("%Y-%m-%d")}_V{EDITION}'
+    base = a.name or f'{BASE}_{now.strftime("%Y-%m-%d")}_V{EDITION}'
     pdf = OUT / (base + '.pdf')
     shutil.copy(tmp, pdf)
     import pikepdf

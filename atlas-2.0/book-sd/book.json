@@ -1,0 +1,17 @@
+{
+  "title": "System Design Atlas",
+  "sub": "laws and numbers first, in Java and Python",
+  "short": "Atlas 2.0 · System Design",
+  "cover": {"lines": ["System Design", "Atlas"], "tag": "numbers you can feel · Java and Python"},
+  "cache": "/home/claude/atlas2-staging/book-sd-cache",
+  "out": "/home/claude/atlas2-staging/editions/book-sd",
+  "base": "Atlas-2.0_System-Design",
+  "kinds": {"axiom": "Law", "block": "Rung", "problem": "Design"},
+  "kick": {"axiom": "Law", "block": "Rung of the ladder", "problem": "Design"},
+  "plural": [["axiom", "laws"], ["block", "rungs"], ["problem", "designs"]],
+  "chip": "AWS Atlas",
+  "problems_label": "Designs in this book",
+  "registry": false,
+  "boxes": {"fact": "Fact · true of one product, machine or year", "logic": "Logic · true in every system"},
+  "hidden_note": "that work out again, by another route, the numbers quoted in the sentences"
+}

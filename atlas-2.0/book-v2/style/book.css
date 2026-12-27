@@ -1,4 +1,4 @@
-/* V9 · 2026-12-26 20:27 CST */
+/* V10 · 2026-12-27 16:27 CST */
 /* Shared by the PDF and the EPUB. Sizes are in em so a reader's font size setting still works. */
 body { font-family: Georgia, 'Gelasio', 'Crimson Text', 'DejaVu Serif', serif; line-height: 1.45; color: #111; margin: 0; padding: 0; }
 h1, h2, h3, h4, .kicker, .lab, .bar, figcaption, .chip, .toc, .tag, .stands, .usedby, .pgnum, .mini { font-family: 'Fira Sans', 'DejaVu Sans', Arial, sans-serif; }
@@ -61,6 +61,9 @@ table.nb th, table.nb td { border: none; border-bottom: 1px solid #bbb; }
 .try { background: #f1f1f1; border-color: #555; }
 .keepbox { background: #f4e8cc; border-color: #8a6a1f; }
 .later { background: #d6efe9; border-color: #1b7a72; border-style: solid dashed solid solid; }
+.guess { background: #fffefb; border: 2px dashed #a3197d; border-left: 8px solid #a3197d; }
+.guess > .lab { color: #7d0f60; }
+.blank { display: inline-block; min-width: 6.5em; border-bottom: 1.5px solid #7d0f60; margin: 0 .25em; }
 .box .src { font-size: .78em; color: #333; font-family: 'Fira Sans', 'DejaVu Sans', sans-serif; margin-top: .2em; }
 .tagrow { font-size: .7em; text-transform: none; letter-spacing: 0; font-weight: normal; }
 

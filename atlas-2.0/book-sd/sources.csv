@@ -1,0 +1,10 @@
+# V1 · 2026-12-27 16:23 CST
+key,name,address
+gimli,"Board of Inquiry (Commissioner George H. Lockwood), Final Report on the Air Canada Boeing 767 C-GAUN accident at Gimli, Manitoba, 23 July 1983, April 1985",https://www.faa.gov/sites/faa.gov/files/2024-12/AirCanada143_C-GAUN.pdf
+hopper-nmah,"Smithsonian National Museum of American History, object record Nanoseconds Associated with Grace Hopper (about one hundred wires, each about 30 cm long)",https://www.si.edu/object/nanoseconds-associated-grace-hopper:nmah_692464
+hopper-talk,"Grace Hopper, lecture explaining the nanosecond with a piece of wire (video, shown on Open Culture)",https://openculture.com/2019/05/pioneering-computer-scientist-grace-hopper-shows-us-how-to-visualize-a-nanosecond-1983.html
+corning-smf28,"Corning SMF-28 Ultra optical fiber, Product Information PI1424 (effective group index of refraction 1.4676 at 1310 nm and 1.4682 at 1550 nm)",https://csmedia.corning.com/media/worldwide/coc/documents/Fiber/product-information-sheets/PI-1424-AEN.pdf
+little61,"John D. C. Little, A Proof for the Queuing Formula: L = λW, Operations Research 9(3), 1961, pages 383-387",https://doi.org/10.1287/opre.9.3.383
+little11,"John D. C. Little, Little's Law as Viewed on Its 50th Anniversary, Operations Research 59(3), 2011, pages 536-549",https://doi.org/10.1287/opre.1110.0940
+erlang,"MacTutor History of Mathematics Archive, University of St Andrews, biography of Agner Krarup Erlang",https://mathshistory.st-andrews.ac.uk/Biographies/Erlang/
+openjdk-random,"OpenJDK documentation and source of java.util.Random (a 48-bit seed moved on by a linear congruential formula), checked in Java 21",

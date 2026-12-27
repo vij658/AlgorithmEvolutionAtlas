@@ -1,0 +1,110 @@
+<!-- V1 · 2026-12-27 16:28 CST -->
+@@chapter how "How to read this book" yellow
+
+This book teaches how big software systems behave: how fast they answer, how much load they take, how they fail, and why adding a machine does not always help. It teaches this through **laws**. A law is a short statement that stays true whatever the system is. Each one is small enough to work out in your head, and each one is checked by a program that really runs, in **Java** and in **Python**, one under the other.
+
+The aim is **intuition**, not memory. You will not be asked to memorise product names, price lists or the settings of one cloud. Those change every year. You keep a few numbers and a few laws, and with them you can rebuild most of the rest on the back of an envelope.
+
+Three promises:
+
+1. **Every number is real.** The build that made this file compiled and ran each program and pasted in what the machine printed. Nobody typed an output by hand.
+2. **Guess, then look.** Most laws open with a *Guess first* box. Write a number down before you read on, and check it against the output of a program further down. Being wrong is the point: that is how a hunch turns into a feel.
+3. **Logic is kept, facts are dated.** A law of arithmetic never goes out of date. A fact about a product or a machine does. Facts sit in small yellow boxes with a source, and there are few of them.
+
+## The boxes you will meet
+
+Every card is made of the same few boxes, always in the same colour and with the same label, so your eye learns where to look.
+
+::: guess
+This box is a **guess first**. It sits at the top of a law and asks one question. A program further down prints the answer. Write your number on the line before you read on: <span class="blank">&nbsp;</span> A wrong guess teaches more than a right one, because you notice the gap.
+:::
+
+::: logic
+This box holds **logic**. Logic is true for every system. If you forget it, you can rebuild it with pencil and paper.
+:::
+
+::: fact
+This box holds a **fact**: something true of one product, one machine or one year. A fact names its source and goes out of date. The book keeps few of them, and keeps them small.
+:::
+
+::: story label=unknown
+This box holds a **story**: how people came to need the idea. Each story says how sure we are: *documented* (a source exists and is named), *independent* (the same idea turned up in two places on its own), *folklore* (everybody tells it, nobody can prove it) or *unknown* (the honest answer).
+:::
+
+::: breaks
+This box says **when the law breaks**, or what it leaves out, with an example you can run.
+:::
+
+::: peek
+This box is a **peek ahead**. It shows something that comes later in the book, for the reader who cannot wait. You can skip it.
+:::
+
+::: newjava
+This box explains a **new Java word** the first time it appears: what it does, in a line or two, and the Python word for the same thing.
+:::
+
+::: try
+This box is a **try it**. It gives you a small change to make to the program above it. Reading is good; changing a number and running it again is better.
+:::
+
+::: later
+This box says **where the law comes back**: which later card leans on it.
+:::
+
+::: keep
+**Keep:** the few lines worth remembering. **Derive:** what you can always work out again, and how. **Watch:** the slips that catch people. Every law ends with this tan box. It answers one question: what do I keep in my head, and what can I derive?
+:::
+
+In symbols: every time the text explains a piece of maths in English, the next line says it again in symbols, like this one: 5 × 60 = 300.
+
+## Java and Python, side by side
+
+Every program is shown twice. Java has the tan bar. Python has the blue bar. Under them, a dashed box shows what the machine printed. If both languages print the same thing you get one output box. If they print different things, you get two, and that difference is usually the lesson.
+
+Here is the smallest complete program. Later programs leave out the Java wrapper (the `class` and `main` lines) when they have no functions of their own, to save space. The wrapper is always there when you run the code yourself.
+
+```java ex=first
+public class Main {                           // every Java program lives in a class
+    public static void main(String[] args) {  // the machine starts running here
+        double rate = 5.0;                    // a named box: 5 requests a second
+        double seconds = 60.0;
+        double amount = rate * seconds;       // amount = rate x time (Law 1)
+        System.out.println("requests in a minute: " + amount);   // print one line
+    }
+}
+```
+```python ex=first
+rate = 5.0                    # a named box (Python does not need the word double)
+seconds = 60.0
+amount = rate * seconds       # amount = rate x time (Law 1)
+print("requests in a minute:", amount)       # print one line
+```
+
+Java is strict. Every box has a **type** written in front of it (`double` is a number with a decimal point), every line ends with `;`, and blocks sit inside `{ }`. Python works out types for itself and uses indentation and a `:` instead of braces. Neither style is better; each is just a different set of habits.
+
+::: newjava
+`System.out.println(x)` prints `x` and then moves to a new line. In Python the word is `print(x)`. In Java, `"requests: " + amount` glues text and a number into one text.
+:::
+
+## The symbols in this book
+
+| Symbol | Read it as | Example |
+|---|---|---|
+| `×` and `÷` | times, divided by | 5 × 60 = 300 |
+| `≈` | is about | 1,000,000 ÷ 86,400 ≈ 11.6 |
+| `≤` `≥` | at most, at least | 12.9 ≤ 13 |
+| `λ` | "lambda": how many things arrive each second, on average | λ = 200 a second |
+| `W` | how long one thing stays inside, on average | W = 0.05 s |
+| `L` | how many things are inside, on average | L = 10 |
+| `ρ` | "rho": how busy a worker is, from 0 (idle) to 1 (never idle) | ρ = 0.9 |
+| `ln` and `eˣ` | the natural logarithm, and its opposite | ln 1 = 0 |
+| `Σ` | add up a list of terms | Σ of the stays |
+| `ms` | a thousandth of a second | 55.7 ms |
+
+## How a law is built
+
+Every law has the same shape. Its name and one line come first. A **Guess first** follows where a guess is worth making. Then comes **What it is**, in words, followed at once by the same thing **In symbols**, and a picture where a picture helps. Then a program with its real output, a few boxes (logic, a small dated fact, a story with its source, and when the law breaks), and at the end one **Keep** box.
+
+## What this sample holds
+
+This is the first piece of the book, made so that you can judge the style before the rest is written. Part 1 will hold eight laws about numbers. This sample holds the first four: how often times how long is how many; distance costs time; how many things are inside a system; and why a queue explodes near full load. The last page lists the plan for the whole book. It is a plan, and you may change it.

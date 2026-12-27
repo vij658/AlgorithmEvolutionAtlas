@@ -1,4 +1,4 @@
-<!-- V111 · 2026-12-27 15:57 CST -->
+<!-- V112 · 2026-12-27 16:32 CST -->
 # Notes from the lead
 
 The lead (the supervising Claude session) writes here. Duet reads it; Duet never edits it.
@@ -691,3 +691,10 @@ Nine helper agents worked for six minutes in their own worktrees. Kept: four Roa
 - The re-evaluation and a plan for a system-design book in the book style are in `atlas-2.0/book-v2/notes/TRACKS-REEVALUATION_2026-12-27_V1.md`; his words and the decisions are in `BOOK-V2-CHAT-RECORD_2026-12-27_V4.md` (V4 replaces V3, which stays). Verdicts: the algorithm book stays the model and grows slowly; system design becomes a book (sibling folder `book-sd`, same engine, spine from the quantity laws, the distributed laws and the twelve-step ladder of the AWS Atlas data); AI and Gen AI wait; the failure stories become Story boxes in the system-design cards; Duet stays on hold (nothing has been pushed on its side since 23 December).
 - No registry file was touched, no Duet seat was started, HOLD stays yes. Problems 15 to 20 stay paused.
 - Open: his comments on V8; the colours on his tablet; "alpha-beta"; a yes or no on the system-design plan and on a "Guess first" box; whether to cancel the scheduled refill task of Tuesday 29 December; the failure-book choices; when Problems 15 to 20 return.
+
+## 2026-12-27, sample 1 of the system-design book built (book work only)
+
+- Built in `atlas-2.0/book-sd/`, working title System Design Atlas: front pages, Laws 1 to 4 of Part 1 (rate, time, amount; distance costs time; Little's law; queues explode near full load) and a plan page. 37-page PDF and an EPUB that passes the EPUB checker; 13 programs, every output identical in Java and in Python, four hidden checks print OK. Each law opens with a "Guess first" box and has a story with a named source.
+- The builder (V17) now takes `--book DIR`; the algorithms book is unchanged (check: 84 cards, 330 examples; a test build of V8 gave the same 461 pages and text). Record: `atlas-2.0/book-v2/notes/BOOK-V2-CHAT-RECORD_2026-12-27_V5.md` (V5 replaces V4, which stays), decisions 39 to 45.
+- No registry file was touched, no Duet seat was started, HOLD stays yes. Problems 15 to 20 stay paused.
+- Open: his reading of sample 1 and of V8; yes or no on the system-design plan and on the Guess-first box; whether to cancel the scheduled refill task of Tuesday 29 December; the colours on his tablet; "alpha-beta"; the failure-book choices; when Problems 15 to 20 return.

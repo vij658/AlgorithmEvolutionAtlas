@@ -1,4 +1,4 @@
-# V20 · 2026-12-26 20:58 CST
+# V21 · 2026-12-27 16:27 CST
 """Figures for the book, drawn as SVG by small functions. One call: make(name, args) -> (svg text, alt text).
 
 Drawn for a black-and-white e-ink screen: strong outlines, pale fills, words next to every colour.
@@ -1709,12 +1709,108 @@ def betacurves(a1='4', b1='8', a2='31', b2='71', a3='301', b3='701'):
         'a belief that narrows with data'
 
 
+def triangle(top='Amount', left='Rate', right='Time'):
+    """The cover-up triangle: top = left x right. Cover the one you want and what is left tells you how to get it."""
+    top, left, right = (x.replace('_', ' ') for x in (top, left, right))
+    W, H = 640, 214
+    body = P('M160 14 L36 182 L284 182 Z', fill=PALE, sw=2.4)
+    body += L(98, 98, 222, 98, sw=2.2) + L(160, 98, 160, 182, sw=2.2)
+    body += T(160, 78, top, 17, weight='bold')
+    body += T(98, 148, left, 17, weight='bold') + T(222, 148, right, 17, weight='bold')
+    rows = [f'{top} = {left} × {right}', f'{left} = {top} ÷ {right}', f'{right} = {top} ÷ {left}']
+    for i, r in enumerate(rows):
+        body += T(330, 72 + i * 40, r, 18, anchor='start', weight='bold' if i == 0 else 'normal')
+    body += T(330, 196, 'cover the one you want to find', 13, anchor='start', fill='#333')
+    return svg(W, H, body, f'a triangle with {top} on top, {left} and {right} below: {top} is {left} times {right}'), \
+        f'{top} = {left} × {right}'
+
+
+def ruler(*marks):
+    """A distance ruler: kilometres on one row, the round-trip floor in milliseconds on the next, marks for named pairs.
+    ruler Dallas-Chicago=1300 New_York-London=5570"""
+    W, H = 660, 236
+    x0, x1, top_km = 130, 618, 20000
+    X = lambda km: x0 + (x1 - x0) * km / top_km                         # noqa: E731
+    y = 150
+    body = L(x0 - 6, y, x1 + 6, y, sw=2.4)
+    for km in range(0, top_km + 1, 1000):
+        big = km % 5000 == 0
+        body += L(X(km), y - (9 if big else 5), X(km), y + (9 if big else 5), sw=2 if big else 1.4)
+        if big:
+            body += T(X(km), y + 28, f'{km:,}', 13.5, weight='bold')
+            body += T(X(km), y + 52, f'{km // 100}', 13.5, weight='bold')
+    body += T(x0 - 16, y + 28, 'km', 13, anchor='end', fill='#333') + T(x0 - 16, y + 52, 'ms, round trip', 13, anchor='end', fill='#333')
+    levels = (30, 66, 102)
+    for i, m in enumerate(marks):
+        name, km = m.rsplit('=', 1)
+        km = float(km)
+        label = name.replace('_', ' ').replace('-', '–')
+        h = levels[i % 3]
+        body += L(X(km), y, X(km), y - h, sw=1.6, dash='4 3')
+        body += C(X(km), y, 5, fill=INK)
+        body += T(X(km), y - h - 22, label, 13, weight='bold')
+        body += T(X(km), y - h - 7, f'{km:,.0f} km · {km / 100:,.1f} ms', 12.5, fill='#222')
+    return svg(W, H, body, 'a ruler of distance in kilometres, with the round-trip time floor in milliseconds underneath: one millisecond for every hundred kilometres'), \
+        'distance and the round-trip floor'
+
+
+def inbox(lam='2', w='5', per='minute', unit='minutes'):
+    """Little's law as a picture: items come in, stay a while, go out. Dots inside = L = lam x w."""
+    lam_v, w_v = float(lam), float(w)
+    big_l = lam_v * w_v
+    W, H = 640, 226
+    body = R(196, 40, 248, 112, fill=SKY, sw=2.4, rx=10)
+    body += A(26, 96, 190, 96, sw=2.4) + A(450, 96, 614, 96, sw=2.4)
+    body += T(108, 78, f'{lam} arrive per {per}', 14.5, weight='bold') + T(532, 78, f'{lam} leave per {per}', 14.5, weight='bold')
+    n = min(int(round(big_l)), 30)
+    cols = 5 if n <= 10 else 10
+    for k in range(n):
+        r, c = divmod(k, cols)
+        row_n = min(cols, n - r * cols)
+        body += C(320 + (c - (row_n - 1) / 2) * 26, 62 + r * 26, 9, fill='#fff', sw=1.9)
+    body += T(320, 142, f'L = {big_l:g} inside, on average', 14.5, weight='bold') if n <= 20 else ''
+    body += P('M196 166 L196 174 L444 174 L444 166', sw=1.8)
+    body += T(320, 194, f'each one stays W = {w} {unit} on average', 14.5)
+    body += T(320, 216, f'L = λ × W = {lam} × {w} = {big_l:g}', 15.5, weight='bold')
+    return svg(W, H, body, f'a box with {lam} items arriving per {per}, each staying {w} {unit}: on average {big_l:g} are inside'), \
+        f'{big_l:g} inside = {lam} per {per} × {w} {unit}'
+
+
+def qcurve():
+    """How long a request spends in one server, as a multiple of the bare work time, as the server gets busier."""
+    W, H = 660, 330
+    x0, x1, y0, y1, ymax = 84, 628, 282, 28, 20.0
+    X = lambda r: x0 + (x1 - x0) * r                                    # noqa: E731
+    Y = lambda v: y0 - (y0 - y1) * (min(v, ymax) - 0) / ymax            # noqa: E731
+    body = L(x0, y0, x1 + 6, y0, sw=2.2) + L(x0, y0, x0, y1 - 8, sw=2.2)
+    for pc in (0, 25, 50, 75, 100):
+        body += L(X(pc / 100), y0, X(pc / 100), y0 + 7) + T(X(pc / 100), y0 + 24, f'{pc}%', 13.5)
+    for v in (1, 5, 10, 15, 20):
+        body += L(x0 - 7, Y(v), x0, Y(v)) + T(x0 - 12, Y(v) + 5, f'{v}×', 13.5, anchor='end')
+    pts = [(r / 400, 1 / (1 - r / 400)) for r in range(0, 381)]             # up to 95 percent
+    body += P('M' + ' L'.join(f'{X(r):.1f} {Y(v):.1f}' for r, v in pts), sw=3.2)
+    body += L(X(1), y0, X(1), y1 - 8, sw=1.8, dash='7 5')
+    body += T(X(1) + 15, (y0 + y1) / 2, 'full load: it never settles', 13.5, weight='bold',
+              extra=f' transform="rotate(-90 {X(1) + 15:g} {(y0 + y1) / 2:g})"')
+    marks = [(0.5, 2, 'end', -12, -7), (0.8, 5, 'end', -12, -7), (0.9, 10, 'end', -12, -7), (0.95, 20, 'end', -12, -7)]
+    for r, v, anchor, dx, dy in marks:
+        body += L(X(r), Y(v), X(r), y0, sw=1.2, dash='3 3') + L(x0, Y(v), X(r), Y(v), sw=1.2, dash='3 3')
+        body += C(X(r), Y(v), 5.5, fill=INK)
+        body += T(X(r) + dx, Y(v) + dy, f'{int(r * 100)}% busy: {v}×', 14, anchor=anchor, weight='bold')
+    body += T((x0 + x1) / 2, H - 6, 'how busy the worker is', 14, fill='#222')
+    body += T(14, (y0 + y1) / 2, 'time in the system ÷ bare work time', 13.5, fill='#222', extra=f' transform="rotate(-90 14 {(y0 + y1) / 2:g})"')
+    return svg(W, H, body, 'a curve that climbs slowly and then shoots up: at 50 percent busy a request takes 2 times its bare work time, at 80 percent 5 times, at 90 percent 10 times, at 95 percent 20 times'), \
+        'the wait climbs steeply near full load'
+
+
 REG = {'groups': groups, 'bits': bits, 'numberline': numberline, 'boxrow': boxrow, 'area': area, 'divide': divide, 'places': places, 'pow2': pow2, 'wheel': wheel, 'squares': squares, 'sticks': sticks, 'cycle3': cycle3, 'branch': branch, 'boundary': boundary, 'relu3': relu3,
        'circuits': circuits, 'gates': gates, 'halfadder': halfadder, 'bitop': bitop, 'shift': shift,
        'growth': growth, 'venn': venn, 'vec': vec, 'rotate': rotate, 'graph': graph, 'fitline': fitline,
        'varbox': varbox, 'loopflow': loopflow, 'scan': scan, 'callstack': callstack, 'alias': alias, 'chain': chain, 'room': room, 'qs': qs, 'hashrow': hashrow,
        'pigeons': pigeons, 'fenceposts': fenceposts, 'dominoes': dominoes, 'lsquare': lsquare, 'euclid': euclid,
        'funcbox': funcbox, 'rulers': rulers, 'meet': meet, 'hours': hours, 'venn2': venn2, 'slots': slots, 'nearest10': nearest10, 'fives': fives, 'lettercols': lettercols, 'carry': carry, 'journey': journey, 'narrow': narrow, 'ring': ring, 'bell': bell, 'gapbar': gapbar, 'betacurves': betacurves}
+
+REG.update({'triangle': triangle, 'ruler': ruler, 'inbox': inbox, 'qcurve': qcurve})
 
 
 def make(name, args):

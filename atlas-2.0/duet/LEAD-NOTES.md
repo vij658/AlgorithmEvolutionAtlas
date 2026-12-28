@@ -1,4 +1,4 @@
-<!-- V112 · 2026-12-27 16:32 CST -->
+<!-- V113 · 2026-12-28 00:36 CST -->
 # Notes from the lead
 
 The lead (the supervising Claude session) writes here. Duet reads it; Duet never edits it.
@@ -698,3 +698,10 @@ Nine helper agents worked for six minutes in their own worktrees. Kept: four Roa
 - The builder (V17) now takes `--book DIR`; the algorithms book is unchanged (check: 84 cards, 330 examples; a test build of V8 gave the same 461 pages and text). Record: `atlas-2.0/book-v2/notes/BOOK-V2-CHAT-RECORD_2026-12-27_V5.md` (V5 replaces V4, which stays), decisions 39 to 45.
 - No registry file was touched, no Duet seat was started, HOLD stays yes. Problems 15 to 20 stay paused.
 - Open: his reading of sample 1 and of V8; yes or no on the system-design plan and on the Guess-first box; whether to cancel the scheduled refill task of Tuesday 29 December; the colours on his tablet; "alpha-beta"; the failure-book choices; when Problems 15 to 20 return.
+
+## 2026-12-28, sample 2 of the system-design book built (book work only)
+
+- Built in `atlas-2.0/book-sd/`: Laws 5 to 8, the rest of Part 1 (parts in a row multiply their uptime; copies side by side multiply their downtime; fan out and the slowest one decides; the part that cannot be split caps the speed-up), and Laws 9 to 12 of Part 2 (failure is normal at scale; silence is ambiguous; there is no shared clock; same order, same state). Twelve laws in all. 101-page PDF and an EPUB that passes the EPUB checker; 29 programs shown in Java and in Python plus 12 hidden checks (41 examples), every output identical in both languages, every hidden check prints OK. Each story and fact box names a source in `sources.csv`.
+- The builder (V18) gained a `@@color` directive and a small page-break fix (stylesheet pdf.css V6); figures V23 has seven new pictures. The algorithms book is unchanged (check: 84 cards, 330 examples). Record: `atlas-2.0/book-v2/notes/BOOK-V2-CHAT-RECORD_2026-12-28_V6.md` (V6 replaces V5, which stays), decisions 46 to 53.
+- No registry file was touched, no Duet seat was started, HOLD stays yes. Problems 15 to 20 stay paused.
+- Open: his reading of samples 1 and 2 and of V8; yes or no on the system-design plan and on the Guess-first box; whether to cancel the scheduled refill task of Tuesday 29 December (or reword it so that it only reminds and starts nothing while the hold is on); the colours on his tablet; "alpha-beta"; the failure-book choices; when Problems 15 to 20 return.

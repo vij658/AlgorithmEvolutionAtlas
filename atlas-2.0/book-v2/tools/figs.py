@@ -1,4 +1,4 @@
-# V21 · 2026-12-27 16:27 CST
+# V23 · 2026-12-27 23:28 CST
 """Figures for the book, drawn as SVG by small functions. One call: make(name, args) -> (svg text, alt text).
 
 Drawn for a black-and-white e-ink screen: strong outlines, pale fills, words next to every colour.
@@ -1803,6 +1803,188 @@ def qcurve():
         'the wait climbs steeply near full load'
 
 
+# ---------------------------------------------------------------------------------------------------------------
+# Figures for the System Design Atlas, laws 5 to 12
+
+def _fx(x, d=8):
+    """A fraction written without a tail of zeros: 0.000001, not 0.00000100 or 1e-06."""
+    s = f'{x:.{d}f}'.rstrip('0').rstrip('.')
+    return s or '0'
+
+
+def series(n='5', a='99.9'):
+    """Parts in a row, all needed: the chain works only when every part works. a = each part's uptime in percent."""
+    n, a = int(n), float(a)
+    total = (a / 100) ** n * 100
+    W, gap = 660, 28
+    bw = min(84, (W - 90 - (n - 1) * gap) / n)
+    x0 = (W - (n * bw + (n - 1) * gap)) / 2
+    xe = x0 + n * bw + (n - 1) * gap
+    y = 30
+    body = A(x0 - 36, y + 29, x0 - 2, y + 29, sw=2) + A(xe + 2, y + 29, xe + 36, y + 29, sw=2)
+    for i in range(n):
+        x = x0 + i * (bw + gap)
+        body += R(x, y, bw, 58, fill=PALE if i % 2 == 0 else PALE2, rx=8, sw=2)
+        body += T(x + bw / 2, y + 24, f'part {i + 1}', 14.5, weight='bold')
+        body += T(x + bw / 2, y + 45, f'up {a:g}%', 13.5)
+        if i:
+            body += A(x - gap + 2, y + 29, x - 2, y + 29, sw=2)
+    body += P(f'M{x0:g} {y + 70} L{x0:g} {y + 78} L{xe:g} {y + 78} L{xe:g} {y + 70}', sw=1.8)
+    prod = ' × '.join([_fx(a / 100)] * n)
+    body += T(W / 2, y + 104, f'{prod} = {total / 100:.3f}', 15.5, weight='bold')
+    body += T(W / 2, y + 128, f'every part must work, so the chain works {total:.2f}% of the time', 14.5)
+    return svg(W, y + 144, body, f'{n} parts in a row, each up {a:g} percent of the time; a request that needs all of them works {total:.2f} percent of the time'), \
+        f'{n} parts in a row, all needed'
+
+
+def parallel(k='3', q='1'):
+    """Copies side by side, any one will do: the group is down only when every copy is down. q = each copy's downtime in percent."""
+    k, q = int(k), float(q)
+    group = (q / 100) ** k * 100
+    W, bh, gap, y0 = 660, 40, 14, 24
+    cx1, cx2 = 150, 510
+    top, bot = y0 + bh / 2, y0 + (k - 1) * (bh + gap) + bh / 2
+    mid = (top + bot) / 2
+    body = A(40, mid, cx1 - 1, mid, sw=2) + A(cx2 + 1, mid, W - 40, mid, sw=2)
+    body += L(cx1, top, cx1, bot, sw=2.2) + L(cx2, top, cx2, bot, sw=2.2)
+    for i in range(k):
+        yc = y0 + i * (bh + gap)
+        body += L(cx1, yc + bh / 2, 205, yc + bh / 2, sw=2) + L(455, yc + bh / 2, cx2, yc + bh / 2, sw=2)
+        body += R(205, yc, 250, bh, fill=PALE if i % 2 == 0 else PALE2, rx=8, sw=2)
+        body += T(330, yc + 25, f'copy {i + 1} · down {q:g}% of the time', 14.5, weight='bold')
+    yb = y0 + k * bh + (k - 1) * gap + 32
+    prod = ' × '.join([_fx(q / 100)] * k)
+    body += T(W / 2, yb, f'down only if every copy is down: {prod} = {_fx(group / 100)}', 15, weight='bold')
+    body += T(W / 2, yb + 24, f'so the group is down {_fx(group)}% of the time', 14.5)
+    return svg(W, yb + 40, body, f'{k} copies side by side, each down {q:g} percent of the time; a request works if any one copy works, so the group is down only {_fx(group)} percent of the time'), \
+        f'{k} copies side by side, any one will do'
+
+
+def fanout(n='6'):
+    """A request sends n calls at once and waits for all of them: it ends when the slowest one ends."""
+    n = max(3, min(int(n), 8))
+    base = [64, 46, 78, 52, 58, 70, 44, 60]
+    slow = n // 2
+    W, x0, long_bar = 660, 150, 330
+    y0 = 30
+    body = ''
+    for i in range(n):
+        yy = y0 + i * 32
+        d = long_bar if i == slow else base[i]
+        body += T(x0 - 12, yy + 16, f'call {i + 1}', 13.5, anchor='end')
+        body += R(x0, yy, d, 22, fill=ROSE if i == slow else SKY, rx=4, sw=1.8)
+    end = x0 + long_bar
+    ybot = y0 + n * 32 - 6
+    body += T(end - 10, y0 + slow * 32 + 16, 'one slow call', 13.5, anchor='end', weight='bold')
+    body += L(end, y0 - 12, end, ybot + 8, sw=2, dash='7 5')
+    body += A(x0, ybot + 16, x0 + 410, ybot + 16, sw=2) + T(x0 + 418, ybot + 21, 'time', 13.5, anchor='start')
+    body += T(end, ybot + 46, 'the request is done only here', 14.5, weight='bold')
+    return svg(W, ybot + 62, body, f'a request sends {n} calls at once; five finish quickly and one is slow, and the request finishes only when the slow one does'), \
+        f'{n} calls at once; the slowest sets the time'
+
+
+def amdahl(*pcts):
+    """Speed-up against number of machines (both on log scales) for jobs with a given share of serial work, in percent."""
+    pcts = [float(p) for p in (pcts or ('1', '5', '25'))]
+    W, H = 660, 330
+    x0, x1, y0, y1, top = 84, 520, 282, 28, 7.0
+    X = lambda n: x0 + (x1 - x0) * math.log2(n) / 10                                   # noqa: E731
+    Y = lambda v: y0 - (y0 - y1) * math.log2(min(v, 2 ** top)) / top                    # noqa: E731
+    body = L(x0, y0, x1 + 6, y0, sw=2.2) + L(x0, y0, x0, y1 - 8, sw=2.2)
+    for e in range(0, 11, 2):
+        body += L(X(2 ** e), y0, X(2 ** e), y0 + 7) + T(X(2 ** e), y0 + 24, f'{2 ** e:,}', 13.5)
+    for v in (1, 4, 16, 64):
+        body += L(x0 - 7, Y(v), x0, Y(v)) + T(x0 - 12, Y(v) + 5, f'{v}×', 13.5, anchor='end')
+    ideal = [(2 ** (e / 4), 2 ** (e / 4)) for e in range(0, 29)]
+    body += P('M' + ' L'.join(f'{X(n):.1f} {Y(v):.1f}' for n, v in ideal), sw=1.6, extra='stroke-dasharray="2 5"')
+    body += T(X(2 ** 5.2) - 8, Y(2 ** 5.2) - 8, 'no serial work', 13, anchor='end', fill='#333')
+    dashes = ['', '9 5', '3 4']
+    for j, pc in enumerate(pcts):
+        s = pc / 100
+        pts = [(2 ** (e / 4), 1 / (s + (1 - s) / 2 ** (e / 4))) for e in range(0, 41)]
+        body += P('M' + ' L'.join(f'{X(n):.1f} {Y(v):.1f}' for n, v in pts), sw=3.2, extra=(f'stroke-dasharray="{dashes[j % 3]}"' if dashes[j % 3] else ''))
+        yend = Y(pts[-1][1])
+        body += T(x1 + 12, yend - 3, f'{pc:g}% serial', 13.5, anchor='start', weight='bold')
+        body += T(x1 + 12, yend + 13, f'never above {1 / s:g}×', 13, anchor='start')
+    body += T((x0 + x1) / 2, H - 6, 'number of machines (each step doubles)', 14, fill='#222')
+    body += T(14, (y0 + y1) / 2, 'speed-up (each step ×4)', 13.5, fill='#222', extra=f' transform="rotate(-90 14 {(y0 + y1) / 2:g})"')
+    return svg(W, H, body, 'speed-up against number of machines on log scales: with no serial work the speed-up equals the machines; with a serial share the curve flattens at one divided by that share'), \
+        'speed-up flattens at 1 ÷ the serial share'
+
+
+def skew():
+    """Two machines whose clocks differ by 5 ms: the arrival is stamped before the send."""
+    W, H = 660, 322
+    xa, xb = 190, 480
+    body = L(xa, 40, xa, 236, sw=2.4) + L(xb, 40, xb, 236, sw=2.4)
+    body += T(xa, 26, 'machine A', 15, weight='bold') + T(xb, 26, 'machine B', 15, weight='bold')
+    body += T(xa, 256, 'clock 5 ms ahead', 13.5, fill='#333') + T(xb, 256, 'clock right', 13.5, fill='#333')
+    ya, yb = 92, 156
+    body += A(xa + 4, ya, xb - 4, yb, sw=2.4)
+    body += C(xa, ya, 5.5, fill=INK) + C(xb, yb, 5.5, fill=INK)
+    body += T(xa - 14, ya - 2, 'send', 14, anchor='end', weight='bold') + T(xa - 14, ya + 15, 'stamped 10.005', 14, anchor='end')
+    body += T(xb + 14, yb - 2, 'arrive', 14, anchor='start', weight='bold') + T(xb + 14, yb + 15, 'stamped 10.002', 14, anchor='start')
+    body += T((xa + xb) / 2, 106, 'takes 2 ms', 13.5, fill='#333')
+    body += T(W / 2, 288, 'true times: sent at 10.000, arrived at 10.002', 14, fill='#222')
+    body += T(W / 2, 308, 'by the stamps the arrival is 3 ms before the send', 15, weight='bold')
+    return svg(W, H, body, 'machine A sends a message stamped 10.005 by its clock, which is 5 ms ahead; it arrives 2 ms later at machine B, stamped 10.002, so by the stamps it arrives 3 ms before it was sent'), \
+        'the arrival is stamped before the send'
+
+
+def _xmark(cx, cy, r=7):
+    return L(cx - r, cy - r, cx + r, cy + r, sw=2.8) + L(cx - r, cy + r, cx + r, cy - r, sw=2.8)
+
+
+def silence():
+    """Four different things that look the same to the sender: nothing comes back."""
+    W, H = 660, 282
+    sx, rx_ = 232, 436
+    rows = [('request lost', 'not done'), ('receiver down', 'not done'), ('reply lost', 'done'), ('reply too late', 'done')]
+    body = T(sx + 17, 20, 'sender', 14, weight='bold') + T(rx_ + 17, 20, 'receiver', 14, weight='bold')
+    for i, (name, done) in enumerate(rows):
+        y = 56 + i * 58
+        body += T(14, y + 5, name, 14, anchor='start', weight='bold') + T(14, y + 22, f'work {done}', 13, anchor='start', fill='#333')
+        body += R(sx, y - 18, 34, 36, fill=PALE, rx=6, sw=2) + R(rx_, y - 18, 34, 36, fill=PALE2 if i != 1 else '#ddd', rx=6, sw=2,
+                                                                   extra='stroke-dasharray="5 3"' if i == 1 else '')
+        out_end = (sx + rx_) / 2 if i == 0 else rx_ - 2
+        body += A(sx + 36, y - 7, out_end, y - 7, sw=2)
+        if i == 0:
+            body += _xmark(out_end + 12, y - 7)
+        if i == 1:
+            body += _xmark(rx_ + 17, y)
+        if i == 2:
+            body += A(rx_ - 2, y + 9, (sx + rx_) / 2 + 20, y + 9, sw=2) + _xmark((sx + rx_) / 2 + 8, y + 9)
+        if i == 3:
+            body += A(rx_ - 2, y + 9, sx + 38, y + 9, sw=2, stroke='#777') + T((sx + rx_ + 36) / 2, y + 27, 'after the timeout', 12.5, fill='#333')
+        body += T(rx_ + 54, y + 5, 'sender hears nothing', 13.5, anchor='start')
+    return svg(W, H, body, 'four ways to hear nothing back: the request was lost, the receiver was down, the reply was lost, or the reply came after the timeout; in the last two the work was done'), \
+        'four causes, one silence'
+
+
+def replicas():
+    """Copies that get the same commands in the same order agree; with different orders they need not."""
+    W, H = 660, 262
+    groups_ = [('same order', 24, [['−80', '−60', '+50']] * 3, ['ends 70', 'ends 70', 'ends 70'], ['refused −60'] * 3, PALE),
+               ('different orders', 348, [['−80', '−60', '+50'], ['+50', '−80', '−60'], ['−60', '−80', '+50']],
+                ['ends 70', 'ends 10', 'ends 90'], ['refused −60', 'none refused', 'refused −80'], PALE2)]
+    body = ''
+    for title, gx, logs, ends, refused, fill in groups_:
+        body += T(gx + 144, 22, title, 15, weight='bold')
+        for i in range(3):
+            x = gx + i * 100
+            body += R(x, 36, 88, 168, fill=fill, rx=8, sw=2)
+            body += T(x + 44, 58, 'start 100', 13.5, fill='#333')
+            for j, c in enumerate(logs[i]):
+                body += T(x + 44, 86 + j * 24, c, 15.5, weight='bold')
+            body += L(x + 12, 148, x + 76, 148, sw=1.4)
+            body += T(x + 44, 170, ends[i], 15, weight='bold')
+            body += T(x + 44, 192, refused[i], 12.5, fill='#333')
+    body += T(168, 232, 'all three agree', 14.5, weight='bold') + T(492, 232, 'three different answers', 14.5, weight='bold')
+    body += T(W / 2, 252, 'start 100; a withdrawal that would go below zero is refused', 13, fill='#333')
+    return svg(W, H, body, 'three copies of a bank account start at 100 and receive the commands minus 80, minus 60 and plus 50; in the same order all end at 70, in three different orders they end at 70, 10 and 90'), \
+        'same order, same state'
+
+
 REG = {'groups': groups, 'bits': bits, 'numberline': numberline, 'boxrow': boxrow, 'area': area, 'divide': divide, 'places': places, 'pow2': pow2, 'wheel': wheel, 'squares': squares, 'sticks': sticks, 'cycle3': cycle3, 'branch': branch, 'boundary': boundary, 'relu3': relu3,
        'circuits': circuits, 'gates': gates, 'halfadder': halfadder, 'bitop': bitop, 'shift': shift,
        'growth': growth, 'venn': venn, 'vec': vec, 'rotate': rotate, 'graph': graph, 'fitline': fitline,
@@ -1810,7 +1992,9 @@ REG = {'groups': groups, 'bits': bits, 'numberline': numberline, 'boxrow': boxro
        'pigeons': pigeons, 'fenceposts': fenceposts, 'dominoes': dominoes, 'lsquare': lsquare, 'euclid': euclid,
        'funcbox': funcbox, 'rulers': rulers, 'meet': meet, 'hours': hours, 'venn2': venn2, 'slots': slots, 'nearest10': nearest10, 'fives': fives, 'lettercols': lettercols, 'carry': carry, 'journey': journey, 'narrow': narrow, 'ring': ring, 'bell': bell, 'gapbar': gapbar, 'betacurves': betacurves}
 
-REG.update({'triangle': triangle, 'ruler': ruler, 'inbox': inbox, 'qcurve': qcurve})
+REG.update({'triangle': triangle, 'ruler': ruler, 'inbox': inbox, 'qcurve': qcurve,
+            'series': series, 'parallel': parallel, 'fanout': fanout, 'amdahl': amdahl,
+            'skew': skew, 'silence': silence, 'replicas': replicas})
 
 
 def make(name, args):

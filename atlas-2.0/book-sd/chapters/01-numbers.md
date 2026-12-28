@@ -1,7 +1,7 @@
-<!-- V1 · 2026-12-27 16:29 CST -->
+<!-- V2 · 2026-12-28 00:31 CST -->
 @@part numbers "Numbers you can feel" orange
 
-Eight laws about quantities: how often, how far, how many at once, how full. They need only multiplication and a little patience, and every later part of the book leans on them. Each one is a line you can run in your head, and each one comes with a program that checks it by running it. This sample holds the first four. The other four (nines in a row, nines in parallel, the slow tail of many calls, and the cap on speeding things up) come in the next piece.
+Eight laws about quantities: how often, how far, how many at once, how full. They need only multiplication and a little patience, and every later part of the book leans on them. Each one is a line you can run in your head, and each one comes with a program that checks it by running it. The first four are about rates, waits and queues. The other four (nines in a row, nines in parallel, the slow tail of many calls, and the cap on speeding things up) follow them.
 
 @@axiom 1 rate "Rate, time, amount" Q01 "How often times how long is how many, and the one number to remember: the seconds in a day."
 
@@ -269,7 +269,7 @@ In symbols: k round trips one after another take about k × D ÷ 100 ms at best.
 That is why systems keep copies of their data near their users, and why a protocol that chats back and forth is cheap inside one building and ruinous across an ocean.
 
 ::: peek
-**Waiting in a row, or waiting together.** The k round trips above depend on one another: each waits for the one before it. Requests that do not depend on each other can be sent together, and then you wait for the slowest, not for the sum. Law 7 and Law 8 (next piece) work out what that does to speed.
+**Waiting in a row, or waiting together.** The k round trips above depend on one another: each waits for the one before it. Requests that do not depend on each other can be sent together, and then you wait for the slowest, not for the sum. [[ax:fanout|Law 7]] and [[ax:amdahl|Law 8]] work out what that does to speed.
 :::
 
 ::: story label=documented src=hopper-nmah,hopper-talk
@@ -287,7 +287,7 @@ In symbols: 299,792,458 m/s × 0.000000001 s ≈ 0.30 m. Light covers 30 cm in a
 :::
 
 ::: later
-**Where this comes back.** The ladder in Part 3 (next piece) has a step called "copies nearby": it exists because of this law. Part 2 asks what a machine can know about a far-away machine that it cannot hear from, and the answer starts with the floor you just computed.
+**Where this comes back.** The ladder in Part 3 (next piece) has a step called "copies nearby": it exists because of this law. [[ax:silence|Law 10]] asks what a machine can know about a far-away machine that it cannot hear from, and [[ax:clocks|Law 11]] shows that two far-away machines cannot even share the time. Both start from the floor you just computed.
 :::
 
 ::: keep
@@ -745,7 +745,7 @@ In symbols: traffic in erlangs = λ × W, the call rate times the time each call
 :::
 
 ::: later
-**Where this comes back.** Law 7 (next piece) asks how long the slowest of many calls takes, and the answer leans on this queue. Part 3 gives the worker a partner and shows how two workers behind one line change the numbers. Part 2 shows how retries make a busy worker busier.
+**Where this comes back.** [[ax:fanout|Law 7]] asks how long the slowest of many calls takes, and the answer leans on this queue. [[ax:amdahl|Law 8]] shows a shared lock or database as the one worker that everybody queues for. Part 3 (next piece) gives the worker a partner and shows how two workers behind one line change the numbers. Part 2's law on retries (planned) shows how retries make a busy worker busier.
 :::
 
 ::: keep

@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-27 16:28 CST -->
+<!-- V2 · 2026-12-28 00:31 CST -->
 @@chapter how "How to read this book" yellow
 
 This book teaches how big software systems behave: how fast they answer, how much load they take, how they fail, and why adding a machine does not always help. It teaches this through **laws**. A law is a short statement that stays true whatever the system is. Each one is small enough to work out in your head, and each one is checked by a program that really runs, in **Java** and in **Python**, one under the other.
@@ -98,6 +98,10 @@ Java is strict. Every box has a **type** written in front of it (`double` is a n
 | `L` | how many things are inside, on average | L = 10 |
 | `ρ` | "rho": how busy a worker is, from 0 (idle) to 1 (never idle) | ρ = 0.9 |
 | `ln` and `eˣ` | the natural logarithm, and its opposite | ln 1 = 0 |
+| `aⁿ` | a to the power n: a multiplied by itself n times | 0.99³ = 0.99 × 0.99 × 0.99 |
+| `√` | square root: the number that gives this one when multiplied by itself | √9 = 3 |
+| `n!` | n factorial: n × (n − 1) × … × 1 | 5! = 120 |
+| `→` | happened before (Law 11) | a → b |
 | `Σ` | add up a list of terms | Σ of the stays |
 | `ms` | a thousandth of a second | 55.7 ms |
 
@@ -107,4 +111,6 @@ Every law has the same shape. Its name and one line come first. A **Guess first*
 
 ## What this sample holds
 
-This is the first piece of the book, made so that you can judge the style before the rest is written. Part 1 will hold eight laws about numbers. This sample holds the first four: how often times how long is how many; distance costs time; how many things are inside a system; and why a queue explodes near full load. The last page lists the plan for the whole book. It is a plan, and you may change it.
+This is the second piece of the book, made so that you can judge the style before the rest is written. It holds all eight laws of Part 1, which are about numbers: how often times how long is how many; distance costs time; how many things are inside a system; why a queue explodes near full load; why parts in a row multiply their uptime; why copies side by side multiply their downtime; why a request that waits for many calls is as slow as the slowest; and why the part that cannot be split caps the speed-up.
+
+It also holds the first four laws of Part 2, which is about machines that can only send each other messages: failure is normal at scale; silence is ambiguous; there is no shared clock; and copies that apply the same commands in the same order end in the same state. The last page lists the plan for the whole book. It is a plan, and you may change it.

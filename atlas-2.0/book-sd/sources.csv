@@ -1,4 +1,4 @@
-# V1 · 2026-12-27 16:23 CST
+# V2 · 2026-12-28 00:31 CST
 key,name,address
 gimli,"Board of Inquiry (Commissioner George H. Lockwood), Final Report on the Air Canada Boeing 767 C-GAUN accident at Gimli, Manitoba, 23 July 1983, April 1985",https://www.faa.gov/sites/faa.gov/files/2024-12/AirCanada143_C-GAUN.pdf
 hopper-nmah,"Smithsonian National Museum of American History, object record Nanoseconds Associated with Grace Hopper (about one hundred wires, each about 30 cm long)",https://www.si.edu/object/nanoseconds-associated-grace-hopper:nmah_692464
@@ -8,3 +8,16 @@ little61,"John D. C. Little, A Proof for the Queuing Formula: L = λW, Operation
 little11,"John D. C. Little, Little's Law as Viewed on Its 50th Anniversary, Operations Research 59(3), 2011, pages 536-549",https://doi.org/10.1287/opre.1110.0940
 erlang,"MacTutor History of Mathematics Archive, University of St Andrews, biography of Agner Krarup Erlang",https://mathshistory.st-andrews.ac.uk/Biographies/Erlang/
 openjdk-random,"OpenJDK documentation and source of java.util.Random (a 48-bit seed moved on by a linear congruential formula), checked in Java 21",
+lusser-history,"MacTutor History of Mathematics Archive, University of St Andrews, page A brief history of reliability (it reprints the first section of Arnljot Høyland and Marvin Rausand, System Reliability Theory, 1994)",https://mathshistory.st-andrews.ac.uk/Extras/reliability_history/
+shuttle-software,"Christopher J. Hickey, James B. Loveall, James K. Orr and Andrew L. Klausman, The Legacy of Space Shuttle Flight Software, American Institute of Aeronautics and Astronautics paper held by the NASA Technical Reports Server (record 20110014946)",https://ntrs.nasa.gov/api/citations/20110014946/downloads/20110014946.pdf
+tomayko-shuttle,"James E. Tomayko, Computers in Spaceflight: The NASA Experience, chapter four, Computers in the Space Shuttle Avionics System (section Computer synchronization and redundancy management)",https://www.nasa.gov/wp-content/uploads/static/history/computers/Ch4-4.html
+tail-scale,"Jeffrey Dean and Luiz André Barroso, The Tail at Scale, Communications of the ACM 56, 2013, pages 74-80",https://cacm.acm.org/?p=49369
+amdahl67,"Gene M. Amdahl, Validity of the single processor approach to achieving large scale computing capabilities, AFIPS Spring Joint Computer Conference, 1967, pages 483-485",https://doi.org/10.1145/1465482.1465560
+gustafson88,"John L. Gustafson, Reevaluating Amdahl's Law, Communications of the ACM 31(5), May 1988, pages 532-533",https://doi.org/10.1145/42411.42415
+schroeder07,"Bianca Schroeder and Garth A. Gibson, Disk failures in the real world: what does an MTTF of 1,000,000 hours mean to you?, USENIX Conference on File and Storage Technologies, 2007",https://www.usenix.org/conference/fast-07/disk-failures-real-world-what-does-mttf-1000000-hours-mean-you
+netflix-simian,"Netflix Technology Blog (signed by Yury Izrailevsky and Ariel Tseitlin), The Netflix Simian Army, 19 July 2011",https://netflixtechblog.com/the-netflix-simian-army-16e57fbab116
+flp85,"Michael J. Fischer, Nancy A. Lynch and Michael S. Paterson, Impossibility of distributed consensus with one faulty process, Journal of the ACM 32(2), April 1985, pages 374-382",https://groups.csail.mit.edu/tds/papers/Lynch/jacm85.pdf
+lamport78,"Leslie Lamport, Time, clocks, and the ordering of events in a distributed system, Communications of the ACM 21(7), July 1978, pages 558-565",https://amturing.acm.org/p558-lamport.pdf
+lamport-account,"Leslie Lamport, his own account of how the 1978 paper came about, on the Microsoft Research page for the paper",https://www.microsoft.com/en-us/research/publication/time-clocks-ordering-events-distributed-system
+nist-ntp,"Andrew N. Novick and Michael A. Lombardi, Practical Limitations of NTP Time Transfer, National Institute of Standards and Technology, 2015",https://www.nist.gov/publications/practical-limitations-ntp-time-transfer
+schneider90,"Fred B. Schneider, Implementing fault-tolerant services using the state machine approach: a tutorial, ACM Computing Surveys 22(4), December 1990, pages 299-319",https://courses.csail.mit.edu/6.895/fall02/papers/Schneider/p299-schneider.pdf

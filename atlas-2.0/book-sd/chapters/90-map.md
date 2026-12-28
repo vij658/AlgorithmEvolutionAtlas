@@ -1,28 +1,39 @@
-<!-- V1 · 2026-12-27 16:23 CST -->
+<!-- V2 · 2026-12-28 00:31 CST -->
 @@chapter plan "The plan for the whole book" yellow
 
-This page is a plan, not a promise. It shows where the four laws of this sample sit in the whole book and what is meant to come after them. Everything marked *planned* can change, and you decide.
+This page is a plan, not a promise. It shows where the twelve laws of this sample sit in the whole book and what is meant to come after them. Everything marked *planned* can change, and you decide.
 
 **The idea.** Small laws first, built from nothing but multiplication and a little patience. Then a ladder: a design that starts as one machine and grows one step at a time, where each step is added only because the step before it breaks at a number you can compute. Last come a few complete designs that use only what the reader has already met. At every step the question is the same: what do I keep in my head, and what can I derive?
 
 **What the book will not do.** It will not ask you to memorise the names of services, their limits or their prices. Those sit on one shelf, each with its date, and the laws do not lean on them.
 
-## Part 1: Numbers you can feel (eight laws, four in this sample)
+## Part 1: Numbers you can feel (eight laws, all in this sample)
 
-| # | Law | In one line | Where |
+| # | Law | In one line | State |
 |--:|---|---|---|
-| 1 | Rate, time, amount | how often times how long is how many | this sample |
-| 2 | Distance costs time | 100 km costs 1 ms of round trip | this sample |
-| 3 | Little's law | the number inside is the arrival rate times the stay | this sample |
-| 4 | Queues explode near full load | the last slice of capacity is the dearest | this sample |
-| 5 | Series multiplies availability | a request that needs every part is up only when all parts are up | planned |
-| 6 | Parallel copies multiply unavailability | a request that needs any one copy is down only when all copies are down | planned |
-| 7 | Fan-out multiplies the tail | wait for many calls and the slow one becomes the usual one | planned |
-| 8 | Serial work caps speed-up | a part that cannot be split limits what more machines can do | planned |
+| 1 | Rate, time, amount | how often times how long is how many | written |
+| 2 | Distance costs time | 100 km costs 1 ms of round trip | written |
+| 3 | Little's law | the number inside is the arrival rate times the stay | written |
+| 4 | Queues explode near full load | the last slice of capacity is the dearest | written |
+| 5 | Parts in a row multiply their uptime | a request that needs every part is up only when all parts are up | written |
+| 6 | Copies side by side multiply their downtime | a request that needs any one copy is down only when all copies are down | written |
+| 7 | Fan out to many, and the slowest one decides | wait for many calls and the slow one becomes the usual one | written |
+| 8 | The part that cannot be split caps the speed-up | a part that cannot be split limits what more machines can do | written |
 
-## Part 2: How machines that only talk behave (eight laws, planned)
+## Part 2: How machines that only talk behave (eight laws, four in this sample)
 
-Failure is normal at scale. Silence is ambiguous. There is no shared clock. Same order, same state. Quorums overlap. A partition forces a choice between consistency and availability. Retries need idempotency. Hashing spreads keys, and hot keys do not spread. Each law is a short argument you can check with a program that simulates the machines and the lost messages.
+| # | Law | In one line | State |
+|--:|---|---|---|
+| 9 | Failure is normal at scale | with enough parts, something fails every day | written |
+| 10 | Silence is ambiguous | no answer cannot tell a lost request, a dead machine, a lost reply and a late reply apart | written |
+| 11 | There is no shared clock | a stamp from one machine says little about the order of events on another | written |
+| 12 | Same order, same state | copies that apply the same commands in the same order end equal | written |
+| 13 | Quorums overlap | any two majorities of one group share a machine | planned |
+| 14 | A partition forces a choice | during a split, answer and risk disagreement, or refuse and stay consistent | planned |
+| 15 | Retries need idempotency | a request that may arrive twice must be safe to run twice | planned |
+| 16 | Hashing spreads keys, and hot keys do not spread | a good hash evens out many keys, but not one popular key | planned |
+
+Each law is a short argument you can check with a program that simulates the machines and the lost messages.
 
 ## Part 3: The ladder (twelve rungs, planned)
 
@@ -42,4 +53,4 @@ Eight dated facts about one cloud: regions and zones; durability is not availabi
 
 ## Size and next pieces
 
-About forty cards, 220 to 260 pages. The next piece would hold Laws 5 to 8 and the first four laws of Part 2. Cards that need chance experiments reuse the random-number rule of Law 3 and point to the maths shelf of the algorithms book for probability and distributions.
+About forty cards. This piece holds twelve of them. The next piece would hold Laws 13 to 16, which finish Part 2, and the first rungs of the ladder. Cards that need chance experiments reuse the random-number rule of Law 3 and point to the maths shelf of the algorithms book for probability and distributions.

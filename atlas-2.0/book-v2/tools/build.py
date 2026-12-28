@@ -1,4 +1,4 @@
-# V17 · 2026-12-27 16:27 CST
+# V18 · 2026-12-28 00:31 CST
 """Atlas 2.0 book V2: Markdown chapters -> every Java and Python example is really run -> one PDF and one EPUB.
 
     python3 -I tools/build.py check              lint the sources (stamps, labels, links, words that must not appear)
@@ -9,6 +9,7 @@
 
 The source language (see README.md):
     @@part key "Title" colour            a part page          @@chapter key "Title" [colour]
+    @@color name                         go on with a part's colour in a later chapter file
     @@axiom 7 divide "Divide with remainder" I-L0004 "one line"            (use - when there is no old id)
     @@block 1 digits "Digit extraction" I-L0027 "one line" needs=ax:divide,ax:repeat
     @@problem 3 2651 delayed "Calculate Delayed Arrival Time" "one line" stands=ax:add,ax:divide
@@ -197,6 +198,8 @@ def parse_file(path):
                 color = pos[2] if len(pos) > 2 else color
                 cur = Card('part', key=pos[0], title=pos[1], color=color, file=path.name)
                 cards.append(cur)
+            elif name == 'color':                      # keep a part's colour in a later file of the same part
+                color = rest.strip() or color
             elif name == 'chapter':
                 pos, _ = split_args(rest)
                 cur = Card('chapter', key=pos[0], title=pos[1], color=pos[2] if len(pos) > 2 else 'grey', file=path.name)
@@ -569,10 +572,12 @@ def hl(lines, lexer, chunk=False):
         code = '\n'.join(highlight(t if t.strip() else ' ', lexer, FMT).rstrip('\n') for t in texts)
         return f'<pre class="{cls}">{code}</pre>'
 
-    for text, copied in lines + [('', None)]:
+    seq = lines + [('', None)]
+    for k, (text, copied) in enumerate(seq):
         if copied != cur and run:
             if cur or not chunk or len(run) < 20:
-                out.append(block(run, "cp" if cur else "pl"))
+                tiny = not cur and len(run) < 4 and k < len(seq) - 1    # a short lead-in line: keep it with what follows
+                out.append(block(run, "cp" if cur else "pl tiny" if tiny else "pl"))
             else:
                 parts = chunks_of(run)
                 assert [t for part in parts for t in part] == run, 'chunking lost or repeated a line'

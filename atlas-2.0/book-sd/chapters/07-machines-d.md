@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-28 21:48 CST -->
+<!-- V3 · 2026-12-29 10:38 CST -->
 @@color green
 
 @@axiom 15 idempotent "Retries need idempotency" D07 "A request that may arrive twice must be safe to run twice: give it an identity, and let the receiver carry out each identity once."
@@ -292,7 +292,7 @@ In symbols: ids kept = arrival rate × time kept = 2,000 × 86,400 = 172,800,000
 :::
 
 ::: later
-**Where this comes back.** Law 16 turns from the messages to the data they carry: how a hash spreads keys over machines, and the one thing it cannot spread. Part 3 (next piece) has the rung "Survive partial failure", where timeouts, retries and ids are used together. Part 4 (planned) has a design called "a retry storm", which is what happens when many shops retry at once and each retry adds to the load that caused the timeouts.
+**Where this comes back.** Law 16 turns from the messages to the data they carry: how a hash spreads keys over machines, and the one thing it cannot spread. Part 3 has the rung "Survive partial failure", where timeouts, retries and ids are used together. Part 4 (planned) has a design called "a retry storm", which is what happens when many shops retry at once and each retry adds to the load that caused the timeouts.
 :::
 
 ::: keep
@@ -613,7 +613,7 @@ In symbols: busiest ÷ average ≈ (1 − f) + f × n ÷ s. For f = 0.05 and n =
 :::
 
 ::: later
-**Where this comes back.** Part 3 (next piece) has the rung "Split the data": a shard map that says which machine holds which part of the hash space, consistent hashing, in which the eleventh machine takes over only about 1 key in 11, and the hot-key split of this law with its fan-out on the read. The first half of the law is the reason that each machine there is given many small pieces of the hash space and not one big piece. Part 4 (planned) has a design called "a hot partition", where one key takes most of the traffic and more shards change nothing until that key is spread or cached, and a news feed, where a few accounts have millions of followers.
+**Where this comes back.** Part 3 has the rung "Split the data": a shard map that says which machine holds which part of the hash space, consistent hashing, in which the eleventh machine takes over only about 1 key in 11, and the hot-key split of this law with its fan-out on the read. The first half of the law is the reason that each machine there is given many small pieces of the hash space and not one big piece. Part 4 (planned) has a design called "a hot partition", where one key takes most of the traffic and more shards change nothing until that key is spread or cached, and a news feed, where a few accounts have millions of followers.
 :::
 
 ::: keep

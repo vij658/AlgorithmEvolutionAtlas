@@ -1,4 +1,4 @@
-<!-- V3 · 2026-12-28 20:53 CST -->
+<!-- V4 · 2026-12-29 10:38 CST -->
 @@color green
 
 @@axiom 13 quorums "Quorums overlap" D05 "If a write must reach W of N copies and a read must ask R of them, the two groups share a copy whenever W + R is more than N. Any two majorities do."
@@ -298,7 +298,7 @@ So W and R are two knobs that trade speed against uptime. The one line to stay o
 :::
 
 ::: later
-**Where this comes back.** Law 14 asks what a group does when it is cut in two and the halves cannot talk: only the side with a majority can go on. Part 3 (next piece) has the rung "Agree", where one machine becomes the leader only if a majority votes for it. Part 4 (planned) has a design called "two primaries after a network split", which is what happens when two machines each believe they hold such a majority.
+**Where this comes back.** Law 14 asks what a group does when it is cut in two and the halves cannot talk: only the side with a majority can go on. Part 3 has the rung "Agree on one history", where one machine becomes the leader only if a majority votes for it. Part 4 (planned) has a design called "two primaries after a network split", which is what happens when two machines each believe they hold such a majority.
 :::
 
 ::: keep
@@ -691,7 +691,7 @@ So the numbers alone name no best row. A rule that refuses less overdraws more, 
 :::
 
 ::: later
-**Where this comes back.** Law 15 follows the customer who, hearing no answer during a cut, asks again: a request that may arrive twice must be safe to run twice. Part 3 (next piece) has the rung "Agree", a leader chosen by a majority vote as in Law 13, and the rung "a second Region", where a cut between two Regions is the case of this law. Part 4 (planned) has a design called "two primaries after a network split", which is what happens when each side goes on answering as if it were the one true copy.
+**Where this comes back.** Law 15 follows the customer who, hearing no answer during a cut, asks again: a request that may arrive twice must be safe to run twice. Part 3 has the rung "Agree on one history", a leader chosen by a majority vote as in Law 13, and the rung "A second Region", where a cut between two Regions is the case of this law. Part 4 (planned) has a design called "two primaries after a network split", which is what happens when each side goes on answering as if it were the one true copy.
 :::
 
 ::: keep

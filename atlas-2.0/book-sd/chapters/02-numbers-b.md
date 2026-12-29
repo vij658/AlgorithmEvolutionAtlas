@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-28 20:36 CST -->
+<!-- V3 · 2026-12-29 10:38 CST -->
 @@color orange
 
 @@axiom 5 series "Parts in a row multiply their uptime" Q05 "If a request needs every part, the chain is up only when all of them are, so it is weaker than its weakest part."
@@ -173,7 +173,7 @@ Read the last column. A chain that may lose 43 minutes a month, built from 10 pa
 :::
 
 ::: later
-**Where this comes back.** Law 6 turns the same arithmetic round: copies side by side. Law 7 is about parts that are slow instead of down. Part 3 (next piece) counts the parts on the request path of a growing service, and Part 4 (planned) gives each hop of a design a budget.
+**Where this comes back.** Law 6 turns the same arithmetic round: copies side by side. Law 7 is about parts that are slow instead of down. Part 3 counts the parts on the request path of a growing service, and Part 4 (planned) gives each hop of a design a budget.
 :::
 
 ::: keep
@@ -456,7 +456,7 @@ Two copies that are each 60% busy look safe and are not. When one dies the other
 :::
 
 ::: later
-**Where this comes back.** Law 7 uses a pair of calls as the cure for slow calls. Law 10 asks how a machine can tell that its partner is down. Law 12 keeps the copies' data in step. Part 3 (next piece) puts the first pair behind a balancer and spreads the pair over zones.
+**Where this comes back.** Law 7 uses a pair of calls as the cure for slow calls. Law 10 asks how a machine can tell that its partner is down. Law 12 keeps the copies' data in step. Part 3 puts the first pair behind a balancer and spreads the pair over zones.
 :::
 
 ::: keep

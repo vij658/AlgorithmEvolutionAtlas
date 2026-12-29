@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-28 20:36 CST -->
+<!-- V3 · 2026-12-29 10:38 CST -->
 @@color orange
 
 @@axiom 7 fanout "Fan out to many, and the slowest one decides" Q07 "A request that waits for n calls is slow whenever any one call is slow, so a rare slow call becomes a common slow request."
@@ -196,7 +196,7 @@ In symbols: the share of calls that need a backup = the chance that a call takes
 :::
 
 ::: later
-**Where this comes back.** Law 8 asks what splitting the work does to the speed, where this law asked what waiting for the pieces does. Law 10 shows why a backup call can reach a server that has already done the work. Part 3 (next piece) uses deadlines and partial answers in the design of a search service.
+**Where this comes back.** Law 8 asks what splitting the work does to the speed, where this law asked what waiting for the pieces does. Law 10 shows why a backup call can reach a server that has already done the work. Part 3 uses deadlines and partial answers in the design of a search service.
 :::
 
 ::: keep
@@ -417,7 +417,7 @@ In symbols: n = (1 − s) ÷ s. For s = 10% that is 9 machines, for 5% it is 19,
 :::
 
 ::: later
-**Where this comes back.** Part 3 (next piece) meets this wall when it adds web servers in front of one database: the database is the serial part. Part 5 (optional) meets it when a model is split across many chips, where talking between the chips is the serial part.
+**Where this comes back.** Part 3 meets this wall when it adds web servers in front of one database: the database is the serial part. Part 5 (optional) meets it when a model is split across many chips, where talking between the chips is the serial part.
 :::
 
 ::: keep

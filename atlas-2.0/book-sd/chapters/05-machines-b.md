@@ -1,4 +1,4 @@
-<!-- V3 · 2026-12-28 21:09 CST -->
+<!-- V4 · 2026-12-29 10:38 CST -->
 @@color green
 
 @@axiom 11 clocks "There is no shared clock" D03 "Each machine can read only its own clock, so a time stamp from one machine says little about the order of events on another."
@@ -180,7 +180,7 @@ Look also at the second row. C's own event at 11 ms has the logical stamp 1, and
 :::
 
 ::: later
-**Where this comes back.** Law 12 uses numbered commands, which are logical time with a purpose, to keep copies equal. Part 3 (next piece) has a rung called "Agree" that leans on this law, and Part 4 (planned) has a design that stamps its events with counters in place of times.
+**Where this comes back.** Law 12 uses numbered commands, which are logical time with a purpose, to keep copies equal. Part 3 has a rung called "Agree on one history" that leans on this law, and Part 4 (planned) has a design that stamps its events with counters in place of times.
 :::
 
 ::: keep
@@ -567,7 +567,7 @@ In symbols: share held back = 1 − (1 + 1/2 + 1/3 + … + 1/n) ÷ n. For n = 5:
 :::
 
 ::: later
-**Where this comes back.** Law 13 shows why a majority is enough when some machines are silent, and Law 14 what happens when the group is cut in two. Part 3 (next piece) has the rungs "Replicate" and "Agree", where this law is the reason for the cost. Part 4 (planned) builds a small service on a numbered log.
+**Where this comes back.** Law 13 shows why a majority is enough when some machines are silent, and Law 14 what happens when the group is cut in two. Part 3 has the rungs "Copies nearby", "Several zones" and "Agree on one history", where this law is the reason for the cost. Part 4 (planned) builds a small service on a numbered log.
 :::
 
 ::: keep

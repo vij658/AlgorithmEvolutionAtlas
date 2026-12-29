@@ -1,4 +1,4 @@
-<!-- V3 · 2026-12-28 20:36 CST -->
+<!-- V4 · 2026-12-29 10:38 CST -->
 @@part numbers "Numbers you can feel" orange
 
 Eight laws about quantities: how often, how far, how many at once, how full. They need only multiplication and a little patience, and every later part of the book leans on them. Each one is a line you can run in your head, and each one comes with a program that checks it by running it. The first four are about rates, waits and queues. The other four (nines in a row, nines in parallel, the slow tail of many calls, and the cap on speeding things up) follow them.
@@ -188,7 +188,7 @@ The busiest hour (7 to 8 in the evening) runs at 25 a second, which is 2.16 time
 :::
 
 ::: later
-**Where this comes back.** Law 3 multiplies a rate by a time to count what is inside a system. Law 4 asks what happens as the rate nears the speed of the worker. Part 3 (next piece) starts its ladder by working out how many users one machine's disk can hold, which is this law again: data per user × number of users against the size of the disk.
+**Where this comes back.** Law 3 multiplies a rate by a time to count what is inside a system. Law 4 asks what happens as the rate nears the speed of the worker. Part 3 starts its ladder by working out how many users one machine's disk can hold, which is this law again: data per user × number of users against the size of the disk.
 :::
 
 ::: keep
@@ -302,7 +302,7 @@ In symbols: 299,792,458 m/s × 0.000000001 s ≈ 0.30 m. Light covers 30 cm in a
 :::
 
 ::: later
-**Where this comes back.** The ladder in Part 3 (next piece) has a step called "copies nearby": it exists because of this law. [[ax:silence|Law 10]] asks what a machine can know about a far-away machine that it cannot hear from, and [[ax:clocks|Law 11]] shows that two far-away machines cannot even share the time. Both start from the floor you just computed.
+**Where this comes back.** The ladder in Part 3 has a step called "Copies nearby": it exists because of this law. [[ax:silence|Law 10]] asks what a machine can know about a far-away machine that it cannot hear from, and [[ax:clocks|Law 11]] shows that two far-away machines cannot even share the time. Both start from the floor you just computed.
 :::
 
 ::: keep
@@ -570,7 +570,7 @@ In symbols: rate ≤ pool ÷ time. For a pool of 100: 100 ÷ 0.05 = 2,000 a seco
 :::
 
 ::: later
-**Where this comes back.** Law 4 uses the same program with one worker. Part 3 (next piece) sizes the pools of a growing service with this law. Part 5 (optional) uses it for the number of requests an AI model has in flight.
+**Where this comes back.** Law 4 uses the same program with one worker. Part 3 sizes the pools of a growing service with this law. Part 5 (optional) uses it for the number of requests an AI model has in flight.
 :::
 
 ::: keep
@@ -775,7 +775,7 @@ In symbols: traffic in erlangs = λ × W, the call rate times the time each call
 :::
 
 ::: later
-**Where this comes back.** [[ax:fanout|Law 7]] asks how long the slowest of many calls takes, and the answer leans on this queue. [[ax:amdahl|Law 8]] shows a shared lock or database as the one worker that everybody queues for. Part 3 (next piece) gives the worker a partner and shows how two workers behind one line change the numbers. Part 2's law on retries (planned) shows how retries make a busy worker busier.
+**Where this comes back.** [[ax:fanout|Law 7]] asks how long the slowest of many calls takes, and the answer leans on this queue. [[ax:amdahl|Law 8]] shows a shared lock or database as the one worker that everybody queues for. Part 3 gives the worker a partner and shows how two workers behind one line change the numbers. Part 2's law on retries (planned) shows how retries make a busy worker busier.
 :::
 
 ::: keep

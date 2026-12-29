@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-28 22:19 CST -->
+<!-- V2 · 2026-12-28 22:28 CST -->
 @@part ladder "The ladder" blue
 
 Parts 1 and 2 gave sixteen laws. This part uses them on one invented product, through twelve designs, from the smallest one that works to one that spans the world. Each design is the one before it plus one change, made because a number said that the design before it was about to fail. The ladder is the order in which numbers force the designs; with other numbers the order would change.
@@ -246,4 +246,256 @@ print("OK" if ok else "WRONG")
 **(a) The disk, and (b) about 3,600 daily users.** The processor could carry 50,232 daily users at the peak, about 14 times more. The disk is full after a year at 3,645, because a user adds 601,300 bytes a day and almost all of it is photo: 3 notes in 10 carry 2,000,000 bytes. The first lines of the program print both numbers. Most guesses go to the processor, because the processor feels like the place where the work is and the disk like a shelf. But a user spends the processor in thousandths of a second and the disk in millions of bytes, and one photo is as large as 1,500 days of a user's rows.
 
 In symbols: 800,000,000,000 ÷ (365 × 601,300) = 3,645, against 207,360,000 ÷ (3 × 1,376) = 50,232.
+:::
+
+@@block 2 tiers "Two tiers and an object store" AR-01 "Move the photos to a store for files and the database to a machine of its own: the disk is no longer the limit, and the new limit is uptime, because three parts now stand in a row." needs=ax:series,ax:normal
+
+::: guess title="Three parts, one target"
+Rung 1 ended with a full disk. Now the photos go to a store for files, and the database moves to a machine of its own with its own disk volume. A call needs three parts: the program machine, the database machine and the volume. Each is up 99.9% of the time, which means down for 43 minutes in a 30-day month. From 10,000 daily users on, the product itself must be up 99.9% of the time.
+
+(a) About how many minutes a month is the product down? <span class="blank">&nbsp;</span><br>
+(b) What ends this design first, the load on a machine or the target? <span class="blank">&nbsp;</span>
+:::
+
+**What it is.** Rung 1 failed because very different things shared one machine and one disk. Rung 2 pulls them apart along the lines where they differ. **The photos** are big, are never changed once written, and are always read or written whole. They go to an **object store**, a service made for files: it keeps each file in several places, and there is no disk of yours to fill. **The database** holds what must not be lost. It gets a machine of its own and a disk volume of its own, **backups** (copies of the rows, taken from time to time and kept apart) and no door to the public internet, so that only the program can reach it. **The program machine** is left with one job, running the code, and holds nothing that cannot be rebuilt. A group of machines that do one kind of work is a **tier**, so the design has two: the program tier and the database tier.
+
+@@fig arch tiers | Rung 2. The phones talk to the program machine. The program machine asks the database machine for rows and keeps the photos in an object store. The database machine is not on the public network, and its rows are backed up.
+
+**What it buys.** Each tier now has its own cores, so each has its own load limit, found as in rung 1. The program machine spends 1,000 ms for a user in a day and carries 207,360,000 ÷ (3 × 1,000) = 69,120 daily users. The database machine spends 376 ms and carries 207,360,000 ÷ (3 × 376) = 183,829. The database disk holds rows and no photos, 1,300 bytes a day for each user, so it keeps 800,000,000,000 ÷ (365 × 1,300) = 1,685,985 users for a year. The disk problem of rung 1 is gone. Photos were 600,000 of the 601,300 bytes that a user adds in a day, 99.8%, and without them the same disk lasts more than 460 times as long.
+
+**What it costs.** A call now passes through three parts that can each be down: the program machine, the database machine and the disk volume of the database. If any one of them is down, the call fails. Law 5 says what that does to the uptime: the chain is up only when all of its parts are, so its uptime is the product of theirs, 0.999 × 0.999 × 0.999 = 0.997, and it is lower than the uptime of any part. A backup does not help here. It protects the rows against the loss of the disk, which is a matter of keeping data, and it does not keep the product up while the database machine is down. The uptime that a design offers and the safety of its data are two different numbers.
+
+In symbols: uptime of parts in a row = u₁ × u₂ × … × uₙ. Minutes down in a 30-day month = 43,200 × (1 − uptime). For three parts at 0.999 the uptime is 0.997003, and 43,200 × 0.002997 = 129.5 minutes.
+
+The program does these sums in whole numbers. It counts uptime in **ppm**, parts in a million, so that 999,000 ppm is 99.9%. It prints the load limit of each tier, as in rung 1, then the uptime of the chain of three parts against the target, and how good each part would have to be to meet the target. The table repeats the sums for 1 to 10 parts in a row.
+
+```java ex=tiers1
+//@borrow work
+//@borrow disk
+
+static final long ONE = 1_000_000;              // parts in a million (ppm)
+static final long UP = 999_000;                 // a machine or a volume: up 99.9%
+static final long TARGET_UP = 999_000;          // the target: up 99.9% in a month
+static final long TARGET_USERS = 10_000;        // the target applies from here on
+static final long MONTH = 43_200;               // minutes in a 30-day month
+
+static long chain(int parts, long up) {         // parts in a row: the uptimes multiply
+    long all = ONE;
+    for (int i = 0; i < parts; i++) {
+        all = all * up / ONE;                   // whole-number division
+    }
+    return all;
+}
+
+static long minutesDown(long up) {              // minutes down in a month
+    return MONTH * (ONE - up) / ONE;
+}
+
+static long needed(int parts) {                 // the least uptime of each part
+    long up = TARGET_UP;                        // that still meets the target
+    while (chain(parts, up) < TARGET_UP) {
+        up++;
+    }
+    return up;
+}
+
+public static void main(String[] args) {
+    long program = usersFor(appMs(), 1);                // the program machine alone
+    long database = usersFor(dbMs(), 1);                // the database machine alone
+    long rows = DISK / (365 * ROWS_DAY);                // the database disk, rows only
+    long up = chain(3, UP);                             // program, database, volume
+    long uptime = up < TARGET_UP ? TARGET_USERS : Long.MAX_VALUE;
+    System.out.println("program machine: " + program + " daily users");
+    System.out.println("database machine: " + database + " daily users");
+    System.out.println("database disk, rows only: " + rows + " daily users for a year");
+    System.out.println("3 parts in a row: up " + up + " ppm, down "
+                       + minutesDown(up) + " minutes a month");
+    System.out.println("the target allows " + minutesDown(TARGET_UP)
+                       + " minutes, from " + TARGET_USERS + " daily users on");
+    System.out.println("each of 3 parts would have to be up " + needed(3)
+                       + " ppm (down " + minutesDown(needed(3)) + " minutes)");
+    long[] limits = {program, database, rows, uptime};
+    String[] names = {"program machine", "database machine", "database disk",
+                      "uptime target"};
+    int first = 0;
+    for (int i = 1; i < limits.length; i++) {
+        if (limits[i] < limits[first]) {
+            first = i;
+        }
+    }
+    System.out.println("the design ends first at " + limits[first]
+                       + " daily users: " + names[first]);
+    System.out.println();
+    System.out.print("parts in a row  chain up  down (min)");
+    System.out.println("  each part must be up  down (min)");
+    for (int n : new int[] {1, 2, 3, 5, 10}) {
+        long u = chain(n, UP);
+        long each = needed(n);
+        System.out.printf("%14d%10d%12d%22d%12d%n", n, u, minutesDown(u), each,
+                          minutesDown(each));
+    }
+}
+```
+```python ex=tiers1
+#@borrow work
+#@borrow disk
+
+ONE = 1_000_000                                 # parts in a million (ppm)
+UP = 999_000                                    # a machine or a volume: up 99.9%
+TARGET_UP = 999_000                             # the target: up 99.9% in a month
+TARGET_USERS = 10_000                           # the target applies from here on
+MONTH = 43_200                                  # minutes in a 30-day month
+
+
+def chain(parts, up):                           # parts in a row: the uptimes multiply
+    all_up = ONE
+    for _ in range(parts):
+        all_up = all_up * up // ONE             # whole-number division
+    return all_up
+
+
+def minutes_down(up):                           # minutes down in a month
+    return MONTH * (ONE - up) // ONE
+
+
+def needed(parts):                              # the least uptime of each part
+    up = TARGET_UP                              # that still meets the target
+    while chain(parts, up) < TARGET_UP:
+        up += 1
+    return up
+
+
+program = users_for(app_ms(), 1)                # the program machine alone
+database = users_for(db_ms(), 1)                # the database machine alone
+rows = DISK // (365 * ROWS_DAY)                 # the database disk, rows only
+up = chain(3, UP)                               # program, database, volume
+uptime = TARGET_USERS if up < TARGET_UP else float("inf")
+print(f"program machine: {program} daily users")
+print(f"database machine: {database} daily users")
+print(f"database disk, rows only: {rows} daily users for a year")
+print(f"3 parts in a row: up {up} ppm, down {minutes_down(up)} minutes a month")
+print(f"the target allows {minutes_down(TARGET_UP)} minutes, "
+      f"from {TARGET_USERS} daily users on")
+print(f"each of 3 parts would have to be up {needed(3)} ppm "
+      f"(down {minutes_down(needed(3))} minutes)")
+limits = [program, database, rows, uptime]
+names = ["program machine", "database machine", "database disk", "uptime target"]
+first = limits.index(min(limits))
+print(f"the design ends first at {limits[first]} daily users: {names[first]}")
+print()
+print("parts in a row  chain up  down (min)", end="")
+print("  each part must be up  down (min)")
+for n in [1, 2, 3, 5, 10]:
+    u = chain(n, UP)
+    each = needed(n)
+    print(f"{n:14d}{u:10d}{minutes_down(u):12d}{each:22d}{minutes_down(each):12d}")
+```
+
+The first three lines are the load limits. The program machine carries 69,120 daily users, the database machine 183,829, and the database disk keeps the rows of 1,685,985 users for a year, so the machines are good for tens of thousands of users and the disk for more than a million. The tiers differ because the program does 1,000 ms of the 1,376 ms of work that a user causes in a day and the database 376 ms. The program machine is the busier one, and when it is full the database machine is at 376 ÷ 1,000 = 38% of its plan. Two machines instead of one lifted the processor limit from 50,232 to 69,120, which is 38% more and not twice as many, because the work does not split into two equal halves. That is Law 8 in the small: the larger share sets the speed.
+
+The next three lines are the uptime. Three parts in a row are up 997,002 ppm, which is 0.997, and down 129 minutes in a 30-day month, a little over two hours, against the 43 minutes that the target allows. That is three times as long, because each of the three parts brings its own 43 minutes. To meet the target each of the three would have to be up 999,667 ppm, which is down only 14 minutes. The last line puts it together. The load limits start at 69,120, and the target starts at 10,000 daily users, so **the design ends first at 10,000 daily users, and no machine is full.** At that point the program machine is at 14% of what it can carry.
+
+In symbols: 69,120 = 207,360,000 ÷ (3 × 1,000), and 183,829 = 207,360,000 ÷ (3 × 376). To meet a target T with n equal parts in a row, each needs an uptime of T<sup>1/n</sup>: for T = 0.999 and n = 3 that is 0.999667, and each part may lose about (1 − T) ÷ n of the month.
+
+@@fig limits program_machine=69120 database_machine=183829 database_disk_rows=1685985 uptime_target=10000 | The four limits of rung 2. Three are what a machine or a disk can carry. The fourth, in rose, is the 10,000 users from which the product must be up 99.9% of the time, and the design ends there.
+
+The table shows how a chain behaves as parts are added. On the left, 1 part is down 43 minutes, 2 are down 86 and 3 are down 129: every part brings its own 43 minutes, because when failures are rare the downtimes simply add, and 10 parts in a row lose 430 minutes, over 7 hours, in a month. On the right is the bill for meeting the target by making the parts better: with 2 parts each may lose 21 minutes, with 3 only 14, with 5 only 8 and with 10 only 4. A part that is up 99.9% would have to be made two, three, five or ten times better, and the walk has no such part. One detail of the left half: whole-number division cuts off a fraction of a ppm at every step, so the later rows are a few ppm below the exact product (ten parts give 990,045 ppm to the nearest ppm, and the program prints 990,037). The minutes are the same.
+
+::: logic
+**Which laws say so.** Law 5: uptimes multiply along a chain, so the chain is weaker than its weakest part, and when failures are rare the downtimes simply add: 3 × 43 minutes is 129. Law 9: 99.9% means that a part is down about 1 day in 1,000, and with three parts something is down about 1 day in 334 (1 ÷ 0.002997). Failure is a regular event, and a design with three parts in a row meets one every year. Law 1 gives the load limit of each tier, as in rung 1. Law 8 says why the tiers are not equal: the larger share of the work, the program's 1,000 ms of 1,376, sets the speed. The separation has a price that the load numbers do not show: **a part that is needed is a part that can take the product down.** Rung 1 had two, a machine and its disk, and rung 2 has three. Splitting a design into tiers adds parts to the chain, and parts in a row lose uptime however good each one is.
+:::
+
+::: breaks
+**When the answer changes.** (1) *The target is the business's number.* If the 99.9% target began at 100,000 daily users, the program machine, at 69,120, would end the design before the target did, and the next rung would be about load and not uptime. If it began at 1,000, uptime would come before even the disk of rung 1. The order of the first rungs depends on a figure that no program can measure. (2) *Better parts.* With parts that are up 99.97%, three in a row are up 99.91% and meet the target, and the design ends at the program machine, at 69,120. The walk assumes 99.9% for machines and volumes, and a real part may be better or worse. (3) *A part that is not counted.* The object store is left out, on the assumption that it is up far more of the time than a machine and that a feed load can still show its notes without a photo. If every call needed it, and it were only as good as a machine, the chain would have four parts, and be down 172 minutes. Every hop on the path counts, as Law 5 says, and later rungs add several: a balancer, a name lookup, a call to another service. (4) *Averages hide the bad month.* The sums give the average downtime. If 99.9% means one failure in 1,000 days and a day to repair it, then a month with a failure is down for a whole day, 1,440 minutes, and a month without one is down for nothing. With three parts about 9 months in 100 have a failure and miss a monthly target by a day, and the other 91 meet it. The average is 129 minutes in both readings, but a contract that is judged month by month sees the 9. (5) *A backup is not a spare.* It brings the data back after a loss, and it takes hours. While the database machine is rebuilt from it the product is down, and that time counts as downtime.
+:::
+
+::: try
+**Better parts.** In the program change the constant `UP` from 999_000 to 999_700, parts that are up 99.97% (the Python program has the same line). Three in a row are then up 999,100 ppm, down 38 minutes, and the last line says that the program machine ends the design first, at 69,120. Then put `UP` back and change `chain(3, UP)` to `chain(4, UP)`, a fourth part for the object store: the chain is down 172 minutes, four times the 43, and the target is missed by even more.
+:::
+
+::: later
+**Where this comes back.** The uptime of rung 2 is 0.997 and the target is 0.999. Law 6 gives the cure: two copies of a part that is down 0.1% of the time are, if they fail independently, down together 0.1% × 0.1% = 0.0001% of the time, so a part with a copy next to it is almost never the cause. Rung 3 puts the copies in. It adds a second program machine behind a **balancer**, a machine that hands each call to a copy that is up, and a **standby** database that can take over. The program machines hold nothing, so a copy is easy to add and any call can go to any copy. The database holds the rows, so its copy must hold the same rows, and Law 12 says what that takes. Rung 3 has a limit of its own, and the numbers of this rung already show it: three program machines carry 207,360 daily users, but the database machine carries 183,829 however many program machines stand in front of it, and Law 8 says why.
+:::
+
+::: keep
+**Keep:** splitting a design into tiers gives each tier its own load limit, users = cores × plan × 86,400 ÷ (peak × the work of that tier for a user), and the busier tier binds: here the program at 69,120, the database at 183,829. It also puts the tiers in a row, and parts in a row multiply their uptimes: 0.999<sup>3</sup> = 0.997003, which is 129 minutes down in a 30-day month against 43 allowed. The downtime of n equal parts is about n times that of one, and to meet a target with n parts in a row each part must be n times better, here 14 minutes down for each of three. A backup keeps the data and not the uptime. **Derive:** the load limit of a tier, the uptime of a chain and its minutes down, the uptime each part needs (the target to the power 1 ÷ n), the share of photos in the bytes (99.8%). **Watch:** the target is the business's number, a part that is not counted is still a part, and an average downtime is not the same as the months that miss.
+:::
+
+```python ex=tiers-check hidden
+from fractions import Fraction
+
+# the load limit of each tier, by trying: the most users whose peak work fits the plan
+app = 100 * 10                                  # 100 calls of 10 ms
+db = 24 * 12 + 72 * 1 + 4 * 4                   # feed loads, light reads, writes
+ok = app == 1000 and db == 376 and app + db == 1376
+
+
+def limit(ms_a_day):
+    lo, hi = 1, 10 ** 7
+    while lo < hi:
+        mid = (lo + hi + 1) // 2
+        if Fraction(mid * ms_a_day * 3, 86400) <= 2400:
+            lo = mid
+        else:
+            hi = mid - 1
+    return lo
+
+
+ok = ok and limit(app) == 69120 and limit(db) == 183829 and limit(app + db) == 50232
+ok = ok and round(100 * 69120 / 183829) == 38 and round(100 * 10000 / 69120) == 14
+ok = ok and 1.37 < 69120 / 50232 < 1.38
+
+
+# the database disk keeps only rows: fill it day by day
+def days_to_full(users, bytes_a_day, disk=800_000_000_000):
+    used = days = 0
+    while used + users * bytes_a_day <= disk:
+        used += users * bytes_a_day
+        days += 1
+    return days
+
+
+ok = ok and days_to_full(1685985, 1300) >= 365 and days_to_full(1685986, 1300) < 365
+ok = ok and round(1000 * 600000 / 601300) == 998 and 1685985 / 3645 > 460
+
+# the chain, exactly
+three = Fraction(999, 1000) ** 3
+ok = ok and three == Fraction(997002999, 1000000000)
+ok = ok and int(43200 * (1 - three)) == 129 and int(43200 * Fraction(1, 1000)) == 43
+ok = ok and 333 < 1 / (1 - three) < 334
+mins = [int(43200 * (1 - Fraction(999, 1000) ** n)) for n in (1, 2, 3, 5, 10)]
+ok = ok and mins == [43, 86, 129, 215, 430]
+printed = [999000, 998001, 997002, 995007, 990037]
+exact = [Fraction(999, 1000) ** n * 10 ** 6 for n in (1, 2, 3, 5, 10)]
+ok = ok and all(0 <= e - p < 10 for e, p in zip(exact, printed))
+ok = ok and round(exact[4]) == 990045
+
+
+# the uptime each part needs, exactly
+def needed(n):
+    u = 999_000
+    while Fraction(u, 10 ** 6) ** n < Fraction(999, 1000):
+        u += 1
+    return u
+
+
+each = [needed(n) for n in (1, 2, 3, 5, 10)]
+ok = ok and each == [999000, 999500, 999667, 999800, 999900]
+ok = ok and [int(43200 * (1 - Fraction(u, 10 ** 6))) for u in each] == [43, 21, 14, 8, 4]
+ok = ok and abs(0.999 ** (1 / 3) - 0.999667) < 1e-6
+
+# the what-ifs of the breaks and try boxes
+better = Fraction(9997, 10000) ** 3
+ok = ok and better >= Fraction(999, 1000) and int(43200 * (1 - better)) == 38
+ok = ok and int(43200 * (1 - Fraction(999, 1000) ** 4)) == 172
+month_with_failure = 1 - (1 - Fraction(30, 1000)) ** 3        # a failure in 30 days for 3 parts
+ok = ok and 0.085 < month_with_failure < 0.09 and 24 * 60 == 1440
+ok = ok and Fraction(1, 1000) * Fraction(1, 1000) * 100 == Fraction(1, 10000)   # 0.0001%
+print("OK" if ok else "WRONG")
+```
+
+::: answer
+**(a) About 129 minutes, and (b) the target.** Three parts that are each down 43 minutes a month give a product that is down whenever any one of them is, so the downtimes add: 3 × 43 = 129 minutes, over two hours and three times what the target allows. The first lines of the program print it. The target starts at 10,000 daily users, while the program machine could carry 69,120 and the database machine 183,829: at 10,000 users no machine is even close to full. A common guess is 43 minutes, because each part is 99.9% up, and the chain is not as good as its parts.
+
+In symbols: 43,200 × (1 − 0.999<sup>3</sup>) = 43,200 × 0.002997 = 129.5 minutes, against 43,200 × 0.001 = 43.2.
 :::

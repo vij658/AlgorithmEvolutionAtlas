@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-29 01:48 CST -->
+<!-- V3 · 2026-12-29 02:14 CST -->
 @@color blue
 
 @@block 7 feeds "Precompute what readers want" AR-06 "Build each feed when a note is written, by workers behind a queue, so that a feed load reads one row of one shard again: a shard then carries 306,382 users, and the copying work, not the disk, is what limits it." needs=ax:queue,ax:idempotent,ax:order
@@ -534,4 +534,770 @@ print("OK" if ok else "WRONG")
 **(a) 306,382 daily users, (b) 33 shards, (c) 5,000 times.** (a) A user-day costs a shard 200 × 1 + 4 × 4 + 0.1 × 96 × 1 = 225.6 ms: the copies, the four writes and the reads that miss. At the planned load a shard does 4 × 1,000 × 0.6 × 86,400 ÷ 3 = 69,120,000 ms of work a day, which is 69,120,000 ÷ 225.6 = 306,382.98 user-days, so 306,382 users. A guess near 1,685,985 or near 4,320,000 takes the limit of the disk or of the writes alone, and forgets that every post is 200 more inserts. (b) 10,000,000 ÷ 306,382 = 32.64, so 33 shards. (c) 1,000,000 ÷ 200 = 5,000 times as many inserts, and as much work, which is why a famous author's post is read when the feed is read and not copied.
 
 In symbols: 225.6 = 200 + 16 + 9.6. 69,120,000 ÷ 225.6 = 306,382.98. 10,000,000 ÷ 306,382 = 32.64. 1,000,000 ÷ 200 = 5,000.
+:::
+
+@@block 8 guards "Survive partial failure" AR-07 "Put a guard on every call: a deadline, few retries after a random wait, a breaker on a part that is sick, a pool of workers for each part, and a limit at the door. A sick part then costs about 6 workers and some partial answers, and not the whole server; the users that the design carries do not change." needs=ax:normal,ax:silence,ax:little,ax:fanout
+
+::: guess title="A part that does not answer"
+Rung 7 ended with 211 machines for ten million daily users, and something failing every 4.74 days (Law 9). Most failures are not a machine that stops: they are one call that is slow or never answered, while the rest work. A feed load now calls 8 stores at once, and each call is slow 1 time in 100, independently of the others. A program server at the peak gets 57.6 feed loads a second, and a worker is held from the moment a feed load starts until it ends. One store stops answering, and a caller with no deadline waits 30 seconds for it.
+
+(a) How many feed loads in 100 are slow, because one of their 8 calls is? <span class="blank">&nbsp;</span><br>
+(b) How many workers of one program server are held by the feed loads that wait for the sick store? <span class="blank">&nbsp;</span><br>
+(c) At the peak 8,333 feed loads a second reach the sick store, one call each. If every call is tried 3 times at each of 2 layers of the program, how many calls a second reach it? <span class="blank">&nbsp;</span>
+:::
+
+**What it is.** Rung 7 ended with something failing every 4.74 days, and most failures are *partial*: a machine does not stop, but one call to it is slow or never answered while the rest work. A partial failure is worse than a stop, for two reasons. It is common, because a request that waits for many parts is slow whenever one of them is (Law 7): a feed load calls 8 stores, each slow 1 time in 100, so 1 − 0.99⁸ = 7.73% of feed loads are slow, nearly one in 13, though every store is quick 99 times in 100. And it spreads. A caller that waits for a call that never ends holds a worker for as long as it waits, and the number of workers held is the rate of calls times the wait (Law 3). When the wait has no end the workers run out, and then the requests that never touch the sick store find no worker either. One sick part brings down the parts that are well.
+
+The design keeps its shape, and every call to another part is **guarded**. There are five guards, each for one way of going wrong, and the picture marks them with four numbers, because the deadline and the retry are drawn together.
+
+*A deadline on every call* (3 in the picture). A **deadline** is the time after which a caller gives up on a call. It is set a little above the slow end of healthy calls, from the share of healthy calls that may be cut off by mistake: here a healthy call takes 12 ms and the deadline is 100 ms. A deadline is a guess about silence (Law 10): when it passes, the caller cannot tell a call that was lost from one that is late, or from one that was done and whose reply was lost. So whatever the caller does next must be safe to do twice (Law 15).
+
+*A careful retry* (3). A call that failed is often fine a moment later, and a **retry** rescues the call that was only unlucky. But a retry is load, sent when the other part is least able to carry it, so it has three limits. It is made in **one layer** of the program, because layers multiply: 3 tries at each of 2 layers send 3 × 3 = 9 calls for each original. It waits before it goes, longer each time and by a **random** amount, so that callers that failed together do not come back together: this is **jitter**. And it has a **budget**: retries may be no more than a share of all calls, such as 10%, so that the extra load has a ceiling.
+
+*A breaker on a part that is sick* (4). When a part is truly sick every try fails, and retries only add load. A **circuit breaker** counts the failures of the calls to a part. After too many in a row, 5 here, it **opens**: for a cooldown, 1 second here, calls to that part are not sent at all, and the caller answers from a copy that it keeps, or without the part. When the cooldown is over the breaker is **half open**: it lets one call through as a test. If that call works the breaker closes, and if it fails the breaker opens for another cooldown. The part is left in peace to recover, and the callers get their answer at once and not after a deadline.
+
+*A wall round each pool of workers* (2). Each part gets a **pool** of workers of its own. This is a **bulkhead**, named after the walls in a ship's hull that keep one leak from flooding the whole ship. A sick store can fill its own pool and no other, so calls to the stores that are well still find workers.
+
+*A limit at the door* (1). When the work inside has reached a limit, new requests are turned away **at once**, background work first, and are not left in a line that has no bound (Law 4). The limit comes from the wait that the product will accept: the number of requests inside is the rate times the wait (Law 3), so a rate that the server can carry and a wait that is acceptable give a number, and beyond it the wait is longer than accepted for everyone. A request that is refused is told so quickly and can try somewhere else. And *a quota for each caller*: every caller of the front door gets a **token bucket**, a rate and a burst that it may use, so that one noisy caller cannot take everyone's share.
+
+@@fig arch guards | Rung 8. A door refuses new work at a limit (1). The program server has a pool of workers for each store, a wall between them (2), and every call has a deadline, with a careful retry (3), and a breaker (4). The feed store is sick and does not answer: it can fill its own pool, and the pools of the other two stores go on working.
+
+**What it buys.** *A part that fails costs little.* With a deadline a hung store holds 5.76 workers of a program server and not 1,728, and with a breaker it is sent 16 calls and not 375, so that it can recover (the programs below). *The parts that are well keep working.* With no guard 1,013 light reads are refused although they never touch the sick store; with a deadline, or with a wall, none are. *The load is bounded.* Tries multiply across layers, and a budget holds the calls to a sick store to 1.1 times the original. *An answer, though not a whole one.* A feed load without its feed is better than an error.
+
+**What it costs.** *Settings that are guesses.* The deadline, the tries, the budget, the failures that open a breaker, the cooldown and the sizes of the pools are all guesses about how the parts behave, and a wrong guess brings the trouble back: a deadline of 800 ms fills a pool of 40. They must be measured, and they go out of date when the parts change. *Answers that are not whole.* A guarded call may end without its part, so the product must say in advance what a feed load shows without the feed. *Idle workers.* A wall keeps workers for a part while another pool may be full. *Code that runs rarely.* A guard does its work only when something fails, so it is the least used code, and it is tested by causing the failure on purpose. *Safe repeats.* A retry needs an operation that is safe to repeat (Law 15).
+
+In symbols: a load of n calls, each slow with chance p, is slow with chance 1 − (1 − p)ⁿ = 1 − 0.99⁸ = 1 − 0.9227 = 0.0773. The workers held are the rate times the wait: 57.6 × 30 = 1,728, or 57.6 × 0.1 = 5.76 with a deadline of 100 ms. The calls that reach a sick part are the loads times tries^layers: 8,333 × 3 = 25,000 and 8,333 × 3² = 75,000, or the loads times (1 + budget): 8,333 × 1.1 = 9,167. With one retry a call is lost with chance p² = 0.0001, and a load of 8 calls misses a part with chance 1 − 0.9999⁸ = 0.0008.
+
+::: newjava
+`String.format("%02d", h % 100)` makes text from a number with at least two digits, putting a zero in front when it needs one, so that 5 becomes `05`. Python writes `f"{h % 100:02d}"`. In `(int) (x * 200) / 10` the cast to `int` first cuts the decimals off `x * 200`, and the division then rounds down, as it does for whole numbers.
+:::
+
+The first program does the sums of the guards. It borrows the numbers of the walk (`work`, copied from rung 1) and the generator of Law 3. Its arithmetic is in whole numbers: a chance is counted in parts per billion, and each further call multiplies it by the chance of a quick call, rounded to the nearest part. It prints five things. The chance that a feed load is slow, for 1 to 16 stores. The workers that a program server holds while its store is healthy, hung with no deadline, and hung with a deadline. The calls that reach a store that has stopped answering, under four retry rules. The chance that a load is left without a part when every call has one retry. And what happens when 1,000 callers fail at the same moment and all retry, either after the same wait or after a random one: it counts the calls in the busiest slot of 10 ms.
+
+```java ex=guards1
+//@borrow work
+//@borrow generator
+
+static final long CROWD = 10_000_000;           // the crowd of rung 7
+static final long FEEDS_DAY = 24;               // feed loads of a user in a day
+static final long STORES = 8;                   // stores that a feed load calls at once
+static final long ONE = 1_000_000_000;          // the number 1, as parts per billion
+static final long SLOW = 10_000_000;            // a call is slow 1 time in 100
+static final long HANG_MS = 30_000;             // a wait with no deadline: 30 seconds
+static final long DEADLINE_MS = 100;            // the deadline
+static final int CALLERS = 1000;                // callers that fail at the same moment
+static final int WAIT_MS = 100;                 // their wait before a retry, on average
+
+static long allQuick(long slow, long calls) {   // chance that all the calls are quick
+    long quick = ONE;
+    for (long i = 0; i < calls; i++) {
+        quick = (quick * (ONE - slow) + ONE / 2) / ONE;     // one more call, rounded
+    }
+    return quick;
+}
+
+static long hundredths(long ppb) {              // ppb, as hundredths of 1%
+    return (ppb + 50_000) / 100_000;
+}
+
+static String twoPlaces(long h) {               // 773 becomes 7.73
+    return h / 100 + "." + String.format("%02d", h % 100);
+}
+
+static String tenths(long t) {                  // tenths as text: 576 becomes 57.6
+    return t / 10 + "." + t % 10;
+}
+
+static long roundDiv(long a, long b) {          // a divided by b, to the nearest whole
+    return (2 * a + b) / (2 * b);
+}
+
+static long callsAtPeak(long percent) {         // calls a second that reach one store
+    return roundDiv(CROWD * FEEDS_DAY * PEAK * percent, 100 * DAY);
+}
+
+static int busiest(int[] slots) {               // the most calls in one slot
+    int most = 0;
+    for (int i = 0; i < slots.length; i++) {
+        most = Math.max(most, slots[i]);
+    }
+    return most;
+}
+
+static void held(String label, long rate, long ms) {   // workers held: rate times wait
+    System.out.printf("  %-34s%8s%n", label, twoPlaces(rate * ms / 100));
+}
+
+static void calls(String label, long percent) {
+    System.out.printf("  %-36s%7d%n", label, callsAtPeak(percent));
+}
+
+public static void main(String[] args) {
+    System.out.println("a feed load calls " + STORES
+                       + " stores, each slow 1 time in 100:");
+    for (long n : new long[] {1, 2, 4, 8, 16}) {
+        long h = hundredths(ONE - allQuick(SLOW, n));
+        System.out.printf("  %2d stores: %s percent of the loads are slow%n",
+                          n, twoPlaces(h));
+    }
+    long slow8 = ONE - allQuick(SLOW, STORES);
+    System.out.println("  with " + STORES + " stores one load in "
+                       + roundDiv(ONE, slow8) + " is slow");
+    System.out.println();
+
+    long users = usersFor(appMs(), 1);          // users that one program server carries
+    long rate = 10 * users * FEEDS_DAY * PEAK / DAY;    // loads a second, in tenths
+    System.out.println("one program server at the peak: " + tenths(rate)
+                       + " feed loads a second");
+    System.out.println("workers held while the store behind them is:");
+    held("healthy, a call takes " + FEED_MS + " ms", rate, FEED_MS);
+    held("hung, the caller waits " + HANG_MS + " ms", rate, HANG_MS);
+    held("hung, the deadline is " + DEADLINE_MS + " ms", rate, DEADLINE_MS);
+    System.out.println();
+
+    System.out.println("a store stops answering at the peak;"
+                       + " calls a second that reach it:");
+    calls("one try", 100);
+    calls("three tries, one layer", 300);
+    calls("three tries at each of two layers", 900);
+    calls("three tries, budget of 10 percent", 110);
+    System.out.println();
+
+    long lost = SLOW * SLOW / ONE;              // both tries slow: 1 time in 10,000
+    long missing = ONE - allQuick(lost, STORES);
+    System.out.println("with one retry a call is lost with chance "
+                       + twoPlaces(hundredths(lost)) + " percent");
+    System.out.println("a load of " + STORES + " calls misses a part with chance "
+                       + twoPlaces(hundredths(missing)) + " percent, one load in "
+                       + roundDiv(ONE, missing));
+    System.out.println();
+
+    int[] fixed = new int[20];                  // retries in each slot of 10 ms
+    int[] spread = new int[20];
+    for (int c = 0; c < CALLERS; c++) {
+        fixed[WAIT_MS / 10]++;                  // everyone waits the same time
+        spread[(int) (nextFraction() * 2 * WAIT_MS) / 10]++;    // random, 0 to 200
+    }
+    System.out.println(CALLERS + " callers failed together and retry;"
+                       + " busiest slot of 10 ms:");
+    System.out.println("  everyone waits " + WAIT_MS + " ms: " + busiest(fixed));
+    System.out.println("  a random wait of 0 to " + 2 * WAIT_MS + " ms: "
+                       + busiest(spread) + " (an even spread is " + CALLERS / 20 + ")");
+}
+```
+```python ex=guards1
+#@borrow work
+#@borrow generator
+
+CROWD = 10_000_000                              # the crowd of rung 7
+FEEDS_DAY = 24                                  # feed loads of a user in a day
+STORES = 8                                      # stores that a feed load calls at once
+ONE = 1_000_000_000                             # the number 1, as parts per billion
+SLOW = 10_000_000                               # a call is slow 1 time in 100
+HANG_MS = 30_000                                # a wait with no deadline: 30 seconds
+DEADLINE_MS = 100                               # the deadline
+CALLERS = 1000                                  # callers that fail at the same moment
+WAIT_MS = 100                                   # their wait before a retry, on average
+
+
+def all_quick(slow, calls):                     # chance that all the calls are quick
+    quick = ONE
+    for i in range(calls):
+        quick = (quick * (ONE - slow) + ONE // 2) // ONE    # one more call, rounded
+    return quick
+
+
+def hundredths(ppb):                            # parts per billion, as hundredths of 1%
+    return (ppb + 50_000) // 100_000
+
+
+def two_places(h):                              # 773 becomes 7.73
+    return f"{h // 100}.{h % 100:02d}"
+
+
+def tenths(t):                                  # tenths as text: 576 becomes 57.6
+    return f"{t // 10}.{t % 10}"
+
+
+def round_div(a, b):                            # a divided by b, to the nearest whole
+    return (2 * a + b) // (2 * b)
+
+
+def calls_at_peak(percent):                     # calls a second that reach one store
+    return round_div(CROWD * FEEDS_DAY * PEAK * percent, 100 * DAY)
+
+
+def busiest(slots):                             # the most calls in one slot
+    return max(slots)
+
+
+def held(label, rate, ms):                      # workers held: rate times wait
+    print(f"  {label:<34}{two_places(rate * ms // 100):>8}")
+
+
+def calls(label, percent):
+    print(f"  {label:<36}{calls_at_peak(percent):>7}")
+
+
+print(f"a feed load calls {STORES} stores, each slow 1 time in 100:")
+for n in (1, 2, 4, 8, 16):
+    h = hundredths(ONE - all_quick(SLOW, n))
+    print(f"  {n:2d} stores: {two_places(h)} percent of the loads are slow")
+slow8 = ONE - all_quick(SLOW, STORES)
+print(f"  with {STORES} stores one load in {round_div(ONE, slow8)} is slow")
+print()
+
+users = users_for(app_ms(), 1)                  # users that one program server carries
+rate = 10 * users * FEEDS_DAY * PEAK // DAY     # feed loads a second, in tenths
+print(f"one program server at the peak: {tenths(rate)} feed loads a second")
+print("workers held while the store behind them is:")
+held(f"healthy, a call takes {FEED_MS} ms", rate, FEED_MS)
+held(f"hung, the caller waits {HANG_MS} ms", rate, HANG_MS)
+held(f"hung, the deadline is {DEADLINE_MS} ms", rate, DEADLINE_MS)
+print()
+
+print("a store stops answering at the peak; calls a second that reach it:")
+calls("one try", 100)
+calls("three tries, one layer", 300)
+calls("three tries at each of two layers", 900)
+calls("three tries, budget of 10 percent", 110)
+print()
+
+lost = SLOW * SLOW // ONE                       # both tries slow: 1 time in 10,000
+missing = ONE - all_quick(lost, STORES)
+print(f"with one retry a call is lost with chance "
+      f"{two_places(hundredths(lost))} percent")
+print(f"a load of {STORES} calls misses a part with chance "
+      f"{two_places(hundredths(missing))} percent, "
+      f"one load in {round_div(ONE, missing)}")
+print()
+
+fixed = [0] * 20                                # retries in each slot of 10 ms
+spread = [0] * 20
+for c in range(CALLERS):
+    fixed[WAIT_MS // 10] += 1                   # everyone waits the same time
+    spread[int(next_fraction() * 2 * WAIT_MS) // 10] += 1   # a random wait, 0 to 200
+print(f"{CALLERS} callers failed together and retry; busiest slot of 10 ms:")
+print(f"  everyone waits {WAIT_MS} ms: {busiest(fixed)}")
+print(f"  a random wait of 0 to {2 * WAIT_MS} ms: {busiest(spread)}"
+      f" (an even spread is {CALLERS // 20})")
+```
+
+Read the output from the top. **A feed load that waits for 8 stores is slow 7.73% of the time**, nearly one load in 13, though each store is slow only 1 time in 100. Each store adds nearly a point: 1.00 with one, 3.94 with four, 14.85 with sixteen (Law 7). This is the common part of a partial failure, and it is there when nothing is wrong.
+
+The second block is the **spread**. A program server at the peak gets 57.6 feed loads a second. While the store behind them is healthy a call takes 12 ms and the loads hold 0.69 workers at a time, less than one. When the store hangs and the caller waits 30 seconds, every feed load holds a worker for the whole wait, and **1,728 workers** are needed (57.6 × 30), far more than a server has: it runs out of workers long before the 30 seconds are over, and then the requests that have nothing to do with the store are refused as well. With a deadline of 100 ms the same hung store holds **5.76 workers**. The wait is 300 times shorter and the workers are 300 times fewer, which is Law 3 in its simplest form.
+
+In symbols: workers held = rate × wait. 57.6 × 0.012 = 0.69, 57.6 × 30 = 1,728, 57.6 × 0.1 = 5.76. 30 ÷ 0.1 = 300.
+
+The third block counts the **retries at the worst moment**. At the peak 8,333 feed loads a second reach a store, one call each. If the store stops answering and every caller tries 3 times in one layer, **25,000** calls a second reach it, and with 3 tries at each of 2 layers **75,000**, nine times the original: the part that is ill gets the most load. A retry budget of 10 percent holds the calls to **9,167**, 1.1 times the original.
+
+The fourth block is the good side of a retry. If a call is slow 1 time in 100, and slow calls are independent, a retry is slow again 1 time in 100 of those, so a call is lost only with chance 0.01 percent, and a load of 8 calls misses a part with chance 0.08 percent: **one load in 1,250**, against one in 13 without a retry. This holds only while slowness is independent. A sick part is slow every time, and then a retry gives it nothing but load, which is the case for the breaker.
+
+The last block is **jitter**. 1,000 callers fail at the same moment. If all of them wait the same 100 ms, all 1,000 retries arrive in one slot of 10 ms: a wave. If each waits a random time between 0 and 200 ms, the same 100 ms on average, the retries spread over 20 slots, and the busiest slot has 71, not far from the even 50. The wave is 14 times smaller.
+
+::: newjava
+`int[][] ways = {{0, 1}, {100, 3}}` is a table written out row by row: `ways[i]` is row i, and `ways[i][0]` is the first number of that row. A `static` number that stands outside every method, such as `state` below, is shared by all the methods, so `hear` can change what `run` reads. Python needs `global state` in a function that changes such a number.
+:::
+
+The second program is a small server, run for ten seconds at about its peak. A request arrives every 4 ms, 250 a second, and every fourth one is a **feed load**: 10 ms of the program's work, and then a call to the feed store, which takes 12 ms when the store is well. The others are **light reads**: 10 ms of work and a read of 1 ms from a store that is never sick. (The walk has 240 calls a second and 57.6 feed loads; 250 and 62.5 keep the gaps a whole number of milliseconds.) The server has 40 workers. A request takes one when it arrives and holds it until the request ends, and a request that finds none free is refused at once. From 2.0 s to 8.0 s the feed store answers nothing, and a call that starts in that time is answered only when the store is well again, at 8.0 s.
+
+The function `run` plays the ten seconds for one **way** of guarding the calls: a deadline in ms (0 for none), a number of tries, a retry budget in percent (0 for none), whether there is a breaker, and whether there are walls. With walls the first 10 workers are for feed loads and the other 30 for everything else. The breaker is the three numbers `state`, `failures` and `openUntil`, and it learns that a call has failed only when the call ends, which the arrays `endsOk` and `endsBad` keep by the millisecond. The table has a row for each way. `whole` is the feed loads answered in full, `cut` those answered without the feed, `refused` the feed loads turned away, `reads` the light reads turned away, `sick` the calls that reached the sick store, `busy` the most workers busy at once, and `slowest` the longest that a feed load held its worker, in ms.
+
+```java ex=guards2
+static final int POOL = 40;                     // workers on one program server
+static final int FEED_POOL = 10;                // with walls: workers for feed loads
+static final int GAP = 4;                       // a request every 4 ms: 250 a second
+static final int RUN = 10_000;                  // ten seconds, in ms
+static final int SICK_FROM = 2_000;             // the feed store is silent from 2.0 s
+static final int SICK_TO = 8_000;               // and is well again at 8.0 s
+static final int WORK = 10;                     // ms of program work in a request
+static final int FEED_MS = 12;                  // a call to the feed store, if well
+static final int LIGHT_MS = 1;                  // a light read
+static final int FAILS = 5;                     // failures in a row that open a breaker
+static final int COOLDOWN = 1_000;              // ms that a breaker stays open
+
+static final int CLOSED = 0;                    // the three states of a breaker
+static final int OPEN = 1;
+static final int HALF = 2;
+
+static final int WHOLE = 0;                     // the places in a result
+static final int CUT = 1;
+static final int FEEDS_REFUSED = 2;
+static final int READS_REFUSED = 3;
+static final int SICK = 4;
+static final int BUSIEST = 5;
+static final int SLOWEST = 6;
+
+static int state = CLOSED;                      // the breaker: its state,
+static int failures = 0;                        // the failures in a row,
+static int openUntil = 0;                       // and when it may be tried again
+
+static void hear(int bad, int ok, int ms) {     // calls that ended at this ms
+    for (int i = 0; i < bad; i++) {
+        if (state == HALF || (state == CLOSED && failures + 1 >= FAILS)) {
+            state = OPEN;                       // a failed test, or too many failures
+            failures = 0;
+            openUntil = ms + COOLDOWN;
+        } else if (state == CLOSED) {
+            failures++;
+        }
+    }
+    if (ok > 0 && state == HALF) {
+        state = CLOSED;                         // the test call worked
+    }
+    if (ok > 0 && state == CLOSED) {
+        failures = 0;                           // a call that worked ends the run
+    }
+}
+
+static long[] run(int deadline, int tries, int budget,
+                  boolean breaker, boolean walls) {
+    long[] r = new long[7];                     // the result, a number for each place
+    int[] freeAt = new int[POOL];               // a worker is free from this ms on
+    int[] endsOk = new int[RUN + 3000];         // calls that end well, by the ms
+    int[] endsBad = new int[RUN + 3000];        // calls that fail, by the ms they end
+    int credit = 0;                             // retries earned: 100 pays for one
+    state = CLOSED;
+    failures = 0;
+    openUntil = 0;
+
+    for (int t = 0; t < RUN; t += GAP) {        // a request arrives
+        for (int ms = Math.max(0, t - GAP + 1); ms <= t; ms++) {
+            hear(endsBad[ms], endsOk[ms], ms);  // the breaker hears of calls that ended
+        }
+        boolean feed = (t / GAP) % 4 == 0;      // 1 request in 4 is a feed load
+        int lo = 0;                             // the workers that it may use
+        int hi = POOL;
+        if (walls && feed) {
+            hi = FEED_POOL;                     // feed loads use the first workers only
+        } else if (walls) {
+            lo = FEED_POOL;                     // everything else uses the rest
+        }
+        int w = -1;                             // a free worker that it may use, if any
+        int busy = 0;                           // workers busy now, of all of them
+        for (int i = 0; i < POOL; i++) {
+            if (freeAt[i] > t) {
+                busy++;
+            } else if (w < 0 && i >= lo && i < hi) {
+                w = i;
+            }
+        }
+        if (w < 0) {                            // no worker is free: refuse at once
+            if (feed) {
+                r[FEEDS_REFUSED]++;
+            } else {
+                r[READS_REFUSED]++;
+            }
+            continue;
+        }
+        r[BUSIEST] = Math.max(r[BUSIEST], busy + 1);
+        if (!feed) {
+            freeAt[w] = t + WORK + LIGHT_MS;    // 10 ms of work, then a read of 1 ms
+            continue;
+        }
+        int s = t + WORK;                       // the call to the feed store starts
+        if (breaker && state == OPEN && s >= openUntil) {
+            state = HALF;                       // cooldown over: this call is a test
+        } else if (breaker && state != CLOSED) {
+            r[CUT]++;                           // open: answer without the feed
+            freeAt[w] = s;
+            continue;
+        }
+        boolean ok = false;
+        for (int k = 0; k < tries && !ok; k++) {
+            if (k > 0 && budget > 0) {
+                if (credit < 100) {
+                    break;                      // the budget is spent: no more retries
+                }
+                credit -= 100;
+            }
+            if (k == 0) {
+                credit += budget;               // each call earns a part of a retry
+            }
+            boolean sick = s >= SICK_FROM && s < SICK_TO;
+            if (sick) {
+                r[SICK]++;
+            }
+            int answer = s + FEED_MS;           // when the store would answer
+            if (sick) {
+                answer = SICK_TO + FEED_MS;     // a sick store answers when it is well
+            }
+            if (deadline == 0 || answer <= s + deadline) {
+                endsOk[answer]++;
+                s = answer;
+                ok = true;
+            } else {
+                endsBad[s + deadline]++;        // the caller gives up at the deadline
+                s += deadline;
+            }
+        }
+        freeAt[w] = s;                          // the worker is held until the end
+        r[SLOWEST] = Math.max(r[SLOWEST], s - t);
+        if (ok) {
+            r[WHOLE]++;
+        } else {
+            r[CUT]++;
+        }
+    }
+    return r;
+}
+
+public static void main(String[] args) {
+    String[] names = {"no guard", "deadline 100 ms", "deadline, 3 tries",
+        "deadline, 3 tries, budget", "deadline, breaker", "wall, no deadline",
+        "deadline 800 ms", "deadline 800 ms, wall"};
+    int[][] ways = {                            // deadline, tries, budget, ...
+        {0, 1, 0, 0, 0}, {100, 1, 0, 0, 0}, {100, 3, 0, 0, 0}, {100, 3, 10, 0, 0},
+        {100, 1, 0, 1, 0}, {0, 1, 0, 0, 1}, {800, 1, 0, 0, 0}, {800, 1, 0, 0, 1}};
+    System.out.printf("%-26s%6s%5s%8s%6s%6s%5s%8s%n",
+        "way", "whole", "cut", "refused", "reads", "sick", "busy", "slowest");
+    for (int i = 0; i < ways.length; i++) {
+        int[] w = ways[i];
+        long[] r = run(w[0], w[1], w[2], w[3] == 1, w[4] == 1);
+        System.out.printf("%-26s%6d%5d%8d%6d%6d%5d%8d%n", names[i], r[WHOLE], r[CUT],
+            r[FEEDS_REFUSED], r[READS_REFUSED], r[SICK], r[BUSIEST], r[SLOWEST]);
+    }
+}
+```
+```python ex=guards2
+POOL = 40                                       # workers on one program server
+FEED_POOL = 10                                  # with walls: the workers for feed loads
+GAP = 4                                         # a request every 4 ms: 250 a second
+RUN = 10_000                                    # ten seconds, in ms
+SICK_FROM = 2_000                               # the feed store is silent from 2.0 s
+SICK_TO = 8_000                                 # and is well again at 8.0 s
+WORK = 10                                       # ms of program work in a request
+FEED_MS = 12                                    # a call to the feed store, if well
+LIGHT_MS = 1                                    # a light read
+FAILS = 5                                       # failures in a row that open a breaker
+COOLDOWN = 1_000                                # ms that a breaker stays open
+
+CLOSED, OPEN, HALF = 0, 1, 2                    # the three states of a breaker
+WHOLE, CUT, FEEDS_REFUSED, READS_REFUSED, SICK, BUSIEST, SLOWEST = range(7)  # a result
+
+state = CLOSED                                  # the breaker: its state,
+failures = 0                                    # the failures in a row,
+open_until = 0                                  # and when it may be tried again
+
+
+def hear(bad, ok, ms):                          # calls that ended at this ms
+    global state, failures, open_until
+    for i in range(bad):
+        if state == HALF or (state == CLOSED and failures + 1 >= FAILS):
+            state = OPEN                        # a failed test, or too many failures
+            failures = 0
+            open_until = ms + COOLDOWN
+        elif state == CLOSED:
+            failures += 1
+    if ok > 0 and state == HALF:
+        state = CLOSED                          # the test call worked
+    if ok > 0 and state == CLOSED:
+        failures = 0                            # a call that worked ends the run
+
+
+def run(deadline, tries, budget, breaker, walls):
+    global state, failures, open_until
+    r = [0] * 7                                 # the result, a number for each place
+    free_at = [0] * POOL                        # a worker is free from this ms on
+    ends_ok = [0] * (RUN + 3000)                # calls that end well, by the ms
+    ends_bad = [0] * (RUN + 3000)               # calls that fail, by the ms they end
+    credit = 0                                  # retries earned: 100 pays for one
+    state, failures, open_until = CLOSED, 0, 0
+
+    for t in range(0, RUN, GAP):                # a request arrives
+        for ms in range(max(0, t - GAP + 1), t + 1):
+            hear(ends_bad[ms], ends_ok[ms], ms) # the breaker hears of calls that ended
+        feed = (t // GAP) % 4 == 0              # 1 request in 4 is a feed load
+        lo, hi = 0, POOL                        # the workers that it may use
+        if walls and feed:
+            hi = FEED_POOL                      # feed loads use the first workers only
+        elif walls:
+            lo = FEED_POOL                      # everything else uses the rest
+        w = -1                                  # a free worker that it may use, if any
+        busy = 0                                # workers busy now, of all of them
+        for i in range(POOL):
+            if free_at[i] > t:
+                busy += 1
+            elif w < 0 and lo <= i < hi:
+                w = i
+        if w < 0:                               # no worker is free: refuse at once
+            if feed:
+                r[FEEDS_REFUSED] += 1
+            else:
+                r[READS_REFUSED] += 1
+            continue
+        r[BUSIEST] = max(r[BUSIEST], busy + 1)
+        if not feed:
+            free_at[w] = t + WORK + LIGHT_MS    # 10 ms of work, then a read of 1 ms
+            continue
+        s = t + WORK                            # the call to the feed store starts
+        if breaker and state == OPEN and s >= open_until:
+            state = HALF                        # cooldown over: this call is a test
+        elif breaker and state != CLOSED:
+            r[CUT] += 1                         # open: answer without the feed, at once
+            free_at[w] = s
+            continue
+        ok = False
+        for k in range(tries):
+            if ok:
+                break
+            if k > 0 and budget > 0:
+                if credit < 100:
+                    break                       # the budget is spent: no more retries
+                credit -= 100
+            if k == 0:
+                credit += budget                # each call earns a part of a retry
+            sick = SICK_FROM <= s < SICK_TO
+            if sick:
+                r[SICK] += 1
+            answer = s + FEED_MS                # when the store would answer
+            if sick:
+                answer = SICK_TO + FEED_MS      # a sick store answers when it is well
+            if deadline == 0 or answer <= s + deadline:
+                ends_ok[answer] += 1
+                s, ok = answer, True
+            else:
+                ends_bad[s + deadline] += 1     # the caller gives up at the deadline
+                s += deadline
+        free_at[w] = s                          # the worker is held until the end
+        r[SLOWEST] = max(r[SLOWEST], s - t)
+        if ok:
+            r[WHOLE] += 1
+        else:
+            r[CUT] += 1
+    return r
+
+
+WAYS = [("no guard", 0, 1, 0, False, False),    # name, deadline, tries, budget,
+        ("deadline 100 ms", 100, 1, 0, False, False),   # breaker, walls
+        ("deadline, 3 tries", 100, 3, 0, False, False),
+        ("deadline, 3 tries, budget", 100, 3, 10, False, False),
+        ("deadline, breaker", 100, 1, 0, True, False),
+        ("wall, no deadline", 0, 1, 0, False, True),
+        ("deadline 800 ms", 800, 1, 0, False, False),
+        ("deadline 800 ms, wall", 800, 1, 0, False, True)]
+print(f"{'way':<26}{'whole':>6}{'cut':>5}{'refused':>8}{'reads':>6}"
+      f"{'sick':>6}{'busy':>5}{'slowest':>8}")
+for name, deadline, tries, budget, breaker, walls in WAYS:
+    r = run(deadline, tries, budget, breaker, walls)
+    print(f"{name:<26}{r[WHOLE]:6d}{r[CUT]:5d}{r[FEEDS_REFUSED]:8d}"
+          f"{r[READS_REFUSED]:6d}{r[SICK]:6d}{r[BUSIEST]:5d}{r[SLOWEST]:8d}")
+```
+
+Read the table from the top. **With no guard** the feed loads that start after 2.0 s hold their workers until the store answers. They come every 16 ms, so 40 of them, 0.64 s later, hold all the workers, and for the rest of the 6 seconds nothing can be served: 336 feed loads and **1,013 light reads**, more than half of the 1,875, are refused, though the reads never touch the sick store. The store was sent only 40 calls, because the server had stopped before it could send more, and the slowest feed load held its worker for 6,012 ms.
+
+**With a deadline of 100 ms** a feed load that meets the sick store gives up after 100 ms and is answered without the feed. It holds its worker for 110 ms, which is 62.5 × 0.11 = 6.9 workers at a time on average (Law 3) and 10 at the busiest, so nothing is refused, the reads are untouched, and the slowest feed load takes 110 ms and not 6,012. The price is the 369 feed loads that are cut: 375 feed loads started a call in the 6 seconds, and 6 of them started less than 100 ms before the store came back and were answered in full.
+
+**Three tries** hold each cut load for 310 ms, three times as long, so the busiest moment is 22 workers and not 10, and the sick store is sent **1,106 calls** and not 375. The retries do not help here, because the store is sick the whole time and every try fails: 357 loads are cut, 12 fewer than before, only because a retry made just before the store came back finds it well. A retry earns its keep when a call was unlucky, as in the sums of the first program, and not when a part is sick. **A budget of 10 percent** keeps the extra calls to a tenth: 424 calls, 49 more than the 375 first tries, and 17 workers at the busiest.
+
+**A breaker** opens after 5 failures in a row, and from then on only its test calls reach the sick store: **16 calls**, not 375. A feed load that meets the open breaker is answered at once and holds its worker for 10 ms, so the busiest moment is 10 workers and the slowest load 110 ms, as with the deadline alone. The price is in the `cut` column, 419, which is 50 more than the 369 of the deadline row. The store was well again at 8.0 s, but the breaker stays open until its next test, up to a second later, and the feed loads in between were answered without the feed that they could have had.
+
+@@fig breaker | The three states of a circuit breaker. It is closed while calls go through. Five failures in a row open it, and while it is open calls are refused at once. When the cooldown is over it is half open, and one call goes through as a test, which closes the breaker if it works and opens it again if it fails.
+
+**A wall with no deadline** shows what a wall does on its own. The feed loads hang as they did in the first row, 6,012 ms, but they can hold only the 10 workers of their pool: 366 feed loads are refused, and **no light read** is. The busiest moment is 13 workers, the 10 of the feed pool and a few for reads. The wall keeps the damage inside the pool: the feed loads are no better off, and everything else is untouched.
+
+The last two rows show why the guards come together. A deadline is a guess, and **a deadline of 800 ms** is a bad one: a cut feed load holds its worker for 810 ms, and 62.5 × 0.81 = 50.6 workers are needed, more than the 40 there are. The pool fills again, and 91 feed loads and **273 reads** are refused. **Add the wall** and the reads are safe again, with none refused: the feed loads still suffer, 296 of them refused, but the damage stays in their pool, and the wall does not depend on guessing the deadline right.
+
+In symbols: workers held = rate × time held, with 62.5 feed loads a second. 62.5 × 0.11 = 6.9, 62.5 × 0.31 = 19.4, 62.5 × 0.81 = 50.6. 40 ÷ 62.5 = 0.64 s. 375 − 6 = 369, and 419 − 369 = 50.
+::: logic
+**Which laws say so.** Law 9: with 211 machines something fails every 4.74 days, and most failures are partial, so a guard is not for a rare day: it is used all the time. Law 7: a request that waits for 8 calls is slow whenever one of them is, 1 − 0.99⁸ = 7.73%, so the slow call is a common case and the design must not wait for it for ever. Law 3: the workers held are the rate times the wait, 57.6 × 30 = 1,728 with no deadline and 57.6 × 0.1 = 5.76 with one, so it is the wait that must be cut, and a pool that is full is the sign of a wait that is too long. Law 10: when a deadline passes the caller cannot tell a lost call from a late one, so a deadline is a guess and whatever follows must be safe to repeat; Law 15 gives the means, an identity for each operation. Law 4: a line with no bound has a wait with no bound, so a server that is full refuses at once and does not queue. And a plain piece of arithmetic: tries multiply across layers, 3 × 3 = 9, so a retry is made in one layer and capped at a share of the calls. **Bound every wait, repeat only what is safe to repeat and only a little, stop calling a part that is sick, give each part workers of its own, and turn work away at a limit: then a part that fails costs the answers that needed it, and no more.**
+:::
+
+::: breaks
+**When the answer changes.** (1) *Calls are slow one at a time, 1 time in 100.* The 7.73% and the 0.08% count calls that are slow independently. A sick part makes all its calls slow together, a retry meets the same trouble, and the chance that a load is left without that part is near 1 for as long as the part is sick: that case is what the breaker is for. (2) *The deadline is 100 ms.* It comes from measuring healthy calls. Too short, and healthy calls are cut off and retried, which adds load; too long, and workers are held: a deadline of 800 ms fills a pool of 40, since 62.5 × 0.81 = 50.6 workers are needed. (3) *A retry is harmless.* Only if the operation is safe to repeat (Law 15): a read is, a keyed insert is, a payment with no identity is not. (4) *The part can be left out.* A feed without its counts can be shown, a payment without its ledger cannot. Where there is no fallback, a breaker that opens turns a slow answer into a sure error. (5) *A wall is free.* A wall reserves workers: with a deadline of 400 ms the shared pool of 40 holds, and a wall of 10 refuses 226 feed loads (try it below). With few parts a deadline and a limit at the door do most of the work. (6) *The sick part is somebody else's.* A server that is itself overloaded is slow for every request, and walls do nothing for that: the limit at the door, and capacity added before the peak, are what protect it. (7) *Silence stays ambiguous.* A deadline that passes does not say whether the work was done, so a retry may do it twice, and a caller may report a failure for work that was done. The next rung takes this on.
+:::
+
+::: try
+**A longer deadline, a different wall.** In the first program change `DEADLINE_MS` to `400`: a hung store holds 23.04 workers of a server, and not 5.76. In the second program change the `800` to `400` in the last two rows of the table of ways, and in their names: the shared pool of 40 now holds, with at most 28 workers busy and nothing refused, but the wall refuses 226 feed loads, because the 10 workers that it keeps are fewer than the 25.6 that the feed loads need. A wall is a reservation, and one that is too small is a limit of its own. Put them back, and in the first program change `SLOW` to `1_000_000`, one call in a thousand: with 8 stores 0.80% of the feed loads are slow, and not 7.73%.
+:::
+
+::: later
+**Where this comes back.** The guards turn a sick part into a few workers and a few cut answers, and they do not say what happened. When a deadline passes the caller does not know whether the work was done (Law 10), and the same doubt reaches the parts that must agree. A machine fails about once in 1,000 days in the walk, so with 33 shards some shard has to change its primary every 1,000 ÷ 33 = 30.3 days, and a standby that takes over because its primary was only slow leaves two machines that both accept writes: two histories of the same rows. Rung 9 makes the parts agree on who leads, even when machines and the network misbehave.
+:::
+
+::: keep
+**Keep:** when a request calls other parts, **guard every call**. Put a **deadline** a little above the slow end of healthy calls, because the workers held are the rate times the wait: a hung store holds 57.6 × 30 = 1,728 workers of a program server with no deadline and 5.76 with one of 100 ms. **Retry in one layer only**, after a random wait, with a budget, since tries multiply across layers (3 × 3 = 9) and a budget of 10% holds the calls to a sick part to 1.1 times; a retry needs an operation that is safe to repeat. A **breaker** that opens after 5 failures in a row stops the calls to a part that is sick, for a cooldown, and the answer is made without it: the sick store was sent 16 calls and not 375. A **pool of workers for each part** keeps a sick part from using all the workers, and a **limit at the door** turns work away at once, background first, when the server is full. A feed load that calls 8 stores is slow 7.73% of the time when each is slow 1%. **Derive:** the chance that a load is slow, 1 − (1 − p)ⁿ; the workers held, rate times wait; the calls to a sick part, loads times tries per layer to the power of the layers. **Watch:** every setting is a guess (a deadline of 800 ms fills the pool of 40), answers that are partial, walls that are too small, and the doubt that a deadline leaves, which comes next.
+:::
+
+```python ex=guards-check hidden
+import heapq
+import math
+from collections import Counter
+from fractions import Fraction
+from itertools import product
+
+#@borrow generator
+
+# the chance that a load of n calls is slow, by two routes: the formula, and every pattern
+p = Fraction(1, 100)
+
+
+def by_formula(n):
+    return 1 - (1 - p) ** n
+
+
+def by_patterns(n):                             # every pattern of slow (1) and quick (0) calls
+    total = Fraction(0)
+    for pattern in product((0, 1), repeat=n):
+        if sum(pattern) > 0:
+            chance = Fraction(1)
+            for slow in pattern:
+                chance *= p if slow else 1 - p
+            total += chance
+    return total
+
+
+def half_up(x):                                 # to the nearest whole, halves up
+    return int(x + Fraction(1, 2))
+
+
+ok = all(by_formula(n) == by_patterns(n) for n in range(1, 11))
+chances = [half_up(by_formula(n) * 10000) for n in (1, 2, 4, 8, 16)]
+ok = ok and chances == [100, 199, 394, 773, 1485]
+ok = ok and round(float((1 - p) ** 8), 4) == 0.9227 and round(float(by_formula(8)), 4) == 0.0773
+ok = ok and round(1 / float(by_formula(8))) == 13 and round(float(by_formula(8)), 7) == 0.0772553
+one_in_1000 = 1 - (1 - Fraction(1, 1000)) ** 8                  # the try-it: one call in a thousand
+ok = ok and round(float(one_in_1000), 6) == 0.007972 and half_up(one_in_1000 * 10000) == 80
+
+# the walk's numbers: users of a program machine, feed loads a second, workers held
+users = Fraction(4 * 1000 * 60 * 86400, 100 * 3 * 1000)     # 4 cores, 60% busy, peak 3, 1,000 ms a user-day
+rate = users * 24 * 3 / 86400
+ok = ok and users == 69_120 and rate == Fraction(288, 5) and float(rate) == 57.6
+ok = ok and users * 100 * 3 / 86400 == 240          # calls a second of a program machine at the peak
+held = [float(rate * Fraction(ms, 1000)) for ms in (12, 30_000, 100, 400)]
+ok = ok and [round(h, 4) for h in held] == [0.6912, 1728.0, 5.76, 23.04]
+ok = ok and [int(rate * 10 * ms / 100) for ms in (12, 30_000, 100)] == [69, 172_800, 576]   # as the program counts, in hundredths
+ok = ok and Fraction(30_000, 100) == 300 and held[1] / held[2] == 300
+
+# the calls that reach a store that has stopped answering
+loads = Fraction(10 ** 7 * 24 * 3, 86400)       # feed loads a second at the peak: 8,333.33
+ok = ok and [half_up(loads * m) for m in (1, 3, 9, Fraction(11, 10))] == [8333, 25000, 75000, 9167]
+
+# one retry: both tries must be slow
+lost = p * p
+missing = 1 - (1 - lost) ** 8
+ok = ok and lost == Fraction(1, 10_000) and half_up(lost * 10000) == 1 and half_up(missing * 10000) == 8
+ok = ok and round(float(missing), 7) == 0.0007997 and round(1 / float(missing)) == 1250
+
+# a wave of retries, counted again with a Counter
+slots = Counter(int(next_fraction() * 200) // 10 for _ in range(1000))
+ok = ok and sum(slots.values()) == 1000 and len(slots) == 20 and max(slots.values()) == 71
+ok = ok and Counter([100 // 10] * 1000).most_common(1)[0][1] == 1000 and 1000 // 71 == 14
+
+
+def simulate(deadline, tries, budget, breaker, walls):
+    """The ten seconds again, by another route: events in a heap, workers counted by pool."""
+    events = []                                 # (ms, kind, pool): 0 a call fails, 1 works, 2 frees a worker
+    size = {'feeds': 10, 'rest': 30, 'all': 40}
+    busy = {'feeds': 0, 'rest': 0, 'all': 0}
+    br = {'state': 'closed', 'failures': 0, 'until': 0}
+    out = Counter()
+    credit = 0
+
+    def settle(upto):                           # everything that happened up to this ms, in order
+        while events and events[0][0] <= upto:
+            ms, kind, pool = heapq.heappop(events)
+            if kind == 2:
+                busy[pool] -= 1
+            elif kind == 0:
+                if br['state'] == 'half' or (br['state'] == 'closed' and br['failures'] == 4):
+                    br.update(state='open', failures=0, until=ms + 1000)
+                elif br['state'] == 'closed':
+                    br['failures'] += 1
+            else:
+                if br['state'] == 'half':
+                    br['state'] = 'closed'
+                if br['state'] == 'closed':
+                    br['failures'] = 0
+
+    for n in range(2500):                       # request n arrives at 4n ms
+        t = 4 * n
+        settle(t)
+        feed = n % 4 == 0
+        pool = 'all'
+        if walls:
+            pool = 'feeds' if feed else 'rest'
+        if busy[pool] >= size[pool]:
+            out['feeds_refused' if feed else 'reads_refused'] += 1
+            continue
+        busy[pool] += 1
+        out['busiest'] = max(out['busiest'], busy['all'] if not walls else busy['feeds'] + busy['rest'])
+        if not feed:
+            heapq.heappush(events, (t + 11, 2, pool))
+            continue
+        s = t + 10
+        if breaker and br['state'] == 'open' and s >= br['until']:
+            br['state'] = 'half'
+        elif breaker and br['state'] != 'closed':
+            out['cut'] += 1
+            heapq.heappush(events, (s, 2, pool))
+            continue
+        worked = False
+        for k in range(tries):
+            if worked:
+                break
+            if k > 0 and budget > 0:
+                if credit < 100:
+                    break
+                credit -= 100
+            if k == 0:
+                credit += budget
+            sick = 2000 <= s < 8000
+            out['sick'] += sick
+            answer = 8012 if sick else s + 12
+            if deadline == 0 or answer <= s + deadline:
+                heapq.heappush(events, (answer, 1, ''))
+                s, worked = answer, True
+            else:
+                heapq.heappush(events, (s + deadline, 0, ''))
+                s += deadline
+        heapq.heappush(events, (s, 2, pool))
+        out['slowest'] = max(out['slowest'], s - t)
+        out['whole' if worked else 'cut'] += 1
+    return tuple(out[k] for k in ('whole', 'cut', 'feeds_refused', 'reads_refused', 'sick', 'busiest', 'slowest'))
+
+
+ways = [(0, 1, 0, False, False), (100, 1, 0, False, False), (100, 3, 0, False, False),
+        (100, 3, 10, False, False), (100, 1, 0, True, False), (0, 1, 0, False, True),
+        (800, 1, 0, False, False), (800, 1, 0, False, True)]
+table = [simulate(*way) for way in ways]
+ok = ok and table == [
+    (289, 0, 336, 1013, 40, 40, 6012),
+    (256, 369, 0, 0, 375, 10, 110),
+    (268, 357, 0, 0, 1106, 22, 310),
+    (257, 368, 0, 0, 424, 17, 310),
+    (206, 419, 0, 0, 16, 10, 110),
+    (259, 0, 366, 0, 10, 13, 6012),
+    (286, 248, 91, 273, 284, 40, 810),
+    (259, 70, 296, 0, 80, 13, 810)]
+ok = ok and simulate(400, 1, 0, False, False) == (274, 351, 0, 0, 375, 28, 410)
+ok = ok and simulate(400, 1, 0, False, True) == (259, 140, 226, 0, 150, 13, 410)
+
+# some of the table by counting, with no simulation
+feeds = [n for n in range(2500) if n % 4 == 0]
+started = [n for n in feeds if 2000 <= 4 * n + 10 < 8000]       # calls that start while the store is sick
+caught = [n for n in started if 8012 <= 4 * n + 10 + 100]       # the store is back within the deadline
+ok = ok and len(feeds) == 625 and len(started) == 375 and len(caught) == 6
+ok = ok and len(started) - len(caught) == table[1][1] == 369 and 625 - 369 == table[1][0] == 256
+rescued = [n for n in started if 7712 <= 4 * n + 10 < 7912]    # a second or third try finds the store back
+ok = ok and len(rescued) == 12 and 375 - 357 == len(caught) + len(rescued) == 18
+ok = ok and table[4][1] - table[1][1] == 50 and table[3][4] - 375 == 49 and table[2][1] == 369 - 12
+ok = ok and 2500 * 3 // 4 == 1875 and round(1013 / 1875, 3) == 0.54 and 40 * 16 == 640
+ok = ok and table[0][6] == 8012 - 2000 and table[1][6] == 100 + 10 and table[2][6] == 3 * 100 + 10
+rate_here = Fraction(1000, 4) / 4               # feed loads a second in the simulation
+ok = ok and rate_here == Fraction(125, 2) and Fraction(40) / rate_here == Fraction(16, 25)
+ok = ok and [rate_here * Fraction(ms, 1000) for ms in (110, 310, 810, 410)] == [Fraction(55, 8), Fraction(155, 8), Fraction(405, 8), Fraction(205, 8)]
+ok = ok and [round(float(x), 1) for x in (Fraction(55, 8), Fraction(155, 8), Fraction(405, 8), Fraction(205, 8))] == [6.9, 19.4, 50.6, 25.6]
+ok = ok and rate_here * Fraction(810, 1000) > 40 > rate_here * Fraction(410, 1000) > 10
+
+# the numbers carried over from rungs 6 and 7
+ok = ok and 145 + 2 * 33 == 211 and round(1000 / 211, 3) == 4.739 and round(1000 / 33, 2) == 30.3
+print('OK' if ok else 'WRONG')
+```
+
+
+::: answer
+**(a) 7.73 in 100, (b) 1,728 workers, (c) 75,000 calls a second.** (a) A feed load is quick only if all 8 calls are: 0.99⁸ = 0.9227, so it is slow with chance 1 − 0.9227 = 0.0773, nearly one load in 13, though every store is quick 99 times in 100. (b) The workers held are the rate times the wait: 57.6 feed loads a second × 30 s = 1,728 workers, far more than a server has, so the server has run out of workers before the half minute is over; with a deadline of 100 ms it is 57.6 × 0.1 = 5.76. A guess near 58 has used the rate and forgotten the wait. (c) Each layer multiplies the calls by its tries: 3 × 3 = 9, and 9 × 8,333 = 75,000 a second, against 8,333 with one try, 25,000 with 3 tries in one layer, and 9,167 with a retry budget of 10%.
+
+In symbols: 1 − 0.99⁸ = 0.0773. 57.6 × 30 = 1,728. 57.6 × 0.1 = 5.76. 8,333 × 3² = 75,000.
 :::

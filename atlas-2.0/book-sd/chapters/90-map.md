@@ -1,4 +1,4 @@
-<!-- V13 · 2026-12-29 01:45 CST -->
+<!-- V14 · 2026-12-29 02:12 CST -->
 @@chapter plan "The plan for the whole book" yellow
 
 This page is a plan, not a promise. It shows where the laws and the rungs of this sample sit in the whole book and what is meant to come after them. Everything marked *planned* can change, and you decide.
@@ -35,7 +35,7 @@ This page is a plan, not a promise. It shows where the laws and the rungs of thi
 
 Each law is a short argument you can check with a program that simulates the machines and the lost messages, or the keys and the requests that a hash sends to them.
 
-## Part 3: The ladder (twelve rungs, the first seven are written)
+## Part 3: The ladder (twelve rungs, the first eight are written)
 
 A design that starts as one machine and grows one rung at a time. The first rung breaks after a few thousand users; every later rung comes in when a number computed from the laws of Parts 1 and 2 says that the one before it has run out.
 
@@ -48,7 +48,7 @@ A design that starts as one machine and grows one rung at a time. The first rung
 | 5 | Several zones | data: the rows fill the disk of the primary, at 1,685,985 daily users | written |
 | 6 | Split the data | the tail: a feed load asks every shard, and a third shard breaks the target, at 3,371,970 daily users | written |
 | 7 | Precompute what readers want | failure: ten million daily users take 211 machines, and something fails every 4.74 days | written |
-| 8 | Survive partial failure | failure: many calls, each sometimes slow | planned |
+| 8 | Survive partial failure | agreement: a shard changes its primary every 30.3 days, and the copies must agree on who leads | written |
 | 9 | Agree | failure: who may write when machines disagree | planned |
 | 10 | Services and cells | change: one bad release reaches everyone | planned |
 | 11 | A second Region | distance, and the loss of a whole place | planned |
@@ -68,4 +68,4 @@ Eight dated facts about one cloud: regions and zones; durability is not availabi
 
 ## Size and next pieces
 
-About forty cards. This piece holds twenty-three of them: the eight laws of Part 1, the eight laws of Part 2 and the first seven rungs of the ladder. The next pieces would hold the other rungs. Cards that need chance experiments reuse the random-number rule of Law 3 and point to the maths shelf of the algorithms book for probability and distributions.
+About forty cards. This piece holds twenty-three of them: the eight laws of Part 1, the eight laws of Part 2 and the first eight rungs of the ladder. The next pieces would hold the other rungs. Cards that need chance experiments reuse the random-number rule of Law 3 and point to the maths shelf of the algorithms book for probability and distributions.

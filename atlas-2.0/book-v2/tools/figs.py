@@ -1,4 +1,4 @@
-# V32 · 2026-12-29 01:45 CST
+# V33 · 2026-12-29 02:12 CST
 """Figures for the book, drawn as SVG by small functions. One call: make(name, args) -> (svg text, alt text).
 
 Drawn for a black-and-white e-ink screen: strong outlines, pale fills, words next to every colour.
@@ -2272,7 +2272,37 @@ def _arch_feeds():
         'a note stored once, one message in a queue, workers copying it into the feeds of its followers on every shard, and a log of changes'
 
 
-ARCH = {'box': _arch_box, 'tiers': _arch_tiers, 'pair': _arch_pair, 'copies': _arch_copies, 'zones': _arch_zones, 'shards': _arch_shards, 'feeds': _arch_feeds}
+def _arch_guards():
+    """Rung 8: a door that refuses at a limit; a pool of workers for each store, with a deadline and a breaker on its calls; one store is sick."""
+    W, H = 660, 392
+    body = T(65, 96, 'requests', 12.5) + A(65, 101, 65, 112, sw=2.2)
+    body += _node(6, 112, 118, 74, 'door', 'refuses at a limit', fill=PEACH, tsize=15)
+    body += T(65, 204, '1', 15, weight='bold')
+    body += A(124, 149, 158, 149, sw=2.4)
+    body += R(158, 10, 316, 262, fill='#f1f1f1', sw=3, rx=12)
+    body += T(172, 34, 'program server', 16, anchor='start', weight='bold')
+    stores = (('feed store', True), ('notes store', False), ('counts store', False))
+    for i, (name, sick) in enumerate(stores):
+        y = 48 + i * 74
+        body += R(172, y, 288, 62, fill=ROSE if sick else PALE, sw=2.2, rx=8)
+        body += T(182, y + 24, 'pool: ' + name, 14.5, anchor='start', weight='bold')
+        body += T(182, y + 46, 'workers of its own', 12.5, anchor='start', fill='#222')
+        body += R(356, y + 8, 96, 21, fill='#fff', sw=1.6, rx=5) + T(404, y + 23, '3  deadline', 12.5)
+        body += R(356, y + 33, 96, 21, fill='#fff', sw=1.6, rx=5) + T(404, y + 48, '4  breaker', 12.5)
+        body += _node(516, y, 138, 62, name, 'is sick: no answer' if sick else '', fill=ROSE if sick else PALE2, dash='6 4' if sick else '', tsize=14.5)
+        body += A(460, y + 31, 516, y + 31, sw=2.2)
+    body += _xmark(488, 79) + T(488, 66, 'call', 12.5)
+    body += T(488, 140, 'call', 12.5) + T(488, 214, 'call', 12.5)
+    body += T(315, 292, '2', 15, weight='bold')
+    body += T(14, 312, '1  the door refuses new work at a limit, background work first', 13, anchor='start')
+    body += T(14, 332, '2  a pool of workers for each store: a wall, so a sick store fills only its own pool', 13, anchor='start')
+    body += T(14, 352, '3  a deadline on every call, and a careful retry: random wait, few, capped', 13, anchor='start')
+    body += T(14, 372, '4  a breaker stops the calls to a sick store for a while and answers without it', 13, anchor='start')
+    return svg(W, H, body, 'requests come to a door that refuses new work at a limit; the program server has a pool of workers for each of three stores, and each pool has a deadline and a breaker on its calls; the feed store is sick and does not answer, so its pool can fill, and the pools of the other two stores still find workers'), \
+        'a door that refuses at a limit, a wall round each pool of workers, and a deadline and a breaker on every call'
+
+
+ARCH = {'box': _arch_box, 'tiers': _arch_tiers, 'pair': _arch_pair, 'copies': _arch_copies, 'zones': _arch_zones, 'shards': _arch_shards, 'feeds': _arch_feeds, 'guards': _arch_guards}
 
 
 def arch(kind='box'):
@@ -2316,6 +2346,21 @@ def limits(*pairs):
     return svg(W, H, body, 'bars of the limits of one design, in daily users: ' + '; '.join(f'{l} {v:,}' for l, v in items) + end), legend
 
 
+def breaker():
+    """The three states of a circuit breaker: closed, open, half open."""
+    W, H = 660, 262
+    body = _node(250, 14, 160, 66, 'open', 'calls are refused at once', fill=ROSE, tsize=16)
+    body += _node(20, 150, 190, 66, 'closed', 'calls go through', fill=MINT, tsize=16)
+    body += _node(450, 150, 190, 66, 'half open', 'one call goes through', fill=PALE, tsize=16)
+    body += A(122, 150, 262, 82, sw=2.2) + T(70, 112, '5 failures', 13, anchor='middle') + T(70, 129, 'in a row', 13)
+    body += A(398, 82, 520, 150, sw=2.2) + T(532, 112, 'cooldown', 13, anchor='start') + T(532, 129, 'is over', 13, anchor='start')
+    body += A(450, 150, 388, 84, sw=2.2) + T(352, 128, 'the test', 13, anchor='end') + T(352, 145, 'fails', 13, anchor='end')
+    body += A(450, 190, 212, 190, sw=2.2) + T(331, 182, 'the test works', 13)
+    body += T(330, 244, 'while it is open the answer comes from a copy, or leaves the part out', 13, fill=SOFT)
+    return svg(W, H, body, 'a circuit breaker has three states: closed, where calls go through; open, where calls are refused at once; and half open, where one call goes through as a test; five failures in a row open it, the end of the cooldown makes it half open, and the test either closes it again if it works or opens it again if it fails'), \
+        'the three states of a circuit breaker'
+
+
 REG = {'groups': groups, 'bits': bits, 'numberline': numberline, 'boxrow': boxrow, 'area': area, 'divide': divide, 'places': places, 'pow2': pow2, 'wheel': wheel, 'squares': squares, 'sticks': sticks, 'cycle3': cycle3, 'branch': branch, 'boundary': boundary, 'relu3': relu3,
        'circuits': circuits, 'gates': gates, 'halfadder': halfadder, 'bitop': bitop, 'shift': shift,
        'growth': growth, 'venn': venn, 'vec': vec, 'rotate': rotate, 'graph': graph, 'fitline': fitline,
@@ -2326,7 +2371,7 @@ REG = {'groups': groups, 'bits': bits, 'numberline': numberline, 'boxrow': boxro
 REG.update({'triangle': triangle, 'ruler': ruler, 'inbox': inbox, 'qcurve': qcurve,
             'series': series, 'parallel': parallel, 'fanout': fanout, 'amdahl': amdahl,
             'skew': skew, 'silence': silence, 'replicas': replicas, 'quorum': quorum, 'partition': partition, 'retry': retry, 'hot': hot,
-            'arch': arch, 'limits': limits})
+            'arch': arch, 'limits': limits, 'breaker': breaker})
 
 
 def make(name, args):

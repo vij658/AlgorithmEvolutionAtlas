@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-28 20:36 CST -->
+<!-- V3 · 2026-12-28 21:09 CST -->
 @@color green
 
 @@axiom 11 clocks "There is no shared clock" D03 "Each machine can read only its own clock, so a time stamp from one machine says little about the order of events on another."
@@ -567,7 +567,7 @@ In symbols: share held back = 1 − (1 + 1/2 + 1/3 + … + 1/n) ÷ n. For n = 5:
 :::
 
 ::: later
-**Where this comes back.** The next laws of this part (planned) show how a group of machines picks the order when some of them are silent, and why a majority is enough. Part 3 (next piece) has the rungs "Replicate" and "Agree", where this law is the reason for the cost. Part 4 (planned) builds a small service on a numbered log.
+**Where this comes back.** Law 13 shows why a majority is enough when some machines are silent, and Law 14 what happens when the group is cut in two. Part 3 (next piece) has the rungs "Replicate" and "Agree", where this law is the reason for the cost. Part 4 (planned) builds a small service on a numbered log.
 :::
 
 ::: keep

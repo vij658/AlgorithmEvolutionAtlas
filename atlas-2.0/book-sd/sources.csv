@@ -1,4 +1,4 @@
-# V3 · 2026-12-28 20:53 CST
+# V4 · 2026-12-28 21:03 CST
 key,name,address
 gimli,"Board of Inquiry (Commissioner George H. Lockwood), Final Report on the Air Canada Boeing 767 C-GAUN accident at Gimli, Manitoba, 23 July 1983, April 1985",https://www.faa.gov/sites/faa.gov/files/2024-12/AirCanada143_C-GAUN.pdf
 hopper-nmah,"Smithsonian National Museum of American History, object record Nanoseconds Associated with Grace Hopper (about one hundred wires, each about 30 cm long)",https://www.si.edu/object/nanoseconds-associated-grace-hopper:nmah_692464
@@ -26,3 +26,5 @@ dynamo07,"Giuseppe DeCandia, Deniz Hastorun, Madan Jampani, Gunavardhan Kakulapa
 gilbert-lynch02,"Seth Gilbert and Nancy Lynch, Brewer's conjecture and the feasibility of consistent, available, partition-tolerant web services, ACM SIGACT News 33(2), June 2002, pages 51-59",https://doi.org/10.1145/564585.564601
 brewer12,"Eric Brewer, CAP twelve years later: how the rules have changed, IEEE Computer 45(2), February 2012, pages 23-29",https://doi.org/10.1109/MC.2012.37
 brewer17,"Eric Brewer, Inside Cloud Spanner and the CAP theorem, Google Cloud blog, 14 February 2017",https://cloud.google.com/blog/products/databases/inside-cloud-spanner-and-the-cap-theorem
+saltzer84,"J. H. Saltzer, D. P. Reed and D. D. Clark, End-to-end arguments in system design, ACM Transactions on Computer Systems 2(4), November 1984, pages 277-288 (a revised version of a paper of the Second International Conference on Distributed Computing Systems, Paris, April 1981, pages 509-512)",https://web.mit.edu/Saltzer/www/publications/endtoend/endtoend.txt
+stripe-idem,"Stripe, API reference page Idempotent requests and guide Advanced error handling (the documentation as read in December 2026)",https://docs.stripe.com/api/idempotent_requests

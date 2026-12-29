@@ -1,7 +1,7 @@
-<!-- V3 · 2026-12-28 20:53 CST -->
+<!-- V4 · 2026-12-28 21:09 CST -->
 @@part machines "How machines that only talk behave" green
 
-Eight laws about what changes when the parts of a system are separate machines that can only send each other messages. Any machine can break. A message can be lost, or late. Nobody holds the true time. The first six laws are in this sample (failure is normal, silence is ambiguous, there is no shared clock, same order gives the same state, quorums overlap, a partition forces a choice). The other two (retries need idempotency, and hashing spreads keys while hot keys do not) come in a later piece. Each law is checked by a program that simulates the machines and the lost messages.
+Eight laws about what changes when the parts of a system are separate machines that can only send each other messages. Any machine can break. A message can be lost, or late. Nobody holds the true time. The first seven laws are in this sample (failure is normal, silence is ambiguous, there is no shared clock, same order gives the same state, quorums overlap, a partition forces a choice, retries need idempotency). The last one (hashing spreads keys while hot keys do not) comes in a later piece. Each law is checked by a program that simulates the machines and the lost messages.
 
 @@axiom 9 normal "Failure is normal at scale" D01 "A part that fails once in many years fails every day when you own enough of them: failures a day are the number of parts times the rate of each."
 
@@ -342,7 +342,7 @@ Read the last column first. **With a timeout of 20 ms, 14.7% of the requests loo
 :::
 
 ::: later
-**Where this comes back.** Law 12 needs machines to agree on an order even though some of them are silent. Law 15 (planned) shows what a retry does when the first attempt had worked. Part 3 (next piece) has a rung called "Survive partial failure" that depends on the timeouts of this law, and a rung called "Agree" that depends on its proof.
+**Where this comes back.** Law 12 needs machines to agree on an order even though some of them are silent. Law 15 shows what a retry does when the first attempt had worked. Part 3 (next piece) has a rung called "Survive partial failure" that depends on the timeouts of this law, and a rung called "Agree" that depends on its proof.
 :::
 
 ::: keep

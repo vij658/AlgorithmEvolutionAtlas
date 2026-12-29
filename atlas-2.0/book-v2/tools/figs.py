@@ -1,4 +1,4 @@
-# V24 · 2026-12-28 20:05 CST
+# V25 · 2026-12-28 21:03 CST
 """Figures for the book, drawn as SVG by small functions. One call: make(name, args) -> (svg text, alt text).
 
 Drawn for a black-and-white e-ink screen: strong outlines, pale fills, words next to every colour.
@@ -2040,6 +2040,34 @@ def partition():
         'a split lets both sides approve 80 from 100'
 
 
+def retry():
+    """A lost reply and a retry: without an id the bank carries the payment out twice; with an id the second copy is answered from memory."""
+    W, H = 660, 322
+    body = ''
+    for title, x0, with_id in (('retry without an id', 12, False), ('retry with an id', 340, True)):
+        pw = 308
+        cl, bk = x0 + 52, x0 + pw - 52              # the two lifelines
+        mid = (cl + bk) / 2
+        pay = 'pay 10, id 7' if with_id else 'pay 10'
+        body += R(x0, 6, pw, 278, fill='#fff', rx=10, sw=2, stroke=SOFT, extra='stroke-dasharray="5 4"')
+        body += T(x0 + pw / 2, 28, title, 15, weight='bold')
+        body += R(cl - 38, 38, 76, 28, fill=PALE, rx=6, sw=2) + T(cl, 57, 'shop', 13.5, weight='bold')
+        body += R(bk - 38, 38, 76, 28, fill=PALE2, rx=6, sw=2) + T(bk, 57, 'bank', 13.5, weight='bold')
+        body += L(cl, 66, cl, 278, stroke=SOFT, sw=1.4, dash='4 4') + L(bk, 66, bk, 278, stroke=SOFT, sw=1.4, dash='4 4')
+        # first send: the bank carries it out, the reply is lost
+        body += T(mid, 88, pay, 13.5, weight='bold') + A(cl + 2, 94, bk - 2, 94, sw=2)
+        body += T(mid, 114, '100 → 90, remember 7' if with_id else 'balance 100 → 90', 13, fill='#333')
+        body += A(bk - 2, 134, mid + 24, 134, sw=2, stroke='#777') + _xmark(mid + 10, 134) + T(mid - 6, 158, 'reply lost', 13, fill='#333')
+        body += T(mid, 184, 'no reply, so send again', 13, fill='#333')
+        # second send: a plain bank carries it out again; a bank with an id answers from memory
+        body += T(mid, 208, pay, 13.5, weight='bold') + A(cl + 2, 214, bk - 2, 214, sw=2)
+        body += T(mid, 236, 'seen 7: stays 90' if with_id else 'balance 90 → 80', 13, fill='#333')
+        body += T(mid, 254, 'done', 13.5, weight='bold') + A(bk - 2, 262, cl + 2, 262, sw=2)
+        body += T(x0 + pw / 2, 306, 'charged once: 100 − 10 = 90' if with_id else 'charged twice: 100 − 10 − 10 = 80', 15, weight='bold')
+    return svg(W, H, body, 'two timelines of a payment of 10 from an account of 100; the first reply is lost and the shop sends again; without an id the bank carries it out twice and the balance is 80; with an id the second copy is answered from memory and the balance is 90'), \
+        'a retry after a lost reply, with and without an id'
+
+
 REG = {'groups': groups, 'bits': bits, 'numberline': numberline, 'boxrow': boxrow, 'area': area, 'divide': divide, 'places': places, 'pow2': pow2, 'wheel': wheel, 'squares': squares, 'sticks': sticks, 'cycle3': cycle3, 'branch': branch, 'boundary': boundary, 'relu3': relu3,
        'circuits': circuits, 'gates': gates, 'halfadder': halfadder, 'bitop': bitop, 'shift': shift,
        'growth': growth, 'venn': venn, 'vec': vec, 'rotate': rotate, 'graph': graph, 'fitline': fitline,
@@ -2049,7 +2077,7 @@ REG = {'groups': groups, 'bits': bits, 'numberline': numberline, 'boxrow': boxro
 
 REG.update({'triangle': triangle, 'ruler': ruler, 'inbox': inbox, 'qcurve': qcurve,
             'series': series, 'parallel': parallel, 'fanout': fanout, 'amdahl': amdahl,
-            'skew': skew, 'silence': silence, 'replicas': replicas, 'quorum': quorum, 'partition': partition})
+            'skew': skew, 'silence': silence, 'replicas': replicas, 'quorum': quorum, 'partition': partition, 'retry': retry})
 
 
 def make(name, args):

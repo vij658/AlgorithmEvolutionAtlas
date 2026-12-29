@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-28 22:28 CST -->
+<!-- V3 · 2026-12-29 00:41 CST -->
 @@part ladder "The ladder" blue
 
 Parts 1 and 2 gave sixteen laws. This part uses them on one invented product, through twelve designs, from the smallest one that works to one that spans the world. Each design is the one before it plus one change, made because a number said that the design before it was about to fail. The ladder is the order in which numbers force the designs; with other numbers the order would change.
@@ -498,4 +498,318 @@ print("OK" if ok else "WRONG")
 **(a) About 129 minutes, and (b) the target.** Three parts that are each down 43 minutes a month give a product that is down whenever any one of them is, so the downtimes add: 3 × 43 = 129 minutes, over two hours and three times what the target allows. The first lines of the program print it. The target starts at 10,000 daily users, while the program machine could carry 69,120 and the database machine 183,829: at 10,000 users no machine is even close to full. A common guess is 43 minutes, because each part is 99.9% up, and the chain is not as good as its parts.
 
 In symbols: 43,200 × (1 − 0.999<sup>3</sup>) = 43,200 × 0.002997 = 129.5 minutes, against 43,200 × 0.001 = 43.2.
+:::
+
+@@block 3 pair "A pair behind a balancer" AR-02 "Run identical program machines behind a balancer, with a standby database: the uptime target is met with room to spare, and the one database that cannot be copied now sets the limit." needs=ax:little,ax:queue,ax:amdahl
+
+::: guess title="Add machines until it stops"
+Rung 2 ended with three parts in a row, down 129 minutes in a month against 43 allowed. The cure is a copy of each part that can fail: several program machines behind a **balancer**, and a standby copy of the database. Now add program machines one after another. One program machine carries 69,120 daily users, and the one database machine carries 183,829.
+
+(a) With ten program machines, how many daily users can the design carry? <span class="blank">&nbsp;</span><br>
+(b) What is the fewest program machines that reach that number? <span class="blank">&nbsp;</span>
+:::
+
+**What it is.** Rung 2 left the program machine with one job and nothing to remember, and that is what makes it easy to copy. Rung 3 runs several **identical** program machines and puts a **balancer** in front of them: one part that holds the public name, takes every call and hands it to a copy. Any copy must be able to answer any call, so a program machine keeps nothing from one call to the next. A tier like that is **stateless**. What a call needs to remember, such as who is logged in, is kept in the database. In return a program machine can be lost, replaced or added at any moment, and nobody can tell which copy answered.
+
+The balancer cannot see that a machine is dead. It can only ask. A **health check** asks every 10 seconds, and a machine that misses 3 checks in a row is taken out of the group, so a dead machine keeps its share of the calls for up to 30 seconds. The size of the group follows the day: machines are added when the busy share passes the plan and taken away when it falls, which is called **autoscaling**, and a new machine needs minutes to start. The database cannot be copied in the same way. It gets a **standby**, a second machine with a volume of its own that applies every write of the first one in the same order (Law 12) and can take over when the first one fails. The standby is a copy that follows, and it answers nothing until it takes over.
+
+@@fig arch pair | Rung 3. The balancer hands each call to one of the identical program machines, two at first and a third when the load needs it. All of them use one database, and a standby copies every write. The photos still go to the object store. Everything but the object store is in one zone.
+
+**What it buys.** *Load.* The program tier grows by adding machines: k machines carry k × 69,120 daily users. *Uptime.* A pair is down only when both copies are (Law 6): 0.1% × 0.1% = 0.0001% of the time, which is 2.6 seconds in a 30-day month and not 43 minutes. A database copy is a machine and a volume, so it is down 0.1999% of the time, and a pair of copies about 10 seconds in a month. The two pairs in a row are down about 13 seconds a month, 200 times less than the 43 minutes that the target allows. The target of rung 2 is met with room to spare.
+
+**What it costs.** The database is still one machine that takes every read and every write, because the standby only copies the writes. Law 8 says what that does: the part that cannot be spread over copies caps the speed-up, however many copies the rest has. Here the database does 376 ms of the 1,376 ms of work of a user in a day, 27%, so the whole design can never carry more than 1,376 ÷ 376 = 3.66 times what one box carried. There are new parts too, and each one can fail: the balancer, the health checks, the standby. And a new kind of mistake exists. Two program machines can read the same row and both write it back, and the second write erases the first. So a write says "change this row only if it is still what I read", a **conditional write**: the database checks and writes in one step, and the one that comes second is refused and must read again.
+
+In symbols: design carries = the smaller of k × 69,120 and 183,829. The cap on the speed-up is (a + d) ÷ d for a program work a = 1,000 ms and a database work d = 376 ms: 1,376 ÷ 376 = 3.66, and 183,829 ÷ 50,232 = 3.66.
+
+::: newjava
+`Math.min(a, b)` is the smaller of two numbers; Python writes `min(a, b)`. To divide whole numbers and **round up**, Java writes `(a + b - 1) / b`: adding b − 1 first turns any remainder into one more. Python writes `-(-a // b)`.
+:::
+
+The program finds the limit of each tier, adds program machines one after another, and prints for each group size how many users the design carries, how full the database is and what ends it first. Then it does the sums of the pairs in whole numbers, counted in **ppb**, parts in a billion, because a pair is down for so little of the month that parts in a million are too coarse. The last lines count the calls that a dead machine receives before the balancer drops it, and the writes that are still on their way to the standby.
+
+```java ex=pair1
+//@borrow work
+
+static final long ONE = 1_000_000_000;          // parts in a billion (ppb)
+static final long UP = 999_000_000;             // a machine or a volume: up 99.9%
+static final long MONTH_MS = 2_592_000_000L;    // milliseconds in a 30-day month
+static final long CALLS = 100;                  // calls of a user in a day
+static final long WRITES = 4;                   // of them, writes
+static final long PROBE_S = 10;                 // the balancer asks every 10 s
+static final long MISSES = 3;                   // and drops a machine after 3 misses
+static final long LAG_S = 1;                    // the standby is 1 s behind
+
+static long percent(long part, long whole) {    // part of whole, rounded, in percent
+    return (200 * part + whole) / (2 * whole);
+}
+
+static long chain(long a, long b) {             // two parts in a row: multiply the ups
+    return a * b / ONE;
+}
+
+static long pair(long up) {                     // two copies: down only if both are
+    long down = ONE - up;
+    return ONE - down * down / ONE;
+}
+
+static long msDown(long up) {                   // milliseconds down in a month
+    return MONTH_MS * (ONE - up) / ONE;
+}
+
+static long perPeriod(long users, long perUser, long seconds, long machines) {
+    long num = users * perUser * PEAK * seconds;    // calls at the peak, in that time
+    long den = DAY * machines;                      // spread over the machines
+    return (num + den - 1) / den;                   // rounded up
+}
+
+public static void main(String[] args) {
+    long oneBox = usersFor(appMs() + dbMs(), 1);        // rung 1: one machine
+    long program = usersFor(appMs(), 1);                // one program machine
+    long database = usersFor(dbMs(), 1);                // the database: only one
+    System.out.println("one box: " + oneBox + ", one program machine: " + program
+                       + ", the database machine: " + database);
+    System.out.println("the database does " + percent(dbMs(), appMs() + dbMs())
+                       + " percent of the work of a user");
+    System.out.println();
+    System.out.println("machines  program tier  carries  database busy  ends first"
+                       + "  times one box");
+    for (int k = 1; k <= 6; k++) {
+        long tier = usersFor(appMs(), k);
+        long carries = Math.min(tier, database);
+        String first = tier < database ? "programs" : "database";
+        System.out.printf("%8d%14d%9d%13d %%%12s%12d %%%n", k, tier, carries,
+                          percent(carries, database), first, percent(carries, oneBox));
+    }
+    System.out.println();
+    long programPair = pair(UP);
+    long databaseCopy = chain(UP, UP);                  // machine and volume
+    long databasePair = pair(databaseCopy);
+    long both = chain(programPair, databasePair);
+    System.out.println("down in a month, in milliseconds:");
+    System.out.println("one machine (the most that the target allows): " + msDown(UP));
+    System.out.println("a pair of program machines: " + msDown(programPair));
+    System.out.println("a pair of database copies: " + msDown(databasePair));
+    System.out.println("both pairs in a row: " + msDown(both));
+    System.out.println();
+    System.out.println("calls that a dead machine gets before it is dropped: "
+                       + perPeriod(database, CALLS, PROBE_S * MISSES, 3));
+    System.out.println("writes on their way to the standby, at most: "
+                       + perPeriod(database, WRITES, LAG_S, 1));
+}
+```
+```python ex=pair1
+#@borrow work
+
+ONE = 1_000_000_000                             # parts in a billion (ppb)
+UP = 999_000_000                                # a machine or a volume: up 99.9%
+MONTH_MS = 2_592_000_000                        # milliseconds in a 30-day month
+CALLS = 100                                     # calls of a user in a day
+WRITES = 4                                      # of them, writes
+PROBE_S = 10                                    # the balancer asks every 10 s
+MISSES = 3                                      # and drops a machine after 3 misses
+LAG_S = 1                                       # the standby is 1 s behind
+
+
+def percent(part, whole):                       # part of whole, rounded, in percent
+    return (200 * part + whole) // (2 * whole)
+
+
+def chain(a, b):                                # two parts in a row: multiply the ups
+    return a * b // ONE
+
+
+def pair(up):                                   # two copies: down only if both are
+    down = ONE - up
+    return ONE - down * down // ONE
+
+
+def ms_down(up):                                # milliseconds down in a month
+    return MONTH_MS * (ONE - up) // ONE
+
+
+def per_period(users, per_user, seconds, machines):
+    num = users * per_user * PEAK * seconds     # calls at the peak, in that time
+    return -(-num // (DAY * machines))          # spread over the machines, rounded up
+
+
+one_box = users_for(app_ms() + db_ms(), 1)      # rung 1: everything on one machine
+program = users_for(app_ms(), 1)                # one program machine
+database = users_for(db_ms(), 1)                # the database machine: only one
+print(f"one box: {one_box}, one program machine: {program}, "
+      f"the database machine: {database}")
+print(f"the database does {percent(db_ms(), app_ms() + db_ms())} "
+      "percent of the work of a user")
+print()
+print("machines  program tier  carries  database busy  ends first  times one box")
+for k in range(1, 7):
+    tier = users_for(app_ms(), k)
+    carries = min(tier, database)
+    first = "programs" if tier < database else "database"
+    print(f"{k:8d}{tier:14d}{carries:9d}{percent(carries, database):13d} %"
+          f"{first:>12}{percent(carries, one_box):12d} %")
+print()
+program_pair = pair(UP)
+database_copy = chain(UP, UP)                   # a copy needs machine and volume
+database_pair = pair(database_copy)
+both = chain(program_pair, database_pair)
+print("down in a month, in milliseconds:")
+print("one machine (the most that the target allows):", ms_down(UP))
+print("a pair of program machines:", ms_down(program_pair))
+print("a pair of database copies:", ms_down(database_pair))
+print("both pairs in a row:", ms_down(both))
+print()
+print("calls that a dead machine gets before it is dropped:",
+      per_period(database, CALLS, PROBE_S * MISSES, 3))
+print("writes on their way to the standby, at most:",
+      per_period(database, WRITES, LAG_S, 1))
+```
+
+The first two lines repeat the limits of rung 2: one program machine carries 69,120 daily users, the database machine 183,829, and the database does 27% of the work of a user. The table then adds program machines one after another. The program tier carries k × 69,120, and the design carries the smaller of that and 183,829. With 1 machine the programs end the design at 69,120, and the database is 38% of the way to its limit. With 2 machines the design carries 138,240 and the database is at 75%. With 3 machines the program tier could carry 207,360, but the database carries 183,829, so **the database ends the design at 183,829 daily users, 366% of what one box carried.** The rows for 4, 5 and 6 machines are the same as the row for 3: the extra machines have nothing to add. The answer to the guess is 183,829 and not 691,200, which is what ten machines would carry if the database were not there.
+
+That is Law 8 in numbers. The database cannot be spread over copies, and it does 27% of the work, so everything else together cannot lift the speed-up above 1 ÷ 0.27 = 3.66. The table reaches it, 366%, and stays there.
+
+The next four lines are the downtime of a month, in milliseconds. One machine is down 2,592,000 ms, which is 43 minutes and also the most that the target allows. A pair of program machines is down 2,592 ms, a thousand times less, because both must fail together. A pair of database copies, each a machine and a volume, is down 10,357 ms, about 10 seconds. The two pairs in a row are down 12,949 ms, about 13 seconds, which is 200 times less than the allowance. **The target of rung 2 is met, and the uptime is no longer what ends the design.**
+
+The last two lines are the price of a copy. A dead machine keeps its share of the calls until the balancer has missed three checks in a row. At the limit the peak is 638 calls a second, each of three machines gets 213 of them, and in 30 seconds that is 6,383 calls sent to a machine that cannot answer. They fail, or the caller must try again, and Law 15 says that a try again must be safe to run twice. The last line is Law 3. The standby is about a second behind the primary, and the writes on their way to it are the ones inside the copying: how many are inside = how fast they arrive × how long each stays, 25.5 writes a second × 1 second, at most 26. If the primary died at that moment and the standby took over, those 26 writes would be lost.
+
+In symbols: calls sent to a dead machine = 183,829 × 100 × 3 ÷ (86,400 × 3) × 30 = 212.8 × 30 = 6,383. Writes inside the lag = 183,829 × 4 × 3 ÷ 86,400 × 1 = 25.5. A pair is down q × q of the time: 0.001 × 0.001 = 0.000001, and 0.000001 × 2,592,000,000 ms = 2,592 ms.
+
+@@fig limits three_program_machines=207360 database_machine=183829 database_disk_rows=1685985 | The limits of rung 3 when the group has three program machines. The database machine, in rose, carries 183,829 and ends the design. The disk of the database keeps the rows of 1,685,985 users for a year, far away.
+
+::: logic
+**Which laws say so.** Law 8: the share that cannot be split caps the speed-up. The database is 376 ms of the 1,376 ms of a user, so the cap is 1,376 ÷ 376 = 3.66 times the box of rung 1, and no number of program machines moves it. Only a change to the database itself can. Law 6: a pair is down only when both are, 0.1% × 0.1%, and the second half of Law 6 says what the sum needs. When one of k copies is lost the survivors are busy ρ × k ÷ (k − 1): three machines at the plan of 60% become two machines at 90%, where a call takes 1 ÷ (1 − 0.9) = 10 times its bare time instead of 2.5 (Law 4). So a fleet needs one machine more than the load needs, and the same room pays for the minutes that a new machine needs to start. Law 10 is the reason for the 30 seconds: silence is ambiguous, so the balancer waits for three misses before it decides that a machine is dead and not merely slow. Law 3 counts what waits for the standby. **A copy is of no use until something can tell that its partner is dead, and that something is one more part that can fail.**
+:::
+
+::: breaks
+**When the answer changes.** (1) *The balancer is counted as always up.* If it were one machine at 99.9%, it would use the whole allowance by itself, and with the pairs the product would be down 43.4 minutes a month against 43.2 allowed, a miss by 13 seconds. A balancer must be a group of copies too, or a service made of copies, and then something must decide which copy the phones reach. (2) *A takeover takes time.* The sums count it as instant. If it takes 5 minutes, and the machine and volume of the primary fail twice in 1,000 days, a month holds 0.06 takeovers on average, which is 0.3 minutes, more than the 0.17 minutes of the pair's own sums. It is still far below 43, but it is the larger part. (3) *Costs the walk does not charge.* A stateless machine must find the session of each caller somewhere. If every call reads it from the database, that is 1 ms more per call, 100 ms more per user-day, 476 instead of 376, and the limit falls from 183,829 to 145,210. Sending every write to the standby costs something too. So 183,829 is an upper bound. (4) *More machines are more ways to fall short.* At the limit three machines are needed, not one, so a spare makes a group of four of which three must be up. That group is short of machines about 15.5 seconds a month, more than the 2.6 seconds of a pair. (5) *Failures that share a cause.* The sums multiply downtimes, which is true only if the copies fail one at a time. Here every copy stands in one zone, with one power supply and one network. (6) *Bigger instead of more.* A database machine with twice the cores carries twice as many users with no new part, until the biggest machine that can be bought is the limit.
+:::
+
+::: try
+**A bigger database.** In the program change `long database = usersFor(dbMs(), 1);` to `usersFor(dbMs(), 2)`, a database machine with twice the cores (the Python program has the same line with `users_for`). The database now carries 367,659, the table shows that five program machines, at 345,600, are not enough and six are, and the limit has doubled without a new part. Then change it back and try `LAG_S = 5`: the standby is 5 seconds behind and a takeover can lose 128 writes.
+:::
+
+::: later
+**Where this comes back.** Two troubles are left over. The first ends this rung: the database carries every read and every write, and 96 of the 100 calls of a user are reads, many of them for the same things again and again. A **cache**, a fast store next to the program machines that keeps recent answers, would answer most of them without the database, and **replicas**, copies that answer reads, would take what is left. Rung 4 adds both. The second trouble is hidden in the picture: **all the copies stand in one zone.** Law 6 multiplied their downtimes, and that is true only if they fail one at a time. A zone is one building with one power supply and one network, and when it fails every copy in it fails together. The target of rung 3 is not hurt by that. The target that comes at 500,000 daily users is.
+:::
+
+::: keep
+**Keep:** a stateless tier is copied by adding machines: k machines carry k times the limit of one, and the group needs one more than the load needs, so that the loss of one leaves the rest at the plan. What cannot be copied sets the limit: the design carries at most (all the work ÷ the work that cannot be spread) × the one-box limit, here 1,376 ÷ 376 = 3.66 times, 183,829, whatever the number of program machines. A pair is down only when both are: 0.1% × 0.1% is 2.6 seconds a month, a database copy is a machine and a volume, and the two pairs in a row are down about 13 seconds. A copy needs a way to tell that its partner is dead, and the way takes time: 30 seconds and 6,383 calls here. **Derive:** the limit for k machines, the cap (a + d) ÷ d, the downtime of a pair and of a chain of pairs, the calls sent to a dead machine (rate × seconds), the writes inside the lag of the standby (rate × lag). **Watch:** the balancer and the takeover are counted as perfect, a session read costs the database, and copies in one zone are not independent.
+:::
+
+```python ex=pair-check hidden
+from fractions import Fraction
+from math import comb, ceil, floor
+
+app = 100 * 10                                  # 100 calls of 10 ms
+db = 24 * 12 + 72 * 1 + 4 * 4                   # feed loads, light reads, writes
+ok = app == 1000 and db == 376
+
+
+def limit(ms_a_day, machines=1):
+    """The most users whose peak work fits the plan of that many machines, by trying."""
+    lo, hi = 1, 10 ** 8
+    while lo < hi:
+        mid = (lo + hi + 1) // 2
+        if Fraction(mid * ms_a_day * 3, 86400) <= 2400 * machines:
+            lo = mid
+        else:
+            hi = mid - 1
+    return lo
+
+
+base = limit(db)
+ok = ok and limit(app) == 69120 and base == 183829 and limit(app + db) == 50232
+ok = ok and all(limit(app, k) == k * 69120 for k in range(1, 7))
+carry = [min(limit(app, k), base) for k in range(1, 7)]
+ok = ok and carry == [69120, 138240, 183829, 183829, 183829, 183829]
+ok = ok and limit(app, 3) == 207360 and limit(app, 2) == 138240 < base < 207360
+ok = ok and 691200 == 10 * 69120 and -(-base // 69120) == 3
+
+
+def rounded(a, b):                              # 100 a / b, rounded half up
+    return floor(Fraction(100 * a, b) + Fraction(1, 2))
+
+
+rows = [(rounded(c, base), rounded(c, 50232)) for c in carry]
+ok = ok and rows == [(38, 138), (75, 275), (100, 366), (100, 366), (100, 366), (100, 366)]
+ok = ok and rounded(db, app + db) == 27
+ok = ok and 3.659 < 1376 / 376 < 3.660 and 3.659 < base / 50232 < 3.660
+ok = ok and 3.65 < 1 / 0.2733 < 3.67
+
+# the pairs, exactly (a month is 2,592,000,000 ms)
+q = Fraction(1, 1000)
+month = 30 * 24 * 3600 * 1000
+copy_down = 1 - (1 - q) ** 2                    # a database copy: machine and volume
+both = 1 - (1 - q * q) * (1 - copy_down ** 2)
+ok = ok and int(q * month) == 2592000 and int(q * q * month) == 2592
+ok = ok and int(copy_down ** 2 * month) == 10357 and int(both * month) == 12949
+ok = ok and 199 < 2592000 / 12949 < 201 and q * month / (q * q * month) == 1000
+
+# one machine as the balancer would use up the allowance
+with_balancer = 1 - (1 - both) * (1 - q)
+minutes = float(with_balancer * month) / 60000
+ok = ok and 43.4 < minutes < 43.43 and with_balancer * month > q * month
+
+# a takeover that takes 5 minutes
+ok = ok and Fraction(30 * 2, 1000) * 5 == Fraction(3, 10)
+ok = ok and 0.17 < float(copy_down ** 2 * month) / 60000 < 0.18
+
+# a group of four of which three must be up
+short = sum(comb(4, j) * q ** j * (1 - q) ** (4 - j) for j in range(2, 5))
+ok = ok and int(short * month) == 15531 and 15.5 < float(short * month) / 1000 < 15.6
+ok = ok and short * month > q * q * month
+
+# a session read of 1 ms in each of the 100 calls
+ok = ok and limit(db + 100) == 145210
+
+# a database machine with twice the cores
+bigger = limit(db, 2)
+ok = ok and bigger == 367659 and limit(app, 5) == 345600 < bigger <= limit(app, 6)
+
+# the survivors after the loss of one of three machines at the plan of 60 percent
+busy_after = Fraction(60 * 3, 2)
+ok = ok and busy_after == 90 and 1 / (1 - Fraction(90, 100)) == 10
+ok = ok and 1 / (1 - Fraction(60, 100)) == Fraction(5, 2)
+
+# a dead machine for 30 seconds, and the writes inside the lag
+rate = Fraction(base * 100 * 3, 86400)          # calls a second at the peak
+ok = ok and 638 < rate < 639 and 212 < rate / 3 < 213 and ceil(rate / 3 * 30) == 6383
+writes = Fraction(base * 4 * 3, 86400)
+ok = ok and 25.5 < writes < 25.6 and ceil(writes * 1) == 26 and ceil(writes * 5) == 128
+
+# Law 3: the calls inside the database at once equal the cores that are busy
+inside = rate * Fraction(db, 100) / 1000
+ok = ok and 2.399 < inside < 2.401 and Fraction(4 * 60, 100) == Fraction(24, 10)
+
+# a lost update, and the conditional write that stops it
+row = {"value": 5, "version": 1}
+
+
+def write(new, seen, only_if_unchanged):
+    if only_if_unchanged and row["version"] != seen:
+        return False
+    row["value"], row["version"] = new, row["version"] + 1
+    return True
+
+
+a_value, a_seen = row["value"], row["version"]
+b_value, b_seen = row["value"], row["version"]
+write(a_value + 1, a_seen, False)
+write(b_value + 1, b_seen, False)
+ok = ok and row["value"] == 6                   # two additions, and only one counted
+row.update(value=5, version=1)
+a_value, a_seen = row["value"], row["version"]
+b_value, b_seen = row["value"], row["version"]
+first = write(a_value + 1, a_seen, True)
+second = write(b_value + 1, b_seen, True)
+ok = ok and first and not second and row["value"] == 6
+write(row["value"] + 1, row["version"], True)   # the loser reads again and tries again
+ok = ok and row["value"] == 7
+print("OK" if ok else "WRONG")
+```
+
+::: answer
+**(a) 183,829 daily users, and (b) 3 program machines.** Each program machine adds 69,120, so ten of them could carry 691,200 on their own, but every one of them asks the same database machine, and that machine carries 183,829. Two program machines carry 138,240, which is short. Three carry 207,360, which is enough, so the third is the last machine that changes the limit. A fourth makes sense only as a spare. The common guess, 691,200, is ten times the limit of one machine, and it forgets the part that cannot be copied.
+
+In symbols: the smaller of 10 × 69,120 = 691,200 and 183,829 is 183,829, and 183,829 ÷ 69,120 = 2.66, which rounds up to 3.
 :::

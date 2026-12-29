@@ -1,4 +1,4 @@
-# V27 · 2026-12-28 22:19 CST
+# V28 · 2026-12-29 00:41 CST
 """Figures for the book, drawn as SVG by small functions. One call: make(name, args) -> (svg text, alt text).
 
 Drawn for a black-and-white e-ink screen: strong outlines, pale fills, words next to every colour.
@@ -2143,7 +2143,30 @@ def _arch_tiers():
         'two tiers and an object store'
 
 
-ARCH = {'box': _arch_box, 'tiers': _arch_tiers}
+def _arch_pair():
+    """Rung 3: identical program machines behind a balancer, one database with a standby, all in one zone."""
+    W, H = 660, 332
+    body = R(122, 6, 530, 254, fill='none', sw=2.2, rx=12, extra='stroke-dasharray="6 4"')
+    body += T(138, 30, 'one zone', 15, anchor='start', weight='bold')
+    body += _node(8, 108, 100, 84, 'phones', 'the daily users', fill='#fff', sw=2)
+    body += A(110, 150, 148, 150, sw=2.4)
+    body += _node(152, 108, 100, 84, 'balancer', 'picks a copy', fill=LILAC, tsize=14.5)
+    for i, (sub, dash) in enumerate((('copy 1', ''), ('copy 2', ''), ('added later', '6 4'))):
+        y = 36 + i * 72
+        body += A(254, 150, 298, y + 28, sw=2)
+        body += _node(300, y, 112, 56, 'program', sub, fill=PALE, sw=2, dash=dash, tsize=14.5)
+        body += A(414, y + 28, 490, 98 + (i - 1) * 9, sw=2)
+    body += T(458, 192, 'rows', 12.5)
+    body += _node(492, 62, 152, 72, 'database', 'the primary: all rows', fill=PALE2, tsize=14.5)
+    body += A(568, 136, 568, 176, sw=2.2) + T(556, 160, 'every write', 12.5, anchor='end')
+    body += _node(492, 178, 152, 64, 'standby', 'a copy that follows', fill=MINT, sw=1.8, tsize=14.5)
+    body += A(356, 232, 356, 280, sw=2.4) + T(370, 272, 'photos from every copy', 12.5, anchor='start')
+    body += _node(300, 284, 112, 42, 'object store', '', fill=ROSE, tsize=14.5)
+    return svg(W, H, body, 'phones talk to a balancer that hands each call to one of several identical program machines; all of them use one database that has a standby copy following every write; photos go to an object store; the balancer, the program machines and the database are all in one zone'), \
+        'identical program machines behind a balancer, a standby database'
+
+
+ARCH = {'box': _arch_box, 'tiers': _arch_tiers, 'pair': _arch_pair}
 
 
 def arch(kind='box'):

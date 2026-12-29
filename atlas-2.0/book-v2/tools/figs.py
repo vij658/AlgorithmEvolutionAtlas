@@ -1,4 +1,4 @@
-# V28 · 2026-12-29 00:41 CST
+# V29 · 2026-12-29 00:57 CST
 """Figures for the book, drawn as SVG by small functions. One call: make(name, args) -> (svg text, alt text).
 
 Drawn for a black-and-white e-ink screen: strong outlines, pale fills, words next to every colour.
@@ -2166,7 +2166,37 @@ def _arch_pair():
         'identical program machines behind a balancer, a standby database'
 
 
-ARCH = {'box': _arch_box, 'tiers': _arch_tiers, 'pair': _arch_pair}
+def _arch_copies():
+    """Rung 4: a cache beside the program machines, read replicas that follow the primary, an edge cache for photos."""
+    W, H = 660, 344
+    body = R(112, 6, 540, 278, fill='none', sw=2.2, rx=12, extra='stroke-dasharray="6 4"')
+    body += T(128, 30, 'one zone', 15, anchor='start', weight='bold')
+    body += _node(4, 138, 96, 84, 'phones', 'the daily users', fill='#fff', sw=2)
+    body += A(102, 180, 138, 180, sw=2.4)
+    body += _node(140, 138, 92, 84, 'balancer', 'picks a copy', fill=LILAC, tsize=14.5)
+    body += A(234, 180, 266, 180, sw=2.4)
+    body += R(276, 132, 112, 70, fill=PALE, sw=1.6, rx=8)
+    body += _node(266, 142, 112, 70, 'program', 'identical copies', fill=PALE, sw=2, tsize=14.5)
+    body += _node(262, 36, 120, 58, 'cache', 'recent answers', fill=PEACH, tsize=14.5)
+    body += A(322, 140, 322, 98, sw=2.2) + T(332, 124, 'look first', 12.5, anchor='start')
+    body += R(470, 18, 176, 258, fill='none', sw=1.8, rx=10, extra='stroke-dasharray="3 4"')
+    body += T(558, 36, 'database and copies', 12.5, fill='#222')
+    body += _node(484, 44, 148, 48, 'primary', 'takes every write', fill=PALE2, tsize=14.5)
+    body += A(558, 92, 558, 106, sw=2)
+    body += _node(484, 106, 148, 44, 'standby', 'follows, waits', fill=MINT, sw=1.8, tsize=14)
+    body += _node(484, 172, 148, 44, 'replica', 'follows, answers reads', fill=SKY, sw=1.8, tsize=14)
+    body += _node(484, 226, 148, 44, 'replica', 'follows, answers reads', fill=SKY, sw=1.8, tsize=14)
+    body += A(380, 160, 482, 70, sw=2.2) + T(424, 104, 'writes', 12.5)
+    body += A(380, 196, 482, 194, sw=2.2) + A(380, 204, 482, 248, sw=2.2) + T(414, 262, 'reads that miss', 12.5)
+    body += A(54, 224, 54, 298, sw=2.2) + T(64, 258, 'photos', 12.5, anchor='start')
+    body += _node(4, 300, 100, 38, 'edge cache', '', fill=PEACH, sw=2, tsize=13.5)
+    body += A(106, 319, 150, 319, sw=2.2) + T(128, 308, 'misses', 12.5)
+    body += _node(152, 300, 110, 38, 'object store', '', fill=ROSE, sw=2, tsize=13.5)
+    return svg(W, H, body, 'phones talk to a balancer and program machines; the program machines look in a cache first, send writes to the primary database and reads that miss to read replicas; the primary is followed by a standby and the replicas; photos go through an edge cache near the phones to the object store; the balancer, program machines, cache and database copies are all in one zone'), \
+        'a cache and read replicas beside the program machines, all in one zone'
+
+
+ARCH = {'box': _arch_box, 'tiers': _arch_tiers, 'pair': _arch_pair, 'copies': _arch_copies}
 
 
 def arch(kind='box'):

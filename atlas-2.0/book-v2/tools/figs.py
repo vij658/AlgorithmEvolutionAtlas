@@ -1,4 +1,4 @@
-# V31 · 2026-12-29 01:21 CST
+# V32 · 2026-12-29 01:45 CST
 """Figures for the book, drawn as SVG by small functions. One call: make(name, args) -> (svg text, alt text).
 
 Drawn for a black-and-white e-ink screen: strong outlines, pale fills, words next to every colour.
@@ -2244,7 +2244,35 @@ def _arch_shards():
         'program servers asking two shards, each a primary with a standby, a shard map, and a third shard as the next step'
 
 
-ARCH = {'box': _arch_box, 'tiers': _arch_tiers, 'pair': _arch_pair, 'copies': _arch_copies, 'zones': _arch_zones, 'shards': _arch_shards}
+def _arch_feeds():
+    """Rung 7: a note is stored once, one message goes to a queue, workers copy it into the feeds of its followers."""
+    W, H = 660, 388
+    body = _node(57, 2, 366, 44, 'program servers', 'cache and balancer as before', fill=PALE, tsize=15)
+    body += L(423, 24, 441, 24, sw=2, dash='4 4')
+    body += _node(441, 2, 162, 44, 'famous authors', 'added at read time', fill=PEACH, dash='6 4', tsize=14.5)
+    body += A(92, 46, 92, 168, sw=2.2) + T(102, 100, '1 store the note', 12.5, anchor='start')
+    body += T(102, 116, "on its author's shard", 12.5, anchor='start')
+    body += A(330, 46, 330, 78, sw=2.2) + T(340, 66, '2 one message', 12.5, anchor='start')
+    body += _node(270, 78, 120, 52, 'queue', 'a message a note', fill=LILAC, tsize=14.5)
+    body += A(392, 104, 430, 104, sw=2.2)
+    body += _node(432, 78, 164, 52, 'workers', 'one insert a follower', fill=PALE, tsize=14.5)
+    body += L(190, 152, 514, 152, sw=2.2) + A(514, 130, 514, 168, sw=2.2)
+    body += A(190, 152, 190, 168, sw=2.2) + A(330, 152, 330, 168, sw=2.2)
+    body += T(205, 146, "3 a feed row for each follower, on its shard", 12.5, anchor='start')
+    for x0, name in ((57, 'shard 1'), (241, 'shard 2'), (425, 'shards 3 to 33')):
+        body += R(x0, 168, 178, 102, fill='#fafafa', sw=2.2, rx=12)
+        body += T(x0 + 10, 188, name, 14.5, anchor='start', weight='bold')
+        body += _node(x0 + 10, 196, 158, 34, 'notes of its authors', '', fill=PALE2, sw=1.8, tsize=13)
+        body += _node(x0 + 10, 234, 158, 32, 'feeds of its readers', '', fill=MINT, sw=1.8, tsize=13)
+        body += A(x0 + 89, 270, x0 + 89, 290, sw=2)
+    body += _node(57, 290, 546, 44, 'log of changes', 'every change is appended in order; readers remember their place', fill=GOLD, tsize=14.5)
+    body += T(330, 356, 'a note: stored once, then copied into the feed of each follower', 13.5, fill=SOFT)
+    body += T(330, 376, 'a feed load: one row, from the shard of its reader', 13.5, fill=SOFT)
+    return svg(W, H, body, 'program servers store a note on its author\'s shard and put one message in a queue; workers take the messages and write a feed row for each follower on the shard of that follower; every shard holds the notes of its authors and the feeds of its readers; every change is also appended to a log; the notes of famous authors are not copied but added when a feed is read; a feed load reads one row from one shard'), \
+        'a note stored once, one message in a queue, workers copying it into the feeds of its followers on every shard, and a log of changes'
+
+
+ARCH = {'box': _arch_box, 'tiers': _arch_tiers, 'pair': _arch_pair, 'copies': _arch_copies, 'zones': _arch_zones, 'shards': _arch_shards, 'feeds': _arch_feeds}
 
 
 def arch(kind='box'):
@@ -2257,8 +2285,16 @@ def arch(kind='box'):
 def limits(*pairs):
     """Bars for the limits of a design, each in daily users. The smallest one ends the design. @@fig limits processor=50232 disk=3645"""
     items = []
+    legend = same = 'the smallest limit ends the design'
+    axis = 'daily users that the design can carry'
     for p in pairs:
         label, _, v = p.rpartition('=')
+        if label == 'legend':                   # a different last line: legend=some_words
+            legend = v.replace('_', ' ')
+            continue
+        if label == 'axis':                     # a different axis line: axis=some_words
+            axis = v.replace('_', ' ')
+            continue
         items.append((label.replace('_', ' '), int(v)))
     top, low = max(v for _, v in items), min(v for _, v in items)
     rowh = 48
@@ -2274,10 +2310,10 @@ def limits(*pairs):
         body += T(x0 + w + 8, y + 28, f'{v:,}', 15, anchor='start', weight='bold' if hit else 'normal')
     yb = 16 + rowh * len(items) + 10
     body += L(x0, 10, x0, yb - 4, sw=1.6)
-    body += T(x0 + bw / 2, yb + 18, 'daily users that the design can carry', 13.5, fill='#222')
-    body += R(x0 - 6, yb + 26, 13, 13, fill=ROSE, rx=2) + T(x0 + 14, yb + 37, 'the smallest limit ends the design', 13, anchor='start')
-    return svg(W, H, body, 'bars of the limits of one design, in daily users: ' + '; '.join(f'{l} {v:,}' for l, v in items) +
-               f'; the smallest, {low:,}, ends the design'), 'the smallest limit ends the design'
+    body += T(x0 + bw / 2, yb + 18, axis, 13.5, fill='#222')
+    body += R(x0 - 6, yb + 26, 13, 13, fill=ROSE, rx=2) + T(x0 + 14, yb + 37, legend, 13, anchor='start')
+    end = f'; the smallest, {low:,}, ends the design' if legend == same else f'; the smallest, {low:,}: {legend}'
+    return svg(W, H, body, 'bars of the limits of one design, in daily users: ' + '; '.join(f'{l} {v:,}' for l, v in items) + end), legend
 
 
 REG = {'groups': groups, 'bits': bits, 'numberline': numberline, 'boxrow': boxrow, 'area': area, 'divide': divide, 'places': places, 'pow2': pow2, 'wheel': wheel, 'squares': squares, 'sticks': sticks, 'cycle3': cycle3, 'branch': branch, 'boundary': boundary, 'relu3': relu3,

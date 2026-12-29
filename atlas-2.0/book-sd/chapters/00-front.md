@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-28 00:31 CST -->
+<!-- V3 · 2026-12-28 20:36 CST -->
 @@chapter how "How to read this book" yellow
 
 This book teaches how big software systems behave: how fast they answer, how much load they take, how they fail, and why adding a machine does not always help. It teaches this through **laws**. A law is a short statement that stays true whatever the system is. Each one is small enough to work out in your head, and each one is checked by a program that really runs, in **Java** and in **Python**, one under the other.
@@ -8,15 +8,19 @@ The aim is **intuition**, not memory. You will not be asked to memorise product 
 Three promises:
 
 1. **Every number is real.** The build that made this file compiled and ran each program and pasted in what the machine printed. Nobody typed an output by hand.
-2. **Guess, then look.** Most laws open with a *Guess first* box. Write a number down before you read on, and check it against the output of a program further down. Being wrong is the point: that is how a hunch turns into a feel.
+2. **Guess, then look.** Every law opens with a small guess: a number to estimate, a choice to make, a claim to judge. Write your answer down before you read on. The end of the law answers it, with numbers that a program of the same law printed. Being wrong is the point: that is how a hunch turns into a feel.
 3. **Logic is kept, facts are dated.** A law of arithmetic never goes out of date. A fact about a product or a machine does. Facts sit in small yellow boxes with a source, and there are few of them.
 
 ## The boxes you will meet
 
 Every card is made of the same few boxes, always in the same colour and with the same label, so your eye learns where to look.
 
-::: guess
-This box is a **guess first**. It sits at the top of a law and asks one question. A program further down prints the answer. Write your number on the line before you read on: <span class="blank">&nbsp;</span> A wrong guess teaches more than a right one, because you notice the gap.
+::: guess title="Guess first"
+This box is a **guess**. It sits at the top of a law and asks one question. The shape of the question changes from law to law, and the title of the box tells you which shape it is: *Pick one* offers choices, *True or false?* asks you to judge a claim, *Two guesses* asks for two numbers, and a question with a plain title asks for one number. Write your answer on the line before you read on: <span class="blank">&nbsp;</span> A wrong guess teaches more than a right one, because you notice the gap.
+:::
+
+::: answer
+This box is the **answer** to the guess at the top of the same law. It sits at the end of the law, so you can read the law first and check afterwards. It gives the answer in bold, then the reason, and it points at the row of the law's own output that shows it.
 :::
 
 ::: logic
@@ -107,7 +111,7 @@ Java is strict. Every box has a **type** written in front of it (`double` is a n
 
 ## How a law is built
 
-Every law has the same shape. Its name and one line come first. A **Guess first** follows where a guess is worth making. Then comes **What it is**, in words, followed at once by the same thing **In symbols**, and a picture where a picture helps. Then a program with its real output, a few boxes (logic, a small dated fact, a story with its source, and when the law breaks), and at the end one **Keep** box.
+Every law has the same shape. Its name and one line come first. A **guess** follows at once. Then comes **What it is**, in words, followed by the same thing **In symbols**, and a picture where a picture helps. Then a program with its real output, a few boxes (logic, a small dated fact, a story with its source, and when the law breaks), one **Keep** box, and last the **answer** to the guess.
 
 ## What this sample holds
 

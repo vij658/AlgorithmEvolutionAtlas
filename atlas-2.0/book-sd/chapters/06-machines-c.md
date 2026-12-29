@@ -1,10 +1,10 @@
-<!-- V1 · 2026-12-28 20:05 CST -->
+<!-- V2 · 2026-12-28 20:36 CST -->
 @@color green
 
 @@axiom 13 quorums "Quorums overlap" D05 "If a write must reach W of N copies and a read must ask R of them, the two groups share a copy whenever W + R is more than N. Any two majorities do."
 
-::: guess
-**Guess first.** Five copies hold one value. A write is finished when any 2 of the copies have it, and the other 3 get the news later. A read right after the write asks any 2 copies, chosen at random, and believes the newest answer it gets. In what percent of the reads are both copies asked ones that missed the write? Write your number here: <span class="blank">&nbsp;</span> Then find the row "2 2" of the first table.
+::: guess title="Will the read see it?"
+Five copies hold one value. A write is finished when any 2 of the copies have it, and the other 3 get the news later. A read right after the write asks any 2 copies, chosen at random, and believes the newest answer it gets. In what percent of the reads are both copies asked ones that missed the write? Write your number: <span class="blank">&nbsp;</span>
 :::
 
 **What it is.** A value is kept on N machines, the copies. A **write** is finished when W of them hold the new value. A **read** asks R of them and believes the newest answer. It can tell which answer is newest because every value carries a *version number*, a counter that goes up by 1 with each write. (A clock would do only if clocks agreed, and Law 11 says they do not.) A copy outside the W that the write reached still holds an older version for a while. So the question is whether the R copies that a read asks must include at least one of the W copies that the write reached.
@@ -445,3 +445,9 @@ ok = ok and (a, c) == (75, 100) and round(b * 1e4) == 2 and round(d, 2) == 0.01
 ok = ok and 2 + 2 == 3 + 1
 print("OK" if ok else "WRONG")
 ```
+
+::: answer
+**30 percent.** 3 of the 5 copies missed the write. Of the 10 ways to choose 2 copies out of 5, 3 ways choose both from the 3 that missed. The row "2 2" of the first table counts 100 pairs of a write group and a read group, 30 of them with no copy in common, a miss of 30.00 percent, the same as the formula. The simulation in the second table prints 29.83 percent stale reads. The fix is in the same tables: with 3 and 3 over 5 copies the miss is 0.00 percent, because 3 + 3 is more than 5.
+
+In symbols: chance of a miss = C(3, 2) ÷ C(5, 2) = 3 ÷ 10 = 0.30.
+:::

@@ -1,10 +1,16 @@
-<!-- V1 · 2026-12-28 00:31 CST -->
+<!-- V2 · 2026-12-28 20:36 CST -->
 @@color orange
 
 @@axiom 7 fanout "Fan out to many, and the slowest one decides" Q07 "A request that waits for n calls is slow whenever any one call is slow, so a rare slow call becomes a common slow request."
 
-::: guess
-**Guess first.** A page is built from 100 calls to 100 different servers, all sent at the same moment, and the page waits for every one of them. Each call takes about 10 milliseconds, except that 1 call in 100 stalls for a full second. What share of page loads take more than a second? Write your number here: <span class="blank">&nbsp;</span> Then read the n=100 column of the first table below.
+::: guess title="The slow one decides"
+A page is built from 100 calls to 100 different servers, all sent at the same moment, and the page waits for every one of them. Each call takes about 10 milliseconds, except that 1 call in 100 stalls for a full second. What share of page loads take more than a second?
+
+(a) about 1 in 100<br>
+(b) about 10 in 100<br>
+(c) about 63 in 100<br>
+(d) nearly all of them<br>
+Write a, b, c or d: <span class="blank">&nbsp;</span>
 :::
 
 **What it is.** A **fan-out** is a request that splits into n calls, sends them all at once, and waits for all of them before it answers: a search that asks 100 index servers, a page built from 100 small services. The request is done when the *slowest* call is done. It is slow if *any* call is slow.
@@ -239,10 +245,19 @@ ok = ok and abs(over / 3000 - slow(0.01, 100)) < 0.04
 print("OK" if ok else "WRONG")
 ```
 
+::: answer
+**(c), about 63 in 100.** Each call stalls only 1 time in 100, but the page needs all 100 calls to be fast. The chance that none of them stalls is 0.99 multiplied by itself 100 times, which is about 0.37, so about 0.63 of the pages stall. The first table prints 63.397 for the row with 1.0 percent slow calls, in the column n=100. With 1,000 calls it prints 99.996: a rare stall has become the normal case.
+
+In symbols: share slow = 1 − 0.99<sup>100</sup> = 1 − 0.366 = 0.634.
+:::
+
 @@axiom 8 amdahl "The part that cannot be split caps the speed-up" Q08 "If a share s of a job must be done one step after another, no number of machines can make it more than 1 ÷ s times faster."
 
-::: guess
-**Guess first.** A job takes 100 minutes on one machine. 95 of those minutes can be shared out perfectly among any number of machines. The other 5 minutes cannot be split at all. (a) With 1,000 machines, how many minutes does the job take? <span class="blank">&nbsp;</span> (b) With as many machines as you like, what is the least it could ever take? <span class="blank">&nbsp;</span> Then read the first table below.
+::: guess title="The part that will not split"
+A job takes 100 minutes on one machine. 95 of those minutes can be shared out perfectly among any number of machines. The other 5 minutes cannot be split at all.
+
+(a) With 1,000 machines, how many minutes does the job take? <span class="blank">&nbsp;</span><br>
+(b) With as many machines as you like, what is the least it could ever take? <span class="blank">&nbsp;</span>
 :::
 
 **What it is.** Split a job into a part that can be shared among machines and a part that cannot, the **serial** part: work that has to be done one step after another by one machine, such as reading the input, taking a lock, or combining the answers. Let s be the serial share of the work, measured on one machine. With n machines the shared part takes 1 ÷ n of its time, and the serial part still takes all of its time.
@@ -452,3 +467,9 @@ ok = ok and [round(1 / t(0.05, 0.0001, n), 2) for n in (1, 10, 50, 100, 200, 500
     [1.0, 6.85, 13.53, 14.41, 13.4, 9.82, 6.63]
 print("OK" if ok else "WRONG")
 ```
+
+::: answer
+**(a) About 5.1 minutes. (b) Never less than 5.** The 95 shared minutes shrink to 0.095 with 1,000 machines, but the 5 serial minutes stay. The first table prints 5.095 minutes for 1,000 machines, a speed-up of 19.63 and an efficiency of 1.96 percent: each machine is worth about 2% of the first. With 100,000 machines it prints 5.001 and a speed-up of 20.00, and nothing can pass that.
+
+In symbols: time on n machines = 5 + 95 ÷ n. For n = 1,000: 5 + 0.095 = 5.095. As n grows, 95 ÷ n goes to 0 and the time goes to 5, so the speed-up never passes 100 ÷ 5 = 20.
+:::

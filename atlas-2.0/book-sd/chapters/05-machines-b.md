@@ -1,10 +1,13 @@
-<!-- V1 · 2026-12-28 00:31 CST -->
+<!-- V2 · 2026-12-28 20:36 CST -->
 @@color green
 
 @@axiom 11 clocks "There is no shared clock" D03 "Each machine can read only its own clock, so a time stamp from one machine says little about the order of events on another."
 
-::: guess
-**Guess first.** Machine A's clock runs 5 milliseconds ahead of machine B's. A puts its own time on a message at the moment it sends it. The message takes 2 milliseconds to arrive, and B puts its own time on it when it arrives. What is B's stamp minus A's stamp, in milliseconds? It may be negative. Write your number here: <span class="blank">&nbsp;</span> Then find the row for a gap of 5 in the first table, last column.
+::: guess title="Stamp minus stamp"
+Machine A's clock runs 5 milliseconds ahead of machine B's. A puts its own time on a message at the moment it sends it. The message takes 2 milliseconds to arrive, and B puts its own time on it when it arrives.
+
+(a) True or false: the arrival stamp is always later than the send stamp. <span class="blank">&nbsp;</span><br>
+(b) What is B's stamp minus A's stamp, in milliseconds? It may be negative. <span class="blank">&nbsp;</span>
 :::
 
 **What it is.** Every machine has a clock of its own: a counter driven by a crystal that ticks a little too fast or a little too slow, and that was set from somewhere, at some moment. No wire makes all the clocks tick together. A reading can be carried from one machine to another only by a message, and a message takes time (Law 2) by an amount that is not known exactly. Let D be how far A's clock is ahead of B's. If A stamps a message with its own time and the message travels for d, then B reads that time plus d minus D when it arrives.
@@ -271,10 +274,21 @@ ok = ok and abs(share - exact) < 0.04 and share > 0.2
 print("OK" if ok else "WRONG")
 ```
 
+::: answer
+**(a) False. (b) −3 ms.** B's clock reads 5 less than A's at any moment, and the trip adds 2, so the message looks as if it arrived 3 milliseconds before it was sent. In the first table, the row for a gap of 5 prints an average stamped delay of −3.00, and 98.16 percent of the messages carry an arrival stamp earlier than their send stamp (the trips there vary around 2 ms). The numbered clocks of the second table never do this: its last line prints 1 such message for the machines' own clocks and 0 for the logical clocks.
+
+In symbols: arrival stamp − send stamp = d − D = 2 − 5 = −3 ms.
+:::
+
 @@axiom 12 order "Same order, same state" D04 "Copies that start equal and apply the same commands in the same order end equal. In a different order they need not."
 
-::: guess
-**Guess first.** Three copies of a bank balance each start at 100. All receive the same three commands: withdraw 80, withdraw 60, deposit 50. A withdrawal that would take the balance below zero is refused, and the balance stays as it was. The commands may reach a copy in any order. Over all the possible orders, how many *different final balances* can there be? Write your number here: <span class="blank">&nbsp;</span> Then read the second row of the first table.
+::: guess title="Same commands, how many endings?"
+Three copies of a bank balance each start at 100. All receive the same three commands: withdraw 80, withdraw 60, deposit 50. A withdrawal that would take the balance below zero is refused, and the balance stays as it was. The commands may reach a copy in any order. Over all the possible orders, how many different final balances can there be?
+
+(a) 1<br>
+(b) 3<br>
+(c) 6<br>
+Write a, b or c: <span class="blank">&nbsp;</span>
 :::
 
 **What it is.** A **replicated state machine** is a service kept on several machines, the copies. Each copy is a *deterministic* machine: from the same state and with the same command it always reaches the same next state. Then the whole story of a copy is fixed by two things, where it started and the list of commands it has applied, in order.
@@ -644,3 +658,9 @@ ok = ok and agree_numbered == trials
 ok = ok and abs(agree_own / trials - 0.132) < 0.02
 print("OK" if ok else "WRONG")
 ```
+
+::: answer
+**(b), 3.** The three commands can arrive in 6 orders. In some orders a withdrawal is refused and in others it is not, so the copies can end at 10, 70 or 90. The first table has the row with these commands: 6 orders, 3 different ends, and the ends 10, 70 and 90. Compare its row with three deposits, which end at 200 in every order: the order matters only when the commands cannot be swapped.
+
+In symbols: withdraw 80 first, then the withdrawal of 60 is refused, then deposit 50: 100 − 80 = 20, 20 + 50 = 70. Deposit first: 150 − 80 − 60 = 10. Withdraw 60 first: 100 − 60 = 40, the 80 is refused, 40 + 50 = 90.
+:::

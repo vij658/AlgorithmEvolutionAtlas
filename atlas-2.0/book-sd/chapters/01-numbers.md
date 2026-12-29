@@ -1,12 +1,18 @@
-<!-- V2 · 2026-12-28 00:31 CST -->
+<!-- V3 · 2026-12-28 20:36 CST -->
 @@part numbers "Numbers you can feel" orange
 
 Eight laws about quantities: how often, how far, how many at once, how full. They need only multiplication and a little patience, and every later part of the book leans on them. Each one is a line you can run in your head, and each one comes with a program that checks it by running it. The first four are about rates, waits and queues. The other four (nines in a row, nines in parallel, the slow tail of many calls, and the cap on speeding things up) follow them.
 
 @@axiom 1 rate "Rate, time, amount" Q01 "How often times how long is how many, and the one number to remember: the seconds in a day."
 
-::: guess
-**Guess first.** A service gets a million requests a day. About how many is that **each second**, on average? Write your number here: <span class="blank">&nbsp;</span> Then find the "a million" row in the output below.
+::: guess title="How many a second?"
+A service gets a million requests a day. About how many is that each second, on average?
+
+(a) about 1<br>
+(b) about 12<br>
+(c) about 120<br>
+(d) about 1,200<br>
+Write a, b, c or d: <span class="blank">&nbsp;</span>
 :::
 
 **What it is.** If something happens at a steady **rate** of r times every second, then in t seconds it happens r × t times. Turn the sum round and you get the other two forms: divide an **amount** by a rate to learn how long it takes, and divide it by a time to learn the rate.
@@ -209,10 +215,19 @@ ok = ok and round(1000 / 8) == 125
 print("OK" if ok else "WRONG")
 ```
 
+::: answer
+**(b), about 12.** A day is 86,400 seconds, a little under 100,000, so a million a day is a little over ten a second. The row for a million a day in the first output prints 11.57 a second. The row for a billion a day prints 11574.07, and one a second comes to 86,400 a day. The seconds in a day are the first number of this book to keep.
+
+In symbols: 1 day = 24 × 60 × 60 = 86,400 seconds, and 1,000,000 ÷ 86,400 ≈ 11.6.
+:::
+
 @@axiom 2 distance "Distance costs time" Q02 "A signal takes time to travel, and no software can shorten the road."
 
-::: guess
-**Guess first.** What is the best possible round trip between New York and London, through glass fibre? The two cities are 5,570 km apart along the Earth's surface. Write your number of milliseconds here: <span class="blank">&nbsp;</span> Then find the row in the output below.
+::: guess title="Can tuning beat the road?"
+A team lead says: "Once we tune the code, our server in New York will answer a user in London in under 30 milliseconds, there and back." The two cities are 5,570 km apart along the Earth's surface.
+
+(a) True or false? <span class="blank">&nbsp;</span><br>
+(b) What is the least that the round trip could ever take, through glass fibre, in milliseconds? <span class="blank">&nbsp;</span>
 :::
 
 **What it is.** Nothing travels faster than light, and light inside a glass fibre is slower than light in empty space: about 200 kilometres every millisecond. A request has to get there, and the answer has to come back. So a round trip between two places D kilometres apart takes **about D ÷ 100 milliseconds at the very best**, through glass. No cleverness in the software changes this. Only moving the two ends closer can.
@@ -321,10 +336,19 @@ ok = ok and round(299700 / 204190, 1) == 1.5          # radio in air against lig
 print("OK" if ok else "WRONG")
 ```
 
+::: answer
+**(a) False. (b) About 55.7 ms.** Light in glass covers about 200 km in each millisecond, so the road alone takes 5,570 ÷ 200 = 27.85 ms each way, and a request needs there and back. The first table has the row for New York to London: a round trip of 55.7 ms at the very best, with room for only 1 trip in 100 ms. Tuning code cannot shorten a road. Only a server closer to the user can: Dallas to Chicago, at 1,290 km, prints 12.9 ms.
+
+In symbols: round trip = 2 × D ÷ 200 = 2 × 5,570 ÷ 200 = 55.7 ms.
+:::
+
 @@axiom 3 little "Little's law" Q03 "On average, how many are inside = how fast they arrive × how long each stays."
 
-::: guess
-**Guess first.** 200 requests arrive each second, and each spends 50 milliseconds inside the service. (a) On average, how many are inside at the same moment? <span class="blank">&nbsp;</span> (b) Now they arrive in clumps of 100 every half second instead, the same 200 a second on average. What is the most that are ever inside at one moment? <span class="blank">&nbsp;</span> Then read the columns "L watched" and "most" of the output below.
+::: guess title="Average or peak?"
+200 requests arrive each second, and each spends 50 milliseconds inside the service.
+
+(a) On average, how many are inside at the same moment? <span class="blank">&nbsp;</span><br>
+(b) Now the same 200 a second arrive in clumps, 100 at once every half second. What is the most that are ever inside at one moment? <span class="blank">&nbsp;</span>
 :::
 
 **What it is.** Draw a box around anything that things enter, stay in for a while and then leave: a shop, a queue of jobs, a pool of database connections, a whole web service. Count how many things arrive each second, on average. Call that **λ**, "lambda". Count how long one thing stays inside, on average. Call that **W**. Then, as long as the box does not fill up for ever, the average number inside, **L**, is fixed.
@@ -582,10 +606,16 @@ ok = ok and 10000 * 0.05 == 500 and 2 * 5 == 10
 print("OK" if ok else "WRONG")
 ```
 
+::: answer
+**(a) 10. (b) About 100.** The average depends only on the rate and the stay, whatever the pattern of arrival: 200 × 0.05 = 10. The first table prints about 10 inside for all three styles of arrival, in the column "L watched": 10.08, 9.87 and 10.10. But the most inside at one moment depends a great deal on the pattern: 19 for the steady style, 26 for the random one, and 101 for the bursty one. A pool has to be sized for the peak and not for the average.
+
+In symbols: L = λ × W = 200 × 0.05 = 10. A clump of 100 that arrives together is all inside together.
+:::
+
 @@axiom 4 queue "Queues explode near full load" Q04 "Near 100 percent busy the wait has no limit: the last slice of capacity is the dearest."
 
-::: guess
-**Guess first.** One worker is busy 9 minutes in every 10. Requests arrive at random, and each takes 1 minute of work on average. How many minutes does an average request wait **in line** before work on it starts? Write your number here: <span class="blank">&nbsp;</span> Then read the 90% row of the output below.
+::: guess title="How long in line?"
+One worker is busy 9 minutes in every 10. Requests arrive at random, and each takes 1 minute of work on average. How many minutes does an average request wait in line before work on it starts? Write your number: <span class="blank">&nbsp;</span>
 :::
 
 **What it is.** One worker (a till, a thread, a disk) serves one request at a time. Requests arrive at random, and when the worker is busy they wait in a line. As the worker gets busier, the line does not grow in step. It grows faster and faster, and the last bit of spare capacity is the most expensive.
@@ -788,3 +818,9 @@ paired = run(0.8, lambda: next_gap(1), 1000000, pair=True)
 ok = ok and paired > 1.2 * random_wait
 print("OK" if ok else "WRONG")
 ```
+
+::: answer
+**9 minutes**, nine times as long as the work itself, from a worker that is idle one minute in ten. In the first table, the "random work" columns for 90% busy print 8.99 in the run and 9.00 by the formula. The rows above show how fast the wait grows: 1 minute at 50% busy, 4 at 80%, and 9 at 90%, which is more than twice the wait at 80%. At 95% the formula says 19.
+
+In symbols: wait in line = ρ ÷ (1 − ρ) work times = 0.9 ÷ 0.1 = 9.
+:::

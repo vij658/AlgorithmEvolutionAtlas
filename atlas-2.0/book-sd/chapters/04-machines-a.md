@@ -1,12 +1,15 @@
-<!-- V1 · 2026-12-28 00:31 CST -->
+<!-- V2 · 2026-12-28 20:36 CST -->
 @@part machines "How machines that only talk behave" green
 
 Eight laws about what changes when the parts of a system are separate machines that can only send each other messages. Any machine can break. A message can be lost, or late. Nobody holds the true time. The first four laws are in this sample (failure is normal, silence is ambiguous, there is no shared clock, same order gives the same state). The other four (quorums overlap, a partition forces a choice, retries need idempotency, and hashing spreads keys while hot keys do not) come in a later piece. Each law is checked by a program that simulates the machines and the lost messages.
 
 @@axiom 9 normal "Failure is normal at scale" D01 "A part that fails once in many years fails every day when you own enough of them: failures a day are the number of parts times the rate of each."
 
-::: guess
-**Guess first.** A data centre runs 100,000 disks. Each disk fails on average once in 50 years, which is 2% of the disks in a year, a rate that is typical in the field. (a) On an average day, how many disks fail? <span class="blank">&nbsp;</span> (b) On what share of days does at least one disk fail? <span class="blank">&nbsp;</span> Then read the 100,000 row of the first table below.
+::: guess title="A day in the data centre"
+A data centre runs 100,000 disks. Each disk fails on average once in 50 years, which is 2% of the disks in a year, a rate that is typical in the field.
+
+(a) On an average day, how many disks fail? <span class="blank">&nbsp;</span><br>
+(b) On what share of days does at least one disk fail? <span class="blank">&nbsp;</span>
 :::
 
 **What it is.** A **failure rate** says how often one unit fails. Here it is 2% a year, which is 0.02 ÷ 365 = 0.0000548 a day for one disk. That looks like nothing. But a fleet of N units fails N times as often as one unit, so the average number of failures a day is N times the rate of one, and the average wait between two failures is one divided by that.
@@ -176,10 +179,22 @@ ok = ok and sum(1 for c in count if c > 0) >= 355
 print("OK" if ok else "WRONG")
 ```
 
+::: answer
+**(a) About 5.5. (b) About 99.6 percent of days.** 2% of 100,000 disks is 2,000 disks a year, and 2,000 ÷ 365 = 5.5 a day. With 5.5 failures expected in a day, a day without any is a rarity. The bottom row of the first table prints 5.479 a day by the formula and 5.453 in the run, 99.6 and 99.5 percent of days with at least one failure, and 15 failures on the worst day. At this size a failure is a chore, not an event.
+
+In symbols: failures a day = N × r = 100,000 × 0.02 ÷ 365 = 5.48, and the chance of a day with none is e<sup>−5.48</sup> = 0.004.
+:::
+
 @@axiom 10 silence "Silence is ambiguous" D02 "When no answer comes, a sender cannot tell a lost request, a dead machine, a lost reply and a late reply apart."
 
-::: guess
-**Guess first.** A machine sends a heartbeat to a monitor once a second, and the monitor declares it dead when it has heard nothing for a while. The network is poor: each heartbeat is lost, on its own, 1 time in 10. The machine itself is perfectly healthy. How many heartbeats in a row must the monitor miss before it calls the machine dead, if you want at most one false alarm a day? Write your number here: <span class="blank">&nbsp;</span> Then read the first output below.
+::: guess title="How long to wait?"
+A machine sends a heartbeat to a monitor once a second, and the monitor declares it dead when it has heard nothing for a while. The network is poor: each heartbeat is lost, on its own, 1 time in 10. The machine itself is perfectly healthy. How many heartbeats in a row must the monitor miss before it calls the machine dead, if you want at most one false alarm a day?
+
+(a) 2<br>
+(b) 5<br>
+(c) 10<br>
+(d) 30<br>
+Write a, b, c or d: <span class="blank">&nbsp;</span>
 :::
 
 **What it is.** A machine that sends a message and hears nothing back has to decide what the silence means. It has at least four stories to choose from, and from where it sits they look the same. The request may have been lost on the way. The other machine may be down. The request may have arrived and been done, and the reply lost. Or the reply may be on its way and only late.
@@ -373,3 +388,9 @@ for s in range(5 * 86400):
 ok = ok and abs(three / 5 - fa[2]) < 0.15 * fa[2]
 print("OK" if ok else "WRONG")
 ```
+
+::: answer
+**(b), 5.** Each extra heartbeat that the monitor waits for divides the false alarms by ten, because it must now be lost as well. The formula column of the first output prints 777.60 false alarms a day for two misses in a row, 77.76 for three, 7.78 for four and 0.78 for five, which is less than one a day. For six it prints 0.08. Every extra second of waiting is also a second more before a real death is noticed, so you stop at the first number that is low enough.
+
+In symbols: false alarms a day ≈ 86,400 × (1 − p) × p<sup>m</sup>. For p = 0.1 and m = 5: 86,400 × 0.9 × 0.00001 = 0.78 a day.
+:::

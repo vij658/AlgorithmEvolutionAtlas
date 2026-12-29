@@ -1,10 +1,15 @@
-<!-- V1 · 2026-12-28 00:31 CST -->
+<!-- V2 · 2026-12-28 20:36 CST -->
 @@color orange
 
 @@axiom 5 series "Parts in a row multiply their uptime" Q05 "If a request needs every part, the chain is up only when all of them are, so it is weaker than its weakest part."
 
-::: guess
-**Guess first.** A request has to pass through five services in a row, and it needs all five. Each service is up 99.9% of the time ("three nines"), which is 43 minutes of downtime in a 30-day month, and they fail independently of one another. About how many minutes a month is the request path down? Write your number here: <span class="blank">&nbsp;</span> Then read the 99.9 row, n=5 column, of the second table below.
+::: guess title="Weakest link?"
+A request has to pass through five services in a row, and it needs all five. Each service is up 99.9% of the time, which is 43 minutes of downtime in a 30-day month, and they fail independently of one another. About how many minutes a month is the request path down?
+
+(a) about 43, like one service<br>
+(b) about 86, like two services<br>
+(c) about 216, like five services<br>
+Write a, b or c: <span class="blank">&nbsp;</span>
 :::
 
 **What it is.** A **chain** is a set of parts that a request passes through one after another: a load balancer, then a web server, then a login service, then a database. The request works only if *every* part works at that moment. **Availability** is the share of time a part works. If part 1 is up 99.9% of the time and part 2 is up 99.9% of the time, and they fail independently, the chance that both are up together is 0.999 × 0.999.
@@ -228,10 +233,19 @@ ok = ok and abs(failed / 20000 - (1 - 0.99 ** 5)) < 0.005
 print("OK" if ok else "WRONG")
 ```
 
+::: answer
+**(c), about 216 minutes**, which is 3.6 hours. The parts do not take turns to fail. Each one adds its own downtime, so five parts cost about five times as much as one, and a chain is worse than its weakest part. The second table prints 215.57 in the row for 99.900, in the column n=5. Ten parts at three nines print 430.06, over seven hours.
+
+In symbols: 0.999<sup>5</sup> = 0.99501, so the chain is down 1 − 0.99501 = 0.00499 of a 43,200-minute month, which is 215.6 minutes.
+:::
+
 @@axiom 6 parallel "Copies side by side multiply their downtime" Q06 "If any one copy can serve the request, the group is down only when every copy is down at the same time."
 
-::: guess
-**Guess first.** One server is down 1% of the time, which is 7.2 hours in a 30-day month. You run (a) two copies of it, or (b) three, side by side, and a request is served as long as at least one copy is up. The copies fail independently of one another. About how long a month is the group down in each case? Write your guesses here: (a) <span class="blank">&nbsp;</span> (b) <span class="blank">&nbsp;</span> Then read the 99% row of the first table below.
+::: guess title="One more copy"
+One server is down 1% of the time, which is 7.2 hours in a 30-day month. You run two copies of it, or three, side by side, and a request is served as long as at least one copy is up. The copies fail independently of one another. About how long a month is the group down in each case?
+
+(a) with two copies: <span class="blank">&nbsp;</span><br>
+(b) with three copies: <span class="blank">&nbsp;</span>
 :::
 
 **What it is.** Put several **copies** of a part side by side, behind something that sends each request to a copy that is up. The request is served if *any* copy is up. The group is down only when *every* copy is down at the same moment. If one copy is down a share q of the time and the copies fail independently, the chance that all k of them are down together is q × q × … × q.
@@ -505,3 +519,9 @@ ok = ok and abs(hits[1] / 200000 - group_down(0.01, 0.1, 1)) < 0.004
 ok = ok and abs(hits[2] / 200000 - group_down(0.01, 0.1, 2)) < 0.002
 print("OK" if ok else "WRONG")
 ```
+
+::: answer
+**(a) About 4.3 minutes. (b) About 2.6 seconds.** The group is down only when every copy is down at the same time, so each extra copy multiplies the downtime by 0.01. The row for 99.0 in the first table prints 7.2 hours for one copy, then 4.3 minutes, 2.6 seconds and 25.9 milliseconds for two, three and four. All of this holds only while the copies fail independently. The second table shows a shared cause: it hit 1,000 requests no matter how many copies there were.
+
+In symbols: group down = 0.01<sup>k</sup> × 43,200 minutes. For k = 2: 0.0001 × 43,200 = 4.32 minutes. For k = 3: 0.000001 × 2,592,000 seconds = 2.59 seconds.
+:::

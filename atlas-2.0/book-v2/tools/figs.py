@@ -1,4 +1,4 @@
-# V34 · 2026-12-29 02:39 CST
+# V35 · 2026-12-29 03:05 CST
 """Figures for the book, drawn as SVG by small functions. One call: make(name, args) -> (svg text, alt text).
 
 Drawn for a black-and-white e-ink screen: strong outlines, pale fills, words next to every colour.
@@ -2338,7 +2338,45 @@ def _arch_agree():
         'a shard of three copies in three zones: one leads with a lease and a rising number, a command is done when two hold it, and an old leader is refused'
 
 
-ARCH = {'box': _arch_box, 'tiers': _arch_tiers, 'pair': _arch_pair, 'copies': _arch_copies, 'zones': _arch_zones, 'shards': _arch_shards, 'feeds': _arch_feeds, 'guards': _arch_guards, 'agree': _arch_agree}
+def _arch_cells():
+    """Rung 10: ten complete cells behind a thin router; a release goes to one cell first; signals are read for each cell."""
+    W, H = 660, 478
+
+    def tag(x, y, n):                           # a digit in a small circle
+        return '<circle cx="%d" cy="%d" r="9.5" fill="#fff" stroke="#111" stroke-width="1.6"/>' % (x, y) + T(x, y + 5, str(n), 13, weight='bold')
+
+    body = _node(205, 2, 250, 42, 'users', '10,000,000 daily users', fill='#fff', sw=2, tsize=15)
+    body += A(330, 44, 330, 64, sw=2.4)
+    body += R(10, 66, 640, 32, fill=PALE2, sw=2.2, rx=8) + T(330, 87, 'a thin router: a map from each user to a cell', 14, weight='bold') + tag(28, 82, 2)
+    cells = ((10, 'cell 1', True), (154, 'cell 2', False), (298, 'cell 3', False), (500, 'cell 10', False))
+    for x0, name, bad in cells:
+        cx = x0 + 65
+        body += A(cx, 98, cx, 120, sw=2.2)
+        body += R(x0, 122, 130, 200, fill='none', sw=3 if bad else 2.2, rx=12, extra='' if bad else 'stroke-dasharray="6 4"')
+        body += T(cx, 143, name, 14.5, weight='bold')
+        body += T(cx, 160, '1,000,000 users', 12)
+        body += T(cx, 176, 'new release' if bad else 'old release', 12, weight='bold' if bad else 'normal', fill='#222')
+        for k, label in enumerate(('15 servers', '4 shards, 3 copies', 'queues, pools')):
+            body += R(x0 + 6, 186 + 31 * k, 118, 25, fill=PEACH if bad else '#fff', sw=1.6, rx=5) + T(cx, 203 + 31 * k, label, 11.5)
+        body += T(cx, 287, '27 machines', 12)
+        body += R(x0 + 6, 294, 118, 22, fill=ROSE if bad else MINT, sw=1.6, rx=5) + T(cx + 6, 309, 'errors 10%' if bad else 'healthy', 12, weight='bold' if bad else 'normal')
+    body += tag(14, 126, 1) + tag(24, 305, 4)
+    body += T(464, 228, '...', 30, weight='bold') + T(464, 250, '7 more', 12.5)
+    body += _node(10, 340, 130, 40, 'release v2', 'one cell first', fill=ROSE, dash='6 4', tsize=14) + tag(14, 342, 3)
+    body += A(75, 340, 75, 324, sw=2.4)
+    body += T(152, 357, 'wait for healthy signals, then the next cell;', 13, anchor='start')
+    body += T(152, 375, 'back out when a signal turns bad', 13, anchor='start')
+    legend = ('ten complete cells, each with its own shards and queues and a tested size limit',
+              'a thin router sends each user to a cell by a map, as the shard map does',
+              'a release goes to one cell first, so a bad one reaches a tenth of the users',
+              'each request leaves one record with an id; signals are read for each cell')
+    for k, line in enumerate(legend):
+        body += tag(24, 406 + 19 * k, k + 1) + T(42, 411 + 19 * k, line, 13, anchor='start')
+    return svg(W, H, body, 'users go through a thin router that holds a map from each user to a cell; there are ten cells, each a complete copy of the stack with 15 program servers, 4 shards of 3 copies and queues, 27 machines and 1,000,000 users; a new release v2 goes to cell 1 first, where the signals show errors at 10 percent, while the other cells run the old release and look healthy; the release waits for healthy signals before it goes to the next cell and is backed out when a signal turns bad'), \
+        'ten complete cells behind a thin router: a release goes to one cell first, so a bad one reaches a tenth of the users and is seen there'
+
+
+ARCH = {'box': _arch_box, 'tiers': _arch_tiers, 'pair': _arch_pair, 'copies': _arch_copies, 'zones': _arch_zones, 'shards': _arch_shards, 'feeds': _arch_feeds, 'guards': _arch_guards, 'agree': _arch_agree, 'cells': _arch_cells}
 
 
 def arch(kind='box'):

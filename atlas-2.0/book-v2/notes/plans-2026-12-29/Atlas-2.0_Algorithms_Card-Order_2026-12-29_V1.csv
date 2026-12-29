@@ -1,0 +1,361 @@
+# V1 · 2026-12-29 13:28 CST
+rank,volume,idea_id,name,kind,level,stands_on,problems_supported_after,share_after_percent
+1,2,I-L0032,scan the row,technique,1,numbered box; repeat,168,4.6
+2,2,I-L0048,linked node,structure,1,reference; numbered box,168,4.6
+3,2,I-W0017,recursion,technique,1,call; branch; induction,172,4.7
+4,2,I-L0043,direct-address table,structure,1,numbered box; character code,198,5.4
+5,2,I-L0045,index arithmetic,idea,1,numbered box; add; multiply,219,6.0
+6,2,I-L0050,binary tree,structure,2,linked node,227,6.2
+7,2,I-L0042,running best,idea,2,accumulator; compare,299,8.2
+8,2,I-L0033,one pass over the row,technique,2,scan the row; accumulator,414,11.3
+9,2,I-L0049,linked list,structure,2,linked node; repeat,432,11.8
+10,2,I-L0044,grid of boxes,structure,1,numbered box; reference,491,13.4
+11,2,I-A0001,Opposite-end two pointers,technique,2,scan the row; compare,518,14.2
+12,2,I-L0061,state,idea,2,recursion; variable,519,14.2
+13,2,I-W0008,Fibonacci numbers,idea,2,add; accumulator,519,14.2
+14,2,I-L0053,memoization,technique,3,recursion; state; direct-address table,520,14.2
+15,2,I-A0381,Fibonacci with memo,technique,4,Fibonacci numbers; memoization,537,14.7
+16,2,I-L0056,tabulation,technique,3,numbered box; order is transitive; repeat; state,599,16.4
+17,2,I-A0721,Trie insert and search,structure,2,linked node; direct-address table,609,16.7
+18,2,I-L0052,graph,idea,2,linked node; numbered box,611,16.7
+19,2,I-W0007,adjacency list,structure,3,graph; grid of boxes,611,16.7
+20,2,I-A0261,DFS recursive,technique,4,recursion; adjacency list; direct-address table,630,17.2
+21,2,I-A0280,Grid DFS with visited set,technique,5,DFS recursive; grid of boxes; index arithmetic,640,17.5
+22,2,I-L0062,choose or skip,technique,3,state; branch; running best,647,17.7
+23,2,I-A0040,Maximum subarray (Kadane),technique,3,running best; accumulator,664,18.2
+24,2,I-A0392,Coin change (min coins),technique,6,running best,670,18.3
+25,2,I-A0061,Classic binary search,technique,2,order is transitive; compare; index arithmetic; repeat,678,18.5
+26,2,I-L0057,monotone predicate,idea,1,order is transitive; boolean logic,680,18.6
+27,2,I-A0062,Lower bound,technique,3,Classic binary search; monotone predicate,694,19.0
+28,2,I-A0643,Frequency counting,technique,3,direct-address table; one pass over the row,827,22.6
+29,2,I-L0046,swap two boxes,technique,1,variable; numbered box,831,22.7
+30,2,I-A0201,BST insert,technique,3,Classic binary search; binary tree,836,22.9
+31,2,I-W0027,backtracking,technique,2,recursion; variable,869,23.8
+32,2,I-A0716,Longest palindrome by expansion,technique,2,scan the row; compare; stop early,872,23.9
+33,2,I-A0264,Connected components,technique,5,DFS recursive,885,24.2
+34,2,I-A0321,Union-find with path compression,technique,1,reference; numbered box; repeat,906,24.8
+35,2,I-L0030,modular arithmetic,idea,1,divide with remainder; distributive law,938,25.7
+36,2,I-L0054,hash function,idea,2,modular arithmetic; character code; positional notation,938,25.7
+37,2,I-A0654,hash table,structure,3,direct-address table; hash function; linked list; pigeonhole,1028,28.1
+38,2,I-A0704,Anagram check,technique,4,Frequency counting; compare,1042,28.5
+39,2,I-L0059,amortized cost,idea,1,counting steps; regroup and reorder,1043,28.5
+40,2,I-A0008,Fixed-size sliding window,technique,3,accumulator; index arithmetic; one pass over the row; subtract,1077,29.5
+41,2,I-A0009,Variable-size sliding window,technique,4,Fixed-size sliding window; monotone predicate; amortized cost,1114,30.5
+42,2,I-A0655,Design hash set,structure,4,hash table,1135,31.0
+43,2,I-A0002,Fast and slow pointers,technique,2,scan the row; index arithmetic,1142,31.2
+44,2,I-A0121,Reverse list iteratively,technique,3,linked list; variable,1146,31.3
+45,2,I-A0191,Maximum depth,technique,3,recursion; binary tree; running best,1151,31.5
+46,2,I-A0181,Inorder traversal,technique,3,recursion; binary tree,1160,31.7
+47,2,I-W0036,sort the row,technique,1,compare; order is transitive; counting steps,1268,34.7
+48,2,I-W0018,intervals overlap,idea,1,compare; boolean logic,1281,35.0
+49,2,I-L0058,xor cancels itself,idea,1,bitwise operations; regroup and reorder,1286,35.2
+50,2,I-W0015,current run,technique,2,accumulator; compare,1348,36.9
+51,2,I-A0815,Add without plus,technique,2,bitwise operations; carry; repeat,1349,36.9
+52,2,I-A0801,Count set bits (Kernighan),technique,2,bitwise operations; accumulator,1361,37.2
+53,2,I-W0029,best earlier partner,technique,3,running best; regroup and reorder,1371,37.5
+54,2,I-L0051,tortoise and hare,technique,3,linked list; pigeonhole,1374,37.6
+55,2,I-A0608,Jump game greedy,technique,3,running best; one pass over the row,1375,37.6
+56,2,I-A0182,Preorder traversal,technique,3,recursion; binary tree,1403,38.4
+57,2,I-A0128,Nth node from end,technique,3,Fast and slow pointers; linked list,1405,38.4
+58,2,I-A0127,Middle node slow-fast,technique,3,Fast and slow pointers; linked list,1411,38.6
+59,2,I-A0037,Prefix product excluding self,technique,3,one pass over the row; multiply; numbered box,1413,38.6
+60,2,I-A0818,Counting bits with DP,technique,4,tabulation; bitwise operations,1414,38.7
+61,2,I-A0641,Two sum with hash map,technique,4,hash table; one pass over the row; subtract,1459,39.9
+62,2,I-A0211,Serialize and deserialize tree,technique,4,Preorder traversal,1462,40.0
+63,2,I-A0208,Build from preorder and inorder,technique,4,Inorder traversal; Preorder traversal,1463,40.0
+64,2,I-A0204,Kth smallest in BST,technique,4,Inorder traversal; BST insert,1464,40.0
+65,2,I-A0203,Validate BST,technique,4,BST insert; Inorder traversal,1466,40.1
+66,2,I-A0445,Longest palindromic substring DP,technique,5,Fibonacci with memo,1467,40.1
+67,2,I-A0269,Cycle detection (undirected),technique,5,DFS recursive,1470,40.2
+68,2,I-A0391,LIS with binary search,technique,6,Lower bound,1477,40.4
+69,2,I-A0584,Word search II with trie,technique,7,Trie insert and search,1478,40.4
+70,2,I-W0006,queue,structure,2,numbered box; index arithmetic,1486,40.6
+71,2,I-A0184,Level order traversal,technique,3,queue; binary tree,1500,41.0
+72,2,I-W0004,tree numbered level by level,structure,2,index arithmetic; binary doubling,1502,41.1
+73,2,I-A0861,Binary heap,structure,3,tree numbered level by level; compare; swap two boxes,1504,41.1
+74,2,I-A0103,Kth largest via heap,technique,4,Binary heap,1509,41.3
+75,2,I-A0019,Merge two sorted arrays in place,technique,2,scan the row; compare,1520,41.6
+76,2,I-L0047,stack,structure,2,numbered box; variable; index arithmetic,1541,42.1
+77,2,I-A0141,Balanced parentheses,technique,3,stack; compare,1550,42.4
+78,2,I-L0028,step-by-step simulation,technique,2,repeat; branch; accumulator,1658,45.4
+79,2,I-A0047,Spiral matrix traversal,technique,3,grid of boxes; index arithmetic; step-by-step simulation,1663,45.5
+80,2,I-A0183,Postorder traversal,technique,3,recursion; binary tree,1709,46.7
+81,2,I-A0193,Diameter of tree,technique,4,Maximum depth,1716,46.9
+82,2,I-A0118,Interval scheduling sorted by end,technique,3,sort the row; intervals overlap; one pass over the row,1718,47.0
+83,2,I-A0033,Non-overlapping intervals removal,technique,4,Interval scheduling sorted by end,1719,47.0
+84,2,I-A0046,Reverse in place,technique,3,Opposite-end two pointers; swap two boxes,1742,47.6
+85,2,I-A0048,Rotate image in place,technique,4,Reverse in place; grid of boxes; swap two boxes,1744,47.7
+86,2,I-A0032,Interval list intersection,technique,3,Merge two sorted arrays in place,1748,47.8
+87,2,I-A0117,Meeting scheduling by sorting,technique,4,Interval list intersection,1749,47.8
+88,2,I-A0161,BFS queue template,technique,4,queue; adjacency list; direct-address table,1761,48.2
+89,2,I-A0301,Kahn's algorithm,technique,5,BFS queue template,1773,48.5
+90,2,I-L0055,divide and conquer,technique,2,recursion; index arithmetic,1777,48.6
+91,2,I-A0084,Merge sort,technique,3,Merge two sorted arrays in place; divide and conquer,1800,49.2
+92,2,I-A0006,Three-sum sorted scan,technique,4,Merge sort; Opposite-end two pointers,1804,49.3
+93,3,I-L0029,range by two prefixes,idea,2,subtract; accumulator,1806,49.4
+94,3,I-A0021,Prefix sum array,structure,3,one pass over the row; range by two prefixes,1911,52.3
+95,3,I-A0111,Sort by custom comparator,technique,2,sort the row; order is transitive,1985,54.3
+96,3,I-A0551,Memoization vs tabulation,idea,4,memoization; tabulation,2056,56.2
+97,3,I-W0030,bits as flags,structure,1,bitwise operations; positional notation,2095,57.3
+98,3,I-A0071,Binary search on answer (capacity),technique,4,Lower bound; monotone predicate,2140,58.5
+99,3,I-W0003,every pair once,technique,2,scan the row,2191,59.9
+100,3,I-A0632,Exchange argument,technique,2,sort the row; swap two boxes; compare; induction,2244,61.4
+101,3,I-A0039,Running max/min arrays,technique,3,running best; numbered box; scan the row,2299,62.9
+102,3,I-A0263,BFS by levels,technique,5,BFS queue template,2317,63.4
+103,3,I-A0809,Subsets via bitmask,technique,2,bits as flags; repeat,2351,64.3
+104,3,I-W0037,priority queue,structure,1,compare; order is transitive; counting steps,2388,65.3
+105,3,I-A0149,Next greater element,technique,3,stack; amortized cost; scan the row; compare,2427,66.4
+106,3,I-A0277,Shortest path in unweighted graph,technique,6,BFS by levels,2446,66.9
+107,3,I-A0022,Prefix sum with hash map,technique,5,Prefix sum array; Two sum with hash map,2484,67.9
+108,3,I-A0741,Euclid's GCD,technique,2,divisibility; divide with remainder; repeat,2516,68.8
+109,3,I-A0027,Difference array range update,technique,4,Prefix sum array,2542,69.5
+110,3,I-W0039,sorted set,structure,1,compare; order is transitive; counting steps,2571,70.3
+111,3,I-W0005,sum of 1 to n,idea,1,add; regroup and reorder; multiply,2604,71.2
+112,3,I-A0281,Dijkstra with heap,technique,7,Shortest path in unweighted graph; Binary heap,2624,71.8
+113,3,I-A0884,Fenwick tree prefix sums,structure,4,Prefix sum array; bitwise operations; binary doubling,2653,72.6
+114,3,I-A0761,nCr with Pascal's triangle,technique,4,tabulation; add,2673,73.1
+115,3,I-A0401,0/1 knapsack,technique,4,choose or skip; tabulation,2681,73.3
+116,3,I-L0041,prime number,idea,2,divisibility,2682,73.4
+117,3,I-A0744,Sieve of Eratosthenes,technique,3,prime number; numbered box; repeat,2707,74.0
+118,3,I-A0681,Naive string match,technique,2,scan the row; compare; stop early,2718,74.3
+119,3,I-A0753,Fast exponentiation,technique,2,binary doubling; multiply,2725,74.5
+120,3,I-A0754,Modular exponentiation,technique,3,Fast exponentiation; divide with remainder,2743,75.0
+121,3,I-A0522,Digit DP,technique,5,Fibonacci with memo,2754,75.3
+122,3,I-A0803,Single number via XOR,technique,3,xor cancels itself; one pass over the row,2766,75.7
+123,3,I-W0016,split into words,technique,2,scan the row; character code,2783,76.1
+124,3,I-A0063,Upper bound,technique,4,Lower bound,2797,76.5
+125,3,I-A0298,Shortest path with extra state,technique,8,Dijkstra with heap,2813,76.9
+126,3,I-A0090,Counting sort,technique,4,Frequency counting; scan the row,2828,77.4
+127,3,I-A0026,2D prefix sum,technique,4,Prefix sum array; grid of boxes,2841,77.7
+128,3,I-A0747,Prime factorization by trial,technique,3,prime number; divide with remainder; repeat,2853,78.0
+129,3,I-A0252,Segment tree,structure,3,divide and conquer; tree numbered level by level,2865,78.4
+130,3,I-A0404,Subset sum,technique,5,0/1 knapsack,2878,78.7
+131,3,I-A0661,Rolling hash (Rabin-Karp),technique,4,hash function; Fixed-size sliding window; modular arithmetic,2892,79.1
+132,3,I-A0029,Meeting rooms sweep line,technique,5,Difference array range update; Sort by custom comparator,2905,79.5
+133,3,I-W0023,cancel neighbours on a stack,technique,3,stack; scan the row; compare,2918,79.8
+134,3,I-A0278,Multi-source BFS,technique,6,BFS by levels,2930,80.1
+135,3,I-L0037,column addition,technique,2,carry; scan the row,2943,80.5
+136,3,I-A0682,KMP,technique,4,Naive string match; tabulation,2955,80.8
+137,3,I-A0514,Minimax with memo,technique,4,memoization; running best; boolean logic,2965,81.1
+138,3,I-A0461,Matrix chain multiplication,technique,5,Fibonacci with memo,2980,81.5
+139,3,I-W0034,median minimizes total distance,idea,4,Merge sort; subtract,2991,81.8
+140,3,I-A0221,LCA by recursion,technique,4,Postorder traversal,3000,82.1
+141,3,I-W0002,divisor pairs,idea,2,divisibility; multiply; compare,3011,82.4
+142,3,I-A0843,K largest elements,technique,5,Kth largest via heap,3023,82.7
+143,3,I-A0038,Prefix XOR queries,technique,4,Prefix sum array; Single number via XOR,3033,83.0
+144,3,I-W0035,build palindromes from half,technique,2,assemble from digits; digit extraction,3044,83.3
+145,3,I-A0482,Subset enumeration 3^n,technique,3,Subsets via bitmask,3054,83.5
+146,3,I-A0886,Sparse table RMQ,structure,4,tabulation; binary doubling,3060,83.7
+147,3,I-A0239,Tree knapsack DP,technique,5,0/1 knapsack; Postorder traversal,3070,84.0
+148,3,I-L0060,deque,structure,3,queue; stack,3072,84.0
+149,3,I-A0012,Sliding window maximum (monotonic deque),technique,4,Fixed-size sliding window; Next greater element; deque,3084,84.4
+150,3,I-A0722,Trie with counts,structure,3,Trie insert and search; accumulator,3091,84.5
+151,3,I-A0222,LCA by binary lifting,technique,5,LCA by recursion; Sparse table RMQ,3100,84.8
+152,3,I-W0022,bracket depth counter,technique,2,accumulator; add; subtract; compare,3109,85.0
+153,3,I-A0683,Z algorithm,technique,4,Naive string match; tabulation,3118,85.3
+154,3,I-W0026,palindrome from counts,idea,4,Frequency counting; even or odd,3126,85.5
+155,3,I-A0725,Maximum XOR with trie,technique,3,Trie insert and search; bitwise operations; running best,3134,85.7
+156,3,I-A0231,Subtree sums with rerooting,technique,4,Postorder traversal; Preorder traversal,3142,85.9
+157,3,I-A0766,Stars and bars,technique,5,nCr with Pascal's triangle,3149,86.1
+158,3,I-A0765,Inclusion-exclusion,idea,1,add; subtract; boolean logic,3156,86.3
+159,3,I-A0402,Unbounded knapsack,technique,5,0/1 knapsack,3164,86.5
+160,3,I-A0010,Longest subarray with at most K distinct,technique,5,Variable-size sliding window; Frequency counting,3172,86.8
+161,3,I-A0525,Count integers by digit sum,technique,6,Digit DP,3180,87.0
+162,3,I-W0025,Manhattan distance by sum and difference,idea,1,add; subtract; compare,3186,87.1
+163,3,I-A0051,Search sorted 2D matrix staircase,technique,2,grid of boxes; compare; order is transitive,3193,87.3
+164,3,I-W0033,subsequence check,technique,3,Fast and slow pointers; compare,3200,87.5
+165,3,I-A0145,Infix to postfix (shunting-yard),technique,4,,3207,87.7
+166,3,I-A0442,Longest common substring,technique,8,,3214,87.9
+167,3,I-A0282,Dijkstra on grid,technique,8,Dijkstra with heap,3221,88.1
+168,3,I-W0013,numbers with d digits,idea,1,positional notation; subtract,3227,88.3
+169,3,I-A0926,Semaphore rate control,structure,2,accumulator; branch; repeat,3233,88.4
+170,3,I-A0041,Cyclic sort,technique,2,swap two boxes; direct-address table,3237,88.5
+171,3,I-A0050,Diagonal traversal,technique,2,grid of boxes; index arithmetic; even or odd,3243,88.7
+172,3,I-A0743,LCM,technique,3,Euclid's GCD; multiply; divide with remainder,3249,88.9
+173,3,I-A0187,Iterative traversal with stack,technique,4,Inorder traversal,3254,89.0
+174,3,I-A0107,Count inversions with merge sort,technique,4,Merge sort,3260,89.2
+175,3,I-A0605,Weighted job scheduling contrast,technique,5,choose or skip; Upper bound; sort the row,3266,89.3
+176,3,I-A0483,Assign tasks to workers,technique,5,Subsets via bitmask; Fibonacci with memo,3272,89.5
+177,3,I-A0268,Bipartite check,technique,6,BFS by levels,3277,89.6
+178,3,I-A0288,0-1 BFS,technique,7,Shortest path in unweighted graph,3283,89.8
+179,3,I-A0872,Lazy deletion heap,technique,4,priority queue; hash table,3287,89.9
+180,3,I-A0817,Parity of number,technique,3,Count set bits (Kernighan); even or odd,3292,90.0
+181,4,I-A0054,Boyer-Moore majority vote,technique,3,one pass over the row; compare,3297,90.2
+182,4,I-A0004,Move zeroes to end,technique,3,Fast and slow pointers,3302,90.3
+183,4,I-A0546,Slope trick,technique,4,priority queue; tabulation,3307,90.5
+184,4,I-A0044,Array rotation by reversal,technique,4,Reverse in place,3312,90.6
+185,4,I-A0481,Travelling salesman DP,technique,6,,3317,90.7
+186,4,I-A0226,Tree diameter by two BFS,technique,7,Diameter of tree; Shortest path in unweighted graph,3322,90.9
+187,4,I-A0323,Kruskal MST,technique,3,Union-find with path compression; Sort by custom comparator,3326,91.0
+188,4,I-A0751,Modular inverse,technique,4,Modular exponentiation; prime number,3330,91.1
+189,4,I-A0887,Sqrt decomposition,technique,2,index arithmetic; divide with remainder; counting steps,3334,91.2
+190,4,I-A0285,Floyd-Warshall,technique,4,tabulation; graph; running best,3338,91.3
+191,4,I-A0250,Order statistic tree,structure,5,Kth smallest in BST,3342,91.4
+192,4,I-W0031,pair largest with largest,idea,1,distributive law; multiply; compare,3346,91.5
+193,4,I-W0019,Pythagorean theorem,idea,1,multiply; add,3350,91.6
+194,4,I-A0812,Bitwise AND of range,technique,1,bitwise operations; repeat,3354,91.7
+195,4,I-A0781,Newton's square root,technique,2,guess and refine; divide with remainder,3357,91.8
+196,4,I-A0334,Offline connectivity queries,technique,2,Union-find with path compression,3361,91.9
+197,4,I-A0648,First unique character,technique,4,Frequency counting; scan the row; stop early,3365,92.0
+198,4,I-A0553,Meet in the middle,technique,4,Subsets via bitmask; hash table,3369,92.1
+199,4,I-A0123,Reverse in groups of K,technique,4,Reverse list iteratively,3373,92.3
+200,4,I-A0547,Aliens trick (lambda optimization),technique,5,tabulation; Binary search on answer (capacity),3377,92.4
+201,4,I-A0387,Jump game DP,technique,5,Fibonacci with memo,3380,92.5
+202,4,I-A0302,DFS topological sort,technique,5,DFS recursive,3384,92.6
+203,4,I-A0079,Binary search on real numbers,technique,5,Binary search on answer (capacity); floating-point number,3388,92.7
+204,4,I-A0015,Max consecutive ones with K flips,technique,5,Variable-size sliding window,3392,92.8
+205,4,I-A0454,Palindrome partitioning min cuts,technique,6,Longest palindromic substring DP,3396,92.9
+206,4,I-A0787,Matrix exponentiation,technique,3,Fast exponentiation; multiply; add,3399,93.0
+207,4,I-A0042,Find missing number by index marking,technique,3,Cyclic sort,3402,93.1
+208,4,I-A0549,Bitset DP,technique,4,bits as flags; tabulation,3404,93.1
+209,4,I-W0011,lines through a square,idea,1,subtract; compare; boolean logic,3407,93.2
+210,4,I-W0021,visit every multiple,technique,2,divisibility; add; repeat; counting steps,3410,93.3
+211,4,I-A0873,Two-heap median,technique,2,priority queue; compare,3413,93.4
+212,4,I-A0333,Weighted union-find,structure,2,Union-find with path compression,3416,93.4
+213,4,I-A0053,Pascal's triangle rows,technique,2,add; scan the row,3419,93.5
+214,4,I-A0020,Dutch national flag partition,technique,2,swap two boxes; scan the row; compare,3422,93.6
+215,4,I-W0028,doubly linked list,structure,3,linked list; reference,3425,93.7
+216,4,I-A0692,Manacher's algorithm,technique,3,Longest palindrome by expansion; running best; index arithmetic,3428,93.8
+217,4,I-A0164,Circular queue,structure,3,queue; modular arithmetic,3431,93.8
+218,4,I-A0112,Largest number by concatenation,technique,3,Sort by custom comparator,3434,93.9
+219,4,I-A0618,Reorganize string greedy,technique,4,Frequency counting; even or odd,3437,94.0
+220,4,I-A0575,Kth permutation,technique,4,divide with remainder; multiply,3440,94.1
+221,4,I-A0564,Permutations with duplicates,technique,4,sort the row,3443,94.2
+222,4,I-A0558,DP over sorted order,technique,4,sort the row; tabulation,3446,94.3
+223,4,I-A0398,Ugly numbers,technique,4,tabulation; Merge two sorted arrays in place; multiply,3449,94.3
+224,4,I-A0207,Sorted array to balanced BST,technique,4,BST insert,3452,94.4
+225,4,I-A0705,Anagram search with sliding window,technique,5,Fixed-size sliding window; Anagram check,3455,94.5
+226,4,I-A0532,Dice probability,technique,5,Fibonacci with memo,3458,94.6
+227,4,I-A0505,Stock with two transactions,technique,5,,3461,94.7
+228,4,I-A0408,Multi-dimensional knapsack,technique,5,0/1 knapsack,3464,94.7
+229,4,I-A0359,Eulerian path (Hierholzer),technique,5,DFS recursive,3467,94.8
+230,4,I-A0253,Segment tree with lazy propagation,technique,5,Segment tree; Difference array range update,3470,94.9
+231,4,I-A0105,Kth smallest pair distance,technique,5,Binary search on answer (capacity); Variable-size sliding window,3473,95.0
+232,4,I-A0523,Numbers without repeated digits,technique,6,Digit DP; Subsets via bitmask,3476,95.1
+233,5,I-W0001,factorial,idea,2,multiply; accumulator,3478,95.1
+234,5,I-A0762,nCr modulo prime with factorials,technique,4,Modular exponentiation; multiply,3481,95.2
+235,5,I-A0512,Nim game theory,idea,1,bitwise operations; regroup and reorder; induction,3483,95.3
+236,5,I-A0096,Cycle sort,technique,2,sort the row; swap two boxes; numbered box,3483,95.3
+237,5,I-A0120,Minimum swaps to sort,technique,3,Cycle sort,3488,95.4
+238,5,I-A0527,Catalan counting,technique,5,Fibonacci with memo,3489,95.4
+239,5,I-A0217,Unique BSTs (Catalan),technique,6,BST insert; Catalan counting,3492,95.5
+240,5,I-W0040,Long division to decimal digits,technique,1,divide with remainder; multiply; repeat,3494,95.6
+241,5,I-A0953,Rejection sampling,technique,1,repeat; branch; divide with remainder,3496,95.6
+242,5,I-A0135,Intersection of two lists,technique,1,reference; repeat; compare,3498,95.7
+243,5,I-W0038,"last write wins, go backward",technique,2,scan the row; direct-address table,3500,95.7
+244,5,I-W0032,trailing zeros of a product,idea,2,divisibility; positional notation; multiply,3502,95.8
+245,5,I-A0962,Josephus problem,technique,2,modular arithmetic; induction,3504,95.8
+246,5,I-A0942,Reservoir sampling,technique,2,scan the row; induction; divide with remainder,3506,95.9
+247,5,I-A0854,Minimum cost to connect ropes,technique,2,priority queue; add,3508,96.0
+248,5,I-A0788,Gaussian elimination,technique,2,subtract; multiply; repeat; grid of boxes,3510,96.0
+249,5,I-A0780,Probability by counting,idea,2,divide with remainder; direct-address table,3512,96.1
+250,5,I-A0092,Bucket sort,technique,2,direct-address table; pigeonhole; subtract,3514,96.1
+251,5,I-A0081,Bubble sort,technique,2,sort the row; compare; swap two boxes,3516,96.2
+252,5,I-A0057,Fisher-Yates shuffle array,technique,2,swap two boxes; repeat; index arithmetic,3518,96.2
+253,5,I-A0858,Smallest range from K lists,technique,3,priority queue; running best,3520,96.3
+254,5,I-A0783,Fast Fourier transform,technique,3,divide and conquer; floating-point number; distributive law,3521,96.3
+255,5,I-A0718,Rotate string check,idea,3,Naive string match; index arithmetic,3523,96.4
+256,5,I-A0587,Hamiltonian path backtracking,technique,3,backtracking; graph,3525,96.4
+257,5,I-A0579,Splitting a string into values,technique,3,backtracking; positional notation,3527,96.5
+258,5,I-A0562,Subsets with duplicates,technique,3,sort the row,3529,96.5
+259,5,I-A0364,Clique finding,technique,3,,3531,96.6
+260,5,I-A0283,Bellman-Ford,technique,3,graph; running best; repeat,3533,96.6
+261,5,I-A0260,Quadtree,structure,3,divide and conquer; grid of boxes; linked node,3535,96.7
+262,5,I-A0900,Cartesian tree,structure,4,binary tree; Next greater element,3537,96.7
+263,5,I-A0784,Number theoretic transform,technique,4,Fast Fourier transform; Modular exponentiation,3539,96.8
+264,5,I-A0739,Lexicographic numbers with trie,technique,4,Preorder traversal; multiply,3541,96.9
+265,5,I-A0560,Profile DP compression,technique,4,Subsets via bitmask; tabulation; backtracking,3543,96.9
+266,5,I-A0227,Count good nodes,technique,4,Preorder traversal,3545,97.0
+267,5,I-A0218,Closest value in BST,technique,4,BST insert,3547,97.0
+268,5,I-A0188,Vertical order traversal,technique,4,Level order traversal,3549,97.1
+269,5,I-A0185,Zigzag level order,technique,4,Level order traversal,3551,97.1
+270,5,I-A0018,Trapping rain water two-pointer,technique,4,Opposite-end two pointers; Running max/min arrays,3553,97.2
+271,5,I-A0545,Monotone queue optimization,technique,5,tabulation; Sliding window maximum (monotonic deque),3555,97.2
+272,5,I-A0528,Stirling numbers,technique,5,nCr with Pascal's triangle,3557,97.3
+273,5,I-A0509,Dice roll with constraints,technique,5,Fibonacci with memo,3559,97.3
+274,5,I-A0498,Sum over subsets (SOS DP),technique,5,Subset enumeration 3^n; 2D prefix sum,3561,97.4
+275,5,I-A0409,Group knapsack,technique,5,0/1 knapsack,3563,97.5
+276,5,I-A0177,Generate binary numbers with queue,technique,5,BFS queue template,3565,97.5
+277,5,I-A0070,Square root by binary search,technique,5,Binary search on answer (capacity),3567,97.6
+278,5,I-A0420,Bitset knapsack optimization,technique,6,Subset sum; Bitset DP,3569,97.6
+279,5,I-A0309,Cycle detection via toposort,technique,6,Kahn's algorithm,3571,97.7
+280,5,I-A0214,Two sum in BST,technique,6,Opposite-end two pointers,3573,97.7
+281,5,I-A0167,Jump game VI with deque,technique,6,Jump game DP; Sliding window maximum (monotonic deque),3575,97.8
+282,5,I-A0036,Skyline sweep line,technique,6,Meeting rooms sweep line; Lazy deletion heap,3577,97.8
+283,5,I-A0349,Bipartite matching (Kuhn),technique,7,DFS recursive; Bipartite check,3579,97.9
+284,5,I-A0573,Gray code generation,technique,1,bitwise operations; repeat,3580,97.9
+285,5,I-A0083,Selection sort,technique,3,running best; swap two boxes,3581,97.9
+286,5,I-A0279,Bidirectional BFS,technique,7,Shortest path in unweighted graph,3583,98.0
+287,5,I-A0186,Morris traversal,technique,4,Inorder traversal,3584,98.0
+288,5,I-A0126,Find cycle start,technique,4,,3585,98.1
+289,5,I-A0335,Bridges in graph,technique,5,DFS recursive,3586,98.1
+290,5,I-W0024,geometric series,idea,1,multiply; subtract; distributive law; positional notation,3587,98.1
+291,5,I-W0014,law of cosines,idea,1,multiply; subtract; floating-point number,3588,98.1
+292,5,I-A0981,Gradient descent,technique,1,floating-point number; repeat; compare,3589,98.2
+293,5,I-A0796,Polygon area (shoelace),technique,1,multiply; subtract; add,3590,98.2
+294,5,I-A0772,Gray code math,idea,1,bitwise operations; positional notation,3591,98.2
+295,5,I-A0662,Polynomial hashing,technique,1,positional notation; multiply; add; divide with remainder,3591,98.2
+296,5,I-A0236,Tree isomorphism hashing,technique,4,Postorder traversal; Polynomial hashing,3593,98.3
+297,5,I-W0010,"loop one, divide for the other",technique,2,how many fit; repeat; accumulator,3594,98.3
+298,5,I-L0031,casting out nines,idea,2,modular arithmetic; positional notation,3595,98.3
+299,5,I-A0814,Divide without operator,technique,2,binary doubling; subtract; compare,3596,98.4
+300,5,I-A0810,Gray code via bits,technique,2,Gray code generation; bitwise operations,3597,98.4
+301,5,I-A0595,Crossword fill,technique,2,grid of boxes; scan the row; compare,3598,98.4
+302,5,I-A0340,Swim via union-find,technique,2,Union-find with path compression,3599,98.4
+303,5,I-A0082,Insertion sort,technique,2,sort the row; compare; swap two boxes,3600,98.5
+304,5,I-W0041,Smallest enclosing circle,technique,3,step-by-step simulation; compare; multiply,3601,98.5
+305,5,I-W0020,Bezout's identity,idea,3,Euclid's GCD; multiply; add,3602,98.5
+306,5,I-A0924,Bounded blocking queue,structure,3,queue; Semaphore rate control,3603,98.6
+307,5,I-A0888,Mo's algorithm,technique,3,Sqrt decomposition; Sort by custom comparator,3604,98.6
+308,5,I-A0794,Closest pair of points,technique,3,divide and conquer; sort the row,3605,98.6
+309,5,I-A0791,Andrew monotone chain,technique,3,sort the row; stack; multiply; subtract,3606,98.6
+310,5,I-A0636,Greedy graph coloring,technique,3,graph; direct-address table; one pass over the row,3607,98.7
+311,5,I-A0627,Greedy coin change,technique,3,sort the row; divide with remainder; running best,3608,98.7
+312,5,I-A0617,Fractional knapsack,technique,3,Sort by custom comparator; floating-point number,3609,98.7
+313,5,I-A0338,Union-find with rollback,structure,3,,3610,98.7
+314,5,I-A0249,Skip list,structure,3,Classic binary search,3611,98.8
+315,5,I-A0163,Stack using two queues,technique,3,queue; stack,3612,98.8
+316,5,I-A0162,Queue using two stacks,technique,3,stack; queue; amortized cost,3613,98.8
+317,5,I-A0080,Exponential search,technique,3,Classic binary search; binary doubling,3614,98.9
+318,5,I-A0060,Rearrange by alternating sign,technique,3,one pass over the row; index arithmetic,3615,98.9
+319,5,I-A0994,Viterbi for HMM,technique,4,tabulation; graph; running best,3616,98.9
+320,5,I-A0968,Eight queens count,technique,4,accumulator,3617,98.9
+321,5,I-A0906,Snapshot array versions,structure,4,hash table; Lower bound,3618,99.0
+322,5,I-A0774,Stirling numbers of second kind,technique,4,tabulation; multiply; add,3619,99.0
+323,5,I-A0770,Permutation rank,technique,4,factorial; Frequency counting; multiply,3620,99.0
+324,5,I-A0645,Subarray sum with hash map,technique,4,Prefix sum array; hash table,3621,99.0
+325,5,I-A0606,Task scheduler greedy,technique,4,Frequency counting; running best; multiply,3622,99.1
+326,5,I-A0554,Matrix exponentiation DP,technique,4,Matrix exponentiation; tabulation,3623,99.1
+327,5,I-A0332,Critical and pseudo-critical MST edges,technique,4,Kruskal MST,3624,99.1
+328,5,I-A0255,Persistent segment tree,structure,4,Segment tree,3625,99.2
+329,5,I-A0243,Treap,structure,4,BST insert; Binary heap,3626,99.2
+330,5,I-A0237,Euler tour flattening,technique,4,Preorder traversal,3627,99.2
+331,5,I-A0190,Right side view,technique,4,Level order traversal,3628,99.2
+332,5,I-A0189,Boundary traversal,technique,4,Preorder traversal,3629,99.3
+333,5,I-A0168,Moving average from stream,technique,4,Fixed-size sliding window; queue,3630,99.3
+334,5,I-A0131,Sort list with merge sort,technique,4,Merge sort; Middle node slow-fast,3631,99.3
+335,5,I-A0122,Reverse list recursively,technique,4,Reverse list iteratively,3632,99.3
+336,5,I-A0034,Minimum arrows to burst balloons,technique,4,Interval scheduling sorted by end,3633,99.4
+337,5,I-A0895,2D binary indexed tree,structure,5,Fenwick tree prefix sums; 2D prefix sum,3634,99.4
+338,5,I-A0763,Lucas theorem,technique,5,nCr with Pascal's triangle; divide with remainder,3635,99.4
+339,5,I-A0694,Shortest palindrome with KMP,technique,5,KMP; Reverse in place,3636,99.5
+340,5,I-A0530,Derangements,technique,5,Fibonacci with memo,3637,99.5
+341,5,I-A0513,Sprague-Grundy,idea,5,Nim game theory; Minimax with memo,3638,99.5
+342,5,I-A0508,Student attendance record,technique,5,Fibonacci with memo,3639,99.5
+343,5,I-A0492,Ways to wear different hats,technique,5,Subsets via bitmask; Fibonacci with memo,3640,99.6
+344,5,I-A0336,Articulation points,technique,5,DFS recursive,3641,99.6
+345,5,I-A0300,Reachability by transitive closure,technique,5,Floyd-Warshall,3642,99.6
+346,5,I-A0212,Recover BST swapped nodes,technique,5,Validate BST,3643,99.6
+347,5,I-A0202,BST delete,technique,5,BST insert,3644,99.7
+348,5,I-A0043,Find duplicate via Floyd cycle,technique,5,Find cycle start,3645,99.7
+349,5,I-A0007,Four-sum via two-sum reduction,technique,5,Three-sum sorted scan,3646,99.7
+350,5,I-A0524,Numbers at most N from digit set,technique,6,Digit DP,3647,99.8
+351,5,I-A0507,Paint house K colors,technique,6,Running max/min arrays,3648,99.8
+352,5,I-A0342,Tarjan SCC,technique,6,Bridges in graph,3649,99.8
+353,5,I-A0066,Rotated array with duplicates,technique,6,,3650,99.8
+354,5,I-A0495,Broken profile tiling,technique,8,,3651,99.9
+355,5,I-A0380,Dijkstra on implicit graph,technique,8,Dijkstra with heap,3652,99.9
+356,5,I-A0308,Critical path method,technique,8,,3653,99.9
+357,5,I-A0457,Make palindrome by insertions,technique,9,,3654,99.9
+358,5,I-A0456,Count distinct palindromic subsequences,technique,9,,3655,100.0
+359,5,I-A0447,Regex matching,technique,9,,3656,100.0

@@ -1,0 +1,168 @@
+# V1 · 2026-12-29 13:45 CST
+track,id,name,kind,card,fit
+ai,A-dot-product,Dot product,axiom,A2,F
+ai,A-matrix-as-map,A matrix is a linear map,axiom,A2,W
+ai,A-matmul-cost,Cost of a matrix product,axiom,A13,F
+ai,A-gradient,Gradient,axiom,A4,F
+ai,A-chain-rule,Chain rule,axiom,A5,F
+ai,A-probability-rules,Rules of probability,axiom,A6,F
+ai,A-expectation-linear,Expectation is linear,axiom,A3,W
+ai,A-large-numbers,Averages settle,axiom,A8,W
+ai,A-hoeffding-bound,Hoeffding bound,axiom,A8,W
+ai,A-central-limit,Central limit,axiom,A8,W
+ai,A-entropy,Entropy is average surprise,axiom,G3,F
+ai,A-gibbs-inequality,Gibbs inequality,axiom,G3,W
+ai,A-float-precision,Floats are rounded,axiom,A11,F
+ai,A-data-movement,Moving data costs time,axiom,G9,F
+ai,A-seeded-randomness,Seeded randomness,axiom,front,F
+ai,A-generalisation-gap,Seen data flatters,axiom,A8,F
+ai,A-no-free-lunch,No free lunch,axiom,A12,F
+ai,A-counting-sequences,Choices multiply,axiom,G1,W
+ai,A-principle-of-optimality,Tails of best paths are best,axiom,A30,F
+ai,A-truth-tables,Truth follows the variables,axiom,A28,F
+ai,B-linear-model,A line with knobs,keep block,A15,F
+ai,B-mean-squared-error,Mean squared error,keep block,A3,F
+ai,B-curvature,Curvature sets the step,keep block,A4,W
+ai,B-gradient-descent,Gradient descent,keep block,A4,F
+ai,B-linear-layer,The linear layer,keep block,A20,F
+ai,B-minibatch-sgd,Minibatch stochastic gradient descent,keep block,A4,W
+ai,B-train-val-test,"Train, validation and test",keep block,A8,F
+ai,B-overfitting-regularisation,Overfitting and its cures,keep block,A23,F
+ai,B-bias-variance,"Bias, variance and noise",keep block,A9,F
+ai,B-softmax,Softmax,keep block,G4,F
+ai,B-kl-divergence,Kullback-Leibler divergence,keep block,G3,W
+ai,B-cross-entropy,Cross-entropy loss,keep block,G3,F
+ai,B-maximum-likelihood,Maximum likelihood,keep block,A7,F
+ai,B-evaluation-metrics,"Accuracy, precision, recall and ROC",keep block,A31,F
+ai,B-activation-functions,Activation functions,keep block,A20,F
+ai,B-mlp,The multilayer perceptron,keep block,A20,F
+ai,B-autodiff,Automatic differentiation,keep block,A5,F
+ai,B-backprop,Backpropagation,keep block,A5,F
+ai,B-initialisation,Weight initialisation,keep block,A22,F
+ai,B-residual-connection,Residual connections,keep block,A22,F
+ai,B-adam,The Adam optimiser,keep block,A4,W
+ai,B-convolution,Convolution,keep block,A21,F
+ai,B-recurrent-network,Recurrent networks,keep block,G16,F
+ai,B-embedding-lookup,Embedding lookup,keep block,A32,F
+ai,B-low-rank-factorisation,Low-rank factorisation,keep block,A24,W
+ai,B-gaussian,The Gaussian distribution,keep block,A6,F
+ai,B-monte-carlo-estimate,Monte Carlo estimation,keep block,A19,W
+ai,B-markov-chain,Markov chains,keep block,A30,F
+ai,B-bayes-update,Updating beliefs with Bayes rule,keep block,A6,F
+ai,B-bayesian-network,Bayesian networks,keep block,A29,W
+ai,B-state-space-search,Searching a state space,keep block,A26,F
+ai,B-heuristic-search,Heuristic search with A-star,keep block,A26,F
+ai,B-minimax,Minimax game search,keep block,A27,F
+ai,B-bandit,Multi-armed bandits,keep block,A25,F
+ai,B-markov-decision-process,Markov decision processes,keep block,A25,W
+ai,B-value-function,Value functions and the Bellman equation,keep block,A25,F
+ai,B-q-learning,Q-learning,keep block,A25,W
+ai,B-policy-gradient,The policy gradient,keep block,A25,W
+ai,B-propositional-logic,Propositional logic,keep block,A28,F
+ai,B-dpll,Backtracking satisfiability search,keep block,A28,W
+ai,B-constraint-satisfaction,Constraint satisfaction,keep block,A28,F
+ai,B-convex-function,Convex functions,keep block,A4,W
+ai,B-online-learning-regret,Online learning and regret,keep block,A25,W
+ai,B-n-gram-model,N-gram language models,keep block,G14,F
+ai,B-word-embedding,Word vectors from context,keep block,G15,F
+ai,B-calibration,Calibration,keep block,-,N
+ai,B-differential-privacy,Differential privacy,keep block,-,N
+ai,B-causal-effect,"Cause, confounding and intervention",keep block,-,N
+genai,A-bytes-from-bits,Bytes are count times width,axiom,G8,F
+genai,A-traffic-floor,Work and traffic each set a floor,axiom,G9,F
+genai,A-shared-fixed-cost,A fixed cost is shared by a batch,axiom,G10,F
+genai,A-littles-law,Items in flight equal rate times stay,axiom,G10,F
+genai,A-slowest-part,The part not split sets the limit,axiom,A13,F
+genai,A-unit-cost,Cost of one unit,axiom,G24,W
+genai,A-sequence-factorisation,A sequence is a chain of next steps,axiom,G1,F
+genai,A-tokens-are-a-code,Tokens are a reversible code,axiom,G2,F
+genai,A-prediction-is-compression,Good prediction is short code,axiom,G3,F
+genai,A-temperature,Temperature sharpens or flattens choice,axiom,G4,F
+genai,A-soft-lookup,A weighted look-up averages its values,axiom,G5,F
+genai,A-flat-input,One sequence carries no hidden origin,axiom,G29,F
+genai,A-power-law-line,A power law is a line in logs,axiom,G12,F
+genai,A-order-only,"A preference fixes differences, not levels",axiom,G13,F
+genai,A-proxy-overstates,The winner of a noisy score is flattered,axiom,G25,W
+genai,B-byte-pair-merges,Learning merges of frequent pairs,keep block,G2,F
+genai,B-subword-encoding,Encoding text with learned merges,keep block,G2,F
+genai,B-special-tokens,Marks that no text can spell,keep block,G2,W
+genai,B-token-embedding,One learned vector per token,keep block,A32,F
+genai,B-context-window,The window of tokens a model sees,keep block,G6,W
+genai,B-next-token-loss,Surprise at the next token,keep block,G3,F
+genai,B-perplexity,Perplexity of held-out text,keep block,G3,F
+genai,B-temperature-sampling,Sampling with temperature,keep block,G4,F
+genai,B-top-p-sampling,Sampling the smallest set holding p,keep block,G4,F
+genai,B-query-key-value,"Queries, keys and values",keep block,G5,F
+genai,B-scaled-dot-product,Scaled dot-product attention,keep block,G5,F
+genai,B-causal-mask,Hiding the future,keep block,G6,F
+genai,B-self-attention,Self-attention over a sequence,keep block,G5,F
+genai,B-multi-head-attention,Several attention heads side by side,keep block,G17,W
+genai,B-feed-forward-block,A small network at each position,keep block,G17,F
+genai,B-transformer-block,The transformer block,keep block,G17,F
+genai,B-output-head,From the last vector back to tokens,keep block,G17,W
+genai,B-decoder-language-model,The decoder-only language model,keep block,G17,F
+genai,B-parameter-count,Counting the weights of a model,keep block,G8,F
+genai,B-forward-operation-count,Counting the work of one pass,keep block,A13,F
+genai,B-pretraining-objective,Learn by predicting the next token,keep block,G18,F
+genai,B-training-step,One optimiser step,keep block,A4,F
+genai,B-gradient-clipping,Capping the size of a step,keep block,A22,W
+genai,B-training-memory,Memory of one training step,keep block,G8,W
+genai,B-mixed-precision,Computing in short floats,keep block,A11,F
+genai,B-data-parallel-training,Splitting the batch across machines,keep block,G18,F
+genai,B-run-checkpointing,Saving and resuming a run,keep block,G18,W
+genai,B-scaling-law-fit,Fitting loss against size,keep block,G12,F
+genai,B-chat-template,Turning a conversation into tokens,keep block,G19,F
+genai,B-prompting,Instructions and examples in the input,keep block,G19,W
+genai,B-supervised-tuning,Tuning on examples of good answers,keep block,G19,F
+genai,B-low-rank-adapter,Small added matrices,keep block,G19,W
+genai,B-preference-pairs,Choosing between two answers,keep block,G13,F
+genai,B-reward-model,A score learned from comparisons,keep block,G20,F
+genai,B-answer-reinforcement,Reinforcing whole answers,keep block,G20,W
+genai,B-reference-penalty,Staying near the starting model,keep block,G20,F
+genai,B-reward-hacking,When the score is gamed,keep block,G20,W
+genai,B-prefill-and-decode,"Reading the prompt, then writing",keep block,G9,F
+genai,B-kv-cache,Keeping keys and values,keep block,G11,F
+genai,B-kv-cache-size,Bytes of the cache,keep block,G11,F
+genai,B-decode-bandwidth-limit,Decoding limited by reading weights,keep block,G9,F
+genai,B-weight-quantisation,Weights in few bits,keep block,G23,F
+genai,B-constrained-decoding,Allowing only valid next tokens,keep block,G22,W
+genai,B-continuous-batching,Joining and leaving at every step,keep block,G10,F
+genai,B-prefix-cache,Reusing the work of a shared prompt,keep block,G11,W
+genai,B-token-latency,First token and time per token,keep block,G10,W
+genai,B-throughput-latency,The trade between batch and wait,keep block,G10,F
+genai,B-cost-per-token,What one token costs,keep block,G24,W
+genai,B-passage-embedding,One vector for a passage,keep block,G21,F
+genai,B-brute-force-search,Score every passage,keep block,G21,F
+genai,B-chunking,Cutting documents into passages,keep block,G21,W
+genai,B-cluster-probe-index,Search only nearby clusters,keep block,G21,W
+genai,B-reranking,"A second, closer look at the top few",keep block,G21,W
+genai,B-retrieval-augmented-generation,Answering from retrieved passages,keep block,G21,F
+genai,B-retrieval-measures,Recall and rank of the search,keep block,A31,W
+genai,B-context-or-retrieval,Long input against search,keep block,G21,W
+genai,B-permission-filtered-retrieval,Searching only what the asker may see,keep block,G21,W
+genai,B-structured-output,Answers a program can read,keep block,G22,W
+genai,B-tool-call,The model asks a program to act,keep block,G22,F
+genai,B-agent-loop,"Act, observe, decide again",keep block,G22,F
+genai,B-step-budget,Limits that stop a loop,keep block,G22,W
+genai,B-approval-gate,Asking a person before harm,keep block,G29,W
+genai,B-multi-step-success,Success over many steps,keep block,G22,W
+genai,B-evaluation-set,A fixed set of cases,keep block,G25,F
+genai,B-test-contamination,When the test was in the training data,keep block,G25,F
+genai,B-score-uncertainty,Error bars on a score,keep block,G25,F
+genai,B-model-judge,A model that grades answers,keep block,G25,F
+genai,B-release-gate,No release that scores worse,keep block,G25,W
+genai,B-claim-checking,Checking claims against sources,keep block,G29,W
+genai,B-prompt-injection,Text from outside that gives orders,keep block,G29,F
+genai,B-narrow-permissions,Giving tools no more power than needed,keep block,G29,W
+genai,B-memorised-text,Training text that comes back out,keep block,G29,W
+genai,B-quality-monitoring,Watching quality in use,keep block,G25,W
+genai,B-image-patches,A picture as a sequence of patches,keep block,G27,W
+genai,B-patch-transformer,A transformer over patches,keep block,G17,W
+genai,B-forward-noising,Adding noise in steps,keep block,G26,F
+genai,B-denoising-objective,Learning to guess the noise,keep block,G26,F
+genai,B-guidance-strength,Following the request more strongly,keep block,G26,W
+genai,B-image-text-contrast,One space for pictures and words,keep block,G27,F
+genai,B-audio-spectrogram,Sound as a picture of frequencies,keep block,-,N
+genai,B-model-choice,"Choosing a model by quality, wait and price",keep block,G24,W
+genai,B-token-capacity-plan,Sizing a serving fleet,keep block,G24,F
+genai,B-prompt-retrieve-or-tune,Which lever to pull,keep block,-,N

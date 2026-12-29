@@ -1,0 +1,63 @@
+# V1 · 2026-12-29 13:51 CST
+rank,card,title,kind,concepts_housed,items_opened,items_open_after,needs_unwritten_algorithm_cards
+1,A1,An example is a row of numbers,law,0,0,0,grid of boxes
+2,A2,Close in numbers means alike,law,2,0,0,Pythagorean theorem; law of cosines
+3,A3,The loss is the average miss,law,2,0,0,
+4,A4,Go downhill to find the low point,law,7,34,34,gradient descent
+5,A5,Blame flows backward along the chain,law,3,0,34,recursion
+6,A6,"A chance is a count of ways, weighted",law,3,0,34,
+7,A7,The best guess makes the data least surprising,law,1,0,34,
+8,A8,The training score flatters,law,5,27,61,
+9,A9,Too simple or too jumpy,law,1,0,61,
+10,A10,Room grows faster than data,law,0,0,61,
+11,A11,"Floats drift, so compute in a safe order",law,2,10,71,
+12,A12,Every learner assumes something,law,1,0,71,
+13,A13,Training cost is data times knobs times passes,law,3,3,74,
+14,A14,Predict the average,rung,0,0,74,
+15,A15,A straight line,rung,1,63,137,gradient descent
+16,A16,A squashed line,rung,0,0,137,
+17,A17,Ask the neighbours,rung,0,0,137,scan the row; priority queue
+18,A18,A tree of questions,rung,0,0,137,recursion; monotone predicate
+19,A19,Many trees,rung,1,6,143,rejection sampling
+20,A20,A hidden layer,rung,3,55,198,
+21,A21,Share the knobs across the picture,rung,1,7,205,scan the row; index arithmetic; grid of boxes
+22,A22,Keep deep networks steady,rung,3,9,214,
+23,A23,Hold it back,rung,1,58,272,
+24,A24,Learn without labels,rung,1,2,274,
+25,A25,Learn from reward,rung,6,0,274,
+26,A26,Search a space of states,beside,2,0,274,priority queue
+27,A27,Play against someone,beside,1,0,274,recursion; Nim game theory
+28,A28,Rules that must all hold,beside,4,1,275,
+29,A29,A simple chance model,beside,1,0,275,
+30,A30,Hidden states in a sequence,beside,2,12,287,
+31,A31,Count the right and wrong kinds,beside,2,22,309,inclusion-exclusion
+32,A32,Words as points,beside,2,0,309,direct-address table
+33,G1,A sequence's chance is a chain of next-piece chances,law,2,17,326,
+34,G2,Text becomes numbers in pieces,law,4,9,335,direct-address table
+35,G3,Predicting is compressing,law,7,30,365,
+36,G4,Temperature reshapes the chances,law,4,84,449,priority queue
+37,G5,Attention is a soft lookup,law,4,6,455,
+38,G6,Attention costs the square of the length,law,2,3,458,sum of 1 to n
+39,G7,Order must be written in,law,0,0,458,
+40,G8,A model's size is knobs times bytes each,law,3,1,459,
+41,G9,Each new piece reads every weight once,law,4,83,542,
+42,G10,Batching shares the read,law,5,1,543,amortized cost
+43,G11,The cache trades memory for speed,law,3,0,543,direct-address table
+44,G12,Scale helps along a smooth curve,law,2,0,543,
+45,G13,"A preference is a comparison, not a score",law,2,0,543,
+46,G14,A table of counts,rung,1,0,543,direct-address table; polynomial hashing
+47,G15,Learned word vectors,rung,1,1,544,gradient descent
+48,G16,A running state,rung,1,5,549,
+49,G17,The transformer block,rung,6,121,670,
+50,G18,Pretrain on a big corpus,rung,3,56,726,
+51,G19,Tune on asked-and-answered,rung,4,0,726,
+52,G20,Tune on preferences,rung,4,0,726,
+53,G21,"Fetch, then answer",rung,8,12,738,priority queue; sorted set
+54,G22,Tools in a loop,rung,6,4,742,
+55,G23,Make it small,rung,1,11,753,
+56,G24,Serve it,rung,4,6,759,amortized cost
+57,G25,Measure it,rung,7,0,759,
+58,G26,Pictures from noise,beside,3,26,785,
+59,G27,Pictures and words in one space,beside,2,32,817,law of cosines
+60,G28,Send each piece to a few experts,beside,0,0,817,priority queue
+61,G29,How it goes wrong,beside,6,79,896,

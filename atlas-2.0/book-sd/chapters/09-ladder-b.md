@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-29 01:09 CST -->
+<!-- V3 · 2026-12-29 01:21 CST -->
 @@color blue
 
 @@block 4 copies "Copies nearby" AR-03 "Keep recent answers in a cache, let copies of the database answer reads, and keep photos near the users: the database carries seven times more and more, and then the new uptime target is missed because every copy stands in one zone." needs=ax:amdahl,ax:parallel,ax:order
@@ -758,4 +758,441 @@ print("OK" if ok else "WRONG")
 **(a) 38 program servers, (b) about 2.8 minutes a year, and (c) the disk of rows, at 1,685,985 daily users.** (a) A zone is a third of the fleet, so after the loss of one the other two thirds must still be 25 servers: n × 2 ÷ 3 ≥ 25 gives 37.5, and 38 servers in zones of 13, 13 and 12 leave exactly 25 when a zone of 13 is lost. The common guess, 26, is one spare machine, enough for one lost machine and not for a lost zone of 13. (b) Each copy now has a zone of its own, so the design is down only if all three program servers are, or both database copies: 5.3 parts in a million, 167 seconds a year, against 160 minutes in rung 4. (c) The rows of 1,685,985 users fill the 800 GB disk in a year, and every copy holds every row, so more copies bring no room.
 
 In symbols: n ≥ 25 × 3 ÷ 2 = 37.5, so n = 38. 0.0000052848 × 31,536,000 s = 167 s. 800,000,000,000 ÷ 474,500 = 1,685,985.
+:::
+
+@@block 6 shards "Split the data" AR-05 "Cut the rows into shards, each a pair of machines with a disk of its own, placed by a hash of the author: the rows of 3,371,970 users fit, and then every shard added makes a feed load slower than the target allows." needs=ax:fanout,ax:hashing,ax:order
+
+::: guess title="Cut the rows"
+Rung 5 ended with the rows filling the disk of the primary at 1,685,985 daily users, and more copies bring no room. Now cut the rows into pieces, called **shards**, each on a primary and a standby of its own, with a disk of 800 GB. A note goes to the shard that a hash of its author picks. A call to a shard is slow one time in a hundred, and a feed load needs a call to every shard. The target of the walk stands: at most 2 feed loads in 100 may be slow.
+
+(a) The rows of how many daily users fit on two shards? <span class="blank">&nbsp;</span><br>
+(b) How often is a feed load slow with two shards, and with three? <span class="blank">&nbsp;</span><br>
+(c) The shard is picked by the remainder of the hash divided by the number of shards, `hash mod n`, and a third shard joins. What share of the authors must move to another shard? <span class="blank">&nbsp;</span>
+:::
+
+**What it is.** The disk of rung 5 belongs to one machine, and every copy of it holds the same rows, so a bigger crowd needs the rows **cut**, each piece on machines of its own that share nothing with the others. A piece is a **shard**: a primary with a standby, as in rung 3, and replicas for reads if it needs them, as in rung 4. The picture leaves those out. The cut is made by *author*. The shard of a note is picked by a hash of the id of its author (Law 16), which every program server can work out alone, without asking anyone. A good hash spreads the authors almost evenly, and everything about one author lands on the same shard, so the page of one author is a question for one shard.
+
+Other cuts are possible. Cutting by *ranges* of ids keeps neighbours together, which this product never asks for, and when ids grow with time every new note lands in the newest range, so one shard takes all the writes while the others wait. The **shard key** is the answer to the question "which question must be cheap?", and here it is "what has this author written?".
+
+The plain rule, *shard = hash mod n*, has a weakness that the second program shows: when a shard is added, n of every n + 1 authors change shard, and each one that moves is data to copy. A better rule puts the shards on a **ring**. Each shard claims many positions round a circle, an author belongs to the next claim in a fixed direction, and a shard that joins takes over only its own slice. Everyone has to agree on who holds what, so a small, versioned **shard map** is kept in a store that agrees with itself (Law 13, and rung 9 comes back to it). Program servers keep a copy and ask again when a shard answers "not mine", and a slice moves while the old shard still serves it.
+
+@@fig arch shards | Rung 6. The rows are cut into shards. Each shard is a primary with a standby and a disk of 800 GB, and the shard of a note is picked by a hash of its author. A small shard map says who holds what. The program servers, the cache and the balancer are as before. A note goes to one shard, and a feed load goes to every shard and waits for all of them. The third shard, dashed, is the next step, and it is the one that breaks the target.
+
+**What it buys.** *Room.* Each shard brings a disk, so the rows that fit grow with the number of shards: S × 800 GB ÷ 474,500 bytes for a user-year. Two shards hold the rows of 3,371,970 daily users and three hold 5,057,955. *Writes* spread too, because the primary of a shard takes only the writes of its own authors: two shards allow 8,640,000 users by writes alone, twice the 4,320,000 of one primary.
+
+**What it costs.** *The tail.* A feed gathers the notes of many authors, and they sit on every shard, so a feed load asks every shard at once, merges the best few and answers. It waits for the slowest call, which is Law 7: with S calls that are each slow one time in a hundred, the feed load is slow with chance 1 − 0.99<sup>S</sup>. That is 1.99% for two shards and 2.97% for three, and the target allows 2%. Every shard added for room is one more call to wait for. A **deadline and a partial answer**, which sends the feed without the shard that has not answered, caps the wait, but it trades a slow feed for an incomplete one. *The feed loads do not go away*: every shard is asked by every feed load. *Other questions.* A note asked for by anything but its author, such as a tag, would need every shard, so a second copy of the rows is cut by that attribute, a **secondary index**, and fed from the changes of the first in order (Law 12). It lags, so it can be a moment old, and each write now lands in two places. *Ids.* No single counter can number the notes any more, so each machine builds an id from the time, its own number and a running count. *A famous author* stays on one shard however many shards there are, because a hash cannot spread one key (Law 16); the key can be split into sub-keys that are written at random and read together.
+
+In symbols: rows that fit = S × 800,000,000,000 ÷ 474,500. Slow share of a feed load = 1 − (1 − q)<sup>S</sup>, with q = 0.01. Share of the authors that move when shard n + 1 joins: n ÷ (n + 1) by hash mod n, and 1 ÷ (n + 1) on a ring.
+
+::: newjava
+`h % 100 / 10` and `h % 10` are the tens digit and the units digit of h: `%` is the remainder after dividing, so for h = 199, `h % 100` is 99, and 99 / 10 is 9. With a text on its left, each `+ number` glues the digits of that number on, which is how `h / 100 + "." + h % 100 / 10 + h % 10` builds `1.99`. Python builds the same text with `f"{h // 100}.{h % 100 // 10}{h % 10}"`.
+:::
+
+The first program makes a table for 1, 2, 3, 4, 8 and 16 shards: the daily users whose rows fit, and how often a feed load is slow. It then finds the most shards that keep to the target, and counts the calls that the feed loads make at the peak.
+
+```java ex=shards1
+//@borrow work
+//@borrow disk
+
+static final long ONE = 1_000_000_000;          // parts in a billion (ppb)
+static final long SLOW = 10_000_000;            // a call to a shard: slow 1 time in 100
+static final long TARGET = 20_000_000;          // at most 2 loads in 100 may be slow
+static final int FEEDS_DAY = 24;                // feed loads of one user in a day
+
+static long rowsFit(int shards) {               // daily users whose rows fit the shards
+    return shards * DISK / (365 * ROWS_DAY);    // every shard has a disk of its own
+}
+
+static long slowShare(int shards) {             // a feed load asks every shard
+    long quick = ONE;
+    for (int i = 0; i < shards; i++) {
+        quick = quick * (ONE - SLOW) / ONE;     // all quick: the quick shares multiply
+    }
+    return ONE - quick;                         // slow when any one call is slow
+}
+
+static String hundredths(long ppb) {            // parts in a billion, as a percent
+    long h = (ppb + 50_000) / 100_000;          // in hundredths of a percent
+    return h / 100 + "." + h % 100 / 10 + h % 10;
+}
+
+static long loadsPerSecond(long users) {        // feed loads a second at the peak
+    return (2 * users * FEEDS_DAY * PEAK + DAY) / (2 * DAY);
+}
+
+public static void main(String[] args) {
+    System.out.println("shards  daily users that fit  slow feed loads, %  within 2%?");
+    for (int s : new int[] {1, 2, 3, 4, 8, 16}) {
+        long slow = slowShare(s);
+        System.out.printf("%6d%22d%21s%11s%n", s, rowsFit(s), hundredths(slow),
+                          slow <= TARGET ? "yes" : "no");
+    }
+    int most = 1;                               // the most shards that keep the target
+    while (slowShare(most + 1) <= TARGET) {
+        most++;
+    }
+    long crowd = rowsFit(most);
+    long loads = loadsPerSecond(crowd);
+    System.out.println();
+    System.out.println("most shards within the target: " + most);
+    System.out.println("so the design ends at " + crowd + " daily users");
+    System.out.println("feed loads a second at the peak: " + loads);
+    System.out.println("calls to shards a second: " + loads * most
+                       + ", and each shard answers " + loads);
+    System.out.println("writes alone would allow " + usersFor(4 * WRITE_MS, most)
+                       + " daily users");
+}
+```
+```python ex=shards1
+#@borrow work
+#@borrow disk
+
+ONE = 1_000_000_000                             # parts in a billion (ppb)
+SLOW = 10_000_000                               # a call to a shard: slow 1 time in 100
+TARGET = 20_000_000                             # at most 2 loads in 100 may be slow
+FEEDS_DAY = 24                                  # feed loads of one user in a day
+
+
+def rows_fit(shards):                           # daily users whose rows fit the shards
+    return shards * DISK // (365 * ROWS_DAY)    # every shard has a disk of its own
+
+
+def slow_share(shards):                         # a feed load asks every shard
+    quick = ONE
+    for _ in range(shards):
+        quick = quick * (ONE - SLOW) // ONE     # all quick: the quick shares multiply
+    return ONE - quick                          # slow when any one call is slow
+
+
+def hundredths(ppb):                            # parts in a billion, as a percent
+    h = (ppb + 50_000) // 100_000               # in hundredths of a percent
+    return f"{h // 100}.{h % 100 // 10}{h % 10}"
+
+
+def loads_per_second(users):                    # feed loads a second at the peak
+    return (2 * users * FEEDS_DAY * PEAK + DAY) // (2 * DAY)
+
+
+print("shards  daily users that fit  slow feed loads, %  within 2%?")
+for s in (1, 2, 3, 4, 8, 16):
+    slow = slow_share(s)
+    print(f"{s:6d}{rows_fit(s):22d}{hundredths(slow):>21}"
+          f"{'yes' if slow <= TARGET else 'no':>11}")
+most = 1                                        # the most shards that keep the target
+while slow_share(most + 1) <= TARGET:
+    most += 1
+crowd = rows_fit(most)
+loads = loads_per_second(crowd)
+print()
+print(f"most shards within the target: {most}")
+print(f"so the design ends at {crowd} daily users")
+print(f"feed loads a second at the peak: {loads}")
+print(f"calls to shards a second: {loads * most}, and each shard answers {loads}")
+print(f"writes alone would allow {users_for(4 * WRITE_MS, most)} daily users")
+```
+
+The table answers (a) and (b). Each shard adds a disk, and each adds a call to wait for. The rows of 1,685,985 daily users fit on one shard, **3,371,970 on two** and 5,057,955 on three. The slow share of the feed loads is 1.00% with one shard, **1.99% with two and 2.97% with three**, against the 2% allowed. So the third shard, the one that brings the room, is the one that breaks the target, and the share keeps climbing: 3.94% with four shards, 7.73% with eight and 14.85% with sixteen. The lines under the table say the rest. The most shards within the target is 2, so **the design ends at 3,371,970 daily users**.
+
+The last lines are about what shards do not change, which is the number of feed loads. At the peak, 3,371,970 users make 2,810 feed loads a second. With two shards each of them asks both, which is 5,620 calls a second, and each shard answers 2,810, the number that one database would be asked for the same crowd. The writes are far from their cap: two shards allow 8,640,000 users by writes alone. Shards add rows, and they do not take any feed load away.
+
+In symbols: 2 × 800,000,000,000 ÷ 474,500 = 3,371,970.5, so 3,371,970 whole users. Slow with two shards: 1 − 0.99² = 1 − 0.9801 = 0.0199. With three: 1 − 0.99³ = 1 − 0.970299 = 0.029701. Feed loads at the peak: 3,371,970 × 24 × 3 ÷ 86,400 = 2,810, and 2 × 2,810 = 5,620.
+
+The second program is about part (c): what happens to the data when a shard is added. It gives each of 100,000 authors a fixed random number, its hash, the model of a good hash from Law 16. Then it adds shards one at a time, from the first to the eighth, and counts the authors who must change shard under two rules. Under *hash mod n* an author is on the shard numbered (hash mod n). On the *ring*, which has 100,000 positions, each shard claims 256 positions at random, an author sits at the position (hash mod 100,000), and it belongs to the first claim at that position or after it, going up and then round. The first line of the output only checks that the hash spreads.
+
+::: newjava
+`for (int at = RING - 1; at >= 0; at--)` counts down from the last position to the first, and `at--` takes 1 off `at`. Python writes `for at in range(RING - 1, -1, -1)`. `(long) (nextFraction() * 4294967296.0)` turns a fraction into a whole number from 0 to 4,294,967,295, which is 2<sup>32</sup> − 1: the model of a good hash, a fixed random number for each author. `hash[k]` is the hash of author number k.
+:::
+
+```java ex=shards2
+//@borrow generator
+
+static final int KEYS = 100_000;                // authors in the experiment
+static final int RING = 100_000;                // positions round the ring
+static final int POINTS = 256;                  // positions that each shard claims
+
+static String tenths(int part, int whole) {     // a share in percent, one decimal
+    int t = (2000 * part + whole) / (2 * whole);
+    return t / 10 + "." + t % 10;
+}
+
+static int[] ringOwners(int shards, int[] spots) {   // who owns each ring position
+    int[] claim = new int[RING];                // 0: no claim; else shard number + 1
+    for (int s = 0; s < shards; s++) {
+        for (int p = 0; p < POINTS; p++) {
+            int at = spots[s * POINTS + p];
+            if (claim[at] == 0) {               // the first claim on a position stands
+                claim[at] = s + 1;
+            }
+        }
+    }
+    int current = 0;                            // the owner of the first claim
+    for (int at = RING - 1; at >= 0; at--) {
+        if (claim[at] != 0) {
+            current = claim[at] - 1;
+        }
+    }
+    int[] owner = new int[RING];
+    for (int at = RING - 1; at >= 0; at--) {    // a position belongs to the next claim,
+        if (claim[at] != 0) {                   // going up and then round the ring
+            current = claim[at] - 1;
+        }
+        owner[at] = current;
+    }
+    return owner;
+}
+
+public static void main(String[] args) {
+    long[] hash = new long[KEYS];               // a fixed random number for each author
+    for (int k = 0; k < KEYS; k++) {
+        hash[k] = (long) (nextFraction() * 4294967296.0);
+    }
+    int[] spots = new int[8 * POINTS];          // the claims of up to 8 shards
+    for (int i = 0; i < spots.length; i++) {
+        spots[i] = (int) (nextFraction() * RING);
+    }
+    int[] side = new int[2];                    // authors on 2 shards, hash mod 2
+    for (int k = 0; k < KEYS; k++) {
+        side[(int) (hash[k] % 2)]++;
+    }
+    System.out.println("hash mod 2 puts " + side[0] + " and " + side[1]
+                       + " authors on the two shards");
+    System.out.println();
+    System.out.print("a shard joins   hash mod n: moved   ring: moved");
+    System.out.println("   to the new shard");
+    for (int n = 1; n < 8; n++) {
+        int[] before = ringOwners(n, spots);
+        int[] after = ringOwners(n + 1, spots);
+        int modMoved = 0;
+        int ringMoved = 0;
+        int toNew = 0;
+        for (int k = 0; k < KEYS; k++) {
+            if (hash[k] % n != hash[k] % (n + 1)) {
+                modMoved++;                     // its shard number changes
+            }
+            int at = (int) (hash[k] % RING);
+            if (before[at] != after[at]) {
+                ringMoved++;                    // its owner on the ring changes
+                if (after[at] == n) {
+                    toNew++;                    // ... to the shard that just joined
+                }
+            }
+        }
+        System.out.printf("%7d to %d%11d %6s%%%9d %6s%%%12d%n", n, n + 1, modMoved,
+                          tenths(modMoved, KEYS), ringMoved,
+                          tenths(ringMoved, KEYS), toNew);
+    }
+}
+```
+```python ex=shards2
+#@borrow generator
+
+KEYS = 100_000                                  # authors in the experiment
+RING = 100_000                                  # positions round the ring
+POINTS = 256                                    # positions that each shard claims
+
+
+def tenths(part, whole):                        # a share in percent, one decimal
+    t = (2000 * part + whole) // (2 * whole)
+    return f"{t // 10}.{t % 10}"
+
+
+def ring_owners(shards, spots):                 # who owns each ring position
+    claim = [0] * RING                          # 0: no claim; else the shard number + 1
+    for s in range(shards):
+        for p in range(POINTS):
+            at = spots[s * POINTS + p]
+            if claim[at] == 0:                  # the first claim on a position stands
+                claim[at] = s + 1
+    current = 0                                 # the owner of the first claim
+    for at in range(RING - 1, -1, -1):
+        if claim[at] != 0:
+            current = claim[at] - 1
+    owner = [0] * RING
+    for at in range(RING - 1, -1, -1):          # a position belongs to the next claim,
+        if claim[at] != 0:                      # going up and then round the ring
+            current = claim[at] - 1
+        owner[at] = current
+    return owner
+
+
+hash_of = [int(next_fraction() * 4294967296.0) for _ in range(KEYS)]   # one per author
+spots = [int(next_fraction() * RING) for _ in range(8 * POINTS)]      # up to 8 shards
+side = [0, 0]                                   # authors on 2 shards, hash mod 2
+for k in range(KEYS):
+    side[hash_of[k] % 2] += 1
+print(f"hash mod 2 puts {side[0]} and {side[1]} authors on the two shards")
+print()
+print("a shard joins   hash mod n: moved   ring: moved   to the new shard")
+for n in range(1, 8):
+    before = ring_owners(n, spots)
+    after = ring_owners(n + 1, spots)
+    mod_moved = 0
+    ring_moved = 0
+    to_new = 0
+    for k in range(KEYS):
+        if hash_of[k] % n != hash_of[k] % (n + 1):
+            mod_moved += 1                      # its shard number changes
+        at = hash_of[k] % RING
+        if before[at] != after[at]:
+            ring_moved += 1                     # its owner on the ring changes
+            if after[at] == n:
+                to_new += 1                     # ... to the shard that just joined
+    print(f"{n:7d} to {n + 1}{mod_moved:11d} {tenths(mod_moved, KEYS):>6}%"
+          f"{ring_moved:9d} {tenths(ring_moved, KEYS):>6}%{to_new:12d}")
+```
+
+The first line is the hash at work: hash mod 2 puts 49,910 and 50,090 authors on the two shards, 90 away from an even split of 100,000. A good hash spreads almost evenly (Law 16), and that is what lets S disks hold about S times the rows.
+
+The table answers (c). With hash mod n, the third shard moves **66,704 of the 100,000 authors, 66.7%**. An author stays only if its hash mod 2 equals its hash mod 3, and of the six values that a hash mod 6 can have, only two do, so four of six move. It gets worse as shards are added: 50.1%, 66.7%, 75.0%, 79.8%, 83.5%, 85.8% and 87.6%, which is n ÷ (n + 1), and it goes toward all. Each author that moves is data to copy, and while it moves it lives in two places. On the ring the third shard takes **33,080 authors, 33.1%**, which is its own share, a third. The last column says that every one of them went to the new shard: no author moved between two old shards. The share that moves falls as shards are added, 48.9%, 33.1%, 24.6%, 18.2%, 16.3%, 14.1% and 11.4%. It is close to 1 ÷ (n + 1) and not exactly equal to it, because the slices that random claims cut are not exactly equal, and more claims for each shard make them more equal.
+
+In symbols: the residues r = 0 to 5 of a hash mod 6 keep their shard when r mod 2 = r mod 3, which is r = 0 and r = 1, so 2 of 6 stay and 4 of 6 = 2 ÷ 3 move. In general n of the n × (n + 1) residues stay, so n ÷ (n + 1) move. On a ring, the share that moves is the share of the new shard, about 1 ÷ (n + 1).
+
+@@fig limits rows_of_two_shards=3371970 writes_of_two_shards=8640000 | The limits of rung 6, in daily users. The rows of two shards end the design at 3,371,970. A third shard would make room for 5,057,955, but then 2.97 in 100 feed loads are slow and the target allows 2. Writes alone would allow 8,640,000.
+
+::: logic
+**Which laws say so.** Law 7: a request that waits for S calls is slow whenever one of them is, so with a slow share q the feed load is slow with chance 1 − (1 − q)<sup>S</sup>, which is a little less than S × q (1.99% and not 2%, because the case of both slow is counted once). A shard added for room adds a call to every feed load, and the slow one becomes the usual one. Law 16: a good hash spreads many keys almost evenly, so S disks hold about S times the rows, to within a swing of 1 ÷ √m of the average for m authors on a shard; and a hash cannot spread one popular key, which is why a famous author is still on one shard. Law 12: the standby of a shard, and a secondary index fed from the changes of the shard, apply the same writes in the same order, and the index is behind by the lag. And a plain piece of arithmetic: hash mod n and hash mod n + 1 agree for only n of the n × (n + 1) residues, so a modulus that grows moves nearly everything, and a ring, which only adds claims, moves only what the new claims take. **Cut the data so that the common question is for one shard, and count one call for each shard that the other questions need.**
+:::
+
+::: breaks
+**When the answer changes.** (1) *Each call is slow one time in a hundred, and the calls are independent.* If the slow moments are shared, as when a busy network slows every call at once, the chance is lower than 1 − 0.99<sup>S</sup>, and as low as 1% when all the slow calls are the same moments. If one shard is slow more often than the rest, it is higher. (2) *The shards fill evenly.* The rows limit uses the average, and a shard fills when its own disk does. A hash gives a swing of less than 0.1% at a million authors on a shard, but a key that is hot, or a map that was made by hand, can do much worse. (3) *A feed load waits for every shard.* With a deadline and a partial answer, the 1.99% of slow feed loads become feed loads that lack a few notes. That is a choice, not a cure. (4) *Every common question is by author.* The sums do not charge for a secondary index. If it holds whole rows it takes as much disk again and halves the rows that fit, and each write lands in two places. (5) *A famous author* stands on one shard, and the feed reads of that author's notes all go there. Rung 7 changes how feeds are read. (6) *Moving a slice is free.* It is not: the data is copied while the old shard still serves it, it lives in two places for a while, and the shard map is one more part that must be up and agreed on. With calls that are slow one time in 200, four shards are within the target.
+:::
+
+::: try
+**A calmer store, and a rougher ring.** In the first program change `SLOW` to `5_000_000`, a call that is slow one time in 200: the most shards within the target becomes 4, and the design ends at 6,743,940 daily users. Put it back, and in the second program change `POINTS` to `8`, so that each shard claims 8 positions and not 256: the ring still moves authors only to the new shard, but its slices are lumpy, and the share that moves when the second shard joins is 66.4%, and when the fourth joins 12.9%, where 256 claims gave 48.9% and 24.6%.
+:::
+
+::: later
+**Where this comes back.** The trouble that ends this rung is the tail. Each shard added for room is one more call that a feed load must wait for, and a famous author still stands on one shard. The way out is to stop asking every shard when a feed is read. Rung 7 does the work when a note is written: it copies the note into the feed of each follower, so that a feed load reads from one shard again. The price is that one note becomes many writes, and a few hundred writes for a post is already a load of its own. Rung 9 comes back to the shard map, and to who may write when machines disagree.
+:::
+
+::: keep
+**Keep:** when the rows no longer fit one machine, cut them by a key into shards, each with a standby, and pick the shard from a hash of the key so that everything about one author is on one shard and the shards fill almost evenly. Rows that fit = S × 800 GB ÷ 474,500 bytes: 3,371,970 daily users with two shards. A feed load asks every shard, so it is slow with chance 1 − 0.99<sup>S</sup>: 1.99% with two, 2.97% with three, against 2% allowed. Two shards are the most, so the design ends at 3,371,970. Shards add rows and not relief: every shard still answers every feed load, 2,810 a second at the peak. With hash mod n a joining shard moves n ÷ (n + 1) of the authors, two thirds for the third; on a ring only 1 ÷ (n + 1) move, and all of them to the new shard. **Derive:** the rows that fit, the slow share 1 − (1 − q)<sup>S</sup> and the most shards within a target, the share that moves. **Watch:** slow calls that are not independent, shards that fill unevenly, the index that the sums do not charge, the famous author, and the slices that must be copied.
+:::
+
+```python ex=shards-check hidden
+import math
+from bisect import bisect_left
+from fractions import Fraction
+from itertools import product
+
+#@borrow generator
+
+# the rows: the largest crowd whose year of rows fits S disks, found by search
+DISK, ROWS_DAY = 800_000_000_000, 1300
+per_year = 365 * ROWS_DAY
+
+
+def crowd_fits(shards):
+    lo, hi = 0, 10 ** 9
+    while lo < hi:
+        mid = (lo + hi + 1) // 2
+        if mid * per_year <= shards * DISK:
+            lo = mid
+        else:
+            hi = mid - 1
+    return lo
+
+
+fit = {s: crowd_fits(s) for s in (1, 2, 3, 4, 8, 16)}
+ok = fit == {1: 1685985, 2: 3371970, 3: 5057955, 4: 6743940, 8: 13487881, 16: 26975763}
+ok = ok and round(float(Fraction(2 * DISK, per_year)), 1) == 3371970.5
+ok = ok and per_year == 474_500 and 2 ** 32 == 4294967296 and 2 ** 32 - 1 == 4_294_967_295
+
+# a feed load that asks S shards, by listing every pattern of slow and quick calls
+q = Fraction(1, 100)
+
+
+def slow_by_listing(calls):
+    total = Fraction(0)
+    for pattern in product([True, False], repeat=calls):
+        chance = Fraction(1)
+        for slow in pattern:
+            chance *= q if slow else 1 - q
+        if any(pattern):
+            total += chance
+    return total
+
+
+listed = {s: slow_by_listing(s) for s in (1, 2, 3, 4, 8)}
+ok = ok and all(listed[s] == 1 - (1 - q) ** s for s in listed)
+ok = ok and listed[2] == Fraction(199, 10000) and listed[3] == Fraction(29701, 1000000)
+ok = ok and (1 - q) ** 2 == Fraction(9801, 10000) and (1 - q) ** 3 == Fraction(970299, 1000000)
+
+
+def hundredths(x):                              # a share, in hundredths of a percent
+    return math.floor(x * 10000 + Fraction(1, 2))
+
+
+ok = ok and [hundredths(1 - (1 - q) ** s) for s in (1, 2, 3, 4, 8, 16)] == [100, 199, 297, 394, 773, 1485]
+target = Fraction(2, 100)
+ok = ok and max(s for s in range(1, 40) if 1 - (1 - q) ** s <= target) == 2
+ok = ok and int(math.log(0.98) / math.log(0.99)) == 2
+calmer = Fraction(1, 200)
+most_calmer = max(s for s in range(1, 40) if 1 - (1 - calmer) ** s <= target)
+ok = ok and most_calmer == 4 and fit[4] == 6743940
+
+# the peak, and the writes
+loads = Fraction(fit[2] * 24 * 3, 86400)
+ok = ok and round(loads) == 2810 and round(2 * loads) == 5620 and 2 * 2810 == 5620
+ok = ok and Fraction(4000 * 60 * 86400, 100 * 3) == 69_120_000
+ok = ok and 69_120_000 // 16 == 4_320_000 and 2 * (69_120_000 // 16) == 8_640_000
+ok = ok and 1 / math.sqrt(1_685_985) < 0.001 and fit[2] * per_year // 2 <= DISK
+
+# hash mod n: which residues keep their shard (acting it out for 2 to 3), and the general share
+acted = [(r, r % 2, r % 3, r % 2 != r % 3) for r in range(6)]
+ok = ok and [a[0] for a in acted if not a[3]] == [0, 1] and sum(a[3] for a in acted) == 4
+
+
+def moved_by_mod(n):
+    cycle = n * (n + 1)
+    return sum(1 for r in range(cycle) if r % n != r % (n + 1)), cycle
+
+
+ok = ok and all(Fraction(*moved_by_mod(n)) == Fraction(n, n + 1) for n in range(1, 9))
+
+# the experiment again: the same numbers, by another route (sorted claims and a search)
+KEYS, RING, POINTS = 100_000, 100_000, 256
+hash_of = [int(next_fraction() * 4294967296.0) for _ in range(KEYS)]
+spots = [int(next_fraction() * RING) for _ in range(8 * POINTS)]
+at_of = [h % RING for h in hash_of]
+
+
+def owners(shards):                             # the owner of each author, by search
+    first = {}
+    for s in range(shards):
+        for p in range(POINTS):
+            first.setdefault(spots[s * POINTS + p], s)
+    places = sorted(first)
+    return [first[places[bisect_left(places, at) % len(places)]] for at in at_of]
+
+
+own = {n: owners(n) for n in range(1, 9)}
+side = [sum(1 for h in hash_of if h % 2 == r) for r in (0, 1)]
+ok = ok and side == [49910, 50090] and abs(side[0] - KEYS // 2) == 90
+table = []
+for n in range(1, 8):
+    mod_moved = sum(1 for h in hash_of if h % n != h % (n + 1))
+    ring_moved = sum(1 for i in range(KEYS) if own[n][i] != own[n + 1][i])
+    to_new = sum(1 for i in range(KEYS) if own[n][i] != own[n + 1][i] and own[n + 1][i] == n)
+    gained = sum(1 for i in range(KEYS) if own[n + 1][i] == n)
+    ok = ok and to_new == ring_moved == gained
+    table.append((mod_moved, ring_moved, to_new))
+ok = ok and table == [(50090, 48917, 48917), (66704, 33080, 33080), (75003, 24586, 24586),
+                      (79814, 18201, 18201), (83467, 16340, 16340), (85811, 14065, 14065),
+                      (87621, 11436, 11436)]
+
+
+def tenths(part):                               # a share of the authors, in tenths of a percent
+    return math.floor(Fraction(part * 1000, KEYS) + Fraction(1, 2))
+
+
+ok = ok and [tenths(t[0]) for t in table] == [501, 667, 750, 798, 835, 858, 876]
+ok = ok and [tenths(t[1]) for t in table] == [489, 331, 246, 182, 163, 141, 114]
+print("OK" if ok else "WRONG")
+```
+
+::: answer
+**(a) 3,371,970 daily users, (b) 1.99% with two shards and 2.97% with three, and (c) two thirds, 66.7%.** (a) Each shard has a disk for the rows of 1,685,985 users, and two have 2 × 800,000,000,000 ÷ 474,500 = 3,371,970.5, which is 3,371,970 whole users. (b) A feed load is quick only if all its calls are, so it is slow with chance 1 − 0.99<sup>S</sup>: 1 − 0.9801 = 1.99% for two shards and 1 − 0.970299 = 2.97% for three. The target allows 2%, so two shards are the most, and the third shard, the one that gives the room, is the one that cannot be had. (c) An author keeps its shard under hash mod n only when its hash mod 2 equals its hash mod 3, which is true for 2 of the 6 residues of a hash mod 6, so 4 of 6, two thirds, must move. On a ring only the slice of the new shard moves, about a third, and all of it goes to the new shard. The common guess for (c), one third, is the share of the ring, and it forgets that a modulus changes for every author.
+
+In symbols: 2 × 800,000,000,000 ÷ 474,500 = 3,371,970.5. 1 − 0.99² = 0.0199 and 1 − 0.99³ = 0.029701. 4 ÷ 6 = 2 ÷ 3.
 :::

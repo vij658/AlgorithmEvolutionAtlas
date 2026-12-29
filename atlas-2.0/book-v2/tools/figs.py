@@ -1,4 +1,4 @@
-# V30 · 2026-12-29 01:09 CST
+# V31 · 2026-12-29 01:21 CST
 """Figures for the book, drawn as SVG by small functions. One call: make(name, args) -> (svg text, alt text).
 
 Drawn for a black-and-white e-ink screen: strong outlines, pale fills, words next to every colour.
@@ -2219,7 +2219,32 @@ def _arch_zones():
         'program servers, cache copies and balancer nodes in three zones, the database pair in two'
 
 
-ARCH = {'box': _arch_box, 'tiers': _arch_tiers, 'pair': _arch_pair, 'copies': _arch_copies, 'zones': _arch_zones}
+def _arch_shards():
+    """Rung 6: the rows are cut into shards, each a primary with a standby; a feed load asks every shard."""
+    W, H = 660, 332
+    body = _node(57, 2, 366, 44, 'program servers', 'cache and balancer as before', fill=PALE, tsize=15)
+    body += L(423, 24, 441, 24, sw=2, dash='4 4')
+    body += _node(441, 2, 162, 44, 'shard map', 'who holds what', fill=LILAC, tsize=14.5)
+    body += L(240, 46, 240, 66, sw=2.2) + L(146, 66, 514, 66, sw=2.2)
+    for x0, name in ((57, 'shard 1'), (241, 'shard 2')):
+        body += A(x0 + 89, 66, x0 + 89, 100, sw=2.2)
+        body += R(x0, 102, 178, 166, fill='#fafafa', sw=2.2, rx=12)
+        body += T(x0 + 10, 122, name, 14.5, anchor='start', weight='bold')
+        body += _node(x0 + 10, 132, 158, 54, 'primary', '800 GB of rows', fill=PALE2, tsize=14.5)
+        body += A(x0 + 89, 187, x0 + 89, 199, sw=2)
+        body += _node(x0 + 10, 200, 158, 54, 'standby', 'the same rows', fill=MINT, tsize=14.5)
+    body += A(514, 66, 514, 100, sw=2.2)
+    body += R(425, 102, 178, 166, fill='none', stroke=SOFT, sw=2, rx=12, extra='stroke-dasharray="6 4"')
+    body += T(435, 122, 'shard 3', 14.5, anchor='start', weight='bold', fill=SOFT)
+    body += T(514, 178, 'the next shard:', 14, fill=SOFT) + T(514, 200, 'more room,', 14, fill=SOFT)
+    body += T(514, 222, 'one more call', 14, fill=SOFT)
+    body += T(330, 292, 'a note: one shard, picked by a hash of its author', 13.5, fill=SOFT)
+    body += T(330, 314, 'a feed load: every shard, and the slowest one decides', 13.5, fill=SOFT)
+    return svg(W, H, body, 'program servers ask two shards, each a database primary with a standby holding the same rows; a shard map says who holds what; a third shard is drawn dashed as the next step; a note goes to one shard picked by a hash of its author, a feed load goes to every shard'), \
+        'program servers asking two shards, each a primary with a standby, a shard map, and a third shard as the next step'
+
+
+ARCH = {'box': _arch_box, 'tiers': _arch_tiers, 'pair': _arch_pair, 'copies': _arch_copies, 'zones': _arch_zones, 'shards': _arch_shards}
 
 
 def arch(kind='box'):

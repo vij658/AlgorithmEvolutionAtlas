@@ -1,4 +1,4 @@
-# V18 · 2026-12-28 00:31 CST
+# V19 · 2026-12-28 20:05 CST
 """Atlas 2.0 book V2: Markdown chapters -> every Java and Python example is really run -> one PDF and one EPUB.
 
     python3 -I tools/build.py check              lint the sources (stamps, labels, links, words that must not appear)
@@ -71,6 +71,7 @@ BOXES = {                                              # kind: (label, css class
     'newpy': ('New in Python', 'newjava'),
     'sym': ('In symbols', 'sym'),
     'guess': ('Guess first', 'guess'),
+    'answer': ('Your guess, answered', 'answer'),
     'try': ('Try it', 'try'),
     'later': ('Comes back later', 'later'),
     'keep': ('Keep in your head · derive the rest', 'keepbox'),
@@ -801,7 +802,7 @@ def toc_html(tree, ctx, pdf):
 
 def title_html(stamp, summary):
     bands = ''.join(f'<div class="band" style="background:{c};width:{w}%;margin-left:{(100 - w) / 2}%"></div>'
-                    for c, w in (('#e8b97a', 30), ('#8fb4e8', 44), ('#9fcf86', 58), ('#d99ad0', 72), ('#7ccbc2', 86), ('#b7a2e6', 100)))
+                    for c, w in (('#e08a2e', 30), ('#4f8fe0', 44), ('#5fb43c', 58), ('#c25aae', 72), ('#35b0a3', 86), ('#8a6ad8', 100)))
     return (f'<section class="titlepage" id="titlepage"><h1>{esc(TITLE)}</h1><p class="sub">{esc(SUB)}</p>{bands}'
             f'<p class="ver">Atlas 2.0 · {VER} · {esc(stamp)}</p>'
             f'<p class="small">{esc(summary)}</p></section>')

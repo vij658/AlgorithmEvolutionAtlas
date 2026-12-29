@@ -1,9 +1,13 @@
-<!-- V1 · 2026-12-26 17:56 CST -->
+<!-- V2 · 2026-12-28 20:29 CST -->
 @@part reasoning "Reasoning tools" lilac
 
 The axioms so far are things a program *does* or *holds*: add, compare, repeat, call, point. The last three are different. They are things you *know* about a program before you run it, and they let you say something true about code that has not been run yet. **Pigeonhole** tells you when a repeat must exist. **Induction** tells you why a promise that starts true and survives each step is true all the way to the end. **Counting steps** tells you how much work a method does as its input grows. They turn "it seems to work" into "it works, and this is what it costs". Every solution in the rest of the book leans on them.
 
 @@axiom 25 pigeonhole "Pigeonhole" I-L0021 "If there are more things than boxes, some box must hold at least two."
+
+::: guess title="Socks in the dark"
+A drawer holds 10 black socks and 10 blue socks. You pull socks out one at a time in the dark, so you cannot see their colour. What is the smallest number of socks you must pull out to be sure of a matching pair? Write your number: <span class="blank">&nbsp;</span>
+:::
 
 **What it is.** Thirteen people are in a room, and a year has twelve months. Without asking anyone a single question, you can be sure that two of them were born in the same month. Here is why. Give each month a box, and put each person into the box of their birth month. There are 13 people and only 12 boxes, so some box gets two or more. You do not know which month, and you do not know which people. You know only that a repeat *exists*. That is the *pigeonhole principle*: put more things than boxes, and some box holds at least two. (The name comes from the small compartments of a post office or an old writing desk, one for each pigeon or each letter.)
 
@@ -407,7 +411,17 @@ ok = ok and -1 % 7 == 6
 print("OK" if ok else "WRONG")
 ```
 
+::: answer
+**3.** The two colours are the boxes and the socks are the things. Two socks may be one of each colour, but a third sock has to repeat a colour, because there are only two boxes and now more things than boxes. The 10 socks of each colour do not matter. The months program on this card is the same argument with twelve boxes: thirteen people, and it prints `promised at least: 2`.
+
+In symbols: b boxes and b + 1 things always put two things in one box. Here b = 2, so 2 + 1 = 3.
+:::
+
 @@axiom 26 induction "Induction" I-L0022 "A promise that holds at the start, and survives every step, holds all the way."
+
+::: guess title="True or false?"
+The value n × n + n + 41 is a prime for n = 0, 1, 2, 3 and 4: it gives 41, 43, 47, 53 and 61. True or false: it is a prime for every whole number n from 0 upward. Write T or F: <span class="blank">&nbsp;</span>
+:::
 
 **What it is.** Stand a row of dominoes on end. To be sure that every one of them falls, you do not check each domino. You check two things. First, the first domino is pushed over. Second, each domino that falls knocks over the next one. From those two facts every domino falls, even if the row holds a million of them, even if it never ends. That is *induction*: two small checks that cover infinitely many cases.
 
@@ -789,7 +803,21 @@ ok = ok and sys.getrecursionlimit() == 1000
 print("OK" if ok else "WRONG")
 ```
 
+::: answer
+**False.** It is a prime forty times in a row, for n = 0 up to 39, and then it fails at n = 40. The last program on this card tries n = 0 to 100 and prints `first failure: n = 40`, then `1681 = 41 x 41`. Forty cases that work are no proof that the forty-first works. To prove a claim for *every* n you need the two parts of this card: a base, and a step.
+
+In symbols: for n = 40, n × n + n + 41 = 1600 + 40 + 41 = 1681 = 41 × 41.
+:::
+
 @@axiom 27 steps "Counting steps" I-L0024 "Cost is the number of basic steps, counted as a function of the size of the input."
+
+::: guess title="Guess first"
+Program A has a loop inside a loop. The outer loop runs i from 1 to n, and for each i the inner loop runs from i to n, one step per inner round. For n = 1,000 it takes 500,500 steps. If the input doubles, to n = 2,000, about how many times as many steps does it take?<br>
+(a) about 2 times as many<br>
+(b) about 4 times as many<br>
+(c) about 8 times as many<br>
+Write a, b or c: <span class="blank">&nbsp;</span>
+:::
 
 **What it is.** Two programs can give the same answer and still do very different amounts of work. A stopwatch cannot settle which is better, because it measures one machine on one day. So you *count*. A *step* is one basic move from the axioms: one addition, one comparison, one look into a numbered box, one turn of a loop. Then you ask how the number of steps grows as the input grows. That count, written T(n) for an input of size n, is the program's *cost*.
 
@@ -1543,3 +1571,9 @@ for k, expected in enumerate([2, 3, 5]):
 ok = ok and len(str(1000000)) == 7
 print("OK" if ok else "WRONG")
 ```
+
+::: answer
+**(b), about 4 times.** The table on this card shows A at 500,500 steps for n = 1,000 and at 2,001,000 steps for n = 2,000. The last line of its output says that doubling n multiplied A by 4.00, B by 2.20 and C by 2.00. Doubling the input quadruples the work of a loop inside a loop, while the other two programs, B and C, grow far more gently.
+
+In symbols: A(n) = 1 + 2 + … + n = n × (n + 1) ÷ 2, so A(1,000) = 500,500 and A(2,000) = 2,001,000, and 2,001,000 ÷ 500,500 ≈ 4.
+:::

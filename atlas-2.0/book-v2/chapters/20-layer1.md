@@ -1,4 +1,4 @@
-<!-- V22 · 2026-12-26 20:24 CST -->
+<!-- V23 · 2026-12-28 20:29 CST -->
 @@part layer1 "Layer 1: the building blocks" tan
 
 The axioms are the smallest true ideas. A **block** is the next size up: a habit, made only of axioms and of earlier blocks, that turns up again and again. You have already used the first few of them, by hand and without a name, in the fourteen problems of the last part. Here each block gets a name, a picture, code you can paste, and the reasons it works.
@@ -32,6 +32,14 @@ Problems 15 to 20, where the blocks come back, are the next piece of the book an
 **What this edition covers, honestly.** The Atlas registry lists 49 blocks at this level. The eleven cards of this part cover twelve of them (Block 4 holds two). The other **37** are real blocks, listed in a few short tables at the end of this part, but they have no card of their own yet. The twenty problems of this book need only the eleven.
 
 @@block 1 accumulator "Accumulator" I-L0025 "A loop that keeps one small thing in its pocket from round to round." needs=ax:variable,ax:repeat,ax:add,ax:compare
+
+::: guess title="Spot the slip"
+A loop finds the biggest item of a row. It keeps a "best so far" box and starts it at 0. The row is −5, −2, −9. What does the loop report?<br>
+(a) −2<br>
+(b) 0<br>
+(c) −9<br>
+Write a, b or c: <span class="blank">&nbsp;</span>
+:::
 
 **What it is.** Most loops exist to *collect* something. The collecting needs one box that lives *outside* the loop, so that each round can read what the earlier rounds left there and leave something new (Axiom 19, Axiom 20). That box is the **accumulator**. Three flavours cover almost every use:
 
@@ -272,7 +280,17 @@ ok = ok and big == 5000050000 and wrapped == 705082704
 print("OK" if ok else "FAILED")
 ```
 
+::: answer
+**(b), 0.** The number 0 is not an item of the row, and nothing in the row beats it, so it is never replaced. The loop reports a number that was never there. The best start is the first item of the row, and then the answer is −2. The same slip hits a running product: started at 0, the product of 2, 3 and 4 stays 0, and it needs a start of 1 to reach 24. The program on this card prints `row -5 -2 -9: best slip 0, right -2` and `row 2 3 4: product slip 0, right 24`.
+
+In symbols: the start must leave the first round unchanged. A total starts at 0, because 0 + x = x. A product starts at 1, because 1 × x = x. A best starts at the first item.
+:::
+
 @@block 2 evenodd "Even or odd" I-L0026 "Every whole number is one of two kinds, and the remainder by two says which." needs=ax:divide,ax:basetwo,ax:bitwise
+
+::: guess title="True or false?"
+In Java, `n % 2 == 1` looks like a fair test for "n is odd". True or false: it gives the right answer for every whole number from −10 to 10. Write T or F: <span class="blank">&nbsp;</span>
+:::
 
 **What it is.** Put n dots into boxes of two. Either every dot has a partner and nothing is left over, or exactly one dot is left over. The remainder can be 0 or 1 and nothing else, because a remainder is always smaller than the box size (Axiom 7). A number that leaves 0 is **even**. A number that leaves 1 is **odd**.
 
@@ -443,7 +461,21 @@ ok = ok and (-3 % 2 == 1) and ((-3 & 1) == 1) and ((-3 & 255) == 253)
 print("OK" if ok else "FAILED")
 ```
 
+::: answer
+**False.** For a negative odd number, Java's remainder is negative: `-3 % 2` is −1 and not 1 (Axiom 7), so the test says no. The Java program on this card prints `oddSlip is wrong for: -9 -7 -5 -3 -1` and then `5 of 21 numbers`. Python's remainder is never negative here, so its version is right for all 21 numbers. The tests `n % 2 != 0` and `(n & 1) == 1` are right for every number in both languages.
+
+In symbols: in Java −3 = (−1) × 2 + (−1), so −3 % 2 = −1, and −1 is not 1.
+:::
+
 @@block 3 divisible "Divisibility" I-L0040 "A number is a multiple of d exactly when dividing by d leaves nothing over." needs=ax:divide,ax:compare,bl:evenodd
+
+::: guess title="Both 4 and 6"
+What is the smallest number above 0 that both 4 and 6 divide exactly?<br>
+(a) 12<br>
+(b) 24<br>
+(c) 10<br>
+Write a, b or c: <span class="blank">&nbsp;</span>
+:::
 
 **What it is.** We say *d divides n*, or *n is a multiple of d*, when n fills whole boxes of size d and nothing is left over. Block 2 was the case d = 2. For any box size d the test is the same: look at the remainder and ask whether it is 0.
 
@@ -592,7 +624,21 @@ print(str(right_count) + " numbers are multiples of both; ", end="")
 print("the 24 test finds " + str(slip_count))
 ```
 
+::: answer
+**(a), 12.** 12 = 3 × 4 = 2 × 6. Multiplying the two, 4 × 6 = 24, does give a number that both divide, but not the smallest one, because 4 and 6 share a factor of 2. The program on this card lists the numbers up to 100 that both divide: 12, 24, 36, 48, 60, 72, 84 and 96, eight in all. A test for multiples of 24 finds only 4 of them.
+
+In symbols: a number is a multiple of both 4 and 6 exactly when it is a multiple of 12, not of 4 × 6 = 24.
+:::
+
 @@block 4 howmany "How many fit, and round up" I-W0012 "Two questions about boxes: how many full ones, and how many do I need." needs=ax:divide,ax:add,ax:subtract,ax:compare,bl:divisible
+
+::: guess title="One box too many?"
+You have a things and boxes that hold b each. A programmer works out the boxes needed as `(a + b) // b`, which adds b and then chops. For 15 things in boxes of 5, what does it say?<br>
+(a) 3<br>
+(b) 4<br>
+(c) 5<br>
+Write a, b or c: <span class="blank">&nbsp;</span>
+:::
 
 **What it is.** You have a things and boxes that each hold b. Two different questions hide here, and people mix them up.
 
@@ -762,7 +808,21 @@ ok = ok and -(-17 // 5) == 4
 print("OK" if ok else "FAILED")
 ```
 
+::: answer
+**(b), 4, which is one box too many.** 15 things fill exactly 3 boxes of 5. The right recipe adds b − 1 and then chops: that gives 3 for 15 things, and 4 for 17. The program on this card prints `15 things, boxes of 5: slip 1 says 4, right is 3`.
+
+In symbols: needed = (a + b − 1) // b = (15 + 4) // 5 = 19 // 5 = 3, while (a + b) // b = 20 // 5 = 4.
+:::
+
 @@block 5 digits "Digit extraction" I-L0027 "Peel a number into its digits from the right, one remainder at a time." needs=ax:positional,ax:divide,ax:repeat,bl:accumulator
+
+::: guess title="Zero digits?"
+A digit counter divides by 10 again and again and counts the rounds, in a loop that runs `while n > 0`. How many digits does it report for the number 0, which is written with one digit?<br>
+(a) 1<br>
+(b) 0<br>
+(c) an error message<br>
+Write a, b or c: <span class="blank">&nbsp;</span>
+:::
 
 **What it is.** The last digit of a number is the remainder you get when you divide by the base. What is left when you throw that digit away is the quotient. Do the same to the quotient to get the next digit, and go on until nothing is left. Problem 13 did exactly this in any base. Here it is in base ten, with a name.
 
@@ -981,7 +1041,17 @@ ok = ok and abs(-2147483648) == 2147483648
 print("OK" if ok else "FAILED")
 ```
 
+::: answer
+**(b), 0.** The loop's question, is n above 0?, is answered no from the start, so the loop never runs and the count stays at 0. Zero needs a special case that answers 1. The slip program on this card reports 0 digits for the number 0, where 1 is right, and also 0 digits for −305, where 3 is right, because that loop never runs either.
+
+In symbols: for n = 0 the question n > 0 is false, so the count keeps its starting value 0.
+:::
+
 @@block 6 assemble "Assemble from digits" I-L0034 "Build a number from its digits, left to right: slide what you have one place left, then drop the digit in." needs=ax:positional,ax:multiply,ax:add,ax:repeat,bl:digits
+
+::: guess title="Guess first"
+Start with the number 0. For each of the bits 1, 0, 1, 1, 0, 1, read from the left, double the number you have and then add the bit. What number do you end with? Write your guess: <span class="blank">&nbsp;</span>
+:::
 
 **What it is.** Block 5 takes a number apart. This block puts one together. You read the digits of a number from left to right, the way people read: 4, then 2, then 0, then 7. At every digit, the number you have so far moves one place to the left, which means it is multiplied by the base, and the new digit lands in the units place, which means it is added.
 
@@ -1153,7 +1223,17 @@ ok = ok and assemble([2, 1, 4, 7, 4, 8, 3, 6, 4, 8], 10) == 2147483648 and ord("
 print("OK" if ok else "FAILED")
 ```
 
+::: answer
+**45.** The number so far runs 1, 2, 5, 11, 22, 45. Each round slides what you have one place to the left, which in base two is a doubling, and drops the new bit in. This is how a number written in any base is read. The program on this card prints these very steps for the bits 1, 0, 1, 1, 0, 1 and ends with the answer 45.
+
+In symbols: 101101 in base two = 1 × 32 + 0 × 16 + 1 × 8 + 1 × 4 + 0 × 2 + 1 × 1 = 45.
+:::
+
 @@block 7 carry "Carry" I-L0036 "A column holds one digit, so whatever overflows moves one place to the left." needs=ax:add,ax:divide,ax:positional,bl:digits
+
+::: guess title="Guess first"
+In base two a column can hold only one digit, 0 or 1. Three bits meet in a column: the two bits being added and a carry that came in from the right, all three equal to 1. What digit is written in the column, and what is carried to the next column? Write both: <span class="blank">&nbsp;</span>
+:::
 
 **What it is.** Adding on paper goes column by column, from the right. A column can hold only one digit. When the digits in a column add up to ten or more, you write the last digit of the total and **carry** the rest to the column on the left, where it is added as one extra.
 
@@ -1416,7 +1496,21 @@ ok = ok and show(add_digits([1, 1, 0, 1], [0, 1, 1], 2, False)) == "10001"
 print("OK" if ok else "FAILED")
 ```
 
+::: answer
+**Digit 1, carry 1.** 1 + 1 + 1 = 3, and 3 is written 11 in base two: one bit stays in the column and the other moves on to the next. The gates table on this card has this very row: x = 1, y = 1, carry in 1, total 3, digit 1, carry out 1. For all eight combinations of three bits, the column rule and the gates agree.
+
+In symbols: digit = 3 mod 2 = 1, and carry = 3 ÷ 2 = 1, the quotient.
+:::
+
 @@block 8 lowbit "Lowest set bit trick" I-A0816 "Two one-liners: n & (n - 1) switches off the lowest 1 bit, and n & -n keeps only that bit." needs=ax:bitwise,ax:subtract,ax:basetwo,ax:fixedwidth
+
+::: guess title="Which bit is left?"
+The number 12 is 1100 in binary. The expression `n & -n` works on the bits of n. What does `12 & -12` give?<br>
+(a) 12<br>
+(b) 4<br>
+(c) 0<br>
+Write a, b or c: <span class="blank">&nbsp;</span>
+:::
 
 **What it is.** In base two (Axiom 9) a bit that is 1 is called *set*. The *lowest set bit* of a number is its right-most 1. Two one-line tricks work on it. Both use only subtraction (Axiom 2) and AND (Axiom 18):
 
@@ -1625,7 +1719,21 @@ for n in range(0, 5001):
 print("OK" if ok else "FAILED")
 ```
 
+::: answer
+**(b), 4.** The lowest 1 bit of 1100 sits in the 4s place. The expression `n & -n` keeps that bit and clears all the others. The tables on this card show 12 giving 4, 40 giving 8, 44 giving 4, 7 giving 1 and 8 giving 8. The minus sign flips every bit above the lowest 1, so the AND clears them.
+
+In symbols: in eight bits, 12 = 00001100 and −12 = 11110100. Place by place they give 00000100 = 4.
+:::
+
 @@block 9 pow2check "Power of two check" I-A0802 "A positive number is a power of two exactly when it has a single 1 bit, so clearing its lowest 1 leaves 0." needs=bl:lowbit,ax:compare,ax:boolean,ax:positional
+
+::: guess title="Which slip?"
+A programmer tests "is n a power of two?" with `(n & (n - 1)) == 0` and forgets to check that n is above 0. In Java, for which inputs does this test wrongly say yes?<br>
+(a) only 0<br>
+(b) 0 and the smallest `int`, −2147483648<br>
+(c) 6 and 12<br>
+Write a, b or c: <span class="blank">&nbsp;</span>
+:::
 
 **What it is.** The powers of two are 1, 2, 4, 8, 16, and so on. In base two (Axiom 9) each is a 1 followed by zeros: 1, 10, 100, 1000, 10000. A power of two has exactly one 1 bit, and a number with exactly one 1 bit is a power of two. So the question "is n a power of two?" is the question "does n have only one 1?". Block 8 gives a one-line way to ask it: switch off the lowest 1 and see whether anything is left.
 
@@ -1836,7 +1944,19 @@ ok = ok and (8 & 7) == 0 and (6 & 5) == 4
 print("OK" if ok else "FAILED")
 ```
 
+::: answer
+**(b).** The number 0 has no 1 bit at all, so clearing "its lowest 1" changes nothing and the test gives 0: a wrong yes. For the smallest Java `int`, the subtraction n − 1 wraps round to the largest `int` (Axiom 10), the AND of the two is 0, and the test wrongly says yes again. The Java program on this card prints `true` for the slip on 0 and on −2147483648, while the right test, with `n > 0`, says `false` for both. Python's whole numbers do not wrap, so its slip says `False` for −2147483648.
+:::
+
 @@block 10 doubling "Binary doubling" I-L0038 "Doubling reaches far in few steps, and doubling plus halving multiplies with nothing but adding." needs=ax:add,ax:positional,ax:basetwo,ax:repeat,bl:evenodd
+
+::: guess title="How many rounds?"
+To multiply 13 × 7 with only halving, doubling and adding, each round halves the 13 (dropping the remainder: 13, 6, 3, 1, …), doubles the 7, and adds the doubled number to the total whenever the half is odd. How many rounds does it take before the half reaches 0?<br>
+(a) 2<br>
+(b) 4<br>
+(c) 13<br>
+Write a, b or c: <span class="blank">&nbsp;</span>
+:::
 
 **What it is.** Doubling is the quickest way to grow. Start at 1 and double: 1, 2, 4, 8, 16. After k doublings you stand at 2<sup>k</sup> (Axiom 9). Twenty doublings pass a million; thirty pass a billion. This block has two jobs for doubling. The first is *reaching* a big number in few steps. The second is *multiplying* with only adding, halving and doubling, which is the table of the Rhind papyrus from Axiom 4 turned into a loop.
 
@@ -2075,7 +2195,21 @@ ok = ok and rounds == 30 and value == 1073741824
 print("OK" if ok else "FAILED")
 ```
 
+::: answer
+**(b), 4.** The halves run 13, 6, 3, 1 and then 0: four rounds, one for each bit of 13 = 1101 in binary. The program on this card prints the four rows, picks the rows whose half is odd, which add 7, 28 and 56, and ends with `13 x 7 = 91`. A loop that simply added 7 thirteen times would take 13 rounds. The halving loop takes about as many rounds as the number has bits.
+
+In symbols: 13 = 1 + 4 + 8, so 13 × 7 = 1 × 7 + 4 × 7 + 8 × 7 = 7 + 28 + 56 = 91.
+:::
+
 @@block 11 refine "Guess and refine" I-L0039 "Keep a guess, test it, and let the test tell you how to guess better, until the answer is good enough or there is no room left." needs=ax:repeat,ax:compare,ax:stop,ax:divide,ax:fixedwidth
+
+::: guess title="How fast does it settle?"
+A guess for the square root of 2 starts at 1.0. In every round the guess is replaced by the middle of two numbers: the guess itself and 2 ÷ guess. After how many rounds is the guess as close to the true root as a decimal number can get?<br>
+(a) 5<br>
+(b) 50<br>
+(c) a million<br>
+Write a, b or c: <span class="blank">&nbsp;</span>
+:::
 
 **What it is.** Some answers cannot be worked out in one step but are easy to *check*. Guess, check the guess, and use the check to guess better. Repeat. The check must say more than "wrong": it must say *which way* to go. Two jobs fit this shape, and both are in this block:
 
@@ -2478,6 +2612,12 @@ high = 2000000000
 ok = ok and (low + high) // 2 == 1750000000 and low + (high - low) // 2 == 1750000000
 print("OK" if ok else "FAILED")
 ```
+
+::: answer
+**(a), 5.** Every round roughly doubles the number of correct digits. The error falls from 0.41 to 0.086, then 0.0025, then about 0.000002, then about 0.0000000000016, and then 2.2 × 10<sup>−16</sup>, which is the size of the last digit that a decimal number holds. The program on this card prints these six rows, for rounds 0 to 5.
+
+In symbols: guess ← (guess + 2 ÷ guess) ÷ 2. From 1, that is (1 + 2) ÷ 2 = 1.5, then (1.5 + 1.3333…) ÷ 2 = 1.41666…, and so on.
+:::
 
 @@chapter blockshelf "The other 37 blocks of Layer 1" tan
 

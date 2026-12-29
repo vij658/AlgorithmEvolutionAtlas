@@ -1,9 +1,17 @@
-<!-- V6 · 2026-12-26 17:26 CST -->
+<!-- V7 · 2026-12-28 20:29 CST -->
 @@part deciding "Deciding" green
 
 A program that cannot decide is only a calculator. This part has six ideas. Asking which of two numbers is bigger. Why that answer can be trusted along a whole line of things. Choosing a road. Joining several yes-or-no answers into one. The small gates that do the joining. And working on all the bits of a number at once.
 
 @@axiom 13 compare "Compare" I-L0005 "Ask whether one number is smaller than, equal to, or bigger than another."
+
+::: guess title="Words or numbers?"
+In Python, texts can be compared with `<`. The question: is the text `"10"` below the text `"9"`? What does `"10" < "9"` give?<br>
+(a) True<br>
+(b) False<br>
+(c) an error message<br>
+Write a, b or c: <span class="blank">&nbsp;</span>
+:::
 
 **What it is.** Take any two numbers a and b. Exactly one of three things is true: a is smaller than b, or a is equal to b, or a is bigger than b. To compare is to find out which one. The answer to each question is a yes or a no (programmers say *true* or *false*).
 
@@ -183,7 +191,21 @@ ok = ((7 > 5) - (7 < 5) == 1 and "10" < "9" and "Z" < "a" and max(3, 9) + min(3,
 print("OK" if ok else "WRONG")
 ```
 
+::: answer
+**(a), True.** A text is compared letter by letter, by the code of each letter (Axiom 12), and the numbers it spells out do not count. The first letters are `1` (code 49) and `9` (code 57), and 49 is below 57, so `"10"` comes first. The comparison program on this card prints `True` for this pair. Java will not even compile `<` on texts, as the next program shows. It uses `compareTo` instead, which gives a negative number (−8) for this pair.
+
+In symbols: code("1") = 49 and code("9") = 57, so 49 − 57 = −8, which is below zero.
+:::
+
 @@axiom 14 transitive "Order is transitive" I-L0023 "If a is below b and b is below c, then a is below c: that is what lets us put things in a line."
+
+::: guess title="Guess the output"
+In rock, paper, scissors, paper beats rock, rock beats scissors and scissors beats paper. Ask Python to sort the three hands with the rule "x beats y", starting from three different orders. Is the sorted list the same each time?<br>
+(a) yes, one answer every time<br>
+(b) no, it depends on the order you start from<br>
+(c) Python refuses and prints an error<br>
+Write a, b or c: <span class="blank">&nbsp;</span>
+:::
 
 **What it is.** Suppose a is smaller than b, and b is smaller than c. Then a is smaller than c as well, and nobody has to check it. This is *transitivity*. It is why a list of things can be put in one straight line, why "the smallest of many" has one right answer, and why binary search works.
 
@@ -320,7 +342,19 @@ ok = ok and (0 - 1500000000 < 0) and not (1500000000 - (-1500000000) < 0)
 print("OK" if ok else "WRONG")
 ```
 
+::: answer
+**(b).** The circle has no first hand and no last hand, so there is no right answer for the sort to find. The Python program on this card prints three different "sorted" lists: each start comes back exactly as it went in, `[0, 1, 2]`, `[1, 2, 0]` and `[2, 0, 1]`. Python never complains. Java does the opposite and checks: with 200 random hands it stops and says the comparison rule breaks its contract.
+:::
+
 @@axiom 15 branch "Branch" I-L0009 "Do one thing or the other, depending on a yes-or-no answer."
+
+::: guess title="Pick one"
+A tiny "nerve cell" adds up two inputs, each 0 or 1, and gives out 1 when the total reaches a threshold t, otherwise 0. Which threshold makes it behave as AND, giving 1 only when both inputs are 1?<br>
+(a) t = 1<br>
+(b) t = 2<br>
+(c) t = 3<br>
+Write a, b or c: <span class="blank">&nbsp;</span>
+:::
 
 ::: peek title="Is branching really at the heart of AI? We checked." src=mcculloch,rosenblatt,minsky,mycin,serra,hanin,han
 **The claim.** A *branch*, a yes-or-no test followed by a choice of road, was the first building block of artificial intelligence. Today's AI still rests on it. It cuts the space of possible inputs into regions with boundaries, and it does this very fast.
@@ -568,7 +602,17 @@ falsy = not any([0, 0.0, "", [], None]) and all([1, -1, "a", [0]])
 print("OK" if ok and syntax_error and falsy else "WRONG")
 ```
 
+::: answer
+**(b), t = 2.** Only the pair 1 and 1 adds up to 2. The table that the neuron program prints on this card shows it: with threshold 2 the AND column is 1 only for the last row. With threshold 1, a single 1 is enough, and that is OR. A threshold of 3 would never be reached, so the cell would never fire.
+
+In symbols: out = 1 if x1 + x2 ≥ t, otherwise 0. AND uses t = 2 and OR uses t = 1.
+:::
+
 @@axiom 16 boolean "Boolean logic" I-L0010 "Join yes-or-no answers with AND, OR and NOT to ask bigger questions."
+
+::: guess title="Which years?"
+A year is a leap year if it divides by 4, except when it divides by 100, unless it also divides by 400. Which of these years are leap years: 1900, 1950, 2000, 2050, 2100? Write the leap years: <span class="blank">&nbsp;</span>
+:::
 
 **What it is.** One comparison gives one yes or no. Real questions need several answers joined together. *Can three sticks make a triangle?* Only if each stick is shorter than the other two put together. That is three comparisons, and all three must say yes. Joining answers like this is *Boolean logic*, named after George Boole. It has just three joiners: AND, OR and NOT. Small as it is, it is the core of computing: every decision a program makes, and even the adding done inside the chip (Axiom 17), is built from these joiners.
 
@@ -786,7 +830,17 @@ for year, leap in ((1900, False), (2000, True), (2024, True), (2026, False), (21
 print("OK" if ok else "WRONG")
 ```
 
+::: answer
+**Only 2000.** 1950 and 2050 do not divide by 4. 1900 and 2100 divide by 4 and by 100, but not by 400. 2000 divides by 400. The leap-year program on this card prints `False` for 1900 and 1950, `True` for 2000 and `False` for 2050 and 2100. Its one line is the rule of the question, written with AND, OR and the "not equal" test.
+
+In symbols: leap(y) = (y mod 4 = 0 AND y mod 100 ≠ 0) OR y mod 400 = 0.
+:::
+
 @@axiom 17 gates "Gates" - "The small building blocks that join bits: AND, OR, NOT, NAND, NOR, XOR and XNOR."
+
+::: guess title="Guess first"
+A gate looks at two bits, so there are four input pairs: 00, 01, 10 and 11. For how many of the four pairs does each gate give 1? Guess for AND, OR, NAND, NOR and XOR, in that order: <span class="blank">&nbsp;</span>
+:::
 
 **What it is.** Boolean logic says *what* can be joined. A *gate* is the small part, in a program or in a circuit, that joins two bits and gives one bit back. There are only seven gates worth knowing. With them, and nothing else, a computer adds, compares and decides. This card is the key to the inside of every computer, so it takes a few pages.
 
@@ -1169,7 +1223,21 @@ ok = ok and 6 not in patterns and 9 not in patterns and {1, 7, 14, 8} <= pattern
 print("OK" if ok else "WRONG")
 ```
 
+::: answer
+**1, 3, 3, 1, 2.** The table that the first program prints on this card shows each gate as a column of four answers. AND is 1 only for the pair 11. OR is 1 for every pair except 00. NAND is the exact opposite of AND, and NOR the exact opposite of OR, so their counts are 4 − 1 = 3 and 4 − 3 = 1. XOR is 1 when the two bits differ: the pairs 01 and 10.
+
+In symbols: count of 1s in NOT g = 4 − count of 1s in g.
+:::
+
 @@axiom 18 bitwise "Bitwise operations" I-L0008 "Work on all the bits of a number at once: AND, OR, XOR, NOT and shifts."
+
+::: guess title="Guess the output"
+Sliding every bit one place to the right halves a number. What does `-7 >> 1` print?<br>
+(a) -3<br>
+(b) -4<br>
+(c) 3<br>
+Write a, b or c: <span class="blank">&nbsp;</span>
+:::
 
 **What it is.** Inside the machine a whole number is a row of bits (Axiom 9). The gates of Axiom 17 can work on a whole row at once. AND, OR and XOR line two numbers up *place by place*, and NOT flips every place. A *shift* slides the whole row left or right. These are the *bitwise operations*. They are quick, and they let one number carry many yes-or-no facts at the same time.
 
@@ -1439,3 +1507,9 @@ ok = ok and (12 & 10) == 8 and (12 | 10) == 14 and (12 ^ 10) == 6 and ~12 == -13
 ok = ok and (-3 % 8) == 5 and (-3 & 7) == 5
 print("OK" if ok else "WRONG")
 ```
+
+::: answer
+**(b), −4.** Halving −7 gives −3.5, and sliding right rounds *down*, to −4. The shift program on this card prints `-4` in both languages. Division behaves differently in Java: the line under it, `-7 / 2`, prints `-3`, because Java's division cuts toward zero (Axiom 6). Python's `//` rounds down like the shift, and prints `-4`.
+
+In symbols: −7 ÷ 2 = −3.5, and rounded down it is −4.
+:::

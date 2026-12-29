@@ -1,9 +1,17 @@
-<!-- V3 · 2026-12-26 20:07 CST -->
+<!-- V4 · 2026-12-28 20:29 CST -->
 @@part writing "How numbers are written" blue
 
 Numbers on paper, numbers in a computer and letters in a computer all use one trick: a row of boxes, where the *place* of a box tells you what it is worth. Five ideas: places, base two, boxes of a fixed size, numbers with a floating point, and letters as numbers.
 
 @@axiom 8 positional "Positional notation" I-L0018 "A digit is worth more or less depending on the place it stands in."
+
+::: guess title="Pick one"
+In Java people sometimes write a number with a leading zero, as in a date or a ZIP code. What does `System.out.println(010)` print?<br>
+(a) 10<br>
+(b) 8<br>
+(c) an error message<br>
+Write a, b or c: <span class="blank">&nbsp;</span>
+:::
 
 **What it is.** In the number 305 the digit 3 is worth 300, because it stands in the hundreds place. The digit 5 is worth just 5, because it stands in the ones place. The 0 holds the tens place open, so the 3 stays where it is. Move the digits around and you get a different number: 503 is not 305.
 
@@ -103,7 +111,17 @@ Scribes in Babylon wrote numbers with places worth powers of *sixty*, some 3,500
 In symbols: a number with n digits has its top place at b<sup>n−1</sup>. So 100 has 3 digits and its top weight is 10<sup>2</sup> = 100. Being out by one here is the oldest mistake with places.
 :::
 
+::: answer
+**(b).** In Java a leading 0 means base eight, so `010` is 1 × 8 + 0 = 8. The program on this card prints the three kinds of prefix, `010`, `0x1F` and `0b101`, as 8, 31 and 5. Python refuses a bare `010` and writes base eight as `0o10`.
+
+In symbols: 010 in base eight = 1 × 8 + 0 × 1 = 8.
+:::
+
 @@axiom 9 basetwo "Base two" - "Write numbers with only two digits, 0 and 1: the way a row of switches counts."
+
+::: guess title="Guess first"
+A row of 10 switches, each one either on or off. How many different patterns can the row show? Write your number: <span class="blank">&nbsp;</span>
+:::
 
 ::: fact title="Fact · in everyday life, numbers are written in base ten"
 Prices, ages, distances, phone numbers, page numbers and scores all use the ten digits 0 to 9. Even clocks and calendars do. Their *units* roll over at 60, 24, 7 and 12, but the number you write for each, such as 45 minutes or 17 March, is written in base ten. A **base** is only a choice of how to *write* a number. It never changes the number itself: 4207 apples are 4207 apples however the 4207 is written. Base two is the machine's choice, not ours.
@@ -240,7 +258,21 @@ ok = (format(11, "b") == "1011" and int("1011", 2) == 11 and format(255, "x") ==
 print("OK" if ok else "WRONG")
 ```
 
+::: answer
+**1,024.** Each switch doubles the count: 2 patterns for one switch, 4 for two, 8 for three, and so on. The first program on this card prints the whole doubling table, down to `2^10 = 1024`. This is why the "kilo" of computer memory has meant 1,024 and not 1,000 (see the Fact box about KB, MB and GB).
+
+In symbols: 2 × 2 × … × 2 (ten twos) = 2<sup>10</sup> = 1,024.
+:::
+
 @@axiom 10 fixedwidth "Fixed-width integer" I-L0006 "A whole number lives in a box of a fixed size, so it can run out of room."
+
+::: guess title="Spot the slip"
+To find the middle of two numbers, a Java programmer writes `(lo + hi) / 2`. Take lo = 1,500,000,000 and hi = 2,000,000,000, both of which fit in an `int`. What does the line give?<br>
+(a) 1750000000<br>
+(b) a number below zero<br>
+(c) 2000000000<br>
+Write a, b or c: <span class="blank">&nbsp;</span>
+:::
 
 **What it is.** A computer keeps a whole number in a box with a fixed number of bits. A box of n bits has 2<sup>n</sup> patterns (Axiom 9), so it can tell apart at most 2<sup>n</sup> different numbers. Go past the last one and the count starts again from the other end. It does not stop, and it does not warn you.
 
@@ -395,7 +427,19 @@ print("lo + (hi - lo) / 2 =", safe)
 In symbols: 2<sup>31</sup> hundredths of a second = 2<sup>31</sup> ÷ 100 ÷ 86,400 days ≈ 248.55 days. The directive does not give the size of the counter. This sum only shows that a 32-bit counter ticking every hundredth of a second would run out at about that time.
 :::
 
+::: answer
+**(b).** The sum lo + hi is 3,500,000,000, which is past the top of an `int` (2,147,483,647), so it wraps round to a negative number before the halving. The midpoint program on this card prints `-397483648` for Java. Python, whose whole numbers never wrap, prints 1750000000. The safe line is `lo + (hi - lo) / 2`, which never builds the big sum.
+:::
+
 @@axiom 11 floatnum "Floating-point number" I-L0007 "A number with a decimal point, kept as a few digits and a scale, so it is close but not exact."
+
+::: guess title="Bigger or smaller?"
+The decimal 0.1 cannot be kept exactly in a computer's box of bits, so the machine keeps a close neighbour. Ask it to print every digit of the number it really keeps for 0.1. Is that number exactly 0.1, a little above it, or a little below it?<br>
+(a) exactly 0.1<br>
+(b) a little above<br>
+(c) a little below<br>
+Write a, b or c: <span class="blank">&nbsp;</span>
+:::
 
 **What it is.** A whole number only needs a box of bits (Axiom 10). A number with a decimal point, such as 3.14, needs more. It has to say *which digits* and *where the point goes*. A computer keeps both, like scientific notation: a short list of digits (the *significand*) and a scale (the *exponent*). The point "floats" as the exponent changes.
 
@@ -564,7 +608,15 @@ On 25 February 1991, during the Gulf War, a Patriot missile battery at Dhahran d
 **Decimals are for measuring, not for counting.** Two decimals that should be equal can differ in the last place, so compare them with a tolerance and never with plain equality. Money is better counted as a whole number of cents, because cents are whole numbers and a box of whole numbers is exact. Very large and very small numbers also drop digits: add 1 to 2<sup>53</sup> in a `double` and nothing changes.
 :::
 
+::: answer
+**(b).** The first program on this card prints the stored number in full: `0.1000000000000000055511151231257827021181583404541015625`. It is a little above 0.1, by about 5.55 × 10<sup>−18</sup>. The same program shows how such small errors add up: `0.1 + 0.2` prints `0.30000000000000004`.
+:::
+
 @@axiom 12 charcode "Character code" I-L0017 "Every letter, digit and symbol is stored as a number."
+
+::: guess title="Guess first"
+One smiling-face emoji is stored in a text. Python's `len` counts whole characters. Java's `length()` counts 16-bit units. What does each report for that single emoji? Write two numbers, Python first: <span class="blank">&nbsp;</span>
+:::
 
 **What it is.** A computer stores only numbers. To store text it uses a table that gives every letter, digit and symbol a number, called its *code*. The letter A is 65, B is 66, and so on. A word is then a row of those numbers: the row of boxes from Axiom 3.
 
@@ -674,4 +726,8 @@ In 1963 the American Standards Association published ASCII, a 7-bit code that ga
 
 ::: breaks
 **A letter is not always one box, and not always the letter you meant.** In Java `'a' + 1` is the number 98, not the letter b. A missing `(char)` is the classic slip. Sorting by code puts every capital before every small letter, so "Z" (90) sorts before "a" (97). And what you see as one character may be two boxes in Java.
+:::
+
+::: answer
+**Python 1, Java 2.** Python counts the emoji as one character. Its code, 128512, is too big for one 16-bit unit, so Java stores it in two, and `length()` reports 2. The emoji program on this card prints both counts. For plain English letters the two languages agree, which hides the difference until an emoji turns up.
 :::

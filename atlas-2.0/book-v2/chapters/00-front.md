@@ -1,17 +1,26 @@
-<!-- V3 · 2026-12-26 20:58 CST -->
+<!-- V4 · 2026-12-28 20:29 CST -->
 @@chapter how "How to read this book" yellow
 
 This book teaches the **smallest true ideas of programming**, called *axioms*. It solves real problems with nothing else: fourteen in this edition, and six more in the next. Then it shows the first **tools** you can build from the axioms (we call these *Layer 1*): the habits that the problems keep repeating, each given a name. Every idea is shown in **Java** and in **Python**, one under the other, so you can read the language you know and pick up the other one on the way.
 
-Three promises:
+Four promises:
 
 1. **You never have to flip back.** When a page uses a method from an earlier page, the method is copied onto the new page, in a tinted box, with a label that says where it came from.
 2. **Every output is real.** The build that made this file compiled and ran each program and pasted in what the machine printed. Nobody typed an output by hand.
 3. **Read merrily.** One idea per card. If a card feels heavy, look at the picture and the output first. The words make more sense afterwards.
+4. **Guess, then look.** Every card opens with a small guess: a number to estimate, an output to predict, a choice to make, a slip to find. Write your answer down before you read on. The end of the card answers it. Being wrong is the point, because that is how a hunch turns into a feel.
 
 ## The boxes you will meet
 
 Every card is made of the same few boxes, always in the same colour and with the same label, so your eye learns where to look.
+
+::: guess title="Guess first"
+This box is a **guess**. It sits at the top of a card and asks one small question. The shape of the question changes from card to card, and the title of the box tells you which shape it is: *Pick one* offers choices, *Guess the output* asks what a program prints, *Spot the slip* asks what goes wrong, *True or false?* wants a T or an F, and *Guess first* asks for a number. Write your answer on the line before you read on: <span class="blank">&nbsp;</span> A wrong guess teaches more than a right one, because you notice the gap.
+:::
+
+::: answer
+This box is the **answer** to the guess at the top of the same card. It sits at the end of the card, so you can read the card first and check afterwards. It gives the answer in bold, then the reason, and it usually points at a line of the card's own printed output that shows it.
+:::
 
 ::: fact
 This box holds **facts**. A fact depends on the language or the machine. You keep it in memory because you cannot work it out: a Java `int` has 32 bits, Python counts from the first box as 0, and so on.

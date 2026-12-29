@@ -1,4 +1,4 @@
-<!-- V8 · 2026-12-26 21:06 CST -->
+<!-- V9 · 2026-12-28 20:29 CST -->
 @@part mathshelf "The maths shelf" yellow
 
 The axioms are the rules everything else stands on. Beside them sits a small shelf of *maths tools* that programmers pick up again and again. Code is a way of doing maths with a machine: the maths gives the base, and the machine gives the speed.
@@ -13,6 +13,14 @@ None of these tools is hard, and you do not have to master them now. Each card s
 - *Models:* M9, M10, M12. A fit uses vectors, matrices, the mean and logs.
 
 @@shelf 1 exponents "Exponents" "Multiply a number by itself again and again."
+
+::: guess title="How many digits?"
+A power is repeated multiplication. Multiply 3 by itself forty times: that is 3<sup>40</sup>. How many digits long is the answer?<br>
+(a) about 10 digits<br>
+(b) about 20 digits<br>
+(c) about 40 digits<br>
+Write a, b or c: <span class="blank">&nbsp;</span>
+:::
 
 **What it is.** A *power* is repeated multiplication, in the same way that a product (Axiom 4) is repeated addition. 2 × 2 × 2 is written 2<sup>3</sup> and read "two to the power three". The small raised number, the *exponent*, counts how many copies of the number are multiplied together.
 
@@ -90,7 +98,21 @@ ok = ok and 2 ** 3 * 2 ** 4 == 128 == 2 ** 7 and 3 ** 5 == 243
 print("OK" if ok else "WRONG")
 ```
 
+::: answer
+**(b), about 20 digits.** The power program on this card prints `12157665459056928801` for 3<sup>40</sup>, which is 20 digits. Python keeps every digit of a whole number. Java's `Math.pow` hands back a decimal number, so it prints `1.2157665459056929E19`, the same size written in scientific form, with the last digits no longer exact (Axiom 11).
+
+In symbols: 3<sup>40</sup> = 12,157,665,459,056,928,801 ≈ 1.2 × 10<sup>19</sup>, which is 19 + 1 = 20 digits long.
+:::
+
 @@shelf 2 logarithms "Logarithms" "The question a power asks backwards: how many times?"
+
+::: guess title="Halve it"
+A sorted list holds one million names. A search looks at the middle name, throws away the half that cannot hold the one it wants, and repeats on what is left. About how many looks until one name remains?<br>
+(a) about 20<br>
+(b) about 1,000<br>
+(c) about 500,000<br>
+Write a, b or c: <span class="blank">&nbsp;</span>
+:::
 
 **What it is.** A power answers "what is 2 to the power 3?" with 8. A *logarithm* asks it the other way round: "2 to what power makes 8?". The answer is 3, and it is written log<sub>2</sub> 8 = 3. The small number is the *base*.
 
@@ -232,7 +254,21 @@ ok = ok and f"{math.log(10**6) / math.log(2):.2f}" == "19.93" and 2**19 < 10**6 
 print("OK" if ok else "WRONG")
 ```
 
+::: answer
+**(a), about 20.** Each look halves the list, and a million halved 19 times is down to one. The halving program on this card prints `1000000 items: 19 halvings, 20 binary digits`. A billion names need only 29 halvings and a trillion only 39. This is what a logarithm counts: how many times you can halve. It grows so slowly that even enormous lists stay cheap.
+
+In symbols: log<sub>2</sub> 1,000,000 ≈ 19.9, because 2<sup>20</sup> = 1,048,576 is just above a million.
+:::
+
 @@shelf 3 factorials "Factorials and counting" "How many ways can things be lined up, or picked?"
+
+::: guess title="Queue of ten"
+Ten people stand in a queue, and any of them may stand first, second, and so on. How many different orders can the queue have?<br>
+(a) under 100,000<br>
+(b) between 100,000 and 1,000,000<br>
+(c) over 1,000,000<br>
+Write a, b or c: <span class="blank">&nbsp;</span>
+:::
 
 **What it is.** The *factorial* of n, written n!, is the product of all the whole numbers from n down to 1. It counts the ways to put n different things in a line. Three people can queue in 3! = 3 × 2 × 1 = 6 different orders: ABC, ACB, BAC, BCA, CAB, CBA. There are 3 choices for who is first, then 2 for second, then 1 for last.
 
@@ -624,7 +660,21 @@ ok = ok and ways(3) == 3 and ways(5) == 8 and fib[10] == 55
 print("OK" if ok else "WRONG")
 ```
 
+::: answer
+**(c), over a million: 3,628,800.** The first place can be filled in 10 ways, the second in 9, the third in 8, and so on down to 1 way for the last person. The factorial program on this card prints `10! = 3628800`. For twenty people it prints `20! = 2432902008176640000`, which is more than two million million million.
+
+In symbols: 10! = 10 × 9 × 8 × … × 2 × 1 = 3,628,800.
+:::
+
 @@shelf 4 growth "How fast the work grows" "Count steps, and watch how the count changes as the input gets bigger."
+
+::: guess title="How long?"
+A program takes 2<sup>n</sup> steps for n items. On a machine that does a billion steps a second, 30 items take about 1 second. How long do 60 items take, thirty more?<br>
+(a) about 2 seconds<br>
+(b) about a minute<br>
+(c) over 30 years<br>
+Write a, b or c: <span class="blank">&nbsp;</span>
+:::
 
 **What it is.** A program is useful only if it finishes. The question is rarely "how many seconds?" (that depends on the machine). It is "when the input becomes ten times bigger, what happens to the number of steps?". The answer is a *growth rate*, and the name for writing it down is **Big O**.
 
@@ -781,7 +831,21 @@ ok = ok and (1 << 30) // 10**9 == 1 and 1099 // 60 == 18
 print("OK" if ok else "WRONG")
 ```
 
+::: answer
+**(c), over 30 years.** Thirty more items multiply the work by 2<sup>30</sup>, which is about a billion, so one second becomes about a billion seconds. The program on this card prints `60 items: 1152921504606846976 steps, 1152921504 s`, and a billion seconds is more than 36 years. The same table shows 40 items taking 1099 seconds, about 18 minutes.
+
+In symbols: 2<sup>60</sup> ÷ 10<sup>9</sup> ≈ 1.15 × 10<sup>9</sup> seconds. A year is about 3.2 × 10<sup>7</sup> seconds, so that is about 36 years.
+:::
+
 @@shelf 5 bases "Hex and base 64" "Writing bits in a shorter way."
+
+::: guess title="Which number?"
+Web colours write each of red, green and blue as two hex digits, for example `88`. Hex digits count in sixteens, not in tens. What ordinary number is hex 88?<br>
+(a) 88<br>
+(b) 136<br>
+(c) 64<br>
+Write a, b or c: <span class="blank">&nbsp;</span>
+:::
 
 **What it is.** Binary (Axiom 9) is exact, but long: 255 is 11111111. People group the bits to write them shorter. Four bits can make 16 different patterns, so one symbol with 16 possible values stands for four bits. That is **hexadecimal**, or *hex*: sixteen digits, 0 to 9 and then A to F (A is ten, B is eleven, up to F, which is fifteen). A byte is exactly two hex digits.
 
@@ -907,7 +971,21 @@ ok = ok and [ord(ch) for ch in "Hi!"] == [72, 105, 33]
 print("OK" if ok else "WRONG")
 ```
 
+::: answer
+**(b), 136.** In hex the left digit counts sixteens and the right digit counts ones, so `88` means 8 × 16 + 8 = 136. The colour program on this card takes the colour `FF8800` apart and prints `88 is 136` for its green part. The red part `FF` is 255, which is 15 × 16 + 15, and the blue part `00` is 0.
+
+In symbols: hex 88 = 8 × 16<sup>1</sup> + 8 × 16<sup>0</sup> = 128 + 8 = 136.
+:::
+
 @@shelf 6 stats "Mean, median and spread" "Three small numbers that describe a big pile of numbers."
+
+::: guess title="One big visitor"
+A pile of four numbers, 0, 5, 3 and 2, has a mean of 2.5 and a median of 2.5. Now one very big number, 75, joins the pile. What happens?<br>
+(a) both the mean and the median rise a lot<br>
+(b) the mean rises a lot and the median hardly moves<br>
+(c) the median rises a lot and the mean hardly moves<br>
+Write a, b or c: <span class="blank">&nbsp;</span>
+:::
 
 **What it is.** A pile of numbers is hard to look at, so we describe it with three small numbers.
 
@@ -1059,7 +1137,21 @@ ok = ok and f"{statistics.stdev(small):.2f}" == "2.08" and 10 // 4 == 2 and 10 /
 print("OK" if ok else "WRONG")
 ```
 
+::: answer
+**(b).** The mean adds everything up, so one huge number drags it along. The median is the middle number once the pile is sorted, and one huge number only takes the last place. The program on this card prints a mean of 2.50 and a median of 2.50 for the pile of four, and a mean of 17.00 and a median of 3.00 once 75 joins. This is why response times are reported as a median and a high percentile and not as a mean.
+
+In symbols: (0 + 5 + 3 + 2 + 75) ÷ 5 = 85 ÷ 5 = 17. Sorted, the pile is 0, 2, 3, 5, 75, and its middle number is 3.
+:::
+
 @@shelf 7 random "Random numbers and entropy" "A rule that looks random, and what it takes to be truly unpredictable."
+
+::: guess title="Will it repeat?"
+A simple generator keeps one number x. At each step it replaces x by (5 × x + 3) mod 16, which means "multiply by 5, add 3, and keep the remainder after dividing by 16". It starts at 7, and the first step gives 6. After how many steps does it first come back to 7?<br>
+(a) 4 steps<br>
+(b) 16 steps<br>
+(c) never<br>
+Write a, b or c: <span class="blank">&nbsp;</span>
+:::
 
 **What it is.** A computer follows rules, so it cannot simply "be random". What it offers is a *pseudo-random* generator: a rule that turns one number into the next, so that the list looks random. The first number is the **seed**.
 
@@ -1239,7 +1331,17 @@ ok = ok and 62 ** 8 == 218340105584896
 print("OK" if ok else "WRONG")
 ```
 
+::: answer
+**(b), 16 steps.** The number x can only be one of 16 values, 0 to 15, so the list must repeat before long (the pigeonhole of Axiom 25). This rule is a lucky one: it visits all 16 values once each and only then returns to 7. The program on this card prints `7 6 1 8 11 10 5 12 15 14 9 0 3 2 13 4 7`. A rule that looks random is still a rule, and the list it makes goes round and round.
+
+In symbols: next x = (5 × x + 3) mod 16, so 7 → 38 mod 16 = 6, and 6 → 33 mod 16 = 1.
+:::
+
 @@shelf 8 sets "Sets" "A pile of different things, with no order and no repeats."
+
+::: guess title="In one, not both"
+Set a holds 1, 2, 3 and 4. Set b holds 3, 4 and 5. Which numbers are in exactly one of the two sets, but not in both? Write them: <span class="blank">&nbsp;</span>
+:::
 
 **What it is.** A *set* is a collection in which each thing appears at most once and the order does not matter. {1, 2, 3} and {3, 2, 1} and {1, 1, 2, 3} are the same set. Two questions about a set matter most: *is this thing in it?* and *what do two sets have in common?*
 
@@ -1398,7 +1500,21 @@ ok = ok and found == 1
 print("OK" if ok else "WRONG")
 ```
 
+::: answer
+**1, 2 and 5.** The numbers 3 and 4 sit in both sets, so they are left out. The program on this card asks four questions about these two sets: the union `[1, 2, 3, 4, 5]`, what is in both `[3, 4]`, `a` without `b` `[1, 2]`, and this one, `[1, 2, 5]` for one, not both. Python writes it `a ^ b`, the same XOR as in Axiom 17, applied to sets.
+
+In symbols: (in a or b) minus (in a and b) = {1, 2, 3, 4, 5} minus {3, 4} = {1, 2, 5}.
+:::
+
 @@shelf 9 vectors "Vectors" "A short list of numbers that is treated as one thing."
+
+::: guess title="How long is the arrow?"
+An arrow goes 3 steps east and then 4 steps north. How long is the arrow itself, measured in a straight line from its start to its end?<br>
+(a) 7<br>
+(b) 5<br>
+(c) 3.5<br>
+Write a, b or c: <span class="blank">&nbsp;</span>
+:::
 
 **What it is.** A *vector* is a list of numbers treated as a single object. It can be a point on a map (x and y), an arrow with a direction and a length, a colour (red, green and blue), or the 1,000 numbers that an AI model uses to describe the meaning of a sentence. You do arithmetic on whole vectors, one place at a time.
 
@@ -1534,7 +1650,21 @@ ok = ok and f"{10 / (math.sqrt(5) * math.sqrt(20)):.2f}" == "1.00"
 print("OK" if ok else "WRONG")
 ```
 
+::: answer
+**(b), 5.** The 3 and the 4 are the two short sides of a right-angled triangle, and the arrow is its long side. The program on this card prints `length of (3, 4) = 5.0`. It gets there by taking the dot product of the arrow with itself, multiplying place by place and adding, and then the square root.
+
+In symbols: length(3, 4) = √(3 × 3 + 4 × 4) = √25 = 5.
+:::
+
 @@shelf 10 matrices "Matrices" "A table of numbers that turns one vector into another."
+
+::: guess title="Turn it twice"
+The matrix `[0, -1, 1, 0]` makes a quarter turn: it takes the point (3, 1) to (−1, 3). Turn the new point (−1, 3) a quarter turn again. Where does it land?<br>
+(a) (−3, −1)<br>
+(b) (3, −1)<br>
+(c) (1, −3)<br>
+Write a, b or c: <span class="blank">&nbsp;</span>
+:::
 
 **What it is.** A *matrix* is a rectangle of numbers. Its job is to turn a vector into a new vector. Each place of the answer is a dot product (M9) of one row of the matrix with the vector.
 
@@ -1662,7 +1792,21 @@ for x in range(-9, 10):
 print("OK" if ok else "WRONG")
 ```
 
+::: answer
+**(a), (−3, −1).** Two quarter turns make a half turn, and a half turn sends every point to the opposite side of the middle. The program on this card prints `quarter turn: [-1, 3]`. It then multiplies the quarter-turn matrix by itself and gets `[-1, 0, 0, -1]`, and that matrix sends (3, 1) to `half turn: [-3, -1]`.
+
+In symbols: a quarter turn sends (x, y) to (−y, x). Twice over, (3, 1) → (−1, 3) → (−3, −1).
+:::
+
 @@shelf 11 graphs "Graphs" "Dots joined by lines: the shape of roads, friends and links."
+
+::: guess title="Handshakes"
+A graph has 5 edges, the lines between its dots. For every dot, count how many edges touch it (its degree), and add those counts up over all the dots. What total do you get?<br>
+(a) 5<br>
+(b) 10<br>
+(c) it depends on the graph<br>
+Write a, b or c: <span class="blank">&nbsp;</span>
+:::
 
 **What it is.** A *graph* is a set of dots, called **nodes**, and lines between them, called **edges**. It says who is joined to whom and nothing else: how the picture is drawn does not matter. Roads between towns, friends in a network, web pages that link to each other and the steps of a recipe are all graphs.
 
@@ -1771,7 +1915,17 @@ for _ in range(500):
 print("OK" if ok else "WRONG")
 ```
 
+::: answer
+**(b), 10.** Every edge has two ends, so it is counted once at each of its two dots: twice in all. The total is always twice the number of edges, however the graph is drawn. The program on this card prints `degrees: [2, 2, 3, 2, 1]` and then `sum of degrees: 10, twice the edges: 10`.
+
+In symbols: the sum of all the degrees = 2 × (number of edges) = 2 × 5 = 10.
+:::
+
 @@shelf 12 fit "Fitting a line" "Learning a rule from examples: guess, measure the miss, nudge."
+
+::: guess title="Guess the slope"
+Four points lie roughly along a line: (1, 2), (2, 3), (3, 5) and (4, 4). Imagine the straight line that fits them best. About how much does it rise for each step to the right? That is its slope. Write your guess: <span class="blank">&nbsp;</span>
+:::
 
 **What it is.** You have points that lie roughly along a line, for instance (1, 2), (2, 3), (3, 5) and (4, 4). Find the straight line y = m × x + c that comes closest. Here m is the *slope* (how steeply the line climbs) and c is the *intercept* (the height of the line at x = 0).
 
@@ -1969,7 +2123,21 @@ ok = ok and f"{sig(2):.2f}" == "0.88"
 print("OK" if ok else "WRONG")
 ```
 
+::: answer
+**0.8.** The best line is y = 0.8 × x + 1.5: it starts at 1.5 when x is 0, and it rises 0.8 for every step to the right. The first program on this card prints `slope 0.8, intercept 1.5` and `prediction at x = 5: 5.5`. The second finds the same line by guessing and nudging. It starts flat, with `slope 0.000, intercept 0.000, error 13.50`, and after 2000 nudges it prints `slope 0.800, intercept 1.500, error 0.45`.
+
+In symbols: y = m × x + c with m = 0.8 and c = 1.5, so at x = 5: 0.8 × 5 + 1.5 = 5.5.
+:::
+
 @@shelf 13 modular "Modular arithmetic" "Numbers on a ring: count round and round, and keep only where you land."
+
+::: guess title="Which day?"
+Today is a Monday. Count forward 100 days. What day of the week is it then?<br>
+(a) Tuesday<br>
+(b) Wednesday<br>
+(c) Friday<br>
+Write a, b or c: <span class="blank">&nbsp;</span>
+:::
 
 **What it is.** On a clock, 9 o'clock plus 5 hours is 2 o'clock, not 14. The count wraps round when it passes 12. The seven days of the week do the same thing: 100 days after a Monday, the week has gone round 14 times and 2 days are left over, so it is a Wednesday. **Modular arithmetic** is ordinary arithmetic with one change: after each calculation you keep only the remainder when you divide by a fixed number, the **modulus**. The wrap-round is the remainder of Axiom 7.
 
@@ -2313,7 +2481,21 @@ ok = ok and (0 - 1) % 5 == 4
 print("OK" if ok else "WRONG")
 ```
 
+::: answer
+**(b), Wednesday.** The week repeats every 7 days, so only the remainder after dividing the days by 7 matters: 100 = 14 × 7 + 2, and two days after Monday is Wednesday. The program on this card prints `100 days after Monday: Wed`, and for a thousand days it prints `1000 days after Monday: Sun`.
+
+In symbols: 100 mod 7 = 2, because 100 = 14 × 7 + 2. And 1000 mod 7 = 6, because 1000 = 142 × 7 + 6: six days after Monday.
+:::
+
 @@shelf 14 probability "Probability basics" "How likely is it? Count the ways it can happen, and divide."
+
+::: guess title="Birthdays"
+A room holds 23 people. About how likely is it that at least two of them share a birthday? Ignore leap years, so there are 365 possible birthdays.<br>
+(a) about 6 percent<br>
+(b) about 50 percent<br>
+(c) about 90 percent<br>
+Write a, b or c: <span class="blank">&nbsp;</span>
+:::
 
 **What it is.** A *probability* is a number from 0 to 1 that says how likely something is. 0 means it cannot happen, 1 means it is certain, and 0.5 is the chance that a fair coin lands heads. When every outcome is equally likely, there is a simple recipe: **count the ways it can happen, count all the ways, and divide.** One face of a die in six is a six, so the chance of a six is 1 ÷ 6, about 0.167, or 16.7%.
 
@@ -2740,7 +2922,21 @@ ok = ok and f"{(0.7 * 0.3 / 25) ** 0.5:.4f}" == "0.0917" and f"{(0.7 * 0.3 / 640
 print("OK" if ok else "WRONG")
 ```
 
+::: answer
+**(b), about 50 percent.** It feels too high, because 23 is so much smaller than 365. But the question is about *any* pair, and 23 people make 253 pairs. The program on this card counts the opposite, that everyone's birthday is different, and prints 0.5073 for 23 people and 365 birthdays. The same count gives 0.9976 for 8 words in 8 buckets: put eight things at random into eight places and a clash is almost certain.
+
+In symbols: P(a clash) = 1 − (365/365 × 364/365 × … × 343/365) = 1 − 0.4927 = 0.5073.
+:::
+
 @@shelf 15 distributions "Distributions" "The shape of the chances: which values are common, and which are rare."
+
+::: guess title="What shape?"
+Take twelve random numbers, each anywhere from 0 to 1 with every value equally likely, and add them up. Do that 100,000 times and count how often the totals land in each stretch. What shape do the counts make?<br>
+(a) flat: every stretch gets about the same count<br>
+(b) a bell: most totals near the middle, few far away<br>
+(c) two humps<br>
+Write a, b or c: <span class="blank">&nbsp;</span>
+:::
 
 **What it is.** Roll a die and every face is equally likely. Time how long a web page takes to load, and most answers cluster near a typical time, with a few far away. A **distribution** says how likely each possible value is, or each range of values. It is the *shape* of the chances. Three shapes cover a great deal of everyday engineering and product work: the *uniform* (everything equally likely), the *normal* or bell curve, and the *beta* (what you believe about a rate).
 
@@ -3174,7 +3370,21 @@ ok = ok and 1 + 30 + 270 == 301 and 1 + 70 + 630 == 701
 print("OK" if ok else "WRONG")
 ```
 
+::: answer
+**(b), a bell.** One random number alone is flat: the first program on this card gives each tenth of the range about 10,000 of the 100,000 numbers. But a total of twelve is near the middle unless almost all twelve are high, or almost all low, and that is rare. The second program takes 6 off each total, so that the middle is 0, and prints bars. The stretch near 0 holds about 19,000 of the numbers, and the stretch at −3.0 holds only 460.
+
+In symbols: twelve numbers from 0 to 1 have a mean total of 12 × 0.5 = 6, so total − 6 is centred on 0.
+:::
+
 @@shelf 16 abtest "Reading an A/B test" "Did the new version really win, or was it luck?"
+
+::: guess title="Pure luck?"
+Versions A and B of a web page are really identical: each turns 11 visitors in 100 into sign-ups. You show each version to 1,000 visitors. How often will the two sign-up counts differ by 20 or more, a gap of 2 points, by luck alone?<br>
+(a) almost never, under 1 time in 100<br>
+(b) about 1 time in 6<br>
+(c) about half the time<br>
+Write a, b or c: <span class="blank">&nbsp;</span>
+:::
 
 **What it is.** An *A/B test* shows version A (the current page, the *control*) to some visitors and version B (the change) to others, chosen **at random**. Because of the random choice, the two groups differ only by the change and by chance. Then it compares one number, such as the share of visitors who sign up (the *conversion rate*). The question is not "which number is bigger?", because B will almost always look a little different from A. The question is **"is the gap bigger than luck alone would make?"** This card uses the cards before it: chances and the 1/√n rule (M14), the spread and the bell curve (M15).
 
@@ -3501,6 +3711,12 @@ ok = ok and f"{1 - 0.95 ** 20:.4f}" == "0.6415" and f"{1 - 0.95 ** 5:.4f}" == "0
 ok = ok and abs(2 * 3600 / 500 - 14.4) < 1e-12 and 220 / 2000 == 0.11
 print("OK" if ok else "WRONG")
 ```
+
+::: answer
+**(b), about 1 time in 6.** Each count wobbles from test to test around 110, and the gap between two wobbling counts wobbles even more. The program on this card runs 2,000 pretend tests of two identical versions and prints `333 of 2000 pretend tests: gap of 2+ points` and then `luck alone: 16.65 percent of the time`. So a 2-point gap seen once, with 1,000 visitors on each side, does not prove that B is better.
+
+In symbols: 333 ÷ 2000 = 0.1665, which is 16.65 percent.
+:::
 
 @@chapter toolindex "Where each maths tool lives" yellow
 

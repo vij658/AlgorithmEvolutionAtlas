@@ -1,9 +1,17 @@
-<!-- V2 · 2026-12-26 15:44 CST -->
+<!-- V3 · 2026-12-28 20:29 CST -->
 @@part numbers "Counting and arithmetic" orange
 
 Seven ideas about whole numbers: put together, take away, nothing, many equal groups, how a product splits, how order does not matter, and how many fit. Everything else in the book is made from these and the ideas in the next parts.
 
 @@axiom 1 add "Add" I-L0001 "Put two amounts together and count what you have."
+
+::: guess title="Pick one"
+A Java `int` is a box that holds numbers up to 2,147,483,647 and no more. A variable holds exactly that number, and the program adds 1. What does Java print?<br>
+(a) `2147483648`<br>
+(b) an error message<br>
+(c) a number below zero<br>
+Write a, b or c: <span class="blank">&nbsp;</span> Python gets the same question further down, and may answer differently.
+:::
 
 **What it is.** Two quantities become one: their *sum*. Three apples and four apples are seven apples. In code a single `+` adds two numbers, and this book counts that as **one step**. What the chip does inside to get the answer is below the line this book draws.
 
@@ -53,7 +61,19 @@ Tally marks scratched on bones are tens of thousands of years old, and they are 
 When the answer does not fit the box. In Java `2147483647 + 1` is `-2147483648`. And with fractions, `0.1 + 0.2` is not exactly `0.3` (Axiom 11).
 :::
 
+::: answer
+**(c).** Java prints `-2147483648`: past the top of the box, the count wraps round to the bottom. Python prints `2147483648`, because its whole numbers grow as far as they need. Both runs are in the Fact box above, and Axiom 10 draws the wheel that explains the wrap.
+:::
+
 @@axiom 2 subtract "Subtract" I-L0002 "How much is left, or how far apart two things are."
+
+::: guess title="Spot the slip"
+A programmer wants to know which of two Java `int` numbers is bigger, and writes: `if (a - b > 0)` means "a is bigger". For which pair does this give the wrong answer?<br>
+(a) a = 3 and b = 10<br>
+(b) a = -7 and b = 7<br>
+(c) a = 2,000,000,000 and b = -2,000,000,000<br>
+Write a, b or c: <span class="blank">&nbsp;</span>
+:::
 
 **What it is.** The *difference* between two quantities: how much one exceeds the other. It answers two questions: *how much is left* when you take some away, and *how far apart* two points are on a line. In code it is one `-`, and the book counts it as one step.
 
@@ -104,7 +124,19 @@ The Rhind papyrus, an Egyptian scribe's workbook copied around 1550 BC, works pr
 When the two numbers are far apart. The smallest `int` minus 1 does not give a smaller number: in Java it gives 2147483647. The same wrap breaks the shortcut "compare two numbers by looking at the sign of their difference" (Axiom 13).
 :::
 
+::: answer
+**(c).** The true difference is 4,000,000,000, which does not fit in an `int`, so the subtraction wraps round to a negative number, and the test says "a is not bigger" about the bigger number. In (a) and (b) the difference fits, and the test works. This is the trap in the Breaks box: the sign of a difference can be trusted only when the difference fits in the box.
+:::
+
 @@axiom 3 zero "Zero" - "The number for none, the place counting starts, and the gap-filler in written numbers."
+
+::: guess title="Guess the output"
+A word is a row of letter boxes numbered from 0. The program holds the word `SKY` and asks for the letter in box 3. What happens?<br>
+(a) it prints `Y`<br>
+(b) it prints nothing and carries on<br>
+(c) it stops with an error message<br>
+Write a, b or c: <span class="blank">&nbsp;</span>
+:::
 
 **What it is.** Zero is the amount you have when nothing is there. It does three jobs, and this card shows all three:
 
@@ -195,7 +227,17 @@ In symbols: (10 + 20) / 2 = 15, but if a missing third reading is counted as 0, 
 One more rule belongs to zero: you may not divide by it. Axiom 7 shows why, and what Java and Python do when you try.
 :::
 
+::: answer
+**(c).** The boxes are numbered 0, 1 and 2, so there is no box 3. Python stops with `string index out of range`, and Java with `Index 3 out of bounds for length 3`. The number of the last box is always one less than the number of boxes.
+
+In symbols: a word of n letters has boxes 0, 1, …, n − 1. For SKY, n = 3 and the last box is 2.
+:::
+
 @@axiom 4 multiply "Multiply" I-L0003 "Put together equal groups and count the lot."
+
+::: guess title="Guess first"
+You may only double a row or add two rows you already have. The seven-times table starts with 7 × 1 = 7. Which rows do you need to build 7 × 7? Write the multipliers you would add: <span class="blank">&nbsp;</span>
+:::
 
 **What it is.** Six groups of seven. Multiplying tells you how many you have when you put several equal groups together. In code one `*` does it, and this book counts that as **one step**.
 
@@ -285,7 +327,17 @@ The Rhind papyrus is an Egyptian scribe's workbook, copied around 1550 BC by a s
 **When the product does not fit the box.** The factors can look small while the product is huge. 100000 is only six digits, yet 100000 × 100000 needs eleven, and the Java `int` gave 1410065408. Axiom 10 explains why.
 :::
 
+::: answer
+**7 × 1, 7 × 2 and 7 × 4.** The program prints these three rows and adds them to get 49. The scribes of the Story box multiplied in just this way. Every whole number is a sum of 1, 2, 4, 8, … with each used at most once, and 7 = 1 + 2 + 4.
+
+In symbols: 7 × 7 = 7 × (1 + 2 + 4) = 7 + 14 + 28 = 49.
+:::
+
 @@axiom 5 distribute "Distributive law" I-L0019 "A product of a sum is the sum of the products."
+
+::: guess title="True or false?"
+Multiplication spreads over a sum: 6 × (3 + 4) = 6 × 3 + 6 × 4. Does division spread in the same way when each division keeps only the whole part? Test it on (1 + 1) ÷ 2 against 1 ÷ 2 + 1 ÷ 2. True or false: both ways give the same answer. Write T or F: <span class="blank">&nbsp;</span>
+:::
 
 **What it is.** To multiply a number by a sum, you may multiply it by each part and add the answers. The result is the same either way.
 
@@ -345,7 +397,18 @@ Around 300 BC Euclid's *Elements* states this law as a fact about rectangles: cu
 **Dividing is not spread out by the law.** Splitting a sum before dividing rounds each piece separately, and the lost remainders add up, as in the example above. The law holds for multiplying, not for whole-number division.
 :::
 
+::: answer
+**False.** (1 + 1) ÷ 2 is 2 ÷ 2 = 1. But 1 ÷ 2 + 1 ÷ 2 is 0 + 0 = 0, because each half is cut down to 0 before the two are added. The second program on this card prints 1 and then 0. The law holds for multiplying, not for whole-number division (Breaks box).
+:::
+
 @@axiom 6 regroup "Regroup and reorder" I-L0020 "Adding and multiplying do not care about order or brackets."
+
+::: guess title="Guess the output"
+Adding does not care about brackets, so `(0.1 + 0.2) + 0.3` and `0.1 + (0.2 + 0.3)` should print the same number. Do they?<br>
+(a) yes, both print 0.6<br>
+(b) no, the two numbers differ in their last digits<br>
+Write a or b: <span class="blank">&nbsp;</span>
+:::
 
 **What it is.** Two small laws that let you move numbers around.
 
@@ -421,7 +484,15 @@ print((0.1 + 0.2) + 0.3)                 # add the first two, then the third
 print(0.1 + (0.2 + 0.3))                 # add the last two, then the first
 ```
 
+::: answer
+**(b).** The first prints `0.6000000000000001` and the second prints `0.6`, in Java and in Python alike. Whole numbers obey the law exactly. A decimal such as 0.1 is stored with a tiny rounding error, and a different order of adding rounds in a different place. Axiom 11 explains those errors.
+:::
+
 @@axiom 7 divide "Divide with remainder" I-L0004 "Share into equal boxes: how many full boxes, and what is left over."
+
+::: guess title="Guess the output"
+In Python, what do `(-7) // 2` and `(-7) % 2` print? Then guess what Java prints for `-7 / 2` and `-7 % 2`. Write your four numbers: <span class="blank">&nbsp;</span>
+:::
 
 **What it is.** You have 17 dots, and each box holds 5. Fill the boxes. You get 3 full boxes and 2 dots left over. The number of full boxes is the *quotient* (here 3). What is left is the *remainder* (here 2). In code `/` gives the quotient and `%` gives the remainder, and each counts as **one step**.
 
@@ -547,4 +618,8 @@ In symbols: 48 = 2 × 18 + 12, then 18 = 1 × 12 + 6, then 12 = 2 × 6 + 0. The 
 
 ::: breaks
 **Three traps in one card.** Dividing by 0 stops the program (or gives Infinity or NaN for decimals). A negative amount gives a negative remainder in Java but not in Python. And the one whole-number division that overflows is the smallest Java `int` divided by −1: the true answer, 2147483648, does not fit, so Java quietly gives back −2147483648. Python gives 2147483648.
+:::
+
+::: answer
+**Python prints -4 and 1. Java prints -3 and -1.** Python rounds the quotient *down*, so the remainder is never negative. Java cuts the fraction off toward zero, so the remainder can be negative. Both keep the rule that quotient times 2 plus remainder gives back -7. The program under "Negative numbers: Java and Python disagree" prints them, and the line in symbols just above it shows the rule at work.
 :::

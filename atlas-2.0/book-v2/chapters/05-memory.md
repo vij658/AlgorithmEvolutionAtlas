@@ -1,9 +1,13 @@
-<!-- V1 · 2026-12-26 17:58 CST -->
+<!-- V2 · 2026-12-28 20:29 CST -->
 @@part memory "Memory" teal
 
 A variable holds one value. Most programs need many: a thousand temperatures, a list of names, the roads between towns. This part has two ideas. *Numbered boxes*: memory as one long row of boxes, where the number of a box is all you need to reach it. *References*: a box that holds not a quantity but the number of another box, so that one thing can point at another. Two short interludes then show how the everyday containers (lists, sets, maps, queues and stacks) are made from these two ideas, and how to tell whether two things are the *same* or only *look the same*.
 
 @@axiom 23 numbered "Numbered box" I-L0015 "Memory is a row of boxes numbered from zero, and box i can be reached in one step, whatever i is."
+
+::: guess title="Which box?"
+A table with 2 rows and 3 columns is stored as one long row of 6 boxes, numbered from 0: first the three boxes of row 0, then the three boxes of row 1. Rows and columns are counted from 0 as well. In which box of the long row does row 1, column 2 land? Write the box number: <span class="blank">&nbsp;</span>
+:::
 
 **What it is.** A variable (Axiom 19) is one box with a name. A computer's memory is a huge row of boxes, and the boxes have numbers instead of names: 0, 1, 2, 3, and so on. To use one you say its number. An *array* (Java) or a *list* (Python) is a stretch of such boxes, usually all holding the same kind of thing, that gets a single name for the whole stretch. The name says where the stretch starts, and the number says which box in it.
 
@@ -268,7 +272,21 @@ ok = ok and stopped and t[-1] == t[len(t) - 1]
 print("OK" if ok else "WRONG")
 ```
 
+::: answer
+**Box 5.** Row 0 fills boxes 0, 1 and 2, so row 1 starts at box 3. Column 2 is two boxes further on, and 3 + 2 = 5. The grid program on this card reads the same entry two ways: as row 1, column 2 of the table, and as box `1 * columns + 2` of the long row. Both give 6.
+
+In symbols: box = row × columns + column = 1 × 3 + 2 = 5. Each row is `columns` boxes long, so row r starts at box r × columns.
+:::
+
 @@axiom 24 reference "Reference" I-L0016 "A box can hold the number of another box, so one thing can point at another."
+
+::: guess title="Pick one"
+In Python, `a = [1, 2, 3]` makes a list, then `b = a` is written, and then `b[0] = 99`. What does `a[0]` hold now? (Java's rows behave the same way.)<br>
+(a) 1<br>
+(b) 99<br>
+(c) an error message<br>
+Write a, b or c: <span class="blank">&nbsp;</span>
+:::
 
 **What it is.** In Axiom 23 every box has a number. So a box can hold *a box number* instead of a quantity: "the thing you want is in box 7". Such a box is a *reference* (some languages say *pointer*). To *follow* it is to go to the box it names. The box that holds the reference and the box it points at are two different boxes, so references can make a chain: box 0 points at box 2, box 2 points at box 1, and so on until a reference that says "nothing more".
 
@@ -517,6 +535,12 @@ separate[0][1] = 5
 ok = ok and repeated[1][1] == 5 and separate[1][1] == 0
 print("OK" if ok else "WRONG")
 ```
+
+::: answer
+**(b), 99.** The line `b = a` copies the *reference*, the place of the list, and not the list. There is still one list, with two names for it, so a write through `b` shows through `a`. The first program on this card prints `a[0] = 99`. It then makes a real copy with `list(a)` (Java: `Arrays.copyOf`) and shows that a write into the copy leaves `a` alone: `a[1] = 2, c[1] = 55`. The last two lines ask "is it the same list?" and answer true for `a` and `b`, false for `a` and `c`.
+
+In symbols: after b = a, the names a and b hold the same place p. There is one list, at place p, whichever name is used to write into it.
+:::
 
 @@chapter containers "Interlude A: Meet the containers" teal
 

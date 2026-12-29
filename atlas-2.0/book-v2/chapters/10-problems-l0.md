@@ -1,4 +1,4 @@
-<!-- V14 · 2026-12-26 20:25 CST -->
+<!-- V15 · 2026-12-28 20:29 CST -->
 @@part problems0 "Problems that stand on the axioms alone" grey
 
 The first fourteen problems need nothing but the axioms. No Layer 1 block is used yet, and that is on purpose. The blocks of the next part are *names for patterns*, and the patterns turn up again and again in these very problems: a loop that adds up as it goes, a remainder that tests for divisibility, a division that peels the last digit off a number. You meet each pattern by doing it by hand. Only afterwards does it get a name.
@@ -35,6 +35,14 @@ The first fourteen problems need nothing but the axioms. No Layer 1 block is use
 **Names.** The Java functions carry the names the practice site uses. The Python ones carry the same names in Python's usual style, with small letters and underscores (`find_closest`, where Java says `findClosest`). To paste one of the book's functions into the site, put it inside `class Solution { }` in Java (the word `static` may stay), or inside `class Solution:` in Python with `self` added as the first value in the brackets. Problem 1 shows the site's own container once, in full.
 
 @@problem 1 2235 addtwo "Add Two Integers" "The axiom Add, wearing a function's coat." stands=ax:add,ax:fixedwidth,ax:call
+
+::: guess title="Spot the slip"
+A function is meant to add two numbers, but its body is only the line `a + b`, with no `return` in front of it. Python calls it with 12 and 5 and prints whatever comes back. What does it print?<br>
+(a) 17<br>
+(b) None<br>
+(c) an error message<br>
+Write a, b or c: <span class="blank">&nbsp;</span>
+:::
 
 **The task.** Two whole numbers come in, and their sum goes out. For 12 and 5 the answer is 17, and for −4 and 9 it is 5. Each of the two numbers lies between −100 and 100.
 
@@ -210,7 +218,19 @@ ok = ok and add_two(2147483647, 1) == 2147483648
 print("OK" if ok else "FAILED")
 ```
 
+::: answer
+**(b), None.** Python works out 12 + 5 inside the function and then lets the 17 go, because nothing hands it back to the caller. A function that never reaches a `return` gives back the special value `None`, which means "nothing here". The program on this card prints `None`. Java will not run such a function at all: it stops at the compile step with `error: not a statement`.
+:::
+
 @@problem 2 2469 temperature "Convert the Temperature" "Same heat, three rulers: stretch the step, then shift the zero." stands=ax:multiply,ax:add,ax:floatnum,ax:call
+
+::: guess title="A rise of ten"
+A kettle warms up by 10 degrees Celsius. By how many degrees does a Fahrenheit thermometer in the same kettle rise?<br>
+(a) 10<br>
+(b) 18<br>
+(c) 42<br>
+Write a, b or c: <span class="blank">&nbsp;</span>
+:::
 
 **The task.** A temperature comes in as a decimal number of degrees Celsius, between 0 and 1000. Two numbers go out, together in one row: the same temperature in kelvin, and in degrees Fahrenheit. The two rules are given. Kelvin is Celsius plus 273.15. Fahrenheit is Celsius times 1.80, plus 32. An answer that lies within 0.00001 of the true one is accepted. For 36.5 degrees Celsius the answer is 309.65 kelvin and 97.7 degrees Fahrenheit.
 
@@ -367,7 +387,17 @@ ok = ok and 37.0 * 1.80 + 32.00 != 98.6 and 9 / 5 == 1.8
 print("OK" if ok else "FAILED")
 ```
 
+::: answer
+**(b), 18.** A Fahrenheit degree is smaller than a Celsius degree: one Celsius step is 1.8 Fahrenheit steps. The 32 only moves the zero. A rise is a *difference*, so the shift cancels out and is not added to it, which rules out 42. The program on this card prints 0 degrees Celsius as 32.0 and 100 degrees as 212.0: a rise of 180 for 100 degrees, which is 1.8 for each.
+
+In symbols: F = 1.8 × C + 32, so a step from C to C + 10 moves F by 1.8 × 10 = 18.
+:::
+
 @@problem 3 2651 delayed "Calculate Delayed Arrival Time" "A clock that wraps: the remainder keeps the hour between 0 and 23." stands=ax:add,ax:divide,ax:call
+
+::: guess title="Guess first"
+A parcel is due at hour 15 on a clock numbered 0 to 23, and it comes 100 hours late. At what hour does it arrive? Write the hour: <span class="blank">&nbsp;</span>
+:::
 
 **The task.** A parcel is due at some hour of the day, and it comes some hours late. At what hour of the day does it arrive? The clock has 24 hours, numbered 0 to 23. Midnight is 0, and after 23 the day starts again. A parcel due at 15 that is 5 hours late arrives at 20. A parcel due at 15 that is 13 hours late arrives at 4, early next morning. Both numbers lie between 1 and 23.
 
@@ -564,7 +594,21 @@ ok = ok and (3 - 5) % 24 == 22
 print("OK" if ok else "FAILED")
 ```
 
+::: answer
+**19.** A day has 24 hours, and 100 hours is 4 whole days and 4 more hours. The whole days bring the clock back to the same hour, so only the 4 left over count: 15 + 4 = 19. The program on this card prints a row for this very case: the sum 115, which is 4 laps of the clock, and the hour 19.
+
+In symbols: (15 + 100) mod 24 = 115 mod 24 = 19, because 115 = 4 × 24 + 19.
+:::
+
 @@problem 4 3516 closest "Find Closest Person" "Compare two distances, not two positions." stands=ax:subtract,ax:compare,ax:branch,ax:call
+
+::: guess title="Spot the slip"
+To decide who is closer to z, a programmer compares the plain differences x − z and y − z and picks the smaller one. The absolute value is forgotten. Tried on all 1,000 inputs with x, y and z from 1 to 10, how often does this give the wrong answer?<br>
+(a) never<br>
+(b) about 1 time in 20<br>
+(c) nearly half the time<br>
+Write a, b or c: <span class="blank">&nbsp;</span>
+:::
 
 **The task.** Two people stand on a straight road, at whole-number positions x and y. A parcel lies at position z. Both set off towards it at the same speed. Who gets there first? Answer 1 if the person at x does, 2 if the person at y does, and 0 if they arrive together. For x = 8, y = 1 and z = 5 the answer is 1: person 1 has 3 steps to walk and person 2 has 4. All three positions lie between 1 and 100.
 
@@ -816,7 +860,21 @@ ok = ok and find_closest(8, 1, 5) == 1 and find_closest(1, 8, 5) == 2 and find_c
 print("OK" if ok else "FAILED")
 ```
 
+::: answer
+**(c), nearly half the time.** A negative difference always looks "smaller" than a positive one, even when its distance is bigger. For x = 8, y = 1 and z = 5, the differences are 3 and −4, so the slip picks the second person, although the first has the shorter walk, 3 steps against 4. The program on this card prints `slip(8, 1, 5) = 2, but the right answer is 1` and then `wrong for 470 of 1000 inputs`.
+
+In symbols: x − z = 3 and y − z = −4, but |x − z| = 3 is below |y − z| = 4. A distance needs the absolute value.
+:::
+
 @@problem 5 3024 triangle "Type of Triangle" "Can the sticks close up? Then, how many sides are equal?" stands=ax:compare,ax:transitive,ax:branch,ax:boolean
+
+::: guess title="Which question first?"
+Building a triangle from three sticks needs two answers: can the sticks close up at all, and how many sides are equal? A programmer asks only the second question and forgets the first. What does the program answer for the sticks 1, 1, 9?<br>
+(a) none, because they cannot close up<br>
+(b) isosceles<br>
+(c) scalene<br>
+Write a, b or c: <span class="blank">&nbsp;</span>
+:::
 
 **The task.** Three whole numbers give the lengths of three sticks, each between 1 and 100. Say what can be built from them. If the sticks cannot close up into a triangle at all, the answer is the word `none`. Otherwise it is `equilateral` when all three sticks are equally long, `isosceles` when exactly two are, and `scalene` when all three differ. The sticks 4, 4, 4 make an equilateral triangle. The sticks 4, 4, 7 make an isosceles one, and 3, 4, 5 a scalene one. The sticks 2, 3, 9 make none.
 
@@ -1054,7 +1112,21 @@ ok = ok and triangle_type([100, 100, 100]) == "equilateral"
 print("OK" if ok else "FAILED")
 ```
 
+::: answer
+**(b), isosceles.** Two of the sticks are equal, and without the closing test nothing stops the program from saying so. But 1 + 1 = 2 is less than 9, so the two short sticks can never reach each other round the long one: the right answer is `none`. The closing test has to come first. The program on this card has a slip of this kind, with the questions in the wrong order, and prints `isosceles` for 1, 1, 9 where `none` is right.
+
+In symbols: sticks a, b and c close up only if a + b > c, a + c > b and b + c > a. Here 1 + 1 > 9 is false.
+:::
+
 @@problem 6 412 fizzbuzz "Fizz Buzz" "Two yes-or-no questions on every number: build the answer piece by piece." stands=ax:divide,ax:repeat,ax:branch,ax:boolean,ch:containers
+
+::: guess title="Guess the output"
+A program builds each answer piece by piece. Every yes-or-no question adds its own word when the answer is yes: Fizz for a multiple of 3, Buzz for a multiple of 5 and, newly, Bazz for a multiple of 7. If no question says yes, the number itself is written. What does the program write for 105, which is 3 × 5 × 7?<br>
+(a) Bazz<br>
+(b) FizzBuzzBazz<br>
+(c) 105<br>
+Write a, b or c: <span class="blank">&nbsp;</span>
+:::
 
 **The task.** Write a list with one entry for each whole number from 1 up to n. The entry is the word `FizzBuzz` when the number is a multiple of both 3 and 5, the word `Fizz` when it is a multiple of 3 only, the word `Buzz` when it is a multiple of 5 only, and otherwise the number itself, written as text. For n = 5 the list reads 1, 2, Fizz, 4, Buzz. For n = 15 it ends with FizzBuzz. The number n is at most 10,000.
 
@@ -1400,7 +1472,17 @@ ok = ok and len(fizz_buzz(10000)) == 10000 and fizz_buzz(10000)[9999] == "Buzz"
 print("OK" if ok else "FAILED")
 ```
 
+::: answer
+**(b), FizzBuzzBazz.** Each question is asked on its own and adds its word, so a number that is a multiple of all three gets all three words, in the order of the questions. Adding the third question took one new line. The program on this card prints `105 -> FizzBuzzBazz`, and also `15 -> FizzBuzz`, `21 -> FizzBazz` and `106 -> 106`.
+
+In symbols: three yes-or-no questions have 2 × 2 × 2 = 8 possible answers, and the piece-by-piece program covers all eight with 3 tests, not 8.
+:::
+
 @@problem 7 2525 box "Categorize Box According to Criteria" "Two yes-or-no questions, four answers, and a product that outgrows its box." stands=ax:compare,ax:boolean,ax:branch,ax:fixedwidth,ax:multiply
+
+::: guess title="True or false?"
+In Java, the three sides of a box are `int` numbers, 2,000 each. The program works out `length * width * height` in an `int` and asks whether the volume is at least 1,000,000,000. True or false: the program says yes, the volume is big enough. Write T or F: <span class="blank">&nbsp;</span>
+:::
 
 **The task.** A box has a length, a width and a height, which are whole numbers up to 100,000, and a mass up to 1,000. The box is *bulky* if any one of its three sides is at least 10,000 long, or if its volume (length × width × height) is at least 1,000,000,000. The box is *heavy* if its mass is at least 100. Answer `Both`, `Bulky`, `Heavy` or `Neither`. A box of 200 × 300 × 400 with mass 150 is `Heavy`: its volume is 24,000,000 and no side reaches 10,000, so it is not bulky, but 150 is at least 100. A box of 2,000 × 2,000 × 2,000 with mass 50 is `Bulky`: its volume is 8,000,000,000.
 
@@ -1616,7 +1698,21 @@ ok = ok and 2000 * 2000 * 2000 == 8000000000
 print("OK" if ok else "FAILED")
 ```
 
+::: answer
+**False.** The true volume is 8,000,000,000, but an `int` holds at most 2,147,483,647, so the product wraps round to a negative number (Axiom 10). The Java program on this card prints `-589934592` for it, and a negative number is not at least a billion, so the slip answers `false` where `true` is right. Python's whole numbers never wrap and give `True`. The card's fix widens the first number to a `long` before multiplying, and then Java prints 8000000000 as well.
+
+In symbols: 2000 × 2000 × 2000 = 8,000,000,000, and 8,000,000,000 − 2 × 2<sup>32</sup> = 8,000,000,000 − 8,589,934,592 = −589,934,592.
+:::
+
 @@problem 8 3492 containers "Maximum Containers on a Ship" "How many whole ones fit, and the tighter of two limits wins." stands=ax:divide,ax:multiply,ax:compare,ax:call
+
+::: guess title="Round up or down?"
+The weight limit is 25 and every container weighs 10, so the weight allows 2.5 containers. Only whole containers can be loaded. Which way should 2.5 be rounded, and what happens if it is rounded the other way?<br>
+(a) down to 2: safe. Up to 3 would weigh 30, over the limit<br>
+(b) up to 3: safe. Down to 2 would waste space<br>
+(c) either way, the ship stays within the limit<br>
+Write a, b or c: <span class="blank">&nbsp;</span>
+:::
 
 **The task.** The deck of a ship is a square grid of n × n spaces, and each space holds one container. Every container has the same weight w. The ship may carry no more than `maxWeight` in all. How many containers can it load? With n = 3 (nine spaces), w = 4 and maxWeight = 20 the answer is 5: the weight allows 20 ÷ 4 = 5 containers, and there are nine spaces. With n = 2, w = 1 and maxWeight = 100 the answer is 4, because there are only four spaces. The numbers lie in these ranges: n up to 1,000, w up to 100, and maxWeight up to 1,000,000,000.
 
@@ -1793,7 +1889,21 @@ ok = ok and max_containers(1000, 100, 99) == 0
 print("OK" if ok else "FAILED")
 ```
 
+::: answer
+**(a).** Whole containers that fit means rounding *down*. Three containers would weigh 30, more than the limit of 25. The program on this card prints `3 containers, weight 30` for the round-up slip and `2 containers, weight 20` for the right way, with a reminder that the ship may carry at most 25.
+
+In symbols: 25 ÷ 10 = 2 remainder 5, so 2 × 10 = 20 ≤ 25 < 30 = 3 × 10.
+:::
+
 @@problem 9 2806 balance "Account Balance After Rounded Purchase" "Round to the nearest ten: add half a ten, then chop." stands=ax:add,ax:subtract,ax:multiply,ax:divide
+
+::: guess title="Does round agree?"
+To round a price to the nearest ten, with halves going up, there is the recipe "add 5, then chop to a ten". Python's built-in `round(price / 10) * 10` looks like the same job. Try both on every price from 0 to 100. On how many of those 101 prices do they disagree?<br>
+(a) none<br>
+(b) 5<br>
+(c) about half of them<br>
+Write a, b or c: <span class="blank">&nbsp;</span>
+:::
 
 **The task.** An account holds 100 coins. A shop sells something for p coins, where p is a whole number from 0 to 100. The shop's till only takes whole tens, so the price is first rounded to the *nearest* multiple of 10, and a price exactly halfway between two tens is rounded *up*. The customer pays the rounded price. How many coins are left? A price of 9 is rounded to 10, so 90 are left. A price of 15 is halfway between 10 and 20, so it goes up to 20 and 80 are left. A price of 24 goes down to 20, so 80 are left. A price of 25 goes up to 30, so 70 are left. A price of 0 leaves all 100.
 
@@ -1962,7 +2072,21 @@ ok = ok and account_balance_after_purchase(0) == 100 and account_balance_after_p
 print("OK" if ok else "FAILED")
 ```
 
+::: answer
+**(b), 5.** They agree except at exact halves. Python's `round` sends a halfway number to the nearest *even* whole number, so it rounds 5 down to 0 and 25 down to 20, while the recipe rounds them up to 10 and 30. The program on this card prints `prices where the two differ: [5, 25, 45, 65, 85]`. This is the half-to-even rule from Axiom 11.
+
+In symbols: price ÷ 10 = 0.5, 2.5, 4.5, 6.5 and 8.5 are exactly halfway, and `round` sends each to an even whole number: 0, 2, 4, 6 and 8, which are the tens 0, 20, 40, 60 and 80.
+:::
+
 @@problem 10 326 powerthree "Power of Three" "Peel off one factor of three at a time and see what is left." stands=ax:divide,ax:positional,ax:repeat,ax:stop,ax:floatnum
+
+::: guess title="Spot the slip"
+A programmer tests for powers of three with logarithms: k = log(n) ÷ log(3), and then asks whether k is a whole number. Try it on the 20 powers of three, from 3<sup>0</sup> up to 3<sup>19</sup>. How many of them does the test wrongly turn down?<br>
+(a) none<br>
+(b) 5<br>
+(c) all but one<br>
+Write a, b or c: <span class="blank">&nbsp;</span>
+:::
 
 **The task.** A power of three is what you get by multiplying 3 by itself some number of times: 3 × 3 × 3 = 27. The list begins 1, 3, 9, 27, 81, 243, and so on. The number 1 is on the list, because it is 3 used no times at all. Given a whole number n, answer yes if n is on the list and no if it is not. The number 27 gives yes. 45 gives no. 1 gives yes. 0 gives no, and so does −3. The number n can be any `int`: positive, zero or negative.
 
@@ -2208,7 +2332,17 @@ ok = ok and not is_power_of_three(0) and not is_power_of_three(-3)
 print("OK" if ok else "FAILED")
 ```
 
+::: answer
+**(b), 5.** A logarithm is worked out as a decimal, and decimals are only close (Axiom 11). For 243 the division gives 4.999999999999999 and not 5, so 243 is turned down although it is 3<sup>5</sup>. The program on this card prints `powers of three the log test rejects: 5 of 20`. The remainder walk of the card never leaves whole numbers, so it cannot be fooled in this way.
+
+In symbols: 3<sup>5</sup> = 243, so log 243 ÷ log 3 should be exactly 5, but the machine gets 4.999999999999999.
+:::
+
 @@problem 11 172 zeros "Factorial Trailing Zeroes" "Do not build the giant number: count the fives that make its zeros." stands=ax:multiply,ax:regroup,ax:divide,ax:repeat,ax:fixedwidth
+
+::: guess title="Zeros of 100!"
+A zero at the end of a number comes from a factor of 10, and a 10 is 2 × 5. How many zeros does 100! = 1 × 2 × 3 × … × 100 end with? Write your guess: <span class="blank">&nbsp;</span>
+:::
 
 **The task.** The factorial of n, written n!, is the product 1 × 2 × 3 × … × n. For example 5! = 120, which ends in one zero, and 10! = 3,628,800, which ends in two. Given n, say how many zeros sit at the very end of n! when it is written out in ordinary digits. Do not build n! itself: n goes up to 10,000, and 10,000! has 35,660 digits (I had Python build it and count). For n = 25 the answer is 6, because 25! = 15,511,210,043,330,985,984,000,000. For n = 4 the answer is 0, because 4! = 24.
 
@@ -2464,7 +2598,17 @@ ok = ok and trailing_zeroes(4) == 0 and trailing_zeroes(5) == 1 and trailing_zer
 print("OK" if ok else "FAILED")
 ```
 
+::: answer
+**24.** Fives are rarer than twos, so count the fives. Of the numbers up to 100, 20 are multiples of 5, one five each. But 25, 50, 75 and 100 are multiples of 25, which hold a second five, and that adds 4: 20 + 4 = 24. The table on this card shows these two rounds, 20 and then 4, for n = 100, and 24 zeros. A guess of 20 forgets the second fives.
+
+In symbols: 100 ÷ 5 = 20, then 20 ÷ 5 = 4, then 4 ÷ 5 = 0 and the loop stops. The zeros are 20 + 4 = 24.
+:::
+
 @@problem 12 171 columnnumber "Excel Sheet Column Number" "A number written in letters: read left to right, times 26 at each step." stands=ax:positional,ax:multiply,ax:add,ax:charcode,ax:repeat
+
+::: guess title="Guess first"
+Column names run A to Z (the numbers 1 to 26), then AA (27), AB (28), and so on. What is the number of ZZ, the last name with two letters? Write your guess: <span class="blank">&nbsp;</span>
+:::
 
 **The task.** Spreadsheet columns are named with letters: A, B, …, Z, and then AA, AB, …, AZ, BA, …, ZZ, and then AAA and on. Given a column's name, say its number, counting A as 1. The name is made of capital letters only and has from one to seven of them. A is 1. Z is 26. AA is 27. AB is 28. ZY is 701.
 
@@ -2669,7 +2813,17 @@ ok = ok and title_to_number("FXSHRXW") == 2147483647
 print("OK" if ok else "FAILED")
 ```
 
+::: answer
+**702.** There are 26 names with one letter and 26 × 26 = 676 names with two letters, so the last two-letter name, ZZ, is number 26 + 676 = 702. There is no letter for zero, so the answer is not the 676 that a plain count in base 26 would suggest. The program on this card reads names from the left and prints a row for ZZ that runs from 0 to 26 and on to 702.
+
+In symbols: ZZ = 26 × 26 + 26 = 702. The first Z gives 26. The second makes room with 26 × 26 and adds 26 more.
+:::
+
 @@problem 13 1837 digitsum "Sum of Digits in Base K" "Peel the digits off the right end, one remainder at a time." stands=ax:positional,ax:divide,ax:repeat,ax:add
+
+::: guess title="Guess first"
+The number 100 is written in base 2, which is binary. Add up its binary digits. What total do you get? Write your guess: <span class="blank">&nbsp;</span>
+:::
 
 **The task.** Write a whole number n in base k, and then add up its digits, reading each digit as an ordinary number. For k = 10 that is the usual way of writing, and for k = 2 it is binary. In base 6 the number 34 is written 54, because it is five sixes and four ones (5 × 6 + 4 = 34), and 5 + 4 = 9. The number 10 in base 10 is written 10, and 1 + 0 = 1. Here n is from 1 to 100 and k is from 2 to 10.
 
@@ -2893,7 +3047,21 @@ ok = ok and sum_base(99, 10) == 18 and sum_base(64, 8) == 1 and sum_base(100, 3)
 print("OK" if ok else "FAILED")
 ```
 
+::: answer
+**3.** 100 = 64 + 32 + 4, which is 1100100 in binary: three 1s and four 0s. The zeros add nothing, so the digit sum in base 2 simply counts the 1s. The program on this card peels the digits off from the right, one remainder at a time, and prints a row for each: the digits 0, 0, 1, 0, 0, 1, 1 and the running sum 3.
+
+In symbols: 100 = 1 × 2<sup>6</sup> + 1 × 2<sup>5</sup> + 0 × 2<sup>4</sup> + 0 × 2<sup>3</sup> + 1 × 2<sup>2</sup> + 0 × 2<sup>1</sup> + 0 × 2<sup>0</sup>, and 1 + 1 + 1 = 3.
+:::
+
 @@problem 14 476 complement "Number Complement" "Flip the bits of the number, but only the bits that belong to it." stands=ax:basetwo,ax:bitwise,ax:fixedwidth,ax:repeat
+
+::: guess title="Flip the bits"
+The number 8 is 1000 in binary. Flip each of its four bits, turning 0 into 1 and 1 into 0. Zeros in front of the number are not flipped. What number do you get?<br>
+(a) 0<br>
+(b) 7<br>
+(c) 15<br>
+Write a, b or c: <span class="blank">&nbsp;</span>
+:::
 
 **The task.** Write a positive whole number in binary and flip every bit: each 0 becomes 1 and each 1 becomes 0. The result is the number's *complement*. Only the bits that the number really uses are flipped. The zeros in front of the number are not part of it. The number 5 is 101 in binary, and flipped it is 010, which is 2. The number 10 is 1010, flipped it is 0101, which is 5. The number 7 is 111, flipped it is 000, which is 0. The number 1 gives 0. The input is from 1 up to 2,147,483,647.
 
@@ -3099,3 +3267,9 @@ ok = ok and find_complement(7) == 0 and find_complement(2147483647) == 0
 ok = ok and ~5 == -6 and (~5 & 7) == 2
 print("OK" if ok else "FAILED")
 ```
+
+::: answer
+**(b), 7.** Flipping 1000 gives 0111, which is 7. The number to XOR with 8 is a mask of four 1s, 1111 = 15, because XOR with a 1 flips a bit (Axiom 17). The table on this card has a row for 8: its binary form 1000, the mask 1111, the flipped bits 111 and the answer 7.
+
+In symbols: 8 XOR 15 = 1000 XOR 1111 = 0111 = 7.
+:::

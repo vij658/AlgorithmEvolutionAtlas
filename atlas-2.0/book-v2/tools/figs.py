@@ -1,4 +1,4 @@
-# V23 · 2026-12-27 23:28 CST
+# V24 · 2026-12-28 20:05 CST
 """Figures for the book, drawn as SVG by small functions. One call: make(name, args) -> (svg text, alt text).
 
 Drawn for a black-and-white e-ink screen: strong outlines, pale fills, words next to every colour.
@@ -8,8 +8,8 @@ import html
 import math
 import re
 
-INK, SOFT, PALE, PALE2 = '#1b1b1b', '#777', '#fff0bf', '#cfe0ff'
-GOLD, SKY, MINT, ROSE, PEACH, LILAC = '#ffe08a', '#bcd6ff', '#c4e8c4', '#f7c4d6', '#ffc7a8', '#d4c6f4'
+INK, SOFT, PALE, PALE2 = '#1b1b1b', '#666', '#f6cf5d', '#86b8f4'
+GOLD, SKY, MINT, ROSE, PEACH, LILAC = '#f2b934', '#7fb0ee', '#79cf86', '#ee8fb1', '#f4986a', '#b29cec'
 
 
 def esc(s):
@@ -157,7 +157,7 @@ def area(rows, cols, *bands):
         raise ValueError('bands must add up to rows')
     s, ox, oy = 26, 56, 40
     W, H = ox + cols * s + 170, oy + rows * s + 24
-    shades = ['#ffe9a6', '#cfe2ff', '#cdecce', '#fbd3e1']
+    shades = ['#f7cd55', '#86b8f4', '#86d894', '#f09ab9']
     body, y = '', oy
     for bi, b in enumerate(bands):
         for r in range(b):
@@ -667,7 +667,7 @@ def growth():
     Y = lambda v: bottom - min(v, top_y) / top_y * h                      # noqa: E731
     body = L(left, bottom, left + w + 3, bottom, sw=2) + L(left, bottom, left, bottom - h - 10, sw=2)
     for v in (0, 20, 40, 60):
-        body += L(left - 5, Y(v), left, Y(v)) + L(left, Y(v), left + w, Y(v), stroke='#ddd', sw=1)
+        body += L(left - 5, Y(v), left, Y(v)) + L(left, Y(v), left + w, Y(v), stroke='#bbb', sw=1)
         body += T(left - 10, Y(v) + 5, str(v), 13, anchor='end')
     for n in range(1, 11):
         body += L(X(n), bottom, X(n), bottom + 5) + T(X(n), bottom + 21, str(n), 13)
@@ -722,13 +722,13 @@ def _axes(x0, y0, u, xlo, xhi, ylo, yhi, grid=True):
     body = ''
     for i in range(xlo, xhi + 1):
         if grid:
-            body += L(x0 + i * u, y0 - yhi * u, x0 + i * u, y0 - ylo * u, stroke='#e3e3e3', sw=1)
+            body += L(x0 + i * u, y0 - yhi * u, x0 + i * u, y0 - ylo * u, stroke='#c2c2c2', sw=1)
         body += L(x0 + i * u, y0 - 4, x0 + i * u, y0 + 4)
         if i:
             body += T(x0 + i * u, y0 + 20, str(i).replace('-', '\u2212'), 12, fill='#444')
     for j in range(ylo, yhi + 1):
         if grid:
-            body += L(x0 + xlo * u, y0 - j * u, x0 + xhi * u, y0 - j * u, stroke='#e3e3e3', sw=1)
+            body += L(x0 + xlo * u, y0 - j * u, x0 + xhi * u, y0 - j * u, stroke='#c2c2c2', sw=1)
         body += L(x0 - 4, y0 - j * u, x0 + 4, y0 - j * u)
         if j:
             body += T(x0 - 9, y0 - j * u + 4, str(j).replace('-', '\u2212'), 12, anchor='end', fill='#444')
@@ -889,7 +889,7 @@ def scan(n='8', stop='5', mode='sq'):
         elif k == stop:
             body += R(x, 30, tw, 52, fill=MINT, sw=3.2, rx=6)
         else:
-            body += R(x, 30, tw, 52, fill='#ececec', stroke=SOFT, sw=1.4, rx=6, extra='stroke-dasharray="5 4"')
+            body += R(x, 30, tw, 52, fill='#d2d2d2', stroke=SOFT, sw=1.4, rx=6, extra='stroke-dasharray="5 4"')
         body += T(x + tw / 2, 63, str(k), 20, weight='bold', fill=INK if k <= stop else SOFT)
         if mode == 'sq':
             body += T(x + tw / 2, 104, f'{k * k}', 15, fill=INK if k <= stop else SOFT, weight='bold' if k == stop else 'normal')
@@ -1655,7 +1655,7 @@ def gapbar(lo1='-0.74', hi1='4.74', lo2='0.63', hi2='3.37', gap='2.0'):
     minus = lambda t: t.replace('-', '\u2212')                            # noqa: E731
     body = ''
     for v in range(-2, 7):
-        body += L(X(v), 54, X(v), 214, stroke='#e3e3e3', sw=1) + T(X(v), 234, minus(str(v)), 13, fill='#444')
+        body += L(X(v), 54, X(v), 214, stroke='#c2c2c2', sw=1) + T(X(v), 234, minus(str(v)), 13, fill='#444')
     body += L(X(0), 46, X(0), 218, sw=2.6, dash='6 4') + T(X(0), 30, 'no difference', 14, weight='bold')
     rows = ((lo1, hi1, ROSE, '1,000 each: reaches below 0, cannot tell yet'),
             (lo2, hi2, MINT, '4,000 each: wholly above 0, B is better'))
@@ -1944,7 +1944,7 @@ def silence():
     for i, (name, done) in enumerate(rows):
         y = 56 + i * 58
         body += T(14, y + 5, name, 14, anchor='start', weight='bold') + T(14, y + 22, f'work {done}', 13, anchor='start', fill='#333')
-        body += R(sx, y - 18, 34, 36, fill=PALE, rx=6, sw=2) + R(rx_, y - 18, 34, 36, fill=PALE2 if i != 1 else '#ddd', rx=6, sw=2,
+        body += R(sx, y - 18, 34, 36, fill=PALE, rx=6, sw=2) + R(rx_, y - 18, 34, 36, fill=PALE2 if i != 1 else '#c4c4c4', rx=6, sw=2,
                                                                    extra='stroke-dasharray="5 3"' if i == 1 else '')
         out_end = (sx + rx_) / 2 if i == 0 else rx_ - 2
         body += A(sx + 36, y - 7, out_end, y - 7, sw=2)
@@ -1985,6 +1985,61 @@ def replicas():
         'same order, same state'
 
 
+def quorum(n='5', w='3', r='3'):
+    """n copies in a row. A write reached w of them, a read asks r of them. Pushed as far apart as they can go, the two groups still share w + r - n copies."""
+    n, w, r = int(n), int(w), int(r)
+    least = max(0, w + r - n)
+    bw = min(64, int((440 - 8 * (n - 1)) / n))
+    x0, W = 176, 660
+    rows = [('write', f'reached {w} of {n}', 34, lambda i: i < w, PALE),
+            ('read', f'asks {r} of {n}', 106, lambda i: i >= n - r, PALE2),
+            ('in both', f'at least {least}', 178, lambda i: i < w and i >= n - r, MINT)]
+    body = ''
+    for name, sub, y, member, fill in rows:
+        body += T(24, y + 20, name, 15.5, anchor='start', weight='bold') + T(24, y + 38, sub, 13, anchor='start', fill='#333')
+        for i in range(n):
+            on = member(i)
+            body += R(x0 + i * (bw + 8), y, bw, 52, fill=fill if on else '#fff', rx=8, sw=2.6 if on else 1.4,
+                      stroke=INK if on else SOFT, extra='' if on else 'stroke-dasharray="4 3"')
+            body += T(x0 + i * (bw + 8) + bw / 2, y + 31, ('✓ ' if name == 'in both' and on else '') + str(i + 1), 15,
+                      weight='bold' if on else 'normal', fill=INK if on else SOFT)
+    v = w + r - n
+    vs = str(v) if v >= 0 else f'−{-v}'
+    sums = f'{w} + {r} − {n} = {vs}' + ('' if v > 0 else ', so nothing forces a shared copy')
+    body += T(W / 2, 258, f'least overlap: {sums}', 15, weight='bold')
+    body += T(W / 2, 280, 'the two groups are drawn as far apart as they can go', 13, fill='#333')
+    return svg(W, 292, body, f'{n} copies in a row; a write reached {w} of them and a read asks {r} of them; however they are placed the two groups share at least {least} copies'), \
+        f'a write of {w} and a read of {r} among {n} copies'
+
+
+def partition():
+    """Five copies cut into a side of three and a side of two. Each side is asked for a withdrawal of 80 and approves it."""
+    W, H = 660, 292
+    body = ''
+    sides = [('side A · 3 copies', 24, 3, PALE, 1), ('side B · 2 copies', 384, 2, PALE2, 4)]
+    gw = 252
+    for title, gx, n, fill, first in sides:
+        cx = gx + gw / 2
+        body += T(cx, 20, 'request: withdraw 80', 14.5, weight='bold')
+        body += A(cx, 28, cx, 60, sw=2)
+        body += R(gx, 66, gw, 112, fill='#fff', rx=10, sw=2, stroke=SOFT, extra='stroke-dasharray="5 4"')
+        body += T(cx, 84, title, 14.5, weight='bold')
+        step = 76 if n == 3 else 100
+        x0 = gx + (gw - (n * 64 + (n - 1) * (step - 64))) / 2
+        for i in range(n):
+            body += R(x0 + i * step, 98, 64, 36, fill=fill, rx=8, sw=2)
+            body += T(x0 + i * step + 32, 121, f'copy {first + i}', 13.5, weight='bold')
+        body += T(cx, 158, 'sees 100 on its own copy', 13.5, fill='#333')
+        body += T(cx, 204, 'approves: 100 − 80 = 20', 14.5, weight='bold')
+    body += L(330, 70, 330, 178, stroke=INK, sw=2.4, dash='7 6')
+    body += T(330, 124, '✕', 26, weight='bold')
+    body += T(330, 196, 'link down', 13.5, fill='#333')
+    body += T(W / 2, 250, 'after the repair, both withdrawals count: 100 − 80 − 80 = −60', 15.5, weight='bold')
+    body += T(W / 2, 274, 'neither side could know what the other one had done', 13, fill='#333')
+    return svg(W, H, body, 'five copies of an account holding 100 are cut into a side of three and a side of two; each side is asked to withdraw 80, sees 100 and approves; after the repair the balance is minus 60'), \
+        'a split lets both sides approve 80 from 100'
+
+
 REG = {'groups': groups, 'bits': bits, 'numberline': numberline, 'boxrow': boxrow, 'area': area, 'divide': divide, 'places': places, 'pow2': pow2, 'wheel': wheel, 'squares': squares, 'sticks': sticks, 'cycle3': cycle3, 'branch': branch, 'boundary': boundary, 'relu3': relu3,
        'circuits': circuits, 'gates': gates, 'halfadder': halfadder, 'bitop': bitop, 'shift': shift,
        'growth': growth, 'venn': venn, 'vec': vec, 'rotate': rotate, 'graph': graph, 'fitline': fitline,
@@ -1994,7 +2049,7 @@ REG = {'groups': groups, 'bits': bits, 'numberline': numberline, 'boxrow': boxro
 
 REG.update({'triangle': triangle, 'ruler': ruler, 'inbox': inbox, 'qcurve': qcurve,
             'series': series, 'parallel': parallel, 'fanout': fanout, 'amdahl': amdahl,
-            'skew': skew, 'silence': silence, 'replicas': replicas})
+            'skew': skew, 'silence': silence, 'replicas': replicas, 'quorum': quorum, 'partition': partition})
 
 
 def make(name, args):

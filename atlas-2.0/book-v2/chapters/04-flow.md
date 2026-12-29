@@ -1,9 +1,17 @@
-<!-- V2 · 2026-12-26 20:58 CST -->
+<!-- V3 · 2026-12-28 20:29 CST -->
 @@part flow "Flow" pink
 
 So far every idea has been a single step: add, compare, branch. A program is made of many steps, and four ideas turn single steps into a program. A **variable** is a place to keep a value from one step to the next. **Repeat** does a step again and again. **Stop early** leaves the moment the answer is known. And a **call** gives a group of steps a name, so that the group can be used again without being written again. A variable and a repeat give you a running total. Add a stop and you can search. Add a call and you can build on your own work.
 
 @@axiom 19 variable "Variable" I-L0014 "A named box that holds one value, which can be read or overwritten."
+
+::: guess title="Where did the 5 go?"
+Two boxes hold a = 5 and b = 9. A programmer wants to swap them and writes two lines: `a = b` and then `b = a`. Where does the 5 end up?<br>
+(a) in b, so the two boxes are swapped<br>
+(b) nowhere: it is lost, and both boxes hold 9<br>
+(c) in both boxes<br>
+Write a, b or c: <span class="blank">&nbsp;</span>
+:::
 
 **What it is.** A *variable* is a name for a box. The box holds one value at a time. You can *read* it, which looks at the value and leaves it alone. You can *write* it, which puts a new value in and throws the old one away. Anything a program remembers from one step to the next (a running total, the best answer so far, a counter) it remembers in a variable.
 
@@ -187,7 +195,21 @@ for a0 in range(-30, 31):
 print("OK" if ok else "WRONG")
 ```
 
+::: answer
+**(b).** The first line copies b's 9 into a, and the 5 that was in a is thrown away. The second line then copies a into b, but a already holds 9, so b gets a 9 back. The first program on this card prints `wrong: a = 9, b = 9`. It then fixes the swap with a spare box that parks the old 5 for a moment, and prints `right: a = 9, b = 5`.
+
+In symbols: writing a box replaces its old value. After a ← b the old a is gone, so b ← a can only copy 9.
+:::
+
 @@axiom 20 repeat "Repeat" I-L0011 "Do a step again and again while a condition holds: a loop, counted or conditional."
+
+::: guess title="Does it ever stop?"
+A loop starts with n = 10. Before every round it asks "is n different from 0?", and in every round it subtracts 3 from n. It stops when the answer to the question is no. Will it stop on its own?<br>
+(a) yes, when n reaches 0<br>
+(b) no, it runs for ever<br>
+(c) yes, after ten rounds<br>
+Write a, b or c: <span class="blank">&nbsp;</span>
+:::
 
 **What it is.** Computers are good at doing the same thing many times without getting bored. A *loop* is a step together with a rule for when to stop. There are two kinds. A *counted* loop runs a number of rounds that is known in advance: do this 5 times. A *conditional* loop keeps going while a question has the answer yes: halve the number while it is even.
 
@@ -424,7 +446,17 @@ ok = ok and evens == 30
 print("OK" if ok else "WRONG")
 ```
 
+::: answer
+**(b).** The values of n run 10, 7, 4, 1, −2, −5, … They jump over 0 without ever landing on it, so the question never gets the answer no. The loop on this card has a safety stop after six rounds. It prints `n = 7`, `4`, `1`, `-2`, `-5`, `-8` and then `after 6 rounds n is still not 0`. Asking `n > 0` instead would have stopped it.
+
+In symbols: n = 10 − 3k is 0 only if 3k = 10, and no whole number k does that, because 10 is not a multiple of 3.
+:::
+
 @@axiom 21 stop "Stop early" I-L0012 "Leave a loop or a function the moment the answer is known: break and return."
+
+::: guess title="Prime or not?"
+A prime is a number above 1 that only 1 and itself divide exactly. Is 91 a prime? Write yes or no, and if no, two numbers that multiply to 91: <span class="blank">&nbsp;</span>
+:::
 
 **What it is.** A loop that runs to its end costs its full length every time. But often the answer is known long before the end. To *stop early* is to leave the loop the moment you know. Look for the first whole number whose square is bigger than 20. The squares go 1, 4, 9, 16, 25. At 5 you know, and you never look at 6, 7, 8 or any later number.
 
@@ -742,7 +774,21 @@ ok = ok and not guarded
 print("OK" if ok else "WRONG")
 ```
 
+::: answer
+**No: 91 = 7 × 13.** It passes the quick tests for 2, 3 and 5, which is why it fools people. The prime test on this card tries d = 2, 3, 4, 5, 6 and then 7. At 7 it has its answer and leaves the loop at once, without looking at 8, 9 or anything further. It prints `91 = 7 x 13`. It never needs to try the second factor, 13, because the smaller factor of any split turns up first.
+
+In symbols: 91 = 7 × 13, and 7 × 7 = 49 ≤ 91, so the loop reaches d = 7 before its own limit d × d ≤ n runs out.
+:::
+
 @@axiom 22 call "Call" I-L0013 "Give a sequence of steps a name, then run it by name, passing values in and getting one back."
+
+::: guess title="Does a change?"
+A function `bump(x)` adds 10 to x and prints the result. A program makes a box a = 5, calls `bump(a)`, and afterwards prints a. What does it print?<br>
+(a) 15<br>
+(b) 5<br>
+(c) an error message<br>
+Write a, b or c: <span class="blank">&nbsp;</span>
+:::
 
 **What it is.** Some steps are worth using again and again. A *function* is a group of steps with a name. To run the group you *call* it: you write its name and hand it the values it should work on, called its *arguments*. When the function is done it *returns* one value to the place that called it. You have been calling functions all along: `Math.max`, `Integer.compare` and `print` were written by somebody else. Now you write your own.
 
@@ -1000,3 +1046,9 @@ ok = ok and smallest_divisor(1000003) == 1000003 and smallest_divisor(1000004) =
 ok = ok and forgets(4) is None
 print("OK" if ok else "WRONG")
 ```
+
+::: answer
+**(b), 5.** A call hands the function a *copy* of the 5, in a box of the function's own. The function adds 10 to its copy and the copy disappears when the function returns. The box a in the caller is never touched. The program on this card prints `inside bump: x = 15` and then `back in main: a = 5`.
+
+In symbols: x ← a gives x = 5 (a copy). Then x ← x + 10 gives x = 15. Meanwhile a is still 5.
+:::

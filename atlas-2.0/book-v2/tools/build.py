@@ -1,4 +1,4 @@
-# V19 · 2026-12-28 20:05 CST
+# V20 · 2026-12-28 22:19 CST
 """Atlas 2.0 book V2: Markdown chapters -> every Java and Python example is really run -> one PDF and one EPUB.
 
     python3 -I tools/build.py check              lint the sources (stamps, labels, links, words that must not appear)
@@ -57,6 +57,9 @@ CHIP = 'Atlas id'
 NEWCHIP = 'new in this edition'
 NEWNOTE = 'New in this edition: no problem in the old list was filed under it yet.'
 PROBLEMS_LABEL = 'Problems in this book'
+NUMPREFIX = {'block': 'B', 'shelf': 'M'}                   # the letter in front of a card number in its round badge
+STANDS = {'problem': 'Stands on', 'block': 'Built from'}   # the word before the list of cards a card stands on
+BUILTINTO = 'Built into'                                   # the word before the list of blocks that use an axiom
 USE_REGISTRY = True
 COVER = (('The Axioms', 'and Layer 1'), 'read merrily · Java and Python')
 BASE = 'Atlas-2.0_Axioms-and-Layer-1'
@@ -704,7 +707,7 @@ def used_by_html(card, ctx):
     blocks = [u for u in users if u.kind == 'block']
     probs = [u for u in users if u.kind == 'problem']
     if blocks:
-        bits.append('Built into: ' + '; '.join(xref(ctx, f'bl:{u.key}') for u in blocks))
+        bits.append(BUILTINTO + ': ' + '; '.join(xref(ctx, f'bl:{u.key}') for u in blocks))
     if probs:
         bits.append(PROBLEMS_LABEL + ': ' + '; '.join(xref(ctx, f'pr:{u.key}') for u in probs))
     if card.old and card.old in ctx.counts:
@@ -718,7 +721,7 @@ def stands_html(card, ctx):
     keys = card.stands or card.needs
     if not keys:
         return ''
-    word = 'Stands on' if card.kind == 'problem' else 'Built from'
+    word = STANDS.get(card.kind, 'Built from')
     return f'<div class="stands"><b>{word}:</b> ' + '; '.join(xref(ctx, k) for k in keys) + '</div>'
 
 
@@ -744,9 +747,7 @@ def render_card(card, ctx, group_names):
     if card.kind == 'shelf':
         kick = KICK['shelf']
     wide = ' wide' if card.kind != 'axiom' or len(str(card.num)) > 2 else ''
-    num = esc(str(card.num)) if card.kind != 'block' else 'B' + esc(str(card.num))
-    if card.kind == 'shelf':
-        num = 'M' + esc(str(card.num))
+    num = esc(NUMPREFIX.get(card.kind, '') + str(card.num))
     if card.kind in ('block', 'problem', 'shelf'):
         wide = ' wide'
     return (f'<section class="card {card.kind} c-{card.color}" id="{card.anchor}">'
@@ -1151,7 +1152,7 @@ def back_matter(cards, exs, stamp):
 def configure(book_dir):
     """Point the engine at another book. Its folder holds chapters/, lib/, sources.csv, README.md and book.json."""
     global BOOK, WORK, OUT, TITLE, SUB, SHORT, KINDS, KICK, PLURAL, CHIP, NEWCHIP, NEWNOTE, PROBLEMS_LABEL
-    global USE_REGISTRY, COVER, BASE, HIDDEN_NOTE
+    global USE_REGISTRY, COVER, BASE, HIDDEN_NOTE, NUMPREFIX, STANDS, BUILTINTO
     BOOK = book_dir
     cfg = json.loads((book_dir / 'book.json').read_text(encoding='utf-8'))
     TITLE, SUB, SHORT = cfg['title'], cfg['sub'], cfg['short']
@@ -1163,6 +1164,9 @@ def configure(book_dir):
     NEWCHIP = cfg.get('new_chip', '')
     NEWNOTE = cfg.get('new_note', '')
     PROBLEMS_LABEL = cfg.get('problems_label', PROBLEMS_LABEL)
+    NUMPREFIX = {**NUMPREFIX, **cfg.get('numprefix', {})}
+    STANDS = {**STANDS, **cfg.get('stands', {})}
+    BUILTINTO = cfg.get('builtinto', BUILTINTO)
     USE_REGISTRY = bool(cfg.get('registry', False))
     COVER = (tuple(cfg['cover']['lines']), cfg['cover']['tag'])
     BASE = cfg.get('base', BASE)

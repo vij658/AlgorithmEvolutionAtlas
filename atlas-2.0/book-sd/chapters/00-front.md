@@ -1,4 +1,4 @@
-<!-- V6 · 2026-12-28 21:48 CST -->
+<!-- V7 · 2026-12-28 22:19 CST -->
 @@chapter how "How to read this book" yellow
 
 This book teaches how big software systems behave: how fast they answer, how much load they take, how they fail, and why adding a machine does not always help. It teaches this through **laws**. A law is a short statement that stays true whatever the system is. Each one is small enough to work out in your head, and each one is checked by a program that really runs, in **Java** and in **Python**, one under the other.
@@ -112,10 +112,10 @@ Java is strict. Every box has a **type** written in front of it (`double` is a n
 
 ## How a law is built
 
-Every law has the same shape. Its name and one line come first. A **guess** follows at once. Then comes **What it is**, in words, followed by the same thing **In symbols**, and a picture where a picture helps. Then a program with its real output, a few boxes (logic, a small dated fact, a story with its source, and when the law breaks), one **Keep** box, and last the **answer** to the guess.
+Every law has the same shape. Its name and one line come first. A **guess** follows at once. Then comes **What it is**, in words, followed by the same thing **In symbols**, and a picture where a picture helps. Then a program with its real output, a few boxes (logic, a small dated fact, a story with its source, and when the law breaks), one **Keep** box, and last the **answer** to the guess. A rung of the ladder in Part 3 has the same shape, and its *later* box names the trouble that the next rung exists to fix.
 
 ## What this sample holds
 
 This is a sample of the book, made so that you can judge the style before the rest is written. It holds all eight laws of Part 1, which are about numbers: how often times how long is how many; distance costs time; how many things are inside a system; why a queue explodes near full load; why parts in a row multiply their uptime; why copies side by side multiply their downtime; why a request that waits for many calls is as slow as the slowest; and why the part that cannot be split caps the speed-up.
 
-It also holds all eight laws of Part 2, which is about machines that can only send each other messages, and about the data that is spread over them: failure is normal at scale; silence is ambiguous; there is no shared clock; copies that apply the same commands in the same order end in the same state; any two majorities of a group share a machine; a partition forces a choice between answering and agreeing; a request that may arrive twice must be safe to run twice; and a good hash spreads many keys evenly but cannot spread one popular key. The last page lists the plan for the whole book. It is a plan, and you may change it.
+It also holds all eight laws of Part 2, which is about machines that can only send each other messages, and about the data that is spread over them: failure is normal at scale; silence is ambiguous; there is no shared clock; copies that apply the same commands in the same order end in the same state; any two majorities of a group share a machine; a partition forces a choice between answering and agreeing; a request that may arrive twice must be safe to run twice; and a good hash spreads many keys evenly but cannot spread one popular key. It ends with the first rung of Part 3, the ladder. The ladder takes one invented product through twelve designs, each added because a number says that the one before it has run out, and the first rung is the plain one-machine design and the sums that show what ends it. The last page lists the plan for the whole book. It is a plan, and you may change it.

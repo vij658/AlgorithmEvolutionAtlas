@@ -1,7 +1,7 @@
-<!-- V6 · 2026-12-28 21:48 CST -->
+<!-- V7 · 2026-12-28 22:19 CST -->
 @@chapter plan "The plan for the whole book" yellow
 
-This page is a plan, not a promise. It shows where the sixteen laws of this sample sit in the whole book and what is meant to come after them. Everything marked *planned* can change, and you decide.
+This page is a plan, not a promise. It shows where the laws and the rungs of this sample sit in the whole book and what is meant to come after them. Everything marked *planned* can change, and you decide.
 
 **The idea.** Small laws first, built from nothing but multiplication and a little patience. Then a ladder: a design that starts as one machine and grows one step at a time, where each step is added only because the step before it breaks at a number you can compute. Last come a few complete designs that use only what the reader has already met. At every step the question is the same: what do I keep in my head, and what can I derive?
 
@@ -35,9 +35,24 @@ This page is a plan, not a promise. It shows where the sixteen laws of this samp
 
 Each law is a short argument you can check with a program that simulates the machines and the lost messages, or the keys and the requests that a hash sends to them.
 
-## Part 3: The ladder (twelve rungs, planned)
+## Part 3: The ladder (twelve rungs, the first is written)
 
-One box. Two tiers and an object store. A pair behind a balancer. Copies nearby. Several zones. Split the data. Precompute what readers want. Survive partial failure. Agree. Services and cells. A second Region. Run it. The first rung breaks after a few thousand users; every later rung comes in when a number computed from the laws of Part 1 says the one before it has run out.
+A design that starts as one machine and grows one rung at a time. The first rung breaks after a few thousand users; every later rung comes in when a number computed from the laws of Parts 1 and 2 says that the one before it has run out.
+
+| # | Rung | It breaks because of | State |
+| --- | --- | --- | --- |
+| 1 | One box | disk: it fills in a year at 3,645 daily users | written |
+| 2 | Two tiers and an object store | uptime: three parts in a row | planned |
+| 3 | A pair behind a balancer | load: the database cannot be copied like the program | planned |
+| 4 | Copies nearby | uptime: copies in one place share their fate | planned |
+| 5 | Several zones | data: the rows fill the disk | planned |
+| 6 | Split the data | the tail: a request that asks every shard | planned |
+| 7 | Precompute what readers want | cost of writes: one note becomes many writes | planned |
+| 8 | Survive partial failure | failure: many calls, each sometimes slow | planned |
+| 9 | Agree | failure: who may write when machines disagree | planned |
+| 10 | Services and cells | change: one bad release reaches everyone | planned |
+| 11 | A second Region | distance, and the loss of a whole place | planned |
+| 12 | Run it | cost, limits and practice | planned |
 
 ## Part 4: Designs (six to eight, planned)
 
@@ -53,4 +68,4 @@ Eight dated facts about one cloud: regions and zones; durability is not availabi
 
 ## Size and next pieces
 
-About forty cards. This piece holds sixteen of them: the eight laws of Part 1 and the eight laws of Part 2. The next piece would hold the first rungs of the ladder. Cards that need chance experiments reuse the random-number rule of Law 3 and point to the maths shelf of the algorithms book for probability and distributions.
+About forty cards. This piece holds seventeen of them: the eight laws of Part 1, the eight laws of Part 2 and the first rung of the ladder. The next pieces would hold the other rungs. Cards that need chance experiments reuse the random-number rule of Law 3 and point to the maths shelf of the algorithms book for probability and distributions.

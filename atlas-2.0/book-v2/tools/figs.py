@@ -1,4 +1,4 @@
-# V26 · 2026-12-28 21:45 CST
+# V27 · 2026-12-28 22:19 CST
 """Figures for the book, drawn as SVG by small functions. One call: make(name, args) -> (svg text, alt text).
 
 Drawn for a black-and-white e-ink screen: strong outlines, pale fills, words next to every colour.
@@ -2100,6 +2100,85 @@ def hot():
         'one hot key puts 37 of 100 requests on one bucket; in 5 pieces, 13'
 
 
+def _node(x, y, w, h, title, sub='', fill=PALE, sw=2.2, dash='', tsize=15.5):
+    """A labelled box of a design picture: a bold name and, under it, one small line."""
+    extra = f'stroke-dasharray="{dash}"' if dash else ''
+    out = R(x, y, w, h, fill=fill, rx=8, sw=sw, extra=extra)
+    if sub:
+        out += T(x + w / 2, y + h / 2 - 2, title, tsize, weight='bold') + T(x + w / 2, y + h / 2 + 16, sub, 12.5, fill='#222')
+    else:
+        out += T(x + w / 2, y + h / 2 + 5, title, tsize, weight='bold')
+    return out
+
+
+def _arch_box():
+    """Rung 1: the phones talk to one machine that holds the program, the database and the photos on one disk."""
+    W, H = 660, 236
+    body = _node(8, 78, 112, 84, 'phones', 'the daily users', fill='#fff', sw=2)
+    body += A(122, 120, 198, 120, sw=2.4) + T(160, 104, '100 calls', 12.5) + T(160, 148, 'a day each', 12.5)
+    body += R(204, 14, 446, 208, fill='#f1f1f1', sw=3.2, rx=12)
+    body += T(220, 38, 'one machine', 16.5, anchor='start', weight='bold') + T(636, 38, '4 cores · one 800 GB disk', 13.5, anchor='end')
+    body += _node(218, 56, 128, 92, 'program', 'runs the code', fill=PALE)
+    body += _node(358, 56, 128, 92, 'database', 'keeps the rows', fill=PALE2)
+    body += _node(498, 56, 140, 92, 'photo files', 'keeps the photos', fill=ROSE)
+    body += R(218, 164, 420, 42, fill='#d9d9d9', sw=2, rx=6) + T(428, 190, 'all on one disk, and it is the only copy', 14.5, weight='bold')
+    return svg(W, H, body, 'phones talk to one machine that holds the program, the database and the photo files on a single disk'), \
+        'one machine holds everything'
+
+
+def _arch_tiers():
+    """Rung 2: the database moves to its own machine, the photos to an object store, the database is not public."""
+    W, H = 660, 286
+    body = _node(8, 92, 100, 84, 'phones', 'the daily users', fill='#fff', sw=2)
+    body += A(110, 134, 148, 134, sw=2.4)
+    body += _node(152, 60, 156, 148, 'program machine', 'runs the code', fill=PALE, tsize=14.5)
+    body += A(310, 134, 372, 134, sw=2.4) + T(341, 124, 'rows', 12.5)
+    body += R(362, 8, 290, 232, fill='none', sw=2.2, rx=12, extra='stroke-dasharray="6 4"')
+    body += _node(378, 26, 156, 90, 'database machine', 'rows on its own disk', fill=PALE2, tsize=14.5)
+    body += A(456, 118, 456, 142, sw=2) + T(580, 196, 'not on the', 12.5, fill='#222') + T(580, 212, 'public network', 12.5, fill='#222')
+    body += _node(378, 144, 156, 62, 'backups', 'a copy of the rows', fill=MINT, sw=1.8, tsize=14.5)
+    body += A(230, 210, 230, 232, sw=2.4) + T(262, 226, 'photos', 12.5, anchor='start')
+    body += _node(152, 236, 156, 46, 'object store', '', fill=ROSE, tsize=14.5)
+    return svg(W, H, body, 'phones talk to a program machine; the program machine talks to a database machine on its own disk, with backups, and keeps the photos in an object store'), \
+        'two tiers and an object store'
+
+
+ARCH = {'box': _arch_box, 'tiers': _arch_tiers}
+
+
+def arch(kind='box'):
+    """A design picture. @@fig arch box | caption. One layout for each rung of the ladder."""
+    if kind not in ARCH:
+        raise KeyError(f'no design picture named {kind}')
+    return ARCH[kind]()
+
+
+def limits(*pairs):
+    """Bars for the limits of a design, each in daily users. The smallest one ends the design. @@fig limits processor=50232 disk=3645"""
+    items = []
+    for p in pairs:
+        label, _, v = p.rpartition('=')
+        items.append((label.replace('_', ' '), int(v)))
+    top, low = max(v for _, v in items), min(v for _, v in items)
+    rowh = 48
+    W, H = 660, 22 + rowh * len(items) + 54
+    x0, bw = 214, 330
+    body = ''
+    for i, (label, v) in enumerate(items):
+        y = 16 + i * rowh
+        w = max(5, bw * v / top)
+        hit = v == low
+        body += T(x0 - 12, y + 27, label, 15, anchor='end', weight='bold' if hit else 'normal')
+        body += R(x0, y + 6, w, 32, fill=ROSE if hit else PALE2, sw=2.6 if hit else 1.6, rx=4)
+        body += T(x0 + w + 8, y + 28, f'{v:,}', 15, anchor='start', weight='bold' if hit else 'normal')
+    yb = 16 + rowh * len(items) + 10
+    body += L(x0, 10, x0, yb - 4, sw=1.6)
+    body += T(x0 + bw / 2, yb + 18, 'daily users that the design can carry', 13.5, fill='#222')
+    body += R(x0 - 6, yb + 26, 13, 13, fill=ROSE, rx=2) + T(x0 + 14, yb + 37, 'the smallest limit ends the design', 13, anchor='start')
+    return svg(W, H, body, 'bars of the limits of one design, in daily users: ' + '; '.join(f'{l} {v:,}' for l, v in items) +
+               f'; the smallest, {low:,}, ends the design'), 'the smallest limit ends the design'
+
+
 REG = {'groups': groups, 'bits': bits, 'numberline': numberline, 'boxrow': boxrow, 'area': area, 'divide': divide, 'places': places, 'pow2': pow2, 'wheel': wheel, 'squares': squares, 'sticks': sticks, 'cycle3': cycle3, 'branch': branch, 'boundary': boundary, 'relu3': relu3,
        'circuits': circuits, 'gates': gates, 'halfadder': halfadder, 'bitop': bitop, 'shift': shift,
        'growth': growth, 'venn': venn, 'vec': vec, 'rotate': rotate, 'graph': graph, 'fitline': fitline,
@@ -2109,7 +2188,8 @@ REG = {'groups': groups, 'bits': bits, 'numberline': numberline, 'boxrow': boxro
 
 REG.update({'triangle': triangle, 'ruler': ruler, 'inbox': inbox, 'qcurve': qcurve,
             'series': series, 'parallel': parallel, 'fanout': fanout, 'amdahl': amdahl,
-            'skew': skew, 'silence': silence, 'replicas': replicas, 'quorum': quorum, 'partition': partition, 'retry': retry, 'hot': hot})
+            'skew': skew, 'silence': silence, 'replicas': replicas, 'quorum': quorum, 'partition': partition, 'retry': retry, 'hot': hot,
+            'arch': arch, 'limits': limits})
 
 
 def make(name, args):

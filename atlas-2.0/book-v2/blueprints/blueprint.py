@@ -1,4 +1,4 @@
-# V2 · 2026-12-28 21:49 CST
+# V3 · 2026-12-28 22:19 CST
 """Blueprints: one PDF per track, the whole table of contents and one sentence on every line.
 
     python3 -I blueprints/blueprint.py algorithms|system-design|ai|genai|all  [--out DIR] [--version N]
@@ -374,6 +374,8 @@ def algorithms(version, stamp):
 
 AWS = REPO / 'aws-atlas-2.0' / 'data'
 
+SD_RUNGS_WRITTEN = {'AR-00'}        # rungs that are in the book (their AWS ids)
+
 SD_RUNGS = {
     'AR-00': 'Everything on one machine: size it with arithmetic first, and the one disk fills long before the processor is busy.',
     'AR-01': 'Split the program from the database and keep photos in object storage; two halves in series are less available than one, so copies come next.',
@@ -471,8 +473,12 @@ def system_design(version, stamp):
     ladder = []
     for r in rungs:
         adds = ' · '.join(bname.get(b, b) for b in r['adds'].split('|') if b)
-        ladder.append({'n': str(int(r['rung_id'][3:]) + 1), 't': r['name'], 's': SD_RUNGS[r['rung_id']], 'meta': f'adds: {adds}'})
-    secs.append({'title': 'Part 3 · The ladder', 'count': f'{len(rungs)} rungs · planned', 'color': 'blue',
+        entry = {'n': str(int(r['rung_id'][3:]) + 1), 't': r['name'], 's': SD_RUNGS[r['rung_id']], 'meta': f'adds: {adds}'}
+        if r['rung_id'] in SD_RUNGS_WRITTEN:
+            entry['mk'] = ['written']
+        ladder.append(entry)
+    done = len(SD_RUNGS_WRITTEN)
+    secs.append({'title': 'Part 3 · The ladder', 'count': f'{len(rungs)} rungs · ' + (f'{done} written' if done < len(rungs) else 'written'), 'color': 'blue',
                  'lead': 'Each rung is added only because the one before it runs out at a number the reader has just computed.',
                  'groups': [{'entries': ladder}]})
     secs.append({'title': 'Part 4 · Designs', 'count': f'{len(SD_DESIGNS)} designs · planned', 'color': 'pink',
@@ -511,8 +517,8 @@ def system_design(version, stamp):
         'sub': 'Numbers you can feel, how machines that only talk behave, then a ladder of designs added one rung at a time.', 'color': 'orange',
         'facts': ['16 laws', f'{len(rungs)} rungs', f'{len(families)} architecture families', f'{len(blocks)} blocks', f'{len(designs)} design prompts', '8 dated cloud facts'],
         'about': ['The book is written in the style of the algorithms book: laws first, as numbers you can derive and check by running a program, then the designs that follow from them. Nothing asks you to memorise. What expires (names, limits, prices) sits in small dated boxes and in lookup tables.',
-                  'All sixteen laws are written. The ladder, the designs and the serving part are the plan. The lists at the end are the atlas behind the book: the kinds of architecture, the blocks and the design prompts that the cards draw from.'],
-        'legend': '"written" marks a law that is in the book. The code after a law (Q01, D06) is its id in the atlas. "adds" lists the blocks that a rung brings in. "rung n" says where a block or family first appears.',
+                  'All sixteen laws are written, and so are ' + (f'{len(SD_RUNGS_WRITTEN)} of the {len(rungs)} rungs' if len(SD_RUNGS_WRITTEN) < len(rungs) else 'all the rungs') + '. The rest of the ladder, the designs and the serving part are the plan. The lists at the end are the atlas behind the book: the kinds of architecture, the blocks and the design prompts that the cards draw from.'],
+        'legend': '"written" marks a law or a rung that is in the book. The code after a law (Q01, D06) is its id in the atlas. "adds" lists the blocks that a rung brings in. "rung n" says where a block or family first appears.',
         'sections': secs,
     }
 

@@ -1,4 +1,4 @@
-# V12 · 2026-12-29 03:05 CST
+# V13 · 2026-12-29 03:39 CST
 """Blueprints: one PDF per track, the whole table of contents and one sentence on every line.
 
     python3 -I blueprints/blueprint.py algorithms|system-design|ai|genai|all  [--out DIR] [--version N]
@@ -374,7 +374,7 @@ def algorithms(version, stamp):
 
 AWS = REPO / 'aws-atlas-2.0' / 'data'
 
-SD_RUNGS_WRITTEN = {'AR-00', 'AR-01', 'AR-02', 'AR-03', 'AR-04', 'AR-05', 'AR-06', 'AR-07', 'AR-08', 'AR-09'}        # rungs that are in the book (their AWS ids)
+SD_RUNGS_WRITTEN = {'AR-00', 'AR-01', 'AR-02', 'AR-03', 'AR-04', 'AR-05', 'AR-06', 'AR-07', 'AR-08', 'AR-09', 'AR-10'}        # rungs that are in the book (their AWS ids)
 
 SD_RUNGS = {
     'AR-00': 'Everything on one machine: size it with arithmetic first, and the one disk fills long before the processor is busy.',

@@ -1,4 +1,4 @@
-# V35 · 2026-12-29 03:05 CST
+# V36 · 2026-12-29 03:39 CST
 """Figures for the book, drawn as SVG by small functions. One call: make(name, args) -> (svg text, alt text).
 
 Drawn for a black-and-white e-ink screen: strong outlines, pale fills, words next to every colour.
@@ -2376,7 +2376,59 @@ def _arch_cells():
         'ten complete cells behind a thin router: a release goes to one cell first, so a bad one reaches a tenth of the users and is seen there'
 
 
-ARCH = {'box': _arch_box, 'tiers': _arch_tiers, 'pair': _arch_pair, 'copies': _arch_copies, 'zones': _arch_zones, 'shards': _arch_shards, 'feeds': _arch_feeds, 'guards': _arch_guards, 'agree': _arch_agree, 'cells': _arch_cells}
+def _arch_region():
+    """Rung 11: two Regions with ten cells each; users go to the nearest one that is up; the data is copied with a lag; the second Region comes in four steps; two writers merge."""
+    W, H = 660, 496
+
+    def tag(x, y, n):                           # a digit in a small circle
+        return '<circle cx="%d" cy="%d" r="9.5" fill="#fff" stroke="#111" stroke-width="1.6"/>' % (x, y) + T(x, y + 5, str(n), 13, weight='bold')
+
+    body = _node(10, 2, 230, 40, 'users near Region 1', '5,000,000 users', fill='#fff', sw=2, tsize=14.5)
+    body += _node(420, 2, 230, 40, 'users near Region 2', '5,000,000 users', fill='#fff', sw=2, tsize=14.5)
+    body += A(125, 42, 125, 56, sw=2.2) + A(535, 42, 535, 56, sw=2.2)
+    body += R(10, 56, 640, 42, fill=PALE2, sw=2.2, rx=8)
+    body += T(330, 74, 'route each user to the nearest Region that is up', 14, weight='bold')
+    body += T(330, 90, 'health checks drop a Region that fails: its users move in at most 90 s', 12.5)
+    body += tag(26, 77, 1)
+    for x0 in (10, 420):
+        cx = x0 + 115
+        body += A(cx, 98, cx, 122, sw=2.4) + T(cx + 12, 114, '1,000 km: 10 ms', 12, anchor='start')
+        body += R(x0, 122, 230, 100, fill='#f1f1f1', sw=3, rx=12)
+        body += T(cx, 142, 'Region 1' if x0 == 10 else 'Region 2', 15, weight='bold')
+        body += T(cx, 158, '10 cells · 270 machines', 12.5)
+        for r in range(2):
+            for c in range(5):
+                xs = x0 + 16 + c * 41
+                body += R(xs, 168 + r * 24, 34, 18, fill=MINT, sw=1.4, rx=3) + T(xs + 17, 181 + r * 24, '27', 11)
+    body += tag(254, 138, 2)
+    body += T(338, 142, 'copy of the data', 12.5, weight='bold') + T(330, 156, 'seconds behind', 12)
+    body += A(246, 168, 414, 168, sw=2.4) + A(414, 186, 246, 186, sw=2.4)
+    body += T(330, 205, '8,000 km apart', 12.5) + T(330, 220, '80 ms there and back', 12.5)
+    body += tag(24, 246, 3) + T(42, 251, 'the second Region, in four steps from the cheapest to the quickest', 13.5, anchor='start', weight='bold')
+    steps = (('backup and restore', '284 machines', 'back in 23,725 s', '#fff'),
+             ('pilot light', '324 machines', 'back in 1,800 s', PALE2),
+             ('warm standby', '405 machines', 'back in 360 s', MINT),
+             ('both live', '540 machines', 'back in 90 s', GOLD))
+    for k, (name, cost, back, fill) in enumerate(steps):
+        x0 = 10 + 163 * k
+        body += R(x0, 260, 151, 60, fill=fill, sw=2.2, rx=8)
+        body += T(x0 + 75.5, 279, name, 13, weight='bold') + T(x0 + 75.5, 296, cost, 12) + T(x0 + 75.5, 312, back, 12)
+    body += tag(24, 342, 4) + T(42, 347, 'two writers: each Region keeps its own count; a merge takes the larger', 13.5, anchor='start', weight='bold')
+    body += _node(10, 356, 190, 46, 'Region 1 holds 7 | 4', 'its own count grew', fill='#fff', tsize=14)
+    body += _node(235, 356, 190, 46, 'merged: 7 | 5 = 12', 'the larger of each count', fill=MINT, tsize=14)
+    body += _node(460, 356, 190, 46, 'Region 2 holds 6 | 5', 'its own count grew', fill='#fff', tsize=14)
+    body += A(200, 379, 235, 379, sw=2.4) + A(460, 379, 425, 379, sw=2.4)
+    legend = ('each user goes to the nearest Region that is up; a failed Region is dropped by health checks',
+              'the data is copied to the other Region and arrives seconds late; writes in the gap can be lost',
+              'a standby survives the loss of a Region but leaves far users far away; both live fixes both',
+              'with two writers, one count for each Region and a merge by the larger keeps every add')
+    for k, line in enumerate(legend):
+        body += tag(24, 426 + 19 * k, k + 1) + T(42, 431 + 19 * k, line, 13, anchor='start')
+    return svg(W, H, body, 'half of the ten million users are near Region 1 and half near Region 2, each 1,000 km away, a round trip of 10 ms; a routing bar sends each user to the nearest Region that is up, and health checks drop a Region that fails so that its users move within 90 seconds; each Region has ten cells of 27 machines, 270 machines; the data is copied each way between the Regions, 8,000 km apart with 80 ms there and back, and arrives seconds late; the second Region comes in four steps, backup and restore with 284 machines and 23,725 seconds to be back, a pilot light with 324 machines and 1,800 seconds, a warm standby with 405 machines and 360 seconds, and both live with 540 machines and 90 seconds; with two writers each Region keeps its own count, Region 1 holds 7 and 4, Region 2 holds 6 and 5, and the merge takes the larger of each to give 7 and 5, which is 12'), \
+        'two Regions: users go to the nearest one that is up, the data is copied with a lag, the second Region comes in four steps, and two writers merge by the larger count'
+
+
+ARCH = {'box': _arch_box, 'tiers': _arch_tiers, 'pair': _arch_pair, 'copies': _arch_copies, 'zones': _arch_zones, 'shards': _arch_shards, 'feeds': _arch_feeds, 'guards': _arch_guards, 'agree': _arch_agree, 'cells': _arch_cells, 'region': _arch_region}
 
 
 def arch(kind='box'):

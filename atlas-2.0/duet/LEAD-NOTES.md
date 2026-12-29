@@ -1,4 +1,4 @@
-<!-- V113 · 2026-12-28 00:36 CST -->
+<!-- V114 · 2026-12-28 21:58 CST -->
 # Notes from the lead
 
 The lead (the supervising Claude session) writes here. Duet reads it; Duet never edits it.
@@ -705,3 +705,13 @@ Nine helper agents worked for six minutes in their own worktrees. Kept: four Roa
 - The builder (V18) gained a `@@color` directive and a small page-break fix (stylesheet pdf.css V6); figures V23 has seven new pictures. The algorithms book is unchanged (check: 84 cards, 330 examples). Record: `atlas-2.0/book-v2/notes/BOOK-V2-CHAT-RECORD_2026-12-28_V6.md` (V6 replaces V5, which stays), decisions 46 to 53.
 - No registry file was touched, no Duet seat was started, HOLD stays yes. Problems 15 to 20 stay paused.
 - Open: his reading of samples 1 and 2 and of V8; yes or no on the system-design plan and on the Guess-first box; whether to cancel the scheduled refill task of Tuesday 29 December (or reword it so that it only reminds and starts nothing while the hold is on); the colours on his tablet; "alpha-beta"; the failure-book choices; when Problems 15 to 20 return.
+
+## 2026-12-28, Laws 13 to 16 and sample 4 of the system-design book, dark colours, guess and answer boxes, blueprints (book work only)
+
+- The owner's orders of the day: at 19:36, focus on concepts, system design next and then the AI (plan in `atlas-2.0/book-v2/notes/BURN-PLAN_2026-12-28_V1.md`); at 20:00, darker colours for his colour e-ink tablet, the newest version of everything that is complete, and more guesses; at 21:06, one PDF for each track with the whole contents list and one sentence on every line.
+- Done: stronger colours in both books (stylesheet V11, figures V24); a guess box and an answer box on 68 cards of the algorithms book (edition V10, 495 pages) and on every law of the system-design book; Laws 13 to 16 of the system-design book (quorums overlap; a partition forces a choice; retries need idempotency; hashing spreads keys and hot keys do not spread), which finish its Part 2. Sample 4 holds all sixteen laws: 159 pages, an EPUB that passes the EPUB checker, 37 programs shown in Java and in Python plus 16 hidden checks (53 examples), every output identical in both languages, every hidden check prints OK. Four blueprints (algorithms 36 pages, system design 14, AI 11, Gen AI 11); the generator is in `atlas-2.0/book-v2/blueprints/`.
+- Sent that evening: edition V10 and sample 3 (V4) with the reading pages of the AI tracks; the four blueprints (about 21:27). Built and not sent: sample 4, the system-design blueprint V2 and the AI blueprint V2.
+- Record: `atlas-2.0/book-v2/notes/BOOK-V2-CHAT-RECORD_2026-12-28_V7.md` (V7 replaces V6, which stays), decisions 54 to 64.
+- Next: Part 3 of the system-design book, the ladder of twelve rungs; then the one-page map of the AI book for his yes or no. Wake-ups on Tuesday at 00:41, 05:46 and 10:51; new work stops at 12:55.
+- No registry file was touched, no Duet seat was started, HOLD stays yes. Problems 15 to 20 stay paused.
+- Open: his comments on V8 to V10 and on samples 1 to 4; the colours on his tablet; "alpha-beta"; yes or no on the system-design plan; whether to cancel the scheduled refill task of Tuesday 29 December (or reword it so that it only reminds and starts nothing while the hold is on); whether the failure book should become a fifth blueprint; when Problems 15 to 20 return.

@@ -1,4 +1,4 @@
-# V25 · 2026-12-28 21:03 CST
+# V26 · 2026-12-28 21:45 CST
 """Figures for the book, drawn as SVG by small functions. One call: make(name, args) -> (svg text, alt text).
 
 Drawn for a black-and-white e-ink screen: strong outlines, pale fills, words next to every colour.
@@ -2068,6 +2068,38 @@ def retry():
         'a retry after a lost reply, with and without an id'
 
 
+def hot():
+    """Ten buckets and 100 requests: an even spread, one hot key with 30 of the requests, and the same key split into 5 pieces."""
+    W, H = 660, 350
+    ybase, k = 236, 4.2                             # the floor of the bars, and the pixels for one request
+    panels = (
+        ('no hot key', [9, 11, 10, 8, 12, 10, 9, 11, 10, 10], {}, 'busiest 12', '1.2 × the average', 'a read asks 1 bucket'),
+        ('one hot key, 30 of 100', [7] * 10, {3: 30}, 'busiest 37', '3.7 × the average', 'a read asks 1 bucket'),
+        ('hot key in 5 pieces', [7] * 10, {0: 6, 2: 6, 4: 6, 6: 6, 8: 6}, 'busiest 13', '1.3 × the average', 'a read asks 5 buckets'),
+    )
+    body = ''
+    for i, (title, base, extra, line1, line2, line3) in enumerate(panels):
+        x0 = 8 + i * 216
+        body += R(x0, 6, 212, 312, fill='#fff', rx=10, sw=2, stroke=SOFT, extra='stroke-dasharray="5 4"')
+        body += T(x0 + 106, 28, title, 14.5, weight='bold')
+        body += L(x0 + 8, ybase - 10 * k, x0 + 204, ybase - 10 * k, sw=1.4, dash='5 4')      # the average, behind the bars
+        for j in range(10):
+            bx = x0 + 13 + j * 18.7
+            h0, h1 = base[j] * k, extra.get(j, 0) * k
+            body += R(bx, ybase - h0, 15, h0, fill=PALE, rx=2, sw=1.6)
+            if h1:
+                body += R(bx, ybase - h0 - h1, 15, h1, fill=ROSE, rx=2, sw=1.6)
+            body += T(bx + 7.5, ybase - h0 - h1 - 5, str(base[j] + extra.get(j, 0)), 12, weight='bold' if h1 else 'normal',
+                      extra=' stroke="#fff" stroke-width="3.5" paint-order="stroke"')
+        body += L(x0 + 8, ybase, x0 + 204, ybase, sw=2)
+        body += T(x0 + 106, 260, line1, 14) + T(x0 + 106, 281, line2, 14.5, weight='bold') + T(x0 + 106, 303, line3, 13, fill='#333')
+    body += R(118, 328, 14, 14, fill=PALE, rx=2) + T(138, 340, 'ordinary keys', 13, anchor='start')
+    body += R(262, 328, 14, 14, fill=ROSE, rx=2) + T(282, 340, 'the hot key', 13, anchor='start')
+    body += L(400, 335, 432, 335, sw=1.4, dash='5 4') + T(440, 340, 'the average, 10 requests', 13, anchor='start')
+    return svg(W, H, body, 'three groups of ten buckets sharing 100 requests; with no hot key the buckets hold 8 to 12 requests each; with one hot key that has 30 of the requests, one bucket holds 37 and the others 7; with the hot key split into 5 pieces the busiest bucket holds 13, but a read of the key must ask 5 buckets'), \
+        'one hot key puts 37 of 100 requests on one bucket; in 5 pieces, 13'
+
+
 REG = {'groups': groups, 'bits': bits, 'numberline': numberline, 'boxrow': boxrow, 'area': area, 'divide': divide, 'places': places, 'pow2': pow2, 'wheel': wheel, 'squares': squares, 'sticks': sticks, 'cycle3': cycle3, 'branch': branch, 'boundary': boundary, 'relu3': relu3,
        'circuits': circuits, 'gates': gates, 'halfadder': halfadder, 'bitop': bitop, 'shift': shift,
        'growth': growth, 'venn': venn, 'vec': vec, 'rotate': rotate, 'graph': graph, 'fitline': fitline,
@@ -2077,7 +2109,7 @@ REG = {'groups': groups, 'bits': bits, 'numberline': numberline, 'boxrow': boxro
 
 REG.update({'triangle': triangle, 'ruler': ruler, 'inbox': inbox, 'qcurve': qcurve,
             'series': series, 'parallel': parallel, 'fanout': fanout, 'amdahl': amdahl,
-            'skew': skew, 'silence': silence, 'replicas': replicas, 'quorum': quorum, 'partition': partition, 'retry': retry})
+            'skew': skew, 'silence': silence, 'replicas': replicas, 'quorum': quorum, 'partition': partition, 'retry': retry, 'hot': hot})
 
 
 def make(name, args):

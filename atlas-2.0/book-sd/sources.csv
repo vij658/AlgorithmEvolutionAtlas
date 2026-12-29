@@ -1,4 +1,4 @@
-# V4 · 2026-12-28 21:03 CST
+# V5 · 2026-12-28 21:48 CST
 key,name,address
 gimli,"Board of Inquiry (Commissioner George H. Lockwood), Final Report on the Air Canada Boeing 767 C-GAUN accident at Gimli, Manitoba, 23 July 1983, April 1985",https://www.faa.gov/sites/faa.gov/files/2024-12/AirCanada143_C-GAUN.pdf
 hopper-nmah,"Smithsonian National Museum of American History, object record Nanoseconds Associated with Grace Hopper (about one hundred wires, each about 30 cm long)",https://www.si.edu/object/nanoseconds-associated-grace-hopper:nmah_692464
@@ -28,3 +28,6 @@ brewer12,"Eric Brewer, CAP twelve years later: how the rules have changed, IEEE 
 brewer17,"Eric Brewer, Inside Cloud Spanner and the CAP theorem, Google Cloud blog, 14 February 2017",https://cloud.google.com/blog/products/databases/inside-cloud-spanner-and-the-cap-theorem
 saltzer84,"J. H. Saltzer, D. P. Reed and D. D. Clark, End-to-end arguments in system design, ACM Transactions on Computer Systems 2(4), November 1984, pages 277-288 (a revised version of a paper of the Second International Conference on Distributed Computing Systems, Paris, April 1981, pages 509-512)",https://web.mit.edu/Saltzer/www/publications/endtoend/endtoend.txt
 stripe-idem,"Stripe, API reference page Idempotent requests and guide Advanced error handling (the documentation as read in December 2026)",https://docs.stripe.com/api/idempotent_requests
+karger97,"David Karger, Eric Lehman, Tom Leighton, Rina Panigrahy, Matthew Levine and Daniel Lewin, Consistent hashing and random trees: distributed caching protocols for relieving hot spots on the World Wide Web, Proceedings of the 29th ACM Symposium on Theory of Computing, 1997, pages 654-663",https://doi.org/10.1145/258533.258660
+dynamodb-keys,"Amazon Web Services, Amazon DynamoDB Developer Guide, page Best practices for designing and using partition keys effectively (the page as read in late 2026)",https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-partition-key-design.html
+dynamodb-shard,"Amazon Web Services, Amazon DynamoDB Developer Guide, page Using write sharding to distribute workloads evenly in your DynamoDB table (the page as read in late 2026)",https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-partition-key-sharding.html

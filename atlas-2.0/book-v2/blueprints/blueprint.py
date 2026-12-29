@@ -1,4 +1,4 @@
-# V1 · 2026-12-28 21:25 CST
+# V2 · 2026-12-28 21:49 CST
 """Blueprints: one PDF per track, the whole table of contents and one sentence on every line.
 
     python3 -I blueprints/blueprint.py algorithms|system-design|ai|genai|all  [--out DIR] [--version N]
@@ -374,8 +374,6 @@ def algorithms(version, stamp):
 
 AWS = REPO / 'aws-atlas-2.0' / 'data'
 
-SD_LAW16 = 'A good hash evens out many keys over the machines, but a single popular key stays on one machine however many there are.'
-
 SD_RUNGS = {
     'AR-00': 'Everything on one machine: size it with arithmetic first, and the one disk fills long before the processor is busy.',
     'AR-01': 'Split the program from the database and keep photos in object storage; two halves in series are less available than one, so copies come next.',
@@ -467,9 +465,8 @@ def system_design(version, stamp):
     secs.append({'title': 'Part 1 · Numbers you can feel', 'count': '8 laws · written', 'color': 'orange',
                  'lead': 'The arithmetic every design starts from: rates, delays, queues, uptime and speed-up, each checked by a program.',
                  'groups': [{'entries': [law_entry(n) for n in range(1, 9)]}]})
-    p2 = [law_entry(n) for n in range(9, 16)]
-    p2.append({'n': '16', 't': 'Hashing spreads keys, and hot keys do not spread', 's': SD_LAW16, 'meta': 'D08'})
-    secs.append({'title': 'Part 2 · How machines that only talk behave', 'count': '8 laws · 7 written', 'color': 'green',
+    p2 = [law_entry(n) for n in range(9, 17)]
+    secs.append({'title': 'Part 2 · How machines that only talk behave', 'count': '8 laws · written', 'color': 'green',
                  'lead': 'What changes when the parts are separate machines that can only send each other messages.', 'groups': [{'entries': p2}]})
     ladder = []
     for r in rungs:
@@ -514,7 +511,7 @@ def system_design(version, stamp):
         'sub': 'Numbers you can feel, how machines that only talk behave, then a ladder of designs added one rung at a time.', 'color': 'orange',
         'facts': ['16 laws', f'{len(rungs)} rungs', f'{len(families)} architecture families', f'{len(blocks)} blocks', f'{len(designs)} design prompts', '8 dated cloud facts'],
         'about': ['The book is written in the style of the algorithms book: laws first, as numbers you can derive and check by running a program, then the designs that follow from them. Nothing asks you to memorise. What expires (names, limits, prices) sits in small dated boxes and in lookup tables.',
-                  'Fifteen of the sixteen laws are written. The ladder, the designs and the serving part are the plan. The lists at the end are the atlas behind the book: the kinds of architecture, the blocks and the design prompts that the cards draw from.'],
+                  'All sixteen laws are written. The ladder, the designs and the serving part are the plan. The lists at the end are the atlas behind the book: the kinds of architecture, the blocks and the design prompts that the cards draw from.'],
         'legend': '"written" marks a law that is in the book. The code after a law (Q01, D06) is its id in the atlas. "adds" lists the blocks that a rung brings in. "rung n" says where a block or family first appears.',
         'sections': secs,
     }

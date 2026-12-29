@@ -1,4 +1,4 @@
-<!-- V4 · 2026-12-29 12:33 CST -->
+<!-- V5 · 2026-12-29 12:41 CST -->
 @@color orange
 
 @@axiom 5 series "Parts in a row multiply their uptime" Q05 "If a request needs every part, the chain is up only when all of them are, so it is weaker than its weakest part."
@@ -48,7 +48,7 @@ for a in [99, 99.9, 99.99, 99.999]:                 # availability, in percent
     print(f"{a:7.3f}{down * minutes_month:20.2f}{down * minutes_year:20.2f}")
 ```
 
-Three nines is about **43 minutes a month and 8.8 hours a year**. Four nines is 4 minutes a month and 53 minutes a year. Five nines is 26 seconds a month and 5 minutes a year. Keep those three pairs of numbers in your head: they are the whole table.
+Three nines is about **43 minutes a month and 8.8 hours a year**. Four nines is 4 minutes a month and 53 minutes a year. Five nines is 26 seconds a month and 5 minutes a year. Keep those three pairs of numbers in your head, and the whole table follows. Two nines (99%) is down 7.2 hours a month and 87.6 hours a year, ten times as long as three nines.
 
 Now the chain. The second program prints, for each uptime of one part, how many minutes a month a request path of n parts in a row is down.
 
@@ -169,7 +169,7 @@ Read the last column. A chain that may lose 43 minutes a month, built from 10 pa
 :::
 
 ::: try
-**Change the parts.** In the third program set `fails` to 0.05 and run it again. At n = 10 the formula says 40.1% of requests fail. Then work out in your head how many parts at 99.9% it takes before the chain drops below 90%: about 105.
+**Change the parts.** In the third program set `fails` to 0.05 and run it again. At n = 10 the formula says 40.1% of requests fail. Then use the add-the-downtimes shortcut to guess how many parts at 99.9% it takes before the chain drops below 90%: about 100. The exact answer is 106.
 :::
 
 ::: later

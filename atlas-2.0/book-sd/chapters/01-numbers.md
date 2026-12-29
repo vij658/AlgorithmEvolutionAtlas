@@ -1,4 +1,4 @@
-<!-- V5 · 2026-12-29 12:33 CST -->
+<!-- V6 · 2026-12-29 12:41 CST -->
 @@part numbers "Numbers you can feel" orange
 
 Eight laws about quantities: how often, how far, how many at once, how full. They need only multiplication and a little patience, and every later part of the book leans on them. Each one is a line you can run in your head, and each one comes with a program that checks it by running it. The first four are about rates, waits and queues. The other four (nines in a row, nines in parallel, the slow tail of many calls, and the cap on speeding things up) follow them.
@@ -80,7 +80,7 @@ Two head tricks follow from the length of a day. To turn a daily count into a ra
 
 In symbols: 1,000,000 ÷ 100,000 = 10, and 10 + 10 ÷ 6 ≈ 11.7, against the exact 11.57. Back again: 12 × 100,000 = 1,200,000, and 1,200,000 − 1,200,000 ÷ 7 ≈ 1,028,600, against the exact 12 × 86,400 = 1,036,800.
 
-The same two numbers give the month and the year: a 30-day month is about 2.6 million seconds and a year about 31.5 million. A year is also very nearly π × 10 million seconds, which is a good way to remember it.
+The same 86,400 gives the month and the year: a 30-day month is about 2.6 million seconds and a year about 31.5 million. A year is also very nearly π × 10 million seconds, which is a good way to remember it.
 
 In symbols: 30 × 86,400 = 2,592,000 and 365 × 86,400 = 31,536,000, while π × 10,000,000 ≈ 31,416,000, only 0.4% less.
 
@@ -302,7 +302,7 @@ In symbols: 299,792,458 m/s × 0.000000001 s ≈ 0.30 m. Light covers 30 cm in a
 :::
 
 ::: later
-**Where this comes back.** The ladder in Part 3 has a step called "Copies nearby": it exists because of this law. [[ax:silence|Law 10]] asks what a machine can know about a far-away machine that it cannot hear from, and [[ax:clocks|Law 11]] shows that two far-away machines cannot even share the time. Both start from the floor you just computed.
+**Where this comes back.** The ladder in Part 3 has a step called "A second Region": it exists because of this law. [[ax:silence|Law 10]] asks what a machine can know about a far-away machine that it cannot hear from, and [[ax:clocks|Law 11]] shows that two far-away machines cannot even share the time. Both start from the floor you just computed.
 :::
 
 ::: keep
@@ -351,7 +351,7 @@ In symbols: round trip = 2 × D ÷ 200 = 2 × 5,570 ÷ 200 = 55.7 ms.
 (b) Now the same 200 a second arrive in clumps, 100 at once every half second. What is the most that are ever inside at one moment? <span class="blank">&nbsp;</span>
 :::
 
-**What it is.** Draw a box around anything that things enter, stay in for a while and then leave: a shop, a queue of jobs, a pool of database connections, a whole web service. Count how many things arrive each second, on average. Call that **λ**, "lambda". Count how long one thing stays inside, on average. Call that **W**. Then, as long as the box does not fill up for ever, the average number inside, **L**, is fixed.
+**What it is.** Draw a box around anything that things enter, stay in for a while and then leave: a shop, a queue of jobs, a pool of database connections, a whole web service. Count how many things arrive each second, on average. Call that **λ**, "lambda". Count how long one thing stays inside, on average. Call that **W**. Then, as long as the box does not fill up for ever, the average number inside, **L**, is set by those two numbers: it is λ × W.
 
 In symbols: L = λ × W. For example, 200 requests arrive each second and each stays 0.05 s: L = 200 × 0.05 = 10 inside.
 
@@ -510,7 +510,7 @@ for style in ["steady", "random", "bursty"]:
     watch(style, arrivals(style, n, rate), mean_stay)
 ```
 
-Read the two middle columns. **"L watched" and "rate × stay" agree to four decimals in every row.** The first came from watching the clock, the second from the law, and the law never saw the arrival pattern. (The measured rate is a hair under 200 because the run ends when the last request leaves.) The average is about 10 inside whatever the style, just as 200 × 0.05 says.
+Read the fourth and fifth columns. **"L watched" and "rate × stay" agree to four decimals in every row.** The first came from watching the clock, the second from the law, and the law never saw the arrival pattern. (The measured rate comes out a little under 200. In the steady and bursty rows that is because the run ends when the last request leaves. In the random row the 20,000 random gaps happened to add up to a little over 100 seconds.) The average is about 10 inside whatever the style, just as 200 × 0.05 says.
 
 This is not luck or rounding. Every request adds its own stay to the total *count × time*, and the walk along the timeline adds up the same total in another order. The two totals are one number, counted by requests or counted by moments.
 
@@ -775,7 +775,7 @@ In symbols: traffic in erlangs = λ × W, the call rate times the time each call
 :::
 
 ::: later
-**Where this comes back.** [[ax:fanout|Law 7]] asks how long the slowest of many calls takes, and the answer leans on this queue. [[ax:amdahl|Law 8]] shows a shared lock or database as the one worker that everybody queues for. Part 3 gives the worker a partner and shows how two workers behind one line change the numbers. The rung "Survive partial failure" in Part 3 holds retries to a budget so that they do not make a busy worker busier, and Part 4 (planned) has a design called "a retry storm".
+**Where this comes back.** [[ax:fanout|Law 7]] asks how long the slowest of many calls takes, and the slow calls are often ones that waited in a line like this one. [[ax:amdahl|Law 8]] shows a shared lock or database as the one worker that everybody queues for. Part 3 gives the worker partners, and uses this law to ask how busy the survivors are when one of a group is lost. The rung "Survive partial failure" in Part 3 holds retries to a budget so that they do not make a busy worker busier, and Part 4 (planned) has a design called "a retry storm".
 :::
 
 ::: keep

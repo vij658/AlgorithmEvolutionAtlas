@@ -1,4 +1,4 @@
-<!-- V4 · 2026-12-29 10:38 CST -->
+<!-- V5 · 2026-12-29 12:41 CST -->
 @@color green
 
 @@axiom 11 clocks "There is no shared clock" D03 "Each machine can read only its own clock, so a time stamp from one machine says little about the order of events on another."
@@ -76,7 +76,7 @@ The last column answers the guess. With a gap of 5 ms the average stamped delay 
 ::: logic
 **What one machine can know about another's clock.** One machine can measure a *round trip* on its own clock, with no second clock at all: it sends a request at its time t₁ and gets the reply at its time t₄. Suppose the other machine put its own reading r in the reply. The best guess for how far the other clock is ahead is r minus the middle of the round trip, and that guess is wrong by half the difference between the two legs. A leg cannot be shorter than zero, so the error is at most half the round trip.
 
-In symbols: guess = r − (t₁ + t₄) ÷ 2, and the error, in either direction, is at most (t₄ − t₁) ÷ 2. For a round trip of 2 ms the guess is within 1 ms of the truth, whatever the two legs were, and the error is zero only if they took exactly the same time. The sum ignores the time the other machine spends before it replies.
+In symbols: guess = r − (t₁ + t₄) ÷ 2, and the error, in either direction, is at most (t₄ − t₁) ÷ 2. For a round trip of 2 ms the guess is within 1 ms of the truth, whatever the two legs were, and the error is zero only if they took exactly the same time. This calculation takes no account of the time the other machine spends before it replies. That time simply counts as part of the round trip, so it widens the possible error and does not break the bound.
 :::
 
 ::: fact src=nist-ntp
@@ -163,7 +163,7 @@ print("messages stamped as arriving before they were sent: own clocks",
       f"{early_own}, logical clocks {early_logical}")
 ```
 
-Read the last two columns together. Message 1 leaves A at true time 10 ms, when A's clock reads 10, and arrives at B at true time 12 ms, when B's clock, which is 5 ms behind, reads **7**. By the clocks it arrived 3 ms before it was sent. The logical counters say 1 for the send and 2 for the receipt, which is right, and no clock was needed. Messages 2 and 3 look right by the clocks, but only by luck. Message 3 really took 3 ms, and the clocks make it look as if it took 1 ms (22, then 23), because C is 2 ms ahead of A. The last line counts the damage: by own clocks one message is stamped as arriving before it was sent, and by logical counters none.
+Read the last two columns together. Message 1 leaves A at true time 10 ms, when A's clock reads 10, and arrives at B at true time 12 ms, when B's clock, which is 5 ms behind, reads **7**. By the clocks it arrived 3 ms before it was sent. The logical counters say 1 for the send and 2 for the receipt, which is right, and no clock was needed. By the clocks, messages 2 and 3 arrive after they are sent, but only by luck, and their delays are wrong. Message 2 really took 2 ms, and the clocks say 9 ms (8, then 17), because C is 7 ms ahead of B. Message 3 really took 3 ms, and the clocks make it look as if it took 1 ms (22, then 23), because C is 2 ms ahead of A. The last line counts the damage: by own clocks one message is stamped as arriving before it was sent, and by logical counters none.
 
 Look also at the second row. C's own event at 11 ms has the logical stamp 1, and B's receipt at 12 ms has the stamp 2. No message connects the two events, so neither could have caused the other, and the counters put them in an order all the same. **The counters never contradict cause and effect. They say nothing about which of two unrelated events came first.**
 
@@ -172,7 +172,7 @@ Look also at the second row. C's own event at 11 ms has the logical stamp 1, and
 :::
 
 ::: breaks
-**When the law stops applying.** (1) *The logical order is not the real order.* If a happened before b, then C(a) < C(b). The reverse is false. Events with no chain of messages between them, like C's local event and B's receipt above, get stamps in some order that no machine can tell is arbitrary. Do not read "stamp 1 came before stamp 2" as "it happened earlier". (2) *Clocks drift.* A clock that is off by one part in a million gains or loses 86.4 ms a day, so a clock set once is wrong by tomorrow. That figure is an example, not a measurement of any clock, and real clocks differ. (3) *Events closer than the clock error cannot be ordered by stamps.* If two events on two machines are 1 ms apart and the clocks are known to within 5 ms, either order is possible. (4) *Counters carry no meaning in seconds.* If a rule must say "within 30 seconds", it needs a clock, and with it an error bound that has to be paid for.
+**When the law stops applying.** (1) *The logical order is not the real order.* If a happened before b, then C(a) < C(b). The reverse is false. Events with no chain of messages between them, like C's local event and B's receipt above, get stamps in an order that is arbitrary, and nothing in the stamps shows that it is. Do not read "stamp 1 came before stamp 2" as "it happened earlier". (2) *Clocks drift.* A clock that is off by one part in a million gains or loses 86.4 ms a day, so a clock set once is wrong by tomorrow. That figure is an example, not a measurement of any clock, and real clocks differ. (3) *Events closer than the clock error cannot be ordered by stamps.* If two events on two machines are 1 ms apart and the clocks are known to within 5 ms, either order is possible. (4) *Counters carry no meaning in seconds.* If a rule must say "within 30 seconds", it needs a clock, and with it an error bound that has to be paid for.
 :::
 
 ::: try
@@ -275,7 +275,7 @@ print("OK" if ok else "WRONG")
 ```
 
 ::: answer
-**(a) False. (b) −3 ms.** B's clock reads 5 less than A's at any moment, and the trip adds 2, so the message looks as if it arrived 3 milliseconds before it was sent. In the first table, the row for a gap of 5 prints an average stamped delay of −3.00, and 98.16 percent of the messages carry an arrival stamp earlier than their send stamp (the trips there vary around 2 ms). The numbered clocks of the second table never do this: its last line prints 1 such message for the machines' own clocks and 0 for the logical clocks.
+**(a) False. (b) −3 ms.** B's clock reads 5 less than A's at any moment, and the trip adds 2, so the message looks as if it arrived 3 milliseconds before it was sent. In the first table, the row for a gap of 5 prints an average stamped delay of −3.00, and 98.16 percent of the messages carry an arrival stamp earlier than their send stamp (the trips there vary around 2 ms). The logical counters of the second program never do this: its last line prints 1 such message for the machines' own clocks and 0 for the logical clocks.
 
 In symbols: arrival stamp − send stamp = d − D = 2 − 5 = −3 ms.
 :::
@@ -375,7 +375,7 @@ The answer to the guess is **3**. The six orders of withdraw 80, withdraw 60 and
 
 The number of orders grows fast. The count of ways to put n commands in a row is n × (n − 1) × … × 1, written n!, and it is 6 for three commands, 120 for five, and 3,628,800 for ten. Nobody can check all the orders of a busy service, and nobody needs to, if every copy is given **one** order.
 
-The second program is a test. Each trial makes five random commands (a deposit, a withdrawal or a set, with an amount from 10 to 100) and numbers them 0 to 4, in the order that a leader chose. It then hands the commands to three copies, each starting at 100, in three different ways. First: all three get the leader's order. Second: each copy applies the commands in the order in which they happen to reach it, which is a separate random shuffle for each copy. Third: each copy gets its own random arrival order again, but it keeps what it has heard in a log by number, applies a command only when every lower number has been applied, and holds a command back until then. The program runs 10,000 trials and counts the trials in which all three copies end with the same balance.
+The second program is a test. Each trial makes five random commands (a deposit, a withdrawal or a set, with an amount from 10 to 100) and numbers them 0 to 4, in the order that a leader chose. It then hands the commands to three copies, each starting at 100, in three different ways. First: all three get the leader's order. Second: each copy applies the commands in the order in which they happen to reach it, which is a separate random shuffle for each copy. Third: each copy gets the same arrival order as in the second way, but it keeps what it has heard in a log by number, applies a command only when every lower number has been applied, and holds a command back until then. The program runs 10,000 trials and counts the trials in which all three copies end with the same balance.
 
 ```java ex=order2
 //@borrow generator
@@ -550,7 +550,7 @@ print(f"commands held back: {100 * held / (trials * 3 * n):.1f}%,"
 
 The first row is the leader's order, and all 10,000 trials agree, as they must: the copies run the same list. The middle row is the surprise. **When each copy applies the commands in the order in which they happen to reach it, all three copies agree in only 1,320 of the 10,000 trials, about 13%.** In the other 87% at least one copy ends with a different balance from the rest, although every copy received every command. In the last row the copies still hear the commands in different orders, but each holds back what came early and applies by number, and all three agree in 10,000 of 10,000 trials.
 
-The price is on the last line. **54.5% of the commands arrived before an earlier one and had to wait.** The formula says 54.3%. A command with number k goes straight in only if all k lower numbers came before it, which has the chance 1 ÷ (k + 1), and adding those chances over the n commands gives the share that goes straight in.
+The price is on the last line. **54.5% of the commands arrived before an earlier one and had to wait.** The formula says 54.3%. A command with number k goes straight in only if all k lower numbers came before it, which has the chance 1 ÷ (k + 1), and adding those chances over the n commands, and dividing by n, gives the share that goes straight in.
 
 In symbols: share held back = 1 − (1 + 1/2 + 1/3 + … + 1/n) ÷ n. For n = 5: 1 − 2.2833 ÷ 5 = 0.5433.
 

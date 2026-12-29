@@ -1,4 +1,4 @@
-<!-- V7 · 2026-12-29 12:33 CST -->
+<!-- V8 · 2026-12-29 12:41 CST -->
 @@part machines "How machines that only talk behave" green
 
 Eight laws about what changes when the parts of a system are separate machines that can only send each other messages. Any machine can break. A message can be lost, or late. Nobody holds the true time. All eight laws are in this sample (failure is normal, silence is ambiguous, there is no shared clock, same order gives the same state, quorums overlap, a partition forces a choice, retries need idempotency, hashing spreads keys while hot keys do not). Each law is checked by a program that simulates the machines and the lost messages, or the keys and the requests that a hash sends to them.
@@ -77,7 +77,7 @@ for disks in [1000, 10000, 100000]:
           f"{max(count):15d}")
 ```
 
-The answer to the guess is in the bottom row: **5.5 failures a day, and 99.6% of days have at least one.** The run counted 5.45 a day and 99.5% of the days, and on its worst day 15 disks failed. A quiet day in this data centre is a rarity: about 1 day in 250. Now read up the table. A fleet of 10,000 disks sees a failure about every other day (0.54 a day, with 42% of days having one). A fleet of 1,000 sees one about every 18 days. **The failure rate of one disk did not change from row to row. Only the number of disks did.**
+The answer to the guess is in the bottom row: **5.5 failures a day, and 99.6% of days have at least one.** The run counted 5.45 a day and 99.5% of the days, and on its worst day 15 disks failed. A quiet day in this data centre is a rarity: about 1 day in 240. Now read up the table. A fleet of 10,000 disks sees a failure about every other day (0.54 a day in the run, 0.55 by the formula, with 42% of days having one). A fleet of 1,000 sees one about every 18 days. **The failure rate of one disk did not change from row to row. Only the number of disks did.**
 
 How good is the 2% a year? The sticker on a disk does not say 2%. It gives a **mean time to failure** (MTTF) in hours, and the rate follows from it: a year has 365 × 24 = 8,760 hours, so a disk with an MTTF of M hours loses about 8,760 ÷ M of its kind each year.
 
@@ -188,7 +188,7 @@ In symbols: failures a day = N × r = 100,000 × 0.02 ÷ 365 = 5.48, and the cha
 @@axiom 10 silence "Silence is ambiguous" D02 "When no answer comes, a sender cannot tell a lost request, a dead machine, a lost reply and a late reply apart."
 
 ::: guess title="How long to wait?"
-A machine sends a heartbeat to a monitor once a second, and the monitor declares it dead when it has heard nothing for a while. The network is poor: each heartbeat is lost, on its own, 1 time in 10. The machine itself is perfectly healthy. How many heartbeats in a row must the monitor miss before it calls the machine dead, if you want at most one false alarm a day?
+A machine sends a heartbeat to a monitor once a second, and the monitor declares it dead when it has heard nothing for a while. The network is poor: each heartbeat is lost, on its own, 1 time in 10. The machine itself is perfectly healthy. How many heartbeats in a row must the monitor miss before it calls the machine dead? Choose the smallest number that gives at most one false alarm a day.
 
 (a) 2<br>
 (b) 5<br>

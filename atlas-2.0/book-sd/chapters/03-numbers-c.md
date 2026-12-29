@@ -1,4 +1,4 @@
-<!-- V4 · 2026-12-29 12:33 CST -->
+<!-- V5 · 2026-12-29 12:41 CST -->
 @@color orange
 
 @@axiom 7 fanout "Fan out to many, and the slowest one decides" Q07 "A request that waits for n calls is slow whenever any one call is slow, so a rare slow call becomes a common slow request."
@@ -59,9 +59,9 @@ for p in [0.001, 0.01, 0.05]:                       # chance that one call is sl
 
 The answer to the guess is in the middle row, n=100 column: **63.4%**. Calls that stall only 1% of the time give pages that are slow 63 times in 100, so the typical page, the one at the median, is a slow one. Read along the rows: with 1000 calls even a stall rate of 0.1% slows 63% of the requests. The last column gives the size of fan-out at which half of all requests are slow: 693, 69 and 14 calls.
 
-There is a rule for working backwards. To keep a share P of requests slow with n calls, each call may be slow only about P ÷ n of the time.
+There is a rule for working backwards. To keep the share of slow requests down to P with n calls, each call may be slow only about P ÷ n of the time.
 
-In symbols: p ≈ P ÷ n. To keep 1 request in 100 slow with 100 calls, each call may be slow 1 time in 10,000. That is a demand on the 99.99th percentile of one call, not on its 99th.
+In symbols: p ≈ P ÷ n. To keep slow requests down to 1 in 100 with 100 calls, each call may be slow 1 time in 10,000. That is a demand on the 99.99th percentile of one call, not on its 99th.
 
 The second program builds the page. A call takes 10 ms on average (a random wait, as in Law 3), and 1 call in 100 stalls for an extra second. A request sends n calls and takes as long as the slowest. The program runs 10,000 requests for each n. The right half of the table adds a cure that you can guess from Law 6, a pair instead of a single call: when a call has not answered after 50 ms, the same call goes to a second server, and whichever answer comes first is used. Now a call is slow only if *both* servers stall.
 
@@ -200,7 +200,7 @@ In symbols: the share of calls that need a backup = the chance that a call takes
 :::
 
 ::: keep
-**Keep:** a request that waits for n calls is slow with chance 1 − (1 − p)ⁿ, which is about n × p while that is small: 63% for 100 calls that are each slow 1 time in 100. Half of the requests are slow at about n = 0.7 ÷ p. To keep a share P of requests slow, each call may be slow only about P ÷ n of the time. A backup after the 95th-percentile wait cuts a call's slow chance to about p², for a few percent more load. **Derive:** the table 1 − (1 − p)ⁿ; the extra load of a backup, which is the share of calls slower than the wait. **Watch:** slowness that comes together, load near full busyness, calls that are not safe to run twice.
+**Keep:** a request that waits for n calls is slow with chance 1 − (1 − p)ⁿ, which is about n × p while that is small: 63% for 100 calls that are each slow 1 time in 100. Half of the requests are slow at about n = 0.7 ÷ p. To keep the share of slow requests down to P, each call may be slow only about P ÷ n of the time. A backup after the 95th-percentile wait cuts a call's slow chance to about p², for a few percent more load. **Derive:** the table 1 − (1 − p)ⁿ; the extra load of a backup, which is the share of calls slower than the wait. **Watch:** slowness that comes together, load near full busyness, calls that are not safe to run twice.
 :::
 
 ```python ex=fan-check hidden
@@ -335,7 +335,7 @@ Read each row from left to right and watch it flatten against the limit in its l
 
 The last row asks a different question. If the job grows with the machines and 5% of the time stays serial, the speed-up is 972.85 with 1,024 machines: nearly every machine pays its way. That is Gustafson's reply, in the story below.
 
-Where does your own service sit? A request that needs 18 ms of work that any server can do and 2 ms on one shared thing (a lock, a single database, one queue) is 10% serial. One server finishes a request in 20 ms and serves 50 a second, so ten servers could serve 500. The shared thing can do only 1 ÷ 0.002 = 500 a second, and it is 80% busy at 400 a second, where Law 4 says a request spends 5 work times in it. **Whatever one thing must do for everybody sets the limit for everybody.**
+Where does your own service sit? A request that needs 18 ms of work that any server can do and 2 ms on one shared thing (a lock, a single database, one queue) is 10% serial. One server finishes a request in 20 ms and serves 50 a second, so ten servers could serve 500. The shared thing can do 1 ÷ 0.002 = 500 a second. That is exactly the load that ten servers would put on it, so an eleventh server would add nothing. It is already 80% busy at 400 a second (eight servers), and there Law 4 says a request spends 5 work times in it. **Whatever one thing must do for everybody sets the limit for everybody.**
 
 In symbols: busy share of the shared thing = requests a second × time on it = 400 × 0.002 = 0.8, and 1 ÷ (1 − 0.8) = 5.
 

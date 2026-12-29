@@ -1,10 +1,10 @@
-<!-- V5 · 2026-12-29 12:33 CST -->
+<!-- V6 · 2026-12-29 12:41 CST -->
 @@color green
 
 @@axiom 13 quorums "Quorums overlap" D05 "If a write must reach W of N copies and a read must ask R of them, the two groups share a copy whenever W + R is more than N. Any two majorities do."
 
 ::: guess title="Will the read see it?"
-Five copies hold one value. A write is finished when any 2 of the copies have it, and the other 3 get the news later. A read right after the write asks any 2 copies, chosen at random, and believes the newest answer it gets. In what percent of the reads are both copies asked ones that missed the write? Write your number: <span class="blank">&nbsp;</span>
+Five copies hold one value. A write is finished when any 2 of the copies have it, and the other 3 get the news later. A read right after the write asks any 2 copies, chosen at random, and believes the newest answer it gets. In what percent of the reads have both of the copies that were asked missed the write? Write your number: <span class="blank">&nbsp;</span>
 :::
 
 **What it is.** A value is kept on N machines, the copies. A **write** is finished when W of them hold the new value. A **read** asks R of them and believes the newest answer. It can tell which answer is newest because every value carries a *version number*, a counter that goes up by 1 with each write. (A clock would do only if clocks agreed, and Law 11 says they do not.) A copy outside the W that the write reached still holds an older version for a while. So the question is whether the R copies that a read asks must include at least one of the W copies that the write reached.
@@ -20,7 +20,7 @@ The first program does not trust the arithmetic. It writes a group of copies as 
 A second table follows the first. It asks what a quorum does for uptime. A group where *more than half* of the copies must answer, a **majority**, works as long as enough copies are up. As in Law 6, each copy is down 1% of the time. The program tries every pattern of up and down copies (again a number, with bit i set if copy i is up), adds the chances of the patterns in which too few copies are up, and turns the failing share into minutes a year.
 
 ::: newjava
-`Integer.bitCount(x)` counts the 1 bits of the number x; Python writes `x.bit_count()`. `1 << n` is 2 to the power n, so `a < (1 << n)` runs `a` through all the groups of n copies; Python writes the same. `a & b` keeps the bits that are 1 in both numbers (Axiom 18 of the first book). `continue` skips the rest of the loop body and goes on with the next round. `Math.pow(a, n)` is a to the power n; Python writes `a ** n`.
+`Integer.bitCount(x)` counts the 1 bits of the number x; Python writes `x.bit_count()`. `1 << n` is 2 to the power n, so `a < (1 << n)` runs `a` through all the groups of n copies; Python writes the same. `a & b` keeps the bits that are 1 in both numbers (Axiom 18 of the *Algorithms* book). `continue` skips the rest of the loop body and goes on with the next round. `Math.pow(a, n)` is a to the power n; Python writes `a ** n`.
 :::
 
 ```java ex=quorum1
@@ -131,7 +131,7 @@ The answer to the guess is **30%**. Of the 100 pairs made of a write group of tw
 
 In symbols: chance that a read misses the write = C(N − W, R) ÷ C(N, R), where C(n, k) is the number of groups of k out of n. For N = 5, W = 2, R = 2: C(3, 2) ÷ C(5, 2) = 3 ÷ 10 = 30%.
 
-Look at the first and third rows. One copy written and one asked misses **80%** of the time: four times in five the copy asked is not the copy written. And W + R = N = 5 (the third row, 2 and 3) is still not enough: it misses 10% of the time. The groups have to be larger than the number of copies, by one, to be sure.
+Look at the first and third rows. One copy written and one asked misses **80%** of the time: four times in five the copy asked is not the copy written. And W + R = N = 5 (the third row, 2 and 3) is still not enough: it misses 10% of the time. Added together, the two groups have to be larger than the number of copies, by one at least: W + R must be N + 1 or more.
 
 ::: logic
 **Why a majority elects only one leader.** In a vote, each machine casts at most one vote in a round. Suppose two candidates each got a majority, which is more than N ÷ 2 votes. Together they would hold more than N votes, from N machines, so some machine would have voted twice. That cannot happen, so a round has at most one winner. It is the counting of this law with W = R = a majority, and it is the reason a group of machines that cannot see each other, as in Law 10, can still agree on one leader: only the side with a majority can elect one.

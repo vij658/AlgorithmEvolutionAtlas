@@ -1,4 +1,4 @@
-<!-- V4 · 2026-12-29 12:33 CST -->
+<!-- V5 · 2026-12-29 12:41 CST -->
 @@color green
 
 @@axiom 15 idempotent "Retries need idempotency" D07 "A request that may arrive twice must be safe to run twice: give it an identity, and let the receiver carry out each identity once."
@@ -13,7 +13,9 @@ A shop sends a payment to a bank and waits for the reply. If no reply comes, it 
 Write a, b, c or d: <span class="blank">&nbsp;</span>
 :::
 
-**What it is.** A **retry** is the same request sent again because no reply came. Law 10 says that silence does not tell what happened: the request may have been lost, or carried out with its reply lost, or the reply may only be late. A sender that hears nothing has two choices. It can give up, and then a lost request is a lost payment. Or it can send again, and then, in the second case, the payment is carried out twice. Nothing the sender can do with the silence gets both "never lost" and "never twice", and the logic box below shows why. What can change is what a second carrying out does. An operation is **idempotent** when carrying it out twice leaves the same state as carrying it out once. "Set the balance to 90" is idempotent. "Take 10 off the balance" is not. The law says that a request that may arrive twice has to be made idempotent, and the usual way is to give it an identity: the sender makes an **id** for the request once, sends the same id with every copy, and the receiver carries out each id once and answers a repeat from what it saved.
+**What it is.** A **retry** is the same request sent again because no reply came. Law 10 says that silence does not tell what happened: the request may have been lost, or carried out with its reply lost, or the reply may only be late. A sender that hears nothing has two choices. It can give up, and then a lost request is a lost payment. Or it can send again, and then, if the work had been done and only the reply was lost, the payment is carried out twice. Nothing the sender can do with the silence gets both "never lost" and "never twice", and the logic box below shows why. What can change is what a second carrying out does. An operation is **idempotent** when carrying it out twice leaves the same state as carrying it out once. "Set the balance to 90" is idempotent. "Take 10 off the balance" is not.
+
+The law says that a request that may arrive twice has to be made idempotent, and the usual way is to give it an identity: the sender makes an **id** for the request once, sends the same id with every copy, and the receiver carries out each id once and answers a repeat from what it saved.
 
 In symbols: an operation f is idempotent when f(f(s)) = f(s) for every state s. Set to 90: f(s) = 90, and f(f(s)) = 90. Take 10 off: f(s) = s − 10, and f(f(s)) = s − 20.
 
@@ -145,7 +147,7 @@ def table(n):                                       # n payments
 table(100000)
 ```
 
-Look first at the row "retry, plain bank", in the column "twice or more": it prints 102 payments in 1,000, and counting the chances exactly gives 99.6. Most of them come from the first send: it is carried out and its reply is lost 9 times in 100, and the second send is then carried out too, as it nearly always is. About 1 more in 100 comes from later sends: a lost request, then a send that is carried out but not answered, then another.
+Look first at the row "retry, plain bank", in the column "twice or more": it prints 102 payments in 1,000, and counting the chances exactly gives 99.6. Most of them come from the first send: it is carried out and its reply is lost 9 times in 100, and a later send is then carried out too, nearly always (chance 0.999). About 1 more in 100 comes from later sends: a lost request, then a send that is carried out but not answered, then another.
 
 Read the rows against each other. **Send once** loses 100 payments in 1,000 and never carries one out twice, and the shop is told the result for only 809 of the 1,000. For the other 191 it hears nothing, and in about 100 of those the payment did not happen and in about 90 it did. **Retry, plain bank** removes the lost payments (0 never) and tells the shop almost everything (999), and it pays for that: 102 payments carried out twice or more, and 1,112 carry-outs for 1,000 payments. **Retry with an id** keeps the 0 never and the 999 told, and carries out 1,000 for 1,000 payments, one each.
 
@@ -371,7 +373,7 @@ print("OK" if ok else "WRONG")
 ```
 
 ::: answer
-**(c) About 100 in 1,000.** A payment is carried out twice or more mostly when its first send is carried out and the reply is lost, which happens 9 times in 100, and the second send is then carried out as well. Later sends add about 1 in 100, so the exact chance is 0.0996. The row "retry, plain bank" of the first table prints 102 in "twice or more", and the row "retry with an id" prints 0, because that bank carries out each id once. It is not 190, which is how many silences there are in 1,000 first sends: 100 of them are lost requests, and only the other 90 were carried out.
+**(c) About 100 in 1,000.** A payment is carried out twice or more mostly when its first send is carried out and the reply is lost, which happens 9 times in 100, and a later send is then carried out as well (chance 0.999). Later sends add about 1 in 100, so the exact chance is 0.0996. The row "retry, plain bank" of the first table prints 102 in "twice or more", and the row "retry with an id" prints 0, because that bank carries out each id once. It is not 190, which is how many silences there are in 1,000 first sends: 100 of them are lost requests, and only the other 90 were carried out.
 
 In symbols: chance of twice or more = 0.09 × 0.999 + 0.1 × 0.09 × 0.99 + 0.1 × 0.1 × 0.09 × 0.9 = 0.0996.
 :::
@@ -584,7 +586,7 @@ Now the right half of that table, where the hot key is split into 10 pieces. The
 
 In symbols: with s pieces, busiest bucket ≈ f × R ÷ s + (1 − f) × R ÷ n. For f = 0.05 and s = 10: 500 + 950 = 1,450, which is 1.45 times the average.
 
-The second table keeps the hot share at 5% and adds buckets. The average load of a bucket falls ten times, from 1,000 requests to 100, but the busiest bucket falls only from 5,933 to 5,093, which is 14% less: the hot key's 5,000 requests stay in one bucket, however many buckets there are. Against the average the busiest climbs from 593% to 5,093%, so with 1,000 buckets the hot one is about 51 times as busy as the average one. Ten times the machines took 14% off the hot machine's load.
+The second table keeps the hot share at 5% and adds buckets. Its first row, 100 buckets, is the same case as the 5% row of the first table, and it prints 5,933 where that row printed 5,960: each row draws its ordinary requests afresh, so the hot bucket's ordinary share, about 950, moves by 30 or so from row to row. The average load of a bucket falls ten times, from 1,000 requests to 100, but the busiest bucket falls only from 5,933 to 5,093, which is 14% less: the hot key's 5,000 requests stay in one bucket, however many buckets there are. Against the average the busiest climbs from 593% to 5,093%, so with 1,000 buckets the hot one is about 51 times as busy as the average one. Ten times the machines took 14% off the hot machine's load.
 
 ::: logic
 **Why a hash cannot spread one key.** A hash is a function: the same key always gives the same bucket. That is what makes it useful, because whoever wrote the data can be found by whoever reads it, with no table in between. It is also the limit. If a share f of the requests is for one key, those requests all get the same answer, so they all go to one bucket, and that bucket carries at least f of the traffic whatever n is and whatever the hash is. No hash can send equal keys to different places. Law 8 then applies, with the hot key as the part that cannot be split: if one bucket can serve C requests a second, it is full when the total rate is C ÷ f, and the system cannot pass C ÷ f however many buckets it has. Law 4 adds that the trouble starts earlier. The hot bucket's requests wait 9 work times when it is 90% busy, and the average bucket gets only 0.17 times as much work as the hot one, so it is busy about 15% of the time: the cluster looks idle while everyone who asks for the hot key waits. The way out is to ask less of the hash and more of the key. If the hash cannot send equal keys apart, make the keys unequal: add to the key a number from 1 to s, chosen at random for each write, and the hash sees s different keys, `hot#1` to `hot#s`, which usually go to s different buckets. That is the second world of the program.

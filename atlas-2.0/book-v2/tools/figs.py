@@ -1,4 +1,4 @@
-# V33 · 2026-12-29 02:12 CST
+# V34 · 2026-12-29 02:39 CST
 """Figures for the book, drawn as SVG by small functions. One call: make(name, args) -> (svg text, alt text).
 
 Drawn for a black-and-white e-ink screen: strong outlines, pale fills, words next to every colour.
@@ -2302,7 +2302,43 @@ def _arch_guards():
         'a door that refuses at a limit, a wall round each pool of workers, and a deadline and a breaker on every call'
 
 
-ARCH = {'box': _arch_box, 'tiers': _arch_tiers, 'pair': _arch_pair, 'copies': _arch_copies, 'zones': _arch_zones, 'shards': _arch_shards, 'feeds': _arch_feeds, 'guards': _arch_guards}
+def _arch_agree():
+    """Rung 9: a shard of three copies, one in each zone; one leads with a lease and a rising number; a command is done when two copies hold it; an old leader is refused."""
+    W, H = 660, 420
+    body = _node(205, 2, 250, 46, 'client', "told 'done' when 2 of 3 hold it", fill='#fff', sw=2, tsize=15)
+    body += A(330, 48, 330, 130, sw=2.4) + T(344, 90, 'write', 12.5, anchor='start')
+    body += _node(470, 2, 170, 46, 'old leader', 'woke up: number 41', fill=ROSE, dash='6 4', tsize=14.5)
+    body += A(520, 50, 410, 146, sw=2.4) + _xmark(463, 99) + T(480, 100, 'refused: 41 < 42', 12.5, anchor='start')
+    copies = ((20, 'zone 1', 'copy 1', False, 5), (240, 'zone 2', 'copy 2 · leader', True, 5), (460, 'zone 3', 'copy 3', False, 4))
+    for x0, zone, name, lead, held in copies:
+        body += R(x0, 108, 180, 178, fill='none', sw=2.2, rx=12, extra='stroke-dasharray="6 4"')
+        body += T(x0 + 10, 126, zone, 14.5, anchor='start', weight='bold')
+        body += R(x0 + 10, 134, 160, 144, fill=GOLD if lead else PALE2, sw=2.6 if lead else 2.2, rx=8)
+        body += T(x0 + 90, 156, name, 14.5, weight='bold')
+        body += T(x0 + 90, 174, 'term 42' if lead else 'follower', 12.5, fill='#222')
+        tags = ('2  won by a majority', '3  lease, number 42') if lead else ('2  votes once a term', '3  refuses old numbers')
+        for k, tag in enumerate(tags):
+            body += R(x0 + 20, 184 + 25 * k, 140, 21, fill='#fff', sw=1.6, rx=5) + T(x0 + 90, 199 + 25 * k, tag, 12)
+        body += T(x0 + 24, 262, '4', 14, weight='bold')
+        for i in range(5):
+            xs = x0 + 40 + i * 24
+            if i < held:
+                body += R(xs, 247, 20, 20, fill=MINT, sw=1.6, rx=3)
+            else:
+                body += R(xs, 247, 20, 20, fill='#fff', sw=1.4, rx=3, extra='stroke-dasharray="3 3"')
+            body += T(xs + 10, 262, str(i + 1), 11.5, fill=INK if i < held else SOFT)
+    body += A(250, 257, 192, 257, sw=2.4) + A(410, 257, 468, 257, sw=2.4)
+    body += L(20, 298, 640, 298, sw=1.8) + L(20, 292, 20, 304, sw=1.8) + L(640, 292, 640, 304, sw=1.8)
+    body += T(330, 320, '1', 15, weight='bold')
+    body += T(14, 342, '1  three copies, one in each zone: a majority is 2, and one copy may be lost', 13, anchor='start')
+    body += T(14, 362, '2  a copy votes once in a term, so two majorities share a copy and one leader wins', 13, anchor='start')
+    body += T(14, 382, '3  the leader holds a lease and a number that rises; a lower number is refused', 13, anchor='start')
+    body += T(14, 402, '4  a command is done when a majority holds it; a new leader holds every done one', 13, anchor='start')
+    return svg(W, H, body, 'a shard of three copies, one in each of three zones; the copy in the middle zone leads, in term 42, with a lease and the number 42; it sends its commands to the other two in order, and command 5 is held by two of the three copies, a majority, so it is done; a client is told that a write is done when two copies hold it; an old leader that woke up with the number 41 is refused'), \
+        'a shard of three copies in three zones: one leads with a lease and a rising number, a command is done when two hold it, and an old leader is refused'
+
+
+ARCH = {'box': _arch_box, 'tiers': _arch_tiers, 'pair': _arch_pair, 'copies': _arch_copies, 'zones': _arch_zones, 'shards': _arch_shards, 'feeds': _arch_feeds, 'guards': _arch_guards, 'agree': _arch_agree}
 
 
 def arch(kind='box'):

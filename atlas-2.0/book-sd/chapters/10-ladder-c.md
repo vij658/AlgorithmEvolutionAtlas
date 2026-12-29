@@ -1,4 +1,4 @@
-<!-- V3 · 2026-12-29 02:14 CST -->
+<!-- V4 · 2026-12-29 02:41 CST -->
 @@color blue
 
 @@block 7 feeds "Precompute what readers want" AR-06 "Build each feed when a note is written, by workers behind a queue, so that a feed load reads one row of one shard again: a shard then carries 306,382 users, and the copying work, not the disk, is what limits it." needs=ax:queue,ax:idempotent,ax:order
@@ -1300,4 +1300,608 @@ print('OK' if ok else 'WRONG')
 **(a) 7.73 in 100, (b) 1,728 workers, (c) 75,000 calls a second.** (a) A feed load is quick only if all 8 calls are: 0.99⁸ = 0.9227, so it is slow with chance 1 − 0.9227 = 0.0773, nearly one load in 13, though every store is quick 99 times in 100. (b) The workers held are the rate times the wait: 57.6 feed loads a second × 30 s = 1,728 workers, far more than a server has, so the server has run out of workers before the half minute is over; with a deadline of 100 ms it is 57.6 × 0.1 = 5.76. A guess near 58 has used the rate and forgotten the wait. (c) Each layer multiplies the calls by its tries: 3 × 3 = 9, and 9 × 8,333 = 75,000 a second, against 8,333 with one try, 25,000 with 3 tries in one layer, and 9,167 with a retry budget of 10%.
 
 In symbols: 1 − 0.99⁸ = 0.0773. 57.6 × 30 = 1,728. 57.6 × 0.1 = 5.76. 8,333 × 3² = 75,000.
+:::
+
+@@block 9 agree "Agree on one history" AR-08 "Give each shard three copies that vote: one leader at a time, its right a lease with a number that rises, and a command done only when a majority holds it; keep a change across stores whole. A failover then costs about one lease, and two histories cannot form." needs=ax:normal,ax:silence,ax:clocks,ax:order,ax:quorums,ax:partition,ax:idempotent
+
+::: guess title="A leader that fell asleep"
+Rung 8 ended with a caller that cannot tell whether its work was done (Law 10). The same doubt reaches a question that every shard must answer: who leads? Each of the 33 shards has a primary, a machine that fails once in 1,000 days, as in the walk. A standby that hears nothing from its primary cannot tell a dead machine from a slow one.
+
+(a) How many days pass, on average, between two changes of leader somewhere among the 33 shards? <span class="blank">&nbsp;</span><br>
+(b) A leader holds a lease of 10 seconds and then sleeps for a random time, 5 seconds on average, as in the random gaps of Law 3: short sleeps are common and long ones rare. In how many of 100 sleeps does the lease run out before the leader wakes? <span class="blank">&nbsp;</span><br>
+(c) Each shard now keeps three copies, and not a primary with a standby. With the 145 program servers, how many machines is that, and how many days pass between failures? <span class="blank">&nbsp;</span>
+:::
+
+**What it is.** Rung 8 made every call safe to give up on, and it left one question open: who leads? A shard has a primary, the one machine that takes its writes, and the walk says that a machine fails once in 1,000 days. With 33 shards some primary fails every 1,000 ÷ 33 = 30.3 days, about 12 times a year, so a change of leader is routine and the rule for it must be right. It is hard because of Law 10: when the standby hears nothing, the primary may be dead, or slow, or cut off from the standby alone. If the standby takes over and the old primary was only slow, **two machines accept writes**, and the same rows have two histories that nobody can merge. The question "who leads?" must have one answer even when machines and the network misbehave.
+
+The design keeps its shape, and each shard becomes a group of copies that run by four rules, which the picture marks with the numbers 1 to 4.
+
+*Three copies, one in each zone* (1). A pair cannot vote. A majority of 2 is 2, so a pair with one machine down has no majority and stops: it survives no failure at all. Three copies need a majority of 2 and survive one failure, and five need 3 and survive two. Four copies need 3 and survive one, no better than three, and they can split 2 and 2 so that nobody leads. So a shard has three copies, one in each zone (rung 5), and the third copy is what lets it go on when a machine or a whole zone is lost.
+
+*A vote, once in each term* (2). The copies choose a leader by majority. A **term** is a numbered round of the vote, and a copy votes at most once in a term. By Law 13 two majorities of one group share a copy, so two candidates cannot both win the same term. A copy that hears nothing from the leader for a timeout starts a new term and asks for votes. When the group is split only the side that still holds a majority can elect a leader, and the smaller side waits (Law 14).
+
+*A lease and a number that rises* (3). A vote chooses a leader, and it does not stop the old one. A leader that only paused wakes up still believing that it leads: a long pause cannot be felt from the inside, and the clocks of other machines are not its own (Law 11). So leadership is a **lease**, a right to lead that runs out unless it is renewed, and the leader stops when its own clock says that the lease is over. A lease alone is a hint, because a leader can check it, pause, and write after it has run out. So each new lease comes with a **number** that is one higher than the last, every write carries it, and the store keeps the highest number it has seen and refuses any lower one. No design can promise that there is exactly one leader at every instant. This one promises that the old leader's writes are refused.
+
+*A log, and a majority to finish a command* (4). The leader gives each command the next place in a **log** and sends it to the others, and a command is **done when a majority of the copies hold it**. Only then does the leader tell the client. The copies that apply the same commands in the same order end equal (Law 12), and the log is that order. A new leader may come only from a copy that holds every command that was done: a copy refuses to vote for a candidate whose log is behind its own. This is Law 13 once more. A done command is on a majority, the voters of the next election are a majority, so one voter at least holds the command, and it refuses a candidate that lacks it.
+
+The shard map and the record of who leads are small and critical, and live in such a group of their own. Where any copy must accept a write there is another way, with no leader: three copies, a write waits for 2 and a read asks 2, and 2 + 2 > 3 means that a read meets the latest write (Law 13). It gives up one order for all the writes.
+
+*Changes across stores.* Some changes touch two shards. A user's handle must be unique, so it is kept in the user's row and in an index cut by handle, and the two live on different shards. There are three ways to keep such a change whole. **Two-phase commit** asks every store to prepare and hold its locks, and then decides: all of them change or none. If the one that decides dies between the two phases, the stores that said yes wait with their locks held. A **saga** does the steps one by one and undoes the earlier ones if a later one fails. Every step and every undo must be safe to repeat (Law 15), and a step that cannot be undone goes last. An **outbox** writes the message about a change beside the data, in one local transaction, and a relay sends it at least once, so the receiver must be safe to run twice. Or avoid the change across stores, and choose keys so that what changes together lives together.
+
+@@fig arch agree | Rung 9. A shard of three copies, one in each zone (1). Each copy votes once in a term (2). The leader holds a lease with a number that rises, and the copies refuse an older number (3), so the old leader that woke up is refused. A command is done when two of the three hold it (4).
+
+**What it buys.** *One history.* Two leaders cannot win the same term, the writes of an old leader are refused, and a command that was told to the client as done is on a majority and is not lost when the leader changes (the programs below). *A shard that goes on.* Lose any one of the three copies, and the shard takes writes again as soon as it has a leader: at once if a follower was lost, after a failover if the leader was. *A cheap failover.* A new leader may write once the old lease has run out, 10 s here, and each failover then uses 0.317% of the 3,153.6 seconds a year that 99.99% allows.
+
+**What it costs.** *A third copy of everything.* The walk has 244 machines, and something fails every 4.10 days, against 211 machines and 4.74 days: more machines, and more failures to repair. *A round trip for every write.* A command is done only when a majority holds it, so a write waits for a round trip to the leader's faster follower. *Writes stop without a majority.* With two of three copies lost no majority is left, and the shard refuses writes: that is the price of one history (Law 14). *A lease is a trade.* A longer lease makes a second leader rarer and costs more on each failover. *Rules that are easy to get wrong.* They are small, and a mistake shows only under failure, so they belong in a database or a coordination service that others have tested, and a team should not write its own.
+
+In symbols: a majority of n voters is ⌊n ÷ 2⌋ + 1, and the group survives n − (⌊n ÷ 2⌋ + 1) failures: 3 voters survive 1, and 5 survive 2. Two majorities of n voters share at least 2 × (⌊n ÷ 2⌋ + 1) − n of them, which is 1 for n = 3 and for n = 5. A change of leader somewhere comes every 1,000 ÷ 33 = 30.3 days. 145 + 33 × 3 = 244 machines, and 1,000 ÷ 244 = 4.10 days. A lease of T seconds uses T ÷ 3,153.6 of the year's allowance for being down, where 3,153.6 = 365 × 86,400 × 0.0001. When sleeps are random with an average m, a sleep is longer than T with chance e^(−T ÷ m): e^(−10 ÷ 5) = e^(−2) = 0.135.
+
+::: newjava
+`String.format("%0" + places + "d", n)` is the `%02d` of the last rung with the number of places chosen when the program runs: with `places` 3 the format is `%03d`, and 7 becomes `007`. `!check || number >= highest` reads "no check, or the number is high enough"; Python writes `not check or number >= highest`.
+:::
+
+The first program does the sums. It gives the days between changes of leader, the voters against the failures they survive, and the machines. It then counts what a lease costs against the year's allowance of being down, and runs 100,000 random sleeps of a leader, counting those that outlast the lease and what a store does with the write of the old leader that wakes, with a check of its number and without one. The last block puts numbers on keeping a change across stores whole. It borrows the generator of Law 3, and its arithmetic is in whole numbers, as in rung 8: a chance is counted in parts per billion, and a share of a percent in hundredths or thousandths.
+
+```java ex=agree1
+//@borrow generator
+
+static final long SHARDS = 33;                  // shards (rung 6)
+static final long PROGRAMS = 145;               // program servers (rung 7)
+static final long DAYS_EACH = 1000;             // a machine fails once in 1000 days
+static final long YEAR_DAYS = 365;
+static final long DOWN_PARTS = 10_000;          // 99.99% up: down 1 part in 10000
+static final long[] LEASES = {10, 30};          // seconds
+static final int PAUSES = 100_000;              // random pauses of a leader
+static final double MEAN_PAUSE_MS = 5_000;      // a pause lasts 5 s on average
+static final long ONE = 1_000_000_000;          // a chance of 1, in parts per billion
+static final long STEP_FAILS = 10_000_000;      // a step fails 1 time in 100
+static final long CHANGES_DAY = 1_000_000;      // changes across two stores in a day
+static final long CUT_PER_1000 = 1;             // cut off between the two writes
+static final long RATE = 1000;                  // changes a second
+static final long WINDOW_MS = 5;                // from the vote to the decision
+
+static long roundDiv(long a, long b) {          // a divided by b, to the nearest whole
+    return (2 * a + b) / (2 * b);
+}
+
+static String decimals(long n, int places) {    // 1234 with 2 places becomes 12.34
+    long scale = 1;
+    for (int i = 0; i < places; i++) {
+        scale *= 10;
+    }
+    return (n / scale) + "." + String.format("%0" + places + "d", n % scale);
+}
+
+static boolean accepts(boolean check, long highest, long number) {
+    return !check || number >= highest;         // no check, or a high enough number
+}
+
+static long allOk(int steps) {                  // all steps work, in parts per billion
+    long ok = ONE;
+    for (int i = 0; i < steps; i++) {
+        ok = roundDiv(ok * (ONE - STEP_FAILS), ONE);
+    }
+    return ok;
+}
+
+static String percent(long ppb) {               // parts per billion, as percent
+    return decimals(roundDiv(ppb, 100_000), 2);
+}
+
+public static void main(String[] args) {
+    long every = roundDiv(10 * DAYS_EACH, SHARDS);          // tenths of a day
+    System.out.println(SHARDS + " shards, a primary fails once in "
+                       + DAYS_EACH + " days:");
+    System.out.println("  a leader changes somewhere every " + decimals(every, 1)
+                       + " days, about " + roundDiv(YEAR_DAYS * SHARDS, DAYS_EACH)
+                       + " times a year");
+    System.out.println();
+
+    System.out.println("voters  majority  failures survived");
+    for (int voters = 1; voters <= 7; voters++) {
+        int majority = voters / 2 + 1;
+        System.out.printf("%6d%10d%19d%n", voters, majority, voters - majority);
+    }
+    System.out.println();
+
+    for (int copies = 2; copies <= 3; copies++) {
+        long machines = PROGRAMS + SHARDS * copies;
+        long days = roundDiv(100 * DAYS_EACH, machines);    // hundredths of a day
+        System.out.println(PROGRAMS + " program servers + " + SHARDS
+                           + " shards x " + copies + " = " + machines
+                           + " machines: something fails every "
+                           + decimals(days, 2) + " days");
+    }
+    System.out.println();
+
+    long budget = YEAR_DAYS * 86_400 * 100 / DOWN_PARTS;    // hundredths of a second
+    System.out.println("a year allows " + decimals(budget, 2)
+                       + " s down (99.99 percent up); a failover waits one lease:");
+    for (long lease : LEASES) {
+        // both in hundredths of a second; the share in thousandths of a percent
+        long share = roundDiv(lease * 100 * 100_000, budget);
+        System.out.println("  lease " + lease + " s: " + decimals(share, 3)
+                           + " percent of the year for one failover");
+    }
+    long perYear = YEAR_DAYS * 1000 / DAYS_EACH;     // failovers a year, in 1/1000
+    long down = perYear * LEASES[0] * 100 / 1000;    // hundredths of a second a year
+    System.out.println("  one shard fails over " + decimals(perYear, 3)
+                       + " times a year: " + decimals(down, 2) + " s, "
+                       + decimals(roundDiv(down * 100_000, budget), 3) + " percent");
+    System.out.println();
+
+    System.out.println("a leader pauses at random, " + (long) MEAN_PAUSE_MS / 1000
+                       + " s on average; " + PAUSES + " pauses:");
+    for (long lease : LEASES) {
+        long number = 1;                            // the number of the current lease
+        int outlasted = 0, free = 0, checked = 0;
+        for (int i = 0; i < PAUSES; i++) {
+            double pause = nextGap(MEAN_PAUSE_MS);  // how long the leader sleeps, in ms
+            long old = number;                      // the number the sleeper holds
+            if (pause > lease * 1000) {             // the lease ran out
+                number++;                           // another copy leads, next number
+                outlasted++;
+                if (accepts(false, number, old)) {  // the sleeper wakes and writes
+                    free++;                         // with its own, older, number
+                }
+                if (accepts(true, number, old)) {
+                    checked++;
+                }
+            }
+        }
+
+        long share = roundDiv(outlasted * 10_000L, PAUSES);
+        double chance = Math.exp(-lease * 1000 / MEAN_PAUSE_MS);    // e^(-T/m)
+        long formula = (long) (chance * 10_000 + 0.5);
+        System.out.println("  lease " + lease + " s: it runs out in " + outlasted
+                           + " pauses (" + decimals(share, 2) + " percent; "
+                           + "the formula says " + decimals(formula, 2) + ")");
+        System.out.println("    the old leader then writes: " + free
+                           + " land with no check, " + checked + " with the check");
+    }
+    System.out.println();
+
+    System.out.println("a change across two stores, such as the handle of a user:");
+    long half = CHANGES_DAY * CUT_PER_1000 / 1000;
+    System.out.println("  " + CHANGES_DAY + " changes a day, " + CUT_PER_1000
+                       + " in 1000 cut off between the two writes: " + half
+                       + " end half done");
+    System.out.println("  two-phase commit, " + RATE + " a second, " + WINDOW_MS
+                       + " ms from vote to decision: " + RATE * WINDOW_MS / 1000
+                       + " in doubt at any moment");
+
+    System.out.println("  a saga whose steps each fail 1 time in 100 needs an undo:");
+    for (int steps : new int[]{5, 10}) {
+        System.out.printf("    %2d steps: in %s percent of the runs%n",
+                          steps, percent(ONE - allOk(steps)));
+    }
+
+    System.out.println("  a step that cannot be undone, in a saga of 5:");
+    String[] where = {"first", "last"};
+    int[] before = {0, 4};                          // steps before it
+    for (int k = 0; k < 2; k++) {
+        long goesOut = allOk(before[k] + 1);        // it and the steps before it work
+        long laterFails = ONE - allOk(4 - before[k]);   // then some later step fails
+        long chance = roundDiv(goesOut * laterFails, ONE);
+        System.out.printf("    %s: it goes out and a later step fails in "
+                          + "%s percent of the runs%n", where[k], percent(chance));
+    }
+}
+```
+```python ex=agree1
+import math
+
+#@borrow generator
+
+SHARDS = 33                                     # shards (rung 6)
+PROGRAMS = 145                                  # program servers (rung 7)
+DAYS_EACH = 1000                                # a machine fails once in 1000 days
+YEAR_DAYS = 365
+DOWN_PARTS = 10_000                             # 99.99% up: down 1 part in 10000
+LEASES = (10, 30)                               # seconds
+PAUSES = 100_000                                # random pauses of a leader
+MEAN_PAUSE_MS = 5_000                           # a pause lasts 5 s on average
+ONE = 1_000_000_000                             # a chance of 1, in parts per billion
+STEP_FAILS = 10_000_000                         # a step fails 1 time in 100
+CHANGES_DAY = 1_000_000                         # changes across two stores in a day
+CUT_PER_1000 = 1                                # cut off between the two writes
+RATE = 1000                                     # changes a second
+WINDOW_MS = 5                                   # from the vote to the decision
+
+
+def round_div(a, b):                            # a divided by b, to the nearest whole
+    return (2 * a + b) // (2 * b)
+
+
+def decimals(n, places):                        # 1234 with 2 places becomes 12.34
+    return f"{n // 10 ** places}.{n % 10 ** places:0{places}d}"
+
+
+def accepts(check, highest, number):
+    return not check or number >= highest       # no check, or a high enough number
+
+
+def all_ok(steps):                              # all steps work, in parts per billion
+    ok = ONE
+    for i in range(steps):
+        ok = round_div(ok * (ONE - STEP_FAILS), ONE)
+    return ok
+
+
+def percent(ppb):                               # parts per billion, as percent
+    return decimals(round_div(ppb, 100_000), 2)
+
+
+every = round_div(10 * DAYS_EACH, SHARDS)       # tenths of a day
+print(f"{SHARDS} shards, a primary fails once in {DAYS_EACH} days:")
+print(f"  a leader changes somewhere every {decimals(every, 1)} days, "
+      f"about {round_div(YEAR_DAYS * SHARDS, DAYS_EACH)} times a year")
+print()
+
+print("voters  majority  failures survived")
+for voters in range(1, 8):
+    majority = voters // 2 + 1
+    print(f"{voters:6d}{majority:10d}{voters - majority:19d}")
+print()
+
+for copies in (2, 3):
+    machines = PROGRAMS + SHARDS * copies
+    days = round_div(100 * DAYS_EACH, machines)     # hundredths of a day
+    print(f"{PROGRAMS} program servers + {SHARDS} shards x {copies} = "
+          f"{machines} machines: something fails every {decimals(days, 2)} days")
+print()
+
+budget = YEAR_DAYS * 86_400 * 100 // DOWN_PARTS     # hundredths of a second
+print(f"a year allows {decimals(budget, 2)} s down (99.99 percent up); "
+      f"a failover waits one lease:")
+for lease in LEASES:
+    # both in hundredths of a second; the share in thousandths of a percent
+    share = round_div(lease * 100 * 100_000, budget)
+    print(f"  lease {lease} s: {decimals(share, 3)} percent of the year "
+          f"for one failover")
+per_year = YEAR_DAYS * 1000 // DAYS_EACH        # failovers a year, in 1/1000
+down = per_year * LEASES[0] * 100 // 1000       # hundredths of a second a year
+print(f"  one shard fails over {decimals(per_year, 3)} times a year: "
+      f"{decimals(down, 2)} s, "
+      f"{decimals(round_div(down * 100_000, budget), 3)} percent")
+print()
+
+print(f"a leader pauses at random, {MEAN_PAUSE_MS // 1000} s on average; "
+      f"{PAUSES} pauses:")
+for lease in LEASES:
+    number = 1                                  # the number of the current lease
+    outlasted = free = checked = 0
+    for i in range(PAUSES):
+        pause = next_gap(MEAN_PAUSE_MS)         # how long the leader sleeps, in ms
+        old = number                            # the number the sleeper holds
+        if pause > lease * 1000:                # the lease ran out
+            number += 1                         # another copy leads, next number
+            outlasted += 1
+            free += accepts(False, number, old)     # the sleeper wakes and writes
+            checked += accepts(True, number, old)   # with its own, older, number
+
+    share = round_div(outlasted * 10_000, PAUSES)
+    formula = int(math.exp(-lease * 1000 / MEAN_PAUSE_MS) * 10_000 + 0.5)   # e^(-T/m)
+    print(f"  lease {lease} s: it runs out in {outlasted} pauses "
+          f"({decimals(share, 2)} percent; the formula says {decimals(formula, 2)})")
+    print(f"    the old leader then writes: {free} land with no check, "
+          f"{checked} with the check")
+print()
+
+print("a change across two stores, such as the handle of a user:")
+half = CHANGES_DAY * CUT_PER_1000 // 1000
+print(f"  {CHANGES_DAY} changes a day, {CUT_PER_1000} in 1000 cut off between "
+      f"the two writes: {half} end half done")
+print(f"  two-phase commit, {RATE} a second, {WINDOW_MS} ms from vote to decision: "
+      f"{RATE * WINDOW_MS // 1000} in doubt at any moment")
+
+print("  a saga whose steps each fail 1 time in 100 needs an undo:")
+for steps in (5, 10):
+    undo = percent(ONE - all_ok(steps))
+    print(f"    {steps:2d} steps: in {undo} percent of the runs")
+
+print("  a step that cannot be undone, in a saga of 5:")
+for where, before in (("first", 0), ("last", 4)):   # steps before it
+    goes_out = all_ok(before + 1)               # it and the steps before it work
+    later_fails = ONE - all_ok(4 - before)      # then some later step fails
+    chance = round_div(goes_out * later_fails, ONE)
+    print(f"    {where}: it goes out and a later step fails in "
+          f"{percent(chance)} percent of the runs")
+```
+
+Read the output from the top. A change of leader comes **every 30.3 days** somewhere in the 33 shards, about 12 times a year. The table of voters shows why a shard has three copies. A majority is half the voters rounded down, plus 1, and the group survives the voters that are left over. **One voter and two voters survive no failure**, so a pair cannot vote. Three survive one, and five survive two. Four survive one, no more than three, and six survive two, no more than five: **an even number of voters buys nothing**.
+
+The third copy takes the shards from 66 machines to 99 and the whole fleet from **211 to 244**, so something fails every **4.10 days** and not every 4.74. The safety is paid for with more machines and more failures.
+
+The year allows 3,153.60 seconds of being down at 99.99% up. A failover waits one lease before a new leader may write, so a lease of **10 s uses 0.317%** of the allowance on each failover, and a lease of 30 s uses 0.951%. One shard fails over 0.365 times a year, which with a lease of 10 s is 3.65 s a year, 0.116% of the allowance. A failover is cheap over a year, and it is still 10 seconds in which that shard takes no writes.
+
+Then the sleeps. With sleeps that average 5 s, a lease of 10 s runs out in **13.73%** of 100,000 random sleeps. The formula e^(−2) says 13.53%, and the rest is the noise of random draws. So in nearly one sleep in seven another copy leads by the time the old one wakes. With a lease of 30 s it is 0.24%. A longer lease makes a second leader rarer, costs three times as much on each failover, and never makes a second leader impossible. Each old leader wakes up and writes with its old number. A store that does not check lets all of those writes land, **13,729** of them with a lease of 10 s, and a store that refuses a lower number lets none land. That is why the number is needed even though there is a lease.
+
+The last block puts numbers on keeping a change across stores whole. Two plain writes leave **1,000 changes a day half done** when 1 change in 1,000 is cut off between them. Two-phase commit leaves none half done and puts changes in doubt: at 1,000 changes a second and 5 ms from the vote to the decision, rate times wait gives **5 changes in doubt** at any moment (Law 3), and if the coordinator dies those 5 wait with their locks held. A saga of 5 steps that each fail 1 time in 100 needs an undo in **4.90%** of the runs, and a saga of 10 steps in 9.56%: the longer the saga, the more undoing. A step that cannot be undone, a sent email or a charged card, should come **last**. If it comes first of 5, it goes out and a later step then fails in 3.90% of the runs, and there is no taking it back; if it comes last, no step that can fail comes after it, and the chance is 0.
+
+::: newjava
+A method that must give back two numbers returns them in an array: `return new long[]{won, lost};`, and the caller reads `r[0]` and `r[1]`. Python returns `won, lost` and the caller writes `won, lost = cases(...)`. `(held >> x) & 1` reads bit x of `held`: `>>` moves all the bits x places to the right, so that bit x lands in the last place, and `& 1` keeps only that place (Law 13 counted bits with `Integer.bitCount` and `1 << n`). Java needs the brackets in `((held >> x) & 1) == 1`, because it does `==` before `&`; Python does `&` first, so `(held >> x) & 1 == 1` reads the same.
+:::
+
+The second program is about the fourth rule. A leader has just told a client that a command is done, and then it fails. The program lists every case. A case says which of the other copies had stored the command, every subset of them, each copy a bit of a number as in Law 13, and which of the survivors wins the next vote. The command is **lost** in a case when the winner does not hold it, because the log of the new leader goes on without it. There are two rules, each with two settings. The leader says *done* when it alone has stored the command, or when a majority has. A copy votes for any candidate that asks, or only for a candidate that is not behind, so that a copy that holds the command refuses a candidate that lacks it. The table runs all four ways for 3, 5 and 7 copies, and counts the cases and the lost ones. The cases are not equally likely, so the share lost is not a chance. What matters is whether a lost case exists.
+
+```java ex=agree2
+static final int[] SIZES = {3, 5, 7};           // copies in a shard
+static final String[] TOLD = {"the leader has it", "a majority has it"};
+static final String[] VOTES = {"any candidate", "a candidate not behind"};
+
+static long[] cases(int copies, boolean majorityTold, boolean refuseBehind) {
+    int need = copies / 2 + 1;                  // a majority of all the copies
+    long won = 0, lost = 0;
+    for (int held = 0; held < (1 << copies); held += 2) {   // bit 0: the leader
+        int stored = 1 + Integer.bitCount(held);            // the leader holds it too
+        if (majorityTold && stored < need) {
+            continue;                           // the leader would not have said done
+        }
+        for (int x = 1; x < copies; x++) {      // copy x asks the others for votes
+            boolean holds = ((held >> x) & 1) == 1;
+            int votes = 1;                      // x votes for itself
+            for (int v = 1; v < copies; v++) {
+                if (v == x) {
+                    continue;
+                }
+                boolean vHolds = ((held >> v) & 1) == 1;
+                if (!refuseBehind || holds || !vHolds) {
+                    votes++;                    // v does not refuse x
+                }
+            }
+            if (votes >= need) {                // x wins the vote
+                won++;
+                if (!holds) {
+                    lost++;                     // and the command is not in its log
+                }
+            }
+        }
+    }
+    return new long[]{won, lost};
+}
+
+public static void main(String[] args) {
+    System.out.printf("%-8s%-27s%-24s%6s%7s%n", "copies", "the leader says done when",
+                      "a copy votes for", "cases", "lost");
+    for (int copies : SIZES) {
+        for (int way = 0; way < 4; way++) {
+            long[] r = cases(copies, way % 2 == 1, way >= 2);
+            System.out.printf("%-8d%-27s%-24s%6d%7d%n", copies, TOLD[way % 2],
+                              VOTES[way / 2], r[0], r[1]);
+        }
+    }
+}
+```
+```python ex=agree2
+SIZES = (3, 5, 7)                               # copies in a shard
+TOLD = ("the leader has it", "a majority has it")
+VOTES = ("any candidate", "a candidate not behind")
+
+
+def cases(copies, majority_told, refuse_behind):
+    need = copies // 2 + 1                      # a majority of all the copies
+    won = lost = 0
+    for held in range(0, 1 << copies, 2):       # bit 0 is the failed leader
+        stored = 1 + held.bit_count()           # the leader holds it too
+        if majority_told and stored < need:
+            continue                            # the leader would not have said done
+        for x in range(1, copies):              # copy x asks the others for votes
+            holds = (held >> x) & 1 == 1
+            votes = 1                           # x votes for itself
+            for v in range(1, copies):
+                if v == x:
+                    continue
+                v_holds = (held >> v) & 1 == 1
+                if not refuse_behind or holds or not v_holds:
+                    votes += 1                  # v does not refuse x
+            if votes >= need:                   # x wins the vote
+                won += 1
+                if not holds:
+                    lost += 1                   # and the command is not in its log
+    return won, lost
+
+
+print(f"{'copies':<8}{'the leader says done when':<27}{'a copy votes for':<24}"
+      f"{'cases':>6}{'lost':>7}")
+for copies in SIZES:
+    for way in range(4):
+        won, lost = cases(copies, way % 2 == 1, way >= 2)
+        print(f"{copies:<8}{TOLD[way % 2]:<27}{VOTES[way // 2]:<24}{won:6d}{lost:7d}")
+```
+
+Read the table by copies. Take 3 copies, with the leader saying *done* as soon as it holds the command itself. There are **8 cases**: the other two copies may hold the command in 4 ways (neither, one, the other, or both), and either of the two may win the vote. In **4 of the 8** the winner lacks the command, and it is lost. Let the leader say *done* only when a majority holds the command, and 3 of the 4 ways are left, since one of the other two must hold it: **6 cases and 2 lost**, the cases in which the copy that lacks the command wins, because any copy votes for any candidate. Keep the early *done* and let a copy refuse a candidate that is behind: 6 cases and 2 lost again, but now they are the cases in which no other copy holds the command, and no vote can find a command that sits only on the machine that failed. **With both rules there are 4 cases and none is lost.**
+
+The rows for 5 and 7 copies say the same at a larger size. Each rule alone still loses commands: 16 of 44 cases and 16 of 48 with 5 copies, 96 of 252 and 96 of 288 with 7. The two together lose none: 28 cases with 5 copies and 156 with 7.
+
+Why both rules lose none is Law 13 again, in a few lines. A done command is held by a majority of m copies: the leader, which has failed, and at least m − 1 of the survivors. A candidate that lacks the command is refused by those m − 1, so it can get votes only from the survivors that do not hold it, itself included, which are at most (n − 1) − (m − 1) = n − m. That is fewer than m, because 2m is more than n. So a candidate that lacks the command never wins. With 5 copies m = 3, and a candidate without the command can collect at most 5 − 3 = 2 votes where it needs 3.
+
+In symbols: n copies, a majority m = ⌊n ÷ 2⌋ + 1. Survivors that hold a done command: at least m − 1. Votes for a candidate that lacks it: at most (n − 1) − (m − 1) = n − m, and n − m < m since 2m > n. For n = 5: 5 − 3 = 2 < 3.
+
+::: logic
+**Which laws say so.** Law 9: with 33 shards a leader changes every 30.3 days, so the rules for a change of leader are used all the time. Law 10: when a standby hears nothing it cannot tell a dead primary from a slow one, so taking over is a guess, and the design makes the guess harmless. Law 11: a lease is measured by the holder's own elapsed time, since the clocks of different machines do not agree, and its number is a counter that rises and not a time. Law 12: copies that apply the same commands in the same order end equal, and the log is that order. Law 13: two majorities of one group share a copy, so a term has one leader, and a command that was done survives a change of leader. Law 14: in a split only the side with a majority goes on, and the price of one history is that a shard with two of its three copies lost stops taking writes. Law 15: a step of a saga and its undo must each be safe to repeat, because the message that starts them may arrive twice. **Vote by majority, once in a term. Make the right to lead a lease with a number that rises, and have the store refuse a lower one. Call a command done when a majority holds it, and let a copy that holds it refuse a candidate that lacks it. Then a shard has one history, and a change of leader costs about one lease.**
+:::
+
+::: breaks
+**When the answer changes.** (1) *An even number of voters.* Four copies can split 2 and 2 so that nobody has the 3 that they need, and they survive one failure, as three do. (2) *Two of three copies are lost.* No majority is left, and the shard stops taking writes (Law 14). The design chooses to refuse and stay consistent. (3) *The store cannot check the number.* With a plain file share, or a service that you do not control, the lease is only a hint: the old leader can check it, pause, and write after it has run out. (4) *A number made from a clock.* It can repeat or go backwards when clocks differ (Law 11), so the number must be a counter that goes up by one for each new lease. (5) *A leader that is slow and not dead.* Followers that time out start elections, and while one runs no write is taken. A timeout that is too short starts needless elections, and one that is too long leaves the shard without a leader for longer. (6) *The coordinator of a two-phase commit dies between the phases.* Every store that said yes waits, in doubt, with its locks held. (7) *An undo that is not safe to repeat.* A saga whose undo refunds twice when it runs twice is worse than no saga, and a step that cannot be undone must come last. (8) *One order costs more than it is worth.* A leader is one path for all the writes of its shard. Where the state is small and a short outage is fine, one machine with backups is simpler. Where any copy must accept writes, a quorum with no leader is the other way, and it gives up one order for all the writes.
+:::
+
+::: try
+**A longer lease, a smaller majority.** In the first program change the `30` in `LEASES` to `20`: a lease of 20 s runs out in 1.78% of the sleeps, where the formula says e^(−4) = 1.83%, and a failover costs 0.634% of the year's allowance, twice the 0.317% of 10 s. A longer lease makes a second leader rarer and a failover dearer. Put it back. In the second program change `stored < need` to `stored < 2`, so that the leader says *done* when two copies hold the command, whatever the size of the group. With 3 copies nothing changes, since a majority of 3 is 2. With 5 copies the last row, which lost nothing, now loses 12 of 44 cases, and with 7 copies 90 of 282: two copies are not a majority of 5, and a candidate that lacks the command can still win. The majority is not a detail.
+:::
+
+::: later
+**Where this comes back.** Every shard now has one history, and every call is guarded. What is left is the **blast radius**, the share of the users that one fault reaches, and here it is all of them. All 33 shards run one release and share one set of pools, so one bad release, one poison request or one noisy customer reaches every user at once. Copies do not help: every copy runs the same code, so a bad release is on all of them together. Rung 10 builds the whole stack in cells, each complete and with a size limit of its own, and sends a release to one cell at a time, so that one bad release reaches one cell and not everyone.
+:::
+
+::: keep
+**Keep:** when a shard must have one history, give it **three copies, one in each zone**, because a pair cannot vote and four are no better than three. **Vote once in a term**: two majorities share a copy, so a term has one leader. Make the right to lead a **lease** with a **number that rises**, and let the store refuse a lower number, because a leader that slept cannot know that it was replaced: a lease of 10 s runs out in about 13.7% of random sleeps that average 5 s. Call a command **done when a majority holds it**, and let a copy that holds it refuse a candidate that lacks it: then no done command is lost, in every case listed for 3, 5 and 7 copies. Keep a change across stores whole with a **two-phase commit** (locks held, and a coordinator that may die), a **saga** (steps and undos that are safe to repeat, the step that cannot be undone last) or an **outbox** (the message written beside the data, sent at least once). **Derive:** the majority ⌊n ÷ 2⌋ + 1 and the failures survived, n minus it; the overlap 2m − n; a change of leader every 1,000 ÷ 33 = 30.3 days; the cost of a lease, its seconds over 3,153.6; the chance that a sleep outlasts a lease, e^(−lease ÷ mean). **Watch:** the lost majority, the store that cannot check numbers, and the coordinator that dies between two phases.
+:::
+
+```python ex=agree-check hidden
+import itertools
+import math
+from fractions import Fraction
+from math import comb
+
+#@borrow generator
+
+
+def half_up(x):                                 # round to the nearest whole, halves up
+    return int(x + Fraction(1, 2))
+
+
+def text(n, places):                            # 1234 with 2 places becomes 12.34
+    return f"{n // 10 ** places}.{n % 10 ** places:0{places}d}"
+
+
+ok = True
+
+# a change of leader somewhere: 33 primaries, each failing once in 1,000 days
+rate = 33 * Fraction(1, 1000)                   # failures of some primary, a day
+every = 1 / rate
+a_year = 365 * rate
+ok = ok and every == Fraction(1000, 33) and text(half_up(every * 10), 1) == "30.3"
+ok = ok and a_year == Fraction(12045, 1000) and half_up(a_year) == 12
+
+# majorities by counting: the smallest group such that two groups of it always share a copy
+table = []
+for n in range(1, 8):
+    m = next(k for k in range(1, n + 1)
+             if all(set(a) & set(b) for a in itertools.combinations(range(n), k)
+                    for b in itertools.combinations(range(n), k)))
+    table.append((n, m, n - m))
+ok = ok and table == [(1, 1, 0), (2, 2, 0), (3, 2, 1), (4, 3, 1), (5, 3, 2), (6, 4, 2), (7, 4, 3)]
+ok = ok and all(m == n // 2 + 1 for n, m, _ in table)
+ok = ok and [2 * m - n for n, m, _ in table if n in (3, 5)] == [1, 1]
+
+# machines, and the days between failures
+machines = [145 + 33 * copies for copies in (2, 3)]
+ok = ok and machines == [211, 244] and 33 * 2 == 66 and 33 * 3 == 99
+days = [Fraction(1000, m) for m in machines]
+ok = ok and [half_up(d * 1000) for d in days] == [4739, 4098]
+ok = ok and [text(half_up(d * 100), 2) for d in days] == ["4.74", "4.10"]
+
+# the lease against the year's allowance for being down
+allowed = Fraction(365 * 86400) * Fraction(1, 10_000)
+ok = ok and allowed == Fraction(31536, 10)
+shares = [Fraction(lease) / allowed for lease in (10, 30)]
+ok = ok and [f"{100 * float(s):.3f}" for s in shares] == ["0.317", "0.951"]
+ok = ok and shares[1] == 3 * shares[0]
+per_year = 365 * Fraction(1, 1000)              # failovers of one shard in a year
+down = per_year * 10                            # seconds a year, with a lease of 10 s
+ok = ok and per_year == Fraction(365, 1000) and down == Fraction(365, 100)
+ok = ok and f"{100 * float(down / allowed):.3f}" == "0.116"
+ok = ok and f"{100 * float(Fraction(20) / allowed):.3f}" == "0.634"      # the try-it
+
+# random pauses, counted against a threshold on the draw and not by computing the gap
+draws = [next_fraction() for _ in range(200_000)]
+s = 12345                                       # the generator again, from its constants
+for i in range(200_000):
+    s = (s * 25214903917 + 11) % (1 << 48)
+ok = ok and state == s                          # exactly 200,000 draws were made
+
+
+def count_longer(lease, mean, part):            # pauses longer than the lease, in one 100,000
+    threshold = 1 - math.exp(-lease / mean)     # a gap is longer than the lease above this
+    return sum(1 for u in part if u > threshold)
+
+
+first, second = draws[:100_000], draws[100_000:]
+ok = ok and len(first) == len(second) == 100_000
+counts = [count_longer(10, 5, first), count_longer(30, 5, second)]
+ok = ok and counts == [13729, 241]
+ok = ok and count_longer(20, 5, second) == 1781                           # the try-it
+ok = ok and [f"{c / 1000:.2f}" for c in counts] == ["13.73", "0.24"]
+ok = ok and f"{1781 / 1000:.3f}" == "1.781"
+ok = ok and [f"{100 * math.exp(-lease / 5):.2f}" for lease in (10, 30)] == ["13.53", "0.25"]
+ok = ok and f"{100 * math.exp(-20 / 5):.2f}" == "1.83"                    # the try-it
+ok = ok and round(math.exp(-2), 6) == 0.135335 and round(math.exp(-6), 6) == 0.002479
+ok = ok and Fraction(1, 8) < math.exp(-2) < Fraction(1, 7)
+ok = ok and 0.13 < counts[0] / 100_000 < 1 / 7
+for c, lease in zip(counts, (10, 30)):
+    p = math.exp(-lease / 5)
+    sigma = math.sqrt(100_000 * p * (1 - p))
+    ok = ok and abs(c - 100_000 * p) < 4 * sigma         # near what the formula says
+
+
+def store(check, numbers):                      # a store that may refuse a lower number
+    highest, kept = 0, []
+    for n in numbers:
+        if not check or n >= highest:
+            kept.append(n)
+            highest = max(highest, n)
+    return kept
+
+
+ok = ok and store(True, [41, 42, 41, 42, 41]) == [41, 42, 42]
+ok = ok and store(False, [41, 42, 41, 42, 41]) == [41, 42, 41, 42, 41]
+
+# a change across two stores
+ok = ok and Fraction(1_000_000, 1000) == 1000 and 1000 * Fraction(5, 1000) == 5
+
+
+def all_work(n):                                # all n steps work, each 99 times in 100
+    return Fraction(99, 100) ** n
+
+
+def weights(n):                                 # every pattern of n steps, and its chance
+    for pattern in itertools.product((True, False), repeat=n):
+        weight = Fraction(1)
+        for works in pattern:
+            weight *= Fraction(99, 100) if works else Fraction(1, 100)
+        yield pattern, weight
+
+
+for n in range(0, 11):
+    every_pattern = list(weights(n))
+    ok = ok and len(every_pattern) == 2 ** n and sum(w for _, w in every_pattern) == 1
+    ok = ok and sum(w for p, w in every_pattern if all(p)) == all_work(n)
+    ok = ok and sum(w for p, w in every_pattern if not all(p)) == 1 - all_work(n)
+ok = ok and [f"{100 * float(1 - all_work(n)):.2f}" for n in (5, 10)] == ["4.90", "9.56"]
+goes_out_first = all_work(1) * (1 - all_work(4))     # first of 5: it goes out, a later step fails
+goes_out_last = all_work(5) * (1 - all_work(0))      # last of 5: no later step is left to fail
+ok = ok and f"{100 * float(goes_out_first):.2f}" == "3.90" and goes_out_last == 0
+
+
+# the lost commands, by counting how many survivors hold the command
+def closed(n, told, refuse_behind):
+    s = n - 1                                   # survivors
+    need = n // 2 + 1
+    won = lost = 0
+    for k in range(s + 1):                      # k survivors hold the command
+        if 1 + k < told:
+            continue                            # the leader would not have said done
+        if refuse_behind:
+            lacking_wins = s - k >= need        # it gets votes only from those without it
+        else:
+            lacking_wins = s >= need            # every survivor votes for any candidate
+        won += comb(s, k) * (k + (s - k if lacking_wins else 0))     # holders always win
+        lost += comb(s, k) * (s - k if lacking_wins else 0)
+    return won, lost
+
+
+expected = {3: [(8, 4), (6, 2), (6, 2), (4, 0)],
+            5: [(64, 32), (44, 16), (48, 16), (28, 0)],
+            7: [(384, 192), (252, 96), (288, 96), (156, 0)]}
+for n in (3, 5, 7):
+    told = (1, n // 2 + 1, 1, n // 2 + 1)       # alone, or a majority
+    ways = [closed(n, told[way], way >= 2) for way in range(4)]
+    ok = ok and ways == expected[n]
+# why both rules lose none: a candidate without the command gets at most n - m votes
+for n in range(3, 12):
+    m = next(k for k in range(1, n + 1) if 2 * k > n)   # two groups of m always share a copy
+    ok = ok and m == n // 2 + 1 and (n - 1) - (m - 1) == n - m < m
+    ok = ok and closed(n, m, True)[1] == 0
+m5 = 5 // 2 + 1
+ok = ok and m5 == 3 and 5 - m5 == 2 < m5
+# the try-it: told "done" when two copies hold it, whatever the size of the group
+ok = ok and [closed(n, 2, True) for n in (3, 5, 7)] == [(4, 0), (44, 12), (282, 90)]
+print('OK' if ok else 'WRONG')
+```
+
+::: answer
+**(a) 30.3 days, (b) about 13.5 in 100, (c) 244 machines and 4.10 days.** (a) A primary fails once in 1,000 days and there are 33 of them, so a change of leader comes every 1,000 ÷ 33 = 30.3 days, about 12 times a year. A change of leader is routine. (b) When sleeps are random with an average of 5 s, the chance of a sleep longer than 10 s is e^(−10 ÷ 5) = e^(−2) = 0.135, between one in eight and one in seven. The program counts 13.73% in 100,000 random sleeps. A guess of 5 in 100 or less trusts a lease of twice the average sleep to be safe. It is not safe, and that is why the store must check the number as well. (c) 145 program servers and 33 shards of 3 copies make 145 + 99 = 244 machines. Something fails every 1,000 ÷ 244 = 4.10 days, against 4.74 with 211 machines.
+
+In symbols: 1,000 ÷ 33 = 30.3. e^(−10 ÷ 5) = 0.135. 145 + 33 × 3 = 244, and 1,000 ÷ 244 = 4.10.
 :::

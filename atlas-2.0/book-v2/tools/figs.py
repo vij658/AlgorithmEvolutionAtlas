@@ -1,4 +1,4 @@
-# V36 · 2026-12-29 03:39 CST
+# V37 · 2026-12-29 04:16 CST
 """Figures for the book, drawn as SVG by small functions. One call: make(name, args) -> (svg text, alt text).
 
 Drawn for a black-and-white e-ink screen: strong outlines, pale fills, words next to every colour.
@@ -2428,7 +2428,65 @@ def _arch_region():
         'two Regions: users go to the nearest one that is up, the data is copied with a lag, the second Region comes in four steps, and two writers merge by the larger count'
 
 
-ARCH = {'box': _arch_box, 'tiers': _arch_tiers, 'pair': _arch_pair, 'copies': _arch_copies, 'zones': _arch_zones, 'shards': _arch_shards, 'feeds': _arch_feeds, 'guards': _arch_guards, 'agree': _arch_agree, 'cells': _arch_cells, 'region': _arch_region}
+def _arch_run():
+    """Rung 12: the bill and its five levers; a limit as a date; a game day that measures the recovery."""
+    W, H = 660, 526
+
+    def tag(x, y, n):                           # a digit in a small circle
+        return '<circle cx="%d" cy="%d" r="9.5" fill="#fff" stroke="#111" stroke-width="1.6"/>' % (x, y) + T(x, y + 5, str(n), 13, weight='bold')
+
+    body = tag(24, 14, 1) + T(42, 19, 'the bill: a price times a quantity, summed over everything that is metered', 13.5, anchor='start', weight='bold')
+    meters = (('machines', '540 × 730 = 394,200', MINT), ('stored data', 'bytes kept for a month', PALE2),
+              ('data sent out', 'bytes that leave', ROSE), ('metered calls', 'calls to a service', PALE))
+    for k, (name, sub, fill) in enumerate(meters):
+        body += _node(10 + 163 * k, 30, 151, 54, name, sub, fill=fill, sw=2, tsize=14.5)
+    levers = (('match the fleet', 'to the peak'), ('commit the', 'steady part'), ('cold data to', 'cold storage'),
+              ('send less', 'data out'), ('delete what', 'nobody uses'))
+    for k, (one, two) in enumerate(levers):
+        x0 = 10 + 129 * k
+        body += R(x0, 96, 120, 38, fill='#fff', sw=1.8, rx=6) + T(x0 + 60, 112, one, 12.5) + T(x0 + 60, 127, two, 12.5)
+    body += T(330, 152, 'five levers; each cut saves its share of the line it is cut from, and each costs flexibility', 12.5)
+
+    body += tag(24, 176, 2) + T(42, 181, 'a limit is a date: room = limit ÷ load now', 13.5, anchor='start', weight='bold')
+    scale = 612 / 330.0                          # pixels for one machine
+    body += R(24, 196, 612, 24, fill='#fff', sw=1.8, rx=4) + R(24, 196, 270 * scale, 24, fill=MINT, sw=1.8, rx=4)
+    body += L(24 + 300 * scale, 188, 24 + 300 * scale, 228, sw=3.2) + T(24 + 300 * scale + 6, 186, 'limit 300 per Region', 12.5, anchor='end', weight='bold')
+    body += T(24 + 270 * scale - 6, 212, 'today 270', 12.5, anchor='end', weight='bold')
+    months = (('month 0', '270.0', '#fff'), ('month 1', '283.5', '#fff'), ('month 2', '297.7', PALE), ('month 3', '312.6', ROSE))
+    for k, (name, load, fill) in enumerate(months):
+        x0 = 10 + 163 * k
+        body += R(x0, 238, 151, 30, fill=fill, sw=1.8, rx=6) + T(x0 + 75.5, 257, name + ' · ' + load + (' · over' if k == 3 else ''), 12.5)
+    body += T(330, 286, 'growth 5% a month: the limit comes in 2.16 months; ask a month before, if a change takes a month', 12.5)
+    chain = (('machines', '1.11 times'), ('calls to stores', '1.20 times'), ('disk volumes', '2.50 times'))
+    for k, (name, room) in enumerate(chain):
+        x0 = 10 + 226 * k
+        body += R(x0, 298, 192, 40, fill=PALE2 if k == 0 else '#fff', sw=2, rx=8) + T(x0 + 96, 315, name, 13, weight='bold') + T(x0 + 96, 331, 'room ' + room, 12.5)
+        if k < 2:
+            body += A(x0 + 194, 318, x0 + 224, 318, sw=2.4)
+    body += T(330, 356, 'plan at ten times today: list every limit it meets, in the order they come', 12.5)
+
+    body += tag(24, 380, 3) + T(42, 385, 'a recovery plan is a guess until it is run', 13.5, anchor='start', weight='bold')
+    px = 612 / 47.0                              # pixels for one minute
+    x = 24.0
+    for name, minutes, fill in (('detect', 5, PALE), ('decide', 10, PALE2), ('restore', 25, ROSE), ('verify', 7, MINT)):
+        body += R(x, 400, minutes * px, 32, fill=fill, sw=1.8, rx=3)
+        if name == 'restore':                    # the mark of the plan crosses this box, so the word stays to its left
+            body += T(x + 10, 421, '%s %d' % (name, minutes), 12.5, anchor='start', weight='bold')
+        else:
+            body += T(x + minutes * px / 2, 421, '%s %d' % (name, minutes), 12.5, weight='bold')
+        x += minutes * px
+    body += L(24 + 30 * px, 394, 24 + 30 * px, 440, sw=3.2) + T(24 + 30 * px - 8, 463, 'the plan: 30 min', 12.5, anchor='end', weight='bold')
+    body += L(24 + 30 * px, 446, 636, 446, sw=2) + L(24 + 30 * px, 441, 24 + 30 * px, 451, sw=2) + L(636, 441, 636, 451, sw=2)
+    body += T((24 + 30 * px + 636) / 2, 463, 'gap 17 min', 12.5, weight='bold') + T(24, 463, 'measured 47 min', 12.5, anchor='start', weight='bold')
+    plan = (('hypothesis', 'what should hold'), ('blast radius', 'what may break'), ('abort condition', 'when to stop'), ('who watches', 'which signal'))
+    for k, (one, two) in enumerate(plan):
+        x0 = 10 + 163 * k
+        body += R(x0, 474, 151, 38, fill='#fff', sw=1.8, rx=6) + T(x0 + 75.5, 490, one, 12.5, weight='bold') + T(x0 + 75.5, 505, two, 12)
+    return svg(W, H, body, 'three bands. First, the bill is a price times a quantity over everything that is metered: 540 machines for 730 hours, which is 394,200 machine-hours a month, stored data, data sent out and metered calls, with five levers that cut it: match the fleet to the peak, commit the steady part, move cold data to cold storage, send less data out, and delete what nobody uses. Second, a limit is a date: a bar shows 270 machines today against a limit of 300 per Region, room 1.11 times, and at 5 percent growth a month the load is 270.0, 283.5, 297.7 and 312.6 machines in months 0 to 3, so the limit comes in 2.16 months; the limits come in the order machines 1.11, calls to the stores 1.20 and disk volumes 2.50 times. Third, a game day measures the recovery: detect 5, decide 10, restore 25 and verify 7 minutes make 47 minutes against a plan of 30, a gap of 17, and a plan names a hypothesis, a blast radius, an abort condition and who watches which signal'), \
+        'running it: the bill is a price times a quantity and five levers cut it, a limit is a date that growth reaches, and a game day measures the recovery that the plan only promised'
+
+
+ARCH = {'box': _arch_box, 'tiers': _arch_tiers, 'pair': _arch_pair, 'copies': _arch_copies, 'zones': _arch_zones, 'shards': _arch_shards, 'feeds': _arch_feeds, 'guards': _arch_guards, 'agree': _arch_agree, 'cells': _arch_cells, 'region': _arch_region, 'run': _arch_run}
 
 
 def arch(kind='box'):

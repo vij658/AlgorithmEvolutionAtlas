@@ -1,4 +1,4 @@
-<!-- V17 · 2026-12-29 03:39 CST -->
+<!-- V18 · 2026-12-29 04:21 CST -->
 @@chapter plan "The plan for the whole book" yellow
 
 This page is a plan, not a promise. It shows where the laws and the rungs of this sample sit in the whole book and what is meant to come after them. Everything marked *planned* can change, and you decide.
@@ -35,9 +35,9 @@ This page is a plan, not a promise. It shows where the laws and the rungs of thi
 
 Each law is a short argument you can check with a program that simulates the machines and the lost messages, or the keys and the requests that a hash sends to them.
 
-## Part 3: The ladder (twelve rungs, the first eleven are written)
+## Part 3: The ladder (twelve rungs, all written)
 
-A design that starts as one machine and grows one rung at a time. The first rung breaks after a few thousand users; every later rung comes in when a number computed from the laws of Parts 1 and 2 says that the one before it has run out.
+A design that starts as one machine and grows one rung at a time. The first rung breaks after a few thousand users; every later rung comes in when a number computed from the laws of Parts 1 and 2 says that the one before it has run out, and the last rung runs the finished design: its bill, its limits and its recovery.
 
 | # | Rung | It breaks because of | State |
 | --- | --- | --- | --- |
@@ -52,7 +52,7 @@ A design that starts as one machine and grows one rung at a time. The first rung
 | 9 | Agree on one history | change: one bad release, one poison request or one noisy customer reaches all 33 shards at once | written |
 | 10 | Services and cells | distance, and the loss of a whole place: a user 8,000 km away pays at least 80 ms there and back, and one Region is one place that can be lost | written |
 | 11 | A second Region | cost, limits and practice: 540 machines run every hour of the month, each Region has limits of its own, and a recovery that has never been tried is right only on paper | written |
-| 12 | Run it | none: this is the last rung, and what is left is to run it | planned |
+| 12 | Run it | none: the ladder stops here, and what is left stands beside it, in the designs of Part 4 | written |
 
 ## Part 4: Designs (six to eight, planned)
 
@@ -68,4 +68,4 @@ Eight dated facts about one cloud: regions and zones; durability is not availabi
 
 ## Size and next pieces
 
-About forty cards. This piece holds twenty-seven of them: the eight laws of Part 1, the eight laws of Part 2 and the first eleven rungs of the ladder. The next pieces would hold the other rungs. Cards that need chance experiments reuse the random-number rule of Law 3 and point to the maths shelf of the algorithms book for probability and distributions.
+About forty cards. This piece holds twenty-eight of them: the eight laws of Part 1, the eight laws of Part 2 and the twelve rungs of the ladder. The next pieces would hold the designs of Part 4. Cards that need chance experiments reuse the random-number rule of Law 3 and point to the maths shelf of the algorithms book for probability and distributions.

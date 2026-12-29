@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-29 03:51 CST -->
+<!-- V3 · 2026-12-29 04:19 CST -->
 @@color blue
 
 @@block 10 cells "Services and cells" AR-09 "Build the whole stack as ten complete cells of a million users behind a thin router, send each release to one cell at a time, and read each cell by its own signals against an error budget; cap each customer, and give it only a small group of workers. One bad release then reaches a tenth of the users, and the walk needs 26 more machines." needs=ax:series,ax:parallel,ax:queue,ax:fanout,ax:normal,ax:hashing
@@ -1507,4 +1507,704 @@ print("OK" if ok else "WRONG")
 **(a) 80 ms for a round trip and 320 ms for a page, (b) 40 ms, (c) 120%, and 540 machines.** (a) A signal goes 200 km in a millisecond, so 8,000 km one way takes 8,000 ÷ 200 = 40 ms and there and back 80 ms (Law 2). A page of four round trips one after another takes 4 × 80 = 320 ms, more than the target of 200 ms, and no purchase lowers it. A guess near 100 ms forgets that the four trips cannot overlap, and one near 40 forgets the way back. (b) At 1,000 km a round trip is 2 × 1,000 ÷ 200 = 10 ms and four trips are 40 ms, eight times less, and inside the target. (c) The failed Region's 60% goes to the other, which already carries 60%, so it faces 60% + 60% = 120% of what it can carry, more than it can. For the survivor to take every user each Region must stay at or below 50%, and each must be as large as a Region that carries everyone, 270 machines, so two Regions need 2 × 270 = 540. A guess of 270 forgets that the second Region must be able to stand alone.
 
 In symbols: 2 × 8,000 ÷ 200 = 80, 4 × 80 = 320. 2 × 1,000 ÷ 200 = 10, 4 × 10 = 40. 60% + 60% = 120%, 100 × (2 − 1) ÷ 2 = 50%, 2 × 270 = 540.
+:::
+
+@@block 12 run "Run it" AR-11 "Read the bill in machine-hours and cut its biggest line first, commit only to the load that is there in every hour, give every limit of a Region the date that growth reaches it and ask for a change in time, and run the recovery once, because a plan that has not been run is a guess. The design that stands on paper then has a bill that can be read, limits that are met in time and a recovery that was timed: 394,200 machine-hours a month for two Regions live, a limit reached in 2.16 months, and a recovery of 47 minutes where the plan said 30." needs=ax:rate,ax:queue,ax:series,ax:fanout,ax:normal,ax:silence
+
+::: guess title="The bill, the limit and the drill"
+Rung 11 ended with 540 machines in two Regions, both live, and a promise of 99.99%. On paper it is finished. Three things are left that no earlier rung asked: what it costs to run, where it meets a limit that is not its own, and whether a recovery takes as long as the plan says. A month has 730 hours, and a year of 99.99% allows 52.56 minutes of being down.
+
+(a) A machine that is promised for the whole month costs 30% less for each hour (invented) and is paid for every hour, busy or not. In what share of the hours must it be busy to pay? <span class="blank">&nbsp;</span><br>
+(b) A Region may hold at most 300 machines (invented) and holds 270, and the load grows 5% a month (invented). In how many months is the limit reached? <span class="blank">&nbsp;</span><br>
+(c) The plan says that a recovery takes 30 minutes, and the first drill takes 47. What share of the year's allowance does one such event spend? <span class="blank">&nbsp;</span>
+:::
+
+**What it is.** Rung 11 left a design that stands on paper: ten million daily users, a nearest Region for each, ten cells in every Region and a promise of 99.99%. Three questions are left, and each is answered by a number that the earlier rungs did not need. What does it **cost** to run for a month? Where does it meet a **limit** that is not its own, such as the most machines that one Region will give to one account? And does a **recovery** take as long as the plan says? The force at this rung is **cost**, and the answer is less a new part than a way of working: a bill that is read, a list of limits that is kept ahead of growth, and a drill that is run. The picture marks the three with the numbers 1 to 3.
+
+@@fig arch run | Rung 12. The bill is a price times a quantity over everything that is metered, and five levers cut it (1). A limit is a date: the room is the limit over today's load, and growth turns it into months (2). A game day times each step of a recovery and compares the total with the plan (3).
+
+*The bill* (1). Whatever is metered is charged, and a **bill** is a price times a quantity, summed over everything metered. Three lines are usually the biggest: **compute**, the machines times the hours they run, where a **machine-hour** is one machine running for one hour; **storage**, the bytes kept for a month; and **data sent out**, the bytes that leave a Region or the provider. Prices come from outside and change, so the programs below use none and count quantities, which come from the design. A month has 8,760 ÷ 12 = 730 hours. The 211 machines of rung 7 are 211 × 730 = 154,030 machine-hours, the 270 of one Region at rung 10 are 197,100, and two Regions both live, 540 machines, are 394,200. **The bill follows the shape of the design**, and each rung added to it. Five levers cut a bill: **match the fleet to the peak**, so that machines run only while the load needs them; **commit** for the steady part of the load, at a lower price; **move cold data** to a cheaper kind of storage that is slower to read; **send less data out**; and **delete what nobody uses**. Each buys a saving with some flexibility. A commitment cannot be undone, and a fleet cut to the average load fails at the peak.
+
+*Which cut first.* A cut saves its share of the line it is cut from, so the biggest line comes before the best discount. In an invented bill of 1,600 units, 100 for the machines and 1,500 for data sent out, which is 15 times as much, 30% off the machines saves 30 units, 1.9% of the bill, and 10% less data sent out saves 150, 9.4%: five times more.
+
+*A commitment.* A machine that is promised for the month costs 30% less for each hour (invented) and is paid for in every hour: 0.70 × 730 = 511 machine-hours, busy or not. On demand it is paid for only its busy hours. So the commitment wins when the machine is busy for more than 70% of the hours, which is 511 of 730. One machine that stands idle for the month loses 511, and one that is busy all month gains 730 − 511 = 219, so a commitment is a bet on the **floor** of the load, the number of machines that are busy in every hour. The 240 database machines never rest, so committing them saves 0.30 × 240 × 730 = 52,560 machine-hours, 13.3% of the 394,200. The 300 program servers are sized for the peak, which is three times the average, and nobody has measured how many of them stay busy in every hour. So none is committed until someone does.
+
+*A limit is a date* (2). A provider limits what one account may use in one Region: machines, calls a second to a service, disk volumes, uploads a second. The limit belongs to the place, and the design must stay under it. The **room**, or headroom, is the limit divided by today's load, 300 ÷ 270 = 1.11 for machines. Growth turns the room into a date. A load that grows by g each month is multiplied by (1 + g) every month, and it meets the limit after m months, where (1 + g)<sup>m</sup> equals the room, so m = ln(room) ÷ ln(1 + g). At 5% a month (invented) that is ln(300 ÷ 270) ÷ ln(1.05) = 2.16 months. A change of a limit takes time, and nobody looks at the numbers every day, so the request goes in when the time left falls to **the time a change takes plus the gap between two looks**. If a change takes a month and the numbers are looked at once a month (both invented), that is 2 months, and 2.16 − 2 = 0.16 months, about five days, is all that is left to wait. **Plan at ten times today's load** and list every limit that it meets, in the order they come. The order can surprise: the four limits of the walk (all invented) are met at 1.11 times today's load for machines, 1.20 for calls a second to the stores, 2.50 for disk volumes and 33.33 for photo uploads. And the unit of a limit is part of it: a feed load makes 8 calls to the stores, so a limit counted in calls comes long before one counted in feed loads would.
+
+*A recovery is a guess until it is run* (3). Rung 11 gave times for a lost Region: both live moves the users in 90 seconds, and a pilot light is back in 1,800 seconds (invented). They are predictions. A **game day** breaks something on purpose and times the recovery. Its plan has four parts: a **hypothesis**, what should hold, such as 'losing one cell keeps errors under 1% and the recovery within 30 minutes'; a **blast radius**, what may be broken and nothing more; an **abort condition**, the signal at which the drill stops; and **who watches which signal**. A recovery is four steps in a row: **detect**, **decide**, **restore** and **verify**. Detect is Law 10 at work, because a dead machine and a slow one look the same until enough checks have failed. A first drill that takes 5 + 10 + 25 + 7 = 47 minutes (invented) against a plan of 30 shows a gap of 17. A year of 99.99% allows 3,153.6 seconds, 52.56 minutes, so the plan spends 57.1% of the allowance and the drill 89.4%, and a second event like it in the same year would break the promise. The cure is the law of the bill: a cut saves its share of the line it is cut from, so **fix the biggest step and run again**. And a drill must be able to find something. A cell has 15 program servers and is planned 60% busy at the peak, so the work of 9 servers is spread over 15. Kill one and the other 14 are 64.3% busy, and nothing shows. The cell is overloaded only when 7 are gone, because it holds 6 spare, and from there a wait has no limit (Law 4).
+
+**What it buys.** *A bill that can be read.* The machine-hours of each design, and which lever pays, as in the first program: committing the machines that never rest saves 13.3% of the machine line, and a cut in the biggest line saves most. *Limits met in time.* Every limit has a date and the request goes in before it: the machines of a Region are met in 2.16 months, and the request is due in five days. *A recovery with a measured time.* The first drill shows 47 minutes where the plan said 30, and two rounds of fixing the biggest step bring it to 29 minutes, 55.2% of the allowance for one event. *The end of guessing.* Each rung before this one was forced by a number. At this one the numbers are a bill, some dates and some timings, and they are read again as they change.
+
+**What it costs.** *Attention.* A bill is read every month, a list of limits is kept ahead of growth, and a game day stands on the calendar and is run again after each fix. *Flexibility.* A commitment cannot be undone, and a fleet cut to the average fails at the peak. *Time on a request.* A limit that is asked for late is met first, and a change takes as long as it takes. *A small outage on purpose.* A game day can hurt, so its blast radius is small and its abort condition is written down before it begins. *Numbers that go stale.* Prices, limits and recovery times change, so each is read again on a schedule.
+
+In symbols: bill = Σ price × quantity. Machine-hours = machines × 730, so 540 × 730 = 394,200. A committed machine pays (1 − 0.30) × 730 = 511 hours and an on-demand one pays 730 × its busy share, so committing wins when the busy share is above 0.70, and the database machines save 0.30 × 240 × 730 = 52,560 hours. Months to a limit = ln(limit ÷ load) ÷ ln(1 + g) = ln(300 ÷ 270) ÷ ln(1.05) = 2.16, and the request goes in when the time left is at most the change plus one look. The allowance is 365 × 86,400 × 0.0001 = 3,153.6 s, and a recovery of t seconds spends t ÷ 3,153.6 of it: 1,800 ÷ 3,153.6 = 57.1% and 2,820 ÷ 3,153.6 = 89.4%. A cell of n servers planned at a busy share b and losing k of them leaves the others n × b ÷ (n − k) busy: 15 × 0.60 ÷ (15 − 7) = 112.5%.
+
+The first program is about the bill, and it uses no price. It prints quantities, and a price can be put on them later. `HOURS` is the 730 hours of a month, and `MACHINES` holds the machines of seven designs of the walk, from rung 7 to both Regions live; `roundDiv` gives the ratio to rung 7 in hundredths and `hundredths` prints it with a point. The first table multiplies each design by 730. The second table prices one machine in machine-hours: on demand it pays `HOURS * busy / 100`, its busy hours, and committed it pays `committed`, 30% off all 730 hours, busy or not. The third part commits the 240 database machines, `DB_MACHINES`, and prints what that saves and what share of the 394,200 hours of both Regions it is. The last part is an invented bill of 1,600 units, with 100 for the machines and `DATA_LINE` times that for data sent out, and it asks which cut saves more, 30% off the machines or 10% off the data sent out.
+
+```java ex=run1
+static final long HOURS = 730;                  // hours in a month: 8,760 / 12
+static final long DISCOUNT = 30;                // percent off when committed (invented)
+static final long DATA_LINE = 15;               // data out is 15 lines (invented)
+static final long DB_MACHINES = 240;            // machines that hold data, always up
+static final long BOTH = 540;                   // machines of both Regions, both live
+static final String[] NAMES = {"rung 7, a standby for each shard",
+    "rung 9, three copies of each shard", "rung 10, ten cells in one Region",
+    "second Region, backup and restore", "second Region, pilot light",
+    "second Region, warm standby", "rung 11, both Regions live"};
+// machines of each, 10 million users
+static final long[] MACHINES = {211, 244, 270, 284, 324, 405, 540};
+
+static long roundDiv(long a, long b) {          // a divided by b, to the nearest whole
+    return (2 * a + b) / (2 * b);
+}
+
+static String tenths(long t) {                  // tenths as text: 133 becomes 13.3
+    return t / 10 + "." + t % 10;
+}
+
+static String hundredths(long t) {              // hundredths as text: 256 becomes 2.56
+    return String.format("%d.%02d", t / 100, t % 100);
+}
+
+public static void main(String[] args) {
+    System.out.println("machine-hours in a month of 730 hours; no price is given");
+    System.out.println("design                              machines  machine-hours"
+                       + "  times rung 7");
+    for (int i = 0; i < NAMES.length; i++) {
+        long machines = MACHINES[i];
+        String ratio = hundredths(roundDiv(100 * machines, MACHINES[0]));
+        System.out.printf("%-36s%5d%15d%14s%n", NAMES[i], machines, machines * HOURS,
+                          ratio);
+    }
+    System.out.println();
+
+    System.out.println("a machine on demand pays its busy hours; "
+                       + "a committed one pays every hour");
+    System.out.println("busy share   on demand   committed   saved by committing");
+    long committed = HOURS * (100 - DISCOUNT) / 100;    // paid for every hour
+    for (long busy : new long[] {100, 90, 80, 70, 60, 40, 20, 0}) {
+        long onDemand = HOURS * busy / 100;     // machine-hours paid when it is busy
+        System.out.printf("%9d%%%12d%12d%15d%n", busy, onDemand, committed,
+                          onDemand - committed);
+    }
+    System.out.println();
+
+    long saved = DB_MACHINES * (HOURS - committed);     // the machines that never rest
+    String share = tenths(roundDiv(1000 * saved, BOTH * HOURS));
+    System.out.println("commit the " + DB_MACHINES + " database machines: saves "
+                       + saved + " machine-hours, " + share + "% of the machine line");
+    System.out.println("program servers: the floor is not measured, so none is "
+                       + "committed");
+    System.out.println("(one committed and idle loses " + committed
+                       + ", one always busy gains " + (HOURS - committed) + ")");
+    System.out.println();
+
+    long[] sizes = {100, DATA_LINE * 100};      // machine line and data line, in units
+    long bill = sizes[0] + sizes[1];
+    System.out.println("an invented bill of " + bill + " units: data out is "
+                       + DATA_LINE + " times the machines");
+    String[] what = {"30% off the machine line", "10% less data sent out"};
+    long[] cut = {30, 10};
+    long[] gain = new long[2];
+    for (int i = 0; i < 2; i++) {
+        gain[i] = sizes[i] * cut[i] / 100;
+        System.out.printf("%-26ssaves %4d, %s%% of the bill%n", what[i], gain[i],
+                          tenths(roundDiv(1000 * gain[i], bill)));
+    }
+    System.out.println("the second saves " + gain[1] / gain[0] + " times the first");
+}
+```
+
+```python ex=run1
+HOURS = 730                                     # hours in a month: 8,760 / 12
+DISCOUNT = 30                                   # percent off when committed (invented)
+DATA_LINE = 15                                  # data out is 15 lines (invented)
+DB_MACHINES = 240                               # machines that hold data, always up
+BOTH = 540                                      # machines of both Regions, both live
+NAMES = ("rung 7, a standby for each shard", "rung 9, three copies of each shard",
+         "rung 10, ten cells in one Region", "second Region, backup and restore",
+         "second Region, pilot light", "second Region, warm standby",
+         "rung 11, both Regions live")
+MACHINES = (211, 244, 270, 284, 324, 405, 540)  # machines of each, 10 million users
+
+
+def round_div(a, b):                            # a divided by b, to the nearest whole
+    return (2 * a + b) // (2 * b)
+
+
+def tenths(t):                                  # tenths as text: 133 becomes 13.3
+    return f"{t // 10}.{t % 10}"
+
+
+def hundredths(t):                              # hundredths as text: 256 becomes 2.56
+    return f"{t // 100}.{t % 100:02d}"
+
+
+print("machine-hours in a month of 730 hours; no price is given")
+print("design                              machines  machine-hours  times rung 7")
+for name, machines in zip(NAMES, MACHINES):
+    ratio = hundredths(round_div(100 * machines, MACHINES[0]))
+    print(f"{name:36}{machines:5d}{machines * HOURS:15d}{ratio:>14}")
+print()
+
+print("a machine on demand pays its busy hours; a committed one pays every hour")
+print("busy share   on demand   committed   saved by committing")
+committed = HOURS * (100 - DISCOUNT) // 100     # paid for every hour
+for busy in (100, 90, 80, 70, 60, 40, 20, 0):
+    on_demand = HOURS * busy // 100             # machine-hours paid when it is busy
+    print(f"{busy:9d}%{on_demand:12d}{committed:12d}{on_demand - committed:15d}")
+print()
+
+saved = DB_MACHINES * (HOURS - committed)       # the machines that never rest
+print(f"commit the {DB_MACHINES} database machines: saves {saved} machine-hours, "
+      f"{tenths(round_div(1000 * saved, BOTH * HOURS))}% of the machine line")
+print("program servers: the floor is not measured, so none is committed")
+print(f"(one committed and idle loses {committed}, one always busy gains "
+      f"{HOURS - committed})")
+print()
+
+sizes = (100, DATA_LINE * 100)                  # machine line and data line, in units
+bill = sizes[0] + sizes[1]
+print(f"an invented bill of {bill} units: data out is {DATA_LINE} times the machines")
+gain = []
+for what, size, cut in (("30% off the machine line", sizes[0], 30),
+                        ("10% less data sent out", sizes[1], 10)):
+    gain.append(size * cut // 100)
+    print(f"{what:26}saves {gain[-1]:4d}, {tenths(round_div(1000 * gain[-1], bill))}% "
+          f"of the bill")
+print(f"the second saves {gain[1] // gain[0]} times the first")
+```
+
+The first table is the shape of the bill. The machine-hours grow from 154,030 at rung 7 to 197,100 at rung 10 and **394,200 with both Regions live, 2.56 times the first design**. Every rung bought something, and this column says what each adds to a month. The second table sets one committed machine against one on demand. A committed machine pays **511** in every row. At 100% busy it saves 219 and at 70% it breaks even, 511 busy hours against the 511 it pays. Below that it loses, 73 at 60% and 219 at 40%, and **an idle one loses all 511**. The two ends are not alike, 219 to win and 511 to lose, which is why a commitment is sized to the floor of the load and not to its average. The 240 database machines are busy in every hour, so committing them saves **52,560 machine-hours, 13.3% of the machine line**. The 300 program servers are not committed, because nobody has measured their floor, and the program says so and does not guess. The last lines are about what is big. In the invented bill 30% off the machine line saves 30 of 1,600 units, **1.9%**, and 10% less data sent out saves 150, **9.4%**, five times more. **Look for the biggest line before the best discount.**
+
+The second program is about limits. `LIMIT` is the most machines that a Region may hold, 300 (invented), `NOW` the 270 that it holds, `GROWTH` the percent more load each month, 5 (invented), and `LOOK` the months between two looks at the numbers, 1. `monthsTo` is the formula of this rung: the months until the load has grown by a given room, ln(room) ÷ ln(1 + growth). The first block prints the room and the formula's answer, and then checks it by stepping. In month m the load is 270 × 105<sup>m</sup> ÷ 100<sup>m</sup>, so the program keeps the top in `grown` and the bottom in `scale`, divides only to print one decimal, and stops at the first month that is over the limit. The second block asks, for a change that takes 0, 1, 2 and 3 months, how many months can still pass before the request must go in: the months to the limit, less the change, less one look. The third block lists four limits of a Region (all invented), each with what the walk needs today when a Region carries every user, the room in hundredths, the months to reach it at this growth, and whether ten times today's need still fits; the table is in the order in which the limits are reached. The last block counts one limit in two units, feed loads and calls.
+
+::: newjava
+`Math.log(x)` is the natural logarithm, and Python writes `math.log(x)` after `import math`. `keys[i] = room[i] * 10 + i` packs two numbers into one, the room and, in the last digit, the number of the limit, so that `Arrays.sort(keys)` puts the limits in the order of their room, and it needs `import java.util.Arrays;` at the top; `(int) (key % 10)` takes the number of the limit out again. Python sorts the numbers of the limits themselves: `sorted(range(4), key=lambda i: room[i])` gives 0 to 3 in the order of `room[i]`, and `lambda i: room[i]` is a small function with no name that is given `i` and hands back `room[i]`.
+:::
+
+```java ex=run2
+import java.util.Arrays;
+
+static final long LIMIT = 300;                  // most machines in a Region (invented)
+static final long NOW = 270;                    // machines of a Region today
+static final long GROWTH = 5;                   // percent more load a month (invented)
+static final long LOOK = 1;                     // months between two looks
+static final long USERS = 10_000_000;           // a Region may carry every user
+static final long FEEDS = 24;
+static final long CALLS = 8;
+static final long PEAK = 3;                     // peak = 3 times the average
+static final long DAY = 86_400;
+
+static long roundDiv(long a, long b) {          // a divided by b, to the nearest whole
+    return (2 * a + b) / (2 * b);
+}
+
+static long ceilDiv(long a, long b) {           // a divided by b, rounded up
+    return (a + b - 1) / b;
+}
+
+static String tenths(long t) {                  // tenths as text: 2977 becomes 297.7
+    return t / 10 + "." + t % 10;
+}
+
+static String hundredths(long t) {              // hundredths as text: 111 becomes 1.11
+    return String.format("%d.%02d", t / 100, t % 100);
+}
+
+static double monthsTo(double room) {           // months until the load grows by room
+    return Math.log(room) / Math.log(1 + GROWTH / 100.0);
+}
+
+public static void main(String[] args) {
+    double months = monthsTo((double) LIMIT / NOW);
+    System.out.printf("headroom = limit / load today = %s; at %d%% a month the limit "
+                      + "is reached in %.2f months%n",
+                      hundredths(roundDiv(100 * LIMIT, NOW)), GROWTH, months);
+    System.out.println("month  machines needed  limit");
+    long grown = NOW, scale = 1;                // the load, times 100 for each month
+    for (int month = 0; month < 6; month++) {
+        boolean over = grown > LIMIT * scale;
+        System.out.printf("%5d%17s%7d%s%n", month, tenths(roundDiv(10 * grown, scale)),
+                          LIMIT, over ? "   over" : "");
+        if (over) {
+            break;
+        }
+        grown *= 100 + GROWTH;
+        scale *= 100;
+    }
+    System.out.println();
+
+    System.out.println("a change takes   time to the limit   change + a look   "
+                       + "room to wait");
+    for (long change : new long[] {0, 1, 2, 3}) {
+        double wait = months - change - LOOK;   // months that can pass before asking
+        System.out.printf("%8d months%19.2f%18d%15.2f%s%n", change, months,
+                          change + LOOK, wait, wait < 0 ? "   late" : "");
+    }
+    System.out.println();
+
+    long loads = USERS * FEEDS * PEAK / DAY;    // feed loads a second at the peak
+    String[] names = {"machines", "calls a second to the stores", "disk volumes",
+                      "photo uploads a second"};
+    long[] allowed = {LIMIT, 80_000, 300, 3_500};   // per Region (all four invented)
+    long[] today = {NOW, ceilDiv(USERS * FEEDS * PEAK * CALLS, DAY), 4 * 3 * 10,
+                    ceilDiv(USERS * 3 * PEAK, 10 * DAY)};   // 3 notes in 10 have one
+    long[] room = new long[names.length];
+    long[] keys = new long[names.length];
+    for (int i = 0; i < names.length; i++) {
+        room[i] = roundDiv(100 * allowed[i], today[i]);
+        keys[i] = room[i] * 10 + i;             // the room first, then which limit
+    }
+    Arrays.sort(keys);
+    System.out.println("limit, in the order it is reached  allowed   today    room"
+                       + "  months     at 10 times");
+    for (long key : keys) {
+        int i = (int) (key % 10);
+        long ten = 10 * today[i];
+        System.out.printf("%-34s%8d%8d%8s%8.2f%11d%s%n", names[i], allowed[i], today[i],
+                          hundredths(room[i]), monthsTo((double) allowed[i] / today[i]),
+                          ten, ten > allowed[i] ? " over" : " fits");
+    }
+    System.out.println();
+
+    System.out.println("one feed load makes " + CALLS
+                       + " calls, so what is counted changes the date");
+    String[] what = {"feed loads", "calls"};
+    long[] count = {loads, today[1]};
+    for (int k = 0; k < 2; k++) {
+        double space = (double) allowed[1] / count[k];
+        System.out.printf("counted in %-11s%7d a second: room %5.2f, "
+                          + "reached in %5.2f months%n",
+                          what[k], count[k], space, monthsTo(space));
+    }
+}
+```
+
+```python ex=run2
+import math
+
+LIMIT = 300                                     # most machines in a Region (invented)
+NOW = 270                                       # machines of a Region today
+GROWTH = 5                                      # percent more load a month (invented)
+LOOK = 1                                        # months between two looks
+USERS, FEEDS, CALLS = 10_000_000, 24, 8         # a Region may carry every user
+PEAK, DAY = 3, 86_400                           # peak = 3 times the average
+
+
+def round_div(a, b):                            # a divided by b, to the nearest whole
+    return (2 * a + b) // (2 * b)
+
+
+def ceil_div(a, b):                             # a divided by b, rounded up
+    return (a + b - 1) // b
+
+
+def tenths(t):                                  # tenths as text: 2977 becomes 297.7
+    return f"{t // 10}.{t % 10}"
+
+
+def hundredths(t):                              # hundredths as text: 111 becomes 1.11
+    return f"{t // 100}.{t % 100:02d}"
+
+
+def months_to(room):                            # months until the load grows by room
+    return math.log(room) / math.log(1 + GROWTH / 100)
+
+
+months = months_to(LIMIT / NOW)
+print(f"headroom = limit / load today = {hundredths(round_div(100 * LIMIT, NOW))}; "
+      f"at {GROWTH}% a month the limit is reached in {months:.2f} months")
+print("month  machines needed  limit")
+grown, scale = NOW, 1                           # the load, times 100 for each month
+for month in range(6):
+    over = grown > LIMIT * scale
+    print(f"{month:5d}{tenths(round_div(10 * grown, scale)):>17}{LIMIT:7d}"
+          f"{'   over' if over else ''}")
+    if over:
+        break
+    grown, scale = grown * (100 + GROWTH), scale * 100
+print()
+
+print("a change takes   time to the limit   change + a look   room to wait")
+for change in (0, 1, 2, 3):
+    wait = months - change - LOOK               # months that can pass before asking
+    print(f"{change:8d} months{months:19.2f}{change + LOOK:18d}{wait:15.2f}"
+          f"{'   late' if wait < 0 else ''}")
+print()
+
+loads = USERS * FEEDS * PEAK // DAY             # feed loads a second at the peak
+names = ("machines", "calls a second to the stores", "disk volumes",
+         "photo uploads a second")
+allowed = (LIMIT, 80_000, 300, 3_500)           # per Region (all four invented)
+today = (NOW, ceil_div(USERS * FEEDS * PEAK * CALLS, DAY), 4 * 3 * 10,
+         ceil_div(USERS * 3 * PEAK, 10 * DAY))  # 3 notes in 10 have one
+room = [round_div(100 * a, t) for a, t in zip(allowed, today)]
+print("limit, in the order it is reached  allowed   today    room  months"
+      "     at 10 times")
+# the room first, then which limit
+for i in sorted(range(len(names)), key=lambda i: room[i]):
+    ten = 10 * today[i]
+    print(f"{names[i]:34}{allowed[i]:8d}{today[i]:8d}{hundredths(room[i]):>8}"
+          f"{months_to(allowed[i] / today[i]):8.2f}{ten:11d}"
+          f"{' over' if ten > allowed[i] else ' fits'}")
+print()
+
+print(f"one feed load makes {CALLS} calls, so what is counted changes the date")
+for what, count in (("feed loads", loads), ("calls", today[1])):
+    space = allowed[1] / count
+    print(f"counted in {what:11}{count:7d} a second: room {space:5.2f}, "
+          f"reached in {months_to(space):5.2f} months")
+```
+
+The first block is the formula and the stepping side by side. The room is 300 ÷ 270 = **1.11**, and at 5% a month the limit is reached in **2.16 months**. The stepping agrees: the load is 270.0 now, 283.5 after a month, 297.7 after two and **312.6 after three**, which is over, so the limit is passed in month 3. The second block says when to ask. With a change that takes a month and a look each month, the request is due when 2 months are left, and 2.16 − 1 − 1 leaves **0.16 months**, about five days, that can still pass. A change that takes 2 months leaves −0.84: the limit comes first, and the request was due before this design was finished. The third block is the plan at ten times today's load, and the order is the point. Machines come first, at 1.11 times today's load, in 2.16 months. Calls a second to the stores are next, at 1.20, in 3.74 months. Disk volumes follow at 2.50, in 18.78 months, and photo uploads at 33.33, in 71.87 months, and these still fit at ten times today. The first three are over at ten times: 2,700 machines against 300, 666,670 calls a second against 80,000 and 1,200 volumes against 300, and each is a request to a provider that takes time. The last block shows the unit of a limit. Counted in feed loads, 8,333 a second against a limit of 80,000, the room looks like 9.60 and the date like 46.36 months. Counted in calls, since each load makes 8, it is 66,667 a second, a room of **1.20** and **3.74 months**. **The unit of the limit decides the date.**
+
+The third program is about the game day. `ALLOWED` is what a year of 99.99% allows, 3,153.6 seconds, written as 31,536 tenths of a second so that everything stays a whole number, and `share` is the part of it that some minutes spend, in tenths of a percent. `DRILL` holds the minutes of the four steps of the first drill, 5, 10, 25 and 7 (invented), and `TARGET` is the 30 minutes of the plan. The first table gives three events and the share of the allowance that each spends: the plan, the drill as it was measured, and two such events. The second table halves each step in turn, rounding up with `ceilDiv`, and shows what the total and the gap would be. The third table is the game day itself. Each run prints its four steps, its total, its gap to the target and its share of the allowance, finds the step that takes longest (`worst`), halves it and runs again, until the plan holds. The last table is the blast radius. It kills k of the 15 servers of a cell that is planned 60% busy at the peak, and prints how busy the others are, 15 × 60 ÷ (15 − k), and what that means; the loop under it finds the first k that overloads the cell.
+
+::: newjava
+`printf("%+7d", x)` prints a whole number in 7 places with its sign, + or −, so that a gap of 17 reads +17 and a number under the target reads −1; Python writes `f"{x:+7d}"`. `a ? b : c ? d : e` is a chain of two choices: if a holds the result is b, and if not it is `c ? d : e`; Python writes `b if a else d if c else e`. Python finds the position of the largest step with `runs.index(max(runs))`, and Java walks along the array and keeps the position of the largest so far in `worst`. `DRILL.clone()` copies the array, so that the program can halve steps in the copy and leave `DRILL` as it was; Python writes `list(DRILL)`.
+:::
+
+```java ex=run3
+static final long ALLOWED = 31_536;             // tenths of a second a year at 99.99%
+static final long TARGET = 30;                  // minutes the plan allows (invented)
+static final String[] STEPS = {"detect", "decide", "restore", "verify"};
+static final long[] DRILL = {5, 10, 25, 7};     // minutes each step took (invented)
+static final long SERVERS = 15;                 // servers of a cell, percent busy
+static final long BUSY = 60;
+
+static long roundDiv(long a, long b) {          // a divided by b, to the nearest whole
+    return (2 * a + b) / (2 * b);
+}
+
+static long ceilDiv(long a, long b) {           // a divided by b, rounded up
+    return (a + b - 1) / b;
+}
+
+static String tenths(long t) {                  // tenths as text: 894 becomes 89.4
+    return t / 10 + "." + t % 10;
+}
+
+static String hundredths(long t) {              // hundredths as text: 526 becomes 5.26
+    return String.format("%d.%02d", t / 100, t % 100);
+}
+
+static long share(long minutes) {               // tenths of a percent of the allowance
+    return roundDiv(1000 * minutes * 600, ALLOWED);
+}
+
+public static void main(String[] args) {
+    long measured = 0;
+    for (long m : DRILL) {
+        measured += m;
+    }
+    System.out.println("a year of 99.99% allows " + tenths(ALLOWED) + " seconds, "
+                       + hundredths(roundDiv(100 * ALLOWED, 600)) + " minutes");
+    System.out.println("what happens             minutes  share of the allowance");
+    String[] what = {"the plan says", "the drill measures", "two such events"};
+    long[] minutes = {TARGET, measured, 2 * measured};
+    for (int i = 0; i < what.length; i++) {
+        System.out.printf("%-24s%8d%23s%%%s%n", what[i], minutes[i],
+                          tenths(share(minutes[i])),
+                          share(minutes[i]) > 1000 ? "   promise broken" : "");
+    }
+    System.out.println();
+
+    System.out.println("step    minutes   if halved   it saves   total    gap");
+    for (int i = 0; i < STEPS.length; i++) {
+        long saved = DRILL[i] - ceilDiv(DRILL[i], 2);   // halving a step, rounding up
+        System.out.printf("%-8s%7d%12d%11d%8d%+7d%n", STEPS[i], DRILL[i],
+                          ceilDiv(DRILL[i], 2), saved, measured - saved,
+                          measured - saved - TARGET);
+    }
+    System.out.println();
+
+    System.out.println("run  detect  decide restore  verify   total    gap "
+                       + "share of the year   next fix");
+    long[] runs = DRILL.clone();
+    for (int run = 1; run < 6; run++) {
+        long total = 0;
+        int worst = 0;                          // the step that takes longest
+        for (int i = 0; i < runs.length; i++) {
+            total += runs[i];
+            if (runs[i] > runs[worst]) {
+                worst = i;
+            }
+        }
+        System.out.printf("%3d%8d%8d%8d%8d%8d%+7d%17s%%   %s%n", run, runs[0], runs[1],
+                          runs[2], runs[3], total, total - TARGET, tenths(share(total)),
+                          total > TARGET ? STEPS[worst] : "meets the target");
+        if (total <= TARGET) {
+            break;
+        }
+        runs[worst] = ceilDiv(runs[worst], 2);  // fix it, then run again
+    }
+    System.out.println();
+
+    System.out.println("kill k of the " + SERVERS + " servers of a cell planned " + BUSY
+                       + "% busy at the peak");
+    System.out.println("killed      busy   what happens");
+    for (int k : new int[] {1, 2, 3, 5, 6, 7, 8}) {
+        long busy = roundDiv(10 * SERVERS * BUSY, SERVERS - k);   // tenths of a percent
+        String verdict = busy < 1000 ? "fine"
+                : busy == 1000 ? "no room left" : "over: calls wait or fail";
+        System.out.printf("%6d%9s%%   %s%n", k, tenths(busy), verdict);
+    }
+    long k = 1;
+    while (SERVERS * BUSY <= 100 * (SERVERS - k)) {   // the work fits the servers left
+        k++;
+    }
+    System.out.println("the first kill that overloads the cell: " + k + " servers");
+}
+```
+
+```python ex=run3
+ALLOWED = 31_536                                # tenths of a second a year at 99.99%
+TARGET = 30                                     # minutes the plan allows (invented)
+STEPS = ("detect", "decide", "restore", "verify")
+DRILL = [5, 10, 25, 7]                          # minutes each step took (invented)
+SERVERS, BUSY = 15, 60                          # servers of a cell, percent busy
+
+
+def round_div(a, b):                            # a divided by b, to the nearest whole
+    return (2 * a + b) // (2 * b)
+
+
+def ceil_div(a, b):                             # a divided by b, rounded up
+    return (a + b - 1) // b
+
+
+def tenths(t):                                  # tenths as text: 894 becomes 89.4
+    return f"{t // 10}.{t % 10}"
+
+
+def hundredths(t):                              # hundredths as text: 526 becomes 5.26
+    return f"{t // 100}.{t % 100:02d}"
+
+
+def share(minutes):                             # tenths of a percent of the allowance
+    return round_div(1000 * minutes * 600, ALLOWED)
+
+
+measured = sum(DRILL)
+print(f"a year of 99.99% allows {tenths(ALLOWED)} seconds, "
+      f"{hundredths(round_div(100 * ALLOWED, 600))} minutes")
+print("what happens             minutes  share of the allowance")
+for what, minutes in (("the plan says", TARGET), ("the drill measures", measured),
+                      ("two such events", 2 * measured)):
+    print(f"{what:24}{minutes:8d}{tenths(share(minutes)):>23}%"
+          f"{'   promise broken' if share(minutes) > 1000 else ''}")
+print()
+
+print("step    minutes   if halved   it saves   total    gap")
+for name, m in zip(STEPS, DRILL):
+    saved = m - ceil_div(m, 2)                  # halving a step, rounding up
+    print(f"{name:8}{m:7d}{ceil_div(m, 2):12d}{saved:11d}{measured - saved:8d}"
+          f"{measured - saved - TARGET:+7d}")
+print()
+
+print("run  detect  decide restore  verify   total    gap share of the year   next fix")
+runs = list(DRILL)
+for run in range(1, 6):
+    total = sum(runs)
+    worst = runs.index(max(runs))               # the step that takes longest
+    print(f"{run:3d}{runs[0]:8d}{runs[1]:8d}{runs[2]:8d}{runs[3]:8d}{total:8d}"
+          f"{total - TARGET:+7d}{tenths(share(total)):>17}%"
+          f"   {STEPS[worst] if total > TARGET else 'meets the target'}")
+    if total <= TARGET:
+        break
+    runs[worst] = ceil_div(runs[worst], 2)      # fix it, then run again
+print()
+
+print(f"kill k of the {SERVERS} servers of a cell planned {BUSY}% busy at the peak")
+print("killed      busy   what happens")
+for k in (1, 2, 3, 5, 6, 7, 8):
+    busy = round_div(10 * SERVERS * BUSY, SERVERS - k)  # tenths of a percent
+    verdict = ("fine" if busy < 1000 else "no room left" if busy == 1000
+               else "over: calls wait or fail")
+    print(f"{k:6d}{tenths(busy):>9}%   {verdict}")
+k = 1
+while SERVERS * BUSY <= 100 * (SERVERS - k):    # the work fits the servers left
+    k += 1
+print(f"the first kill that overloads the cell: {k} servers")
+```
+
+The first table is Law 5 as a budget. A year of 99.99% allows **3,153.6 seconds, 52.56 minutes**. The 30 minutes of the plan spend **57.1%** of it, the 47 that the drill measured spend **89.4%**, and two such events spend **178.8%**: the second one breaks the promise. The second table halves each step in turn. Detect from 5 to 3 saves 2 minutes, decide from 10 to 5 saves 5, restore from 25 to 13 saves 12 and verify from 7 to 4 saves 3, so the totals are 45, 42, 35 and 44, with gaps of 15, 12, 5 and 14. **The biggest step saves most**, as the biggest line did in the bill. The third table is the game day, run three times. Run 1 is the drill: 47 minutes, 17 over the plan, 89.4% of the allowance, and the step to fix is restore. Run 2, with restore at 13, takes 35 minutes, 5 over, 66.6% of the allowance, and restore is still the longest. Run 3, with restore at 7, takes 29 minutes, **1 under the plan and 55.2% of the allowance**, and the program says that the plan now holds. The last table is the blast radius. The work of 9 servers is spread over 15. Killing 1 leaves the others 64.3% busy, killing 3 leaves them at 75.0%, killing 5 at 90.0%, and killing 6, which uses the last spare, at **100.0%**. Only 7 killed overload the cell, at 112.5%, and from there a wait has no limit (Law 4). **One server killed out of fifteen teaches nothing.** A drill must go past the spare to find the edge, and it needs a blast radius and an abort condition, or it is only an outage.
+
+::: logic
+**Which laws say so.** Law 1: an amount is a rate times a time. A month of 730 hours turns 540 machines into 394,200 machine-hours, and a growth of 5% a month turns a room of 1.11 into 2.16 months. Law 4: near full load the wait has no limit. A cell that is planned 60% busy holds 6 spare servers, and at 112.5% busy its queue grows without end, so a drill that kills fewer than 7 finds no edge and one that kills 7 does. Law 5: a promise of 99.99% is an allowance of 3,153.6 seconds a year to spend. A recovery of 47 minutes spends 89.4% of it and a second one like it breaks the promise, so the time of a recovery is part of the design as much as the number of copies. Law 7: a request that makes n calls multiplies every limit on calls by n. A feed load makes 8 calls to the stores, so counted in calls the room is 1.20 and not 9.60, and the date is 3.74 months and not 46.36. Law 9: failure is normal at scale, so a machine will be lost soon whether or not a drill does it; the drill only chooses the day and the people who are watching. Law 10: the first step of a recovery, detect, is the ambiguity of silence, and the 5 minutes it takes is the time to be sure that a quiet part is dead and not only slow. **Read the bill in machine-hours and cut the biggest line first, commit only to the floor of the load, give every limit a date and ask before that date less the time a change takes, and run the recovery, fixing the biggest step each time.**
+:::
+
+::: breaks
+**When the answer changes.** (1) *A saving that costs its flexibility.* A commitment that is sized to the peak is paid for in every hour, so at night, and when the load falls, most of it stands idle; a machine that is busy for less than 70% of the hours loses money. Cold storage is cheap to keep and slow to read, which is wrong for data that is read every day, and a fleet cut to the average load fails at the peak. Ask what is lost before asking what is saved. (2) *The wrong line.* The biggest line is often one that nobody looks at, such as data sent out or storage that nobody uses. In the invented bill a discount on the machines saves 1.9% and a cut in the data sent out saves 9.4%. Read the bill line by line, biggest first, and delete what nobody uses before asking for a discount on it. (3) *A limit that belongs to each place.* A limit is for one account in one Region. A second Region begins with its own count, so a limit that was raised in the first has not been raised in the second. And a Region that must carry every user after a loss needs limits for the whole load and not for its half, which is why the rows of the table are the needs of a Region that carries everyone. (4) *A limit counted in the wrong unit.* A limit in calls and a plan in feed loads differ by the 8 calls of each load: a room of 9.60 and 46.36 months against 1.20 and 3.74 months. Look a limit up in the provider's own list, with its unit, and count in that unit. (5) *A look that comes too late, and growth that is not steady.* The gap between two looks is part of the delay, and the date comes from a steady 5% a month. A launch, a sale or a viral week is not steady and brings the date forward. Ask early: asking costs little, and a limit that is met costs the service. (6) *A drill that is too gentle.* Killing 1 of 15 servers in a cell that is 60% busy shows 64.3% and teaches nothing, and the report says 'passed'. A drill that can never fail is no test of the plan. Go past the spare, as far as the blast radius allows. (7) *A drill that is too wild.* With no blast radius, no abort condition and nobody watching, a drill is an outage. Write the four parts of the plan before the day, and stop at the abort condition even when the hypothesis has not been tested. (8) *A recovery that was timed once.* Settings drift, the data grows, a restore reads more rows each year, and the people who knew the steps move on. A recovery that took 29 minutes in the third run may take 40 a year later. Run it again after each fix and on a schedule, and write the steps down. (9) *Numbers that are invented.* The discount, the limits, the growth and the minutes of the drill in this rung are invented. In a real design each is replaced by a number that someone has measured or looked up: the discount from the contract, each limit from the provider's own list, the growth from the last months, and the minutes from a drill.
+:::
+
+::: try
+**A deeper discount, faster growth, a busier cell.** In the first program change `DISCOUNT` to `50`. A committed machine now pays 0.50 × 730 = 365 machine-hours and wins when it is busy for more than half of the hours and not 70%: at 60% busy it saves 73, where before it lost 73. The 240 database machines save 87,600 machine-hours, 22.2% of the machine line, up from 13.3%. A deeper discount lowers the floor that a commitment needs, and costs more where the floor is not there. Put it back. In the second program change `GROWTH` to `10`. The limit of 300 machines is now reached in 1.11 months, and the load in month 2 is 326.7. A change of a month and a look of a month leave −0.89 months: the request was due before the design was finished. Faster growth brings every date forward, and the calls to the stores come in 1.91 months and not 3.74. Put it back. In the third program change `BUSY` to `80`. The work of 12 servers is spread over 15, so only 3 are spare. Killing 1 leaves the others 85.7% busy and killing 3 leaves them at 100.0%, and the first kill that overloads the cell is 4, where it was 7. A busier cell is found by a smaller drill, and has less to give when the drill goes wrong.
+:::
+
+::: later
+**Where this comes back.** There is no next rung. The ladder stops here because no number of the walk forces another design: ten million daily users are served, the copies agree, the cells hold a fault, two Regions cover the distance and the loss of a place, and this rung keeps the bill, the limits and the recovery honest. What is left lies beside the ladder and not on top of it. First, **features that growth never forces**: search, trending, nearby and history. Each hangs off the ladder as a branch, with its own data, its own bill and its own limits, and the three questions of this rung are asked again of each. Second, **kinds of system that stand beside it**: one with no machines of its own, where the provider runs each call and bills each call, often called serverless; the pipelines that work through data in batches or in streams; and the systems in which the users' own machines serve each other. Each has a bill of its own, limits of its own to list and a recovery to rehearse. Law 14's rule for the day two Regions meet, one for each kind of data, is settled design by design in Part 4. Its first list is a URL shortener, an API rate limiter, a news feed, a chat service, a hot partition, a retry storm, two primaries after a network split and serving a model under load, and for each the questions are the same: what it costs, which limits it meets, and how its recovery is run.
+:::
+
+::: keep
+**Keep:** the bill is a **price times a quantity** over everything that is metered: the machines times 730 hours, the bytes kept and the bytes sent out. A **commitment** is paid in every hour, so it wins only above (1 − discount) of the hours, 70% at 30% off, and its safe size is the **floor** of the load: 240 machines that never rest save 13.3% of the machine line, and 300 that follow the peak are not committed. **A cut saves its share of the line it is cut from**, so look at the biggest line first: 10% off a line 15 times bigger saves five times more than 30% off the small one. A limit is a **date**: the room is the limit ÷ today's load, and the months are ln(room) ÷ ln(1 + growth), 2.16 for 300 ÷ 270 at 5% a month. **Ask when the time left falls to the time a change takes plus the gap between looks**, and list every limit that ten times today's load meets, in order and in its own unit: machines 1.11, calls 1.20, volumes 2.50. **A plan that has not been run is a guess.** A game day has a hypothesis, a blast radius, an abort condition and someone who watches each signal; time detect, decide, restore and verify, fix the biggest and run again: 47 minutes against a plan of 30 became 35 and then 29. One event of 47 minutes spends 89.4% of the 3,153.6 seconds that a year of 99.99% allows. **Derive:** the machine-hours, machines × 730; the committed cost, (1 − discount) × 730; the saving, discount × floor × 730; the months to a limit, ln(room) ÷ ln(1 + growth); the share of the allowance, seconds ÷ 3,153.6; the busy share after k are lost, n × b ÷ (n − k). **Watch:** a commitment sized to the peak, a limit in the wrong unit or raised in one Region only, a drill too gentle or too wild, a recovery timed once.
+:::
+
+```python ex=run-check hidden
+import math
+from fractions import Fraction
+
+
+def half_up(x):                                 # round to the nearest whole, halves up
+    return int(x + Fraction(1, 2))
+
+
+def text(n, places):                            # 1234 with 2 places becomes 12.34
+    sign = "-" if n < 0 else ""
+    n = abs(n)
+    return f"{sign}{n // 10 ** places}.{n % 10 ** places:0{places}d}"
+
+
+def months(room, growth):                       # months to grow by the room, by bisection
+    lo, hi = 0.0, 500.0
+    for _ in range(100):
+        mid = (lo + hi) / 2
+        if (1 + growth / 100) ** mid < room:
+            lo = mid
+        else:
+            hi = mid
+    return lo
+
+
+ok = True
+
+# the bill: machine-hours counted one hour at a time, for the machines of each design
+HOURS = 730
+ok = ok and 12 * HOURS == 8760 and 24 * 365 == 8760
+walk = [145 + 33 * 2, 145 + 33 * 3, 10 * 27] + [
+    math.ceil(270 * Fraction(r, 100)) for r in (105, 120, 150, 200)]
+ok = ok and walk == [211, 244, 270, 284, 324, 405, 540]
+
+
+def month_of(machines):                         # each machine adds one machine-hour an hour
+    total = 0
+    for hour in range(HOURS):
+        total += machines
+    return total
+
+
+hours = [month_of(m) for m in walk]
+ok = ok and hours == [154_030, 178_120, 197_100, 207_320, 236_520, 295_650, 394_200]
+ok = ok and [half_up(100 * Fraction(m, 211)) for m in walk] == [100, 116, 128, 135, 154, 192, 256]
+
+# a commitment: paid in every hour, against a machine on demand that pays its busy hours
+paid = Fraction(70, 100) * HOURS
+ok = ok and paid == 511 and Fraction(511, 730) == Fraction(7, 10)
+wins = [busy for busy in range(HOURS + 1) if busy > paid]       # busy hours that favour it
+ok = ok and wins[0] == 512 and len(wins) == 219 and 511 not in wins
+saves = [Fraction(HOURS * share, 100) - paid for share in (100, 90, 80, 70, 60, 40, 20, 0)]
+ok = ok and saves == [219, 146, 73, 0, -73, -219, -365, -511]
+ok = ok and HOURS - paid == 219 and 0 - paid == -511
+db, program = 2 * 10 * 12, 2 * 10 * 15         # machines that never rest, and program servers
+ok = ok and (db, program, db + program) == (240, 300, 540)
+saved = Fraction(30, 100) * db * HOURS
+ok = ok and saved == 52_560 and saved == db * HOURS - db * paid
+ok = ok and text(half_up(1000 * saved / hours[-1]), 1) == "13.3"
+paid50 = Fraction(50, 100) * HOURS
+ok = ok and paid50 == 365 and db * HOURS - db * paid50 == 87_600
+ok = ok and text(half_up(1000 * Fraction(87_600) / hours[-1]), 1) == "22.2"
+
+# the biggest line: a cut saves its share of the line it is cut from
+machine_line, data_line = 100, 15 * 100
+bill = machine_line + data_line
+cuts = [Fraction(30, 100) * machine_line, Fraction(10, 100) * data_line]
+ok = ok and bill == 1600 and cuts == [30, 150] and cuts[1] / cuts[0] == 5
+ok = ok and [text(half_up(1000 * c / bill), 1) for c in cuts] == ["1.9", "9.4"]
+
+# a limit as a date: by bisection, and by stepping the load month by month, exactly
+now = 270
+ok = ok and f"{months(Fraction(300, now), 5):.2f}" == "2.16"
+ok = ok and f"{months(Fraction(300, now), 10):.2f}" == "1.11"
+load = [Fraction(now) * Fraction(105, 100) ** k for k in range(4)]
+ok = ok and [text(half_up(10 * x), 1) for x in load] == ["270.0", "283.5", "297.7", "312.6"]
+ok = ok and [k for k in range(4) if load[k] > 300] == [3]
+ok = ok and [k for k in range(10) if now * Fraction(21, 20) ** k > 300][0] == 3
+ok = ok and [now * Fraction(11, 10) ** k > 300 for k in range(3)] == [False, False, True]
+ok = ok and [f"{months(Fraction(300, now), 5) - c - 1:.2f}" for c in range(4)] == \
+    ["1.16", "0.16", "-0.84", "-1.84"]
+ok = ok and [f"{months(Fraction(300, now), 10) - c - 1:.2f}" for c in range(2)] == \
+    ["0.11", "-0.89"]
+
+# four limits met by the load of a Region that carries every user, in the order of their room
+users = 10 ** 7
+need = [270, math.ceil(Fraction(users * 24 * 3 * 8, 86_400)), 4 * 3 * 10,
+        math.ceil(Fraction(users * 3 * 3, 10 * 86_400))]
+limit = [300, 80_000, 300, 3_500]
+ok = ok and need == [270, 66_667, 120, 105]
+room = [Fraction(top, bottom) for top, bottom in zip(limit, need)]
+ok = ok and [half_up(100 * r) for r in room] == [111, 120, 250, 3333]
+ok = ok and sorted(range(4), key=lambda i: room[i]) == [0, 1, 2, 3]
+ok = ok and sorted(range(4), key=lambda i: -room[i]) == [3, 2, 1, 0]
+ok = ok and [f"{months(float(r), 5):.2f}" for r in room] == ["2.16", "3.74", "18.78", "71.87"]
+ok = ok and [f"{months(float(r), 10):.2f}" for r in room] == ["1.11", "1.91", "9.61", "36.79"]
+ok = ok and [10 * n > top for n, top in zip(need, limit)] == [True, True, True, False]
+ok = ok and [10 * n for n in need] == [2700, 666_670, 1200, 1050]
+loads = users * 24 * 3 // 86_400
+ok = ok and loads == 8_333 and Fraction(users * 24 * 3, 86_400) == Fraction(25_000, 3)
+ok = ok and f"{80_000 / loads:.2f}" == "9.60" and f"{months(80_000 / loads, 5):.2f}" == "46.36"
+ok = ok and f"{months(80_000 / loads, 10):.2f}" == "23.73"
+ok = ok and f"{months(80_000 / need[1], 5):.2f}" == "3.74"
+
+# the game day: the allowance counted in seconds, then the share each event spends of it
+year = 365 * 24 * 3600
+allowed = Fraction(1, 10_000) * year
+ok = ok and year == 31_536_000 and allowed == Fraction(31_536, 10)
+ok = ok and text(half_up(100 * allowed / 60), 2) == "52.56"
+
+
+def spent(minutes):                             # tenths of a percent of the allowance
+    return half_up(1000 * Fraction(60 * minutes) / allowed)
+
+
+ok = ok and [text(spent(t), 1) for t in (30, 47, 94, 29, 35)] == \
+    ["57.1", "89.4", "178.8", "55.2", "66.6"]
+
+# halving the steps, one at a time, and halving the largest until the plan holds
+steps = [5, 10, 25, 7]
+ok = ok and sum(steps) == 47 and sum(steps) - 30 == 17
+cut = [s - math.ceil(Fraction(s, 2)) for s in steps]
+ok = ok and cut == [2, 5, 12, 3] and [sum(steps) - c for c in cut] == [45, 42, 35, 44]
+ok = ok and [sum(steps) - c - 30 for c in cut] == [15, 12, 5, 14]
+ok = ok and cut.index(max(cut)) == steps.index(max(steps)) == 2
+runs, again = [], list(steps)
+while True:
+    runs.append((list(again), sum(again)))
+    if sum(again) <= 30:
+        break
+    big = max(again)
+    again[again.index(big)] = math.ceil(Fraction(big, 2))
+ok = ok and runs == [([5, 10, 25, 7], 47), ([5, 10, 13, 7], 35), ([5, 10, 7, 7], 29)]
+
+# a cell of 15 servers planned 60% busy: the others after k are lost, as exact fractions
+servers = 15
+work = Fraction(servers * 60, 100)
+ok = ok and work == 9 and servers - work == 6
+busy = [100 * work / (servers - k) for k in (1, 2, 3, 5, 6, 7, 8)]
+ok = ok and [text(half_up(10 * b), 1) for b in busy] == \
+    ["64.3", "69.2", "75.0", "90.0", "100.0", "112.5", "128.6"]
+ok = ok and [k for k in range(servers) if work / (servers - k) > 1][0] == 7
+ok = ok and [k for k in range(servers) if work > servers - k][0] == 7
+work80 = Fraction(servers * 80, 100)
+ok = ok and work80 == 12 and [k for k in range(servers) if work80 > servers - k][0] == 4
+ok = ok and [text(half_up(10 * 100 * work80 / (servers - k)), 1) for k in (1, 2, 3)] == \
+    ["85.7", "92.3", "100.0"]
+
+print("OK" if ok else "WRONG")
+```
+
+::: answer
+**(a) 70% of the hours, (b) 2.2 months, (c) 89.4%.** (a) Promised for the month, the machine costs 0.70 × 730 = 511 machine-hours whether or not it is busy. On demand it costs its busy hours, so the two are equal at 511 busy hours, 511 ÷ 730 = 70% of the month, and the machine must be busy for more than that to gain. A guess near 30% takes the discount for a share of the hours. (b) The room is 300 ÷ 270 = 1.11 and the load is multiplied by 1.05 each month, so 1.05<sup>m</sup> = 1.11 gives m = ln(300 ÷ 270) ÷ ln(1.05), which is 2.16, or 2.2 months. A guess of 6 divides the 30 machines of room by 5 as if 5% were 5 machines. (c) 47 minutes is 47 × 60 = 2,820 seconds, and a year of 99.99% allows 0.0001 × 31,536,000 = 3,153.6 seconds, so one such event spends 2,820 ÷ 3,153.6 = 89.4% of it and a second would break the promise. A guess near 47% takes the minutes for a percentage.
+
+In symbols: 0.70 × 730 = 511 and 511 ÷ 730 = 0.70. ln(300 ÷ 270) ÷ ln(1.05) = 0.1054 ÷ 0.0488 = 2.16. 47 × 60 = 2,820 and 2,820 ÷ 3,153.6 = 0.894.
 :::

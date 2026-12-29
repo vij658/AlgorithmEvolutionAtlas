@@ -1,4 +1,4 @@
-<!-- V3 · 2026-12-29 00:41 CST -->
+<!-- V4 · 2026-12-29 12:33 CST -->
 @@part ladder "The ladder" blue
 
 Parts 1 and 2 gave sixteen laws. This part uses them on one invented product, through twelve designs, from the smallest one that works to one that spans the world. Each design is the one before it plus one change, made because a number said that the design before it was about to fail. The ladder is the order in which numbers force the designs; with other numbers the order would change.
@@ -666,13 +666,13 @@ print("writes on their way to the standby, at most:",
 
 The first two lines repeat the limits of rung 2: one program machine carries 69,120 daily users, the database machine 183,829, and the database does 27% of the work of a user. The table then adds program machines one after another. The program tier carries k × 69,120, and the design carries the smaller of that and 183,829. With 1 machine the programs end the design at 69,120, and the database is 38% of the way to its limit. With 2 machines the design carries 138,240 and the database is at 75%. With 3 machines the program tier could carry 207,360, but the database carries 183,829, so **the database ends the design at 183,829 daily users, 366% of what one box carried.** The rows for 4, 5 and 6 machines are the same as the row for 3: the extra machines have nothing to add. The answer to the guess is 183,829 and not 691,200, which is what ten machines would carry if the database were not there.
 
-That is Law 8 in numbers. The database cannot be spread over copies, and it does 27% of the work, so everything else together cannot lift the speed-up above 1 ÷ 0.27 = 3.66. The table reaches it, 366%, and stays there.
+That is Law 8 in numbers. The database cannot be spread over copies, and it does 27% of the work, so everything else together cannot lift the speed-up above 1,376 ÷ 376 = 3.66. The table reaches it, 366%, and stays there.
 
 The next four lines are the downtime of a month, in milliseconds. One machine is down 2,592,000 ms, which is 43 minutes and also the most that the target allows. A pair of program machines is down 2,592 ms, a thousand times less, because both must fail together. A pair of database copies, each a machine and a volume, is down 10,357 ms, about 10 seconds. The two pairs in a row are down 12,949 ms, about 13 seconds, which is 200 times less than the allowance. **The target of rung 2 is met, and the uptime is no longer what ends the design.**
 
 The last two lines are the price of a copy. A dead machine keeps its share of the calls until the balancer has missed three checks in a row. At the limit the peak is 638 calls a second, each of three machines gets 213 of them, and in 30 seconds that is 6,383 calls sent to a machine that cannot answer. They fail, or the caller must try again, and Law 15 says that a try again must be safe to run twice. The last line is Law 3. The standby is about a second behind the primary, and the writes on their way to it are the ones inside the copying: how many are inside = how fast they arrive × how long each stays, 25.5 writes a second × 1 second, at most 26. If the primary died at that moment and the standby took over, those 26 writes would be lost.
 
-In symbols: calls sent to a dead machine = 183,829 × 100 × 3 ÷ (86,400 × 3) × 30 = 212.8 × 30 = 6,383. Writes inside the lag = 183,829 × 4 × 3 ÷ 86,400 × 1 = 25.5. A pair is down q × q of the time: 0.001 × 0.001 = 0.000001, and 0.000001 × 2,592,000,000 ms = 2,592 ms.
+In symbols: calls sent to a dead machine = 183,829 × 100 × 3 ÷ (86,400 × 3) × 30 = 212.77 × 30 = 6,383. Writes inside the lag = 183,829 × 4 × 3 ÷ 86,400 × 1 = 25.5. A pair is down q × q of the time: 0.001 × 0.001 = 0.000001, and 0.000001 × 2,592,000,000 ms = 2,592 ms.
 
 @@fig limits three_program_machines=207360 database_machine=183829 database_disk_rows=1685985 | The limits of rung 3 when the group has three program machines. The database machine, in rose, carries 183,829 and ends the design. The disk of the database keeps the rows of 1,685,985 users for a year, far away.
 

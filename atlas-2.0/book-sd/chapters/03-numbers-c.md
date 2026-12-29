@@ -1,4 +1,4 @@
-<!-- V3 · 2026-12-29 10:38 CST -->
+<!-- V4 · 2026-12-29 12:33 CST -->
 @@color orange
 
 @@axiom 7 fanout "Fan out to many, and the slowest one decides" Q07 "A request that waits for n calls is slow whenever any one call is slow, so a rare slow call becomes a common slow request."
@@ -192,11 +192,11 @@ In symbols: the share of calls that need a backup = the chance that a call takes
 :::
 
 ::: try
-**Change the stalls and the wait.** Make the stall chance 0.001 in `callTime` and look at n = 100: about 9.5% of the requests should be slow, as the first table says for 0.1%. Then move the backup wait from 50 ms to 20 ms. The extra calls grow from about 2% to 14%, and the tail hardly moves: a shorter wait costs load and buys little.
+**Change the stalls and the wait.** Make the stall chance 0.001 in `callTime` and look at n = 100: about 9.5% of the requests should be slow, as the first table says for 0.1%. Then move the backup wait from 50 ms to 20 ms. The extra calls grow from about 0.8% to 14%, and the tail hardly moves: a shorter wait costs load and buys little.
 :::
 
 ::: later
-**Where this comes back.** Law 8 asks what splitting the work does to the speed, where this law asked what waiting for the pieces does. Law 10 shows why a backup call can reach a server that has already done the work. Part 3 uses deadlines and partial answers in the design of a search service.
+**Where this comes back.** Law 8 asks what splitting the work does to the speed, where this law asked what waiting for the pieces does. Law 10 shows why a backup call can reach a server that has already done the work. Part 3 uses deadlines and partial answers when a feed load has to ask every shard, in the rungs "Split the data" and "Survive partial failure".
 :::
 
 ::: keep
@@ -402,7 +402,7 @@ The speed-up climbs to **14.41 at 97 machines**, and from there it *falls*: 13.4
 
 **A rule for where the curve bends.** The speed-up reaches half of its limit when the shared part has shrunk to the size of the serial part: (1 − s) ÷ n = s.
 
-In symbols: n = (1 − s) ÷ s. For s = 10% that is 9 machines, for 5% it is 19, for 1% it is 99. Past that point each doubling of the machines buys less than a tenth more speed.
+In symbols: n = (1 − s) ÷ s. For s = 10% that is 9 machines, for 5% it is 19, for 1% it is 99. Past that point each doubling of the machines buys at most a third more speed, and only beyond about four and a half times that many machines does it buy less than a tenth.
 
 ::: story label=documented src=amdahl67,gustafson88
 **A short argument and its reply.** In 1967 Gene Amdahl published a paper of three pages with the title *Validity of the single processor approach to achieving large scale computing capabilities*. What is now called Amdahl's law is the argument in it, and John Gustafson put it this way in 1988: when a share s of a job is serial, even an endless number of processors cannot make it more than 1 ÷ s times faster. Gustafson worked at Sandia National Laboratories, on programs for a machine with 1,024 processors, at a time when many doubted such machines were worth building. His reply was that the formula quietly assumes that the serial share does not depend on the number of processors. In practice people give a bigger machine a bigger job, and then the serial share of the job shrinks and the speed-up keeps growing with the machine. The two papers do not contradict each other. They answer the two questions of the box above.

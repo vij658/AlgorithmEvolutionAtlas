@@ -1,4 +1,4 @@
-<!-- V4 · 2026-12-29 10:38 CST -->
+<!-- V5 · 2026-12-29 12:33 CST -->
 @@color green
 
 @@axiom 13 quorums "Quorums overlap" D05 "If a write must reach W of N copies and a read must ask R of them, the two groups share a copy whenever W + R is more than N. Any two majorities do."
@@ -447,7 +447,7 @@ print("OK" if ok else "WRONG")
 ```
 
 ::: answer
-**30 percent.** 3 of the 5 copies missed the write. Of the 10 ways to choose 2 copies out of 5, 3 ways choose both from the 3 that missed. The row "2 2" of the first table counts 100 pairs of a write group and a read group, 30 of them with no copy in common, a miss of 30.00 percent, the same as the formula. The simulation in the second table prints 29.83 percent stale reads. The fix is in the same tables: with 3 and 3 over 5 copies the miss is 0.00 percent, because 3 + 3 is more than 5.
+**30 percent.** 3 of the 5 copies missed the write. Of the 10 ways to choose 2 copies out of 5, 3 ways choose both from the 3 that missed. The row "2 2" of the first table counts 100 pairs of a write group and a read group, 30 of them with no copy in common, a miss of 30.00 percent, the same as the formula. The stale-read table that the second program prints shows 29.83 percent for 2 written and 2 read. The fix is in the same tables: with 3 and 3 over 5 copies the miss is 0.00 percent, because 3 + 3 is more than 5.
 
 In symbols: chance of a miss = C(3, 2) ÷ C(5, 2) = 3 ÷ 10 = 0.30.
 :::

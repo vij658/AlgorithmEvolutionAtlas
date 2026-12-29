@@ -1,4 +1,4 @@
-<!-- V3 · 2026-12-29 10:38 CST -->
+<!-- V4 · 2026-12-29 12:33 CST -->
 @@color orange
 
 @@axiom 5 series "Parts in a row multiply their uptime" Q05 "If a request needs every part, the chain is up only when all of them are, so it is weaker than its weakest part."
@@ -85,7 +85,7 @@ When failures are rare you can skip the multiplication and **just add the downti
 
 In symbols: for small x, (1 − x)ⁿ ≈ 1 − n × x. So the downtime of a chain is about the sum of the downtimes of its parts. The shortcut slips when failures are not rare: ten parts at 99% add up to 4,320 minutes, and the exact figure is 4,131.
 
-The third program checks the product rule by brute force. Each part fails 1 request in 100, so it is a 99% part, and the program sends 300,000 requests through chains of 1, 2, 5 and 10 parts and counts the failures. A request fails if any part along its path fails.
+The third program checks the product rule by brute force. Each part fails 1 request in 100, so it is a 99% part, and the program sends 1,000,000 requests through each of the chains of 1, 2, 5 and 10 parts and counts the failures. A request fails if any part along its path fails.
 
 ```java ex=series3
 //@borrow generator
@@ -328,7 +328,7 @@ That looks too good, and it is, for two reasons.
 
 **1. A shared cause sets a floor.** The sums assumed that the copies fail independently. Copies that share a power feed, a network switch, a software release or a configuration push do not: when the shared thing fails, they all fail together. Model it by splitting the failure in two. With chance s a shared cause takes every copy down. Otherwise each copy fails on its own with chance q.
 
-In symbols: downtime of the group = s + (1 − s) × qᵏ. As k grows, qᵏ goes to zero and s stays. For s = 0.001 and q = 0.01 the group is down 1.0989% of the time with one copy, 0.10999% with two, 0.1001% with three, and never less than 0.1%.
+In symbols: downtime of the group = s + (1 − s) × qᵏ. As k grows, qᵏ goes to zero and s stays. For s = 0.001 and q = 0.01 the group is down 1.0990% of the time with one copy, 0.10999% with two, 0.1001% with three, and never less than 0.1%.
 
 The second program tests that with a million requests. Each request first draws whether the shared cause hits it (1 in 1000). If it does not, each of four copies is down for this request with chance 1 in 100. A group of k copies fails the request when the shared cause hit it, or when its first k copies were all down. All the groups are tried on the same requests, so the numbers can be compared.
 

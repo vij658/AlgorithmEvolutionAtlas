@@ -1,4 +1,4 @@
-<!-- V4 · 2026-12-29 10:38 CST -->
+<!-- V5 · 2026-12-29 12:33 CST -->
 @@part numbers "Numbers you can feel" orange
 
 Eight laws about quantities: how often, how far, how many at once, how full. They need only multiplication and a little patience, and every later part of the book leans on them. Each one is a line you can run in your head, and each one comes with a program that checks it by running it. The first four are about rates, waits and queues. The other four (nines in a row, nines in parallel, the slow tail of many calls, and the cap on speeding things up) follow them.
@@ -570,7 +570,7 @@ In symbols: rate ≤ pool ÷ time. For a pool of 100: 100 ÷ 0.05 = 2,000 a seco
 :::
 
 ::: later
-**Where this comes back.** Law 4 uses the same program with one worker. Part 3 sizes the pools of a growing service with this law. Part 5 (optional) uses it for the number of requests an AI model has in flight.
+**Where this comes back.** Law 4 puts one worker behind arrivals like these, and uses the same random waits. Part 3 sizes the pools of a growing service with this law. Part 5 (optional) uses it for the number of requests an AI model has in flight.
 :::
 
 ::: keep
@@ -696,7 +696,7 @@ Read the "random work" columns first. At 50% busy a request waits about 1 work t
 Now the "same work" columns. When every request takes exactly the same time, the formula says the wait in line is exactly **half** as long at every level, and the runs agree with it to within about 3%. The line still explodes as the worker fills up, but the variation in the work was costing half of the wait.
 
 ::: peek
-**Variation in the work.** Call c the spread of the work times divided by their average. Random work as in this program has c = 1, and the same work every time has c = 0. Queueing theory says the wait in line is the random-work wait times (1 + c²) ÷ 2. The two rows of the table are its two ends. The book does not derive it, but a hidden check in this card runs a third case, work spread evenly between 0 and 2, and confirms the formula.
+**Variation in the work.** Call c the spread of the work times divided by their average. Random work as in this program has c = 1, and the same work every time has c = 0. Queueing theory says the wait in line is the random-work wait times (1 + c²) ÷ 2. The two sets of columns in the table, random work and same work, are its two ends. The book does not derive it, but a hidden check in this card runs a third case, work spread evenly between 0 and 2, and confirms the formula.
 :::
 
 In symbols: wait in line = ρ ÷ (1 − ρ) × (1 + c²) ÷ 2 work times. Random work: c = 1, factor 1. Same work every time: c = 0, factor ½. Work spread evenly between 0 and 2: c² = 1 ÷ 3, factor 2 ÷ 3.
@@ -758,7 +758,7 @@ for b in [1.0, 1.1]:                                # 100% and 110% busy
 
 At 110% busy the line grows by about 0.09 work times for every customer, so after a million customers it is about 91,000 work times long, and no amount of waiting makes it settle. At exactly 100% the line also keeps growing, more slowly: each tenfold step in the number of customers multiplies it by 3 or 4 in this run. A line that can never go below zero, and has nothing pulling it back, drifts away. Either way there is nothing to average. A worker that is full needs less work, more workers, or a place to send the surplus.
 
-In symbols: at 110% each customer adds 1 − 1 ÷ 1.1 ≈ 0.09 work times to the line, and 1,000,000 × 0.09 ≈ 91,000.
+In symbols: at 110% each customer adds 1 − 1 ÷ 1.1 ≈ 0.0909 work times to the line, and 1,000,000 × 0.0909 ≈ 91,000.
 
 ::: story label=documented src=erlang
 **Telephone lines, not computers.** A telephone company has to decide how many circuits to install: too few and callers are turned away, too many and the equipment sits idle. The Danish mathematician A. K. Erlang joined the Copenhagen Telephone Company in 1908 and used probability to answer. His first paper on the subject came out in 1909, and a paper of 1917 gave formulas for lost calls and for waiting time that telephone companies went on to use. The unit of telephone traffic is named the erlang after him.
@@ -767,7 +767,7 @@ In symbols: at 110% each customer adds 1 − 1 ÷ 1.1 ≈ 0.09 work times to the
 In symbols: traffic in erlangs = λ × W, the call rate times the time each call holds a line. That is L of Law 3, the average number of lines busy. One erlang keeps one line busy all the time, which is utilisation 1 for one line.
 
 ::: breaks
-**What the formulas assume.** One worker; arrivals at random; a line served in order; a run long enough to settle. If arrivals are clumpier than random (the third row of Law 3), the line is longer than the formulas say. Several workers sharing one line do better than the same total capacity cut into separate lines, and a later card shows by how much. Near full load a run must be very long before its average can be trusted, as the 95% row showed.
+**What the formulas assume.** One worker; arrivals at random; a line served in order; a run long enough to settle. If arrivals are clumpier than random (the third row of Law 3), the line is longer than the formulas say. Several workers sharing one line do better than the same total capacity cut into separate lines; this book does not work out by how much. Near full load a run must be very long before its average can be trusted, as the 95% row showed.
 :::
 
 ::: try
@@ -775,7 +775,7 @@ In symbols: traffic in erlangs = λ × W, the call rate times the time each call
 :::
 
 ::: later
-**Where this comes back.** [[ax:fanout|Law 7]] asks how long the slowest of many calls takes, and the answer leans on this queue. [[ax:amdahl|Law 8]] shows a shared lock or database as the one worker that everybody queues for. Part 3 gives the worker a partner and shows how two workers behind one line change the numbers. Part 2's law on retries (planned) shows how retries make a busy worker busier.
+**Where this comes back.** [[ax:fanout|Law 7]] asks how long the slowest of many calls takes, and the answer leans on this queue. [[ax:amdahl|Law 8]] shows a shared lock or database as the one worker that everybody queues for. Part 3 gives the worker a partner and shows how two workers behind one line change the numbers. The rung "Survive partial failure" in Part 3 holds retries to a budget so that they do not make a busy worker busier, and Part 4 (planned) has a design called "a retry storm".
 :::
 
 ::: keep

@@ -1,4 +1,4 @@
-<!-- V4 · 2026-12-29 02:41 CST -->
+<!-- V5 · 2026-12-29 12:33 CST -->
 @@color blue
 
 @@block 7 feeds "Precompute what readers want" AR-06 "Build each feed when a note is written, by workers behind a queue, so that a feed load reads one row of one shard again: a shard then carries 306,382 users, and the copying work, not the disk, is what limits it." needs=ax:queue,ax:idempotent,ax:order
@@ -562,7 +562,7 @@ The design keeps its shape, and every call to another part is **guarded**. There
 
 @@fig arch guards | Rung 8. A door refuses new work at a limit (1). The program server has a pool of workers for each store, a wall between them (2), and every call has a deadline, with a careful retry (3), and a breaker (4). The feed store is sick and does not answer: it can fill its own pool, and the pools of the other two stores go on working.
 
-**What it buys.** *A part that fails costs little.* With a deadline a hung store holds 5.76 workers of a program server and not 1,728, and with a breaker it is sent 16 calls and not 375, so that it can recover (the programs below). *The parts that are well keep working.* With no guard 1,013 light reads are refused although they never touch the sick store; with a deadline, or with a wall, none are. *The load is bounded.* Tries multiply across layers, and a budget holds the calls to a sick store to 1.1 times the original. *An answer, though not a whole one.* A feed load without its feed is better than an error.
+**What it buys.** *A part that fails costs little.* With a deadline a hung store holds 5.76 workers of a program server and not 1,728, and with a breaker it is sent 16 calls and not 375, so that it can recover (the programs below). *The parts that are well keep working.* With no guard 1,013 light reads are refused although they never touch the sick store; with a deadline of 100 ms, or with a wall, none are. *The load is bounded.* Tries multiply across layers, and a budget holds the calls to a sick store to about 1.1 times the original. *An answer, though not a whole one.* A feed load without its feed is better than an error.
 
 **What it costs.** *Settings that are guesses.* The deadline, the tries, the budget, the failures that open a breaker, the cooldown and the sizes of the pools are all guesses about how the parts behave, and a wrong guess brings the trouble back: a deadline of 800 ms fills a pool of 40. They must be measured, and they go out of date when the parts change. *Answers that are not whole.* A guarded call may end without its part, so the product must say in advance what a feed load shows without the feed. *Idle workers.* A wall keeps workers for a part while another pool may be full. *Code that runs rarely.* A guard does its work only when something fails, so it is the least used code, and it is tested by causing the failure on purpose. *Safe repeats.* A retry needs an operation that is safe to repeat (Law 15).
 
@@ -1088,7 +1088,7 @@ Read the table from the top. **With no guard** the feed loads that start after 2
 
 **With a deadline of 100 ms** a feed load that meets the sick store gives up after 100 ms and is answered without the feed. It holds its worker for 110 ms, which is 62.5 × 0.11 = 6.9 workers at a time on average (Law 3) and 10 at the busiest, so nothing is refused, the reads are untouched, and the slowest feed load takes 110 ms and not 6,012. The price is the 369 feed loads that are cut: 375 feed loads started a call in the 6 seconds, and 6 of them started less than 100 ms before the store came back and were answered in full.
 
-**Three tries** hold each cut load for 310 ms, three times as long, so the busiest moment is 22 workers and not 10, and the sick store is sent **1,106 calls** and not 375. The retries do not help here, because the store is sick the whole time and every try fails: 357 loads are cut, 12 fewer than before, only because a retry made just before the store came back finds it well. A retry earns its keep when a call was unlucky, as in the sums of the first program, and not when a part is sick. **A budget of 10 percent** keeps the extra calls to a tenth: 424 calls, 49 more than the 375 first tries, and 17 workers at the busiest.
+**Three tries** hold each cut load for 310 ms, three times as long, so the busiest moment is 22 workers and not 10, and the sick store is sent **1,106 calls** and not 375. The retries do not help here, because the store is sick the whole time and every try fails: 357 loads are cut, 12 fewer than before, only because a retry made just before the store came back finds it well. A retry earns its keep when a call was unlucky, as in the sums of the first program, and not when a part is sick. **A budget of 10 percent** keeps the extra calls to about a tenth of all calls, the healthy ones included: 424 calls, 49 more than the 375 first tries, and 17 workers at the busiest.
 
 **A breaker** opens after 5 failures in a row, and from then on only its test calls reach the sick store: **16 calls**, not 375. A feed load that meets the open breaker is answered at once and holds its worker for 10 ms, so the busiest moment is 10 workers and the slowest load 110 ms, as with the deadline alone. The price is in the `cut` column, 419, which is 50 more than the 369 of the deadline row. The store was well again at 8.0 s, but the breaker stays open until its next test, up to a second later, and the feed loads in between were answered without the feed that they could have had.
 
@@ -1116,7 +1116,7 @@ In symbols: workers held = rate × time held, with 62.5 feed loads a second. 62.
 :::
 
 ::: keep
-**Keep:** when a request calls other parts, **guard every call**. Put a **deadline** a little above the slow end of healthy calls, because the workers held are the rate times the wait: a hung store holds 57.6 × 30 = 1,728 workers of a program server with no deadline and 5.76 with one of 100 ms. **Retry in one layer only**, after a random wait, with a budget, since tries multiply across layers (3 × 3 = 9) and a budget of 10% holds the calls to a sick part to 1.1 times; a retry needs an operation that is safe to repeat. A **breaker** that opens after 5 failures in a row stops the calls to a part that is sick, for a cooldown, and the answer is made without it: the sick store was sent 16 calls and not 375. A **pool of workers for each part** keeps a sick part from using all the workers, and a **limit at the door** turns work away at once, background first, when the server is full. A feed load that calls 8 stores is slow 7.73% of the time when each is slow 1%. **Derive:** the chance that a load is slow, 1 − (1 − p)ⁿ; the workers held, rate times wait; the calls to a sick part, loads times tries per layer to the power of the layers. **Watch:** every setting is a guess (a deadline of 800 ms fills the pool of 40), answers that are partial, walls that are too small, and the doubt that a deadline leaves, which comes next.
+**Keep:** when a request calls other parts, **guard every call**. Put a **deadline** a little above the slow end of healthy calls, because the workers held are the rate times the wait: a hung store holds 57.6 × 30 = 1,728 workers of a program server with no deadline and 5.76 with one of 100 ms. **Retry in one layer only**, after a random wait, with a budget, since tries multiply across layers (3 × 3 = 9) and a budget of 10% holds the calls to a sick part to about 1.1 times; a retry needs an operation that is safe to repeat. A **breaker** that opens after 5 failures in a row stops the calls to a part that is sick, for a cooldown, and the answer is made without it: the sick store was sent 16 calls and not 375. A **pool of workers for each part** keeps a sick part from using all the workers, and a **limit at the door** turns work away at once, background first, when the server is full. A feed load that calls 8 stores is slow 7.73% of the time when each is slow 1%. **Derive:** the chance that a load is slow, 1 − (1 − p)ⁿ; the workers held, rate times wait; the calls to a sick part, loads times tries per layer to the power of the layers. **Watch:** every setting is a guess (a deadline of 800 ms fills the pool of 40), answers that are partial, walls that are too small, and the doubt that a deadline leaves, which comes next.
 :::
 
 ```python ex=guards-check hidden
@@ -1345,7 +1345,7 @@ The first program does the sums. It gives the days between changes of leader, th
 ```java ex=agree1
 //@borrow generator
 
-static final long SHARDS = 33;                  // shards (rung 6)
+static final long SHARDS = 33;                  // shards (rung 7)
 static final long PROGRAMS = 145;               // program servers (rung 7)
 static final long DAYS_EACH = 1000;             // a machine fails once in 1000 days
 static final long YEAR_DAYS = 365;
@@ -1493,7 +1493,7 @@ import math
 
 #@borrow generator
 
-SHARDS = 33                                     # shards (rung 6)
+SHARDS = 33                                     # shards (rung 7)
 PROGRAMS = 145                                  # program servers (rung 7)
 DAYS_EACH = 1000                                # a machine fails once in 1000 days
 YEAR_DAYS = 365

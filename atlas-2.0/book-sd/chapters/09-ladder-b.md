@@ -1,4 +1,4 @@
-<!-- V1 · 2026-12-29 00:59 CST -->
+<!-- V2 · 2026-12-29 01:09 CST -->
 @@color blue
 
 @@block 4 copies "Copies nearby" AR-03 "Keep recent answers in a cache, let copies of the database answer reads, and keep photos near the users: the database carries seven times more and more, and then the new uptime target is missed because every copy stands in one zone." needs=ax:amdahl,ax:parallel,ax:order
@@ -414,4 +414,348 @@ print("OK" if ok else "WRONG")
 **(a) 1,329,230 daily users, (b) 4,320,000, and (c) no.** (a) The cache takes 9 of every 10 reads off the database, so a user costs it 36 ms of reads and 16 ms of writes, 52 ms instead of 376. And 376 ÷ 52 = 7.2, so the limit goes from 183,829 to 1,329,230. The common guess, ten times, forgets that the writes do not shrink. (b) If something else answers every read, the primary does only the 16 ms of writes: 376 ÷ 16 = 23.5 times, 4,320,000, and no hit share and no number of copies passes it. (c) At 500,000 the load is no longer the trouble, the uptime is. The balancer, the program pair, the cache and the database pair all stand in one zone, which is down 0.03% of the time, and the whole design is down about 160 minutes a year against 52.6 allowed.
 
 In symbols: 69,120,000 ÷ 52 = 1,329,230 and 69,120,000 ÷ 16 = 4,320,000. The zone alone: 0.0003 × 525,600 = 157.7 minutes, and with the other parts 160.3.
+:::
+
+@@block 5 zones "Several zones" AR-04 "Move the copies apart and keep enough running to lose a whole zone: the uptime target is met by a wide margin, and then the rows fill the disk of the primary, which no number of copies can help." needs=ax:rate,ax:parallel,ax:order
+
+::: guess title="Lose a whole zone"
+Rung 4 ended with every copy in one zone, down about 160 minutes a year against 52.6 allowed. Now move the copies apart: the program servers go over three zones in equal numbers, and the two database machines over two. Say the load takes 25 program servers, which carry 1,728,000 daily users between them.
+
+(a) How many program servers must run, over the three zones, so that 25 are left when one whole zone is lost? <span class="blank">&nbsp;</span><br>
+(b) About how many minutes a year is the design down now? <span class="blank">&nbsp;</span><br>
+(c) What ends the design next, and at how many daily users? <span class="blank">&nbsp;</span>
+:::
+
+**What it is.** Rung 4 gave every part a copy, and every copy stood in one zone. Law 6 says that copies multiply their downtimes only if they fail for different reasons, and a zone is where the reasons are shared. So the same machines move apart. The program servers are spread over **three zones** in equal numbers, each zone with a balancer node of its own, and the health checks of rung 3 take a zone out of the rotation when it stops answering. The database is one primary, so what moves is its copy: the standby goes to another zone, the replicas of rung 4 are spread too, and the cache gets a copy in every zone. Each tier needs copies in at least two zones, because a tier left in a single zone brings the whole chain back to the uptime of that zone.
+
+A spread fleet helps only if the machines that are left can carry the load. Nobody can count on starting new machines in the hour in which a zone is lost: starting a machine is a request to the provider, and in a bad hour many customers make it at once. So the spare is **already running**, which is called **static stability**. With three zones the ordinary load stays within two thirds of what the fleet can carry, and the other two zones can take over a lost one. The tools that take machines away, such as scaling down at night, must not undo this. So the fleet has a **floor**, sized for the peak with one zone lost, and every tool checks it and refuses to go below.
+
+The standby in the other zone raises a question that Law 14 asks: may the primary answer a write before the standby has it? If it must wait, nothing that was acknowledged is lost when the zone of the primary fails, but every write waits for a message to another building, and while the zones cannot talk the primary must choose between refusing writes and writing alone. If it need not wait, writes are quick, and the writes inside the lag are lost with the zone, which rung 3 counted. The walk takes the first choice and assumes that a takeover takes 120 seconds. These two numbers, how long the service may be down after a failure and how much recent data it may lose, are the **recovery time** and the **recovery point**. This design says 120 seconds, and none.
+
+@@fig arch zones | Rung 5. The same parts stand in three zones. Each zone has a balancer node, program servers and a copy of the cache, with 13, 13 and 12 of the 38 program servers so that no zone holds more than a third. The database primary stands in zone 1, its standby, which has every write too, in zone 2, and a read replica in zone 3. The object store stands outside the zones.
+
+**What it buys.** *Uptime.* A copy now has a zone of its own, so a zone event takes one copy and not all of them. A program server is up when its zone and its machine are up, 0.9997 × 0.999 = 0.9987003, and all three are down together with chance 0.0012997³, about 2 parts in a billion. A database copy needs its volume too, 0.9987003 × 0.999 = 0.9977016, and both are down together with chance 0.0022984² = 0.0000052826. The design is down about 5.3 parts in a million, which is 167 seconds a year, 2.8 minutes, against the 52.6 minutes that the target allows and the 160 minutes of rung 4. In rung 4 the zone stood outside the copies and multiplied the whole chain. Here it stands inside each copy, so the zone of one copy is not the zone of another, and the downs multiply like those of any copies that do not share a cause. What the target leaves over, 49.8 minutes, pays for failovers: at 120 seconds each, 24 of them fit in a year.
+
+In symbols: down ≈ d_p³ + d_d², with d_p = 1 − 0.9997 × 0.999 = 0.0012997 and d_d = 1 − 0.9997 × 0.999 × 0.999 = 0.0022984. Then d_p³ = 0.0000000022 and d_d² = 0.0000052826, and 0.0000052848 × 31,536,000 s = 167 s.
+
+**What it costs.** *The floor.* 25 program servers carry the load, and a whole zone may go, so after the loss 25 must still run. Three zones lose a third of the fleet, so n − n ÷ 3 ≥ 25, and n is 38, in zones of 13, 13 and 12: lose a zone of 13 and exactly 25 are left. That is 13 more machines than the load needs, 52% more, and in ordinary times the fleet runs at two thirds of its plan. Two zones lose half of the fleet and need 50 servers, four zones need 34. *Every write crosses a zone boundary*, which takes time and costs money, and the sums do not charge for it. *A failover that nobody has tried is a guess.* The floor, the takeover and the health checks are worth what their last practice was worth. *Every copy of the data is a full copy*, and that leads to the limit of this rung.
+
+The program first finds the data limit of rung 2 and the number of program servers that it needs. Then, by trying, it finds how many servers must run over two to six zones so that a lost zone leaves enough, and how much of its plan each server uses in ordinary times. Then it does the sum of rung 4 again, in ppb, with the zones apart. It also counts the same design with both database copies in one zone, how many failovers the rest of the year pays for, and how much room 1, 2, 3 and 5 copies of the database give for rows.
+
+```java ex=zones1
+//@borrow work
+//@borrow disk
+
+static final long ONE = 1_000_000_000;          // parts in a billion (ppb)
+static final long UP = 999_000_000;             // a machine or a volume: up 99.9%
+static final long ZONE_UP = 999_700_000;        // a whole zone: up 99.97% (invented)
+static final long YEAR_MS = 31_536_000_000L;    // milliseconds in a 365-day year
+static final long YEAR_TARGET = 999_900_000;    // 99.99% a year
+static final long FAILOVER_S = 120;             // one takeover takes 120 seconds
+
+static long percent(long part, long whole) {    // part of whole, rounded, in percent
+    return (200 * part + whole) / (2 * whole);
+}
+
+static long chain(long a, long b) {             // two parts in a row: multiply the ups
+    return a * b / ONE;
+}
+
+static long copies(long up, int k) {            // k copies: down only if all k are
+    long down = ONE - up;
+    long all = down;
+    for (int i = 1; i < k; i++) {
+        all = all * down / ONE;
+    }
+    return ONE - all;
+}
+
+static long seconds(long up) {                  // seconds down in a year, rounded
+    return (YEAR_MS * (ONE - up) / ONE + 500) / 1000;
+}
+
+static long fewest(long needed, int zones) {    // servers to run, so that the loss of
+    long n = needed;                            // the biggest zone leaves enough
+    while (n - (n + zones - 1) / zones < needed) {  // even spread: n/zones, up
+        n++;
+    }
+    return n;
+}
+
+public static void main(String[] args) {
+    long rows = DISK / (365 * ROWS_DAY);                // the disk, rows only
+    long one = usersFor(appMs(), 1);                    // one program server
+    long needed = (rows + one - 1) / one;               // servers for that many users
+    System.out.println("the rows of a year fill the disk at " + rows + " daily users");
+    System.out.println("program servers needed: " + needed + " ("
+                       + (needed - 1) + " carry " + usersFor(appMs(), needed - 1)
+                       + ", " + needed + " carry " + usersFor(appMs(), needed) + ")");
+    System.out.println();
+    System.out.println("zones  servers  more  percent more  load, percent of plan");
+    for (int z = 2; z <= 6; z++) {
+        long n = fewest(needed, z);
+        System.out.printf("%5d%9d%6d%14d%23d%n", z, n, n - needed,
+                          percent(n - needed, needed), percent(needed, n));
+    }
+    System.out.println();
+    long server = chain(ZONE_UP, UP);                   // a server needs its zone
+    long database = chain(server, UP);                  // a copy: and its volume
+    long apart = chain(copies(server, 3), copies(database, 2));
+    long oneZone = chain(copies(server, 3), chain(ZONE_UP, copies(chain(UP, UP), 2)));
+    long allowed = seconds(YEAR_TARGET);
+    long left = allowed - seconds(apart);
+    System.out.println("zones apart: up " + apart + " ppb, down " + seconds(apart)
+                       + " s a year, allowed " + allowed + " s");
+    System.out.println("left for failovers: " + left + " s, " + left / FAILOVER_S
+                       + " of " + FAILOVER_S + " s fit, the next is "
+                       + ((left / FAILOVER_S + 1) * FAILOVER_S - left) + " s short");
+    System.out.println("both database copies in one zone: down " + seconds(oneZone)
+                       + " s a year, " + (ONE - oneZone) / (ONE - apart)
+                       + " times as much");
+    System.out.println();
+    System.out.println("copies  disk bought (GB)  users whose rows fit");
+    for (int c : new int[] {1, 2, 3, 5}) {
+        System.out.printf("%6d%18d%22d%n", c, c * DISK / 1_000_000_000, rows);
+    }
+}
+```
+```python ex=zones1
+#@borrow work
+#@borrow disk
+
+ONE = 1_000_000_000                             # parts in a billion (ppb)
+UP = 999_000_000                                # a machine or a volume: up 99.9%
+ZONE_UP = 999_700_000                           # a whole zone: up 99.97% (invented)
+YEAR_MS = 31_536_000_000                        # milliseconds in a 365-day year
+YEAR_TARGET = 999_900_000                       # 99.99% a year
+FAILOVER_S = 120                                # one takeover takes 120 seconds
+
+
+def percent(part, whole):                       # part of whole, rounded, in percent
+    return (200 * part + whole) // (2 * whole)
+
+
+def chain(a, b):                                # two parts in a row: multiply the ups
+    return a * b // ONE
+
+
+def copies(up, k):                              # k copies: down only if all k are
+    down = ONE - up
+    every = down
+    for _ in range(k - 1):
+        every = every * down // ONE
+    return ONE - every
+
+
+def seconds(up):                                # seconds down in a year, rounded
+    return (YEAR_MS * (ONE - up) // ONE + 500) // 1000
+
+
+def fewest(needed, zones):                      # servers to run, so that the loss of
+    n = needed                                  # the biggest zone leaves enough
+    while n - (n + zones - 1) // zones < needed:    # even spread: n/zones, up
+        n += 1
+    return n
+
+
+rows = DISK // (365 * ROWS_DAY)                 # the disk, rows only
+one = users_for(app_ms(), 1)                    # one program server
+needed = -(-rows // one)                        # servers for that many users
+print(f"the rows of a year fill the disk at {rows} daily users")
+print(f"program servers needed: {needed} ({needed - 1} carry "
+      f"{users_for(app_ms(), needed - 1)}, {needed} carry "
+      f"{users_for(app_ms(), needed)})")
+print()
+print("zones  servers  more  percent more  load, percent of plan")
+for z in range(2, 7):
+    n = fewest(needed, z)
+    print(f"{z:5d}{n:9d}{n - needed:6d}{percent(n - needed, needed):14d}"
+          f"{percent(needed, n):23d}")
+print()
+server = chain(ZONE_UP, UP)                     # a server needs its zone
+database = chain(server, UP)                    # a database copy: its volume too
+apart = chain(copies(server, 3), copies(database, 2))
+one_zone = chain(copies(server, 3), chain(ZONE_UP, copies(chain(UP, UP), 2)))
+allowed = seconds(YEAR_TARGET)
+left = allowed - seconds(apart)
+print(f"zones apart: up {apart} ppb, down {seconds(apart)} s a year, "
+      f"allowed {allowed} s")
+print(f"left for failovers: {left} s, {left // FAILOVER_S} of {FAILOVER_S} s fit, "
+      f"the next is {(left // FAILOVER_S + 1) * FAILOVER_S - left} s short")
+print(f"both database copies in one zone: down {seconds(one_zone)} s a year, "
+      f"{(ONE - one_zone) // (ONE - apart)} times as much")
+print()
+print("copies  disk bought (GB)  users whose rows fit")
+for c in (1, 2, 3, 5):
+    print(f"{c:6d}{c * DISK // 1_000_000_000:18d}{rows:22d}")
+```
+
+The first two lines repeat the data limit of rung 2 and say what it needs: the rows of a year fill the 800 GB disk at 1,685,985 daily users, and 25 program servers carry them, since 24 carry only 1,658,880 and 25 carry 1,728,000.
+
+The table answers (a). After the loss of a zone the fleet must still hold 25 servers. **Over three zones that takes 38 servers, 13 more than the load needs, 52% more**, in zones of 13, 13 and 12: lose a zone of 13 and exactly 25 are left. In ordinary times the 38 servers do the work of 25, so each runs at 66% of its plan, two thirds. The rest of the table is the price of the number of zones. Two zones lose half of the fleet at once, so 50 servers run, each at 50% of its plan. Four zones need 34, five need 32 and six need 30. The spare is the number of servers that the load needs, divided by the number of zones less one, and rounded up, so more zones make it smaller. Going from two zones to three roughly halves the spare, from 100% to 52%, which is 25 servers and then 13. The zones after that save 4, 2 and 2 servers, and each adds one more place to run, to link and to keep in step.
+
+The next lines are the uptime. With the zones apart the design is up 999,994,716 parts in a billion and **down 167 seconds a year, 2.8 minutes**, against 3,154 seconds allowed and the 9,618 seconds of rung 4, which no number of copies in one zone could take below 9,461. That is the answer to (b). What the target leaves, 2,987 seconds, is for failovers: at 120 seconds each, 24 fit in a year, which is two a month, and a 25th would be 13 seconds short. The last line of the group is a design that went wrong on purpose: both database copies in one zone. It is down 9,587 seconds a year, 57 times as much, because a zone event takes both copies at once and the pair is no longer a pair. Spreading the program servers was not enough. **Every tier that matters needs its copies in different zones.**
+
+The last table is the next trouble. A copy of the database holds every row (Law 12), so each added copy costs a whole disk and adds no room: with 1, 2, 3 or 5 copies, 800, 1,600, 2,400 or 4,000 GB are bought, and the rows of 1,685,985 daily users are what fits every time. Copies add capacity for reads and not for data. **The disk of rows ends the design at 1,685,985 daily users**, well before the writes of the primary are at their cap of 4,320,000. That is the answer to (c).
+
+In symbols: users by disk = 800,000,000,000 ÷ (365 × 1,300) = 800,000,000,000 ÷ 474,500 = 1,685,985, and ⌈1,685,985 ÷ 69,120⌉ = 25 servers. With z zones the fewest servers n have n − ⌈n ÷ z⌉ ≥ 25, which is n = 25 + ⌈25 ÷ (z − 1)⌉: for z = 3, 25 + 13 = 38.
+
+@@fig limits database_disk_rows=1685985 writes_only_cap=4320000 | The limits of rung 5, in daily users. The rows fill the disk of the primary, and of every copy, at 1,685,985, and that ends the design. With replicas taking the reads that miss, the primary is limited only by its writes, at 4,320,000.
+
+::: logic
+**Which laws say so.** Law 6, both halves. First half: copies multiply their downtimes only if each fails alone, and a zone for each copy makes the zone events separate. The design is down only if all three program servers are down together, or both database copies are. Second half: when a copy is lost, the survivors carry its share, and the busy share rises from ρ to ρ × z ÷ (z − 1) when one of z equal zones goes. A fleet that ran at the plan of 60% in ordinary times would be at 90% after the loss of one of three zones. With 38 servers the ordinary load is 60% × 25 ÷ 38 = 39% busy, and the loss of a zone of 13 brings the 25 survivors exactly to the plan of 60%. The floor 25 + ⌈25 ÷ (z − 1)⌉ is that rule solved for the number of machines. Law 1: the rows arrive at a steady rate, 1,300 bytes a day for each user, and an amount divided by a rate is the time it lasts: 800 GB ÷ (users × 1,300 bytes a day) is a year at 1,685,985 users. Law 12: copies that apply the same writes in the same order end with the same rows, so every copy needs as much disk as the first. Law 14: a standby that must acknowledge a write before the primary answers costs a wait on every write, and when the zones cannot talk the primary must choose between refusing writes and writing alone. **Spread the copies so that no one cause can take two of them, and keep room enough to lose the biggest cause.**
+:::
+
+::: breaks
+**When the answer changes.** (1) *The zones are assumed to fail alone.* Each is down 0.03% of the time, by itself. A bad release, a shared control system or a wide network fault can take several zones together, and none of the sums count that. Rung 10 is about the bad release and rung 11 about a whole region. (2) *A takeover takes 120 seconds, every time.* The allowance leaves room for 24 of them a year. A takeover of 10 minutes leaves room for 4. (3) *The spread must stay even.* 38 servers in zones of 13, 13 and 12 survive the loss of any one zone. 38 servers in zones of 15, 12 and 11 do not: lose the first and 23 are left. The tools that start and stop machines must keep the spread even, and not only the total. (4) *Writes cross a zone boundary.* If the standby must acknowledge each write, every write waits for the trip, and the walk has not charged it. A cache copy that restarts is cold, and a cold cache sends its zone's reads to the database. (5) *A bigger disk only moves the limit.* A disk of 2 TB holds the rows of 4,214,963 users. That needs 61 program servers, and 92 over three zones, and it brings the writes cap of 4,320,000 close. (6) *The replicas are not in the uptime sums.* If they are lost the reads fall back on the primary, which carries 1,329,230 users with the cache and no more.
+:::
+
+::: try
+**A slower takeover, and a bigger disk.** In the program change `FAILOVER_S` to `600`, a takeover of ten minutes: the year leaves room for 4 of them and not 24. Then put it back and change `DISK` in the borrowed lines to `2_000_000_000_000L` (the Python program has the same line without the L), a disk of 2 TB: the rows of 4,214,963 users fit, 61 program servers are needed, and the table says that 92 must run over three zones. The data limit has moved out, and the cost of the floor has gone up with it.
+:::
+
+::: later
+**Where this comes back.** The trouble that ends this rung is the data. The rows of 1,685,985 daily users fill the disk of the primary and, because every copy holds every row, the disk of every copy as well. More copies do not help, and a bigger disk helps only for a while. Rung 6 splits the rows over several primaries, each keeping a part, so that the room grows with the number of parts. It brings a new trouble: a feed load must ask many parts, and the slowest of them decides how long it takes. A second trouble is here already. The takeover, the health checks and the floor are worth what their last practice was worth, and rung 12 comes back to that.
+:::
+
+::: keep
+**Keep:** copies help where they fail for different reasons, so spread each tier over zones. With a zone for each copy the design is down 167 seconds a year, where one zone could not go below 9,461, and 49.8 minutes of the allowance are left for failovers, 24 of 120 seconds. A fleet that must survive the loss of one of z equal zones needs n servers with n − ⌈n ÷ z⌉ ≥ what the load needs, which is 25 + ⌈25 ÷ (z − 1)⌉: 38 for z = 3, which is 52% more, running at two thirds of the plan in ordinary times. The spare must be running already, and the tools that scale down need a floor. Both database copies in one zone is 57 times worse. Copies hold every row, so they add reads and no room: the disk of 800 GB ends the design at 1,685,985 daily users. **Derive:** the downs d³ and d², the floor, the rows limit disk ÷ (365 × bytes a day), the failovers that fit (what is left ÷ the takeover time). **Watch:** zones are assumed to fail alone, the spread must stay even, writes now cross a boundary, and a failover that was never tried is a guess.
+:::
+
+```python ex=zones-check hidden
+from fractions import Fraction
+from itertools import product
+from math import ceil, floor
+
+# the disk of rows, by filling it day after day for a year
+DISK, ROWS_DAY = 800_000_000_000, 1300
+per_year = 365 * ROWS_DAY
+ok = per_year == 474_500
+users = DISK // per_year
+
+
+def fills(crowd):                               # does a year of rows fit the disk?
+    used = 0
+    for day in range(365):
+        used += crowd * ROWS_DAY
+        if used > DISK:
+            return False
+    return True
+
+
+ok = ok and users == 1685985 and fills(users) and not fills(users + 1)
+per_server = 69120
+
+
+def servers(crowd):                             # program servers, by trying
+    s = 1
+    while s * per_server < crowd:
+        s += 1
+    return s
+
+
+ok = ok and servers(users) == 25 and 24 * per_server == 1658880
+ok = ok and 25 * per_server == 1728000
+
+
+def placements(n, z, biggest=None):             # every way to place n servers in z zones
+    if z == 1:
+        if biggest is None or n <= biggest:
+            yield (n,)
+        return
+    top = n if biggest is None else min(n, biggest)
+    for first in range(top, -1, -1):
+        for rest in placements(n - first, z - 1, first):
+            yield (first,) + rest
+
+
+def best_left(n, z):                            # the most that survive the biggest zone
+    return max(n - max(p) for p in placements(n, z))
+
+
+def fewest(needed, z):
+    n = needed
+    while best_left(n, z) < needed:
+        n += 1
+    return n
+
+
+def rounded(a, b):                              # 100 a / b, rounded half up
+    return floor(Fraction(100 * a, b) + Fraction(1, 2))
+
+
+got = {z: fewest(25, z) for z in range(2, 7)}
+ok = ok and got == {2: 50, 3: 38, 4: 34, 5: 32, 6: 30}
+ok = ok and best_left(37, 3) == 24 and best_left(38, 3) == 25
+ok = ok and all(got[z] == 25 + ceil(Fraction(25, z - 1)) for z in got)
+ok = ok and {z: got[z] - 25 for z in got} == {2: 25, 3: 13, 4: 9, 5: 7, 6: 5}
+ok = ok and {z: rounded(got[z] - 25, 25) for z in got} == {2: 100, 3: 52, 4: 36, 5: 28, 6: 20}
+ok = ok and {z: rounded(25, got[z]) for z in got} == {2: 50, 3: 66, 4: 74, 5: 78, 6: 83}
+ok = ok and (13, 13, 12) in set(placements(38, 3)) and 38 - 13 == 25
+ok = ok and 38 - max((15, 12, 11)) == 23 and sum((15, 12, 11)) == 38
+
+# the survivors: busy share in ordinary times and after the loss of a zone
+ordinary = Fraction(60 * 25, 38)
+ok = ok and round(float(ordinary)) == 39 and Fraction(60 * 25, 25) == 60
+ok = ok and Fraction(60 * 25, 26) < 60 and Fraction(60, 1) * 3 / 2 == 90
+
+# the uptime, exactly
+q = Fraction(1, 1000)
+zone = Fraction(3, 10000)
+year_s = 365 * 24 * 3600
+server_up = (1 - zone) * (1 - q)
+database_up = server_up * (1 - q)
+down_p = (1 - server_up) ** 3
+down_d = (1 - database_up) ** 2
+total_down = 1 - (1 - down_p) * (1 - down_d)
+ok = ok and server_up == Fraction(9987003, 10_000_000)
+ok = ok and round(float(1 - server_up), 7) == 0.0012997
+ok = ok and round(float(1 - database_up), 7) == 0.0022984
+ok = ok and round(float(down_p) * 10 ** 9) == 2 and round(float(down_d) * 10 ** 6, 2) == 5.28
+ok = ok and round(total_down * year_s) == 167
+ok = ok and round(float(database_up), 7) == 0.9977016
+ok = ok and round(float(down_d), 10) == 0.0000052826 and round(float(down_p), 10) == 0.0000000022
+ok = ok and round(float(total_down), 10) == 0.0000052848 and round(float(total_down) * 10 ** 6, 1) == 5.3
+ok = ok and 25 * 3 / 2 == 37.5
+ok = ok and round(float(total_down * year_s) / 60, 1) == 2.8
+
+# the same by listing every state of the ten parts (the zone events are shared)
+parts = [zone] * 3 + [q] * 3 + [q] * 2 + [q] * 2
+listed = Fraction(0)
+for st in product([True, False], repeat=10):    # True means up
+    z1, z2, z3, p1, p2, p3, m1, m2, v1, v2 = st
+    chance = Fraction(1)
+    for up, down in zip(st, parts):
+        chance *= (1 - down) if up else down
+    if (z1 and p1 or z2 and p2 or z3 and p3) and (z1 and m1 and v1 or z2 and m2 and v2):
+        listed += chance
+ok = ok and abs((1 - listed) - total_down) < Fraction(1, 10 ** 9)
+ok = ok and round((1 - listed) * year_s) == 167
+
+# both database copies in one zone
+one_zone_db = 1 - (1 - zone) * (1 - (1 - (1 - q) ** 2) ** 2)
+total_one = 1 - (1 - down_p) * (1 - one_zone_db)
+ok = ok and 57 < total_one / total_down < 58 and round(total_one * year_s) == 9587
+
+# the year that is left, and the failovers that fit
+allowed = Fraction(1, 10000) * year_s
+left = allowed - total_down * year_s
+ok = ok and round(allowed) == 3154 and 24 < left / 120 < 25 and int(left // 120) == 24
+ok = ok and 25 * 120 - round(left) == 13 and int(left // 600) == 4
+ok = ok and round(float(left) / 60, 1) == 49.8
+
+# the copies add disk, not room
+ok = ok and [c * DISK // 10 ** 9 for c in (1, 2, 3, 5)] == [800, 1600, 2400, 4000]
+
+# a disk of 2 TB
+big = 2_000_000_000_000 // per_year
+ok = ok and big == 4214963 and servers(big) == 61 and fewest(61, 3) == 92
+ok = ok and 61 + ceil(Fraction(61, 2)) == 92 and big < 4_320_000
+print("OK" if ok else "WRONG")
+```
+
+::: answer
+**(a) 38 program servers, (b) about 2.8 minutes a year, and (c) the disk of rows, at 1,685,985 daily users.** (a) A zone is a third of the fleet, so after the loss of one the other two thirds must still be 25 servers: n × 2 ÷ 3 ≥ 25 gives 37.5, and 38 servers in zones of 13, 13 and 12 leave exactly 25 when a zone of 13 is lost. The common guess, 26, is one spare machine, enough for one lost machine and not for a lost zone of 13. (b) Each copy now has a zone of its own, so the design is down only if all three program servers are, or both database copies: 5.3 parts in a million, 167 seconds a year, against 160 minutes in rung 4. (c) The rows of 1,685,985 users fill the 800 GB disk in a year, and every copy holds every row, so more copies bring no room.
+
+In symbols: n ≥ 25 × 3 ÷ 2 = 37.5, so n = 38. 0.0000052848 × 31,536,000 s = 167 s. 800,000,000,000 ÷ 474,500 = 1,685,985.
 :::

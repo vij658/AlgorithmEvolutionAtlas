@@ -1,4 +1,4 @@
-# V29 · 2026-12-29 00:57 CST
+# V30 · 2026-12-29 01:09 CST
 """Figures for the book, drawn as SVG by small functions. One call: make(name, args) -> (svg text, alt text).
 
 Drawn for a black-and-white e-ink screen: strong outlines, pale fills, words next to every colour.
@@ -2196,7 +2196,30 @@ def _arch_copies():
         'a cache and read replicas beside the program machines, all in one zone'
 
 
-ARCH = {'box': _arch_box, 'tiers': _arch_tiers, 'pair': _arch_pair, 'copies': _arch_copies}
+def _arch_zones():
+    """Rung 5: the same parts spread over three zones; the database pair stands in two."""
+    W, H = 660, 368
+    body = _node(270, 2, 120, 36, 'phones', '', fill='#fff', sw=2, tsize=14.5)
+    body += L(330, 38, 330, 48, sw=2.2) + L(146, 48, 514, 48, sw=2.2)
+    zones = [(57, 'zone 1', '13 of the 38'), (241, 'zone 2', '13 of the 38'), (425, 'zone 3', '12 of the 38')]
+    for x0, name, count in zones:
+        body += R(x0, 58, 178, 252, fill='none', sw=2.2, rx=12, extra='stroke-dasharray="6 4"')
+        body += T(x0 + 10, 78, name, 14.5, anchor='start', weight='bold')
+        body += A(x0 + 89, 48, x0 + 89, 92, sw=2.2)
+        body += _node(x0 + 10, 94, 158, 34, 'balancer node', '', fill=LILAC, tsize=14)
+        body += A(x0 + 89, 129, x0 + 89, 141, sw=2)
+        body += _node(x0 + 10, 142, 158, 50, 'program servers', count, fill=PALE, tsize=14)
+        body += _node(x0 + 10, 202, 158, 34, 'cache copy', '', fill=PEACH, tsize=14)
+    body += _node(67, 248, 158, 54, 'primary', 'takes every write', fill=PALE2, tsize=14.5)
+    body += _node(251, 248, 158, 54, 'standby', 'has every write too', fill=MINT, tsize=14.5)
+    body += _node(435, 248, 158, 54, 'replica', 'answers reads', fill=SKY, sw=1.8, tsize=14.5)
+    body += A(227, 275, 249, 275, sw=3)
+    body += _node(57, 322, 546, 40, 'object store', 'photos', fill=ROSE, sw=2, tsize=14)
+    return svg(W, H, body, 'phones reach three balancer nodes, one in each of three zones; each zone holds program servers (13, 13 and 12 of 38) and a copy of the cache; the database primary is in zone 1, its standby in zone 2 and a read replica in zone 3; the object store stands outside the zones'), \
+        'program servers, cache copies and balancer nodes in three zones, the database pair in two'
+
+
+ARCH = {'box': _arch_box, 'tiers': _arch_tiers, 'pair': _arch_pair, 'copies': _arch_copies, 'zones': _arch_zones}
 
 
 def arch(kind='box'):

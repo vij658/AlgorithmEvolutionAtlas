@@ -1,4 +1,4 @@
-<!-- V2 · 2026-12-28 20:36 CST -->
+<!-- V3 · 2026-12-28 20:53 CST -->
 @@color green
 
 @@axiom 13 quorums "Quorums overlap" D05 "If a write must reach W of N copies and a read must ask R of them, the two groups share a copy whenever W + R is more than N. Any two majorities do."
@@ -450,4 +450,326 @@ print("OK" if ok else "WRONG")
 **30 percent.** 3 of the 5 copies missed the write. Of the 10 ways to choose 2 copies out of 5, 3 ways choose both from the 3 that missed. The row "2 2" of the first table counts 100 pairs of a write group and a read group, 30 of them with no copy in common, a miss of 30.00 percent, the same as the formula. The simulation in the second table prints 29.83 percent stale reads. The fix is in the same tables: with 3 and 3 over 5 copies the miss is 0.00 percent, because 3 + 3 is more than 5.
 
 In symbols: chance of a miss = C(3, 2) ÷ C(5, 2) = 3 ÷ 10 = 0.30.
+:::
+
+@@axiom 14 partition "A partition forces a choice" D06 "During a split, a side can answer and risk disagreeing with the other side, or refuse and stay consistent; no rule does both."
+
+::: guess title="Two branches, one account"
+An account holds 100 and is kept on five copies. The network is cut, and 3 copies are left on one side and 2 on the other. During the cut one customer on each side asks to withdraw an amount, 10, 20, … or 100, and each side approves a request whenever its own copy of the balance covers it. Ten amounts on one side and ten on the other make 100 pairs of requests. Once the cut is repaired and both withdrawals count, in how many of the 100 pairs is the account below zero?
+
+(a) none<br>
+(b) about 10<br>
+(c) about 55<br>
+(d) about 90<br>
+Write a, b, c or d: <span class="blank">&nbsp;</span>
+:::
+
+**What it is.** A **partition** is a cut in the network. Every machine is still running, but some machines cannot get a message through to others for as long as the cut lasts. Law 10 explains why this is hard to see from the inside: a machine cannot tell a cut from dead machines on the other side, and a message that is late enough is as good as lost. So a request that arrives during a cut forces a choice on the machine that receives it. It can **answer** from the copy it has, which keeps the service up, but its answer may disagree with what the other side is saying at the same moment. Or it can **refuse** until the cut is repaired, which keeps the copies in agreement and leaves the customer without an answer. The law says that no rule does both, and the logic box below shows why.
+
+Take a bank account with a balance B. Side A is asked to withdraw a, and side B is asked to withdraw b. If each side approves whatever its own copy covers, both approve whenever a ≤ B and b ≤ B. When the cut is repaired the two withdrawals count together.
+
+In symbols: balance after the repair = B − a − b, which is below zero exactly when a + b > B. For B = 100 and a = b = 80: 100 − 80 − 80 = −60.
+
+@@fig partition | Five copies of an account that holds 100, cut into a side of three and a side of two. Each side is asked to withdraw 80, sees 100 on its own copy and approves. After the repair both withdrawals count: 100 − 80 − 80 = −60.
+
+The first program lists the cases instead of arguing about them. The account holds 100. A customer on side A asks for one of the ten amounts 10, 20, …, 100, and so does a customer on side B, which gives the 100 pairs of the guess. A **rule** is two numbers: how much side A may approve while it cannot hear side B, and how much side B may. The program tries three rules.
+
+- **always answer** lets each side approve up to the whole 100, because its own copy says that the account holds 100.
+- **majority only** lets the side that holds a majority of the copies, 3 of the 5 (Law 13), approve up to the whole 100, and lets the other side approve nothing. Only one side can hold a majority, so only one side ever answers, and its copy is the true balance.
+- **shares** divides the 100 before the cut, in proportion to the copies: 60 for side A and 40 for side B. Each side approves only up to its own share.
+
+For each rule the program counts the requests approved and refused (200 requests in all, two for each pair), the pairs in which the account ends below zero, and the lowest balance reached.
+
+::: newjava
+`int[][] allow` is a table of numbers: `allow[r][0]` is the first number in row r. Python uses a list of lists, and `allow[r][0]` reads the same. `a += 10` adds 10 to `a`; Python counts in tens with `range(10, balance + 1, 10)`, which stops at `balance`. `Math.min(a, b)` is the smaller of two numbers; Python writes `min(a, b)`. `printf("%-16s", text)` pads a text on the right to 16 characters, and `%18s` pads on the left; Python writes `{text:<16}` and `{text:>18}`.
+:::
+
+```java ex=partition1
+static void table(int balance, String[] names, int[][] allow) {
+    System.out.printf("%-16s%6s%7s%10s%9s%18s%8s%n", "rule", "A may", "B may",
+                      "approved", "refused", "pairs below zero", "lowest");
+    for (int r = 0; r < names.length; r++) {
+        int pairs = 0;
+        int approved = 0;
+        int below = 0;
+        int lowest = balance;
+        for (int a = 10; a <= balance; a += 10) {       // the request on side A
+            for (int b = 10; b <= balance; b += 10) {   // the request on side B
+                int left = balance;                     // the balance after the repair
+                pairs++;
+                if (a <= allow[r][0]) {                 // side A approves what it may
+                    left -= a;
+                    approved++;
+                }
+                if (b <= allow[r][1]) {                 // side B approves what it may
+                    left -= b;
+                    approved++;
+                }
+                if (left < 0) {
+                    below++;
+                }
+                lowest = Math.min(lowest, left);
+            }
+        }
+        System.out.printf("%-16s%6d%7d%10d%9d%18d%8d%n", names[r], allow[r][0],
+                          allow[r][1], approved, 2 * pairs - approved, below, lowest);
+    }
+}
+
+public static void main(String[] args) {
+    String[] names = {"always answer", "majority only", "shares"};
+    int[][] allow = {{100, 100}, {100, 0}, {60, 40}};   // what A may, what B may
+    table(100, names, allow);
+}
+```
+```python ex=partition1
+def table(balance, names, allow):
+    print(f"{'rule':<16}{'A may':>6}{'B may':>7}{'approved':>10}{'refused':>9}"
+          f"{'pairs below zero':>18}{'lowest':>8}")
+    for r in range(len(names)):
+        pairs = 0
+        approved = 0
+        below = 0
+        lowest = balance
+        for a in range(10, balance + 1, 10):            # the request on side A
+            for b in range(10, balance + 1, 10):        # the request on side B
+                left = balance                          # the balance after the repair
+                pairs += 1
+                if a <= allow[r][0]:                    # side A approves what it may
+                    left -= a
+                    approved += 1
+                if b <= allow[r][1]:                    # side B approves what it may
+                    left -= b
+                    approved += 1
+                if left < 0:
+                    below += 1
+                lowest = min(lowest, left)
+        print(f"{names[r]:<16}{allow[r][0]:6d}{allow[r][1]:7d}{approved:10d}"
+              f"{2 * pairs - approved:9d}{below:18d}{lowest:8d}")
+
+
+names = ["always answer", "majority only", "shares"]
+allow = [[100, 100], [100, 0], [60, 40]]                # what A may, what B may
+table(100, names, allow)
+```
+
+The answer to the guess is **55 of the 100 pairs**. Both sides approve all 200 requests, because every amount is within the 100 that each side can see, and the account ends below zero whenever the two amounts together are more than 100. With a = 10 × i and b = 10 × j that means i + j > 10, which holds for 1 + 2 + … + 10 = 55 of the 100 pairs. The worst pair is 100 and 100, and it ends at **−100**: the bank has paid out twice what the account held.
+
+The other two rows never go below zero, **and each pays by refusing 100 of the 200 requests**. They do not refuse the same requests. Majority only turns away every request on side B, and answers every request on side A, because the true balance covers them all. Shares answers on both sides and turns away the large requests: everything above 60 on side A and everything above 40 on side B. A request for 80 on side A is refused although the account holds 100.
+
+In symbols: if side A may approve at most x and side B at most y, then at most x + y is approved in all, and the balance after the repair is at least B − x − y. A rule is safe when x + y ≤ B. For B = 100: 100 + 0 and 60 + 40 pass, and 100 + 100 does not.
+
+::: logic
+**Why no rule does both.** Suppose a rule answers every request on both sides of a cut and never lets the copies disagree. Let a customer on side A deposit 50, and let side A approve it and tell the customer so. A moment later a customer on side B asks for the balance. Side B has heard nothing from side A, because the cut lets no message through. From where side B stands, this world cannot be told from one in which the deposit never happened: in both, no message arrived (Law 10). So side B has to give the same reply in both worlds. The right reply is the old balance in one and the new balance in the other, so it is wrong in one of the two. To be right in both, side B would have to wait until it hears from side A, and waiting is refusing. Answering now means that the two sides disagree. This is the whole argument. The exact version, for one value that can be read and written, is the proof of Gilbert and Lynch in 2002 (story below).
+
+In symbols: balance 100; side A approves a deposit of 50 and holds 150; side B holds 100. Asked for the balance, side B can say 100, which is stale in the world with the deposit, or say nothing.
+:::
+
+One request on each side is a thin test. A cut lasts a while, and many requests arrive during it. The second program lets a number of requests arrive during each cut. Each request lands on side A with chance 0.6, the share of the copies that side holds, and on side B otherwise, and it asks for 10, 20, 30, 40 or 50, each equally likely. All three rules see the same requests. A side approves a request when the allowance it has left covers it, and takes the amount off that allowance; otherwise it refuses. The program runs 10,000 cuts for each number of requests, with the random numbers of Law 3, and prints two percentages for each rule: of all the requests, the share that was refused, and of all the cuts, the share that ended with the account below zero.
+
+::: newjava
+`new int[rules][2]` makes a table with `rules` rows and 2 columns, all zeros, and the loop under it fills it with a copy of `allow`, so that taking amounts off the copy leaves `allow` alone. Python makes the copy in one line: `[list(a) for a in allow]` is a list that holds a copy of every row. Dividing one whole number by another in Java drops the fraction, so `7 / 2` is 3; Python writes `7 // 2`. `(int) x` cuts the decimals off a number, and `c ? x : y` means x if c is true and y if not; Python writes `int(x)` and `x if c else y`. `System.out.printf("%8d", n)` without `%n` leaves the line open for more; Python writes `print(n, end="")`.
+:::
+
+```java ex=partition2
+//@borrow generator
+
+static int percent(int part, int whole) {           // the nearest whole percent
+    return (200 * part + whole) / (2 * whole);      // whole-number division
+}
+
+static void row(int balance, int requests, int cuts, int[][] allow) {
+    int rules = allow.length;
+    int[] refused = new int[rules];                 // requests turned away
+    int[] below = new int[rules];                   // cuts that ended below zero
+    for (int c = 0; c < cuts; c++) {
+        int[][] left = new int[rules][2];           // what each side may still approve
+        int[] spent = new int[rules];               // what has been approved in all
+        for (int r = 0; r < rules; r++) {
+            left[r][0] = allow[r][0];
+            left[r][1] = allow[r][1];
+        }
+        for (int q = 0; q < requests; q++) {
+            int side = nextFraction() < 0.6 ? 0 : 1;    // A holds 3 of 5 copies
+            int amount = 10 * (1 + (int) (nextFraction() * 5)); // 10, 20, 30, 40 or 50
+            for (int r = 0; r < rules; r++) {       // every rule sees the request
+                if (amount <= left[r][side]) {
+                    left[r][side] -= amount;
+                    spent[r] += amount;
+                } else {
+                    refused[r]++;
+                }
+            }
+        }
+        for (int r = 0; r < rules; r++) {
+            if (spent[r] > balance) {               // approved more than it held
+                below[r]++;
+            }
+        }
+    }
+    System.out.printf("%8d", requests);
+    for (int r = 0; r < rules; r++) {
+        System.out.printf("%11d%9d", percent(refused[r], cuts * requests),
+                          percent(below[r], cuts));
+    }
+    System.out.println();
+}
+
+public static void main(String[] args) {
+    int[][] allow = {{100, 100}, {100, 0}, {60, 40}};   // the same three rules
+    System.out.println("           always answer       majority only           shares");
+    System.out.println("requests    refused  below 0    refused  below 0"
+                       + "    refused  below 0");
+    for (int requests : new int[] {2, 3, 4, 6, 8}) {
+        row(100, requests, 10000, allow);           // 10,000 cuts for each row
+    }
+}
+```
+```python ex=partition2
+import math
+
+#@borrow generator
+
+
+def percent(part, whole):                           # the nearest whole percent
+    return (200 * part + whole) // (2 * whole)      # whole-number division
+
+
+def row(balance, requests, cuts, allow):
+    rules = len(allow)
+    refused = [0] * rules                           # requests turned away
+    below = [0] * rules                             # cuts that ended below zero
+    for c in range(cuts):
+        left = [list(a) for a in allow]             # what each side may still approve
+        spent = [0] * rules                         # what has been approved in all
+        for q in range(requests):
+            side = 0 if next_fraction() < 0.6 else 1    # A holds 3 of 5 copies
+            amount = 10 * (1 + int(next_fraction() * 5))        # 10, 20, 30, 40 or 50
+            for r in range(rules):                  # every rule sees the request
+                if amount <= left[r][side]:
+                    left[r][side] -= amount
+                    spent[r] += amount
+                else:
+                    refused[r] += 1
+        for r in range(rules):
+            if spent[r] > balance:                  # approved more than it held
+                below[r] += 1
+    print(f"{requests:8d}", end="")
+    for r in range(rules):
+        print(f"{percent(refused[r], cuts * requests):11d}{percent(below[r], cuts):9d}",
+              end="")
+    print()
+
+
+allow = [[100, 100], [100, 0], [60, 40]]            # the same three rules
+print("           always answer       majority only           shares")
+print("requests    refused  below 0    refused  below 0    refused  below 0")
+for requests in [2, 3, 4, 6, 8]:
+    row(100, requests, 10000, allow)                # 10,000 cuts for each row
+```
+
+Each row is 10,000 cuts, so a percentage can move by about half a point from run to run. Read the two "below 0" columns first. **The two safe rules print 0 in every row**: in 10,000 cuts for each number of requests, none ended with the account below zero, as the first program said. Always answering prints 0 for two requests, because two requests of at most 50 add up to at most 100. Then it prints **20%** of the cuts for three requests, **53%** for four, **90%** for six and **97%** for eight. The price of answering grows with what happens during the cut.
+
+Now the "refused" columns. With two requests, always answering turns nobody away, and the two safe rules turn away **40%** and **19%** of the requests. Every one of those refusals was unnecessary, because two requests could not overdraw the account. The price of refusing is paid even when nothing would have gone wrong. Always answering refuses too, once the cut is busy, 27% of the requests at eight: each side's own copy runs dry. It turns customers away and still overdraws the account.
+
+So the numbers alone name no best row. A rule that refuses less overdraws more, and a rule that never overdraws must refuse. Which price is smaller is a question about the business and not about arithmetic. A cash machine can accept an overdraft and charge a fee, as the story below tells. A seat sold twice cannot be repaired with a fee.
+
+::: story label=documented src=gilbert-lynch02,brewer12
+**From a talk to a proof to a second thought, 2000 to 2012.** In July 2000, at a conference on the principles of distributed computing, Eric Brewer, a professor at Berkeley and a founder of the search company Inktomi, gave an invited talk in which he put forward what became known as the CAP conjecture: a web service cannot have consistency, availability and tolerance of partitions all at once. In 2002 Seth Gilbert and Nancy Lynch published a proof. They stated it for one value that can be read and written, in a model where the messages between two sides may be lost for as long as one likes, and their argument is the one in the logic box above. In 2012 Brewer looked back and said that the slogan "two of three" had misled designers: it hid how rare partitions are, and how much there is to choose while one lasts. His advice was to detect the cut, go into an explicit partition mode that limits some operations, and when the cut is repaired, recover and make good the mistakes. His example was a cash machine cut off from its bank. In that mode it still lets a customer withdraw, but only up to a limit, and it still takes deposits and shows balances. If the account turns out to be overdrawn once the cut is over, the bank charges a fee and expects the money back. It is the first rule of the programs, with a bound on the damage and a repair afterwards.
+:::
+
+::: fact src=brewer17
+**What one company said about its own database, 2017.** Brewer, by then at Google, called Google's Spanner database technically a system that keeps its answers consistent and gives up availability when a partition comes. He added that partitions can happen at Google and have happened. But the company runs its own private network, with redundant paths and controlled upgrades, and the network caused less than a tenth of Spanner's outages, which were already rare. He gave its availability as better than five nines, so high that users could treat it as if it had both. The claim belongs to its year, to that database and to that network. The choice in this law does not.
+:::
+
+::: breaks
+**When the law stops applying.** (1) *No cut, no choice.* The law is about the time of a partition only. When the network is whole, a system can answer every request and keep its copies in agreement, and most of the time the network is whole. The safe rules cost something only while a cut lasts. (2) *The words are narrow.* Here "consistent" means that every read sees the latest finished write, and "available" means that every request to a machine that is working gets an answer. A system that promises less on both counts, for example one that answers from an old copy and says so, can keep both promises on both sides of a cut. (3) *The choice can be made one operation at a time.* The cash machine of the story takes deposits and shows balances on both sides and limits only the withdrawals. (4) *A cut is not always clean.* A link can fail in one direction only, or the machines can fall into three groups, or some machines on one side can still reach some on the other. The two sides of the programs are the simplest case. What counts as a cut is also a time bound that a designer picks (Law 10): a longer bound means fewer cuts, and a longer wait before a side gives up and refuses. (5) *The repair is part of the design.* A side that answered during the cut leaves work for afterwards. Some rules can be restored by merging the two sides, but money that was paid out can only be made good with a charge or a debt.
+:::
+
+::: try
+**Change the shares.** In the first program, change the third rule of `allow` from `{60, 40}` to `{70, 40}` (in Python, from `[60, 40]` to `[70, 40]`). The shares now add up to 110, more than the balance, and the last row changes: 110 requests are approved and 90 refused, 1 pair ends below zero (the pair 70 and 40), and the lowest balance is −10. One pair out of the 100 is enough to show the rule is unsafe, and the sum of the two numbers decides it: with the shares at 60 and 40 the table printed 0 pairs.
+:::
+
+::: later
+**Where this comes back.** Law 15 follows the customer who, hearing no answer during a cut, asks again: a request that may arrive twice must be safe to run twice. Part 3 (next piece) has the rung "Agree", a leader chosen by a majority vote as in Law 13, and the rung "a second Region", where a cut between two Regions is the case of this law. Part 4 (planned) has a design called "two primaries after a network split", which is what happens when each side goes on answering as if it were the one true copy.
+:::
+
+::: keep
+**Keep:** during a cut a side must either answer from the copy it can see and risk disagreeing with the other side, or refuse until the cut is repaired, and no rule does both, because from inside one side a cut looks like nothing having happened on the other (Law 10). A rule that lets each side approve up to a limit is safe when the two limits add up to at most the balance. The two prices differ: refusing is paid on every request that arrives during a cut, even on those that would have been fine, and answering is paid only when what is approved on both sides adds up to more than the account holds, which becomes likely as the cut gets busier. **Derive:** the pairs below zero, those with a + b > B, which are 55 of the 100 for B = 100 and ten amounts, 1 + 2 + … + 10; the worst balance, B − 2B = −B; the safe limits, x + y ≤ B. **Watch:** the narrow meaning of "consistent" and "available", cuts that are one-way or in three groups, and the repair after the cut.
+:::
+
+```python ex=partition-check hidden
+import itertools
+from fractions import Fraction
+
+ok = True
+amounts = list(range(10, 101, 10))
+pairs = list(itertools.product(amounts, amounts))
+ok = ok and len(pairs) == 100
+# the guess: the pairs whose two amounts add up to more than the balance
+ok = ok and sum(1 for a, b in pairs if a + b > 100) == 55 == sum(range(1, 11))
+ok = ok and min(100 - a - b for a, b in pairs) == -100
+# the first table, one row for each rule, counted another way
+def rule(may_a, may_b, balance=100):
+    approved = 0
+    below = 0
+    lowest = balance
+    for a, b in pairs:
+        taken = [x for x, may in ((a, may_a), (b, may_b)) if x <= may]
+        approved += len(taken)
+        below += balance - sum(taken) < 0
+        lowest = min(lowest, balance - sum(taken))
+    return approved, 200 - approved, below, lowest
+ok = ok and rule(100, 100) == (200, 0, 55, -100)
+ok = ok and rule(100, 0) == (100, 100, 0, 0)
+ok = ok and rule(60, 40) == (100, 100, 0, 0)
+ok = ok and rule(70, 40) == (110, 90, 1, -10)
+# a rule is safe exactly when the two limits add up to at most the balance
+for x in range(0, 101, 10):
+    for y in range(0, 101, 10):
+        ok = ok and ((rule(x, y)[2] == 0) == (x + y <= 100))
+# the two safe rules refuse 100 requests each, but not the same ones
+ok = ok and sum(1 for a, b in pairs if a > 60) + sum(1 for a, b in pairs if b > 40) == 100
+ok = ok and sum(1 for a, b in pairs if b > 0) == 100       # majority only: all of side B
+# the second table, worked out exactly: spent on side A and on side B, step by step
+def exact(k, may_a, may_b):
+    dist = {(0, 0): Fraction(1)}
+    refused = Fraction(0)
+    for step in range(k):
+        new = {}
+        for (sa, sb), p in dist.items():
+            for side, chance in ((0, Fraction(3, 5)), (1, Fraction(2, 5))):
+                for amount in (10, 20, 30, 40, 50):
+                    q = p * chance * Fraction(1, 5)
+                    if side == 0 and sa + amount <= may_a:
+                        key = (sa + amount, sb)
+                    elif side == 1 and sb + amount <= may_b:
+                        key = (sa, sb + amount)
+                    else:
+                        key = (sa, sb)
+                        refused += q
+                    new[key] = new.get(key, 0) + q
+        dist = new
+    over = sum(p for (sa, sb), p in dist.items() if sa + sb > 100)
+    return 100 * float(refused) / k, 100 * float(over)
+printed = {2: (0, 0, 40, 0, 19, 0), 3: (3, 20, 42, 0, 28, 0), 4: (7, 53, 45, 0, 35, 0),
+           6: (17, 90, 53, 0, 47, 0), 8: (27, 97, 60, 0, 55, 0)}
+for k, row in printed.items():
+    got = []
+    for may in ((100, 100), (100, 0), (60, 40)):
+        got.extend(exact(k, *may))
+    # 10,000 cuts: a printed percentage is within 1.6 points of the exact one
+    ok = ok and all(abs(g - p) < 1.6 for g, p in zip(got, row))
+# the claims in the text, from the exact values
+ok = ok and exact(2, 100, 100) == (0.0, 0.0)
+ok = ok and exact(2, 100, 0)[0] == 40.0 and round(exact(2, 60, 40)[0]) == 18
+ok = ok and all(exact(k, 100, 0)[1] == 0 and exact(k, 60, 40)[1] == 0 for k in range(1, 9))
+ok = ok and [round(exact(k, 100, 100)[1]) for k in (3, 4, 6, 8)] == [20, 53, 89, 97]
+print("OK" if ok else "WRONG")
+```
+
+::: answer
+**(c) 55 of the 100 pairs.** Each side sees 100 on its own copy and no amount is above 100, so both sides approve every request, and the account ends below zero whenever the two amounts together are more than 100. For the amounts 10 × i and 10 × j that means i + j > 10, which holds in 1 + 2 + … + 10 = 55 of the 100 pairs. The first row of the first table prints 55, with a lowest balance of −100 for the pair 100 and 100. The two safe rules in the same table print 0 pairs below zero, and each refuses 100 of the 200 requests.
+
+In symbols: pairs below zero = number of (i, j) with i and j from 1 to 10 and i + j > 10 = 1 + 2 + … + 10 = 55.
 :::

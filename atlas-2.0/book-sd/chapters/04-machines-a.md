@@ -1,7 +1,7 @@
-<!-- V2 · 2026-12-28 20:36 CST -->
+<!-- V3 · 2026-12-28 20:53 CST -->
 @@part machines "How machines that only talk behave" green
 
-Eight laws about what changes when the parts of a system are separate machines that can only send each other messages. Any machine can break. A message can be lost, or late. Nobody holds the true time. The first four laws are in this sample (failure is normal, silence is ambiguous, there is no shared clock, same order gives the same state). The other four (quorums overlap, a partition forces a choice, retries need idempotency, and hashing spreads keys while hot keys do not) come in a later piece. Each law is checked by a program that simulates the machines and the lost messages.
+Eight laws about what changes when the parts of a system are separate machines that can only send each other messages. Any machine can break. A message can be lost, or late. Nobody holds the true time. The first six laws are in this sample (failure is normal, silence is ambiguous, there is no shared clock, same order gives the same state, quorums overlap, a partition forces a choice). The other two (retries need idempotency, and hashing spreads keys while hot keys do not) come in a later piece. Each law is checked by a program that simulates the machines and the lost messages.
 
 @@axiom 9 normal "Failure is normal at scale" D01 "A part that fails once in many years fails every day when you own enough of them: failures a day are the number of parts times the rate of each."
 

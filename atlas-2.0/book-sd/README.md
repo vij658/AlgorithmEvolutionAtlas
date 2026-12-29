@@ -1,7 +1,7 @@
-<!-- V3 · 2026-12-28 20:05 CST -->
+<!-- V4 · 2026-12-28 20:53 CST -->
 This folder holds the System Design Atlas: a book of laws, numbers and small programs in Java and Python, built from the same engine as the algorithms book in the folder `book-v2`.
 
-It is a sample of thirteen laws: the eight laws of Part 1 and the first five laws of Part 2. It is made so that the style can be judged before the rest is written. The plan for the whole book is on the last page of the book itself.
+It is a sample of fourteen laws: the eight laws of Part 1 and the first six laws of Part 2. It is made so that the style can be judged before the rest is written. The plan for the whole book is on the last page of the book itself.
 
 How to build it, from inside the folder `book-v2`:
 

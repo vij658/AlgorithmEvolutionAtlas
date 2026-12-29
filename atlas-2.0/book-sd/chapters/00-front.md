@@ -1,4 +1,4 @@
-<!-- V3 · 2026-12-28 20:36 CST -->
+<!-- V4 · 2026-12-28 20:53 CST -->
 @@chapter how "How to read this book" yellow
 
 This book teaches how big software systems behave: how fast they answer, how much load they take, how they fail, and why adding a machine does not always help. It teaches this through **laws**. A law is a short statement that stays true whatever the system is. Each one is small enough to work out in your head, and each one is checked by a program that really runs, in **Java** and in **Python**, one under the other.
@@ -115,6 +115,6 @@ Every law has the same shape. Its name and one line come first. A **guess** foll
 
 ## What this sample holds
 
-This is the second piece of the book, made so that you can judge the style before the rest is written. It holds all eight laws of Part 1, which are about numbers: how often times how long is how many; distance costs time; how many things are inside a system; why a queue explodes near full load; why parts in a row multiply their uptime; why copies side by side multiply their downtime; why a request that waits for many calls is as slow as the slowest; and why the part that cannot be split caps the speed-up.
+This is a sample of the book, made so that you can judge the style before the rest is written. It holds all eight laws of Part 1, which are about numbers: how often times how long is how many; distance costs time; how many things are inside a system; why a queue explodes near full load; why parts in a row multiply their uptime; why copies side by side multiply their downtime; why a request that waits for many calls is as slow as the slowest; and why the part that cannot be split caps the speed-up.
 
-It also holds the first four laws of Part 2, which is about machines that can only send each other messages: failure is normal at scale; silence is ambiguous; there is no shared clock; and copies that apply the same commands in the same order end in the same state. The last page lists the plan for the whole book. It is a plan, and you may change it.
+It also holds the first six laws of Part 2, which is about machines that can only send each other messages: failure is normal at scale; silence is ambiguous; there is no shared clock; copies that apply the same commands in the same order end in the same state; any two majorities of a group share a machine; and a partition forces a choice between answering and agreeing. The last page lists the plan for the whole book. It is a plan, and you may change it.

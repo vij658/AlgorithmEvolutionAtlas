@@ -1,7 +1,7 @@
-<!-- V3 · 2026-12-28 20:05 CST -->
+<!-- V4 · 2026-12-28 20:53 CST -->
 @@chapter plan "The plan for the whole book" yellow
 
-This page is a plan, not a promise. It shows where the thirteen laws of this sample sit in the whole book and what is meant to come after them. Everything marked *planned* can change, and you decide.
+This page is a plan, not a promise. It shows where the fourteen laws of this sample sit in the whole book and what is meant to come after them. Everything marked *planned* can change, and you decide.
 
 **The idea.** Small laws first, built from nothing but multiplication and a little patience. Then a ladder: a design that starts as one machine and grows one step at a time, where each step is added only because the step before it breaks at a number you can compute. Last come a few complete designs that use only what the reader has already met. At every step the question is the same: what do I keep in my head, and what can I derive?
 
@@ -20,7 +20,7 @@ This page is a plan, not a promise. It shows where the thirteen laws of this sam
 | 7 | Fan out to many, and the slowest one decides | wait for many calls and the slow one becomes the usual one | written |
 | 8 | The part that cannot be split caps the speed-up | a part that cannot be split limits what more machines can do | written |
 
-## Part 2: How machines that only talk behave (eight laws, five in this sample)
+## Part 2: How machines that only talk behave (eight laws, six in this sample)
 
 | # | Law | In one line | State |
 |--:|---|---|---|
@@ -29,7 +29,7 @@ This page is a plan, not a promise. It shows where the thirteen laws of this sam
 | 11 | There is no shared clock | a stamp from one machine says little about the order of events on another | written |
 | 12 | Same order, same state | copies that apply the same commands in the same order end equal | written |
 | 13 | Quorums overlap | any two majorities of one group share a machine | written |
-| 14 | A partition forces a choice | during a split, answer and risk disagreement, or refuse and stay consistent | planned |
+| 14 | A partition forces a choice | during a split, answer and risk disagreement, or refuse and stay consistent | written |
 | 15 | Retries need idempotency | a request that may arrive twice must be safe to run twice | planned |
 | 16 | Hashing spreads keys, and hot keys do not spread | a good hash evens out many keys, but not one popular key | planned |
 
@@ -53,4 +53,4 @@ Eight dated facts about one cloud: regions and zones; durability is not availabi
 
 ## Size and next pieces
 
-About forty cards. This piece holds thirteen of them. The next piece would hold Laws 14 to 16, which finish Part 2, and the first rungs of the ladder. Cards that need chance experiments reuse the random-number rule of Law 3 and point to the maths shelf of the algorithms book for probability and distributions.
+About forty cards. This piece holds fourteen of them. The next piece would hold Laws 15 and 16, which finish Part 2, and the first rungs of the ladder. Cards that need chance experiments reuse the random-number rule of Law 3 and point to the maths shelf of the algorithms book for probability and distributions.

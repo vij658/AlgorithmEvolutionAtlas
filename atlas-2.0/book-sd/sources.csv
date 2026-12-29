@@ -1,4 +1,4 @@
-# V2 · 2026-12-28 00:31 CST
+# V3 · 2026-12-28 20:53 CST
 key,name,address
 gimli,"Board of Inquiry (Commissioner George H. Lockwood), Final Report on the Air Canada Boeing 767 C-GAUN accident at Gimli, Manitoba, 23 July 1983, April 1985",https://www.faa.gov/sites/faa.gov/files/2024-12/AirCanada143_C-GAUN.pdf
 hopper-nmah,"Smithsonian National Museum of American History, object record Nanoseconds Associated with Grace Hopper (about one hundred wires, each about 30 cm long)",https://www.si.edu/object/nanoseconds-associated-grace-hopper:nmah_692464
@@ -23,3 +23,6 @@ nist-ntp,"Andrew N. Novick and Michael A. Lombardi, Practical Limitations of NTP
 schneider90,"Fred B. Schneider, Implementing fault-tolerant services using the state machine approach: a tutorial, ACM Computing Surveys 22(4), December 1990, pages 299-319",https://courses.csail.mit.edu/6.895/fall02/papers/Schneider/p299-schneider.pdf
 gifford79,"David K. Gifford, Weighted voting for replicated data, Proceedings of the Seventh ACM Symposium on Operating Systems Principles, 1979, pages 150-162",https://doi.org/10.1145/800215.806583
 dynamo07,"Giuseppe DeCandia, Deniz Hastorun, Madan Jampani, Gunavardhan Kakulapati, Avinash Lakshman, Alex Pilchin, Swaminathan Sivasubramanian, Peter Vosshall and Werner Vogels, Dynamo: Amazon's highly available key-value store, Proceedings of the 21st ACM Symposium on Operating Systems Principles, 2007, pages 205-220",https://doi.org/10.1145/1294261.1294281
+gilbert-lynch02,"Seth Gilbert and Nancy Lynch, Brewer's conjecture and the feasibility of consistent, available, partition-tolerant web services, ACM SIGACT News 33(2), June 2002, pages 51-59",https://doi.org/10.1145/564585.564601
+brewer12,"Eric Brewer, CAP twelve years later: how the rules have changed, IEEE Computer 45(2), February 2012, pages 23-29",https://doi.org/10.1109/MC.2012.37
+brewer17,"Eric Brewer, Inside Cloud Spanner and the CAP theorem, Google Cloud blog, 14 February 2017",https://cloud.google.com/blog/products/databases/inside-cloud-spanner-and-the-cap-theorem
